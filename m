@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libinotify-kqueue: init at 20180201
-Date: Fri, 10 Aug 2018 00:23:36 +0000
-Message-ID: <44852.c411938265@nixpkgs.nixlore.dev>
-In-Reply-To: <44852@nixpkgs.nixlore.dev>
-References: <44852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] memo : 0.5 -> 0.6
+Date: Fri, 10 Aug 2018 00:28:41 +0000
+Message-ID: <44853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44852#issuecomment-411938265
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44853
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44852&attempt_id=b368c9e9-0dc7-47f4-8913-6ae565a1a12d)
+###### Motivation for this change
 
-Attempted: libinotify-kqueue
+version bump
 
-Partial log (click to expand)
-```
-(cd /nix/store/gbvy2qw9vs2zxhcgspfxfjzgy56a9cgf-libinotify-kqueue-20180201/share/man/man3 && rm -f inotify_set_param.3 && ln -s libinotify.3 inotify_set_param.3)
-(cd /nix/store/gbvy2qw9vs2zxhcgspfxfjzgy56a9cgf-libinotify-kqueue-20180201/share/man/man3 && rm -f inotify_event.3 && ln -s libinotify.3 inotify_event.3)
-make[2]: Leaving directory '/private/tmp/nix-build-libinotify-kqueue-20180201.drv-0/source'
-make[1]: Leaving directory '/private/tmp/nix-build-libinotify-kqueue-20180201.drv-0/source'
-post-installation fixup
-gzipping man pages under /nix/store/gbvy2qw9vs2zxhcgspfxfjzgy56a9cgf-libinotify-kqueue-20180201/share/man/
-strip is /nix/store/251fvx4mx9q4zarbca5cciasmn66p668-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/gbvy2qw9vs2zxhcgspfxfjzgy56a9cgf-libinotify-kqueue-20180201/lib
-patching script interpreter paths in /nix/store/gbvy2qw9vs2zxhcgspfxfjzgy56a9cgf-libinotify-kqueue-20180201
-/nix/store/gbvy2qw9vs2zxhcgspfxfjzgy56a9cgf-libinotify-kqueue-20180201
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44853
+base-commit: 67b9a11fb1103909f6b85170faab9aab2bccd9cd
