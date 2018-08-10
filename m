@@ -1,51 +1,40 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] lighttpd: make tests run, but disable
-Date: Fri, 10 Aug 2018 11:17:22 +0000
-Message-ID: <44867.patch.6c1a9d9d7919@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] zstd: make tests run, but disable
+Date: Fri, 10 Aug 2018 11:17:23 +0000
+Message-ID: <44867.patch.35b8d5aea871@nixpkgs.nixlore.dev>
 In-Reply-To: <44867@nixpkgs.nixlore.dev>
 References: <44867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/6c1a9d9d7919a04c8d1ccf169b4738d80cc0b116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/35b8d5aea871dbb397a9330e034690be8684cb96
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/lighttpd/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/tools/compression/zstd/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/servers/http/lighttpd/default.nix b/pkgs/servers/http/lighttpd/default.nix
-index 4596dac09086..c41da6ea2fbd 100644
---- a/pkgs/servers/http/lighttpd/default.nix
-+++ b/pkgs/servers/http/lighttpd/default.nix
-@@ -3,6 +3,7 @@
- , enableMysql ? false, mysql ? null
- , enableLdap ? false, openldap ? null
- , enableWebDAV ? true, sqlite ? null, libuuid ? null
-+, perl
- }:
+diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
+index edb771b5b3ec..f9a05c4281af 100644
+--- a/pkgs/tools/compression/zstd/default.nix
++++ b/pkgs/tools/compression/zstd/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv, fetchFromGitHub, gnugrep
+ , fixDarwinDylibNames
++, file
+ , legacySupport ? false }:
  
- assert enableMagnet -> lua5_1 != null;
+ stdenv.mkDerivation rec {
 @@ -19,6 +20,10 @@ stdenv.mkDerivation rec {
-     sha256 = "02ff77cpvy1006cwfym38vf78xm18plyj636ll74r7kx2bblkpxf";
-   };
+     "ZSTD_LEGACY_SUPPORT=${if legacySupport then "1" else "0"}"
+   ];
  
-+  postPatch = ''
-+    patchShebangs tests
-+  '';
++  checkInputs = [ file ];
++  doCheck = false; # fails with "zstd: --list does not support reading from standard input"
++                   # probably a bug
 +
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ pcre libxml2 zlib attr bzip2 which file openssl ]
-              ++ stdenv.lib.optional enableMagnet lua5_1
-@@ -38,6 +43,9 @@ stdenv.mkDerivation rec {
-     sed -i "s:/usr/bin/file:${file}/bin/file:g" configure
-   '';
- 
-+  checkInputs = [ perl ];
-+  doCheck = false; # fails 2 tests
-+
-   postInstall = ''
-     mkdir -p "$out/share/lighttpd/doc/config"
-     cp -vr doc/config "$out/share/lighttpd/doc/"
+   installFlags = [
+     "PREFIX=$(out)"
+   ];
