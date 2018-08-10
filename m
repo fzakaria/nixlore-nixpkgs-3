@@ -1,39 +1,31 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] treewide: enable working, fix fixable, disable broken tests
-Date: Fri, 10 Aug 2018 13:56:35 +0000
-Message-ID: <44825.c412089962@nixpkgs.nixlore.dev>
-In-Reply-To: <44825@nixpkgs.nixlore.dev>
-References: <44825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alarm-clock-applet: fix build
+Date: Fri, 10 Aug 2018 14:09:34 +0000
+Message-ID: <44872.c412093778@nixpkgs.nixlore.dev>
+In-Reply-To: <44872@nixpkgs.nixlore.dev>
+References: <44872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44825#issuecomment-412089962
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44872#issuecomment-412093778
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased the fixes to comments and added all the required patches to build all the packages this touches with `doCheckByDefault` enabled (unless they conflicted, those I will respin later). I also built all of said packages.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44872&attempt_id=a5a4fc88-f186-47aa-9a33-7675a7c607e6)
 
-So, in short, I think this should be ready to merge, but even if you see no issues, please wait till noon UTC tomorrow, just in case.
+Attempted: alarm-clock-applet
 
-@matthewbauer
-
-> This looks like we should just leave off it isn't working.
-
-Yep, removed.
-
-> I think it's considered more portable to do ```stdenv.shell``` instad of ```${bash}/bin/bash.
-
-Done.
-
-> This might still be needed when stdenv.hostPlatform /= stdenv.buildPlatform;
-
-Nope, before this `doCheck` was set to `true` so that code was never ever run.
-
-@jtojnar
-
-> Could you keep the comment?
-
-Done.
-
-The original version is kept as `docheck/continues-in-a-big-way-v1` branch in my repo for `diff`ing.
+Partial log (click to expand)
+```
+glibPreFixupPhase
+post-installation fixup
+Wrapping program /nix/store/vyw9i61kp75fzxj77i35p1si3m6f7k3a-alarm-clock-applet-0.3.4/bin/alarm-clock-applet
+shrinking RPATHs of ELF executables and libraries in /nix/store/vyw9i61kp75fzxj77i35p1si3m6f7k3a-alarm-clock-applet-0.3.4
+shrinking /nix/store/vyw9i61kp75fzxj77i35p1si3m6f7k3a-alarm-clock-applet-0.3.4/bin/.alarm-clock-applet-wrapped
+strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/vyw9i61kp75fzxj77i35p1si3m6f7k3a-alarm-clock-applet-0.3.4/bin
+patching script interpreter paths in /nix/store/vyw9i61kp75fzxj77i35p1si3m6f7k3a-alarm-clock-applet-0.3.4
+checking for references to /build in /nix/store/vyw9i61kp75fzxj77i35p1si3m6f7k3a-alarm-clock-applet-0.3.4...
+/nix/store/vyw9i61kp75fzxj77i35p1si3m6f7k3a-alarm-clock-applet-0.3.4
+```
