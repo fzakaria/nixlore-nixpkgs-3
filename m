@@ -1,15 +1,36 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libinotify-kqueue: init at 20180201
-Date: Fri, 10 Aug 2018 07:19:45 +0000
-Message-ID: <44852.c411998173@nixpkgs.nixlore.dev>
-In-Reply-To: <44852@nixpkgs.nixlore.dev>
-References: <44852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] polybar: update and add libnl support
+Date: Fri, 10 Aug 2018 07:20:04 +0000
+Message-ID: <44861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44852#issuecomment-411998173
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44861
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you try to run the tests provided by upstream?
+###### Motivation for this change
+
+Update and libnl support
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @afldcr
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44861
+base-commit: 6044c12bea9c1e80d5aec85fe0bbed9a7ed335b3
