@@ -1,40 +1,44 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] libgit2_0_27: 0.27.3 -> 0.27.4 (security)
-Date: Fri, 10 Aug 2018 11:15:49 +0000
-Message-ID: <44867.patch.cc02890b41b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] bintools-wrapper: Define env vars with full path
+Date: Fri, 10 Aug 2018 11:15:50 +0000
+Message-ID: <44867.patch.044a73bbe686@nixpkgs.nixlore.dev>
 In-Reply-To: <44867@nixpkgs.nixlore.dev>
 References: <44867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/cc02890b41b93f7cfbacc514c9f52508cfa8c1e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/044a73bbe68673136b654bc99f412ac116f11ca3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libgit2/libgit2/releases/tag/v0.27.4
 ---
- pkgs/development/libraries/git2/0.27.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/bintools-wrapper/setup-hook.sh | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/git2/0.27.nix b/pkgs/development/libraries/git2/0.27.nix
-index 8d9ff3cfe43c..bafd6be37df6 100644
---- a/pkgs/development/libraries/git2/0.27.nix
-+++ b/pkgs/development/libraries/git2/0.27.nix
-@@ -4,14 +4,14 @@
- }:
+diff --git a/pkgs/build-support/bintools-wrapper/setup-hook.sh b/pkgs/build-support/bintools-wrapper/setup-hook.sh
+index f65b792485a0..2cf606cce7c9 100644
+--- a/pkgs/build-support/bintools-wrapper/setup-hook.sh
++++ b/pkgs/build-support/bintools-wrapper/setup-hook.sh
+@@ -59,11 +59,11 @@ for cmd in \
+     ar as ld nm objcopy objdump readelf ranlib strip strings size windres
+ do
+     if
+-        PATH=$_PATH type -p "@targetPrefix@${cmd}" > /dev/null
++        cmd_path=$(PATH=$_PATH command -v "@targetPrefix@${cmd}")
+     then
+         upper_case="$(echo "$cmd" | tr "[:lower:]" "[:upper:]")"
+-        export "${role_pre}${upper_case}=@targetPrefix@${cmd}";
+-        export "${upper_case}${role_post}=@targetPrefix@${cmd}";
++        export "${role_pre}${upper_case}=${cmd_path}";
++        export "${upper_case}${role_post}=${cmd_path}";
+     fi
+ done
  
- stdenv.mkDerivation rec {
--  version = "0.27.3";
-+  version = "0.27.4";
-   name = "libgit2-${version}";
+@@ -72,5 +72,5 @@ done
+ export NIX_HARDENING_ENABLE
  
-   src = fetchFromGitHub {
-     owner = "libgit2";
-     repo = "libgit2";
-     rev = "v${version}";
--    sha256 = "044dzwgl8zf1i1mk2g1z07hzxz46gma9sh63x09hswhw8j6zqx61";
-+    sha256 = "1cmc8ldhpyp62pswb7dmjjya3ng0ssaggcsxs1labvp6xyxjvp6s";
-   };
- 
-   cmakeFlags = [ "-DTHREADSAFE=ON" ];
+ # No local scope in sourced file
+-unset -v role_pre role_post cmd upper_case
++unset -v role_pre role_post cmd cmd_path upper_case
+ set +u
