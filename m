@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update Gambit and Gerbil
-Date: Fri, 10 Aug 2018 21:03:41 +0000
-Message-ID: <44847.c412205721@nixpkgs.nixlore.dev>
-In-Reply-To: <44847@nixpkgs.nixlore.dev>
-References: <44847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] namecoin: nc0.15.99-name-tab-beta2 -> nc0.16.2
+Date: Fri, 10 Aug 2018 21:29:06 +0000
+Message-ID: <44883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44847#issuecomment-412205721
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44883
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44847&attempt_id=d6bddbfc-dc15-456a-9c93-af6b60dc7616)
+###### Motivation for this change
+Was outdated. Running it currently I'm having some trouble with the display of transactions (they show as unknown), I'll see if starting fresh will solve this (I used the beta version for half the state I currently have).
 
-Attempted: gambit-unstable, gerbil-unstable
+###### Things done
 
-Partial log (click to expand)
-```
-[*] Cleaning up bootstrap
-[*] Building gerbil stdlib
-... generate stdlib depgraph
-... compile build-config
-... compile format
-... compile pregexp
-... compile sort
-... compile sugar
-building of '/nix/store/8rfl3x1qxiv4vjz74rpkdnml76iq0hgb-gerbil-unstable-2018-08-09.drv' timed out after 3600 seconds
-error: build of '/nix/store/8rfl3x1qxiv4vjz74rpkdnml76iq0hgb-gerbil-unstable-2018-08-09.drv' failed
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44883
+base-commit: 2cf2ea1c03c4811f7533ce2539e86f0efa2dbecc
