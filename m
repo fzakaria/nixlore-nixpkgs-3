@@ -1,15 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: set default for boot.tmpOnTmpfs to true
-Date: Fri, 03 Aug 2018 12:01:23 +0000
-Message-ID: <17494.c410232711@nixpkgs.nixlore.dev>
-In-Reply-To: <17494@nixpkgs.nixlore.dev>
-References: <17494@nixpkgs.nixlore.dev>
+Subject: Re: question: How to specify fileSystems.X where X = an element of a list
+Date: Fri, 10 Aug 2018 00:25:54 +0000
+Message-ID: <17088.c411938582@nixpkgs.nixlore.dev>
+In-Reply-To: <17088@nixpkgs.nixlore.dev>
+References: <17088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17494#issuecomment-410232711
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17088#issuecomment-411938582
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a rather special use case, but I disabled this on the `t4{a,b}` machines on Hydra.  That certainly lead to some slight slow-down, but reliability increased.  The machines don't have that little RAM (2-3 GiB/thread) and `"big-parallel"` builds didn't go to them, but some problems still happened daily.
+This is easily achievable like this:
+```nix
+fileSystems = genAttrs [ "/" "/foo" ] (x: {
+  device = x;
+  options = [];
+});
+```
+
+or 
+
+```nix
+fileSystems = map (x: {
+  mountPoint = x;
+  device = x;
+  options = [];
+}) [ "/" "/foo" ];
+```
+
+The first generates an attrset, the second one a list, both of which can be assigned to fileSystems. In the former case it just uses the attribute names as the `mountPoint` by default. See https://github.com/NixOS/nixpkgs/blob/67b9a11fb1103909f6b85170faab9aab2bccd9cd/nixos/modules/tasks/filesystems.nix#L62 and https://github.com/NixOS/nixpkgs/blob/67b9a11fb1103909f6b85170faab9aab2bccd9cd/nixos/modules/tasks/filesystems.nix#L162 (loaOf = listOrAttributeSet)
