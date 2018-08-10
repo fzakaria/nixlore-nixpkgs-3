@@ -1,31 +1,32 @@
-From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus: disable tests
-Date: Fri, 10 Aug 2018 10:04:52 +0000
-Message-ID: <44864.patch.47a335bb41ed@nixpkgs.nixlore.dev>
-In-Reply-To: <44864@nixpkgs.nixlore.dev>
-References: <44864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Mopidy-Iris: 3.23.0 -> 3.23.2
+Date: Fri, 10 Aug 2018 10:12:11 +0000
+Message-ID: <44865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44864/commits/47a335bb41edbca5e1e0571ff8f0ac15e7c6d4f0
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44865
+X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
-index 37d82326cc29..6a6f9292afcd 100644
---- a/pkgs/servers/monitoring/prometheus/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/default.nix
-@@ -17,8 +17,6 @@ let
-           inherit sha256;
-         };
- 
--        doCheck = true;
--
-         buildFlagsArray = let t = "${goPackagePath}/vendor/github.com/prometheus/common/version"; in ''
-           -ldflags=
-              -X ${t}.Version=${version}
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44865
+base-commit: fdfa977336961a3702ccdc56c5ab476222a18805
