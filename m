@@ -1,32 +1,42 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gutenberg: 0.4.0 -> 0.4.1
-Date: Fri, 10 Aug 2018 12:11:08 +0000
-Message-ID: <44868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gutenberg: 0.4.0 -> 0.4.1
+Date: Fri, 10 Aug 2018 12:11:09 +0000
+Message-ID: <44868.patch.d39d2fa09f40@nixpkgs.nixlore.dev>
+In-Reply-To: <44868@nixpkgs.nixlore.dev>
+References: <44868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44868/commits/d39d2fa09f408369472ecfd95edafc30608ee3eb
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[0.4.1 (2018-08-06)](https://github.com/Keats/gutenberg/blob/master/CHANGELOG.md#041-2018-08-06)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/gutenberg/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44868
-base-commit: a9c48a0ad332f2738801f77ae2d9326b9520f227
+diff --git a/pkgs/applications/misc/gutenberg/default.nix b/pkgs/applications/misc/gutenberg/default.nix
+index 186475e2cd59..c5982f68201d 100644
+--- a/pkgs/applications/misc/gutenberg/default.nix
++++ b/pkgs/applications/misc/gutenberg/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   name = "gutenberg-${version}";
+-  version = "0.4.0";
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Keats";
+     repo = "gutenberg";
+     rev = "v${version}";
+-    sha256 = "1i2jcyq6afswxyjifhl5irv84licsad7c83yiy17454mplvrmyg2";
++    sha256 = "0is7156aim2ad8xg2f5068crc4gfvm89x8gxa25vc25p0yr1bpla";
+   };
+ 
+-  cargoSha256 = "0hzxwvb5m8mvpfxys4ikkaag6khflh5bfglmay11wf6ayighv834";
++  cargoSha256 = "146vlr85n9d06am5ki76fh1vb5r8a4lzx5b7dmgi292kc3dsn41z";
+ 
+   nativeBuildInputs = [ cmake pkgconfig openssl ];
+   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ CoreServices cf-private ];
