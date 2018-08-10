@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "imalsogreg" <imalsogreg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clang++ works in nix-shell, but doesn't when installed into the user profile
-Date: Fri, 10 Aug 2018 14:58:57 +0000
-Message-ID: <44860.c412108834@nixpkgs.nixlore.dev>
-In-Reply-To: <44860@nixpkgs.nixlore.dev>
-References: <44860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-okta: init at 0.19.0
+Date: Fri, 10 Aug 2018 14:59:15 +0000
+Message-ID: <44819.c412108917@nixpkgs.nixlore.dev>
+In-Reply-To: <44819@nixpkgs.nixlore.dev>
+References: <44819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44860#issuecomment-412108834
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44819#issuecomment-412108917
+X-GitHub-Login: imalsogreg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No stdenv should include C++. This is definitely a bug, but one that I hope is fixed in #44221.
+I force-pushed a commit to my PR branch that removes the unneeded comment and extra `meta` field.
