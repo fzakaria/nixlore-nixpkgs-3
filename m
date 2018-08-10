@@ -1,36 +1,72 @@
 From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] polybar: 3.2.0 -> 3.2.1
-Date: Fri, 10 Aug 2018 07:20:05 +0000
-Message-ID: <44861.patch.64134b3a2ca1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] polybar: add and enable libnl support
+Date: Fri, 10 Aug 2018 07:20:06 +0000
+Message-ID: <44861.patch.a023ec647ffb@nixpkgs.nixlore.dev>
 In-Reply-To: <44861@nixpkgs.nixlore.dev>
 References: <44861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44861/commits/64134b3a2ca1fff4564ed2901805f72d08d1a8ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44861/commits/a023ec647ffb9a31d1a7eb0c496a2f7487168c91
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/polybar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/polybar/default.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/applications/misc/polybar/default.nix b/pkgs/applications/misc/polybar/default.nix
-index 347b77c7ab4a..5c116f163035 100644
+index 5c116f163035..0c358e4221a1 100644
 --- a/pkgs/applications/misc/polybar/default.nix
 +++ b/pkgs/applications/misc/polybar/default.nix
-@@ -23,11 +23,11 @@ assert i3GapsSupport -> ! i3Support     && jsoncpp != null && i3-gaps != null;
+@@ -1,23 +1,26 @@
+ { cairo, cmake, fetchgit, libXdmcp, libpthreadstubs, libxcb, pcre, pkgconfig
+-, python2 , stdenv, xcbproto, xcbutil, xcbutilimage, xcbutilrenderutil
+-, xcbutilwm, xcbutilxrm, makeWrapper
++, python2, stdenv, xcbproto, xcbutil, xcbutilcursor, xcbutilimage
++, xcbutilrenderutil, xcbutilwm, xcbutilxrm, makeWrapper
  
- stdenv.mkDerivation rec {
-     name = "polybar-${version}";
--    version = "3.2.0";
-+    version = "3.2.1";
-     src = fetchgit {
-       url = "https://github.com/jaagr/polybar";
-       rev = version;
--      sha256 = "0p94brndysvmmbidhl4ds4w3qvddb752s4vryp0qckb0hz3knqk8";
-+      sha256 = "1z45swj2l0h8x8li7prl963cgl6zm3birsswpij8qwcmjaj5l8vz";
-     };
+ # optional packages-- override the variables ending in 'Support' to enable or
+ # disable modules
+ , alsaSupport   ? true,  alsaLib       ? null
+-, iwSupport     ? true,  wirelesstools ? null
+ , githubSupport ? false, curl          ? null
+ , mpdSupport    ? false, mpd_clientlib ? null
+ , pulseSupport  ? false, libpulseaudio ? null
++, iwSupport     ? false, wirelesstools ? null
++, nlSupport     ? true,  libnl         ? null
+ , i3Support ? false, i3GapsSupport ? false, i3 ? null, i3-gaps ? null, jsoncpp ? null
+ }:
  
-     meta = with stdenv.lib; {
+ assert alsaSupport   -> alsaLib       != null;
+ assert githubSupport -> curl          != null;
+-assert iwSupport     -> wirelesstools != null;
+ assert mpdSupport    -> mpd_clientlib != null;
+ assert pulseSupport  -> libpulseaudio != null;
+ 
++assert iwSupport     -> ! nlSupport && wirelesstools != null;
++assert nlSupport     -> ! iwSupport && libnl         != null;
++
+ assert i3Support     -> ! i3GapsSupport && jsoncpp != null && i3      != null;
+ assert i3GapsSupport -> ! i3Support     && jsoncpp != null && i3-gaps != null;
+ 
+@@ -44,14 +47,16 @@ stdenv.mkDerivation rec {
+ 
+     buildInputs = [
+       cairo libXdmcp libpthreadstubs libxcb pcre python2 xcbproto xcbutil
+-      xcbutilimage xcbutilrenderutil xcbutilwm xcbutilxrm
++      xcbutilcursor xcbutilimage xcbutilrenderutil xcbutilwm xcbutilxrm
+ 
+       (if alsaSupport   then alsaLib       else null)
+       (if githubSupport then curl          else null)
+-      (if iwSupport     then wirelesstools else null)
+       (if mpdSupport    then mpd_clientlib else null)
+       (if pulseSupport  then libpulseaudio else null)
+ 
++      (if iwSupport     then wirelesstools else null)
++      (if nlSupport     then libnl         else null)
++
+       (if i3Support || i3GapsSupport then jsoncpp else null)
+       (if i3Support then i3 else null)
+       (if i3GapsSupport then i3-gaps else null)
