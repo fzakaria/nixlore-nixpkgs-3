@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] libdigidoc, libdigidocpp, qdigidoc updates
-Date: Fri, 10 Aug 2018 10:55:56 +0000
-Message-ID: <43068.c412049435@nixpkgs.nixlore.dev>
+Date: Fri, 10 Aug 2018 10:57:07 +0000
+Message-ID: <43068.c412049659@nixpkgs.nixlore.dev>
 In-Reply-To: <43068@nixpkgs.nixlore.dev>
 References: <43068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43068#issuecomment-412049435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43068#issuecomment-412049659
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43068&attempt_id=5cfbf6be-d314-454a-9d5f-a55a58e54ea4)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43068&attempt_id=1c86e2b1-3f4f-45e0-a5dc-9d587c530e12)
 
-Attempted: libdigidoc, libdigidocpp, qdigidoc
+Attempted: qdigidoc
 
 Partial log (click to expand)
 ```
