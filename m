@@ -1,28 +1,24 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu-ga: fix working guest-shutdown
-Date: Fri, 10 Aug 2018 16:59:21 +0000
-Message-ID: <44836.rc209323658@nixpkgs.nixlore.dev>
-In-Reply-To: <44836.rc209064622@nixpkgs.nixlore.dev>
-References: <44836@nixpkgs.nixlore.dev> <44836.rc209064622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update Gambit and Gerbil
+Date: Fri, 10 Aug 2018 16:59:36 +0000
+Message-ID: <44847.rc209323732@nixpkgs.nixlore.dev>
+In-Reply-To: <44847.rc209168030@nixpkgs.nixlore.dev>
+References: <44847@nixpkgs.nixlore.dev> <44847.rc209168030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44836#discussion_r209323658
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44847#discussion_r209323732
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-> @@ -93,6 +93,12 @@ stdenv.mkDerivation rec {
-> [...]
->    ];
+> diff --git a/pkgs/development/compilers/gambit/default.nix b/pkgs/development/compilers/gambit/default.nix
+> @@ -1,7 +1,8 @@
+>  { callPackage, fetchurl }:
 >  
-> +  postPatch = ''
-> +    substituteInPlace ./qga/commands-posix.c \
-> +      --replace '"/sbin/shutdown"' '"/run/current-system/sw/bin/shutdown"' \
-> +      --replace '"/sbin/hwclock"' '"/run/current-system/sw/bin/hwclock"'
-> +  '';
-> +
+> -callPackage ./build.nix {
+> +callPackage ./build.nix rec {
+>    version = "4.8.9";
+> +  git-version = "v${version}";
 
-You can add a `execle("/run/current-system/sw/bin/shutdown, ....);` right after: https://github.com/qemu/qemu/blob/master/qga/commands-posix.c#L106
-This would then be executed when `/sbin/shutdown` fails.
+Thank you for explaining. While I understand your intentions, unused code tends to confuse people and make packages harder to maintain - you might not be the only one modifying these  in the future. So please remove the unused code but feel free to add your comments.
