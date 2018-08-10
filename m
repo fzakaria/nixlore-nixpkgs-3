@@ -1,17 +1,17 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma5 Present windows feature is broken
-Date: Fri, 10 Aug 2018 10:01:47 +0000
-Message-ID: <44542.c412037945@nixpkgs.nixlore.dev>
-In-Reply-To: <44542@nixpkgs.nixlore.dev>
-References: <44542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper: dont inconditionnally include glibc
+Date: Fri, 10 Aug 2018 10:46:54 +0000
+Message-ID: <44538.c412047674@nixpkgs.nixlore.dev>
+In-Reply-To: <44538@nixpkgs.nixlore.dev>
+References: <44538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44542#issuecomment-412037945
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44538#issuecomment-412047674
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is another part of the feature which isn't working (that loads forever).
+Huh, good catch, I am sort of surprised that this hasn't caused problems previously with kernel builds or U-Boot/other firmwarey things.
 
-![image](https://user-images.githubusercontent.com/34454443/43952063-1340d7ea-9c95-11e8-8212-990146724e4a.png)
+But yes, if there haven't been problems in practice let's have this on hold until 18.09 is out.
