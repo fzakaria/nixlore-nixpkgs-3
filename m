@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memo : 0.5 -> 0.6
-Date: Fri, 10 Aug 2018 07:00:44 +0000
-Message-ID: <44853.c411994228@nixpkgs.nixlore.dev>
-In-Reply-To: <44853@nixpkgs.nixlore.dev>
-References: <44853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcalc: Add darwin support
+Date: Fri, 10 Aug 2018 07:01:06 +0000
+Message-ID: <44850.c411994292@nixpkgs.nixlore.dev>
+In-Reply-To: <44850@nixpkgs.nixlore.dev>
+References: <44850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44853#issuecomment-411994228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44850#issuecomment-411994292
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44853&attempt_id=26818d78-403f-4451-89a0-44de97b95a39)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44850&attempt_id=01757761-f9aa-4480-8160-3a8d227924c5)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: memo
+Attempted: lcalc
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+install -d /nix/store/p23skw408wmx4l2wcaw7rqd809yy99zx-lcalc-1.23/lib
+install -d /nix/store/p23skw408wmx4l2wcaw7rqd809yy99zx-lcalc-1.23/include/libLfunction
+install lcalc /nix/store/p23skw408wmx4l2wcaw7rqd809yy99zx-lcalc-1.23/bin
+install libLfunction.so /nix/store/p23skw408wmx4l2wcaw7rqd809yy99zx-lcalc-1.23/lib
+install -m 644 -t /nix/store/p23skw408wmx4l2wcaw7rqd809yy99zx-lcalc-1.23/include/libLfunction ../include/*.h
+post-installation fixup
+strip is /nix/store/251fvx4mx9q4zarbca5cciasmn66p668-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/p23skw408wmx4l2wcaw7rqd809yy99zx-lcalc-1.23/lib  /nix/store/p23skw408wmx4l2wcaw7rqd809yy99zx-lcalc-1.23/bin
+patching script interpreter paths in /nix/store/p23skw408wmx4l2wcaw7rqd809yy99zx-lcalc-1.23
+/nix/store/p23skw408wmx4l2wcaw7rqd809yy99zx-lcalc-1.23
 ```
