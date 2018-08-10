@@ -1,15 +1,41 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra evals of nixpkgs:trunk fail (heap size error)
-Date: Fri, 10 Aug 2018 12:47:06 +0000
-Message-ID: <44354.c412071911@nixpkgs.nixlore.dev>
-In-Reply-To: <44354@nixpkgs.nixlore.dev>
-References: <44354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib/trivial: add assertMsg and assertMsgOneOf
+Date: Fri, 10 Aug 2018 13:43:52 +0000
+Message-ID: <44136.c412086300@nixpkgs.nixlore.dev>
+In-Reply-To: <44136@nixpkgs.nixlore.dev>
+References: <44136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44354#issuecomment-412071911
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44136#issuecomment-412086300
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/hydra/commit/4dca8fe14d3f782bdf927f37efce722acefffff3 introduced some  gradual heap size increase 3 days ago. That seems to have somehow improved the situation for `trunk` but not for `trunk-combined`.
+> name
+
+I'm wholeheartedly for changing it.
+
+> the specific thing
+
+I'm like really ewww about this, stuff like that will start being used outside of `nixpkgs` and getting rid of it gracefully will take two whole releases.
+
+>> assert = p: if p then null else throw "assert";
+>> assertWithMsg = p: m: if p then null else throw m;
+>
+> Can you create a minimal working example? I don’t see how that could work in practice.
+
+Like I said, you would need a patched nix for that. I mean nothing prevents nix from intepreting
+
+```
+assert false; "test"
+```
+
+more or less as
+
+```
+let
+  nonBultinAssert = p: if p then null else throw "assert";
+  assertWithMsg = p: m: if p then null else throw m;
+in bultins.seq (nonBultinAssert false) "test"
+```
