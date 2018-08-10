@@ -1,44 +1,37 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] feh: use checkInputs, fix tests
-Date: Fri, 10 Aug 2018 11:16:57 +0000
-Message-ID: <44867.patch.17c660f54647@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] fftw: use checkInputs, fix tests
+Date: Fri, 10 Aug 2018 11:16:58 +0000
+Message-ID: <44867.patch.cca7c9f78eab@nixpkgs.nixlore.dev>
 In-Reply-To: <44867@nixpkgs.nixlore.dev>
 References: <44867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/17c660f54647874b91b16860917ddc301743dfef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/cca7c9f78eabb4d5a74b6ad34d2db2ff2945e424
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/feh/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/fftw/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
-index 91d5d2f14678..f10916bcd631 100644
---- a/pkgs/applications/graphics/feh/default.nix
-+++ b/pkgs/applications/graphics/feh/default.nix
-@@ -15,8 +15,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/fftw/default.nix b/pkgs/development/libraries/fftw/default.nix
+index 12b30cf0349f..bc5de5f9730f 100644
+--- a/pkgs/development/libraries/fftw/default.nix
++++ b/pkgs/development/libraries/fftw/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, lib, precision ? "double" }:
++{ fetchurl, stdenv, lib, precision ? "double", perl }:
  
-   outputs = [ "out" "man" "doc" ];
+ with lib;
  
--  nativeBuildInputs = [ makeWrapper xorg.libXt ]
--    ++ optionals doCheck [ perlPackages.TestCommand perlPackages.TestHarness ];
-+  nativeBuildInputs = [ makeWrapper xorg.libXt ];
+@@ -38,6 +38,8 @@ stdenv.mkDerivation rec {
  
-   buildInputs = [ xorg.libX11 xorg.libXinerama imlib2 libjpeg libpng curl libexif ];
+   enableParallelBuilding = true;
  
-@@ -36,8 +35,9 @@ stdenv.mkDerivation rec {
-     install -D -m 644 man/*.1 $out/share/man/man1
-   '';
- 
--  checkPhase = ''
--    PERL5LIB="${perlPackages.TestCommand}/lib/perl5/site_perl" make test
-+  checkInputs = [ perlPackages.TestCommand perlPackages.TestHarness ];
-+  preCheck = ''
-+    export PERL5LIB="${perlPackages.TestCommand}/lib/perl5/site_perl"
-   '';
- 
-   doCheck = true;
++  checkInputs = [ perl ];
++
+   meta = with stdenv.lib; {
+     description = "Fastest Fourier Transform in the West library";
+     homepage = http://www.fftw.org/;
