@@ -1,27 +1,31 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tcl/tk: 8.6.6 -> 8.6.8 and create library symlink
-Date: Fri, 10 Aug 2018 02:58:09 +0000
-Message-ID: <35069.c411960886@nixpkgs.nixlore.dev>
+Date: Fri, 10 Aug 2018 03:22:26 +0000
+Message-ID: <35069.c411964067@nixpkgs.nixlore.dev>
 In-Reply-To: <35069@nixpkgs.nixlore.dev>
 References: <35069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35069#issuecomment-411960886
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35069#issuecomment-411964067
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll try to get things moving a bit.
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.35069&attempt_id=20340e77-f0fa-4829-9a46-07624cbf689f)
 
-First off, built on top of current `nixpkgs-unstable`, `gitk` starts up, which I'll assume is a trivial tcl/tk package (now knowing much about tcl/tk).
+Attempted: gitAndTools.gitFull
 
-![image](https://user-images.githubusercontent.com/132835/43934242-5a4e7364-9c1c-11e8-88f0-9757c114ff94.png)
-
-Verified using `env -i NIXPKGS_ALLOW_UNFREE=1 nix-build -A gitAndTools.gitFull`, let's see what the CI thinks about that.
-
-@GrahamcOfBorg build gitAndTools.gitFull
-
-Also if you have any ideas of other tcl/tk, especially fiddly or non-trivial ones to test this on, I'm all ears.
-
-There were questions about `--enable-64bit` which was added, looks like `nix-build -A pkgsi686Linux.gitAndTools.gitFull` built fine here.
+Partial log (click to expand)
+```
+t4129-apply-samemode.sh ............................ ok
+t4130-apply-criss-cross-rename.sh .................. ok
+t4131-apply-fake-ancestor.sh ....................... ok
+t4132-apply-removal.sh ............................. ok
+t4133-apply-filenames.sh ........................... ok
+t4134-apply-submodule.sh ........................... ok
+t4135-apply-weird-filenames.sh ..................... ok
+t4136-apply-check.sh ............................... ok
+building of '/nix/store/hyvfm248d5wdh3f39z4xm26ks1w8ly75-git-2.18.0.drv' timed out after 1200 seconds
+error: build of '/nix/store/hyvfm248d5wdh3f39z4xm26ks1w8ly75-git-2.18.0.drv' failed
+```
