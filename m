@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "alex-ameen" <alex-ameen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos: initrd/luks: allow to reuse passphrases, cleanup
-Date: Wed, 08 Aug 2018 17:47:56 +0000
-Message-ID: <29441.c411493315@nixpkgs.nixlore.dev>
-In-Reply-To: <29441@nixpkgs.nixlore.dev>
-References: <29441@nixpkgs.nixlore.dev>
+Subject: Re: programs.gnupg.agent.enable = true generates warnings when .gnupg does not exist
+Date: Fri, 10 Aug 2018 00:45:47 +0000
+Message-ID: <29331.c411941411@nixpkgs.nixlore.dev>
+In-Reply-To: <29331@nixpkgs.nixlore.dev>
+References: <29331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29441#issuecomment-411493315
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29331#issuecomment-411941411
+X-GitHub-Login: alex-ameen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay! Cheers!
+Same for me with 18.03
