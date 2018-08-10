@@ -1,60 +1,63 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ariutta" <ariutta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wrk: Segmentation fault
-Date: Fri, 10 Aug 2018 00:05:31 +0000
-Message-ID: <44827.c411935402@nixpkgs.nixlore.dev>
-In-Reply-To: <44827@nixpkgs.nixlore.dev>
-References: <44827@nixpkgs.nixlore.dev>
+Subject: blockhash: doesn't build on darwin
+Date: Fri, 10 Aug 2018 00:08:45 +0000
+Message-ID: <44851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44827#issuecomment-411935402
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44851
+X-GitHub-Login: ariutta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cannot reproduce:
-```bash
-$ wrk -c 100 -d 30s -t 4 https://codeberg.org
-Running 30s test @ https://codeberg.org
-  4 threads and 100 connections
-  Thread Stats   Avg      Stdev     Max   +/- Stdev
-    Latency   464.99ms  155.40ms   1.01s    64.78%
-    Req/Sec    23.04     13.26    80.00     75.27%
-  2498 requests in 30.01s, 24.99MB read
-  Socket errors: connect 0, read 0, write 0, timeout 5
-Requests/sec:     83.24
-Transfer/sec:    852.67KB
+## Issue description
+
+haskellPackages.blockhash fails to build on darwin.
+
+### Steps to reproduce
+
+```
+nix-env -iA nixos.haskellPackages.blockhash
 ```
 
-Using latest master version, `lscpu`:
+yields:
+
+> Configuring blockhash-0.1.0.0...
+Setup: Encountered missing dependencies:
+optparse-applicative ==0.12.*, vector ==0.11.*
+builder for ‘/nix/store/4al8n274lx860a7jzx4aq8f2w3j2lfd4-blockhash-0.1.0.0.drv’ failed with exit code 1
+
 ```
-Architecture:        x86_64
-CPU op-mode(s):      32-bit, 64-bit
-Byte Order:          Little Endian
-CPU(s):              8
-On-line CPU(s) list: 0-7
-Thread(s) per core:  2
-Core(s) per socket:  4
-Socket(s):           1
-NUMA node(s):        1
-Vendor ID:           GenuineIntel
-CPU family:          6
-Model:               60
-Model name:          Intel(R) Core(TM) i7-4790K CPU @ 4.00GHz
-Stepping:            3
-CPU MHz:             1779.230
-CPU max MHz:         4600.0000
-CPU min MHz:         800.0000
-BogoMIPS:            8000.30
-Virtualization:      VT-x
-L1d cache:           32K
-L1i cache:           32K
-L2 cache:            256K
-L3 cache:            8192K
-NUMA node0 CPU(s):   0-7
-Flags:               fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm abm cpuid_fault epb invpcid_single pti tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm xsaveopt dtherm ida arat pln pts
+nix-env -iA nixpkgs.haskellPackages.blockhash
 ```
 
-`Linux paul 4.14.54 #1-NixOS SMP Sun Jul 8 13:30:53 UTC 2018 x86_64 GNU/Linux`
+yields:
 
-Maybe post `lscpu` as well? Also, an strace of the command might be helpful.
+> Configuring blockhash-0.1.0.0...
+CallStack (from HasCallStack):
+  die', called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:958:20 in Cabal-2.2.0.1:Distribution.Simple.Configure
+  configureFinalizedPackage, called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:462:12 in Cabal-2.2.0.1:Distribution.Simple.Configure
+  configure, called at libraries/Cabal/Cabal/Distribution/Simple.hs:596:20 in Cabal-2.2.0.1:Distribution.Simple
+  confHook, called at libraries/Cabal/Cabal/Distribution/Simple/UserHooks.hs:67:5 in Cabal-2.2.0.1:Distribution.Simple.UserHooks
+  configureAction, called at libraries/Cabal/Cabal/Distribution/Simple.hs:178:19 in Cabal-2.2.0.1:Distribution.Simple
+  defaultMainHelper, called at libraries/Cabal/Cabal/Distribution/Simple.hs:115:27 in Cabal-2.2.0.1:Distribution.Simple
+  defaultMain, called at Setup.hs:2:8 in main:Main
+Setup: Encountered missing dependencies:
+optparse-applicative ==0.12.*, vector ==0.11.*
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+  - system: `"x86_64-darwin"`
+ - host os: `Darwin 16.7.0, macOS 10.12.6`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 1.11.16`
+ - channels(andersriutta): `"nixos-17.09.3263.9e1d8b74706, nixpkgs-18.09pre146471.d7d31fea7e7"`
+ - channels(root): `"nixpkgs-18.03pre122585.b212125b541"`
+ - nixpkgs: `/Users/andersriutta/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44851
