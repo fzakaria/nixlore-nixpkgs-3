@@ -1,45 +1,38 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] fuse: make tests run, but disable
-Date: Fri, 10 Aug 2018 11:17:18 +0000
-Message-ID: <44867.patch.662756bb6d99@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] numactl: make tests run, but disable. Ugh!
+Date: Fri, 10 Aug 2018 11:17:19 +0000
+Message-ID: <44867.patch.6c931a13c5f9@nixpkgs.nixlore.dev>
 In-Reply-To: <44867@nixpkgs.nixlore.dev>
 References: <44867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/662756bb6d992c8678cf4b430e61e40a2fd5d316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/6c931a13c5f9c2d2be31c1e5053e037b4e6b3cbd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/fuse/common.nix | 9 +++++++++
+ pkgs/os-specific/linux/numactl/default.nix | 9 +++++++++
  1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/fuse/common.nix b/pkgs/os-specific/linux/fuse/common.nix
-index 7cc58c19c07d..1e4f3d8d5836 100644
---- a/pkgs/os-specific/linux/fuse/common.nix
-+++ b/pkgs/os-specific/linux/fuse/common.nix
-@@ -4,6 +4,7 @@
- , fusePackages, utillinux, gettext
- , meson, ninja, pkgconfig
- , autoreconfHook
-+, python3Packages, which
- }:
+diff --git a/pkgs/os-specific/linux/numactl/default.nix b/pkgs/os-specific/linux/numactl/default.nix
+index 9928897ae4d4..4506945ffba2 100644
+--- a/pkgs/os-specific/linux/numactl/default.nix
++++ b/pkgs/os-specific/linux/numactl/default.nix
+@@ -23,6 +23,15 @@ stdenv.mkDerivation rec {
+       sha256 = "080b0sygmg7104qbbh1amh3b322yyiajwi2d3d0vayffgva0720v";
+     });
  
- let
-@@ -58,6 +59,14 @@ in stdenv.mkDerivation rec {
-       ./makeconf.sh
-     '');
- 
-+  checkInputs = [ which ] ++ (with python3Packages; [ python pytest ]);
-+
-+  checkPhase = ''
-+    python3 -m pytest test/
++  postPatch = ''
++    patchShebangs test
 +  '';
 +
-+  doCheck = false; # v2: no tests, v3: all tests get skipped in a sandbox
++  # You probably shouldn't ever run these! They will reconfigure Linux
++  # NUMA settings, which on my build machine makes the rest of package
++  # building ~5% slower until reboot. Ugh!
++  doCheck = false; # never ever!
 +
-   postFixup = "cd $out\n" + (if isFuse3 then ''
-     install -D -m444 etc/fuse.conf $common/etc/fuse.conf
-     install -D -m444 etc/udev/rules.d/99-fuse3.rules $common/etc/udev/rules.d/99-fuse.rules
+   meta = with stdenv.lib; {
+     description = "Library and tools for non-uniform memory access (NUMA) machines";
+     homepage = http://oss.sgi.com/projects/libnuma/;
