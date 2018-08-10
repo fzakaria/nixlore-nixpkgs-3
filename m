@@ -1,17 +1,18 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages: update default 5 -> 6
-Date: Fri, 10 Aug 2018 00:57:57 +0000
-Message-ID: <39986.c411943088@nixpkgs.nixlore.dev>
+Date: Fri, 10 Aug 2018 05:42:21 +0000
+Message-ID: <39986.c411981276@nixpkgs.nixlore.dev>
 In-Reply-To: <39986@nixpkgs.nixlore.dev>
 References: <39986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39986#issuecomment-411943088
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39986#issuecomment-411981276
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything blocking this if, let's say, we would target this for 18.09? Any inconvenience could be expected to be caused by merging this?
+This has a large impact on darwin builds, similar to a gcc upgrade for the linux side. There's no fundamental problem but it needs more rigorous testing compared to other changes.
 
-There's not been a bunch of discussion, so either everything's fine (which I think it probably is) or there hasn't been enough eyes on this.
+1. Make sure stdenv bootstrapping still works, I cleaned some stuff up recently so that might be simpler now.
+2. Build a full darwin eval on hydra to get a sense of the amount of newly broken packages, I've used my wip jobset for this in the past.
