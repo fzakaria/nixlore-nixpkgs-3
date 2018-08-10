@@ -1,37 +1,41 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] cc-wrapper: Define env vars with full path
-Date: Fri, 10 Aug 2018 11:15:47 +0000
-Message-ID: <44867.patch.1dc0404d6efb@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] libgit2: 0.26.0 -> 0.26.6 (security, fixes)
+Date: Fri, 10 Aug 2018 11:15:48 +0000
+Message-ID: <44867.patch.8c78eee4a15d@nixpkgs.nixlore.dev>
 In-Reply-To: <44867@nixpkgs.nixlore.dev>
 References: <44867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/1dc0404d6efb27407ce7716a14610b5f9bbf115a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/8c78eee4a15d0a47d2f9dc16044285cc244c1e57
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Don't know that there's a reason to keep the patch level
+fixed at 0, optimistically bumping to latest (6).
 ---
- pkgs/build-support/cc-wrapper/setup-hook.sh | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/git2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/cc-wrapper/setup-hook.sh b/pkgs/build-support/cc-wrapper/setup-hook.sh
-index 28060de74118..619e75a39748 100644
---- a/pkgs/build-support/cc-wrapper/setup-hook.sh
-+++ b/pkgs/build-support/cc-wrapper/setup-hook.sh
-@@ -109,10 +109,10 @@ fi
+diff --git a/pkgs/development/libraries/git2/default.nix b/pkgs/development/libraries/git2/default.nix
+index 2da1a9ba2a64..48d595137b3d 100644
+--- a/pkgs/development/libraries/git2/default.nix
++++ b/pkgs/development/libraries/git2/default.nix
+@@ -5,14 +5,14 @@
  
- export NIX_${role_pre}CC=@out@
+ stdenv.mkDerivation (rec {
+   name = "libgit2-${version}";
+-  version = "0.26.0";
++  version = "0.26.6";
+   # keep the version in sync with pythonPackages.pygit2 and gnome3.libgit2-glib
  
--export ${role_pre}CC=@named_cc@
--export ${role_pre}CXX=@named_cxx@
--export CC${role_post}=@named_cc@
--export CXX${role_post}=@named_cxx@
-+export ${role_pre}CC=@out@/bin/@named_cc@
-+export ${role_pre}CXX=@out@/bin/@named_cxx@
-+export CC${role_post}=@out@/bin/@named_cc@
-+export CXX${role_post}=@out@/bin/@named_cxx@
+   src = fetchFromGitHub {
+     owner = "libgit2";
+     repo = "libgit2";
+     rev = "v${version}";
+-    sha256 = "0zrrmfkfhd2xb4879z5khjb6xsdklrm01f1lscrs2ks68v25fk78";
++    sha256 = "17pjvprmdrx4h6bb1hhc98w9qi6ki7yl57f090n9kbhswxqfs7s3";
+   };
  
- # If unset, assume the default hardening flags.
- : ${NIX_HARDENING_ENABLE="fortify stackprotector pic strictoverflow format relro bindnow"}
+   cmakeFlags = [ "-DTHREADSAFE=ON" ];
