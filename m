@@ -1,23 +1,21 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ja2-stracciatella: 0.15.1 -> 0.16.1
-Date: Fri, 10 Aug 2018 01:24:35 +0000
-Message-ID: <43567.r145078826@nixpkgs.nixlore.dev>
-In-Reply-To: <43567@nixpkgs.nixlore.dev>
-References: <43567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] futhark: init at 0.6.2
+Date: Fri, 10 Aug 2018 07:53:51 +0000
+Message-ID: <43865.c412005904@nixpkgs.nixlore.dev>
+In-Reply-To: <43865@nixpkgs.nixlore.dev>
+References: <43865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43567#pullrequestreview-145078826
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43865#issuecomment-412005904
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+OK, I think this is fine. It seems annoying that there isn't one invocation of `cabal2nix` which will generate this file but I can't get it to work.
 
-I don't have the data files to launch it, but the binary does work, and the launcher does show its window.
+For example:
 
-The updated derivation looks fine, not 100% sure if there's anything weird or wrong with the structure with regards to how `libstracciatella` is built, but I personally don't think there's anything wrong. For now, I'll defer this judgement to someone with more experience though.
-
-LGTM
-
-Reviewed-by: samueldr <samueldr@users.noreply.github.com>
+```
+cabal2nix https://github.com/diku-dk/futhark --hpack --revision v0.6.2
+```
