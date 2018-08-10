@@ -1,36 +1,57 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] pythonPackages.dbus-python: use checkInputs
-Date: Fri, 10 Aug 2018 11:16:53 +0000
-Message-ID: <44867.patch.ac832c796bcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] pythonPackages.gensim: use checkInputs
+Date: Fri, 10 Aug 2018 11:16:54 +0000
+Message-ID: <44867.patch.7739f79ff30d@nixpkgs.nixlore.dev>
 In-Reply-To: <44867@nixpkgs.nixlore.dev>
 References: <44867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/ac832c796bcb67afb3217fe3b282297411c54036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867/commits/7739f79ff30da354e4fe5f38e661b2ecaa36ab1c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dbus/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/gensim/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dbus/default.nix b/pkgs/development/python-modules/dbus/default.nix
-index 8f3f331fd509..13465f1af2c8 100644
---- a/pkgs/development/python-modules/dbus/default.nix
-+++ b/pkgs/development/python-modules/dbus/default.nix
-@@ -15,12 +15,12 @@ if isPyPy then throw "dbus-python not supported for interpreter ${python.executa
+diff --git a/pkgs/development/python-modules/gensim/default.nix b/pkgs/development/python-modules/gensim/default.nix
+index f9f8198e4ac1..9a1a870dd00a 100644
+--- a/pkgs/development/python-modules/gensim/default.nix
++++ b/pkgs/development/python-modules/gensim/default.nix
+@@ -5,6 +5,7 @@
+ , six
+ , scipy
+ , smart_open
++, scikitlearn, testfixtures, unittest2
+ }:
  
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ dbus dbus-glib ]
--    ++ lib.optionals doCheck [ dbus.out pygobject3 ]
-     # My guess why it's sometimes trying to -lncurses.
-     # It seems not to retain the dependency anyway.
-     ++ lib.optional (! python ? modules) ncurses;
+ buildPythonPackage rec {
+@@ -15,20 +16,20 @@ buildPythonPackage rec {
+     sha256 = "78ed9b6ac35f104542f3bee0386d71ddf9432d74c153065d2ea9f6baf10e5b49";
+   };
  
-   doCheck = true;
-+  checkInputs = [ dbus.out pygobject3 ];
+-  propagatedBuildInputs = [ smart_open numpy six scipy
+-                            # scikitlearn testfixtures unittest2 # for tests
+-                          ];
+-  doCheck = false;
++  propagatedBuildInputs = [ smart_open numpy six scipy ];
+ 
+-  # Two tests fail.
++  checkInputs = [ scikitlearn testfixtures unittest2 ];
+ 
++  # Two tests fail.
++  #
+   # ERROR: testAddMorphemesToEmbeddings (gensim.test.test_varembed_wrapper.TestVarembed)
+   # ImportError: Could not import morfessor.
+   # This package is not in nix
+-
++  #
+   # ERROR: testWmdistance (gensim.test.test_fasttext_wrapper.TestFastText)
+   # ImportError: Please install pyemd Python package to compute WMD.
+   # This package is not in nix
++  doCheck = false;
  
    meta = {
-     description = "Python DBus bindings";
+     description = "Topic-modelling library";
