@@ -1,33 +1,49 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 52.9.1 -> 60.0
-Date: Sat, 11 Aug 2018 14:53:46 +0000
-Message-ID: <44603.c412280202@nixpkgs.nixlore.dev>
-In-Reply-To: <44603@nixpkgs.nixlore.dev>
-References: <44603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nix-repl: Remove"
+Date: Sat, 11 Aug 2018 14:53:49 +0000
+Message-ID: <44903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44603#issuecomment-412280202
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44903
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44603&attempt_id=f0245bea-ceea-4018-807d-9abccb18dec9)
+This reverts commit 490ca6aa8ae89d0639e1e148774c3cd426fc699a.
 
-Attempted: thunderbird
+The minimum required Nix version for nixpkgs is still only 1.11, which
+means we can't expect people to have `nix repl` available. Removing
+nix-repl therefore removes potentially the only nix-repl available to
+some people.
 
-The following builds were skipped because they don't evaluate on aarch64-linux: thunderbird-bin
-
-Partial log (click to expand)
+We should at least wait until the minimum version is bumped to 2.0, which might only happen in 19.03, see https://github.com/NixOS/nixpkgs/pull/37693. And then it should be a warning in the form of
+```nix
+{
+  # ...
+  nix-repl = throw "nix-repl has been retired for nix repl";
+  # ...
+}
 ```
-libtoolkit_components_terminator.a.desc
-rm -f libtoolkit_components_terminator.a
-make[3]: Leaving directory '/build/objdir/toolkit/components/thumbnails'
-libtoolkit_system_unixproxy.a.desc
-rm -f libtoolkit_system_unixproxy.a
-/build/objdir/_virtualenv/bin/python /build/thunderbird-60.0/config/expandlibs_gen.py -o libtoolkit_components_terminator.a.desc nsTerminator.o
-/build/objdir/_virtualenv/bin/python /build/thunderbird-60.0/config/expandlibs_gen.py -o libtoolkit_system_unixproxy.a.desc nsUnixSystemProxySettings.o
-make[3]: Leaving directory '/build/objdir/toolkit/profile'
-building of '/nix/store/0fmqdgnkl159vhqn2a98x5wfymf3ycs1-thunderbird-60.0.drv' timed out after 3600 seconds
-error: build of '/nix/store/0fmqdgnkl159vhqn2a98x5wfymf3ycs1-thunderbird-60.0.drv' failed
-```
+Ping @edolstra
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44903
+base-commit: b26fcaa5c0debe40b4af5100391d8c09dcd25d6c
