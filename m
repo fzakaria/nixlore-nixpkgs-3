@@ -1,19 +1,33 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crawl: 0.21.1 -> 0.22.0
-Date: Sat, 11 Aug 2018 16:22:43 +0000
-Message-ID: <44882.c412285510@nixpkgs.nixlore.dev>
+Date: Sat, 11 Aug 2018 16:22:47 +0000
+Message-ID: <44882.c412285517@nixpkgs.nixlore.dev>
 In-Reply-To: <44882@nixpkgs.nixlore.dev>
 References: <44882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44882#issuecomment-412285510
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44882#issuecomment-412285517
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We had some discussion on this topic: #42766 (outdated branch).
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44882&attempt_id=c809fc06-cda4-4c90-9533-a71adcbd9e98)
 
-I think you misunderstood matthewbauer there: He was saying that `nethack-x11` shouldn't be in all-packages at all. Users should instead override it themselves if they need it. But apparently he didn't care enough to further argue and I don't really know if I agree.
+Attempted: crawl
 
-Anyways, thanks  for your contribution.
+The following builds were skipped because they don't evaluate on x86_64-linux: crawl-tiles
+
+Partial log (click to expand)
+```
+chown 2>/dev/null  /nix/store/d7j3h5kfj5p7nzd0bfs4ddrszf2cl9w2-crawl-0.22.0/bin/crawl || true
+chmod 2>/dev/null  /nix/store/d7j3h5kfj5p7nzd0bfs4ddrszf2cl9w2-crawl-0.22.0/bin/crawl || true
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/d7j3h5kfj5p7nzd0bfs4ddrszf2cl9w2-crawl-0.22.0
+shrinking /nix/store/d7j3h5kfj5p7nzd0bfs4ddrszf2cl9w2-crawl-0.22.0/bin/crawl
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/d7j3h5kfj5p7nzd0bfs4ddrszf2cl9w2-crawl-0.22.0/bin
+patching script interpreter paths in /nix/store/d7j3h5kfj5p7nzd0bfs4ddrszf2cl9w2-crawl-0.22.0
+checking for references to /build in /nix/store/d7j3h5kfj5p7nzd0bfs4ddrszf2cl9w2-crawl-0.22.0...
+/nix/store/d7j3h5kfj5p7nzd0bfs4ddrszf2cl9w2-crawl-0.22.0
+```
