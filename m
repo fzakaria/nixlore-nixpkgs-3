@@ -1,60 +1,64 @@
 From: "Bruno Chevalier" <bchevalier@nalys-group.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] csptr: init at 2.0.4
-Date: Sat, 11 Aug 2018 18:03:11 +0000
-Message-ID: <44911.patch.fe6912ecf3fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] criterion: init at 2.3.2
+Date: Sat, 11 Aug 2018 18:03:12 +0000
+Message-ID: <44911.patch.b2628f279465@nixpkgs.nixlore.dev>
 In-Reply-To: <44911@nixpkgs.nixlore.dev>
 References: <44911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44911/commits/fe6912ecf3fa15898503eb24495af3601364fbad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44911/commits/b2628f279465b6514f05cead53e6f11c49403bac
 X-GitHub-Login: BrunoChevalier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/csptr/default.nix | 21 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/libraries/csptr/default.nix
+ .../libraries/criterion/default.nix           | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/libraries/criterion/default.nix
 
-diff --git a/pkgs/development/libraries/csptr/default.nix b/pkgs/development/libraries/csptr/default.nix
+diff --git a/pkgs/development/libraries/criterion/default.nix b/pkgs/development/libraries/criterion/default.nix
 new file mode 100644
-index 000000000000..c71cf098bcf5
+index 000000000000..2603abf29f90
 --- /dev/null
-+++ b/pkgs/development/libraries/csptr/default.nix
-@@ -0,0 +1,21 @@
-+{stdenv, fetchFromGitHub, cmake} :
++++ b/pkgs/development/libraries/criterion/default.nix
+@@ -0,0 +1,25 @@
++{stdenv, pkgconfig, fetchFromGitHub, cmake, dyncall, nanomsg, boxfort, csptr, libgit2} :
 +
 +stdenv.mkDerivation {
-+  name = "csptr-2.0.4";
++  name = "criterion-2.3.2";
 +  src = fetchFromGitHub {
 +    owner = "Snaipe";
-+    repo = "libcsptr";
-+    rev = "82d3b1beafe7ed9f13f75e0d3367c60205e10f27";
-+    sha256 = "0i1498h2i6zq3fn3zf3iw7glv6brn597165hnibgwccqa8sh3ich";
++    repo = "Criterion";
++    rev = "9b70365825aced7333d7867bb5c64c63919ce510";
++    sha256 = "1i1ccgrnsq8ka5a0hfipd48baya138m2v411myg6jqkhwknplzz9";
++    fetchSubmodules = true;
 +  };
 +
-+  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [ pkgconfig cmake ];
++  buildInputs = [ dyncall boxfort csptr nanomsg libgit2 ];
++
++  LIBGIT2_SYS_USE_PKG_CONFIG=1;
 +
 +  meta = {
-+    homepage = "https://github.com/Snaipe/libcsptr";
-+    description = "This project is an attempt to bring smart pointer constructs to the (GNU) C programming language";
++    homepage = "https://github.com/Snaipe/Criterion";
++    description = "A cross-platform C and C++ unit testing framework for the 21th century";
 +    license = stdenv.lib.licenses.mit;
 +    maintainers = [ ];
 +    platforms = stdenv.lib.platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index db2578526280..de111ee04b7e 100644
+index de111ee04b7e..67dfadd9d4c3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9013,6 +9013,8 @@ with pkgs;
+@@ -8984,6 +8984,8 @@ with pkgs;
  
-   cryptominisat = callPackage ../applications/science/logic/cryptominisat { };
+   coredumper = callPackage ../development/libraries/coredumper { };
  
-+  csptr = callPackage ../development/libraries/csptr { };
++  criterion = callPackage ../development/libraries/criterion { };
 +
-   curlcpp = callPackage ../development/libraries/curlcpp { };
+   ctl = callPackage ../development/libraries/ctl { };
  
-   cutee = callPackage ../development/libraries/cutee { };
+   ctpp2 = callPackage ../development/libraries/ctpp2 { };
