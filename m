@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libytnef: 1.9.2 -> 1.9.3
-Date: Sat, 11 Aug 2018 01:11:29 +0000
-Message-ID: <44662.c412240516@nixpkgs.nixlore.dev>
-In-Reply-To: <44662@nixpkgs.nixlore.dev>
-References: <44662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] firefox, firefox-bin: 61.0.1 -> 61.0.2
+Date: Sat, 11 Aug 2018 01:16:14 +0000
+Message-ID: <44885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44662#issuecomment-412240516
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44885
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44662&attempt_id=67ca8b6c-52e2-4f01-82b2-64d07229f6e2)
+###### Motivation for this change
 
-Attempted: claws-mail
+- Bug fixes
 
-Partial log (click to expand)
-```
-strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/3jhrw9dm913r72papyhh39bjim3qgqhx-claws-mail-3.16.0/lib  /nix/store/3jhrw9dm913r72papyhh39bjim3qgqhx-claws-mail-3.16.0/bin
-patching script interpreter paths in /nix/store/3jhrw9dm913r72papyhh39bjim3qgqhx-claws-mail-3.16.0
-checking for references to /build in /nix/store/3jhrw9dm913r72papyhh39bjim3qgqhx-claws-mail-3.16.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/h0wva3n8zv79p6vf8z39wh3gvjay4kfx-claws-mail-3.16.0-dev
-strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/h0wva3n8zv79p6vf8z39wh3gvjay4kfx-claws-mail-3.16.0-dev/lib
-patching script interpreter paths in /nix/store/h0wva3n8zv79p6vf8z39wh3gvjay4kfx-claws-mail-3.16.0-dev
-checking for references to /build in /nix/store/h0wva3n8zv79p6vf8z39wh3gvjay4kfx-claws-mail-3.16.0-dev...
-/nix/store/3jhrw9dm913r72papyhh39bjim3qgqhx-claws-mail-3.16.0
-```
+https://www.mozilla.org/en-US/firefox/61.0.2/releasenotes/
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44885
+base-commit: c2cf0c5f4ce0457728d9c674dde9a598974be130
