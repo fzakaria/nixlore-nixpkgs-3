@@ -1,31 +1,17 @@
-From: "jasom" <jasom@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: no way to suppress root password query in nixos installer
-Date: Sat, 11 Aug 2018 16:17:38 +0000
-Message-ID: <44906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] treewide: enable working, fix fixable, disable broken tests
+Date: Sat, 11 Aug 2018 16:20:03 +0000
+Message-ID: <44825.c412285347@nixpkgs.nixlore.dev>
+In-Reply-To: <44825@nixpkgs.nixlore.dev>
+References: <44825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44906
-X-GitHub-Login: jasom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44825#issuecomment-412285347
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+ping @matthewbauer @Ericson2314 @7c6f434c
 
-Previously one could set mutableUsers to false and suppress the root password in the installer
-
-### Steps to reproduce
-
-in configuration.nix:
-
-    users.mutableUsers = false;
-    users.users.root.hashedPassword = "<output of mkpasswd>"
-
-## Technical details
-
-nixos 18.03
-
-clever indicated this was a regression caused by the nixos-install.sh rewrite
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/44906
+Could somebody please merge this? I think this can only get worse, not better, with coming conflicts.
