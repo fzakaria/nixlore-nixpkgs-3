@@ -1,51 +1,34 @@
-From: "Michael Hoang" <enzime@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flootty: 3.2.1 -> 3.2.2
-Date: Sat, 11 Aug 2018 05:40:14 +0000
-Message-ID: <44889.patch.78961b663c55@nixpkgs.nixlore.dev>
-In-Reply-To: <44889@nixpkgs.nixlore.dev>
-References: <44889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iwd: 0.4 -> 0.7
+Date: Sat, 11 Aug 2018 06:34:06 +0000
+Message-ID: <44890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44889/commits/78961b663c55a07286abfbf63b5de0d8bda4121f
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44890
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/flootty/default.nix | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+https://git.kernel.org/pub/scm/network/wireless/iwd.git/tree/ChangeLog
 
-diff --git a/pkgs/development/tools/flootty/default.nix b/pkgs/development/tools/flootty/default.nix
-index 796c3dc79a09..1baddb52259c 100644
---- a/pkgs/development/tools/flootty/default.nix
-+++ b/pkgs/development/tools/flootty/default.nix
-@@ -1,22 +1,18 @@
--{ stdenv, python }:
-+{ stdenv, python3Packages }:
- 
--let
--  inherit (python.pkgs) buildPythonApplication fetchPypi;
--in
--
--buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   pname = "Flootty";
--  version = "3.2.1";
-+  version = "3.2.2";
- 
--  src = fetchPypi {
-+  src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "0vjwl6g1bwm6jwp9wjla663cm831zf0rc9361mvpn4imdsfz7hxs";
-+    sha256 = "0gfl143ly81pmmrcml91yr0ypvwrs5q4s1sfdc0l2qkqpy233ih7";
-   };
- 
-   meta = with stdenv.lib; {
-     description = "A collaborative terminal. In practice, it's similar to a shared screen or tmux session";
-     homepage = "https://floobits.com/help/flootty";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ sellout ];
-+    maintainers = with maintainers; [ sellout enzime ];
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @Mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44890
+base-commit: b74dc6f0f0211860731d31d508027b6d31a342a8
