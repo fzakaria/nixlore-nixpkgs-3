@@ -1,35 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github/CODEOWNERS: Add myself as for some stdenv stuff
-Date: Sat, 11 Aug 2018 16:56:14 +0000
-Message-ID: <44908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github/CODEOWNERS: Add myself as for some stdenv stuff
+Date: Sat, 11 Aug 2018 16:56:15 +0000
+Message-ID: <44908.patch.50d9a22872b6@nixpkgs.nixlore.dev>
+In-Reply-To: <44908@nixpkgs.nixlore.dev>
+References: <44908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44908/commits/50d9a22872b6e6893959d6f99c461218004c1f65
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- `pkgs/stdenv/cross` is a small, low-churn, subtree. But hopefully this indicates people can bug me generally about cross things.
-- `/pkgs/stdenv/generic` because it was heavily modified as part of the cross work. I'd love for someone else to join me on this one!
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .github/CODEOWNERS | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44908
-base-commit: c85748baaffb2ce9532cbc9e928e5304c72f9103
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 1317cdd192df..76fb19529b03 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -21,7 +21,8 @@
+ /pkgs/top-level/default.nix           @nbp @Ericson2314
+ /pkgs/top-level/impure.nix            @nbp @Ericson2314
+ /pkgs/top-level/stage.nix             @nbp @Ericson2314
+-/pkgs/stdenv
++/pkgs/stdenv/generic                  @Ericson2314
++/pkgs/stdenv/cross                    @Ericson2314
+ /pkgs/build-support/cc-wrapper        @Ericson2314 @orivej
+ /pkgs/build-support/bintools-wrapper  @Ericson2314 @orivej
+ /pkgs/build-support/setup-hooks       @Ericson2314
