@@ -1,71 +1,47 @@
-From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
+From: "karljs" <karljs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libxnd: init at 0.2.0dev3
-Date: Sat, 11 Aug 2018 20:04:50 +0000
-Message-ID: <44914.patch.dd12060b94ca@nixpkgs.nixlore.dev>
-In-Reply-To: <44914@nixpkgs.nixlore.dev>
-References: <44914@nixpkgs.nixlore.dev>
+Subject: `cabal2nix` build fails on clean install
+Date: Sat, 11 Aug 2018 20:23:37 +0000
+Message-ID: <44915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44914/commits/dd12060b94ca67c8cc7330453cfa5451026b3554
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44915
+X-GitHub-Login: karljs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-General container that maps a wide range of Python values directly to memory."
----
- pkgs/development/libraries/libxnd/default.nix | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/libraries/libxnd/default.nix
+## Issue description
 
-diff --git a/pkgs/development/libraries/libxnd/default.nix b/pkgs/development/libraries/libxnd/default.nix
-new file mode 100644
-index 000000000000..c99c3f42bfc1
---- /dev/null
-+++ b/pkgs/development/libraries/libxnd/default.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, libndtypes
-+}:
-+
-+stdenv.mkDerivation rec {
-+  name = "libxnd-${version}";
-+  version = "0.2.0dev3";
-+
-+  src = fetchFromGitHub {
-+    owner = "plures";
-+    repo = "xnd";
-+    rev = "v${version}";
-+    sha256 = "0byq7jspyr2wxrhihw4q7nf0y4sb6j5ax0ndd5dnq5dz88c7qqm2";
-+  };
-+
-+  buildInputs = [ libndtypes ];
-+
-+  configureFlags = [ "XND_INCLUDE='-I${libndtypes}/include'"
-+                     "XND_LINK='-L${libndtypes}/lib'" ];
-+
-+  makeFlags = [ "CONFIGURE_LDFLAGS='-shared'" ];
-+
-+  meta = {
-+    description = "General container that maps a wide range of Python values directly to memory";
-+    homepage = https://xnd.io/;
-+    license = lib.licenses.bsdOriginal;
-+    maintainers = with lib.maintainers; [ costrouc ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b2b5ebbbb2e..51d0fc9dea92 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1390,6 +1390,8 @@ with pkgs;
- 
-   libndtypes = callPackages ../development/libraries/libndtypes { };
- 
-+  libxnd = callPackages ../development/libraries/libxnd { };
-+
-   loadwatch = callPackage ../tools/system/loadwatch { };
- 
-   loccount = callPackage ../development/tools/misc/loccount { };
+Brand new installation of nix, unstable channel, cabal2nix which is required to work with any of the Haskell infrastructure, fails to build.
+
+### Steps to reproduce
+
+On a fresh installation of nix, run:
+    
+    nix-env -i cabal2nix
+
+Receive error:
+
+```
+Setup: Encountered missing dependencies:
+hpack >=0.29.6
+```
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.0-30-generic, Ubuntu, 18.04.1 LTS (Bionic Beaver)`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(karl): `"nixpkgs-18.09pre148461.bf1b50cbc8f"`
+ - nixpkgs: `/home/karl/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44915
