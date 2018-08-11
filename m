@@ -1,15 +1,18 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "BrunoChevalier" <BrunoChevalier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update Gambit and Gerbil
-Date: Sat, 11 Aug 2018 18:53:45 +0000
-Message-ID: <44847.c412294749@nixpkgs.nixlore.dev>
-In-Reply-To: <44847@nixpkgs.nixlore.dev>
-References: <44847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Criterion package
+Date: Sat, 11 Aug 2018 19:02:00 +0000
+Message-ID: <44911.c412295211@nixpkgs.nixlore.dev>
+In-Reply-To: <44911@nixpkgs.nixlore.dev>
+References: <44911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44847#issuecomment-412294749
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44911#issuecomment-412295211
+X-GitHub-Login: BrunoChevalier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gambit-unstable gerbil-unstable
+I guess I'll also need to reword the commit messages to comply with the CONTRIBUTING.md file.
+I'll close this request and will issue a new one with modified changesets.
+
+@symphorien Thanks for the review!
