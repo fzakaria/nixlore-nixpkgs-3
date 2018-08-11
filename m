@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "twashing" <twashing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urh: 2.2.2 -> 2.2.3
-Date: Sat, 11 Aug 2018 05:06:22 +0000
-Message-ID: <44669.c412251323@nixpkgs.nixlore.dev>
-In-Reply-To: <44669@nixpkgs.nixlore.dev>
-References: <44669@nixpkgs.nixlore.dev>
+Subject: Bootable NixOS ISOs not working (18.03.132847)
+Date: Sat, 11 Aug 2018 05:08:40 +0000
+Message-ID: <44888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44669#issuecomment-412251323
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44888
+X-GitHub-Login: twashing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44669&attempt_id=0fe8f039-be52-4caf-ae95-a563326a7a37)
+## Issue description
 
-Attempted: urh
+I tried to make a bootable NixOS Installation USB stick. I followed the ["Burning" to USB drive](https://nixos.wiki/wiki/NixOS_Installation_Guide) section, in the NixOS Installation Guide. Both the graphical and minimal iso(s) fail when I try to write the iso to my USB. 
 
-Partial log (click to expand)
+## Steps to reproduce
+
+I tried to make the bootable USB from both my MacOS and a Ubuntu linux systems, following the guide. Both approaches fail in the same way. I tried both of these commands to write the graphical (and minimal) iso(s). And both resulting USB sticks fail. 
+
+**A)** When `dd` has finished, I simply reboot with the inserted USB stick and enter the boot loader. From there, I select the USB stick as a boot launch medium. 
+
+**B)** From there, I'm immediately exited, out of the boot process without any error message. I simply immediately placed back in the boot loader. 
+
 ```
-[ 12%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/b3/B3UseCounts.cpp.o
-[ 12%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/bindings/ScriptFunctionCall.cpp.o
-[ 12%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/b3/B3Type.cpp.o
-[ 12%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/b3/B3TimingScope.cpp.o
-[ 12%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/b3/B3UpsilonValue.cpp.o
-[ 12%] Building CXX object Source/JavaScriptCore/CMakeFiles/JavaScriptCore.dir/b3/B3SwitchValue.cpp.o
-building of '/nix/store/4q4bj90g6w9ri9vb3hsabcksizym5msj-qtwebkit-5.212-alpha-01-26-2018.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/5g5q4qs16kdci3g664ymznhl9yh762xb-python3.6-PyQt-5.10.1.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/0a5ajnjxxzras7ws7jm365qg1qa979g9-urh-2.2.3.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/0a5ajnjxxzras7ws7jm365qg1qa979g9-urh-2.2.3.drv' failed
+sudo dd if=~/Downloads/nixos-graphical-18.03.132847.aec217852f2-x86_64-linux.iso of=/dev/sda
+sudo dd bs=1024 status=progress if=~/Downloads/nixos-graphical-18.03.132847.aec217852f2-x86_64-linux.iso of=/dev/sda
 ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44888
