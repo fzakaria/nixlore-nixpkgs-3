@@ -1,22 +1,42 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iwd: 0.4 -> 0.7
-Date: Sat, 11 Aug 2018 11:49:16 +0000
-Message-ID: <44890.c412270222@nixpkgs.nixlore.dev>
-In-Reply-To: <44890@nixpkgs.nixlore.dev>
-References: <44890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Fix licenses (#43716)
+Date: Sat, 11 Aug 2018 12:43:12 +0000
+Message-ID: <44894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44890#issuecomment-412270222
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44894
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44890&attempt_id=515761dd-141c-4381-a856-762d0d4dc721)
+###### Motivation for this change
+See https://github.com/NixOS/nixpkgs/issues/43716
 
-Attempted: iwd
+###### Things done
+Added licenses for the following deviations:
+* sqlar
+* sqlite (includes sqlite-interactive, sqliteInteractive)
+* sqlite-analyzer (includes sqlite3_analyzer)
+* sqsh
+* sshfs (includes: sshfs-fuse, sshfsFuse)
+* sshpass
+* sshuttle
+* ssmtp
 
-Partial log (click to expand)
-```
-/nix/store/q0inpsw5nadf69j2hvxgq716vqb5sy18-iwd-0.6
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44894
+base-commit: 5fc5e0642ba616f56bbd57da451ceaf5a60f17b5
