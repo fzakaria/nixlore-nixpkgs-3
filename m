@@ -1,51 +1,28 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] add derivation for the virtualbox oracle extension pack
-Date: Sat, 11 Aug 2018 16:00:32 +0000
-Message-ID: <44896.rc209430471@nixpkgs.nixlore.dev>
-In-Reply-To: <44896.rc209429389@nixpkgs.nixlore.dev>
-References: <44896@nixpkgs.nixlore.dev> <44896.rc209429389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crawl: 0.21.1 -> 0.22.0
+Date: Sat, 11 Aug 2018 16:04:40 +0000
+Message-ID: <44882.c412284427@nixpkgs.nixlore.dev>
+In-Reply-To: <44882@nixpkgs.nixlore.dev>
+References: <44882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44896#discussion_r209430471
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44882#issuecomment-412284427
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18864,6 +18863,12 @@ with pkgs;
->      headless = true;
->    });
->  
-> +  virtualboxExtpack = callPackage ../applications/virtualization/virtualbox/extpack.nix { };
-> +
-> +  virtualboxWithExtpack = lowPrio (virtualbox.override {
+Thanks! :)
 
-@flokli Thanks for reviewing this!
+> I'm not sure why you made the all-packages.nix change, but I don't have much of an opinion about that either way. The old way had the advantage/disadvantage that an override to crawl would automatically propagate to crawl-tiles.
 
-To be honest, I'm actually not sure what role `lowPrio` is playing.
+We had some discussion on this topic: https://github.com/NixOS/nixpkgs/pull/42766 (outdated branch).
+Although I personally have no preference on how it will be better.
 
-You can't tell because Github cuts off the `all-packages.nix` file, but there are actually a couple different versions of the virtualbox derivation:
+> By the way, stuff like code, filenames etc. is usually enclosed in backticks in markdown, like this: `init.txt` (init.txt). You can also enclose larger code segments in three backticks:
 
-```nix
-  virtualbox = callPackage ../applications/virtualization/virtualbox {
-    stdenv = stdenv_32bit;
-    inherit (gnome2) libIDL;
-    pulseSupport = config.pulseaudio or true;
-  };
+Thanks! I'll keep that in mind. I'm just a little bit lazy for quality markup  :smiling_imp:
 
-  virtualboxHardened = lowPrio (virtualbox.override {
-    enableHardening = true;
-  });
+> That sounds like it really should be a user-configuration and not part of the package. It would be best to fix that. But if its not a regression and you don't want to spend the time, I'm happy with the PR as-is.
 
-  virtualboxHeadless = lowPrio (virtualbox.override {
-    enableHardening = true;
-    headless = true;
-  });
-```
-
-I setup `virtualboxWithExtpack` to use `lowPrio` because that's what `virtualboxHardened` and `virtualboxHeadless` derivations were doing.
-
-I'm not sure if it is "correct" to use `lowPrio` here or not.
-
-If you think that `lowPrio` shouldn't be used here, definitely let me know!
+I'm afraid I'm not ready to do that (at least for now) :expressionless: I will be pleased if you would accept PR as is :sunglasses:
