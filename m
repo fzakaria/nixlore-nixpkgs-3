@@ -1,60 +1,33 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zswap: loading modules to late
-Date: Sat, 11 Aug 2018 14:19:10 +0000
-Message-ID: <44901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 52.9.1 -> 60.0
+Date: Sat, 11 Aug 2018 14:24:30 +0000
+Message-ID: <44603.c412278300@nixpkgs.nixlore.dev>
+In-Reply-To: <44603@nixpkgs.nixlore.dev>
+References: <44603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44901
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44603#issuecomment-412278300
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-At least these missing in the early steps of the boot process:
-- lz4
-- z3fold
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44603&attempt_id=e2de3b1b-526d-4e08-9f54-8a49aba93ac9)
 
-This is the same issue as https://github.com/NixOS/nixpkgs/issues/18533. There is of course the easy solution of compiling those modules into the kernel, but other distributions seem to be able to do this with modules - so what are we doing different in our early startup scripts? Is it just a problem with zswap, or are there other modules (fs, md/dm, ...) affected?
+Attempted: thunderbird
 
-I'll look into this later, but im happy about any leads people give me.
+The following builds were skipped because they don't evaluate on x86_64-linux: thunderbird-bin
 
-### Steps to reproduce
+Partial log (click to expand)
 ```
-boot.kernelParams = [ "zswap.enabled=1" "zswap.compressor=lz4" "zswap.zpool=z3fold" ]
-boot.initrd.kernelModules = [ "lz4" "z3fold" ];
+make[3]: Leaving directory '/build/objdir/dom/xslt/xslt'
+make[3]: Entering directory '/build/objdir/dom/performance'
+mkdir -p '.deps/'
+/nix/store/jlbpa06dm81jvbb9jklf5dgvxxad6lgd-gcc-wrapper-7.3.0/bin/g++ -o Unified_cpp_dom_performance0.o -c -I/build/objdir/dist/stl_wrappers -I/build/objdir/dist/system_wrappers -include /build/thunderbird-60.0/config/gcc_hidden.h -DNDEBUG=1 -DTRIMMED=1 -DSTATIC_EXPORTABLE_JS_API -DMOZ_HAS_MOZGLUE -DMOZILLA_INTERNAL_API -DIMPL_LIBXUL -I/build/thunderbird-60.0/dom/performance -I/build/objdir/dom/performance -I/build/objdir/dist/include -I/nix/store/swx05x4p896z3r2nq1ks5rnv4jgcq3r0-nspr-4.19-dev/include -I/nix/store/w38dc6h0cnd4k3yc2bngc1jia4kf2yyp-nss-3.38-dev/include/nss -I/nix/store/c0mlsv9rv1i9nrzxkjlkfrmc9fwl9syn-pixman-0.34.0/include/pixman-1 -fPIC -DMOZILLA_CLIENT -include /build/objdir/mozilla-config.h -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -Wall -Wempty-body -Wignored-qualifiers -Woverloaded-virtual -Wpointer-arith -Wsign-compare -Wtype-limits -Wunreachable-code -Wwrite-strings -Wno-invalid-offsetof -Wc++1z-compat -Wduplicated-cond -Wimplicit-fallthrough -Wno-error=maybe-uninitialized -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wformat -Wformat-security -Wformat-overflow=2 -fno-sized-deallocation -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-exceptions -fno-strict-aliasing -fno-rtti -ffunction-sections -fdata-sections -fno-exceptions -fno-math-errno -pthread -pipe -I/nix/store/mpayk2qxxnjzg9imiixbfg7zcqjjpy9m-icu4c-59.1-dev/include -freorder-blocks -O2 -fomit-frame-pointer  -MD -MP -MF .deps/Unified_cpp_dom_performance0.o.pp   /build/objdir/dom/performance/Unified_cpp_dom_performance0.cpp
+libdom_u2f.a.desc
+rm -f libdom_u2f.a
+/build/objdir/_virtualenv/bin/python /build/thunderbird-60.0/config/expandlibs_gen.py -o libdom_u2f.a.desc Unified_cpp_dom_u2f0.o
+make[3]: Leaving directory '/build/objdir/dom/u2f'
+building of '/nix/store/1lnaj9408byrlcg6y6mzn5njqplihvgq-thunderbird-60.0.drv' timed out after 1800 seconds
+error: build of '/nix/store/1lnaj9408byrlcg6y6mzn5njqplihvgq-thunderbird-60.0.drv' failed
 ```
-```
-$ dmesg | grep -i z3fold
-[    0.252168] zswap: zpool z3fold not available, using default zbud
-[    0.822065] stage-1-init: loading module z3fold...
-$ dmesg | grep -i lz4
-[    0.252120] zswap: compressor lz4 not available, using default lzo
-[    0.818979] stage-1-init: loading module lz4...
-```
-```
-$ echo lz4 > /sys/module/zswap/parameters/compressor
-$ echo z3fold > /sys/module/zswap/parameters/zpool
-$ grep -R . /sys/module/zswap/parameters
-/sys/module/zswap/parameters/same_filled_pages_enabled:Y
-/sys/module/zswap/parameters/enabled:Y
-/sys/module/zswap/parameters/max_pool_percent:25
-/sys/module/zswap/parameters/compressor:lz4
-/sys/module/zswap/parameters/zpool:z3fold
-```
-
-## Technical details
-```
-nix-shell -I nixpkgs=/nixpkgs -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 4.17.12, NixOS, 18.09.git.5653b12 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.03pre130932.cc4677c36ee"`
- - channels(bali): `"nixos-18.09pre140958.696c6bed4e8"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/44901
