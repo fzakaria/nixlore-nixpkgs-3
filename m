@@ -1,34 +1,31 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crawl: 0.21.1 -> 0.22.0
-Date: Sat, 11 Aug 2018 15:49:03 +0000
-Message-ID: <44882.c412283478@nixpkgs.nixlore.dev>
+Date: Sat, 11 Aug 2018 15:49:13 +0000
+Message-ID: <44882.c412283488@nixpkgs.nixlore.dev>
 In-Reply-To: <44882@nixpkgs.nixlore.dev>
 References: <44882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44882#issuecomment-412283478
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44882#issuecomment-412283488
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've made some changes (including changes to all-packages.nix).
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44882&attempt_id=cfea33e0-05dc-48f4-8910-085477262a89)
 
-Thanks :)
+The following builds were skipped because they don't evaluate on x86_64-darwin: crawl, crawl-tiles
 
-> The serious problem is that the file **init.txt**, which defines the crawl configuration (including language), is loading from the nix store.  Thus, it is not possible to play with a configuration other than the default configuration :cry:
+Partial log (click to expand)
+```
+in configuration.nix to override this.
 
-That sounds like it really should be a user-configuration and not part of the package. It would be best to fix that. But if its not a regression and you don't want to spend the time, I'm happy with the PR as-is.
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
 
-I'm not sure why you made the `all-packages.nix` change, but I don't have much of an opinion about that either way. The old way had the advantage/disadvantage that an override to `crawl` would automatically propagate to `crawl-tiles`.
 
-> **init.txt**
-
-By the way, stuff like code, filenames etc. is usually enclosed in backticks in markdown, like this: \`init.txt\` (`init.txt`). You can also enclose larger code segments in three backticks:
+Cannot nix-instantiate `crawl-tiles' because:
+error: attribute 'crawl-tiles' in selection path 'crawl-tiles' not found
 
 ```
-multi
-line
-```
-
-@grahamcofborg build crawl crawl-tiles
