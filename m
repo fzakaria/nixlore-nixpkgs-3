@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwjs: 0.23.6 -> 0.30.1
-Date: Wed, 08 Aug 2018 07:03:19 +0000
-Message-ID: <39530.closed.1533711799@nixpkgs.nixlore.dev>
-In-Reply-To: <39530@nixpkgs.nixlore.dev>
-References: <39530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] SAGA, SAGA LTS release, dependencies and QGIS SAGA plugin
+Date: Sat, 11 Aug 2018 21:39:42 +0000
+Message-ID: <39125.c412303150@nixpkgs.nixlore.dev>
+In-Reply-To: <39125@nixpkgs.nixlore.dev>
+References: <39125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39530
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39125#issuecomment-412303150
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build saga_2_3_2
