@@ -1,10 +1,12 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python/grpcio: fix darwin build
-Date: Sat, 11 Aug 2018 14:50:56 +0000
-Message-ID: <44902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python/grpcio: fix darwin build
+Date: Sat, 11 Aug 2018 14:50:57 +0000
+Message-ID: <44902.patch.4beb94d6d6b7@nixpkgs.nixlore.dev>
+In-Reply-To: <44902@nixpkgs.nixlore.dev>
+References: <44902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44902/commits/4beb94d6d6b7cf1829c27b1fd52d43707fbc1844
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,26 +20,36 @@ following issues:
   the option '-no_warning_for_no_symbols' is not recognized.
 * the module build cannot find boringssl that is packaged with
   python-grpcio when pkgconfig is not installed (grpc/#10058).
-
-###### Motivation for this change
-
-See above. Unfortunately, I could not test on NixOS, since I am in an airport ;).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/grpcio/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44902
-base-commit: b26fcaa5c0debe40b4af5100391d8c09dcd25d6c
+diff --git a/pkgs/development/python-modules/grpcio/default.nix b/pkgs/development/python-modules/grpcio/default.nix
+index 1846c7bcd896..204080fe115e 100644
+--- a/pkgs/development/python-modules/grpcio/default.nix
++++ b/pkgs/development/python-modules/grpcio/default.nix
+@@ -1,6 +1,7 @@
+-{ stdenv, buildPythonPackage, fetchPypi, lib
+-, six, protobuf, enum34, futures, isPy27, isPy34 }:
++{ stdenv, buildPythonPackage, fetchPypi, lib, darwin
++, six, protobuf, enum34, futures, isPy27, isPy34, pkgconfig }:
+ 
++with stdenv.lib;
+ buildPythonPackage rec {
+   pname = "grpcio";
+   version = "1.13.0";
+@@ -10,10 +11,14 @@ buildPythonPackage rec {
+     sha256 = "6324581e215157f0fbe335dff2e21a65b4406db98ac7cca05f1e23b4f510b426";
+   };
+ 
++  nativeBuildInputs = [ pkgconfig ] ++ optional stdenv.isDarwin darwin.cctools;
++
+   propagatedBuildInputs = [ six protobuf ]
+                         ++ lib.optionals (isPy27 || isPy34) [ enum34 ]
+                         ++ lib.optionals (isPy27) [ futures ];
+ 
++  preBuild = optionalString stdenv.isDarwin "unset AR";
++
+   meta = with stdenv.lib; {
+     description = "HTTP/2-based RPC framework";
+     license = lib.licenses.asl20;
