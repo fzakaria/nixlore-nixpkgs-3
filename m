@@ -1,65 +1,70 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libndtypes: init at 0.2.0dev3
-Date: Sat, 11 Aug 2018 20:04:49 +0000
-Message-ID: <44914.patch.e2f92066a2e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libxnd: init at 0.2.0dev3
+Date: Sat, 11 Aug 2018 20:04:50 +0000
+Message-ID: <44914.patch.dd12060b94ca@nixpkgs.nixlore.dev>
 In-Reply-To: <44914@nixpkgs.nixlore.dev>
 References: <44914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44914/commits/e2f92066a2e19414c42c6ad1d8ce0c0b2ee9366f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44914/commits/dd12060b94ca67c8cc7330453cfa5451026b3554
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dynamic types for data description and in-memory computations
+General container that maps a wide range of Python values directly to memory."
 ---
- .../libraries/libndtypes/default.nix          | 25 +++++++++++++++++++
+ pkgs/development/libraries/libxnd/default.nix | 31 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/libraries/libndtypes/default.nix
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/libraries/libxnd/default.nix
 
-diff --git a/pkgs/development/libraries/libndtypes/default.nix b/pkgs/development/libraries/libndtypes/default.nix
+diff --git a/pkgs/development/libraries/libxnd/default.nix b/pkgs/development/libraries/libxnd/default.nix
 new file mode 100644
-index 000000000000..685518efbd22
+index 000000000000..c99c3f42bfc1
 --- /dev/null
-+++ b/pkgs/development/libraries/libndtypes/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/libraries/libxnd/default.nix
+@@ -0,0 +1,31 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
++, libndtypes
 +}:
 +
 +stdenv.mkDerivation rec {
-+  name = "libndtypes-${version}";
++  name = "libxnd-${version}";
 +  version = "0.2.0dev3";
 +
 +  src = fetchFromGitHub {
 +    owner = "plures";
-+    repo = "ndtypes";
++    repo = "xnd";
 +    rev = "v${version}";
-+    sha256 = "0dpvv13mrid8l5zkjlz18qvirz3nr0v98agx9bcvkqbiahlfgjli";
++    sha256 = "0byq7jspyr2wxrhihw4q7nf0y4sb6j5ax0ndd5dnq5dz88c7qqm2";
 +  };
++
++  buildInputs = [ libndtypes ];
++
++  configureFlags = [ "XND_INCLUDE='-I${libndtypes}/include'"
++                     "XND_LINK='-L${libndtypes}/lib'" ];
 +
 +  makeFlags = [ "CONFIGURE_LDFLAGS='-shared'" ];
 +
 +  meta = {
-+    description = "Dynamic types for data description and in-memory computations";
++    description = "General container that maps a wide range of Python values directly to memory";
 +    homepage = https://xnd.io/;
 +    license = lib.licenses.bsdOriginal;
 +    maintainers = with lib.maintainers; [ costrouc ];
 +  };
 +}
-\ No newline at end of file
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6fb84e68be4b..7b2b5ebbbb2e 100644
+index 7b2b5ebbbb2e..51d0fc9dea92 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1388,6 +1388,8 @@ with pkgs;
+@@ -1390,6 +1390,8 @@ with pkgs;
  
-   lief = callPackage ../development/libraries/lief {};
+   libndtypes = callPackages ../development/libraries/libndtypes { };
  
-+  libndtypes = callPackages ../development/libraries/libndtypes { };
++  libxnd = callPackages ../development/libraries/libxnd { };
 +
    loadwatch = callPackage ../tools/system/loadwatch { };
  
