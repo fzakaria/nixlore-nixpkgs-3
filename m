@@ -1,31 +1,34 @@
-From: "(cdep)illabout" <cdep.illabout@gmail.com>
+From: "matklad" <matklad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] Add the virtualbox-extpack as a top-level package.
+Subject: [PATCH 0/1] Make it possible to override VSCode version
 Date: Sat, 11 Aug 2018 12:50:21 +0000
-Message-ID: <44896.patch.60f2b476e4f7@nixpkgs.nixlore.dev>
-In-Reply-To: <44896@nixpkgs.nixlore.dev>
-References: <44896@nixpkgs.nixlore.dev>
+Message-ID: <44897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44896/commits/60f2b476e4f72e8782a14a6ad2382d6eea46b46a
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44897
+X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8cd0eb706aea..e18ae895e92e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18864,6 +18864,8 @@ with pkgs;
-     headless = true;
-   });
- 
-+  virtualbox-extpack = callPackage ../applications/virtualization/virtualbox/extpack.nix { };
-+
-   virtualglLib = callPackage ../tools/X11/virtualgl/lib.nix {
-     fltk = fltk13;
-   };
+Make `version`, `channel` and `hash` of VS Code derivation overrideable, so that it's easier to use the nightly versions. See https://discourse.nixos.org/t/best-way-to-install-pre-release-versions-of-software/651
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44897
+base-commit: 5fc5e0642ba616f56bbd57da451ceaf5a60f17b5
