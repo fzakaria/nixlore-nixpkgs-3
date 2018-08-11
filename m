@@ -1,17 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/CODEOWNERS: Add myself as for some stdenv stuff
-Date: Sat, 11 Aug 2018 17:34:31 +0000
-Message-ID: <44908.r145452590@nixpkgs.nixlore.dev>
-In-Reply-To: <44908@nixpkgs.nixlore.dev>
-References: <44908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nix-repl: Remove"
+Date: Sat, 11 Aug 2018 17:37:03 +0000
+Message-ID: <44903.c412290473@nixpkgs.nixlore.dev>
+In-Reply-To: <44903@nixpkgs.nixlore.dev>
+References: <44903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44908#pullrequestreview-145452590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44903#issuecomment-412290473
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Maybe call it `nix1-repl` or something to decrease the possible confusion?
