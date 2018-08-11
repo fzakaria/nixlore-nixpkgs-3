@@ -1,31 +1,84 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Dlang update
-Date: Sat, 11 Aug 2018 16:40:17 +0000
-Message-ID: <44904.c412286661@nixpkgs.nixlore.dev>
-In-Reply-To: <44904@nixpkgs.nixlore.dev>
-References: <44904@nixpkgs.nixlore.dev>
+Subject: Re: doc: add example on haskellPackages overlay
+Date: Sat, 11 Aug 2018 16:44:28 +0000
+Message-ID: <44718.c412286957@nixpkgs.nixlore.dev>
+In-Reply-To: <44718@nixpkgs.nixlore.dev>
+References: <44718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44904#issuecomment-412286661
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44718#issuecomment-412286957
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44904&attempt_id=4efab11b-bc80-4366-b561-950395ace72d)
+hum I've been - unsuccessfully - trying to use the latest cabal-helper as suggested: I tried asking on irc to no avail so trying here.
 
-Attempted: dmd, dtools, dub, ldc
-
-Partial log (click to expand)
+First I tried in shell.nix override-source and/or overrides
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/24smil6pamjwqxg5a85ykg60mfsmd6rv-dubUnittests-1.10.0
-strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/24smil6pamjwqxg5a85ykg60mfsmd6rv-dubUnittests-1.10.0
-checking for references to /build in /nix/store/24smil6pamjwqxg5a85ykg60mfsmd6rv-dubUnittests-1.10.0...
-building '/nix/store/bpj900446fpr65dkm58b2b3b4crpcsnn-dub-1.10.0.drv'...
-installing
-/nix/store/j4fj8vb3805k4lff57nj9dfb44j31as1-dmd-2.081.1
-/nix/store/zwzj9ivr1z0k755bwn8wg9crcwm2zph8-dtools-2.081.1
-/nix/store/sqr942fy3dgnxwmk1lxjkjfxa8jrn9x7-dub-1.10.0
-/nix/store/myqkxw4miya3l2l720vrmzdrqgmzlkla-ldc-1.10.0
+let
+  pkgs = import <nixpkgs> { };
+
+  drv = pkgs.haskellPackages.developPackage {
+      root = ./.;
+
+      # adding the problematic ghc-mod here
+      modifier = drv:
+      pkgs.haskell.lib.addBuildDepends drv (with pkgs.haskellPackages; [ 
+          # hlint 
+          ghc-mod
+          # cabal-install
+      ]);
+
+      source-overrides =
+      { # Use a specific hackage version
+        # cabal-helper = "0.8.1.0"; # instead of the problematic 0.8.0.2
+
+        # rev for "0.8.1.0";
+        cabal-helper = pkgs.fetchFromGitHub  
+          { owner = "DanielG";
+            repo = "cabal-helper";
+          rev    = "e2a41086c2b044f4d9c1276a920bba8e3eeb501c";
+          sha256 = "0b3qahifb42vx0s0h43lqznmykmgii268jc2d0rc7l6haiq610kd";
+
+          };
+      };
+
+      overrides = self: super:
+      { # Don't run a package's test suite
+
+
+      };
+
+    };
+in
+  drv
+
+```
+then I tried via the overlay
+```
+self: prev:
+{
+
+  haskell = prev.haskell // {
+    packageOverrides = hself: hsuper: rec {  
+
+      cabal-helper = hsuper.callCabal2nix "cabal-helper" (prev.fetchFromGitHub {
+        owner  = "DanielG";
+        repo   = "cabal-helper";
+          rev    = "e2a41086c2b044f4d9c1276a920bba8e3eeb501c";
+          sha256 = "0b3qahifb42vx0s0h43lqznmykmgii268jc2d0rc7l6haiq610kd";
+
+      }) {};
+    };
+
+  };
+}
+
+```
+yet always "0.8.0.2" gets chosen ?
+```
+these derivations will be built:
+  /nix/store/5fp73128n65fg4zjppl967s51q5zd5p3-cabal-plan-0.4.0.0.drv
+  /nix/store/f9f57g6achgkawwlbga644hglmi3anlj-cabal-helper-0.8.0.2.drv
 ```
