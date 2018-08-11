@@ -1,24 +1,32 @@
-From: "zgrannan" <zgrannan@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] skypeforlinux: Add GSettings schemas
-Date: Sat, 11 Aug 2018 03:44:11 +0000
-Message-ID: <44652.rc209415321@nixpkgs.nixlore.dev>
-In-Reply-To: <44652.rc208956561@nixpkgs.nixlore.dev>
-References: <44652@nixpkgs.nixlore.dev> <44652.rc208956561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-cloud-sdk: include docker-credential-gcloud script
+Date: Sat, 11 Aug 2018 04:02:18 +0000
+Message-ID: <44886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44652#discussion_r209415321
-X-GitHub-Login: zgrannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44886
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
-> @@ -68,6 +68,8 @@ in stdenv.mkDerivation {
->  
->    inherit src;
->  
-> +  nativeBuildInputs = [ gtk3 wrapGAppsHook ];
+This is required if you want to push images to gcr.io.
 
-I thought the same thing, but the error still appears on my machine if `gtk3` is not in `nativeBuildInputs`.
+###### Things done
 
-Perhap's it's because I'm not using Gnome DE?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44886
+base-commit: c2cf0c5f4ce0457728d9c674dde9a598974be130
