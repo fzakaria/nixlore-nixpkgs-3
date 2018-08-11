@@ -1,51 +1,92 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sshuttle: 0.78.3 -> 0.78.4
-Date: Sat, 11 Aug 2018 12:49:08 +0000
-Message-ID: <44895.patch.f394d43dd723@nixpkgs.nixlore.dev>
-In-Reply-To: <44895@nixpkgs.nixlore.dev>
-References: <44895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] add derivation for the virtualbox oracle extension pack
+Date: Sat, 11 Aug 2018 12:50:18 +0000
+Message-ID: <44896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44895/commits/f394d43dd72388441272fd034bde86f975150a83
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44896
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/sshuttle/default.nix | 17 +++--------------
- 1 file changed, 3 insertions(+), 14 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/sshuttle/default.nix b/pkgs/tools/security/sshuttle/default.nix
-index c3bf4f69a46d..57ae4a2d2049 100644
---- a/pkgs/tools/security/sshuttle/default.nix
-+++ b/pkgs/tools/security/sshuttle/default.nix
-@@ -3,25 +3,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   name = "sshuttle-${version}";
--  version = "0.78.3";
-+  version = "0.78.4";
- 
-   src = fetchurl {
--    sha256 = "12xyq5h77b57cnkljdk8qyjxzys512b73019s20x6ck5brj1m8wa";
-+    sha256 = "0pqk43kd7crqhg6qgnl8kapncwgw1xgaf02zarzypcw64kvdih9h";
-     url = "mirror://pypi/s/sshuttle/${name}.tar.gz";
-   };
- 
--  patches = [
--    ./sudo.patch
--    (fetchpatch {
--      url = "https://github.com/sshuttle/sshuttle/commit/91aa6ff625f7c89a19e6f8702425cfead44a146f.patch";
--      sha256 = "0sqcc6kj53wlas2d3klbyilhns6vakzwbbp8y7j9wlmbnc530pks";
--    })
--    # fix macos patch
--    (fetchpatch {
--      url = "https://github.com/sshuttle/sshuttle/commit/884bd6deb0b699a5648bb1c7bdfbc7be8ea0e7df.patch";
--      sha256 = "1nn0wx0rckxl9yzw9dxjji44zw4xqz7ws4qwjdvfn48w1f786lmz";
--    })
--  ];
-+  patches = [ ./sudo.patch ];
- 
-   nativeBuildInputs = [ makeWrapper python3Packages.setuptools_scm ] ++ stdenv.lib.optional (stdenv.system != "i686-linux") pandoc;
-   buildInputs =
+This PR implements the first stage of the plan laid out by @flokli for managing the VirtualBox Oracle Extension Pack as a separate derivation:
+
+https://github.com/NixOS/nixpkgs/issues/34796#issuecomment-365070156
+
+Currently, the VirtualBox Oracle Extension Pack needs to be downloaded directly by the end-user with the command `nix-prefetch-url`.  The `virtualbox` derivation takes a boolean `enableExtensionPack` flag that the user needs to set.
+
+This PR makes the following changes/additions:
+
+1.  Add the Virtualbox PUEL to the licenses file.  It has been added with `free = false`.  This means that only uses that have `config.allowUnfree = true` will be able to use it.
+1.  Split the VirtualBox Oracle Extension Pack into a separate derivation.  It is now available in the `all-packages.nix` file as an attribute called `virtualboxExtpack`.
+1.  Change the main `virtualbox` derivation so that instead of taking in a boolean flag called `enableExtensionPack`, it instead just takes a derivation it calls `extensionPack`.  When specified, this will normally just be the top-level `virtualboxExtpack`.
+1.  Change the NixOS `virtualbox-host` module to enable the extension pack when `virtualisation.virtualbox.host.enableExtensionPack` is set to `true`.  This of course won't work unless `allowUnfree` is set to `true`.
+
+Note that as explained in #34796, the end-user will still have to compile VirtualBox on their own machine.  However, they will NOT have to download the Oracle Extension Pack by hand.  I see this as an improvement.
+
+This PR lays the ground-work for future improvements around VirtualBox and the Oracle Extension Pack.
+
+Here is a NixOps file that can be used to test this change:
+```nix
+{
+  network.description = "NixOS virtualbox test";
+
+  # This is the configuration for a specific machine.  It follows the NixOS
+  # configuration specification, which can be found below:
+  # https://nixos.org/nixos/manual/index.html#ch-configuration
+  vbox-test-server =
+    { config, pkgs, ...}:
+    {
+      imports = [ ./vbox-test.nix ];
+
+      deployment.targetEnv = "virtualbox";
+      # deployment.virtualbox.headless = true;
+      deployment.virtualbox.memorySize = 2024;
+      deployment.virtualbox.vcpu = 1;
+    };
+}
+```
+And the corresponding `vbox-test.nix` file:
+```nix
+{ config, lib, pkgs, ... }:
+{
+  nixpkgs.config.allowUnfree = true;
+  virtualisation.virtualbox.host.enable = true;
+  virtualisation.virtualbox.host.enableExtensionPack = true;
+
+  environment.systemPackages = with pkgs; [
+    bash
+    gitAndTools.gitFull
+    firefoxWrapper
+    xterm
+  ];
+
+  services.xserver.enable = true;
+  services.xserver.layout = "us";
+  services.xserver.desktopManager = {
+    xfce.enable = true;
+    default = "xfce";
+  };
+}
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44896
+base-commit: 44a4370b1f3aa2b1b2416d8c09b8df6900f5c449
