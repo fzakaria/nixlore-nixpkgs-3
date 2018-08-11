@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libytnef: 1.9.2 -> 1.9.3
-Date: Sat, 11 Aug 2018 00:37:29 +0000
-Message-ID: <44662.c412238089@nixpkgs.nixlore.dev>
-In-Reply-To: <44662@nixpkgs.nixlore.dev>
-References: <44662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qstopmotion: 2.3.2 -> 2.4.0
+Date: Sat, 11 Aug 2018 00:39:43 +0000
+Message-ID: <44642.r145429985@nixpkgs.nixlore.dev>
+In-Reply-To: <44642@nixpkgs.nixlore.dev>
+References: <44642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44662#issuecomment-412238089
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44642#pullrequestreview-145429985
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44662&attempt_id=70344c82-f59e-425b-bd3e-02d60453b653)
+Approved.
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: claws-mail
+The aarch64-linux failure [isn't new](https://gist.github.com/50b2d466959e8c734b20b3f5c7a1ca7c), verified on bf1b50cbc8ffe9747758d089e3148406a7ce5c21, current nixpkgs-unstable HEAD.
 
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Reviewed-by: samueldr <samueldr@users.noreply.github.com>
