@@ -1,30 +1,31 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emby: 3.4.1.0 -> 3.5.2.0
-Date: Sat, 11 Aug 2018 22:05:45 +0000
-Message-ID: <44884.rc209438561@nixpkgs.nixlore.dev>
-In-Reply-To: <44884.rc209393248@nixpkgs.nixlore.dev>
-References: <44884@nixpkgs.nixlore.dev> <44884.rc209393248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove redundant flootty package and update the correct package
+Date: Sat, 11 Aug 2018 22:05:55 +0000
+Message-ID: <44889.c412304347@nixpkgs.nixlore.dev>
+In-Reply-To: <44889@nixpkgs.nixlore.dev>
+References: <44889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44884#discussion_r209438561
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44889#issuecomment-412304347
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/emby/default.nix b/pkgs/servers/emby/default.nix
-> @@ -1,20 +1,20 @@
-> [...]
->    name = "emby-${version}";
-> -  version = "3.4.1.0";
-> +  version = "3.5.2.0";
->  
->    src = fetchurl {
-> -    url = "https://github.com/MediaBrowser/Emby/releases/download/${version}/Emby.Mono.zip";
-> -    sha256 = "08jr6v8xhmiwbby0lfvpjrlma280inwh5qp6v4p93lzd07fjynh5";
-> +    url = "https://github.com/MediaBrowser/Emby.Releases/releases/download/${version}/embyserver-mono_${version}.zip";
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44889&attempt_id=016e393d-002e-4b36-be7e-8b6481daa3ce)
 
-I think that is pretty user-hostile. But since we can't fix that and there is currently no way to mark a package as binary, please
+Attempted: flootty
 
-- set `preferLocalBuild = true` to tell nix not to build this on hydra (as there is no building involved)
-- add a comment explaining why we're fetching the binary release with the link you gave here
+Partial log (click to expand)
+```
+writing entry points to Flootty.egg-info/entry_points.txt
+reading manifest file 'Flootty.egg-info/SOURCES.txt'
+writing manifest file 'Flootty.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/03gclr7vm6v05iaaw2fd173y4dngk3gz-Flootty-3.2.2
+```
