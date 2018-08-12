@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "lrittel" <lrittel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Eagle heavily outdated
-Date: Sun, 12 Aug 2018 22:36:12 +0000
-Message-ID: <43695.c412376657@nixpkgs.nixlore.dev>
-In-Reply-To: <43695@nixpkgs.nixlore.dev>
-References: <43695@nixpkgs.nixlore.dev>
+Subject: Re: kalarm cannot play an mp3 file
+Date: Sun, 12 Aug 2018 22:43:47 +0000
+Message-ID: <43727.c412377024@nixpkgs.nixlore.dev>
+In-Reply-To: <43727@nixpkgs.nixlore.dev>
+References: <43727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43695#issuecomment-412376657
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43727#issuecomment-412377024
+X-GitHub-Login: lrittel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1 for keeping an eagle7 attribute. I'm afraid I can not help much with updaring to the latest version.
+Oh, I probably didn't see the notification for this…
+I'll look into this, when I have the time (maybe the package is just missing a phonon dependency?).
+It would be a good idea that someone else takes maintainership for this package though, because after some testing I am not using KAlarm myself anymore.
+It also is the only KDE PIM package I know where the `kdepimTeam` does not have the maintainership.
+Pinging @ttuegel and @vandenoever here as they are currently listed as members of `kdepimTeam`.
