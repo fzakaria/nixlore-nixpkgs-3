@@ -1,67 +1,31 @@
-From: "thblt" <thblt@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Enabling the SLiM display manager is stateful and breaks later enabling the xpra DM
-Date: Sun, 12 Aug 2018 18:33:40 +0000
-Message-ID: <44941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.4.3 -> 1.5.0
+Date: Sun, 12 Aug 2018 18:34:05 +0000
+Message-ID: <44939.c412362755@nixpkgs.nixlore.dev>
+In-Reply-To: <44939@nixpkgs.nixlore.dev>
+References: <44939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44941
-X-GitHub-Login: thblt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44939#issuecomment-412362755
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44939&attempt_id=e64ad440-2e30-4894-aa46-74b43bf56137)
 
-TL;DR Enabling the SLiM display manager, then replacing it by xpra, fails on `nixos-rebuild switch` with an error message suggesting that SLiM is still enabled.  Explicitely disabling SLiM then rebuilding solves the issue, the explicit disable can be removed after a successful rebuild, which suggests some state persists between rebuilds.
+Attempted: gitea
 
-### Steps to reproduce
-
-1. Add the following line to `/etc/nix/configuration.nix`:
-
-   ```
-   services.displayManager.slim.enable = true;
-   ```
-
-2 . Run `nixos-rebuild switch`.
-
-3. Modify this line to:
-
-   ```
-   services.displayManager.xpra.enable = true;
-   ```
-
-4. Run `nixos-rebuild switch`, again.  It will fail with the following log:
-
-    ```
-    error: The unique option `services.xserver.displayManager.job.execCmd' 
-    is defined multiple times, in 
-    `/nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/x11/display-managers/xpra.nix'
-    and 
-    `/nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/x11/display-managers/slim.nix'.                                       
-    ```
-
- 5. Add the following line to explicitely disable Slim:
-
-   ```
-   services.displayManager.slim.enable = false;
-   ```
-
-6. Run `nixos-rebuild switch`, again.  It works now.
-
-7. Remove the line you added at step 5.
-
-8. Run `nixos-rebuild switch`, again.  It still works.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.17.14, NixOS, 18.09pre148970.b5b11e9da43 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(thblt): `""`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/44941
+Partial log (click to expand)
+```
+patching script interpreter paths in /nix/store/iz9rg31lzymaiyxj556n6719hmhjgwm3-gitea-1.5.0-bin
+checking for references to /build in /nix/store/iz9rg31lzymaiyxj556n6719hmhjgwm3-gitea-1.5.0-bin...
+shrinking RPATHs of ELF executables and libraries in /nix/store/x8ilg495km0ihidxh480c5qc05cj37z1-gitea-1.5.0
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/x8ilg495km0ihidxh480c5qc05cj37z1-gitea-1.5.0
+checking for references to /build in /nix/store/x8ilg495km0ihidxh480c5qc05cj37z1-gitea-1.5.0...
+shrinking RPATHs of ELF executables and libraries in /nix/store/ra25w48wygl6w8ajxffq6m2djda1hmaq-gitea-1.5.0-data
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/ra25w48wygl6w8ajxffq6m2djda1hmaq-gitea-1.5.0-data
+checking for references to /build in /nix/store/ra25w48wygl6w8ajxffq6m2djda1hmaq-gitea-1.5.0-data...
+```
