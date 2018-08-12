@@ -1,34 +1,32 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefoxWrapper: Fail if deprecated enableVLC option exists
-Date: Sun, 12 Aug 2018 11:39:13 +0000
-Message-ID: <44934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefoxWrapper: Fail if deprecated enableVLC option exists
+Date: Sun, 12 Aug 2018 11:39:14 +0000
+Message-ID: <44934.patch.feee2235b529@nixpkgs.nixlore.dev>
+In-Reply-To: <44934@nixpkgs.nixlore.dev>
+References: <44934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44934/commits/feee2235b52930511cbba6495b49e8cf8dc557f3
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Don't silently fail if user has deprecated option enableVLC
-#44931
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/browsers/firefox/wrapper.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44934
-base-commit: f496d26247b1c85636564f0c73d9aaef880490fe
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+index d2e7c59faff8..38d596480328 100644
+--- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
++++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+@@ -43,6 +43,9 @@ let
+ 
+       plugins =
+         assert !(jre && icedtea);
++        if builtins.hasAttr "enableVLC" cfg
++        then throw "The option \"${browserName}.enableVLC\" has been removed since Firefox no longer supports npapi plugins"
++        else
+         ([ ]
+           ++ lib.optional enableAdobeFlash flashplayer
+           ++ lib.optional (cfg.enableDjvu or false) (djview4)
