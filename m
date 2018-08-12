@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jameica: init at 2.8.1
-Date: Sun, 12 Aug 2018 19:24:28 +0000
-Message-ID: <44943.c412365808@nixpkgs.nixlore.dev>
+Date: Sun, 12 Aug 2018 19:24:41 +0000
+Message-ID: <44943.c412365821@nixpkgs.nixlore.dev>
 In-Reply-To: <44943@nixpkgs.nixlore.dev>
 References: <44943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44943#issuecomment-412365808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44943#issuecomment-412365821
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44943&attempt_id=de7a0bde-a9f8-4c5d-9af0-3f1dd098ed28)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44943&attempt_id=806e7b22-72f9-41d5-abab-5851e4fa4b96)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: jameica
+The following builds were skipped because they don't evaluate on x86_64-darwin: jameica
 
 Partial log (click to expand)
 ```
