@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgbackup: 1.1.6 -> 1.1.7
-Date: Sun, 12 Aug 2018 11:15:37 +0000
-Message-ID: <44933.c412335733@nixpkgs.nixlore.dev>
-In-Reply-To: <44933@nixpkgs.nixlore.dev>
-References: <44933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: linux: inherit texinfo in stage4 instead of the final stdenv
+Date: Sun, 12 Aug 2018 11:17:21 +0000
+Message-ID: <44932.c412335818@nixpkgs.nixlore.dev>
+In-Reply-To: <44932@nixpkgs.nixlore.dev>
+References: <44932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44933#issuecomment-412335733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44932#issuecomment-412335818
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44933&attempt_id=7586712a-41c1-49cc-95e7-dced5b8820c0)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44932&attempt_id=f2d9af9d-b5a4-40d2-865a-2f1d19144bb9)
 
-Attempted: borgbackup
+Attempted: stdenv
 
 Partial log (click to expand)
 ```
-building 'borg.platform.darwin' extension
-clang -Wno-unused-result -Wsign-compare -Wunreachable-code -DNDEBUG -g -fwrapv -O3 -Wall -I/nix/store/v02kjyb7x10f6afynvmzd5sa1rhfnp4f-python3-3.6.6/include/python3.6m -c src/borg/platform/darwin.c -o build/temp.macosx-10.6-x86_64-3.6/src/borg/platform/darwin.o
-clang-5.0: warning: argument unused during compilation: '-fno-strict-overflow' [-Wunused-command-line-argument]
-clang -bundle -undefined dynamic_lookup build/temp.macosx-10.6-x86_64-3.6/src/borg/platform/darwin.o -L/nix/store/v02kjyb7x10f6afynvmzd5sa1rhfnp4f-python3-3.6.6/lib -o /private/tmp/nix-build-borgbackup-1.1.7.drv-0/borgbackup-1.1.7/src/borg/platform/darwin.cpython-36m-darwin.so
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/40l47p0szcl8fgkl96gy66hap79mc3nh-borgbackup-1.1.7
+make[1]: Leaving directory '/build/patch-2.7.6'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/ar4gqx28mmzjbb3nzyyj20nqfg2vqi2c-patch-2.7.6
+shrinking /nix/store/ar4gqx28mmzjbb3nzyyj20nqfg2vqi2c-patch-2.7.6/bin/patch
+gzipping man pages under /nix/store/ar4gqx28mmzjbb3nzyyj20nqfg2vqi2c-patch-2.7.6/share/man/
+strip is /nix/store/d1prcspbh2qsviipvnaxizcj8l3g7fpw-bootstrap-tools/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ar4gqx28mmzjbb3nzyyj20nqfg2vqi2c-patch-2.7.6/bin
+checking for references to /build in /nix/store/ar4gqx28mmzjbb3nzyyj20nqfg2vqi2c-patch-2.7.6...
+building '/nix/store/k0ljgqdl13ckd8anvbap3dbbf24xbqi5-stdenv-linux.drv'...
+/nix/store/zg4xp1gl2sqs360zksvvmcwrldyqhjig-stdenv-linux
 ```
