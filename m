@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jameica: add darwin support
-Date: Sun, 12 Aug 2018 22:45:30 +0000
-Message-ID: <44953.c412377099@nixpkgs.nixlore.dev>
-In-Reply-To: <44953@nixpkgs.nixlore.dev>
-References: <44953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qradiolink: init at 0.5.0
+Date: Sun, 12 Aug 2018 22:48:11 +0000
+Message-ID: <44954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44953#issuecomment-412377099
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44954
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44953&attempt_id=4c78b62f-754e-405e-8a37-957a46369d2f)
+###### Motivation for this change
+`qradiolink` is GUI based SDR transceiver application for analog and digital modes.
 
-Attempted: jameica
+###### Things done
+* init `codec2` at 0.8
+* qradiolink
 
-Partial log (click to expand)
-```
-sub_jar_sign:
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-BUILD SUCCESSFUL
-Total time: 3 seconds
-installing
-post-installation fixup
-strip is /nix/store/251fvx4mx9q4zarbca5cciasmn66p668-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2by7qs6an0kyrsydhsln1vxm57bx2hk6-jameica-2.8.1-449/lib  /nix/store/2by7qs6an0kyrsydhsln1vxm57bx2hk6-jameica-2.8.1-449/libexec  /nix/store/2by7qs6an0kyrsydhsln1vxm57bx2hk6-jameica-2.8.1-449/bin
-patching script interpreter paths in /nix/store/2by7qs6an0kyrsydhsln1vxm57bx2hk6-jameica-2.8.1-449
-/nix/store/2by7qs6an0kyrsydhsln1vxm57bx2hk6-jameica-2.8.1-449
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44954
+base-commit: c6bf57f58cf1280c723e5e8ee035df6d0d204b8d
