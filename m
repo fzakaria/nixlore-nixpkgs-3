@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.4.3 -> 1.5.0
-Date: Sun, 12 Aug 2018 18:34:05 +0000
-Message-ID: <44939.c412362755@nixpkgs.nixlore.dev>
-In-Reply-To: <44939@nixpkgs.nixlore.dev>
-References: <44939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openscenegraph: 3.4.0 -> 3.6.2
+Date: Sun, 12 Aug 2018 18:34:48 +0000
+Message-ID: <44942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44939#issuecomment-412362755
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44942
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44939&attempt_id=e64ad440-2e30-4894-aa46-74b43bf56137)
+Looking for approval by @7c6f434c as they are the maintainer.
 
-Attempted: gitea
+###### Motivation for this change
+version bump
 
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/iz9rg31lzymaiyxj556n6719hmhjgwm3-gitea-1.5.0-bin
-checking for references to /build in /nix/store/iz9rg31lzymaiyxj556n6719hmhjgwm3-gitea-1.5.0-bin...
-shrinking RPATHs of ELF executables and libraries in /nix/store/x8ilg495km0ihidxh480c5qc05cj37z1-gitea-1.5.0
-strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/x8ilg495km0ihidxh480c5qc05cj37z1-gitea-1.5.0
-checking for references to /build in /nix/store/x8ilg495km0ihidxh480c5qc05cj37z1-gitea-1.5.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/ra25w48wygl6w8ajxffq6m2djda1hmaq-gitea-1.5.0-data
-strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/ra25w48wygl6w8ajxffq6m2djda1hmaq-gitea-1.5.0-data
-checking for references to /build in /nix/store/ra25w48wygl6w8ajxffq6m2djda1hmaq-gitea-1.5.0-data...
-```
+###### Things done
+ bumped openscenegraph version from 3.4 to 3.6.2 and added more options for building it
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44942
+base-commit: 7c66a902ce342036a63146a9b7ebd92d9d9ad287
