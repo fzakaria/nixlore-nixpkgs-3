@@ -1,15 +1,31 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv: change texinfo bootstrap handling; texinfo, bash: simplify expressions
-Date: Sun, 12 Aug 2018 11:01:20 +0000
-Message-ID: <39457.c412335020@nixpkgs.nixlore.dev>
-In-Reply-To: <39457@nixpkgs.nixlore.dev>
-References: <39457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] SAGA, SAGA LTS release, dependencies and QGIS SAGA plugin
+Date: Sun, 12 Aug 2018 22:03:30 +0000
+Message-ID: <39125.c412375005@nixpkgs.nixlore.dev>
+In-Reply-To: <39125@nixpkgs.nixlore.dev>
+References: <39125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39457#issuecomment-412335020
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39125#issuecomment-412375005
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cleverca22 Please try #44932, I think it fixes it, but still saves one texinfo rebuild.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39125&attempt_id=afabb3d0-ee94-4364-a884-5485caf2263f)
+
+Attempted: libharu, libiodbc, saga, saga_2_3_2, vigra
+
+Partial log (click to expand)
+```
+gzipping man pages under /nix/store/6ssp77gxmbipbirikks4bcnw929bygzs-saga-6.3.0/share/man/
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/6ssp77gxmbipbirikks4bcnw929bygzs-saga-6.3.0/lib  /nix/store/6ssp77gxmbipbirikks4bcnw929bygzs-saga-6.3.0/bin
+patching script interpreter paths in /nix/store/6ssp77gxmbipbirikks4bcnw929bygzs-saga-6.3.0
+checking for references to /build in /nix/store/6ssp77gxmbipbirikks4bcnw929bygzs-saga-6.3.0...
+/nix/store/hvih176gwhijnpd9lk6ldawgl8qjq3lz-libharu-2.3.0
+/nix/store/1hc2fdcr278p7339cbsiwsmi86l42xip-libiodbc-3.52.12
+/nix/store/6ssp77gxmbipbirikks4bcnw929bygzs-saga-6.3.0
+/nix/store/lhjjb118wn9rw8qqs95czyxg1gap9751-saga-2.3.2
+/nix/store/nl4ahingyykjm5fhzcxqfx8521nv90rd-vigra-1.11.1
+```
