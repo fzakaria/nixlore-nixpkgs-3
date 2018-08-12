@@ -1,21 +1,31 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nwjs: 0.23.6 -> 0.32.1
-Date: Sun, 12 Aug 2018 01:42:04 +0000
-Message-ID: <44676.c412312591@nixpkgs.nixlore.dev>
+Date: Sun, 12 Aug 2018 01:42:14 +0000
+Message-ID: <44676.c412312598@nixpkgs.nixlore.dev>
 In-Reply-To: <44676@nixpkgs.nixlore.dev>
 References: <44676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44676#issuecomment-412312591
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44676#issuecomment-412312598
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thanks for the update.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44676&attempt_id=afa83062-aec4-437d-a6e9-eb7f425722d9)
 
-Let's see the build status on different platforms. It all built locally for me.
+The following builds were skipped because they don't evaluate on x86_64-darwin: nwjs
 
-@GrahamcOfBorg build nwjs
+Partial log (click to expand)
+```
 
-> Additionally, `nox-review` doesn't see anything depending on `nwjs`, only thing found with `ag` is a dead reference in `gitter`'s derivation's parameters.
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
