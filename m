@@ -1,79 +1,33 @@
-From: "Jake Woods" <jake@jakewoods.net>
+From: "0x6C38" <0x6C38@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/thermald: add manual config file
-Date: Sun, 12 Aug 2018 04:32:41 +0000
-Message-ID: <44923.patch.64223a2c1b1e@nixpkgs.nixlore.dev>
-In-Reply-To: <44923@nixpkgs.nixlore.dev>
-References: <44923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Updates pywal to version 3.1.0
+Date: Sun, 12 Aug 2018 07:22:47 +0000
+Message-ID: <44924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44923/commits/64223a2c1b1e28dbd54068d1831a13181e585b1f
-X-GitHub-Login: jakefwoods
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44924
+X-GitHub-Login: 0x6C38
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thermald has two modes: zero-config and manual. Sometimes it is useful
-to manually configure thermald to achieve better thermal results or to give
-thermald a hand when detecting possible cooling options.
----
- nixos/modules/services/hardware/thermald.nix | 36 ++++++++++++++++----
- 1 file changed, 29 insertions(+), 7 deletions(-)
+###### Motivation for this change
+Fixes #44925.
 
-diff --git a/nixos/modules/services/hardware/thermald.nix b/nixos/modules/services/hardware/thermald.nix
-index 88c3f99aed4e..69577bbe0181 100644
---- a/nixos/modules/services/hardware/thermald.nix
-+++ b/nixos/modules/services/hardware/thermald.nix
-@@ -6,16 +6,30 @@ let
-   cfg = config.services.thermald;
- in {
-   ###### interface
--  options = { 
--    services.thermald = { 
-+  options = {
-+    services.thermald = {
-       enable = mkOption {
-         default = false;
-         description = ''
-           Whether to enable thermald, the temperature management daemon.
--        ''; 
--      };  
--    };  
--  };  
-+        '';
-+      };
-+
-+      debug = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether to enable debug logging.
-+        '';
-+      };
-+
-+      configFile = mkOption {
-+        type = types.nullOr types.path;
-+        default = null;
-+        description = "the thermald manual configuration file.";
-+      };
-+    };
-+  };
- 
-   ###### implementation
-   config = mkIf cfg.enable {
-@@ -24,7 +38,15 @@ in {
-     systemd.services.thermald = {
-       description = "Thermal Daemon Service";
-       wantedBy = [ "multi-user.target" ];
--      script = "exec ${pkgs.thermald}/sbin/thermald --no-daemon --dbus-enable";
-+      serviceConfig = {
-+        ExecStart = ''
-+          ${pkgs.thermald}/sbin/thermald \
-+            --no-daemon \
-+            ${optionalString cfg.debug "--loglevel=debug"} \
-+            ${optionalString (cfg.configFile != null) "--config-file ${cfg.configFile}"} \
-+            --dbus-enable
-+        '';
-+      };
-     };
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44924
+base-commit: f496d26247b1c85636564f0c73d9aaef880490fe
