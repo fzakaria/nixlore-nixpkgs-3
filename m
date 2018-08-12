@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Remove redundant flootty package and update the correct package
-Date: Sun, 12 Aug 2018 08:59:47 +0000
-Message-ID: <44889.c412328862@nixpkgs.nixlore.dev>
+Date: Sun, 12 Aug 2018 09:03:19 +0000
+Message-ID: <44889.merged.1534064599@nixpkgs.nixlore.dev>
 In-Reply-To: <44889@nixpkgs.nixlore.dev>
 References: <44889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44889#issuecomment-412328862
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44889
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44889&attempt_id=762da3b1-d1ed-4f1d-bda2-798d51904f7c)
-
-Attempted: flootty
-
-Partial log (click to expand)
-```
-writing top-level names to Flootty.egg-info/top_level.txt
-reading manifest file 'Flootty.egg-info/SOURCES.txt'
-writing manifest file 'Flootty.egg-info/SOURCES.txt'
-running build_ext
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/ks7mwxa4hyj005f3yg0n2bc7zv6ybhyj-Flootty-3.2.2
-```
+Merged into master as 4af9ee49f1ebc72d34c9c482ba50f887f90aebdc.
