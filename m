@@ -1,51 +1,32 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: linux: inherit texinfo in stage4 instead of the final stdenv
-Date: Sun, 12 Aug 2018 10:59:37 +0000
-Message-ID: <44932.patch.1acbc939c571@nixpkgs.nixlore.dev>
-In-Reply-To: <44932@nixpkgs.nixlore.dev>
-References: <44932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] borgbackup: 1.1.6 -> 1.1.7
+Date: Sun, 12 Aug 2018 11:00:56 +0000
+Message-ID: <44933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44932/commits/1acbc939c57138f036472b88508b1394b486b86e
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44933
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit a809fdc8e1b0c1d49d40815d9bac0de27ddab5f1 and then
-achieves the same result (not rebuilding texinfo three times)
-but without dragging bootstrap tools into the closure.
----
- pkgs/stdenv/linux/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index ef46bdeb2133..bd0be1c9f9d5 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -263,7 +263,7 @@ in
-       # because gcc (since JAR support) already depends on zlib, and
-       # then if we already have a zlib we want to use that for the
-       # other purposes (binutils and top-level pkgs) too.
--      inherit (prevStage) gettext gnum4 bison gmp perl zlib linuxHeaders;
-+      inherit (prevStage) gettext gnum4 bison gmp perl texinfo zlib linuxHeaders;
-       ${localSystem.libc} = getLibc prevStage;
-       binutils = super.binutils.override {
-         # Don't use stdenv's shell but our own
-@@ -344,7 +344,6 @@ in
-         concatMap (p: [ (getBin p) (getLib p) ])
-           [ gzip bzip2 xz bash binutils.bintools coreutils diffutils findutils
-             gawk gnumake gnused gnutar gnugrep gnupatch patchelf ed paxctl
--            texinfo
-           ]
-         # Library dependencies
-         ++ map getLib (
-@@ -363,7 +362,7 @@ in
-         inherit (prevStage)
-           gzip bzip2 xz bash coreutils diffutils findutils gawk
-           gnumake gnused gnutar gnugrep gnupatch patchelf
--          attr acl paxctl zlib pcre texinfo;
-+          attr acl paxctl zlib pcre;
-         ${localSystem.libc} = getLibc prevStage;
-       } // lib.optionalAttrs (super.targetPlatform == localSystem) {
-         # Need to get rid of these when cross-compiling.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44933
+base-commit: 7c66a902ce342036a63146a9b7ebd92d9d9ad287
