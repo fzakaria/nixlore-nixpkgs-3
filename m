@@ -1,17 +1,27 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] efibootmgr: 16 -> 17
-Date: Sun, 12 Aug 2018 08:12:49 +0000
-Message-ID: <44927.c412326479@nixpkgs.nixlore.dev>
-In-Reply-To: <44927@nixpkgs.nixlore.dev>
-References: <44927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightdm-enso-os-greeter: init at 0.2.1
+Date: Sun, 12 Aug 2018 08:19:04 +0000
+Message-ID: <44920.rc209447193@nixpkgs.nixlore.dev>
+In-Reply-To: <44920.patch.2d1ecc482d12@nixpkgs.nixlore.dev>
+References: <44920@nixpkgs.nixlore.dev> <44920.patch.2d1ecc482d12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44927#issuecomment-412326479
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44920#discussion_r209447193
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested in a UEFI virtual machine with a grub2 installation, since I believe that's the only installation that uses efibootmgr (which is not covered by our tests, as far as I can see.)
+> diff --git a/nixos/modules/services/x11/display-managers/lightdm-greeters/enso-os.nix b/nixos/modules/services/x11/display-managers/lightdm-greeters/enso-os.nix
+> @@ -0,0 +1,167 @@
+> [...]
+> +        type = types.bool;
+> +        default = false;
+> +        description = ''
+> +          Whether to enable enso-os-greeter as the lightdm greeter
+> +        '';
+> +      };
+> +
+> +      wallpaper = mkOption {
 
-It correctly installs a boot entry `NixOS-boot` which boots correctly.
+This option might be redundant as we already have `ldmcfg.background`?
