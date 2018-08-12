@@ -1,16 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma5 Present windows feature is broken
-Date: Sun, 12 Aug 2018 22:04:58 +0000
-Message-ID: <44542.c412375094@nixpkgs.nixlore.dev>
-In-Reply-To: <44542@nixpkgs.nixlore.dev>
-References: <44542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: add missing options
+Date: Sun, 12 Aug 2018 23:57:39 +0000
+Message-ID: <44233.c412380519@nixpkgs.nixlore.dev>
+In-Reply-To: <44233@nixpkgs.nixlore.dev>
+References: <44233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44542#issuecomment-412375094
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44233#issuecomment-412380519
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently you can control various widgets and desktop configuration with their [Javascript api](https://userbase.kde.org/KDE_System_Administration/PlasmaDesktopScripting).
-It would be cool to abuse this :)
+@jflanglois can you have a look if everything from https://github.com/NixOS/nixpkgs/pull/40573 is included in your PR? We could then close #40573…
