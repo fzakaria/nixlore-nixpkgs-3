@@ -1,15 +1,51 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "thblt" <thblt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: no way to suppress root password query in nixos installer
-Date: Sun, 12 Aug 2018 12:07:05 +0000
-Message-ID: <44906.c412338452@nixpkgs.nixlore.dev>
-In-Reply-To: <44906@nixpkgs.nixlore.dev>
-References: <44906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add missing \n in configuration generator for systemd-boot
+Date: Sun, 12 Aug 2018 12:07:42 +0000
+Message-ID: <44935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44906#issuecomment-412338452
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44935
+X-GitHub-Login: thblt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There appears to be a switch `--no-root-passwd` in recent versions. Does that fit the bill? Seems less magical.
+###### Motivation for this change
+
+This adds a missing \n in the configuratin generator for systemd-boot (formerly gummiboot).  Because of the missing \n, the following config bit:
+```` 
+boot.loader.systemd-boot.editor = false;
+boot.loader.systemd-boot.consoleMode = "auto";
+````
+
+would produce a file ending with:
+````
+editor 0console-mode auto
+````
+
+instead of
+````
+editor 0
+console-mode auto
+````
+
+###### Things done
+
+(None yet, sorry.   I have no idea how to test this, and I assume the change is straightforward enough.  Just tell me if you want any of these tests done, I'll look up how :)
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44935
+base-commit: d61de06f881b19dec041126f0686f1aff787bc8c
