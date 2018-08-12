@@ -1,51 +1,82 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "thomas-morgan" <thomas-morgan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unifont: 11.0.01 -> 11.0.02
-Date: Sun, 12 Aug 2018 19:41:16 +0000
-Message-ID: <44945.patch.a05e006675bc@nixpkgs.nixlore.dev>
-In-Reply-To: <44945@nixpkgs.nixlore.dev>
-References: <44945@nixpkgs.nixlore.dev>
+Subject: supercollider: scsynth crashes immediately
+Date: Sun, 12 Aug 2018 19:41:50 +0000
+Message-ID: <44946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44945/commits/a05e006675bc818336b8df4f68d3b5ab7be628fa
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44946
+X-GitHub-Login: thomas-morgan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/unifont/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I'm trying to use SuperCollider 3.9.1 on NixOS 18.03, but `scsynth -u
+57110` fails with this error message:
+```
+terminate called without an active exception
+Aborted
+```
+`strace scsynth -u 57110` shows this activity leading up to the error:
+```
+...
+openat(AT_FDCWD, "/run/current-system/sw/lib/SuperCollider/plugins/UIUGens.so", O_RDONLY|O_CLOEXEC) = 5
+read(5, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\0\22\0\0\0\0\0\0"..., 832) = 832
+fstat(5, {st_mode=S_IFREG|0555, st_size=18992, ...}) = 0
+close(5)                                = 0
+mmap(NULL, 8392704, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_STACK, -1, 0) = 0x7f97090ec000
+mprotect(0x7f97090ed000, 8388608, PROT_READ|PROT_WRITE) = 0
+clone(child_stack=0x7f97098ebef0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tidptr=0x7f97098ec9d0, tls=0x7f97098ec700, child_tidptr=0x7f97098ec9d0) = 28399
+write(2, "terminate called without an acti"..., 45terminate called without an active exception
+) = 45
+...
+```
+It looks like the crash happens while loading the plugin directory.
 
-diff --git a/pkgs/data/fonts/unifont/default.nix b/pkgs/data/fonts/unifont/default.nix
-index 5e658e458fd5..3dc7bba981fc 100644
---- a/pkgs/data/fonts/unifont/default.nix
-+++ b/pkgs/data/fonts/unifont/default.nix
-@@ -2,16 +2,16 @@
- 
- stdenv.mkDerivation rec {
-   name = "unifont-${version}";
--  version = "11.0.01";
-+  version = "11.0.02";
- 
-   ttf = fetchurl {
-     url = "mirror://gnu/unifont/${name}/${name}.ttf";
--    sha256 = "03nnfnh4j60a4hy0d4hqpnvhlfx437hp4g1wjfjy91vzrcbmvkwi";
-+    sha256 = "0l8p07m566131xdinv1pcfc578jpvn72n6dhqmgivp8myai2xkzx";
-   };
- 
-   pcf = fetchurl {
-     url = "mirror://gnu/unifont/${name}/${name}.pcf.gz";
--    sha256 = "03bqqz2ipy3afhwsfy30c2v97cc27grw11lc0vzcvrgvin9ys2v1";
-+    sha256 = "1hcl71fjchngcb2b4mwl4hhx886faaniv86x2xgk8850766qpnmy";
-   };
- 
-   nativeBuildInputs = [ mkfontscale mkfontdir ];
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
- 
-   outputHashAlgo = "sha256";
-   outputHashMode = "recursive";
--  outputHash = "1ncllq42x1mlblf6h44garc3b5hkxv9dkpgbaipzll22p1l29yrf";
-+  outputHash = "16ni07cfw38s7cj8bdsfi7fa1qahm3k90cmm4gn40qvz35i17x15";
- 
-   meta = with stdenv.lib; {
-     description = "Unicode font for Base Multilingual Plane";
+I ran the following commands to build SuperCollider and run the scsynth executable from the build directory:
+```
+nix-shell -I nixpkgs=/src/nixpkgs '<nixpkgs>' -A supercollider
+genericBuild
+./server/scsynth/scsynth -u 57110
+```
+This time there was no crash.
+
+Here is the same section of the strace of the working scsynth from build directory:
+```
+...
+openat(AT_FDCWD, "/run/current-system/sw/lib/SuperCollider/plugins/UIUGens.so", O_RDONLY|O_CLOEXEC) = 4
+read(4, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\0\22\0\0\0\0\0\0"..., 832) = 832
+fstat(4, {st_mode=S_IFREG|0555, st_size=18992, ...}) = 0
+mmap(NULL, 2109616, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_DENYWRITE, 4, 0) = 0x7f6c073ce000
+mprotect(0x7f6c073d1000, 2093056, PROT_NONE) = 0
+mmap(0x7f6c075d0000, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 4, 0x2000) = 0x7f6c075d0000
+close(4)                                = 0
+openat(AT_FDCWD, "/home/tlm/.nix-profile/lib/libX11.so.6", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+...
+```
+I checked whether the scsynth binary and plugins match, and they do:
+```
+$ type scsynth
+scsynth is /run/current-system/sw/bin/scsynth
+$ ls -l /run/current-system/sw/bin/scsynth
+lrwxrwxrwx 1 root root 75 Dec 31  1969 /run/current-system/sw/bin/scsynth -> /nix/store/wl38xagnls6f3wv7g6gmwcvvg8v7afdg-supercollider-3.9.1/bin/scsynth
+$ ls -l /run/current-system/sw/lib/SuperCollider
+lrwxrwxrwx 1 root root 81 Dec 31  1969 /run/current-system/sw/lib/SuperCollider -> /nix/store/wl38xagnls6f3wv7g6gmwcvvg8v7afdg-supercollider-3.9.1/lib/SuperCollider
+```
+SuperCollider was installed with nixos-rebuild:
+```
+copying path '/nix/store/wl38xagnls6f3wv7g6gmwcvvg8v7afdg-supercollider-3.9.1' from 'https://cache.nixos.org'...
+```
+This is my NixOS environment:
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.16.12-rt5, NixOS, 18.03.git.280bcec (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-14.12.471.1f09b77"`
+ - nixpkgs: `/src/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44946
