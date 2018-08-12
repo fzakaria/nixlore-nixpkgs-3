@@ -1,15 +1,15 @@
-From: "0x6C38" <0x6C38@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updates pywal to version 3.1.0
-Date: Sun, 12 Aug 2018 16:36:35 +0000
-Message-ID: <44924.c412354952@nixpkgs.nixlore.dev>
-In-Reply-To: <44924@nixpkgs.nixlore.dev>
-References: <44924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefoxWrapper: Fail if deprecated enableVLC option exists
+Date: Sun, 12 Aug 2018 16:42:11 +0000
+Message-ID: <44934.c412355311@nixpkgs.nixlore.dev>
+In-Reply-To: <44934@nixpkgs.nixlore.dev>
+References: <44934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44924#issuecomment-412354952
-X-GitHub-Login: 0x6C38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44934#issuecomment-412355311
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda Done
+Why was it removed? Might be worth noting that in the throw.
