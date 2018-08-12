@@ -1,15 +1,33 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydra: 2017-11-21 -> 2018-08-07
-Date: Sun, 12 Aug 2018 09:15:37 +0000
-Message-ID: <44841.c412329622@nixpkgs.nixlore.dev>
-In-Reply-To: <44841@nixpkgs.nixlore.dev>
-References: <44841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubectx: init at v0.5.1
+Date: Sun, 12 Aug 2018 09:27:53 +0000
+Message-ID: <44929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44841#issuecomment-412329622
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44929
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll look into the test and fix the review comments...
+###### Motivation for this change
+Provides two simple bash utilities to make switching between different kubernetes clusters (e.g. dev, prod, minikube) as well as namespaces inside a cluster an easy task.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44929
+base-commit: 8121eebb9ad0b5bbc481ecb3ba3b3eb56c5f9861
