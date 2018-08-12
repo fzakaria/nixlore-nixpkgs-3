@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mxnet: 1.1.0 -> 1.2.0
-Date: Sun, 12 Aug 2018 14:28:16 +0000
-Message-ID: <42807.c412346610@nixpkgs.nixlore.dev>
-In-Reply-To: <42807@nixpkgs.nixlore.dev>
-References: <42807@nixpkgs.nixlore.dev>
+Date: Sun, 12 Aug 2018 14:41:46 +0000
+Message-ID: <42807.rc209457669@nixpkgs.nixlore.dev>
+In-Reply-To: <42807.rc209456812@nixpkgs.nixlore.dev>
+References: <42807@nixpkgs.nixlore.dev> <42807.rc209456812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42807#issuecomment-412346610
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42807#discussion_r209457669
+X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42807&attempt_id=9da27660-37ee-4c85-9e74-121fefbf6461)
+> diff --git a/pkgs/development/python-modules/mxnet/default.nix b/pkgs/development/python-modules/mxnet/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +buildPythonPackage rec {
+> +  inherit (mxnet) name version src meta;
+> +
+> +  propagatedBuildInputs = [ mxnet requests numpy graphviz onnx ];
+> +
+> +  LD_LIBRARY_PATH = lib.makeLibraryPath [ mxnet ];
+> +
+> +  doCheck = !isPy3k;
 
-Attempted: python2.pkgs.mxnet, python3.pkgs.mxnet
-
-Partial log (click to expand)
-```
-       ^~~
-/build/incubator-mxnet/3rdparty/dmlc-core/include/dmlc/././optional.h:56:7: warning: '*((void*)&<anonymous> +28)' may be used uninitialized in this function [-Wmaybe-uninitialized]
-/build/incubator-mxnet/3rdparty/dmlc-core/include/dmlc/././optional.h:56:7: warning: '*((void*)&<anonymous> +36)' may be used uninitialized in this function [-Wmaybe-uninitialized]
-[ 62%] Linking CXX static library libmxnet.a
-[ 62%] Built target mxnet_static
-make: *** [Makefile:141: all] Error 2
-builder for '/nix/store/441s0xbzrha36xz9v8db2aa200ylwy5n-mxnet-1.2.0.drv' failed with exit code 2
-cannot build derivation '/nix/store/q3bkkl9r9zikdk9j77dh9n2an0cr6vdb-python2.7-mxnet-1.2.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/74rzqx03va1avfkqv3i0x2lqla1ks6z1-python3.6-mxnet-1.2.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/74rzqx03va1avfkqv3i0x2lqla1ks6z1-python3.6-mxnet-1.2.0.drv', '/nix/store/q3bkkl9r9zikdk9j77dh9n2an0cr6vdb-python2.7-mxnet-1.2.0.drv' failed
-```
+Don't know the exact reason, it is from the original expression. I opportunistically remove this block now. Will be able to check it carefully in a few days.
