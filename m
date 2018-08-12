@@ -1,31 +1,33 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] darktable: Fix compilation on macOS
-Date: Sun, 12 Aug 2018 04:05:44 +0000
-Message-ID: <44922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lensfun: Add macOS as a supported platform
+Date: Sun, 12 Aug 2018 04:05:45 +0000
+Message-ID: <44922.patch.ad565e992562@nixpkgs.nixlore.dev>
+In-Reply-To: <44922@nixpkgs.nixlore.dev>
+References: <44922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44922/commits/ad565e992562d43cb9e6f843459a2ac1c35790f5
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested without sandbox on macOS
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/lensfun/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44922
-base-commit: a38a2ba7780b77aafaf994655f57fd59b3688a76
+diff --git a/pkgs/development/libraries/lensfun/default.nix b/pkgs/development/libraries/lensfun/default.nix
+index e9ba4ae5ac21..1c9c66f89363 100644
+--- a/pkgs/development/libraries/lensfun/default.nix
++++ b/pkgs/development/libraries/lensfun/default.nix
+@@ -15,8 +15,8 @@ stdenv.mkDerivation rec {
+   configureFlags = "-v";
+ 
+   meta = with stdenv.lib; {
+-    platforms = platforms.linux;
+-    maintainers = [ ];
++    platforms = platforms.linux ++ platforms.darwin;
++    maintainers = with maintainers; [ enzime ];
+     license = stdenv.lib.licenses.lgpl3;
+     description = "An opensource database of photographic lenses and their characteristics";
+     homepage = http://lensfun.sourceforge.net/;
