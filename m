@@ -1,51 +1,36 @@
-From: "thblt" <thblt@users.noreply.github.com>
+From: "Thibault Polge" <thibault@thb.lt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add missing \n in configuration generator for systemd-boot
-Date: Sun, 12 Aug 2018 12:07:42 +0000
-Message-ID: <44935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-boot: Add missing newline
+Date: Sun, 12 Aug 2018 12:07:43 +0000
+Message-ID: <44935.patch.d470a407ebcd@nixpkgs.nixlore.dev>
+In-Reply-To: <44935@nixpkgs.nixlore.dev>
+References: <44935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44935/commits/d470a407ebcdbf0da30595120f6006aa08b46ee0
 X-GitHub-Login: thblt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This adds a missing \n in the configuratin generator for systemd-boot (formerly gummiboot).  Because of the missing \n, the following config bit:
-```` 
-boot.loader.systemd-boot.editor = false;
-boot.loader.systemd-boot.consoleMode = "auto";
-````
-
-would produce a file ending with:
-````
-editor 0console-mode auto
-````
-
-instead of
-````
-editor 0
-console-mode auto
-````
-
-###### Things done
-
-(None yet, sorry.   I have no idea how to test this, and I assume the change is straightforward enough.  Just tell me if you want any of these tests done, I'll look up how :)
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This fixes an issue where setting both
+`boot.loader.systemd-boot.editor` to `false` and
+`boot.loader.systemd-boot.consoleMode` to any value would concatenate
+the two configuration lines in the output, resulting in an invalid
+`loader.conf`.
 ---
+ .../system/boot/loader/systemd-boot/systemd-boot-builder.py     | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44935
-base-commit: d61de06f881b19dec041126f0686f1aff787bc8c
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+index 1dc888c58227..6016a85ea061 100644
+--- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
++++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+@@ -42,7 +42,7 @@ def write_loader_conf(profile, generation):
+         else:
+             f.write("default nixos-generation-%d\n" % (generation))
+         if not @editor@:
+-            f.write("editor 0");
++            f.write("editor 0\n");
+         f.write("console-mode @consoleMode@\n");
+     os.rename("@efiSysMountPoint@/loader/loader.conf.tmp", "@efiSysMountPoint@/loader/loader.conf")
+ 
