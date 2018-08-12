@@ -1,27 +1,17 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightdm-enso-os-greeter: init at 0.2.1
-Date: Sun, 12 Aug 2018 08:19:04 +0000
-Message-ID: <44920.rc209447193@nixpkgs.nixlore.dev>
-In-Reply-To: <44920.patch.2d1ecc482d12@nixpkgs.nixlore.dev>
-References: <44920@nixpkgs.nixlore.dev> <44920.patch.2d1ecc482d12@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/strings: guard against an easy mistake
+Date: Sun, 12 Aug 2018 08:23:25 +0000
+Message-ID: <44928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44920#discussion_r209447193
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44928
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/lightdm-greeters/enso-os.nix b/nixos/modules/services/x11/display-managers/lightdm-greeters/enso-os.nix
-> @@ -0,0 +1,167 @@
-> [...]
-> +        type = types.bool;
-> +        default = false;
-> +        description = ''
-> +          Whether to enable enso-os-greeter as the lightdm greeter
-> +        '';
-> +      };
-> +
-> +      wallpaper = mkOption {
+This would catch the bad `fwknop` flags fixed in 580cab57e4, during evaluation already.
 
-This option might be redundant as we already have `ldmcfg.background`?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44928
+base-commit: 50674becf6fc5a1438fa158e519d7e7ee11c6d83
