@@ -1,15 +1,21 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `cabal2nix` build fails on clean install
-Date: Sat, 11 Aug 2018 23:42:04 +0000
-Message-ID: <44915.c412308523@nixpkgs.nixlore.dev>
-In-Reply-To: <44915@nixpkgs.nixlore.dev>
-References: <44915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwjs: 0.23.6 -> 0.32.1
+Date: Sun, 12 Aug 2018 01:42:04 +0000
+Message-ID: <44676.c412312591@nixpkgs.nixlore.dev>
+In-Reply-To: <44676@nixpkgs.nixlore.dev>
+References: <44676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44915#issuecomment-412308523
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44676#issuecomment-412312591
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, that tends to update in fits and starts in my experience.  But if you have a local checkout of nixpkgs you can just cherry-pick the change (that's what I just did).
+Hi, thanks for the update.
+
+Let's see the build status on different platforms. It all built locally for me.
+
+@GrahamcOfBorg build nwjs
+
+> Additionally, `nox-review` doesn't see anything depending on `nwjs`, only thing found with `ag` is a dead reference in `gitter`'s derivation's parameters.
