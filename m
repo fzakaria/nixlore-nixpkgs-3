@@ -1,39 +1,34 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firefox: `nixpkgs.config.firefox.enableVLC = true` is broken on 18.03
-Date: Sun, 12 Aug 2018 09:54:27 +0000
-Message-ID: <44930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Backport: Disable firefox vlc 1803
+Date: Sun, 12 Aug 2018 10:02:51 +0000
+Message-ID: <44931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44930
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44931
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-When trying to install firefox with `enableVLC`, I get the following error:
-```
-building '/nix/store/f5bhzr69bdvxp0gp052m2jg4y7fc472i-firefox-61.0.2.drv'...
-output '/nix/store/z6y7hh15y8hbdj73jqr5h2hddafdg25b-firefox-61.0.2' is not allowed to refer to the following paths:
-    /nix/store/9y2f87qb1djmpjs1gxl6smfkpl581waa-gcc-wrapper-7.3.0
-```
+###### Motivation for this change
+Fixes #44930
+Obsolete option
 
-It seems `enableVLC` is already gone on `master`: 
-https://github.com/NixOS/nixpkgs/commit/3107b4f0187d2470b836e89943b229b6c8cdb098#diff-d546c0cc4fa5e6ccb4772cdeab3c38a8
+###### Things done
 
-Considering it doesn't work on 18.03 anyway, could we cherry-pick the commit to 18.03 to disable the VLC functionality?
-
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.86, NixOS, 18.03.133069.bfeab2f4615 (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(sepp): `"nixos-17.09-17.09.3204.d16ffa15090"`
- - channels(root): `"nixos-18.03.133069.bfeab2f4615"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/44930
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44931
+base-commit: bfeab2f4615e6f9564179a36845f897db85127a1
