@@ -1,36 +1,30 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/qemu-vm: Don't explicitly mknod /dev/vda*
-Date: Sun, 12 Aug 2018 17:35:45 +0000
-Message-ID: <44938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/qemu-vm: Don't explicitly mknod /dev/vda*
+Date: Sun, 12 Aug 2018 17:35:46 +0000
+Message-ID: <44938.patch.105e8f1c7e76@nixpkgs.nixlore.dev>
+In-Reply-To: <44938@nixpkgs.nixlore.dev>
+References: <44938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44938/commits/105e8f1c7e7623d7daffaf33553d368ef428ed05
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Partially addresses #44918
-
-The device node already exists, causing the `mknod` call to fail.
-
-The actual vm is still not bootable, but that failure seems to be unrelated,
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/qemu-vm.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44938
-base-commit: e97b49358a1f8692ad4edb9afe73eea8abb721ca
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index 0abf7b11703c..c5e19898557f 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -157,7 +157,6 @@ let
+             --hybrid 2 \
+             --recompute-chs /dev/vda
+           . /sys/class/block/vda2/uevent
+-          mknod /dev/vda2 b $MAJOR $MINOR
+           . /sys/class/block/vda/uevent
+           ${pkgs.dosfstools}/bin/mkfs.fat -F16 /dev/vda2
+           export MTOOLS_SKIP_CHECK=1
