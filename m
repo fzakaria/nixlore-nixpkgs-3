@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mxnet: 1.1.0 -> 1.2.0
-Date: Sun, 12 Aug 2018 22:03:09 +0000
-Message-ID: <42807.c412374974@nixpkgs.nixlore.dev>
-In-Reply-To: <42807@nixpkgs.nixlore.dev>
-References: <42807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [RFC] add ability to merge structured configs
+Date: Mon, 13 Aug 2018 02:44:47 +0000
+Message-ID: <42838.c412395104@nixpkgs.nixlore.dev>
+In-Reply-To: <42838@nixpkgs.nixlore.dev>
+References: <42838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42807#issuecomment-412374974
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42838#issuecomment-412395104
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's what I meant :)
+I would like packages to be able to specify kernel configurations, like enabling openvswitch should set `OPENVSWITCH = yes; `. To make yes/no available to packages I put them into lib/kernel.nix. 
+I can indeed move the rest ouf of lib/kernel.nix.
