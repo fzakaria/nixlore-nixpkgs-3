@@ -1,19 +1,21 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "onetom" <onetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: dont inconditionnally include glibc
-Date: Mon, 13 Aug 2018 03:54:50 +0000
-Message-ID: <44538.c412402401@nixpkgs.nixlore.dev>
-In-Reply-To: <44538@nixpkgs.nixlore.dev>
-References: <44538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "nixos: rename system.{stateVersion,defaultChannel} -> system.nixos.\1"
+Date: Mon, 13 Aug 2018 06:08:22 +0000
+Message-ID: <44107.c412416917@nixpkgs.nixlore.dev>
+In-Reply-To: <44107@nixpkgs.nixlore.dev>
+References: <44107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44538#issuecomment-412402401
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44107#issuecomment-412416917
+X-GitHub-Login: onetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rather than grepping for implementation details, I'd just test behaviour instead.
+Making names more intuitive helps newcomers to learn, understand and also memorize NixOS and Nixpkgs easier.
 
-I.e. with `-nostdlib` compiling a file with `#include <stdio.h>` should fail. With `-nostdlib` you should be able to compile and link a program which declares `void _start() { ... }` without getting a `multiple definition of '_start'`error. And so on.
+That's an important value proposition for such changes.
 
-This can go under `pkgs/test/no-standard-files/` or something like that.
+Attributes shouldn't be just removed or repurposed, of course.
+The should still work, just deprecate them.
+Deprecated code then can be removed from time to time (eg. with every or every other stable release).
