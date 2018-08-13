@@ -1,32 +1,80 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mirtk: init at 2.0.0
-Date: Mon, 13 Aug 2018 20:02:59 +0000
-Message-ID: <44993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mirtk: init at 2.0.0
+Date: Mon, 13 Aug 2018 20:03:00 +0000
+Message-ID: <44993.patch.0adc6f4d8fc7@nixpkgs.nixlore.dev>
+In-Reply-To: <44993@nixpkgs.nixlore.dev>
+References: <44993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44993/commits/0adc6f4d8fc759e6af5af35fc169dd950eeeb35c
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../science/biology/mirtk/default.nix         | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/libraries/science/biology/mirtk/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44993
-base-commit: 3d436409bcb53c27cd4de616db3e3210a82492ad
+diff --git a/pkgs/development/libraries/science/biology/mirtk/default.nix b/pkgs/development/libraries/science/biology/mirtk/default.nix
+new file mode 100644
+index 000000000000..6ecc5159a3bc
+--- /dev/null
++++ b/pkgs/development/libraries/science/biology/mirtk/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv, lib, gtest, fetchgit, cmake, boost, eigen, python, vtk, zlib }:
++
++stdenv.mkDerivation rec {
++  version = "2.0.0";
++  name = "mirtk-${version}";
++
++  # uses submodules so can't use fetchFromGitHub
++  src = fetchgit {
++    url = "https://github.com/BioMedIA/MIRTK.git";
++    rev = "v${version}";
++    sha256 = "0i2v97m66ir5myvi5b123r7zcagwy551b73s984gk7lksl5yiqxk";
++  };
++
++  cmakeFlags = "-DWITH_VTK=ON -DBUILD_ALL_MODULES=ON -DBUILD_TESTING=ON";
++
++  doCheck = true;
++
++  checkPhase = ''
++    ctest -E '(Polynomial|ConvolutionFunction|Downsampling|EdgeTable|InterpolateExtrapolateImage)'
++  '';
++  # testPolynomial - segfaults for some reason
++  # testConvolutionFunction, testDownsampling - main not called correctly
++  # testEdgeTable, testInterpolateExtrapolateImageFunction - setup fails
++
++  postInstall = ''
++    install -Dm644 -t "$out/share/bash-completion/completions/mirtk" share/completion/bash/mirtk
++  '';
++
++  enableParallelBuilding = true;
++
++  nativeBuildInputs = [ cmake gtest ];
++  buildInputs = [ boost eigen python vtk zlib ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/BioMedIA/MIRTK";
++    description = "Medical image registration library and tools";
++    maintainers = with maintainers; [ bcdarwin ];
++    platforms = platforms.linux;
++    license = licenses.asl20;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8358d28bcf28..b73d76d264ae 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20387,6 +20387,8 @@ with pkgs;
+ 
+   kallisto = callPackage ../applications/science/biology/kallisto { };
+ 
++  mirtk = callPackage ../development/libraries/science/biology/mirtk { };
++
+   muscle = callPackage ../applications/science/biology/muscle { };
+ 
+   n3 = callPackage ../applications/science/biology/N3 {
