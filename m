@@ -1,37 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python: breathe: 4.9.1 -> 4.10.0
-Date: Mon, 13 Aug 2018 09:05:59 +0000
-Message-ID: <44973.patch.d962411a3451@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python: BTrees: 4.5.0 -> 4.5.1
+Date: Mon, 13 Aug 2018 09:06:00 +0000
+Message-ID: <44973.patch.75683a6eb876@nixpkgs.nixlore.dev>
 In-Reply-To: <44973@nixpkgs.nixlore.dev>
 References: <44973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/d962411a3451625e52c024a8d7e0e1e8003e7c81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/75683a6eb87669bf68cdac54d8379dcf7f5548c9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/breathe/default.nix | 4 ++--
+ pkgs/development/python-modules/btrees/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/breathe/default.nix b/pkgs/development/python-modules/breathe/default.nix
-index a76b7b2611bd..645f75eb3236 100644
---- a/pkgs/development/python-modules/breathe/default.nix
-+++ b/pkgs/development/python-modules/breathe/default.nix
-@@ -1,12 +1,12 @@
- { lib, fetchPypi, buildPythonPackage, docutils, six, sphinx, isPy3k }:
+diff --git a/pkgs/development/python-modules/btrees/default.nix b/pkgs/development/python-modules/btrees/default.nix
+index c031c872da35..c96d305a7f61 100644
+--- a/pkgs/development/python-modules/btrees/default.nix
++++ b/pkgs/development/python-modules/btrees/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
--  version = "4.9.1";
-+  version = "4.10.0";
-   pname = "breathe";
+   pname = "BTrees";
+-  version = "4.5.0";
++  version = "4.5.1";
+ 
+   buildInputs = [ transaction ];
+   propagatedBuildInputs = [ persistent zope_interface ];
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "76e1f3706efeda2610d9a8e7b421d2877ff0654a3fe6d3190a8686536111a684";
-+    sha256 = "e94370b8b607a32d9611ed8246e635f02c21dc6847f04e888a00f66a12694eff";
+-    sha256 = "46b02cb69b26a5238db771ea1955b503df73ecf254bb8063af4c61999fc75b5c";
++    sha256 = "dcc096c3cf92efd6b9365951f89118fd30bc209c9af83bf050a28151a9992786";
    };
  
-   propagatedBuildInputs = [ docutils six sphinx ];
+   meta = with stdenv.lib; {
