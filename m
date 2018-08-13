@@ -1,15 +1,15 @@
-From: "cfhammill" <cfhammill@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed to install cabal2nix from nixpkgs-18.09pre148461.bf1b50cbc8f
-Date: Mon, 13 Aug 2018 13:46:49 +0000
-Message-ID: <44957.c412523481@nixpkgs.nixlore.dev>
-In-Reply-To: <44957@nixpkgs.nixlore.dev>
-References: <44957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: allow patches to fix Cargo.lock
+Date: Mon, 13 Aug 2018 13:59:26 +0000
+Message-ID: <44967.c412527711@nixpkgs.nixlore.dev>
+In-Reply-To: <44967@nixpkgs.nixlore.dev>
+References: <44967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44957#issuecomment-412523481
-X-GitHub-Login: cfhammill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44967#issuecomment-412527711
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, thanks @srhb!
+Oh good point! For https://github.com/NixOS/nixpkgs/pull/44981 I've just checked this with `rustracer`, it looks like it's OK :) (sorry for the delay, it looks like my internet connection didn't want to download the registry without failing…)
