@@ -1,36 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python: m2r: 0.1.15 -> 0.2.0
-Date: Mon, 13 Aug 2018 09:06:32 +0000
-Message-ID: <44973.patch.430fb0d9760b@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python: marshmallow: 2.15.3 -> 2.15.4
+Date: Mon, 13 Aug 2018 09:06:33 +0000
+Message-ID: <44973.patch.00c912661e33@nixpkgs.nixlore.dev>
 In-Reply-To: <44973@nixpkgs.nixlore.dev>
 References: <44973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/430fb0d9760b8ffbac0ee94a1702dae72d69a124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/00c912661e332c2cea68333ab499605c316d0392
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/m2r/default.nix | 4 ++--
+ pkgs/development/python-modules/marshmallow/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/m2r/default.nix b/pkgs/development/python-modules/m2r/default.nix
-index 4cb7744f3d92..8b1618515c82 100644
---- a/pkgs/development/python-modules/m2r/default.nix
-+++ b/pkgs/development/python-modules/m2r/default.nix
-@@ -2,11 +2,11 @@
-   mistune, docutils } :
+diff --git a/pkgs/development/python-modules/marshmallow/default.nix b/pkgs/development/python-modules/marshmallow/default.nix
+index 242244726e52..20543faeb16b 100644
+--- a/pkgs/development/python-modules/marshmallow/default.nix
++++ b/pkgs/development/python-modules/marshmallow/default.nix
+@@ -4,7 +4,7 @@
+ 
  buildPythonPackage rec {
-   pname = "m2r";
--  version = "0.1.15";
-+  version = "0.2.0";
+   pname = "marshmallow";
+-  version = "2.15.3";
++  version = "2.15.4";
+ 
+   meta = {
+     homepage = "https://github.com/marshmallow-code/marshmallow";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1c358d8bf21ff70e569968d604a0e3c9b05fe01b5f362389235e97bc7c0cd542";
-+    sha256 = "b64ee5ac870311a69967fe787be8607df67b02a329f0fc76c8bf477336a99c78";
+-    sha256 = "171f409d48b44786b7df2793cbd7f1a9062f0fe2c14d547da536b5010f671ade";
++    sha256 = "0f3776aa5b5405f6000c9304841abe6d4d708bb08207fc89a5ecd86622ec9e54";
    };
  
-   propagatedBuildInputs = [ mistune docutils ];
+   propagatedBuildInputs = [ dateutil simplejson ];
