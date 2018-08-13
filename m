@@ -1,40 +1,27 @@
-From: "billksun" <billksun@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Visual Studio Code C# Extension cannot find Mono
-Date: Mon, 13 Aug 2018 22:26:23 +0000
-Message-ID: <44999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xsecurelock: git-2018-07-10 -> 1.0
+Date: Mon, 13 Aug 2018 22:49:36 +0000
+Message-ID: <44998.rc209783546@nixpkgs.nixlore.dev>
+In-Reply-To: <44998.patch.9862072e99cd@nixpkgs.nixlore.dev>
+References: <44998@nixpkgs.nixlore.dev> <44998.patch.9862072e99cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44999
-X-GitHub-Login: billksun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44998#discussion_r209783546
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-After installing the C# extension in Visual Studio Code and launching a C# project, the OmniSharp log will display the following message and error out after a timeout period:
+> diff --git a/pkgs/tools/X11/xsecurelock/default.nix b/pkgs/tools/X11/xsecurelock/default.nix
+> @@ -3,13 +3,14 @@
+> [...]
+> +  version = "1.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "google";
+>      repo = "xsecurelock";
+> -    rev = "0fa0d7dd87a4cc4bdb402323f95c3fcacc6f5049";
+> -    sha256 = "071b3gslszql1mgabs53r82jgbk9mn263m5v6adskfxbkamks8g0";
+> +    rev = "c11afd6688518eaa657f35e74316c4ed741e8bf9";
 
-`
-/home/bill/.vscode/extensions/ms-vscode.csharp-1.15.2/.omnisharp/1.30.1/bin/mono.linux-x86_64: No such file or directory
-`
-
-### Steps to reproduce
-
-1. Install `vscode`
-2. Install `dotnet-sdk`
-3. Install the C# extension from the built-in extension manager
-4. Start a C# project
-5. Open a .cs file and observe the "No such file or directory" message in the "Output" pane, under  "OmniSharp Log"
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.17.11, NixOS, 18.09pre149044.6afd19e699c (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.09pre149044.6afd19e699c"`
- - channels(bill): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/44999
+How about `rev = "v${version}";`?
