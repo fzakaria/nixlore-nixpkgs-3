@@ -1,49 +1,32 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/26] dcraw: fix build on Darwin
-Date: Mon, 13 Aug 2018 23:52:21 +0000
-Message-ID: <45000.patch.85c43675d090@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/26] firefoxWrapper: Fail if deprecated enableVLC option exists
+Date: Mon, 13 Aug 2018 23:52:22 +0000
+Message-ID: <45000.patch.feee2235b529@nixpkgs.nixlore.dev>
 In-Reply-To: <45000@nixpkgs.nixlore.dev>
 References: <45000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45000/commits/85c43675d0908ec289fa808047e29356449bd674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45000/commits/feee2235b52930511cbba6495b49e8cf8dc557f3
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/dcraw/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/browsers/firefox/wrapper.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/tools/graphics/dcraw/default.nix b/pkgs/tools/graphics/dcraw/default.nix
-index dd81c3e4ecc0..e4ceff36f92a 100644
---- a/pkgs/tools/graphics/dcraw/default.nix
-+++ b/pkgs/tools/graphics/dcraw/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, libjpeg, lcms2, gettext, jasper }:
-+{stdenv, fetchurl, libjpeg, lcms2, gettext, jasper, libiconv }:
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+index d2e7c59faff8..38d596480328 100644
+--- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
++++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+@@ -43,6 +43,9 @@ let
  
- stdenv.mkDerivation rec {
-   name = "dcraw-9.28.0";
-@@ -8,15 +8,18 @@ stdenv.mkDerivation rec {
-     sha256 = "1fdl3xa1fbm71xzc3760rsjkvf0x5jdjrvdzyg2l9ka24vdc7418";
-   };
- 
-+  nativeBuildInputs = stdenv.lib.optional stdenv.isDarwin libiconv;
-   buildInputs = [ libjpeg lcms2 gettext jasper ];
- 
-   patchPhase = ''
--    sed -i -e s@/usr/local@$out@ install
-+    substituteInPlace install \
-+      --replace 'prefix=/usr/local' 'prefix=$out' \
-+      --replace gcc '$CC'
-   '';
- 
-   buildPhase = ''
-     mkdir -p $out/bin
--    sh install
-+    sh -e install
-   '';
- 
-   meta = {
+       plugins =
+         assert !(jre && icedtea);
++        if builtins.hasAttr "enableVLC" cfg
++        then throw "The option \"${browserName}.enableVLC\" has been removed since Firefox no longer supports npapi plugins"
++        else
+         ([ ]
+           ++ lib.optional enableAdobeFlash flashplayer
+           ++ lib.optional (cfg.enableDjvu or false) (djview4)
