@@ -1,93 +1,19 @@
-From: "Andy Chun @noneucat" <andy@lolc.at>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mimic: init at 1.2.0.2
-Date: Mon, 13 Aug 2018 02:25:26 +0000
-Message-ID: <44961.patch.69e96f65ed8a@nixpkgs.nixlore.dev>
-In-Reply-To: <44961@nixpkgs.nixlore.dev>
-References: <44961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/thermald: add manual config generation
+Date: Mon, 13 Aug 2018 02:26:52 +0000
+Message-ID: <44923.c412393196@nixpkgs.nixlore.dev>
+In-Reply-To: <44923@nixpkgs.nixlore.dev>
+References: <44923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44961/commits/69e96f65ed8a53c1036bbed4692635a0caae8b8a
-X-GitHub-Login: fx-chun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44923#issuecomment-412393196
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix           |  5 ++++
- pkgs/applications/audio/mimic/default.nix | 35 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  4 +++
- 3 files changed, 44 insertions(+)
- create mode 100644 pkgs/applications/audio/mimic/default.nix
+I'm not sure if it's worth adding almost 40 options for the small number of people that will actually use them. NixOS evaluation time is still about linear in the amount of options, and as long as that's not resolved I think it would be wise not to use options for every single thing. Although, probably in the long term we shouldn't refrain from adding lots of options for things. But we have no idea how long it will be until somebody comes up with a solution to the evaluation time problem (I've been thinking about it myself for a while now, I have an idea, but no implementation yet).
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ab9b6d76465f..441f4bc50bb2 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2877,6 +2877,11 @@
-     github = "nocoolnametom";
-     name = "Tom Doggett";
-   };
-+  noneucat = {
-+    email = "andy@lolc.at";
-+    github = "noneucat";
-+    name = "Andy Chun";
-+  };
-   notthemessiah = {
-     email = "brian.cohen.88@gmail.com";
-     github = "notthemessiah";
-diff --git a/pkgs/applications/audio/mimic/default.nix b/pkgs/applications/audio/mimic/default.nix
-new file mode 100644
-index 000000000000..a4cd0c944dc2
---- /dev/null
-+++ b/pkgs/applications/audio/mimic/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, autoreconfHook, fetchFromGitHub, pkgconfig
-+, alsaLib, libtool, icu
-+, pulseaudioSupport ? true, libpulseaudio }:
-+
-+stdenv.mkDerivation rec {
-+  name = "mimic-${version}";
-+  version = "1.2.0.2";
-+
-+  src = fetchFromGitHub {
-+    rev = version;
-+    repo = "mimic";
-+    owner = "MycroftAI";
-+    sha256 = "1wkpbwk88lsahzkc7pzbznmyy0lc02vsp0vkj8f1ags1gh0lc52j";
-+  };
-+
-+  nativeBuildInputs = [ 
-+    autoreconfHook
-+    pkgconfig
-+  ];
-+
-+  buildInputs = [
-+    alsaLib
-+    libtool
-+    icu 
-+  ] ++ stdenv.lib.optional pulseaudioSupport libpulseaudio;
-+
-+  meta = {
-+    description = "Mycroft's TTS engine, based on CMU's Flite (Festival Lite)";
-+    homepage = https://mimic.mycroft.ai/; 
-+    license = stdenv.lib.licenses.free;
-+    platforms = stdenv.lib.platforms.linux;
-+    maintainers = [ stdenv.lib.maintainers.noneucat ]; 
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 73d0fcb0a6a0..a478feee6fb4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17277,6 +17277,10 @@ with pkgs;
- 
-   minitube = libsForQt5.callPackage ../applications/video/minitube { };
- 
-+  mimic = callPackage ../applications/audio/mimic { 
-+    pulseaudioSupport = config.pulseaudio or false;
-+  };
-+
-   mimms = callPackage ../applications/audio/mimms {};
- 
-   meh = callPackage ../applications/graphics/meh {};
+As an alternative, see how I use a single option to represent the whole config in  https://github.com/NixOS/nixpkgs/pull/41467, and then use this to generate a syntactically valid config file. This has the advantage of only using one option and not needing NixOS module adjustments with new versions, but the disadvantage of not being able to check for valid config settings with the module system. What still can be done is to use the package itself to check for valid config settings at build time (by running it with some config check option, if supported).
+
+@Vodurden What do you think about this? I'm fine with either adding all the options or doing it the alternate way. I'll start reviewing the code after this is cleared up.
