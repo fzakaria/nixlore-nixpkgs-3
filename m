@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python: cairocffi: 0.8.1 -> 0.9.0
-Date: Mon, 13 Aug 2018 09:06:02 +0000
-Message-ID: <44973.patch.4fc5ebd1d03c@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python: certifi: 2018.4.16 -> 2018.8.13
+Date: Mon, 13 Aug 2018 09:06:03 +0000
+Message-ID: <44973.patch.e2b4a7a9e8a4@nixpkgs.nixlore.dev>
 In-Reply-To: <44973@nixpkgs.nixlore.dev>
 References: <44973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/4fc5ebd1d03c6fa2c598226d16fe139b6f29c44f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/e2b4a7a9e8a4fec7bac648b2b28e0a9ede4d206a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cairocffi/default.nix | 4 ++--
+ pkgs/development/python-modules/certifi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cairocffi/default.nix b/pkgs/development/python-modules/cairocffi/default.nix
-index 13d00d0529c0..39799daca215 100644
---- a/pkgs/development/python-modules/cairocffi/default.nix
-+++ b/pkgs/development/python-modules/cairocffi/default.nix
-@@ -17,11 +17,11 @@
+diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
+index 3bc686121cf0..429fd47f72e0 100644
+--- a/pkgs/development/python-modules/certifi/default.nix
++++ b/pkgs/development/python-modules/certifi/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "cairocffi";
--  version = "0.8.1";
-+  version = "0.9.0";
+   pname = "certifi";
+-  version = "2018.4.16";
++  version = "2018.8.13";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0y373vafv7q35msg7gqdn7niifr3j4j4n070hflxshahs59irss7";
-+    sha256 = "15386c3a9e08823d6826c4491eaccc7b7254b1dc587a3b9ce60c350c3f990337";
+-    sha256 = "13e698f54293db9f89122b0581843a782ad0934a4fe0172d2a980ba77fc61bb7";
++    sha256 = "4c1d68a1408dd090d2f3a869aa94c3947cc1d967821d1ed303208c9f41f0f2f4";
    };
  
-   LC_ALL = "en_US.UTF-8";
+   meta = {
