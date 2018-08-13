@@ -1,38 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python: pylint: 2.0.1 -> 2.1.1
-Date: Mon, 13 Aug 2018 09:07:02 +0000
-Message-ID: <44973.patch.99ae554b9ac0@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python: PyLTI: 0.6.0 -> 0.7.0
+Date: Mon, 13 Aug 2018 09:07:03 +0000
+Message-ID: <44973.patch.555e3ed26442@nixpkgs.nixlore.dev>
 In-Reply-To: <44973@nixpkgs.nixlore.dev>
 References: <44973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/99ae554b9ac023daf368306726d8cef8af32d652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/555e3ed264426cf3fe5e303673d3c6a4efe2cdbd
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylint/default.nix | 4 ++--
+ pkgs/development/python-modules/pylti/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
-index 0156e92738a3..c9a44548c142 100644
---- a/pkgs/development/python-modules/pylint/default.nix
-+++ b/pkgs/development/python-modules/pylint/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/development/python-modules/pylti/default.nix b/pkgs/development/python-modules/pylti/default.nix
+index 600d6406405d..32cef1e5da8a 100644
+--- a/pkgs/development/python-modules/pylti/default.nix
++++ b/pkgs/development/python-modules/pylti/default.nix
+@@ -22,7 +22,7 @@
  
  buildPythonPackage rec {
-   pname = "pylint";
--  version = "2.0.1";
-+  version = "2.1.1";
+   pname = "PyLTI";
+-  version = "0.6.0";
++  version = "0.7.0";
  
-   disabled = pythonOlder "3.4";
+   disabled = !isPy27;
+ 
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "2c90a24bee8fae22ac98061c896e61f45c5b73c2e0511a4bf53f99ba56e90434";
-+    sha256 = "31142f764d2a7cd41df5196f9933b12b7ee55e73ef12204b648ad7e556c119fb";
+-    sha256 = "b3203c5d0d8a527c092518d82d312757c036055ff628023985ab615ef471e602";
++    sha256 = "80938a235b1ab390f6889a95237d087ea7adde5cc50fcae9c80c49898e8ee78e";
    };
  
-   checkInputs = [ pytest pytestrunner pytest_xdist pyenchant ];
+   meta = {
