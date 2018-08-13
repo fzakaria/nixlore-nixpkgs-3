@@ -1,36 +1,31 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python: voluptuous: 0.11.1 -> 0.11.5
-Date: Mon, 13 Aug 2018 09:07:29 +0000
-Message-ID: <44973.patch.5dbc860c1fa6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python packages set: last major updates before branch off
+Date: Mon, 13 Aug 2018 09:21:06 +0000
+Message-ID: <44973.c412458341@nixpkgs.nixlore.dev>
 In-Reply-To: <44973@nixpkgs.nixlore.dev>
 References: <44973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/5dbc860c1fa661e7f19d04dea70b5631dc6450fa
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973#issuecomment-412458341
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/voluptuous/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44973&attempt_id=cd2f008a-cf70-4160-98f3-e73c63a00b13)
 
-diff --git a/pkgs/development/python-modules/voluptuous/default.nix b/pkgs/development/python-modules/voluptuous/default.nix
-index 0d4f250509f0..b45a46b3a839 100644
---- a/pkgs/development/python-modules/voluptuous/default.nix
-+++ b/pkgs/development/python-modules/voluptuous/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "voluptuous";
--  version = "0.11.1";
-+  version = "0.11.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "af7315c9fa99e0bfd195a21106c82c81619b42f0bd9b6e287b797c6b6b6a9918";
-+    sha256 = "567a56286ef82a9d7ae0628c5842f65f516abcb496e74f3f59f1d7b28df314ef";
-   };
- 
-   checkInputs = [ nose ];
+Attempted: python
+
+Partial log (click to expand)
+```
+  /nix/store/r8n9l8cxdmnvahm3h76m9bf0y5fm0h55-python-2.7.15
+  /nix/store/rycmzlalw7gih1npk2dhar7kwp1f1mk1-ncurses-6.1
+copying path '/nix/store/pj2gs9jp7z3ns0v25dw77ydzawcg2apj-gdbm-1.17' from 'https://cache.nixos.org'...
+copying path '/nix/store/fql8cz28sm4a1w2qpzy26k4xqpymh90a-db-5.3.28' from 'https://cache.nixos.org'...
+copying path '/nix/store/rycmzlalw7gih1npk2dhar7kwp1f1mk1-ncurses-6.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/5qfl3hfyp9cpwld74f08w7faz0n4mml7-openssl-1.0.2o' from 'https://cache.nixos.org'...
+copying path '/nix/store/jq58dn2x7c5amw3rlnl5gw7l2hpabhgr-readline-6.3p08' from 'https://cache.nixos.org'...
+copying path '/nix/store/40idmwqa3cr0kmwsci8373rva2whh9c2-sqlite-3.24.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/r8n9l8cxdmnvahm3h76m9bf0y5fm0h55-python-2.7.15' from 'https://cache.nixos.org'...
+/nix/store/r8n9l8cxdmnvahm3h76m9bf0y5fm0h55-python-2.7.15
+```
