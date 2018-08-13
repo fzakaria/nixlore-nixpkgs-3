@@ -1,33 +1,30 @@
 From: "Jake Waksbaum" <jake.waksbaum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/26] ntl: Add darwin support
-Date: Mon, 13 Aug 2018 23:52:35 +0000
-Message-ID: <45000.patch.1bfbe76772b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/26] Mark gf2x as supported on darwin
+Date: Mon, 13 Aug 2018 23:52:36 +0000
+Message-ID: <45000.patch.42a0d36fdbf3@nixpkgs.nixlore.dev>
 In-Reply-To: <45000@nixpkgs.nixlore.dev>
 References: <45000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45000/commits/1bfbe76772b731770ec9fb70db780a53371f7b2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45000/commits/42a0d36fdbf32688060e500748d28e3117fa3909
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ntl/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/libraries/gf2x/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/ntl/default.nix b/pkgs/development/libraries/ntl/default.nix
-index ab50cf1e17ca..96d3be41235a 100644
---- a/pkgs/development/libraries/ntl/default.nix
-+++ b/pkgs/development/libraries/ntl/default.nix
-@@ -20,6 +20,10 @@ stdenv.mkDerivation rec {
-     sha256 = "04avzmqflx2a33n7v9jj32g83p7m6z712fg1mw308jk5ca2qp489";
+diff --git a/pkgs/development/libraries/gf2x/default.nix b/pkgs/development/libraries/gf2x/default.nix
+index 0d0fa0b2ca5d..8c2e29231dca 100644
+--- a/pkgs/development/libraries/gf2x/default.nix
++++ b/pkgs/development/libraries/gf2x/default.nix
+@@ -14,6 +14,6 @@ stdenv.mkDerivation rec {
+     homepage = http://gf2x.gforge.inria.fr;
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ raskin ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
    };
- 
-+  patchPhase = stdenv.lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace DoConfig --replace g++ c++
-+  '';
-+
-   buildInputs = [
-     gmp
-   ];
+ }
