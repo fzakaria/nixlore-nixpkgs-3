@@ -1,15 +1,15 @@
-From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lib-lxqt fails with error: expected primary-expression before 'const'
-Date: Mon, 13 Aug 2018 20:38:21 +0000
-Message-ID: <43272.closed.1534192701@nixpkgs.nixlore.dev>
-In-Reply-To: <43272@nixpkgs.nixlore.dev>
-References: <43272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libphonenumber: init at 8.9.9
+Date: Mon, 13 Aug 2018 23:04:57 +0000
+Message-ID: <43397.merged.1534201497@nixpkgs.nixlore.dev>
+In-Reply-To: <43397@nixpkgs.nixlore.dev>
+References: <43397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43272
-X-GitHub-Login: colonelpanic8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43397
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 78b4d9ac807bd75b2ee9d616045b8006afec5b93.
