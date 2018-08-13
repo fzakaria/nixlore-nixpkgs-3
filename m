@@ -1,84 +1,49 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/26] weechat-xmpp: create proper runtime environment
-Date: Mon, 13 Aug 2018 23:52:20 +0000
-Message-ID: <45000.patch.09e58bc4e71a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/26] dcraw: fix build on Darwin
+Date: Mon, 13 Aug 2018 23:52:21 +0000
+Message-ID: <45000.patch.85c43675d090@nixpkgs.nixlore.dev>
 In-Reply-To: <45000@nixpkgs.nixlore.dev>
 References: <45000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45000/commits/09e58bc4e71a11e674a6aa2a506d8c4024eba5d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45000/commits/85c43675d0908ec289fa808047e29356449bd674
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `weechat-xmpp` plugin requires `pydns` to properly resolve the
-XMPP host. Furthermore it's much easier to use substituteAll rather than
-messing around with substituteInPlace in a patched file.
 ---
- .../instant-messengers/weechat-xmpp/default.nix | 17 ++++++++---------
- .../weechat-xmpp/libpath.patch                  |  2 +-
- pkgs/top-level/all-packages.nix                 |  4 +++-
- 3 files changed, 12 insertions(+), 11 deletions(-)
+ pkgs/tools/graphics/dcraw/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/weechat-xmpp/default.nix b/pkgs/applications/networking/instant-messengers/weechat-xmpp/default.nix
-index 8c7e80b3ff8d..4b92d1212c55 100644
---- a/pkgs/applications/networking/instant-messengers/weechat-xmpp/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/weechat-xmpp/default.nix
+diff --git a/pkgs/tools/graphics/dcraw/default.nix b/pkgs/tools/graphics/dcraw/default.nix
+index dd81c3e4ecc0..e4ceff36f92a 100644
+--- a/pkgs/tools/graphics/dcraw/default.nix
++++ b/pkgs/tools/graphics/dcraw/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, xmpppy }:
-+{ stdenv, fetchFromGitHub, xmpppy, pydns, substituteAll, buildEnv }:
+-{stdenv, fetchurl, libjpeg, lcms2, gettext, jasper }:
++{stdenv, fetchurl, libjpeg, lcms2, gettext, jasper, libiconv }:
  
- stdenv.mkDerivation {
-   name = "weechat-jabber-2017-08-30";
-@@ -15,15 +15,14 @@ stdenv.mkDerivation {
-     cp jabber.py $out/share/jabber.py
-   '';
- 
--  buildInputs = [ xmpppy ];
--
--  postPatch = ''
--    substituteInPlace jabber.py \
--      --replace "__NIX_OUTPUT__" "${xmpppy}/lib/python2.7/site-packages"
--  '';
--
-   patches = [
--    ./libpath.patch
-+    (substituteAll {
-+      src = ./libpath.patch;
-+      env = "${buildEnv {
-+        name = "weechat-xmpp-env";
-+        paths = [ pydns xmpppy ];
-+      }}/lib/python2.7/site-packages";
-+    })
-   ];
- 
-   meta = with stdenv.lib; {
-diff --git a/pkgs/applications/networking/instant-messengers/weechat-xmpp/libpath.patch b/pkgs/applications/networking/instant-messengers/weechat-xmpp/libpath.patch
-index d3faab33a8e5..372c83944a27 100644
---- a/pkgs/applications/networking/instant-messengers/weechat-xmpp/libpath.patch
-+++ b/pkgs/applications/networking/instant-messengers/weechat-xmpp/libpath.patch
-@@ -8,7 +8,7 @@ index 27006a3..e53c2c0 100644
-  
- +import sys
- +
--+sys.path.append('__NIX_OUTPUT__')
-++sys.path.append('@env@')
- +
- +
-  import_ok = True
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 09fb1ff28c9d..7d95390cc432 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18982,7 +18982,9 @@ with pkgs;
-     inherit (luaPackages) cjson;
+ stdenv.mkDerivation rec {
+   name = "dcraw-9.28.0";
+@@ -8,15 +8,18 @@ stdenv.mkDerivation rec {
+     sha256 = "1fdl3xa1fbm71xzc3760rsjkvf0x5jdjrvdzyg2l9ka24vdc7418";
    };
  
--  weechat-xmpp = callPackage ../applications/networking/instant-messengers/weechat-xmpp {};
-+  weechat-xmpp = callPackage ../applications/networking/instant-messengers/weechat-xmpp {
-+    inherit (pythonPackages) pydns;
-+  };
++  nativeBuildInputs = stdenv.lib.optional stdenv.isDarwin libiconv;
+   buildInputs = [ libjpeg lcms2 gettext jasper ];
  
-   westonLite = weston.override {
-     pango = null;
+   patchPhase = ''
+-    sed -i -e s@/usr/local@$out@ install
++    substituteInPlace install \
++      --replace 'prefix=/usr/local' 'prefix=$out' \
++      --replace gcc '$CC'
+   '';
+ 
+   buildPhase = ''
+     mkdir -p $out/bin
+-    sh install
++    sh -e install
+   '';
+ 
+   meta = {
