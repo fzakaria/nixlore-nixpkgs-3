@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python: junos-eznc: 2.1.8 -> 2.1.9
-Date: Mon, 13 Aug 2018 09:06:26 +0000
-Message-ID: <44973.patch.660d04b657dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python: jupyterlab: 0.33.7 -> 0.33.10
+Date: Mon, 13 Aug 2018 09:06:27 +0000
+Message-ID: <44973.patch.1e3880dd0ba4@nixpkgs.nixlore.dev>
 In-Reply-To: <44973@nixpkgs.nixlore.dev>
 References: <44973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/660d04b657dd77c8fe348994a534a5c662323a2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/1e3880dd0ba4aefc5514d1220c1023bae3e07a6e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/junos-eznc/default.nix | 4 ++--
+ pkgs/development/python-modules/jupyterlab/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/junos-eznc/default.nix b/pkgs/development/python-modules/junos-eznc/default.nix
-index f72bec57e90b..fb34f4696eee 100644
---- a/pkgs/development/python-modules/junos-eznc/default.nix
-+++ b/pkgs/development/python-modules/junos-eznc/default.nix
-@@ -15,11 +15,11 @@
- 
+diff --git a/pkgs/development/python-modules/jupyterlab/default.nix b/pkgs/development/python-modules/jupyterlab/default.nix
+index e47fdfa15ba2..1ac5e85c4041 100644
+--- a/pkgs/development/python-modules/jupyterlab/default.nix
++++ b/pkgs/development/python-modules/jupyterlab/default.nix
+@@ -1,12 +1,12 @@
+ { lib, buildPythonPackage, isPy3k, fetchPypi, ipython_genutils, jupyterlab_launcher, notebook }:
  buildPythonPackage rec {
-   pname = "junos-eznc";
--  version = "2.1.8";
-+  version = "2.1.9";
+   pname = "jupyterlab";
+-  version = "0.33.7";
++  version = "0.33.10";
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "daa62e5abfc66ef12e4fb43a1c264673e662e6f2d937cd10666c1c6dcf2ac6ac";
-+    sha256 = "a6729c35efd764e1f22457b72898bba554986466306ad29ad2d0bb071e997093";
+-    sha256 = "ab9f7bcbc3b4e107897f368aa0527cdc1b4ccf0c370e218ae03ac1d75fac261c";
++    sha256 = "2f9147a2085541118923a71700733ecd1067630b4bc7d8be0ae8d0f9d8131bd9";
    };
  
- 
+   propagatedBuildInputs = [
