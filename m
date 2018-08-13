@@ -1,40 +1,31 @@
-From: "Ben Challenor" <ben@challenor.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xsecurelock: git-2018-07-10 -> 1.0
-Date: Mon, 13 Aug 2018 21:49:06 +0000
-Message-ID: <44998.patch.9862072e99cd@nixpkgs.nixlore.dev>
-In-Reply-To: <44998@nixpkgs.nixlore.dev>
-References: <44998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ntl: darwin support
+Date: Mon, 13 Aug 2018 21:59:03 +0000
+Message-ID: <44995.c412679442@nixpkgs.nixlore.dev>
+In-Reply-To: <44995@nixpkgs.nixlore.dev>
+References: <44995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44998/commits/9862072e99cdd9845ec07c47130998312374da65
-X-GitHub-Login: bchallenor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44995#issuecomment-412679442
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/xsecurelock/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44995&attempt_id=cd65e0b7-e0c1-4900-8190-2f9e98cba531)
 
-diff --git a/pkgs/tools/X11/xsecurelock/default.nix b/pkgs/tools/X11/xsecurelock/default.nix
-index 176b9fa0068a..c252894dbfec 100644
---- a/pkgs/tools/X11/xsecurelock/default.nix
-+++ b/pkgs/tools/X11/xsecurelock/default.nix
-@@ -3,13 +3,14 @@
- , pamtester, xscreensaver }:
- 
- stdenv.mkDerivation rec {
--  name = "xsecurelock-git-2018-07-10";
-+  name = "xsecurelock-${version}";
-+  version = "1.0";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "xsecurelock";
--    rev = "0fa0d7dd87a4cc4bdb402323f95c3fcacc6f5049";
--    sha256 = "071b3gslszql1mgabs53r82jgbk9mn263m5v6adskfxbkamks8g0";
-+    rev = "v${version}";
-+    sha256 = "0k135hnfnn1j82wvc03b8jkq06wws1xk325x5m25ps6xwsn725sw";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+Attempted: ntl
+
+Partial log (click to expand)
+```
+more information, such as the ld(1) and ld.so(8) manual pages.
+----------------------------------------------------------------------
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/drh3kg93fap416k2xb4v1b1xi5hlvkb3-ntl-11.2.1
+shrinking /nix/store/drh3kg93fap416k2xb4v1b1xi5hlvkb3-ntl-11.2.1/lib/libntl.so.38.0.0
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/drh3kg93fap416k2xb4v1b1xi5hlvkb3-ntl-11.2.1/lib
+patching script interpreter paths in /nix/store/drh3kg93fap416k2xb4v1b1xi5hlvkb3-ntl-11.2.1
+checking for references to /build in /nix/store/drh3kg93fap416k2xb4v1b1xi5hlvkb3-ntl-11.2.1...
+/nix/store/drh3kg93fap416k2xb4v1b1xi5hlvkb3-ntl-11.2.1
+```
