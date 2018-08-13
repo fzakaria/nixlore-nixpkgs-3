@@ -1,78 +1,109 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos module: add priority for locations
-Date: Mon, 13 Aug 2018 20:30:49 +0000
-Message-ID: <44994.patch.e205e981ac9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nextcloud: incorporate improvements from #44839
+Date: Mon, 13 Aug 2018 20:30:50 +0000
+Message-ID: <44994.patch.9bdd7afc28c8@nixpkgs.nixlore.dev>
 In-Reply-To: <44994@nixpkgs.nixlore.dev>
 References: <44994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44994/commits/e205e981ac9a62f1895e6be4920ec9c5b182182e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44994/commits/9bdd7afc28c81ba9f7d56b5c0b7621bedc92b587
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Locations need an order because nginx will try to match them in the order
-they appear in the config file. This reuses the sortProperties function
-that is also used by the module system for `mkOrder` uses.
----
- .../services/web-servers/nginx/default.nix      | 17 ++++++++++++++---
- .../web-servers/nginx/location-options.nix      | 10 ++++++++++
- 2 files changed, 24 insertions(+), 3 deletions(-)
+Closes #44839
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 355976c4b7cb..82f87952072a 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -230,8 +230,8 @@ let
-         }
-       ''
-   ) virtualHosts);
--  mkLocations = locations: concatStringsSep "\n" (mapAttrsToList (location: config: ''
--    location ${location} {
-+  mkLocations = locations: concatStringsSep "\n" (map (config: ''
-+    location ${config.location} {
-       ${optionalString (config.proxyPass != null && !cfg.proxyResolveWhileRunning)
-         "proxy_pass ${config.proxyPass};"
-       }
-@@ -251,7 +251,18 @@ let
-       ${config.extraConfig}
-       ${optionalString (config.proxyPass != null && cfg.recommendedProxySettings) "include ${recommendedProxyConfig};"}
-     }
--  '') locations);
-+  '') (sortProperties (mapAttrsToList (k: v: v // { location = k; }) locations)));
-+  mkBasicAuth = vhostName: authDef: let
-+    htpasswdFile = pkgs.writeText "${vhostName}.htpasswd" (
-+      concatStringsSep "\n" (mapAttrsToList (user: password: ''
-+        ${user}:{PLAIN}${password}
-+      '') authDef)
-+    );
-+  in ''
-+    auth_basic secured;
-+    auth_basic_user_file ${htpasswdFile};
-+  '';
-+
-   mkHtpasswd = vhostName: authDef: pkgs.writeText "${vhostName}.htpasswd" (
-     concatStringsSep "\n" (mapAttrsToList (user: password: ''
-       ${user}:{PLAIN}${password}
-diff --git a/nixos/modules/services/web-servers/nginx/location-options.nix b/nixos/modules/services/web-servers/nginx/location-options.nix
-index 4c772734a749..9b44433d3845 100644
---- a/nixos/modules/services/web-servers/nginx/location-options.nix
-+++ b/nixos/modules/services/web-servers/nginx/location-options.nix
-@@ -71,6 +71,16 @@ with lib;
-         These lines go to the end of the location verbatim.
-       '';
-     };
-+
-+    priority = mkOption {
-+      type = types.int;
-+      default = 1000;
+Co-authored-by: Janne Heß <janne@hess.ooo>
+---
+ nixos/modules/services/web-apps/nextcloud.nix | 49 ++++++++++++++++++-
+ 1 file changed, 47 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 0284756b9e70..cc68ead4433e 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -6,7 +6,9 @@ let
+   cfg = config.services.nextcloud;
+ 
+   phpOptionsExtensions = ''
+-    extension = ${pkgs.php71Packages.apcu}/lib/php/extensions/apcu.so
++    ${optionalString cfg.caching.apcu "extension=${pkgs.php71Packages.apcu}/lib/php/extensions/apcu.so"}
++    ${optionalString cfg.caching.redis "extension=${pkgs.php71Packages.redis}/lib/php/extensions/redis.so"}
++    ${optionalString cfg.caching.memcached "extension=${pkgs.php71Packages.memcached}/lib/php/extensions/memcached.so"}
+     zend_extension = opcache.so
+     opcache.enable = 1
+   '';
+@@ -66,6 +68,15 @@ in {
+ 
+     nginx.enable = mkEnableOption "nginx vhost management";
+ 
++    webfinger = mkOption {
++      type = types.bool;
++      default = false;
 +      description = ''
-+        Order of this location block in relation to the others in the vhost.
-+        The semantics are the same as with `lib.mkOrder`. Smaller values have
-+        a greater priority.
++        Enable this option if you plan on using the webfinger plugin.
++        The appropriate nginx rewrite rules will be added to your configuration.
 +      '';
 +    };
++
+     phpOptions = mkOption {
+       type = types.attrsOf types.str;
+       default = {
+@@ -130,6 +141,34 @@ in {
+         description = "Admin Password";
+       };
+     };
++
++    caching = {
++      apcu = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to load the APCu module into PHP.
++        '';
++      };
++      redis = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to load the Redis module into PHP.
++          You still need to enable Redis in your config.php.
++          See https://docs.nextcloud.com/server/13/admin_manual/configuration_server/caching_configuration.html
++        '';
++      };
++      memcached = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to load the Memcached module into PHP.
++          You still need to enable Memcached in your config.php.
++          See https://docs.nextcloud.com/server/13/admin_manual/configuration_server/caching_configuration.html
++        '';
++      };
++    };
    };
- }
  
+   config = mkIf cfg.enable (mkMerge [
+@@ -152,7 +191,8 @@ in {
+               ],
+               'datadirectory' => '${cfg.home}/data',
+               'skeletondirectory' => '${cfg.skeletonDirectory}',
+-              'memcache.local' => '\OC\Memcache\APCu',
++              ${optionalString cfg.caching.apcu "'memcache.local' => '\\OC\\Memcache\\APCu',"}
++              'log_type' => 'syslog',
+             ];
+           '';
+           autoConfig = pkgs.writeText "nextcloud-autoconfig.php" (let acfg = cfg.autoconfig; in ''
+@@ -317,6 +357,11 @@ in {
+               gzip_min_length 256;
+               gzip_proxied expired no-cache no-store private no_last_modified no_etag auth;
+               gzip_types application/atom+xml application/javascript application/json application/ld+json application/manifest+json application/rss+xml application/vnd.geo+json application/vnd.ms-fontobject application/x-font-ttf application/x-web-app-manifest+json application/xhtml+xml application/xml font/opentype image/bmp image/svg+xml image/x-icon text/cache-manifest text/css text/plain text/vcard text/vnd.rim.location.xloc text/vtt text/x-component text/x-cross-domain-policy;
++
++              ${optionalString cfg.webfinger ''
++                rewrite ^/.well-known/host-meta /public.php?service=host-meta last;
++                rewrite ^/.well-known/host-meta.json /public.php?service=host-meta-json last;
++              ''}
+             '';
+           };
+         };
