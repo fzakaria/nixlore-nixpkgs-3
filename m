@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscenegraph: 3.4.0 -> 3.6.2
-Date: Mon, 13 Aug 2018 06:08:23 +0000
-Message-ID: <44942.c412416920@nixpkgs.nixlore.dev>
-In-Reply-To: <44942@nixpkgs.nixlore.dev>
-References: <44942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-gc: init at 0.1.6
+Date: Mon, 13 Aug 2018 06:10:13 +0000
+Message-ID: <44968.c412417180@nixpkgs.nixlore.dev>
+In-Reply-To: <44968@nixpkgs.nixlore.dev>
+References: <44968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44942#issuecomment-412416920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44968#issuecomment-412417180
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44942&attempt_id=5e77437a-4546-4e9c-924b-a56ecc7150b2)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44968&attempt_id=397a5f3f-4127-4437-9c5a-400d42329987)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: openmw
+Attempted: wasm-gc
 
 Partial log (click to expand)
 ```
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/q7zglljw5idpfvyqqn4hq3v5s2dblyrz-wasm-gc-0.1.6
+shrinking /nix/store/q7zglljw5idpfvyqqn4hq3v5s2dblyrz-wasm-gc-0.1.6/bin/wasm-gc
+strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/q7zglljw5idpfvyqqn4hq3v5s2dblyrz-wasm-gc-0.1.6/bin
+patching script interpreter paths in /nix/store/q7zglljw5idpfvyqqn4hq3v5s2dblyrz-wasm-gc-0.1.6
+checking for references to /build in /nix/store/q7zglljw5idpfvyqqn4hq3v5s2dblyrz-wasm-gc-0.1.6...
+/nix/store/q7zglljw5idpfvyqqn4hq3v5s2dblyrz-wasm-gc-0.1.6
 ```
