@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python: elasticsearch: 6.3.0 -> 6.3.1
-Date: Mon, 13 Aug 2018 09:06:09 +0000
-Message-ID: <44973.patch.691270a59470@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python: Flask-PyMongo: 2.0.1 -> 2.1.0
+Date: Mon, 13 Aug 2018 09:06:10 +0000
+Message-ID: <44973.patch.59fafef2e2c1@nixpkgs.nixlore.dev>
 In-Reply-To: <44973@nixpkgs.nixlore.dev>
 References: <44973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/691270a594707a101ea4dc2be2af027ac3584b86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/59fafef2e2c1f83bc19126d63849f41387365794
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/elasticsearch/default.nix | 4 ++--
+ pkgs/development/python-modules/Flask-PyMongo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/elasticsearch/default.nix b/pkgs/development/python-modules/elasticsearch/default.nix
-index 087ca3910c55..6c5ab07db191 100644
---- a/pkgs/development/python-modules/elasticsearch/default.nix
-+++ b/pkgs/development/python-modules/elasticsearch/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/Flask-PyMongo/default.nix b/pkgs/development/python-modules/Flask-PyMongo/default.nix
+index 6a14607ad27f..862fd84c4921 100644
+--- a/pkgs/development/python-modules/Flask-PyMongo/default.nix
++++ b/pkgs/development/python-modules/Flask-PyMongo/default.nix
+@@ -8,11 +8,11 @@
  
- buildPythonPackage (rec {
-   pname = "elasticsearch";
--  version = "6.3.0";
-+  version = "6.3.1";
+ buildPythonPackage rec {
+   pname = "Flask-PyMongo";
+-  version = "2.0.1";
++  version = "2.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "80ff7a1a56920535a9987da333c7e385b2ded27595b6de33860707dab758efbe";
-+    sha256 = "aada5cfdc4a543c47098eb3aca6663848ef5d04b4324935ced441debc11ec98b";
+-    sha256 = "6a02add52ac245064720c2bb8b02074b9a5a0d9498279510ea2a537512fd3fa5";
++    sha256 = "0b99dd99985660ebbc4b34bb44550f88a527cbc573faa01febccce3c4ab28347";
    };
  
-   # Check is disabled because running them destroy the content of the local cluster!
+   checkInputs = [ pytest ];
