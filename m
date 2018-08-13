@@ -1,15 +1,15 @@
-From: "karljs" <karljs@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `cabal2nix` build fails on clean install
-Date: Mon, 13 Aug 2018 22:12:15 +0000
-Message-ID: <44915.closed.1534198335@nixpkgs.nixlore.dev>
-In-Reply-To: <44915@nixpkgs.nixlore.dev>
-References: <44915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsscsi: 0.29 -> 0.30
+Date: Mon, 13 Aug 2018 22:51:38 +0000
+Message-ID: <44742.c412691979@nixpkgs.nixlore.dev>
+In-Reply-To: <44742@nixpkgs.nixlore.dev>
+References: <44742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44915
-X-GitHub-Login: karljs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44742#issuecomment-412691979
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg build lsscsi
