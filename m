@@ -1,31 +1,31 @@
-From: "puckipedia" <puck@puckipedia.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql: use proper path for system-tzdata
-Date: Mon, 13 Aug 2018 02:03:07 +0000
-Message-ID: <44960.patch.69b653273da4@nixpkgs.nixlore.dev>
-In-Reply-To: <44960@nixpkgs.nixlore.dev>
-References: <44960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: 5.1.4 -> 5.1.5 (18.03)
+Date: Mon, 13 Aug 2018 02:06:05 +0000
+Message-ID: <44959.c412390946@nixpkgs.nixlore.dev>
+In-Reply-To: <44959@nixpkgs.nixlore.dev>
+References: <44959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44960/commits/69b653273da4c5723495d2152c98a0cf3f7a0457
-X-GitHub-Login: puckipedia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44959#issuecomment-412390946
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44959&attempt_id=df26eff7-4a25-4dde-9eaa-59734275c712)
 
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 4eb8d717309d..a5c27eb7ec95 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -29,7 +29,7 @@ let
-       "--with-libxml"
-       "--sysconfdir=/etc"
-       "--libdir=$(lib)/lib"
--      "--with-system-tzdata=${tzdata}"
-+      "--with-system-tzdata=${tzdata}/share/zoneinfo"
-       (if stdenv.isDarwin then "--with-uuid=e2fs" else "--with-ossp-uuid")
-     ];
- 
+The following builds were skipped because they don't evaluate on aarch64-linux: dbeaver
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
