@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python: pytest-xdist: 1.22.3 -> 1.22.5
-Date: Mon, 13 Aug 2018 09:07:09 +0000
-Message-ID: <44973.patch.bc8131047e6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python: python-ctags3: 1.2.4 -> 1.3.0
+Date: Mon, 13 Aug 2018 09:07:10 +0000
+Message-ID: <44973.patch.a025deaa0156@nixpkgs.nixlore.dev>
 In-Reply-To: <44973@nixpkgs.nixlore.dev>
 References: <44973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/bc8131047e6a041ff71c3213fe00a5853133aa02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/a025deaa01569c3960764ba8e7c85350923bfbba
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-xdist/default.nix | 4 ++--
+ pkgs/development/python-modules/python-ctags3/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-xdist/default.nix b/pkgs/development/python-modules/pytest-xdist/default.nix
-index 2e88a7654177..34c94d6aacd1 100644
---- a/pkgs/development/python-modules/pytest-xdist/default.nix
-+++ b/pkgs/development/python-modules/pytest-xdist/default.nix
+diff --git a/pkgs/development/python-modules/python-ctags3/default.nix b/pkgs/development/python-modules/python-ctags3/default.nix
+index ba29154df3ad..c37abf7b55f4 100644
+--- a/pkgs/development/python-modules/python-ctags3/default.nix
++++ b/pkgs/development/python-modules/python-ctags3/default.nix
 @@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "pytest-xdist";
--  version = "1.22.3";
-+  version = "1.22.5";
+   pname = "python-ctags3";
+-  version = "1.2.4";
++  version = "1.3.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "48868d1f461122ac8c5fb60487b6da03c0d73dcb06a9d79e06c4eab8ef62a5c3";
-+    sha256 = "3308c4f6221670432d01e0b393b333d77c1fd805532e1d64450e8140855eb51b";
+-    sha256 = "62e1d48a8cd88756767f3f5e3f1b1a81bc84deeb736f0c9480a5b5d066f63c3e";
++    sha256 = "69029185ec70db4180be2b58e9a7245700c7ddcdc9049bf0641448f439112176";
    };
  
-   nativeBuildInputs = [ setuptools_scm ];
+   meta = with lib; {
