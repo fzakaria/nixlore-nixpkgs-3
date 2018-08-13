@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ansible: install man pages
-Date: Mon, 13 Aug 2018 13:25:16 +0000
-Message-ID: <44980.c412516858@nixpkgs.nixlore.dev>
+Date: Mon, 13 Aug 2018 13:26:37 +0000
+Message-ID: <44980.c412517261@nixpkgs.nixlore.dev>
 In-Reply-To: <44980@nixpkgs.nixlore.dev>
 References: <44980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44980#issuecomment-412516858
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44980#issuecomment-412517261
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ansible
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44980&attempt_id=c31e1324-5b11-4c76-a5d5-befebce16f0f)
+
+Attempted: ansible
+
+Partial log (click to expand)
+```
+wrapping `/nix/store/5kayjahwsyxfq6bv2hrmjir5ps3rvb6m-python2.7-ansible-2.6.2/bin/ansible-doc'...
+wrapping `/nix/store/5kayjahwsyxfq6bv2hrmjir5ps3rvb6m-python2.7-ansible-2.6.2/bin/ansible-vault'...
+wrapping `/nix/store/5kayjahwsyxfq6bv2hrmjir5ps3rvb6m-python2.7-ansible-2.6.2/bin/ansible-connection'...
+wrapping `/nix/store/5kayjahwsyxfq6bv2hrmjir5ps3rvb6m-python2.7-ansible-2.6.2/bin/ansible-playbook'...
+wrapping `/nix/store/5kayjahwsyxfq6bv2hrmjir5ps3rvb6m-python2.7-ansible-2.6.2/bin/ansible'...
+wrapping `/nix/store/5kayjahwsyxfq6bv2hrmjir5ps3rvb6m-python2.7-ansible-2.6.2/bin/ansible-galaxy'...
+wrapping `/nix/store/5kayjahwsyxfq6bv2hrmjir5ps3rvb6m-python2.7-ansible-2.6.2/bin/ansible-pull'...
+wrapping `/nix/store/5kayjahwsyxfq6bv2hrmjir5ps3rvb6m-python2.7-ansible-2.6.2/bin/ansible-config'...
+wrapping `/nix/store/5kayjahwsyxfq6bv2hrmjir5ps3rvb6m-python2.7-ansible-2.6.2/bin/ansible-console'...
+wrapping `/nix/store/5kayjahwsyxfq6bv2hrmjir5ps3rvb6m-python2.7-ansible-2.6.2/bin/ansible-inventory'...
+```
