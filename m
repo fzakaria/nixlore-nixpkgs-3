@@ -1,31 +1,41 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gildas: 20180701_a -> 20180801_a
-Date: Mon, 13 Aug 2018 17:27:05 +0000
-Message-ID: <44984.c412598043@nixpkgs.nixlore.dev>
-In-Reply-To: <44984@nixpkgs.nixlore.dev>
-References: <44984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/switch-to-configuration: reload user units
+Date: Mon, 13 Aug 2018 17:53:15 +0000
+Message-ID: <44990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44984#issuecomment-412598043
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44990
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44984&attempt_id=4af439a1-67d2-45c0-bb33-399e53ab14c8)
+###### Motivation for this change
 
-Attempted: gildas
+When rebuilding you have to manually run `systemctl --user
+daemon-reload`. It gathers all authenticated users using
+`loginctl list-user` and runs `daemon-reload` for each of them.
 
-Partial log (click to expand)
-```
-clang-5.0: warning: argument unused during compilation: '-F/nix/store/5p8j04c9hgdygbzj6slx4nh1ciid7nlr-apple-framework-NetFS/Library/Frameworks' [-Wunused-command-line-argument]
-clang-5.0: warning: argument unused during compilation: '-F/nix/store/5p8j04c9hgdygbzj6slx4nh1ciid7nlr-apple-framework-NetFS/Library/Frameworks' [-Wunused-command-line-argument]
-clang-5.0: warning: argument unused during compilation: '-F/nix/store/5apwyjdn9dqq46npmvdp1jf8fyk6li5w-apple-framework-OpenDirectory/Library/Frameworks' [-Wunused-command-line-argument]
-clang-5.0: warning: argument unused during compilation: '-F/nix/store/5apwyjdn9dqq46npmvdp1jf8fyk6li5w-apple-framework-OpenDirectory/Library/Frameworks' [-Wunused-command-line-argument]
-clang-5.0: warning: argument unused during compilation: '-F/nix/store/9p51h2lmp39lpdy2qgw07iijl6l8dwi0-apple-framework-ServiceManagement/Library/Frameworks' [-Wunused-command-line-argument]
-clang-5.0: warning: argument unused during compilation: '-F/nix/store/9p51h2lmp39lpdy2qgw07iijl6l8dwi0-apple-framework-ServiceManagement/Library/Frameworks' [-Wunused-command-line-argument]
-clang-5.0: warning: argument unused during compilation: '-F/nix/store/9gimavq02ja3zv3hv3abvxbgn9aq3vl0-apple-framework-CoreText/Library/Frameworks' [-Wunused-command-line-argument]
-clang-5.0: warning: argument unused during compilation: '-F/nix/store/9gimavq02ja3zv3hv3abvxbgn9aq3vl0-apple-framework-CoreText/Library/Frameworks' [-Wunused-command-line-argument]
-building of '/nix/store/ia3kr99src9ws7adb87b10rmz3kx76kv-gildas-20180801_a.drv' timed out after 1800 seconds
-error: build of '/nix/store/ia3kr99src9ws7adb87b10rmz3kx76kv-gildas-20180801_a.drv' failed
-```
+This is a first step towards a `nixos-rebuild` which is able to reload
+user units from systemd. The entire task is fairly hard, however I
+consider this patch usable as it allows to restart units without running
+`daemon-reload` for each authenticated user.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44990
+base-commit: 849b27c62b64384d69c1bec0ef368225192ca096
