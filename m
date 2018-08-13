@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Python packages set: last major updates before branch off
-Date: Mon, 13 Aug 2018 11:16:48 +0000
-Message-ID: <44973.c412485399@nixpkgs.nixlore.dev>
+Date: Mon, 13 Aug 2018 11:16:49 +0000
+Message-ID: <44973.c412485400@nixpkgs.nixlore.dev>
 In-Reply-To: <44973@nixpkgs.nixlore.dev>
 References: <44973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973#issuecomment-412485399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973#issuecomment-412485400
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44973&attempt_id=0d7dba66-43d1-4447-b4e4-7409a314e43c)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44973&attempt_id=58a05d04-7988-4e9c-a363-321c5efcbcdd)
 
 Attempted: python
 
