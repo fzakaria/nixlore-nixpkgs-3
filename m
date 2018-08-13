@@ -1,17 +1,22 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hydra: 2017-11-21 -> 2018-08-07
-Date: Mon, 13 Aug 2018 20:36:21 +0000
-Message-ID: <44841.c412655117@nixpkgs.nixlore.dev>
-In-Reply-To: <44841@nixpkgs.nixlore.dev>
-References: <44841@nixpkgs.nixlore.dev>
+Date: Mon, 13 Aug 2018 20:39:32 +0000
+Message-ID: <44841.rc209751041@nixpkgs.nixlore.dev>
+In-Reply-To: <44841.patch.7682c2fd61ca@nixpkgs.nixlore.dev>
+References: <44841@nixpkgs.nixlore.dev> <44841.patch.7682c2fd61ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44841#issuecomment-412655117
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44841#discussion_r209751041
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I approve, with one comment and the desire for one other reviewer, since it's Hydra and Hydra is scary. :P 
+> diff --git a/nixos/tests/hydra/default.nix b/nixos/tests/hydra/default.nix
+> @@ -7,9 +7,8 @@ let
+>       { trivial = builtins.derivation {
+>           name = "trivial";
+>           system = "x86_64-linux";
+> -         PATH = coreutils;
 
-Why does the test need these extra systemPackages jq and bash? Shouldn't the module be taking care of that anyway?
+The `with import <nix/config.nix>;` line is then useless. Could you also remove it?
