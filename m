@@ -1,36 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] python: sybil: 1.0.8 -> 1.0.9
-Date: Mon, 13 Aug 2018 09:07:23 +0000
-Message-ID: <44973.patch.83b888eb7990@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python: tox: 3.1.2 -> 3.2.1
+Date: Mon, 13 Aug 2018 09:07:24 +0000
+Message-ID: <44973.patch.19b030543a35@nixpkgs.nixlore.dev>
 In-Reply-To: <44973@nixpkgs.nixlore.dev>
 References: <44973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/83b888eb79907475b03f19b9e33279eb4e435e62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/19b030543a35292190af945e0f28c76ed79015ad
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sybil/default.nix | 4 ++--
+ pkgs/development/python-modules/tox/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sybil/default.nix b/pkgs/development/python-modules/sybil/default.nix
-index 6930cb2a559f..c78016d7296e 100644
---- a/pkgs/development/python-modules/sybil/default.nix
-+++ b/pkgs/development/python-modules/sybil/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/tox/default.nix b/pkgs/development/python-modules/tox/default.nix
+index 7719687f2ea8..1cb9770367a9 100644
+--- a/pkgs/development/python-modules/tox/default.nix
++++ b/pkgs/development/python-modules/tox/default.nix
+@@ -11,7 +11,7 @@
  
- buildPythonApplication rec {
-   pname   = "sybil";
--  version = "1.0.8";
-+  version = "1.0.9";
+ buildPythonPackage rec {
+   pname = "tox";
+-  version = "3.1.2";
++  version = "3.2.1";
+ 
+   buildInputs = [ setuptools_scm ];
+   propagatedBuildInputs = [ packaging pluggy py six virtualenv ];
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1e17e10bac4c56ef5b6752866a7d100f5ae856ff97d805c4d6cac73be80863d3";
-+    sha256 = "41d2f1dba8fd1d8ead5e9b1220b590fab8b0d1ca01d43da08555b1fb08d4d8e8";
+-    sha256 = "9f0cbcc36e08c2c4ae90d02d3d1f9a62231f974bcbc1df85e8045946d8261059";
++    sha256 = "eb61aa5bcce65325538686f09848f04ef679b5cd9b83cc491272099b28739600";
    };
  
-   checkInputs = [ pytest nose ];
+   meta = with lib; {
