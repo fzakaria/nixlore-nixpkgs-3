@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python: ipython: 6.4.0 -> 6.5.0
-Date: Mon, 13 Aug 2018 09:06:21 +0000
-Message-ID: <44973.patch.c119ef323c82@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python: ipywidgets: 7.3.0 -> 7.4.0
+Date: Mon, 13 Aug 2018 09:06:22 +0000
+Message-ID: <44973.patch.d575a899d49f@nixpkgs.nixlore.dev>
 In-Reply-To: <44973@nixpkgs.nixlore.dev>
 References: <44973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/c119ef323c8286e2d1983a9c67bfd875175170d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/d575a899d49f29ea176608e8e904238e922d9263
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ipython/default.nix | 4 ++--
+ pkgs/development/python-modules/ipywidgets/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
-index 2c0e4aaf4db6..efc6933807f5 100644
---- a/pkgs/development/python-modules/ipython/default.nix
-+++ b/pkgs/development/python-modules/ipython/default.nix
-@@ -23,11 +23,11 @@
+diff --git a/pkgs/development/python-modules/ipywidgets/default.nix b/pkgs/development/python-modules/ipywidgets/default.nix
+index 9f15a2fc5c2e..dde041140b94 100644
+--- a/pkgs/development/python-modules/ipywidgets/default.nix
++++ b/pkgs/development/python-modules/ipywidgets/default.nix
+@@ -14,11 +14,11 @@
  
  buildPythonPackage rec {
-   pname = "ipython";
--  version = "6.4.0";
-+  version = "6.5.0";
+   pname = "ipywidgets";
+-  version = "7.3.0";
++  version = "7.4.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "eca537aa61592aca2fef4adea12af8e42f5c335004dfa80c78caf80e8b525e5c";
-+    sha256 = "b0f2ef9eada4a68ef63ee10b6dde4f35c840035c50fd24265f8052c98947d5a4";
+-    sha256 = "3ce93db970a94f06f38121da70757cdbcce884ecd14f79a4dd9bc49a47e0f33b";
++    sha256 = "fd24a66d82f2ea49e281da7714a7c656340d3ec24dff376b17590fa59469b817";
    };
  
-   prePatch = lib.optionalString stdenv.isDarwin ''
+   # Tests are not distributed
