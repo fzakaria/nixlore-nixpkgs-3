@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lsscsi: 0.29 -> 0.30
-Date: Mon, 13 Aug 2018 22:52:09 +0000
-Message-ID: <44742.c412692112@nixpkgs.nixlore.dev>
+Date: Mon, 13 Aug 2018 22:52:16 +0000
+Message-ID: <44742.c412692141@nixpkgs.nixlore.dev>
 In-Reply-To: <44742@nixpkgs.nixlore.dev>
 References: <44742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44742#issuecomment-412692112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44742#issuecomment-412692141
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44742&attempt_id=cb7d1f1d-a575-4995-8ac2-8c3d5f21ca4d)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44742&attempt_id=5a7b0f4c-bc12-484f-942e-c184341b7555)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: lsscsi
+Attempted: lsscsi
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+make[1]: Leaving directory '/build/lsscsi-030r154'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/d129h7j6ki31z84zx8x5lzj21gla8r52-lsscsi-0.30
+shrinking /nix/store/d129h7j6ki31z84zx8x5lzj21gla8r52-lsscsi-0.30/bin/lsscsi
+gzipping man pages under /nix/store/d129h7j6ki31z84zx8x5lzj21gla8r52-lsscsi-0.30/share/man/
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/d129h7j6ki31z84zx8x5lzj21gla8r52-lsscsi-0.30/bin
+patching script interpreter paths in /nix/store/d129h7j6ki31z84zx8x5lzj21gla8r52-lsscsi-0.30
+checking for references to /build in /nix/store/d129h7j6ki31z84zx8x5lzj21gla8r52-lsscsi-0.30...
+/nix/store/d129h7j6ki31z84zx8x5lzj21gla8r52-lsscsi-0.30
 ```
