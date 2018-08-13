@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python: jupyterlab: 0.33.7 -> 0.33.10
-Date: Mon, 13 Aug 2018 09:06:27 +0000
-Message-ID: <44973.patch.1e3880dd0ba4@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python: jupyterlab_launcher: 0.11.2 -> 0.13.1
+Date: Mon, 13 Aug 2018 09:06:28 +0000
+Message-ID: <44973.patch.3c357901f277@nixpkgs.nixlore.dev>
 In-Reply-To: <44973@nixpkgs.nixlore.dev>
 References: <44973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/1e3880dd0ba4aefc5514d1220c1023bae3e07a6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/3c357901f27753e1cb0b49e4f1dd8483fc70f9c6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jupyterlab/default.nix | 4 ++--
+ .../python-modules/jupyterlab_launcher/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyterlab/default.nix b/pkgs/development/python-modules/jupyterlab/default.nix
-index e47fdfa15ba2..1ac5e85c4041 100644
---- a/pkgs/development/python-modules/jupyterlab/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab/default.nix
-@@ -1,12 +1,12 @@
- { lib, buildPythonPackage, isPy3k, fetchPypi, ipython_genutils, jupyterlab_launcher, notebook }:
+diff --git a/pkgs/development/python-modules/jupyterlab_launcher/default.nix b/pkgs/development/python-modules/jupyterlab_launcher/default.nix
+index 79d22b6b1c99..1831b47ee792 100644
+--- a/pkgs/development/python-modules/jupyterlab_launcher/default.nix
++++ b/pkgs/development/python-modules/jupyterlab_launcher/default.nix
+@@ -1,11 +1,11 @@
+ { lib, buildPythonPackage, fetchPypi, jsonschema, notebook }:
  buildPythonPackage rec {
-   pname = "jupyterlab";
--  version = "0.33.7";
-+  version = "0.33.10";
-   disabled = !isPy3k;
+   pname = "jupyterlab_launcher";
+-  version = "0.11.2";
++  version = "0.13.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ab9f7bcbc3b4e107897f368aa0527cdc1b4ccf0c370e218ae03ac1d75fac261c";
-+    sha256 = "2f9147a2085541118923a71700733ecd1067630b4bc7d8be0ae8d0f9d8131bd9";
+-    sha256 = "236a647f4c3f8417413643a918a893a5f662fb5d2fdccce2fd101e3cca2e7fd1";
++    sha256 = "f880eada0b8b1f524d5951dc6fcae0d13b169897fc8a247d75fb5beadd69c5f0";
    };
  
    propagatedBuildInputs = [
