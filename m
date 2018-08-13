@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python: invoke: 1.1.0 -> 1.1.1
-Date: Mon, 13 Aug 2018 09:06:20 +0000
-Message-ID: <44973.patch.9346ed7554a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python: ipython: 6.4.0 -> 6.5.0
+Date: Mon, 13 Aug 2018 09:06:21 +0000
+Message-ID: <44973.patch.c119ef323c82@nixpkgs.nixlore.dev>
 In-Reply-To: <44973@nixpkgs.nixlore.dev>
 References: <44973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/9346ed7554a597a8daf2e79e3138e49e2898e2d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/c119ef323c8286e2d1983a9c67bfd875175170d7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/invoke/default.nix | 4 ++--
+ pkgs/development/python-modules/ipython/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/invoke/default.nix b/pkgs/development/python-modules/invoke/default.nix
-index 20d2973ca4f1..8785f1fa6dbd 100644
---- a/pkgs/development/python-modules/invoke/default.nix
-+++ b/pkgs/development/python-modules/invoke/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
+index 2c0e4aaf4db6..efc6933807f5 100644
+--- a/pkgs/development/python-modules/ipython/default.nix
++++ b/pkgs/development/python-modules/ipython/default.nix
+@@ -23,11 +23,11 @@
  
  buildPythonPackage rec {
-   pname = "invoke";
--  version = "1.1.0";
-+  version = "1.1.1";
+   pname = "ipython";
+-  version = "6.4.0";
++  version = "6.5.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0aiy1xvk1f91246zxd1zqrm679vdvd10h843a2na41cqr3cflpi6";
-+    sha256 = "1c2cf54c9b9af973ad9704d8ba81b225117cab612568cacbfb3fc42958cc20a9";
+-    sha256 = "eca537aa61592aca2fef4adea12af8e42f5c335004dfa80c78caf80e8b525e5c";
++    sha256 = "b0f2ef9eada4a68ef63ee10b6dde4f35c840035c50fd24265f8052c98947d5a4";
    };
  
-   # errors with vendored libs
+   prePatch = lib.optionalString stdenv.isDarwin ''
