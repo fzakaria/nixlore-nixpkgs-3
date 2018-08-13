@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python: phonopy: 1.13.2.13 -> 1.13.2.107
-Date: Mon, 13 Aug 2018 09:06:49 +0000
-Message-ID: <44973.patch.ed29f31cb9d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python: plac: 0.9.6 -> 1.0.0
+Date: Mon, 13 Aug 2018 09:06:50 +0000
+Message-ID: <44973.patch.924f38f0d12c@nixpkgs.nixlore.dev>
 In-Reply-To: <44973@nixpkgs.nixlore.dev>
 References: <44973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/ed29f31cb9d40169d246ee14754673f0fd84f437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/924f38f0d12cb2967caf5f019bc160e568d5705a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/phonopy/default.nix | 4 ++--
+ pkgs/development/python-modules/plac/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/phonopy/default.nix b/pkgs/development/python-modules/phonopy/default.nix
-index 57ddeeeb8ec6..cf15ccc18fce 100644
---- a/pkgs/development/python-modules/phonopy/default.nix
-+++ b/pkgs/development/python-modules/phonopy/default.nix
-@@ -2,11 +2,11 @@
- 
+diff --git a/pkgs/development/python-modules/plac/default.nix b/pkgs/development/python-modules/plac/default.nix
+index c16c8d3f7509..d0e7b0d81eec 100644
+--- a/pkgs/development/python-modules/plac/default.nix
++++ b/pkgs/development/python-modules/plac/default.nix
+@@ -5,11 +5,11 @@
+ }:
  buildPythonPackage rec {
-   pname = "phonopy";
--  version = "1.13.2.13";
-+  version = "1.13.2.107";
+   pname = "plac";
+-  version = "0.9.6";
++  version = "1.0.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "23970ecdf698e743f9204711e8edfbb33c97667f5f88c7bda3322abbc91d0682";
-+    sha256 = "72f06728c98b9a7ab3db2d6fa2ae5d029029fbcff4e8fcfbc29f1e2620a0f905";
+-    sha256 = "16zqpalx4i1n1hrcvaj8sdixapy2g76fc13bbahz0xc106d72gxs";
++    sha256 = "b03f967f535b3bf5a71b191fa5eb09872a5cfb1e3b377efc4138995e10ba36d7";
    };
  
-   propagatedBuildInputs = [ numpy pyyaml matplotlib h5py ];
+   checkPhase = ''
