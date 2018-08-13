@@ -1,44 +1,34 @@
-From: "Vincent Bernat" <vincent@bernat.ch>
+From: "Urban Skudnik" <urban.skudnik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/26] dhcpcd service: order before network target
-Date: Mon, 13 Aug 2018 23:52:18 +0000
-Message-ID: <45000.patch.48f7778d996f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/26] Add support for user-extensible shellHook to buildStackProject
+Date: Mon, 13 Aug 2018 23:52:19 +0000
+Message-ID: <45000.patch.01a8fa1a723c@nixpkgs.nixlore.dev>
 In-Reply-To: <45000@nixpkgs.nixlore.dev>
 References: <45000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45000/commits/48f7778d996fae8ab5e7177ac39ce9e86ed37b9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45000/commits/01a8fa1a723cca9d31ae3ad6c49c8654a824ea1d
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts a change applied in PR #18491. When interfaces are
-configured by DHCP (typical in a cloud environment), ordering after
-network.target cause trouble to applications expecting some network to
-be present on boot (for example, cloud-init is quite brittle when
-network hasn't been configured for `cloud-init.service`) and on
-shutdown (for example, collectd needs to flush metrics on shutdown).
-
-When ordering after network.target, we ensure applications relying on
-network.target won't have any network reachability on boot and
-potentially on shutdown.
-
-Therefore, I think ordering before network.target is better.
+buildStackProject is overridding shell hook and doesn't append
+user-specified shellHook to it, resulting in user's shellHook
+never executing.
 ---
- nixos/modules/services/networking/dhcpcd.nix | 2 +-
+ pkgs/development/haskell-modules/generic-stack-builder.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
-index de0aa1a2c2c3..019c8fd9ec48 100644
---- a/nixos/modules/services/networking/dhcpcd.nix
-+++ b/nixos/modules/services/networking/dhcpcd.nix
-@@ -161,8 +161,8 @@ in
-       { description = "DHCP Client";
+diff --git a/pkgs/development/haskell-modules/generic-stack-builder.nix b/pkgs/development/haskell-modules/generic-stack-builder.nix
+index 591de1236d42..2afe270e0fc8 100644
+--- a/pkgs/development/haskell-modules/generic-stack-builder.nix
++++ b/pkgs/development/haskell-modules/generic-stack-builder.nix
+@@ -33,7 +33,7 @@ in stdenv.mkDerivation (args // {
+   STACK_PLATFORM_VARIANT="nix";
+   STACK_IN_NIX_SHELL=1;
+   STACK_IN_NIX_EXTRA_ARGS = extraArgs;
+-  shellHook = addStackArgsHook;
++  shellHook = addStackArgsHook + args.shellHook or "";
  
-         wantedBy = [ "multi-user.target" ] ++ optional (!hasDefaultGatewaySet) "network-online.target";
--        after = [ "network.target" ];
-         wants = [ "network.target" ];
-+        before = [ "network.target" ];
  
-         # Stopping dhcpcd during a reconfiguration is undesirable
-         # because it brings down the network interfaces configured by
+   # XXX: workaround for https://ghc.haskell.org/trac/ghc/ticket/11042.
