@@ -1,15 +1,21 @@
-From: "Xaltonon" <Xaltonon@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clang++ works in nix-shell, but doesn't when installed into the user profile
-Date: Mon, 13 Aug 2018 00:31:20 +0000
-Message-ID: <44860.c412382624@nixpkgs.nixlore.dev>
-In-Reply-To: <44860@nixpkgs.nixlore.dev>
-References: <44860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigil: 0.9.9 -> 0.9.10
+Date: Mon, 13 Aug 2018 00:34:48 +0000
+Message-ID: <44686.c412382828@nixpkgs.nixlore.dev>
+In-Reply-To: <44686@nixpkgs.nixlore.dev>
+References: <44686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44860#issuecomment-412382624
-X-GitHub-Login: Xaltonon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44686#issuecomment-412382828
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reason I found this in the first place is all the tooling based off of clang that I need in my user profile also broke. (clang-tidy, irony-server, etc)
+@GrahamcOfBorg build sigil
+
+Previous aarch64 failure:
+
+```
+No space left on device
+```
