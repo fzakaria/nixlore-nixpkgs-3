@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xsecurelock: git-2018-07-10 -> 1.0
-Date: Mon, 13 Aug 2018 23:03:01 +0000
-Message-ID: <44998.c412694718@nixpkgs.nixlore.dev>
-In-Reply-To: <44998@nixpkgs.nixlore.dev>
-References: <44998@nixpkgs.nixlore.dev>
+Date: Mon, 13 Aug 2018 23:15:48 +0000
+Message-ID: <44998.rc209787901@nixpkgs.nixlore.dev>
+In-Reply-To: <44998.rc209783546@nixpkgs.nixlore.dev>
+References: <44998@nixpkgs.nixlore.dev> <44998.rc209783546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44998#issuecomment-412694718
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44998#discussion_r209787901
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44998&attempt_id=b58f88ea-47d4-40b5-8972-0b8d5cf6c33c)
+> diff --git a/pkgs/tools/X11/xsecurelock/default.nix b/pkgs/tools/X11/xsecurelock/default.nix
+> @@ -3,13 +3,14 @@
+> [...]
+> +  version = "1.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "google";
+>      repo = "xsecurelock";
+> -    rev = "0fa0d7dd87a4cc4bdb402323f95c3fcacc6f5049";
+> -    sha256 = "071b3gslszql1mgabs53r82jgbk9mn263m5v6adskfxbkamks8g0";
+> +    rev = "c11afd6688518eaa657f35e74316c4ed741e8bf9";
 
-Attempted: xsecurelock
-
-Partial log (click to expand)
-```
-shrinking /nix/store/3967crb4g6shmyzn782ynpdqwdb36sr8-xsecurelock-1.0/bin/xsecurelock
-strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/3967crb4g6shmyzn782ynpdqwdb36sr8-xsecurelock-1.0/libexec  /nix/store/3967crb4g6shmyzn782ynpdqwdb36sr8-xsecurelock-1.0/bin
-patching script interpreter paths in /nix/store/3967crb4g6shmyzn782ynpdqwdb36sr8-xsecurelock-1.0
-/nix/store/3967crb4g6shmyzn782ynpdqwdb36sr8-xsecurelock-1.0/libexec/xsecurelock/saver_xscreensaver: interpreter directive changed from "/bin/sh" to "/nix/store/7q3ayirslrcva28wava6zpjcflcz1h3b-bash-4.4-p23/bin/sh"
-/nix/store/3967crb4g6shmyzn782ynpdqwdb36sr8-xsecurelock-1.0/libexec/xsecurelock/auth_pamtester: interpreter directive changed from "/bin/sh" to "/nix/store/7q3ayirslrcva28wava6zpjcflcz1h3b-bash-4.4-p23/bin/sh"
-/nix/store/3967crb4g6shmyzn782ynpdqwdb36sr8-xsecurelock-1.0/libexec/xsecurelock/auth_htpasswd: interpreter directive changed from "/bin/sh" to "/nix/store/7q3ayirslrcva28wava6zpjcflcz1h3b-bash-4.4-p23/bin/sh"
-/nix/store/3967crb4g6shmyzn782ynpdqwdb36sr8-xsecurelock-1.0/libexec/xsecurelock/saver_blank: interpreter directive changed from "/bin/sh" to "/nix/store/7q3ayirslrcva28wava6zpjcflcz1h3b-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/3967crb4g6shmyzn782ynpdqwdb36sr8-xsecurelock-1.0...
-/nix/store/3967crb4g6shmyzn782ynpdqwdb36sr8-xsecurelock-1.0
-```
+We prefer to use version tags by default for easier updating and better readability. If we experience problems with moving tags for a particular package we switch it to git revisions later.
