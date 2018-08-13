@@ -1,34 +1,31 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] buildRustPackage: add documentation about cargoPatches
-Date: Mon, 13 Aug 2018 13:09:35 +0000
-Message-ID: <44981.patch.af960e5df945@nixpkgs.nixlore.dev>
-In-Reply-To: <44981@nixpkgs.nixlore.dev>
-References: <44981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python packages set: last major updates before branch off
+Date: Mon, 13 Aug 2018 13:12:46 +0000
+Message-ID: <44973.c412513013@nixpkgs.nixlore.dev>
+In-Reply-To: <44973@nixpkgs.nixlore.dev>
+References: <44973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44981/commits/af960e5df9450664968d3392130e499fbaf1713f
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973#issuecomment-412513013
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/rust.section.md | 5 +++++
- 1 file changed, 5 insertions(+)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44973&attempt_id=a5ee3659-2218-4119-a7f2-549eef34c877)
 
-diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-index b77c41e9b229..eec982d4c90a 100644
---- a/doc/languages-frameworks/rust.section.md
-+++ b/doc/languages-frameworks/rust.section.md
-@@ -59,6 +59,11 @@ all crate sources of this package. Currently it is obtained by inserting a
- fake checksum into the expression and building the package once. The correct
- checksum can be then take from the failed build.
- 
-+When the `Cargo.lock`, provided by upstream, is not in sync with the
-+`Cargo.toml`, it is possible to use `cargoPatches` to update it. All patches
-+added in `cargoPatches` will also be prepended to the patches in `patches` at
-+build-time.
-+
- To install crates with nix there is also an experimental project called
- [nixcrates](https://github.com/fractalide/nixcrates).
- 
+Attempted: python
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/ragjm6nv6yy58xfpkfrmizlmzi0g59r1-python-2.7.15.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/57lziwg086p11hbh60j79795b39qkwd6-libtool-2.4.6.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/95a4c846qj9w86x2qr7f20hvh75rbsvc-hook.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/9valjqgph34a3kafzlndhr94kads7lli-flex-2.6.4.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/50z8k3c8k1y4fimj3jd2a9fzlsbkaqnq-bootstrap_cmds-dev-tools-7.0.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/3g00faap1jp239yypwimqi5l74pr3w20-xnu-osx-10.11.6.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/ljcq6jp0k96bcn37x8dl5cdlgdhvhl42-IOKit-osx-10.11.6.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/9a22xc8ljvlm2ivlmf24bvyr5i9s68bi-configd-osx-10.8.5.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/sdn7dmm40s07sblqx9rxp2y5aj38i45a-python-2.7.15.drv': 9 dependencies couldn't be built
+error: build of '/nix/store/sdn7dmm40s07sblqx9rxp2y5aj38i45a-python-2.7.15.drv' failed
+```
