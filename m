@@ -1,38 +1,33 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "Tobias Happ" <tobias.happ@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitea: fix pre start script
-Date: Mon, 13 Aug 2018 12:00:41 +0000
-Message-ID: <44979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitea: fix pre start script
+Date: Mon, 13 Aug 2018 12:00:42 +0000
+Message-ID: <44979.patch.765e7af8af6c@nixpkgs.nixlore.dev>
+In-Reply-To: <44979@nixpkgs.nixlore.dev>
+References: <44979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44979/commits/765e7af8af6cffa19d888e71679b43938f6136b2
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 The gitea path is hardcoded in hooks directory in files of paths like:
-
     repositories/<user>/<repo>.git/hooks/update.d/gitea
-
-The locales can be updated on a new gitea release and therefore should be updated in the `stateDir`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/gitea.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/44979
-base-commit: 2b5659dc04c4d163aca087bb0653337845bbdf34
+diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+index dc63f1a6c052..a222325579fe 100644
+--- a/nixos/modules/services/misc/gitea.nix
++++ b/nixos/modules/services/misc/gitea.nix
+@@ -283,7 +283,7 @@ in
+ 
+         mkdir -p ${cfg.repositoryRoot}
+         # update all hooks' binary paths
+-        HOOKS=$(find ${cfg.repositoryRoot} -mindepth 4 -maxdepth 5 -type f -wholename "*git/hooks/*")
++        HOOKS=$(find ${cfg.repositoryRoot} -mindepth 4 -maxdepth 6 -type f -wholename "*git/hooks/*")
+         if [ "$HOOKS" ]
+         then
+           sed -ri 's,/nix/store/[a-z0-9.-]+/bin/gitea,${gitea.bin}/bin/gitea,g' $HOOKS
