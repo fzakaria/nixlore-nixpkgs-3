@@ -1,15 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gildas: 20180601_a -> 20180701_a
-Date: Mon, 13 Aug 2018 08:55:19 +0000
-Message-ID: <42885.merged.1534150519@nixpkgs.nixlore.dev>
-In-Reply-To: <42885@nixpkgs.nixlore.dev>
-References: <42885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pass "exclude" args to mksquashfs for storage-deficient devices
+Date: Mon, 13 Aug 2018 18:08:26 +0000
+Message-ID: <42795.c412611595@nixpkgs.nixlore.dev>
+In-Reply-To: <42795@nixpkgs.nixlore.dev>
+References: <42795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42885
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42795#issuecomment-412611595
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7478da5e84a335c4598a26aeaaea08fab396c7ff.
+Ping?
