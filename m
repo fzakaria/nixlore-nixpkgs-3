@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python: plyfile: 0.5 -> 0.6
-Date: Mon, 13 Aug 2018 09:06:54 +0000
-Message-ID: <44973.patch.68d979f8eea8@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python: prometheus_client: 0.3.0 -> 0.3.1
+Date: Mon, 13 Aug 2018 09:06:55 +0000
+Message-ID: <44973.patch.30b0f7521b69@nixpkgs.nixlore.dev>
 In-Reply-To: <44973@nixpkgs.nixlore.dev>
 References: <44973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/68d979f8eea87ef80af3ea959c6ec28df52ab654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/30b0f7521b691d45b54e9af8ae04720ba567918a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/plyfile/default.nix | 4 ++--
+ pkgs/development/python-modules/prometheus_client/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plyfile/default.nix b/pkgs/development/python-modules/plyfile/default.nix
-index 1ac8afc8cfb1..6a7f09a1451a 100644
---- a/pkgs/development/python-modules/plyfile/default.nix
-+++ b/pkgs/development/python-modules/plyfile/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/prometheus_client/default.nix b/pkgs/development/python-modules/prometheus_client/default.nix
+index be014bc0f7ec..4529ad95175e 100644
+--- a/pkgs/development/python-modules/prometheus_client/default.nix
++++ b/pkgs/development/python-modules/prometheus_client/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "plyfile";
--  version = "0.5";
-+  version = "0.6";
+   pname = "prometheus_client";
+-  version = "0.3.0";
++  version = "0.3.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1cspvhfy2nw1rfwpvrd69wkz0b6clr4wzqpwpmdk872vk2q89yzi";
-+    sha256 = "067e384e3723f28dbbd8e8f976a9712dadf6761b2d62c4c1a90821e3c5310bce";
+-    sha256 = "69494dc1ac967c0f626c8193e439755c2b95dd4ed22ef31c277601778a50c7ff";
++    sha256 = "17bc24c09431644f7c65d7bce9f4237252308070b6395d6d8e87767afe867e24";
    };
  
-   propagatedBuildInputs = [ numpy ];
+   doCheck = false;
