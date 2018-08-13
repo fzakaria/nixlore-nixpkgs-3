@@ -1,17 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscenegraph: 3.4.0 -> 3.6.2
-Date: Mon, 13 Aug 2018 01:43:18 +0000
-Message-ID: <44942.c412388525@nixpkgs.nixlore.dev>
-In-Reply-To: <44942@nixpkgs.nixlore.dev>
-References: <44942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbeaver: 5.1.4 -> 5.1.5
+Date: Mon, 13 Aug 2018 01:56:02 +0000
+Message-ID: <44958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44942#issuecomment-412388525
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44958
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xeji I'm sorry I'm not seeing what is pulling in this openmodelica dependency?
+###### Motivation for this change
 
-I tried adding openscenegraph_3_6_2 as the package in my ~/.config/nixpkgs/config.nix and then calling nix-store --query --references (nix-instantiate '<nixpkgs>' -A openscenegraph_3_6_2) but I still don't see what is pulling it in... Any help?
+ * [Updates dbeaver 5.1.5](https://dbeaver.io/2018/08/12/dbeaver-5-1-5/).
+
+###### Things done
+
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+- ✔️ Tested execution of all binary files (usually in `./result/bin/`)
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+> *As a side note, #34182 is still open and I will still gladly accept any help in figuring out how to build this using the source release.*
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/44958
+base-commit: a1b79f63bd80473ae9ad43ed372d282d734fc3b1
