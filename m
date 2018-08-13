@@ -1,24 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Enabling plymouth hides ZFS password prompt
-Date: Mon, 13 Aug 2018 04:05:11 +0000
-Message-ID: <44965@nixpkgs.nixlore.dev>
+Subject: Re: Enabling plymouth hides ZFS password prompt
+Date: Mon, 13 Aug 2018 04:59:11 +0000
+Message-ID: <44965.c412408635@nixpkgs.nixlore.dev>
+In-Reply-To: <44965@nixpkgs.nixlore.dev>
+References: <44965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44965
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44965#issuecomment-412408635
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Enabling the `boot.plymouth.enable` option on a system with a ZFS root with encryption enabled will cause the password prompt to be hidden at boot. You can still blindly type the password in, but this is not obvious.
-
-## Technical details
-
-We do have [something for LUKS](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/plymouth.nix#L139), but it seems ZFS prompts at a different time in the lifecycle.
-
-As an aside, plymouth does have an option for prompting for a password graphically. It'd be neat if we could use this for encrypted file systems. Then we could hide *all* text output and just show the splash.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/44965
+For the record, it does not show the graphical prompt with LUKS either: https://github.com/NixOS/nixpkgs/issues/26722
