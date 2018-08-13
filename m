@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python: pylast: 2.3.0 -> 2.4.0
-Date: Mon, 13 Aug 2018 09:07:01 +0000
-Message-ID: <44973.patch.ac916967d4c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] python: pylint: 2.0.1 -> 2.1.1
+Date: Mon, 13 Aug 2018 09:07:02 +0000
+Message-ID: <44973.patch.99ae554b9ac0@nixpkgs.nixlore.dev>
 In-Reply-To: <44973@nixpkgs.nixlore.dev>
 References: <44973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/ac916967d4c1e2c5aade2ad035e84718eaa3527d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/99ae554b9ac023daf368306726d8cef8af32d652
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylast/default.nix | 4 ++--
+ pkgs/development/python-modules/pylint/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylast/default.nix b/pkgs/development/python-modules/pylast/default.nix
-index 89ae2f37d10f..64479a7b5af2 100644
---- a/pkgs/development/python-modules/pylast/default.nix
-+++ b/pkgs/development/python-modules/pylast/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
+index 0156e92738a3..c9a44548c142 100644
+--- a/pkgs/development/python-modules/pylint/default.nix
++++ b/pkgs/development/python-modules/pylint/default.nix
+@@ -3,13 +3,13 @@
  
  buildPythonPackage rec {
-   pname = "pylast";
--  version = "2.3.0";
-+  version = "2.4.0";
+   pname = "pylint";
+-  version = "2.0.1";
++  version = "2.1.1";
+ 
+   disabled = pythonOlder "3.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f1e8615bac27386712ab74338e6dbd01ff7adbf6648a3debf921cef6bad80014";
-+    sha256 = "8e883f13b70c3879fc821bbee1accf27ea4e68898f4462cbbe358f615adcbbfb";
+-    sha256 = "2c90a24bee8fae22ac98061c896e61f45c5b73c2e0511a4bf53f99ba56e90434";
++    sha256 = "31142f764d2a7cd41df5196f9933b12b7ee55e73ef12204b648ad7e556c119fb";
    };
  
-   propagatedBuildInputs = [ certifi six ];
+   checkInputs = [ pytest pytestrunner pytest_xdist pyenchant ];
