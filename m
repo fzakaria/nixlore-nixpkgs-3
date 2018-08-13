@@ -1,104 +1,78 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] libimobiledevice: 1.2.0 -> 2018-07-24
-Date: Mon, 13 Aug 2018 05:07:59 +0000
-Message-ID: <44966.patch.8842e434777d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] usbmuxd: 1.1.0 -> 2018-07-22
+Date: Mon, 13 Aug 2018 05:08:00 +0000
+Message-ID: <44966.patch.ddc73a67b542@nixpkgs.nixlore.dev>
 In-Reply-To: <44966@nixpkgs.nixlore.dev>
 References: <44966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44966/commits/8842e434777d329e19b5e7a84c4bd72580532d2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44966/commits/ddc73a67b5423711c1ab3bd9af776364533b22b1
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libimobiledevice/default.nix    | 67 ++++++++++++-------
- 1 file changed, 42 insertions(+), 25 deletions(-)
+ pkgs/tools/misc/usbmuxd/default.nix | 42 ++++++++++++++++++-----------
+ 1 file changed, 26 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/libraries/libimobiledevice/default.nix b/pkgs/development/libraries/libimobiledevice/default.nix
-index d1b779627c69..f4eafcdaace4 100644
---- a/pkgs/development/libraries/libimobiledevice/default.nix
-+++ b/pkgs/development/libraries/libimobiledevice/default.nix
-@@ -1,32 +1,46 @@
--{ stdenv, fetchurl, fetchpatch, python2, pkgconfig, usbmuxd, glib, libgcrypt,
--  libtasn1, libplist, readline, libusbmuxd, openssl }:
-+{ stdenv, fetchFromGitHub, automake, autoconf, libtool, pkgconfig, gnutls
-+, libgcrypt, libtasn1, glib, libplist, libusbmuxd }:
+diff --git a/pkgs/tools/misc/usbmuxd/default.nix b/pkgs/tools/misc/usbmuxd/default.nix
+index 2a792669ba8b..6c26564c9dbb 100644
+--- a/pkgs/tools/misc/usbmuxd/default.nix
++++ b/pkgs/tools/misc/usbmuxd/default.nix
+@@ -1,30 +1,40 @@
+-{ stdenv, fetchurl, libplist, libusb1, pkgconfig, libimobiledevice }:
++{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, libusb1, libimobiledevice }:
  
  stdenv.mkDerivation rec {
--  name = "libimobiledevice-1.2.0";
--
--  nativeBuildInputs = [ python2 libplist.swig pkgconfig ];
--  buildInputs = [ readline ];
--  propagatedBuildInputs = [ libusbmuxd glib libgcrypt libtasn1 libplist openssl ];
--
--  patches = [
--    ./disable_sslv3.patch
--    (fetchpatch {
--      name = "CVE-2016-5104.patch";
--      url = "https://github.com/libimobiledevice/libimobiledevice/commit/df1f5c4d70d0c19ad40072f5246ca457e7f9849e.patch";
--      sha256 = "06ygb9aqcvm4v08wrldsddjgyqv5bkpq6lxzq2a1nwqp9mq4a4k1";
--    })
--  ];
-+  pname = "libimobiledevice";
-+  version = "2018-07-24";
- 
--  postPatch = ''sed -e 's@1\.3\.21@@' -i configure'';
--  passthru.swig = libplist.swig;
-+  name = "${pname}-${version}";
+-  name = "usbmuxd-${version}";
+-  version = "1.1.0";
++  pname = "usbmuxd";
++  version = "2018-07-22";
  
 -  src = fetchurl {
--    url = "${meta.homepage}/downloads/${name}.tar.bz2";
--    sha256 = "0dqhy4qwj30mw8pwckvjmgnj1qqrh6p8c6jknmhvylshhzh0ssvq";
+-    url = "https://www.libimobiledevice.org/downloads/${name}.tar.bz2";
+-    sha256 = "0bdlc7a8plvglqqx39qqampqm6y0hcdws76l9dffwl22zss4i29y";
++  name = "${pname}-${version}";
++
 +  src = fetchFromGitHub {
-+    owner = pname;
++    owner = "libimobiledevice";
 +    repo = pname;
-+    rev = "d7a2e04d2e7880c56116fd35489a7f98755501b7";
-+    sha256 = "0cj0j10lmfr28c7nh79n2mcmy31xx50g93h0bqs0l7y76ph4dqkc";
++    rev = "ee85938c21043ef5f7cd4dfbc7677f385814d4d8";
++    sha256 = "1qsnxvcagxa92rz0w78m0n2drgaghi0pqpbjdk2080sczzi1g76y";
    };
  
+-  nativeBuildInputs = [ pkgconfig ];
+-  propagatedBuildInputs = [ libusb1 libplist libimobiledevice ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig ];
++  propagatedBuildInputs = [ libimobiledevice libusb1 ];
+ 
+   preConfigure = ''
+     configureFlags="$configureFlags --with-udevrulesdir=$out/lib/udev/rules.d"
+     configureFlags="$configureFlags --with-systemdsystemunitdir=$out/lib/systemd/system"
+   '';
+ 
 -  meta = {
--    homepage = http://www.libimobiledevice.org;
-+  outputs = [ "out" "dev" ];
-+
-+  nativeBuildInputs = [
-+    autoconf
-+    automake
-+    libtool
-+    pkgconfig
-+  ];
-+  propagatedBuildInputs = [
-+    glib
-+    gnutls
-+    libgcrypt
-+    libplist
-+    libtasn1
-+    libusbmuxd
-+  ];
-+
-+  preConfigure = "NOCONFIGURE=1 ./autogen.sh";
-+
-+  configureFlags = [
-+    "--disable-static"
-+    "--disable-openssl"
-+    "--without-cython"
-+  ];
-+
+-    homepage = http://marcansoft.com/blog/iphonelinux/usbmuxd/;
+-    description = "USB Multiplex Daemon (for talking to iPhone or iPod)";
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/libimobiledevice/libimobiledevice;
-     description = "A software library that talks the protocols to support iPhone®, iPod Touch® and iPad® devices on Linux";
++    homepage = https://github.com/libimobiledevice/usbmuxd;
++    description = "A socket daemon to multiplex connections from and to iOS devices";
      longDescription = ''
-       libimobiledevice is a software library that talks the protocols to support
-@@ -38,7 +52,10 @@ stdenv.mkDerivation rec {
-       installed applications, retrieve addressbook/calendars/notes and bookmarks
-       and synchronize music and video to the device. The library is in
-       development since August 2007 with the goal to bring support for these
--      devices to the Linux Desktop.'';
--    inherit (usbmuxd.meta) platforms maintainers;
-+      devices to the Linux Desktop.
+-      usbmuxd: USB Multiplex Daemon. This bit of software is in charge of
+-      talking to your iPhone or iPod Touch over USB and coordinating access to
+-      its services by other applications.'';
+-    platforms = stdenv.lib.platforms.linux;
+-    maintainers = [ ];
++      usbmuxd stands for "USB multiplexing daemon". This daemon is in charge of
++      multiplexing connections over USB to an iOS device. To users, it means
++      you can sync your music, contacts, photos, etc. over USB. To developers, it
++      means you can connect to any listening localhost socket on the device. usbmuxd
++      is not used for tethering data transfer which uses a dedicated USB interface as
++      a virtual network device. Multiple connections to different TCP ports can happen
++      in parallel. The higher-level layers are handled by libimobiledevice.
 +    '';
-+    license = licenses.lgpl21Plus;
++    license = licenses.gpl2Plus;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ ];
    };
