@@ -1,19 +1,15 @@
-From: "lrittel" <lrittel@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kalarm cannot play an mp3 file
-Date: Sun, 12 Aug 2018 22:43:47 +0000
-Message-ID: <43727.c412377024@nixpkgs.nixlore.dev>
-In-Reply-To: <43727@nixpkgs.nixlore.dev>
-References: <43727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "meson: 0.46.1 -> 0.47.0"
+Date: Mon, 13 Aug 2018 17:50:34 +0000
+Message-ID: <44040.c412605686@nixpkgs.nixlore.dev>
+In-Reply-To: <44040@nixpkgs.nixlore.dev>
+References: <44040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43727#issuecomment-412377024
-X-GitHub-Login: lrittel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44040#issuecomment-412605686
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I probably didn't see the notification for this…
-I'll look into this, when I have the time (maybe the package is just missing a phonon dependency?).
-It would be a good idea that someone else takes maintainership for this package though, because after some testing I am not using KAlarm myself anymore.
-It also is the only KDE PIM package I know where the `kdepimTeam` does not have the maintainership.
-Pinging @ttuegel and @vandenoever here as they are currently listed as members of `kdepimTeam`.
+@dtzWill What package breaks for you with meson 0.47?
