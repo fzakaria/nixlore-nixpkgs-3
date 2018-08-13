@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix neovim PYTHONPATH handling
-Date: Mon, 13 Aug 2018 19:16:38 +0000
-Message-ID: <43388.c412632180@nixpkgs.nixlore.dev>
-In-Reply-To: <43388@nixpkgs.nixlore.dev>
-References: <43388@nixpkgs.nixlore.dev>
+Subject: Re: lib-lxqt fails with error: expected primary-expression before 'const'
+Date: Mon, 13 Aug 2018 20:38:21 +0000
+Message-ID: <43272.c412655728@nixpkgs.nixlore.dev>
+In-Reply-To: <43272@nixpkgs.nixlore.dev>
+References: <43272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43388#issuecomment-412632180
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43272#issuecomment-412655728
+X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything I should change or can this be merged ?
+This was fixed in #40982
