@@ -1,34 +1,44 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Vincent Bernat" <vincent@bernat.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/26] libtiff: debian patches 4.0.9-5 -> 4.0.9-6
-Date: Mon, 13 Aug 2018 23:52:17 +0000
-Message-ID: <45000@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/26] dhcpcd service: order before network target
+Date: Mon, 13 Aug 2018 23:52:18 +0000
+Message-ID: <45000.patch.48f7778d996f@nixpkgs.nixlore.dev>
+In-Reply-To: <45000@nixpkgs.nixlore.dev>
+References: <45000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45000/commits/48f7778d996fae8ab5e7177ac39ce9e86ed37b9b
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This reverts a change applied in PR #18491. When interfaces are
+configured by DHCP (typical in a cloud environment), ordering after
+network.target cause trouble to applications expecting some network to
+be present on boot (for example, cloud-init is quite brittle when
+network hasn't been configured for `cloud-init.service`) and on
+shutdown (for example, collectd needs to flush metrics on shutdown).
 
-Old patches don't exist on debian server anymore (404), bump version to latest patch set.
+When ordering after network.target, we ensure applications relying on
+network.target won't have any network reachability on boot and
+potentially on shutdown.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Therefore, I think ordering before network.target is better.
 ---
+ nixos/modules/services/networking/dhcpcd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45000
-base-commit: ded9a4b1aa68b8645271a63e9543ef56177ae642
+diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
+index de0aa1a2c2c3..019c8fd9ec48 100644
+--- a/nixos/modules/services/networking/dhcpcd.nix
++++ b/nixos/modules/services/networking/dhcpcd.nix
+@@ -161,8 +161,8 @@ in
+       { description = "DHCP Client";
+ 
+         wantedBy = [ "multi-user.target" ] ++ optional (!hasDefaultGatewaySet) "network-online.target";
+-        after = [ "network.target" ];
+         wants = [ "network.target" ];
++        before = [ "network.target" ];
+ 
+         # Stopping dhcpcd during a reconfiguration is undesirable
+         # because it brings down the network interfaces configured by
