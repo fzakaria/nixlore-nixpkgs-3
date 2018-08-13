@@ -1,15 +1,24 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zswap: loading modules to late
-Date: Mon, 13 Aug 2018 03:16:19 +0000
-Message-ID: <44901.c412398453@nixpkgs.nixlore.dev>
-In-Reply-To: <44901@nixpkgs.nixlore.dev>
-References: <44901@nixpkgs.nixlore.dev>
+Subject: Enabling plymouth hides ZFS password prompt
+Date: Mon, 13 Aug 2018 04:05:11 +0000
+Message-ID: <44965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44901#issuecomment-412398453
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44965
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh. I guess what can happen then is the kernel can request module loading even before the initrd init script is running. And the probable reason why that doesn't work in NixOS is the initrd doesn't contain a `/sbin/modprobe` which is what the kernel tries to execute.
+## Issue description
+
+Enabling the `boot.plymouth.enable` option on a system with a ZFS root with encryption enabled will cause the password prompt to be hidden at boot. You can still blindly type the password in, but this is not obvious.
+
+## Technical details
+
+We do have [something for LUKS](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/plymouth.nix#L139), but it seems ZFS prompts at a different time in the lifecycle.
+
+As an aside, plymouth does have an option for prompting for a password graphically. It'd be neat if we could use this for encrypted file systems. Then we could hide *all* text output and just show the splash.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/44965
