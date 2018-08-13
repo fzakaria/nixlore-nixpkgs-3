@@ -1,17 +1,27 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling the SLiM display manager is stateful and breaks later enabling the xpra DM
-Date: Mon, 13 Aug 2018 18:01:17 +0000
-Message-ID: <44941.c412609200@nixpkgs.nixlore.dev>
-In-Reply-To: <44941@nixpkgs.nixlore.dev>
-References: <44941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mimic: init at 1.2.0.2
+Date: Mon, 13 Aug 2018 18:27:54 +0000
+Message-ID: <44961.rc209711624@nixpkgs.nixlore.dev>
+In-Reply-To: <44961.patch.69e96f65ed8a@nixpkgs.nixlore.dev>
+References: <44961@nixpkgs.nixlore.dev> <44961.patch.69e96f65ed8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44941#issuecomment-412609200
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44961#discussion_r209711624
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's nothing stateful, it's just that the default value of `services.displayManager.slim.enable` is `true`.
+> diff --git a/pkgs/applications/audio/mimic/default.nix b/pkgs/applications/audio/mimic/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +, pulseaudioSupport ? true, libpulseaudio }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "mimic-${version}";
+> +  version = "1.2.0.2";
+> +
+> +  src = fetchFromGitHub {
+> +    rev = "${version}";
 
-IIRC there's similar other things in the X server module, for instance `xterm` the desktop manager is enabled by default. Would be nice to get these fixed.
+`rev = "${version}"` -> `rev = version`
