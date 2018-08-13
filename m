@@ -1,65 +1,78 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nextcloud: add tests
-Date: Mon, 13 Aug 2018 20:30:48 +0000
-Message-ID: <44994.patch.e5e3e98a885a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos module: add priority for locations
+Date: Mon, 13 Aug 2018 20:30:49 +0000
+Message-ID: <44994.patch.e205e981ac9a@nixpkgs.nixlore.dev>
 In-Reply-To: <44994@nixpkgs.nixlore.dev>
 References: <44994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44994/commits/e5e3e98a885ad21b4acd1d6c913e3cd0915fe9a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44994/commits/e205e981ac9a62f1895e6be4920ec9c5b182182e
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Locations need an order because nginx will try to match them in the order
+they appear in the config file. This reuses the sortProperties function
+that is also used by the module system for `mkOrder` uses.
 ---
- nixos/release.nix         |  1 +
- nixos/tests/nextcloud.nix | 27 +++++++++++++++++++++++++++
- 2 files changed, 28 insertions(+)
- create mode 100644 nixos/tests/nextcloud.nix
+ .../services/web-servers/nginx/default.nix      | 17 ++++++++++++++---
+ .../web-servers/nginx/location-options.nix      | 10 ++++++++++
+ 2 files changed, 24 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/release.nix b/nixos/release.nix
-index 1d1f8009f27c..aa7fbfc3270f 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -357,6 +357,7 @@ in rec {
-   tests.netdata = callTest tests/netdata.nix { };
-   tests.networking.networkd = callSubTests tests/networking.nix { networkd = true; };
-   tests.networking.scripted = callSubTests tests/networking.nix { networkd = false; };
-+  tests.nextcloud = callTest tests/nextcloud.nix { };
-   # TODO: put in networking.nix after the test becomes more complete
-   tests.networkingProxy = callTest tests/networking-proxy.nix {};
-   tests.nexus = callTest tests/nexus.nix { };
-diff --git a/nixos/tests/nextcloud.nix b/nixos/tests/nextcloud.nix
-new file mode 100644
-index 000000000000..5502087fb9ed
---- /dev/null
-+++ b/nixos/tests/nextcloud.nix
-@@ -0,0 +1,27 @@
-+import ./make-test.nix ({ pkgs, ...} : {
-+  name = "nextcloud";
-+  meta = with pkgs.stdenv.lib.maintainers; {
-+    maintainers = [ globin ];
-+  };
-+
-+  nodes = {
-+    nextcloud = { config, pkgs, ... }: {
-+      #virtualisation.memorySize = 768;
-+      services.nextcloud = {
-+        enable = true;
-+        nginx.enable = true;
-+        hostName = "nextcloud";
-+        autoconfig.adminpass = "notproduction";
-+      };
-+
-+      networking.firewall.enable = false;
-+    };
-+  };
-+
-+  testScript = ''
-+    $nextcloud->start();
-+    $nextcloud->waitForUnit("nginx");
-+    $nextcloud->waitForUnit("phpfpm-nextcloud");
-+    $nextcloud->succeed("curl -sSf http://nextcloud/login");
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 355976c4b7cb..82f87952072a 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -230,8 +230,8 @@ let
+         }
+       ''
+   ) virtualHosts);
+-  mkLocations = locations: concatStringsSep "\n" (mapAttrsToList (location: config: ''
+-    location ${location} {
++  mkLocations = locations: concatStringsSep "\n" (map (config: ''
++    location ${config.location} {
+       ${optionalString (config.proxyPass != null && !cfg.proxyResolveWhileRunning)
+         "proxy_pass ${config.proxyPass};"
+       }
+@@ -251,7 +251,18 @@ let
+       ${config.extraConfig}
+       ${optionalString (config.proxyPass != null && cfg.recommendedProxySettings) "include ${recommendedProxyConfig};"}
+     }
+-  '') locations);
++  '') (sortProperties (mapAttrsToList (k: v: v // { location = k; }) locations)));
++  mkBasicAuth = vhostName: authDef: let
++    htpasswdFile = pkgs.writeText "${vhostName}.htpasswd" (
++      concatStringsSep "\n" (mapAttrsToList (user: password: ''
++        ${user}:{PLAIN}${password}
++      '') authDef)
++    );
++  in ''
++    auth_basic secured;
++    auth_basic_user_file ${htpasswdFile};
 +  '';
-+})
++
+   mkHtpasswd = vhostName: authDef: pkgs.writeText "${vhostName}.htpasswd" (
+     concatStringsSep "\n" (mapAttrsToList (user: password: ''
+       ${user}:{PLAIN}${password}
+diff --git a/nixos/modules/services/web-servers/nginx/location-options.nix b/nixos/modules/services/web-servers/nginx/location-options.nix
+index 4c772734a749..9b44433d3845 100644
+--- a/nixos/modules/services/web-servers/nginx/location-options.nix
++++ b/nixos/modules/services/web-servers/nginx/location-options.nix
+@@ -71,6 +71,16 @@ with lib;
+         These lines go to the end of the location verbatim.
+       '';
+     };
++
++    priority = mkOption {
++      type = types.int;
++      default = 1000;
++      description = ''
++        Order of this location block in relation to the others in the vhost.
++        The semantics are the same as with `lib.mkOrder`. Smaller values have
++        a greater priority.
++      '';
++    };
+   };
+ }
+ 
