@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/thermald: add manual config generation
-Date: Mon, 13 Aug 2018 16:54:20 +0000
-Message-ID: <44923.rc209682956@nixpkgs.nixlore.dev>
-In-Reply-To: <44923.patch.64223a2c1b1e@nixpkgs.nixlore.dev>
-References: <44923@nixpkgs.nixlore.dev> <44923.patch.64223a2c1b1e@nixpkgs.nixlore.dev>
+Subject: Re: binutils is huge
+Date: Mon, 13 Aug 2018 16:59:57 +0000
+Message-ID: <44936.c412589450@nixpkgs.nixlore.dev>
+In-Reply-To: <44936@nixpkgs.nixlore.dev>
+References: <44936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44923#discussion_r209682956
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44936#issuecomment-412589450
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/thermald.nix b/nixos/modules/services/hardware/thermald.nix
-> @@ -4,27 +4,392 @@ with lib;
-> [...]
-> +        '';
-> +      };
-> +
-> +      SamplingPeriod = mkOption {
-> +        type = nullOr int;
-> +        default = null;
-> +        description = ''
-> +          Delay in using this cdev, this takes some time to actually cool a zone
-
-What's the unit of this?
+@7c6f434c is probably right. Removing `--enable-targets=all` from binutils (but leaving it in the libaries because they shouldn't be target-specific) should fix that. It ended up being not the most useful anyways because the assembler is written differently and still target-specific, so the multi-target binutils cannot be reused for cross. We kept it on a whim as a convenience for anyone using objdump and friends on other binary formats, but didn't realize the space blow up was that bad.
