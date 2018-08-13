@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ansible: install man pages
-Date: Mon, 13 Aug 2018 13:29:29 +0000
-Message-ID: <44980.c412518141@nixpkgs.nixlore.dev>
+Date: Mon, 13 Aug 2018 13:30:42 +0000
+Message-ID: <44980.merged.1534167042@nixpkgs.nixlore.dev>
 In-Reply-To: <44980@nixpkgs.nixlore.dev>
 References: <44980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44980#issuecomment-412518141
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44980
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44980&attempt_id=99a6a008-d978-49a2-a95d-fc8c9fa8c619)
-
-Attempted: ansible
-
-Partial log (click to expand)
-```
-wrapping `/nix/store/glqf9cnp88qhjq33bswrbxj0ql3kg696-python2.7-ansible-2.6.2/bin/ansible'...
-wrapping `/nix/store/glqf9cnp88qhjq33bswrbxj0ql3kg696-python2.7-ansible-2.6.2/bin/ansible-config'...
-wrapping `/nix/store/glqf9cnp88qhjq33bswrbxj0ql3kg696-python2.7-ansible-2.6.2/bin/ansible-connection'...
-wrapping `/nix/store/glqf9cnp88qhjq33bswrbxj0ql3kg696-python2.7-ansible-2.6.2/bin/ansible-console'...
-wrapping `/nix/store/glqf9cnp88qhjq33bswrbxj0ql3kg696-python2.7-ansible-2.6.2/bin/ansible-doc'...
-wrapping `/nix/store/glqf9cnp88qhjq33bswrbxj0ql3kg696-python2.7-ansible-2.6.2/bin/ansible-galaxy'...
-wrapping `/nix/store/glqf9cnp88qhjq33bswrbxj0ql3kg696-python2.7-ansible-2.6.2/bin/ansible-inventory'...
-wrapping `/nix/store/glqf9cnp88qhjq33bswrbxj0ql3kg696-python2.7-ansible-2.6.2/bin/ansible-playbook'...
-wrapping `/nix/store/glqf9cnp88qhjq33bswrbxj0ql3kg696-python2.7-ansible-2.6.2/bin/ansible-pull'...
-wrapping `/nix/store/glqf9cnp88qhjq33bswrbxj0ql3kg696-python2.7-ansible-2.6.2/bin/ansible-vault'...
-```
+Merged into master as a5b455aeb68e265fcd3f5900cc283ddb9c96c9ae.
