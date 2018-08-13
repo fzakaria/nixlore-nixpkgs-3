@@ -1,22 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xsecurelock: git-2018-07-10 -> 1.0
-Date: Mon, 13 Aug 2018 23:25:12 +0000
-Message-ID: <44998.c412699365@nixpkgs.nixlore.dev>
-In-Reply-To: <44998@nixpkgs.nixlore.dev>
-References: <44998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nextcloud module: init
+Date: Mon, 13 Aug 2018 23:28:39 +0000
+Message-ID: <44994.c412700087@nixpkgs.nixlore.dev>
+In-Reply-To: <44994@nixpkgs.nixlore.dev>
+References: <44994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44998#issuecomment-412699365
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44994#issuecomment-412700087
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44998&attempt_id=f1db4264-219b-4b32-b1a7-60642ed50c0d)
+I originally checked @fpletz's commit in July using our fork as base (https://github.com/mayflower/nixpkgs/commit/c6bc13cf4b8fcf3f2fc173e4581813f0c3433afa#commitcomment-29652614).
 
-Attempted: xsecurelock
-
-Partial log (click to expand)
-```
-/nix/store/3967crb4g6shmyzn782ynpdqwdb36sr8-xsecurelock-1.0
-```
+I'll recheck with the NixOS fork and give feedback about this %)
