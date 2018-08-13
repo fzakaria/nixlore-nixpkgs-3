@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python: libagent: 0.11.3 -> 0.12.0
-Date: Mon, 13 Aug 2018 09:06:30 +0000
-Message-ID: <44973.patch.0bd401b65a8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python: lxml: 4.2.3 -> 4.2.4
+Date: Mon, 13 Aug 2018 09:06:31 +0000
+Message-ID: <44973.patch.8cdc9e6cebbc@nixpkgs.nixlore.dev>
 In-Reply-To: <44973@nixpkgs.nixlore.dev>
 References: <44973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/0bd401b65a8fb5c470897f958fe43fd2065f3c90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973/commits/8cdc9e6cebbcccac95326dd950cdfea054adbb67
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/libagent/default.nix | 4 ++--
+ pkgs/development/python-modules/lxml/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libagent/default.nix b/pkgs/development/python-modules/libagent/default.nix
-index 20312ed81d3e..950a0dd5ba6f 100644
---- a/pkgs/development/python-modules/libagent/default.nix
-+++ b/pkgs/development/python-modules/libagent/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/lxml/default.nix b/pkgs/development/python-modules/lxml/default.nix
+index 8589e47be210..3778098922a8 100644
+--- a/pkgs/development/python-modules/lxml/default.nix
++++ b/pkgs/development/python-modules/lxml/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "libagent";
--  version = "0.11.3";
-+  version = "0.12.0";
+   pname = "lxml";
+-  version = "4.2.3";
++  version = "4.2.4";
  
-   src = fetchPypi{
+   src = fetchPypi {
      inherit pname version;
--    sha256 = "cb6199c3572e1223756465e758fb525e7f406a4808e9d7cfdddf089bec710047";
-+    sha256 = "55af1ad2a6c95aef1fc5588c2002c9e54edbb14e248776b64d00628235ceda3e";
+-    sha256 = "622f7e40faef13d232fb52003661f2764ce6cdef3edb0a59af7c1559e4cc36d1";
++    sha256 = "e2afbe403090f5893e254958d02875e0732975e73c4c0cdd33c1f009a61963ca";
    };
  
-   buildInputs = [
+   buildInputs = [ libxml2 libxslt ];
