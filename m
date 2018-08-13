@@ -1,36 +1,31 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cargo-download: add Security build input on darwin
-Date: Mon, 13 Aug 2018 11:20:05 +0000
-Message-ID: <44978.patch.9f3707d83aad@nixpkgs.nixlore.dev>
-In-Reply-To: <44978@nixpkgs.nixlore.dev>
-References: <44978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python packages set: last major updates before branch off
+Date: Mon, 13 Aug 2018 11:28:30 +0000
+Message-ID: <44973.c412487898@nixpkgs.nixlore.dev>
+In-Reply-To: <44973@nixpkgs.nixlore.dev>
+References: <44973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44978/commits/9f3707d83aad3726e451ee11a18b7af52d3aeceb
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44973#issuecomment-412487898
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../package-management/cargo-download/default.nix      | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44973&attempt_id=e71af947-4209-492d-bd52-24a7db3e5354)
 
-diff --git a/pkgs/tools/package-management/cargo-download/default.nix b/pkgs/tools/package-management/cargo-download/default.nix
-index 3459f1db553c..398e007c3702 100644
---- a/pkgs/tools/package-management/cargo-download/default.nix
-+++ b/pkgs/tools/package-management/cargo-download/default.nix
-@@ -1,5 +1,11 @@
--{ lib, buildPlatform, buildRustCrate, fetchgit }:
-+{ stdenv, lib, fetchgit, darwin, buildPlatform
-+, buildRustCrate, defaultCrateOverrides }:
- 
- ((import ./Cargo.nix { inherit lib buildPlatform buildRustCrate fetchgit; }).cargo_download {}).override {
--
-+  crateOverrides = defaultCrateOverrides // {
-+    cargo-download = attrs: {
-+      buildInputs = lib.optional stdenv.isDarwin
-+        darwin.apple_sdk.frameworks.Security;
-+    };
-+  };
- }
+Attempted: python
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/ragjm6nv6yy58xfpkfrmizlmzi0g59r1-python-2.7.15.drv': 14 dependencies couldn't be built
+cannot build derivation '/nix/store/57lziwg086p11hbh60j79795b39qkwd6-libtool-2.4.6.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/95a4c846qj9w86x2qr7f20hvh75rbsvc-hook.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/9valjqgph34a3kafzlndhr94kads7lli-flex-2.6.4.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/50z8k3c8k1y4fimj3jd2a9fzlsbkaqnq-bootstrap_cmds-dev-tools-7.0.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/3g00faap1jp239yypwimqi5l74pr3w20-xnu-osx-10.11.6.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/ljcq6jp0k96bcn37x8dl5cdlgdhvhl42-IOKit-osx-10.11.6.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/9a22xc8ljvlm2ivlmf24bvyr5i9s68bi-configd-osx-10.8.5.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/sdn7dmm40s07sblqx9rxp2y5aj38i45a-python-2.7.15.drv': 15 dependencies couldn't be built
+error: build of '/nix/store/sdn7dmm40s07sblqx9rxp2y5aj38i45a-python-2.7.15.drv' failed
+```
