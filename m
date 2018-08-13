@@ -1,26 +1,30 @@
-From: "lrittel" <lrittel@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eagle: 7.7 -> 9.1.2
-Date: Mon, 13 Aug 2018 10:15:43 +0000
-Message-ID: <44951.c412471925@nixpkgs.nixlore.dev>
-In-Reply-To: <44951@nixpkgs.nixlore.dev>
-References: <44951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iwd: 0.4 -> 0.7
+Date: Mon, 13 Aug 2018 10:20:59 +0000
+Message-ID: <44890.rc209558689@nixpkgs.nixlore.dev>
+In-Reply-To: <44890.patch.d73fd699529a@nixpkgs.nixlore.dev>
+References: <44890@nixpkgs.nixlore.dev> <44890.patch.d73fd699529a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44951#issuecomment-412471925
-X-GitHub-Login: lrittel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44890#discussion_r209558689
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got the same error when I tried to build eagle with nixpkg from Github like:
-```
-nix-shell -Inixpkgs=$PATH_TO_NIXPKGS_MASTER -p eagle
-```
-Using this instead fixed it for me (in the eagle directory):
-```
-nix-build -E 'with import <nixpkgs> { }; libsForQt5.callPackage ./eagle.nix {}'
-```
-My guess was that you mix incompatible glibc versions (see #38991): master seems to be at 2.27, stable (on my machines) on 2.26.
-This is not an eagle issue and can be worked around by using the packages from stable to build eagle (the `nix-build` command from above).
+> diff --git a/nixos/modules/services/networking/iwd.nix b/nixos/modules/services/networking/iwd.nix
+> @@ -26,7 +26,21 @@ in {
+> [...]
+> +      serviceConfig = {
+> +        Type = "dbus";
+> +        BusName = "net.connman.iwd";
+> +        ExecStart = "${pkgs.iwd}/libexec/iwd";
+> +      };
+> +    };
+> +
+> +    systemd.services."net-connman-iwd" = {
 
-EDIT: I'll appy the suggestion of @volth later today, so please don't merge this, yet ;) .
+The dbus service file should be rather read from the package and iwd added to `services.dbus.packages`: 
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/hardware/fwupd.nix#L83
+
+Dbus services are a separate from systemd services and read by the dbus daemon from /etc/dbus-1/session.conf on startup.
