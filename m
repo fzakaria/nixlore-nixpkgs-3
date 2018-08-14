@@ -1,51 +1,59 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] buku: 3.7 -> 3.8
-Date: Tue, 14 Aug 2018 17:52:47 +0000
-Message-ID: <45033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] pythonPackages.dominate: init at 2.3.1
+Date: Tue, 14 Aug 2018 17:52:48 +0000
+Message-ID: <45033.patch.b2b9e68d1cfa@nixpkgs.nixlore.dev>
+In-Reply-To: <45033@nixpkgs.nixlore.dev>
+References: <45033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45033/commits/b2b9e68d1cfa5c419b6353caf09f376bd10bcf9a
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[Release notes](https://github.com/jarun/Buku/releases/tag/v3.8):
-
-> - A self-hosted http server, bukuserver, that exposes core functionality
->   - browsable frontend on a local webhost server
->   - flask default cli interface is used instead custom one
->   - handle not only api but also html request
->   - statistic page
->   - CRUD on bookmark
->   - eplaces the earlier api module
-> - Import complete folder hierarchy as tags during auto-import
-> - Merge tags on import even if bookmark URL exists
-> - Orgfile import/export
-> - Show bookmarks to be deleted before deletion
-> - Merge tags during import if bookmark exists
-> - Escape regex metachars in regex input
-
-The new server component requires a bunch of new packages.
-
-Closure size diff: 116MB -> 156MB, due to the new server component
-
-Ping @jfrankenau @dotlambda
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/dominate/default.nix       | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dominate/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45033
-base-commit: 06275ccb89e717d73d9434a618d30713d81bea36
+diff --git a/pkgs/development/python-modules/dominate/default.nix b/pkgs/development/python-modules/dominate/default.nix
+new file mode 100644
+index 000000000000..86b3271990d5
+--- /dev/null
++++ b/pkgs/development/python-modules/dominate/default.nix
+@@ -0,0 +1,20 @@
++{ lib, buildPythonPackage, fetchPypi, isPy3k }:
++
++buildPythonPackage rec {
++  pname = "dominate";
++  version = "2.3.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0s9s9j9xmhkzw7apqx170fyvc0f800fd4a5jfn8xvj9k6vryd32b";
++  };
++
++  doCheck = !isPy3k;
++
++  meta = with lib; {
++    homepage = https://github.com/Knio/dominate/;
++    description = "Dominate is a Python library for creating and manipulating HTML documents using an elegant DOM API";
++    license = licenses.lgpl3;
++    maintainers = with maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ceb92f292183..c54e5c962210 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -254,6 +254,8 @@ in {
+ 
+   docrep = callPackage ../development/python-modules/docrep { };
+ 
++  dominate = callPackage ../development/python-modules/dominate { };
++
+   emcee = callPackage ../development/python-modules/emcee { };
+ 
+   email_validator = callPackage ../development/python-modules/email-validator { };
