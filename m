@@ -1,27 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Adding new package: Wavebox
-Date: Tue, 14 Aug 2018 13:53:58 +0000
-Message-ID: <45021.rc209959687@nixpkgs.nixlore.dev>
-In-Reply-To: <45021.patch.35a7d97589af@nixpkgs.nixlore.dev>
-References: <45021@nixpkgs.nixlore.dev> <45021.patch.35a7d97589af@nixpkgs.nixlore.dev>
+Subject: pkgs.lib.cleanSourceFilter doesn't clean .git file (for sub-modules)
+Date: Tue, 14 Aug 2018 13:56:45 +0000
+Message-ID: <45027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45021#discussion_r209959687
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45027
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/wavebox/default.nix b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
-> +  buildInputs = (with xorg; [
-> +    libXi libXcursor libXdamage libXrandr libXcomposite libXext libXfixes
-> +    libXrender libX11 libXtst libXScrnSaver
-> +  ]) ++ [
-> +    gtk2 gtk3 atk glib pango gdk_pixbuf cairo freetype fontconfig dbus
-> +    gnome3.gconf nss nspr alsaLib cups expat stdenv.cc.cc
+## Issue description
 
-gconf is missing.
+A Git submodule is a directory that also contains a `.git` *file* (not a directory). This may contain something like:
+
+```
+gitdir: ../../.git/modules/comparable-key
+```
+
+`pkgs.lib.cleanSourceFilter` only looks for `.git` directories, and won't clean this. However, Hydra Git checkouts will clean this.
+
+I think `cleanSourceFilter` should remove `.git` nodes, directories or regular files.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45027
