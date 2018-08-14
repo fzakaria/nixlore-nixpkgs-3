@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] redshift/geoclue/localtime: progress in fixing agent confusion
-Date: Tue, 14 Aug 2018 15:13:10 +0000
-Message-ID: <44820.merged.1534259590@nixpkgs.nixlore.dev>
-In-Reply-To: <44820@nixpkgs.nixlore.dev>
-References: <44820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blockhash: 0.3 -> 0.3.1
+Date: Tue, 14 Aug 2018 15:14:05 +0000
+Message-ID: <44802.r146113716@nixpkgs.nixlore.dev>
+In-Reply-To: <44802@nixpkgs.nixlore.dev>
+References: <44802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44820
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44802#pullrequestreview-146113716
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe51bf322c3a4aa8552cfb13d989412a3f4f8619.
+Approved.
+
+LGTM ran `blockhash` on a few images and works as expected.
+
+Reviewed-by: hedning <hedning@users.noreply.github.com>
