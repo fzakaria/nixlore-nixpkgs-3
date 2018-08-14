@@ -1,34 +1,36 @@
 From: "David McKay" <david.andrew.mckay@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] Add rawkode to Maintainers List
-Date: Tue, 14 Aug 2018 10:54:05 +0000
-Message-ID: <45021.patch.6e926ddc5797@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] Sorting Dependencies
+Date: Tue, 14 Aug 2018 10:54:06 +0000
+Message-ID: <45021.patch.1e813af16f70@nixpkgs.nixlore.dev>
 In-Reply-To: <45021@nixpkgs.nixlore.dev>
 References: <45021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45021/commits/6e926ddc5797a2984aa56553f2fdcf1d4536c44a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45021/commits/1e813af16f70e767bcada0b20940bbb75411762d
 X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../networking/instant-messengers/wavebox/default.nix       | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 67a03de4e6a5..dff7c1897f8f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3199,6 +3199,11 @@
-     email = "ravloony@gmail.com";
-     name = "Tom Macdonald";
-   };
-+  rawkode = {
-+    email = "david.andrew.mckay@gmail.com";
-+    github = "rawkode";
-+    name = "David McKay";
-+  };
-   razvan = {
-     email = "razvan.panda@gmail.com";
-     github = "razvan-panda";
+diff --git a/pkgs/applications/networking/instant-messengers/wavebox/default.nix b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
+index a3b2e52fcd1e..e7a02423dcfc 100644
+--- a/pkgs/applications/networking/instant-messengers/wavebox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
+@@ -29,11 +29,9 @@ in stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
+   buildInputs = (with xorg; [
+-    libXi libXcursor libXdamage libXrandr libXcomposite libXext libXfixes
+-    libXrender libX11 libXtst libXScrnSaver
++    libX11 libXcomposite libXcursor libXdamage libXext libXfixes libXi libXrandr libXrender libXScrnSaver libXtst
+   ]) ++ [
+-    gtk2 gtk3 atk glib pango gdk_pixbuf cairo freetype fontconfig dbus
+-    gnome3.gconf nss nspr alsaLib cups expat stdenv.cc.cc
++    alsaLib atk cairo cups dbus expat fontconfig freetype gconf gdk_pixbuf glib gnome3.gconf gtk2 gtk3 nspr nss pango stdenv.cc.cc
+   ];
+ 
+   runtimeDependencies = [ udev.lib libnotify ];
