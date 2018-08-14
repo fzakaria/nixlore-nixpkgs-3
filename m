@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linbox: Add darwin support
-Date: Tue, 14 Aug 2018 18:39:27 +0000
-Message-ID: <45015.c412974147@nixpkgs.nixlore.dev>
-In-Reply-To: <45015@nixpkgs.nixlore.dev>
-References: <45015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symmetrica: Add darwin support
+Date: Tue, 14 Aug 2018 18:40:19 +0000
+Message-ID: <45011.c412974426@nixpkgs.nixlore.dev>
+In-Reply-To: <45011@nixpkgs.nixlore.dev>
+References: <45011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45015#issuecomment-412974147
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45011#issuecomment-412974426
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45015&attempt_id=df5011f6-34fe-4664-86ae-b218f7c5e28e)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: linbox
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+@GrahamcOfBorg build symmetrica
