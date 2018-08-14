@@ -1,22 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GLib setup hook does not move schemas
-Date: Tue, 14 Aug 2018 21:53:25 +0000
-Message-ID: <45043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rivet: 2.7.0 -> 2.7.1
+Date: Tue, 14 Aug 2018 21:53:38 +0000
+Message-ID: <45044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45043
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45044
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In https://github.com/NixOS/nixpkgs/commit/d2f75c32de78efb5be439e9826be6447efe0166d, I added a `lib` output to nm-applet. This caused the glib setup hook to no longer apply, since it expects the gsettings schemas in `lib` output:
+###### Motivation for this change
 
-https://github.com/NixOS/nixpkgs/blob/44a4370b1f3aa2b1b2416d8c09b8df6900f5c449/pkgs/development/libraries/glib/setup-hook.sh#L18
+###### Things done
 
-I wonder when this is applicable, since the schemas will only go to `!outputLib` when install flags set by the hook apply, but then they will already be in the correct directory.
-
-cc @worldofpeace
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/45043
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45044
+base-commit: fe6ebf85b760813d43f6fc4b9447c110eefd340f
