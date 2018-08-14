@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update simgrid 3.19.1 -> 3.20 + parallel tests + enable darwin
-Date: Tue, 14 Aug 2018 19:37:29 +0000
-Message-ID: <42721.r146220033@nixpkgs.nixlore.dev>
-In-Reply-To: <42721@nixpkgs.nixlore.dev>
-References: <42721@nixpkgs.nixlore.dev>
+Subject: Re: macOS 10.14 Mojave
+Date: Tue, 14 Aug 2018 21:18:03 +0000
+Message-ID: <42719.c413019397@nixpkgs.nixlore.dev>
+In-Reply-To: <42719@nixpkgs.nixlore.dev>
+References: <42719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42721#pullrequestreview-146220033
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42719#issuecomment-413019397
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
+The status is that the fix has just been merged to staging from #43140, which wasn’t referenced here for some reason.
