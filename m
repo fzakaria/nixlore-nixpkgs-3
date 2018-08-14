@@ -1,39 +1,44 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] add licenses: alsa[Utils,Tools,Oss], altermime
-Date: Tue, 14 Aug 2018 11:39:59 +0000
-Message-ID: <45023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] alsaOss: Add license
+Date: Tue, 14 Aug 2018 11:40:00 +0000
+Message-ID: <45023.patch.318020e4e793@nixpkgs.nixlore.dev>
+In-Reply-To: <45023@nixpkgs.nixlore.dev>
+References: <45023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45023/commits/318020e4e79332bc659e707c082742ee06a1e36b
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See https://github.com/NixOS/nixpkgs/issues/43716
-
-###### Things done
-Add license meta data to the following packages
-- alsaOss
-- alsaPluginWrapper (just a wrapper, does not need a license?)
-- alsaTools
-- alsaUtils
-- altermime (CC @7c6f434c homepage/download link is dead)
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/alsa-oss/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45023
-base-commit: 849b27c62b64384d69c1bec0ef368225192ca096
+diff --git a/pkgs/os-specific/linux/alsa-oss/default.nix b/pkgs/os-specific/linux/alsa-oss/default.nix
+index a13e178e4183..0883cc9bc415 100644
+--- a/pkgs/os-specific/linux/alsa-oss/default.nix
++++ b/pkgs/os-specific/linux/alsa-oss/default.nix
+@@ -15,11 +15,7 @@ stdenv.mkDerivation rec {
+ 
+   installFlags = "ASOUND_STATE_DIR=$(TMPDIR)/dummy";
+ 
+-  preConfigure =
+-    ''
+-    '';
+-
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = http://www.alsa-project.org/;
+     description = "ALSA, the Advanced Linux Sound Architecture alsa-oss emulation";
+ 
+@@ -28,6 +24,7 @@ stdenv.mkDerivation rec {
+       MIDI functionality to the Linux-based operating system.
+     '';
+ 
+-    platforms = stdenv.lib.platforms.linux;
++    license = licenses.gpl2;
++    platforms = platforms.linux;
+   };
+ }
