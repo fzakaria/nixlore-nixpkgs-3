@@ -1,27 +1,32 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Adding new package: Wavebox
-Date: Tue, 14 Aug 2018 10:56:12 +0000
-Message-ID: <45021.rc209909092@nixpkgs.nixlore.dev>
-In-Reply-To: <45021.patch.35a7d97589af@nixpkgs.nixlore.dev>
-References: <45021@nixpkgs.nixlore.dev> <45021.patch.35a7d97589af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: reload user units
+Date: Tue, 14 Aug 2018 10:58:34 +0000
+Message-ID: <44990.rc209909619@nixpkgs.nixlore.dev>
+In-Reply-To: <44990.patch.fc2bde6d7a36@nixpkgs.nixlore.dev>
+References: <44990@nixpkgs.nixlore.dev> <44990.patch.fc2bde6d7a36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45021#discussion_r209909092
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44990#discussion_r209909619
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/wavebox/default.nix b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
-> @@ -0,0 +1,67 @@
+> diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+> @@ -412,6 +412,19 @@ sub filterUnits {
 > [...]
-> +    paxmark m $out/opt/wavebox/Wavebox-linux-x64/Wavebox
-> +    wrapProgram $out/opt/wavebox/Wavebox-linux-x64/Wavebox --prefix PATH : ${xdg_utils}/bin
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Wavebox messaging application";
-> +    homepage = https://wavebox.io;
-> +    license = licenses.free;
+>  system("@systemd@/bin/systemctl", "daemon-reload") == 0 or $res = 3;
+> 
+> +# Reload user units
+> +open my $listActiveUsers, '-|', '@systemd@/bin/loginctl list-users --no-legend';
+> +while (my $f = <$listActiveUsers>) {
+> +    $f =~ s/^\s+//;
+> +    $f =~ s/\s+\n$//;
+> +    my ($uid, $name) = split / /, $f, 2;
 
-This should be `licenses.mpl20`
+You can use a single regex instead of three.
+```
+next unless $f =~ /^\s*(?<uid>\d+)\s+(?<user>\S+)/;
+my ($uid, $name) = ($+{uid}, $+{user});
+```
+This code also skips if it does not match.
