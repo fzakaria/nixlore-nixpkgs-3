@@ -1,15 +1,22 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] javacard-devkit: init at 2.2.2
-Date: Tue, 14 Aug 2018 11:15:07 +0000
-Message-ID: <44148.c412837615@nixpkgs.nixlore.dev>
-In-Reply-To: <44148@nixpkgs.nixlore.dev>
-References: <44148@nixpkgs.nixlore.dev>
+Date: Tue, 14 Aug 2018 11:25:44 +0000
+Message-ID: <44148.rc209915637@nixpkgs.nixlore.dev>
+In-Reply-To: <44148.patch.bcf59b9b514b@nixpkgs.nixlore.dev>
+References: <44148@nixpkgs.nixlore.dev> <44148.patch.bcf59b9b514b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44148#issuecomment-412837615
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44148#discussion_r209915637
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hey all! i'd love to see this merged.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6787,6 +6787,8 @@ with pkgs;
+>    oraclejdk10distro = packageType: _:
+>        (callPackage ../development/compilers/oraclejdk/jdk10-linux.nix { inherit packageType; });
+>  
+> +  javacard-devkit = pkgsi686Linux.callPackage ../development/compilers/javacard-devkit { };
+
+Why is it `pkgsi686Linux`?
