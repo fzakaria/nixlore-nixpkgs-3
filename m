@@ -1,17 +1,23 @@
-From: "qolii" <qolii@users.noreply.github.com>
+From: "krav" <krav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: macOS 10.14 Mojave
-Date: Mon, 13 Aug 2018 23:48:20 +0000
-Message-ID: <42719.c412703920@nixpkgs.nixlore.dev>
-In-Reply-To: <42719@nixpkgs.nixlore.dev>
-References: <42719@nixpkgs.nixlore.dev>
+Subject: Re: Upgrade to Ceph 13
+Date: Tue, 14 Aug 2018 08:44:48 +0000
+Message-ID: <42830.c412799668@nixpkgs.nixlore.dev>
+In-Reply-To: <42830@nixpkgs.nixlore.dev>
+References: <42830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42719#issuecomment-412703920
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42830#issuecomment-412799668
+X-GitHub-Login: krav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the status of this? Does @LnL7's fix work, and if so, could be it be pulled in here?
+I made some progress on this. Took your patches onto the existing package, couldn't figure out how do debug yours with `nix-shell` on account of the python wrapping. More features are enabled, SPDK and the dashboard are building.
 
-(For reference, I am hitting this in the context of trying to execute `curl https://nixos.org/nix/install | sh` to install Nix on my Mojave system. If there is a workaround in the mean time, that would also be welcome!)
+Remaining work:
+* ~~The dashboard is enablable but doesn't seem to start.~~
+* The build process downloads all manner of things (including a copy of node) and breaks the sandbox. Reproducibility.
+
+https://github.com/krav/nixpkgs/commit/8e37828d031d55075fdb5e062a8ac846ff7bc5cf
+
+See rest of branch for new rocksdb and module changes.
