@@ -1,15 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {cc,bintools}-wrapper, ghc, libgcc: Define wrapper env vars as full paths
-Date: Tue, 14 Aug 2018 16:05:23 +0000
-Message-ID: <44767.c412925624@nixpkgs.nixlore.dev>
-In-Reply-To: <44767@nixpkgs.nixlore.dev>
-References: <44767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next
+Date: Tue, 14 Aug 2018 16:11:32 +0000
+Message-ID: <44867.c412927670@nixpkgs.nixlore.dev>
+In-Reply-To: <44867@nixpkgs.nixlore.dev>
+References: <44867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44767#issuecomment-412925624
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867#issuecomment-412927670
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build stdenv
+- `ntl`: we had that discussed before staging in https://github.com/NixOS/nixpkgs/pull/43679#issuecomment-406412428
+- `cntk` (for linux) and `adapta-*` restarted to clear the transient builder problems
