@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages.{core,async_kernel,async_extra,incremental_kernel}: update
-Date: Tue, 14 Aug 2018 07:48:40 +0000
-Message-ID: <44612.merged.1534232920@nixpkgs.nixlore.dev>
-In-Reply-To: <44612@nixpkgs.nixlore.dev>
-References: <44612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hydra: 2017-11-21 -> 2018-08-07
+Date: Tue, 14 Aug 2018 07:55:09 +0000
+Message-ID: <44841.c412786593@nixpkgs.nixlore.dev>
+In-Reply-To: <44841@nixpkgs.nixlore.dev>
+References: <44841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44612
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44841#issuecomment-412786593
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44f18a5a4f01cde94c743bbfcacff663c7b88c21.
+Thanks!
