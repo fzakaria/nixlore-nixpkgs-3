@@ -1,15 +1,26 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-ci: f7ab8c -> v0.1.0.0
-Date: Tue, 14 Aug 2018 19:08:59 +0000
-Message-ID: <45035.c412982872@nixpkgs.nixlore.dev>
-In-Reply-To: <45035@nixpkgs.nixlore.dev>
-References: <45035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] givaro: Add darwin support
+Date: Tue, 14 Aug 2018 19:10:34 +0000
+Message-ID: <45001.rc210070607@nixpkgs.nixlore.dev>
+In-Reply-To: <45001.rc210061017@nixpkgs.nixlore.dev>
+References: <45001@nixpkgs.nixlore.dev> <45001.rc210061017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45035#issuecomment-412982872
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45001#discussion_r210070607
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is already in the package set. `haskellPackages.haskell-ci`.
+> diff --git a/pkgs/development/libraries/givaro/default.nix b/pkgs/development/libraries/givaro/default.nix
+> @@ -28,12 +32,16 @@ stdenv.mkDerivation rec {
+>      "--disable-fma"
+>      "--disable-fma4"
+>    ];
+> -  doCheck = true;
+> +
+> +  # needed for darwin
+> +  doInstallCheck = true;
+> +  installCheckTarget = "check";
+
+The tests are linked such that they look for the dylib file in the nix store, in the place where it will be installed. These make it so the tests get run *after* `installPhase`, so the dylib is actually there, otherwise it segfaults because it can't find it. I'm not sure why this only happens on darwin.
