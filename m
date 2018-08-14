@@ -1,15 +1,27 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim fails to build on aarch64
-Date: Tue, 14 Aug 2018 15:02:06 +0000
-Message-ID: <45026.c412903481@nixpkgs.nixlore.dev>
-In-Reply-To: <45026@nixpkgs.nixlore.dev>
-References: <45026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Adding new package: Wavebox
+Date: Tue, 14 Aug 2018 15:08:08 +0000
+Message-ID: <45021.rc209989131@nixpkgs.nixlore.dev>
+In-Reply-To: <45021.patch.35a7d97589af@nixpkgs.nixlore.dev>
+References: <45021@nixpkgs.nixlore.dev> <45021.patch.35a7d97589af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45026#issuecomment-412903481
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45021#discussion_r209989131
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds like an upstream issue. There is https://github.com/neovim/neovim/issues/7879 at least which is closed... but maybe the problem has resurfaced.
+> diff --git a/pkgs/applications/networking/instant-messengers/wavebox/default.nix b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Wavebox messaging application";
+> +    homepage = https://wavebox.io;
+> +    license = licenses.mpl20;
+> +    maintainers = with maintainers; [ rawkode ];
+> +    platforms = ["x86_64-linux"];
+> +    hydraPlatforms = [];
+
+Why do you want to exclude this from Hydra builds? This will force local building for all users.
