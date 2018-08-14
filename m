@@ -1,25 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vmchale" <vmchale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tachyon: Add darwin support
-Date: Tue, 14 Aug 2018 03:58:24 +0000
-Message-ID: <45006.c412747545@nixpkgs.nixlore.dev>
-In-Reply-To: <45006@nixpkgs.nixlore.dev>
-References: <45006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bump language-ats to 1.7.0.1
+Date: Tue, 14 Aug 2018 04:05:18 +0000
+Message-ID: <45007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45006#issuecomment-412747545
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45007
+X-GitHub-Login: vmchale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45006&attempt_id=03a1950c-e168-47e5-bb91-4950eed25dbc)
+###### Motivation for this change
 
-Attempted: tachyon
+Bump to a working version of `language-ats` package.
 
-Partial log (click to expand)
-```
-these paths will be fetched (1.62 MiB download, 9.72 MiB unpacked):
-  /nix/store/39jy92jcr72i7jljlzwqmpxbdbvxpblx-tachyon-0.99b2
-copying path '/nix/store/39jy92jcr72i7jljlzwqmpxbdbvxpblx-tachyon-0.99b2' from 'https://cache.nixos.org'...
-/nix/store/39jy92jcr72i7jljlzwqmpxbdbvxpblx-tachyon-0.99b2
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45007
+base-commit: a38a2ba7780b77aafaf994655f57fd59b3688a76
