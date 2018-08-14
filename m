@@ -1,46 +1,31 @@
-From: "cx405" <cx405@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskellPackages.adb (Android Debug Bridge) fails to build
-Date: Tue, 14 Aug 2018 19:32:33 +0000
-Message-ID: <45037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msmtp: 1.6.6 -> 1.6.8
+Date: Tue, 14 Aug 2018 19:35:27 +0000
+Message-ID: <45036.c412989972@nixpkgs.nixlore.dev>
+In-Reply-To: <45036@nixpkgs.nixlore.dev>
+References: <45036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45037
-X-GitHub-Login: cx405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45036#issuecomment-412989972
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-adb package fails to build in 18.03
-```
-...
-builder for '/nix/store/sm92qh50f08y944sr229cpv8rmfda1ps-adb-0.1.0.0.drv' failed with exit code 1; last 10 log lines:
-  CallStack (from HasCallStack):
-    die', called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:948:20 in Cabal-2.0.1.0:Distribution.Simple.Configure
-    configureFinalizedPackage, called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:470:12 in Cabal-2.0.1.0:Distribution.Simple.Configure
-    configure, called at libraries/Cabal/Cabal/Distribution/Simple.hs:570:20 in Cabal-2.0.1.0:Distribution.Simple
-    confHook, called at libraries/Cabal/Cabal/Distribution/Simple/UserHooks.hs:67:5 in Cabal-2.0.1.0:Distribution.Simple.UserHooks
-    configureAction, called at libraries/Cabal/Cabal/Distribution/Simple.hs:174:19 in Cabal-2.0.1.0:Distribution.Simple
-    defaultMainHelper, called at libraries/Cabal/Cabal/Distribution/Simple.hs:119:27 in Cabal-2.0.1.0:Distribution.Simple
-    defaultMain, called at Setup.hs:2:8 in main:Main
-  Setup: Encountered missing dependencies:
-  base >=4.6 && <4.8, mtl ==2.1.*
-```
-### Steps to reproduce
-environment.systemPackages = with pkgs; [
-...
-haskellPackages.adb
-...
-];
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45036&attempt_id=886f47d9-7b16-4ea1-9b76-5629f2e6664d)
 
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.16.17, NixOS, 18.03.132768.94d80eb7247 (Impala)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.03.133072.10b979ff213, nixos-master-18.09pre149044.6afd19e699c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+Attempted: msmtp
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/45037
+Partial log (click to expand)
+```
+/nix/store/wi8zpkvyq32f0jsf10xnb73xf7pkjz2p-msmtp-1.6.8/share/doc/msmtp/scripts/set_sendmail/set_sendmail.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/bash"
+/nix/store/wi8zpkvyq32f0jsf10xnb73xf7pkjz2p-msmtp-1.6.8/share/doc/msmtp/scripts/msmtpq/msmtp-queue: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/bash"
+/nix/store/wi8zpkvyq32f0jsf10xnb73xf7pkjz2p-msmtp-1.6.8/share/doc/msmtp/scripts/msmtpq/msmtpq: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/bash"
+/nix/store/wi8zpkvyq32f0jsf10xnb73xf7pkjz2p-msmtp-1.6.8/share/doc/msmtp/scripts/msmtpqueue/msmtp-runqueue.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/bash"
+/nix/store/wi8zpkvyq32f0jsf10xnb73xf7pkjz2p-msmtp-1.6.8/share/doc/msmtp/scripts/msmtpqueue/msmtp-enqueue.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/bash"
+/nix/store/wi8zpkvyq32f0jsf10xnb73xf7pkjz2p-msmtp-1.6.8/share/doc/msmtp/scripts/msmtpqueue/msmtp-listqueue.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/bash"
+/nix/store/wi8zpkvyq32f0jsf10xnb73xf7pkjz2p-msmtp-1.6.8/bin/msmtp-queue: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/bash"
+/nix/store/wi8zpkvyq32f0jsf10xnb73xf7pkjz2p-msmtp-1.6.8/bin/msmtpq: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/wi8zpkvyq32f0jsf10xnb73xf7pkjz2p-msmtp-1.6.8...
+/nix/store/wi8zpkvyq32f0jsf10xnb73xf7pkjz2p-msmtp-1.6.8
+```
