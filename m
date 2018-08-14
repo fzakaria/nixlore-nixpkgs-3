@@ -1,59 +1,59 @@
 From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] pythonPackages.flask-api: init at 1.0
-Date: Tue, 14 Aug 2018 17:52:51 +0000
-Message-ID: <45033.patch.f40c61cc15c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] pythonPackages.flask-paginate: init at 0.5.1
+Date: Tue, 14 Aug 2018 17:52:52 +0000
+Message-ID: <45033.patch.01bbc716e23c@nixpkgs.nixlore.dev>
 In-Reply-To: <45033@nixpkgs.nixlore.dev>
 References: <45033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45033/commits/f40c61cc15c39673b13a72672ba9fe93ac5a975b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45033/commits/01bbc716e23cb378012029faa87afc651f211abc
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-api/default.nix      | 20 +++++++++++++++++++
+ .../python-modules/flask-paginate/default.nix | 20 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-api/default.nix
+ create mode 100644 pkgs/development/python-modules/flask-paginate/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-api/default.nix b/pkgs/development/python-modules/flask-api/default.nix
+diff --git a/pkgs/development/python-modules/flask-paginate/default.nix b/pkgs/development/python-modules/flask-paginate/default.nix
 new file mode 100644
-index 000000000000..cee93a759200
+index 000000000000..7af4aa2b8dd4
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-api/default.nix
++++ b/pkgs/development/python-modules/flask-paginate/default.nix
 @@ -0,0 +1,20 @@
-+{ lib, buildPythonPackage, fetchPypi, flask, markdown }:
++{ lib, buildPythonPackage, fetchPypi, flask }:
 +
 +buildPythonPackage rec {
-+  pname = "Flask-API";
-+  version = "1.0";
++  pname = "flask-paginate";
++  version = "0.5.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0dffcy2hdkajbvl2wkz9dam49v05x9d87cf2mh2cyvza2c5ah47w";
++    sha256 = "0pgk6ngqzh7lgq2nr6hraqp3z76f3f0kjhai50vxb6j1civ8v3mn";
 +  };
 +
-+  propagatedBuildInputs = [ flask markdown ];
++  propagatedBuildInputs = [ flask ];
 +
 +  meta = with lib; {
-+    homepage = https://github.com/miracle2k/flask-assets;
-+    description = "Browsable web APIs for Flask";
-+    license = licenses.bsd2;
++    homepage = https://github.com/lixxu/flask-paginate;
++    description = "Pagination support for Flask";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ef9bd40255bc..babd71c9e1b8 100644
+index babd71c9e1b8..ff0459cf7e9c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5363,6 +5363,8 @@ in {
+@@ -5397,6 +5397,8 @@ in {
  
-   flask = callPackage ../development/python-modules/flask { };
+   flask_oauthlib = callPackage ../development/python-modules/flask-oauthlib { };
  
-+  flask-api = callPackage ../development/python-modules/flask-api { };
++  flask-paginate = callPackage ../development/python-modules/flask-paginate { };
 +
-   flask_assets = callPackage ../development/python-modules/flask-assets { };
+   flask_principal = callPackage ../development/python-modules/flask-principal { };
  
-   flask-autoindex = callPackage ../development/python-modules/flask-autoindex { };
+   flask-pymongo = callPackage ../development/python-modules/Flask-PyMongo { };
