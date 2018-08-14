@@ -2,14 +2,14 @@ From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fflas-ffpack: Add darwin support
 Date: Tue, 14 Aug 2018 21:06:49 +0000
-Message-ID: <45013.c413016260@nixpkgs.nixlore.dev>
+Message-ID: <45013.reopened.1534280809@nixpkgs.nixlore.dev>
 In-Reply-To: <45013@nixpkgs.nixlore.dev>
 References: <45013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45013#issuecomment-413016260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45013
 X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I should just use regular blas instead of openblas over atlas?
+Reopened.
