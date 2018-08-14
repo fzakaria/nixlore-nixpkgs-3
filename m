@@ -1,47 +1,46 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "cx405" <cx405@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] msmtp: 1.6.6 -> 1.6.8
-Date: Tue, 14 Aug 2018 19:20:22 +0000
-Message-ID: <45036.patch.86f797d199fa@nixpkgs.nixlore.dev>
-In-Reply-To: <45036@nixpkgs.nixlore.dev>
-References: <45036@nixpkgs.nixlore.dev>
+Subject: haskellPackages.adb (Android Debug Bridge) fails to build
+Date: Tue, 14 Aug 2018 19:32:33 +0000
+Message-ID: <45037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45036/commits/86f797d199fa52bb7d5a58eeb14952f7c3e40442
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45037
+X-GitHub-Login: cx405
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also update homepage to match new project location.
----
- pkgs/applications/networking/msmtp/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Issue description
+adb package fails to build in 18.03
+```
+...
+builder for '/nix/store/sm92qh50f08y944sr229cpv8rmfda1ps-adb-0.1.0.0.drv' failed with exit code 1; last 10 log lines:
+  CallStack (from HasCallStack):
+    die', called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:948:20 in Cabal-2.0.1.0:Distribution.Simple.Configure
+    configureFinalizedPackage, called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:470:12 in Cabal-2.0.1.0:Distribution.Simple.Configure
+    configure, called at libraries/Cabal/Cabal/Distribution/Simple.hs:570:20 in Cabal-2.0.1.0:Distribution.Simple
+    confHook, called at libraries/Cabal/Cabal/Distribution/Simple/UserHooks.hs:67:5 in Cabal-2.0.1.0:Distribution.Simple.UserHooks
+    configureAction, called at libraries/Cabal/Cabal/Distribution/Simple.hs:174:19 in Cabal-2.0.1.0:Distribution.Simple
+    defaultMainHelper, called at libraries/Cabal/Cabal/Distribution/Simple.hs:119:27 in Cabal-2.0.1.0:Distribution.Simple
+    defaultMain, called at Setup.hs:2:8 in main:Main
+  Setup: Encountered missing dependencies:
+  base >=4.6 && <4.8, mtl ==2.1.*
+```
+### Steps to reproduce
+environment.systemPackages = with pkgs; [
+...
+haskellPackages.adb
+...
+];
 
-diff --git a/pkgs/applications/networking/msmtp/default.nix b/pkgs/applications/networking/msmtp/default.nix
-index 94e8bd34087d..2372685dc278 100644
---- a/pkgs/applications/networking/msmtp/default.nix
-+++ b/pkgs/applications/networking/msmtp/default.nix
-@@ -10,11 +10,11 @@ let
- in stdenv.mkDerivation rec {
-   pname = "msmtp";
-   name = "${pname}-${version}";
--  version = "1.6.6";
-+  version = "1.6.8";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/msmtp/${name}.tar.xz";
--    sha256 = "0ppvww0sb09bnsrpqnvlrn8vx231r24xn2iiwpy020mxc8gxn5fs";
-+    url = "https://marlam.de/msmtp/releases/${name}.tar.xz";
-+    sha256 = "1ysrnshvwhzwmvb2walw5i9jdzlvmckj7inr0xnvb26q0jirbzsm";
-   };
- 
-   patches = [
-@@ -52,7 +52,7 @@ in stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Simple and easy to use SMTP client with excellent sendmail compatibility";
--    homepage = http://msmtp.sourceforge.net/;
-+    homepage = https://marlam.de/msmtp/;
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ garbas peterhoeg ];
-     platforms = platforms.unix;
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.16.17, NixOS, 18.03.132768.94d80eb7247 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-18.03.133072.10b979ff213, nixos-master-18.09pre149044.6afd19e699c"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45037
