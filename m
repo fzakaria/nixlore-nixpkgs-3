@@ -1,15 +1,18 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: linux: inherit texinfo in stage4 instead of the final stdenv
-Date: Tue, 14 Aug 2018 12:02:49 +0000
-Message-ID: <44932.c412848749@nixpkgs.nixlore.dev>
-In-Reply-To: <44932@nixpkgs.nixlore.dev>
-References: <44932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next
+Date: Tue, 14 Aug 2018 12:13:27 +0000
+Message-ID: <44867.c412851119@nixpkgs.nixlore.dev>
+In-Reply-To: <44867@nixpkgs.nixlore.dev>
+References: <44867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44932#issuecomment-412848749
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867#issuecomment-412851119
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping
+I'm unable to reproduce these build failures:
+- `ntl`
+- `cntk`
+- `adapta-gtk-theme` (needs a restart due to gnome-keyring timeout)
