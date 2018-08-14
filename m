@@ -1,15 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dyld: Symbol not found: ___CFObjCIsCollectable
-Date: Tue, 14 Aug 2018 22:38:05 +0000
-Message-ID: <45042.c413038418@nixpkgs.nixlore.dev>
-In-Reply-To: <45042@nixpkgs.nixlore.dev>
-References: <45042@nixpkgs.nixlore.dev>
+Subject: Re: GLib setup hook does not move schemas
+Date: Tue, 14 Aug 2018 22:46:04 +0000
+Message-ID: <45043.c413040003@nixpkgs.nixlore.dev>
+In-Reply-To: <45043@nixpkgs.nixlore.dev>
+References: <45043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45042#issuecomment-413038418
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45043#issuecomment-413040003
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got access to macOS 10.13.6 and it works there, so, yes, a Mojave regression.
+Here's the relevant discussions when that change was made. https://github.com/NixOS/nixpkgs/commit/653cdac274ef2ccb46712eea5e0b7dba6c30eb7e  https://github.com/NixOS/nixpkgs/issues/7325
