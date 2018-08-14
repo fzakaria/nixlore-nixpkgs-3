@@ -1,13 +1,13 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "rawkode" <rawkode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Adding new package: Wavebox
-Date: Tue, 14 Aug 2018 15:08:08 +0000
-Message-ID: <45021.rc209989131@nixpkgs.nixlore.dev>
-In-Reply-To: <45021.patch.35a7d97589af@nixpkgs.nixlore.dev>
-References: <45021@nixpkgs.nixlore.dev> <45021.patch.35a7d97589af@nixpkgs.nixlore.dev>
+Date: Tue, 14 Aug 2018 15:19:57 +0000
+Message-ID: <45021.rc209993585@nixpkgs.nixlore.dev>
+In-Reply-To: <45021.rc209989131@nixpkgs.nixlore.dev>
+References: <45021@nixpkgs.nixlore.dev> <45021.rc209989131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45021#discussion_r209989131
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45021#discussion_r209993585
+X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = ["x86_64-linux"];
 > +    hydraPlatforms = [];
 
-Why do you want to exclude this from Hydra builds? This will force local building for all users.
+I'm new to making NixOS packages. I was taking inspiration from:
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/instant-messengers/franz/default.nix
