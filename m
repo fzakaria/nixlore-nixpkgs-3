@@ -1,17 +1,19 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass "exclude" args to mksquashfs for storage-deficient devices
-Date: Tue, 14 Aug 2018 11:22:46 +0000
-Message-ID: <42795.c412839479@nixpkgs.nixlore.dev>
-In-Reply-To: <42795@nixpkgs.nixlore.dev>
-References: <42795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [RFC] add ability to merge structured configs
+Date: Tue, 14 Aug 2018 11:25:26 +0000
+Message-ID: <42838.c412840058@nixpkgs.nixlore.dev>
+In-Reply-To: <42838@nixpkgs.nixlore.dev>
+References: <42838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42795#issuecomment-412839479
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42838#issuecomment-412840058
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  "exclude lib*.a and man pages" without having to hack every derivation that currently installs them.
+I fixed the only trouble I had left when converting the optional configurations (some dropped optional items). I was able to compile 4_4/4_9/4_18/linux_hardened.
 
-All of these cases should be fixed by using multiple outputs. I would imagine most of the packages in the default install already do that, do you have any specific list of packages which need this treatment?
+@edolstra I left only some aliases in https://github.com/NixOS/nixpkgs/blob/826e270c8d49f8876e48583c3f70672c4d250b11/lib/kernel.nix in kernel.nix for modules/packages to configure the kernel. But they could do without it and use the full config { optional = false; tristate = "y"; } instead so I can get rid of lib/kernel.nix entirely if you insist.
+
+My only concern now is that I changed structuredExtraConfig from being a set (current master)  to a list of set (so that lib.evalModules merges the configs). I wonder if instead one could not just pass an structuredExtraConfig=mkMerge[ {} {} ] to get the same results ?
