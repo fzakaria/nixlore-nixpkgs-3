@@ -1,32 +1,82 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "Jake Waksbaum" <jake.waksbaum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] symmetrica: Add darwin support
-Date: Tue, 14 Aug 2018 05:08:23 +0000
-Message-ID: <45011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] symmetrica: Add darwin support
+Date: Tue, 14 Aug 2018 05:08:24 +0000
+Message-ID: <45011.patch.8ae47fa81a1b@nixpkgs.nixlore.dev>
+In-Reply-To: <45011@nixpkgs.nixlore.dev>
+References: <45011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45011/commits/8ae47fa81a1b4c1bd7995f19ef9d927b5a596065
 X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../science/math/symmetrica/default.nix       | 34 ++++++++++++++-----
+ 1 file changed, 25 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45011
-base-commit: 2d1316ec41d4e57fc52c9f5a0cf486dd502c751c
+diff --git a/pkgs/applications/science/math/symmetrica/default.nix b/pkgs/applications/science/math/symmetrica/default.nix
+index 6123fd7306d9..a641993b393b 100644
+--- a/pkgs/applications/science/math/symmetrica/default.nix
++++ b/pkgs/applications/science/math/symmetrica/default.nix
+@@ -5,20 +5,15 @@
+ stdenv.mkDerivation rec {
+   name = "symmetrica-${version}";
+   version = "2.0";
++
+   src = fetchurl {
+     url = "http://www.algorithm.uni-bayreuth.de/en/research/SYMMETRICA/SYM2_0_tar.gz";
+     sha256 = "1qhfrbd5ybb0sinl9pad64rscr08qvlfzrzmi4p4hk61xn6phlmz";
+     name = "symmetrica-2.0.tar.gz";
+   };
++
+   sourceRoot = ".";
+-  installPhase = ''
+-    mkdir -p "$out"/{lib,share/doc/symmetrica,include/symmetrica}
+-    ar crs libsymmetrica.a *.o
+-    ranlib libsymmetrica.a
+-    cp libsymmetrica.a "$out/lib"
+-    cp *.h "$out/include/symmetrica"
+-    cp README *.doc "$out/share/doc/symmetrica"
+-  '';
++
+   patches = [
+       # don't show banner ("SYMMETRICA VERSION X - STARTING)
+       # it doesn't contain very much helpful information and a banner is not ideal for a library
+@@ -34,13 +29,34 @@ stdenv.mkDerivation rec {
+         url = "https://git.sagemath.org/sage.git/plain/build/pkgs/symmetrica/patches/int32.patch?id=07d6c37d18811e2b377a9689790a7c5e24da16ba";
+         sha256 = "0p33c85ck4kd453z687ni4bdcqr1pqx2756j7aq11bf63vjz4cyz";
+       })
++
++      (fetchpatch {
++        url = "https://git.sagemath.org/sage.git/plain/build/pkgs/symmetrica/patches/return_values.patch?id=1615f58890e8f9881c4228c78a6b39b9aab1303a";
++        sha256 = "0dmczkicwl50sivc07w3wm3jpfk78wm576dr25999jdj2ipsb7nk";
++      })
+   ];
++
++  postPatch = ''
++    substituteInPlace makefile --replace gcc cc
++  '';
++
++  enableParallelBuilding = true;
++
++  installPhase = ''
++    mkdir -p "$out"/{lib,share/doc/symmetrica,include/symmetrica}
++    ar crs libsymmetrica.a *.o
++    ranlib libsymmetrica.a
++    cp libsymmetrica.a "$out/lib"
++    cp *.h "$out/include/symmetrica"
++    cp README *.doc "$out/share/doc/symmetrica"
++  '';
++
+   meta = {
+     inherit version;
+     description = ''A collection of routines for representation theory and combinatorics'';
+     license = stdenv.lib.licenses.publicDomain;
+     maintainers = [stdenv.lib.maintainers.raskin];
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = stdenv.lib.platforms.unix;
+     homepage = http://www.symmetrica.de/;
+   };
+ }
