@@ -1,34 +1,33 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "Rok Garbas" <rok@garbas.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox-bin: fix for broken icons due to broken symlink
-Date: Tue, 14 Aug 2018 10:29:48 +0000
-Message-ID: <45019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox-bin: fix for broken icons due to broken symlink
+Date: Tue, 14 Aug 2018 10:29:49 +0000
+Message-ID: <45019.patch.c508887ca342@nixpkgs.nixlore.dev>
+In-Reply-To: <45019@nixpkgs.nixlore.dev>
+References: <45019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45019/commits/c508887ca342db9073e17cfe0761db78fccaf389
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fixes #44893
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/browsers/firefox-bin/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45019
-base-commit: 10b979ff213d7e63a6e072d0433a21687e311483
+diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+index 12cf5c30df43..4d8e81834b85 100644
+--- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
++++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+@@ -162,6 +162,10 @@ stdenv.mkDerivation {
+         fi
+       done
+ 
++      if [ -e "$out/usr/lib/firefox-bin-${version}/" ]; then
++        ln -s $out/usr/lib/firefox-bin-${version} $out/usr/lib/firefox
++      fi
++
+       find . -executable -type f -exec \
+         patchelf --set-rpath "$libPath" \
+           "$out/usr/lib/firefox-bin-${version}/{}" \;
