@@ -1,35 +1,34 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't use getHaskellBuildInputs with buildFromSdist
-Date: Tue, 14 Aug 2018 10:01:54 +0000
-Message-ID: <45018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-bin: fix for broken icons due to broken symlink
+Date: Tue, 14 Aug 2018 10:29:48 +0000
+Message-ID: <45019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45018
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45019
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I want to use `haskell.lib.getHaskellBuildInputs` on a package that has been configured with `haskell.lib.buildFromSdist`, but this causes an evaluation error.
+fixes #44893
 
-### Steps to reproduce
-```                                                                                                                                                              
-Welcome to Nix version 2.0.4. Type :? for help.
+###### Things done
 
-nix-repl> (import <nixpkgs> {}).haskellPackages.aeson
-«derivation /nix/store/g7sjrp96d6b2g18qphrs4fy2693csw6m-aeson-1.2.4.0.drv»
-
-nix-repl> (with (import <nixpkgs> {}); haskell.lib.buildFromSdist haskellPackages.aeson) 
-«derivation /nix/store/b2wwd3k64w8pwifz2hcqaj6fwy93zfs3-aeson-1.2.4.0.drv»
-
-nix-repl> (with (import <nixpkgs> {}); haskell.lib.getHaskellBuildInputs haskellPackages.aeson)  
-{ allPkgconfigDepends = [ ... ]; haskellBuildInputs = [ ... ]; otherBuildInputs = [ ... ]; propagatedBuildInputs = [ ... ]; systemBuildInputs = [ ... ]; }
-
-nix-repl> (with (import <nixpkgs> {}); haskell.lib.getHaskellBuildInputs (haskell.lib.buildFromSdist haskellPackages.aeson))
-error: attribute 'override' missing, at /nix/store/0gf3g0xq14iy9msaiwqdh48wjn7v0hw5-nixos-18.03.132915.d6c6c7fcec6/nixos/pkgs/development/haskell-modules/lib.nix:37:2
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/45018
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45019
+base-commit: 10b979ff213d7e63a6e072d0433a21687e311483
