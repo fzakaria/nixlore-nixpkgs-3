@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydra: 2017-11-21 -> 2018-08-07
-Date: Tue, 14 Aug 2018 07:24:45 +0000
-Message-ID: <44841.c412779441@nixpkgs.nixlore.dev>
-In-Reply-To: <44841@nixpkgs.nixlore.dev>
-References: <44841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/zeronet: init
+Date: Tue, 14 Aug 2018 07:31:57 +0000
+Message-ID: <44842.rc209852934@nixpkgs.nixlore.dev>
+In-Reply-To: <44842.patch.41f46f7e7ce5@nixpkgs.nixlore.dev>
+References: <44842@nixpkgs.nixlore.dev> <44842.patch.41f46f7e7ce5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44841#issuecomment-412779441
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44842#discussion_r209852934
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44841&attempt_id=0452bc72-f82e-402a-bff7-41cf2c7d64a4)
+> diff --git a/pkgs/applications/networking/p2p/zeronet/default.nix b/pkgs/applications/networking/p2p/zeronet/default.nix
+> @@ -12,24 +13,24 @@ python2Packages.buildPythonApplication rec {
+> [...]
+> +  # Wrap the main executable and set the log and data dir to something out of the store
+>    postFixup = ''
+>      makeWrapper "$out/share/zeronet.py" "$out/bin/zeronet" \
+> -        --set PYTHONPATH "$PYTHONPATH" \
+> -        --set PATH ${python2Packages.python}/bin \
+> -        --add-flags "--log_dir \$HOME/.local/share/zeronet/logs" \
+> -        --add-flags "--data_dir \$HOME/.local/share/zeronet"
+> +      --set PYTHONPATH "$PYTHONPATH" \
 
-Attempted: tests.hydra
-
-Partial log (click to expand)
-```
-machine: exit status 1
-syncing
-machine: running command: sync
-machine: exit status 0
-test script finished in 41.48s
-cleaning up
-killing machine (pid 597)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/6a88pnvm89k4ka5yqz745i366kcivq2b-vm-test-run-hydra-init-localdb
-```
+Why the format changes?
