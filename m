@@ -1,13 +1,13 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] javacard-devkit: init at 2.2.2
-Date: Tue, 14 Aug 2018 11:59:08 +0000
-Message-ID: <44148.rc209923461@nixpkgs.nixlore.dev>
+Date: Tue, 14 Aug 2018 12:14:26 +0000
+Message-ID: <44148.rc209927349@nixpkgs.nixlore.dev>
 In-Reply-To: <44148.rc209915637@nixpkgs.nixlore.dev>
 References: <44148@nixpkgs.nixlore.dev> <44148.rc209915637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44148#discussion_r209923461
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44148#discussion_r209927349
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  javacard-devkit = pkgsi686Linux.callPackage ../development/compilers/javacard-devkit { };
 
-Why is `pkgsi686Linux` used in stead of `meta.platforms`? Does it have something to do with cross compiling?
+The devkit does work on 64-bit linux, but requires 32-bit libraries, that are defined by `pkgsi686Linux` :) That said, you're right, I had mis-set `meta.platforms`! This should be fixed with latest push :)
