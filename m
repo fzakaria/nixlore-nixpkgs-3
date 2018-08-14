@@ -1,33 +1,27 @@
-From: "Rok Garbas" <rok@garbas.si>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-bin: fix for broken icons due to broken symlink
-Date: Tue, 14 Aug 2018 10:29:49 +0000
-Message-ID: <45019.patch.c508887ca342@nixpkgs.nixlore.dev>
-In-Reply-To: <45019@nixpkgs.nixlore.dev>
-References: <45019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: reload user units
+Date: Tue, 14 Aug 2018 10:51:34 +0000
+Message-ID: <44990.rc209908085@nixpkgs.nixlore.dev>
+In-Reply-To: <44990.patch.fc2bde6d7a36@nixpkgs.nixlore.dev>
+References: <44990@nixpkgs.nixlore.dev> <44990.patch.fc2bde6d7a36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45019/commits/c508887ca342db9073e17cfe0761db78fccaf389
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44990#discussion_r209908085
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox-bin/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+> @@ -412,6 +412,19 @@ sub filterUnits {
+>  # Make systemd reload its units.
+>  system("@systemd@/bin/systemctl", "daemon-reload") == 0 or $res = 3;
+>  
+> +# Reload user units
+> +open my $listActiveUsers, '-|', '@systemd@/bin/loginctl list-users --no-legend';
 
-diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-index 12cf5c30df43..4d8e81834b85 100644
---- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-@@ -162,6 +162,10 @@ stdenv.mkDerivation {
-         fi
-       done
- 
-+      if [ -e "$out/usr/lib/firefox-bin-${version}/" ]; then
-+        ln -s $out/usr/lib/firefox-bin-${version} $out/usr/lib/firefox
-+      fi
-+
-       find . -executable -type f -exec \
-         patchelf --set-rpath "$libPath" \
-           "$out/usr/lib/firefox-bin-${version}/{}" \;
+It does not make a difference here, but for consistency splitting arguments is better.
+
+```
+open my $listActiveUsers, '-|', '@systemd@/bin/loginctl', 'list-users', '--no-legend';
+```
