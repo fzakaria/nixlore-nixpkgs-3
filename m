@@ -1,28 +1,34 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "rawkode" <rawkode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sdistTarball requires all dependencies to be built, but this is not necessary
-Date: Tue, 14 Aug 2018 10:52:17 +0000
-Message-ID: <45020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Adding new package: Wavebox
+Date: Tue, 14 Aug 2018 10:54:03 +0000
+Message-ID: <45021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45020
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45021
+X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-`pkgs.haskell.lib.sdistTarball` overrides a package's derivation to have a build phase that simply calls `./Setup sdist`. However, all build inputs are retained, but these are not necessary. The current behavior means that `sdistTarball` cannot complete until all dependencies are built, but if you only need the tarball this delays the build.
+Closes #43880
 
-I believe we can just add the following:
+###### Things done
 
-```nix
- configurePhase = ":";
- buildInputs = [];
- propagatedBuildInputs = [];
-```
-
-to `sdistTarball`.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/45020
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45021
+base-commit: 849b27c62b64384d69c1bec0ef368225192ca096
