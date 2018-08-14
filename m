@@ -1,82 +1,121 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] module system: rework module merging
-Date: Tue, 14 Aug 2018 19:42:25 +0000
-Message-ID: <45038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] module system: rework module merging
+Date: Tue, 14 Aug 2018 19:42:26 +0000
+Message-ID: <45038.patch.526d604670a4@nixpkgs.nixlore.dev>
+In-Reply-To: <45038@nixpkgs.nixlore.dev>
+References: <45038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45038/commits/526d604670a456e59a3d20b657d864f85bb52839
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The asymptotic complexity is now much lower.
-
-Here is a comparision (before on the left, after on the right) of
-```
-NIX_COUNT_CALLS=1 NIX_SHOW_STATS=1 nix-instantiate nixos/release.nix -A tests.xfce --arg supportedSystems "[builtins.currentSystem]"
-```
-All the functions called more than 100000 times are gone, time decreased by more than 20% and memory allocations are down by 5%.
-```
-evaluation statistics:                                  │  evaluation statistics:
-  time elapsed: 4.60492                                 │    time elapsed: 3.46439
-  size of a value: 24                                   │    size of a value: 24
-  size of an attr: 24                                   │    size of an attr: 24
-  environments allocated count: 2712839                 │    environments allocated count: 2002955
-  environments allocated bytes: 72248584                │    environments allocated bytes: 55187536
-  list elements count: 1740105                          │    list elements count: 2148240
-  list elements bytes: 13920840                         │    list elements bytes: 17185920
-  list concatenations: 93532                            │    list concatenations: 101331
-  values allocated count: 4759837                       │    values allocated count: 4190928
-  values allocated bytes: 114236088                     │    values allocated bytes: 100582272
-  sets allocated: 514598 (105587848 bytes)              │    sets allocated: 573743 (120355624 bytes)
-  right-biased unions: 139348                           │    right-biased unions: 171069
-  values copied in right-biased unions: 2733790         │    values copied in right-biased unions: 3287668
-  symbols in symbol table: 84721                        │    symbols in symbol table: 84726
-  size of symbol table: 2645078                         │    size of symbol table: 2645123
-  number of thunks: 2897657                             │    number of thunks: 2976651
-  number of thunks avoided: 2461400                     │    number of thunks avoided: 2503617
-  number of attr lookups: 2132515                       │    number of attr lookups: 1330072
-  number of primop calls: 1130033                       │    number of primop calls: 1142590
-  number of function calls: 2498497                     │    number of function calls: 1787020
-  total allocations: 305993360 bytes                    │    total allocations: 293311352 bytes
-  current Boehm heap size: 402718720 bytes              │    current Boehm heap size: 402718720 bytes
-  total Boehm heap allocations: 381001232 bytes         │    total Boehm heap allocations: 359379232 bytes
-calls to 64 primops:                                    │  calls to 64 primops:
-    271292 map                                          │      254183 map
-    152902 elemAt                                       │      152902 elemAt
-     82968 length                                       │       82968 length
-     76741 isAttrs                                      │       76741 isAttrs
---------------------------------------------------------│       71367 attrNames
---------------------------------------------------------│       70573 foldl'
-     68000 head                                         │       68000 head
-     51625 attrNames                                    │  ---------------------------------------------------------
-     49651 listToAttrs                                  │       49651 listToAttrs
-     43540 foldl'                                       │+ +-- 56 lines: 32388 elem·································
-     33324 concatLists                                  │  calls to 2781 functions:
-+--- 55 lines: 32388 elem·······························│  ---------------------------------------------------------
-calls to 2772 functions:                                │  ---------------------------------------------------------
-    465426 anonymous function at lib/modules.nix:202:30 │  ---------------------------------------------------------
-    266781 anonymous function at lib/modules.nix:208:30 │       57750 'chooseDevOutputs' at lib/attrsets.nix:461:22
-    122302 anonymous function at lib/modules.nix:217:22 │       54241 anonymous function at lib/attrsets.nix:200:25
-     57750 'chooseDevOutputs' at lib/attrsets.nix:461:22│       43264 'fold'' at lib/lists.nix:39:15
---------------------------------------------------------│       39072 'bothHave' at lib/modules.nix:274:22
-     43264 'fold'' at lib/lists.nix:39:15               │  ---------------------------------------------------------
-     42397 anonymous function at lib/attrsets.nix:200:25│       33479 'optional' at lib/lists.nix:199:14
-     39072 'bothHave' at lib/modules.nix:253:22         │       33479 'optional' at lib/lists.nix:199:20
-     33479 'optional' at lib/lists.nix:199:14           │       31721 anonymous function at lib/modules.nix:218:17
-     33479 'optional' at lib/lists.nix:199:20           │       31721 anonymous function at lib/modules.nix:218:24
-     31580 anonymous function at lib/lists.nix:103:38   │       30882 anonymous function at lib/attrsets.nix:333:23
-     31580 anonymous function at lib/lists.nix:103:41   │       28420 'and' at lib/trivial.nix:35:9
-     30882 anonymous function at lib/attrsets.nix:333:23│       28420 'and' at lib/trivial.nix:35:12
-     28420 'and' at lib/trivial.nix:35:9                │       28420 anonymous function at lib/attrsets.nix:426:71
-```
-
-
-Testing: the hashes of tests are the same according to `nox-review --with-tests`
-
-The change to `foldAttrs` is unrelated but the code is more readable and as marginally faster as before.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/45038
-base-commit: 4c7c56caf675332a7c660443e6275e5fc918197b
+ lib/attrsets.nix |  2 +-
+ lib/modules.nix  | 66 +++++++++++++++++++++++++++++++++---------------
+ 2 files changed, 46 insertions(+), 22 deletions(-)
+
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index 0066fba362ae..2c2319003d8b 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -145,7 +145,7 @@ rec {
+   foldAttrs = op: nul: list_of_attrs:
+     fold (n: a:
+         fold (name: o:
+-          o // (listToAttrs [{inherit name; value = op n.${name} (a.${name} or nul); }])
++          o // { ${name} = op n.${name} (a.${name} or nul); }
+         ) a (attrNames n)
+     ) {} list_of_attrs;
+ 
+diff --git a/lib/modules.nix b/lib/modules.nix
+index a443d5ec5d16..5fb83a4a538c 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -192,29 +192,53 @@ rec {
+       (concatMap (m: map (config: { inherit (m) file; inherit config; }) (pushDownProperties m.config)) modules);
+ 
+   mergeModules' = prefix: options: configs:
+-    listToAttrs (map (name: {
++    let
++     /* byName is like foldAttrs, but will look for attributes to merge in the
++        specified attribute name.
++
++        byName "foo" (module: value: ["module.hidden=${module.hidden},value=${value}"])
++        [
++          {
++            hidden="baz";
++            foo={qux="bar"; gla="flop";};
++          }
++          {
++            hidden="fli";
++            foo={qux="gne"; gli="flip";};
++          }
++        ]
++        ===>
++        {
++          gla = [ "module.hidden=baz,value=flop" ];
++          gli = [ "module.hidden=fli,value=flip" ];
++          qux = [ "module.hidden=baz,value=bar" "module.hidden=fli,value=gne" ];
++        }
++      */
++      byName = attr: f: modules: foldl' (acc: module:
++        foldl' (inner: name:
++          inner // { ${name} = (acc.${name} or []) ++ (f module module.${attr}.${name}); }
++          ) acc (attrNames module.${attr})
++        ) {} modules;
++      # an attrset 'name' => list of submodules that declare ‘name’.
++      declsByName = byName "options"
++        (module: option: [{ inherit (module) file; options = option; }])
++        options;
++      # an attrset 'name' => list of submodules that define ‘name’.
++      defnsByName = byName "config" (module: value:
++        map (config: { inherit (module) file; inherit config; }) (pushDownProperties value)
++        ) configs;
++      # extract the definitions for each loc
++      defnsByName' = byName "config"
++        (module: value: [{ inherit (module) file; inherit value; }])
++        configs;
++    in
++    (flip mapAttrs declsByName (name: decls:
+       # We're descending into attribute ‘name’.
+-      inherit name;
+-      value =
+         let
+           loc = prefix ++ [name];
+-          # Get all submodules that declare ‘name’.
+-          decls = concatMap (m:
+-            if m.options ? ${name}
+-              then [ { inherit (m) file; options = m.options.${name}; } ]
+-              else []
+-            ) options;
+-          # Get all submodules that define ‘name’.
+-          defns = concatMap (m:
+-            if m.config ? ${name}
+-              then map (config: { inherit (m) file; inherit config; })
+-                (pushDownProperties m.config.${name})
+-              else []
+-            ) configs;
++          defns = defnsByName.${name} or [];
++          defns' = defnsByName'.${name} or [];
+           nrOptions = count (m: isOption m.options) decls;
+-          # Extract the definitions for this loc
+-          defns' = map (m: { inherit (m) file; value = m.config.${name}; })
+-            (filter (m: m.config ? ${name}) configs);
+         in
+           if nrOptions == length decls then
+             let opt = fixupOptionType loc (mergeOptionDecls loc decls);
+@@ -226,8 +250,8 @@ rec {
+             in
+               throw "The option `${showOption loc}' in `${firstOption.file}' is a prefix of options in `${firstNonOption.file}'."
+           else
+-            mergeModules' loc decls defns;
+-    }) (concatMap (m: attrNames m.options) options))
++            mergeModules' loc decls defns
++      ))
+     // { _definedNames = map (m: { inherit (m) file; names = attrNames m.config; }) configs; };
+ 
+   /* Merge multiple option declarations into a single declaration.  In
