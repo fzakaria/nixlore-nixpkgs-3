@@ -1,38 +1,31 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdd: 1.3 -> 1.3.1
-Date: Tue, 14 Aug 2018 15:22:14 +0000
-Message-ID: <45028.patch.3f2921b61047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdd: 1.3 -> 1.3.1
+Date: Tue, 14 Aug 2018 15:33:36 +0000
+Message-ID: <45028.c412914700@nixpkgs.nixlore.dev>
 In-Reply-To: <45028@nixpkgs.nixlore.dev>
 References: <45028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45028/commits/3f2921b6104720a4db27eaff2313b87476692a6d
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45028#issuecomment-412914700
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/pdd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45028&attempt_id=57e921c8-39c3-47e5-952b-8198337847d4)
 
-diff --git a/pkgs/tools/misc/pdd/default.nix b/pkgs/tools/misc/pdd/default.nix
-index d84f0f966e49..da595e0591a4 100644
---- a/pkgs/tools/misc/pdd/default.nix
-+++ b/pkgs/tools/misc/pdd/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonApplication rec {
-   pname = "pdd";
--  version = "1.3";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "jarun";
-     repo = "pdd";
-     rev = "v${version}";
--    sha256 = "1r7861qg73jpchgmk8zcz0iki95ic1i3f77sd7j7vf5bvkikv739";
-+    sha256 = "0kl6d9nivf6jj1j70alz64iwbp3ip9rg4x506nannii2cfmmx5wr";
-   };
- 
-   format = "other";
+Attempted: pdd
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/r4mfph3zxl5m1bz5sx1vzqb3mzq8s2a6-pdd-1.3.1
+gzipping man pages under /nix/store/r4mfph3zxl5m1bz5sx1vzqb3mzq8s2a6-pdd-1.3.1/share/man/
+strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/r4mfph3zxl5m1bz5sx1vzqb3mzq8s2a6-pdd-1.3.1/bin
+patching script interpreter paths in /nix/store/r4mfph3zxl5m1bz5sx1vzqb3mzq8s2a6-pdd-1.3.1
+/nix/store/r4mfph3zxl5m1bz5sx1vzqb3mzq8s2a6-pdd-1.3.1/bin/pdd: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/hpsfqcw18x66bq6175m1iq2wp7w90vi4-python3-3.6.6/bin/python3"
+checking for references to /build in /nix/store/r4mfph3zxl5m1bz5sx1vzqb3mzq8s2a6-pdd-1.3.1...
+wrapping `/nix/store/r4mfph3zxl5m1bz5sx1vzqb3mzq8s2a6-pdd-1.3.1/bin/pdd'...
+/nix/store/r4mfph3zxl5m1bz5sx1vzqb3mzq8s2a6-pdd-1.3.1
+```
