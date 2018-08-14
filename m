@@ -1,42 +1,39 @@
 From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] alsaUtils: Add license
-Date: Tue, 14 Aug 2018 11:40:02 +0000
-Message-ID: <45023.patch.c6ffdedc532b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] altermime: add license
+Date: Tue, 14 Aug 2018 11:40:03 +0000
+Message-ID: <45023.patch.038cd7533e9d@nixpkgs.nixlore.dev>
 In-Reply-To: <45023@nixpkgs.nixlore.dev>
 References: <45023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45023/commits/c6ffdedc532b2fd8e4a646f38a8c31dcbef7310d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45023/commits/038cd7533e9d516bb1459612bb2f50483d992f5e
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/alsa-utils/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/altermime/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/alsa-utils/default.nix b/pkgs/os-specific/linux/alsa-utils/default.nix
-index 376c42a8f9b8..1b7971661410 100644
---- a/pkgs/os-specific/linux/alsa-utils/default.nix
-+++ b/pkgs/os-specific/linux/alsa-utils/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
- 
-   installFlags = "ASOUND_STATE_DIR=$(TMPDIR)/dummy";
+diff --git a/pkgs/tools/networking/altermime/default.nix b/pkgs/tools/networking/altermime/default.nix
+index f1e85487d8fc..fee133b1d736 100644
+--- a/pkgs/tools/networking/altermime/default.nix
++++ b/pkgs/tools/networking/altermime/default.nix
+@@ -21,12 +21,11 @@ stdenv.mkDerivation rec {
+     mkdir -p "$out/bin"
+   '';
  
 -  meta = {
 +  meta = with stdenv.lib; {
-     homepage = http://www.alsa-project.org/;
-     description = "ALSA, the Advanced Linux Sound Architecture utils";
-     longDescription = ''
-@@ -29,7 +29,8 @@ stdenv.mkDerivation rec {
-       MIDI functionality to the Linux-based operating system.
-     '';
- 
--    platforms = stdenv.lib.platforms.linux;
--    maintainers = [ stdenv.lib.maintainers.AndersonTorres ];
-+    license = licenses.gpl2;
+     description = "MIME alteration tool";
+-    maintainers = with stdenv.lib.maintainers; [
+-      raskin
+-    ];
+-    platforms = with stdenv.lib.platforms; linux;
++    maintainers = [ maintainers.raskin ];
 +    platforms = platforms.linux;
-+    maintainers = [ maintainers.AndersonTorres ];
++    license.fullName = "alterMIME LICENSE";
+     downloadPage = "http://www.pldaniels.com/altermime/";
    };
  }
