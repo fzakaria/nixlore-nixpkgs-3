@@ -1,16 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Criterion package
-Date: Tue, 14 Aug 2018 13:16:01 +0000
-Message-ID: <44911.c412867776@nixpkgs.nixlore.dev>
-In-Reply-To: <44911@nixpkgs.nixlore.dev>
-References: <44911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] redshift/geoclue/localtime: progress in fixing agent confusion
+Date: Tue, 14 Aug 2018 13:41:57 +0000
+Message-ID: <44820.c412875590@nixpkgs.nixlore.dev>
+In-Reply-To: <44820@nixpkgs.nixlore.dev>
+References: <44820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44911#issuecomment-412867776
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44820#issuecomment-412875590
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the policy for unversioned packages is to use the date of the last commit as a version: https://nixos.org/nixpkgs/manual/#sec-package-naming
-Apart from this, LGTM.
+2.4.12 was released and it fixes the devdoc. Could you update to it?
