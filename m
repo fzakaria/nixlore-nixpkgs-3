@@ -1,59 +1,57 @@
 From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pythonPackages.dominate: init at 2.3.1
-Date: Tue, 14 Aug 2018 17:52:48 +0000
-Message-ID: <45033.patch.b2b9e68d1cfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] pythonPackages.visitor: init at 0.1.3
+Date: Tue, 14 Aug 2018 17:52:49 +0000
+Message-ID: <45033.patch.28d7d7c2ca92@nixpkgs.nixlore.dev>
 In-Reply-To: <45033@nixpkgs.nixlore.dev>
 References: <45033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45033/commits/b2b9e68d1cfa5c419b6353caf09f376bd10bcf9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45033/commits/28d7d7c2ca921c20f980d4d4ff3dfab571fab4b4
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dominate/default.nix       | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/dominate/default.nix
+ .../python-modules/visitor/default.nix         | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix             |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/python-modules/visitor/default.nix
 
-diff --git a/pkgs/development/python-modules/dominate/default.nix b/pkgs/development/python-modules/dominate/default.nix
+diff --git a/pkgs/development/python-modules/visitor/default.nix b/pkgs/development/python-modules/visitor/default.nix
 new file mode 100644
-index 000000000000..86b3271990d5
+index 000000000000..78dc29bbeb0e
 --- /dev/null
-+++ b/pkgs/development/python-modules/dominate/default.nix
-@@ -0,0 +1,20 @@
-+{ lib, buildPythonPackage, fetchPypi, isPy3k }:
++++ b/pkgs/development/python-modules/visitor/default.nix
+@@ -0,0 +1,18 @@
++{ lib, buildPythonPackage, fetchPypi }:
 +
 +buildPythonPackage rec {
-+  pname = "dominate";
-+  version = "2.3.1";
++  pname = "visitor";
++  version = "0.1.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0s9s9j9xmhkzw7apqx170fyvc0f800fd4a5jfn8xvj9k6vryd32b";
++    sha256 = "02j87v93c50gz68gbgclmbqjcwcr7g7zgvk7c6y4x1mnn81pjwrc";
 +  };
 +
-+  doCheck = !isPy3k;
-+
 +  meta = with lib; {
-+    homepage = https://github.com/Knio/dominate/;
-+    description = "Dominate is a Python library for creating and manipulating HTML documents using an elegant DOM API";
-+    license = licenses.lgpl3;
++    homepage = https://github.com/mbr/visitor;
++    description = "A tiny pythonic visitor implementation";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ceb92f292183..c54e5c962210 100644
+index c54e5c962210..12ca5c3d2fca 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -254,6 +254,8 @@ in {
+@@ -17303,6 +17303,8 @@ EOF
  
-   docrep = callPackage ../development/python-modules/docrep { };
+   vine = callPackage ../development/python-modules/vine { };
  
-+  dominate = callPackage ../development/python-modules/dominate { };
++  visitor = callPackage ../development/python-modules/visitor { };
 +
-   emcee = callPackage ../development/python-modules/emcee { };
+   whitenoise = callPackage ../development/python-modules/whitenoise { };
  
-   email_validator = callPackage ../development/python-modules/email-validator { };
+   XlsxWriter = callPackage ../development/python-modules/XlsxWriter { };
