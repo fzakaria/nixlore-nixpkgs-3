@@ -1,18 +1,31 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zerotier doesn't add managed routes
-Date: Tue, 14 Aug 2018 20:18:21 +0000
-Message-ID: <45022.c413001967@nixpkgs.nixlore.dev>
-In-Reply-To: <45022@nixpkgs.nixlore.dev>
-References: <45022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-gpu-tools: 1.22 -> 1.23
+Date: Tue, 14 Aug 2018 20:30:51 +0000
+Message-ID: <45040.c413005645@nixpkgs.nixlore.dev>
+In-Reply-To: <45040@nixpkgs.nixlore.dev>
+References: <45040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45022#issuecomment-413001967
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45040#issuecomment-413005645
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps it is because we need to also replace `ZT_LINUX_IP_COMMAND` in
-https://github.com/zerotier/ZeroTierOne/blob/e75a093a8cd004856788032a3eb977c98359e9a6/osdep/ManagedRoute.cpp#L65
-in a similar way as we currently already do in `LinuxEthernetTap.cpp`:
-https://github.com/NixOS/nixpkgs/blob/22f35b975d5a1b5b3d9ce75dc67524686b99287b/pkgs/tools/networking/zerotierone/default.nix#L14
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45040&attempt_id=91f7bec4-548b-439d-b5d7-a5118a799d44)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: intel-gpu-tools
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
