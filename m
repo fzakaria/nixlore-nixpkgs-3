@@ -1,15 +1,33 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GLib setup hook does not move schemas
-Date: Tue, 14 Aug 2018 22:49:22 +0000
-Message-ID: <45043.c413040624@nixpkgs.nixlore.dev>
-In-Reply-To: <45043@nixpkgs.nixlore.dev>
-References: <45043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Rygel
+Date: Tue, 14 Aug 2018 23:14:41 +0000
+Message-ID: <45045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45043#issuecomment-413040624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45045
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see the change from `$out` to ${!outputLib}` here: https://github.com/NixOS/nixpkgs/commit/55b7d3a181f644586bfc4c6ee5be0dd2a213a733
+###### Motivation for this change
+UPnP server for GNOME, suggested by https://github.com/NixOS/nixpkgs/issues/247
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45045
+base-commit: bd55a78f6d15416a075a7efc79f179b13c0d9482
