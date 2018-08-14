@@ -1,26 +1,27 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] givaro: Add darwin support
-Date: Tue, 14 Aug 2018 21:07:41 +0000
-Message-ID: <45001.rc210104049@nixpkgs.nixlore.dev>
-In-Reply-To: <45001.rc210061017@nixpkgs.nixlore.dev>
-References: <45001@nixpkgs.nixlore.dev> <45001.rc210061017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fflas-ffpack: Add darwin support
+Date: Tue, 14 Aug 2018 21:08:58 +0000
+Message-ID: <45013.rc210104413@nixpkgs.nixlore.dev>
+In-Reply-To: <45013.rc210096284@nixpkgs.nixlore.dev>
+References: <45013@nixpkgs.nixlore.dev> <45013.rc210096284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45001#discussion_r210104049
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45013#discussion_r210104413
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/givaro/default.nix b/pkgs/development/libraries/givaro/default.nix
-> @@ -28,12 +32,16 @@ stdenv.mkDerivation rec {
->      "--disable-fma"
->      "--disable-fma4"
->    ];
-> -  doCheck = true;
+> diff --git a/pkgs/development/libraries/fflas-ffpack/default.nix b/pkgs/development/libraries/fflas-ffpack/default.nix
+> @@ -6,20 +6,29 @@ stdenv.mkDerivation rec {
+> [...]
+> -  ] ++ stdenv.lib.optionals doCheck checkInputs;
+> +  ] ++ stdenv.lib.optionals doInstallCheck checkInputs;
 > +
-> +  # needed for darwin
+>    buildInputs = [ givaro openblas];
+> +
+> +  # doInstallCheck needed for darwin
 > +  doInstallCheck = true;
 > +  installCheckTarget = "check";
 
-I added some more detailed explanation about this to the manual in https://github.com/NixOS/nixpkgs/pull/44248
+No this was my mistake, I saw a segfault and assumed it was the same problem, but it was actually openblas. But then it wasn't running the tests so it was looking like it was working.
