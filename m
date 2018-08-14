@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gfan: Add darwin support
-Date: Tue, 14 Aug 2018 08:37:48 +0000
-Message-ID: <45008.c412797721@nixpkgs.nixlore.dev>
-In-Reply-To: <45008@nixpkgs.nixlore.dev>
-References: <45008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.javalib: 2.3.4 -> 2.3.5
+Date: Tue, 14 Aug 2018 08:37:50 +0000
+Message-ID: <45016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45008#issuecomment-412797721
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45016
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45008&attempt_id=78f46bfc-f5cf-48c3-9d47-851e45f50402)
+###### Motivation for this change
 
-Attempted: gfan
+Compatibility with OCaml ≥ 4.06
 
-Partial log (click to expand)
-```
-ln -s gfan gfan_list
-ln -s gfan gfan_version
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/rgibm71pra0hz70kgsbvlng5qydn4vz8-gfan-0.6.2
-shrinking /nix/store/rgibm71pra0hz70kgsbvlng5qydn4vz8-gfan-0.6.2/bin/gfan
-strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rgibm71pra0hz70kgsbvlng5qydn4vz8-gfan-0.6.2/bin
-patching script interpreter paths in /nix/store/rgibm71pra0hz70kgsbvlng5qydn4vz8-gfan-0.6.2
-checking for references to /build in /nix/store/rgibm71pra0hz70kgsbvlng5qydn4vz8-gfan-0.6.2...
-/nix/store/rgibm71pra0hz70kgsbvlng5qydn4vz8-gfan-0.6.2
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45016
+base-commit: cc671a1374baa4df136e0ed85ee14f101e132665
