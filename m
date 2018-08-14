@@ -1,27 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ratpoints: 2.1.3 -> 2.1.3.p4; add darwin support
-Date: Tue, 14 Aug 2018 08:15:58 +0000
-Message-ID: <45009.rc209863822@nixpkgs.nixlore.dev>
-In-Reply-To: <45009.patch.47aa6abe96d2@nixpkgs.nixlore.dev>
-References: <45009@nixpkgs.nixlore.dev> <45009.patch.47aa6abe96d2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zn_poly: Add darwin support
+Date: Tue, 14 Aug 2018 08:16:15 +0000
+Message-ID: <45010.c412792060@nixpkgs.nixlore.dev>
+In-Reply-To: <45010@nixpkgs.nixlore.dev>
+References: <45010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45009#discussion_r209863822
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45010#issuecomment-412792060
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/ratpoints/default.nix b/pkgs/applications/science/math/ratpoints/default.nix
-> @@ -1,20 +1,34 @@
-> [...]
->      sha256 = "0zhad84sfds7izyksbqjmwpfw4rvyqk63yzdjd3ysd32zss5bgf4";
->    };
-> -  buildInputs = [gmp];
-> -  makeFlags = "INSTALL_DIR=$(out)";
-> +
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/ratpoints/patches/sturm_and_rp_private.patch";
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45010&attempt_id=08ebedda-8c26-4aa8-bc8c-984af12607b5)
 
-Can your refer to a specific commit? Otherwise an update of the patch will break the hash.
+Attempted: zn_poly
+
+Partial log (click to expand)
+```
+zn_array_mul_fft_dft()... ok
+zn_array_invert()... ok
+
+All tests passed.
+installing
+post-installation fixup
+strip is /nix/store/251fvx4mx9q4zarbca5cciasmn66p668-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7y6cxdjb0fplgr7glfrksd11qy6ivq6g-zn_poly-0.9/lib
+patching script interpreter paths in /nix/store/7y6cxdjb0fplgr7glfrksd11qy6ivq6g-zn_poly-0.9
+/nix/store/7y6cxdjb0fplgr7glfrksd11qy6ivq6g-zn_poly-0.9
+```
