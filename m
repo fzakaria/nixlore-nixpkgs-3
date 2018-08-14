@@ -1,26 +1,15 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "rawkode" <rawkode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pkgs.lib.cleanSourceFilter doesn't clean .git file (for sub-modules)
-Date: Tue, 14 Aug 2018 13:56:45 +0000
-Message-ID: <45027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Adding new package: Wavebox
+Date: Tue, 14 Aug 2018 14:00:51 +0000
+Message-ID: <45021.c412881929@nixpkgs.nixlore.dev>
+In-Reply-To: <45021@nixpkgs.nixlore.dev>
+References: <45021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45027
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45021#issuecomment-412881929
+X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-A Git submodule is a directory that also contains a `.git` *file* (not a directory). This may contain something like:
-
-```
-gitdir: ../../.git/modules/comparable-key
-```
-
-`pkgs.lib.cleanSourceFilter` only looks for `.git` directories, and won't clean this. However, Hydra Git checkouts will clean this.
-
-I think `cleanSourceFilter` should remove `.git` nodes, directories or regular files.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/45027
+@Mic92 Resolved those issues. Would you like the commits squashed?
