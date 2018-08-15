@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclib: 20180710 -> 20180815
-Date: Wed, 15 Aug 2018 22:54:27 +0000
-Message-ID: <45067.c413364594@nixpkgs.nixlore.dev>
-In-Reply-To: <45067@nixpkgs.nixlore.dev>
-References: <45067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: 4.7.6 -> 4.7.9
+Date: Wed, 15 Aug 2018 22:55:13 +0000
+Message-ID: <45090.c413364760@nixpkgs.nixlore.dev>
+In-Reply-To: <45090@nixpkgs.nixlore.dev>
+References: <45090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45067#issuecomment-413364594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45090#issuecomment-413364760
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45067&attempt_id=facbeaf0-f702-408e-ab59-bf38e1b27f18)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45090&attempt_id=25ab744c-6f38-4532-be95-f7b15d576f96)
 
-Attempted: eclib
+Attempted: samba
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815/bin/h1bsd
-shrinking /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815/bin/nfhpcurve
-shrinking /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815/bin/reduce_quartics
-shrinking /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815/bin/mwrank
-gzipping man pages under /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815/share/man/
-strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815/lib  /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815/bin
-patching script interpreter paths in /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815
-checking for references to /build in /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815...
-/nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815
+strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/bvycbff25k3w1z0yvazripqi3r9ndqqm-samba-4.7.9-dev/lib
+patching script interpreter paths in /nix/store/bvycbff25k3w1z0yvazripqi3r9ndqqm-samba-4.7.9-dev
+checking for references to /build in /nix/store/bvycbff25k3w1z0yvazripqi3r9ndqqm-samba-4.7.9-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/brxngszzgdiqg9rw0ysjg35p94lj4mqh-samba-4.7.9-man
+gzipping man pages under /nix/store/brxngszzgdiqg9rw0ysjg35p94lj4mqh-samba-4.7.9-man/share/man/
+strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/brxngszzgdiqg9rw0ysjg35p94lj4mqh-samba-4.7.9-man
+checking for references to /build in /nix/store/brxngszzgdiqg9rw0ysjg35p94lj4mqh-samba-4.7.9-man...
+/nix/store/gbqaf838rh6hak40mj2gmgfm4pii6384-samba-4.7.9
 ```
