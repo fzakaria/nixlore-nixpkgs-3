@@ -1,34 +1,41 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "Stewart Mackenzie" <setori88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] carnix overrides: add gmp to rink-rs buildInputs & correct crateBin
-Date: Wed, 15 Aug 2018 05:30:49 +0000
-Message-ID: <45050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] carnix overrides: add gmp to rink-rs buildInputs & correct crateBin
+Date: Wed, 15 Aug 2018 05:30:50 +0000
+Message-ID: <45050.patch.efac36aa88fa@nixpkgs.nixlore.dev>
+In-Reply-To: <45050@nixpkgs.nixlore.dev>
+References: <45050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45050/commits/efac36aa88fa8b7cba836a30ec1558aecf117662
 X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Carnix's defaultCratesOverrides doesn't have `rink-rs` correct name nor the `gmp` dependency.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/rust/default-crate-overrides.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45050
-base-commit: 44a4370b1f3aa2b1b2416d8c09b8df6900f5c449
+diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
+index 9d22fcf8be17..d93e0a5f56df 100644
+--- a/pkgs/build-support/rust/default-crate-overrides.nix
++++ b/pkgs/build-support/rust/default-crate-overrides.nix
+@@ -1,6 +1,6 @@
+ { stdenv, pkgconfig, curl, darwin, libiconv, libgit2, libssh2,
+   openssl, sqlite, zlib, dbus, dbus-glib, gdk_pixbuf, cairo, python3,
+-  libsodium, postgresql, ... }:
++  libsodium, postgresql, gmp, ... }:
+ 
+ let
+   inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+@@ -58,6 +58,10 @@ in
+   gdk-pixbuf = attrs: {
+     buildInputs = [ gdk_pixbuf ];
+   };
++  rink = attrs: {
++    buildInputs = [ gmp ];
++    crateBin = [ {  name = "rink"; path = "src/bin/rink.rs"; } ];
++  };
+   cairo-rs = attrs: {
+     buildInputs = [ cairo ];
+   };
