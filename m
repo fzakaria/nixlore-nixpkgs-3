@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] slack-cli: init at 0.18.0
-Date: Wed, 15 Aug 2018 16:36:28 +0000
-Message-ID: <45055.rc210329112@nixpkgs.nixlore.dev>
-In-Reply-To: <45055.rc210296862@nixpkgs.nixlore.dev>
-References: <45055@nixpkgs.nixlore.dev> <45055.rc210296862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Adding new package: Wavebox
+Date: Wed, 15 Aug 2018 17:03:18 +0000
+Message-ID: <45021.merged.1534352598@nixpkgs.nixlore.dev>
+In-Reply-To: <45021@nixpkgs.nixlore.dev>
+References: <45021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45055#discussion_r210329112
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45021
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/slack-cli/default.nix b/pkgs/tools/networking/slack-cli/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    variable. Using `slack init` will not work because it tries to write to the
-> +    Nix store.
-> +
-> +    MESSAGE
-> +
-> +    export PATH=${lib.makeBinPath [ curl jq ]}:"$PATH"
-> +    exec "$(dirname "$0")/.slack-wrapped" "$@"
-> +  '';
-
-Yeah that is a bit of a disadvantage..
+Merged into master as 27ddcc5babc818ef78b25b946b6d036c7c2901d2.
