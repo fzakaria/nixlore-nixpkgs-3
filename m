@@ -1,17 +1,34 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.git-annex-adapter: fix build
-Date: Wed, 15 Aug 2018 13:03:25 +0000
-Message-ID: <45061.c413190796@nixpkgs.nixlore.dev>
-In-Reply-To: <45061@nixpkgs.nixlore.dev>
-References: <45061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eclib: 20180710 -> 20180815
+Date: Wed, 15 Aug 2018 13:03:39 +0000
+Message-ID: <45067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45061#issuecomment-413190796
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45067
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll look into it. But please keep in mind that I don't have a machine to actually test/debug the error. We may want to disable the darwin build temporarily as this patch fixes the Linux build at least.
+###### Motivation for this change
 
-But let's see when I know more:)
+Small update to incorporate a patch.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45067
+base-commit: d2b08c432cc9ec35691ab27085dfc7c6f404448b
