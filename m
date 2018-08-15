@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libimobiledevice updates
-Date: Wed, 15 Aug 2018 14:54:26 +0000
-Message-ID: <44966.c413223413@nixpkgs.nixlore.dev>
-In-Reply-To: <44966@nixpkgs.nixlore.dev>
-References: <44966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nix-repl: Remove"
+Date: Wed, 15 Aug 2018 14:59:43 +0000
+Message-ID: <44903.c413225133@nixpkgs.nixlore.dev>
+In-Reply-To: <44903@nixpkgs.nixlore.dev>
+References: <44903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44966#issuecomment-413223413
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44903#issuecomment-413225133
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil I tested it with 11.x and it works :+1:
+Maybe we can replace the `nix-repl` binary with a script that just warns about the deprecation and then runs `nix repl`.
