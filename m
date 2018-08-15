@@ -1,18 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] givaro: Add darwin support
-Date: Wed, 15 Aug 2018 09:22:43 +0000
-Message-ID: <45001.c413142584@nixpkgs.nixlore.dev>
-In-Reply-To: <45001@nixpkgs.nixlore.dev>
-References: <45001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] slack-cli: init at 0.18.0
+Date: Wed, 15 Aug 2018 09:23:31 +0000
+Message-ID: <45055.rc210214897@nixpkgs.nixlore.dev>
+In-Reply-To: <45055.patch.0e374a1b9c27@nixpkgs.nixlore.dev>
+References: <45055@nixpkgs.nixlore.dev> <45055.patch.0e374a1b9c27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45001#issuecomment-413142584
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45055#discussion_r210214897
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason github didn't notify me about your changes. No idea why, but maybe adding a comment that you think it is ready for review again would work around this github issue.
+> diff --git a/pkgs/tools/networking/slack-cli/default.nix b/pkgs/tools/networking/slack-cli/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +{ stdenv, lib, fetchurl, makeWrapper, curl, jq }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "slack-cli";
+> +  version = "0.18.0";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/rockymadden/slack-cli/archive/v${version}.tar.gz";
 
-@GrahamcOfBorg eval
-@GrahamcOfBorg build givaro
+Using `fetchFromGitHub` is preferred I think.
