@@ -1,27 +1,28 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freedesktop modules: init
-Date: Wed, 15 Aug 2018 13:12:29 +0000
-Message-ID: <45058.rc210262851@nixpkgs.nixlore.dev>
-In-Reply-To: <45058.patch.13e2e19158bc@nixpkgs.nixlore.dev>
-References: <45058@nixpkgs.nixlore.dev> <45058.patch.13e2e19158bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gem-config: add curses
+Date: Wed, 15 Aug 2018 13:13:19 +0000
+Message-ID: <45068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45058#discussion_r210262851
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45068
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/xdg/menus.nix b/nixos/modules/config/xdg/menus.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +      '';
-> +    };
-> +  };
-> +
-> +  config = mkIf config.xdg.menus.enable {
-> +    environment.pathsToLink = [ 
-> +      "/share/applications"
-> +      "/share/applications-merged"
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-It looks like it should be `share/menus/applications-merged`: https://specifications.freedesktop.org/menu-spec/menu-spec-latest.html#paths
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45068
+base-commit: 86dc8678032257123ce26377e6ac8c76ccd64ae8
