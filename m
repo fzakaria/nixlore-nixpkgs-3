@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclib: 20180710 -> 20180815
-Date: Wed, 15 Aug 2018 23:06:08 +0000
-Message-ID: <45067.c413367158@nixpkgs.nixlore.dev>
-In-Reply-To: <45067@nixpkgs.nixlore.dev>
-References: <45067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freedesktop modules: init
+Date: Wed, 15 Aug 2018 23:09:15 +0000
+Message-ID: <45058.rc210436985@nixpkgs.nixlore.dev>
+In-Reply-To: <45058.patch.13e2e19158bc@nixpkgs.nixlore.dev>
+References: <45058@nixpkgs.nixlore.dev> <45058.patch.13e2e19158bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45067#issuecomment-413367158
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45058#discussion_r210436985
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45067&attempt_id=580e1f5d-12e2-4771-8e84-d38ccdbffc7e)
+> diff --git a/nixos/modules/config/xdg/menus.nix b/nixos/modules/config/xdg/menus.nix
+> @@ -0,0 +1,25 @@
+> +{ config, lib, pkgs, ... }:
 
-Attempted: eclib
-
-Partial log (click to expand)
-```
-shrinking /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815/bin/ecnf
-shrinking /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815/bin/pcurve
-shrinking /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815/bin/solve_conic
-shrinking /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815/lib/libec.so.4.0.0
-gzipping man pages under /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815/share/man/
-strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815/lib  /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815/bin
-patching script interpreter paths in /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815
-checking for references to /build in /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815...
-/nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815
-```
+Still some unused `pkgs` args.
