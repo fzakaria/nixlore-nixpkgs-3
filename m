@@ -1,17 +1,15 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS root pool import in initrd slow - 2 min 25 secs
-Date: Wed, 15 Aug 2018 11:31:48 +0000
-Message-ID: <43797.c413171194@nixpkgs.nixlore.dev>
-In-Reply-To: <43797@nixpkgs.nixlore.dev>
-References: <43797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP lib.duration: add basic duration functions
+Date: Wed, 15 Aug 2018 14:38:05 +0000
+Message-ID: <43852.c413218063@nixpkgs.nixlore.dev>
+In-Reply-To: <43852@nixpkgs.nixlore.dev>
+References: <43852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43797#issuecomment-413171194
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43852#issuecomment-413218063
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I'm not mistaken, this bug (feature?) was due to importing a pool with a missing disk.
-
-There's really no way to speed things up without risking degraded imports on machines with slow disks, but the feedback can be improved.
+Nix is not a general purpose language. We absolutely should not be parsing durations in Nix code since this sort of thing slows down NixOS/Nixpkgs evaluation substantially. For specifying durations in NixOS options, I don't think we need much more than a set of multipliers (e.g. `timeout = 123 * lib.durations.minute`), or if you want to get superfancy, a duration type (e.g. `timeout = lib.durationFromMinutes 123`).
