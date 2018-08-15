@@ -1,15 +1,19 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos fail to boot on Raspberry pi 1 with Kernel Panic
-Date: Wed, 15 Aug 2018 10:22:03 +0000
-Message-ID: <44184.c413156062@nixpkgs.nixlore.dev>
-In-Reply-To: <44184@nixpkgs.nixlore.dev>
-References: <44184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/riemann: refactor config
+Date: Wed, 15 Aug 2018 12:59:44 +0000
+Message-ID: <44341.c413189834@nixpkgs.nixlore.dev>
+In-Reply-To: <44341@nixpkgs.nixlore.dev>
+References: <44341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44184#issuecomment-413156062
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44341#issuecomment-413189834
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got my hands on a Raspberry Pi Model B+ V1.2 and indeed I can reproduce problem. Interesting. My own model which is an older (large SD card slot instead of microSD, only two USB connectors) but still with 512M RAM works.
+> Riemann has a built in mechanism to allow this in that it will add all Clojure files in the directory of the config file onto the classpath.
+
+Okay that's an argument, there's no other way to achieve this? No direct argument to pass for adding stuff to the classpath? Doing it via this configDir/configFile way seems a bit ugly.
+
+Also, if we keep this, you can just use a single option for `configFile` instead of `configDirectory` and `configFileName`, since the only place you use these new options is to pass a single file to it (`"${cfg.configDirectory}/${cfg.configFileName}"`). Clojure would then automatically use `dirname configFile` as the directory.
