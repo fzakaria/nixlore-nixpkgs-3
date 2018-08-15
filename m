@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2: fix CVE-2018-14567 & CVE-2018-14404
-Date: Wed, 15 Aug 2018 21:21:21 +0000
-Message-ID: <45086.c413341310@nixpkgs.nixlore.dev>
-In-Reply-To: <45086@nixpkgs.nixlore.dev>
-References: <45086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.03] libxml2: fix CVE-2018-14567 & CVE-2018-14404 & CVE-2018-9251
+Date: Wed, 15 Aug 2018 21:24:02 +0000
+Message-ID: <45087.c413342086@nixpkgs.nixlore.dev>
+In-Reply-To: <45087@nixpkgs.nixlore.dev>
+References: <45087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45086#issuecomment-413341310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45087#issuecomment-413342086
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45086&attempt_id=06d6748b-7c6e-491a-b880-5fee98babd5d)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45087&attempt_id=c867d525-b76d-4aaf-bb38-3de0febb77c4)
 
 Attempted: libxml2
 
 Partial log (click to expand)
 ```
-stripping (with command strip and flags -S) in /nix/store/wzypyc17jmsd7yanp0a8j44pncdkaxj6-libxml2-2.9.8-py/lib
-patching script interpreter paths in /nix/store/wzypyc17jmsd7yanp0a8j44pncdkaxj6-libxml2-2.9.8-py
-checking for references to /build in /nix/store/wzypyc17jmsd7yanp0a8j44pncdkaxj6-libxml2-2.9.8-py...
-Moving /nix/store/96cw1a2jjxdd7jgzwq4p81qj6xhkj4wk-libxml2-2.9.8-bin/bin/xml2-config to /nix/store/mb9pccqkzz86h650lvwgqdr7sw22bj03-libxml2-2.9.8-dev/bin/xml2-config
-rmdir: failed to remove '/nix/store/96cw1a2jjxdd7jgzwq4p81qj6xhkj4wk-libxml2-2.9.8-bin/bin': Directory not empty
-Moving /nix/store/c0d86q06kl7riv3a0m1yyzbgd2pyvypv-libxml2-2.9.8/lib/xml2Conf.sh to /nix/store/mb9pccqkzz86h650lvwgqdr7sw22bj03-libxml2-2.9.8-dev/lib/xml2Conf.sh
-rmdir: failed to remove '/nix/store/c0d86q06kl7riv3a0m1yyzbgd2pyvypv-libxml2-2.9.8/lib': Directory not empty
-Moving /nix/store/lgcrghjjpksj52zjqfmkhzvlhcialr5n-libxml2-2.9.8-man/share/man/man1 to /nix/store/96cw1a2jjxdd7jgzwq4p81qj6xhkj4wk-libxml2-2.9.8-bin/share/man/man1
-rmdir: failed to remove '/nix/store/lgcrghjjpksj52zjqfmkhzvlhcialr5n-libxml2-2.9.8-man/share/man': Directory not empty
-/nix/store/96cw1a2jjxdd7jgzwq4p81qj6xhkj4wk-libxml2-2.9.8-bin
+strip is /nix/store/k8b9hqv58dd1z0j4ikak24ykndcm91s6-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rlpri2hv9lbpmb28qkl6im4yv3si5gvf-libxml2-2.9.7-py/lib
+patching script interpreter paths in /nix/store/rlpri2hv9lbpmb28qkl6im4yv3si5gvf-libxml2-2.9.7-py
+checking for references to /build in /nix/store/rlpri2hv9lbpmb28qkl6im4yv3si5gvf-libxml2-2.9.7-py...
+Moving /nix/store/vywwsqjz3gpdrqc3hpilw8s043xzmmwc-libxml2-2.9.7-bin/bin/xml2-config to /nix/store/s9gimgx6aqkj4y4hah0b9ggvyc4iabhr-libxml2-2.9.7-dev/bin/xml2-config
+rmdir: failed to remove '/nix/store/vywwsqjz3gpdrqc3hpilw8s043xzmmwc-libxml2-2.9.7-bin/bin': Directory not empty
+Moving /nix/store/mzpcmn5hggx412gq8zfbwrcbnx8p9rdy-libxml2-2.9.7/lib/xml2Conf.sh to /nix/store/s9gimgx6aqkj4y4hah0b9ggvyc4iabhr-libxml2-2.9.7-dev/lib/xml2Conf.sh
+rmdir: failed to remove '/nix/store/mzpcmn5hggx412gq8zfbwrcbnx8p9rdy-libxml2-2.9.7/lib': Directory not empty
+Moving /nix/store/sq0d65ld1j8x23clcgg0hq3mbda597lk-libxml2-2.9.7-man/share/man/man1 to /nix/store/vywwsqjz3gpdrqc3hpilw8s043xzmmwc-libxml2-2.9.7-bin/share/man/man1
+rmdir: failed to remove '/nix/store/sq0d65ld1j8x23clcgg0hq3mbda597lk-libxml2-2.9.7-man/share/man': Directory not empty
 ```
