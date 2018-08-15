@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: security.pam: Rename enableU2F and add opts
-Date: Mon, 13 Aug 2018 21:04:03 +0000
-Message-ID: <40455.r145835120@nixpkgs.nixlore.dev>
-In-Reply-To: <40455@nixpkgs.nixlore.dev>
-References: <40455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] DataDog Agent v6
+Date: Wed, 15 Aug 2018 19:53:03 +0000
+Message-ID: <40399.merged.1534362783@nixpkgs.nixlore.dev>
+In-Reply-To: <40399@nixpkgs.nixlore.dev>
+References: <40399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40455#pullrequestreview-145835120
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Merged into master as 67b1cbb39d990034201e16a070d87bf80e87666c.
