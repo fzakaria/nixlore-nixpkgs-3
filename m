@@ -1,15 +1,17 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] indicator-application-gtk3: 12.10.0 -> 12.10.1
-Date: Wed, 15 Aug 2018 22:28:43 +0000
-Message-ID: <45052.c413359008@nixpkgs.nixlore.dev>
+Date: Wed, 15 Aug 2018 22:31:57 +0000
+Message-ID: <45052.c413359744@nixpkgs.nixlore.dev>
 In-Reply-To: <45052@nixpkgs.nixlore.dev>
 References: <45052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45052#issuecomment-413359008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45052#issuecomment-413359744
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just looking into the lib location.
+I do not see anything out of ordinary. Could you clarify what you mean by
+
+> it wanted to install its libraries to /nix/store/-libindicator-gtk3-/lib/indicators3/7.
