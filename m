@@ -1,15 +1,17 @@
-From: "SongWithoutWords" <SongWithoutWords@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dwarf-fortress-full package is mentioned in dwarf-fortress/default.nix but doesn't appear to be available
-Date: Wed, 15 Aug 2018 05:12:58 +0000
-Message-ID: <44944.c413096113@nixpkgs.nixlore.dev>
-In-Reply-To: <44944@nixpkgs.nixlore.dev>
-References: <44944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mimic: init at 1.2.0.2
+Date: Wed, 15 Aug 2018 06:54:46 +0000
+Message-ID: <44961.r146345711@nixpkgs.nixlore.dev>
+In-Reply-To: <44961@nixpkgs.nixlore.dev>
+References: <44961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44944#issuecomment-413096113
-X-GitHub-Login: SongWithoutWords
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44961#pullrequestreview-146345711
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Baughn  and @volth if you guys are still maintaining this package :)
+Approved.
+
+Reviewed-by: pSub <pSub@users.noreply.github.com>
