@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] slack-cli: init at 0.18.0
-Date: Wed, 15 Aug 2018 15:54:14 +0000
-Message-ID: <45055.rc210316609@nixpkgs.nixlore.dev>
+Date: Wed, 15 Aug 2018 16:36:28 +0000
+Message-ID: <45055.rc210329112@nixpkgs.nixlore.dev>
 In-Reply-To: <45055.rc210296862@nixpkgs.nixlore.dev>
 References: <45055@nixpkgs.nixlore.dev> <45055.rc210296862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45055#discussion_r210316609
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45055#discussion_r210329112
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    exec "$(dirname "$0")/.slack-wrapped" "$@"
 > +  '';
 
-@Infinisil that does work (just pushed), although it puts me in shell-escape hell…
+Yeah that is a bit of a disadvantage..
