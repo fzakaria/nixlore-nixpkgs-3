@@ -1,27 +1,17 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/shells: Avoid overriding the environment for other child shells
-Date: Wed, 15 Aug 2018 11:16:12 +0000
-Message-ID: <44720.c413167625@nixpkgs.nixlore.dev>
-In-Reply-To: <44720@nixpkgs.nixlore.dev>
-References: <44720@nixpkgs.nixlore.dev>
+Subject: Re: dwarf-fortress-full package is mentioned in dwarf-fortress/default.nix but doesn't appear to be available
+Date: Wed, 15 Aug 2018 11:29:29 +0000
+Message-ID: <44944.c413170743@nixpkgs.nixlore.dev>
+In-Reply-To: <44944@nixpkgs.nixlore.dev>
+References: <44944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44720#issuecomment-413167625
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44944#issuecomment-413170743
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, now it nice and simple. However,
+Yeah, I noticed the documentation failure.
 
-- The motivation behind @rycee's comment makes sense, providing a way to reset environment to the pristine one makes sense. I disagree with using login shells for that, though, as it makes things overly complicated.
-
-- The motivation behind #30418 makes sense too, grepping /etc for environment is useful for newbies. I disagree with the implementation, though.
-
-I think we can satisfy everyone by keeping the guard in the rc files (not in `setEnvironment`) and exposing `setEnvironment` as `/etc/environment` or something.
-
-- Want manual reset? Source `/etc/environment`.
-
-- Grepping /etc? It's there.
-
-Thoughts?
+I've been on vacation for the last couple of weeks, but I still have some improvements in mind for this thing. I'll fix the bug while I'm at it.
