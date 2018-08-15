@@ -1,20 +1,31 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclib: 20180710 -> 20180815
-Date: Wed, 15 Aug 2018 22:31:55 +0000
-Message-ID: <45067.rc210430211@nixpkgs.nixlore.dev>
-In-Reply-To: <45067.rc210310551@nixpkgs.nixlore.dev>
-References: <45067@nixpkgs.nixlore.dev> <45067.rc210310551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmspack: 0.6alpha -> 0.7.1alpha
+Date: Wed, 15 Aug 2018 22:32:17 +0000
+Message-ID: <45093.c413359814@nixpkgs.nixlore.dev>
+In-Reply-To: <45093@nixpkgs.nixlore.dev>
+References: <45093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45067#discussion_r210430211
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45093#issuecomment-413359814
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/eclib/default.nix b/pkgs/development/libraries/eclib/default.nix
-> @@ -27,14 +27,6 @@ stdenv.mkDerivation rec {
->      rev = "v${version}";
->      sha256 = "1kmwpw971sipb4499c9b35q5pz6sms5qndqrvq7396d8hhwjg1i2";
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45093&attempt_id=7c5856b1-d609-4f24-a763-2dd70e1a1812)
 
-Wow, good thing I did a PR instead of directly pushing. We really should somehow incorporate the arguments in the hash so that just changing the version fails somehow. Thanks for catching that!
+Attempted: libmspack
+
+Partial log (click to expand)
+```
+shrinking /nix/store/m8wimj2ya2aliq98cjwppjs51g39s08k-libmspack-0.7.1alpha/bin/chmextract
+shrinking /nix/store/m8wimj2ya2aliq98cjwppjs51g39s08k-libmspack-0.7.1alpha/bin/msexpand
+shrinking /nix/store/m8wimj2ya2aliq98cjwppjs51g39s08k-libmspack-0.7.1alpha/bin/cabrip
+shrinking /nix/store/m8wimj2ya2aliq98cjwppjs51g39s08k-libmspack-0.7.1alpha/bin/oabextract
+shrinking /nix/store/m8wimj2ya2aliq98cjwppjs51g39s08k-libmspack-0.7.1alpha/lib/libmspack.so.0.1.0
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/m8wimj2ya2aliq98cjwppjs51g39s08k-libmspack-0.7.1alpha/lib  /nix/store/m8wimj2ya2aliq98cjwppjs51g39s08k-libmspack-0.7.1alpha/bin
+patching script interpreter paths in /nix/store/m8wimj2ya2aliq98cjwppjs51g39s08k-libmspack-0.7.1alpha
+checking for references to /build in /nix/store/m8wimj2ya2aliq98cjwppjs51g39s08k-libmspack-0.7.1alpha...
+/nix/store/m8wimj2ya2aliq98cjwppjs51g39s08k-libmspack-0.7.1alpha
+```
