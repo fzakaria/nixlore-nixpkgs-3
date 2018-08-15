@@ -1,41 +1,45 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [18.03] libmspack: 0.6alpha -> 0.7.1alpha
-Date: Wed, 15 Aug 2018 22:19:37 +0000
-Message-ID: <45094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libmspack: 0.6alpha -> 0.7.1alpha
+Date: Wed, 15 Aug 2018 22:19:38 +0000
+Message-ID: <45094.patch.204377c9951c@nixpkgs.nixlore.dev>
+In-Reply-To: <45094@nixpkgs.nixlore.dev>
+References: <45094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45094/commits/204377c9951cf8271e6a4d82537db8c76923cc5e
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This addresses the following issues:
+This adresses the following issues:
 
 - CVE-2018-14697
 - CVE-2018-14680
 - CVE-2018-14681
 - CVE-2018-14682
 
-(cherry picked from commit 3c1f5d96ff3dc863ba96179cb454ffa5dcd32dbf)
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 9e8308d2068c02d23224ada191b176dd82f152c1)
 ---
+ pkgs/development/libraries/libmspack/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45094
-base-commit: bf3a54338697f2366ce0678d831a0b9c291e2404
+diff --git a/pkgs/development/libraries/libmspack/default.nix b/pkgs/development/libraries/libmspack/default.nix
+index 79d4c056341c..2cb4cd3cd9bf 100644
+--- a/pkgs/development/libraries/libmspack/default.nix
++++ b/pkgs/development/libraries/libmspack/default.nix
+@@ -1,11 +1,11 @@
+ {stdenv, fetchurl}:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libmspack-0.6alpha";
++  name = "libmspack-0.7.1alpha";
+ 
+   src = fetchurl {
+-    url = "http://www.cabextract.org.uk/libmspack/${name}.tar.gz";
+-    sha256 = "08gr2pcinas6bdqz3k0286g5cnksmcx813skmdwyca6bmj1fxnqy";
++    url = "https://www.cabextract.org.uk/libmspack/${name}.tar.gz";
++    sha256 = "0zn4vwzk5ankgd0l88cipan19pzbzv0sm3fba17lvqwka3dp1acp";
+   };
+ 
+   meta = {
