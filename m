@@ -1,15 +1,15 @@
-From: "jokerjack85" <jokerjack85@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Adding new package: Wavebox
-Date: Wed, 15 Aug 2018 04:06:57 +0000
-Message-ID: <45021.c413088492@nixpkgs.nixlore.dev>
-In-Reply-To: <45021@nixpkgs.nixlore.dev>
-References: <45021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.multiprocess: 0.70.4 -> 0.70.6.1
+Date: Wed, 15 Aug 2018 04:07:23 +0000
+Message-ID: <45047.c413088544@nixpkgs.nixlore.dev>
+In-Reply-To: <45047@nixpkgs.nixlore.dev>
+References: <45047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45021#issuecomment-413088492
-X-GitHub-Login: jokerjack85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45047#issuecomment-413088544
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey man im not too familiar with all this . I need help . my cell phone was hacked . i am locked out of all my accounts .
+@GrahamcOfBorg build python2Packages.multiprocess python3Packages.multiprocess.
