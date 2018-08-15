@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] add derivation for the virtualbox oracle extension pack
-Date: Wed, 15 Aug 2018 17:05:08 +0000
-Message-ID: <44896.merged.1534352708@nixpkgs.nixlore.dev>
-In-Reply-To: <44896@nixpkgs.nixlore.dev>
-References: <44896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eagle: 7.7 -> 9.1.2
+Date: Wed, 15 Aug 2018 17:34:04 +0000
+Message-ID: <44951.c413274077@nixpkgs.nixlore.dev>
+In-Reply-To: <44951@nixpkgs.nixlore.dev>
+References: <44951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44896
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44951#issuecomment-413274077
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9976f37c771d3bd29bd24637a7265eb7d7eb5195.
+Why would you still keep the old version?
