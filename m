@@ -1,17 +1,17 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dwarf-fortress-full package is mentioned in dwarf-fortress/default.nix but doesn't appear to be available
-Date: Wed, 15 Aug 2018 11:29:29 +0000
-Message-ID: <44944.c413170743@nixpkgs.nixlore.dev>
-In-Reply-To: <44944@nixpkgs.nixlore.dev>
-References: <44944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/shells: Avoid overriding the environment for other child shells
+Date: Wed, 15 Aug 2018 12:12:24 +0000
+Message-ID: <44720.c413179403@nixpkgs.nixlore.dev>
+In-Reply-To: <44720@nixpkgs.nixlore.dev>
+References: <44720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44944#issuecomment-413170743
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44720#issuecomment-413179403
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I noticed the documentation failure.
+Agreed, it would be good to have grepability and easy access to source the common environment again.
 
-I've been on vacation for the last couple of weeks, but I still have some improvements in mind for this thing. I'll fix the bug while I'm at it.
+`/etc/environment` is commonly used by systemd/pam and should be a simple list of `VAR=VALUE` without export or any expansion. So a more unique name, eg. `/etc/common-environment`, should be used. (Though moving to `/etc/environment` in the future is probably wanted).
