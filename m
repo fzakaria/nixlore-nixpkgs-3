@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ptask: remove usage of nonexistent function is_error
-Date: Wed, 15 Aug 2018 09:05:50 +0000
-Message-ID: <45051.c413138637@nixpkgs.nixlore.dev>
-In-Reply-To: <45051@nixpkgs.nixlore.dev>
-References: <45051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rivet: 2.7.0 -> 2.7.1
+Date: Wed, 15 Aug 2018 09:11:08 +0000
+Message-ID: <45044.c413139874@nixpkgs.nixlore.dev>
+In-Reply-To: <45044@nixpkgs.nixlore.dev>
+References: <45044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45051#issuecomment-413138637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45044#issuecomment-413139874
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45051&attempt_id=7d8360e9-55cf-410d-b9e0-641f26bb5bd6)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45044&attempt_id=0786feea-a20b-4a50-8e2e-1a5ad381c891)
 
-Attempted: ptask
+Attempted: rivet, yoda
 
 Partial log (click to expand)
 ```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/5dv7ffjlzbm764hi2ac48m9m0jhjsswb-ptask-1.0.0
-shrinking /nix/store/5dv7ffjlzbm764hi2ac48m9m0jhjsswb-ptask-1.0.0/bin/.ptask-wrapped
-gzipping man pages under /nix/store/5dv7ffjlzbm764hi2ac48m9m0jhjsswb-ptask-1.0.0/share/man/
-strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5dv7ffjlzbm764hi2ac48m9m0jhjsswb-ptask-1.0.0/bin
-patching script interpreter paths in /nix/store/5dv7ffjlzbm764hi2ac48m9m0jhjsswb-ptask-1.0.0
-checking for references to /build in /nix/store/5dv7ffjlzbm764hi2ac48m9m0jhjsswb-ptask-1.0.0...
-/nix/store/5dv7ffjlzbm764hi2ac48m9m0jhjsswb-ptask-1.0.0
+    ./mk-analysis-json
+/nix/store/7q3ayirslrcva28wava6zpjcflcz1h3b-bash-4.4-p23/bin/bash: ./mk-analysis-html: /usr/bin/env: bad interpreter: No such file or directory
+make[1]: *** [Makefile:597: analyses.html] Error 126
+make[1]: *** Waiting for unfinished jobs....
+/nix/store/7q3ayirslrcva28wava6zpjcflcz1h3b-bash-4.4-p23/bin/bash: ./mk-analysis-json: /usr/bin/env: bad interpreter: No such file or directory
+make[1]: *** [Makefile:602: analyses.json] Error 126
+make[1]: Leaving directory '/build/Rivet-2.6.1/doc'
+make: *** [Makefile:556: all-recursive] Error 1
+builder for '/nix/store/wqcq20c5zb6kh45669nwmi9pvlqk4c5q-rivet-2.6.1.drv' failed with exit code 2
+error: build of '/nix/store/wqcq20c5zb6kh45669nwmi9pvlqk4c5q-rivet-2.6.1.drv' failed
 ```
