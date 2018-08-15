@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl_1_1_0: 1.1.0h -> 1.1.0i
-Date: Wed, 15 Aug 2018 20:04:49 +0000
-Message-ID: <45080.c413318554@nixpkgs.nixlore.dev>
-In-Reply-To: <45080@nixpkgs.nixlore.dev>
-References: <45080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl_1_0_2: 1.0.2o -> 1.0.2p
+Date: Wed, 15 Aug 2018 20:04:50 +0000
+Message-ID: <45081.c413318564@nixpkgs.nixlore.dev>
+In-Reply-To: <45081@nixpkgs.nixlore.dev>
+References: <45081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45080#issuecomment-413318554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45081#issuecomment-413318564
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45080&attempt_id=b224a37f-b9e7-47e5-8efb-95e8b740fca7)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45081&attempt_id=354c5817-c6ee-4fb8-9bbe-f00f03e0d099)
 
-Attempted: openssl_1_1_0
+Attempted: openssl_1_0_2
 
 Partial log (click to expand)
 ```
-patching script interpreter paths in /nix/store/r5h77c43fgjzasmdbiqqh4g2p8f7msc1-openssl-1.1.0i
-checking for references to /build in /nix/store/r5h77c43fgjzasmdbiqqh4g2p8f7msc1-openssl-1.1.0i...
-shrinking RPATHs of ELF executables and libraries in /nix/store/hmbz9id8vvcbk4aa0iivgkz37bx8hcih-openssl-1.1.0i-man
-gzipping man pages under /nix/store/hmbz9id8vvcbk4aa0iivgkz37bx8hcih-openssl-1.1.0i-man/share/man/
-patching script interpreter paths in /nix/store/hmbz9id8vvcbk4aa0iivgkz37bx8hcih-openssl-1.1.0i-man
-checking for references to /build in /nix/store/hmbz9id8vvcbk4aa0iivgkz37bx8hcih-openssl-1.1.0i-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/vnl7ps9qapkyydd4si94xv109r7rsyr1-openssl-1.1.0i-debug
-patching script interpreter paths in /nix/store/vnl7ps9qapkyydd4si94xv109r7rsyr1-openssl-1.1.0i-debug
-checking for references to /build in /nix/store/vnl7ps9qapkyydd4si94xv109r7rsyr1-openssl-1.1.0i-debug...
-/nix/store/mk115sq2anarmsmjci73mrfjbfc79a3b-openssl-1.1.0i-bin
+patching script interpreter paths in /nix/store/pm5v2vr0fa3jpw6gsxpg2airs1saggnc-openssl-1.0.2p
+checking for references to /build in /nix/store/pm5v2vr0fa3jpw6gsxpg2airs1saggnc-openssl-1.0.2p...
+shrinking RPATHs of ELF executables and libraries in /nix/store/470xyksxb03aljsj1ika6f9s2d2r2ayq-openssl-1.0.2p-man
+gzipping man pages under /nix/store/470xyksxb03aljsj1ika6f9s2d2r2ayq-openssl-1.0.2p-man/share/man/
+patching script interpreter paths in /nix/store/470xyksxb03aljsj1ika6f9s2d2r2ayq-openssl-1.0.2p-man
+checking for references to /build in /nix/store/470xyksxb03aljsj1ika6f9s2d2r2ayq-openssl-1.0.2p-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/qiwk42szdy6ipb3qm1vjnaaqlhr56bvw-openssl-1.0.2p-debug
+patching script interpreter paths in /nix/store/qiwk42szdy6ipb3qm1vjnaaqlhr56bvw-openssl-1.0.2p-debug
+checking for references to /build in /nix/store/qiwk42szdy6ipb3qm1vjnaaqlhr56bvw-openssl-1.0.2p-debug...
+/nix/store/xv7r9yxcmxi3n2bqbwzdi0hp0dv1jd7c-openssl-1.0.2p-bin
 ```
