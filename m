@@ -1,17 +1,27 @@
-From: "CrystalGamma" <CrystalGamma@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] perl: build deterministically
-Date: Wed, 15 Aug 2018 14:12:01 +0000
-Message-ID: <45064.c413210162@nixpkgs.nixlore.dev>
-In-Reply-To: <45064@nixpkgs.nixlore.dev>
-References: <45064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] endgame-singularity: init at 0.30c
+Date: Wed, 15 Aug 2018 14:12:51 +0000
+Message-ID: <45057.rc210281554@nixpkgs.nixlore.dev>
+In-Reply-To: <45057.rc210225726@nixpkgs.nixlore.dev>
+References: <45057@nixpkgs.nixlore.dev> <45057.rc210225726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45064#issuecomment-413210162
-X-GitHub-Login: CrystalGamma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45057#discussion_r210281554
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The idea is that since the bootstrap files are pulled in as trusted binaries, they (and everything on the path to building them) should at least be reproducible. With a second patch to make-bootstrap-tools.nix I have everything (in that dependency graph) except GCC building deterministically and idempotently on my machines (and, on my as of yet unpublished ppc64le port, all of it). So this is one step to making this critical piece of infrastructure reproducible.
+> diff --git a/pkgs/games/endgame-singularity/default.nix b/pkgs/games/endgame-singularity/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  buildInputs = [ unzip ]; # The music is zipped
+> +  propagatedBuildInputs = with python2Packages; [ python pygame numpy ];
+> +
+> +  # Add shebang to main file
+> +  postPatch = ''
+> +    echo '#!${python2Packages.python}/bin/python'\
+> +         $'\n'$(cat singularity-${version}/singularity.py)\
+> +         > singularity-${version}/singularity.py
 
-Re: fontforge building fixed-output derivations: those don't result in the same file on ppc64le BTW.
+I managed to do it nicely with --add-flags
