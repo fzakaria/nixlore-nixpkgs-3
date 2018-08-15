@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: GNOME keeps suspending on unstable
-Date: Wed, 15 Aug 2018 13:56:53 +0000
-Message-ID: <42053.c413205300@nixpkgs.nixlore.dev>
+Date: Wed, 15 Aug 2018 14:30:02 +0000
+Message-ID: <42053.c413215507@nixpkgs.nixlore.dev>
 In-Reply-To: <42053@nixpkgs.nixlore.dev>
 References: <42053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42053#issuecomment-413205300
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42053#issuecomment-413215507
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is defined here, not in the service: https://github.com/NixOS/nixpkgs/blob/fe6ebf85b760813d43f6fc4b9447c110eefd340f/nixos/modules/services/x11/desktop-managers/gnome3.nix#L158
+That is probably why it's not working because `environment.variables` affects interactive user shells who source `/etc/bashrc`, but systemd services never see any of those settings.
