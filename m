@@ -1,19 +1,40 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/riemann: refactor config
-Date: Wed, 15 Aug 2018 12:59:44 +0000
-Message-ID: <44341.c413189834@nixpkgs.nixlore.dev>
-In-Reply-To: <44341@nixpkgs.nixlore.dev>
-References: <44341@nixpkgs.nixlore.dev>
+Date: Wed, 15 Aug 2018 13:02:52 +0000
+Message-ID: <44341.rc210260324@nixpkgs.nixlore.dev>
+In-Reply-To: <44341.rc207386258@nixpkgs.nixlore.dev>
+References: <44341@nixpkgs.nixlore.dev> <44341.rc207386258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44341#issuecomment-413189834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44341#discussion_r210260324
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Riemann has a built in mechanism to allow this in that it will add all Clojure files in the directory of the config file onto the classpath.
+> diff --git a/nixos/modules/services/monitoring/riemann.nix b/nixos/modules/services/monitoring/riemann.nix
+> @@ -64,6 +93,12 @@ in {
+>            Extra Java options used when launching Riemann.
+>          '';
+>        };
+> +      environment = mkOption {
 
-Okay that's an argument, there's no other way to achieve this? No direct argument to pass for adding stuff to the classpath? Doing it via this configDir/configFile way seems a bit ugly.
+I think options for services should provide something more powerful than just an alias for another options. But I see your point, the config would be all neat and together.
 
-Also, if we keep this, you can just use a single option for `configFile` instead of `configDirectory` and `configFileName`, since the only place you use these new options is to pass a single file to it (`"${cfg.configDirectory}/${cfg.configFileName}"`). Clojure would then automatically use `dirname configFile` as the directory.
+Eventually I think a better solution to that is to provide a generic service option to be used to get to a services systemd service like this:
+```nix
+services.riemann = {
+  enable = true;
+  service.environment = { RIEMANN_HOME = riemannConfigDir; };
+  configDirectory = riemannConfigDir;
+}
+```
+
+This should probably then be a major nixpkgs change to implement it uniformly.
+
+For now I think using
+```nix
+systemd.services.riemann.environment.RIEMANN_HOME = riemannConfigDir; };
+```
+
+should be enough.
