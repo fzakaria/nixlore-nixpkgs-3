@@ -1,17 +1,20 @@
-From: "CrystalGamma" <CrystalGamma@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] perl: build deterministically
-Date: Wed, 15 Aug 2018 12:58:01 +0000
-Message-ID: <45064.c413189420@nixpkgs.nixlore.dev>
-In-Reply-To: <45064@nixpkgs.nixlore.dev>
-References: <45064@nixpkgs.nixlore.dev>
+Subject: Skarnet summer release updates
+Date: Wed, 15 Aug 2018 12:58:29 +0000
+Message-ID: <45066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45064#issuecomment-413189420
-X-GitHub-Login: CrystalGamma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45066
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a comment in the Nix expression and reformatted the commit message.
+The skarnet stack has received major updates:
 
-How would I go about contacting Perl upstream maintainers? I'm afraid I am not used to contributing to  such long-established projects (or open-source projects in general to some extent) …
+https://www.mail-archive.com/skaware@list.skarnet.org/msg01217.html
+
+@pmahoney do you want to package it, or should I take a shot?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45066
