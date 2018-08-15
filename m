@@ -1,12 +1,12 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] global-platform-pro: init at 0.3.10-rc11
-Date: Wed, 15 Aug 2018 09:36:01 +0000
-Message-ID: <44288.rc210217775@nixpkgs.nixlore.dev>
+Date: Wed, 15 Aug 2018 09:36:24 +0000
+Message-ID: <44288.rc210217860@nixpkgs.nixlore.dev>
 In-Reply-To: <44288.patch.6195eee47a11@nixpkgs.nixlore.dev>
 References: <44288@nixpkgs.nixlore.dev> <44288.patch.6195eee47a11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44288#discussion_r210217775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44288#discussion_r210217860
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/global-platform-pro/default.nix b/pkgs/development/tools/global-platform-pro/default.nix
 > @@ -0,0 +1,89 @@
 > [...]
-> +        )/.m2
 > +    '';
 > +
 > +    installPhase = ''
@@ -23,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +        cp -R target/apidocs $out/doc
 > +        cp target/gp.jar $out/share/java
 > +        makeWrapper ${jre_headless}/bin/java $out/bin/gp \
+> +            --add-flags "-jar $out/share/java/gp.jar" \
 
-Quote
+And one last time :grinning:
