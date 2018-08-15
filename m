@@ -1,65 +1,31 @@
-From: "Francesco Gazzetta" <francygazz@gmail.com>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lmdbxx: init at 0.9.14.0
-Date: Wed, 15 Aug 2018 16:21:57 +0000
-Message-ID: <45072.patch.4e700fa96560@nixpkgs.nixlore.dev>
-In-Reply-To: <45072@nixpkgs.nixlore.dev>
-References: <45072@nixpkgs.nixlore.dev>
+Subject: Re: LightDM: No such interface 'org.freedesktop.DisplayManager.AccountsService'
+Date: Wed, 15 Aug 2018 16:39:04 +0000
+Message-ID: <45059.c413256717@nixpkgs.nixlore.dev>
+In-Reply-To: <45059@nixpkgs.nixlore.dev>
+References: <45059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45072/commits/4e700fa96560ce9bd17d675b12f2fd206949137d
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45059#issuecomment-413256717
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lmdbxx/default.nix | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/libraries/lmdbxx/default.nix
+Ah I see. So, the `configDir` is put in `/etc`:
+https://github.com/NixOS/nixpkgs/blob/cc288eef072c5feb6dd74740799a1349ef8fa58e/nixos/modules/services/system/dbus.nix#L69-L72
 
-diff --git a/pkgs/development/libraries/lmdbxx/default.nix b/pkgs/development/libraries/lmdbxx/default.nix
-new file mode 100644
-index 000000000000..34dfe26ad70b
---- /dev/null
-+++ b/pkgs/development/libraries/lmdbxx/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv
-+, fetchFromGitHub
-+, lmdb }:
-+
-+stdenv.mkDerivation rec {
-+  name = "lmdbxx-${version}";
-+  version = "0.9.14.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "bendiken";
-+    repo = "lmdbxx";
-+    rev = "${version}";
-+    sha256 = "1jmb9wg2iqag6ps3z71bh72ymbcjrb6clwlkgrqf1sy80qwvlsn6";
-+  };
-+
-+  buildInputs = [ lmdb ];
-+  makeFlags = [ "PREFIX=$(out)" ];
-+
-+  meta = {
-+    homepage = "https://github.com/bendiken/lmdbxx#readme";
-+    description = "C++11 wrapper for the LMDB embedded B+ tree database library";
-+    license = stdenv.lib.licenses.unlicense;
-+    maintainers = with stdenv.lib.maintainers; [ fgaz ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 029a0a551384..8a1fb14edf5d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9943,6 +9943,8 @@ with pkgs;
- 
-   lmdb = callPackage ../development/libraries/lmdb { };
- 
-+  lmdbxx = callPackage ../development/libraries/lmdbxx { };
-+
-   levmar = callPackage ../development/libraries/levmar { };
- 
-   leptonica = callPackage ../development/libraries/leptonica { };
+I examined `/etc/dbus-1/*.conf`:
+```
+% ls /etc/dbus-1/
+session.conf  system.conf
+
+% cat /etc/dbus-1/* | perl -pe 's/(\/?<\w+>)/\n$1/g' | grep -i lightdm
+<servicedir>/nix/store/sx3mcl8cb2rk18imz9x740fixpvk4zkn-lightdm-1.26.0/share/dbus-1/services</servicedir>
+<includedir>/nix/store/sx3mcl8cb2rk18imz9x740fixpvk4zkn-lightdm-1.26.0/etc/dbus-1/session.d</includedir>
+<servicedir>/nix/store/sx3mcl8cb2rk18imz9x740fixpvk4zkn-lightdm-1.26.0/share/dbus-1/system-services</servicedir>
+<includedir>/nix/store/sx3mcl8cb2rk18imz9x740fixpvk4zkn-lightdm-1.26.0/etc/dbus-1/system.d</includedir>
+<includedir>/nix/store/sx3mcl8cb2rk18imz9x740fixpvk4zkn-lightdm-1.26.0/share/dbus-1/system.d</includedir>
+```
+<s>I guess lightdm 's `$out/share/dbus-1/interfaces` should also be included in these paths?</s>
+No. The interface file has .xml extension. It is not a config file.
