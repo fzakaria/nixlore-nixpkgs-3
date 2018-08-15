@@ -1,17 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 20kly: init at 1.4
-Date: Wed, 15 Aug 2018 13:31:57 +0000
-Message-ID: <45056.c413198234@nixpkgs.nixlore.dev>
-In-Reply-To: <45056@nixpkgs.nixlore.dev>
-References: <45056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gem-config: add curses
+Date: Wed, 15 Aug 2018 13:32:50 +0000
+Message-ID: <45068.merged.1534339970@nixpkgs.nixlore.dev>
+In-Reply-To: <45068@nixpkgs.nixlore.dev>
+References: <45068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45056#issuecomment-413198234
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45068
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timokau all done
-
-@mpickering it's `_20kly`, since it starts with a number
+Merged into master as 3116e6e6b93aa486adab31f8e6f2e8d3420d1f34.
