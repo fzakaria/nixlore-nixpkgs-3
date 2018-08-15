@@ -1,31 +1,33 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LightDM: No such interface 'org.freedesktop.DisplayManager.AccountsService'
-Date: Wed, 15 Aug 2018 16:39:04 +0000
-Message-ID: <45059.c413256717@nixpkgs.nixlore.dev>
-In-Reply-To: <45059@nixpkgs.nixlore.dev>
-References: <45059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syslog-ng: enable reload service
+Date: Wed, 15 Aug 2018 16:48:38 +0000
+Message-ID: <45073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45059#issuecomment-413256717
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45073
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah I see. So, the `configDir` is put in `/etc`:
-https://github.com/NixOS/nixpkgs/blob/cc288eef072c5feb6dd74740799a1349ef8fa58e/nixos/modules/services/system/dbus.nix#L69-L72
+###### Motivation for this change
+Enable reload service syslog-ng
 
-I examined `/etc/dbus-1/*.conf`:
-```
-% ls /etc/dbus-1/
-session.conf  system.conf
+###### Things done
 
-% cat /etc/dbus-1/* | perl -pe 's/(\/?<\w+>)/\n$1/g' | grep -i lightdm
-<servicedir>/nix/store/sx3mcl8cb2rk18imz9x740fixpvk4zkn-lightdm-1.26.0/share/dbus-1/services</servicedir>
-<includedir>/nix/store/sx3mcl8cb2rk18imz9x740fixpvk4zkn-lightdm-1.26.0/etc/dbus-1/session.d</includedir>
-<servicedir>/nix/store/sx3mcl8cb2rk18imz9x740fixpvk4zkn-lightdm-1.26.0/share/dbus-1/system-services</servicedir>
-<includedir>/nix/store/sx3mcl8cb2rk18imz9x740fixpvk4zkn-lightdm-1.26.0/etc/dbus-1/system.d</includedir>
-<includedir>/nix/store/sx3mcl8cb2rk18imz9x740fixpvk4zkn-lightdm-1.26.0/share/dbus-1/system.d</includedir>
-```
-<s>I guess lightdm 's `$out/share/dbus-1/interfaces` should also be included in these paths?</s>
-No. The interface file has .xml extension. It is not a config file.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45073
+base-commit: d817452e296b6578bbbf940cc6f899602792081e
