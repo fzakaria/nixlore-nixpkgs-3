@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freedesktop modules: init
-Date: Wed, 15 Aug 2018 10:43:53 +0000
-Message-ID: <45058.rc210231557@nixpkgs.nixlore.dev>
-In-Reply-To: <45058.patch.13e2e19158bc@nixpkgs.nixlore.dev>
-References: <45058@nixpkgs.nixlore.dev> <45058.patch.13e2e19158bc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] endgame-singularity: init at 0.30c
+Date: Wed, 15 Aug 2018 10:43:58 +0000
+Message-ID: <45057.rc210231576@nixpkgs.nixlore.dev>
+In-Reply-To: <45057.patch.46fcc119e44a@nixpkgs.nixlore.dev>
+References: <45057@nixpkgs.nixlore.dev> <45057.patch.46fcc119e44a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45058#discussion_r210231557
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45057#discussion_r210231576
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/xdg/menus.nix b/nixos/modules/config/xdg/menus.nix
-> @@ -0,0 +1,24 @@
+> diff --git a/pkgs/games/endgame-singularity/default.nix b/pkgs/games/endgame-singularity/default.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +with lib;
-> +{
-> +  options = {
-> +    xdg.menus.enable = mkOption {
-> +      type = types.bool;
-> +      default = true;
-> +      description = ''
-> +        Whether to install files to support the XDG Dekstop Menus specification.
+> +  # This is not an error: it needs both compilation rounds
+> +  buildPhase = ''
+> +    python -m compileall singularity-${version}
+> +    python -O -m compileall singularity-${version}
+> +  '';
+> +
+> +  installPhase = ''
+> +    install -Dm755 singularity-${version}/singularity.py  $out/share/singularity.py
 
-typo dekstop
+Please quote all shell variables, including `$out` in these couple of lines.
