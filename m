@@ -1,15 +1,31 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] perl: build deterministically
-Date: Wed, 15 Aug 2018 22:54:19 +0000
-Message-ID: <45064.c413364564@nixpkgs.nixlore.dev>
-In-Reply-To: <45064@nixpkgs.nixlore.dev>
-References: <45064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclib: 20180710 -> 20180815
+Date: Wed, 15 Aug 2018 22:54:27 +0000
+Message-ID: <45067.c413364594@nixpkgs.nixlore.dev>
+In-Reply-To: <45067@nixpkgs.nixlore.dev>
+References: <45067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45064#issuecomment-413364564
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45067#issuecomment-413364594
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And you even found a place to report it upstream, awesome :)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45067&attempt_id=facbeaf0-f702-408e-ab59-bf38e1b27f18)
+
+Attempted: eclib
+
+Partial log (click to expand)
+```
+shrinking /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815/bin/h1bsd
+shrinking /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815/bin/nfhpcurve
+shrinking /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815/bin/reduce_quartics
+shrinking /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815/bin/mwrank
+gzipping man pages under /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815/share/man/
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815/lib  /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815/bin
+patching script interpreter paths in /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815
+checking for references to /build in /nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815...
+/nix/store/y1jrf9hqfn55l85ia8djh91pk1n2m5jn-eclib-20180815
+```
