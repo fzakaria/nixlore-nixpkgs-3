@@ -1,12 +1,12 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] endgame-singularity: init at 0.30c
-Date: Wed, 15 Aug 2018 10:40:33 +0000
-Message-ID: <45057.rc210230919@nixpkgs.nixlore.dev>
-In-Reply-To: <45057.rc210230868@nixpkgs.nixlore.dev>
-References: <45057@nixpkgs.nixlore.dev> <45057.rc210230868@nixpkgs.nixlore.dev>
+Date: Wed, 15 Aug 2018 10:41:01 +0000
+Message-ID: <45057.rc210231003@nixpkgs.nixlore.dev>
+In-Reply-To: <45057.patch.46fcc119e44a@nixpkgs.nixlore.dev>
+References: <45057@nixpkgs.nixlore.dev> <45057.patch.46fcc119e44a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45057#discussion_r210230919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45057#discussion_r210231003
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/games/endgame-singularity/default.nix b/pkgs/games/endgame-singularity/default.nix
 > @@ -0,0 +1,59 @@
 > [...]
-> +      (fetchurl {
 > +        url = "http://www.emhsoft.com/singularity/endgame-singularity-music-007.zip";
 > +        sha256 = "0vf2qaf66jh56728pq1zbnw50yckjz6pf6c6qw6dl7vk60kkqnpb";
 > +      })
@@ -23,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +  sourceRoot = ".";
 > +
 > +  buildInputs = [ unzip ]; # The music is zipped
+> +  propagatedBuildInputs = with python2Packages; [ python pygame numpy ];
 
-Also better for adding comments to individual items.
+I don't think `python` should be in this list.
