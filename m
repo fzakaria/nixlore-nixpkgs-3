@@ -1,15 +1,19 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] perl: build deterministically
-Date: Wed, 15 Aug 2018 13:26:55 +0000
-Message-ID: <45064.c413196854@nixpkgs.nixlore.dev>
-In-Reply-To: <45064@nixpkgs.nixlore.dev>
-References: <45064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "urbit: 0.4.5 -> 0.6.0"
+Date: Wed, 15 Aug 2018 13:28:06 +0000
+Message-ID: <45069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45064#issuecomment-413196854
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45069
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @volth
+Reverts NixOS/nixpkgs#45041
+
+This shouldn't have gone into release-18.03.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45069
+base-commit: 6aa0b6161c4c8b81658b19782675ade2abb2a293
