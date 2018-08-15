@@ -1,27 +1,23 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] slack-cli: init at 0.18.0
-Date: Wed, 15 Aug 2018 11:07:45 +0000
-Message-ID: <45055.rc210236591@nixpkgs.nixlore.dev>
-In-Reply-To: <45055.rc210235599@nixpkgs.nixlore.dev>
-References: <45055@nixpkgs.nixlore.dev> <45055.rc210235599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rivet: 2.7.0 -> 2.7.1
+Date: Wed, 15 Aug 2018 11:08:15 +0000
+Message-ID: <45044.rc210236686@nixpkgs.nixlore.dev>
+In-Reply-To: <45044.patch.984e0e8c1dcf@nixpkgs.nixlore.dev>
+References: <45044@nixpkgs.nixlore.dev> <45044.patch.984e0e8c1dcf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45055#discussion_r210236591
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45044#discussion_r210236686
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/slack-cli/default.nix b/pkgs/tools/networking/slack-cli/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    repo = "slack-cli";
-> +    rev = "v${version}";
-> +    sha256 = "022yr3cpfg0v7cxi62zzk08vp0l3w851qpfh6amyfgjiynnfyddl";
-> +  };
-> +
-> +  buildInputs = [ makeWrapper ];
-> +
-> +  dontBuild = true;
+> diff --git a/pkgs/development/libraries/physics/rivet/default.nix b/pkgs/development/libraries/physics/rivet/default.nix
+> @@ -28,6 +28,8 @@ stdenv.mkDerivation rec {
+>    propagatedBuildInputs = [ fastjet ghostscript gsl yoda ];
+>  
+>    preConfigure = ''
+> +    substituteInPlace analyses/Makefile.in \
+> +      --replace "!(tmp)" ""
 
-The `makeWrapper` dependency is for the `installPhase` where `wrapProgram` is called.
+What does this achieve?
