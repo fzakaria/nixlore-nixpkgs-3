@@ -1,21 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] slack-cli: init at 0.18.0
-Date: Wed, 15 Aug 2018 12:33:32 +0000
-Message-ID: <45055.rc210253209@nixpkgs.nixlore.dev>
-In-Reply-To: <45055.rc210234863@nixpkgs.nixlore.dev>
-References: <45055@nixpkgs.nixlore.dev> <45055.rc210234863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] indicator-application-gtk3: 12.10.0 -> 12.10.1
+Date: Wed, 15 Aug 2018 13:04:03 +0000
+Message-ID: <45052.c413190967@nixpkgs.nixlore.dev>
+In-Reply-To: <45052@nixpkgs.nixlore.dev>
+References: <45052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45055#discussion_r210253209
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45052#issuecomment-413190967
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/slack-cli/default.nix b/pkgs/tools/networking/slack-cli/default.nix
-> @@ -0,0 +1,27 @@
-> +# slack-cli must be configured using the SLACK_CLI_TOKEN environment
-> +# variable. Using `slack init` will not work because it tries to write
-> +# to the Nix store.
-
-Will do.
+@jtojnar I think that's a good idea and something they would be interested in :+1:
