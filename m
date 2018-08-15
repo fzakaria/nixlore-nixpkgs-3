@@ -1,27 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] endgame-singularity: init at 0.30c
-Date: Wed, 15 Aug 2018 10:43:09 +0000
-Message-ID: <45057.rc210231415@nixpkgs.nixlore.dev>
-In-Reply-To: <45057.rc210225726@nixpkgs.nixlore.dev>
-References: <45057@nixpkgs.nixlore.dev> <45057.rc210225726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freedesktop modules: init
+Date: Wed, 15 Aug 2018 10:43:53 +0000
+Message-ID: <45058.rc210231557@nixpkgs.nixlore.dev>
+In-Reply-To: <45058.patch.13e2e19158bc@nixpkgs.nixlore.dev>
+References: <45058@nixpkgs.nixlore.dev> <45058.patch.13e2e19158bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45057#discussion_r210231415
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45058#discussion_r210231557
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/endgame-singularity/default.nix b/pkgs/games/endgame-singularity/default.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/nixos/modules/config/xdg/menus.nix b/nixos/modules/config/xdg/menus.nix
+> @@ -0,0 +1,24 @@
 > [...]
-> +  buildInputs = [ unzip ]; # The music is zipped
-> +  propagatedBuildInputs = with python2Packages; [ python pygame numpy ];
-> +
-> +  # Add shebang to main file
-> +  postPatch = ''
-> +    echo '#!${python2Packages.python}/bin/python'\
-> +         $'\n'$(cat singularity-${version}/singularity.py)\
-> +         > singularity-${version}/singularity.py
+> +with lib;
+> +{
+> +  options = {
+> +    xdg.menus.enable = mkOption {
+> +      type = types.bool;
+> +      default = true;
+> +      description = ''
+> +        Whether to install files to support the XDG Dekstop Menus specification.
 
-I don't know `sponge`. Maybe it would be easier and nicer to just add a wrapper script `endgame-singularity` that just calls `${python2Packages.python}/bin/python $out/bin/singularity.py` or something?
+typo dekstop
