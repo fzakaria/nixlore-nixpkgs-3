@@ -1,33 +1,31 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <Izorkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] syslog-ng: fix reload service
-Date: Wed, 15 Aug 2018 19:05:51 +0000
-Message-ID: <45078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] syslog-ng: fix reload service
+Date: Wed, 15 Aug 2018 19:05:52 +0000
+Message-ID: <45078.patch.300fe1cc9a40@nixpkgs.nixlore.dev>
+In-Reply-To: <45078@nixpkgs.nixlore.dev>
+References: <45078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45078/commits/300fe1cc9a406784fc157461f13ddb7e7f00002f
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Sorry, PR https://github.com/NixOS/nixpkgs/pull/45073 it`s wrong
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/logging/syslog-ng.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45078
-base-commit: 6f8fe25ccfb138d716d3b1c0cea25e6f11208d45
+diff --git a/nixos/modules/services/logging/syslog-ng.nix b/nixos/modules/services/logging/syslog-ng.nix
+index 8466ff4630af..985b93a53746 100644
+--- a/nixos/modules/services/logging/syslog-ng.nix
++++ b/nixos/modules/services/logging/syslog-ng.nix
+@@ -88,7 +88,7 @@ in {
+         StandardOutput = "null";
+         Restart = "on-failure";
+         ExecStart = "${cfg.package}/sbin/syslog-ng ${concatStringsSep " " syslogngOptions}";
+-        ExecReload = "${pkgs.coreutils}/bin/kill -HUP ${pidFile}";
++        ExecReload = "${pkgs.coreutils}/bin/kill -HUP `${pkgs.coreutils}/bin/cat ${pidFile}`";
+       };
+     };
+   };
