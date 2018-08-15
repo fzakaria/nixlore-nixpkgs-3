@@ -1,36 +1,37 @@
-From: "Meghea Iulian" <iulian.meghea@gmail.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitkraken: 3.6.6 -> 4.0.1
-Date: Wed, 15 Aug 2018 21:02:56 +0000
-Message-ID: <45085.patch.4da408fa673d@nixpkgs.nixlore.dev>
-In-Reply-To: <45085@nixpkgs.nixlore.dev>
-References: <45085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxml2: fix CVE-2018-14567 & CVE-2018-14404
+Date: Wed, 15 Aug 2018 21:06:19 +0000
+Message-ID: <45086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45085/commits/4da408fa673d5e990fc4d6dfe97a6c158f4e7993
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45086
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/gitkraken/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
-index 9a7609684b58..80f0786af4d2 100644
---- a/pkgs/applications/version-management/gitkraken/default.nix
-+++ b/pkgs/applications/version-management/gitkraken/default.nix
-@@ -12,11 +12,11 @@ let
- in
- stdenv.mkDerivation rec {
-   name = "gitkraken-${version}";
--  version = "3.6.6";
-+  version = "4.0.1";
- 
-   src = fetchurl {
-     url = "https://release.gitkraken.com/linux/v${version}.deb";
--    sha256 = "01ir325ls1fb6ml79c02c7dyi910lxw0avlwc0nzv8fy4aqavl6p";
-+    sha256 = "0y4r5d21mxwnwla9ggy9c4pm3zbz67yi9z06znkdz9x2chv1ci3n";
-   };
- 
-   libPath = makeLibraryPath [
+Fixes CVE-2018-14567 & CVE-2018-14404
+
+Since the already added patch for CVE-2018-9251 also affects
+CVE-2018-14567 I renamed the applied patch accordingly.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45086
+base-commit: 0c633ccf2649738c654f04e780d7bebe1b288653
