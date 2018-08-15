@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linbox: Add darwin support
-Date: Wed, 15 Aug 2018 10:20:15 +0000
-Message-ID: <45015.c413155484@nixpkgs.nixlore.dev>
-In-Reply-To: <45015@nixpkgs.nixlore.dev>
-References: <45015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.mattermost-api: skip check
+Date: Wed, 15 Aug 2018 10:26:12 +0000
+Message-ID: <45053.c413157050@nixpkgs.nixlore.dev>
+In-Reply-To: <45053@nixpkgs.nixlore.dev>
+References: <45053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45015#issuecomment-413155484
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45053#issuecomment-413157050
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45015&attempt_id=cdf0a97f-96c8-41a8-ac11-a13a1ec30ad7)
+Also see in `configuration.nix` - https://github.com/NixOS/nixpkgs/blob/a783f7f72560a3046f3b08f27ed2521b219eb059/pkgs/development/haskell-modules/configuration-nix.nix#L56
 
-Attempted: linbox
-
-Partial log (click to expand)
-```
-make[2]: Entering directory '/build/source/examples/data'
-make[2]: Nothing to be done for 'check'.
-make[2]: Leaving directory '/build/source/examples/data'
-make[2]: Entering directory '/build/source/examples'
-make[2]: Nothing to be done for 'check-am'.
-make[2]: Leaving directory '/build/source/examples'
-make[1]: Leaving directory '/build/source/examples'
-make[1]: Entering directory '/build/source'
-make[1]: Leaving directory '/build/source'
-/nix/store/i5snakcn4c4qarqrdh02vmgsf2zlhh9m-linbox-1.5.2
-```
+In my mind, `configuration.nix` is for things which are unlikely to be fixed but `configuration-common.nix` is for transient failures. You're right however that this distinction is not very clear.
