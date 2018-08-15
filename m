@@ -1,27 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] indicator-application-gtk3: 12.10.0 -> 12.10.1
-Date: Wed, 15 Aug 2018 13:19:30 +0000
-Message-ID: <45052.rc210264948@nixpkgs.nixlore.dev>
-In-Reply-To: <45052.patch.3a73518a2877@nixpkgs.nixlore.dev>
-References: <45052@nixpkgs.nixlore.dev> <45052.patch.3a73518a2877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] slack-cli: init at 0.18.0
+Date: Wed, 15 Aug 2018 13:25:22 +0000
+Message-ID: <45055.rc210266622@nixpkgs.nixlore.dev>
+In-Reply-To: <45055.patch.026f49e28c53@nixpkgs.nixlore.dev>
+References: <45055@nixpkgs.nixlore.dev> <45055.patch.026f49e28c53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45052#discussion_r210264948
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45055#discussion_r210266622
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/indicator-application/gtk3.nix b/pkgs/development/libraries/indicator-application/gtk3.nix
-> @@ -1,39 +1,36 @@
-> [...]
-> +    substituteInPlace data/Makefile.am \
-> +      --replace "/etc/xdg/autostart" "$out/etc/xdg/autostart"
-> +
-> +    substituteInPlace src/Makefile.am \
->        --replace 'applicationlibdir = $(INDICATORDIR)' "applicationlibdir = $out/lib"
-> +
-> +    substituteInPlace configure.ac \
-> +      --replace 'SYSTEMD_USERDIR=`$PKG_CONFIG --variable=systemduserunitdir systemd`' 'SYSTEMD_USERDIR="$out/lib/systemd/user"'
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16695,7 +16695,9 @@ with pkgs;
+>  
+>    slack = callPackage ../applications/networking/instant-messengers/slack { };
+>  
+> -  slack-cli = callPackage ../tools/networking/slack-cli { };
+> +  wrapSlackCli = callPackage ../tools/networking/slack-cli/wrapper.nix { };
+> +  slack-cli-unwrapped = callPackage ../tools/networking/slack-cli { };
+> +  slack-cli = wrapSlackCli slack-cli-unwrapped;
 
-Can you try setting the `PKG_CONFIG_SYSTEMD_SYSTEMDUSERUNITDIR = "$(out)/lib/systemd/user";` attribute in the expression?
+Is there a reason to add all 3 of these to `all-packages.nix`?
