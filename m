@@ -1,27 +1,27 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/types: add the selectorFunction type
-Date: Wed, 15 Aug 2018 09:55:32 +0000
-Message-ID: <44601.c413150123@nixpkgs.nixlore.dev>
-In-Reply-To: <44601@nixpkgs.nixlore.dev>
-References: <44601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/shells: Avoid overriding the environment for other child shells
+Date: Wed, 15 Aug 2018 11:16:12 +0000
+Message-ID: <44720.c413167625@nixpkgs.nixlore.dev>
+In-Reply-To: <44720@nixpkgs.nixlore.dev>
+References: <44720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44601#issuecomment-413150123
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44720#issuecomment-413167625
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@basvandijk I understand the problem. Thanks for explaining.
-The alternative is appealing to me, but list are known to not be modular, and I was wondering wether we could use an (free-form) attribute set of booleans to toggle plugins.
+Yep, now it nice and simple. However,
 
-```nix
-{ pkgs, ... }: {
-   services.postgresql.packages = pkgs.postgresql10Packages;
-   services.postgresql.plugins.postgis = true;
-}
-```
+- The motivation behind @rycee's comment makes sense, providing a way to reset environment to the pristine one makes sense. I disagree with using login shells for that, though, as it makes things overly complicated.
 
-Then we can add a module assertion that all of the attributes provided that way are listed in the list of associated packages.
+- The motivation behind #30418 makes sense too, grepping /etc for environment is useful for newbies. I disagree with the implementation, though.
 
-I think that we can provide a better error message than what Nix does by default when looking up attribute sets. Thus, not using `ps.postgris` should help us improve the error messages friendliness.
+I think we can satisfy everyone by keeping the guard in the rc files (not in `setEnvironment`) and exposing `setEnvironment` as `/etc/environment` or something.
+
+- Want manual reset? Source `/etc/environment`.
+
+- Grepping /etc? It's there.
+
+Thoughts?
