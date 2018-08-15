@@ -1,27 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] buku: 3.7 -> 3.8
-Date: Wed, 15 Aug 2018 22:38:25 +0000
-Message-ID: <45033.rc210431424@nixpkgs.nixlore.dev>
-In-Reply-To: <45033.patch.dce1332c5a8d@nixpkgs.nixlore.dev>
-References: <45033@nixpkgs.nixlore.dev> <45033.patch.dce1332c5a8d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] slack-cli: init at 0.18.0
+Date: Wed, 15 Aug 2018 22:41:22 +0000
+Message-ID: <45055.rc210431948@nixpkgs.nixlore.dev>
+In-Reply-To: <45055.rc210296862@nixpkgs.nixlore.dev>
+References: <45055@nixpkgs.nixlore.dev> <45055.rc210296862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45033#discussion_r210431424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45055#discussion_r210431948
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/buku/default.nix b/pkgs/applications/misc/buku/default.nix
-> @@ -1,35 +1,38 @@
+> diff --git a/pkgs/tools/networking/slack-cli/default.nix b/pkgs/tools/networking/slack-cli/default.nix
+> @@ -0,0 +1,47 @@
 > [...]
->      beautifulsoup4
->      requests
->      urllib3
-> +    flask
-> +    flask_api
-> +    flask_bootstrap
-> +    flask_paginate
-> +    flask_wtf
+> +    variable. Using `slack init` will not work because it tries to write to the
+> +    Nix store.
+> +
+> +    MESSAGE
+> +
+> +    export PATH=${lib.makeBinPath [ curl jq ]}:"$PATH"
+> +    exec "$(dirname "$0")/.slack-wrapped" "$@"
+> +  '';
 
-@Mic92 Also look at these deps here, would be weird for some of them to have a "-"
+Agreed!
