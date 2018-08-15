@@ -1,32 +1,32 @@
-From: "Carlos D" <carlos.dagostino@gmail.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.mattermost-api: skip check
-Date: Wed, 15 Aug 2018 07:39:06 +0000
-Message-ID: <45053.patch.0909282b1bc7@nixpkgs.nixlore.dev>
-In-Reply-To: <45053@nixpkgs.nixlore.dev>
-References: <45053@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.orderedset: Fix maintainers list
+Date: Wed, 15 Aug 2018 07:47:13 +0000
+Message-ID: <45054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45053/commits/0909282b1bc7c717d3f16c62c380e1d3073b84ea
-X-GitHub-Login: carlosdagos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45054
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-nix.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 3164d23ca53e..d363d2e87b69 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -212,6 +212,9 @@ self: super: builtins.intersectAttrs super {
-   # Needs access to locale data, but looks for it in the wrong place.
-   scholdoc-citeproc = dontCheck super.scholdoc-citeproc;
- 
-+  # Disable tests because they require a mattermost server
-+  mattermost-api = dontCheck super.mattermost-api;
-+
-   # Expect to find sendmail(1) in $PATH.
-   mime-mail = appendConfigureFlag super.mime-mail "--ghc-option=-DMIME_MAIL_SENDMAIL_PATH=\"sendmail\"";
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45054
+base-commit: 2937e7367f8e5f4fdee1cf8d259db44f8e467387
