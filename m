@@ -1,16 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.git-annex-adapter: fix build
-Date: Wed, 15 Aug 2018 11:14:45 +0000
-Message-ID: <45061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.git-annex-adapter: fix build
+Date: Wed, 15 Aug 2018 11:14:46 +0000
+Message-ID: <45061.patch.1022c3c25a16@nixpkgs.nixlore.dev>
+In-Reply-To: <45061@nixpkgs.nixlore.dev>
+References: <45061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45061/commits/1022c3c25a166aaa517b08e2dcc6ccb9701f54ab
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 `git-annex` version 6.20180719 enhances the output of `git-annex info`
 with a description and UUID of the repository which broke the testcase
@@ -22,27 +22,57 @@ here: https://github.com/alpernebbi/git-annex-adapter/pull/6
 
 I rechecked the functionality in a simple python environment with the
 following expression:
+
 ```
 with import ./. {};
 python3.withPackages (ps: with ps; [ git-annex-adapter ])
 ```
-And tested the main in a Python REPL within the environment.
 
-###### Things done
+Furthermore I tested the main functionality in a Python REPL within the environment.
 
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+The Darwin patch fixes tests that rely on `rev`, a binary which is
+distributed in the `utillinux` package and not available on Nix with
+Darwin.
 
+To make the purpose of the patches for future contributors clear I
+documented the purpose for each patch.
 ---
+ .../git-annex-adapter/default.nix             | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45061
-base-commit: a5cffb9ec86672d0486c3243556caeb1373f83fa
+diff --git a/pkgs/development/python-modules/git-annex-adapter/default.nix b/pkgs/development/python-modules/git-annex-adapter/default.nix
+index 6cb6e626f279..935217c6992e 100644
+--- a/pkgs/development/python-modules/git-annex-adapter/default.nix
++++ b/pkgs/development/python-modules/git-annex-adapter/default.nix
+@@ -22,13 +22,30 @@ buildPythonPackage rec {
+       --replace "'git-annex'" "'${git-annex}/bin/git-annex'"
+   '';
+ 
+-  # TODO: Remove for next version
+   patches = [
++    # fixes the "not-a-git-repo" testcase where recent git versions expect a slightly different error.
+     ./not-a-git-repo-testcase.patch
++
++    # fixes the testcase which parses the output of `git-annex info` where several
++    # new lines are displayed that broke the test.
++    (fetchpatch {
++      url = "https://github.com/Ma27/git-annex-adapter/commit/39cb6da69c1aec3d57ea9f68c2dea5113ae1b764.patch";
++      sha256 = "0wyy2icqan3jpiw7dm50arfq3mgq4b5s3g91k82srap763r9hg5m";
++    })
++
++    # fixes the testcase which runs "git status" and complies with the
++    # slightly altered output.
+     (fetchpatch {
+       url = "https://github.com/alpernebbi/git-annex-adapter/commit/9f64c4b99cae7b681820c6c7382e1e40489f4d1e.patch";
+       sha256 = "0yh66gial6bx7kbl7s7lkzljnkpgvgr8yahqqcq9z76d0w752dir";
+     })
++  ] ++ stdenv.lib.optionals stdenv.isDarwin [
++    # `rev` is part of utillinux on NixOS which is not available on `nixpks` for darwin:
++    # https://logs.nix.ci/?key=nixos/nixpkgs.45061&attempt_id=271763ba-2ae7-4098-b469-b82b1d8edb9b
++    (fetchpatch {
++      url = "https://github.com/alpernebbi/git-annex-adapter/commit/0b60b4577528b309f6ac9d47b55a00dbda9850ea.patch";
++      sha256 = "0z608hpmyzv1mm01dxr7d6bi1hc77h4yafghkynmv99ijgnm1qk7";
++    })
+   ];
+ 
+   checkInputs = [
