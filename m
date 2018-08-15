@@ -1,15 +1,20 @@
-From: "lightdiscord" <lightdiscord@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: protonmail-bridge - impossible to add user without gnome-keyring
-Date: Wed, 15 Aug 2018 15:29:21 +0000
-Message-ID: <45070.c413234731@nixpkgs.nixlore.dev>
-In-Reply-To: <45070@nixpkgs.nixlore.dev>
-References: <45070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclib: 20180710 -> 20180815
+Date: Wed, 15 Aug 2018 15:36:36 +0000
+Message-ID: <45067.rc210310551@nixpkgs.nixlore.dev>
+In-Reply-To: <45067.patch.8c3db41c548b@nixpkgs.nixlore.dev>
+References: <45067@nixpkgs.nixlore.dev> <45067.patch.8c3db41c548b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45070#issuecomment-413234731
-X-GitHub-Login: lightdiscord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45067#discussion_r210310551
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't find a way to run the package without the service, adding gnome-keyring as a dependency doesn't change anything
+> diff --git a/pkgs/development/libraries/eclib/default.nix b/pkgs/development/libraries/eclib/default.nix
+> @@ -27,14 +27,6 @@ stdenv.mkDerivation rec {
+>      rev = "v${version}";
+>      sha256 = "1kmwpw971sipb4499c9b35q5pz6sms5qndqrvq7396d8hhwjg1i2";
+
+You need to update the hash as well
