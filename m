@@ -1,29 +1,40 @@
-From: "Eric Wolf" <ericwolf42@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ptask: prevent building on darwin as this fails as of now
-Date: Wed, 15 Aug 2018 06:04:35 +0000
-Message-ID: <45051.patch.ff9a38ee8974@nixpkgs.nixlore.dev>
-In-Reply-To: <45051@nixpkgs.nixlore.dev>
-References: <45051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] indicator-application-gtk3: 12.10.0 -> 12.10.1
+Date: Wed, 15 Aug 2018 06:11:46 +0000
+Message-ID: <45052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45051/commits/ff9a38ee8974b2fe272da2cad1339d148bd15bd3
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45052
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/ptask/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+I guess elementary needs this version for the ayatana indicators.
+I now includes a systemd user service and xdg autostart.
 
-diff --git a/pkgs/applications/misc/ptask/default.nix b/pkgs/applications/misc/ptask/default.nix
-index 6cbc90806caa..81e316eb0ee9 100644
---- a/pkgs/applications/misc/ptask/default.nix
-+++ b/pkgs/applications/misc/ptask/default.nix
-@@ -25,5 +25,6 @@ stdenv.mkDerivation rec {
-     description = "GTK-based GUI for taskwarrior";
-     license = licenses.gpl2;
-     maintainers = [ maintainers.spacefrogg ];
-+    platforms = platforms.linux;
-   };
- }
+One thing I noticed is that it wanted to install its libraries to /nix/store/*-libindicator-gtk3-*/lib/indicators3/7.
+I hope that's not important.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+471815040
+471811400
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+cc @jtojnar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45052
+base-commit: d202dafd4a28e8b4779c17160386b842a5c89012
