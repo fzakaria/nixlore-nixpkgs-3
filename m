@@ -1,27 +1,15 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freedesktop modules: init
-Date: Wed, 15 Aug 2018 17:29:36 +0000
-Message-ID: <45058.rc210344754@nixpkgs.nixlore.dev>
-In-Reply-To: <45058.rc210262851@nixpkgs.nixlore.dev>
-References: <45058@nixpkgs.nixlore.dev> <45058.rc210262851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslog-ng: enable reload service
+Date: Wed, 15 Aug 2018 17:31:19 +0000
+Message-ID: <45073.merged.1534354279@nixpkgs.nixlore.dev>
+In-Reply-To: <45073@nixpkgs.nixlore.dev>
+References: <45073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45058#discussion_r210344754
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45073
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/xdg/menus.nix b/nixos/modules/config/xdg/menus.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +      '';
-> +    };
-> +  };
-> +
-> +  config = mkIf config.xdg.menus.enable {
-> +    environment.pathsToLink = [ 
-> +      "/share/applications"
-> +      "/share/applications-merged"
-
-Fixed.
+Merged into master as 34c7d06db85a3ebbe8a286085c02e777816290ab.
