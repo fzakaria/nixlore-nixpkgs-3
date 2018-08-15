@@ -1,27 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] slack-cli: init at 0.18.0
-Date: Wed, 15 Aug 2018 15:19:19 +0000
-Message-ID: <45055.rc210304667@nixpkgs.nixlore.dev>
-In-Reply-To: <45055.rc210296862@nixpkgs.nixlore.dev>
-References: <45055@nixpkgs.nixlore.dev> <45055.rc210296862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Rygel
+Date: Wed, 15 Aug 2018 15:46:04 +0000
+Message-ID: <45045.rc210313945@nixpkgs.nixlore.dev>
+In-Reply-To: <45045.patch.feb18af0609d@nixpkgs.nixlore.dev>
+References: <45045@nixpkgs.nixlore.dev> <45045.patch.feb18af0609d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45055#discussion_r210304667
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45045#discussion_r210313945
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/slack-cli/default.nix b/pkgs/tools/networking/slack-cli/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    variable. Using `slack init` will not work because it tries to write to the
-> +    Nix store.
-> +
-> +    MESSAGE
-> +
-> +    export PATH=${lib.makeBinPath [ curl jq ]}:"$PATH"
-> +    exec "$(dirname "$0")/.slack-wrapped" "$@"
-> +  '';
+> diff --git a/pkgs/desktops/gnome-3/core/rygel/default.nix b/pkgs/desktops/gnome-3/core/rygel/default.nix
+> @@ -0,0 +1,49 @@
+> +{ stdenv, fetchurl, pkgconfig, vala, gettext, libxml2, gobjectIntrospection, gtk-doc, wrapGAppsHook, glib, gssdp, gupnp, gupnp-av, gupnp-dlna, gst_all_1, libgee, libsoup, gtk3, libmediaart, sqlite, systemd, tracker, shared-mime-info, gnome3 }:
 
-I guess what would work, and what a lot of packages do, is to use `cat <<-EOF` to write the script to `$out/bin/foo` in `installPhase`, such that you have access to the `$out` variable.
+@jtojnar Maybe a line break?
