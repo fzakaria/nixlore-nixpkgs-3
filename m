@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] slack-cli: add version to name
-Date: Wed, 15 Aug 2018 08:57:55 +0000
-Message-ID: <45055.patch.838473d3c595@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] slack-cli: use nativeBuildInputs for makeWrapper
+Date: Wed, 15 Aug 2018 08:57:56 +0000
+Message-ID: <45055.patch.d2eacdcd6529@nixpkgs.nixlore.dev>
 In-Reply-To: <45055@nixpkgs.nixlore.dev>
 References: <45055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45055/commits/838473d3c595d225d2d5a0dcb36771b834ebb4af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45055/commits/d2eacdcd6529c816dc8b33c5a4d4e20d3748edbe
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/networking/slack-cli/default.nix b/pkgs/tools/networking/slack-cli/default.nix
-index 5af7540a5d7e..23131d266558 100644
+index 23131d266558..55396f16cb0b 100644
 --- a/pkgs/tools/networking/slack-cli/default.nix
 +++ b/pkgs/tools/networking/slack-cli/default.nix
-@@ -5,7 +5,7 @@
- { stdenv, lib, fetchFromGitHub, makeWrapper, curl, jq }:
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+     sha256 = "022yr3cpfg0v7cxi62zzk08vp0l3w851qpfh6amyfgjiynnfyddl";
+   };
  
- stdenv.mkDerivation rec {
--  name = "slack-cli";
-+  name = "slack-cli-${version}";
-   version = "0.18.0";
+-  buildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeWrapper ];
  
-   src = fetchFromGitHub {
+   dontBuild = true;
+ 
