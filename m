@@ -1,34 +1,49 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eclib: 20180710 -> 20180815
-Date: Wed, 15 Aug 2018 13:03:39 +0000
-Message-ID: <45067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eclib: 20180710 -> 20180815
+Date: Wed, 15 Aug 2018 13:03:40 +0000
+Message-ID: <45067.patch.8c3db41c548b@nixpkgs.nixlore.dev>
+In-Reply-To: <45067@nixpkgs.nixlore.dev>
+References: <45067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45067/commits/8c3db41c548b7eecb02ec1876a6d95b728db0011
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Small update to incorporate a patch.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/eclib/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45067
-base-commit: d2b08c432cc9ec35691ab27085dfc7c6f404448b
+diff --git a/pkgs/development/libraries/eclib/default.nix b/pkgs/development/libraries/eclib/default.nix
+index 62014489f30c..2a43cbe8ee53 100644
+--- a/pkgs/development/libraries/eclib/default.nix
++++ b/pkgs/development/libraries/eclib/default.nix
+@@ -16,7 +16,7 @@ assert withFlint -> flint != null;
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "eclib";
+-  version = "20180710"; # upgrade might break the sage interface
++  version = "20180815"; # upgrade might break the sage interface
+   # sage tests to run:
+   # src/sage/interfaces/mwrank.py
+   # src/sage/libs/eclib
+@@ -25,16 +25,8 @@ stdenv.mkDerivation rec {
+     owner = "JohnCremona";
+     repo = "${pname}";
+     rev = "v${version}";
+-    sha256 = "1kmwpw971sipb4499c9b35q5pz6sms5qndqrvq7396d8hhwjg1i2";
++    sha256 = "12syn83lnzx0xc4r1v3glfimbzndyilkpdmx50xrihbjz1hzczif";
+   };
+-  patches = [
+-    # One of the headers doesn't get installed.
+-    # See https://github.com/NixOS/nixpkgs/pull/43476.
+-    (fetchpatch {
+-      url = "https://github.com/JohnCremona/eclib/pull/42/commits/c9b96429815e31a6e3372c106e31eef2a96431f9.patch";
+-      sha256 = "0cw26h94m66rbh8jjsfnb1bvc6z7ybh8zcp8xl5nhxjxiawhcl73";
+-    })
+-  ];
+   buildInputs = [
+     pari
+     ntl
