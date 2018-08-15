@@ -1,27 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.thumbor: 6.5.1 -> 6.5.2
-Date: Wed, 15 Aug 2018 12:02:41 +0000
-Message-ID: <45062.c413177329@nixpkgs.nixlore.dev>
-In-Reply-To: <45062@nixpkgs.nixlore.dev>
-References: <45062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.git-annex-adapter: fix build
+Date: Wed, 15 Aug 2018 12:05:06 +0000
+Message-ID: <45061.rc210246900@nixpkgs.nixlore.dev>
+In-Reply-To: <45061.patch.1022c3c25a16@nixpkgs.nixlore.dev>
+References: <45061@nixpkgs.nixlore.dev> <45061.patch.1022c3c25a16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45062#issuecomment-413177329
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45061#discussion_r210246900
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45062&attempt_id=49767469-1e9c-450e-804a-7c4f4f9303f3)
+> diff --git a/pkgs/development/python-modules/git-annex-adapter/default.nix b/pkgs/development/python-modules/git-annex-adapter/default.nix
+> @@ -22,9 +22,12 @@ buildPythonPackage rec {
+>        --replace "'git-annex'" "'${git-annex}/bin/git-annex'"
+>    '';
+>  
+> -  # TODO: Remove for next version
+>    patches = [
+>      ./not-a-git-repo-testcase.patch
+> +    (fetchpatch {
 
-The following builds were skipped because they don't evaluate on x86_64-linux: python2Packages.tumbor, python3Packages.tumbor
-
-Partial log (click to expand)
-```
-Cannot nix-instantiate `python2Packages.tumbor' because:
-error: attribute 'tumbor' in selection path 'python2Packages.tumbor' not found
-
-Cannot nix-instantiate `python3Packages.tumbor' because:
-error: attribute 'tumbor' in selection path 'python3Packages.tumbor' not found
-
-```
+Please add a comment explaining the reason for the patch and a link to upstream. Would also be nice for the other patches.
