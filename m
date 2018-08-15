@@ -1,26 +1,25 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Derivations with dead download links
-Date: Wed, 15 Aug 2018 18:28:28 +0000
-Message-ID: <45076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freedesktop modules: init
+Date: Wed, 15 Aug 2018 18:29:18 +0000
+Message-ID: <45058.rc210364227@nixpkgs.nixlore.dev>
+In-Reply-To: <45058.patch.854ebed7893b@nixpkgs.nixlore.dev>
+References: <45058@nixpkgs.nixlore.dev> <45058.patch.854ebed7893b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45076
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45058#discussion_r210364227
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
+> @@ -81,6 +81,12 @@ in
+>          description = "List of additional package outputs to be symlinked into <filename>/run/current-system/sw</filename>.";
+>        };
+> 
+> +      extraSetup = mkOption {
+> +        type = types.lines;
+> +        default = [ ];
+> +        description = "Shell fragments to be run after the system environment has been created. This should only be used for things that need to modify the internals of the environment, e.g. generating MIME caches.";
 
-The following derivations have dead download links in their `src` attribute.
-
-- [x] altermime
-- [x]  cowsay
-- [x] xfig (src + links to the patches)
-- [x] fsg CC @7c6f434c 
-- [x] fusesmb
-- [x] gen-gs
-- [x] fbterm
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/45076
+Maybe mention something about the `$out` thing.
