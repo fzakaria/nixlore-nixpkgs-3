@@ -1,15 +1,27 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] global-platform-pro: init at 0.3.10-rc11
-Date: Wed, 15 Aug 2018 09:25:24 +0000
-Message-ID: <44288.c413143213@nixpkgs.nixlore.dev>
-In-Reply-To: <44288@nixpkgs.nixlore.dev>
-References: <44288@nixpkgs.nixlore.dev>
+Date: Wed, 15 Aug 2018 09:27:31 +0000
+Message-ID: <44288.rc210215837@nixpkgs.nixlore.dev>
+In-Reply-To: <44288.patch.6195eee47a11@nixpkgs.nixlore.dev>
+References: <44288@nixpkgs.nixlore.dev> <44288.patch.6195eee47a11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44288#issuecomment-413143213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44288#discussion_r210215837
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why are you packaging 0.3.10-rc11 instead of 0.3.9?
+> diff --git a/pkgs/development/tools/global-platform-pro/default.nix b/pkgs/development/tools/global-platform-pro/default.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +    src = fetchFromGitHub {
+> +        owner = "martinpaljak";
+> +        repo = "GlobalPlatformPro";
+> +        rev = "v${version}";
+> +        sha256 = "0rk81x2y7vx1caxm6wa59fjrfxmjn7s8yxaxm764p8m2qxk3m4y2";
+> +    };
+> +
+> +    patches = [ (writeText "${name}-version.patch" ''
+
+What does this do? Is there an upstream report for it? I think it would be better to put the patch into a separate file. Then add a comment describing what it fixes and a link to upstream.
