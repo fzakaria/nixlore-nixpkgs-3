@@ -1,23 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] slack-cli: init at 0.18.0
-Date: Wed, 15 Aug 2018 13:27:01 +0000
-Message-ID: <45055.rc210267130@nixpkgs.nixlore.dev>
-In-Reply-To: <45055.patch.026f49e28c53@nixpkgs.nixlore.dev>
-References: <45055@nixpkgs.nixlore.dev> <45055.patch.026f49e28c53@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] indicator-application-gtk3: 12.10.0 -> 12.10.1
+Date: Wed, 15 Aug 2018 13:28:42 +0000
+Message-ID: <45052.rc210267720@nixpkgs.nixlore.dev>
+In-Reply-To: <45052.patch.3a73518a2877@nixpkgs.nixlore.dev>
+References: <45052@nixpkgs.nixlore.dev> <45052.patch.3a73518a2877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45055#discussion_r210267130
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45052#discussion_r210267720
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/slack-cli/wrapper.nix b/pkgs/tools/networking/slack-cli/wrapper.nix
-> @@ -12,4 +12,10 @@ writeShellScriptBin "slack" ''
->  
->    export PATH=${lib.makeBinPath [ curl jq ]}:"$PATH"
->    exec ${slack-cli}/bin/slack "$@"
-> -''
-> +'') // {
+> diff --git a/pkgs/development/libraries/indicator-application/gtk3.nix b/pkgs/development/libraries/indicator-application/gtk3.nix
+> @@ -1,39 +1,36 @@
+> [...]
+> -        --replace /usr/bin/file ${file}/bin/file
+> -    done
+> -    substituteInPlace src/Makefile.in \
+> +    substituteInPlace data/Makefile.am \
+> +      --replace "/etc/xdg/autostart" "$out/etc/xdg/autostart"
+> +
+> +    substituteInPlace src/Makefile.am \
+>        --replace 'applicationlibdir = $(INDICATORDIR)' "applicationlibdir = $out/lib"
 
-Personally I'd just inline the wrapper into the main package. Any reason you chose this approach?
+Same here with `PKG_CONFIG_INDICATOR3_0_4_INDICATORDIR`
