@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: 4.7.6 -> 4.7.9
-Date: Wed, 15 Aug 2018 22:26:43 +0000
-Message-ID: <45090.c413358552@nixpkgs.nixlore.dev>
-In-Reply-To: <45090@nixpkgs.nixlore.dev>
-References: <45090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] endgame-singularity: init at 0.30c
+Date: Wed, 15 Aug 2018 22:28:29 +0000
+Message-ID: <45057.rc210429512@nixpkgs.nixlore.dev>
+In-Reply-To: <45057.patch.46fcc119e44a@nixpkgs.nixlore.dev>
+References: <45057@nixpkgs.nixlore.dev> <45057.patch.46fcc119e44a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45090#issuecomment-413358552
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45057#discussion_r210429512
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45090&attempt_id=448f6cb7-2e17-4122-a39a-526741885454)
+> diff --git a/pkgs/games/endgame-singularity/default.nix b/pkgs/games/endgame-singularity/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    cp -R "endgame-singularity-music-007" "$out/share/music"
+> +  '';
+> +
+> +  # Tell it where to find python libraries
+> +  # Also cd to the same directory as the code, since it uses relative paths
+> +  postFixup = ''
+> +  makeWrapper "${python}/bin/python" "$out/bin/endgame-singularity" \
+> +        --set PYTHONPATH "$PYTHONPATH" \
 
-Attempted: samba
-
-Partial log (click to expand)
-```
-strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hgda0kd93gy84jl7n0dljznlx6z2yv3k-samba-4.7.9-dev/lib
-patching script interpreter paths in /nix/store/hgda0kd93gy84jl7n0dljznlx6z2yv3k-samba-4.7.9-dev
-checking for references to /build in /nix/store/hgda0kd93gy84jl7n0dljznlx6z2yv3k-samba-4.7.9-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/lm796jbmv3jssanvvd70s5ymfnsi8brs-samba-4.7.9-man
-gzipping man pages under /nix/store/lm796jbmv3jssanvvd70s5ymfnsi8brs-samba-4.7.9-man/share/man/
-strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/lm796jbmv3jssanvvd70s5ymfnsi8brs-samba-4.7.9-man
-checking for references to /build in /nix/store/lm796jbmv3jssanvvd70s5ymfnsi8brs-samba-4.7.9-man...
-/nix/store/16wm5zh5chzcrn6h5vkv1zgzr74zz5sn-samba-4.7.9
-```
+Setting pythonpath should not be necessary with `buildPythonApplication`. Does it fail without that?
