@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "shmish111" <shmish111@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/riemann: refactor config
-Date: Wed, 15 Aug 2018 13:02:52 +0000
-Message-ID: <44341.rc210260324@nixpkgs.nixlore.dev>
+Date: Wed, 15 Aug 2018 13:04:17 +0000
+Message-ID: <44341.rc210260656@nixpkgs.nixlore.dev>
 In-Reply-To: <44341.rc207386258@nixpkgs.nixlore.dev>
 References: <44341@nixpkgs.nixlore.dev> <44341.rc207386258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44341#discussion_r210260324
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44341#discussion_r210260656
+X-GitHub-Login: shmish111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,22 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        };
 > +      environment = mkOption {
 
-I think options for services should provide something more powerful than just an alias for another options. But I see your point, the config would be all neat and together.
-
-Eventually I think a better solution to that is to provide a generic service option to be used to get to a services systemd service like this:
-```nix
-services.riemann = {
-  enable = true;
-  service.environment = { RIEMANN_HOME = riemannConfigDir; };
-  configDirectory = riemannConfigDir;
-}
-```
-
-This should probably then be a major nixpkgs change to implement it uniformly.
-
-For now I think using
-```nix
-systemd.services.riemann.environment.RIEMANN_HOME = riemannConfigDir; };
-```
-
-should be enough.
+yeah I like the sounds of that. However in the short term, do you want me to change this or leave it as is?
