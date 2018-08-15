@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclib: 20180710 -> 20180815
-Date: Wed, 15 Aug 2018 23:25:22 +0000
-Message-ID: <45067.c413370975@nixpkgs.nixlore.dev>
-In-Reply-To: <45067@nixpkgs.nixlore.dev>
-References: <45067@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_fwupd:_1.1.0_=E2=86=92_1.1.1?=
+Date: Wed, 15 Aug 2018 23:26:28 +0000
+Message-ID: <45084.merged.1534375588@nixpkgs.nixlore.dev>
+In-Reply-To: <45084@nixpkgs.nixlore.dev>
+References: <45084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45067#issuecomment-413370975
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45084
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45067&attempt_id=ac620546-2903-4566-b36f-80a0b8c451ec)
-
-Attempted: eclib
-
-Partial log (click to expand)
-```
-/nix/store/fydfy0jpkf3bnqh15mzx17rs5a3wc012-eclib-20180815
-```
+Merged into master as 93cba00d54f182a6a5e509964eb9e5a6ecac0cdd.
