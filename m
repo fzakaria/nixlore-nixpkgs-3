@@ -1,45 +1,31 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmspack: 0.6alpha -> 0.7.1alpha
-Date: Wed, 15 Aug 2018 22:19:38 +0000
-Message-ID: <45094.patch.204377c9951c@nixpkgs.nixlore.dev>
-In-Reply-To: <45094@nixpkgs.nixlore.dev>
-References: <45094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 20kly: init at 1.4
+Date: Wed, 15 Aug 2018 22:19:45 +0000
+Message-ID: <45056.c413356897@nixpkgs.nixlore.dev>
+In-Reply-To: <45056@nixpkgs.nixlore.dev>
+References: <45056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45094/commits/204377c9951cf8271e6a4d82537db8c76923cc5e
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45056#issuecomment-413356897
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adresses the following issues:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45056&attempt_id=4233b8f8-dcc2-44a2-9855-f9b76f763914)
 
-- CVE-2018-14697
-- CVE-2018-14680
-- CVE-2018-14681
-- CVE-2018-14682
+Attempted: _20kly
 
-(cherry picked from commit 9e8308d2068c02d23224ada191b176dd82f152c1)
----
- pkgs/development/libraries/libmspack/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/libmspack/default.nix b/pkgs/development/libraries/libmspack/default.nix
-index 79d4c056341c..2cb4cd3cd9bf 100644
---- a/pkgs/development/libraries/libmspack/default.nix
-+++ b/pkgs/development/libraries/libmspack/default.nix
-@@ -1,11 +1,11 @@
- {stdenv, fetchurl}:
- 
- stdenv.mkDerivation rec {
--  name = "libmspack-0.6alpha";
-+  name = "libmspack-0.7.1alpha";
- 
-   src = fetchurl {
--    url = "http://www.cabextract.org.uk/libmspack/${name}.tar.gz";
--    sha256 = "08gr2pcinas6bdqz3k0286g5cnksmcx813skmdwyca6bmj1fxnqy";
-+    url = "https://www.cabextract.org.uk/libmspack/${name}.tar.gz";
-+    sha256 = "0zn4vwzk5ankgd0l88cipan19pzbzv0sm3fba17lvqwka3dp1acp";
-   };
- 
-   meta = {
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/gxwg46gyh4430vamqs9vql3q6q452i8d-20kly-1.4
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gxwg46gyh4430vamqs9vql3q6q452i8d-20kly-1.4/bin
+patching script interpreter paths in /nix/store/gxwg46gyh4430vamqs9vql3q6q452i8d-20kly-1.4
+/nix/store/gxwg46gyh4430vamqs9vql3q6q452i8d-20kly-1.4/share/lightyears: interpreter directive changed from "/usr/bin/python" to "/nix/store/9qjc0d5557h3dkpsvfq98b2k96lnb6pw-python-2.7.15/bin/python"
+/nix/store/gxwg46gyh4430vamqs9vql3q6q452i8d-20kly-1.4/bin/lightyears: interpreter directive changed from "/usr/bin/python" to "/nix/store/9qjc0d5557h3dkpsvfq98b2k96lnb6pw-python-2.7.15/bin/python"
+checking for references to /build in /nix/store/gxwg46gyh4430vamqs9vql3q6q452i8d-20kly-1.4...
+wrapping `/nix/store/gxwg46gyh4430vamqs9vql3q6q452i8d-20kly-1.4/bin/lightyears'...
+/nix/store/gxwg46gyh4430vamqs9vql3q6q452i8d-20kly-1.4
+```
