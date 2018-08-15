@@ -1,27 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] indicator-application-gtk3: 12.10.0 -> 12.10.1
-Date: Wed, 15 Aug 2018 13:59:04 +0000
-Message-ID: <45052.rc210277299@nixpkgs.nixlore.dev>
-In-Reply-To: <45052.rc210271094@nixpkgs.nixlore.dev>
-References: <45052@nixpkgs.nixlore.dev> <45052.rc210271094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] slack-cli: init at 0.18.0
+Date: Wed, 15 Aug 2018 14:08:11 +0000
+Message-ID: <45055.rc210280065@nixpkgs.nixlore.dev>
+In-Reply-To: <45055.rc210267130@nixpkgs.nixlore.dev>
+References: <45055@nixpkgs.nixlore.dev> <45055.rc210267130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45052#discussion_r210277299
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45055#discussion_r210280065
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/indicator-application/gtk3.nix b/pkgs/development/libraries/indicator-application/gtk3.nix
-> @@ -1,39 +1,30 @@
-> [...]
-> +  src = fetchbzr {
-> +    url = "https://code.launchpad.net/~indicator-applet-developers/${pname}/trunk.17.04";
-> +    rev = "260";
-> +    sha256 = "1f0jdyqqb5g86zdpbcyn16x94yjigsfiv2kf73dvni5rp1vafbq1";
->    };
+> diff --git a/pkgs/tools/networking/slack-cli/wrapper.nix b/pkgs/tools/networking/slack-cli/wrapper.nix
+> @@ -12,4 +12,10 @@ writeShellScriptBin "slack" ''
 >  
-> -  nativeBuildInputs = [ pkgconfig autoconf ];
-> +  nativeBuildInputs = [ pkgconfig systemd autoreconfHook ];
+>    export PATH=${lib.makeBinPath [ curl jq ]}:"$PATH"
+>    exec ${slack-cli}/bin/slack "$@"
+> -''
+> +'') // {
 
-Oh right. Done.
+It doesn't need to be 2 packages at all: Just "insert" the wrapper into the original derivation like this: `ln -s ${wrapper}/bin/slack-cli $out/bin/slack-cli`, while moving the original slack-cli binary to `$out/bin/.slack-cli-wrapped_`
