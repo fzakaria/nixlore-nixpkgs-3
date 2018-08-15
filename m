@@ -1,31 +1,47 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2: fix CVE-2018-14567 & CVE-2018-14404
-Date: Wed, 15 Aug 2018 22:04:36 +0000
-Message-ID: <45086.c413353144@nixpkgs.nixlore.dev>
-In-Reply-To: <45086@nixpkgs.nixlore.dev>
-References: <45086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] samba: 4.7.6 -> 4.7.9
+Date: Wed, 15 Aug 2018 22:06:56 +0000
+Message-ID: <45090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45086#issuecomment-413353144
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45090
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45086&attempt_id=535739f3-584b-425f-a1f2-3cfc3cba0f51)
+###### Motivation for this change
 
-Attempted: libxml2
+Version 4.7.9 is a security release. The versions 4.7.7 & 4.7.8 contain
+numerous bug fixes.
 
-Partial log (click to expand)
-```
-stripping (with command strip and flags -S) in /nix/store/p0g8sah8mwpxrrvficflkg7r130myhzq-libxml2-2.9.8-py/lib
-patching script interpreter paths in /nix/store/p0g8sah8mwpxrrvficflkg7r130myhzq-libxml2-2.9.8-py
-checking for references to /build in /nix/store/p0g8sah8mwpxrrvficflkg7r130myhzq-libxml2-2.9.8-py...
-Moving /nix/store/20w9svy9h6i0riyhxiw607v7gb4y3zhc-libxml2-2.9.8-bin/bin/xml2-config to /nix/store/8dk3ckjcx4xjvs52wzpi6r0ym51v3pyy-libxml2-2.9.8-dev/bin/xml2-config
-rmdir: failed to remove '/nix/store/20w9svy9h6i0riyhxiw607v7gb4y3zhc-libxml2-2.9.8-bin/bin': Directory not empty
-Moving /nix/store/2nn12kbsjvh36lcpzxd2wg1sqxwy1mn9-libxml2-2.9.8/lib/xml2Conf.sh to /nix/store/8dk3ckjcx4xjvs52wzpi6r0ym51v3pyy-libxml2-2.9.8-dev/lib/xml2Conf.sh
-rmdir: failed to remove '/nix/store/2nn12kbsjvh36lcpzxd2wg1sqxwy1mn9-libxml2-2.9.8/lib': Directory not empty
-Moving /nix/store/pb2ds9k600x7p0n02gn20dcgg767pj94-libxml2-2.9.8-man/share/man/man1 to /nix/store/20w9svy9h6i0riyhxiw607v7gb4y3zhc-libxml2-2.9.8-bin/share/man/man1
-rmdir: failed to remove '/nix/store/pb2ds9k600x7p0n02gn20dcgg767pj94-libxml2-2.9.8-man/share/man': Directory not empty
-/nix/store/20w9svy9h6i0riyhxiw607v7gb4y3zhc-libxml2-2.9.8-bin
-```
+This fixes a couple of security related issues:
+ - https://www.samba.org/samba/security/CVE-2018-10858.html
+ - https://www.samba.org/samba/security/CVE-2018-10918.html
+ - https://www.samba.org/samba/security/CVE-2018-10919.html
+ - https://www.samba.org/samba/security/CVE-2018-1139.html
+
+Changelogs for the version upgrades can be found below.
+
+ - https://www.samba.org/samba/history/samba-4.7.7.html
+ - https://www.samba.org/samba/history/samba-4.7.8.html
+ - https://www.samba.org/samba/history/samba-4.7.9.html
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45090
+base-commit: d2b08c432cc9ec35691ab27085dfc7c6f404448b
