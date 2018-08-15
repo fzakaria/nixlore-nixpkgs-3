@@ -1,33 +1,39 @@
-From: "frontsideair" <frontsideair@users.noreply.github.com>
+From: "Fatih Altinok" <photonia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flow: 0.77.0 -> 0.78.0
-Date: Wed, 15 Aug 2018 21:57:40 +0000
-Message-ID: <45089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flow: 0.77.0 -> 0.78.0
+Date: Wed, 15 Aug 2018 21:57:41 +0000
+Message-ID: <45089.patch.f5da6ff71cab@nixpkgs.nixlore.dev>
+In-Reply-To: <45089@nixpkgs.nixlore.dev>
+References: <45089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45089/commits/f5da6ff71cab43311c52069ed473ceea848f149d
 X-GitHub-Login: frontsideair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream release
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/analysis/flow/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45089
-base-commit: d2b08c432cc9ec35691ab27085dfc7c6f404448b
+diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
+index 481247a41c4e..0e190d83b5b0 100644
+--- a/pkgs/development/tools/analysis/flow/default.nix
++++ b/pkgs/development/tools/analysis/flow/default.nix
+@@ -3,14 +3,14 @@
+ with lib;
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.77.0";
++  version = "0.78.0";
+   name = "flow-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "flow";
+     rev = "v${version}";
+-    sha256 = "1wcbqw5vwb3wsz9dkhi2k159ms98kn1nw3g9lc2j9w1m8ki41lql";
++    sha256 = "1ilim9z3z8hh1bnj1sdygwyxfdxjf93hdf3cmmq4swsclw73a90j";
+   };
+ 
+   installPhase = ''
