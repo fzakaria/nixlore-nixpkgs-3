@@ -1,22 +1,19 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urbit: 0.4.5 -> 0.6.0
-Date: Wed, 15 Aug 2018 22:49:55 +0000
-Message-ID: <45041.c413363651@nixpkgs.nixlore.dev>
-In-Reply-To: <45041@nixpkgs.nixlore.dev>
-References: <45041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] indicator-application-gtk3: 12.10.0 -> 12.10.1
+Date: Wed, 15 Aug 2018 22:52:54 +0000
+Message-ID: <45052.c413364274@nixpkgs.nixlore.dev>
+In-Reply-To: <45052@nixpkgs.nixlore.dev>
+References: <45052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45041#issuecomment-413363651
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45052#issuecomment-413364274
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timokau maybe this message slipped under the cracks earlier today
-```
-[09:45:43] <samueldr> timokau[m]: urbit is already 0.6.0 on master it looks like; this feels more like an issue with how the user attempted the backport
-[09:46:23] <samueldr> as for whether this was fine to backport, rules are still fuzzy :/
-```
-[Current master has 0.6.0 already](https://github.com/NixOS/nixpkgs/blob/d2b08c432cc9ec35691ab27085dfc7c6f404448b/pkgs/misc/urbit/default.nix#L7)
+That's because it wanted to install there using the libindicators `indicatordir`.
+It shouldn't be a problem and I've done it virtually as before 
 
-@bsima was it your intention to backport 0.6.0 to 18.03?
+ * https://github.com/NixOS/nixpkgs/pull/45052/files#diff-755e3688d8e01d3e67fb763c8315c8aeL36
+* https://github.com/NixOS/nixpkgs/pull/45052/files#diff-755e3688d8e01d3e67fb763c8315c8aeR42
