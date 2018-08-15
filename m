@@ -1,15 +1,31 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] slack-cli: init at 0.18.0
-Date: Wed, 15 Aug 2018 10:40:51 +0000
-Message-ID: <45055.c413160478@nixpkgs.nixlore.dev>
-In-Reply-To: <45055@nixpkgs.nixlore.dev>
-References: <45055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ptask: remove usage of nonexistent function is_error
+Date: Wed, 15 Aug 2018 10:40:59 +0000
+Message-ID: <45051.c413160512@nixpkgs.nixlore.dev>
+In-Reply-To: <45051@nixpkgs.nixlore.dev>
+References: <45051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45055#issuecomment-413160478
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45051#issuecomment-413160512
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, looks fine to me.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45051&attempt_id=6a2bd599-0232-4cbf-9950-c262a1ef44ac)
+
+Attempted: ptask
+
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/build/ptask-1.0.0'
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/5nmng16ymjsbl1kylmqizdp05cfcvrwl-ptask-1.0.0
+shrinking /nix/store/5nmng16ymjsbl1kylmqizdp05cfcvrwl-ptask-1.0.0/bin/.ptask-wrapped
+gzipping man pages under /nix/store/5nmng16ymjsbl1kylmqizdp05cfcvrwl-ptask-1.0.0/share/man/
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5nmng16ymjsbl1kylmqizdp05cfcvrwl-ptask-1.0.0/bin
+patching script interpreter paths in /nix/store/5nmng16ymjsbl1kylmqizdp05cfcvrwl-ptask-1.0.0
+checking for references to /build in /nix/store/5nmng16ymjsbl1kylmqizdp05cfcvrwl-ptask-1.0.0...
+```
