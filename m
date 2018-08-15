@@ -1,26 +1,45 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freedesktop modules: init
-Date: Wed, 15 Aug 2018 18:31:02 +0000
-Message-ID: <45058.rc210364797@nixpkgs.nixlore.dev>
-In-Reply-To: <45058.patch.854ebed7893b@nixpkgs.nixlore.dev>
-References: <45058@nixpkgs.nixlore.dev> <45058.patch.854ebed7893b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] Add license meta tags
+Date: Wed, 15 Aug 2018 18:37:07 +0000
+Message-ID: <45077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45058#discussion_r210364797
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45077
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
-> @@ -132,28 +133,15 @@ in
->        # outputs TODO: note that the tools will often not be linked by default
->        postBuild =
->          ''
-> -          if [ -x $out/bin/update-mime-database -a -w $out/share/mime ]; then
-> -              XDG_DATA_DIRS=$out/share $out/bin/update-mime-database -V $out/share/mime > /dev/null
-> -          fi
-> -
->            if [ -x $out/bin/gtk-update-icon-cache -a -f $out/share/icons/hicolor/index.theme ]; then
+###### Motivation for this change
+See https://github.com/NixOS/nixpkgs/issues/43716
 
-This should probably be moved to `xdg.icons`
+###### Things done
+Opened https://github.com/NixOS/nixpkgs/issues/45076 to track dead download links
+
+Added license tags to:
+- cri-tools
+- cron
+- cowsay (CC @rbvermaa download link is dead)
+- cromfs
+- cpio
+- cramfsswap
+- cpufrequtils
+- cracklib
+- cppunit
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45077
+base-commit: 67b1cbb39d990034201e16a070d87bf80e87666c
