@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 20kly: init at 1.4
-Date: Wed, 15 Aug 2018 23:17:20 +0000
-Message-ID: <45056.c413369407@nixpkgs.nixlore.dev>
-In-Reply-To: <45056@nixpkgs.nixlore.dev>
-References: <45056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmspack: 0.6alpha -> 0.7.1alpha
+Date: Wed, 15 Aug 2018 23:18:05 +0000
+Message-ID: <45093.c413369559@nixpkgs.nixlore.dev>
+In-Reply-To: <45093@nixpkgs.nixlore.dev>
+References: <45093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45056#issuecomment-413369407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45093#issuecomment-413369559
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45056&attempt_id=791ff2ad-890c-4149-a4d1-07d6a2632337)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45093&attempt_id=e0e3d24c-f21b-4f2d-9682-d3d01b5aac77)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: _20kly
+Attempted: libmspack
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+ /nix/store/ky1iq8hmr1b958d8fcaggpyaxhnfa8a6-coreutils-8.29/bin/mkdir -p '/nix/store/55p4lx0402xyz9k6jm5k0v1khqcnv51h-libmspack-0.7.1alpha/include'
+ /nix/store/ky1iq8hmr1b958d8fcaggpyaxhnfa8a6-coreutils-8.29/bin/install -c -m 644 mspack/mspack.h '/nix/store/55p4lx0402xyz9k6jm5k0v1khqcnv51h-libmspack-0.7.1alpha/include'
+ /nix/store/ky1iq8hmr1b958d8fcaggpyaxhnfa8a6-coreutils-8.29/bin/mkdir -p '/nix/store/55p4lx0402xyz9k6jm5k0v1khqcnv51h-libmspack-0.7.1alpha/lib/pkgconfig'
+ /nix/store/ky1iq8hmr1b958d8fcaggpyaxhnfa8a6-coreutils-8.29/bin/install -c -m 644 libmspack.pc '/nix/store/55p4lx0402xyz9k6jm5k0v1khqcnv51h-libmspack-0.7.1alpha/lib/pkgconfig'
+make[1]: Leaving directory '/private/tmp/nix-build-libmspack-0.7.1alpha.drv-0/libmspack-0.7.1alpha'
+post-installation fixup
+strip is /nix/store/251fvx4mx9q4zarbca5cciasmn66p668-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/55p4lx0402xyz9k6jm5k0v1khqcnv51h-libmspack-0.7.1alpha/lib  /nix/store/55p4lx0402xyz9k6jm5k0v1khqcnv51h-libmspack-0.7.1alpha/bin
+patching script interpreter paths in /nix/store/55p4lx0402xyz9k6jm5k0v1khqcnv51h-libmspack-0.7.1alpha
+/nix/store/55p4lx0402xyz9k6jm5k0v1khqcnv51h-libmspack-0.7.1alpha
 ```
