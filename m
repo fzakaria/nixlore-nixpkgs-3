@@ -1,43 +1,39 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] cron: add license
-Date: Wed, 15 Aug 2018 18:37:15 +0000
-Message-ID: <45077.patch.8fa1389402aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] cri-tools: add license
+Date: Wed, 15 Aug 2018 18:37:16 +0000
+Message-ID: <45077.patch.5c395d5095ed@nixpkgs.nixlore.dev>
 In-Reply-To: <45077@nixpkgs.nixlore.dev>
 References: <45077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45077/commits/8fa1389402aa994af545577dfaa2a8c1969dadc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45077/commits/5c395d5095ed9f04fffdbda5da74c5867350e540
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/cron/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/tools/virtualization/cri-tools/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/system/cron/default.nix b/pkgs/tools/system/cron/default.nix
-index d6347798053b..374f0ac19d89 100644
---- a/pkgs/tools/system/cron/default.nix
-+++ b/pkgs/tools/system/cron/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation {
-   hardeningEnable = [ "pie" ];
+diff --git a/pkgs/tools/virtualization/cri-tools/default.nix b/pkgs/tools/virtualization/cri-tools/default.nix
+index 120727f3873d..f57befce3081 100644
+--- a/pkgs/tools/virtualization/cri-tools/default.nix
++++ b/pkgs/tools/virtualization/cri-tools/default.nix
+@@ -1,4 +1,4 @@
+-{ buildGoPackage, fetchurl }:
++{ buildGoPackage, fetchurl, lib }:
  
-   preBuild = ''
--    # do not set sticky bit in /nix/store 
-+    # do not set sticky bit in /nix/store
-     substituteInPlace Makefile --replace ' -o root' ' ' --replace 111 755 --replace 4755 0755
-     # do not strip during install, broken on cross and we'll do ourselves as needed
-     substituteInPlace Makefile --replace ' -s cron' ' cron'
-@@ -36,8 +36,9 @@ stdenv.mkDerivation {
+ buildGoPackage
+   { name = "cri-tools-1.0.0-alpha.0";
+@@ -10,6 +10,10 @@ buildGoPackage
+     goPackagePath = "github.com/kubernetes-incubator/cri-tools";
+     subPackages = [ "cmd/crictl" "cmd/critest" ];
  
-   preInstall = "mkdir -p $out/bin $out/sbin $out/share/man/man1 $out/share/man/man5 $out/share/man/man8";
++    meta = {
++      license = lib.licenses.asl20;
++    };
++
+     goDeps = ./deps.nix;
+   }
  
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "Daemon for running commands at specific times (Vixie Cron)";
--    platforms = with stdenv.lib.platforms; linux ++ darwin;
-+    license = licenses.bsd0;
-+    platforms = with platforms; linux ++ darwin;
-   };
- }
