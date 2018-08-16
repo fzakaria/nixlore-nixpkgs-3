@@ -1,25 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonmail-bridge - add warning in description about enabling gnome-keyring
-Date: Thu, 16 Aug 2018 09:19:26 +0000
-Message-ID: <45108.rc210529540@nixpkgs.nixlore.dev>
-In-Reply-To: <45108.patch.9058c042e3ea@nixpkgs.nixlore.dev>
-References: <45108@nixpkgs.nixlore.dev> <45108.patch.9058c042e3ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] endgame-singularity: init at 0.30c
+Date: Thu, 16 Aug 2018 09:20:16 +0000
+Message-ID: <45057.rc210529740@nixpkgs.nixlore.dev>
+In-Reply-To: <45057.rc210429512@nixpkgs.nixlore.dev>
+References: <45057@nixpkgs.nixlore.dev> <45057.rc210429512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45108#discussion_r210529540
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45057#discussion_r210529740
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/protonmail-bridge/default.nix b/pkgs/applications/networking/protonmail-bridge/default.nix
-> @@ -6,7 +6,9 @@ let
->  
->    description = ''
->      An application that runs on your computer in the background and seamlessly encrypts
-> -    and decrypts your mail as it enters and leaves your computer
-> +    and decrypts your mail as it enters and leaves your computer.
+> diff --git a/pkgs/games/endgame-singularity/default.nix b/pkgs/games/endgame-singularity/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    cp -R "endgame-singularity-music-007" "$out/share/music"
+> +  '';
 > +
-> +    To work, gnome-keyring service must be enabled. See https://github.com/NixOS/nixpkgs/issues/45070 for details.
+> +  # Tell it where to find python libraries
+> +  # Also cd to the same directory as the code, since it uses relative paths
+> +  postFixup = ''
+> +  makeWrapper "${python}/bin/python" "$out/bin/endgame-singularity" \
+> +        --set PYTHONPATH "$PYTHONPATH" \
 
-Is it possible to briefly summarize the details instead of adding a link?
+buildPythonApplication wraps exes only in certain cases. This is not one of them, since the package type is other and we don't have anything in $out/bin
