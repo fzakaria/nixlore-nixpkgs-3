@@ -1,20 +1,31 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: added groups kvm, render
-Date: Thu, 16 Aug 2018 18:11:08 +0000
-Message-ID: <45083.c413636122@nixpkgs.nixlore.dev>
-In-Reply-To: <45083@nixpkgs.nixlore.dev>
-References: <45083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland-protocols: 1.15 -> 1.16
+Date: Thu, 16 Aug 2018 18:18:55 +0000
+Message-ID: <45123.c413638563@nixpkgs.nixlore.dev>
+In-Reply-To: <45123@nixpkgs.nixlore.dev>
+References: <45123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45083#issuecomment-413636122
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45123#issuecomment-413638563
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did `export NIX_PATH=nixpkgs=/path/to/git/checkout` as root and did run `nixos-rebuild switch` but I got the following error:
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45123&attempt_id=9f2d87c1-6885-4f13-bed8-5461c3355770)
 
+The following builds were skipped because they don't evaluate on x86_64-darwin: wayland-protocols
+
+Partial log (click to expand)
 ```
-error: file 'nixos-config' was not found in the Nix search path (add it using $NIX_PATH or -I), at /home/typetetris/repos/nixpkgs/nixos/default.nix:1:60
-(use '--show-trace' to show detailed location information)
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
