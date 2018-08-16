@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixODBC: 2.3.6 -> 2.3.7
-Date: Thu, 16 Aug 2018 19:04:42 +0000
-Message-ID: <45133.c413651985@nixpkgs.nixlore.dev>
-In-Reply-To: <45133@nixpkgs.nixlore.dev>
-References: <45133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslogng: 3.16.1 -> 3.17.2
+Date: Thu, 16 Aug 2018 19:07:09 +0000
+Message-ID: <45131.c413652682@nixpkgs.nixlore.dev>
+In-Reply-To: <45131@nixpkgs.nixlore.dev>
+References: <45131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45133#issuecomment-413651985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45131#issuecomment-413652682
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45133&attempt_id=c7d5ece7-f84e-45f6-ad41-eed07dada09d)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45131&attempt_id=bb695477-c8d9-48a6-b05a-5f3f27658fda)
 
-Attempted: unixODBC
+Attempted: syslogng
 
 Partial log (click to expand)
 ```
-make[2]: [Makefile:966: install-data-am] Error 1 (ignored)
-cp unixodbc_conf.h /nix/store/l9mvrk0ax6ys29s21a1p4smnb3165xqj-unixODBC-2.3.7/include/unixodbc_conf.h
-make[2]: Leaving directory '/private/tmp/nix-build-unixODBC-2.3.7.drv-0/unixODBC-2.3.7'
-make[1]: Leaving directory '/private/tmp/nix-build-unixODBC-2.3.7.drv-0/unixODBC-2.3.7'
-post-installation fixup
-/nix/store/l9mvrk0ax6ys29s21a1p4smnb3165xqj-unixODBC-2.3.7
-gzipping man pages under /nix/store/l9mvrk0ax6ys29s21a1p4smnb3165xqj-unixODBC-2.3.7/share/man/
-strip is /nix/store/251fvx4mx9q4zarbca5cciasmn66p668-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/l9mvrk0ax6ys29s21a1p4smnb3165xqj-unixODBC-2.3.7/lib  /nix/store/l9mvrk0ax6ys29s21a1p4smnb3165xqj-unixODBC-2.3.7/bin
-patching script interpreter paths in /nix/store/l9mvrk0ax6ys29s21a1p4smnb3165xqj-unixODBC-2.3.7
+/nix/store/bxzp16biny8zjr40s2jyla7x1spbyj9b-syslog-ng-3.17.2/sbin/syslog-ng-debun: interpreter directive changed from "/bin/sh" to "/nix/store/7q3ayirslrcva28wava6zpjcflcz1h3b-bash-4.4-p23/bin/sh"
+/nix/store/bxzp16biny8zjr40s2jyla7x1spbyj9b-syslog-ng-3.17.2/bin/update-patterndb: interpreter directive changed from "/bin/sh" to "/nix/store/7q3ayirslrcva28wava6zpjcflcz1h3b-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/bxzp16biny8zjr40s2jyla7x1spbyj9b-syslog-ng-3.17.2...
+moving /nix/store/bxzp16biny8zjr40s2jyla7x1spbyj9b-syslog-ng-3.17.2/sbin/* to /nix/store/bxzp16biny8zjr40s2jyla7x1spbyj9b-syslog-ng-3.17.2/bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/s3mfx4m2jf2x1bwz0s6j94589hawg79w-syslog-ng-3.17.2-man
+gzipping man pages under /nix/store/s3mfx4m2jf2x1bwz0s6j94589hawg79w-syslog-ng-3.17.2-man/share/man/
+strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/s3mfx4m2jf2x1bwz0s6j94589hawg79w-syslog-ng-3.17.2-man
+checking for references to /build in /nix/store/s3mfx4m2jf2x1bwz0s6j94589hawg79w-syslog-ng-3.17.2-man...
+/nix/store/bxzp16biny8zjr40s2jyla7x1spbyj9b-syslog-ng-3.17.2
 ```
