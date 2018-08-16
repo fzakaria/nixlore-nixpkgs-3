@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s6-linux-utils: 2.4.0.2 -> 2.5.0.0
+Subject: [PATCH 05/10] diffutils: add licenses
 Date: Thu, 16 Aug 2018 21:15:35 +0000
-Message-ID: <45155.c413687162@nixpkgs.nixlore.dev>
-In-Reply-To: <45155@nixpkgs.nixlore.dev>
-References: <45155@nixpkgs.nixlore.dev>
+Message-ID: <45156.patch.75e8dfeafa40@nixpkgs.nixlore.dev>
+In-Reply-To: <45156@nixpkgs.nixlore.dev>
+References: <45156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45155#issuecomment-413687162
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45156/commits/75e8dfeafa40d5d2892b5b1b83f11d5262994cd0
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45155&attempt_id=e65b1178-8002-4b1f-b25f-15fb646fa0ac)
+---
+ pkgs/tools/text/diffutils/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Attempted: s6-linux-utils
-
-Partial log (click to expand)
-```
-checking for references to /build in /nix/store/n8rlfdw89av54wwdli8fikadn0n6xs0d-s6-linux-utils-2.5.0.0-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/249jc8wqrd1f9v0rb28dq49rmjf0wbn5-s6-linux-utils-2.5.0.0-doc
-strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/249jc8wqrd1f9v0rb28dq49rmjf0wbn5-s6-linux-utils-2.5.0.0-doc
-checking for references to /build in /nix/store/249jc8wqrd1f9v0rb28dq49rmjf0wbn5-s6-linux-utils-2.5.0.0-doc...
-shrinking RPATHs of ELF executables and libraries in /nix/store/qkxcykgs8v3niadbmklsh30sfbyp1jdb-s6-linux-utils-2.5.0.0
-strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/qkxcykgs8v3niadbmklsh30sfbyp1jdb-s6-linux-utils-2.5.0.0
-checking for references to /build in /nix/store/qkxcykgs8v3niadbmklsh30sfbyp1jdb-s6-linux-utils-2.5.0.0...
-/nix/store/6cis9vxcpqbyb0h35qwgc2lgqnfcmglm-s6-linux-utils-2.5.0.0-bin
-```
+diff --git a/pkgs/tools/text/diffutils/default.nix b/pkgs/tools/text/diffutils/default.nix
+index 60628e2139ce..fff81fbc860a 100644
+--- a/pkgs/tools/text/diffutils/default.nix
++++ b/pkgs/tools/text/diffutils/default.nix
+@@ -20,9 +20,10 @@ stdenv.mkDerivation rec {
+     stdenv.lib.optional (coreutils != null) "PR_PROGRAM=${coreutils}/bin/pr"
+     ++ stdenv.lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) "gl_cv_func_getopt_gnu=yes";
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = http://www.gnu.org/software/diffutils/diffutils.html;
+     description = "Commands for showing the differences between files (diff, cmp, etc.)";
+-    platforms = stdenv.lib.platforms.unix;
++    license = licenses.gpl3;
++    platforms = platforms.unix;
+   };
+ }
