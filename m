@@ -1,30 +1,31 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] p7zip: vendor debian patches
-Date: Thu, 16 Aug 2018 01:56:11 +0000
-Message-ID: <45097.rc210459000@nixpkgs.nixlore.dev>
-In-Reply-To: <45097.patch.0c119682cef9@nixpkgs.nixlore.dev>
-References: <45097@nixpkgs.nixlore.dev> <45097.patch.0c119682cef9@nixpkgs.nixlore.dev>
+Date: Thu, 16 Aug 2018 01:56:21 +0000
+Message-ID: <45097.c413397810@nixpkgs.nixlore.dev>
+In-Reply-To: <45097@nixpkgs.nixlore.dev>
+References: <45097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45097#discussion_r210459000
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45097#issuecomment-413397810
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/p7zip/default.nix b/pkgs/tools/archivers/p7zip/default.nix
-> @@ -10,16 +10,8 @@ stdenv.mkDerivation rec {
->    };
->  
->    patches = [
-> -    (fetchpatch rec {
-> -      name = "CVE-2016-9296.patch";
-> -      url = "https://salsa.debian.org/debian/p7zip/raw/debian/${version}+dfsg-6/debian/patches/12-${name}";
-> -      sha256 = "09wbkzai46bwm8zmplsz0m4jck3qn7snr68i9p1gsih300zidj0m";
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45097&attempt_id=09d989f8-6703-4328-aa49-65d53a765ee7)
 
-I guess they rebased and moved the tag?  Strange.
+Attempted: p7zip
 
+Partial log (click to expand)
 ```
-$ nix-prefetch-url https://salsa.debian.org/debian/p7zip/raw/debian/16.02+dfsg-6/debian/patches/12-CVE-2016-9296.patch
-0inblicg24gcbaq84n0mr6w4yc5ak65mh9wxml96wlhdf7ph2i3m
+shrinking /nix/store/qwpjbmwn01n3ik1pvr8kwj19j5jm2c57-p7zip-16.02/lib/p7zip/Codecs/Rar.so
+gzipping man pages under /nix/store/qwpjbmwn01n3ik1pvr8kwj19j5jm2c57-p7zip-16.02/share/man/
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/qwpjbmwn01n3ik1pvr8kwj19j5jm2c57-p7zip-16.02/lib  /nix/store/qwpjbmwn01n3ik1pvr8kwj19j5jm2c57-p7zip-16.02/bin
+patching script interpreter paths in /nix/store/qwpjbmwn01n3ik1pvr8kwj19j5jm2c57-p7zip-16.02
+/nix/store/qwpjbmwn01n3ik1pvr8kwj19j5jm2c57-p7zip-16.02/bin/7zr: interpreter directive changed from " /bin/sh" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/sh"
+/nix/store/qwpjbmwn01n3ik1pvr8kwj19j5jm2c57-p7zip-16.02/bin/7za: interpreter directive changed from " /bin/sh" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/sh"
+/nix/store/qwpjbmwn01n3ik1pvr8kwj19j5jm2c57-p7zip-16.02/bin/7z: interpreter directive changed from " /bin/sh" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/qwpjbmwn01n3ik1pvr8kwj19j5jm2c57-p7zip-16.02...
+/nix/store/qwpjbmwn01n3ik1pvr8kwj19j5jm2c57-p7zip-16.02
 ```
