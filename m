@@ -1,31 +1,42 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [18.03] openssl 1.0.2p & 1.1.0i
-Date: Thu, 16 Aug 2018 17:36:32 +0000
-Message-ID: <45082.c413625818@nixpkgs.nixlore.dev>
-In-Reply-To: <45082@nixpkgs.nixlore.dev>
-References: <45082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qtwebengine: Use system ffmpeg on aarch64
+Date: Thu, 16 Aug 2018 17:37:01 +0000
+Message-ID: <45122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45082#issuecomment-413625818
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45122
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45082&attempt_id=40fd078d-6e9b-4711-97b2-1af9bd7561d4)
+On aarch64, linking against the vendored ffmpeg fails. Including ffmpeg
+as a dependency and passing -system-ffmpeg to qmake fixes this.
 
-Attempted: tor
+###### Motivation for this change
+QtWebengine fails to build on aarch64 due to problems linking against the bundled ffmpeg.
 
-Partial log (click to expand)
-```
-strip is /nix/store/k8b9hqv58dd1z0j4ikak24ykndcm91s6-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/84cvzp13cn6gjqikv2pgwhr1z9zqpz36-tor-0.3.2.10/bin
-patching script interpreter paths in /nix/store/84cvzp13cn6gjqikv2pgwhr1z9zqpz36-tor-0.3.2.10
-/nix/store/84cvzp13cn6gjqikv2pgwhr1z9zqpz36-tor-0.3.2.10/bin/torify: interpreter directive changed from " /bin/sh" to "/nix/store/lw7xaqhakk0i1c631m3cvac3x4lc5gr5-bash-4.4-p12/bin/sh"
-checking for references to /build in /nix/store/84cvzp13cn6gjqikv2pgwhr1z9zqpz36-tor-0.3.2.10...
-shrinking RPATHs of ELF executables and libraries in /nix/store/qr66sp6kwaz167ajvsp0h55cm9cjj3r1-tor-0.3.2.10-geoip
-strip is /nix/store/k8b9hqv58dd1z0j4ikak24ykndcm91s6-binutils-2.28.1/bin/strip
-patching script interpreter paths in /nix/store/qr66sp6kwaz167ajvsp0h55cm9cjj3r1-tor-0.3.2.10-geoip
-checking for references to /build in /nix/store/qr66sp6kwaz167ajvsp0h55cm9cjj3r1-tor-0.3.2.10-geoip...
-/nix/store/84cvzp13cn6gjqikv2pgwhr1z9zqpz36-tor-0.3.2.10
-```
+###### Things done
+Added a qmake flag `-system-ffmpeg` when building for Aarch64 or Aarch32
+Added ffmpeg as an optional dependency
+
+Note: So far, I have only tested Qt 5.11's qtwebengine.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @matthewbauer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45122
+base-commit: beaa0984c63f6e93a9ddfae18c70d39602e90cca
