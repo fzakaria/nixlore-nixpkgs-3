@@ -1,15 +1,22 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] Set absolute sonames
-Date: Thu, 16 Aug 2018 14:19:51 +0000
-Message-ID: <45105.c413562193@nixpkgs.nixlore.dev>
-In-Reply-To: <45105@nixpkgs.nixlore.dev>
-References: <45105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] syslog-ng: fix reload service
+Date: Thu, 16 Aug 2018 14:50:17 +0000
+Message-ID: <45078.rc210626701@nixpkgs.nixlore.dev>
+In-Reply-To: <45078.rc210511050@nixpkgs.nixlore.dev>
+References: <45078@nixpkgs.nixlore.dev> <45078.rc210511050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45105#issuecomment-413562193
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45078#discussion_r210626701
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How close does this get us to being able to remove the --rpath stuff from cc-wrapper?
+> diff --git a/nixos/modules/services/logging/syslog-ng.nix b/nixos/modules/services/logging/syslog-ng.nix
+> @@ -85,10 +85,11 @@ in {
+>        after = [ "multi-user.target" ]; # makes sure hostname etc is set
+>        serviceConfig = {
+>          Type = "notify";
+> +        PIDFile = "${pidFile}";
+
+Worked without PIDFile = "${pidFile}"; Remove?
