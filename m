@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darwin: fix Libsystem compatibility for macOS 10.14
-Date: Wed, 15 Aug 2018 02:26:17 +0000
-Message-ID: <43140.c413074993@nixpkgs.nixlore.dev>
-In-Reply-To: <43140@nixpkgs.nixlore.dev>
-References: <43140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi-systemd: init at 0.1.0
+Date: Thu, 16 Aug 2018 00:56:16 +0000
+Message-ID: <43550.merged.1534380976@nixpkgs.nixlore.dev>
+In-Reply-To: <43550@nixpkgs.nixlore.dev>
+References: <43550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43140#issuecomment-413074993
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43550
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay! thanks 😄
+Merged into master as 3d6448250f1e70dbafc760e17881395929510799.
