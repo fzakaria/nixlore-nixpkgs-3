@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strace: 4.23 -> 4.24
-Date: Thu, 16 Aug 2018 13:44:17 +0000
-Message-ID: <45115.merged.1534427057@nixpkgs.nixlore.dev>
-In-Reply-To: <45115@nixpkgs.nixlore.dev>
-References: <45115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] splix: install color profiles and enable JBIG
+Date: Thu, 16 Aug 2018 13:53:30 +0000
+Message-ID: <45111.rc210603897@nixpkgs.nixlore.dev>
+In-Reply-To: <45111.rc210560448@nixpkgs.nixlore.dev>
+References: <45111@nixpkgs.nixlore.dev> <45111.rc210560448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45115
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45111#discussion_r210603897
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4dbfa032164a7e79667e18582b4b83d79e9f7aa.
+> diff --git a/pkgs/misc/cups/drivers/splix/default.nix b/pkgs/misc/cups/drivers/splix/default.nix
+> @@ -10,14 +30,23 @@ stdenv.mkDerivation rec {
+> [...]
+> +  ];
+> +
+> +  buildInputs = [ cups zlib jbigkit ];
+>  
+>    meta = {
+> -    homepage = http://splix.sourceforge.net;
+> +    description = "CUPS drivers for SPL (Samsung Printer Language) printers";
+> +    homepage = http://splix.ap2c.org;
+
+Sure. Didn't notice that before.
