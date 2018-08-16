@@ -1,37 +1,38 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] postgresql100: 10.4 -> 10.5
+Subject: [PATCH 0/5] [18.03] PostgreSQL 10.5, 9.6.10, 9.5.14, 9.4.19 & 9.3.24 updates
 Date: Thu, 16 Aug 2018 20:15:18 +0000
-Message-ID: <45146.patch.1c4fc1dbd92c@nixpkgs.nixlore.dev>
-In-Reply-To: <45146@nixpkgs.nixlore.dev>
-References: <45146@nixpkgs.nixlore.dev>
+Message-ID: <45147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45146/commits/1c4fc1dbd92cbc68d01b89ad66f43fcc5da40c92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45147
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Motivation for this change
+
+PostgreSQL 10.5, 9.6.10, 9.5.14, 9.4.19 & 9.3.24 updates.
+
 Fixes CVE-2018-10915 & CVE-2018-10925
 
-Release notes: https://www.postgresql.org/docs/current/static/release-10-5.html
----
- pkgs/servers/sql/postgresql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Release notes: https://www.postgresql.org/about/news/1878/
 
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index a5c27eb7ec95..471b93cabec4 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -121,9 +121,9 @@ in {
-   };
- 
-   postgresql100 = common {
--    version = "10.4";
-+    version = "10.5";
-     psqlSchema = "10.0";
--    sha256 = "0j000bcs9w8wrllg8m7j1lxsd3n2x0yzkack5p35cmxx20iq2q0v";
-+    sha256 = "04a07jkvc5s6zgh6jr78149kcjmsxclizsqabjw44ld4j5n633kc";
-   };
- 
- }
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45147
+base-commit: c1ef96ebdbd12fa5c9f0c6d241dd899137481350
