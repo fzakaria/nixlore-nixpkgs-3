@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urlscan: 0.8.7 -> 0.8.9
-Date: Thu, 16 Aug 2018 19:37:15 +0000
-Message-ID: <45139.c413660666@nixpkgs.nixlore.dev>
-In-Reply-To: <45139@nixpkgs.nixlore.dev>
-References: <45139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform_0_11: 0.11.7 -> 0.11.8
+Date: Thu, 16 Aug 2018 19:40:10 +0000
+Message-ID: <45117.c413661370@nixpkgs.nixlore.dev>
+In-Reply-To: <45117@nixpkgs.nixlore.dev>
+References: <45117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45139#issuecomment-413660666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45117#issuecomment-413661370
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45139&attempt_id=5555d7e2-6deb-4dc3-98b8-e962d94ae471)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45117&attempt_id=aee7bf8a-3c4d-4996-b559-483b39d1d38d)
 
-Attempted: urlscan
+Attempted: terraform_0_11
 
 Partial log (click to expand)
 ```
-/build/source
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/a7pk96kqdij6xqm3kzxks0dd19ff9fwk-urlscan-0.8.9
-gzipping man pages under /nix/store/a7pk96kqdij6xqm3kzxks0dd19ff9fwk-urlscan-0.8.9/share/man/
-strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/a7pk96kqdij6xqm3kzxks0dd19ff9fwk-urlscan-0.8.9/lib  /nix/store/a7pk96kqdij6xqm3kzxks0dd19ff9fwk-urlscan-0.8.9/bin
-patching script interpreter paths in /nix/store/a7pk96kqdij6xqm3kzxks0dd19ff9fwk-urlscan-0.8.9
-checking for references to /build in /nix/store/a7pk96kqdij6xqm3kzxks0dd19ff9fwk-urlscan-0.8.9...
-wrapping `/nix/store/a7pk96kqdij6xqm3kzxks0dd19ff9fwk-urlscan-0.8.9/bin/urlscan'...
-/nix/store/a7pk96kqdij6xqm3kzxks0dd19ff9fwk-urlscan-0.8.9
+find: '/nix/store/lk3q1yql3fnlaa883vv2hqjd18fq4wmm-terraform-0.11.8': No such file or directory
+find: '/nix/store/lk3q1yql3fnlaa883vv2hqjd18fq4wmm-terraform-0.11.8': No such file or directory
+find: '/nix/store/lk3q1yql3fnlaa883vv2hqjd18fq4wmm-terraform-0.11.8': No such file or directory
+find: '/nix/store/lk3q1yql3fnlaa883vv2hqjd18fq4wmm-terraform-0.11.8': No such file or directory
+find: '/nix/store/lk3q1yql3fnlaa883vv2hqjd18fq4wmm-terraform-0.11.8': No such file or directory
+find: '/nix/store/lk3q1yql3fnlaa883vv2hqjd18fq4wmm-terraform-0.11.8': No such file or directory
+find: '/nix/store/lk3q1yql3fnlaa883vv2hqjd18fq4wmm-terraform-0.11.8': No such file or directory
+find: '/nix/store/lk3q1yql3fnlaa883vv2hqjd18fq4wmm-terraform-0.11.8': No such file or directory
+find: '/nix/store/lk3q1yql3fnlaa883vv2hqjd18fq4wmm-terraform-0.11.8': No such file or directory
+/nix/store/yygnabsrb6z653n0dc2pyjs9r4w19mlw-terraform-0.11.8-bin
 ```
