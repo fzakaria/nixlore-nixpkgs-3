@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pulseeffects, lightdm-gtk-greeter, gxmessage, viking: depend on hicolor-icon-theme
-Date: Thu, 16 Aug 2018 01:02:25 +0000
-Message-ID: <43633.c413388379@nixpkgs.nixlore.dev>
+Date: Thu, 16 Aug 2018 01:05:16 +0000
+Message-ID: <43633.c413388836@nixpkgs.nixlore.dev>
 In-Reply-To: <43633@nixpkgs.nixlore.dev>
 References: <43633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43633#issuecomment-413388379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43633#issuecomment-413388836
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43633&attempt_id=bd5dc402-30eb-4aca-a8c9-64c592f37b58)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43633&attempt_id=4c027d97-8b6d-4226-9ea7-2a8c69157c30)
 
-Attempted: pulseeffects, gxmessage, viking
-
-The following builds were skipped because they don't evaluate on aarch64-linux: lightdm-gtk-greeter
+The following builds were skipped because they don't evaluate on x86_64-darwin: pulseeffects, lightdm-gtk-greeter, gxmessage, viking
 
 Partial log (click to expand)
 ```
-glibPreFixupPhase
-hicolorPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/c421vs3l9z42n1jaj2y2gwhi3i7zijyg-viking-1.6.2
-shrinking /nix/store/c421vs3l9z42n1jaj2y2gwhi3i7zijyg-viking-1.6.2/bin/.viking-wrapped
-strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/c421vs3l9z42n1jaj2y2gwhi3i7zijyg-viking-1.6.2/bin
-patching script interpreter paths in /nix/store/c421vs3l9z42n1jaj2y2gwhi3i7zijyg-viking-1.6.2
-checking for references to /build in /nix/store/c421vs3l9z42n1jaj2y2gwhi3i7zijyg-viking-1.6.2...
-error: build of '/nix/store/y08h7h0rapm4giq6jqix0v9r50x519cy-pulseeffects-4.2.6.drv' failed
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
