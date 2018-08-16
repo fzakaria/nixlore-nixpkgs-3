@@ -1,36 +1,40 @@
 From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] accountsservice: fix a bug
-Date: Thu, 16 Aug 2018 09:03:17 +0000
-Message-ID: <45107.patch.7952b51461c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lightdm: fix typos
+Date: Thu, 16 Aug 2018 09:03:18 +0000
+Message-ID: <45107.patch.6c84945099a9@nixpkgs.nixlore.dev>
 In-Reply-To: <45107@nixpkgs.nixlore.dev>
 References: <45107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45107/commits/7952b51461c8ece7ebabe83e52ac682f2c179a01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45107/commits/6c84945099a9dd82d252e7b57f3fc3a8fbffd11e
 X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/desktops/accountsservice.nix | 4 ++--
+ nixos/modules/services/x11/display-managers/lightdm.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/desktops/accountsservice.nix b/nixos/modules/services/desktops/accountsservice.nix
-index 2a7450669ea0..a19ac2a50c2d 100644
---- a/nixos/modules/services/desktops/accountsservice.nix
-+++ b/nixos/modules/services/desktops/accountsservice.nix
-@@ -36,11 +36,11 @@ with lib;
+diff --git a/nixos/modules/services/x11/display-managers/lightdm.nix b/nixos/modules/services/x11/display-managers/lightdm.nix
+index 6be15d8cdf46..06f017e9bf47 100644
+--- a/nixos/modules/services/x11/display-managers/lightdm.nix
++++ b/nixos/modules/services/x11/display-managers/lightdm.nix
+@@ -15,7 +15,7 @@ let
  
-     systemd.packages = [ pkgs.accountsservice ];
+   inherit (pkgs) lightdm writeScript writeText;
  
--    systemd.services.accounts-daemon= {
-+    systemd.services.accounts-daemon = {
+-  # lightdm runs with clearenv(), but we need a few things in the enviornment for X to startup
++  # lightdm runs with clearenv(), but we need a few things in the environment for X to startup
+   xserverWrapper = writeScript "xserver-wrapper"
+     ''
+       #! ${pkgs.bash}/bin/bash
+@@ -209,7 +209,7 @@ in
+     services.dbus.enable = true;
+     services.dbus.packages = [ lightdm ];
  
-       wantedBy = [ "graphical.target" ];
+-    # lightdm uses the accounts daemon to rember language/window-manager per user
++    # lightdm uses the accounts daemon to remember language/window-manager per user
+     services.accounts-daemon.enable = true;
  
--    } // (mkIf (!config.users.mutableUsers) {
-+    } // (optionalAttrs (!config.users.mutableUsers) {
-       environment.NIXOS_USERS_PURE = "true";
-     });
-   };
+     security.pam.services.lightdm = {
