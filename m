@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lightdm: enable the accounts daemon to find dbus interface
-Date: Thu, 16 Aug 2018 13:30:32 +0000
-Message-ID: <45107.rc210595840@nixpkgs.nixlore.dev>
-In-Reply-To: <45107.rc210567640@nixpkgs.nixlore.dev>
-References: <45107@nixpkgs.nixlore.dev> <45107.rc210567640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freedesktop modules: init
+Date: Thu, 16 Aug 2018 13:31:13 +0000
+Message-ID: <45058.c413546126@nixpkgs.nixlore.dev>
+In-Reply-To: <45058@nixpkgs.nixlore.dev>
+References: <45058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45107#discussion_r210595840
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45058#issuecomment-413546126
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/accountsservice.nix b/nixos/modules/services/desktops/accountsservice.nix
-> @@ -36,11 +36,14 @@ with lib;
-> [...]
-> -    systemd.services.accounts-daemon= {
-> +    systemd.services.accounts-daemon = {
->  
->        wantedBy = [ "graphical.target" ];
->  
-> -    } // (mkIf (!config.users.mutableUsers) {
-> +      # Accounts daemon looks for dbus interfaces in $XDG_DATA_DIRS/accountsservice
-> +      environment.XDG_DATA_DIRS = "/run/current-system/sw/share";
+I don't think we should leave the linking of `/share` to individual DEs. There are a *lot* of applications that have data that doesn't get linked without it, and I suspect things will just be subtly broken if you don't have it.
 
-The variables are often set by login shell, so the services cannot see them. It is probably good thing, as the unclean environment could produce unpredictable behaviour.
+I don't think we need a doc change, this should only make things work better. However, I forgot to ask: should we consider having the default for some of these modules be *not* enabled? That would mean that systems without X could get away with e.g. not having icons, which might shrink closures a bit. OTOH, then we would *definitely* need a release note, since some things might rely on it happening implicitly.
