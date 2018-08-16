@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urlscan: 0.8.7 -> 0.8.9
-Date: Thu, 16 Aug 2018 19:42:05 +0000
-Message-ID: <45139.c413661856@nixpkgs.nixlore.dev>
-In-Reply-To: <45139@nixpkgs.nixlore.dev>
-References: <45139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.03] qemu: 2.11.1 -> 2.11.2
+Date: Thu, 16 Aug 2018 19:42:25 +0000
+Message-ID: <45136.c413661951@nixpkgs.nixlore.dev>
+In-Reply-To: <45136@nixpkgs.nixlore.dev>
+References: <45136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45139#issuecomment-413661856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45136#issuecomment-413661951
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45139&attempt_id=3d46dc3c-8b32-4fb4-af14-6bb2f4935979)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45136&attempt_id=14462ba8-8c53-4b73-a8c6-44fc2d415e32)
 
-Attempted: urlscan
+Attempted: qemu
 
 Partial log (click to expand)
 ```
-Installing collected packages: urlscan
-Successfully installed urlscan-0.8.9
-/private/tmp/nix-build-urlscan-0.8.9.drv-0/source
+install -d -m 0755 "/nix/store/am4znxfnamkrrirf59v6p206b8b2b36m-qemu-2.11.2/bin"
+install -c -m 0755 qemu-system-xtensaeb  "/nix/store/am4znxfnamkrrirf59v6p206b8b2b36m-qemu-2.11.2/bin"
+strip "/nix/store/am4znxfnamkrrirf59v6p206b8b2b36m-qemu-2.11.2/bin/qemu-system-xtensaeb"
+glibPreFixupPhase
 post-installation fixup
-gzipping man pages under /nix/store/gynhy92p8fspz9yhkyds0j3808vfzasy-urlscan-0.8.9/share/man/
-strip is /nix/store/251fvx4mx9q4zarbca5cciasmn66p668-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/gynhy92p8fspz9yhkyds0j3808vfzasy-urlscan-0.8.9/lib  /nix/store/gynhy92p8fspz9yhkyds0j3808vfzasy-urlscan-0.8.9/bin
-patching script interpreter paths in /nix/store/gynhy92p8fspz9yhkyds0j3808vfzasy-urlscan-0.8.9
-wrapping `/nix/store/gynhy92p8fspz9yhkyds0j3808vfzasy-urlscan-0.8.9/bin/urlscan'...
-/nix/store/gynhy92p8fspz9yhkyds0j3808vfzasy-urlscan-0.8.9
+gzipping man pages under /nix/store/am4znxfnamkrrirf59v6p206b8b2b36m-qemu-2.11.2/share/man/
+strip is /nix/store/q4mjflkrrpvajlawjngyr0d1bhpyb5ij-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/am4znxfnamkrrirf59v6p206b8b2b36m-qemu-2.11.2/bin
+patching script interpreter paths in /nix/store/am4znxfnamkrrirf59v6p206b8b2b36m-qemu-2.11.2
+/nix/store/am4znxfnamkrrirf59v6p206b8b2b36m-qemu-2.11.2
 ```
