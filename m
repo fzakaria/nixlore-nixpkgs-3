@@ -1,21 +1,31 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freedesktop modules: init
-Date: Thu, 16 Aug 2018 13:16:11 +0000
-Message-ID: <45058.c413541683@nixpkgs.nixlore.dev>
-In-Reply-To: <45058@nixpkgs.nixlore.dev>
-References: <45058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strace: 4.23 -> 4.24
+Date: Thu, 16 Aug 2018 13:17:05 +0000
+Message-ID: <45115.c413541962@nixpkgs.nixlore.dev>
+In-Reply-To: <45115@nixpkgs.nixlore.dev>
+References: <45115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45058#issuecomment-413541683
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45115#issuecomment-413541962
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Those applications are broken then. I intend to remove /share from GNOME and replace it with specific directories like /share/gnome-shell/extensions and /share/gnome-shell/search-providers.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45115&attempt_id=c9bb4af4-47c1-4212-ab5d-db3a92e7e781)
 
-I think that's a good idea, but I think we can do it as future work.
+The following builds were skipped because they don't evaluate on x86_64-darwin: strace
 
-> Also, similar to icons, we might want to have sounds, as per sound-theme-spec (for /share/sounds). And appstream AppStream for /share/appdata and /share/metainfo.
+Partial log (click to expand)
+```
 
-Sure, but let's do follow-ups. As an aside, it looks like we install a bunch of stuff in `/share/sounds` that doesn't follow the spec.
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
