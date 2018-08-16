@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rpcbind: 0.2.4 -> 1.2.5
-Date: Thu, 16 Aug 2018 21:03:25 +0000
-Message-ID: <45154.c413684114@nixpkgs.nixlore.dev>
-In-Reply-To: <45154@nixpkgs.nixlore.dev>
-References: <45154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtv: 1.23.0 -> 1.24.0
+Date: Thu, 16 Aug 2018 21:04:54 +0000
+Message-ID: <45153.c413684502@nixpkgs.nixlore.dev>
+In-Reply-To: <45153@nixpkgs.nixlore.dev>
+References: <45153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45154#issuecomment-413684114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45153#issuecomment-413684502
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45154&attempt_id=689f200f-01d5-4694-91a1-5310e35a8a9b)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45153&attempt_id=b978ef23-0de2-4006-b15f-7513842c0f32)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: rpcbind
+Attempted: rtv
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+/build/source
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/ryrk9drzkrp4v68ps5s06cc4lndw1lln-rtv-1.24.0
+gzipping man pages under /nix/store/ryrk9drzkrp4v68ps5s06cc4lndw1lln-rtv-1.24.0/share/man/
+strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ryrk9drzkrp4v68ps5s06cc4lndw1lln-rtv-1.24.0/lib  /nix/store/ryrk9drzkrp4v68ps5s06cc4lndw1lln-rtv-1.24.0/bin
+patching script interpreter paths in /nix/store/ryrk9drzkrp4v68ps5s06cc4lndw1lln-rtv-1.24.0
+checking for references to /build in /nix/store/ryrk9drzkrp4v68ps5s06cc4lndw1lln-rtv-1.24.0...
+wrapping `/nix/store/ryrk9drzkrp4v68ps5s06cc4lndw1lln-rtv-1.24.0/bin/rtv'...
+/nix/store/ryrk9drzkrp4v68ps5s06cc4lndw1lln-rtv-1.24.0
 ```
