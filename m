@@ -1,96 +1,31 @@
-From: "Michael McKibben" <mikemckibben@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oracle-instantclient: fixes dylib rpath on macos
-Date: Thu, 16 Aug 2018 21:27:06 +0000
-Message-ID: <45157.patch.0aa26ae76671@nixpkgs.nixlore.dev>
-In-Reply-To: <45157@nixpkgs.nixlore.dev>
-References: <45157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] PostgreSQL 10.5, 9.6.10, 9.5.14, 9.4.19 & 9.3.24 updates.
+Date: Thu, 16 Aug 2018 21:28:34 +0000
+Message-ID: <45146.c413690328@nixpkgs.nixlore.dev>
+In-Reply-To: <45146@nixpkgs.nixlore.dev>
+References: <45146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45157/commits/0aa26ae766719d404163e2753a8a1d057d99f347
-X-GitHub-Login: mikemckibben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45146#issuecomment-413690328
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../oracle-instantclient/default.nix          | 33 ++++++++++++-------
- 1 file changed, 22 insertions(+), 11 deletions(-)
+Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45146&attempt_id=90df35eb-a8b4-4910-a1cc-5fbc5aa66ead)
 
-diff --git a/pkgs/development/libraries/oracle-instantclient/default.nix b/pkgs/development/libraries/oracle-instantclient/default.nix
-index a4196e0dc9f0..0c05e2ec5f61 100644
---- a/pkgs/development/libraries/oracle-instantclient/default.nix
-+++ b/pkgs/development/libraries/oracle-instantclient/default.nix
-@@ -1,13 +1,15 @@
--{ stdenv, requireFile, autoPatchelfHook, unzip, libaio, makeWrapper, odbcSupport ? false, unixODBC }:
-+{ stdenv, requireFile, autoPatchelfHook, fixDarwinDylibNames, unzip, libaio, makeWrapper, odbcSupport ? false, unixODBC }:
- 
- assert odbcSupport -> unixODBC != null;
- 
- let
-+  inherit (stdenv.lib) optional optionals optionalString;
-+
-   baseVersion = "12.2";
-   version = "${baseVersion}.0.1.0";
- 
-   requireSource = component: arch: version: rel: hash: (requireFile rec {
--    name = "instantclient-${component}-${arch}-${version}" + (stdenv.lib.optionalString (rel != "") "-${rel}") + ".zip";
-+    name = "instantclient-${component}-${arch}-${version}" + (optionalString (rel != "") "-${rel}") + ".zip";
-     url = "http://www.oracle.com/technetwork/database/database-technologies/instant-client/downloads/index.html";
-     sha256 = hash;
-   });
-@@ -24,37 +26,46 @@ let
-       (requireSource "basic" arch version "" "5015e3c9fba84e009f7519893f798a1622c37d1ae2c55104ff502c52a0fe5194")
-       (requireSource "sdk" arch version "" "7f404c3573c062ce487a51ac4cfe650c878d7edf8e73b364ec852645ed1098cb")
-       (requireSource "sqlplus" arch version "" "d49b2bd97376591ca07e7a836278933c3f251875c215044feac73ba9f451dfc2") ]
--      ++ stdenv.lib.optional odbcSupport (requireSource "odbc" arch version "2" "365a4ae32c7062d9fbc3fb41add748e7881f774484a175a4b41a2c294ce9095d");
-+      ++ optional odbcSupport (requireSource "odbc" arch version "2" "365a4ae32c7062d9fbc3fb41add748e7881f774484a175a4b41a2c294ce9095d");
-     "x86_64-darwin" = [
-       (requireSource "basic" arch version "2" "3ed3102e5a24f0da638694191edb34933309fb472eb1df21ad5c86eedac3ebb9")
-       (requireSource "sdk" arch version "2" "e0befca9c4e71ebc9f444957ffa70f01aeeec5976ea27c40406471b04c34848b")
-       (requireSource "sqlplus" arch version "2" "d147cbb5b2a954fdcb4b642df4f0bd1153fd56e0f56e7fa301601b4f7e2abe0e") ]
--      ++ stdenv.lib.optional odbcSupport (requireSource "odbc" arch version "2" "1805c1ab6c8c5e8df7bdcc35d7f2b94c329ecf4dff9bde55d5f9b159ecd8b64e");
-+      ++ optional odbcSupport (requireSource "odbc" arch version "2" "1805c1ab6c8c5e8df7bdcc35d7f2b94c329ecf4dff9bde55d5f9b159ecd8b64e");
-   }."${stdenv.system}" or throwSystem;
- 
-+  extLib = stdenv.hostPlatform.extensions.sharedLibrary;
- in stdenv.mkDerivation rec {
-   inherit version srcs;
-   name = "oracle-instantclient-${version}";
- 
-   buildInputs = [ stdenv.cc.cc.lib ]
--    ++ stdenv.lib.optionals (stdenv.isLinux) [ libaio ]
--    ++ stdenv.lib.optional odbcSupport unixODBC;
--  nativeBuildInputs = [ autoPatchelfHook makeWrapper unzip ];
-+    ++ optionals (stdenv.isLinux) [ libaio ]
-+    ++ optional odbcSupport unixODBC;
-+
-+  nativeBuildInputs = [ makeWrapper unzip ]
-+    ++ optional stdenv.isLinux autoPatchelfHook
-+    ++ optional stdenv.isDarwin fixDarwinDylibNames;
- 
-   unpackCmd = "unzip $curSrc";
- 
-   installPhase = ''
-     mkdir -p "$out/"{bin,include,lib,"share/java","share/${name}/demo/"}
--
-     install -Dm755 {sqlplus,adrci,genezi} $out/bin
--    ln -s $out/bin/sqlplus $out/bin/sqlplus64
--    install -Dm644 *${stdenv.hostPlatform.extensions.sharedLibrary}* $out/lib
-+    ${optionalString stdenv.isDarwin ''
-+      for exe in "$out/bin/"* ; do
-+        install_name_tool -add_rpath "$out/lib" "$exe"
-+      done
-+    ''}
-+    ln -sfn $out/bin/sqlplus $out/bin/sqlplus64
-+    install -Dm644 *${extLib}* $out/lib
-     install -Dm644 *.jar $out/share/java
-     install -Dm644 sdk/include/* $out/include
-     install -Dm644 sdk/demo/* $out/share/${name}/demo
- 
-     # PECL::oci8 will not build without this
--    ln -s $out/lib/libclntsh.so.12.1 $out/lib/libclntsh.so
-+    # this symlink only exists in dist zipfiles for some platforms
-+    ln -sfn $out/lib/libclntsh${extLib}.12.1 $out/lib/libclntsh${extLib}
-   '';
- 
-   meta = with stdenv.lib; {
+Attempted: postgresql100, postgresql93, postgresql94, postgresql95, postgresql96
+
+Partial log (click to expand)
+```
+gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Wendif-labels -Wmissing-format-attribute -Wformat-security -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -O2 -I../../../../src/include -D_GNU_SOURCE -I/nix/store/z0mhz75i2dlabbwqzrmbd9h4k4ff5phd-libxml2-2.9.8-dev/include/libxml2   -c -o preptlist.o preptlist.c
+gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Wendif-labels -Wmissing-format-attribute -Wformat-security -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -O2 -I../../../../src/include -D_GNU_SOURCE -I/nix/store/z0mhz75i2dlabbwqzrmbd9h4k4ff5phd-libxml2-2.9.8-dev/include/libxml2   -c -o prepsecurity.o prepsecurity.c
+building of '/nix/store/j5kk4r8vwalc1lxjx7b181z4vh57n1fn-postgresql-10.5.drv' timed out after 3600 seconds
+building of '/nix/store/p3g29smx18qgh369k9rksjyp1aw5brn0-postgresql-9.6.10.drv' timed out after 3600 seconds
+( echo src/backend/libpq/be-fsstubs.o src/backend/libpq/be-secure.o src/backend/libpq/auth.o src/backend/libpq/crypt.o src/backend/libpq/hba.o src/backend/libpq/ip.o src/backend/libpq/md5.o src/backend/libpq/pqcomm.o src/backend/libpq/pqformat.o src/backend/libpq/pqsignal.o ) >objfiles.txt
+building of '/nix/store/axcyh5a454nd71ka3cg61kn8dnbdk2k8-postgresql-9.3.24.drv' timed out after 3600 seconds
+building of '/nix/store/lyq3jd1nzr2ay1nps7zhm67aq060m0j1-postgresql-9.5.14.drv' timed out after 3600 seconds
+gcc -Wall -Wmissing-prototypes -Wpointer-arith -Wdeclaration-after-statement -Wendif-labels -Wmissing-format-attribute -Wformat-security -fno-strict-aliasing -fwrapv -fexcess-precision=standard -Wno-format-truncation -O2 -I../../../../src/include -D_GNU_SOURCE -I/nix/store/z0mhz75i2dlabbwqzrmbd9h4k4ff5phd-libxml2-2.9.8-dev/include/libxml2   -c -o prepqual.o prepqual.c
+building of '/nix/store/86r754dyvb7f2lkzb8a3598diczw3br4-postgresql-9.4.19.drv' timed out after 3600 seconds
+error: build of '/nix/store/86r754dyvb7f2lkzb8a3598diczw3br4-postgresql-9.4.19.drv', '/nix/store/axcyh5a454nd71ka3cg61kn8dnbdk2k8-postgresql-9.3.24.drv', '/nix/store/j5kk4r8vwalc1lxjx7b181z4vh57n1fn-postgresql-10.5.drv', '/nix/store/lyq3jd1nzr2ay1nps7zhm67aq060m0j1-postgresql-9.5.14.drv', '/nix/store/p3g29smx18qgh369k9rksjyp1aw5brn0-postgresql-9.6.10.drv' failed
+```
