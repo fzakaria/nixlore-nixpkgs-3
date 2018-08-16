@@ -1,88 +1,67 @@
 From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] stdenv: set soname for libraries to absolute path
-Date: Thu, 16 Aug 2018 08:36:24 +0000
-Message-ID: <45105.patch.9061f5d5abb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Partly fix initrd building for soname change
+Date: Thu, 16 Aug 2018 08:36:25 +0000
+Message-ID: <45105.patch.12b6e8455564@nixpkgs.nixlore.dev>
 In-Reply-To: <45105@nixpkgs.nixlore.dev>
 References: <45105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45105/commits/9061f5d5abb1aab25df9a33f989d85870328f133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45105/commits/12b6e84555648f557b652ac3049003ec64ce488e
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #24844
 ---
- pkgs/build-support/setup-hooks/set-soname.sh     | 8 ++++++++
- pkgs/development/compilers/gcc/6/default.nix     | 2 ++
- pkgs/development/libraries/glibc/common.nix      | 2 ++
- pkgs/development/tools/misc/binutils/default.nix | 1 +
- pkgs/stdenv/generic/default.nix                  | 1 +
- 5 files changed, 14 insertions(+)
- create mode 100644 pkgs/build-support/setup-hooks/set-soname.sh
+ nixos/modules/system/boot/stage-1.nix | 26 +++++++++++++++++++++-----
+ 1 file changed, 21 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/set-soname.sh b/pkgs/build-support/setup-hooks/set-soname.sh
-new file mode 100644
-index 000000000000..5a408905e8ae
---- /dev/null
-+++ b/pkgs/build-support/setup-hooks/set-soname.sh
-@@ -0,0 +1,8 @@
-+[[ -z "$noAbsoluteSoname" ]] && fixupOutputHooks+=(_doAbsoluteSoname)
+diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+index 2caab69cbb95..c61e8606c703 100644
+--- a/nixos/modules/system/boot/stage-1.nix
++++ b/nixos/modules/system/boot/stage-1.nix
+@@ -61,6 +61,13 @@ let
+           ld*.so.?) continue;;
+         esac
+ 
++        # $next might be an absolute path
++        if [ -f "$next" ]; then
++          echo "$next"
++          add_needed "$next"
++          continue
++        fi
 +
-+_doAbsoluteSoname() {
-+    echo "Making sonames absolute"
-+    if test -d "$prefix" ; then
-+        find "$prefix" -type f '(' -name "lib*.so.*" -or -name 'lib*.so' ')' -not -name 'ld*' -exec patchelf --set-soname {} {} ';'
-+    fi
-+}
-diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
-index 0fb390758954..060b8123c185 100644
---- a/pkgs/development/compilers/gcc/6/default.nix
-+++ b/pkgs/development/compilers/gcc/6/default.nix
-@@ -162,6 +162,8 @@ stdenv.mkDerivation ({
+         IFS=: read -ra paths <<< $rpath
+         res=
+         for path in "''${paths[@]}"; do
+@@ -166,16 +173,25 @@ let
+       stripDirs "$STRIP" "lib bin" "-s"
  
-   builder = ../builder.sh;
+       # Run patchelf to make the programs refer to the copied libraries.
+-      find $out/bin $out/lib -type f | while read i; do
++      ( find $out/bin -type f ; find $out/lib -type f -not -name "ld*" ) | while read i; do
+         if ! test -L $i; then
+-          nuke-refs -e $out $i
++          echo "patching $i..."
++          libs=$(patchelf --print-needed $i)
++          replacements=""
++          for library in $libs; do
++            [[ library = */ld* ]] && continue
++            replacements+="--replace-needed $library $(basename $library) "
++          done
++          patchelf $replacements $i || true
++          patchelf --set-rpath $out/lib $i || true
++          [[ $i = $out/bin/* ]] && patchelf --set-interpreter $out/lib/ld*.so.? $i || true
+         fi
+       done
  
-+  noAbsoluteSoname = true;
-+
-   src = fetchurl {
-     url = "mirror://gnu/gcc/gcc-${version}/gcc-${version}.tar.xz";
-     sha256 = "1m0lr7938lw5d773dkvwld90hjlcq2282517d1gwvrfzmwgg42w5";
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index 8b4a213aae05..8a6c18140278 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -145,6 +145,8 @@ stdenv.mkDerivation ({
-   # prevent a retained dependency on the bootstrap tools in the stdenv-linux
-   # bootstrap.
-   BASH_SHELL = "/bin/sh";
-+
-+  noAbsoluteSoname = true;
- }
+-      find $out/bin -type f | while read i; do
++      # Remove any remaining refs to the outside
++      find $out/bin $out/lib -type f | while read i; do
+         if ! test -L $i; then
+-          echo "patching $i..."
+-          patchelf --set-interpreter $out/lib/ld*.so.? --set-rpath $out/lib $i || true
++          nuke-refs -e $out $i
+         fi
+       done
  
- // (removeAttrs args [ "withLinuxHeaders" "withGd" ]) //
-diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
-index 890ff7b64a91..ddc895b8900e 100644
---- a/pkgs/development/tools/misc/binutils/default.nix
-+++ b/pkgs/development/tools/misc/binutils/default.nix
-@@ -78,6 +78,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ zlib ];
- 
-   inherit noSysDirs;
-+  noAbsoluteSoname = true;
- 
-   preConfigure = ''
-     # Clear the default library search path.
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index 2eac9e58daa6..a7d0d33686ab 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -47,6 +47,7 @@ let
-       ../../build-support/setup-hooks/compress-man-pages.sh
-       ../../build-support/setup-hooks/strip.sh
-       ../../build-support/setup-hooks/patch-shebangs.sh
-+      ../../build-support/setup-hooks/set-soname.sh
-     ]
-       # FIXME this on Darwin; see
-       # https://github.com/NixOS/nixpkgs/commit/94d164dd7#commitcomment-22030369
