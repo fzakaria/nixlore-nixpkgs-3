@@ -1,27 +1,15 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "shmish111" <shmish111@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/samba: allow dummy conf file to be overridden
-Date: Thu, 16 Aug 2018 08:25:22 +0000
-Message-ID: <44238.rc210513983@nixpkgs.nixlore.dev>
-In-Reply-To: <44238.rc207391385@nixpkgs.nixlore.dev>
-References: <44238@nixpkgs.nixlore.dev> <44238.rc207391385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/curator: init elasticsearch curator
+Date: Thu, 16 Aug 2018 08:26:40 +0000
+Message-ID: <44340.c413466884@nixpkgs.nixlore.dev>
+In-Reply-To: <44340@nixpkgs.nixlore.dev>
+References: <44340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44238#discussion_r210513983
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44340#issuecomment-413466884
+X-GitHub-Login: shmish111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
-> @@ -214,12 +214,9 @@ in
-> [...]
-> -          { source =
-> -              if cfg.enable then configFile
-> -              else pkgs.writeText "smb-dummy.conf" "# Samba is disabled.";
-> -            target = "samba/smb.conf";
-> -          };
-> +        environment.etc."samba/smb.conf".source =
-> +          if cfg.enable then configFile
-> +          else mkOptionDefault (pkgs.writeText "smb-dummy.conf" "# Samba is disabled.");
-
-Done.
+@basvandijk how do I run the nixpkgs tests? I can't find documentation anywhere :-(
