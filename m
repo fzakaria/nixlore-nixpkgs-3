@@ -1,27 +1,33 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.git-annex-adapter: fix build
-Date: Wed, 15 Aug 2018 23:36:38 +0000
-Message-ID: <45061.rc210441404@nixpkgs.nixlore.dev>
-In-Reply-To: <45061.patch.1022c3c25a16@nixpkgs.nixlore.dev>
-References: <45061@nixpkgs.nixlore.dev> <45061.patch.1022c3c25a16@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/zeitgeist: init
+Date: Thu, 16 Aug 2018 00:06:59 +0000
+Message-ID: <45095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45061#discussion_r210441404
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45095
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/git-annex-adapter/default.nix b/pkgs/development/python-modules/git-annex-adapter/default.nix
-> @@ -22,13 +22,30 @@ buildPythonPackage rec {
-> [...]
->        sha256 = "0yh66gial6bx7kbl7s7lkzljnkpgvgr8yahqqcq9z76d0w752dir";
->      })
-> +  ] ++ stdenv.lib.optionals stdenv.isDarwin [
-> +    # `rev` is part of utillinux on NixOS which is not available on `nixpks` for darwin:
-> +    # https://logs.nix.ci/?key=nixos/nixpkgs.45061&attempt_id=271763ba-2ae7-4098-b469-b82b1d8edb9b
-> +    (fetchpatch {
-> +      url = "https://github.com/alpernebbi/git-annex-adapter/commit/0b60b4577528b309f6ac9d47b55a00dbda9850ea.patch";
-> +      sha256 = "0yh66gial6bx7kbl7s7lkzljnkpgvgr8yahqqcq9z76d0w752did";
+###### Motivation for this change
+This service is needed with elementary.
 
-Looks like this hash is wrong.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45095
+base-commit: d202dafd4a28e8b4779c17160386b842a5c89012
