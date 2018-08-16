@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixODBC: 2.3.6 -> 2.3.7
-Date: Thu, 16 Aug 2018 19:08:18 +0000
-Message-ID: <45133.c413652979@nixpkgs.nixlore.dev>
-In-Reply-To: <45133@nixpkgs.nixlore.dev>
-References: <45133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [18.03] qemu: 2.11.1 -> 2.11.2
+Date: Thu, 16 Aug 2018 19:10:01 +0000
+Message-ID: <45136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45133#issuecomment-413652979
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45136
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45133&attempt_id=37feda28-6cda-4e40-9fc4-db7c84c9e8cc)
+###### Motivation for this change
 
-Attempted: unixODBC
+This is a bugfix release that also allows (more) Spectre migitations.
+In particular for CVE-2018-3639 (Spectre v4).
+CVE-2018-7550 is also addressed,
 
-Partial log (click to expand)
-```
-shrinking /nix/store/i11z4avznsarwqc8v87czfwimzj5ywkf-unixODBC-2.3.7/bin/isql
-shrinking /nix/store/i11z4avznsarwqc8v87czfwimzj5ywkf-unixODBC-2.3.7/lib/libodbccr.so.2.0.0
-shrinking /nix/store/i11z4avznsarwqc8v87czfwimzj5ywkf-unixODBC-2.3.7/lib/libodbc.so.2.0.0
-shrinking /nix/store/i11z4avznsarwqc8v87czfwimzj5ywkf-unixODBC-2.3.7/lib/libodbcinst.so.2.0.0
-gzipping man pages under /nix/store/i11z4avznsarwqc8v87czfwimzj5ywkf-unixODBC-2.3.7/share/man/
-strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/i11z4avznsarwqc8v87czfwimzj5ywkf-unixODBC-2.3.7/lib  /nix/store/i11z4avznsarwqc8v87czfwimzj5ywkf-unixODBC-2.3.7/bin
-patching script interpreter paths in /nix/store/i11z4avznsarwqc8v87czfwimzj5ywkf-unixODBC-2.3.7
-checking for references to /build in /nix/store/i11z4avznsarwqc8v87czfwimzj5ywkf-unixODBC-2.3.7...
-/nix/store/i11z4avznsarwqc8v87czfwimzj5ywkf-unixODBC-2.3.7
-```
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45136
+base-commit: c1ef96ebdbd12fa5c9f0c6d241dd899137481350
