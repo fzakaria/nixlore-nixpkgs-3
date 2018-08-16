@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lightdm: enable the accounts daemon to find dbus interface
-Date: Thu, 16 Aug 2018 11:56:16 +0000
-Message-ID: <45107.rc210567640@nixpkgs.nixlore.dev>
-In-Reply-To: <45107.patch.7fbdd7fcf424@nixpkgs.nixlore.dev>
-References: <45107@nixpkgs.nixlore.dev> <45107.patch.7fbdd7fcf424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pprof: 2017-08-28 -> 2018-08-15
+Date: Thu, 16 Aug 2018 12:00:29 +0000
+Message-ID: <45112.merged.1534420829@nixpkgs.nixlore.dev>
+In-Reply-To: <45112@nixpkgs.nixlore.dev>
+References: <45112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45107#discussion_r210567640
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45112
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/accountsservice.nix b/nixos/modules/services/desktops/accountsservice.nix
-> @@ -36,11 +36,14 @@ with lib;
-> [...]
-> -    systemd.services.accounts-daemon= {
-> +    systemd.services.accounts-daemon = {
->  
->        wantedBy = [ "graphical.target" ];
->  
-> -    } // (mkIf (!config.users.mutableUsers) {
-> +      # Accounts daemon looks for dbus interfaces in $XDG_DATA_DIRS/accountsservice
-> +      environment.XDG_DATA_DIRS = "/run/current-system/sw/share";
-
-I think something like `${config.system.path}/share` should be better.
+Merged into master as 83b0f6f6fb949b383e75852d8484f5450aa0123d.
