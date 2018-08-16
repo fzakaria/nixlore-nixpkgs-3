@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spoofer: 1.3.2 -> 1.3.3
-Date: Thu, 16 Aug 2018 19:45:10 +0000
-Message-ID: <45138.c413662706@nixpkgs.nixlore.dev>
-In-Reply-To: <45138@nixpkgs.nixlore.dev>
-References: <45138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssdeep: 2.13 -> 2.14.1
+Date: Thu, 16 Aug 2018 19:45:34 +0000
+Message-ID: <45114.c413662809@nixpkgs.nixlore.dev>
+In-Reply-To: <45114@nixpkgs.nixlore.dev>
+References: <45114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45138#issuecomment-413662706
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45114#issuecomment-413662809
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45138&attempt_id=318b1c98-54fa-482d-b31e-82cc892e6376)
-
-Attempted: spoofer
-
-Partial log (click to expand)
-```
-make[2]: Leaving directory '/build/spoofer-1.3.3'
-make[1]: Leaving directory '/build/spoofer-1.3.3'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/ww9w9g612yccgr61cv7hby020vzjijlw-spoofer-1.3.3
-shrinking /nix/store/ww9w9g612yccgr61cv7hby020vzjijlw-spoofer-1.3.3/bin/spoofer-prober
-strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ww9w9g612yccgr61cv7hby020vzjijlw-spoofer-1.3.3/bin
-patching script interpreter paths in /nix/store/ww9w9g612yccgr61cv7hby020vzjijlw-spoofer-1.3.3
-checking for references to /build in /nix/store/ww9w9g612yccgr61cv7hby020vzjijlw-spoofer-1.3.3...
-/nix/store/ww9w9g612yccgr61cv7hby020vzjijlw-spoofer-1.3.3
-```
+ah, I see the python modules are marked broken
