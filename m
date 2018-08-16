@@ -1,38 +1,37 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [18.03] PostgreSQL 10.5, 9.6.10, 9.5.14, 9.4.19 & 9.3.24 updates
-Date: Thu, 16 Aug 2018 20:15:18 +0000
-Message-ID: <45147@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] postgresql96: 9.6.9 -> 9.6.10
+Date: Thu, 16 Aug 2018 20:15:19 +0000
+Message-ID: <45146.patch.94c35894b07c@nixpkgs.nixlore.dev>
+In-Reply-To: <45146@nixpkgs.nixlore.dev>
+References: <45146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45146/commits/94c35894b07cfc8a62e65632686ee625bb1d8e33
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-PostgreSQL 10.5, 9.6.10, 9.5.14, 9.4.19 & 9.3.24 updates.
-
 Fixes CVE-2018-10915 & CVE-2018-10925
 
-Release notes: https://www.postgresql.org/about/news/1878/
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Release notes: https://www.postgresql.org/docs/current/static/release-9-6-10.html
 ---
+ pkgs/servers/sql/postgresql/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45147
-base-commit: c1ef96ebdbd12fa5c9f0c6d241dd899137481350
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 471b93cabec4..7eeb03d53e56 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -115,9 +115,9 @@ in {
+   };
+ 
+   postgresql96 = common {
+-    version = "9.6.9";
++    version = "9.6.10";
+     psqlSchema = "9.6";
+-    sha256 = "0biy8j69dbvdmrag55pdszpc0702agzqhhcwdx21xp02mzim4ydr";
++    sha256 = "09l4zqs74fqnazdsyln9x657mq3wsbgng9wpvq71yh26cv2sq5c6";
+   };
+ 
+   postgresql100 = common {
