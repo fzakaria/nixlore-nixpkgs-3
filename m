@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rivet: fix hash broken by upstream
-Date: Thu, 16 Aug 2018 19:51:58 +0000
-Message-ID: <45141.c413664577@nixpkgs.nixlore.dev>
-In-Reply-To: <45141@nixpkgs.nixlore.dev>
-References: <45141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] grpc: fix darwin build
+Date: Thu, 16 Aug 2018 19:52:30 +0000
+Message-ID: <45143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45141#issuecomment-413664577
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45143
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45141&attempt_id=9419d21b-7852-4bfe-81cc-44e8e61c7b02)
+###### Motivation for this change
 
-Attempted: rivet
+###### Things done
 
-Partial log (click to expand)
-```
-/nix/store/ynx1i4wy5ik9qsiqnal4r0kd55785vck-rivet-2.6.1/bin/.make-pgfplots-wrapped: interpreter directive changed from " /usr/bin/env python" to "/nix/store/9qjc0d5557h3dkpsvfq98b2k96lnb6pw-python-2.7.15/bin/python"
-/nix/store/ynx1i4wy5ik9qsiqnal4r0kd55785vck-rivet-2.6.1/bin/.rivet-which-wrapped: interpreter directive changed from " /usr/bin/env python" to "/nix/store/9qjc0d5557h3dkpsvfq98b2k96lnb6pw-python-2.7.15/bin/python"
-/nix/store/ynx1i4wy5ik9qsiqnal4r0kd55785vck-rivet-2.6.1/bin/.rivet-mkhtml-wrapped: interpreter directive changed from " /usr/bin/env python" to "/nix/store/9qjc0d5557h3dkpsvfq98b2k96lnb6pw-python-2.7.15/bin/python"
-/nix/store/ynx1i4wy5ik9qsiqnal4r0kd55785vck-rivet-2.6.1/bin/.rivet-config-wrapped: interpreter directive changed from " /usr/bin/env bash" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/bash"
-/nix/store/ynx1i4wy5ik9qsiqnal4r0kd55785vck-rivet-2.6.1/bin/.rivet-mkanalysis-wrapped: interpreter directive changed from " /usr/bin/env python" to "/nix/store/9qjc0d5557h3dkpsvfq98b2k96lnb6pw-python-2.7.15/bin/python"
-/nix/store/ynx1i4wy5ik9qsiqnal4r0kd55785vck-rivet-2.6.1/bin/.rivet-wrapped: interpreter directive changed from " /usr/bin/env python" to "/nix/store/9qjc0d5557h3dkpsvfq98b2k96lnb6pw-python-2.7.15/bin/python"
-/nix/store/ynx1i4wy5ik9qsiqnal4r0kd55785vck-rivet-2.6.1/bin/.rivet-cmphistos-wrapped: interpreter directive changed from " /usr/bin/env python" to "/nix/store/9qjc0d5557h3dkpsvfq98b2k96lnb6pw-python-2.7.15/bin/python"
-/nix/store/ynx1i4wy5ik9qsiqnal4r0kd55785vck-rivet-2.6.1/bin/.rivet-findid-wrapped: interpreter directive changed from " /usr/bin/env python" to "/nix/store/9qjc0d5557h3dkpsvfq98b2k96lnb6pw-python-2.7.15/bin/python"
-checking for references to /build in /nix/store/ynx1i4wy5ik9qsiqnal4r0kd55785vck-rivet-2.6.1...
-/nix/store/ynx1i4wy5ik9qsiqnal4r0kd55785vck-rivet-2.6.1
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of some binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45143
+base-commit: 67628c7a55b60d5e96180baf11f8873eaf7df80e
