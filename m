@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spoofer: 1.3.2 -> 1.3.3
-Date: Thu, 16 Aug 2018 19:41:39 +0000
-Message-ID: <45138.c413661757@nixpkgs.nixlore.dev>
-In-Reply-To: <45138@nixpkgs.nixlore.dev>
-References: <45138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urlscan: 0.8.7 -> 0.8.9
+Date: Thu, 16 Aug 2018 19:42:05 +0000
+Message-ID: <45139.c413661856@nixpkgs.nixlore.dev>
+In-Reply-To: <45139@nixpkgs.nixlore.dev>
+References: <45139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45138#issuecomment-413661757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45139#issuecomment-413661856
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45138&attempt_id=f3f3a84b-c215-4336-996d-f949f04c1d56)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45139&attempt_id=3d46dc3c-8b32-4fb4-af14-6bb2f4935979)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: spoofer
+Attempted: urlscan
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+Installing collected packages: urlscan
+Successfully installed urlscan-0.8.9
+/private/tmp/nix-build-urlscan-0.8.9.drv-0/source
+post-installation fixup
+gzipping man pages under /nix/store/gynhy92p8fspz9yhkyds0j3808vfzasy-urlscan-0.8.9/share/man/
+strip is /nix/store/251fvx4mx9q4zarbca5cciasmn66p668-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gynhy92p8fspz9yhkyds0j3808vfzasy-urlscan-0.8.9/lib  /nix/store/gynhy92p8fspz9yhkyds0j3808vfzasy-urlscan-0.8.9/bin
+patching script interpreter paths in /nix/store/gynhy92p8fspz9yhkyds0j3808vfzasy-urlscan-0.8.9
+wrapping `/nix/store/gynhy92p8fspz9yhkyds0j3808vfzasy-urlscan-0.8.9/bin/urlscan'...
+/nix/store/gynhy92p8fspz9yhkyds0j3808vfzasy-urlscan-0.8.9
 ```
