@@ -1,35 +1,27 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: 2.12.0 -> 2.12.1
-Date: Thu, 16 Aug 2018 19:19:14 +0000
-Message-ID: <45140.patch.386cd3642988@nixpkgs.nixlore.dev>
-In-Reply-To: <45140@nixpkgs.nixlore.dev>
-References: <45140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 20kly: init at 1.4
+Date: Thu, 16 Aug 2018 19:20:04 +0000
+Message-ID: <45056.rc210712509@nixpkgs.nixlore.dev>
+In-Reply-To: <45056.rc210427403@nixpkgs.nixlore.dev>
+References: <45056@nixpkgs.nixlore.dev> <45056.rc210427403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45140/commits/386cd36429886d1bdc2f3fc953086b533ac9f535
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45056#discussion_r210712509
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a bugfix release that also allows (more) Spectre migitations.
-In particular for CVE-2018-3639 (Spectre v4).
----
- pkgs/applications/virtualization/qemu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/20kly/default.nix b/pkgs/games/20kly/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +, fetchurl
+> +, python }:
+> +
+> +python.pkgs.buildPythonApplication rec {
+> +  pname = "20kly";
+> +  version = "1.4";
+> +  format = "other";
+> +  disabled = !(python.isPy3 or true);
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index aae1e7e6b691..1ff61129b0f9 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -22,8 +22,8 @@
- 
- with stdenv.lib;
- let
--  version = "2.12.0";
--  sha256 = "17377xxbmwbrnh895a108z944pqi39hzrbw4jzgj8pcipi3s3x69";
-+  version = "2.12.1";
-+  sha256 = "1jp5y56682bgpfjapagxjfrjdvqkal34pj9qzn6kj8fqaad80l21";
-   audio = optionalString (hasSuffix "linux" stdenv.system) "alsa,"
-     + optionalString pulseSupport "pa,"
-     + optionalString sdlSupport "sdl,";
+isn't that a `callPythonPackage`-specific param?
