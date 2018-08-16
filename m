@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] syslog-ng: fix reload service
-Date: Thu, 16 Aug 2018 16:17:46 +0000
-Message-ID: <45078.c413601907@nixpkgs.nixlore.dev>
-In-Reply-To: <45078@nixpkgs.nixlore.dev>
-References: <45078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform_0_11: 0.11.7 -> 0.11.8
+Date: Thu, 16 Aug 2018 16:20:34 +0000
+Message-ID: <45117.rc210658719@nixpkgs.nixlore.dev>
+In-Reply-To: <45117.patch.17e6af3c788b@nixpkgs.nixlore.dev>
+References: <45117@nixpkgs.nixlore.dev> <45117.patch.17e6af3c788b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45078#issuecomment-413601907
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45117#discussion_r210658719
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops I or you should have squashed the commits, I didn't notice. That's 2 (minor) mess ups of me in the last 24 hours :o
+> diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+> @@ -104,8 +104,8 @@ in rec {
+> [...]
+>    terraform_0_11 = pluggable (generic {
+> -    version = "0.11.7";
+> -    sha256 = "0q5gl8yn1f8fas1v68lz081k88gbmlk7f2xqlwqmh01qpqjxd42q";
+> +    version = "0.11.8";
+> +    sha256 = "1kdmx21l32vj5kvkimkx0s5mxgmgkdwlgbin4f3iqjflzip0cddh";
+>      patches = [ ./provider-path.patch ];
+>      passthru = { inherit plugins; };
+>    });
+
+@zimbatm what versions of terraform do we want in nixpkgs? Does upstream provide support for older versions?
