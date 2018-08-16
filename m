@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fflas-ffpack: Add darwin support
-Date: Thu, 16 Aug 2018 12:50:00 +0000
-Message-ID: <45013.c413534186@nixpkgs.nixlore.dev>
-In-Reply-To: <45013@nixpkgs.nixlore.dev>
-References: <45013@nixpkgs.nixlore.dev>
+Subject: Re: zerotier doesn't add managed routes
+Date: Thu, 16 Aug 2018 13:15:38 +0000
+Message-ID: <45022.c413541523@nixpkgs.nixlore.dev>
+In-Reply-To: <45022@nixpkgs.nixlore.dev>
+References: <45022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45013#issuecomment-413534186
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45022#issuecomment-413541523
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the record, I did ask [on irc](https://logs.nix.samueldr.com/nixos-dev/2018-08-16#1482703;) if there is a better way for the lib name, but apparently there is not.
+@boothead Sure, if you would. I've never used zerotier's managed routes feature so I imagine you would be a better tester.
