@@ -1,15 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP fwupd: 1.0.5 -> 1.1.0
-Date: Wed, 08 Aug 2018 11:28:38 +0000
-Message-ID: <39792.c411374132@nixpkgs.nixlore.dev>
-In-Reply-To: <39792@nixpkgs.nixlore.dev>
-References: <39792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add udev rules for Ledger devices
+Date: Thu, 16 Aug 2018 04:59:55 +0000
+Message-ID: <39950.c413426309@nixpkgs.nixlore.dev>
+In-Reply-To: <39950@nixpkgs.nixlore.dev>
+References: <39950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39792#issuecomment-411374132
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39950#issuecomment-413426309
+X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks all! Gave this a go, generally looks good and UEFI situation same as @moredread reports above-- best I could figure out was to just copy the things over (and remove after).  Finally updated my laptop's BIOS xD.
+> Should we add udev-acl as well?
+
+I don't think so, I believe `udev-acl` [doesn't exist anymore](https://cgit.freedesktop.org/systemd/systemd/commit/?id=b618e9957b2bd8a4484368620b71ca16fef0c9e6).
