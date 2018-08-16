@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] geant4 overhaul
-Date: Thu, 16 Aug 2018 19:38:36 +0000
-Message-ID: <40618.c413660977@nixpkgs.nixlore.dev>
+Date: Thu, 16 Aug 2018 20:02:27 +0000
+Message-ID: <40618.c413667564@nixpkgs.nixlore.dev>
 In-Reply-To: <40618@nixpkgs.nixlore.dev>
 References: <40618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40618#issuecomment-413660977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40618#issuecomment-413667564
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40618&attempt_id=b28f99f7-10b3-4e5b-a348-291bdf33897f)
+Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40618&attempt_id=cbf009c9-8126-4bcf-8b77-4e0562e1da96)
 
 Attempted: g4py, geant4
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/8kplw6lsw1r27igm76pj1s7cp79wxg2b-g4py-10.4.1/lib/Geant4/G4track.so
-shrinking /nix/store/8kplw6lsw1r27igm76pj1s7cp79wxg2b-g4py-10.4.1/lib/Geant4/G4processes.so
-shrinking /nix/store/8kplw6lsw1r27igm76pj1s7cp79wxg2b-g4py-10.4.1/lib/Geant4/G4global.so
-shrinking /nix/store/8kplw6lsw1r27igm76pj1s7cp79wxg2b-g4py-10.4.1/lib/Geant4/G4intercoms.so
-strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8kplw6lsw1r27igm76pj1s7cp79wxg2b-g4py-10.4.1/lib
-patching script interpreter paths in /nix/store/8kplw6lsw1r27igm76pj1s7cp79wxg2b-g4py-10.4.1
-checking for references to /build in /nix/store/8kplw6lsw1r27igm76pj1s7cp79wxg2b-g4py-10.4.1...
-/nix/store/8kplw6lsw1r27igm76pj1s7cp79wxg2b-g4py-10.4.1
-/nix/store/qmzrmp5iygl0m4df1rb5c5a6vckf953s-geant4-10.4.1
+[ 72%] Building CXX object source/processes/CMakeFiles/G4processes.dir/hadronic/models/parton_string/hadronization/src/G4HadronBuilder.cc.o
+[ 72%] Building CXX object source/processes/CMakeFiles/G4processes.dir/hadronic/models/parton_string/management/src/G4PomeronCrossSection.cc.o
+[ 72%] Building CXX object source/processes/CMakeFiles/G4processes.dir/hadronic/models/parton_string/management/src/G4VSplitableHadron.cc.o
+[ 72%] Building CXX object source/processes/CMakeFiles/G4processes.dir/hadronic/models/parton_string/management/src/G4VPartonStringModel.cc.o
+[ 72%] Building CXX object source/processes/CMakeFiles/G4processes.dir/hadronic/models/parton_string/hadronization/src/G4FragmentingString.cc.o
+[ 95%] Building CXX object source/visualization/management/CMakeFiles/G4vis_management.dir/src/G4VisCommandsTouchableSet.cc.o
+building of '/nix/store/b5b0bcd2hk7awx150vpv1wnbxsragx48-geant4-10.4.1.drv' timed out after 3600 seconds
+building of '/nix/store/zy2nsvmy3lij4njja2x4scvng3b6ymii-geant4-10.4.1.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/wjbyyx9z82d9m0i7wa44yav7i6lnirgx-g4py-10.4.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/b5b0bcd2hk7awx150vpv1wnbxsragx48-geant4-10.4.1.drv', '/nix/store/wjbyyx9z82d9m0i7wa44yav7i6lnirgx-g4py-10.4.1.drv' failed
 ```
