@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshuttle: 0.78.3 -> 0.78.4
-Date: Thu, 16 Aug 2018 21:22:40 +0000
-Message-ID: <44895.c413688889@nixpkgs.nixlore.dev>
-In-Reply-To: <44895@nixpkgs.nixlore.dev>
-References: <44895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polygraph: 4.11.0 -> 4.12.0
+Date: Thu, 16 Aug 2018 22:28:10 +0000
+Message-ID: <44712.merged.1534458490@nixpkgs.nixlore.dev>
+In-Reply-To: <44712@nixpkgs.nixlore.dev>
+References: <44712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44895#issuecomment-413688889
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44712
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The the sudo.patch is not compatible with the new version (`6 out of 6 hunks FAILED`). (?)
+Merged into master as 1ac2becd97ac987e3a20853e9b96dd3af536dfd9.
