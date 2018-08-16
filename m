@@ -1,20 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] global-platform-pro: init at 0.3.10-rc11
-Date: Thu, 16 Aug 2018 16:12:26 +0000
-Message-ID: <44288.r146918128@nixpkgs.nixlore.dev>
-In-Reply-To: <44288@nixpkgs.nixlore.dev>
-References: <44288@nixpkgs.nixlore.dev>
+Date: Thu, 16 Aug 2018 16:13:15 +0000
+Message-ID: <44288.rc210656423@nixpkgs.nixlore.dev>
+In-Reply-To: <44288.rc210215837@nixpkgs.nixlore.dev>
+References: <44288@nixpkgs.nixlore.dev> <44288.rc210215837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44288#pullrequestreview-146918128
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44288#discussion_r210656423
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changes look good to me :+1:
+> diff --git a/pkgs/development/tools/global-platform-pro/default.nix b/pkgs/development/tools/global-platform-pro/default.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +    src = fetchFromGitHub {
+> +        owner = "martinpaljak";
+> +        repo = "GlobalPlatformPro";
+> +        rev = "v${version}";
+> +        sha256 = "0rk81x2y7vx1caxm6wa59fjrfxmjn7s8yxaxm764p8m2qxk3m4y2";
+> +    };
+> +
+> +    patches = [ (writeText "${name}-version.patch" ''
 
-The two remaining things I'd like to see are
-- upstream report about the use of `git describe`
-- upstream request for a new version
-- input from the `gephy` author
+Ugh, it's gephi, not gephy, sorry! I'm not sure on what part of the topic you want me to tag them, though, so I'll let you tag Radvendii where you want :)
