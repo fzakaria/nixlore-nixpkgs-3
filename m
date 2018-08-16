@@ -1,37 +1,31 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sauerbraten-r5000: installation fails on NixOS 18.03
-Date: Thu, 16 Aug 2018 06:46:23 +0000
-Message-ID: <45088.c413443147@nixpkgs.nixlore.dev>
-In-Reply-To: <45088@nixpkgs.nixlore.dev>
-References: <45088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix hydron service, update hydron and meguca
+Date: Thu, 16 Aug 2018 06:48:26 +0000
+Message-ID: <45098.c413443545@nixpkgs.nixlore.dev>
+In-Reply-To: <45098@nixpkgs.nixlore.dev>
+References: <45098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45088#issuecomment-413443147
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45098#issuecomment-413443545
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is because it does some weird things involving redefining some gcc/glibc-internal stuff. I usually just use the community edition with this expression:
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45098&attempt_id=a6a5914a-e3c0-4534-81a1-9eaa2b5a3925)
 
+Attempted: meguca
+
+Partial log (click to expand)
 ```
-{ stdenv, lib, fetchFromGitHub, cmake, SDL2, SDL2_image, libGL, zlib, SDL2_mixer }:
-stdenv.mkDerivation {
-  name = "sauerbraten-community-edition";
-  src = fetchFromGitHub {
-    owner = "lheckemann";
-    repo = "sdos-test";
-    rev = "cfa534e673a90ad826c6556c7e24a42d8ddfb226";
-    sha256 = "17mvfbc094h1m576dgs0bj48chf40rdsp5ziyvd5djs6j3qkzpny";
-  };
-  nativeBuildInputs = [ cmake ];
-  buildInputs = [ SDL2 SDL2_image libGL zlib SDL2_mixer ];
-  enableParallelBuilding = true;
-  SDL2_MIXER_HOME = "${SDL2_mixer}";
-  installPhase = ''
-    mkdir -p $out/bin
-    mv Sauerbraten $out/bin
-  '';
-}
+find: '/nix/store/1c9qibv9fq7ynza9y0gil2zglkcasflv-meguca-unstable-2018-08-13': No such file or directory
+find: '/nix/store/1c9qibv9fq7ynza9y0gil2zglkcasflv-meguca-unstable-2018-08-13': No such file or directory
+find: '/nix/store/1c9qibv9fq7ynza9y0gil2zglkcasflv-meguca-unstable-2018-08-13': No such file or directory
+find: '/nix/store/1c9qibv9fq7ynza9y0gil2zglkcasflv-meguca-unstable-2018-08-13': No such file or directory
+find: '/nix/store/1c9qibv9fq7ynza9y0gil2zglkcasflv-meguca-unstable-2018-08-13': No such file or directory
+find: '/nix/store/1c9qibv9fq7ynza9y0gil2zglkcasflv-meguca-unstable-2018-08-13': No such file or directory
+find: '/nix/store/1c9qibv9fq7ynza9y0gil2zglkcasflv-meguca-unstable-2018-08-13': No such file or directory
+find: '/nix/store/1c9qibv9fq7ynza9y0gil2zglkcasflv-meguca-unstable-2018-08-13': No such file or directory
+find: '/nix/store/1c9qibv9fq7ynza9y0gil2zglkcasflv-meguca-unstable-2018-08-13': No such file or directory
+/nix/store/46rmv18smsfsf3yq6hn6pyww3zj2d961-meguca-unstable-2018-08-13-bin
 ```
-I should probably stick that in NUR or PR it to nixpkgs…
