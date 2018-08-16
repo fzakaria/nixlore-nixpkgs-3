@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pspg: 1.2.1 -> 1.3.0
-Date: Thu, 16 Aug 2018 22:01:17 +0000
-Message-ID: <45160.c413697925@nixpkgs.nixlore.dev>
-In-Reply-To: <45160@nixpkgs.nixlore.dev>
-References: <45160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: 7.2.8 -> 7.2.9
+Date: Thu, 16 Aug 2018 22:01:55 +0000
+Message-ID: <45159.c413698049@nixpkgs.nixlore.dev>
+In-Reply-To: <45159@nixpkgs.nixlore.dev>
+References: <45159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45160#issuecomment-413697925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45159#issuecomment-413698049
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45160&attempt_id=d012cc84-973a-431b-bd4d-455222867640)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45159&attempt_id=5d774abd-0ed7-45d0-be0a-9afc7d076cf7)
 
-Attempted: pspg
+Attempted: php
 
 Partial log (click to expand)
 ```
-install flags: SHELL=/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/bash PREFIX=/nix/store/2nc66dksx78wgzya29yi82xkfj9mzxvn-pspg-1.3.0 PKG_CONFIG=/nix/store/5rqmfm3l520mzklmq84k5350jiziix60-pkg-config-0.29.2/bin/pkg-config install
-tools/install.sh bin pspg "/nix/store/2nc66dksx78wgzya29yi82xkfj9mzxvn-pspg-1.3.0/bin"
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/2nc66dksx78wgzya29yi82xkfj9mzxvn-pspg-1.3.0
-shrinking /nix/store/2nc66dksx78wgzya29yi82xkfj9mzxvn-pspg-1.3.0/bin/pspg
-strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2nc66dksx78wgzya29yi82xkfj9mzxvn-pspg-1.3.0/bin
-patching script interpreter paths in /nix/store/2nc66dksx78wgzya29yi82xkfj9mzxvn-pspg-1.3.0
-checking for references to /build in /nix/store/2nc66dksx78wgzya29yi82xkfj9mzxvn-pspg-1.3.0...
-/nix/store/2nc66dksx78wgzya29yi82xkfj9mzxvn-pspg-1.3.0
+/private/tmp/nix-build-php-7.2.9.drv-0/php-7.2.9/main/php_config.h:2619:24: note: expanded from macro 'zend_finite'
+#define zend_finite(a) finite(a)
+                       ^
+/nix/store/ab07pdqrpdw3vadwbzazvb4pwdkgafqb-libc++-5.0.2/include/c++/v1/math.h:439:1: note: 'isfinite' declared here
+isfinite(_A1 __lcpp_x) _NOEXCEPT
+^
+2 errors generated.
+make: *** [Makefile:1177: ext/intl/intl_convertcpp.lo] Error 1
+builder for '/nix/store/xxcrz3kwg51ik4y903kxdg3a6z0726m0-php-7.2.9.drv' failed with exit code 2
+error: build of '/nix/store/xxcrz3kwg51ik4y903kxdg3a6z0726m0-php-7.2.9.drv' failed
 ```
