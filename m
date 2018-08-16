@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 2.2.128200.0702 -> 2.3.128305.0716
-Date: Thu, 16 Aug 2018 17:14:57 +0000
-Message-ID: <45119.c413619374@nixpkgs.nixlore.dev>
-In-Reply-To: <45119@nixpkgs.nixlore.dev>
-References: <45119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] Set absolute sonames
+Date: Thu, 16 Aug 2018 17:17:38 +0000
+Message-ID: <45105.c413620195@nixpkgs.nixlore.dev>
+In-Reply-To: <45105@nixpkgs.nixlore.dev>
+References: <45105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45119#issuecomment-413619374
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45105#issuecomment-413620195
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45119&attempt_id=bebf940c-3dee-4b16-a20c-e49a48a21b9c)
+I presume this breaks `LD_LIBRARY_PATH`?
 
-The following builds were skipped because they don't evaluate on x86_64-linux: zoom-us
+IIRC at some point I tried a similar thing which instead of making the `DT_SONAME` directly absolute, it would only `patchelf` all `DT_NEEDED` to absolute paths. I think changing `DT_SONAME` itself makes me slightly more nervous given that AFAICT `DT_SONAME` is sometimes used as some sort of 'cookie' (e.g. if you try to load both `/nix/store/foo/libsomething.so` and `/nix/store/bar/libsomething.so`, if the both have the same `DT_SONAME` only one of them will be loaded).
 
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+But, that solution breaks `LD_LIBRARY_PATH` just as well. So nowadays I think the easiest way to solve the `O(n^2)` lookup problem would be to cache the contents of directories in RPATH in the dynamic linker.
