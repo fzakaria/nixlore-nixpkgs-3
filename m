@@ -1,22 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.03] libmspack: 0.6alpha -> 0.7.1alpha
-Date: Thu, 16 Aug 2018 08:35:37 +0000
-Message-ID: <45094.c413469136@nixpkgs.nixlore.dev>
-In-Reply-To: <45094@nixpkgs.nixlore.dev>
-References: <45094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpvScripts.mpris: 0.1 -> 0.2
+Date: Thu, 16 Aug 2018 08:35:56 +0000
+Message-ID: <45104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45094#issuecomment-413469136
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45104
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45094&attempt_id=50c90ea0-bdcf-4f7f-a7f3-1b09f9362785)
+###### Motivation for this change
 
-Attempted: libmspack
+Update
 
-Partial log (click to expand)
-```
-/nix/store/izimvd85cap30jxrbjxqh5iwdgccb2mz-libmspack-0.7.1alpha
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45104
+base-commit: a5cffb9ec86672d0486c3243556caeb1373f83fa
