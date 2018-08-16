@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] buku: 3.7 -> 3.8
-Date: Thu, 16 Aug 2018 11:40:26 +0000
-Message-ID: <45033.rc210563858@nixpkgs.nixlore.dev>
-In-Reply-To: <45033.rc210431424@nixpkgs.nixlore.dev>
-References: <45033@nixpkgs.nixlore.dev> <45033.rc210431424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fflas-ffpack: Add darwin support
+Date: Thu, 16 Aug 2018 12:42:27 +0000
+Message-ID: <45013.c413532163@nixpkgs.nixlore.dev>
+In-Reply-To: <45013@nixpkgs.nixlore.dev>
+References: <45013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45033#discussion_r210563858
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45013#issuecomment-413532163
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/buku/default.nix b/pkgs/applications/misc/buku/default.nix
-> @@ -1,35 +1,38 @@
-> [...]
->      beautifulsoup4
->      requests
->      urllib3
-> +    flask
-> +    flask_api
-> +    flask_bootstrap
-> +    flask_paginate
-> +    flask_wtf
+If you'd like to keep it the way it is now, please add a comment to the package file somewhere explaining that openblas with osx causes issues, linking to the upstream issue and mentioning that `blas` is set conditionally in `all-packages.nix`. If we only have the blas conditional in `all-packages.nix` it is likely to be forgotten, even if the issue is fixed upstream in the future.
 
-There are many counter example also in python packages and also for flask. I am not sure how consistent this was done for all flask packages, but it looks a bit messy, if the directory contains a hyphen as well as the upstream name, but we use sometimes hyphens and sometimes underscores.
+After that if you're happy with it and tests pass on both platforms, I'd say its good to go.
