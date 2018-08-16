@@ -1,42 +1,38 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] atop: add license
-Date: Thu, 16 Aug 2018 21:15:31 +0000
-Message-ID: <45156.patch.fde1b2efe265@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] bc: add license
+Date: Thu, 16 Aug 2018 21:15:32 +0000
+Message-ID: <45156.patch.1f3b568a6c3c@nixpkgs.nixlore.dev>
 In-Reply-To: <45156@nixpkgs.nixlore.dev>
 References: <45156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45156/commits/fde1b2efe2658d949aee0690643791cc93c543ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45156/commits/1f3b568a6c3c91b8e285792ca906c0a148dae388
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/atop/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/bc/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/atop/default.nix b/pkgs/os-specific/linux/atop/default.nix
-index 7b4ac9e1f3b8..739342b77fda 100644
---- a/pkgs/os-specific/linux/atop/default.nix
-+++ b/pkgs/os-specific/linux/atop/default.nix
-@@ -33,15 +33,16 @@ stdenv.mkDerivation rec {
-     make systemdinstall $makeFlags
-   '';
+diff --git a/pkgs/tools/misc/bc/default.nix b/pkgs/tools/misc/bc/default.nix
+index 52bd28e9748d..ea8cefd14d3e 100644
+--- a/pkgs/tools/misc/bc/default.nix
++++ b/pkgs/tools/misc/bc/default.nix
+@@ -1,4 +1,6 @@
+-{stdenv, autoreconfHook, buildPackages, fetchurl, flex, readline, ed, texinfo}:
++{ stdenv, autoreconfHook, buildPackages
++, fetchurl, flex, readline, ed, texinfo
++}:
  
--  meta = {
--    platforms = stdenv.lib.platforms.linux;
--    maintainers = with stdenv.lib.maintainers; [raskin];
-+  meta = with stdenv.lib; {
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ raskin ];
-     description = ''Console system performance monitor'';
- 
-     longDescription = ''
-       Atop is an ASCII full-screen performance monitor that is capable of reporting the activity of all processes (even if processes have finished during the interval), daily logging of system and process activity for long-term analysis, highlighting overloaded system resources by using colors, etc. At regular intervals, it shows system-level activity related to the CPU, memory, swap, disks and network layers, and for every active process it shows the CPU utilization, memory growth, disk utilization, priority, username, state, and exit code.
-     '';
-     inherit version;
-+    license = licenses.gpl2;
-     downloadPage = http://atoptool.nl/downloadatop.php;
+ stdenv.mkDerivation rec {
+   name = "bc-1.07.1";
+@@ -31,6 +33,7 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "GNU software calculator";
+     homepage = http://www.gnu.org/software/bc/;
++    license = stdenv.lib.licenses.gpl3;
+     platforms = stdenv.lib.platforms.all;
    };
  }
