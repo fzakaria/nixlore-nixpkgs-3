@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eagle: 7.7 -> 9.1.2
-Date: Thu, 16 Aug 2018 13:31:14 +0000
-Message-ID: <44951.c413546134@nixpkgs.nixlore.dev>
-In-Reply-To: <44951@nixpkgs.nixlore.dev>
-References: <44951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.distributed: 1.15.1 -> 1.22.1
+Date: Thu, 16 Aug 2018 16:04:48 +0000
+Message-ID: <44657.c413598035@nixpkgs.nixlore.dev>
+In-Reply-To: <44657@nixpkgs.nixlore.dev>
+References: <44657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44951#issuecomment-413546134
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#issuecomment-413598035
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it was not upgraded because of lack of maintenance adding more versions is not a good idea.
+(triage) From what I understand, this is waiting for:
+ * Removal of the lines pointed to by https://github.com/NixOS/nixpkgs/pull/44657/files#r208727864
+ * At least setting `timeout` to `0` as per https://github.com/NixOS/nixpkgs/pull/44657/files#r208964330
+
+@costrouc, it's your move :+1: Thank you for contributing!
