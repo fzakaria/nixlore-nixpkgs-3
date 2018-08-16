@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: Idempotency problem
-Date: Thu, 16 Aug 2018 19:23:48 +0000
-Message-ID: <45113.c413657080@nixpkgs.nixlore.dev>
-In-Reply-To: <45113@nixpkgs.nixlore.dev>
-References: <45113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 20kly: init at 1.4
+Date: Thu, 16 Aug 2018 19:24:37 +0000
+Message-ID: <45056.rc210713758@nixpkgs.nixlore.dev>
+In-Reply-To: <45056.rc210427403@nixpkgs.nixlore.dev>
+References: <45056@nixpkgs.nixlore.dev> <45056.rc210427403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45113#issuecomment-413657080
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45056#discussion_r210713758
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe you are looking for https://github.com/NixOS/nixpkgs/pull/44990
+> diff --git a/pkgs/games/20kly/default.nix b/pkgs/games/20kly/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +, fetchurl
+> +, python }:
+> +
+> +python.pkgs.buildPythonApplication rec {
+> +  pname = "20kly";
+> +  version = "1.4";
+> +  format = "other";
+> +  disabled = !(python.isPy3 or true);
+
+Maybe. Why aren't you using that?
