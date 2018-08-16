@@ -1,29 +1,19 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] endgame-singularity: init at 0.30c
-Date: Thu, 16 Aug 2018 09:23:03 +0000
-Message-ID: <45057.rc210530487@nixpkgs.nixlore.dev>
-In-Reply-To: <45057.rc210429677@nixpkgs.nixlore.dev>
-References: <45057@nixpkgs.nixlore.dev> <45057.rc210429677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] Set absolute sonames
+Date: Thu, 16 Aug 2018 09:24:23 +0000
+Message-ID: <45105.rc210530869@nixpkgs.nixlore.dev>
+In-Reply-To: <45105.patch.9061f5d5abb1@nixpkgs.nixlore.dev>
+References: <45105@nixpkgs.nixlore.dev> <45105.patch.9061f5d5abb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45057#discussion_r210530487
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45105#discussion_r210530869
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/endgame-singularity/default.nix b/pkgs/games/endgame-singularity/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +
-> +  # Tell it where to find python libraries
-> +  # Also cd to the same directory as the code, since it uses relative paths
-> +  postFixup = ''
-> +  makeWrapper "${python}/bin/python" "$out/bin/endgame-singularity" \
-> +        --set PYTHONPATH "$PYTHONPATH" \
-> +        --run "cd \"$out/share\"" \
-> +        --add-flags "$out/share/singularity.py"
+> diff --git a/pkgs/build-support/setup-hooks/set-soname.sh b/pkgs/build-support/setup-hooks/set-soname.sh
+> @@ -0,0 +1,8 @@
+> +[[ -z "$noAbsoluteSoname" ]] && fixupOutputHooks+=(_doAbsoluteSoname)
 
-Well... it adds a flag :)
-
-Note that the wrapped exe isn't anymore `singularity.py`. Now I wrap the python exe and tell it what to execute using `--add-flag`.
+Can you add this option also in doc/stdenv.xml?
