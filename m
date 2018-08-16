@@ -1,27 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] microcodeIntel: 20180312 -> 20180807 and iucode-tool: init at 2.3.1
-Date: Thu, 16 Aug 2018 08:55:20 +0000
-Message-ID: <45101.rc210522365@nixpkgs.nixlore.dev>
-In-Reply-To: <45101.rc210507489@nixpkgs.nixlore.dev>
-References: <45101@nixpkgs.nixlore.dev> <45101.rc210507489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapid-photo-downloader: 0.9.9 -> 0.9.10
+Date: Thu, 16 Aug 2018 08:58:39 +0000
+Message-ID: <45106.c413475399@nixpkgs.nixlore.dev>
+In-Reply-To: <45106@nixpkgs.nixlore.dev>
+References: <45106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45101#discussion_r210522365
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45106#issuecomment-413475399
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/microcode/iucode-tool.nix b/pkgs/os-specific/linux/microcode/iucode-tool.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    repo   = "iucode-tool";
-> +    rev    = "v${version}";
-> +    sha256 = "04dlisw87dd3q3hhmkqc5dd58cp22fzx3rzah7pvcyij135yjc3a";
-> +  };
-> +
-> +  nativeBuildInputs = [ autoreconfHook ];
-> +
-> +  enableParallalBuilding = true;
-
-Thanks
+Thanks!
