@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Darwin caffe
-Date: Thu, 16 Aug 2018 02:39:52 +0000
-Message-ID: <44616.c413405496@nixpkgs.nixlore.dev>
-In-Reply-To: <44616@nixpkgs.nixlore.dev>
-References: <44616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eagle: 7.7 -> 9.1.2
+Date: Thu, 16 Aug 2018 02:50:02 +0000
+Message-ID: <44951.c413407302@nixpkgs.nixlore.dev>
+In-Reply-To: <44951@nixpkgs.nixlore.dev>
+References: <44951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44616#issuecomment-413405496
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44951#issuecomment-413407302
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm I just pushed two commits that are working for me. This adds a patch to get rid of the special cases for macOS. Hope that works!
+I believe eagle >= 8.x requires an account and a subscription to use it. Older version is something you buy and own yourself.
