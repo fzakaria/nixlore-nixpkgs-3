@@ -1,15 +1,22 @@
-From: "superm1" <superm1@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fwupd: Cannot upgrade Lenovo T460s firmware
-Date: Thu, 16 Aug 2018 15:07:56 +0000
-Message-ID: <45075.c413578876@nixpkgs.nixlore.dev>
-In-Reply-To: <45075@nixpkgs.nixlore.dev>
-References: <45075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] syslog-ng: fix reload service
+Date: Thu, 16 Aug 2018 15:10:00 +0000
+Message-ID: <45078.rc210634534@nixpkgs.nixlore.dev>
+In-Reply-To: <45078.rc210511050@nixpkgs.nixlore.dev>
+References: <45078@nixpkgs.nixlore.dev> <45078.rc210511050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45075#issuecomment-413578876
-X-GitHub-Login: superm1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45078#discussion_r210634534
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tadfisher  sorry I should have been clearer, I want to see the verbose output that includes the attempt at running the update not just starting up the daemon.
+> diff --git a/nixos/modules/services/logging/syslog-ng.nix b/nixos/modules/services/logging/syslog-ng.nix
+> @@ -85,10 +85,11 @@ in {
+>        after = [ "multi-user.target" ]; # makes sure hostname etc is set
+>        serviceConfig = {
+>          Type = "notify";
+> +        PIDFile = "${pidFile}";
+
+Variant ExecReload = "${pkgs.coreutils}/bin/kill -HUP `${pkgs.coreutils}/bin/cat ${pidFile}`"; fully working, for the first time and made such a.
