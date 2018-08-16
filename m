@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 2.12.0 -> 2.12.1
-Date: Thu, 16 Aug 2018 19:33:51 +0000
-Message-ID: <44711.merged.1534448031@nixpkgs.nixlore.dev>
-In-Reply-To: <44711@nixpkgs.nixlore.dev>
-References: <44711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checksec: switch to binutils-unwrapped
+Date: Thu, 16 Aug 2018 20:33:27 +0000
+Message-ID: <44881.merged.1534451607@nixpkgs.nixlore.dev>
+In-Reply-To: <44881@nixpkgs.nixlore.dev>
+References: <44881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44711
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44881
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5bd6b8bfee7d1fd1f7a504558c6dab2751b0103.
+Merged into master as f9a7de966847bddbd153c38a026551a37e8debc8.
