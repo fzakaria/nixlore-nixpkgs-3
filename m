@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] geant4 overhaul
-Date: Thu, 16 Aug 2018 19:03:22 +0000
-Message-ID: <40618.c413651611@nixpkgs.nixlore.dev>
+Date: Thu, 16 Aug 2018 19:38:36 +0000
+Message-ID: <40618.c413660977@nixpkgs.nixlore.dev>
 In-Reply-To: <40618@nixpkgs.nixlore.dev>
 References: <40618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40618#issuecomment-413651611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40618#issuecomment-413660977
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40618&attempt_id=032efde1-801a-486c-9d2a-af8083c42942)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.40618&attempt_id=b28f99f7-10b3-4e5b-a348-291bdf33897f)
 
 Attempted: g4py, geant4
 
 Partial log (click to expand)
 ```
-  Apple X11 OpenGL GL/gl.h NOTFOUND
-Call Stack (most recent call first):
-  cmake/Modules/G4CMakeMain.cmake:64 (include)
-  CMakeLists.txt:56 (include)
-
-
--- Configuring incomplete, errors occurred!
-See also "/tmp/nix-build-geant4-10.4.1.drv-0/geant4.10.04.p01/build/CMakeFiles/CMakeOutput.log".
-builder for '/nix/store/5ni9xjxf101lr6gdcmi6lca3mrlmn2mn-geant4-10.4.1.drv' failed with exit code 1
-error: build of '/nix/store/5ni9xjxf101lr6gdcmi6lca3mrlmn2mn-geant4-10.4.1.drv', '/nix/store/famrh3mr0af5ischdrmzp3c13zgq4a73-g4py-10.4.1.drv' failed
+shrinking /nix/store/8kplw6lsw1r27igm76pj1s7cp79wxg2b-g4py-10.4.1/lib/Geant4/G4track.so
+shrinking /nix/store/8kplw6lsw1r27igm76pj1s7cp79wxg2b-g4py-10.4.1/lib/Geant4/G4processes.so
+shrinking /nix/store/8kplw6lsw1r27igm76pj1s7cp79wxg2b-g4py-10.4.1/lib/Geant4/G4global.so
+shrinking /nix/store/8kplw6lsw1r27igm76pj1s7cp79wxg2b-g4py-10.4.1/lib/Geant4/G4intercoms.so
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8kplw6lsw1r27igm76pj1s7cp79wxg2b-g4py-10.4.1/lib
+patching script interpreter paths in /nix/store/8kplw6lsw1r27igm76pj1s7cp79wxg2b-g4py-10.4.1
+checking for references to /build in /nix/store/8kplw6lsw1r27igm76pj1s7cp79wxg2b-g4py-10.4.1...
+/nix/store/8kplw6lsw1r27igm76pj1s7cp79wxg2b-g4py-10.4.1
+/nix/store/qmzrmp5iygl0m4df1rb5c5a6vckf953s-geant4-10.4.1
 ```
