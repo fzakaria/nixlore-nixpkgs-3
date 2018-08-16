@@ -1,57 +1,31 @@
-From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lightdm: enable the accounts daemon to find dbus interface
-Date: Thu, 16 Aug 2018 09:03:19 +0000
-Message-ID: <45107.patch.7fbdd7fcf424@nixpkgs.nixlore.dev>
-In-Reply-To: <45107@nixpkgs.nixlore.dev>
-References: <45107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmspack: 0.6alpha -> 0.7.1alpha
+Date: Thu, 16 Aug 2018 09:06:23 +0000
+Message-ID: <45093.c413477515@nixpkgs.nixlore.dev>
+In-Reply-To: <45093@nixpkgs.nixlore.dev>
+References: <45093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45107/commits/7fbdd7fcf4242f406182c4b2671f25e1d2c86397
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45093#issuecomment-413477515
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/desktops/accountsservice.nix     | 6 ++++++
- nixos/modules/services/x11/display-managers/lightdm.nix | 3 +++
- 2 files changed, 9 insertions(+)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45093&attempt_id=7bf0f029-ba50-4c0d-a5c4-99b34529c963)
 
-diff --git a/nixos/modules/services/desktops/accountsservice.nix b/nixos/modules/services/desktops/accountsservice.nix
-index a19ac2a50c2d..933b9da2c83c 100644
---- a/nixos/modules/services/desktops/accountsservice.nix
-+++ b/nixos/modules/services/desktops/accountsservice.nix
-@@ -32,6 +32,9 @@ with lib;
- 
-     environment.systemPackages = [ pkgs.accountsservice ];
- 
-+    # Accounts daemon looks for dbus interfaces in $XDG_DATA_DIRS/accountsservice
-+    environment.pathsToLink = [ "/share/accountsservice" ];
-+
-     services.dbus.packages = [ pkgs.accountsservice ];
- 
-     systemd.packages = [ pkgs.accountsservice ];
-@@ -40,6 +43,9 @@ with lib;
- 
-       wantedBy = [ "graphical.target" ];
- 
-+      # Accounts daemon looks for dbus interfaces in $XDG_DATA_DIRS/accountsservice
-+      environment.XDG_DATA_DIRS = "${config.system.path}/share";
-+
-     } // (optionalAttrs (!config.users.mutableUsers) {
-       environment.NIXOS_USERS_PURE = "true";
-     });
-diff --git a/nixos/modules/services/x11/display-managers/lightdm.nix b/nixos/modules/services/x11/display-managers/lightdm.nix
-index 06f017e9bf47..dc82f7086c82 100644
---- a/nixos/modules/services/x11/display-managers/lightdm.nix
-+++ b/nixos/modules/services/x11/display-managers/lightdm.nix
-@@ -212,6 +212,9 @@ in
-     # lightdm uses the accounts daemon to remember language/window-manager per user
-     services.accounts-daemon.enable = true;
- 
-+    # Enable the accounts daemon to find lightdm's dbus interface
-+    environment.systemPackages = [ lightdm ];
-+
-     security.pam.services.lightdm = {
-       allowNullPassword = true;
-       startSession = true;
+Attempted: libmspack
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/kjcf6ga5q01gnkb777mdzp0fcg8mrqzm-hook.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/fb2zycmpk3b3rpbmk56jypsm8cr8lmps-ICU-osx-10.10.5.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/cvsqcfqwh0jpfvhd36r9jvv0l0k62q1z-cctools-binutils-darwin.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/l0iskv5rj77qv26gyxpwlhxcihqbpfxb-gnutar-1.30.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/y02pdjg2ix51kz8f14d730kik46rkm47-CF-osx-10.10.5.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/phxliv9fbqlgn3p86lmqia0hgm119wdk-cctools-binutils-darwin-wrapper.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/jxm98nypaghmbk66pciyj38j63r3ffax-clang-wrapper-5.0.2.drv': 11 dependencies couldn't be built
+cannot build derivation '/nix/store/785lvdx0jnvbrkqnd43bkacsb6k237wk-stdenv-darwin.drv': 36 dependencies couldn't be built
+cannot build derivation '/nix/store/ir21zxp5lyaafsl5f09hngybqzhav2zd-libmspack-0.7.1alpha.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/ir21zxp5lyaafsl5f09hngybqzhav2zd-libmspack-0.7.1alpha.drv' failed
+```
