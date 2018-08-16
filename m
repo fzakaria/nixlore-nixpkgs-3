@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pakcs: 2.0.2-b7 -> 2.0.2-b9
-Date: Thu, 16 Aug 2018 20:00:17 +0000
-Message-ID: <45118.c413666971@nixpkgs.nixlore.dev>
-In-Reply-To: <45118@nixpkgs.nixlore.dev>
-References: <45118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity: 2.5.2 -> 2.6.0
+Date: Thu, 16 Aug 2018 20:00:31 +0000
+Message-ID: <45142.c413667034@nixpkgs.nixlore.dev>
+In-Reply-To: <45142@nixpkgs.nixlore.dev>
+References: <45142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45118#issuecomment-413666971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45142#issuecomment-413667034
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45118&attempt_id=8af2a692-cba2-4f22-a4d7-4ae24d432adc)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45142&attempt_id=74e502ea-3a7d-41eb-89c9-d5ca940e907f)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: pakcs
+The following builds were skipped because they don't evaluate on x86_64-darwin: singularity
 
 Partial log (click to expand)
 ```
