@@ -1,45 +1,42 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] Add license meta tags
-Date: Thu, 16 Aug 2018 21:15:30 +0000
-Message-ID: <45156@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] atop: add license
+Date: Thu, 16 Aug 2018 21:15:31 +0000
+Message-ID: <45156.patch.fde1b2efe265@nixpkgs.nixlore.dev>
+In-Reply-To: <45156@nixpkgs.nixlore.dev>
+References: <45156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45156/commits/fde1b2efe2658d949aee0690643791cc93c543ac
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-another round for https://github.com/NixOS/nixpkgs/issues/43716
-
-###### Things done
-Added licenses fields to:
-
-- less
-- iotop
-- grub-0.97
-- fortune
-- flex
-- diffutils
-- cvs
-- curl
-- bc
-- atop
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/atop/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45156
-base-commit: 1d417c39f0200bcf9eed95b428faf3e1bc0802ee
+diff --git a/pkgs/os-specific/linux/atop/default.nix b/pkgs/os-specific/linux/atop/default.nix
+index 7b4ac9e1f3b8..739342b77fda 100644
+--- a/pkgs/os-specific/linux/atop/default.nix
++++ b/pkgs/os-specific/linux/atop/default.nix
+@@ -33,15 +33,16 @@ stdenv.mkDerivation rec {
+     make systemdinstall $makeFlags
+   '';
+ 
+-  meta = {
+-    platforms = stdenv.lib.platforms.linux;
+-    maintainers = with stdenv.lib.maintainers; [raskin];
++  meta = with stdenv.lib; {
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ raskin ];
+     description = ''Console system performance monitor'';
+ 
+     longDescription = ''
+       Atop is an ASCII full-screen performance monitor that is capable of reporting the activity of all processes (even if processes have finished during the interval), daily logging of system and process activity for long-term analysis, highlighting overloaded system resources by using colors, etc. At regular intervals, it shows system-level activity related to the CPU, memory, swap, disks and network layers, and for every active process it shows the CPU utilization, memory growth, disk utilization, priority, username, state, and exit code.
+     '';
+     inherit version;
++    license = licenses.gpl2;
+     downloadPage = http://atoptool.nl/downloadatop.php;
+   };
+ }
