@@ -1,27 +1,24 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 20kly: init at 1.4
-Date: Thu, 16 Aug 2018 12:26:34 +0000
-Message-ID: <45056.rc210575134@nixpkgs.nixlore.dev>
-In-Reply-To: <45056.rc210427403@nixpkgs.nixlore.dev>
-References: <45056@nixpkgs.nixlore.dev> <45056.rc210427403@nixpkgs.nixlore.dev>
+Subject: systemd: Idempotency problem
+Date: Thu, 16 Aug 2018 12:29:42 +0000
+Message-ID: <45113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45056#discussion_r210575134
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45113
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/20kly/default.nix b/pkgs/games/20kly/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +, fetchurl
-> +, python }:
-> +
-> +python.pkgs.buildPythonApplication rec {
-> +  pname = "20kly";
-> +  version = "1.4";
-> +  format = "other";
-> +  disabled = !(python.isPy3 or true);
+## Issue description
+`systemctl` outputs:
+```
+<snip>
+● fooa.service                   not-found active exited    fooa.service    
+● foo.service                     loaded    active exited    foo.service    
+<snip>
+```
+The `fooa.service` was a misspelling. I expect that after a redeployment `systemctl` shows no evidence of `fooa.service`.
 
-Did you try using `isPyX` from the argument list instead?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45113
