@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mikemckibben" <mikemckibben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.03] qemu: 2.11.1 -> 2.11.2
-Date: Thu, 16 Aug 2018 21:26:41 +0000
-Message-ID: <45136.c413689869@nixpkgs.nixlore.dev>
-In-Reply-To: <45136@nixpkgs.nixlore.dev>
-References: <45136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oracle-instantclient: fixes dylib rpath on macos
+Date: Thu, 16 Aug 2018 21:27:05 +0000
+Message-ID: <45157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45136#issuecomment-413689869
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45157
+X-GitHub-Login: mikemckibben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45136&attempt_id=aad4e3e1-1d39-426c-89f4-a3a5cf3015d6)
+###### Motivation for this change
 
-Attempted: tests.simple
+Libraries and applications linked against the oracle-instantclient package on MacOS fail with the following error due to rpath not being patched:
+```
+dyld: Library not loaded: @rpath/libclntsh.dylib.12.1
+  Referenced from: /nix/store/zhrzcdamy5vppxyg5h7w8pbiizqkbmxg-ocilib/lib/libocilib.4.dylib
+  Reason: image not found
+```
+###### Things done
 
-Partial log (click to expand)
-```
-  CC      hw/char/cmsdk-apb-uart.o
-  CC      hw/char/imx_serial.o
-  CC      hw/core/qdev.o
-building of '/nix/store/vg750zpnpmx6njhvrynl4wm9g4sfrpih-qemu-host-cpu-only-for-vm-tests-2.11.2.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/6izfdzkv2wy60wwq38xm5yr3qbvhash9-nixos-test-driver.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/gv4w3i96034i88xcdkj0azmgxc8ivzk0-run-nixos-vm.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/ksm7wqkg3w35v45v1vcdrgahac5k9qaq-nixos-vm.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/dchrivns3kl65crdqd3mbq0dxjxnshx0-nixos-test-driver-simple.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/1aaxyqq9bf3ps9h0s2if382mlg8rdwdj-vm-test-run-simple.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/1aaxyqq9bf3ps9h0s2if382mlg8rdwdj-vm-test-run-simple.drv' failed
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ x ] NixOS
+   - [ x ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ x ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ x ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+@pesterhazy @flokli
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45157
+base-commit: 6bc625ada9a0879b417e6ecaa48254511861f868
