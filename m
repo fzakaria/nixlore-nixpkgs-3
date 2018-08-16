@@ -1,15 +1,17 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] DataDog Agent v6
-Date: Wed, 15 Aug 2018 20:07:24 +0000
-Message-ID: <40399.c413319268@nixpkgs.nixlore.dev>
+Date: Thu, 16 Aug 2018 12:22:45 +0000
+Message-ID: <40399.c413527212@nixpkgs.nixlore.dev>
 In-Reply-To: <40399@nixpkgs.nixlore.dev>
 References: <40399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399#issuecomment-413319268
-X-GitHub-Login: tazjin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399#issuecomment-413527212
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @disassembler! :1st_place_medal:
+Great to see this merged.
+
+Is there a work flow to use this module on 18.03 that does not involve forking?
