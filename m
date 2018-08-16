@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "joepie91" <joepie91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mirtk: init at 2.0.0
-Date: Thu, 16 Aug 2018 09:06:54 +0000
-Message-ID: <44993.c413477645@nixpkgs.nixlore.dev>
-In-Reply-To: <44993@nixpkgs.nixlore.dev>
-References: <44993@nixpkgs.nixlore.dev>
+Subject: Re: Visual Studio Code C# Extension cannot find Mono
+Date: Thu, 16 Aug 2018 09:18:59 +0000
+Message-ID: <44999.c413480776@nixpkgs.nixlore.dev>
+In-Reply-To: <44999@nixpkgs.nixlore.dev>
+References: <44999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44993#issuecomment-413477645
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44999#issuecomment-413480776
+X-GitHub-Login: joepie91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44993&attempt_id=c40c5a0e-e6c5-4a99-8371-4e8562e08099)
+The error message is a bit misleading; that Mono binary is likely statically compiled against `/lib/ld-linux.so.2` or so, which does not exist on NixOS due to there not being a system-global `/lib`. The "No such file or directory" error you're seeing therefore refers to the *linker* not being found, rather than the binary itself.
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: mirtk
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Not sure how this would normally be solved in the context of VS Code, though. For stand-alone statically-compiled binaries, the answer is generally "`patchelf` it", but I don't know if that is practical here.
