@@ -1,35 +1,31 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] cvs: add license
-Date: Thu, 16 Aug 2018 21:15:34 +0000
-Message-ID: <45156.patch.d15421f45131@nixpkgs.nixlore.dev>
-In-Reply-To: <45156@nixpkgs.nixlore.dev>
-References: <45156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s6-linux-utils: 2.4.0.2 -> 2.5.0.0
+Date: Thu, 16 Aug 2018 21:15:35 +0000
+Message-ID: <45155.c413687162@nixpkgs.nixlore.dev>
+In-Reply-To: <45155@nixpkgs.nixlore.dev>
+References: <45155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45156/commits/d15421f451316882e858920550cc8a7451a69137
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45155#issuecomment-413687162
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/cvs/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45155&attempt_id=e65b1178-8002-4b1f-b25f-15fb646fa0ac)
 
-diff --git a/pkgs/applications/version-management/cvs/default.nix b/pkgs/applications/version-management/cvs/default.nix
-index 71fb7612b339..2063149dd784 100644
---- a/pkgs/applications/version-management/cvs/default.nix
-+++ b/pkgs/applications/version-management/cvs/default.nix
-@@ -32,9 +32,10 @@ stdenv.mkDerivation {
- 
-   doCheck = false; # fails 1 of 1 tests
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     homepage = http://cvs.nongnu.org;
-     description = "Concurrent Versions System - a source control system";
--    platforms = stdenv.lib.platforms.all;
-+    license = licenses.gpl2; # library is GPLv2, main is GPLv1
-+    platforms = platforms.all;
-   };
- }
+Attempted: s6-linux-utils
+
+Partial log (click to expand)
+```
+checking for references to /build in /nix/store/n8rlfdw89av54wwdli8fikadn0n6xs0d-s6-linux-utils-2.5.0.0-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/249jc8wqrd1f9v0rb28dq49rmjf0wbn5-s6-linux-utils-2.5.0.0-doc
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/249jc8wqrd1f9v0rb28dq49rmjf0wbn5-s6-linux-utils-2.5.0.0-doc
+checking for references to /build in /nix/store/249jc8wqrd1f9v0rb28dq49rmjf0wbn5-s6-linux-utils-2.5.0.0-doc...
+shrinking RPATHs of ELF executables and libraries in /nix/store/qkxcykgs8v3niadbmklsh30sfbyp1jdb-s6-linux-utils-2.5.0.0
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/qkxcykgs8v3niadbmklsh30sfbyp1jdb-s6-linux-utils-2.5.0.0
+checking for references to /build in /nix/store/qkxcykgs8v3niadbmklsh30sfbyp1jdb-s6-linux-utils-2.5.0.0...
+/nix/store/6cis9vxcpqbyb0h35qwgc2lgqnfcmglm-s6-linux-utils-2.5.0.0-bin
+```
