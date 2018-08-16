@@ -1,27 +1,21 @@
 From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] DataDog Agent v6
-Date: Thu, 16 Aug 2018 13:47:54 +0000
-Message-ID: <40399.c413551559@nixpkgs.nixlore.dev>
+Date: Thu, 16 Aug 2018 15:11:36 +0000
+Message-ID: <40399.c413580113@nixpkgs.nixlore.dev>
 In-Reply-To: <40399@nixpkgs.nixlore.dev>
 References: <40399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399#issuecomment-413551559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399#issuecomment-413580113
 X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @tazjin. 
-
-I am using the following (I don't like a moving target):
+@tazjin What do you do about?
 
 ```
-  # repository containing datadog package version 6
-  src_datadog_6 = bootstrap.fetchFromGitHub {
-    owner = "NixOS";
-    repo  = "nixpkgs";
-    rev = "b7e50d52f018d0670614a58851b4fc2c0f93818b";
-    sha256 = "0gwgflq4v9zyflpfrqdnzqwk9sfvn7aqy39m0vwbrhvlz3h8dwb2";
-  };
+ (datadog_agent.go:129 in LogMessage) | (disk.py:105) | Unable to get disk metrics for /sys/kernel/debug/tracing: [Errno 13] Permission denied: '/sys/kernel/debug/tracing'
 ```
+
+Also, I am not sure why, but despite the module running fine, the Host map in Datadog doesn't show the machine anymore after the upgrade.
