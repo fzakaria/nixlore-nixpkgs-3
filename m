@@ -1,15 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl_1_0_2: 1.0.2o -> 1.0.2p
-Date: Thu, 16 Aug 2018 10:46:26 +0000
-Message-ID: <45081.merged.1534416386@nixpkgs.nixlore.dev>
-In-Reply-To: <45081@nixpkgs.nixlore.dev>
-References: <45081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] granite: 0.5 -> 5.0
+Date: Thu, 16 Aug 2018 10:48:40 +0000
+Message-ID: <45099.merged.1534416520@nixpkgs.nixlore.dev>
+In-Reply-To: <45099@nixpkgs.nixlore.dev>
+References: <45099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45099
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c6cff83db40405922d1168b4e38f3bdaa3bed514.
+Merged into master as 6bb751539f5ea59fc2aac71791f84cc6d8e74e07.
