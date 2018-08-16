@@ -1,33 +1,38 @@
-From: "Karol Chmist" <karol@chmist.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add warning about enabling gnome-keyring for protonmail-bridge
-Date: Thu, 16 Aug 2018 09:07:15 +0000
-Message-ID: <45108.patch.9058c042e3ea@nixpkgs.nixlore.dev>
-In-Reply-To: <45108@nixpkgs.nixlore.dev>
-References: <45108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/triggerhappy: add module for triggerhappy hotkey daemon
+Date: Thu, 16 Aug 2018 09:08:31 +0000
+Message-ID: <45109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45108/commits/9058c042e3eafc1ce4f84e34450f63f4305b58bc
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45109
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/protonmail-bridge/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/protonmail-bridge/default.nix b/pkgs/applications/networking/protonmail-bridge/default.nix
-index 2c13cc23b014..a4a127db73bf 100644
---- a/pkgs/applications/networking/protonmail-bridge/default.nix
-+++ b/pkgs/applications/networking/protonmail-bridge/default.nix
-@@ -6,7 +6,9 @@ let
- 
-   description = ''
-     An application that runs on your computer in the background and seamlessly encrypts
--    and decrypts your mail as it enters and leaves your computer
-+    and decrypts your mail as it enters and leaves your computer.
-+
-+    To work, gnome-keyring service must be enabled.
-   '';
- 
-   desktopItem = makeDesktopItem {
+While actkbd is quite similar and we already have a NixOS module for it, triggerhappy allows specifiying keys by their names instead of keycodes which is much simpler. It is equally light and needs only one process for all input devices as new devices are added using an udev rule and announcing them to the triggerhappy daemon.
+
+###### Things done
+
+The new triggerhappy module is based on the actkbd module.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @taha
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45109
+base-commit: 6f960b26155c63c084519b68322cc0b264c61ef1
