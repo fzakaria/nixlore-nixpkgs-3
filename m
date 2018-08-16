@@ -1,22 +1,16 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] syslog-ng: fix reload service
-Date: Thu, 16 Aug 2018 15:24:44 +0000
-Message-ID: <45078.rc210640055@nixpkgs.nixlore.dev>
-In-Reply-To: <45078.rc210511050@nixpkgs.nixlore.dev>
-References: <45078@nixpkgs.nixlore.dev> <45078.rc210511050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqldeveloper: simplify, add darwin support
+Date: Thu, 16 Aug 2018 15:33:53 +0000
+Message-ID: <45110.c413587705@nixpkgs.nixlore.dev>
+In-Reply-To: <45110@nixpkgs.nixlore.dev>
+References: <45110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45078#discussion_r210640055
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45110#issuecomment-413587705
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/logging/syslog-ng.nix b/nixos/modules/services/logging/syslog-ng.nix
-> @@ -85,10 +85,11 @@ in {
->        after = [ "multi-user.target" ]; # makes sure hostname etc is set
->        serviceConfig = {
->          Type = "notify";
-> +        PIDFile = "${pidFile}";
-
-Updated to PIDFile = pidFile;
+@Mic92 @flokli would you mind having a look at #44624?
+In case you agree with the change I'd rebase it onto your patch%)
