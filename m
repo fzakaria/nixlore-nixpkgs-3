@@ -1,15 +1,24 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: add missing options
-Date: Thu, 16 Aug 2018 09:18:19 +0000
-Message-ID: <44233.merged.1534411099@nixpkgs.nixlore.dev>
-In-Reply-To: <44233@nixpkgs.nixlore.dev>
-References: <44233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gem-config: fix capybara-webkit on Darwin
+Date: Thu, 16 Aug 2018 11:45:29 +0000
+Message-ID: <44098.rc210564995@nixpkgs.nixlore.dev>
+In-Reply-To: <44098.rc205253841@nixpkgs.nixlore.dev>
+References: <44098@nixpkgs.nixlore.dev> <44098.rc205253841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44098#discussion_r210564995
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d36e7c1fa3776ebb1055db6185a7c2efe662457.
+> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+> @@ -69,7 +69,8 @@ in
+>    };
+>  
+>    capybara-webkit = attrs: {
+> -    buildInputs = [ qt48 ];
+> +    buildInputs = [ qt48 ] ++ stdenv.lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Cocoa ];
+> +    NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
+
+@alyssais I suppose you have tested this? Then I could merge it as well.
