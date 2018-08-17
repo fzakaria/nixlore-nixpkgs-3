@@ -1,37 +1,36 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/20] ppp: add licenses
-Date: Fri, 17 Aug 2018 22:53:44 +0000
-Message-ID: <45282.patch.406dee31c47a@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/20] pptp: add license
+Date: Fri, 17 Aug 2018 22:53:45 +0000
+Message-ID: <45282.patch.63a80e7bfff9@nixpkgs.nixlore.dev>
 In-Reply-To: <45282@nixpkgs.nixlore.dev>
 References: <45282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45282/commits/406dee31c47abc2bd48fd9a5b8317444412e6dd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45282/commits/63a80e7bfff97da5ec7a2aa11ef313f668a37368
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/ppp/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/pptp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/ppp/default.nix b/pkgs/tools/networking/ppp/default.nix
-index 96016ee7b4f3..cea8a3f133f4 100644
---- a/pkgs/tools/networking/ppp/default.nix
-+++ b/pkgs/tools/networking/ppp/default.nix
-@@ -55,10 +55,11 @@ stdenv.mkDerivation rec {
-     done
-   '';
+diff --git a/pkgs/tools/networking/pptp/default.nix b/pkgs/tools/networking/pptp/default.nix
+index d8a633f03321..03270ce87881 100644
+--- a/pkgs/tools/networking/pptp/default.nix
++++ b/pkgs/tools/networking/pptp/default.nix
+@@ -22,10 +22,10 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ perl which ];
  
 -  meta = {
 +  meta = with stdenv.lib; {
-     homepage = https://ppp.samba.org/;
-     description = "Point-to-point implementation for Linux and Solaris";
+     description = "PPTP client for Linux";
+     homepage = http://pptpclient.sourceforge.net/;
 -    platforms = stdenv.lib.platforms.linux;
--    maintainers = [ stdenv.lib.maintainers.falsifian ];
-+    license = with licenses; [ bsdOriginal publicDomain gpl2 lgpl2 ];
+-    maintainers = [ ];
++    license = licenses.gpl2;
 +    platforms = platforms.linux;
-+    maintainers = [ maintainers.falsifian ];
    };
  }
