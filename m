@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jameica: get rid of launcher script, only use makeWrapper
-Date: Fri, 17 Aug 2018 15:07:31 +0000
-Message-ID: <45270.c413895756@nixpkgs.nixlore.dev>
+Date: Fri, 17 Aug 2018 15:07:37 +0000
+Message-ID: <45270.c413895787@nixpkgs.nixlore.dev>
 In-Reply-To: <45270@nixpkgs.nixlore.dev>
 References: <45270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45270#issuecomment-413895756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45270#issuecomment-413895787
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45270&attempt_id=036d1877-2cfb-4d6f-b4f5-11aa7c504aa9)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45270&attempt_id=23933d31-4b4f-4005-b92d-f835aab72d96)
 
 Attempted: jameica
 
 Partial log (click to expand)
 ```
-sub_jar_sign:
-
-BUILD SUCCESSFUL
-Total time: 5 seconds
+glibPreInstallPhase
 installing
+glibPreFixupPhase
 post-installation fixup
-strip is /nix/store/251fvx4mx9q4zarbca5cciasmn66p668-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9xbyi01gss0mkh7gykbs3qrizxxjgm2j-jameica-2.8.1-449/lib  /nix/store/9xbyi01gss0mkh7gykbs3qrizxxjgm2j-jameica-2.8.1-449/libexec  /nix/store/9xbyi01gss0mkh7gykbs3qrizxxjgm2j-jameica-2.8.1-449/bin
-patching script interpreter paths in /nix/store/9xbyi01gss0mkh7gykbs3qrizxxjgm2j-jameica-2.8.1-449
-/nix/store/9xbyi01gss0mkh7gykbs3qrizxxjgm2j-jameica-2.8.1-449
+shrinking RPATHs of ELF executables and libraries in /nix/store/3wjcacrlwdn5iliw5vwrrkxw51cm4lay-jameica-2.8.1-449
+strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/3wjcacrlwdn5iliw5vwrrkxw51cm4lay-jameica-2.8.1-449/lib  /nix/store/3wjcacrlwdn5iliw5vwrrkxw51cm4lay-jameica-2.8.1-449/libexec  /nix/store/3wjcacrlwdn5iliw5vwrrkxw51cm4lay-jameica-2.8.1-449/bin
+patching script interpreter paths in /nix/store/3wjcacrlwdn5iliw5vwrrkxw51cm4lay-jameica-2.8.1-449
+checking for references to /build in /nix/store/3wjcacrlwdn5iliw5vwrrkxw51cm4lay-jameica-2.8.1-449...
+/nix/store/3wjcacrlwdn5iliw5vwrrkxw51cm4lay-jameica-2.8.1-449
 ```
