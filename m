@@ -1,32 +1,43 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cowsay: 3.0.3+dfsg1-16 -> 3.0.3+dfsg2
-Date: Fri, 17 Aug 2018 07:51:29 +0000
-Message-ID: <45211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cowsay: 3.0.3+dfsg1-16 -> 3.0.3+dfsg2
+Date: Fri, 17 Aug 2018 07:51:30 +0000
+Message-ID: <45211.patch.9a4e067a86d1@nixpkgs.nixlore.dev>
+In-Reply-To: <45211@nixpkgs.nixlore.dev>
+References: <45211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45211/commits/9a4e067a86d1fdff5127a13369bad485d9be1830
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The old source no longer exists.
-
-Part of #45076.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/45211
-base-commit: 36327f3905ea1dddd7ac775f7b5780fb9764ddf9
+ pkgs/tools/misc/cowsay/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/misc/cowsay/default.nix b/pkgs/tools/misc/cowsay/default.nix
+index bb874dd002a7..4d55b70d007b 100644
+--- a/pkgs/tools/misc/cowsay/default.nix
++++ b/pkgs/tools/misc/cowsay/default.nix
+@@ -1,12 +1,12 @@
+-{ stdenv, fetchgit, perl }:
++{ stdenv, fetchurl, perl }:
+ 
+-stdenv.mkDerivation {
+-  name = "cowsay-3.03+dfsg1-16";
++stdenv.mkDerivation rec{
++  version = "3.03+dfsg2";
++  name = "cowsay-${version}";
+ 
+-  src = fetchgit {
+-    url = https://anonscm.debian.org/git/collab-maint/cowsay.git;
+-    rev = "acb946c166fa3b9526b9c471ef1330f9f89f9c8b";
+-    sha256 = "1ji66nrdcc8sh79hwils3nbaj897s352r5wp7kzjwiym8bm2azk6";
++  src = fetchurl {
++    url = "http://http.debian.net/debian/pool/main/c/cowsay/cowsay_${version}.orig.tar.gz";
++    sha256 = "0ghqnkp8njc3wyqx4mlg0qv0v0pc996x2nbyhqhz66bbgmf9d29v";
+   };
+ 
+   buildInputs = [ perl ];
