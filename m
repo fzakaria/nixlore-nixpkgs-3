@@ -1,27 +1,52 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oracle-instantclient: fixes dylib rpath on macos
-Date: Fri, 17 Aug 2018 22:47:56 +0000
-Message-ID: <45157.rc211048736@nixpkgs.nixlore.dev>
-In-Reply-To: <45157.rc211041503@nixpkgs.nixlore.dev>
-References: <45157@nixpkgs.nixlore.dev> <45157.rc211041503@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/20] Add licenses
+Date: Fri, 17 Aug 2018 22:53:29 +0000
+Message-ID: <45282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45157#discussion_r211048736
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45282
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/oracle-instantclient/default.nix b/pkgs/development/libraries/oracle-instantclient/default.nix
-> @@ -24,37 +26,44 @@ let
-> [...]
->  
->    buildInputs = [ stdenv.cc.cc.lib ]
-> -    ++ stdenv.lib.optionals (stdenv.isLinux) [ libaio ]
-> -    ++ stdenv.lib.optional odbcSupport unixODBC;
-> -  nativeBuildInputs = [ autoPatchelfHook makeWrapper unzip ];
-> +    ++ optionals (stdenv.isLinux) [ libaio ]
-> +    ++ optional odbcSupport unixODBC;
-> +  nativeBuildInputs = [ autoPatchelfHook makeWrapper unzip ] ++ optional stdenv.isDarwin fixDarwinDylibNames;
+###### Motivation for this change
+Another round for https://github.com/NixOS/nixpkgs/issues/43716
 
-That's not correct this is a setup-hook. It's necessary for anything that links against these libraries.
+###### Things done
+Added license tags to:
+- xfig
+- systemd
+- shadow
+- pptp
+- ppp
+- polkit
+- perl
+- openssl
+- openldap
+- nss_ldap
+- nss
+- mktemp
+- mingetty
+- man-pages
+- mdadm
+- lvm2
+- lsscsi
+- libressl
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45282
+base-commit: 3fff68582c327f96b2bc99a2bb8872787e86f19f
