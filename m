@@ -1,23 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] gsignond: init at 1.0.7
-Date: Fri, 17 Aug 2018 18:03:37 +0000
-Message-ID: <43133.rc210988714@nixpkgs.nixlore.dev>
-In-Reply-To: <43133.rc210986553@nixpkgs.nixlore.dev>
-References: <43133@nixpkgs.nixlore.dev> <43133.rc210986553@nixpkgs.nixlore.dev>
+Date: Fri, 17 Aug 2018 19:41:16 +0000
+Message-ID: <43133.rc211014063@nixpkgs.nixlore.dev>
+In-Reply-To: <43133.patch.1917c7de875b@nixpkgs.nixlore.dev>
+References: <43133@nixpkgs.nixlore.dev> <43133.patch.1917c7de875b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#discussion_r210988714
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#discussion_r211014063
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12464,6 +12466,19 @@ with pkgs;
->  
->    zziplib = callPackage ../development/libraries/zziplib { };
->  
-> +  gsignond = callPackage ../development/libraries/gsignond { };
+> diff --git a/pkgs/development/libraries/gsignond/wrapper.nix b/pkgs/development/libraries/gsignond/wrapper.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +      --set SSO_GPLUGINS_DIR "$out/lib/gsignond/gplugins"
+> +
+> +    rm $out/share/dbus-1/services/com.google.code.AccountsSSO.gSingleSignOn.service
+> +
+> +    cp ${gsignond}/share/dbus-1/services/com.google.code.AccountsSSO.gSingleSignOn.service \
+> +    $out/share/dbus-1/services/com.google.code.AccountsSSO.gSingleSignOn.service
+> +
+> +    substituteInPlace $out/share/dbus-1/services/com.google.code.AccountsSSO.gSingleSignOn.service \
 
-I thought of that, but I really wanted to just get going :). 
-I think it would be cleaner too.
+Replace cp and this with `substitute`
