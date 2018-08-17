@@ -1,27 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pciutils: 3.6.1 -> 3.6.2
-Date: Fri, 17 Aug 2018 19:37:36 +0000
-Message-ID: <45175.c413968371@nixpkgs.nixlore.dev>
+Date: Fri, 17 Aug 2018 19:37:48 +0000
+Message-ID: <45175.c413968406@nixpkgs.nixlore.dev>
 In-Reply-To: <45175@nixpkgs.nixlore.dev>
 References: <45175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45175#issuecomment-413968371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45175#issuecomment-413968406
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45175&attempt_id=7fe3bc67-190f-47c5-80ba-dad7f361bf2e)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45175&attempt_id=54cdfd0d-c625-4a4a-86cf-e7ed8e0c4ee4)
 
-Attempted: pciutils
+The following builds were skipped because they don't evaluate on x86_64-darwin: pciutils
 
 Partial log (click to expand)
 ```
-these paths will be fetched (0.37 MiB download, 1.65 MiB unpacked):
-  /nix/store/83rhqrjcpvz5lgaffbzi7vfx4n6nkdb8-pciutils-3.6.2
-  /nix/store/icswvpck515k0fkk98sfbhn7bmg8fkm0-kmod-25
-copying path '/nix/store/icswvpck515k0fkk98sfbhn7bmg8fkm0-kmod-25' from 'https://cache.nixos.org'...
-copying path '/nix/store/83rhqrjcpvz5lgaffbzi7vfx4n6nkdb8-pciutils-3.6.2' from 'https://cache.nixos.org'...
-/nix/store/83rhqrjcpvz5lgaffbzi7vfx4n6nkdb8-pciutils-3.6.2
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
