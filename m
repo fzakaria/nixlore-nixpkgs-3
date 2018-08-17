@@ -1,36 +1,31 @@
-From: "mbbx6spp" <mbbx6spp@users.noreply.github.com>
+From: "Susan Potter" <me@susanpotter.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rubygems: 2.7.6 -> 2.7.7 and update src URL to official HTTPS location
-Date: Fri, 17 Aug 2018 17:31:24 +0000
-Message-ID: <45275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rubygems: 2.7.6 -> 2.7.7
+Date: Fri, 17 Aug 2018 17:31:25 +0000
+Message-ID: <45275.patch.5f1c20d227ec@nixpkgs.nixlore.dev>
+In-Reply-To: <45275@nixpkgs.nixlore.dev>
+References: <45275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45275/commits/5f1c20d227ecaf1f373cc1f770843b38f2a446ce
 X-GitHub-Login: mbbx6spp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Rubygems 2.7.7 was released in May[1] which fixes some bugs. I also updated the `src`'s URL to use the official HTTPS location in a separate commit in this PR branch.
-
-[1] https://blog.rubygems.org/2018/05/18/2.7.7-released.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- N/A [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`): `tested ./result/bin/ruby --version`
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md): `I created a separate commit for changing the URL location for the source to the official HTTPS location for the archive and created appropriate commit messages for both changes.`
-
 ---
+ pkgs/development/interpreters/ruby/rubygems-src.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45275
-base-commit: aa5a93e21d77e2c2464b39a5f4dabbfebfb225b4
+diff --git a/pkgs/development/interpreters/ruby/rubygems-src.nix b/pkgs/development/interpreters/ruby/rubygems-src.nix
+index cb36c96a4c52..ad155bf15344 100644
+--- a/pkgs/development/interpreters/ruby/rubygems-src.nix
++++ b/pkgs/development/interpreters/ruby/rubygems-src.nix
+@@ -1,6 +1,6 @@
+ { fetchurl
+-, version ? "2.7.6"
+-, sha256 ? "1sqy6z1kngq91nxmv1hw4xhw1ycwx9s76hfbpcdlgkm9haji9xv7"
++, version ? "2.7.7"
++, sha256 ? "1jsmmd31j8j066b83lin4bbqz19jhrirarzb41f3sjhfdjiwkcjc"
+ }:
+ fetchurl {
+   url = "http://production.cf.rubygems.org/rubygems/rubygems-${version}.tgz";
