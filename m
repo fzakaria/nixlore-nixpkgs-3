@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "tenten8401" <tenten8401@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ja2-stracciatella: 0.15.1 -> 0.16.1
-Date: Thu, 16 Aug 2018 22:27:18 +0000
-Message-ID: <43567.merged.1534458438@nixpkgs.nixlore.dev>
-In-Reply-To: <43567@nixpkgs.nixlore.dev>
-References: <43567@nixpkgs.nixlore.dev>
+Subject: Re: wine: Default certificate authorities aren't included in wineWow
+Date: Fri, 17 Aug 2018 02:32:09 +0000
+Message-ID: <43758.c413739967@nixpkgs.nixlore.dev>
+In-Reply-To: <43758@nixpkgs.nixlore.dev>
+References: <43758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43567
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43758#issuecomment-413739967
+X-GitHub-Login: tenten8401
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b25893e6c740fcf826454c683b4ba66d3a792ef2.
+afaik this is no longer an issue
