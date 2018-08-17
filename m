@@ -1,30 +1,37 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/20] polkit: add license
-Date: Fri, 17 Aug 2018 22:53:43 +0000
-Message-ID: <45282.patch.0320769991e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/20] ppp: add licenses
+Date: Fri, 17 Aug 2018 22:53:44 +0000
+Message-ID: <45282.patch.406dee31c47a@nixpkgs.nixlore.dev>
 In-Reply-To: <45282@nixpkgs.nixlore.dev>
 References: <45282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45282/commits/0320769991e29f1fb7d1d4c56ccbc71bc0266258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45282/commits/406dee31c47abc2bd48fd9a5b8317444412e6dd7
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/polkit/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/networking/ppp/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
-index 82927664b4c1..6675bbf91836 100644
---- a/pkgs/development/libraries/polkit/default.nix
-+++ b/pkgs/development/libraries/polkit/default.nix
-@@ -83,6 +83,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     homepage = http://www.freedesktop.org/wiki/Software/polkit;
-     description = "A toolkit for defining and handling the policy that allows unprivileged processes to speak to privileged processes";
-+    license = licenses.gpl2;
-     platforms = platforms.unix;
-     maintainers = [ ];
+diff --git a/pkgs/tools/networking/ppp/default.nix b/pkgs/tools/networking/ppp/default.nix
+index 96016ee7b4f3..cea8a3f133f4 100644
+--- a/pkgs/tools/networking/ppp/default.nix
++++ b/pkgs/tools/networking/ppp/default.nix
+@@ -55,10 +55,11 @@ stdenv.mkDerivation rec {
+     done
+   '';
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = https://ppp.samba.org/;
+     description = "Point-to-point implementation for Linux and Solaris";
+-    platforms = stdenv.lib.platforms.linux;
+-    maintainers = [ stdenv.lib.maintainers.falsifian ];
++    license = with licenses; [ bsdOriginal publicDomain gpl2 lgpl2 ];
++    platforms = platforms.linux;
++    maintainers = [ maintainers.falsifian ];
    };
+ }
