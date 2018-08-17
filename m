@@ -1,38 +1,37 @@
-From: "sveitser" <sveitser@users.noreply.github.com>
+From: "Mathis Antony" <sveitser@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] overmind: add which runtime dependency
-Date: Fri, 17 Aug 2018 07:57:21 +0000
-Message-ID: <45212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] overmind: add which runtime dependency
+Date: Fri, 17 Aug 2018 07:57:22 +0000
+Message-ID: <45212.patch.92b016572feb@nixpkgs.nixlore.dev>
+In-Reply-To: <45212@nixpkgs.nixlore.dev>
+References: <45212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45212/commits/92b016572feb46af4ed5778633198514335110d0
 X-GitHub-Login: sveitser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Overmind calls `which` to check if `tmux` is available. This currently fails in a pure nix-shell.
-
-https://github.com/DarthSim/overmind/blob/f5873808226eed2c2d2b3959520ff2e6edb55b28/start/command.go#L108-L110
-
-ping @adisbladis
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/overmind/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45212
-base-commit: 36327f3905ea1dddd7ac775f7b5780fb9764ddf9
+diff --git a/pkgs/applications/misc/overmind/default.nix b/pkgs/applications/misc/overmind/default.nix
+index 43711f0a8760..ac985a5e4d2d 100644
+--- a/pkgs/applications/misc/overmind/default.nix
++++ b/pkgs/applications/misc/overmind/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub, tmux, makeWrapper }:
++{ stdenv, buildGoPackage, fetchFromGitHub, tmux, which, makeWrapper }:
+ 
+ buildGoPackage rec {
+   name = "overmind-${version}";
+@@ -8,7 +8,7 @@ buildGoPackage rec {
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   postInstall = ''
+-    wrapProgram "$bin/bin/overmind" --prefix PATH : "${stdenv.lib.makeBinPath [ tmux ]}"
++    wrapProgram "$bin/bin/overmind" --prefix PATH : "${stdenv.lib.makeBinPath [ tmux which ]}"
+   '';
+ 
+   src = fetchFromGitHub {
