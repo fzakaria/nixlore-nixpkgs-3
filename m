@@ -1,35 +1,44 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] docs: properly document what jdk really points to, explain home passthru
-Date: Fri, 17 Aug 2018 15:02:06 +0000
-Message-ID: <45271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] docs: explain what jdk really points to and why
+Date: Fri, 17 Aug 2018 15:02:07 +0000
+Message-ID: <45271.patch.43905b1e0c37@nixpkgs.nixlore.dev>
+In-Reply-To: <45271@nixpkgs.nixlore.dev>
+References: <45271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45271/commits/43905b1e0c37d78dbed678072004b4c31fb77068
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This PR documents to what `pkgs.jdk` really points to, and documents the `home` passthru of all JDKs, together with a usage example.
-
-[Build Nixpkgs manual](https://nixos.wiki/wiki/Contributing_to_Nix_documentation#How_to_build_the_Nixpkgs_manual).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ doc/languages-frameworks/java.xml | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45271
-base-commit: 0d941593d44611b6d3d4574d8cc5db3cbba51d1f
+diff --git a/doc/languages-frameworks/java.xml b/doc/languages-frameworks/java.xml
+index dcf4d17fa57d..06812d2df23f 100644
+--- a/doc/languages-frameworks/java.xml
++++ b/doc/languages-frameworks/java.xml
+@@ -15,13 +15,17 @@ stdenv.mkDerivation {
+   buildPhase = "ant";
+ }
+ </programlisting>
+-  Note that <varname>jdk</varname> is an alias for the OpenJDK.
+- </para>
++  Note that <varname>jdk</varname> is an alias for the OpenJDK (self-built
++  where available, or pre-built via Zulu).
++  Platforms with OpenJDK not (yet) in Nixpkgs (<literal>Aarch32</literal>,
++  <literal>Aarch64</literal>) point to the (unfree)
++  <literal>oraclejdk</literal>.
++</para>
+ 
+  <para>
+   JAR files that are intended to be used by other packages should be installed
+-  in <filename>$out/share/java</filename>. The OpenJDK has a stdenv setup hook
+-  that adds any JARs in the <filename>share/java</filename> directories of the
++  in <filename>$out/share/java</filename>. JDKs have a stdenv setup hook
++  that add any JARs in the <filename>share/java</filename> directories of the
+   build inputs to the <envar>CLASSPATH</envar> environment variable. For
+   instance, if the package <literal>libfoo</literal> installs a JAR named
+   <filename>foo.jar</filename> in its <filename>share/java</filename>
