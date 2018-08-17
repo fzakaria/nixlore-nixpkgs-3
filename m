@@ -1,31 +1,27 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/zsh: make enableGlobalCompInit description less ambiguous
-Date: Fri, 17 Aug 2018 21:41:34 +0000
-Message-ID: <45281.patch.4e365aa4539c@nixpkgs.nixlore.dev>
-In-Reply-To: <45281@nixpkgs.nixlore.dev>
-References: <45281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oracle-instantclient: fixes dylib rpath on macos
+Date: Fri, 17 Aug 2018 21:53:38 +0000
+Message-ID: <45157.rc211041375@nixpkgs.nixlore.dev>
+In-Reply-To: <45157.rc210748568@nixpkgs.nixlore.dev>
+References: <45157@nixpkgs.nixlore.dev> <45157.rc210748568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45281/commits/4e365aa4539ccd6c53349f90b7f65b63202928c6
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45157#discussion_r211041375
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/zsh/zsh.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/oracle-instantclient/default.nix b/pkgs/development/libraries/oracle-instantclient/default.nix
+> @@ -24,37 +26,44 @@ let
+> [...]
+>  
+>    installPhase = ''
+>      mkdir -p "$out/"{bin,include,lib,"share/java","share/${name}/demo/"}
+> -
+>      install -Dm755 {sqlplus,adrci,genezi} $out/bin
+> +    ${optionalString stdenv.isDarwin ''
+> +      for exe in "$out/bin/"* ; do
+> +        install_name_tool -add_rpath "$out/lib" "$exe"
 
-diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
-index 0ecf2945a87b..d30b3415411f 100644
---- a/nixos/modules/programs/zsh/zsh.nix
-+++ b/nixos/modules/programs/zsh/zsh.nix
-@@ -93,7 +93,7 @@ in
-         description = ''
-           Enable execution of compinit call for all interactive zsh shells.
- 
--          This option can be used if the user wants to extend its
-+          This option can be disabled if the user wants to extend its
-           <literal>fpath</literal> and a custom <literal>compinit</literal>
-           call in the local config is required.
-         '';
+I think it's fine adding `$out/lib` to the rpath of all binaries - we do similar things in other places in Nixpkgs as well.
