@@ -1,48 +1,31 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] checkstyle: add wrapper in bin
-Date: Fri, 17 Aug 2018 12:45:18 +0000
-Message-ID: <45254.patch.1b313a12dabe@nixpkgs.nixlore.dev>
-In-Reply-To: <45254@nixpkgs.nixlore.dev>
-References: <45254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discount: 2.2.3a -> 2.2.4
+Date: Fri, 17 Aug 2018 12:45:22 +0000
+Message-ID: <45253.c413854030@nixpkgs.nixlore.dev>
+In-Reply-To: <45253@nixpkgs.nixlore.dev>
+References: <45253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45254/commits/1b313a12dabe5e1584a9412d382cd4e84f526601
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45253#issuecomment-413854030
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/analysis/checkstyle/default.nix           | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45253&attempt_id=0fce3b1a-317b-4e51-b4f4-d996cc1136e5)
 
-diff --git a/pkgs/development/tools/analysis/checkstyle/default.nix b/pkgs/development/tools/analysis/checkstyle/default.nix
-index b5e7328091ee..690db9a30e1a 100644
---- a/pkgs/development/tools/analysis/checkstyle/default.nix
-+++ b/pkgs/development/tools/analysis/checkstyle/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, makeWrapper, jre }:
- 
- stdenv.mkDerivation rec {
-   version = "8.12";
-@@ -9,11 +9,16 @@ stdenv.mkDerivation rec {
-     sha256 = "000048flqhkwnjn37bh07wgn6q4m12s3h3p9piqgvxswrjc95x3y";
-   };
- 
--  phases = [ "installPhase" ];
-+  nativeBuildInputs = [ makeWrapper jre ];
-+
-+  unpackPhase = ":";
- 
-   installPhase = ''
--    mkdir -p $out/checkstyle
--    cp $src $out/checkstyle/checkstyle-all.jar
-+    runHook preInstall
-+    install -D $src $out/checkstyle/checkstyle-all.jar
-+    makeWrapper ${jre}/bin/java $out/bin/checkstyle \
-+      --add-flags "-jar $out/checkstyle/checkstyle-all.jar"
-+    runHook postInstall
-   '';
- 
-   meta = with stdenv.lib; {
+Attempted: discount
+
+Partial log (click to expand)
+```
+/private/tmp/nix-build-discount-2.2.4.drv-0/discount-2.2.4/config.md /nix/store/1qbkq03mwl3hnxcakwn8cxx474kii0ks-discount-2.2.4/include
+/nix/store/ky1iq8hmr1b958d8fcaggpyaxhnfa8a6-coreutils-8.29/bin/install -s -m 755 markdown /nix/store/1qbkq03mwl3hnxcakwn8cxx474kii0ks-discount-2.2.4/bin
+./librarian.sh install libmarkdown VERSION /nix/store/1qbkq03mwl3hnxcakwn8cxx474kii0ks-discount-2.2.4/lib
+/nix/store/ky1iq8hmr1b958d8fcaggpyaxhnfa8a6-coreutils-8.29/bin/install -m 444 mkdio.h /nix/store/1qbkq03mwl3hnxcakwn8cxx474kii0ks-discount-2.2.4/include
+#/nix/store/ky1iq8hmr1b958d8fcaggpyaxhnfa8a6-coreutils-8.29/bin/install -m 444 libmarkdown.pc
+post-installation fixup
+strip is /nix/store/251fvx4mx9q4zarbca5cciasmn66p668-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/1qbkq03mwl3hnxcakwn8cxx474kii0ks-discount-2.2.4/lib  /nix/store/1qbkq03mwl3hnxcakwn8cxx474kii0ks-discount-2.2.4/bin
+patching script interpreter paths in /nix/store/1qbkq03mwl3hnxcakwn8cxx474kii0ks-discount-2.2.4
+/nix/store/1qbkq03mwl3hnxcakwn8cxx474kii0ks-discount-2.2.4
+```
