@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mnemosyne: 2.6 -> 2.6.1
-Date: Fri, 17 Aug 2018 05:05:29 +0000
-Message-ID: <45184.c413758664@nixpkgs.nixlore.dev>
-In-Reply-To: <45184@nixpkgs.nixlore.dev>
-References: <45184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-themes: 3.22.17 -> 3.22.18
+Date: Fri, 17 Aug 2018 05:05:58 +0000
+Message-ID: <45185.c413758725@nixpkgs.nixlore.dev>
+In-Reply-To: <45185@nixpkgs.nixlore.dev>
+References: <45185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45184#issuecomment-413758664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45185#issuecomment-413758725
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45184&attempt_id=fee69bb2-ebdb-4077-8b61-6466ebba03e7)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45185&attempt_id=ddc9c3a9-3b13-45eb-8029-7daf43c36bf8)
 
-Attempted: mnemosyne
+The following builds were skipped because they don't evaluate on x86_64-darwin: mate.mate-themes
 
 Partial log (click to expand)
 ```
-  CMakeLists.txt:137 (include)
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
 
 
--- Configuring incomplete, errors occurred!
-See also "/tmp/nix-build-qtwebkit-5.212-alpha-01-26-2018.drv-0/source/build/CMakeFiles/CMakeOutput.log".
-See also "/tmp/nix-build-qtwebkit-5.212-alpha-01-26-2018.drv-0/source/build/CMakeFiles/CMakeError.log".
-builder for '/nix/store/z6xdvpp1iz9ighsgcmxpzichyyw2xinq-qtwebkit-5.212-alpha-01-26-2018.drv' failed with exit code 1
-cannot build derivation '/nix/store/lpams3rakqnb99g31xbl4mcmk2gl02j7-python3.6-PyQt-5.10.1.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/l55inh6g023j49yivglm4zmhsslhaxi7-mnemosyne-2.6.1.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/l55inh6g023j49yivglm4zmhsslhaxi7-mnemosyne-2.6.1.drv' failed
 ```
