@@ -1,75 +1,27 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] chuck: cleanup
-Date: Fri, 17 Aug 2018 04:25:11 +0000
-Message-ID: <45183.patch.ee92ab07bae7@nixpkgs.nixlore.dev>
-In-Reply-To: <45183@nixpkgs.nixlore.dev>
-References: <45183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lighttpd: 1.4.49 -> 1.4.50
+Date: Fri, 17 Aug 2018 04:30:12 +0000
+Message-ID: <45181.c413754416@nixpkgs.nixlore.dev>
+In-Reply-To: <45181@nixpkgs.nixlore.dev>
+References: <45181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45183/commits/ee92ab07bae7018486af54ef3b559bf048e331a7
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45181#issuecomment-413754416
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/chuck/default.nix | 32 +++++++++++------------
- 1 file changed, 15 insertions(+), 17 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45181&attempt_id=19738a68-82e2-49cf-bc10-4a5e82fdb771)
 
-diff --git a/pkgs/applications/audio/chuck/default.nix b/pkgs/applications/audio/chuck/default.nix
-index e94172b0f879..c10556260c71 100644
---- a/pkgs/applications/audio/chuck/default.nix
-+++ b/pkgs/applications/audio/chuck/default.nix
-@@ -1,5 +1,6 @@
--{ stdenv, fetchurl, alsaLib, bison, flex, libsndfile, which
-+{ stdenv, lib, fetchurl, alsaLib, bison, flex, libsndfile, which
- , AppKit, Carbon, CoreAudio, CoreMIDI, CoreServices, Kernel
-+, xcbuild
- }:
- 
- stdenv.mkDerivation rec {
-@@ -11,31 +12,28 @@ stdenv.mkDerivation rec {
-     sha256 = "02z7sglax3j09grj5s1skmw8z6wz7b21hjrm95nrrdpwbxabh079";
-   };
- 
--  buildInputs = [ bison flex libsndfile which ]
--    ++ stdenv.lib.optional (!stdenv.isDarwin) alsaLib
--    ++ stdenv.lib.optional stdenv.isDarwin [ AppKit Carbon CoreAudio CoreMIDI CoreServices Kernel ];
-+  nativeBuildInputs = [ flex bison which ];
-+
-+  buildInputs = [ libsndfile ]
-+    ++ lib.optional (!stdenv.isDarwin) alsaLib
-+    ++ lib.optional stdenv.isDarwin [ AppKit Carbon CoreAudio CoreMIDI CoreServices Kernel ];
- 
-   patches = [ ./clang.patch ./darwin-limits.patch ];
- 
--  NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-Wno-missing-sysroot";
--  NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isDarwin "-framework MultitouchSupport";
-+  NIX_CFLAGS_COMPILE = lib.optional stdenv.isDarwin "-Wno-missing-sysroot";
-+  NIX_LDFLAGS = lib.optional stdenv.isDarwin "-framework MultitouchSupport";
- 
-   postPatch = ''
-     substituteInPlace src/makefile --replace "/usr/bin" "$out/bin"
--    substituteInPlace src/makefile.osx --replace "xcodebuild" "/usr/bin/xcodebuild"
--    substituteInPlace src/makefile.osx --replace "weak_framework" "framework"
--    substituteInPlace src/makefile.osx --replace "MACOSX_DEPLOYMENT_TARGET=10.5" "MACOSX_DEPLOYMENT_TARGET=$MACOSX_DEPLOYMENT_TARGET"
--  '';
--
--  buildPhase = ''
--    make -C src ${if stdenv.isDarwin then "osx" else "linux-alsa"}
-+    substituteInPlace src/makefile.osx \
-+      --replace "weak_framework" "framework" \
-+      --replace "MACOSX_DEPLOYMENT_TARGET=10.5" "MACOSX_DEPLOYMENT_TARGET=$MACOSX_DEPLOYMENT_TARGET"
-   '';
- 
--  installPhase = ''
--    install -Dm755 ./src/chuck $out/bin/chuck
--  '';
-+  makeFlags = [ "-C src" "DESTDIR=$(out)/bin" ];
-+  buildFlags = [ (if stdenv.isDarwin then "osx" else "linux-alsa") ];
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "Programming language for real-time sound synthesis and music creation";
-     homepage = http://chuck.cs.princeton.edu;
-     license = licenses.gpl2;
+The following builds were skipped because they don't evaluate on x86_64-darwin: lighttpd
+
+Partial log (click to expand)
+```
+Cannot nix-instantiate `lighttpd' because:
+error: while evaluating 'callPackageWith' at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:108:35, called from /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/top-level/all-packages.nix:12899:14:
+while evaluating 'makeOverridable' at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:67:24, called from /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:112:8:
+while evaluating anonymous function at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/servers/http/lighttpd/default.nix:1:1, called from /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:69:12:
+assertion failed at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/servers/http/lighttpd/default.nix:12:1
+
+```
