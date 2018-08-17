@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pciutils: 3.6.1 -> 3.6.2
-Date: Fri, 17 Aug 2018 21:39:44 +0000
-Message-ID: <45175.c413995068@nixpkgs.nixlore.dev>
-In-Reply-To: <45175@nixpkgs.nixlore.dev>
-References: <45175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/zsh: Adds enableGlobalCompInit option
+Date: Fri, 17 Aug 2018 21:41:32 +0000
+Message-ID: <45281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45175#issuecomment-413995068
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45281
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45175&attempt_id=2afbe823-ed27-47e2-855f-6a53790a1262)
+###### Motivation for this change
 
-Attempted: pciutils
+My current zsh setup requires setting the `fpath` variable in my local `~/.zshrc`. Therefore I need to run `compinit` after the `fpath` updates. I can't disable the `compinit` call without removing other zsh completion files, so I introduced `enableGlobalCompInit` for this exact purpose.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/kx9hlqjb1li56cmp3a8jphw6cnf329rk-pciutils-3.6.2/sbin/setpci
-shrinking /nix/store/kx9hlqjb1li56cmp3a8jphw6cnf329rk-pciutils-3.6.2/sbin/lspci
-shrinking /nix/store/kx9hlqjb1li56cmp3a8jphw6cnf329rk-pciutils-3.6.2/lib/libpci.so.3.6.2
-gzipping man pages under /nix/store/kx9hlqjb1li56cmp3a8jphw6cnf329rk-pciutils-3.6.2/share/man/
-strip is /nix/store/ibqlkz3g28vg3xzdjdvzdll722xc0ps9-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/kx9hlqjb1li56cmp3a8jphw6cnf329rk-pciutils-3.6.2/lib  /nix/store/kx9hlqjb1li56cmp3a8jphw6cnf329rk-pciutils-3.6.2/sbin
-patching script interpreter paths in /nix/store/kx9hlqjb1li56cmp3a8jphw6cnf329rk-pciutils-3.6.2
-checking for references to /build in /nix/store/kx9hlqjb1li56cmp3a8jphw6cnf329rk-pciutils-3.6.2...
-moving /nix/store/kx9hlqjb1li56cmp3a8jphw6cnf329rk-pciutils-3.6.2/sbin/* to /nix/store/kx9hlqjb1li56cmp3a8jphw6cnf329rk-pciutils-3.6.2/bin
-/nix/store/kx9hlqjb1li56cmp3a8jphw6cnf329rk-pciutils-3.6.2
-```
+I need to disable the `compinit` call in `/etc/zshrc` because on slow devices the startup time of my shell can be remarkably decreased by calling `compinit` only in my local config
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45281
+base-commit: 90b991625b4533fe208a71f54a5ea047b4986793
