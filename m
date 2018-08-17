@@ -1,33 +1,31 @@
-From: "Javier Candeira" <javier@candeira.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtiff: bump up version for Debian patches
-Date: Fri, 17 Aug 2018 08:01:26 +0000
-Message-ID: <45213.patch.534f68c0a686@nixpkgs.nixlore.dev>
-In-Reply-To: <45213@nixpkgs.nixlore.dev>
-References: <45213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.9.1 -> 0.9.41
+Date: Fri, 17 Aug 2018 08:01:38 +0000
+Message-ID: <45209.c413789518@nixpkgs.nixlore.dev>
+In-Reply-To: <45209@nixpkgs.nixlore.dev>
+References: <45209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45213/commits/534f68c0a686386e9d4f61ac49fe4854f4e85a57
-X-GitHub-Login: candeira
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45209#issuecomment-413789518
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libtiff/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45209&attempt_id=56d6f42b-37d2-446a-85f1-016858dedfad)
 
-diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
-index c5a12432280b..d37e93e6f82f 100644
---- a/pkgs/development/libraries/libtiff/default.nix
-+++ b/pkgs/development/libraries/libtiff/default.nix
-@@ -13,8 +13,8 @@ stdenv.mkDerivation rec {
- 
-   prePatch = let
-       debian = fetchurl {
--        url = http://http.debian.net/debian/pool/main/t/tiff/tiff_4.0.9-5.debian.tar.xz;
--        sha256 = "15lwcsd46gini27akms2ngyxnwi1hs2yskrv5x2wazs5fw5ii62w";
-+        url = http://http.debian.net/debian/pool/main/t/tiff/tiff_4.0.9-6.debian.tar.xz;
-+        sha256 = "10yk5npchxscgsnd7ihd3bbbw2fxkl7ni0plm43c9q4nwp6ms52f";
-       };
-     in ''
-       tar xf ${debian}
+Attempted: jackett
+
+Partial log (click to expand)
+```
+installing
+post-installation fixup
+strip is /nix/store/251fvx4mx9q4zarbca5cciasmn66p668-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/68c17mzk6qgsnd4cb067gq6qddinc3wx-jackett-0.9.41/bin
+patching script interpreter paths in /nix/store/68c17mzk6qgsnd4cb067gq6qddinc3wx-jackett-0.9.41
+/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
+/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
+/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
+/nix/store/68c17mzk6qgsnd4cb067gq6qddinc3wx-jackett-0.9.41/share/jackett-0.9.41/install_service_macos: interpreter directive changed from "/bin/bash" to "/nix/store/hp9yq2m1i066irvasv20zr2lmj54fk9h-bash-4.4-p23/bin/bash"
+/nix/store/68c17mzk6qgsnd4cb067gq6qddinc3wx-jackett-0.9.41
+```
