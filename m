@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adapta-gtk-theme: 3.94.0.1 -> 3.94.0.92
-Date: Fri, 17 Aug 2018 14:13:51 +0000
-Message-ID: <45264.c413879254@nixpkgs.nixlore.dev>
-In-Reply-To: <45264@nixpkgs.nixlore.dev>
-References: <45264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-review: 0.4.0 -> 0.5.0
+Date: Fri, 17 Aug 2018 14:17:07 +0000
+Message-ID: <45267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45264#issuecomment-413879254
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45267
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45264&attempt_id=7fd8c517-4739-4aae-adf0-d80497d89054)
+###### Motivation for this change
 
-Attempted: adapta-gtk-theme
+In case you review @r-ryantm pull requests it is now possible to use the cachnix cache by using the `--checkout` option:
+```
+$ nix-review pr --checkout commit 44323
+```
+###### Things done
 
-Partial log (click to expand)
-```
-make[3]: Leaving directory '/build/source'
-make[2]: Leaving directory '/build/source'
-make[1]: Leaving directory '/build/source'
-glibPreFixupPhase
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/7901cswmhsdns11sm72fvvhr2ga9lqzj-adapta-gtk-theme-3.94.0.92
-strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/7901cswmhsdns11sm72fvvhr2ga9lqzj-adapta-gtk-theme-3.94.0.92
-checking for references to /build in /nix/store/7901cswmhsdns11sm72fvvhr2ga9lqzj-adapta-gtk-theme-3.94.0.92...
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45267
+base-commit: 8c43a3e828e881f0c7f49278d47a305709d4cde9
