@@ -1,36 +1,51 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "Tobias Happ" <tobias.happ@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/zsh: Adds enableGlobalCompInit option
-Date: Fri, 17 Aug 2018 21:41:32 +0000
-Message-ID: <45281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/zsh: Adds enableGlobalCompInit option
+Date: Fri, 17 Aug 2018 21:41:33 +0000
+Message-ID: <45281.patch.17876c2cf1d1@nixpkgs.nixlore.dev>
+In-Reply-To: <45281@nixpkgs.nixlore.dev>
+References: <45281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45281/commits/17876c2cf1d14dd1c0a42b1030d6ada21c899941
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-My current zsh setup requires setting the `fpath` variable in my local `~/.zshrc`. Therefore I need to run `compinit` after the `fpath` updates. I can't disable the `compinit` call without removing other zsh completion files, so I introduced `enableGlobalCompInit` for this exact purpose.
-
-I need to disable the `compinit` call in `/etc/zshrc` because on slow devices the startup time of my shell can be remarkably decreased by calling `compinit` only in my local config
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/zsh/zsh.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45281
-base-commit: 90b991625b4533fe208a71f54a5ea047b4986793
+diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
+index 42d4e1d4ada0..0ecf2945a87b 100644
+--- a/nixos/modules/programs/zsh/zsh.nix
++++ b/nixos/modules/programs/zsh/zsh.nix
+@@ -87,6 +87,19 @@ in
+         type = types.bool;
+       };
+ 
++
++      enableGlobalCompInit = mkOption {
++        default = cfg.enableCompletion;
++        description = ''
++          Enable execution of compinit call for all interactive zsh shells.
++
++          This option can be used if the user wants to extend its
++          <literal>fpath</literal> and a custom <literal>compinit</literal>
++          call in the local config is required.
++        '';
++        type = types.bool;
++      };
++
+     };
+ 
+   };
+@@ -159,7 +172,7 @@ in
+           fpath+=($p/share/zsh/site-functions $p/share/zsh/$ZSH_VERSION/functions $p/share/zsh/vendor-completions)
+         done
+ 
+-        ${optionalString cfg.enableCompletion "autoload -U compinit && compinit"}
++        ${optionalString cfg.enableGlobalCompInit "autoload -U compinit && compinit"}
+ 
+         ${cfge.interactiveShellInit}
+ 
