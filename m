@@ -1,24 +1,27 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networking.firewall.extraCommands is not of mergeable type
-Date: Fri, 17 Aug 2018 08:04:14 +0000
-Message-ID: <45024.c413790120@nixpkgs.nixlore.dev>
-In-Reply-To: <45024@nixpkgs.nixlore.dev>
-References: <45024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fflas-ffpack: Add darwin support
+Date: Fri, 17 Aug 2018 10:26:31 +0000
+Message-ID: <45013.rc210868472@nixpkgs.nixlore.dev>
+In-Reply-To: <45013.patch.8374400cecdc@nixpkgs.nixlore.dev>
+References: <45013@nixpkgs.nixlore.dev> <45013.patch.8374400cecdc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45024#issuecomment-413790120
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45013#discussion_r210868472
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is of type `lines`
-https://github.com/NixOS/nixpkgs/blob/release-18.03/nixos/modules/services/networking/firewall.nix#L463-L474
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9175,7 +9175,24 @@ with pkgs;
+> [...]
+>  
+> -  fflas-ffpack = callPackage ../development/libraries/fflas-ffpack {};
+> +  fflas-ffpack = callPackage ../development/libraries/fflas-ffpack {
+> +    # We need to use blas instead of openblas on darwin,
+> +    # see https://github.com/NixOS/nixpkgs/pull/45013.
+> +    # We need to pass a different name to --with-blas-libs 
+> +    # based on which one we use.
+> +    blas = let addLinkName = { pkg, linkName }:
 
-The problem you experience is that module system doesn't know in which order to merge your definitions. It won't merge them based on module order, because module order is irrelevant for module system.
-
-What you want is to apply ordering - `mkAfter`, `mkBefore` and generic `mkOrder` to your definitions. Example:
-
-https://github.com/NixOS/nixpkgs/blob/139924308181c0ad1b7b27d1e22e15e25b04f7ba/nixos/modules/services/networking/ssh/sshd.nix#L424
-
-I agree that error description should be more descriptive on how to solve this issue. This issue is known, https://github.com/NixOS/nixpkgs/issues/15747, but nobody have volunteered yet to work on this.
+You can just add it directly to the openblas and blas packages. `passthru` won't cause a rebuild.
