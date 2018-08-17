@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hisat2: init 2.1.0
-Date: Fri, 17 Aug 2018 12:18:25 +0000
-Message-ID: <45102.c413847803@nixpkgs.nixlore.dev>
-In-Reply-To: <45102@nixpkgs.nixlore.dev>
-References: <45102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eccodes: 2.8.0 -> 2.8.2
+Date: Fri, 17 Aug 2018 12:21:10 +0000
+Message-ID: <45251.c413848557@nixpkgs.nixlore.dev>
+In-Reply-To: <45251@nixpkgs.nixlore.dev>
+References: <45251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45102#issuecomment-413847803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45251#issuecomment-413848557
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45102&attempt_id=5f162021-903f-4206-a650-d647740707d0)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45251&attempt_id=cec46a9a-98b7-4d3c-8724-bbf63ef8c42a)
 
-Attempted: hisat2
+Attempted: eccodes
 
 Partial log (click to expand)
 ```
-/nix/store/f53k9kdp52b0dfwqcpl5zhfabynl6zr3-hisat2-2.1.0/bin/hisatgenotype_extract_reads.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/9qjc0d5557h3dkpsvfq98b2k96lnb6pw-python-2.7.15/bin/python"
-/nix/store/f53k9kdp52b0dfwqcpl5zhfabynl6zr3-hisat2-2.1.0/bin/hisat2_extract_splice_sites.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/9qjc0d5557h3dkpsvfq98b2k96lnb6pw-python-2.7.15/bin/python"
-/nix/store/f53k9kdp52b0dfwqcpl5zhfabynl6zr3-hisat2-2.1.0/bin/hisat2_extract_exons.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/9qjc0d5557h3dkpsvfq98b2k96lnb6pw-python-2.7.15/bin/python"
-/nix/store/f53k9kdp52b0dfwqcpl5zhfabynl6zr3-hisat2-2.1.0/bin/hisat2-build: interpreter directive changed from "/usr/bin/env python" to "/nix/store/9qjc0d5557h3dkpsvfq98b2k96lnb6pw-python-2.7.15/bin/python"
-/nix/store/f53k9kdp52b0dfwqcpl5zhfabynl6zr3-hisat2-2.1.0/bin/hisatgenotype_extract_vars.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/9qjc0d5557h3dkpsvfq98b2k96lnb6pw-python-2.7.15/bin/python"
-/nix/store/f53k9kdp52b0dfwqcpl5zhfabynl6zr3-hisat2-2.1.0/bin/hisat2_extract_snps_haplotypes_UCSC.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/9qjc0d5557h3dkpsvfq98b2k96lnb6pw-python-2.7.15/bin/python"
-/nix/store/f53k9kdp52b0dfwqcpl5zhfabynl6zr3-hisat2-2.1.0/bin/hisatgenotype_locus.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/9qjc0d5557h3dkpsvfq98b2k96lnb6pw-python-2.7.15/bin/python"
-/nix/store/f53k9kdp52b0dfwqcpl5zhfabynl6zr3-hisat2-2.1.0/bin/extract_splice_sites.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/9qjc0d5557h3dkpsvfq98b2k96lnb6pw-python-2.7.15/bin/python"
-checking for references to /build in /nix/store/f53k9kdp52b0dfwqcpl5zhfabynl6zr3-hisat2-2.1.0...
-/nix/store/f53k9kdp52b0dfwqcpl5zhfabynl6zr3-hisat2-2.1.0
+-- Installing: /nix/store/h2pbias1xc4p7r9497pzxrcahnws1myz-eccodes-2.8.2/share/eccodes/ifs_samples/grib1_mlgrib2_ieee64/sh_ml_grib2.tmpl
+-- Installing: /nix/store/h2pbias1xc4p7r9497pzxrcahnws1myz-eccodes-2.8.2/share/eccodes/ifs_samples/grib1_mlgrib2_ieee64/sh_pl_grib1.tmpl
+-- Installing: /nix/store/h2pbias1xc4p7r9497pzxrcahnws1myz-eccodes-2.8.2/share/eccodes/ifs_samples/grib1_mlgrib2_ieee64/sh_pl_grib2.tmpl
+-- Installing: /nix/store/h2pbias1xc4p7r9497pzxrcahnws1myz-eccodes-2.8.2/share/eccodes/ifs_samples/grib1_mlgrib2_ieee64/sh_sfc_grib1.tmpl
+-- Installing: /nix/store/h2pbias1xc4p7r9497pzxrcahnws1myz-eccodes-2.8.2/share/eccodes/ifs_samples/grib1_mlgrib2_ieee64/sh_sfc_grib2.tmpl
+post-installation fixup
+strip is /nix/store/251fvx4mx9q4zarbca5cciasmn66p668-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/h2pbias1xc4p7r9497pzxrcahnws1myz-eccodes-2.8.2/lib  /nix/store/h2pbias1xc4p7r9497pzxrcahnws1myz-eccodes-2.8.2/bin
+patching script interpreter paths in /nix/store/h2pbias1xc4p7r9497pzxrcahnws1myz-eccodes-2.8.2
+/nix/store/h2pbias1xc4p7r9497pzxrcahnws1myz-eccodes-2.8.2/bin/bufr_filter: interpreter directive changed from "/bin/sh" to "/nix/store/hp9yq2m1i066irvasv20zr2lmj54fk9h-bash-4.4-p23/bin/sh"
 ```
