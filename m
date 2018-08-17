@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix neovim PYTHONPATH handling
-Date: Fri, 17 Aug 2018 14:53:31 +0000
-Message-ID: <43388.c413891474@nixpkgs.nixlore.dev>
-In-Reply-To: <43388@nixpkgs.nixlore.dev>
-References: <43388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gsignond: init at 1.0.7
+Date: Fri, 17 Aug 2018 17:08:21 +0000
+Message-ID: <43133.c413929706@nixpkgs.nixlore.dev>
+In-Reply-To: <43133@nixpkgs.nixlore.dev>
+References: <43133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43388#issuecomment-413891474
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#issuecomment-413929706
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @FRidh
+We will also need a NixOS module for this.
