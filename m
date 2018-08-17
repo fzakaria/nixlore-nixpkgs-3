@@ -1,27 +1,31 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oracle-instantclient: fixes dylib rpath on macos
-Date: Fri, 17 Aug 2018 23:42:49 +0000
-Message-ID: <45157.rc211054623@nixpkgs.nixlore.dev>
-In-Reply-To: <45157.rc210748568@nixpkgs.nixlore.dev>
-References: <45157@nixpkgs.nixlore.dev> <45157.rc210748568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmsgpack: 2.1.5 -> 3.0.1
+Date: Fri, 17 Aug 2018 23:54:44 +0000
+Message-ID: <45283.c414014992@nixpkgs.nixlore.dev>
+In-Reply-To: <45283@nixpkgs.nixlore.dev>
+References: <45283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45157#discussion_r211054623
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45283#issuecomment-414014992
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/oracle-instantclient/default.nix b/pkgs/development/libraries/oracle-instantclient/default.nix
-> @@ -24,37 +26,44 @@ let
-> [...]
->  
->    installPhase = ''
->      mkdir -p "$out/"{bin,include,lib,"share/java","share/${name}/demo/"}
-> -
->      install -Dm755 {sqlplus,adrci,genezi} $out/bin
-> +    ${optionalString stdenv.isDarwin ''
-> +      for exe in "$out/bin/"* ; do
-> +        install_name_tool -add_rpath "$out/lib" "$exe"
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45283&attempt_id=d67c2c60-6d89-4a6a-9848-9e5a9f09e74c)
 
-@mikemckibben I see, changing the LC_LOAD_DYLIB to use absolute paths instead would be nicer IMHO but this works. `fixDarwinDylibNames` does indeed only handle dylibs and since this isn't built from source we can't fix the rpath referrences before the binaries are linked against the libraries, that would have made this unnecessary.
+Attempted: libmsgpack
+
+Partial log (click to expand)
+```
+-- Installing: /nix/store/0ml48048vsjvcpn6jpyhs913g1zas7kv-libmsgpack-3.0.1/lib/cmake/msgpack/msgpack-targets-release.cmake
+-- Installing: /nix/store/0ml48048vsjvcpn6jpyhs913g1zas7kv-libmsgpack-3.0.1/lib/cmake/msgpack/msgpack-config.cmake
+-- Installing: /nix/store/0ml48048vsjvcpn6jpyhs913g1zas7kv-libmsgpack-3.0.1/lib/cmake/msgpack/msgpack-config-version.cmake
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/0ml48048vsjvcpn6jpyhs913g1zas7kv-libmsgpack-3.0.1
+shrinking /nix/store/0ml48048vsjvcpn6jpyhs913g1zas7kv-libmsgpack-3.0.1/lib/libmsgpackc.so.2.0.0
+strip is /nix/store/4md2i310zklkkl5j41yw70gcwgn4kav5-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/0ml48048vsjvcpn6jpyhs913g1zas7kv-libmsgpack-3.0.1/lib
+patching script interpreter paths in /nix/store/0ml48048vsjvcpn6jpyhs913g1zas7kv-libmsgpack-3.0.1
+checking for references to /build in /nix/store/0ml48048vsjvcpn6jpyhs913g1zas7kv-libmsgpack-3.0.1...
+```
