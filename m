@@ -1,31 +1,24 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "shmish111" <shmish111@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "nixos: rename system.{stateVersion,defaultChannel} -> system.nixos.\1"
-Date: Fri, 17 Aug 2018 10:51:59 +0000
-Message-ID: <44107.c413829567@nixpkgs.nixlore.dev>
-In-Reply-To: <44107@nixpkgs.nixlore.dev>
-References: <44107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/curator: init elasticsearch curator
+Date: Fri, 17 Aug 2018 11:16:19 +0000
+Message-ID: <44340.c413834468@nixpkgs.nixlore.dev>
+In-Reply-To: <44340@nixpkgs.nixlore.dev>
+References: <44340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44107#issuecomment-413829567
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44340#issuecomment-413834468
+X-GitHub-Login: shmish111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat
+@basvandijk I have squashed. Also, I can't get the test passing on `master` so I can't really do anything until I do that. 
 
-By that logic nothing should be changed unless it has some deep technical reason. Personally, I think order > chaos, nixpkgs has enough of chaos already, since option naming influences documentation directly I think saner option names are a must.
+```
+uname -a
+Linux ip-10-0-4-156.us-east-2.compute.internal 4.14.32 #1-NixOS SMP Sat Mar 31 16:10:43 UTC 2018 x86_64 GNU/Linux
 
-@dezgeg
+nix-build nixos/tests/elk.nix
+```
 
-> through the RFC process
-
-Yay! RFC Bingo!
-
-Let me remind you that there's not a single one accepted technical RFC, and RFC's get less reviewers on average than similarly long-standing PRs.
-
-If you search stalled and closed PRs with "RFC" text in them you'll find that there's like a whole lot of very cool ones. (I often feel that I just need to bite the bullet and cleanup and publish SLNOS branch that adopts them, but then I get lazy.)
-
-> ... reverts seem to be the only counter to this current trend where anybody can break existing stuff ...
-
-Right. But does that actually happen? Do those people really break stuff intentionally? Did _the PR in question_ break anything? I don't think so.
+This fails to connect to elasticsearch. It seems that elasticsearch has failed to start but I can't work out how to debug in order to find out why.
