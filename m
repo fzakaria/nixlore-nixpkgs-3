@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icdiff: 1.9.1 -> 1.9.3
-Date: Fri, 17 Aug 2018 08:14:30 +0000
-Message-ID: <45214.c413792451@nixpkgs.nixlore.dev>
-In-Reply-To: <45214@nixpkgs.nixlore.dev>
-References: <45214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: added groups kvm, render
+Date: Fri, 17 Aug 2018 08:15:23 +0000
+Message-ID: <45083.c413792641@nixpkgs.nixlore.dev>
+In-Reply-To: <45083@nixpkgs.nixlore.dev>
+References: <45083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45214#issuecomment-413792451
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45083#issuecomment-413792641
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45214&attempt_id=51b23cf9-6757-41bb-b1bd-a5ae658052dd)
-
-Attempted: icdiff
-
-Partial log (click to expand)
-```
-reading manifest file 'icdiff.egg-info/SOURCES.txt'
-reading manifest template 'MANIFEST.in'
-writing manifest file 'icdiff.egg-info/SOURCES.txt'
-running build_ext
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/3cgc62nc59gcva08p6f196cm5bjknnfd-icdiff-1.9.3
-```
+Yeah I agree, there's no real pressure for writing the test. Just something handy to have when we update systemd the next time, but that's likely not going to happen in months.
