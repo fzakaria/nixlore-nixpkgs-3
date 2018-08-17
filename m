@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirp: 20180707 -> 20180815
-Date: Fri, 17 Aug 2018 13:44:07 +0000
-Message-ID: <45259.c413870456@nixpkgs.nixlore.dev>
-In-Reply-To: <45259@nixpkgs.nixlore.dev>
-References: <45259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smartgithg: 17.1.4 -> 18.1.4
+Date: Fri, 17 Aug 2018 13:46:01 +0000
+Message-ID: <45250.rc210913786@nixpkgs.nixlore.dev>
+In-Reply-To: <45250.rc210905126@nixpkgs.nixlore.dev>
+References: <45250@nixpkgs.nixlore.dev> <45250.rc210905126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45259#issuecomment-413870456
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45250#discussion_r210913786
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45259&attempt_id=d88b1894-4670-4d5d-9fe2-960cb3395a75)
+> diff --git a/pkgs/applications/version-management/smartgithg/default.nix b/pkgs/applications/version-management/smartgithg/default.nix
+> @@ -37,6 +37,8 @@ stdenv.mkDerivation rec {
+>      mkdir -pv ${pkg_path}
+>      # unpacking should have produced a dir named 'smartgit'
+>      cp -a smartgit/* ${pkg_path}
+> +    # prevent using packaged jre
+> +    mv ${pkg_path}/jre/bin/java ${pkg_path}/jre/bin/java-unused
 
-Attempted: chirp
-
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/9f094sgqbg3pl9azikqzplq7fi5g0n7c-chirp-daily-20180815
-strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9f094sgqbg3pl9azikqzplq7fi5g0n7c-chirp-daily-20180815/bin
-patching script interpreter paths in /nix/store/9f094sgqbg3pl9azikqzplq7fi5g0n7c-chirp-daily-20180815
-/nix/store/9f094sgqbg3pl9azikqzplq7fi5g0n7c-chirp-daily-20180815/share/chirp/chirpw: interpreter directive changed from "/usr/bin/env python" to "/nix/store/9qjc0d5557h3dkpsvfq98b2k96lnb6pw-python-2.7.15/bin/python"
-/nix/store/9f094sgqbg3pl9azikqzplq7fi5g0n7c-chirp-daily-20180815/share/chirp/rpttool: interpreter directive changed from "/usr/bin/env python" to "/nix/store/9qjc0d5557h3dkpsvfq98b2k96lnb6pw-python-2.7.15/bin/python"
-checking for references to /build in /nix/store/9f094sgqbg3pl9azikqzplq7fi5g0n7c-chirp-daily-20180815...
-/nix/store/9f094sgqbg3pl9azikqzplq7fi5g0n7c-chirp-daily-20180815
-```
+Yes, the whole `jre/` directory can be removed. I will update it.
