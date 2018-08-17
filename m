@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.9.1 -> 0.9.41
-Date: Fri, 17 Aug 2018 08:01:38 +0000
-Message-ID: <45209.c413789518@nixpkgs.nixlore.dev>
-In-Reply-To: <45209@nixpkgs.nixlore.dev>
-References: <45209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gdm: 2.28.2 -> 2.28.3
+Date: Fri, 17 Aug 2018 08:01:54 +0000
+Message-ID: <45207.c413789587@nixpkgs.nixlore.dev>
+In-Reply-To: <45207@nixpkgs.nixlore.dev>
+References: <45207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45209#issuecomment-413789518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45207#issuecomment-413789587
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45209&attempt_id=56d6f42b-37d2-446a-85f1-016858dedfad)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45207&attempt_id=ef51be01-56c4-4eab-a6be-0a182afcf2a8)
 
-Attempted: jackett
+Attempted: tests.gnome3-gdm
 
 Partial log (click to expand)
 ```
-installing
-post-installation fixup
-strip is /nix/store/251fvx4mx9q4zarbca5cciasmn66p668-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/68c17mzk6qgsnd4cb067gq6qddinc3wx-jackett-0.9.41/bin
-patching script interpreter paths in /nix/store/68c17mzk6qgsnd4cb067gq6qddinc3wx-jackett-0.9.41
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/68c17mzk6qgsnd4cb067gq6qddinc3wx-jackett-0.9.41/share/jackett-0.9.41/install_service_macos: interpreter directive changed from "/bin/bash" to "/nix/store/hp9yq2m1i066irvasv20zr2lmj54fk9h-bash-4.4-p23/bin/bash"
-/nix/store/68c17mzk6qgsnd4cb067gq6qddinc3wx-jackett-0.9.41
+machine: running command: sync
+machine# [  283.639042] rtkit-daemon[1055]: Successfully made thread 1054 of process 1054 (/nix/store/vs5hzkqgcxwwy76rcc66027w9cln6a7w-pulseaudio-12.2/bin/pulseaudio) owned by 'alice' high priority at nice level -11.
+machine# [  283.672359] rtkit-daemon[1055]: Supervising 1 threads of 1 processes of 1 users.
+machine: exit status 0
+test script finished in 288.03s
+cleaning up
+killing machine (pid 600)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/cmbvqam3gy16ffklr6hs7c8m403764wh-vm-test-run-gnome3-gdm
 ```
