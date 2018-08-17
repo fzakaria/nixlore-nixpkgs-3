@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mariadb: 10.2.16 -> 10.2.17
-Date: Fri, 17 Aug 2018 07:11:37 +0000
-Message-ID: <45199.c413778598@nixpkgs.nixlore.dev>
-In-Reply-To: <45199@nixpkgs.nixlore.dev>
-References: <45199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmbim: 1.16.0 -> 1.16.2
+Date: Fri, 17 Aug 2018 07:12:39 +0000
+Message-ID: <45201.c413778784@nixpkgs.nixlore.dev>
+In-Reply-To: <45201@nixpkgs.nixlore.dev>
+References: <45201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45199#issuecomment-413778598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45201#issuecomment-413778784
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45199&attempt_id=32a350f9-e8b2-41e1-ac37-5a672ed98b46)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45201&attempt_id=bbacc17a-ae47-44a8-a1bc-07a0849a7d7e)
 
-Attempted: mariadb
+Attempted: libmbim
 
 Partial log (click to expand)
 ```
-/nix/store/b2swk93dczz4yi5dxr03r71vig4c90j4-mariadb-10.2.17/bin/galera_new_cluster: interpreter directive changed from "/bin/sh" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/sh"
-/nix/store/b2swk93dczz4yi5dxr03r71vig4c90j4-mariadb-10.2.17/bin/mariadb-service-convert: interpreter directive changed from "/bin/bash" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/bash"
-/nix/store/b2swk93dczz4yi5dxr03r71vig4c90j4-mariadb-10.2.17/bin/wsrep_sst_mysqldump: interpreter directive changed from "/bin/bash -ue" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/bash -ue"
-/nix/store/b2swk93dczz4yi5dxr03r71vig4c90j4-mariadb-10.2.17/bin/wsrep_sst_xtrabackup-v2: interpreter directive changed from "/bin/bash -ue" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/bash -ue"
-/nix/store/b2swk93dczz4yi5dxr03r71vig4c90j4-mariadb-10.2.17/bin/mysql_secure_installation: interpreter directive changed from "/bin/sh" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/sh"
-/nix/store/b2swk93dczz4yi5dxr03r71vig4c90j4-mariadb-10.2.17/bin/msql2mysql: interpreter directive changed from "/bin/sh" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/sh"
-/nix/store/b2swk93dczz4yi5dxr03r71vig4c90j4-mariadb-10.2.17/bin/wsrep_sst_rsync: interpreter directive changed from "/bin/sh -ue" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/sh -ue"
-/nix/store/b2swk93dczz4yi5dxr03r71vig4c90j4-mariadb-10.2.17/bin/wsrep_sst_mariabackup: interpreter directive changed from "/bin/bash -ue" to "/nix/store/56nrxy58wbhvs2sy3rir1jqa68p0kkm5-bash-4.4-p23/bin/bash -ue"
-checking for references to /build in /nix/store/b2swk93dczz4yi5dxr03r71vig4c90j4-mariadb-10.2.17...
-/nix/store/b2swk93dczz4yi5dxr03r71vig4c90j4-mariadb-10.2.17
+strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/z9nflq009ibz5j8mg30lllv7iry42rrf-libmbim-1.16.2-dev/lib
+patching script interpreter paths in /nix/store/z9nflq009ibz5j8mg30lllv7iry42rrf-libmbim-1.16.2-dev
+checking for references to /build in /nix/store/z9nflq009ibz5j8mg30lllv7iry42rrf-libmbim-1.16.2-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/ga0ivvf33dk8rcqhhm8h83lys1w3131x-libmbim-1.16.2-man
+gzipping man pages under /nix/store/ga0ivvf33dk8rcqhhm8h83lys1w3131x-libmbim-1.16.2-man/share/man/
+strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/ga0ivvf33dk8rcqhhm8h83lys1w3131x-libmbim-1.16.2-man
+checking for references to /build in /nix/store/ga0ivvf33dk8rcqhhm8h83lys1w3131x-libmbim-1.16.2-man...
+/nix/store/6xkasfs7aykpk05z17szqfq087kkgk3p-libmbim-1.16.2
 ```
