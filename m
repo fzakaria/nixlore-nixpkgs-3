@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: allow version 1.11 on Darwin
-Date: Fri, 17 Aug 2018 00:47:56 +0000
-Message-ID: <45162.c413725473@nixpkgs.nixlore.dev>
-In-Reply-To: <45162@nixpkgs.nixlore.dev>
-References: <45162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghc: Use 8.2.2 binary for boot, no parallel builds on aarch64.
+Date: Fri, 17 Aug 2018 01:20:35 +0000
+Message-ID: <45166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45162#issuecomment-413725473
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45166
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45162&attempt_id=c896a886-5a84-418e-9389-fbd93bdea9fb)
+###### Motivation for this change
+GHC 8.2.1 is rather broken. Upstream's build system actually complains if you attempt to build with it (see [this bug](https://ghc.haskell.org/trac/ghc/ticket/15281)). This is especially true of aarch64. It would be nice to bootstrap with upstream's binary 8.2.2 instead.
 
-Attempted: gdal
+[This bug](https://ghc.haskell.org/trac/ghc/ticket/15449) also severely affects GHC on aarch64, and without disabling parallel building GHC is next to useless on that platform. Until a fix for that bug makes it into a release, it would be better to disable parallel builds on aarch64.
 
-Partial log (click to expand)
-```
-     VOIDP key                       /* IN: object to add to the list */
-     ^~~~~
-/build/hdf-4.2.14/hdf/src/tbbt.h:219:36: error: unknown type name 'VOIDP'
-                 (TBBT_TREE * tree, VOIDP key, TBBT_NODE ** pp);
-                                    ^~~~~
-/build/hdf-4.2.14/hdf/src/hchunks.h:206:10: error: unknown type name 'int32'; did you mean 'int'?
-          int32 *orig_size  /* OUT: size of non-compressed data */);
-building of '/nix/store/nq55f8bi0mrqj4b0gixdw633ycfv606a-hdf-4.2.14.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/32hvi7zjxz3wfym22fs7cqqxw1f9rhcn-gdal-2.3.1.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/32hvi7zjxz3wfym22fs7cqqxw1f9rhcn-gdal-2.3.1.drv' failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45166
+base-commit: 8395f9aa85e621c076334a67d814de8221ce7983
