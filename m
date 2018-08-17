@@ -1,22 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] gsignond: init at 1.0.7
-Date: Fri, 17 Aug 2018 17:58:01 +0000
-Message-ID: <43133.rc210987282@nixpkgs.nixlore.dev>
-In-Reply-To: <43133.patch.1917c7de875b@nixpkgs.nixlore.dev>
-References: <43133@nixpkgs.nixlore.dev> <43133.patch.1917c7de875b@nixpkgs.nixlore.dev>
+Date: Fri, 17 Aug 2018 18:03:37 +0000
+Message-ID: <43133.rc210988714@nixpkgs.nixlore.dev>
+In-Reply-To: <43133.rc210986553@nixpkgs.nixlore.dev>
+References: <43133@nixpkgs.nixlore.dev> <43133.rc210986553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#discussion_r210987282
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#discussion_r210988714
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gsignond/wrapper.nix b/pkgs/development/libraries/gsignond/wrapper.nix
-> @@ -0,0 +1,26 @@
-> +{ stdenv, makeWrapper, symlinkJoin, gsignond, gsignondPlugins, plugins ? null}:
-> +
-> +let
-> +  allPlugins = stdenv.lib.filter (pkg: builtins.isAttrs pkg && pkg.type == "derivation" && !false) (stdenv.lib.attrValues gsignondPlugins);
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12464,6 +12466,19 @@ with pkgs;
+>  
+>    zziplib = callPackage ../development/libraries/zziplib { };
+>  
+> +  gsignond = callPackage ../development/libraries/gsignond { };
 
-`&& !false`?
+I thought of that, but I really wanted to just get going :). 
+I think it would be cleaner too.
