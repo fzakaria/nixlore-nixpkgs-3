@@ -1,19 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Fix gi vte haskell pkg
-Date: Fri, 17 Aug 2018 16:55:58 +0000
-Message-ID: <44529.c413926479@nixpkgs.nixlore.dev>
-In-Reply-To: <44529@nixpkgs.nixlore.dev>
-References: <44529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "nixos: rename system.{stateVersion,defaultChannel} -> system.nixos.\1"
+Date: Fri, 17 Aug 2018 19:21:56 +0000
+Message-ID: <44107.c413964838@nixpkgs.nixlore.dev>
+In-Reply-To: <44107@nixpkgs.nixlore.dev>
+References: <44107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44529#issuecomment-413926479
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44107#issuecomment-413964838
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar wrote:
+>Let me remind you that there's not a single one accepted technical RFC, and RFC's get less reviewers on average than similarly long-standing PRs.
 
-> Would not it be better to add `vte-2.91` to https://github.com/NixOS/cabal2nix/blob/master/src/Distribution/Nixpkgs/Haskell/FromCabal/Name.hs?
+Fortunately, by now that has stopped being formally true.
 
-That would be a good solution in principle, but unfortunately that name lookup returns a simple identifier (like `vte`), not a binding (like `vte = gnome3.vte`). Therefore, we cannot map to `gnome3.vte` at this place. It would be nice if we could, but alas that's not how the code currently works.
+But yes, I agree that recommending to put option naming into RFC process is can lead either to nothing or to the RFC process being even harder to clean up and push forward (because of mixed scale). We have bigger (literally) things to put there…
