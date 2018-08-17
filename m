@@ -1,65 +1,31 @@
-From: "jasoncarr0" <jasoncarr0@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nodePackages.elm-test: No such file or directory
-Date: Fri, 17 Aug 2018 21:37:47 +0000
-Message-ID: <45280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pciutils: 3.6.1 -> 3.6.2
+Date: Fri, 17 Aug 2018 21:39:44 +0000
+Message-ID: <45175.c413995068@nixpkgs.nixlore.dev>
+In-Reply-To: <45175@nixpkgs.nixlore.dev>
+References: <45175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45280
-X-GitHub-Login: jasoncarr0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45175#issuecomment-413995068
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45175&attempt_id=2afbe823-ed27-47e2-855f-6a53790a1262)
 
-The elm-test package in nodePackages
+Attempted: pciutils
 
-### Steps to reproduce
-
-Via nixpkgs:
+Partial log (click to expand)
 ```
-$ nix run nixpkgs.elmPackages.elm nixpkgs.nodePackages.elm-test
-$ elm-test init
-$ elm-test
-Success! Compiled 54 modules.                                       
-Successfully generated /dev/null
-Unhandled exception while running the tests: { Error: spawn /nix/store/rll733jmgykq2sxrjbjgsm8hy6wzpsv8-node-elm-test-0.18.12/lib/node_modules/elm-test/bin/elm-interface-to-json ENOENT
-    at exports._errnoException (util.js:1020:11)
-    at Process.ChildProcess._handle.onexit (internal/child_process.js:197:32)
-    at onErrorNT (internal/child_process.js:376:16)
-    at _combinedTickCallback (internal/process/next_tick.js:80:11)
-    at process._tickCallback (internal/process/next_tick.js:104:9)
-  code: 'ENOENT',
-  errno: 'ENOENT',
-  syscall: 'spawn /nix/store/rll733jmgykq2sxrjbjgsm8hy6wzpsv8-node-elm-test-0.18.12/lib/node_modules/elm-test/bin/elm-interface-to-json',
-  path: '/nix/store/rll733jmgykq2sxrjbjgsm8hy6wzpsv8-node-elm-test-0.18.12/lib/node_modules/elm-test/bin/elm-interface-to-json',
-  spawnargs: [ '--path', '/home/example/empty/tests' ] }
+shrinking /nix/store/kx9hlqjb1li56cmp3a8jphw6cnf329rk-pciutils-3.6.2/sbin/setpci
+shrinking /nix/store/kx9hlqjb1li56cmp3a8jphw6cnf329rk-pciutils-3.6.2/sbin/lspci
+shrinking /nix/store/kx9hlqjb1li56cmp3a8jphw6cnf329rk-pciutils-3.6.2/lib/libpci.so.3.6.2
+gzipping man pages under /nix/store/kx9hlqjb1li56cmp3a8jphw6cnf329rk-pciutils-3.6.2/share/man/
+strip is /nix/store/ibqlkz3g28vg3xzdjdvzdll722xc0ps9-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/kx9hlqjb1li56cmp3a8jphw6cnf329rk-pciutils-3.6.2/lib  /nix/store/kx9hlqjb1li56cmp3a8jphw6cnf329rk-pciutils-3.6.2/sbin
+patching script interpreter paths in /nix/store/kx9hlqjb1li56cmp3a8jphw6cnf329rk-pciutils-3.6.2
+checking for references to /build in /nix/store/kx9hlqjb1li56cmp3a8jphw6cnf329rk-pciutils-3.6.2...
+moving /nix/store/kx9hlqjb1li56cmp3a8jphw6cnf329rk-pciutils-3.6.2/sbin/* to /nix/store/kx9hlqjb1li56cmp3a8jphw6cnf329rk-pciutils-3.6.2/bin
+/nix/store/kx9hlqjb1li56cmp3a8jphw6cnf329rk-pciutils-3.6.2
 ```
-
-Similar results follow from npm install. 
-
-
-## Technical details
-
-The elm-interface-to-json binary installed via npm does not work with NixOS.
-After installing via `npm install`, similar issues arise. The issue was fixed for me by deleting the elm-interface-to-json binary in node_modules/elm-test/bin, and instead linking the copy from the nix store (from elmPackages).
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.56, NixOS, 18.03.132915.d6c6c7fcec6 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.03.132915.d6c6c7fcec6"`
- - channels(jason): `"bleeding-edge, temp-pijul-0.10, unstable-18.09pre147850.2428f5dda13"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
-
-## Proposed fix
-
-Move elm-test into elmPackages, build it against existing elm-interface-to-json.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/45280
