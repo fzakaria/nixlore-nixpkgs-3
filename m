@@ -1,15 +1,16 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/libvirtd: add option to run qemu as non-root
-Date: Wed, 15 Aug 2018 09:03:44 +0000
-Message-ID: <37281.c413138163@nixpkgs.nixlore.dev>
-In-Reply-To: <37281@nixpkgs.nixlore.dev>
-References: <37281@nixpkgs.nixlore.dev>
+Subject: Re: jetbrains.rider: debug mode doesn't work cause of hard-coded path to 'stat'
+Date: Fri, 17 Aug 2018 12:11:11 +0000
+Message-ID: <37251.c413845963@nixpkgs.nixlore.dev>
+In-Reply-To: <37251@nixpkgs.nixlore.dev>
+References: <37251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37281#issuecomment-413138163
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37251#issuecomment-413845963
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-haha right but doesn't look like a long term solution. some other modules allows to specify user/group so that might be better ?
+According to upstream this is fixed  in	2018.2 EAP8 182.4231.90
+Did anyone try with this version?
