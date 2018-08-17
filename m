@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expat: 2.2.5 -> 2.2.6
+Subject: Re: [PATCH 0/1] fanficfare: 2.27.0 -> 2.28.0
 Date: Fri, 17 Aug 2018 11:00:59 +0000
-Message-ID: <45237.c413831318@nixpkgs.nixlore.dev>
-In-Reply-To: <45237@nixpkgs.nixlore.dev>
-References: <45237@nixpkgs.nixlore.dev>
+Message-ID: <45238.c413831316@nixpkgs.nixlore.dev>
+In-Reply-To: <45238@nixpkgs.nixlore.dev>
+References: <45238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45237#issuecomment-413831318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45238#issuecomment-413831316
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45237&attempt_id=b4a9a6e8-a4c8-44fa-b66c-1201b120cb76)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45238&attempt_id=aef20224-e825-41ad-acbc-7f75855566a3)
 
-Attempted: expat
+Attempted: fanficfare
 
 Partial log (click to expand)
 ```
-post-installation fixup
-Patching '/nix/store/s9hyz5g0yf5sf1lwp6x8yywfis10kbax-expat-2.2.6-dev/lib/pkgconfig/expat.pc' includedir to output /nix/store/s9hyz5g0yf5sf1lwp6x8yywfis10kbax-expat-2.2.6-dev
-strip is /nix/store/251fvx4mx9q4zarbca5cciasmn66p668-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/r4f8pym7mx4rysakhsrfmpmakmg6bd5q-expat-2.2.6/lib
-patching script interpreter paths in /nix/store/r4f8pym7mx4rysakhsrfmpmakmg6bd5q-expat-2.2.6
-gzipping man pages under /nix/store/s9hyz5g0yf5sf1lwp6x8yywfis10kbax-expat-2.2.6-dev/share/man/
-strip is /nix/store/251fvx4mx9q4zarbca5cciasmn66p668-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/s9hyz5g0yf5sf1lwp6x8yywfis10kbax-expat-2.2.6-dev/lib  /nix/store/s9hyz5g0yf5sf1lwp6x8yywfis10kbax-expat-2.2.6-dev/bin
-patching script interpreter paths in /nix/store/s9hyz5g0yf5sf1lwp6x8yywfis10kbax-expat-2.2.6-dev
-/nix/store/r4f8pym7mx4rysakhsrfmpmakmg6bd5q-expat-2.2.6
+writing entry points to FanFicFare.egg-info/entry_points.txt
+reading manifest file 'FanFicFare.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'FanFicFare.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
 ```
