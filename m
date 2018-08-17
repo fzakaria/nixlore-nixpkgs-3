@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psmisc: 23.1 -> 23.2
-Date: Fri, 17 Aug 2018 02:33:28 +0000
-Message-ID: <45169.c413740178@nixpkgs.nixlore.dev>
-In-Reply-To: <45169@nixpkgs.nixlore.dev>
-References: <45169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgbouncer: 1.8.1 -> 1.9.0
+Date: Fri, 17 Aug 2018 02:33:30 +0000
+Message-ID: <45168.c413740182@nixpkgs.nixlore.dev>
+In-Reply-To: <45168@nixpkgs.nixlore.dev>
+References: <45168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45169#issuecomment-413740178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45168#issuecomment-413740182
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45169&attempt_id=bc5d3ae9-5578-4ad2-aea5-d848df6bcabd)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45168&attempt_id=c2883134-d519-4287-9631-2a0417384f45)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: psmisc
+Attempted: pgbouncer
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+     INSTALL  doc/pgbouncer.5 /nix/store/qqz6ybkqcm14q1740bhd4n4gv0lqyljl-pgbouncer-1.9.0/share/man/man5
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/qqz6ybkqcm14q1740bhd4n4gv0lqyljl-pgbouncer-1.9.0
+shrinking /nix/store/qqz6ybkqcm14q1740bhd4n4gv0lqyljl-pgbouncer-1.9.0/bin/pgbouncer
+gzipping man pages under /nix/store/qqz6ybkqcm14q1740bhd4n4gv0lqyljl-pgbouncer-1.9.0/share/man/
+strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/qqz6ybkqcm14q1740bhd4n4gv0lqyljl-pgbouncer-1.9.0/bin
+patching script interpreter paths in /nix/store/qqz6ybkqcm14q1740bhd4n4gv0lqyljl-pgbouncer-1.9.0
+checking for references to /build in /nix/store/qqz6ybkqcm14q1740bhd4n4gv0lqyljl-pgbouncer-1.9.0...
+/nix/store/qqz6ybkqcm14q1740bhd4n4gv0lqyljl-pgbouncer-1.9.0
 ```
