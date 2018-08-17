@@ -1,27 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fflas-ffpack: Add darwin support
-Date: Fri, 17 Aug 2018 10:26:52 +0000
-Message-ID: <45013.rc210868536@nixpkgs.nixlore.dev>
-In-Reply-To: <45013.patch.8374400cecdc@nixpkgs.nixlore.dev>
-References: <45013@nixpkgs.nixlore.dev> <45013.patch.8374400cecdc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] indicator-application-gtk3: 12.10.0 -> 12.10.1
+Date: Fri, 17 Aug 2018 12:19:58 +0000
+Message-ID: <45052.c413848215@nixpkgs.nixlore.dev>
+In-Reply-To: <45052@nixpkgs.nixlore.dev>
+References: <45052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45013#discussion_r210868536
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45052#issuecomment-413848215
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/fflas-ffpack/default.nix b/pkgs/development/libraries/fflas-ffpack/default.nix
-> @@ -1,28 +1,35 @@
-> [...]
-> -  buildInputs = [ givaro openblas];
-> +
-> +  buildInputs = [ givaro blas ];
-> +
->    configureFlags = [
-> -    "--with-blas-libs=-lopenblas"
-> -    "--with-lapack-libs=-lopenblas"
-> +    "--with-blas-libs=-l${blas.passthru.linkName}"
-
-Not 100% sure on this but you should be able to just do `blas.linkName`.
+@jtojnar All done here I think
