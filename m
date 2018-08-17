@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkwave: 3.3.92 -> 3.3.93
-Date: Fri, 17 Aug 2018 09:21:05 +0000
-Message-ID: <45220.c413808874@nixpkgs.nixlore.dev>
-In-Reply-To: <45220@nixpkgs.nixlore.dev>
-References: <45220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grails: 3.3.6 -> 3.3.8
+Date: Fri, 17 Aug 2018 09:21:26 +0000
+Message-ID: <45221.c413808965@nixpkgs.nixlore.dev>
+In-Reply-To: <45221@nixpkgs.nixlore.dev>
+References: <45221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45220#issuecomment-413808874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45221#issuecomment-413808965
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45220&attempt_id=3cb900c7-451e-4df8-ac45-a98dda206e51)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45221&attempt_id=badee80b-56be-423a-a6ef-8e036f418907)
 
-Attempted: gtkwave
+Attempted: grails
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/cv49knpsk1z0vm6brhvnk52qbjvh8a5h-gtkwave-3.3.93/bin/vzt2vcd
-shrinking /nix/store/cv49knpsk1z0vm6brhvnk52qbjvh8a5h-gtkwave-3.3.93/bin/vermin
-shrinking /nix/store/cv49knpsk1z0vm6brhvnk52qbjvh8a5h-gtkwave-3.3.93/bin/vztminer
-shrinking /nix/store/cv49knpsk1z0vm6brhvnk52qbjvh8a5h-gtkwave-3.3.93/bin/fst2vcd
-shrinking /nix/store/cv49knpsk1z0vm6brhvnk52qbjvh8a5h-gtkwave-3.3.93/bin/fstminer
-gzipping man pages under /nix/store/cv49knpsk1z0vm6brhvnk52qbjvh8a5h-gtkwave-3.3.93/share/man/
-strip is /nix/store/gpc2wld1s0c6qzx9326cwn1wcx29xzsj-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/cv49knpsk1z0vm6brhvnk52qbjvh8a5h-gtkwave-3.3.93/bin
-patching script interpreter paths in /nix/store/cv49knpsk1z0vm6brhvnk52qbjvh8a5h-gtkwave-3.3.93
-checking for references to /build in /nix/store/cv49knpsk1z0vm6brhvnk52qbjvh8a5h-gtkwave-3.3.93...
+'./dist/grails-web-url-mappings-3.3.8-sources.jar.sha1' -> '/nix/store/n1llf8xx4anbcyr84s8kxjiqjpnc4xfk-grails-3.3.8/./dist/grails-web-url-mappings-3.3.8-sources.jar.sha1'
+'./dist/grails-web-url-mappings-3.3.8.jar' -> '/nix/store/n1llf8xx4anbcyr84s8kxjiqjpnc4xfk-grails-3.3.8/./dist/grails-web-url-mappings-3.3.8.jar'
+'./dist/grails-web-url-mappings-3.3.8.jar.sha1' -> '/nix/store/n1llf8xx4anbcyr84s8kxjiqjpnc4xfk-grails-3.3.8/./dist/grails-web-url-mappings-3.3.8.jar.sha1'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/n1llf8xx4anbcyr84s8kxjiqjpnc4xfk-grails-3.3.8
+strip is /nix/store/ah0va6j4cnwj9nx4j6rwcfc8nh785jwm-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/n1llf8xx4anbcyr84s8kxjiqjpnc4xfk-grails-3.3.8/lib  /nix/store/n1llf8xx4anbcyr84s8kxjiqjpnc4xfk-grails-3.3.8/bin
+patching script interpreter paths in /nix/store/n1llf8xx4anbcyr84s8kxjiqjpnc4xfk-grails-3.3.8
+/nix/store/n1llf8xx4anbcyr84s8kxjiqjpnc4xfk-grails-3.3.8/bin/grails: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/7q3ayirslrcva28wava6zpjcflcz1h3b-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/n1llf8xx4anbcyr84s8kxjiqjpnc4xfk-grails-3.3.8...
 ```
