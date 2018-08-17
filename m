@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkwave: 3.3.92 -> 3.3.93
-Date: Fri, 17 Aug 2018 09:19:38 +0000
-Message-ID: <45220.c413808507@nixpkgs.nixlore.dev>
-In-Reply-To: <45220@nixpkgs.nixlore.dev>
-References: <45220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grails: 3.3.6 -> 3.3.8
+Date: Fri, 17 Aug 2018 09:21:03 +0000
+Message-ID: <45221.c413808869@nixpkgs.nixlore.dev>
+In-Reply-To: <45221@nixpkgs.nixlore.dev>
+References: <45221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45220#issuecomment-413808507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45221#issuecomment-413808869
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45220&attempt_id=857798a7-7f62-402b-adbd-dbbf2218be5c)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45221&attempt_id=21c42e19-1b54-4f5e-9d4e-e7af806c11fe)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: gtkwave
+The following builds were skipped because they don't evaluate on x86_64-darwin: grails
 
 Partial log (click to expand)
 ```
