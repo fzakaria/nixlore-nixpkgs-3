@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] New lib.makeFullPerlPath function
-Date: Fri, 17 Aug 2018 18:20:02 +0000
-Message-ID: <45260.c413949173@nixpkgs.nixlore.dev>
-In-Reply-To: <45260@nixpkgs.nixlore.dev>
-References: <45260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] checkstyle: 8.11 -> 8.12
+Date: Fri, 17 Aug 2018 18:37:30 +0000
+Message-ID: <45254.c413953873@nixpkgs.nixlore.dev>
+In-Reply-To: <45254@nixpkgs.nixlore.dev>
+References: <45254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45260#issuecomment-413949173
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45254#issuecomment-413953873
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your comments. On top of what you pointed out I realized that this code only goes 1 level deep for dependencies (oops). I rewrote the function after learning a few things and hope this is a better solution.
+No particular reason, other than I don't need a wrapper. But I think in general it would make sense to add one.
