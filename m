@@ -1,34 +1,31 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/20] xfig: update meta data
-Date: Fri, 17 Aug 2018 22:53:48 +0000
-Message-ID: <45282.patch.824a0192a7eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/20] perl: set license to artistic
+Date: Fri, 17 Aug 2018 22:53:49 +0000
+Message-ID: <45282.patch.2521f7cbdc27@nixpkgs.nixlore.dev>
 In-Reply-To: <45282@nixpkgs.nixlore.dev>
 References: <45282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45282/commits/824a0192a7ebeb1a8d78ee23c38611a6d156de94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45282/commits/2521f7cbdc2725e9420902d29bbdeea353b47069
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/xfig/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/interpreters/perl/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/graphics/xfig/default.nix b/pkgs/applications/graphics/xfig/default.nix
-index 545675ab1545..7e276aaf406c 100644
---- a/pkgs/applications/graphics/xfig/default.nix
-+++ b/pkgs/applications/graphics/xfig/default.nix
-@@ -41,7 +41,10 @@ stdenv.mkDerivation {
- 
-   meta = {
-     description = "An interactive drawing tool for X11";
--    homepage = http://xfig.org;
-+    homepage = http://mcj.sourceforge.net/;
-+    license = {
-+      url = "http://mcj.sourceforge.net/authors.html#xfig";
-+    };
-     platforms = stdenv.lib.platforms.gnu ++ stdenv.lib.platforms.linux;         # arbitrary choice
-   };
- }
+diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
+index 9b128185dd0a..765487fc6508 100644
+--- a/pkgs/development/interpreters/perl/default.nix
++++ b/pkgs/development/interpreters/perl/default.nix
+@@ -152,7 +152,7 @@ let
+     meta = {
+       homepage = https://www.perl.org/;
+       description = "The standard implementation of the Perl 5 programmming language";
+-      license = licenses.gpl1;
++      license = licenses.artistic1;
+       maintainers = [ maintainers.eelco ];
+       platforms = platforms.all;
+     };
