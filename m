@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] checkstyle: 8.11 -> 8.12
-Date: Fri, 17 Aug 2018 12:58:26 +0000
-Message-ID: <45254.c413857120@nixpkgs.nixlore.dev>
-In-Reply-To: <45254@nixpkgs.nixlore.dev>
-References: <45254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acpica-tools: 20180629 -> 20180810
+Date: Fri, 17 Aug 2018 12:58:35 +0000
+Message-ID: <45255.c413857159@nixpkgs.nixlore.dev>
+In-Reply-To: <45255@nixpkgs.nixlore.dev>
+References: <45255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45254#issuecomment-413857120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45255#issuecomment-413857159
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45254&attempt_id=69d82bb7-d71a-421b-b7ed-90e68fbe7f02)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45255&attempt_id=b3ba611e-5810-468f-b404-245377b04a84)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: checkstyle
+The following builds were skipped because they don't evaluate on x86_64-darwin: acpica-tools
 
 Partial log (click to expand)
 ```
