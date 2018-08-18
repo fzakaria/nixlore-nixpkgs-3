@@ -1,21 +1,17 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vscode crash on 'open folder'
-Date: Sat, 18 Aug 2018 00:13:19 +0000
-Message-ID: <45286@nixpkgs.nixlore.dev>
+Subject: qbittorrent desktop file missing
+Date: Sat, 18 Aug 2018 00:14:26 +0000
+Message-ID: <45287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45287
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-`GLib-GIO-ERROR **: 19:10:11.204: No GSettings schemas are installed on the system`
-Seems to be related to #26560 and #38919
-
-### Steps to reproduce
-Try to open a folder with vscode.
+Doesn't seem like it's getting installed anymore, when I check the nix path.
 
 ## Technical details
  - system: `"x86_64-linux"`
@@ -28,4 +24,4 @@ Try to open a folder with vscode.
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/45286
+GitHub: https://github.com/NixOS/nixpkgs/issues/45287
