@@ -1,29 +1,24 @@
-From: "mkawalec" <mkawalec@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: callHackage creates infinite recursion in package overrides
-Date: Sat, 18 Aug 2018 14:53:52 +0000
-Message-ID: <45307.c414063375@nixpkgs.nixlore.dev>
-In-Reply-To: <45307@nixpkgs.nixlore.dev>
-References: <45307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/geoclue2: make configurable, can whitelist applications
+Date: Sat, 18 Aug 2018 15:13:50 +0000
+Message-ID: <45306.rc211078546@nixpkgs.nixlore.dev>
+In-Reply-To: <45306.rc211077339@nixpkgs.nixlore.dev>
+References: <45306@nixpkgs.nixlore.dev> <45306.rc211077339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45307#issuecomment-414063375
-X-GitHub-Login: mkawalec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45306#discussion_r211078546
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using
-```
-let haskellPackages = (import <nixpkgs> {}).haskellPackages;
-    time = haskellPackages.callHackage "time" "1.6.0.1" {};
+> diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
+> @@ -61,6 +88,106 @@ in
+>          wantedBy = [ "default.target" ];
+>        };
+>      };
+> +
+> +    environment.etc."geoclue/geoclue.conf".text = ''
+> +    # Configuration file for Geoclue
 
-    hp = haskellPackages.override {
-      overrides = self: super: {
-        time = time;
-      };
-    };
-in
-
-{...
-```
-and then using `hp.hackage-server` fixes it, I'm unsure why
+One concern with the explicit defaults is that user cannot override them with `extraConfig`. If they cannot be omitted, we would need to make them configurable.
