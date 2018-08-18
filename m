@@ -1,37 +1,31 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: New installer note on unattended installs
-Date: Sat, 18 Aug 2018 17:08:59 +0000
-Message-ID: <45215.rc211081179@nixpkgs.nixlore.dev>
-In-Reply-To: <45215.patch.05d85a267fdc@nixpkgs.nixlore.dev>
-References: <45215@nixpkgs.nixlore.dev> <45215.patch.05d85a267fdc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.46 -> 0.47
+Date: Sat, 18 Aug 2018 17:09:29 +0000
+Message-ID: <45277.c414072626@nixpkgs.nixlore.dev>
+In-Reply-To: <45277@nixpkgs.nixlore.dev>
+References: <45277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45215#discussion_r211081179
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45277#issuecomment-414072626
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
-> @@ -326,10 +326,11 @@ Retype new UNIX password: ***
->      </screen>
->      <note>
->       <para>
-> -      To prevent the password prompt, set
-> +      During unattanded installations, ie. with the option
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45277&attempt_id=7c88ac49-675e-48d3-abba-0b09418fa16e)
 
-`s/unattanded/unattended/`
+Attempted: hugo
 
-* * *
-
-"ie." would mean "During unattended installations, *in other words* with the option [mutableUsers = false][...]".
-
-This may be fine, though "unattended installation" does not (forcibly) imply "mutableUsers = false".
-
-What do you think of:
-
-> During unattended installations, where no root password is expected to be given interactively, it is possible to use [...]
-
-This, though, loses the `mutableUsers = false` hint, but makes the statement more global; It is just as well possible to want a `mutableUser = true` installation be installed unattended, right?
-
-Feel free to consider other alternatives, including and excluding the configuration hints.
+Partial log (click to expand)
+```
+find: '/nix/store/1a0l8kn5mpfnmzsn5y396993bgcaznwn-hugo-0.47': No such file or directory
+find: '/nix/store/1a0l8kn5mpfnmzsn5y396993bgcaznwn-hugo-0.47': No such file or directory
+find: '/nix/store/1a0l8kn5mpfnmzsn5y396993bgcaznwn-hugo-0.47': No such file or directory
+find: '/nix/store/1a0l8kn5mpfnmzsn5y396993bgcaznwn-hugo-0.47': No such file or directory
+find: '/nix/store/1a0l8kn5mpfnmzsn5y396993bgcaznwn-hugo-0.47': No such file or directory
+find: '/nix/store/1a0l8kn5mpfnmzsn5y396993bgcaznwn-hugo-0.47': No such file or directory
+find: '/nix/store/1a0l8kn5mpfnmzsn5y396993bgcaznwn-hugo-0.47': No such file or directory
+find: '/nix/store/1a0l8kn5mpfnmzsn5y396993bgcaznwn-hugo-0.47': No such file or directory
+find: '/nix/store/1a0l8kn5mpfnmzsn5y396993bgcaznwn-hugo-0.47': No such file or directory
+/nix/store/k5fwshanh1npyfrmamyrgj4khccmiksr-hugo-0.47-bin
+```
