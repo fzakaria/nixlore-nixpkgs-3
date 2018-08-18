@@ -1,34 +1,19 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php71: 7.1.20 -> 7.1.21
-Date: Sat, 18 Aug 2018 10:08:23 +0000
-Message-ID: <45297.patch.ff48fe6818c1@nixpkgs.nixlore.dev>
-In-Reply-To: <45297@nixpkgs.nixlore.dev>
-References: <45297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expat: 2.2.5 -> 2.2.6
+Date: Sat, 18 Aug 2018 10:18:17 +0000
+Message-ID: <45237.r147427053@nixpkgs.nixlore.dev>
+In-Reply-To: <45237@nixpkgs.nixlore.dev>
+References: <45237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45297/commits/ff48fe6818c1bc86aeb47c3644f98d71e6382888
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45237#pullrequestreview-147427053
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://secure.php.net/ChangeLog-7.php#7.1.21
----
- pkgs/development/interpreters/php/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 572dc1a1305f..b97c37b0cf57 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -348,8 +348,8 @@ in {
-   };
- 
-   php71 = generic {
--    version = "7.1.20";
--    sha256 = "0i8xd6p4zdg8fl6f0j430raanlshsshr3s3jlm72b0gvi1n4f6rs";
-+    version = "7.1.21";
-+    sha256 = "104mn4kppklb21hgz1a50kgmc0ak5y996sx990xpc8yy9dbrqh62";
-   };
- 
-   php72 = generic {
+Builds, NEWS seem OK, let's stage it.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
