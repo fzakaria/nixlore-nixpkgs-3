@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntl: 11.2.1 -> 11.3.0
-Date: Sat, 18 Aug 2018 12:23:49 +0000
-Message-ID: <45301.c414054428@nixpkgs.nixlore.dev>
-In-Reply-To: <45301@nixpkgs.nixlore.dev>
-References: <45301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] molden: 5.7 -> 5.8.2
+Date: Sat, 18 Aug 2018 12:26:03 +0000
+Message-ID: <45303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45301#issuecomment-414054428
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45303
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45301&attempt_id=7bf097b6-e812-499e-a3c5-0d7bb145b1de)
+###### Motivation for this change
+Update version
 
-Attempted: ntl
+###### Things done
 
-Partial log (click to expand)
-```
-libtool: install: cp -p .libs/libntl.lai /nix/store/nx90zp3ipla5b4ridlhaw3a6ci9nbgpz-ntl-11.3.0/lib/libntl.la
-libtool: install: cp -p .libs/libntl.a /nix/store/nx90zp3ipla5b4ridlhaw3a6ci9nbgpz-ntl-11.3.0/lib/libntl.a
-libtool: install: chmod 644 /nix/store/nx90zp3ipla5b4ridlhaw3a6ci9nbgpz-ntl-11.3.0/lib/libntl.a
-libtool: install: ranlib /nix/store/nx90zp3ipla5b4ridlhaw3a6ci9nbgpz-ntl-11.3.0/lib/libntl.a
-ranlib: file: /nix/store/nx90zp3ipla5b4ridlhaw3a6ci9nbgpz-ntl-11.3.0/lib/libntl.a(pd_FFT.o) has no symbols
-post-installation fixup
-strip is /nix/store/bg39mxc401qqxgjasxfgardi6xl2ikmc-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/nx90zp3ipla5b4ridlhaw3a6ci9nbgpz-ntl-11.3.0/lib
-patching script interpreter paths in /nix/store/nx90zp3ipla5b4ridlhaw3a6ci9nbgpz-ntl-11.3.0
-/nix/store/nx90zp3ipla5b4ridlhaw3a6ci9nbgpz-ntl-11.3.0
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45303
+base-commit: 96b9d77dd8a9f72244ac31e28608582ffdb62c5a
