@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/geoclue2: make configurable, can whitelist applications
-Date: Sat, 18 Aug 2018 15:27:04 +0000
-Message-ID: <45306.rc211078862@nixpkgs.nixlore.dev>
+Date: Sat, 18 Aug 2018 15:29:15 +0000
+Message-ID: <45306.rc211078946@nixpkgs.nixlore.dev>
 In-Reply-To: <45306.rc211077339@nixpkgs.nixlore.dev>
 References: <45306@nixpkgs.nixlore.dev> <45306.rc211077339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45306#discussion_r211078862
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45306#discussion_r211078946
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    environment.etc."geoclue/geoclue.conf".text = ''
 > +    # Configuration file for Geoclue
 
-Very true, maybe I'll make an option only to create more application configurations (since that's the only thing I'll need currently), and remove `extraConfig`. I'll deal with the rest later.
+It is mainly about the things already in the text. For example, someone might want to switch to google services or other provider. Or change their leaderboard name.
