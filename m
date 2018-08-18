@@ -1,39 +1,32 @@
-From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] linux: 4.18.1 -> 4.18.2
-Date: Sat, 18 Aug 2018 03:23:39 +0000
-Message-ID: <45291.patch.0a4f27d886cf@nixpkgs.nixlore.dev>
-In-Reply-To: <45291@nixpkgs.nixlore.dev>
-References: <45291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ecos: init at 2.0.6
+Date: Sat, 18 Aug 2018 03:39:46 +0000
+Message-ID: <45292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45291/commits/0a4f27d886cf3cec97779c4e83dbca36c18ccb3c
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45292
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-4.18.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.18.nix b/pkgs/os-specific/linux/kernel/linux-4.18.nix
-index 691ab096e8ae..11d56785b6be 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.18.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.18.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
- 
- buildLinux (args // rec {
--  version = "4.18.1";
-+  version = "4.18.2";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "0hps1h8rs1cc8385m69754vwbjmwasr7bfv9f9nsv8fmx73aspvj";
-+    sha256 = "19gdhha950wzpv1ya0x6n1dm5xg7nfmrd049bnmk4p49kpfq4q6m";
-   };
- } // (args.argsOverride or {}))
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45292
+base-commit: 85c4d48641a6ba573fc6b235394c507d1b968e9b
