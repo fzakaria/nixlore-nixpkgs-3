@@ -1,64 +1,31 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gf2x: disable hardware-specific code
-Date: Sat, 18 Aug 2018 11:41:25 +0000
-Message-ID: <45299.patch.73aaad493636@nixpkgs.nixlore.dev>
-In-Reply-To: <45299@nixpkgs.nixlore.dev>
-References: <45299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: 1.8.2 -> 1.8.8
+Date: Sat, 18 Aug 2018 11:41:36 +0000
+Message-ID: <45224.c414052146@nixpkgs.nixlore.dev>
+In-Reply-To: <45224@nixpkgs.nixlore.dev>
+References: <45224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45299/commits/73aaad493636a9e740051efb553c3fbf86c034e8
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45224#issuecomment-414052146
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was causing "Illegal instruction" issues in the ntl testsuite when
-it was executed on a different cpu than the one gf2x was built on
-(43679).
----
- pkgs/development/libraries/gf2x/default.nix | 24 ++++++++++++++++-----
- 1 file changed, 19 insertions(+), 5 deletions(-)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45224&attempt_id=5cb1f7be-d207-42d6-9a7b-e793d99530b3)
 
-diff --git a/pkgs/development/libraries/gf2x/default.nix b/pkgs/development/libraries/gf2x/default.nix
-index 8c2e29231dca..a00e07376c7b 100644
---- a/pkgs/development/libraries/gf2x/default.nix
-+++ b/pkgs/development/libraries/gf2x/default.nix
-@@ -1,19 +1,33 @@
--{stdenv, fetchurl}:
-+{ stdenv
-+, lib
-+, fetchurl
-+, optimize ? false # impure hardware optimizations
-+}:
- stdenv.mkDerivation rec {
-   name = "gf2x-${version}";
--  version = "1.2";
-+  version = "1.2"; # remember to also update the url
- 
-   src = fetchurl {
-     # find link to latest version (with file id) here: https://gforge.inria.fr/projects/gf2x/
--    url = "https://gforge.inria.fr/frs/download.php/file/36934/gf2x-1.2.tar.gz";
-+    # Requested a predictable link:
-+    # https://gforge.inria.fr/tracker/index.php?func=detail&aid=21704&group_id=1874&atid=6982
-+    url = "https://gforge.inria.fr/frs/download.php/file/36934/gf2x-${version}.tar.gz";
-     sha256 = "0d6vh1mxskvv3bxl6byp7gxxw3zzpkldrxnyajhnl05m0gx7yhk1";
-   };
- 
--  meta = with stdenv.lib; {
-+  # no actual checks present yet (as of 1.2), but can't hurt trying
-+  # for an indirect test, run ntl's test suite
-+  doCheck = true;
-+
-+  configureFlags = lib.optionals (!optimize) [
-+    "--disable-hardware-specific-code"
-+  ];
-+
-+  meta = with lib; {
-     description = ''Routines for fast arithmetic in GF(2)[x]'';
-     homepage = http://gf2x.gforge.inria.fr;
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ raskin ];
-+    maintainers = with maintainers; [ raskin timokau ];
-     platforms = platforms.unix;
-   };
- }
+Attempted: harfbuzz
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/pkrqy936qaqnzmszcyvhahasg8v0grqf-apple-framework-CoreText.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/fndhnn2pj1brdici15n0zln4k6s4cc2b-apple-framework-ImageIO.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/rnfnlwkv1f7650zcld61zc3s824f30vg-apple-framework-ApplicationServices.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/5iys530nykimc3gkqhz1l3ckp43gd7rm-apple-framework-CoreVideo.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/0knb7f12jnvs4x2775yqsci7y746ks3v-apple-framework-Foundation.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/0mxczl90ww6cdx58gzl4gdv3w45n338y-apple-framework-QuartzCore.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/25xvbwbpl9y2c8hwvf4flniq371lp8mz-apple-framework-Carbon.drv': 10 dependencies couldn't be built
+cannot build derivation '/nix/store/5iyl0f1084hgmkypbb6ilyrzhpzm69bd-cairo-1.15.12.drv': 20 dependencies couldn't be built
+cannot build derivation '/nix/store/n30zpqcqqpyd9kjgbyn5f63r5yzvyhb3-harfbuzz-1.8.8.drv': 8 dependencies couldn't be built
+error: build of '/nix/store/n30zpqcqqpyd9kjgbyn5f63r5yzvyhb3-harfbuzz-1.8.8.drv' failed
+```
