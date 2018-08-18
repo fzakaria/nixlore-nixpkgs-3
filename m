@@ -1,15 +1,19 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freedesktop modules: init
-Date: Sat, 18 Aug 2018 17:14:35 +0000
-Message-ID: <45058.c414072954@nixpkgs.nixlore.dev>
-In-Reply-To: <45058@nixpkgs.nixlore.dev>
-References: <45058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: New installer note on unattended installs
+Date: Sat, 18 Aug 2018 17:17:37 +0000
+Message-ID: <45215.r147436193@nixpkgs.nixlore.dev>
+In-Reply-To: <45215@nixpkgs.nixlore.dev>
+References: <45215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45058#issuecomment-414072954
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45215#pullrequestreview-147436193
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat could you have a look at the final state of this?
+Changes requested.
+
+Consider the phrasing changes, but the only requested change is the typo.
+
+Thanks for the doc update!
