@@ -1,24 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: Wrap with GAppsHook
-Date: Sat, 18 Aug 2018 08:46:32 +0000
-Message-ID: <45289.rc211069271@nixpkgs.nixlore.dev>
-In-Reply-To: <45289.patch.8f8de780135a@nixpkgs.nixlore.dev>
-References: <45289@nixpkgs.nixlore.dev> <45289.patch.8f8de780135a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oracle-instantclient: fixes dylib rpath on macos
+Date: Sat, 18 Aug 2018 09:01:05 +0000
+Message-ID: <45157.rc211069539@nixpkgs.nixlore.dev>
+In-Reply-To: <45157.rc211041503@nixpkgs.nixlore.dev>
+References: <45157@nixpkgs.nixlore.dev> <45157.rc211041503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45289#discussion_r211069271
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45157#discussion_r211069539
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
-> @@ -49,8 +49,8 @@ in
->      };
+> diff --git a/pkgs/development/libraries/oracle-instantclient/default.nix b/pkgs/development/libraries/oracle-instantclient/default.nix
+> @@ -24,37 +26,44 @@ let
+> [...]
 >  
->      buildInputs = if stdenv.system == "x86_64-darwin"
-> -      then [ unzip makeWrapper libXScrnSaver libsecret ]
-> -      else [ makeWrapper libXScrnSaver libxkbfile libsecret ];
-> +      then [ unzip makeWrapper wrapGAppsHook libXScrnSaver libsecret ]
+>    buildInputs = [ stdenv.cc.cc.lib ]
+> -    ++ stdenv.lib.optionals (stdenv.isLinux) [ libaio ]
+> -    ++ stdenv.lib.optional odbcSupport unixODBC;
+> -  nativeBuildInputs = [ autoPatchelfHook makeWrapper unzip ];
+> +    ++ optionals (stdenv.isLinux) [ libaio ]
+> +    ++ optional odbcSupport unixODBC;
+> +  nativeBuildInputs = [ autoPatchelfHook makeWrapper unzip ] ++ optional stdenv.isDarwin fixDarwinDylibNames;
 
-Darwin probably does not need it. If it is like Atom, they use a different front-end for MacOS.
+@LnL7 it already worked, as it's (only?) consumer, odpic, loads it via dlopen and we add rpaths in postFixup - but no reason not to set the install names absolute :-)
