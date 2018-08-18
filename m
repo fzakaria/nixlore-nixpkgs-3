@@ -1,15 +1,24 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma5: improve kbuildsycoca activation script
-Date: Sat, 18 Aug 2018 14:47:46 +0000
-Message-ID: <45290.c414062969@nixpkgs.nixlore.dev>
-In-Reply-To: <45290@nixpkgs.nixlore.dev>
-References: <45290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/geoclue2: make configurable, can whitelist applications
+Date: Sat, 18 Aug 2018 14:49:08 +0000
+Message-ID: <45306.rc211077944@nixpkgs.nixlore.dev>
+In-Reply-To: <45306.rc211077339@nixpkgs.nixlore.dev>
+References: <45306@nixpkgs.nixlore.dev> <45306.rc211077339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45290#issuecomment-414062969
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45306#discussion_r211077944
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, why don't we just use a systemd service for this? Would make it a lot cleaner and avoid activationScripts, and the problems you mentioned along with it
+> diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
+> @@ -61,6 +88,106 @@ in
+>          wantedBy = [ "default.target" ];
+>        };
+>      };
+> +
+> +    environment.etc."geoclue/geoclue.conf".text = ''
+> +    # Configuration file for Geoclue
+
+I'm seeing other projects just leaving it as is aside from using a custom geolocation api key from google.
