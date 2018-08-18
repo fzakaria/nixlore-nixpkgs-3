@@ -1,17 +1,17 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/thermald: add manual config generation
-Date: Sat, 18 Aug 2018 14:23:10 +0000
-Message-ID: <44923.r147432133@nixpkgs.nixlore.dev>
-In-Reply-To: <44923@nixpkgs.nixlore.dev>
-References: <44923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lightdm-gtk-greeter: make it overridable by other greeters
+Date: Sat, 18 Aug 2018 14:38:12 +0000
+Message-ID: <44926.c414062383@nixpkgs.nixlore.dev>
+In-Reply-To: <44926@nixpkgs.nixlore.dev>
+References: <44926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44923#pullrequestreview-147432133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44926#issuecomment-414062383
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This is definitely not the way to implement this.
 
-Yeah I think this is in the right direction, it's very common to have such an option for services. It can still be expanded to more powerful options later.
+I think this can be done by simply removing `gtk.enable = false;` from `mini.nix`, and replacing the `mkDefault` at the bottom of `gtk.nix` with `mkOptionDefault`. Then any greeter will be able to override the gtk default, and only one can be enabled because the options `services.xserver.displayManager.lightdm.greeter.{package,name}` can only be assigned once.
