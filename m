@@ -1,45 +1,31 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ntl: 11.2.1 -> 11.3.0
-Date: Sat, 18 Aug 2018 11:52:49 +0000
-Message-ID: <45301.patch.f34589709e6b@nixpkgs.nixlore.dev>
-In-Reply-To: <45301@nixpkgs.nixlore.dev>
-References: <45301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gf2x: disable hardware-specific code
+Date: Sat, 18 Aug 2018 11:57:24 +0000
+Message-ID: <45299.c414052928@nixpkgs.nixlore.dev>
+In-Reply-To: <45299@nixpkgs.nixlore.dev>
+References: <45299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45301/commits/f34589709e6be4e79b466288d6b530de5e611ffa
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45299#issuecomment-414052928
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ntl/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45299&attempt_id=76973dee-da54-4730-b7c8-d4c1a06be6bd)
 
-diff --git a/pkgs/development/libraries/ntl/default.nix b/pkgs/development/libraries/ntl/default.nix
-index 96d3be41235a..ad153c862af7 100644
---- a/pkgs/development/libraries/ntl/default.nix
-+++ b/pkgs/development/libraries/ntl/default.nix
-@@ -14,10 +14,11 @@ assert withGf2x -> gf2x != null;
- 
- stdenv.mkDerivation rec {
-   name = "ntl-${version}";
--  version = "11.2.1";
-+  version = "11.3.0";
-+
-   src = fetchurl {
-     url = "http://www.shoup.net/ntl/ntl-${version}.tar.gz";
--    sha256 = "04avzmqflx2a33n7v9jj32g83p7m6z712fg1mw308jk5ca2qp489";
-+    sha256 = "1pcib3vz1sdqlk0n561wbf7fwq44jm5cpx710w4vqljxgrjd7q1s";
-   };
- 
-   patchPhase = stdenv.lib.optionalString stdenv.isDarwin ''
-@@ -66,6 +67,8 @@ stdenv.mkDerivation rec {
-       length integers, and for vectors, matrices, and polynomials over
-       the integers and over finite fields.
-     '';
-+    # Upstream contact: maintainer is victorshoup on GitHub. Alternatively the
-+    # email listed on the homepage.
-     homepage = http://www.shoup.net/ntl/;
-     maintainers = with maintainers; [ timokau ];
-     license = licenses.gpl2Plus;
+Attempted: gf2x
+
+Partial log (click to expand)
+```
+make[2]: Entering directory '/private/tmp/nix-build-gf2x-1.2.drv-0/gf2x-1.2/tests'
+make[2]: Nothing to be done for 'install-exec-am'.
+make[2]: Nothing to be done for 'install-data-am'.
+make[2]: Leaving directory '/private/tmp/nix-build-gf2x-1.2.drv-0/gf2x-1.2/tests'
+make[1]: Leaving directory '/private/tmp/nix-build-gf2x-1.2.drv-0/gf2x-1.2/tests'
+post-installation fixup
+strip is /nix/store/bg39mxc401qqxgjasxfgardi6xl2ikmc-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7pvdvljlhmzm0m95n62h9qm2sdri0bmc-gf2x-1.2/lib
+patching script interpreter paths in /nix/store/7pvdvljlhmzm0m95n62h9qm2sdri0bmc-gf2x-1.2
+/nix/store/7pvdvljlhmzm0m95n62h9qm2sdri0bmc-gf2x-1.2
+```
