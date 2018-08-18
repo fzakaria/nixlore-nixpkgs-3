@@ -1,25 +1,31 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: callHackage creates infinite recursion in package overrides
-Date: Sat, 18 Aug 2018 22:52:12 +0000
-Message-ID: <45307.c414091000@nixpkgs.nixlore.dev>
-In-Reply-To: <45307@nixpkgs.nixlore.dev>
-References: <45307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vegur: init at 0.701
+Date: Sat, 18 Aug 2018 22:52:38 +0000
+Message-ID: <45164.c414091012@nixpkgs.nixlore.dev>
+In-Reply-To: <45164@nixpkgs.nixlore.dev>
+References: <45164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45307#issuecomment-414091000
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45164#issuecomment-414091012
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps the problem is rather that `time` is a library which is bundled with GHC. 
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45164&attempt_id=ef48c8a7-841f-4f26-b4ec-170707039a83)
 
-This example also produces an infinite recursion error : https://gist.github.com/12d835929357758004ddb7e72bd1f4e3
+Attempted: vegur
 
-Looking at the dependencies, it's clear why. `time` depends on `QuickCheck` which depends on `random` which depends on `time`. 
-
-So, the way to fix this problem is to not run the tests for `time`.
-
+Partial log (click to expand)
 ```
- time = nixpkgs.haskell.lib.dontCheck (super.callHackage "time" "1.6.0.1" {});
+no configure script, doing nothing
+building
+no Makefile, doing nothing
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/bkrb1dvjd418g12j3zngsp9h46dqac3h-vegur-font-0.701
+strip is /nix/store/553rihc190vsyy8b22iqcq25a6489h8y-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/bkrb1dvjd418g12j3zngsp9h46dqac3h-vegur-font-0.701
+checking for references to /build in /nix/store/bkrb1dvjd418g12j3zngsp9h46dqac3h-vegur-font-0.701...
+/nix/store/bkrb1dvjd418g12j3zngsp9h46dqac3h-vegur-font-0.701
 ```
