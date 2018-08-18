@@ -1,38 +1,27 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus: disable tests
-Date: Sat, 18 Aug 2018 18:15:19 +0000
-Message-ID: <44864.c414076817@nixpkgs.nixlore.dev>
-In-Reply-To: <44864@nixpkgs.nixlore.dev>
-References: <44864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtk3: add x11Support for darwin
+Date: Sat, 18 Aug 2018 19:43:57 +0000
+Message-ID: <44630.rc211084430@nixpkgs.nixlore.dev>
+In-Reply-To: <44630.rc208326371@nixpkgs.nixlore.dev>
+References: <44630@nixpkgs.nixlore.dev> <44630.rc208326371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44864#issuecomment-414076817
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44630#discussion_r211084430
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure I understand the issue here; **I may be overlooking something** or misunderstanding.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9628,15 +9628,20 @@ with pkgs;
+> [...]
+>    };
+>  
+> -  gtk3 = callPackage ../development/libraries/gtk+/3.x.nix { };
+> +  gtk3 = callPackage ../development/libraries/gtk+/3.x.nix {
+> +    inherit (darwin.apple_sdk.frameworks) AppKit Cocoa;
+> +  };
+> +
+> +  gtk3-x11 = gtk3.override {
 
-[prometheus_2 builds (seemingly) fine](https://hydra.nixos.org/build/79492703/nixlog/1)latest build on hydra as of now, but does have an ignored failure in the log:
-```
-=== RUN   TestRecoverParserRuntime
-parser panic: runtime error: index out of range
-[...]
-vector result 0 metric
---- PASS: TestEvaluations (4.81s)
-PASS
-```
-You say:
-
-> At the moment, package is broken and people running Prometheus 2 can't rebuild systems anymore.
-
-How are they unable to rebuild their systems if the package (`prometheus_2`) itself builds fine even if there is a failing test?
-
-I have verified, also, that the package builds locally by forcing a rebuild, and it does build without failure (with the silently failing test).
-
-IF the issue is that prometheus *fails to run* **because** of the issue causing the silently failing test, the better approach would be to ensure the test *fails the build* and not to disable all tests, right?
-
-* * *
-
-Additionally, when there is a failure *in one test* from upstream, I think the more common approach is to disable *that test only* through a project or framework specific method (e.g. a patch, `sed` the test out or `rm` the files).
+Well vim fails without x11 and this hurts discoverability, I only knew about this because nix-locate found a header in gtk2-x11. But I removed it for now.
