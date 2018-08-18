@@ -1,27 +1,34 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vegur: init at 0.701
-Date: Sat, 18 Aug 2018 18:52:00 +0000
-Message-ID: <45164.rc211083346@nixpkgs.nixlore.dev>
-In-Reply-To: <45164.patch.ad7c58ec29b3@nixpkgs.nixlore.dev>
-References: <45164@nixpkgs.nixlore.dev> <45164.patch.ad7c58ec29b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-qml: init at 2018-07-22
+Date: Sat, 18 Aug 2018 19:22:35 +0000
+Message-ID: <45310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45164#discussion_r211083346
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45310
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/vegur/default.nix b/pkgs/data/fonts/vegur/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  nativeBuildInputs = [ rpmextract unzip ];
-> +
-> +  unpackPhase = ''
-> +    rpmextract $src
-> +  '';
-> +
-> +  installPhase = ''
-> +    unzip vegur.zip
+###### Motivation for this change
+Add vim plugin for editing Qt qml files.
 
-Would probably make more sense to move this command to unpackPhase
+###### Things done
+Added vim-qml to vim-plugin-names. Added generated code to vim-plugins/default.nix
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45310
+base-commit: 955f391e29ada1d3a0ca4b345dae7ddef64167ec
