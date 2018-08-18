@@ -1,21 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gsignond: init at 1.0.7
-Date: Fri, 17 Aug 2018 19:48:05 +0000
-Message-ID: <43133.rc211015504@nixpkgs.nixlore.dev>
-In-Reply-To: <43133@nixpkgs.nixlore.dev>
-References: <43133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libyaml: 0.1.7 -> 0.2.1
+Date: Sat, 18 Aug 2018 11:05:39 +0000
+Message-ID: <43190.r147427936@nixpkgs.nixlore.dev>
+In-Reply-To: <43190@nixpkgs.nixlore.dev>
+References: <43190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#discussion_r211015504
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43190#pullrequestreview-147427936
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgsignon-glib/default.nix b/pkgs/development/libraries/libgsignon-glib/default.nix
-> @@ -0,0 +1,67 @@
-> +{ stdenv, fetchFromGitLab, pkgconfig, automake, autoconf, libtool
-> +, glib, vala, gobjectIntrospection, gsignond, gettext, check
-> +, dbus, python3Packages, glibcLocales, docbook_xml_dtd_43
+Approved.
 
-You should not accept both `pythonPackages` and `python`, it can lead to mismatches.
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
