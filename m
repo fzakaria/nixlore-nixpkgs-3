@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bazel with rules_typescript does not work
-Date: Fri, 17 Aug 2018 08:51:04 +0000
-Message-ID: <43955.closed.1534495864@nixpkgs.nixlore.dev>
-In-Reply-To: <43955@nixpkgs.nixlore.dev>
-References: <43955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lensfun: 0.3.2 -> 0.3.95
+Date: Sat, 18 Aug 2018 01:15:04 +0000
+Message-ID: <43754.c414021944@nixpkgs.nixlore.dev>
+In-Reply-To: <43754@nixpkgs.nixlore.dev>
+References: <43754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43955
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43754#issuecomment-414021944
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg build lensfun
