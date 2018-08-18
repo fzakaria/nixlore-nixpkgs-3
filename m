@@ -1,15 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] molden: 5.7 -> 5.8.2
-Date: Sat, 18 Aug 2018 16:57:50 +0000
-Message-ID: <45303.c414071786@nixpkgs.nixlore.dev>
+Date: Sat, 18 Aug 2018 16:58:12 +0000
+Message-ID: <45303.c414071820@nixpkgs.nixlore.dev>
 In-Reply-To: <45303@nixpkgs.nixlore.dev>
 References: <45303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45303#issuecomment-414071786
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45303#issuecomment-414071820
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build molden
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45303&attempt_id=32697c51-cd90-4197-9124-ad7d66628488)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: molden
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
