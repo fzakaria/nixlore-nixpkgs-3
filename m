@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgit2: 0.26.0 -> 0.26.6 (security, fixes)
-Date: Sat, 18 Aug 2018 11:32:21 +0000
-Message-ID: <45298.c414051616@nixpkgs.nixlore.dev>
-In-Reply-To: <45298@nixpkgs.nixlore.dev>
-References: <45298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gf2x: disable hardware-specific code
+Date: Sat, 18 Aug 2018 11:41:24 +0000
+Message-ID: <45299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45298#issuecomment-414051616
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45299
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45298&attempt_id=5ca63f19-0f31-41df-b9c1-6c573dae7137)
+###### Motivation for this change
 
-Attempted: libgit2
+This was causing "Illegal instruction" issues in the ntl testsuite when
+it was executed on a different cpu than the one gf2x was built on
+(43679).
 
-Partial log (click to expand)
-```
--- Installing: /nix/store/jwl9hn64nhiwjzabjxdib1jw7xw31f6d-libgit2-0.26.6/include/git2/reset.h
--- Installing: /nix/store/jwl9hn64nhiwjzabjxdib1jw7xw31f6d-libgit2-0.26.6/include/git2.h
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/jwl9hn64nhiwjzabjxdib1jw7xw31f6d-libgit2-0.26.6
-shrinking /nix/store/jwl9hn64nhiwjzabjxdib1jw7xw31f6d-libgit2-0.26.6/lib/libgit2.so.0.26.6
-strip is /nix/store/k8b9hqv58dd1z0j4ikak24ykndcm91s6-binutils-2.28.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/jwl9hn64nhiwjzabjxdib1jw7xw31f6d-libgit2-0.26.6/lib
-patching script interpreter paths in /nix/store/jwl9hn64nhiwjzabjxdib1jw7xw31f6d-libgit2-0.26.6
-checking for references to /build in /nix/store/jwl9hn64nhiwjzabjxdib1jw7xw31f6d-libgit2-0.26.6...
-/nix/store/jwl9hn64nhiwjzabjxdib1jw7xw31f6d-libgit2-0.26.6
-```
+Thanks @grahamc @dezgeg and clever from IRC (don't know their github handle) for tracking this issue down!
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45299
+base-commit: 5da1d01bf2d33d97901618dd5837cacb297eb029
