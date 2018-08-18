@@ -1,22 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgit2: 0.26.0 -> 0.26.6 (security, fixes)
-Date: Sat, 18 Aug 2018 11:44:16 +0000
-Message-ID: <45298.c414052294@nixpkgs.nixlore.dev>
-In-Reply-To: <45298@nixpkgs.nixlore.dev>
-References: <45298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quaternion: Darwin support, fix dependencies and installed outputs
+Date: Sat, 18 Aug 2018 11:46:51 +0000
+Message-ID: <45300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45298#issuecomment-414052294
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45300
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45298&attempt_id=305c5b8e-f0dc-4be3-bf73-91753d8ea198)
+###### Motivation for this change
 
-Attempted: libgit2
+Darwin support, and tidying things up.
 
-Partial log (click to expand)
-```
-/nix/store/62rb1xjmm51k3imgkxfi45gna7svfn2x-libgit2-0.26.6
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45300
+base-commit: dc1b036c962e0d9946cb4d85bd566eecbdeb497f
