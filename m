@@ -1,30 +1,54 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vdiff-magit: Include git in nativeBuildInputs
-Date: Sat, 18 Aug 2018 22:53:31 +0000
-Message-ID: <45314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vdiff-magit: Include git in nativeBuildInputs
+Date: Sat, 18 Aug 2018 22:53:32 +0000
+Message-ID: <45314.patch.a51b4bf93036@nixpkgs.nixlore.dev>
+In-Reply-To: <45314@nixpkgs.nixlore.dev>
+References: <45314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45314/commits/a51b4bf9303658fde314a95f68ca83049099256f
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Like magit, vdiff-magit expects git to be present at install time.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/emacs-modes/melpa-packages.nix    | 6 ++++++
+ .../editors/emacs-modes/melpa-stable-packages.nix           | 6 ++++++
+ 2 files changed, 12 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45314
-base-commit: 0ad3721616039fa009e487908d16bf7984302cbb
+diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+index a420c5425565..bec845b815ce 100644
+--- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+@@ -202,6 +202,12 @@ self:
+       # missing OCaml
+       utop = markBroken super.utop;
+ 
++      vdiff-magit =
++        (super.vdiff-magit.overrideAttrs (attrs: {
++          nativeBuildInputs =
++            (attrs.nativeBuildInputs or []) ++ [ external.git ];
++        }));
++
+       # upstream issue: missing file header
+       voca-builder = markBroken super.voca-builder;
+ 
+diff --git a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
+index f3b77c708a7b..61086b96230e 100644
+--- a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
++++ b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
+@@ -194,6 +194,12 @@ self:
+       # missing OCaml
+       utop = markBroken super.utop;
+ 
++      vdiff-magit =
++        (super.vdiff-magit.overrideAttrs (attrs: {
++          nativeBuildInputs =
++            (attrs.nativeBuildInputs or []) ++ [ external.git ];
++        }));
++
+       # upstream issue: missing file header
+       voca-builder = markBroken super.voca-builder;
+ 
