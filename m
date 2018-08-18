@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz: 1.8.2 -> 1.8.8
-Date: Sat, 18 Aug 2018 12:18:44 +0000
-Message-ID: <45224.c414054163@nixpkgs.nixlore.dev>
-In-Reply-To: <45224@nixpkgs.nixlore.dev>
-References: <45224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] modules/alertmanager: add clusterAdvertiseAddress option
+Date: Sat, 18 Aug 2018 12:18:49 +0000
+Message-ID: <45302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45224#issuecomment-414054163
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45302
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45224&attempt_id=88a0af4c-8816-48f4-a400-3d3cb508a165)
+This is https://github.com/NixOS/nixpkgs/pull/45191 which I closed accidentally by rebasing my fork's master onto `nixos-unstable`, sorry about that.  I don't know why it says it was merged, because there should have been nothing to merge.
 
-Attempted: harfbuzz
+Alertmanager fails to start when the memberlist library cannot find any private IP addresses on the system.  This is a safeguard to avoid exposing cluster ports over the internet unintentionally.  The workaround is to pass the --cluster.advertise-address argument to AlertManager.
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/vx4q5nnzp4346c1mvmjb5l14v49idrzn-harfbuzz-1.8.8-dev
-shrinking /nix/store/vx4q5nnzp4346c1mvmjb5l14v49idrzn-harfbuzz-1.8.8-dev/bin/hb-ot-shape-closure
-shrinking /nix/store/vx4q5nnzp4346c1mvmjb5l14v49idrzn-harfbuzz-1.8.8-dev/bin/hb-subset
-shrinking /nix/store/vx4q5nnzp4346c1mvmjb5l14v49idrzn-harfbuzz-1.8.8-dev/bin/hb-shape
-shrinking /nix/store/vx4q5nnzp4346c1mvmjb5l14v49idrzn-harfbuzz-1.8.8-dev/bin/hb-view
-/nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip is /nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip
-stripping (with command /nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip and flags -S) in /nix/store/vx4q5nnzp4346c1mvmjb5l14v49idrzn-harfbuzz-1.8.8-dev/lib  /nix/store/vx4q5nnzp4346c1mvmjb5l14v49idrzn-harfbuzz-1.8.8-dev/bin
-patching script interpreter paths in /nix/store/vx4q5nnzp4346c1mvmjb5l14v49idrzn-harfbuzz-1.8.8-dev
-checking for references to /build in /nix/store/vx4q5nnzp4346c1mvmjb5l14v49idrzn-harfbuzz-1.8.8-dev...
-/nix/store/bfnx0116pi9h62sbjs3b8iv6g1lsbqkl-harfbuzz-1.8.8
-```
+See also:
+https://github.com/prometheus/alertmanager/pull/1437
+https://github.com/prometheus/alertmanager/issues/1434
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45302
+base-commit: 6bc625ada9a0879b417e6ecaa48254511861f868
