@@ -1,27 +1,24 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gtk3: add x11Support for darwin
-Date: Sat, 18 Aug 2018 19:43:57 +0000
-Message-ID: <44630.rc211084430@nixpkgs.nixlore.dev>
-In-Reply-To: <44630.rc208326371@nixpkgs.nixlore.dev>
-References: <44630@nixpkgs.nixlore.dev> <44630.rc208326371@nixpkgs.nixlore.dev>
+Date: Sat, 18 Aug 2018 19:53:00 +0000
+Message-ID: <44630.c414082488@nixpkgs.nixlore.dev>
+In-Reply-To: <44630@nixpkgs.nixlore.dev>
+References: <44630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44630#discussion_r211084430
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44630#issuecomment-414082488
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9628,15 +9628,20 @@ with pkgs;
-> [...]
->    };
->  
-> -  gtk3 = callPackage ../development/libraries/gtk+/3.x.nix { };
-> +  gtk3 = callPackage ../development/libraries/gtk+/3.x.nix {
-> +    inherit (darwin.apple_sdk.frameworks) AppKit Cocoa;
-> +  };
-> +
-> +  gtk3-x11 = gtk3.override {
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44630&attempt_id=15f75e97-f515-4e45-a622-9c307d1d8170)
 
-Well vim fails without x11 and this hurts discoverability, I only knew about this because nix-locate found a header in gtk2-x11. But I removed it for now.
+Attempted: at-spi2-atk, at-spi2-core, gtk3
+
+Partial log (click to expand)
+```
+/nix/store/dbgkqn3wiz70wrarb22hm1kj1g21r5kj-at-spi2-atk-2.26.2
+/nix/store/ismg9pnldzisg9cizb436fi2zn90d722-at-spi2-core-2.28.0
+/nix/store/gb4sbsphac6vdaxiwc3qhqlf8d4xbpg6-gtk+3-3.22.30
+```
