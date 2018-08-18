@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] buku: 3.7 -> 3.8
-Date: Fri, 17 Aug 2018 23:06:22 +0000
-Message-ID: <45033.c414008968@nixpkgs.nixlore.dev>
-In-Reply-To: <45033@nixpkgs.nixlore.dev>
-References: <45033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fflas-ffpack: Add darwin support
+Date: Sat, 18 Aug 2018 08:47:48 +0000
+Message-ID: <45013.rc211069287@nixpkgs.nixlore.dev>
+In-Reply-To: <45013.patch.8374400cecdc@nixpkgs.nixlore.dev>
+References: <45013@nixpkgs.nixlore.dev> <45013.patch.8374400cecdc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45033#issuecomment-414008968
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45013#discussion_r211069287
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45033&attempt_id=666e31c0-0d41-4072-9a6f-26f0ed078520)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -20507,7 +20512,12 @@ with pkgs;
+> [...]
+>  
+> -  blas = callPackage ../development/libraries/science/math/blas { };
+> +  # We use linkName to pass a different name to --with-blas-libs for
+> +  # fflas-ffpack and linbox, because we use blas on darwin but openblas
+> +  # elsewhere.
+> +  # See see https://github.com/NixOS/nixpkgs/pull/45013.
+> +  blas = (callPackage ../development/libraries/science/math/blas { })
+> +    .overrideAttrs(oldAttrs: { passthru.linkName = "blas"; });
 
-Attempted: buku
-
-Partial log (click to expand)
-```
-   # es,est,tes,test
-
-similar tags:
-
-1. es
-2. est
-3. news
-4. tes
-
-/nix/store/x369i7rdaqhxkh36h7a0q7lclkrdmz3z-buku-3.8
-```
+I think I didn't explain this properly, there's no need for overrides in all-packages.nix. Add the overrides eg. here, similar to meta this won't cause a rebuild when changed. https://github.com/NixOS/nixpkgs/blob/55c4572dd1fae7043b1697116007d0f35edbcb64/pkgs/development/libraries/science/math/blas/default.nix#L55
