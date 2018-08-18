@@ -1,16 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oracle-instantclient: fixes dylib rpath on macos
-Date: Sat, 18 Aug 2018 09:16:01 +0000
-Message-ID: <45157.c414044340@nixpkgs.nixlore.dev>
-In-Reply-To: <45157@nixpkgs.nixlore.dev>
-References: <45157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: 7.2.8 -> 7.2.9
+Date: Sat, 18 Aug 2018 09:30:54 +0000
+Message-ID: <45159.c414045097@nixpkgs.nixlore.dev>
+In-Reply-To: <45159@nixpkgs.nixlore.dev>
+References: <45159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45157#issuecomment-414044340
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45159#issuecomment-414045097
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some more comments, thanks for the work so far!
-I'd prefer squashing the commits together, as we might want to backport this to 18.03 too.
+Changelog here: https://secure.php.net/ChangeLog-7.php#7.2.9
+
+Looks like there's some memory leaks and a segfault fixed, and I'd say that's reason enough to backport it to stable.
