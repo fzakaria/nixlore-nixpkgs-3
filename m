@@ -1,15 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] linux: 4.4.148 -> 4.4.149; 4.9.120 -> 4.9.121; 4.14.63 -> 4.14.64; 4.17.15 -> 4.17.16; 4.18.1 -> 4.18.2
-Date: Sat, 18 Aug 2018 10:27:07 +0000
-Message-ID: <45291.merged.1534588027@nixpkgs.nixlore.dev>
-In-Reply-To: <45291@nixpkgs.nixlore.dev>
-References: <45291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php71: 7.1.20 -> 7.1.21 [stable backport]
+Date: Sat, 18 Aug 2018 10:27:28 +0000
+Message-ID: <45297.c414048256@nixpkgs.nixlore.dev>
+In-Reply-To: <45297@nixpkgs.nixlore.dev>
+References: <45297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45291
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45297#issuecomment-414048256
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a4f27d886cf3cec97779c4e83dbca36c18ccb3c.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45297&attempt_id=a3275e1e-a12c-472c-8adf-c62ab4be876b)
+
+Attempted: php71
+
+Partial log (click to expand)
+```
+/nix/store/12vf942iiql7j7spjff4ffsrqwc8nmg8-php-7.1.21/bin/pear: interpreter directive changed from "/bin/sh" to "/nix/store/lw7xaqhakk0i1c631m3cvac3x4lc5gr5-bash-4.4-p12/bin/sh"
+/nix/store/12vf942iiql7j7spjff4ffsrqwc8nmg8-php-7.1.21/bin/phpize: interpreter directive changed from "/bin/sh" to "/nix/store/lw7xaqhakk0i1c631m3cvac3x4lc5gr5-bash-4.4-p12/bin/sh"
+/nix/store/12vf942iiql7j7spjff4ffsrqwc8nmg8-php-7.1.21/bin/php-config: interpreter directive changed from " /bin/sh" to "/nix/store/lw7xaqhakk0i1c631m3cvac3x4lc5gr5-bash-4.4-p12/bin/sh"
+checking for references to /build in /nix/store/12vf942iiql7j7spjff4ffsrqwc8nmg8-php-7.1.21...
+moving /nix/store/12vf942iiql7j7spjff4ffsrqwc8nmg8-php-7.1.21/sbin/* to /nix/store/12vf942iiql7j7spjff4ffsrqwc8nmg8-php-7.1.21/bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/indynpjn3kdicr4x9kw2ik6xm5gh9myv-php-7.1.21-dev
+strip is /nix/store/k8b9hqv58dd1z0j4ikak24ykndcm91s6-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/indynpjn3kdicr4x9kw2ik6xm5gh9myv-php-7.1.21-dev
+checking for references to /build in /nix/store/indynpjn3kdicr4x9kw2ik6xm5gh9myv-php-7.1.21-dev...
+/nix/store/12vf942iiql7j7spjff4ffsrqwc8nmg8-php-7.1.21
+```
