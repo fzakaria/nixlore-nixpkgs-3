@@ -1,33 +1,40 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Okina Matara" <okinan@chiru.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode: Wrap with GAppsHook
-Date: Sat, 18 Aug 2018 00:30:50 +0000
-Message-ID: <45289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode: Wrap with GAppsHook, remove makeWrapper
+Date: Sat, 18 Aug 2018 00:30:51 +0000
+Message-ID: <45289.patch.8f8de780135a@nixpkgs.nixlore.dev>
+In-Reply-To: <45289@nixpkgs.nixlore.dev>
+References: <45289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45289/commits/8f8de780135aafb4cd19c4d41fb19c19f64f2351
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #45286
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vscode/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45289
-base-commit: e8145704e544d5b6214946c9e9de63f7318334c3
+diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
+index 33a02c62fbce..a775fb3bd79a 100644
+--- a/pkgs/applications/editors/vscode/default.nix
++++ b/pkgs/applications/editors/vscode/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchurl, unzip, atomEnv, makeDesktopItem,
+-  gtk2, makeWrapper, libXScrnSaver, libxkbfile, libsecret }:
++  gtk2, wrapGAppsHook, libXScrnSaver, libxkbfile, libsecret }:
+ 
+ let
+   version = "1.26.1";
+@@ -49,8 +49,8 @@ in
+     };
+ 
+     buildInputs = if stdenv.system == "x86_64-darwin"
+-      then [ unzip makeWrapper libXScrnSaver libsecret ]
+-      else [ makeWrapper libXScrnSaver libxkbfile libsecret ];
++      then [ unzip libXScrnSaver libsecret ]
++      else [ wrapGAppsHook libXScrnSaver libxkbfile libsecret ];
+ 
+     installPhase =
+       if stdenv.system == "x86_64-darwin" then ''
