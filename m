@@ -1,91 +1,87 @@
 From: "jakefwoods" <jakefwoods@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/thermald: add manual config generation
-Date: Sat, 18 Aug 2018 04:30:32 +0000
-Message-ID: <44923.rc211064764@nixpkgs.nixlore.dev>
-In-Reply-To: <44923.rc209690538@nixpkgs.nixlore.dev>
-References: <44923@nixpkgs.nixlore.dev> <44923.rc209690538@nixpkgs.nixlore.dev>
+Date: Sat, 18 Aug 2018 05:12:20 +0000
+Message-ID: <44923.c414033027@nixpkgs.nixlore.dev>
+In-Reply-To: <44923@nixpkgs.nixlore.dev>
+References: <44923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44923#discussion_r211064764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44923#issuecomment-414033027
 X-GitHub-Login: jakefwoods
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/thermald.nix b/nixos/modules/services/hardware/thermald.nix
-> @@ -4,27 +4,392 @@ with lib;
-> [...]
-> +    (mapXmlElement toString cdCfg "DebouncePeriod")
-> +    (xmlBlock "PidControl" [
-> +      (xmlElement cdCfg.PidControl "kp")
-> +      (xmlElement cdCfg.PidControl "kd")
-> +      (xmlElement cdCfg.PidControl "ki")
-> +    ])
-> +    (xmlElement cdCfg "WritePrefix")
-> +  ];
-
-I had a go at using a generic representation but I've hit a snag that I'm not sure how to resolve.
-
-Currently I've written `toXML` like so:
+Ok! So in the interest of getting this merged I have removed the nixos option based configuration in favor of the proposed `configFile` attribute. This allows configuration like so:
 ```
-  toXml =
-    let listToXml = list: concatLines (map toXml' list);
-        attrToXml = key: value:
-          if skipAttribute value
-          then ""
-          else "<${key}>" + (indentIfNeeded value (toXml' value)) + "</${key}>";
-        setToXml = set: (concatLines (map (k: attrToXml k (set.${k})) (builtins.attrNames set)));
+  services.thermald = {
+    enable = true;
+    configFile = builtins.toFile "thermal-conf.xml" ''
+      <?xml version="1.0"?>
+      <ThermalConfiguration>
+        <Platform>
+          <Name>Keep CPU below 80C</Name>
+          <ProductName>*</ProductName>
+          <Preference>quiet</Preference>
 
-        # We don't want to include empty lines in the output as it bloats the XML for no reason.
-        concatLines = lines: builtins.concatStringsSep "\n" (lib.remove "" lines);
+          <ThermalZones>
+            <ThermalZone>
+              <Type>x86_pkg_temp</Type>
+              <TripPoints>
+                <TripPoint>
+                  <SensorType>x86_pkg_temp</SensorType>
+                  <Type>passive</Type>
+                  <Temperature>80000</Temperature>
 
-        # We want to completely remove some attributes based on their value as they provide no value
-        # to the output and cause bloating if left in.
-        skipAttribute = value: value == null || value == [];
+                  <CoolingDevice>
+                    <Index>1</Index>
+                    <Type>rapl_controller</Type>
+                    <Influence>50</Influence>
+                    <SamplingPeriod>10</SamplingPeriod>
+                  </CoolingDevice>
 
-        # We don't want to indent strings since they're usually short one-liners
-        skipIndent = value: (builtins.typeOf value == "string");
-        indentIfNeeded = value: xml:
-          if skipIndent value then xml else "\n" + (indent xml) + "\n";
+                  <CoolingDevice>
+                    <Index>2</Index>
+                    <Type>intel_pstate</Type>
+                    <Influence>40</Influence>
+                    <SamplingPeriod>10</SamplingPeriod>
+                  </CoolingDevice>
 
-        toXml' = value:
-                if builtins.typeOf value == "list" then listToXml value
-           else if builtins.typeOf value == "set"  then setToXml value
-           else builtins.toString value;
-    in toXml'
-```
-This works fine for the most of the configuration but there's a particular configuration detail that I don't know how to represent using sets.
+                  <CoolingDevice>
+                    <Index>3</Index>
+                    <Type>intel_powerclamp</Type>
+                    <Influence>30</Influence>
+                    <SamplingPeriod>10</SamplingPeriod>
+                  </CoolingDevice>
 
-When defining multiple `CoolingDevice`s in a `<TripPoint>` the XML expects the following format:
-```
-<TripPoint>
-  ...
-  <CoolingDevice>
-    ...
-  </CoolingDevice>
-  <CoolingDevice>
-    ...
-  </CoolingDevice>
-</TripPoint>
-```
-This is different to every other list in the config file in that it _doesn't_ have a parent `<CoolingDevices>` tag. As a result I would need some way to indicate in a set that multiple keys should be merged inline. I'd imagine it would look something like this:
-```
-tripPoint: {
-  CoolingDevice = ...
-  CoolingDevice = ...
-}
-```
-But as far as I understand it, sets cannot have duplicate entries.
+                  <CoolingDevice>
+                    <Index>4</Index>
+                    <Type>cpufreq</Type>
+                    <Influence>20</Influence>
+                    <SamplingPeriod>8</SamplingPeriod>
+                  </CoolingDevice>
 
-In the current solution I solve it by introducing a `CoolingDevices` attribute and then interpreting that as a special case:
+                  <CoolingDevice>
+                    <Index>5</Index>
+                    <Type>Processor</Type>
+                    <Influence>10</Influence>
+                    <SamplingPeriod>5</SamplingPeriod>
+                  </CoolingDevice>
+                </TripPoint>
+              </TripPoints>
+            </ThermalZone>
+          </ThermalZones>
+        </Platform>
+      </ThermalConfiguration>
+    '';
+  };
 ```
-  makeTripPointXml = tpCfg: xmlBlock "TripPoint" ([
-    (xmlElement tpCfg "SensorType")
-    (mapXmlElement toString tpCfg "Temperature")
-    (xmlElement tpCfg "Type")
-    (xmlElement tpCfg "ControlType")
-  ] ++ (map makeTripPointCoolingDeviceXml tpCfg.CoolingDevices));
-```
-However I don't believe I can do this with a generic builder.
+I have separated the option based configuration into a separate commit available here: https://github.com/Vodurden/nixpkgs/commit/494d997af89a1a5d08dd8e3fe21b9900b408defe
 
-Please let me know if there's a way around this, otherwise I think it might make sense to stick with the `xmlElement` and `xmlBlock` based approach.
+If we decide to merge the follow-up commit it would be backwards compatible with this change as it simply sets the default of `configFile` to the generated config as suggested by @Infinisil.
+
+My feeling is that _hopefully_ it's not too controversial to merge the `configFile` based approach, if there is a great desire for the option based approach I'm happy to open a follow-up PR that introduces it \:)
+
+I've tested this `configFile` approach and confirmed that it has the same behavior as the option based approach on my machine.
+
+@Infinisil, @edolstra: Please let me know if there are any other concerns/blockers for getting this change merged and I'll do my best to resolve them as soon as I can!
