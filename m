@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: Wrap with GAppsHook
-Date: Sat, 18 Aug 2018 13:53:46 +0000
-Message-ID: <45289.r147431540@nixpkgs.nixlore.dev>
-In-Reply-To: <45289@nixpkgs.nixlore.dev>
-References: <45289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] linux: 4.14.64 -> 4.14.65 linux: 4.17.16 -> 4.17.17 linux: 4.18.2 -> 4.18.3 linux: 4.4.149 -> 4.4.150 linux: 4.9.121 -> 4.9.122
+Date: Sat, 18 Aug 2018 14:10:18 +0000
+Message-ID: <45304.merged.1534601418@nixpkgs.nixlore.dev>
+In-Reply-To: <45304@nixpkgs.nixlore.dev>
+References: <45304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45289#pullrequestreview-147431540
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45304
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally, `wrapGAppsHook` would go to `nativeBuildInputs` but electron packages are ugly abominations so it probably does not matter.
+Merged into master as 10777c361e12c82069be3bdb4347886e6afee1c4.
