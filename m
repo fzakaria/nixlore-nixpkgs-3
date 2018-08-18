@@ -1,34 +1,35 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php71: 7.1.20 -> 7.1.21
-Date: Sat, 18 Aug 2018 10:07:31 +0000
-Message-ID: <45296.patch.b1db93afdb0f@nixpkgs.nixlore.dev>
-In-Reply-To: <45296@nixpkgs.nixlore.dev>
-References: <45296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php71: 7.1.20 -> 7.1.21 [stable backport]
+Date: Sat, 18 Aug 2018 10:08:22 +0000
+Message-ID: <45297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45296/commits/b1db93afdb0fc2dd89dedf9426e6e0d9126822f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45297
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Motivation for this change
 Changelog: https://secure.php.net/ChangeLog-7.php#7.1.21
----
- pkgs/development/interpreters/php/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index bf84471c7eb4..37a51ffded31 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -220,8 +220,8 @@ let
- 
- in {
-   php71 = generic {
--    version = "7.1.20";
--    sha256 = "0i8xd6p4zdg8fl6f0j430raanlshsshr3s3jlm72b0gvi1n4f6rs";
-+    version = "7.1.21";
-+    sha256 = "104mn4kppklb21hgz1a50kgmc0ak5y996sx990xpc8yy9dbrqh62";
-   };
- 
-   php72 = generic {
+Stable backport of #45296
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45297
+base-commit: a4e068ff9c85e1ab947075b5d9bd8ac2641bdc09
