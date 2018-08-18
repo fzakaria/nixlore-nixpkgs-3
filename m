@@ -1,54 +1,22 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vdiff-magit: Include git in nativeBuildInputs
-Date: Sat, 18 Aug 2018 22:53:32 +0000
-Message-ID: <45314.patch.a51b4bf93036@nixpkgs.nixlore.dev>
-In-Reply-To: <45314@nixpkgs.nixlore.dev>
-References: <45314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] molden: 5.7 -> 5.8.2
+Date: Sat, 18 Aug 2018 22:55:28 +0000
+Message-ID: <45303.rc211087385@nixpkgs.nixlore.dev>
+In-Reply-To: <45303.patch.04d283ecda19@nixpkgs.nixlore.dev>
+References: <45303@nixpkgs.nixlore.dev> <45303.patch.04d283ecda19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45314/commits/a51b4bf9303658fde314a95f68ca83049099256f
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45303#discussion_r211087385
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Like magit, vdiff-magit expects git to be present at install time.
----
- pkgs/applications/editors/emacs-modes/melpa-packages.nix    | 6 ++++++
- .../editors/emacs-modes/melpa-stable-packages.nix           | 6 ++++++
- 2 files changed, 12 insertions(+)
+> diff --git a/pkgs/applications/science/chemistry/molden/default.nix b/pkgs/applications/science/chemistry/molden/default.nix
+> @@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
+>                                    --replace 'sudo' "" \
+>  				                          --replace '-C surf depend' '-C surf'
+>       sed -in '/^# DO NOT DELETE THIS LINE/q;' surf/Makefile
+> +     sed -i '/EXTEN.* = exten/d' makefile
 
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-index a420c5425565..bec845b815ce 100644
---- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-@@ -202,6 +202,12 @@ self:
-       # missing OCaml
-       utop = markBroken super.utop;
- 
-+      vdiff-magit =
-+        (super.vdiff-magit.overrideAttrs (attrs: {
-+          nativeBuildInputs =
-+            (attrs.nativeBuildInputs or []) ++ [ external.git ];
-+        }));
-+
-       # upstream issue: missing file header
-       voca-builder = markBroken super.voca-builder;
- 
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
-index f3b77c708a7b..61086b96230e 100644
---- a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
-+++ b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
-@@ -194,6 +194,12 @@ self:
-       # missing OCaml
-       utop = markBroken super.utop;
- 
-+      vdiff-magit =
-+        (super.vdiff-magit.overrideAttrs (attrs: {
-+          nativeBuildInputs =
-+            (attrs.nativeBuildInputs or []) ++ [ external.git ];
-+        }));
-+
-       # upstream issue: missing file header
-       voca-builder = markBroken super.voca-builder;
- 
+Would it be possible to make a patch for at least `/makefile`? Otherwise it becomes hard to spot what needs to be changed after an update (especially w.r.t. automated updates).
