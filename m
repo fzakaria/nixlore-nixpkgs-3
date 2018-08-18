@@ -1,35 +1,34 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php71: 7.1.20 -> 7.1.21 [stable backport]
-Date: Sat, 18 Aug 2018 10:08:22 +0000
-Message-ID: <45297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php71: 7.1.20 -> 7.1.21
+Date: Sat, 18 Aug 2018 10:08:23 +0000
+Message-ID: <45297.patch.ff48fe6818c1@nixpkgs.nixlore.dev>
+In-Reply-To: <45297@nixpkgs.nixlore.dev>
+References: <45297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45297/commits/ff48fe6818c1bc86aeb47c3644f98d71e6382888
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Changelog: https://secure.php.net/ChangeLog-7.php#7.1.21
-
-Stable backport of #45296
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/php/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45297
-base-commit: a4e068ff9c85e1ab947075b5d9bd8ac2641bdc09
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 572dc1a1305f..b97c37b0cf57 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -348,8 +348,8 @@ in {
+   };
+ 
+   php71 = generic {
+-    version = "7.1.20";
+-    sha256 = "0i8xd6p4zdg8fl6f0j430raanlshsshr3s3jlm72b0gvi1n4f6rs";
++    version = "7.1.21";
++    sha256 = "104mn4kppklb21hgz1a50kgmc0ak5y996sx990xpc8yy9dbrqh62";
+   };
+ 
+   php72 = generic {
