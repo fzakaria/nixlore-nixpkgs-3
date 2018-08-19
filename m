@@ -1,22 +1,32 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtwebengine: Use system ffmpeg on aarch64
-Date: Sun, 19 Aug 2018 22:08:40 +0000
-Message-ID: <45122.rc211116842@nixpkgs.nixlore.dev>
-In-Reply-To: <45122.patch.e01c61347e5f@nixpkgs.nixlore.dev>
-References: <45122@nixpkgs.nixlore.dev> <45122.patch.e01c61347e5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-musicmanager: beta_1.0.243.1116-r0 -> beta_1.0.467.4929-r0
+Date: Sun, 19 Aug 2018 22:09:41 +0000
+Message-ID: <45356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45122#discussion_r211116842
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45356
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-> @@ -117,7 +118,9 @@ EOF
->      fi
->     '';
->  
-> -  qmakeFlags = optional enableProprietaryCodecs "-- -proprietary-codecs";
+###### Motivation for this change
 
-This is causing a rebuild on other platforms (I think) because the number of list elements changes. Until we decide to use `-system-ffmpeg` on all platforms, could you change this so that it does not rebuild on other platforms?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45356
+base-commit: 5e42a081a329aab2a0f2a6e3766bdd0d6894c3ae
