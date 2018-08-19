@@ -1,26 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jakefwoods" <jakefwoods@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gtk3: add x11Support for darwin
-Date: Sun, 19 Aug 2018 01:56:52 +0000
-Message-ID: <44630.rc211089672@nixpkgs.nixlore.dev>
-In-Reply-To: <44630.rc208326629@nixpkgs.nixlore.dev>
-References: <44630@nixpkgs.nixlore.dev> <44630.rc208326629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/thermald: add manual config generation
+Date: Sun, 19 Aug 2018 05:33:19 +0000
+Message-ID: <44923.c414104801@nixpkgs.nixlore.dev>
+In-Reply-To: <44923@nixpkgs.nixlore.dev>
+References: <44923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44630#discussion_r211089672
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44923#issuecomment-414104801
+X-GitHub-Login: jakefwoods
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
-> @@ -36,12 +37,12 @@ stdenv.mkDerivation rec {
->      })
->    ];
->  
-> -  buildInputs = [ libxkbcommon epoxy json-glib ];
-> +  buildInputs = [ libxkbcommon epoxy json-glib ]
-> +    ++ optionals stdenv.isDarwin [ AppKit Cocoa ];
+@Infinisil: Using the `path` type makes perfect sense, I've updated this PR with the requested changes. Thanks!
 
-This should probably be propagated here. Looks like it's causing newly failing:
-
-https://hydra.nixos.org/eval/1474251#tabs-now-fail
+Let me know if there's anything else blocking this PR from being merged
