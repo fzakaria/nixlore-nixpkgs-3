@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] buku: 3.7 -> 3.8
-Date: Sun, 19 Aug 2018 21:58:04 +0000
-Message-ID: <45033.c414158875@nixpkgs.nixlore.dev>
+Date: Sun, 19 Aug 2018 21:58:05 +0000
+Message-ID: <45033.c414158876@nixpkgs.nixlore.dev>
 In-Reply-To: <45033@nixpkgs.nixlore.dev>
 References: <45033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45033#issuecomment-414158875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45033#issuecomment-414158876
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45033&attempt_id=1ab2fa14-ce71-44e7-bfc5-cfd6ac9e41c2)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45033&attempt_id=0ee8b29a-b31f-4678-83c1-898cb1f2dacb)
 
 Attempted: buku
 
@@ -27,5 +27,5 @@ similar tags:
 3. news
 4. tes
 
-/nix/store/l8qv8f44ipsbg7vpfsbyvzj4229dhywq-buku-3.8
+/nix/store/x369i7rdaqhxkh36h7a0q7lclkrdmz3z-buku-3.8
 ```
