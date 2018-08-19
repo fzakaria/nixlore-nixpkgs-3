@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] particl-core: 0.16.1 -> 0.16.2
-Date: Sun, 19 Aug 2018 10:52:11 +0000
-Message-ID: <45279.c414119370@nixpkgs.nixlore.dev>
-In-Reply-To: <45279@nixpkgs.nixlore.dev>
-References: <45279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-nix: 2018-07-01 -> 2018-08-19
+Date: Sun, 19 Aug 2018 11:08:24 +0000
+Message-ID: <45325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45279#issuecomment-414119370
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45325
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45279&attempt_id=9d472c10-3962-4f08-9abf-843b17790b76)
+###### Motivation for this change
 
-Attempted: particl-qt
+Fixes a number of indentation issues while in insert mode.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/7lz8wvhrkhf01z6ngj1kfdi0fqfglyz0-particl-qt-0.16.2.0/bin/test_particl-qt
-shrinking /nix/store/7lz8wvhrkhf01z6ngj1kfdi0fqfglyz0-particl-qt-0.16.2.0/bin/test_particl
-shrinking /nix/store/7lz8wvhrkhf01z6ngj1kfdi0fqfglyz0-particl-qt-0.16.2.0/bin/bench_particl
-gzipping man pages under /nix/store/7lz8wvhrkhf01z6ngj1kfdi0fqfglyz0-particl-qt-0.16.2.0/share/man/
-strip is /nix/store/553rihc190vsyy8b22iqcq25a6489h8y-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7lz8wvhrkhf01z6ngj1kfdi0fqfglyz0-particl-qt-0.16.2.0/lib  /nix/store/7lz8wvhrkhf01z6ngj1kfdi0fqfglyz0-particl-qt-0.16.2.0/bin
-patching script interpreter paths in /nix/store/7lz8wvhrkhf01z6ngj1kfdi0fqfglyz0-particl-qt-0.16.2.0
-checking for references to /build in /nix/store/7lz8wvhrkhf01z6ngj1kfdi0fqfglyz0-particl-qt-0.16.2.0...
-postPatchMkspecs
-/nix/store/7lz8wvhrkhf01z6ngj1kfdi0fqfglyz0-particl-qt-0.16.2.0
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45325
+base-commit: 90b991625b4533fe208a71f54a5ea047b4986793
