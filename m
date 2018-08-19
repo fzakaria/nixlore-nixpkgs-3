@@ -1,10 +1,12 @@
-From: "vmandela" <vmandela@users.noreply.github.com>
+From: "Venkateswara Rao Mandela" <venkat.mandela@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/install-grub: include child configs in grub menu
-Date: Sun, 19 Aug 2018 18:24:02 +0000
-Message-ID: <45345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/install-grub: include child configs in grub menu
+Date: Sun, 19 Aug 2018 18:24:03 +0000
+Message-ID: <45345.patch.7f363b034e3d@nixpkgs.nixlore.dev>
+In-Reply-To: <45345@nixpkgs.nixlore.dev>
+References: <45345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45345/commits/7f363b034e3db9d08969c261ef2044c5948c94a0
 X-GitHub-Login: vmandela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,33 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 Add configs listed under the fine-tune subdirectory to the grub menu.
 Use specified configuration name for the entry if available.
-
-###### Motivation for this change
-
-I need to switch between slightly different NixOS configurations at Work and Home. Nixos child configuration is perfect for this except I cannot choose the configurations from the boot menu. Child configurations showing up in the grub menu seems to have been disabled in the commit f07f221. I have ported the changes for handling child configurations from bash to perl.
-
-This PR also includes a test `nixos/tests/installer-child.nix` to verify the functionality.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../system/boot/loader/grub/install-grub.pl   | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-###### Related PR's
-
-1. How to show configs from `nested.clone` in the grub menu #44495
-2. roaming laptop: network proxy configuration #27535
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45345
-base-commit: ab3e932325a674883c2a3e15447194a05ed6c449
+diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
+index a36b3c180eb4..a09c5dc47618 100644
+--- a/nixos/modules/system/boot/loader/grub/install-grub.pl
++++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
+@@ -407,6 +407,29 @@ addEntry("NixOS - Default", $defaultConfig);
+ 
+ $conf .= "$extraEntries\n" unless $extraEntriesBeforeNixOS;
+ 
++# Find all the children of the current default configuration
++# Do not search for grand children
++my @links = sort (glob "$defaultConfig/fine-tune/*");
++foreach my $link (@links) {
++
++    my $entryName = "";
++
++    my $cfgName = readFile("$link/configuration-name");
++
++    my $date = strftime("%F", localtime(lstat($link)->mtime));
++    my $version =
++        -e "$link/nixos-version"
++        ? readFile("$link/nixos-version")
++        : basename((glob(dirname(Cwd::abs_path("$link/kernel")) . "/lib/modules/*"))[0]);
++
++    if ($cfgName) {
++        $entryName = $cfgName;
++    } else {
++        $entryName = "($date - $version)";
++    }
++    addEntry("NixOS - $entryName", $link);
++}
++
+ my $grubBootPath = $grubBoot->path;
+ # extraEntries could refer to @bootRoot@, which we have to substitute
+ $conf =~ s/\@bootRoot\@/$grubBootPath/g;
