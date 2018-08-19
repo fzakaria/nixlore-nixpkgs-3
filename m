@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "CrystalGamma" <CrystalGamma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rubygems: 2.7.6 -> 2.7.7 and update src URL to official HTTPS location
-Date: Sun, 19 Aug 2018 15:24:30 +0000
-Message-ID: <45275.c414135018@nixpkgs.nixlore.dev>
-In-Reply-To: <45275@nixpkgs.nixlore.dev>
-References: <45275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [RFC] ppc64le enablement
+Date: Sun, 19 Aug 2018 15:27:54 +0000
+Message-ID: <45340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45275#issuecomment-414135018
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45340
+X-GitHub-Login: CrystalGamma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45275&attempt_id=d8224d84-3959-4597-b6f3-17caeaa46aee)
+This PR enables the ppc64le architecture (and, theoretically, also Big Endian ppc64, but it's broken).
 
-Attempted: ruby_2_3, ruby_2_4, ruby_2_5
+Building the ppc64le-glibc bootstrap files was successfully tested on x86-64 and ppc64le-glibc (building them on ppc64le-musl fails because of some doubly-defined symbols).
+Building the ppc64le-musl bootstrap files was tested on x86-64, ppc64le-glibc and ppc64le-musl.
+This obviously includes building the ppc64le-glibc and ppc64le-musl stdenv.
 
-Partial log (click to expand)
-```
-/nix/store/6502s2wn555qnz26jkgbc56nr6fc3pm8-ruby-2.5.1/lib/libruby.2.5.1.dylib: fixing dylib
-/nix/store/6502s2wn555qnz26jkgbc56nr6fc3pm8-ruby-2.5.1/lib/libruby.2.5.1.dylib: fixing dylib
-/nix/store/6502s2wn555qnz26jkgbc56nr6fc3pm8-ruby-2.5.1/lib/libruby.2.5.1.dylib: fixing dylib
-/nix/store/6502s2wn555qnz26jkgbc56nr6fc3pm8-ruby-2.5.1/lib/libruby.2.5.1.dylib: fixing dylib
-/nix/store/6502s2wn555qnz26jkgbc56nr6fc3pm8-ruby-2.5.1/lib/libruby.2.5.1.dylib: fixing dylib
-/nix/store/6502s2wn555qnz26jkgbc56nr6fc3pm8-ruby-2.5.1/lib/libruby.2.5.1.dylib: fixing dylib
-/nix/store/6502s2wn555qnz26jkgbc56nr6fc3pm8-ruby-2.5.1/lib/libruby.2.5.1.dylib: fixing dylib
-/nix/store/aca8j596l1jx8wfs32as2p7x6dj7l8lg-ruby-2.3.7
-/nix/store/bw3qwixsjn6yxzq35yn25kp5djbl8h41-ruby-2.4.4
-/nix/store/6502s2wn555qnz26jkgbc56nr6fc3pm8-ruby-2.5.1
-```
+I have written a short roadmap/overview for what's in the pipe for NixOS/nixpkgs on POWER: https://crystalgamma.github.io/nixpkgs-prs.html .
+
+As for this particular PR, should the changes be broken up into smaller commits or is this fine?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45340
+base-commit: ac401848013985be1c07f0e4506306902c68c7ed
