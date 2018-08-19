@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute: 4.17.0 -> 4.18.0
-Date: Sun, 19 Aug 2018 13:17:31 +0000
-Message-ID: <45218.c414127226@nixpkgs.nixlore.dev>
-In-Reply-To: <45218@nixpkgs.nixlore.dev>
-References: <45218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] testdisk-photorec: init at 7.0
+Date: Sun, 19 Aug 2018 13:18:49 +0000
+Message-ID: <45329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45218#issuecomment-414127226
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45329
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45218&attempt_id=4509c624-b5e8-45f1-8bf3-18772e507751)
+###### Motivation for this change
 
-Attempted: iproute
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking /nix/store/crkydyik4rfx0ccm96bn7xq7ss034liz-iproute2-4.18.0/sbin/tc
-shrinking /nix/store/crkydyik4rfx0ccm96bn7xq7ss034liz-iproute2-4.18.0/sbin/rtmon
-shrinking /nix/store/crkydyik4rfx0ccm96bn7xq7ss034liz-iproute2-4.18.0/sbin/ip
-gzipping man pages under /nix/store/crkydyik4rfx0ccm96bn7xq7ss034liz-iproute2-4.18.0/share/man/
-/nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip is /nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip
-stripping (with command /nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip and flags -S) in /nix/store/crkydyik4rfx0ccm96bn7xq7ss034liz-iproute2-4.18.0/lib  /nix/store/crkydyik4rfx0ccm96bn7xq7ss034liz-iproute2-4.18.0/sbin
-patching script interpreter paths in /nix/store/crkydyik4rfx0ccm96bn7xq7ss034liz-iproute2-4.18.0
-checking for references to /build in /nix/store/crkydyik4rfx0ccm96bn7xq7ss034liz-iproute2-4.18.0...
-moving /nix/store/crkydyik4rfx0ccm96bn7xq7ss034liz-iproute2-4.18.0/sbin/* to /nix/store/crkydyik4rfx0ccm96bn7xq7ss034liz-iproute2-4.18.0/bin
-/nix/store/crkydyik4rfx0ccm96bn7xq7ss034liz-iproute2-4.18.0
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45329
+base-commit: 2801a299beda0bff805e2b9bf56ade02584eb815
