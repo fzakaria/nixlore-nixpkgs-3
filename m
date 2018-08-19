@@ -1,19 +1,24 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: Init
-Date: Sun, 19 Aug 2018 10:45:15 +0000
-Message-ID: <44839.c414119030@nixpkgs.nixlore.dev>
-In-Reply-To: <44839@nixpkgs.nixlore.dev>
-References: <44839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtk3: add x11Support for darwin
+Date: Sun, 19 Aug 2018 11:11:00 +0000
+Message-ID: <44630.rc211099651@nixpkgs.nixlore.dev>
+In-Reply-To: <44630.rc208326629@nixpkgs.nixlore.dev>
+References: <44630@nixpkgs.nixlore.dev> <44630.rc208326629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44839#issuecomment-414119030
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44630#discussion_r211099651
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most of the functionality is similar, #44994 is a bit cleaner in a few ways:
- * adds nginx location priority in order not have to specify locations in extraConfig
- * adds an autoconfig.php for initial setup
+> diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
+> @@ -36,12 +37,12 @@ stdenv.mkDerivation rec {
+>      })
+>    ];
+>  
+> -  buildInputs = [ libxkbcommon epoxy json-glib ];
+> +  buildInputs = [ libxkbcommon epoxy json-glib ]
+> +    ++ optionals stdenv.isDarwin [ AppKit Cocoa ];
 
-This PR OTOH adds a few more options for caching, I'll try to add them to #44994. Sorry for not seeing this earlier and causing duplicate work.
+My bad, I forgot that didn't test the dependent packages yet. Because frameworks are impure they shouldn't be propagated unless there's a good reason to do so. Which is only `Cocoa` in this case. https://github.com/NixOS/nixpkgs/compare/90b991625b45...ac95ddb008a0
