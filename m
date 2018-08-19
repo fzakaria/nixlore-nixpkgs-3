@@ -1,15 +1,15 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astroid: 0.11.1 -> 0.13
-Date: Sun, 19 Aug 2018 01:54:09 +0000
-Message-ID: <44226.c414097437@nixpkgs.nixlore.dev>
-In-Reply-To: <44226@nixpkgs.nixlore.dev>
-References: <44226@nixpkgs.nixlore.dev>
+Subject: Re: buildRustpackage: failed to load source for a dependency on $x
+Date: Sun, 19 Aug 2018 09:21:26 +0000
+Message-ID: <44465.c414114900@nixpkgs.nixlore.dev>
+In-Reply-To: <44465@nixpkgs.nixlore.dev>
+References: <44465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44226#issuecomment-414097437
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44465#issuecomment-414114900
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What should I do with this PR?
+as suggested by @jD91mZM2 we can also require people to add `cargoSha256Version = 2;` to their buildRustPackage expressions to get the new behavior, and fallback on the old behavior otherwise.
