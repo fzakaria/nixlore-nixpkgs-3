@@ -1,47 +1,50 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "choener" <choener@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ir.lv2: 1.2.3 -> 1.2.4
-Date: Sun, 19 Aug 2018 00:40:26 +0000
-Message-ID: <45317.patch.d7857f180d26@nixpkgs.nixlore.dev>
-In-Reply-To: <45317@nixpkgs.nixlore.dev>
-References: <45317@nixpkgs.nixlore.dev>
+Subject: Haskell / shellFor broken due to recent commit
+Date: Sun, 19 Aug 2018 02:03:03 +0000
+Message-ID: <45318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45317/commits/d7857f180d263c539d1f0e053b49443d9b7d85fd
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45318
+X-GitHub-Login: choener
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/ir.lv2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
+```haskellPackages.shellFor``` now aborts with
+```error: value is a list while a set was expected, at /home/choener/tmp/nix/nixpkgs/pkgs/development/haskell-modules/make-package-set.nix:236:47```
+### Steps to reproduce
+on ```release-18.03``` switch between commits
+9cbc7363543ebeb5a0182aa171f23bb19332b99f (last working) and
+66bd479f261152e99f609e8f6826f30dd13e1d8f (introduces the error for me)
 
-diff --git a/pkgs/applications/audio/ir.lv2/default.nix b/pkgs/applications/audio/ir.lv2/default.nix
-index cc613541a256..84be6b866fae 100644
---- a/pkgs/applications/audio/ir.lv2/default.nix
-+++ b/pkgs/applications/audio/ir.lv2/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "ir.lv2-${version}";
--  version = "1.2.3";
-+  version = "1.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "tomszilagyi";
-     repo = "ir.lv2";
-     rev = "${version}";
--    sha256 = "16vy06qb0vgwg4yx15grzh5m2q3cbzm3jd0p37g2qb8rgvjhladg";
-+    sha256 = "1p6makmgr898fakdxzl4agh48qqwgv1k1kwm8cgq187n0mhiknp6";
-   };
- 
-   buildInputs = [ fftw gtk2 lv2 libsamplerate libsndfile zita-convolver ];
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-     mkdir "$out/include"
-     mkdir -p "$out/share/doc"
- 
--    make PREFIX="$out" install
-+    make PREFIX="$out" INSTDIR="$out/lib/lv2" install
-     install -Dm755 convert4chan "$out/bin/convert4chan"
-   '';
- 
+use this ```default.nix``` and ```nix-shell --arg pkgs ~/tmp/nix/nixpkgs -A hsShell```
+```
+{ pkgs ? <nixpkgs> }:
+with (import pkgs {});
+with haskell.lib;
+with builtins;
+
+{
+  hsShell = with haskellPackages; shellFor {
+    packages = p: [ p.vector ];
+  };
+}
+```
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.59, NixOS, 18.03.133023.18401b99f3f (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-18.03.133114.a4e068ff9c8"`
+ - channels(choener): `"unstable-18.09pre149415.8395f9aa85e"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45318
