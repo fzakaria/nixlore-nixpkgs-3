@@ -1,35 +1,32 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kernel-headers: 4.15 -> 4.18.3
-Date: Sun, 19 Aug 2018 14:41:31 +0000
-Message-ID: <45337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kernel-headers: 4.15 -> 4.18.3
+Date: Sun, 19 Aug 2018 14:41:32 +0000
+Message-ID: <45337.patch.17de73a38340@nixpkgs.nixlore.dev>
+In-Reply-To: <45337@nixpkgs.nixlore.dev>
+References: <45337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45337/commits/17de73a383407b9e326bf969094ccce8938d9976
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-4.15 is entirely unsupported
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel-headers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Can't build this locally, I don't have 32-bit emulation. Somehow, the `busybox` binary used by `stdenvNoCC` is 32-bit and I don't know why.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45337
-base-commit: 03c1f567d5933b3290b5e485e5d7e0ccb2a4e608
+diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
+index 677bb076b0c8..c135a88dd497 100644
+--- a/pkgs/os-specific/linux/kernel-headers/default.nix
++++ b/pkgs/os-specific/linux/kernel-headers/default.nix
+@@ -48,7 +48,7 @@ let
+ in {
+ 
+   linuxHeaders = common {
+-    version = "4.15";
+-    sha256 = "0sd7l9n9h7vf9c6gd6ciji28hawda60yj0llh17my06m0s4lf9js";
++    version = "4.18.3";
++    sha256 = "1m23hjd02bg8mqnd8dc4z4m3kxds1cyrc6j5saiwnhzbz373rvc1";
+   };
+ }
