@@ -1,29 +1,15 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ydiff: init at 1.1
-Date: Sun, 19 Aug 2018 22:01:47 +0000
-Message-ID: <45323.rc211116643@nixpkgs.nixlore.dev>
-In-Reply-To: <45323.rc211116282@nixpkgs.nixlore.dev>
-References: <45323@nixpkgs.nixlore.dev> <45323.rc211116282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.TextBibTeX: fix build on Darwin
+Date: Sun, 19 Aug 2018 22:01:57 +0000
+Message-ID: <45327.merged.1534716117@nixpkgs.nixlore.dev>
+In-Reply-To: <45327@nixpkgs.nixlore.dev>
+References: <45327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45323#discussion_r211116643
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45327
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ydiff/default.nix b/pkgs/development/tools/ydiff/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +      --replace /bin/sh ${stdenv.shell}
-> +  '';
-> +
-> +  buildInputs = [ docutils pygments ];
-> +  propagatedBuildInputs = [ less patchutils ];
-> +  checkInputs = [ coverage coreutils git subversion which ];
-> +
-> +  checkPhase = if isPy3k then ''make test3'' else ''make test'';
-
-BTW: There is something rewarding with a tool that you can use on the commit itself. 
-
-ydiff -l -s
+Merged into master as be2de4f21e87e2825cd10427ff9967cdb8cbc6bc.
