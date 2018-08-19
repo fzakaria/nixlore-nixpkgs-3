@@ -1,42 +1,42 @@
 From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] ferrum-font: init at 0.200
-Date: Sun, 19 Aug 2018 23:31:57 +0000
-Message-ID: <45358.patch.88eb81e19ba1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] aileron-font: init at 0.102
+Date: Sun, 19 Aug 2018 23:31:58 +0000
+Message-ID: <45358.patch.c1c432564d7f@nixpkgs.nixlore.dev>
 In-Reply-To: <45358@nixpkgs.nixlore.dev>
 References: <45358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45358/commits/88eb81e19ba11f4c776916c5d9d5c9fa776e46b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45358/commits/c1c432564d7f3583353d0d76129fdf389f86a18b
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/ferrum/default.nix | 27 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
+ pkgs/data/fonts/aileron/default.nix | 27 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
  2 files changed, 29 insertions(+)
- create mode 100644 pkgs/data/fonts/ferrum/default.nix
+ create mode 100644 pkgs/data/fonts/aileron/default.nix
 
-diff --git a/pkgs/data/fonts/ferrum/default.nix b/pkgs/data/fonts/ferrum/default.nix
+diff --git a/pkgs/data/fonts/aileron/default.nix b/pkgs/data/fonts/aileron/default.nix
 new file mode 100644
-index 000000000000..bbe185bd8486
+index 000000000000..52a96f16db0c
 --- /dev/null
-+++ b/pkgs/data/fonts/ferrum/default.nix
++++ b/pkgs/data/fonts/aileron/default.nix
 @@ -0,0 +1,27 @@
 +{ stdenv,  fetchzip }:
 +
 +let
 +  majorVersion = "0";
-+  minorVersion = "200";
-+  pname = "ferrum";
++  minorVersion = "102";
++  pname = "aileron";
 +in
 +
 +fetchzip rec {
 +  name = "${pname}-font-${majorVersion}.${minorVersion}";
 +
 +  url = "http://dotcolon.net/DL/font/${pname}.zip";
-+  sha256 = "1w1b3ch7ik4264f05lxms01ls0aargvlx770a9szm682dfmizn8w";
++  sha256 = "04xnzdy9plzd2p02yq367h37m5ygx0w8cpkdv39cc3754ljlsxim";
 +
 +  postFetch = ''
 +    mkdir -p $out/share/fonts/opentype/${pname}
@@ -45,22 +45,22 @@ index 000000000000..bbe185bd8486
 +
 +  meta = with stdenv.lib; {
 +    homepage = "http://dotcolon.net/font/${pname}/";
-+    description = "A decorative font.";
++    description = "A helvetica font in nine weights";
 +    platforms = platforms.all;
 +    maintainers = with maintainers; [ leenaars ];
 +    license = licenses.cc0;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cd5b8f35747f..f4f9a45a8506 100644
+index f4f9a45a8506..60b5d78423e7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14794,6 +14794,8 @@ with pkgs;
+@@ -14678,6 +14678,8 @@ with pkgs;
  
-   faba-mono-icons = callPackage ../data/icons/faba-mono-icons { };
+   adapta-backgrounds = callPackage ../data/misc/adapta-backgrounds { };
  
-+  ferrum = callPackage ../data/fonts/ferrum { };
++  aileron = callPackage ../data/fonts/aileron { };
 +
-   fixedsys-excelsior = callPackage ../data/fonts/fixedsys-excelsior { };
+   andagii = callPackage ../data/fonts/andagii { };
  
-   graphs = callPackage ../data/misc/graphs { };
+   android-udev-rules = callPackage ../os-specific/linux/android-udev-rules { };
