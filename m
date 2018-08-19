@@ -1,34 +1,84 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ydiff: init at 1.1
-Date: Sun, 19 Aug 2018 07:35:39 +0000
-Message-ID: <45323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ydiff: init at 1.1
+Date: Sun, 19 Aug 2018 07:35:40 +0000
+Message-ID: <45323.patch.de61d0da2038@nixpkgs.nixlore.dev>
+In-Reply-To: <45323@nixpkgs.nixlore.dev>
+References: <45323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45323/commits/de61d0da203889a6ebd07085a406ac8d3e90ee30
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Handy tool for working with diffs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/ydiff/default.nix | 45 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/tools/ydiff/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45323
-base-commit: 9e2668cd6cb37afd666499e444d82f1103fcb0fc
+diff --git a/pkgs/development/tools/ydiff/default.nix b/pkgs/development/tools/ydiff/default.nix
+new file mode 100644
+index 000000000000..c2f72138db5f
+--- /dev/null
++++ b/pkgs/development/tools/ydiff/default.nix
+@@ -0,0 +1,45 @@
++{ stdenv, lib, pythonPackages, python3Packages, less, patchutils, git
++, subversion, coreutils, which }:
++
++with pythonPackages;
++
++buildPythonApplication rec {
++  pname = "ydiff";
++  version = "1.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0mxcl17sx1d4vaw22ammnnn3y19mm7r6ljbarcjzi519klz26bnf";
++  };
++
++  patchPhase = ''
++    substituteInPlace tests/test_ydiff.py \
++      --replace /bin/rm ${coreutils}/bin/rm \
++      --replace /bin/sh ${stdenv.shell}
++    substituteInPlace Makefile \
++      --replace "pep8 --ignore" "# pep8 --ignore" \
++      --replace "python3 \`which coverage\`" "${python3Packages.coverage}/bin/coverage3" \
++      --replace /bin/sh ${stdenv.shell} \
++      --replace tests/regression.sh "${stdenv.shell} tests/regression.sh"
++    patchShebangs tests/*.sh
++  '';
++
++  buildInputs = [ docutils pygments ];
++  propagatedBuildInputs = [ less patchutils ];
++  checkInputs = [ coverage coreutils git subversion which ];
++
++  checkTarget = if isPy3k then "test3" else "test";
++
++  meta = {
++    homepage = https://github.com/ymattw/ydiff;
++    description = "View colored, incremental diff in workspace or from stdin";
++    longDescription = ''
++      Term based tool to view colored, incremental diff in a version
++      controlled workspace (supports Git, Mercurial, Perforce and Svn
++      so far) or from stdin, with side by side (similar to diff -y)
++      and auto pager support.
++    '';
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ leenaars ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 81841abdddf8..2758719a93e3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19416,6 +19416,8 @@ with pkgs;
+ 
+   yate = callPackage ../applications/misc/yate { };
+ 
++  ydiff = callPackage ../development/tools/ydiff { };
++
+   yed = callPackage ../applications/graphics/yed {};
+ 
+   inherit (gnome3) yelp;
