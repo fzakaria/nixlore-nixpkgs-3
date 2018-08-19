@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libvirt: darwin/linux fix dlopen("libjansson.so.4")
-Date: Sun, 19 Aug 2018 19:06:50 +0000
-Message-ID: <45324.c414148451@nixpkgs.nixlore.dev>
+Date: Sun, 19 Aug 2018 19:12:59 +0000
+Message-ID: <45324.c414148941@nixpkgs.nixlore.dev>
 In-Reply-To: <45324@nixpkgs.nixlore.dev>
 References: <45324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45324#issuecomment-414148451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45324#issuecomment-414148941
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45324&attempt_id=fd3fafc7-046c-4e05-9c43-0eccc51cd5ab)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45324&attempt_id=f0530fbd-e78f-495f-bda2-2d163b586735)
 
 Attempted: libvirt
 
 Partial log (click to expand)
 ```
-/nix/store/24y5k8gynpdxi0rk5qrf4wrvf59l43zy-libvirt-4.6.0
+patching script interpreter paths in /nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0
+/nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/libexec/libvirt-guests.sh: interpreter directive changed from "/bin/sh" to "/nix/store/79b6s2wql94lwk8dyib2jc4fq8ixl13f-bash-4.4-p23/bin/sh"
+/nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/var/lib/rc.d/init.d/libvirt-guests: interpreter directive changed from "/bin/sh" to "/nix/store/79b6s2wql94lwk8dyib2jc4fq8ixl13f-bash-4.4-p23/bin/sh"
+/nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/var/lib/rc.d/init.d/virtlockd: interpreter directive changed from "/bin/sh" to "/nix/store/79b6s2wql94lwk8dyib2jc4fq8ixl13f-bash-4.4-p23/bin/sh"
+/nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/var/lib/rc.d/init.d/libvirtd: interpreter directive changed from "/bin/sh" to "/nix/store/79b6s2wql94lwk8dyib2jc4fq8ixl13f-bash-4.4-p23/bin/sh"
+/nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/var/lib/rc.d/init.d/virtlogd: interpreter directive changed from "/bin/sh" to "/nix/store/79b6s2wql94lwk8dyib2jc4fq8ixl13f-bash-4.4-p23/bin/sh"
+/nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/bin/virt-xml-validate: interpreter directive changed from "/bin/sh" to "/nix/store/79b6s2wql94lwk8dyib2jc4fq8ixl13f-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0...
+moving /nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/sbin/* to /nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/bin
+/nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0
 ```
