@@ -1,30 +1,27 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sqldeveloper: add flokli to maintainers
-Date: Sun, 19 Aug 2018 15:35:51 +0000
-Message-ID: <45341.patch.3edf6056221b@nixpkgs.nixlore.dev>
-In-Reply-To: <45341@nixpkgs.nixlore.dev>
-References: <45341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dragon: init at 18.04.3
+Date: Sun, 19 Aug 2018 15:37:48 +0000
+Message-ID: <45315.rc211106846@nixpkgs.nixlore.dev>
+In-Reply-To: <45315.rc211092107@nixpkgs.nixlore.dev>
+References: <45315@nixpkgs.nixlore.dev> <45315.rc211092107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45341/commits/3edf6056221b19b8c0cddd403ec6552a7a07e679
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45315#discussion_r211106846
+X-GitHub-Login: JonathanReeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/sqldeveloper/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/kde/dragon.nix b/pkgs/applications/kde/dragon.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +}:
+> +
+> +mkDerivation {
+> +  name = "dragon";
+> +  meta = {
+> +    license = with lib.licenses; [ gpl2 fdl12 ];
+> +    description = "A simple media player for KDE";
+> +    maintainers = [ lib.maintainers.ttuegel ];
 
-diff --git a/pkgs/development/tools/database/sqldeveloper/default.nix b/pkgs/development/tools/database/sqldeveloper/default.nix
-index b950ab0f10ff..45e8ba4f7c02 100644
---- a/pkgs/development/tools/database/sqldeveloper/default.nix
-+++ b/pkgs/development/tools/database/sqldeveloper/default.nix
-@@ -79,6 +79,6 @@ in
-     homepage = http://www.oracle.com/technetwork/developer-tools/sql-developer/overview/;
-     license = licenses.unfree;
-     platforms = [ "x86_64-linux" "x86_64-darwin" ];
--    maintainers = [ maintainers.ardumont ];
-+    maintainers = with maintainers; [ ardumont flokli ];
-   };
- }
+Just added myself as maintainer, and changed this line.
