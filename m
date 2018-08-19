@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustup: wrap bindgen to find header files in a nix-shell
-Date: Sun, 19 Aug 2018 13:23:22 +0000
-Message-ID: <45330.c414127589@nixpkgs.nixlore.dev>
-In-Reply-To: <45330@nixpkgs.nixlore.dev>
-References: <45330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testdisk-photorec: init at 7.0
+Date: Sun, 19 Aug 2018 13:35:12 +0000
+Message-ID: <45329.c414128274@nixpkgs.nixlore.dev>
+In-Reply-To: <45329@nixpkgs.nixlore.dev>
+References: <45329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45330#issuecomment-414127589
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45329#issuecomment-414128274
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Ralith  as maintainer
+@GrahamcOfBorg build testdisk-photorec
