@@ -1,37 +1,33 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] fping: add license
-Date: Sun, 19 Aug 2018 23:06:21 +0000
-Message-ID: <45357.patch.05290a6c0190@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] frab: add meta data
+Date: Sun, 19 Aug 2018 23:06:22 +0000
+Message-ID: <45357.patch.552b20f4b813@nixpkgs.nixlore.dev>
 In-Reply-To: <45357@nixpkgs.nixlore.dev>
 References: <45357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45357/commits/05290a6c019034063e34eb85dc7055d7a092efeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45357/commits/552b20f4b813a44d3a15da769740ad0e17e8ab92
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/fping/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/servers/web-apps/frab/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/tools/networking/fping/default.nix b/pkgs/tools/networking/fping/default.nix
-index 2b19c8e6a057..adcb59135ee1 100644
---- a/pkgs/tools/networking/fping/default.nix
-+++ b/pkgs/tools/networking/fping/default.nix
-@@ -10,10 +10,11 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [ "--enable-ipv6" "--enable-ipv4" ];
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     homepage = http://fping.org/;
-     description = "Send ICMP echo probes to network hosts";
--    maintainers = with stdenv.lib.maintainers; [ the-kenny ];
--    platforms = with stdenv.lib.platforms; all;
-+    maintainers = with maintainers; [ the-kenny ];
-+    license = licenses.bsd0;
-+    platforms = platforms.all;
+diff --git a/pkgs/servers/web-apps/frab/default.nix b/pkgs/servers/web-apps/frab/default.nix
+index 8ee6afaa8499..657bd423f3f4 100644
+--- a/pkgs/servers/web-apps/frab/default.nix
++++ b/pkgs/servers/web-apps/frab/default.nix
+@@ -43,4 +43,10 @@ stdenv.mkDerivation rec {
+   passthru = {
+     inherit env ruby;
    };
++
++  meta = with stdenv.lib; {
++    description = "Web-based conference planning and management system";
++    homepage = https://github.com/frab/frab;
++    license = licenses.mit;
++  };
  }
