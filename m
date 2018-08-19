@@ -1,54 +1,68 @@
 From: "Venkateswara Rao Mandela" <venkat.mandela@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/install-grub: include child configs in grub menu
-Date: Sun, 19 Aug 2018 18:24:03 +0000
-Message-ID: <45345.patch.7f363b034e3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/tests: installer: restructure simple test data
+Date: Sun, 19 Aug 2018 18:24:04 +0000
+Message-ID: <45345.patch.c400ab55d692@nixpkgs.nixlore.dev>
 In-Reply-To: <45345@nixpkgs.nixlore.dev>
 References: <45345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45345/commits/7f363b034e3db9d08969c261ef2044c5948c94a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45345/commits/c400ab55d692d862a938b0c9d02fdc1cd402c6ff
 X-GitHub-Login: vmandela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add configs listed under the fine-tune subdirectory to the grub menu.
-Use specified configuration name for the entry if available.
 ---
- .../system/boot/loader/grub/install-grub.pl   | 23 +++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ nixos/tests/installer.nix | 32 +++++++++++++++++---------------
+ 1 file changed, 17 insertions(+), 15 deletions(-)
 
-diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-index a36b3c180eb4..a09c5dc47618 100644
---- a/nixos/modules/system/boot/loader/grub/install-grub.pl
-+++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
-@@ -407,6 +407,29 @@ addEntry("NixOS - Default", $defaultConfig);
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index 07659b60b3b8..2db9d283f2bd 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -304,6 +304,22 @@ let
+         '';
+       };
  
- $conf .= "$extraEntries\n" unless $extraEntriesBeforeNixOS;
++  # The (almost) simplest partitioning scheme: a swap partition and
++  # one big filesystem partition.
++  simple-test-config = { createPartitions =
++       ''
++         $machine->succeed(
++             "flock /dev/vda parted --script /dev/vda -- mklabel msdos"
++             . " mkpart primary linux-swap 1M 1024M"
++             . " mkpart primary ext2 1024M -1s",
++             "udevadm settle",
++             "mkswap /dev/vda1 -L swap",
++             "swapon -L swap",
++             "mkfs.ext3 -L nixos /dev/vda2",
++             "mount LABEL=nixos /mnt",
++         );
++       '';
++   };
  
-+# Find all the children of the current default configuration
-+# Do not search for grand children
-+my @links = sort (glob "$defaultConfig/fine-tune/*");
-+foreach my $link (@links) {
-+
-+    my $entryName = "";
-+
-+    my $cfgName = readFile("$link/configuration-name");
-+
-+    my $date = strftime("%F", localtime(lstat($link)->mtime));
-+    my $version =
-+        -e "$link/nixos-version"
-+        ? readFile("$link/nixos-version")
-+        : basename((glob(dirname(Cwd::abs_path("$link/kernel")) . "/lib/modules/*"))[0]);
-+
-+    if ($cfgName) {
-+        $entryName = $cfgName;
-+    } else {
-+        $entryName = "($date - $version)";
-+    }
-+    addEntry("NixOS - $entryName", $link);
-+}
-+
- my $grubBootPath = $grubBoot->path;
- # extraEntries could refer to @bootRoot@, which we have to substitute
- $conf =~ s/\@bootRoot\@/$grubBootPath/g;
+ in {
+ 
+@@ -312,21 +328,7 @@ in {
+ 
+   # The (almost) simplest partitioning scheme: a swap partition and
+   # one big filesystem partition.
+-  simple = makeInstallerTest "simple"
+-    { createPartitions =
+-        ''
+-          $machine->succeed(
+-              "flock /dev/vda parted --script /dev/vda -- mklabel msdos"
+-              . " mkpart primary linux-swap 1M 1024M"
+-              . " mkpart primary ext2 1024M -1s",
+-              "udevadm settle",
+-              "mkswap /dev/vda1 -L swap",
+-              "swapon -L swap",
+-              "mkfs.ext3 -L nixos /dev/vda2",
+-              "mount LABEL=nixos /mnt",
+-          );
+-        '';
+-    };
++  simple = makeInstallerTest "simple" simple-test-config;
+ 
+   # Simple GPT/UEFI configuration using systemd-boot with 3 partitions: ESP, swap & root filesystem
+   simpleUefiSystemdBoot = makeInstallerTest "simpleUefiSystemdBoot"
