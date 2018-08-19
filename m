@@ -1,19 +1,31 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] testdisk-photorec: init at 7.0
-Date: Sun, 19 Aug 2018 13:59:45 +0000
-Message-ID: <45329.c414129741@nixpkgs.nixlore.dev>
-In-Reply-To: <45329@nixpkgs.nixlore.dev>
-References: <45329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: darwin/linux fix dlopen("libjansson.so.4")
+Date: Sun, 19 Aug 2018 14:01:00 +0000
+Message-ID: <45324.c414129819@nixpkgs.nixlore.dev>
+In-Reply-To: <45324@nixpkgs.nixlore.dev>
+References: <45324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45329#issuecomment-414129741
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45324#issuecomment-414129819
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc I think ofborg has a bug... I told it to build before the eval was complete and it built two times (though the second was a no-op). One before and one after the eval. Or maybe someone else told it to build too and deleted their comment afterwards.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45324&attempt_id=4090b353-9112-4fbe-8637-9c9198b76461)
 
-edit: the arm one was a noop, but the x86 one wasn't... wat.
-editedit: oh I get it, the x86 one got built on two different machines/clusters
-editeditedit: reported: https://github.com/NixOS/ofborg/issues/227
+Attempted: libvirt
+
+Partial log (click to expand)
+```
+patching script interpreter paths in /nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0
+/nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/libexec/libvirt-guests.sh: interpreter directive changed from "/bin/sh" to "/nix/store/79b6s2wql94lwk8dyib2jc4fq8ixl13f-bash-4.4-p23/bin/sh"
+/nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/bin/virt-xml-validate: interpreter directive changed from "/bin/sh" to "/nix/store/79b6s2wql94lwk8dyib2jc4fq8ixl13f-bash-4.4-p23/bin/sh"
+/nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/var/lib/rc.d/init.d/libvirtd: interpreter directive changed from "/bin/sh" to "/nix/store/79b6s2wql94lwk8dyib2jc4fq8ixl13f-bash-4.4-p23/bin/sh"
+/nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/var/lib/rc.d/init.d/virtlockd: interpreter directive changed from "/bin/sh" to "/nix/store/79b6s2wql94lwk8dyib2jc4fq8ixl13f-bash-4.4-p23/bin/sh"
+/nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/var/lib/rc.d/init.d/libvirt-guests: interpreter directive changed from "/bin/sh" to "/nix/store/79b6s2wql94lwk8dyib2jc4fq8ixl13f-bash-4.4-p23/bin/sh"
+/nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/var/lib/rc.d/init.d/virtlogd: interpreter directive changed from "/bin/sh" to "/nix/store/79b6s2wql94lwk8dyib2jc4fq8ixl13f-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0...
+moving /nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/sbin/* to /nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/bin
+/nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0
+```
