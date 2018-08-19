@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noto-fonts-emoji: 2017-09-13 -> 2018-04-24
-Date: Sun, 19 Aug 2018 08:02:14 +0000
-Message-ID: <45321.c414110998@nixpkgs.nixlore.dev>
-In-Reply-To: <45321@nixpkgs.nixlore.dev>
-References: <45321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Add licenses
+Date: Sun, 19 Aug 2018 08:03:32 +0000
+Message-ID: <45282.merged.1534665812@nixpkgs.nixlore.dev>
+In-Reply-To: <45282@nixpkgs.nixlore.dev>
+References: <45282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45321#issuecomment-414110998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45282
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into master as 96b9d77dd8a9f72244ac31e28608582ffdb62c5a.
