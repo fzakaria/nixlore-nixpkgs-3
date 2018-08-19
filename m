@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fflas-ffpack: Add darwin support
-Date: Sun, 19 Aug 2018 09:35:37 +0000
-Message-ID: <45013.c414115690@nixpkgs.nixlore.dev>
-In-Reply-To: <45013@nixpkgs.nixlore.dev>
-References: <45013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] puppet-lint: init at 2.3.6
+Date: Sun, 19 Aug 2018 09:53:35 +0000
+Message-ID: <44977.c414116610@nixpkgs.nixlore.dev>
+In-Reply-To: <44977@nixpkgs.nixlore.dev>
+References: <44977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45013#issuecomment-414115690
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44977#issuecomment-414116610
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As soon as you think this is ready, please remove the wip tag.
+@GrahamcOfBorg build puppet-lint
