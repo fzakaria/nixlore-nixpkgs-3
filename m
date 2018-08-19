@@ -1,25 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add licenses
-Date: Sun, 19 Aug 2018 17:34:16 +0000
-Message-ID: <45336.rc211109635@nixpkgs.nixlore.dev>
-In-Reply-To: <45336.patch.09bdc30afb90@nixpkgs.nixlore.dev>
-References: <45336@nixpkgs.nixlore.dev> <45336.patch.09bdc30afb90@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ir.lv2: 1.2.3 -> 1.2.4
+Date: Sun, 19 Aug 2018 17:51:49 +0000
+Message-ID: <45317.merged.1534701109@nixpkgs.nixlore.dev>
+In-Reply-To: <45317@nixpkgs.nixlore.dev>
+References: <45317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45336#discussion_r211109635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45317
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -2442,6 +2442,11 @@ in {
->      doCheck = (!isPyPy);  # https://github.com/fabric/fabric/issues/11891
->      propagatedBuildInputs = with self; [ paramiko pycrypto ];
->      buildInputs = with self; [ fudge_9 nose ];
-> +    meta = {
-> +      description = "Pythonic remote execution";
-> +      homepage    = https://www.fabfile.org/;
-> +      license     = licenses.bsd;
-
-Typo here I think, looks like it should be 2-clause BSD.
+Merged into master as 8b70071f177c77826605f812f6e19bf9484070fd.
