@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqldeveloper_18: init at 18.2.0.183.1748
-Date: Sun, 19 Aug 2018 15:48:41 +0000
-Message-ID: <45341.c414136503@nixpkgs.nixlore.dev>
-In-Reply-To: <45341@nixpkgs.nixlore.dev>
-References: <45341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gf2x: disable hardware-specific code
+Date: Sun, 19 Aug 2018 15:50:29 +0000
+Message-ID: <45299.c414136619@nixpkgs.nixlore.dev>
+In-Reply-To: <45299@nixpkgs.nixlore.dev>
+References: <45299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45341#issuecomment-414136503
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45299#issuecomment-414136619
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45341&attempt_id=963e2eec-ded3-4d6d-abda-656163fdae39)
-
-The following builds were skipped because they don't evaluate on aarch64-linux: sqldeveloper, sqldeveloper_18
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Yeah I think the problem would only occur when the wrong builder picks up gf2x and then only when the users machine is pretty old. Given the short remaining lifetime of 18.03, I'm not sure if a backport is worth it. In either case I recently dislocated my shoulder and won't be able to do it myself.
