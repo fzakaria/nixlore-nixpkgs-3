@@ -1,34 +1,38 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ydiff: init at 1.1
-Date: Sun, 19 Aug 2018 21:49:49 +0000
-Message-ID: <45323.rc211116282@nixpkgs.nixlore.dev>
-In-Reply-To: <45323.patch.de61d0da2038@nixpkgs.nixlore.dev>
-References: <45323@nixpkgs.nixlore.dev> <45323.patch.de61d0da2038@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfig: 3.2.5b -> 3.2.7a
+Date: Sun, 19 Aug 2018 21:51:11 +0000
+Message-ID: <45354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45323#discussion_r211116282
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45354
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ydiff/default.nix b/pkgs/development/tools/ydiff/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +      --replace /bin/sh ${stdenv.shell}
-> +  '';
-> +
-> +  buildInputs = [ docutils pygments ];
-> +  propagatedBuildInputs = [ less patchutils ];
-> +  checkInputs = [ coverage coreutils git subversion which ];
-> +
-> +  checkPhase = if isPy3k then ''make test3'' else ''make test'';
+###### Motivation for this change
+A real classic. I was surprised that the code is still maintained (last version from May 2018).
+Resolves the problem of dead links (https://github.com/NixOS/nixpkgs/issues/45076)
 
-Sorry to nitpick, but if it's in a single line, then the `''` quotes aren't needed:
-```nix
-{
-  checkPhase = if isPy3k then "make test3" else "make test";
-}
-```
+###### Things done
 
-:D
+- Build `fig2dev` as a seperate derivation
+- Removed the custom builder script. New build system is autoconf
+- The patches are obsolete
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45354
+base-commit: ab328de0985e5ae4fc9d4b3639ab82acb57b1daf
