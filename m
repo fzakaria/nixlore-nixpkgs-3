@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: upgrade systemd to 239
-Date: Sun, 19 Aug 2018 12:33:35 +0000
-Message-ID: <44338.closed.1534682015@nixpkgs.nixlore.dev>
-In-Reply-To: <44338@nixpkgs.nixlore.dev>
-References: <44338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/iperf: Init the module
+Date: Sun, 19 Aug 2018 16:33:42 +0000
+Message-ID: <44134.c414139362@nixpkgs.nixlore.dev>
+In-Reply-To: <44134@nixpkgs.nixlore.dev>
+References: <44134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44338
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44134#issuecomment-414139362
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@Infinisil Fixed and rebased
