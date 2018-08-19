@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hisat2: init 2.1.0
-Date: Sun, 19 Aug 2018 22:55:53 +0000
-Message-ID: <45102.c414161919@nixpkgs.nixlore.dev>
-In-Reply-To: <45102@nixpkgs.nixlore.dev>
-References: <45102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PySolFC: 2.0 -> 2.6.4
+Date: Sun, 19 Aug 2018 22:56:21 +0000
+Message-ID: <45347.c414161943@nixpkgs.nixlore.dev>
+In-Reply-To: <45347@nixpkgs.nixlore.dev>
+References: <45347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45102#issuecomment-414161919
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45347#issuecomment-414161943
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, doesn't look any cleaner than just listing the two platforms.
+This doesn't build on my local machine either - looks like I get a different hash every time I try.
