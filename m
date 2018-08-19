@@ -1,42 +1,42 @@
 From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] penna-font: init at 0.10
-Date: Sun, 19 Aug 2018 23:32:00 +0000
-Message-ID: <45358.patch.44d07eda712c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] seshat-font: init at 0.100
+Date: Sun, 19 Aug 2018 23:32:01 +0000
+Message-ID: <45358.patch.675bf00fd2c3@nixpkgs.nixlore.dev>
 In-Reply-To: <45358@nixpkgs.nixlore.dev>
 References: <45358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45358/commits/44d07eda712c5891c198ed57245be7851761f183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45358/commits/675bf00fd2c308583fb1ecf8c8a7910f5aa87b69
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/penna/default.nix | 32 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/data/fonts/penna/default.nix
+ pkgs/data/fonts/seshat/default.nix | 37 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/data/fonts/seshat/default.nix
 
-diff --git a/pkgs/data/fonts/penna/default.nix b/pkgs/data/fonts/penna/default.nix
+diff --git a/pkgs/data/fonts/seshat/default.nix b/pkgs/data/fonts/seshat/default.nix
 new file mode 100644
-index 000000000000..893553a62ce2
+index 000000000000..36e4f2fa10ff
 --- /dev/null
-+++ b/pkgs/data/fonts/penna/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/data/fonts/seshat/default.nix
+@@ -0,0 +1,37 @@
 +{ stdenv,  fetchzip }:
 +
 +let
 +  majorVersion = "0";
-+  minorVersion = "10";
-+  pname = "penna";
++  minorVersion = "100";
++  pname = "seshat";
 +in
 +
 +fetchzip rec {
 +  name = "${pname}-font-${majorVersion}.${minorVersion}";
 +
 +  url = "http://dotcolon.net/DL/font/${pname}.zip";
-+  sha256 = "0hk15yndm56l6rbdykpkry2flffx0567mgjcqcnsx1iyzwwla5km";
++  sha256 = "1zzgc2d0jrris92p3irmxjhdq8aj99alz0z7dlz25qf37lcilrir";
 +
 +  postFetch = ''
 +    mkdir -p $out/share/fonts/opentype/${pname}
@@ -45,11 +45,16 @@ index 000000000000..893553a62ce2
 +
 +  meta = with stdenv.lib; {
 +    homepage = "http://dotcolon.net/font/{pname}/";
-+    description = "Geometric sans serif designed by Sora Sagano";
++    description = "Roman body font designed for main text by Sora Sagano";
 +    longDescription = ''
-+     Penna is a geometric sans serif designed by Sora Sagano,
-+     with outsized counters in the uppercase and a lowercase
-+     with a small x-height.
++      Seshat is a Roman body font designed for the main text. By
++      referring to the classical balance, we changed some lines by
++      omitting part of the lines such as "A" and "n".
++
++      Also, by attaching the strength of the thickness like Optima
++      to the main drawing, it makes it more sharp design.
++
++      It incorporates symbols and ligatures used in the European region.
 +    '';
 +    platforms = platforms.all;
 +    maintainers = with maintainers; [ leenaars ];
@@ -57,15 +62,15 @@ index 000000000000..893553a62ce2
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2d76c3e32a36..26fb17088065 100644
+index 26fb17088065..dfac67d886d1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15019,6 +15019,8 @@ with pkgs;
+@@ -15047,6 +15047,8 @@ with pkgs;
  
-   pari-seadata-small = callPackage ../data/misc/pari-seadata-small {};
+   scowl = callPackage ../data/misc/scowl { };
  
-+  penna = callPackage ../data/fonts/penna { };
++  seshat = callPackage ../data/fonts/seshat { };
 +
-   poly = callPackage ../data/fonts/poly { };
+   shaderc = callPackage ../development/compilers/shaderc { };
  
-   polytopes_db = callPackage ../data/misc/polytopes_db { };
+   mime-types = callPackage ../data/misc/mime-types { };
