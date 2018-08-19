@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libvirt: darwin/linux fix dlopen("libjansson.so.4")
-Date: Sun, 19 Aug 2018 19:12:59 +0000
-Message-ID: <45324.c414148941@nixpkgs.nixlore.dev>
+Date: Sun, 19 Aug 2018 19:13:27 +0000
+Message-ID: <45324.c414148967@nixpkgs.nixlore.dev>
 In-Reply-To: <45324@nixpkgs.nixlore.dev>
 References: <45324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45324#issuecomment-414148941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45324#issuecomment-414148967
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45324&attempt_id=f0530fbd-e78f-495f-bda2-2d163b586735)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45324&attempt_id=4edd2a37-a6c0-413a-a5e6-32b0d3d8c583)
 
 Attempted: libvirt
 
 Partial log (click to expand)
 ```
-patching script interpreter paths in /nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0
-/nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/libexec/libvirt-guests.sh: interpreter directive changed from "/bin/sh" to "/nix/store/79b6s2wql94lwk8dyib2jc4fq8ixl13f-bash-4.4-p23/bin/sh"
-/nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/var/lib/rc.d/init.d/libvirt-guests: interpreter directive changed from "/bin/sh" to "/nix/store/79b6s2wql94lwk8dyib2jc4fq8ixl13f-bash-4.4-p23/bin/sh"
-/nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/var/lib/rc.d/init.d/virtlockd: interpreter directive changed from "/bin/sh" to "/nix/store/79b6s2wql94lwk8dyib2jc4fq8ixl13f-bash-4.4-p23/bin/sh"
-/nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/var/lib/rc.d/init.d/libvirtd: interpreter directive changed from "/bin/sh" to "/nix/store/79b6s2wql94lwk8dyib2jc4fq8ixl13f-bash-4.4-p23/bin/sh"
-/nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/var/lib/rc.d/init.d/virtlogd: interpreter directive changed from "/bin/sh" to "/nix/store/79b6s2wql94lwk8dyib2jc4fq8ixl13f-bash-4.4-p23/bin/sh"
-/nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/bin/virt-xml-validate: interpreter directive changed from "/bin/sh" to "/nix/store/79b6s2wql94lwk8dyib2jc4fq8ixl13f-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0...
-moving /nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/sbin/* to /nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0/bin
-/nix/store/id6684w4qx8xblvwgisyi97b8rk4b5bq-libvirt-4.6.0
+Removing /nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0/share/gtk-doc
+rmdir: failed to remove '/nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0/share': Directory not empty
+gzipping man pages under /nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0/share/man/
+strip is /nix/store/bg39mxc401qqxgjasxfgardi6xl2ikmc-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0/lib  /nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0/libexec  /nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0/bin  /nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0/sbin
+patching script interpreter paths in /nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0
+/nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0/bin/virt-xml-validate: interpreter directive changed from "/bin/sh" to "/nix/store/avxlkpsr36xpnsy0byq2c4vxk6sw157a-bash-4.4-p23/bin/sh"
+/nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0/libexec/libvirt-guests.sh: interpreter directive changed from "/bin/sh" to "/nix/store/avxlkpsr36xpnsy0byq2c4vxk6sw157a-bash-4.4-p23/bin/sh"
+moving /nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0/sbin/* to /nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0/bin
+/nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0
 ```
