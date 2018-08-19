@@ -1,15 +1,33 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PySolFC: 2.0 -> 2.6.4
-Date: Sun, 19 Aug 2018 23:04:21 +0000
-Message-ID: <45347.c414162395@nixpkgs.nixlore.dev>
-In-Reply-To: <45347@nixpkgs.nixlore.dev>
-References: <45347@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] Add licenses
+Date: Sun, 19 Aug 2018 23:06:18 +0000
+Message-ID: <45357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45347#issuecomment-414162395
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45357
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes it's ALwAYS the same known bug, lot of mirrors just give you an htlm error page. mirror:// syntax is a bad idea for SF, but i never sucess to convinct anyone. I can put a known working mirror  but another maintainer would complain i'm too silly to not have using mirror:// syntax, it happens ...
+###### Motivation for this change
+Another round for https://github.com/NixOS/nixpkgs/issues/43716
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45357
+base-commit: ab328de0985e5ae4fc9d4b3639ab82acb57b1daf
