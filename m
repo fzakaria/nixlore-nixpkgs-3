@@ -1,31 +1,16 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute: 4.17.0 -> 4.18.0
-Date: Sun, 19 Aug 2018 07:05:02 +0000
-Message-ID: <45218.c414108391@nixpkgs.nixlore.dev>
-In-Reply-To: <45218@nixpkgs.nixlore.dev>
-References: <45218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore: 2.3.1 -> 2.3.2
+Date: Sun, 19 Aug 2018 07:05:23 +0000
+Message-ID: <45189.c414108406@nixpkgs.nixlore.dev>
+In-Reply-To: <45189@nixpkgs.nixlore.dev>
+References: <45189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45218#issuecomment-414108391
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45189#issuecomment-414108406
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45218&attempt_id=dd037bf1-49e8-4100-b011-e1b32539e750)
-
-Attempted: tests.firewall
-
-Partial log (click to expand)
-```
-walled: exit status 0
-attacker: running command: sync
-attacker: exit status 0
-test script finished in 34.19s
-cleaning up
-killing walled (pid 631)
-killing attacker (pid 643)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/b9bsfhbd6q8wpmdfs6hfli3d393bhylg-vm-test-run-firewall
-```
+changelog: https://musescore.org/en/handbook/developers-handbook/release-notes/release-notes-musescore-232
+"After the release of MuseScore 2.3.1 on July 6th 2018, we found a couple of regressions that we addressed in MuseScore 2.3.2, released on July 31st 2018. We also updated all languages to latest translations."
