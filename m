@@ -1,15 +1,15 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PySolFC: 2.0 -> 2.6.4
-Date: Sun, 19 Aug 2018 22:50:23 +0000
-Message-ID: <45347.c414161659@nixpkgs.nixlore.dev>
-In-Reply-To: <45347@nixpkgs.nixlore.dev>
-References: <45347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hisat2: init 2.1.0
+Date: Sun, 19 Aug 2018 22:55:53 +0000
+Message-ID: <45102.c414161919@nixpkgs.nixlore.dev>
+In-Reply-To: <45102@nixpkgs.nixlore.dev>
+References: <45102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45347#issuecomment-414161659
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45102#issuecomment-414161919
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the hash are good, sf is always a nightmare. i spent so many hours on such SF download issue, and have no good feedback from nixos maintainer, when i skip mirror:// syntax or others tricks.
+Thanks, doesn't look any cleaner than just listing the two platforms.
