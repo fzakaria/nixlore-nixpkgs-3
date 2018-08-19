@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libxnd and libndypes: init at 0.2.0dev3
-Date: Sun, 19 Aug 2018 10:22:25 +0000
-Message-ID: <44914.c414117918@nixpkgs.nixlore.dev>
-In-Reply-To: <44914@nixpkgs.nixlore.dev>
-References: <44914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fusiondirectory: Init at 1.2.3
+Date: Sun, 19 Aug 2018 10:24:06 +0000
+Message-ID: <44629.rc211098547@nixpkgs.nixlore.dev>
+In-Reply-To: <44629.patch.66a59735e0d6@nixpkgs.nixlore.dev>
+References: <44629@nixpkgs.nixlore.dev> <44629.patch.66a59735e0d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44914#issuecomment-414117918
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44629#discussion_r211098547
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44914&attempt_id=b081f44e-124a-4b7e-842b-a22fa01677d8)
+> diff --git a/pkgs/servers/fusiondirectory/default.nix b/pkgs/servers/fusiondirectory/default.nix
+> @@ -0,0 +1,129 @@
+> [...]
+> +    (fetchurl {
+> +      url = "https://repos.fusiondirectory.org/sources/fusiondirectory/fusiondirectory-plugins-${version}.tar.gz";
+> +      sha256 = "02n2wsp0dljw54wdd38yn0214v7kf218iaz0z9qw8ia1x0ffilnb";
+> +    })
+> +  ];
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  phases = [ "unpackPhase" "patchPhase" "installPhase" ];
 
-Attempted: libxnd
-
-Partial log (click to expand)
-```
-/nix/store/llyw6zn8bhwj6zw6lzdlxyd25bk0bwn1-coreutils-8.29/bin/install -c -d -m 755 /nix/store/cwiyq6sw0x46bwpjjsc1h1jgn05rqwzq-libxnd-0.2.0dev3/share/doc/xnd
-cp -R doc/* /nix/store/cwiyq6sw0x46bwpjjsc1h1jgn05rqwzq-libxnd-0.2.0dev3/share/doc/xnd
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/cwiyq6sw0x46bwpjjsc1h1jgn05rqwzq-libxnd-0.2.0dev3
-shrinking /nix/store/cwiyq6sw0x46bwpjjsc1h1jgn05rqwzq-libxnd-0.2.0dev3/lib/libxnd.so.0.2.0dev3
-strip is /nix/store/553rihc190vsyy8b22iqcq25a6489h8y-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/cwiyq6sw0x46bwpjjsc1h1jgn05rqwzq-libxnd-0.2.0dev3/lib
-patching script interpreter paths in /nix/store/cwiyq6sw0x46bwpjjsc1h1jgn05rqwzq-libxnd-0.2.0dev3
-checking for references to /build in /nix/store/cwiyq6sw0x46bwpjjsc1h1jgn05rqwzq-libxnd-0.2.0dev3...
-/nix/store/cwiyq6sw0x46bwpjjsc1h1jgn05rqwzq-libxnd-0.2.0dev3
-```
+It is generally more robust to disable problematic phases rather than explicitly listing phases.  Might not matter for this package specifically, but missing important phases is a source of bugs.
