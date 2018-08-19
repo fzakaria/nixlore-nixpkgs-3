@@ -1,42 +1,42 @@
 From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] route159-font: init at 1.10
-Date: Sun, 19 Aug 2018 23:31:59 +0000
-Message-ID: <45358.patch.f3ba6e2f58b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] penna-font: init at 0.10
+Date: Sun, 19 Aug 2018 23:32:00 +0000
+Message-ID: <45358.patch.44d07eda712c@nixpkgs.nixlore.dev>
 In-Reply-To: <45358@nixpkgs.nixlore.dev>
 References: <45358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45358/commits/f3ba6e2f58b32803cc3e8fab11f047446c856122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45358/commits/44d07eda712c5891c198ed57245be7851761f183
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/route159/default.nix | 27 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/data/fonts/route159/default.nix
+ pkgs/data/fonts/penna/default.nix | 32 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/data/fonts/penna/default.nix
 
-diff --git a/pkgs/data/fonts/route159/default.nix b/pkgs/data/fonts/route159/default.nix
+diff --git a/pkgs/data/fonts/penna/default.nix b/pkgs/data/fonts/penna/default.nix
 new file mode 100644
-index 000000000000..7e2480a77dc5
+index 000000000000..893553a62ce2
 --- /dev/null
-+++ b/pkgs/data/fonts/route159/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/data/fonts/penna/default.nix
+@@ -0,0 +1,32 @@
 +{ stdenv,  fetchzip }:
 +
 +let
-+  majorVersion = "1";
++  majorVersion = "0";
 +  minorVersion = "10";
-+  pname = "route159";
++  pname = "penna";
 +in
 +
 +fetchzip rec {
 +  name = "${pname}-font-${majorVersion}.${minorVersion}";
 +
-+  url = "http://dotcolon.net/DL/font/${pname}_${majorVersion}${minorVersion}.zip";
-+  sha256 = "1nv5csg73arvvwpac7ylh4j9n0s3qp79rbv2s4jvs2bf6gqhsq7h";
++  url = "http://dotcolon.net/DL/font/${pname}.zip";
++  sha256 = "0hk15yndm56l6rbdykpkry2flffx0567mgjcqcnsx1iyzwwla5km";
 +
 +  postFetch = ''
 +    mkdir -p $out/share/fonts/opentype/${pname}
@@ -45,22 +45,27 @@ index 000000000000..7e2480a77dc5
 +
 +  meta = with stdenv.lib; {
 +    homepage = "http://dotcolon.net/font/{pname}/";
-+    description = "A weighted sans serif font";
++    description = "Geometric sans serif designed by Sora Sagano";
++    longDescription = ''
++     Penna is a geometric sans serif designed by Sora Sagano,
++     with outsized counters in the uppercase and a lowercase
++     with a small x-height.
++    '';
 +    platforms = platforms.all;
 +    maintainers = with maintainers; [ leenaars ];
-+    license = licenses.ofl;
++    license = licenses.cc0;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 60b5d78423e7..2d76c3e32a36 100644
+index 2d76c3e32a36..26fb17088065 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15037,6 +15037,8 @@ with pkgs;
+@@ -15019,6 +15019,8 @@ with pkgs;
  
-   proggyfonts = callPackage ../data/fonts/proggyfonts { };
+   pari-seadata-small = callPackage ../data/misc/pari-seadata-small {};
  
-+  route159 = callPackage ../data/fonts/route159 { };
++  penna = callPackage ../data/fonts/penna { };
 +
-   sampradaya = callPackage ../data/fonts/sampradaya { };
+   poly = callPackage ../data/fonts/poly { };
  
-   sarasa-gothic = callPackage ../data/fonts/sarasa-gothic { };
+   polytopes_db = callPackage ../data/misc/polytopes_db { };
