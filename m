@@ -1,27 +1,19 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fusiondirectory: Init at 1.2.3
-Date: Sun, 19 Aug 2018 17:22:04 +0000
-Message-ID: <44629.rc211109367@nixpkgs.nixlore.dev>
-In-Reply-To: <44629.rc211098556@nixpkgs.nixlore.dev>
-References: <44629@nixpkgs.nixlore.dev> <44629.rc211098556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] undervolt: init at 0.2.8
+Date: Sun, 19 Aug 2018 17:23:50 +0000
+Message-ID: <44919.r147465262@nixpkgs.nixlore.dev>
+In-Reply-To: <44919@nixpkgs.nixlore.dev>
+References: <44919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44629#discussion_r211109367
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44919#pullrequestreview-147465262
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/fusiondirectory/default.nix b/pkgs/servers/fusiondirectory/default.nix
-> @@ -0,0 +1,129 @@
-> [...]
-> +    # Path to fusiondirectory.auth
-> +    sed -i "s:CACHE_DIR:'/var/spool/fusiondirectory/':g" fusiondirectory/setup/class_setupStepWelcome.inc
-> +
-> +    # Plugin installation
-> +    sed 's/@@plugins@@/"${lib.concatStringsSep "\", \"" plugins}"/g' '${./setup-plugins.patch}' > setup-plugins.patch
-> +  '';
-> +
-> +  patches = [ "setup-plugins.patch" ];
+Changes requested.
 
-I see, but that's quite confusing and not how that attr is usually used ...
+Looks good, can't *actually* test it, but seeing there are two users already is good.
+
+Just re-reading the code and saw some stuff, do comment/resolve as needed and I think then it'll be good to merge.
