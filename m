@@ -1,36 +1,61 @@
 From: "Jona Stubbe" <nixos@crystalgamma.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] gcc7: remove ugly hack
-Date: Sun, 19 Aug 2018 15:27:58 +0000
-Message-ID: <45340.patch.57c8d7a4b802@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] gcc: add/update __float128 flags
+Date: Sun, 19 Aug 2018 15:27:59 +0000
+Message-ID: <45340.patch.e7453cbecf65@nixpkgs.nixlore.dev>
 In-Reply-To: <45340@nixpkgs.nixlore.dev>
 References: <45340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45340/commits/57c8d7a4b80230d5149d574c219bd84145f50ddb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45340/commits/e7453cbecf65a9f9c99e10e43335a41369334074
 X-GitHub-Login: CrystalGamma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gcc/7/default.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+ pkgs/development/compilers/gcc/7/default.nix        | 2 +-
+ pkgs/development/compilers/gcc/8/default.nix        | 2 +-
+ pkgs/development/compilers/gcc/snapshot/default.nix | 4 ++++
+ 3 files changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-index 22b1c50ce0b2..d81766e3370d 100644
+index d81766e3370d..8f28a77b7434 100644
 --- a/pkgs/development/compilers/gcc/7/default.nix
 +++ b/pkgs/development/compilers/gcc/7/default.nix
-@@ -261,12 +261,7 @@ stdenv.mkDerivation ({
-     export LDFLAGS_FOR_TARGET="-Wl,-rpath,$prefix/lib/amd64 $LDFLAGS_FOR_TARGET"
-     export CXXFLAGS_FOR_TARGET="-Wl,-rpath,$prefix/lib/amd64 $CXXFLAGS_FOR_TARGET"
-     export CFLAGS_FOR_TARGET="-Wl,-rpath,$prefix/lib/amd64 $CFLAGS_FOR_TARGET"
--  '' + (if hostPlatform != targetPlatform && targetPlatform.isPower then ''
--    # the float128 detection in cross-gcc and glibc is a little busted. since glibc doesn't compile without float128 support, fix it.
--    sed 's/-mfloat128/-mfloat128-type -mfloat128/g' -i libgcc/configure
--    # this file also includes totally unneeded headers which are not available in cross-compilation. remove them.
--    sed -E 's/#include <(string|stdlib|ctype).h>//' -i libgcc/config/rs6000/float128-ifunc.c
--  '' else "");
-+  '';
+@@ -326,7 +326,7 @@ stdenv.mkDerivation ({
+     ]
+     ++ optional (targetPlatform == hostPlatform && targetPlatform.libc == "musl") "--disable-libsanitizer"
+     ++ optional (targetPlatform.isAarch64) "--enable-fix-cortex-a53-843419"
+-    ++ optionals (targetPlatform.isPower && targetPlatform.libc == "glibc") [
++    ++ optionals (targetPlatform.isPower && targetPlatform.libc == "glibc" && targetPlatform.is64bit && target.isLittleEndian) [
+       "--with-long-double-128"
+       "--enable-softfloat"
+     ]
+diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
+index 263dc4b9fc9a..77e1f25d636b 100644
+--- a/pkgs/development/compilers/gcc/8/default.nix
++++ b/pkgs/development/compilers/gcc/8/default.nix
+@@ -317,7 +317,7 @@ stdenv.mkDerivation ({
+       "--with-gnu-as" "--without-gnu-ld"
+     ]
+     ++ optional (targetPlatform == hostPlatform && targetPlatform.libc == "musl") "--disable-libsanitizer"
+-    ++ optionals (targetPlatform.isPower && targetPlatform.libc == "glibc") [
++    ++ optionals (targetPlatform.isPower && targetPlatform.libc == "glibc" && targetPlatform.is64bit && target.isLittleEndian) [
+       "--with-long-double-128"
+       "--enable-softfloat"
+     ]
+diff --git a/pkgs/development/compilers/gcc/snapshot/default.nix b/pkgs/development/compilers/gcc/snapshot/default.nix
+index 124fdbcdf9d4..927eae658184 100644
+--- a/pkgs/development/compilers/gcc/snapshot/default.nix
++++ b/pkgs/development/compilers/gcc/snapshot/default.nix
+@@ -284,6 +284,10 @@ stdenv.mkDerivation ({
+       # On Illumos/Solaris GNU as is preferred
+       "--with-gnu-as" "--without-gnu-ld"
+     ]
++    ++ optionals (targetPlatform.isPower && targetPlatform.libc == "glibc" && targetPlatform.is64bit && target.isLittleEndian) [
++      "--with-long-double-128"
++      "--enable-softfloat"
++    ]
+   ;
  
-   dontDisableStatic = true;
- 
+   targetConfig = if targetPlatform != hostPlatform then targetPlatform.config else null;
