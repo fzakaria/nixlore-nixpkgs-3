@@ -1,42 +1,42 @@
 From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] medio-font: init at 0.200
-Date: Sun, 19 Aug 2018 23:32:02 +0000
-Message-ID: <45358.patch.7474f6747c76@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] tenderness-font: init at 0.601
+Date: Sun, 19 Aug 2018 23:32:03 +0000
+Message-ID: <45358.patch.f3139dd37877@nixpkgs.nixlore.dev>
 In-Reply-To: <45358@nixpkgs.nixlore.dev>
 References: <45358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45358/commits/7474f6747c76819fcf3d0fb48766d909b7c2e46d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45358/commits/f3139dd378770c2c184763ce5064f9a9236e9c29
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/medio/default.nix | 32 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/data/fonts/medio/default.nix
+ pkgs/data/fonts/tenderness/default.nix | 27 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/data/fonts/tenderness/default.nix
 
-diff --git a/pkgs/data/fonts/medio/default.nix b/pkgs/data/fonts/medio/default.nix
+diff --git a/pkgs/data/fonts/tenderness/default.nix b/pkgs/data/fonts/tenderness/default.nix
 new file mode 100644
-index 000000000000..8b484b3b5efd
+index 000000000000..29682cc12990
 --- /dev/null
-+++ b/pkgs/data/fonts/medio/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/data/fonts/tenderness/default.nix
+@@ -0,0 +1,27 @@
 +{ stdenv,  fetchzip }:
 +
 +let
 +  majorVersion = "0";
-+  minorVersion = "200";
-+  pname = "medio";
++  minorVersion = "601";
++  pname = "tenderness";
 +in
 +
 +fetchzip rec {
 +  name = "${pname}-font-${majorVersion}.${minorVersion}";
 +
-+  url = "http://dotcolon.net/DL/font/${pname}.zip";
-+  sha256 = "0gxcmhjlsh2pzsmj78vw4v935ax7hfk533ddlhfhfma52zyxyh7x";
++  url = "http://dotcolon.net/DL/font/${pname}_${majorVersion}${minorVersion}.zip";
++  sha256 = "0d88l5mzq0k63zsmb8d5w3hfqxy04vpv4j0j8nmj1xv6kikhhybh";
 +
 +  postFetch = ''
 +    mkdir -p $out/share/fonts/opentype/${pname}
@@ -44,28 +44,23 @@ index 000000000000..8b484b3b5efd
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = "http://dotcolon.net/font/{pname}/";
-+    description = "Serif font designed by Sora Sagano";
-+    longDescription = ''
-+      Medio is a serif font designed by Sora Sagano, based roughly
-+      on the proportions of the font Tenderness (from the same designer),
-+      but with hairline serifs in the style of a Didone.
-+    '';
++    homepage = "http://dotcolon.net/font/${pname}/";
++    description = "Serif font designed by Sora Sagano with old-style figures";
 +    platforms = platforms.all;
 +    maintainers = with maintainers; [ leenaars ];
-+    license = licenses.cc0;
++    license = licenses.ofl;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dfac67d886d1..d4e5ab6eb5f0 100644
+index d4e5ab6eb5f0..6ede5492b394 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14948,6 +14948,8 @@ with pkgs;
+@@ -15143,6 +15143,8 @@ with pkgs;
  
-   media-player-info = callPackage ../data/misc/media-player-info {};
+   tempora_lgc = callPackage ../data/fonts/tempora-lgc { };
  
-+  medio = callPackage ../data/fonts/medio { };
++  tenderness = callPackage ../data/fonts/tenderness { };
 +
-   mobile-broadband-provider-info = callPackage ../data/misc/mobile-broadband-provider-info { };
+   terminus_font = callPackage ../data/fonts/terminus-font { };
  
-   monoid = callPackage ../data/fonts/monoid { };
+   terminus_font_ttf = callPackage ../data/fonts/terminus-font-ttf { };
