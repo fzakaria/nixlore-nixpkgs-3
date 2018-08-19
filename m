@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: darwin/linux fix dlopen("libjansson.so.4")
-Date: Sun, 19 Aug 2018 19:13:27 +0000
-Message-ID: <45324.c414148967@nixpkgs.nixlore.dev>
-In-Reply-To: <45324@nixpkgs.nixlore.dev>
-References: <45324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] efl: 1.20.7 -> 1.21.0
+Date: Sun, 19 Aug 2018 19:14:22 +0000
+Message-ID: <45331.c414149037@nixpkgs.nixlore.dev>
+In-Reply-To: <45331@nixpkgs.nixlore.dev>
+References: <45331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45324#issuecomment-414148967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45331#issuecomment-414149037
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45324&attempt_id=4edd2a37-a6c0-413a-a5e6-32b0d3d8c583)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45331&attempt_id=131b81c9-d93a-4b2d-8b2c-30fdb53f08c2)
 
-Attempted: libvirt
+Attempted: enlightenment.enlightenment
 
 Partial log (click to expand)
 ```
-Removing /nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0/share/gtk-doc
-rmdir: failed to remove '/nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0/share': Directory not empty
-gzipping man pages under /nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0/share/man/
-strip is /nix/store/bg39mxc401qqxgjasxfgardi6xl2ikmc-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0/lib  /nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0/libexec  /nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0/bin  /nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0/sbin
-patching script interpreter paths in /nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0
-/nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0/bin/virt-xml-validate: interpreter directive changed from "/bin/sh" to "/nix/store/avxlkpsr36xpnsy0byq2c4vxk6sw157a-bash-4.4-p23/bin/sh"
-/nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0/libexec/libvirt-guests.sh: interpreter directive changed from "/bin/sh" to "/nix/store/avxlkpsr36xpnsy0byq2c4vxk6sw157a-bash-4.4-p23/bin/sh"
-moving /nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0/sbin/* to /nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0/bin
-/nix/store/jqijf49nycl31xcjs42rnsirpphdhdwb-libvirt-4.6.0
+  CC       edje_external/elementary/edje_external_elementary_module_la-elm_label.lo
+  CC       edje_external/elementary/edje_external_elementary_module_la-elm_list.lo
+  CC       edje_external/elementary/edje_external_elementary_module_la-elm_map.lo
+  CC       edje_external/elementary/edje_external_elementary_module_la-elm_multibuttonentry.lo
+  CC       edje_external/elementary/edje_external_elementary_module_la-elm_naviframe.lo
+  CC       edje_external/elementary/edje_external_elementary_module_la-elm_notify.lo
+  CC       edje_external/elementary/edje_external_elementary_module_la-elm_panes.lo
+building of '/nix/store/a91c3b1qvhn0ipb00as64d2h6v8284qs-efl-1.21.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/sxahpslzbav7gcpskby3n43wisaw9amx-enlightenment-0.22.3.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/sxahpslzbav7gcpskby3n43wisaw9amx-enlightenment-0.22.3.drv' failed
 ```
