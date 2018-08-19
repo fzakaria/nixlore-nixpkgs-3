@@ -1,42 +1,42 @@
 From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] seshat-font: init at 0.100
-Date: Sun, 19 Aug 2018 23:32:01 +0000
-Message-ID: <45358.patch.675bf00fd2c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] medio-font: init at 0.200
+Date: Sun, 19 Aug 2018 23:32:02 +0000
+Message-ID: <45358.patch.7474f6747c76@nixpkgs.nixlore.dev>
 In-Reply-To: <45358@nixpkgs.nixlore.dev>
 References: <45358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45358/commits/675bf00fd2c308583fb1ecf8c8a7910f5aa87b69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45358/commits/7474f6747c76819fcf3d0fb48766d909b7c2e46d
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/seshat/default.nix | 37 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/data/fonts/seshat/default.nix
+ pkgs/data/fonts/medio/default.nix | 32 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/data/fonts/medio/default.nix
 
-diff --git a/pkgs/data/fonts/seshat/default.nix b/pkgs/data/fonts/seshat/default.nix
+diff --git a/pkgs/data/fonts/medio/default.nix b/pkgs/data/fonts/medio/default.nix
 new file mode 100644
-index 000000000000..36e4f2fa10ff
+index 000000000000..8b484b3b5efd
 --- /dev/null
-+++ b/pkgs/data/fonts/seshat/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/data/fonts/medio/default.nix
+@@ -0,0 +1,32 @@
 +{ stdenv,  fetchzip }:
 +
 +let
 +  majorVersion = "0";
-+  minorVersion = "100";
-+  pname = "seshat";
++  minorVersion = "200";
++  pname = "medio";
 +in
 +
 +fetchzip rec {
 +  name = "${pname}-font-${majorVersion}.${minorVersion}";
 +
 +  url = "http://dotcolon.net/DL/font/${pname}.zip";
-+  sha256 = "1zzgc2d0jrris92p3irmxjhdq8aj99alz0z7dlz25qf37lcilrir";
++  sha256 = "0gxcmhjlsh2pzsmj78vw4v935ax7hfk533ddlhfhfma52zyxyh7x";
 +
 +  postFetch = ''
 +    mkdir -p $out/share/fonts/opentype/${pname}
@@ -45,16 +45,11 @@ index 000000000000..36e4f2fa10ff
 +
 +  meta = with stdenv.lib; {
 +    homepage = "http://dotcolon.net/font/{pname}/";
-+    description = "Roman body font designed for main text by Sora Sagano";
++    description = "Serif font designed by Sora Sagano";
 +    longDescription = ''
-+      Seshat is a Roman body font designed for the main text. By
-+      referring to the classical balance, we changed some lines by
-+      omitting part of the lines such as "A" and "n".
-+
-+      Also, by attaching the strength of the thickness like Optima
-+      to the main drawing, it makes it more sharp design.
-+
-+      It incorporates symbols and ligatures used in the European region.
++      Medio is a serif font designed by Sora Sagano, based roughly
++      on the proportions of the font Tenderness (from the same designer),
++      but with hairline serifs in the style of a Didone.
 +    '';
 +    platforms = platforms.all;
 +    maintainers = with maintainers; [ leenaars ];
@@ -62,15 +57,15 @@ index 000000000000..36e4f2fa10ff
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 26fb17088065..dfac67d886d1 100644
+index dfac67d886d1..d4e5ab6eb5f0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15047,6 +15047,8 @@ with pkgs;
+@@ -14948,6 +14948,8 @@ with pkgs;
  
-   scowl = callPackage ../data/misc/scowl { };
+   media-player-info = callPackage ../data/misc/media-player-info {};
  
-+  seshat = callPackage ../data/fonts/seshat { };
++  medio = callPackage ../data/fonts/medio { };
 +
-   shaderc = callPackage ../development/compilers/shaderc { };
+   mobile-broadband-provider-info = callPackage ../data/misc/mobile-broadband-provider-info { };
  
-   mime-types = callPackage ../data/misc/mime-types { };
+   monoid = callPackage ../data/fonts/monoid { };
