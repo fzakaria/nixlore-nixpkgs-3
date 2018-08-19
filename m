@@ -1,31 +1,49 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel-headers: 4.15 -> 4.18.3
-Date: Sun, 19 Aug 2018 16:53:17 +0000
-Message-ID: <45337.c414140508@nixpkgs.nixlore.dev>
-In-Reply-To: <45337@nixpkgs.nixlore.dev>
-References: <45337@nixpkgs.nixlore.dev>
+Subject: gvfs-trash needs gio on the PATH
+Date: Sun, 19 Aug 2018 16:59:32 +0000
+Message-ID: <45344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45337#issuecomment-414140508
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45344
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45337&attempt_id=df74ffc5-0d2d-4392-aa0b-9c5075a2a052)
+## Issue description
 
-Attempted: linuxHeaders
+The `gvfs-trash` command is currently broken, as it relies on `gio` being on the PATH.
+This in return breaks other packages that rely on `gvfs-trash` to work, like the Atom editor.
 
-Partial log (click to expand)
+`gio` is currently shipped by `glib.dev`
+Installing the `glib.dev` package (either via environment.systemPackages or nix) is a current workaround.
+
+### Steps to reproduce
+
+```shell
+$ cat /run/current-system/sw/bin/gvfs-trash
+
+replacement="gio trash"
+help="gio help trash"
+>&2 echo "This tool has been deprecated, use '$replacement' instead."
+>&2 echo "See '$help' for more info."
+>&2 echo
+if [ "$1" = "--help" ] || [ "$1" = "-h" ]; then
+  exec $help "$@:2"
+else
+  exec $replacement "$@"
+fi
 ```
-cannot build derivation '/nix/store/1nyasw4d08y7wbw0cfz3sy7jacwl85qi-findutils-4.6.0.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/3jvaq0407k3f5airwza8pw1i1l1ajzyh-libtool-2.4.6.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/apv3ijn07h2442avhwcznm3nirfwq8jr-gcc-wrapper-7.3.0.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/xi931k6sgz7n4dkm2pj6i2jjmyfdxyh9-hook.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/ahrh7lfypjx89ipl61azc2zng8d9cszy-patch-2.7.6.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/s03hlryfbm897vndprsbcnpvwx90j9p0-stdenv-linux.drv': 24 dependencies couldn't be built
-cannot build derivation '/nix/store/wh3pp5rshjyvnwqq3bbi7k5cqa20sp19-stdenv-linux.drv': 24 dependencies couldn't be built
-cannot build derivation '/nix/store/n5b21sdxm0hc2ga3x5l5z4v1rvmcwa9y-perl-5.28.0.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/kv5nbgxpdf243zrk8sa7d0rzv71wl5k8-linux-headers-4.18.3.drv': 4 dependencies couldn't be built
-error: build of '/nix/store/kv5nbgxpdf243zrk8sa7d0rzv71wl5k8-linux-headers-4.18.3.drv' failed
-```
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.55, NixOS, 18.03.132865.411cc559c05 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixpkgs-unstable-18.09pre146103.d3ed77f1fb1, nixos-18.03.132865.411cc559c05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45344
