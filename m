@@ -1,34 +1,51 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] r-jqr: fix build
-Date: Sun, 19 Aug 2018 14:14:48 +0000
-Message-ID: <45333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] r-jqr: fix build
+Date: Sun, 19 Aug 2018 14:14:49 +0000
+Message-ID: <45333.patch.25863a3f3dad@nixpkgs.nixlore.dev>
+In-Reply-To: <45333@nixpkgs.nixlore.dev>
+References: <45333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45333/commits/25863a3f3dad5fd1331c15e216bcaa360960d580
 X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix #45295
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/r-modules/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45333
-base-commit: 035906ce6601fe12254ead3349e8a95c7b5ac54e
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index a526cf8578ab..9bbab76d4a2f 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -273,6 +273,7 @@ let
+     igraph = [ pkgs.gmp pkgs.libxml2.dev ];
+     JavaGD = [ pkgs.jdk ];
+     jpeg = [ pkgs.libjpeg.dev ];
++    jqr = [ pkgs.jq.dev ];
+     KFKSDS = [ pkgs.gsl_1 ];
+     kza = [ pkgs.fftw.dev ];
+     libamtrack = [ pkgs.gsl_1 ];
+@@ -413,6 +414,7 @@ let
+     geoCount = [ pkgs.pkgconfig ];
+     gdtools = [ pkgs.pkgconfig ];
+     JuniperKernel = lib.optionals stdenv.isDarwin [ pkgs.darwin.binutils ];
++    jqr = [ pkgs.jq.lib ];
+     kza = [ pkgs.pkgconfig ];
+     magick = [ pkgs.pkgconfig ];
+     mwaved = [ pkgs.pkgconfig ];
+@@ -776,6 +778,12 @@ let
+       '';
+     });
+ 
++    jqr = old.jqr.overrideDerivation (attrs: {
++      preConfigure = ''
++        patchShebangs configure
++        '';
++    });
++
+     pbdZMQ = old.pbdZMQ.overrideDerivation (attrs: {
+       postPatch = lib.optionalString stdenv.isDarwin ''
+         for file in R/*.{r,r.in}; do
