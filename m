@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/geoclue2: make configurable, can whitelist applications
-Date: Mon, 20 Aug 2018 16:09:13 +0000
-Message-ID: <45306.rc211319733@nixpkgs.nixlore.dev>
-In-Reply-To: <45306.patch.807f3f3b888e@nixpkgs.nixlore.dev>
-References: <45306@nixpkgs.nixlore.dev> <45306.patch.807f3f3b888e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testdisk-photorec: init at 7.0
+Date: Mon, 20 Aug 2018 16:12:07 +0000
+Message-ID: <45329.c414373650@nixpkgs.nixlore.dev>
+In-Reply-To: <45329@nixpkgs.nixlore.dev>
+References: <45329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45306#discussion_r211319733
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45329#issuecomment-414373650
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
-> @@ -35,23 +85,98 @@ in
-> [...]
-> +        description = ''
-> +          Whether to fetch location from NMEA sources on local network.
-> +        '';
-> +      };
-> +
-> +      extraWhitelistedAgents = mkOption {
-> +        type = types.listOf types.str;
-> +        default =  [ "" ];
-
-I think this should be `[]` by default.
+@fgaz because you are a known or trusted user, and your commit message started with a valid attribute name followed by a colon, (ie: `testdisk-photorec:`) the evaluation triggered the automatic build feature of OfBorg: https://github.com/nixos/ofborg#automatic-building. Thusly, the first set of builds were due to your request, the second set of builds were due to the commit message being well formed.
