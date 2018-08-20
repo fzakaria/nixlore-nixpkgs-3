@@ -1,40 +1,27 @@
-From: "Milan Svoboda" <milan.svoboda@centrum.cz>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kitty: 0.11.2 -> 0.11.3
-Date: Mon, 20 Aug 2018 19:00:53 +0000
-Message-ID: <45401.patch.dd3090f3b0f4@nixpkgs.nixlore.dev>
-In-Reply-To: <45401@nixpkgs.nixlore.dev>
-References: <45401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustup: wrap bindgen to find header files in a nix-shell
+Date: Mon, 20 Aug 2018 19:09:58 +0000
+Message-ID: <45330.c414429005@nixpkgs.nixlore.dev>
+In-Reply-To: <45330@nixpkgs.nixlore.dev>
+References: <45330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45401/commits/dd3090f3b0f496f910dedd15b076090d5628e6fa
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45330#issuecomment-414429005
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/kitty/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Ideally, the injected arguments to clang should be added immediately after the --
 
-diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
-index 0c894fb0b612..d3fff65a3995 100644
---- a/pkgs/applications/misc/kitty/default.nix
-+++ b/pkgs/applications/misc/kitty/default.nix
-@@ -7,7 +7,7 @@
- 
- with python3Packages;
- buildPythonApplication rec {
--  version = "0.11.2";
-+  version = "0.11.3";
-   name = "kitty-${version}";
-   format = "other";
- 
-@@ -15,7 +15,7 @@ buildPythonApplication rec {
-     owner = "kovidgoyal";
-     repo = "kitty";
-     rev = "v${version}";
--    sha256 = "0vmxgyxrgaqijwd51ldd8pkz7jn9hdcfib1dqr0ai614286v69hw";
-+    sha256 = "1fql8ayxvip8hgq9gy0dhqfvngv13gh5bf71vnc3agd80kzq1n73";
-   };
- 
-   buildInputs = [
+I agree, but this is beyond my bash skills. Anyway, we only add `-isystem` arguments when the user should only use `-I` so they commute most of the time (as far as the "headers only" usage of bindgen is concerned)
+
+> I'm also not sure it's correct to be parsing for -x c++ both before and after the --
+
+`-x` is not a valid bindgen option so this is fine. This helps keep the wrapper short and simple.
+
+> (libclang.so no longer exists, apparently?) 
+
+its was moved from clang-unwrapped.lib to libclang.lib.
+
+I can solve the parsing of `-x` before `--` this week if you wish so, but please tell me if you want to keep the second commit before. This would make the git manipulations easier :)
