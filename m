@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mlton: refactor and adds mlton20180207Binary mlton20180207 mltonHEAD
-Date: Mon, 20 Aug 2018 19:43:43 +0000
-Message-ID: <44386.c414438974@nixpkgs.nixlore.dev>
-In-Reply-To: <44386@nixpkgs.nixlore.dev>
-References: <44386@nixpkgs.nixlore.dev>
+Subject: Re: buildRustpackage: failed to load source for a dependency on $x
+Date: Mon, 20 Aug 2018 20:01:09 +0000
+Message-ID: <44465.c414444053@nixpkgs.nixlore.dev>
+In-Reply-To: <44465@nixpkgs.nixlore.dev>
+References: <44465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44386#issuecomment-414438974
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44465#issuecomment-414444053
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I see `/usr/bin/env: bad interpreter: No such file or directory` errors in the x86_64-linux build for files that have `/usr/bin/env bash` shebang lines. I should be able to fix that pretty easily. I'll test with sandboxing this time.
+@symphorien Thanks a lot for identifying the issue. I provided a naive implementation of it in #45402.
 
-Looks like the x86_64-darwin build succeeded, but ran out of time when it was running tests. Not super surprising, building mlton is pretty intensive.
+It seems like, there are only 69 instances of `cargoSha256` at current Nixpkgs. Personally I find it tempting to just adjust these hashes in one treewide commit. As `Cargo.toml` is not altered, there should be no change in the pulled sources, as crates.io is still responsible for delivering the right sources.
