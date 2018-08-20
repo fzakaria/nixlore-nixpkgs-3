@@ -1,58 +1,43 @@
-From: "Dan Peebles" <pumpkin@me.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krb5: add linux keyring support
-Date: Mon, 20 Aug 2018 03:39:54 +0000
-Message-ID: <45363.patch.e57844239dff@nixpkgs.nixlore.dev>
-In-Reply-To: <45363@nixpkgs.nixlore.dev>
-References: <45363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [WIP] sage: Add darwin support
+Date: Mon, 20 Aug 2018 03:56:18 +0000
+Message-ID: <45364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45363/commits/e57844239dff738a283c6ffcc19d194db77ee266
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45364
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This requires some minor hoop-hopping because it's involved in the
-Linux bootstrap, but it's nothing too complicated.
+###### Motivation for this change
 
-Fixes #43289
+I want `sage` to build on `darwin`. Lot's of packages just need their platforms updated.
 
-(cherry picked from commit a5b5536e2a720aeb559f10ff8f50b1ca7f36725a)
+Right now, I'm having trouble getting `sagelib` to build, failing with an error
+```
+clang++ -bundle -undefined dynamic_lookup build/temp.macosx-10.10-x86_64-2.7/build/cythonized/sage/libs/linbox/linbox.o -L/nix/store/5w9j23h0qsar813vdvsi1dyhg73iczlh-givaro-4.0.4/lib -L/nix/store/l3xnp9rniv92n69m2mls4ww0s14jqln0-linbox-1.5.2/lib -L/private/tmp/nix-build-python2.7-sagelib-8.3.drv-1/sage-src-8.3/lib -L/nix/store/xkksa1sdiddm4m7hd2mx87acvbs3rzjd-python-2.7.15/lib -llinbox -llinboxsage -lblas -lgivaro -lgmp -lgmpxx -lstdc++ -o build/lib.macosx-10.10-x86_64-2.7/sage/libs/linbox/linbox.so
+ld: warning: directory not found for option '-L/private/tmp/nix-build-python2.7-sagelib-8.3.drv-1/sage-src-8.3/lib'
+ld: library not found for -lblas
+clang-5.0: error: linker command failed with exit code 1 (use -v to see invocation)
+```
+I know it's `blas` related, but there's a lot of `blas` stuff going on in `pkgs/applications/science/math/sage/sagelib.nix`. @timokau any thoughts?
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/kerberos/krb5.nix | 3 ++-
- pkgs/top-level/all-packages.nix              | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
-index 98073b7bbdc4..0b7801b0376e 100644
---- a/pkgs/development/libraries/kerberos/krb5.nix
-+++ b/pkgs/development/libraries/kerberos/krb5.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, pkgconfig, perl, yacc, bootstrap_cmds
--, openssl, openldap, libedit
-+, openssl, openldap, libedit, keyutils
- 
- # Extra Arguments
- , type ? ""
-@@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
-     # Provides the mig command used by the build scripts
-     ++ optional stdenv.isDarwin bootstrap_cmds;
-   buildInputs = [ openssl ]
-+    ++ optionals (stdenv.hostPlatform.isLinux) [ keyutils ]
-     ++ optionals (!libOnly) [ openldap libedit ];
- 
-   preConfigure = "cd ./src";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a97e14270ca9..b9e34f7f6a1b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13604,7 +13604,8 @@ with pkgs;
-       '';
-     };
- 
--  keyutils = callPackage ../os-specific/linux/keyutils { };
-+  # Using fetchurlBoot because this is used by kerberos (on Linux), which curl depends on
-+  keyutils = callPackage ../os-specific/linux/keyutils { fetchurl = fetchurlBoot; };
- 
-   libselinux = callPackage ../os-specific/linux/libselinux { };
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45364
+base-commit: 3387a16c2f938f825a4ca29e350b1a21cacc10d7
