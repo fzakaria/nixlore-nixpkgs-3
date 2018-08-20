@@ -1,36 +1,30 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] giflib-4.1: add license + description
-Date: Mon, 20 Aug 2018 18:52:38 +0000
-Message-ID: <45399.patch.1bf19218d723@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] ginac: add license
+Date: Mon, 20 Aug 2018 18:52:39 +0000
+Message-ID: <45399.patch.3c1819fcce25@nixpkgs.nixlore.dev>
 In-Reply-To: <45399@nixpkgs.nixlore.dev>
 References: <45399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45399/commits/1bf19218d7234a598290189fc0028339d398b63a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45399/commits/3c1819fcce25555a55cb0dd3018445642b5c4506
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/giflib/4.1.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/science/math/ginac/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/giflib/4.1.nix b/pkgs/development/libraries/giflib/4.1.nix
-index c70bda034871..941a7c27feaf 100644
---- a/pkgs/development/libraries/giflib/4.1.nix
-+++ b/pkgs/development/libraries/giflib/4.1.nix
-@@ -10,9 +10,11 @@ stdenv.mkDerivation {
- 
-   hardeningDisable = [ "format" ];
- 
--  meta = {
-+  meta = with stdenv.lib; {
-+    description = "A library for reading and writing gif images";
-     branch = "4.1";
--    platforms = stdenv.lib.platforms.unix;
-+    license = licenses.mit;
-+    platforms = platforms.unix;
+diff --git a/pkgs/applications/science/math/ginac/default.nix b/pkgs/applications/science/math/ginac/default.nix
+index 18b13e11d350..18a5281bebb0 100644
+--- a/pkgs/applications/science/math/ginac/default.nix
++++ b/pkgs/applications/science/math/ginac/default.nix
+@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
+     description = "GiNaC is Not a CAS";
+     homepage    = http://www.ginac.de/;
+     maintainers = with maintainers; [ lovek323 ];
++    license = licenses.gpl2;
+     platforms   = platforms.all;
    };
  }
- 
