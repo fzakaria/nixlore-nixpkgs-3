@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iosevka-bin: 1.14.3 -> 2.0.0
-Date: Mon, 20 Aug 2018 21:40:52 +0000
-Message-ID: <45407.c414472589@nixpkgs.nixlore.dev>
+Date: Mon, 20 Aug 2018 21:41:00 +0000
+Message-ID: <45407.c414472622@nixpkgs.nixlore.dev>
 In-Reply-To: <45407@nixpkgs.nixlore.dev>
 References: <45407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45407#issuecomment-414472589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45407#issuecomment-414472622
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45407&attempt_id=a28df734-e241-469d-9f79-27bfa6e5d0c7)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45407&attempt_id=bf44752b-1bfb-45a4-9ae4-7cb93aa29635)
 
 Attempted: iosevka-bin
 
