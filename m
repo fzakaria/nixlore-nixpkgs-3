@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] facette: 0.4.0 -> 0.4.1
-Date: Mon, 20 Aug 2018 09:58:54 +0000
-Message-ID: <45372.c414263189@nixpkgs.nixlore.dev>
+Date: Mon, 20 Aug 2018 10:00:06 +0000
+Message-ID: <45372.c414263495@nixpkgs.nixlore.dev>
 In-Reply-To: <45372@nixpkgs.nixlore.dev>
 References: <45372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45372#issuecomment-414263189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45372#issuecomment-414263495
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45372&attempt_id=f15cbd63-b551-4843-8bb1-ba4410bb227a)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45372&attempt_id=6e9335a4-5487-4ed3-a8fd-72db8acff815)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: facette
+Attempted: facette
 
 Partial log (click to expand)
 ```
+npm ERR! network
+npm ERR! network If you are behind a proxy, please make sure that the
+npm ERR! network 'proxy' config is set properly.  See: 'npm help config'
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+npm ERR! A complete log of this run can be found in:
+npm ERR!     /build/npm-1000/.npm/_logs/2018-08-20T10_00_05_861Z-debug.log
+result: fail
+make: *** [Makefile:153: node_modules] Error 1
+builder for '/nix/store/xr50yxa2ca2yfcasdzgqwlr4z28d9m1w-facette-0.4.1.drv' failed with exit code 2
+error: build of '/nix/store/xr50yxa2ca2yfcasdzgqwlr4z28d9m1w-facette-0.4.1.drv' failed
 ```
