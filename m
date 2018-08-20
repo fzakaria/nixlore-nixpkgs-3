@@ -1,33 +1,25 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Help w/ `pijul: 0.8.0 -> 0.10.0`: error: the lock file needs to be updated but --frozen was passed to prevent this
-Date: Mon, 20 Aug 2018 19:37:56 +0000
-Message-ID: <45367.c414437324@nixpkgs.nixlore.dev>
-In-Reply-To: <45367@nixpkgs.nixlore.dev>
-References: <45367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] buildRustPackage: optionally use vendor config from cargo-vendor
+Date: Mon, 20 Aug 2018 19:39:38 +0000
+Message-ID: <45402.rc211383115@nixpkgs.nixlore.dev>
+In-Reply-To: <45402.patch.fce06a701e21@nixpkgs.nixlore.dev>
+References: <45402@nixpkgs.nixlore.dev> <45402.patch.fce06a701e21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45367#issuecomment-414437324
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45402#discussion_r211383115
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should've commented, sorry. I had figured that out last night and fell
-asleep before finishing it up (needs libsodium now too). I'll get to it
-tonight or tomorrow. Thanks.
+> diff --git a/pkgs/build-support/rust/fetchcargo.nix b/pkgs/build-support/rust/fetchcargo.nix
+> @@ -23,9 +23,11 @@ stdenv.mkDerivation {
+>  
+>      ${cargoUpdateHook}
+>  
+> -    cargo vendor
+> +    mkdir $out
+> +    cargo vendor > $out/config
 
-On Mon, Aug 20, 2018, 3:36 PM symphorien <notifications@github.com> wrote:
-
-> It is probably that the cargo.lock is not in sync with the cargo.toml.
-> you need to patch one to match the other, for example with the newly
-> merged #44981 <https://github.com/NixOS/nixpkgs/pull/44981> cargoPatches
-> attribute.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/45367#issuecomment-414436970>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AAT9dOClSqqX133Kz5nA7eKY7zpLRDR0ks5uSw_SgaJpZM4WDYno>
-> .
->
+this file contains the full path to `./vendor` iirc which is a build impurity. So I think another sed like line 66 of pkgs/build-support/rust/default.nix is necessary to ensure this is really a fixed output derivation.
+Also (nitpick) you can use the syntax `cargo vendor $out/vendor > $out/config` to spare a copy.
