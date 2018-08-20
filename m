@@ -1,22 +1,15 @@
-From: "commandodev" <commandodev@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerotierone: replace more ip commands
-Date: Mon, 20 Aug 2018 14:47:42 +0000
-Message-ID: <45383.c414342431@nixpkgs.nixlore.dev>
-In-Reply-To: <45383@nixpkgs.nixlore.dev>
-References: <45383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PySolFC: 2.0 -> 2.6.4
+Date: Mon, 20 Aug 2018 14:48:34 +0000
+Message-ID: <45347.c414342747@nixpkgs.nixlore.dev>
+In-Reply-To: <45347@nixpkgs.nixlore.dev>
+References: <45347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45383#issuecomment-414342431
-X-GitHub-Login: commandodev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45347#issuecomment-414342747
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is another one as well: https://github.com/zerotier/ZeroTierOne/blob/master/osdep/ManagedRoute.cpp#L65
-
-```
-#define ZT_LINUX_IP_COMMAND "/sbin/ip"
-#define ZT_LINUX_IP_COMMAND_2 "/usr/sbin/ip"
-```
-
-Worth replacing both?
+you can simply replace mirror by https://versaweb.dl.sourceforge.net . You can also restore a  wrapProgram mecanism to avoid .py suffix as i'd temporary removed that.
