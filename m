@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde-frameworks: 5.48 -> 5.49
-Date: Mon, 20 Aug 2018 06:14:58 +0000
-Message-ID: <44947.merged.1534745698@nixpkgs.nixlore.dev>
-In-Reply-To: <44947@nixpkgs.nixlore.dev>
-References: <44947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {cc,bintools}-wrapper, ghc, libgcc: Define wrapper env vars as full paths
+Date: Mon, 20 Aug 2018 08:00:17 +0000
+Message-ID: <44767.c414230901@nixpkgs.nixlore.dev>
+In-Reply-To: <44767@nixpkgs.nixlore.dev>
+References: <44767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44947
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44767#issuecomment-414230901
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c2b33da4bbea371cb3795835dfd1418a9c3dd8d.
+Agh, nothing comes free. Thank you very much for catching, @vcunat.
