@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gf2x: disable hardware-specific code
-Date: Mon, 20 Aug 2018 10:19:03 +0000
-Message-ID: <45299.c414268269@nixpkgs.nixlore.dev>
-In-Reply-To: <45299@nixpkgs.nixlore.dev>
-References: <45299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.nixpart0: fix nixops deploy
+Date: Mon, 20 Aug 2018 10:49:31 +0000
+Message-ID: <45349.c414275622@nixpkgs.nixlore.dev>
+In-Reply-To: <45349@nixpkgs.nixlore.dev>
+References: <45349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45299#issuecomment-414268269
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45349#issuecomment-414275622
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it's very weird;  master works both locally and on Hydra.  I now tried on two machines (AMD and Intel), both are sandboxed x86_64 NixOS.
+There is this closed PR: https://github.com/NixOS/nixops/pull/347
+
+Since nixpart0 is legacy I think it's fine to keep this around. NixOps should be upgraded to the latest nixpart instead.
