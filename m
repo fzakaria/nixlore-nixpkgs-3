@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seafile-client: 6.2.3 -> 6.2.4
-Date: Mon, 20 Aug 2018 15:07:15 +0000
-Message-ID: <45148.c414350355@nixpkgs.nixlore.dev>
-In-Reply-To: <45148@nixpkgs.nixlore.dev>
-References: <45148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] sage: Add darwin support
+Date: Mon, 20 Aug 2018 15:08:05 +0000
+Message-ID: <45364.c414350681@nixpkgs.nixlore.dev>
+In-Reply-To: <45364@nixpkgs.nixlore.dev>
+References: <45364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45148#issuecomment-414350355
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45364#issuecomment-414350681
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45148&attempt_id=5c62834b-b6b0-4e1c-86fc-65d65bdbcf80)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: seafile-client, seafile-shared
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+There are like three or four dependencies with openblas in the name, a few of which seem to have to do with `pkg-config`. I should change them all to `blas`? Or do I just have to change the input to `sage` in `all-packages` and it will propagate by itslef?
