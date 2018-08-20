@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilix: 1.8.1 -> 1.8.3
-Date: Mon, 20 Aug 2018 13:11:15 +0000
-Message-ID: <45379.c414311261@nixpkgs.nixlore.dev>
-In-Reply-To: <45379@nixpkgs.nixlore.dev>
-References: <45379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slurm: 17.11.7 -> 17.11.9-2
+Date: Mon, 20 Aug 2018 13:11:17 +0000
+Message-ID: <45375.c414311277@nixpkgs.nixlore.dev>
+In-Reply-To: <45375@nixpkgs.nixlore.dev>
+References: <45375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45379#issuecomment-414311261
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45375#issuecomment-414311277
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45379&attempt_id=153e9433-ead8-4c43-83a7-bf6ca4e53cf8)
+The test runs flawlessly on my local machine. I suspect that the problem here is something else.
+It looks like the VMs are failing to start up properly. No test routines from the perl script were even executed.
 
-The following builds were skipped because they don't evaluate on aarch64-linux: tilix
-
-Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+error: timed out waiting for the VM to connect
+timed out waiting for the VM to connect
 ```
