@@ -1,25 +1,27 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] paperless: add package and service
-Date: Mon, 20 Aug 2018 20:48:12 +0000
-Message-ID: <44086.c414457972@nixpkgs.nixlore.dev>
-In-Reply-To: <44086@nixpkgs.nixlore.dev>
-References: <44086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/curator: init elasticsearch curator
+Date: Mon, 20 Aug 2018 23:45:54 +0000
+Message-ID: <44340.rc211441093@nixpkgs.nixlore.dev>
+In-Reply-To: <44340.patch.32200033a632@nixpkgs.nixlore.dev>
+References: <44340@nixpkgs.nixlore.dev> <44340.patch.32200033a632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#issuecomment-414457972
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44340#discussion_r211441093
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Back from vacation, please excuse the delay!
+> diff --git a/nixos/modules/services/search/elasticsearch-curator.nix b/nixos/modules/services/search/elasticsearch-curator.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +      '';
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +
+> +    systemd.services.elasticsearch-curator = {
+> +      enable = cfg.enable;
 
-@dotlambda, done.
-
-@jfrankenau, I've added a service module, but there are a few open issues:
-- The web interface (`paperless-server`) runs on the Django dev server. Should I use a proper web server like nginx or Apache?
-- By default, the services run with user `nobody`. Should I add a dedicated `paperless` user (via `ids.nix`)?
-- In a service preStart script im using `${pkgs.libuuid}/bin/runuser` to run a cmd as the unprivileged user. Is there better, canonical way to do this? `su` is unavailable in the script env.
-
-I'm using [this script](https://gist.github.com/erikarvstedt/d37ba23e336fbcf30f54daafde3085ed) for testing the service.
-[Run this](https://gist.github.com/erikarvstedt/56df979df9cabcf714cfcb5e0dc71d0c) for a quick demo.
+You don't need to set this since `enable` is `true` by default and the whole definition is already under a `mkIf`.
