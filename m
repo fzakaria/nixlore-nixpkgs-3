@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] facette: 0.4.0 -> 0.4.1
-Date: Mon, 20 Aug 2018 14:32:06 +0000
-Message-ID: <45372.c414336915@nixpkgs.nixlore.dev>
-In-Reply-To: <45372@nixpkgs.nixlore.dev>
-References: <45372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zerotierone: replace more ip commands
+Date: Mon, 20 Aug 2018 14:38:40 +0000
+Message-ID: <45383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45372#issuecomment-414336915
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45383
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45372&attempt_id=ca0a3c9b-5342-4c36-8181-e79c19ae7146)
+There is another place where `ip` is hard-coded to /usr/sbin/ip
 
-The following builds were skipped because they don't evaluate on x86_64-linux: facette
+###### Motivation for this change
 
-Partial log (click to expand)
-```
+Fix #45022
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+###### Things done
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
+---
 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45383
+base-commit: a4869cb2942d3fb6d1445f90746b985cc3decd7f
