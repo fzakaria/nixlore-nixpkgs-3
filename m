@@ -1,31 +1,31 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] fixed up the license
-Date: Mon, 20 Aug 2018 13:13:00 +0000
-Message-ID: <45380.patch.45aa26d92299@nixpkgs.nixlore.dev>
-In-Reply-To: <45380@nixpkgs.nixlore.dev>
-References: <45380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tilix: 1.8.1 -> 1.8.3
+Date: Mon, 20 Aug 2018 13:23:14 +0000
+Message-ID: <45379.c414314844@nixpkgs.nixlore.dev>
+In-Reply-To: <45379@nixpkgs.nixlore.dev>
+References: <45379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45380/commits/45aa26d92299d0701e0ba2e821af54e0dacab311
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45379#issuecomment-414314844
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Unexpected error: command failed with exit code 1 on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45379&attempt_id=fd260b34-12d7-4554-9c19-36305fce8023)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index cd62d92d7280..fc778ae3b84f 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -11382,7 +11382,7 @@ let
-     '';
-     meta = {
-       description = "Secure File Transfer Protocol client";
--      license = stdenv.lib.licenses.unknown;
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-     };
-   };
- 
+Attempted: tilix
+
+Partial log (click to expand)
+```
+
+Total Test time (real) =  43.25 sec
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/5wb6538z2g46wdzs62mjldw8za3ym41v-ldcUnittests-1.11.0
+strip is /nix/store/553rihc190vsyy8b22iqcq25a6489h8y-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/5wb6538z2g46wdzs62mjldw8za3ym41v-ldcUnittests-1.11.0
+checking for references to /build in /nix/store/5wb6538z2g46wdzs62mjldw8za3ym41v-ldcUnittests-1.11.0...
+warning: path '/nix/store/5wb6538z2g46wdzs62mjldw8za3ym41v-ldcUnittests-1.11.0' claims to be content-addressed but isn't
+error: unexpected end-of-file
+```
