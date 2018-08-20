@@ -1,17 +1,52 @@
-From: "CrystalGamma" <CrystalGamma@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [RFC] ppc64le enablement
-Date: Mon, 20 Aug 2018 18:37:37 +0000
-Message-ID: <45340.c414419373@nixpkgs.nixlore.dev>
-In-Reply-To: <45340@nixpkgs.nixlore.dev>
-References: <45340@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] Add licenses
+Date: Mon, 20 Aug 2018 18:52:31 +0000
+Message-ID: <45399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45340#issuecomment-414419373
-X-GitHub-Login: CrystalGamma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45399
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I blindly copied the `--enable-softfloat` flag from the earlier PR. I assumed it was necessary because I had seen linker errors referencing 128-bit float emulation routines when dabbling in cross-building glibc. Thanks for making me challenge that hypothesis :D
+###### Motivation for this change
+Another round for https://github.com/NixOS/nixpkgs/issues/43716
 
-I was thinking that maybe passing the `--with-long-double-128` flag to all versions of GCC may cause failures in older versions. But since versions pre-7 didn't support little-endian ppc64 (IIRC), I guess it wouldn't matter either way …
+###### Things done
+Update/add licenses for:
+- data-sharp
+- gdcm
+- gdk_pixbuf
+- geany[-with-vte]
+- gengs (dead lownload link, https://github.com/NixOS/nixpkgs/issues/45076)
+- gettext
+- giflib_4_1
+- ginac
+- gio-sharp
+- gitlab
+- gl117
+- glock
+- glsurf
+- glusterfs
+- gnet
+- gnuplot
+- gnupth
+- gnuvd
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45399
+base-commit: f0d6e22b7f0d89f4474abd41b917a18cec128529
