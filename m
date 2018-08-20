@@ -1,15 +1,32 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "dmmarkov" <dmmarkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PySolFC: 2.0 -> 2.6.4
-Date: Mon, 20 Aug 2018 14:48:34 +0000
-Message-ID: <45347.c414342747@nixpkgs.nixlore.dev>
-In-Reply-To: <45347@nixpkgs.nixlore.dev>
-References: <45347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cryptsetup: 2.0.3 -> 2.0.4
+Date: Mon, 20 Aug 2018 14:49:16 +0000
+Message-ID: <45385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45347#issuecomment-414342747
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45385
+X-GitHub-Login: dmmarkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you can simply replace mirror by https://versaweb.dl.sourceforge.net . You can also restore a  wrapProgram mecanism to avoid .py suffix as i'd temporary removed that.
+###### Motivation for this change
+Remove patch from upstream. 
+
+Use the most relevant version.
+
+I split outputs to out, dev and man, because sometimes not everybody need man or dev when using only binary files.
+
+###### Things done
+
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45385
+base-commit: 61c0adfbc11da6cbc20ec7482ac1b96ae7d1d2a5
