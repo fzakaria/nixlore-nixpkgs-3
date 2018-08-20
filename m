@@ -1,34 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <mail@JohnEricson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresql: Fix cross compilation
-Date: Mon, 20 Aug 2018 08:07:47 +0000
-Message-ID: <45370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresql: Fix cross compilation
+Date: Mon, 20 Aug 2018 08:07:48 +0000
+Message-ID: <45370.patch.440ac01e5aa8@nixpkgs.nixlore.dev>
+In-Reply-To: <45370@nixpkgs.nixlore.dev>
+References: <45370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45370/commits/440ac01e5aa89ee9963d0bbde8165c8c293d1065
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 b1548ce080b6f40db12bc88beea603c61463f8b5 dropped the C compiler prefix
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/postgresql/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45370
-base-commit: 153a19df05133657dd3025812a544f8961c41b12
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index aeab9f8332f5..bccd54ca4ba8 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -25,7 +25,7 @@ let
+     NIX_CFLAGS_COMPILE = [ "-I${libxml2.dev}/include/libxml2" ];
+ 
+     # Otherwise it retains a reference to compiler and fails; see #44767.  TODO: better.
+-    preConfigure = "CC=cc";
++    preConfigure = "CC=${stdenv.cc.targetPrefix}cc";
+ 
+     configureFlags = [
+       "--with-openssl"
