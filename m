@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] NIX_PATH: don't prepend $HOME-based value in session variable, set later
-Date: Mon, 20 Aug 2018 18:53:03 +0000
-Message-ID: <45400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] NIX_PATH: don't prepend $HOME-based value in session variable, set later
+Date: Mon, 20 Aug 2018 18:53:04 +0000
+Message-ID: <45400.patch.fa67ca15430e@nixpkgs.nixlore.dev>
+In-Reply-To: <45400@nixpkgs.nixlore.dev>
+References: <45400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45400/commits/fa67ca15430e96b9d165972552403be6b3f4817e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -40,23 +42,37 @@ However AFAICT currently they won't be present either,
 due to unescaped $HOME.  Unsure if similar situation for other users
 of sessionVariables (not sudo) work with current situation
 (if they exist they will regress after this change AFAIK).
-
-Tired of seeing warning, been running this change locally for a week
-and seems to work for my machines.  Comments/testing appreciated.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/nix-daemon.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45400
-base-commit: ac401848013985be1c07f0e4506306902c68c7ed
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index 5ca879bf2664..79d70fc73ac4 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -345,7 +345,6 @@ in
+         type = types.listOf types.str;
+         default =
+           [
+-            "$HOME/.nix-defexpr/channels"
+             "nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos"
+             "nixos-config=/etc/nixos/configuration.nix"
+             "/nix/var/nix/profiles/per-user/root/channels"
+@@ -436,7 +435,7 @@ in
+ 
+     # Set up the environment variables for running Nix.
+     environment.sessionVariables = cfg.envVars //
+-      { NIX_PATH = concatStringsSep ":" cfg.nixPath;
++      { NIX_PATH = cfg.nixPath;
+       };
+ 
+     environment.extraInit = optionalString (!isNix20)
+@@ -446,6 +445,8 @@ in
+         if [ "$USER" != root -o ! -w /nix/var/nix/db ]; then
+             export NIX_REMOTE=daemon
+         fi
++      '' + ''
++        export NIX_PATH="$HOME/.nix-defexpr/channels''${NIX_PATH:+:$NIX_PATH}"
+       '';
+ 
+     nix.nrBuildUsers = mkDefault (lib.max 32 cfg.maxJobs);
