@@ -1,15 +1,22 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerotierone: replace more ip commands
-Date: Mon, 20 Aug 2018 16:38:58 +0000
-Message-ID: <45383.closed.1534783138@nixpkgs.nixlore.dev>
-In-Reply-To: <45383@nixpkgs.nixlore.dev>
-References: <45383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [RFC] ppc64le enablement
+Date: Mon, 20 Aug 2018 16:46:58 +0000
+Message-ID: <45340.rc211331459@nixpkgs.nixlore.dev>
+In-Reply-To: <45340.rc211170562@nixpkgs.nixlore.dev>
+References: <45340@nixpkgs.nixlore.dev> <45340.rc211170562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45383
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45340#discussion_r211331459
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/stdenv/default.nix b/pkgs/stdenv/default.nix
+> @@ -47,6 +47,7 @@ in
+>      "aarch64-linux" = stagesLinux;
+>      "mipsel-linux" = stagesLinux;
+>      "powerpc-linux" = /* stagesLinux */ stagesNative;
+> +    powerpc64le-linux = stagesLinux;
+
+I think you got them all but the one I commented on, haha :)
