@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networking.nameservers -> resolv.conf <- services.resolved.enable
-Date: Mon, 13 Aug 2018 13:44:22 +0000
-Message-ID: <28496.closed.1534167862@nixpkgs.nixlore.dev>
-In-Reply-To: <28496@nixpkgs.nixlore.dev>
-References: <28496@nixpkgs.nixlore.dev>
+Subject: Re: Never put `buildInputs` and `propagatedBuildInputs` on the PATH
+Date: Mon, 20 Aug 2018 18:25:49 +0000
+Message-ID: <28325.c414415766@nixpkgs.nixlore.dev>
+In-Reply-To: <28325@nixpkgs.nixlore.dev>
+References: <28325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28496
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28325#issuecomment-414415766
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+If you wan't cyclic dependencies, you're out of luck (simple answer). But if you just want build-time acyclic PATH, use `nativeBuildInputs`.
