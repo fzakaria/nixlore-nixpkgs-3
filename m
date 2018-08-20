@@ -1,32 +1,40 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] numix-icon-theme-circle: 18-02-16 -> 18.08.17
-Date: Mon, 20 Aug 2018 14:59:38 +0000
-Message-ID: <45388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] numix-icon-theme-circle: 18-02-16 -> 18.08.17
+Date: Mon, 20 Aug 2018 14:59:39 +0000
+Message-ID: <45388.patch.e77133c9f064@nixpkgs.nixlore.dev>
+In-Reply-To: <45388@nixpkgs.nixlore.dev>
+References: <45388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45388/commits/e77133c9f064316acff031dbf6d57da0d9ef0d3a
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version 18.08.17.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/45388
-base-commit: 3280fa006dfc58e30da4fc20be77b86c607665b3
+ pkgs/data/icons/numix-icon-theme-circle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/icons/numix-icon-theme-circle/default.nix b/pkgs/data/icons/numix-icon-theme-circle/default.nix
+index 5982074991fa..83166105209d 100644
+--- a/pkgs/data/icons/numix-icon-theme-circle/default.nix
++++ b/pkgs/data/icons/numix-icon-theme-circle/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchFromGitHub, gtk3, numix-icon-theme }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "18-02-16";
++  version = "18.08.17";
+ 
+   package-name = "numix-icon-theme-circle";
+ 
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     owner = "numixproject";
+     repo = package-name;
+     rev = version;
+-    sha256 = "0q08q1czsk6h0dxqscbgryr12xaakp4zbch37z0jxpwh087gnq4f";
++    sha256 = "1nxgm5vf2rzbg8qh48iy0vdj12ffahlp9qhj8h0k1li03s3nf15h";
+   };
+ 
+   nativeBuildInputs = [ gtk3 numix-icon-theme ];
