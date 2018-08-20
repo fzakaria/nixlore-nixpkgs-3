@@ -1,84 +1,70 @@
-From: "Jonathan Queiroz" <nixos@johnjq.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] subberthehut: init at 20
-Date: Mon, 20 Aug 2018 05:28:40 +0000
-Message-ID: <45366.patch.13bd7ee7b3e3@nixpkgs.nixlore.dev>
-In-Reply-To: <45366@nixpkgs.nixlore.dev>
-References: <45366@nixpkgs.nixlore.dev>
+Subject: Help w/ `pijul: 0.8.0 -> 0.10.0`: error: the lock file needs to be updated but --frozen was passed to prevent this
+Date: Mon, 20 Aug 2018 05:54:03 +0000
+Message-ID: <45367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45366/commits/13bd7ee7b3e38213a50d41da0456188816438248
-X-GitHub-Login: jqueiroz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45367
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix          |  5 +++++
- pkgs/tools/misc/subberthehut/default.nix | 28 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 3 files changed, 35 insertions(+)
- create mode 100644 pkgs/tools/misc/subberthehut/default.nix
+## Issue description
+I'm trying to update to the latest release of `pijul` (`pijul: 0.8.0 -> 0.10.0`), but running into an issue with `buildRustPackage` + `cargo`.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 5bb5045c6c73..e9bdd5148804 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1970,6 +1970,11 @@
-     github = "jpotier";
-     name = "Martin Potier";
+cc: @P-E-Meunier 
+
+Diff:
+```diff
+diff --git a/pkgs/applications/version-management/pijul/default.nix b/pkgs/applications/version-management/pijul/default.nix
+index 1a8fe6f5fe5..323ec7f0f56 100644
+--- a/pkgs/applications/version-management/pijul/default.nix
++++ b/pkgs/applications/version-management/pijul/default.nix
+@@ -4,21 +4,19 @@ with rustPlatform;
+ 
+ buildRustPackage rec {
+   name = "pijul-${version}";
+-  version = "0.8.0";
++  version = "0.10.0";
+ 
+   src = fetchurl {
+     url = "https://pijul.org/releases/${name}.tar.gz";
+-    sha256 = "00pi03yp2bgnjpsz2hgaapxfw2i4idbjqc88cagpvn4yr1612wqx";
++    sha256 = "1lkipcp83rfsj9yqddvb46dmqdf2ch9njwvjv8f3g91rmfjcngys";
    };
-+  jqueiroz = {
-+    email = "nixos@johnjq.com";
-+    github = "jqueiroz";
-+    name = "Jonathan Queiroz";
-+  };
-   jraygauthier = {
-     email = "jraygauthier@gmail.com";
-     github = "jraygauthier";
-diff --git a/pkgs/tools/misc/subberthehut/default.nix b/pkgs/tools/misc/subberthehut/default.nix
-new file mode 100644
-index 000000000000..e5cc5ad4198f
---- /dev/null
-+++ b/pkgs/tools/misc/subberthehut/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, fetchFromGitHub, pkgconfig, xmlrpc_c, glib, zlib }:
-+stdenv.mkDerivation rec {
-+  name = "subberthehut-${version}";
-+  version = "20";
-+
-+  src = fetchFromGitHub {
-+    owner  = "mus65";
-+    repo   = "subberthehut";
-+    rev    = version;
-+    sha256 = "19prdqbk19h0wak318g2jn1mnfm7l7f83a633bh0rhskysmqrsj1";
-+  };
-+
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ xmlrpc_c glib zlib ];
-+
-+  installPhase = ''
-+    install -Dm755 subberthehut $out/bin/subberthehut
-+    install -Dm644 bash_completion $out/share/bash-completion/completions/subberthehut
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/mus65/subberthehut;
-+    description = "An OpenSubtitles.org downloader";
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ jqueiroz ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 82c68a7bcb31..61bc5efce0eb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5302,6 +5302,8 @@ with pkgs;
  
-   su-exec = callPackage ../tools/security/su-exec {};
+-  sourceRoot = "${name}/pijul";
+-
+   buildInputs = stdenv.lib.optionals stdenv.isDarwin
+     (with darwin.apple_sdk.frameworks; [ Security ]);
  
-+  subberthehut = callPackage ../tools/misc/subberthehut { };
-+
-   subsurface = libsForQt5.callPackage ../applications/misc/subsurface { };
+   doCheck = false;
  
-   sudo = callPackage ../tools/security/sudo { };
+-  cargoSha256 = "1cnr08qbpia3336l37k1jli20d7kwnrw2gys8s9mg271cb4vdx03";
++  cargoSha256 = "1419mlxa4p53hm5qzfd1yi2k0n1bcv8kaslls1nyx661vknhfamw";
+ 
+   meta = with stdenv.lib; {
+     description = "A distributed version control system";
+```
+
+Result:
+```
+builder for '/nix/store/5f0cafj9crj1ibcxfhykkisz6n3jnwv8-pijul-0.10.0.drv' failed with exit code 101; last 9 log lines:
+  unpacking sources
+  unpacking source archive /nix/store/3s6vdyzkly0mzhgbg2xq08n6mqrzgf2z-pijul-0.10.0.tar.gz
+  source root is pijul-0.10.0
+  unpacking source archive /nix/store/j36ha3n1ppvkfcksv3f978wanxvqnir3-pijul-0.10.0-vendor
+  patching sources
+  configuring
+  building
+  Running cargo build --release 
+  error: the lock file needs to be updated but --frozen was passed to prevent this
+```
+
+Any suggestions?
+
+Should we be switching to `buildRustCrate`? https://pijul.org/2017/12/12/buildrustcrate/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45367
