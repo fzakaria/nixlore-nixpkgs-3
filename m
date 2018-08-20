@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zerotierone: replace more ip commands
-Date: Mon, 20 Aug 2018 14:53:27 +0000
-Message-ID: <45383.c414344718@nixpkgs.nixlore.dev>
-In-Reply-To: <45383@nixpkgs.nixlore.dev>
-References: <45383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/geoclue2: make configurable, can whitelist applications
+Date: Mon, 20 Aug 2018 14:55:10 +0000
+Message-ID: <45306.rc211292502@nixpkgs.nixlore.dev>
+In-Reply-To: <45306.patch.807f3f3b888e@nixpkgs.nixlore.dev>
+References: <45306@nixpkgs.nixlore.dev> <45306.patch.807f3f3b888e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45383#issuecomment-414344718
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45306#discussion_r211292502
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45383&attempt_id=14489add-a524-44c6-a0ca-f37dba751eb0)
+> diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
+> @@ -61,6 +186,104 @@ in
+> [...]
+> +    # Configuration file for Geoclue
+> +
+> +    # Agent configuration options
+> +    [agent]
+> +
+> +    # Whitelist of desktop IDs (without .desktop part) of all agents we recognise,
+> +    # separated by a ';'.
+> +    whitelist=${optionalString cfg.enableDemoAgent semiColon "geoclue-demo-agent"}${semiColon "gnome-shell"}${semiColon cfg.extraWhitelistedAgents}
 
-Attempted: zerotierone
-
-Partial log (click to expand)
-```
-strip is /nix/store/553rihc190vsyy8b22iqcq25a6489h8y-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/518h08y1lzgn5kzxcn6axgn4h48h0rx7-zerotierone-1.2.12/bin
-patching script interpreter paths in /nix/store/518h08y1lzgn5kzxcn6axgn4h48h0rx7-zerotierone-1.2.12
-checking for references to /build in /nix/store/518h08y1lzgn5kzxcn6axgn4h48h0rx7-zerotierone-1.2.12...
-shrinking RPATHs of ELF executables and libraries in /nix/store/vhyv41dnvia4rwfvxa4pwplwrm6kw0rp-zerotierone-1.2.12-man
-gzipping man pages under /nix/store/vhyv41dnvia4rwfvxa4pwplwrm6kw0rp-zerotierone-1.2.12-man/share/man/
-strip is /nix/store/553rihc190vsyy8b22iqcq25a6489h8y-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/vhyv41dnvia4rwfvxa4pwplwrm6kw0rp-zerotierone-1.2.12-man
-checking for references to /build in /nix/store/vhyv41dnvia4rwfvxa4pwplwrm6kw0rp-zerotierone-1.2.12-man...
-/nix/store/518h08y1lzgn5kzxcn6axgn4h48h0rx7-zerotierone-1.2.12
-```
+This should not work for many reasons. I would try something like `whitelist=${let whitelist = optional cfg.enableDemoAgent "geoclue-demo-agent" ++ singleton "gnome-shell" ++ cfg.extraWhitelistedAgents; in semiColon whitelist}`
