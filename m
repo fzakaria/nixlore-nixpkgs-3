@@ -1,21 +1,27 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ldc: 1.10.0 -> 1.11.0, dmd: 2.081.1 -> 2.081.2, dtools: 2.081.1 -> 2.081.2
-Date: Mon, 20 Aug 2018 12:49:36 +0000
-Message-ID: <45355.c414305055@nixpkgs.nixlore.dev>
-In-Reply-To: <45355@nixpkgs.nixlore.dev>
-References: <45355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mmc-utils: 2015-11-18 -> 2018-03-27
+Date: Mon, 20 Aug 2018 12:49:54 +0000
+Message-ID: <45378.rc211249017@nixpkgs.nixlore.dev>
+In-Reply-To: <45378.rc211248644@nixpkgs.nixlore.dev>
+References: <45378@nixpkgs.nixlore.dev> <45378.rc211248644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45355#issuecomment-414305055
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45378#discussion_r211249017
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> While reviewing this I noticed that Literate is broken that was submitted by @RocketPuppy:
+> diff --git a/pkgs/os-specific/linux/mmc-utils/default.nix b/pkgs/os-specific/linux/mmc-utils/default.nix
+> @@ -2,12 +2,12 @@
+> [...]
+>      url = "git://git.kernel.org/pub/scm/linux/kernel/git/cjb/mmc-utils.git";
+> -    rev = "44f94b925894577f9ffcf2c418dd013a5e582648";
+> -    sha256 = "0hkdzc71pdnscbpdpgwljcchiyancarldjyd0w609sy18bky833x";
+> +    rev = "b4fe0c8c0e57a74c01755fa9362703b60d7ee49d";
+> +    sha256 = "01llwan5j40mv5p867f31lm87qh0hcyhy892say60y5pxc0mzpyn";
+>    };
+>  
+>    makeFlags = "CC=${stdenv.cc.targetPrefix}cc";
 
-There are only 4 new commits to the repo at https://github.com/zyedidia/Literate/commits/master.
-Current Nix package is at https://github.com/zyedidia/Literate/commit/23928d64bb19b5101dbcc794da6119beaf59f679.
-The 4 new commits don't seem to be fixing any of the deprecation errors.
-
-@zyedidia Could you please fix the compilation with newest compilers upstream?
+@bgamari is `CC=cc` not best practice?
