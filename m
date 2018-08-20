@@ -1,33 +1,31 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] missed patching binary path
-Date: Mon, 20 Aug 2018 13:12:59 +0000
-Message-ID: <45380.patch.00d1745bd5a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] fixed up the license
+Date: Mon, 20 Aug 2018 13:13:00 +0000
+Message-ID: <45380.patch.45aa26d92299@nixpkgs.nixlore.dev>
 In-Reply-To: <45380@nixpkgs.nixlore.dev>
 References: <45380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45380/commits/00d1745bd5a14fbfce214220ebb7d5a3ecc4c2b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45380/commits/45aa26d92299d0701e0ba2e821af54e0dacab311
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 2b99fdde3813..cd62d92d7280 100644
+index cd62d92d7280..fc778ae3b84f 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -11376,6 +11376,10 @@ let
-       url = "mirror://cpan/authors/id/S/SA/SALVA/${name}.tar.gz";
-       sha256 = "9bd33e130581c1fc3eb6108eaf9056c1507428cace04a572f7afe816d83b08a7";
-     };
-+    propagatedBuildInputs = [ pkgs.openssl ];
-+    patchPhase = ''
-+      sed -i "s|$ssh_cmd = 'ssh'|$ssh_cmd = '${pkgs.openssh}/bin/ssh'|" lib/Net/SFTP/Foreign/Backend/Unix.pm
-+    '';
+@@ -11382,7 +11382,7 @@ let
+     '';
      meta = {
        description = "Secure File Transfer Protocol client";
-       license = stdenv.lib.licenses.unknown;
+-      license = stdenv.lib.licenses.unknown;
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+     };
+   };
+ 
