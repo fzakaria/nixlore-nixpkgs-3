@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sc-controller: 0.4.3 -> 0.4.4
-Date: Mon, 20 Aug 2018 14:17:32 +0000
-Message-ID: <45144.c414331896@nixpkgs.nixlore.dev>
-In-Reply-To: <45144@nixpkgs.nixlore.dev>
-References: <45144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] facette: 0.4.0 -> 0.4.1
+Date: Mon, 20 Aug 2018 14:28:03 +0000
+Message-ID: <45372.merged.1534775283@nixpkgs.nixlore.dev>
+In-Reply-To: <45372@nixpkgs.nixlore.dev>
+References: <45372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45144#issuecomment-414331896
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45372
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure as I'm running 0.4.1, at least that version works.
+Merged into master as a4869cb2942d3fb6d1445f90746b985cc3decd7f.
