@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] facette: 0.4.0 -> 0.4.1
-Date: Mon, 20 Aug 2018 14:31:52 +0000
-Message-ID: <45372.c414336848@nixpkgs.nixlore.dev>
+Date: Mon, 20 Aug 2018 14:32:06 +0000
+Message-ID: <45372.c414336915@nixpkgs.nixlore.dev>
 In-Reply-To: <45372@nixpkgs.nixlore.dev>
 References: <45372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45372#issuecomment-414336848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45372#issuecomment-414336915
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45372&attempt_id=4ff171fe-ff39-4a92-b9b0-d3ea2c6c4fb3)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45372&attempt_id=ca0a3c9b-5342-4c36-8181-e79c19ae7146)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: facette
+The following builds were skipped because they don't evaluate on x86_64-linux: facette
 
 Partial log (click to expand)
 ```
