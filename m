@@ -1,38 +1,31 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell lib: Add appendConfigureFlags
-Date: Mon, 20 Aug 2018 21:38:41 +0000
-Message-ID: <45408.patch.60fc04c34b20@nixpkgs.nixlore.dev>
-In-Reply-To: <45408@nixpkgs.nixlore.dev>
-References: <45408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka-bin: 1.14.3 -> 2.0.0
+Date: Mon, 20 Aug 2018 21:40:45 +0000
+Message-ID: <45407.c414472552@nixpkgs.nixlore.dev>
+In-Reply-To: <45407@nixpkgs.nixlore.dev>
+References: <45407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45408/commits/60fc04c34b2087c67c1c826fbe354c69d9f8dd69
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45407#issuecomment-414472552
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For consistency and completeness; other helpers have these "plural"
-variants too.
----
- pkgs/development/haskell-modules/lib.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45407&attempt_id=12d164aa-a7a9-4873-a427-f90d2d1ddf5b)
 
-diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
-index 8790b56e5019..54616abc4ba8 100644
---- a/pkgs/development/haskell-modules/lib.nix
-+++ b/pkgs/development/haskell-modules/lib.nix
-@@ -129,10 +129,12 @@ rec {
- 
-          > haskell.lib.appendConfigureFlag haskellPackages.servant "--profiling-detail=all-functions"
-    */
--  appendConfigureFlag = drv: x: overrideCabal drv (drv: { configureFlags = (drv.configureFlags or []) ++ [x]; });
-+  appendConfigureFlag = drv: x: appendConfigureFlags drv [x];
-+  appendConfigureFlags = drv: xs: overrideCabal drv (drv: { configureFlags = (drv.configureFlags or []) ++ xs; });
- 
-   appendBuildFlag = drv: x: overrideCabal drv (drv: { buildFlags = (drv.buildFlags or []) ++ [x]; });
-   appendBuildFlags = drv: xs: overrideCabal drv (drv: { buildFlags = (drv.buildFlags or []) ++ xs; });
-+
-   /* removeConfigureFlag drv x is a Haskell package like drv, but with
-      all cabal configure arguments that are equal to x removed.
- 
+Attempted: iosevka-bin
+
+Partial log (click to expand)
+```
+  inflating: /nix/store/gzgi8rks7hb4w07lfkb13kp9k0h3sjcv-iosevka-bin-2.0.0/share/fonts/iosevka/iosevka-mediumoblique.ttc
+  inflating: /nix/store/gzgi8rks7hb4w07lfkb13kp9k0h3sjcv-iosevka-bin-2.0.0/share/fonts/iosevka/iosevka-oblique.ttc
+  inflating: /nix/store/gzgi8rks7hb4w07lfkb13kp9k0h3sjcv-iosevka-bin-2.0.0/share/fonts/iosevka/iosevka-regular.ttc
+  inflating: /nix/store/gzgi8rks7hb4w07lfkb13kp9k0h3sjcv-iosevka-bin-2.0.0/share/fonts/iosevka/iosevka-semibold.ttc
+  inflating: /nix/store/gzgi8rks7hb4w07lfkb13kp9k0h3sjcv-iosevka-bin-2.0.0/share/fonts/iosevka/iosevka-semibolditalic.ttc
+  inflating: /nix/store/gzgi8rks7hb4w07lfkb13kp9k0h3sjcv-iosevka-bin-2.0.0/share/fonts/iosevka/iosevka-semiboldoblique.ttc
+  inflating: /nix/store/gzgi8rks7hb4w07lfkb13kp9k0h3sjcv-iosevka-bin-2.0.0/share/fonts/iosevka/iosevka-thin.ttc
+  inflating: /nix/store/gzgi8rks7hb4w07lfkb13kp9k0h3sjcv-iosevka-bin-2.0.0/share/fonts/iosevka/iosevka-thinitalic.ttc
+  inflating: /nix/store/gzgi8rks7hb4w07lfkb13kp9k0h3sjcv-iosevka-bin-2.0.0/share/fonts/iosevka/iosevka-thinoblique.ttc
+/nix/store/gzgi8rks7hb4w07lfkb13kp9k0h3sjcv-iosevka-bin-2.0.0
+```
