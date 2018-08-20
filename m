@@ -1,30 +1,46 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] gdk_pixbuf: add license
-Date: Mon, 20 Aug 2018 18:52:34 +0000
-Message-ID: <45399.patch.98c7cf76a646@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/18] geany: fix license
+Date: Mon, 20 Aug 2018 18:52:35 +0000
+Message-ID: <45399.patch.24513e08d7e7@nixpkgs.nixlore.dev>
 In-Reply-To: <45399@nixpkgs.nixlore.dev>
 References: <45399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45399/commits/98c7cf76a64690c4d27c20b7b865fa6017fcb9de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45399/commits/24513e08d7e773b1b81b7baed9e70e371f888666
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+geany-with-vte:  inherit meta data from geany
 ---
- pkgs/development/libraries/gdk-pixbuf/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/editors/geany/default.nix  | 2 +-
+ pkgs/applications/editors/geany/with-vte.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
-index 94536f8f5b69..3fb50e98c1c8 100644
---- a/pkgs/development/libraries/gdk-pixbuf/default.nix
-+++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
-@@ -116,6 +116,7 @@ stdenv.mkDerivation rec {
-     description = "A library for image loading and manipulation";
-     homepage = http://library.gnome.org/devel/gdk-pixbuf/;
-     maintainers = [ maintainers.eelco ];
-+    license = licenses.lgpl21;
-     platforms = platforms.unix;
+diff --git a/pkgs/applications/editors/geany/default.nix b/pkgs/applications/editors/geany/default.nix
+index ed77e6f4b471..24954a602ccc 100644
+--- a/pkgs/applications/editors/geany/default.nix
++++ b/pkgs/applications/editors/geany/default.nix
+@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
+       - Plugin interface
+     '';
+     homepage = https://www.geany.org/;
+-    license = "GPL";
++    license = licenses.gpl2;
+     maintainers = [];
+     platforms = platforms.all;
    };
- }
+diff --git a/pkgs/applications/editors/geany/with-vte.nix b/pkgs/applications/editors/geany/with-vte.nix
+index 7689ebad0f01..ac35560c7f63 100644
+--- a/pkgs/applications/editors/geany/with-vte.nix
++++ b/pkgs/applications/editors/geany/with-vte.nix
+@@ -1,7 +1,7 @@
+ { runCommand, makeWrapper, geany, gnome2 }:
+ let name = builtins.replaceStrings ["geany-"] ["geany-with-vte-"] geany.name;
+ in
+-runCommand "${name}" { nativeBuildInputs = [ makeWrapper ]; } "
++runCommand "${name}" { nativeBuildInputs = [ makeWrapper ]; inherit (geany.meta); } "
+    mkdir -p $out
+    ln -s ${geany}/share $out
+    makeWrapper ${geany}/bin/geany $out/bin/geany --prefix LD_LIBRARY_PATH : ${gnome2.vte}/lib
