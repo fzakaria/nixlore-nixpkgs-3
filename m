@@ -1,15 +1,20 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: Use lib.fixed-points.extends to avoid repetition
-Date: Mon, 20 Aug 2018 17:41:11 +0000
-Message-ID: <45394.merged.1534786871@nixpkgs.nixlore.dev>
-In-Reply-To: <45394@nixpkgs.nixlore.dev>
-References: <45394@nixpkgs.nixlore.dev>
+Subject: conan doesn't build since it was updated to 1.6.0
+Date: Mon, 20 Aug 2018 17:52:16 +0000
+Message-ID: <45395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45394
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45395
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f305b9b0862f28a85a3dcc2a517d4fcb345abc42.
+Builds here: https://hydra.nixos.org/job/nixpkgs/staging/conan.x86_64-linux/all
+
+It seems to be missing cmake and pythonPackages.pkgconfig.
+
+cc @talyz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45395
