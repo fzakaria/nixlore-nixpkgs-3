@@ -1,20 +1,16 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Rotsor" <Rotsor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Laptop won't suspend, just locks up
-Date: Tue, 14 Aug 2018 22:32:41 +0000
-Message-ID: <31831.c413037318@nixpkgs.nixlore.dev>
-In-Reply-To: <31831@nixpkgs.nixlore.dev>
-References: <31831@nixpkgs.nixlore.dev>
+Subject: Re: Intel graphics performance degraded after upgrade to kernel 4.14
+Date: Mon, 20 Aug 2018 22:27:09 +0000
+Message-ID: <31999.c414483546@nixpkgs.nixlore.dev>
+In-Reply-To: <31999@nixpkgs.nixlore.dev>
+References: <31999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31831#issuecomment-413037318
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31999#issuecomment-414483546
+X-GitHub-Login: Rotsor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Spoke too soon. Issue reappeared after adding the following:
-
-``boot.blacklistedKernelModules = [ "i2c-hid" ];``
-
-Note that without this module being blacklisted the touchpad on my dell won't work.
-Rolling this change back allows me to suspend & resume again, though not use the touchpad.
+My laptop was affected as well.
+It looks like they reverted the change in https://cgit.freedesktop.org/drm-tip/commit/?id=d93fa1b47b8fcd149b5091f18385304f402a8e15, and among official kernels it looks like only 4.18 got this change.
