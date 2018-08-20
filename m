@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-8_x: 8.11.3 -> 8.11.4
-Date: Mon, 20 Aug 2018 11:34:40 +0000
-Message-ID: <45374.c414285623@nixpkgs.nixlore.dev>
-In-Reply-To: <45374@nixpkgs.nixlore.dev>
-References: <45374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slurm: 17.11.7 -> 17.11.9-2
+Date: Mon, 20 Aug 2018 11:39:21 +0000
+Message-ID: <45375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45374#issuecomment-414285623
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45375
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45374&attempt_id=36abeee2-6c0f-4dae-962a-fd8e21a7f302)
+###### Motivation for this change
+Version bump
 
-Attempted: nodejs-8_x
+###### Things done
 
-Partial log (click to expand)
-```
-└───────────────────────────────────────────────────────────────┘
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/fx9skr48428f125mislcjq8xqh8gxyjc-nodejs-8.11.4
-shrinking /nix/store/fx9skr48428f125mislcjq8xqh8gxyjc-nodejs-8.11.4/bin/node
-gzipping man pages under /nix/store/fx9skr48428f125mislcjq8xqh8gxyjc-nodejs-8.11.4/share/man/
-strip is /nix/store/4md2i310zklkkl5j41yw70gcwgn4kav5-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fx9skr48428f125mislcjq8xqh8gxyjc-nodejs-8.11.4/lib  /nix/store/fx9skr48428f125mislcjq8xqh8gxyjc-nodejs-8.11.4/bin
-patching script interpreter paths in /nix/store/fx9skr48428f125mislcjq8xqh8gxyjc-nodejs-8.11.4
-checking for references to /build in /nix/store/fx9skr48428f125mislcjq8xqh8gxyjc-nodejs-8.11.4...
-/nix/store/fx9skr48428f125mislcjq8xqh8gxyjc-nodejs-8.11.4
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+`nixos/tests/slurm.nix` succeeds
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45375
+base-commit: 439c90bdf97334ea6727b883cf61a3c67da40422
