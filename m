@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "imuli" <imuli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] buku: 3.7 -> 3.8
-Date: Mon, 20 Aug 2018 09:01:57 +0000
-Message-ID: <45033.merged.1534755717@nixpkgs.nixlore.dev>
-In-Reply-To: <45033@nixpkgs.nixlore.dev>
-References: <45033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: set broadcast address
+Date: Mon, 20 Aug 2018 11:13:19 +0000
+Message-ID: <45003.c414280982@nixpkgs.nixlore.dev>
+In-Reply-To: <45003@nixpkgs.nixlore.dev>
+References: <45003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45033
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45003#issuecomment-414280982
+X-GitHub-Login: imuli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f520d7ce8c27962eceddf66f40a69e7735b118ad.
+@oxij One thing I found when poking at the networkd version of this is that currently the default broadcast address changes when you toggle `networking.useNetworkd` - it's "0.0.0.0" under scripts and the highest address under networkd. That inconsistency seems undesirable.
