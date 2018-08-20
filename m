@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] facette: 0.4.0 -> 0.4.1
-Date: Mon, 20 Aug 2018 10:00:06 +0000
-Message-ID: <45372.c414263495@nixpkgs.nixlore.dev>
-In-Reply-To: <45372@nixpkgs.nixlore.dev>
-References: <45372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pycrc: init at 1.21
+Date: Mon, 20 Aug 2018 10:02:27 +0000
+Message-ID: <45373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45372#issuecomment-414263495
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45373
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45372&attempt_id=6e9335a4-5487-4ed3-a8fd-72db8acff815)
+###### Motivation for this change
 
-Attempted: facette
+This lib is available in PyPI and not in nixpkgs
 
-Partial log (click to expand)
-```
-npm ERR! network
-npm ERR! network If you are behind a proxy, please make sure that the
-npm ERR! network 'proxy' config is set properly.  See: 'npm help config'
+###### Things done
 
-npm ERR! A complete log of this run can be found in:
-npm ERR!     /build/npm-1000/.npm/_logs/2018-08-20T10_00_05_861Z-debug.log
-result: fail
-make: *** [Makefile:153: node_modules] Error 1
-builder for '/nix/store/xr50yxa2ca2yfcasdzgqwlr4z28d9m1w-facette-0.4.1.drv' failed with exit code 2
-error: build of '/nix/store/xr50yxa2ca2yfcasdzgqwlr4z28d9m1w-facette-0.4.1.drv' failed
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45373
+base-commit: c268986263f081721f5b94a2d5cbd919a633141b
