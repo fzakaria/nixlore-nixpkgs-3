@@ -1,34 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/netboot: Remove redundant setting
-Date: Mon, 20 Aug 2018 20:52:32 +0000
-Message-ID: <45405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/netboot: Remove redundant setting
+Date: Mon, 20 Aug 2018 20:52:33 +0000
+Message-ID: <45405.patch.85cbf2e6e767@nixpkgs.nixlore.dev>
+In-Reply-To: <45405@nixpkgs.nixlore.dev>
+References: <45405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45405/commits/85cbf2e6e76706fc7c786d3a52fcf6240dd0310e
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 @volth tells me that is the default for `system.boot.loader.kernelFile` anyways.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/installer/netboot/netboot.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45405
-base-commit: 27ecfd34e8b676438ae03be601bfca46c4f61b7a
+diff --git a/nixos/modules/installer/netboot/netboot.nix b/nixos/modules/installer/netboot/netboot.nix
+index a2c8e26f62c2..ea640173c6dd 100644
+--- a/nixos/modules/installer/netboot/netboot.nix
++++ b/nixos/modules/installer/netboot/netboot.nix
+@@ -28,7 +28,6 @@ with lib;
+       ++ (if pkgs.stdenv.system == "aarch64-linux"
+           then []
+           else [ pkgs.grub2 pkgs.syslinux ]);
+-    system.boot.loader.kernelFile = pkgs.stdenv.hostPlatform.platform.kernelTarget;
+ 
+     fileSystems."/" =
+       { fsType = "tmpfs";
