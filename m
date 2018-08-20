@@ -1,56 +1,25 @@
-From: "Dan Peebles" <pumpkin@me.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krb5: add linux keyring support
-Date: Mon, 20 Aug 2018 02:25:35 +0000
-Message-ID: <45360.patch.a5b5536e2a72@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krb5: add linux keyring support
+Date: Mon, 20 Aug 2018 02:38:38 +0000
+Message-ID: <45360.c414181693@nixpkgs.nixlore.dev>
 In-Reply-To: <45360@nixpkgs.nixlore.dev>
 References: <45360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45360/commits/a5b5536e2a720aeb559f10ff8f50b1ca7f36725a
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45360#issuecomment-414181693
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This requires some minor hoop-hopping because it's involved in the
-Linux bootstrap, but it's nothing too complicated.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45360&attempt_id=25f1af93-be1e-427c-8902-ee9108474f81)
 
-Fixes #43289
----
- pkgs/development/libraries/kerberos/krb5.nix | 3 ++-
- pkgs/top-level/all-packages.nix              | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+Attempted: krb5
 
-diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
-index 8f9c75c441d1..4e3ba399cc3f 100644
---- a/pkgs/development/libraries/kerberos/krb5.nix
-+++ b/pkgs/development/libraries/kerberos/krb5.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, pkgconfig, perl, yacc, bootstrap_cmds
--, openssl, openldap, libedit
-+, openssl, openldap, libedit, keyutils
- 
- # Extra Arguments
- , type ? ""
-@@ -40,6 +40,7 @@ stdenv.mkDerivation rec {
-     # Provides the mig command used by the build scripts
-     ++ optional stdenv.isDarwin bootstrap_cmds;
-   buildInputs = [ openssl ]
-+    ++ optionals (stdenv.hostPlatform.isLinux) [ keyutils ]
-     ++ optionals (!libOnly) [ openldap libedit ];
- 
-   preConfigure = "cd ./src";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 60aa4d9e89c7..11ad94fb065d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14196,7 +14196,8 @@ with pkgs;
-     kernel = null; # dpdk modules are in linuxPackages.dpdk.kmod
-   };
- 
--  keyutils = callPackage ../os-specific/linux/keyutils { };
-+  # Using fetchurlBoot because this is used by kerberos (on Linux), which curl depends on
-+  keyutils = callPackage ../os-specific/linux/keyutils { fetchurl = fetchurlBoot; };
- 
-   libselinux = callPackage ../os-specific/linux/libselinux { };
- 
+Partial log (click to expand)
+```
+these paths will be fetched (0.80 MiB download, 2.50 MiB unpacked):
+  /nix/store/j7w06rw1dkka7c8zxa5px93nzf9ndl5x-krb5-1.15.2
+copying path '/nix/store/j7w06rw1dkka7c8zxa5px93nzf9ndl5x-krb5-1.15.2' from 'https://cache.nixos.org'...
+/nix/store/j7w06rw1dkka7c8zxa5px93nzf9ndl5x-krb5-1.15.2
+```
