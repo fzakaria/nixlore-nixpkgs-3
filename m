@@ -1,30 +1,31 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fixup! Mark lots of packages as buildable on darwin
-Date: Mon, 20 Aug 2018 03:56:20 +0000
-Message-ID: <45364.patch.748a20191fd5@nixpkgs.nixlore.dev>
-In-Reply-To: <45364@nixpkgs.nixlore.dev>
-References: <45364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krb5: add linux keyring support
+Date: Mon, 20 Aug 2018 04:55:20 +0000
+Message-ID: <45360.c414197118@nixpkgs.nixlore.dev>
+In-Reply-To: <45360@nixpkgs.nixlore.dev>
+References: <45360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45364/commits/748a20191fd5f75ae64060517c12f25e01fda834
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45360#issuecomment-414197118
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libgap/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45360&attempt_id=d11ab320-f9da-4c27-af7c-7040af1c283e)
 
-diff --git a/pkgs/development/libraries/libgap/default.nix b/pkgs/development/libraries/libgap/default.nix
-index 16a042bb6fdb..b6a8ae3c8dfe 100644
---- a/pkgs/development/libraries/libgap/default.nix
-+++ b/pkgs/development/libraries/libgap/default.nix
-@@ -20,6 +20,6 @@ stdenv.mkDerivation rec {
-     description = ''A library-packaged fork of the GAP kernel'';
-     license = stdenv.lib.licenses.gpl3Plus;
-     maintainers = [stdenv.lib.maintainers.raskin];
--    platforms = stdenv.lib.platforms.unix;
-+    platforms = stdenv.lib.platforms.linux;
-   };
- }
+Attempted: krb5
+
+Partial log (click to expand)
+```
+shrinking /nix/store/kyz2qxqr7ph7y87596lpb542n30lnd2q-krb5-1.15.2-dev/bin/ktutil
+shrinking /nix/store/kyz2qxqr7ph7y87596lpb542n30lnd2q-krb5-1.15.2-dev/bin/kadmin
+/nix/store/3bq0zgzfmfynpkwxs0f6r5xrasi987ps-binutils-2.30/bin/strip is /nix/store/3bq0zgzfmfynpkwxs0f6r5xrasi987ps-binutils-2.30/bin/strip
+stripping (with command /nix/store/3bq0zgzfmfynpkwxs0f6r5xrasi987ps-binutils-2.30/bin/strip and flags -S) in /nix/store/kyz2qxqr7ph7y87596lpb542n30lnd2q-krb5-1.15.2-dev/lib  /nix/store/kyz2qxqr7ph7y87596lpb542n30lnd2q-krb5-1.15.2-dev/bin
+patching script interpreter paths in /nix/store/kyz2qxqr7ph7y87596lpb542n30lnd2q-krb5-1.15.2-dev
+/nix/store/kyz2qxqr7ph7y87596lpb542n30lnd2q-krb5-1.15.2-dev/bin/krb5-config: interpreter directive changed from "/bin/sh" to "/nix/store/pn25sii0c80bics4wbis6wl8411zp5v9-bash-4.4-p23/bin/sh"
+/nix/store/kyz2qxqr7ph7y87596lpb542n30lnd2q-krb5-1.15.2-dev/bin/k5srvutil: interpreter directive changed from "/bin/sh" to "/nix/store/pn25sii0c80bics4wbis6wl8411zp5v9-bash-4.4-p23/bin/sh"
+/nix/store/kyz2qxqr7ph7y87596lpb542n30lnd2q-krb5-1.15.2-dev/bin/compile_et: interpreter directive changed from "/bin/sh" to "/nix/store/pn25sii0c80bics4wbis6wl8411zp5v9-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/kyz2qxqr7ph7y87596lpb542n30lnd2q-krb5-1.15.2-dev...
+/nix/store/0m8rfj78v5xyzc15v6rw5yi6snm5hffy-krb5-1.15.2
+```
