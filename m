@@ -1,17 +1,25 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustpackage: failed to load source for a dependency on $x
-Date: Mon, 20 Aug 2018 20:01:09 +0000
-Message-ID: <44465.c414444053@nixpkgs.nixlore.dev>
-In-Reply-To: <44465@nixpkgs.nixlore.dev>
-References: <44465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] paperless: add package and service
+Date: Mon, 20 Aug 2018 20:48:12 +0000
+Message-ID: <44086.c414457972@nixpkgs.nixlore.dev>
+In-Reply-To: <44086@nixpkgs.nixlore.dev>
+References: <44086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44465#issuecomment-414444053
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#issuecomment-414457972
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien Thanks a lot for identifying the issue. I provided a naive implementation of it in #45402.
+Back from vacation, please excuse the delay!
 
-It seems like, there are only 69 instances of `cargoSha256` at current Nixpkgs. Personally I find it tempting to just adjust these hashes in one treewide commit. As `Cargo.toml` is not altered, there should be no change in the pulled sources, as crates.io is still responsible for delivering the right sources.
+@dotlambda, done.
+
+@jfrankenau, I've added a service module, but there are a few open issues:
+- The web interface (`paperless-server`) runs on the Django dev server. Should I use a proper web server like nginx or Apache?
+- By default, the services run with user `nobody`. Should I add a dedicated `paperless` user (via `ids.nix`)?
+- In a service preStart script im using `${pkgs.libuuid}/bin/runuser` to run a cmd as the unprivileged user. Is there better, canonical way to do this? `su` is unavailable in the script env.
+
+I'm using [this script](https://gist.github.com/erikarvstedt/d37ba23e336fbcf30f54daafde3085ed) for testing the service.
+[Run this](https://gist.github.com/erikarvstedt/56df979df9cabcf714cfcb5e0dc71d0c) for a quick demo.
