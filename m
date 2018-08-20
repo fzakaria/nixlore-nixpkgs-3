@@ -1,16 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpd: 0.20.20 -> 0.20.21
-Date: Mon, 20 Aug 2018 12:33:21 +0000
-Message-ID: <45377.c414300858@nixpkgs.nixlore.dev>
+Date: Mon, 20 Aug 2018 12:36:43 +0000
+Message-ID: <45377.c414301796@nixpkgs.nixlore.dev>
 In-Reply-To: <45377@nixpkgs.nixlore.dev>
 References: <45377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45377#issuecomment-414300858
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45377#issuecomment-414301796
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mpd
-@GrahamcOfBorg test mpd
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45377&attempt_id=d3edc157-542d-4167-8f37-83a64a683aee)
+
+Attempted: mpd
+
+Partial log (click to expand)
+```
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/vg5dbcqmn14npg5w05577759qbrrfrgn-mpd-0.20.21
+shrinking /nix/store/vg5dbcqmn14npg5w05577759qbrrfrgn-mpd-0.20.21/bin/mpd
+gzipping man pages under /nix/store/vg5dbcqmn14npg5w05577759qbrrfrgn-mpd-0.20.21/share/man/
+strip is /nix/store/553rihc190vsyy8b22iqcq25a6489h8y-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/vg5dbcqmn14npg5w05577759qbrrfrgn-mpd-0.20.21/bin
+patching script interpreter paths in /nix/store/vg5dbcqmn14npg5w05577759qbrrfrgn-mpd-0.20.21
+checking for references to /build in /nix/store/vg5dbcqmn14npg5w05577759qbrrfrgn-mpd-0.20.21...
+/nix/store/vg5dbcqmn14npg5w05577759qbrrfrgn-mpd-0.20.21
+```
