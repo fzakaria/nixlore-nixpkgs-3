@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dozenal: init at version v12010904
-Date: Mon, 20 Aug 2018 10:38:36 +0000
-Message-ID: <41989.c414272969@nixpkgs.nixlore.dev>
-In-Reply-To: <41989@nixpkgs.nixlore.dev>
-References: <41989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mendeley: 1.18 -> 1.19.1
+Date: Mon, 20 Aug 2018 14:54:48 +0000
+Message-ID: <41848.c414345244@nixpkgs.nixlore.dev>
+In-Reply-To: <41848@nixpkgs.nixlore.dev>
+References: <41848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41989#issuecomment-414272969
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41848#issuecomment-414345244
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.41989&attempt_id=95aefe6d-7dd1-43f9-9bee-44a0834eded1)
+> @dtzWill 1.19.2 just came out I see an update.nix.
+> Not sure how it's supposed to be run but here are some info:
 
-Attempted: hdate, dozenal
+That's exactly what it does--just informs an update is available and lists new hashes.  Requires a bit of manual work to actually change the expression.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/sisv8nh7vrw8lvp2if6v7p7hgzpjcxam-dozenal-12010904/bin/tgmconv
-shrinking /nix/store/sisv8nh7vrw8lvp2if6v7p7hgzpjcxam-dozenal-12010904/bin/dozdc
-shrinking /nix/store/sisv8nh7vrw8lvp2if6v7p7hgzpjcxam-dozenal-12010904/bin/dec
-gzipping man pages under /nix/store/sisv8nh7vrw8lvp2if6v7p7hgzpjcxam-dozenal-12010904/share/man/
-strip is /nix/store/4md2i310zklkkl5j41yw70gcwgn4kav5-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/sisv8nh7vrw8lvp2if6v7p7hgzpjcxam-dozenal-12010904/bin
-patching script interpreter paths in /nix/store/sisv8nh7vrw8lvp2if6v7p7hgzpjcxam-dozenal-12010904
-checking for references to /build in /nix/store/sisv8nh7vrw8lvp2if6v7p7hgzpjcxam-dozenal-12010904...
-/nix/store/cyc48wn542i76rm3vblli57zhn667kdm-hdate-1.6.02
-/nix/store/sisv8nh7vrw8lvp2if6v7p7hgzpjcxam-dozenal-12010904
-```
+Unfortunately I'm not optimistic that this does anything not in the various 1.19.2 beta's--and indeed updating to 1.19.2 doesn't seem to fix things for us.
+
+Folks elsewhere say that we wouldn't experience crashes if we wrapped with 5.10 Qt instead of 5.11,
+or perhaps using the bundled libraries.  I feel like this has gone back-and-forth a few times, I'm not sure anymore what the "recommended" route is, but perhaps worth trying it to get things working again.
+
+Additionally it looks like we are repackaging the debian package, not the "generic" package--may be worth revisiting that as well.
