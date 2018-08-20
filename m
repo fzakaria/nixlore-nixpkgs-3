@@ -1,34 +1,40 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-daemon: only add channels dir to NIX_PATH if exists
-Date: Mon, 20 Aug 2018 18:53:05 +0000
-Message-ID: <45400.patch.68f3081f9ad0@nixpkgs.nixlore.dev>
-In-Reply-To: <45400@nixpkgs.nixlore.dev>
-References: <45400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitty: 0.11.2 -> 0.11.3
+Date: Mon, 20 Aug 2018 19:00:52 +0000
+Message-ID: <45401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45400/commits/68f3081f9ad0974bb1298d0e49ff45b6a62ac9db
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45401
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per reviewer comment (thanks!).
----
- nixos/modules/services/misc/nix-daemon.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Update.
 
-diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-index 79d70fc73ac4..e80197ef3ab3 100644
---- a/nixos/modules/services/misc/nix-daemon.nix
-+++ b/nixos/modules/services/misc/nix-daemon.nix
-@@ -446,7 +446,9 @@ in
-             export NIX_REMOTE=daemon
-         fi
-       '' + ''
--        export NIX_PATH="$HOME/.nix-defexpr/channels''${NIX_PATH:+:$NIX_PATH}"
-+        if [ -e "$HOME/.nix-defexpr/channels" ]; then
-+          export NIX_PATH="$HOME/.nix-defexpr/channels''${NIX_PATH:+:$NIX_PATH}"
-+        fi
-       '';
- 
-     nix.nrBuildUsers = mkDefault (lib.max 32 cfg.maxJobs);
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```
+milan@nixos> nix path-info -S                                                                                        /etc/nixos/nixpkgs
+error: Please be informed that this pseudo-package is not the only part of
+Nixpkgs that fails to evaluate. You should not evaluate entire Nixpkgs
+without some special measures to handle failing packages, like those taken
+by Hydra.
+```
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45401
+base-commit: f0d6e22b7f0d89f4474abd41b917a18cec128529
