@@ -1,13 +1,13 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] module system: rework module merging
-Date: Mon, 20 Aug 2018 19:33:32 +0000
-Message-ID: <45038.rc211381582@nixpkgs.nixlore.dev>
+Date: Mon, 20 Aug 2018 20:35:55 +0000
+Message-ID: <45038.rc211398857@nixpkgs.nixlore.dev>
 In-Reply-To: <45038.rc211115722@nixpkgs.nixlore.dev>
 References: <45038@nixpkgs.nixlore.dev> <45038.rc211115722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45038#discussion_r211381582
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45038#discussion_r211398857
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      declsByName = byName "options"
 > +        (module: option: [{ inherit (module) file; options= option; }])
 
-This does not work. The attrset here must be a module for recursive calls, and a module has its options in the attribute... `options`.
+Ah right
