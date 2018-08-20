@@ -1,15 +1,31 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] sage: Add darwin support
-Date: Mon, 20 Aug 2018 15:08:05 +0000
-Message-ID: <45364.c414350681@nixpkgs.nixlore.dev>
-In-Reply-To: <45364@nixpkgs.nixlore.dev>
-References: <45364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] seafile-client: 6.2.3 -> 6.2.4
+Date: Mon, 20 Aug 2018 15:10:39 +0000
+Message-ID: <45148.c414351709@nixpkgs.nixlore.dev>
+In-Reply-To: <45148@nixpkgs.nixlore.dev>
+References: <45148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45364#issuecomment-414350681
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45148#issuecomment-414351709
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are like three or four dependencies with openblas in the name, a few of which seem to have to do with `pkg-config`. I should change them all to `blas`? Or do I just have to change the input to `sage` in `all-packages` and it will propagate by itslef?
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45148&attempt_id=3329acec-896d-48dd-9836-235310ed19ab)
+
+Attempted: seafile-client, seafile-shared
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/9gbsgmgmbnhr0m7xmpd37ikm8cxp33ir-seafile-client-6.2.4
+shrinking /nix/store/9gbsgmgmbnhr0m7xmpd37ikm8cxp33ir-seafile-client-6.2.4/bin/.seafile-applet-wrapped
+strip is /nix/store/553rihc190vsyy8b22iqcq25a6489h8y-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/9gbsgmgmbnhr0m7xmpd37ikm8cxp33ir-seafile-client-6.2.4/bin
+patching script interpreter paths in /nix/store/9gbsgmgmbnhr0m7xmpd37ikm8cxp33ir-seafile-client-6.2.4
+checking for references to /build in /nix/store/9gbsgmgmbnhr0m7xmpd37ikm8cxp33ir-seafile-client-6.2.4...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/9gbsgmgmbnhr0m7xmpd37ikm8cxp33ir-seafile-client-6.2.4
+/nix/store/i5vvljl0ciw2i4hda5l8fibcf9487bm0-seafile-shared-6.2.4
+```
