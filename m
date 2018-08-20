@@ -1,17 +1,34 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "workflow" <workflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.nixpart0: fix nixops deploy
-Date: Mon, 20 Aug 2018 10:49:31 +0000
-Message-ID: <45349.c414275622@nixpkgs.nixlore.dev>
-In-Reply-To: <45349@nixpkgs.nixlore.dev>
-References: <45349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs-8_x: 8.11.3 -> 8.11.4
+Date: Mon, 20 Aug 2018 11:13:08 +0000
+Message-ID: <45374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45349#issuecomment-414275622
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45374
+X-GitHub-Login: workflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is this closed PR: https://github.com/NixOS/nixops/pull/347
+###### Motivation for this change
 
-Since nixpart0 is legacy I think it's fine to keep this around. NixOps should be upgraded to the latest nixpart instead.
+[Security release of latest LTS Node ](https://github.com/nodejs/node/blob/master/doc/changelogs/CHANGELOG_V8.md#2018-08-15-version-8114-carbon-lts-rvagg)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45374
+base-commit: c268986263f081721f5b94a2d5cbd919a633141b
