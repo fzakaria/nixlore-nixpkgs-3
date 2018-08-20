@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk: Fix a cross problem
-Date: Mon, 20 Aug 2018 08:17:49 +0000
-Message-ID: <45371.merged.1534753069@nixpkgs.nixlore.dev>
-In-Reply-To: <45371@nixpkgs.nixlore.dev>
-References: <45371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freedesktop modules: init
+Date: Mon, 20 Aug 2018 08:23:37 +0000
+Message-ID: <45058.rc211177055@nixpkgs.nixlore.dev>
+In-Reply-To: <45058.rc211082878@nixpkgs.nixlore.dev>
+References: <45058@nixpkgs.nixlore.dev> <45058.rc211082878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45371
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45058#discussion_r211177055
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as cfa4e0ac149b186a8fc965814c3cac5b2e74459c.
+> diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
+> @@ -81,6 +81,12 @@ in
+>          description = "List of additional package outputs to be symlinked into <filename>/run/current-system/sw</filename>.";
+>        };
+> 
+> +      extraSetup = mkOption {
+> +        type = types.lines;
+> +        default = [ ];
+
+Fixed, thanks.
