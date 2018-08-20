@@ -1,27 +1,24 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] [RFC] ppc64le enablement
-Date: Mon, 20 Aug 2018 07:55:20 +0000
-Message-ID: <45340.rc211170001@nixpkgs.nixlore.dev>
+Date: Mon, 20 Aug 2018 07:55:55 +0000
+Message-ID: <45340.rc211170158@nixpkgs.nixlore.dev>
 In-Reply-To: <45340.patch.b693fed439df@nixpkgs.nixlore.dev>
 References: <45340@nixpkgs.nixlore.dev> <45340.patch.b693fed439df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45340#discussion_r211170001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45340#discussion_r211170158
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-> @@ -260,7 +261,12 @@ stdenv.mkDerivation ({
-> [...]
->      export CXXFLAGS_FOR_TARGET="-Wl,-rpath,$prefix/lib/amd64 $CXXFLAGS_FOR_TARGET"
->      export CFLAGS_FOR_TARGET="-Wl,-rpath,$prefix/lib/amd64 $CFLAGS_FOR_TARGET"
-> -  '';
-> +  '' + (if hostPlatform != targetPlatform && targetPlatform.isPower then ''
-> +    # the float128 detection in cross-gcc and glibc is a little busted. since glibc doesn't compile without float128 support, fix it.
-> +    sed 's/-mfloat128/-mfloat128-type -mfloat128/g' -i libgcc/configure
-> +    # this file also includes totally unneeded headers which are not available in cross-compilation. remove them.
-> +    sed -E 's/#include <(string|stdlib|ctype).h>//' -i libgcc/config/rs6000/float128-ifunc.c
+> @@ -325,6 +331,10 @@ stdenv.mkDerivation ({
+>      ]
+>      ++ optional (targetPlatform == hostPlatform && targetPlatform.libc == "musl") "--disable-libsanitizer"
+>      ++ optional (targetPlatform.isAarch64) "--enable-fix-cortex-a53-843419"
+> +    ++ optionals (targetPlatform.isPower && targetPlatform.libc == "glibc") [
+> +      "--with-long-double-128"
+> +      "--enable-softfloat"
 
-Probably good to put the comment outside the string, so changing the explanation doesn't cause rebuilds.
+It would be nice to leverage https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/gcc/common/platform-flags.nix for these, or at least the first.
