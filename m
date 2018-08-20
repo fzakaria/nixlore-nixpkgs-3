@@ -1,55 +1,31 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.io-page: 1.6.1 -> 2.0.1
-Date: Mon, 20 Aug 2018 17:00:06 +0000
-Message-ID: <45393.patch.9bc665e440c0@nixpkgs.nixlore.dev>
-In-Reply-To: <45393@nixpkgs.nixlore.dev>
-References: <45393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tilix: 1.8.1 -> 1.8.3
+Date: Mon, 20 Aug 2018 17:01:53 +0000
+Message-ID: <45379.c414389566@nixpkgs.nixlore.dev>
+In-Reply-To: <45379@nixpkgs.nixlore.dev>
+References: <45379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45393/commits/9bc665e440c00d4c64ae2e84202087a391f30e13
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45379#issuecomment-414389566
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/io-page/default.nix           | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45379&attempt_id=88967ca3-b46b-4c80-92af-6ffed7d7252e)
 
-diff --git a/pkgs/development/ocaml-modules/io-page/default.nix b/pkgs/development/ocaml-modules/io-page/default.nix
-index 24aa25570829..72b7a3a54ce7 100644
---- a/pkgs/development/ocaml-modules/io-page/default.nix
-+++ b/pkgs/development/ocaml-modules/io-page/default.nix
-@@ -1,23 +1,24 @@
--{ stdenv, fetchzip, ocaml, findlib, ocamlbuild, cstruct }:
-+{ stdenv, fetchzip, ocaml, findlib, jbuilder, configurator, cstruct }:
- 
--let version = "1.6.1"; in
-+let version = "2.0.1"; in
- 
- stdenv.mkDerivation {
--  name = "ocaml-io-page-${version}";
-+  name = "ocaml${ocaml.version}-io-page-${version}";
- 
-   src = fetchzip {
--    url = "https://github.com/mirage/io-page/archive/v${version}.tar.gz";
--    sha256 = "1djwks3ss12m55q6h4jsvfsy848cxfnpaxkilw10h26xj6jchflz";
-+    url = "https://github.com/mirage/io-page/archive/${version}.tar.gz";
-+    sha256 = "1rw04dwrlx5hah5dkjf7d63iff82j9cifr8ifjis5pdwhgwcff8i";
-   };
- 
--  buildInputs = [ ocaml findlib ocamlbuild ];
-+  buildInputs = [ ocaml findlib jbuilder configurator ];
-   propagatedBuildInputs = [ cstruct ];
- 
--  createFindlibDestdir = true;
-+  inherit (jbuilder) installPhase;
- 
-   meta = {
-     homepage = https://github.com/mirage/io-page;
--    platforms = ocaml.meta.platforms or [];
-+    inherit (ocaml.meta) platforms;
-+    license = stdenv.lib.licenses.isc;
-     description = "IO memory page library for Mirage backends";
-     maintainers = with stdenv.lib.maintainers; [ vbgl ];
-   };
+The following builds were skipped because they don't evaluate on aarch64-linux: tilix
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
