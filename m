@@ -1,17 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eagle: 7.7 -> 9.1.2
-Date: Tue, 21 Aug 2018 02:47:02 +0000
-Message-ID: <44951.c414532080@nixpkgs.nixlore.dev>
-In-Reply-To: <44951@nixpkgs.nixlore.dev>
-References: <44951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iwd: 0.4 -> 0.7
+Date: Tue, 21 Aug 2018 07:37:35 +0000
+Message-ID: <44890.rc211505823@nixpkgs.nixlore.dev>
+In-Reply-To: <44890.rc209558689@nixpkgs.nixlore.dev>
+References: <44890@nixpkgs.nixlore.dev> <44890.rc209558689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44951#issuecomment-414532080
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44890#discussion_r211505823
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found what's wrong. The $LOCALE_ARCHIVE on NixOS 18.03 is incompatible (EDIT: too old -> incompatible). It works when the application is wrapped with ```LOCALE_ARCHIVE=${glibcLocales}/lib/locale/locale-archive``` when ```${glibcLocales}``` is from master.
+> diff --git a/nixos/modules/services/networking/iwd.nix b/nixos/modules/services/networking/iwd.nix
+> @@ -26,7 +26,21 @@ in {
+> [...]
+> +      serviceConfig = {
+> +        Type = "dbus";
+> +        BusName = "net.connman.iwd";
+> +        ExecStart = "${pkgs.iwd}/libexec/iwd";
+> +      };
+> +    };
+> +
+> +    systemd.services."net-connman-iwd" = {
 
-It appears $LOCALE_ARCHIVE is set globally on NixOS. I don't know if there is a policy against wrapping applications with $LOCALE_ARCHIVE, but in this case it would definitely fix an impurity.
+Should we use `iwd.service` from the package too?
