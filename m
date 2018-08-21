@@ -1,34 +1,43 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] darwin: macOS 10.14 compatibility
-Date: Tue, 21 Aug 2018 19:30:05 +0000
-Message-ID: <45437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Libsystem: remove libsystem_network.dylib from reexport list
+Date: Tue, 21 Aug 2018 19:30:06 +0000
+Message-ID: <45437.patch.c61bc6af096b@nixpkgs.nixlore.dev>
+In-Reply-To: <45437@nixpkgs.nixlore.dev>
+References: <45437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45437/commits/c61bc6af096b0e15696ca7470107813c65019778
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Fixes #42719
 
-Backport of #43140
-
-###### Things done
-
-- [x] Tested without Xcode
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 52b8b68e8235f496e6bb972ae36e30bd8946a633)
 ---
+ .../apple-source-releases/Libsystem/reexported_libraries      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45437
-base-commit: f094fd6379b6cb4b984228ff74284bbc03b0d27c
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/reexported_libraries b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/reexported_libraries
+index 494426eba6dc..edc2e759a29e 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/reexported_libraries
++++ b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/reexported_libraries
+@@ -19,7 +19,7 @@
+ 
+ /usr/lib/system/libsystem_configuration.dylib
+ /usr/lib/system/libsystem_coreservices.dylib
+-# /usr/lib/system/libsystem_coretls.dylib # Removed in 10.13
++# /usr/lib/system/libsystem_coretls.dylib  # Removed in 10.13
+ /usr/lib/system/libsystem_dnssd.dylib
+ /usr/lib/system/libsystem_info.dylib
+ 
+@@ -28,7 +28,7 @@
+ 
+ /usr/lib/system/libsystem_m.dylib
+ /usr/lib/system/libsystem_malloc.dylib
+-/usr/lib/system/libsystem_network.dylib
++# /usr/lib/system/libsystem_network.dylib  # Removed in 10.14
+ /usr/lib/system/libsystem_networkextension.dylib
+ /usr/lib/system/libsystem_notify.dylib
+ /usr/lib/system/libsystem_platform.dylib
