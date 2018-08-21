@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bazel patch perl
-Date: Tue, 21 Aug 2018 12:32:51 +0000
-Message-ID: <45428.c414657627@nixpkgs.nixlore.dev>
-In-Reply-To: <45428@nixpkgs.nixlore.dev>
-References: <45428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add some substitutions for the ip calls in ManagedRoutes. Fixes #45022
+Date: Tue, 21 Aug 2018 12:33:26 +0000
+Message-ID: <45391.c414657770@nixpkgs.nixlore.dev>
+In-Reply-To: <45391@nixpkgs.nixlore.dev>
+References: <45391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45428#issuecomment-414657627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45391#issuecomment-414657770
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45428&attempt_id=cc54e16a-8f26-4128-aeb6-ba6836c6c815)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45391&attempt_id=e37244cb-12f0-4bbd-a59e-7f63768f41b1)
 
-Attempted: bazel
+The following builds were skipped because they don't evaluate on x86_64-darwin: zerotierone
 
 Partial log (click to expand)
 ```
-//examples/cpp:hello-success_test                                        PASSED in 0.1s
-//examples/java-native/src/test/java/com/example/myproject:hello         PASSED in 0.3s
 
-Executed 2 out of 2 tests: 2 tests pass.
-There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.
-INFO: Build completed successfully, 20 total actions
-installing
-post-installation fixup
-patching script interpreter paths in /nix/store/9akfj738h56c6a87rk69s6k31ly0zglc-bazel-0.15.2
-/nix/store/9akfj738h56c6a87rk69s6k31ly0zglc-bazel-0.15.2
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
