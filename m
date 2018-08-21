@@ -1,27 +1,35 @@
-From: "vmandela" <vmandela@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/install-grub: include child configs in grub menu
-Date: Tue, 21 Aug 2018 15:21:36 +0000
-Message-ID: <45345.rc211648304@nixpkgs.nixlore.dev>
-In-Reply-To: <45345@nixpkgs.nixlore.dev>
-References: <45345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tootle: init 0.1.5
+Date: Tue, 21 Aug 2018 15:53:25 +0000
+Message-ID: <45431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45345#discussion_r211648304
-X-GitHub-Login: vmandela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45431
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/installer-child.nix b/nixos/tests/installer-child.nix
-> @@ -0,0 +1,246 @@
-> [...]
-> +      # $machine->succeed("nixos-install < /dev/null >&2");
-> +
-> +      $machine->succeed("cat /mnt/boot/grub/grub.cfg >&2");
-> +      $machine->succeed("umount /mnt/boot || true");
-> +      $machine->succeed("umount /mnt");
-> +      $machine->succeed("sync");
-> +
-> +      $machine->shutdown;
+Simple Mastodon client designed for elementary OS.
 
-How can I reboot into a specific grub menu option?
+It's relatively new but is already useful as-is,
+unsure how far it will be developed given self-described as "Simple".
+
+Anyway, enjoy!
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45431
+base-commit: 73d348c8eb161984e69e8755ea798dfce83324fe
