@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Derivations with dead download links
-Date: Tue, 21 Aug 2018 17:27:48 +0000
-Message-ID: <45076.c414755734@nixpkgs.nixlore.dev>
-In-Reply-To: <45076@nixpkgs.nixlore.dev>
-References: <45076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.9.1 -> 0.9.41
+Date: Tue, 21 Aug 2018 17:28:31 +0000
+Message-ID: <45209.merged.1534872511@nixpkgs.nixlore.dev>
+In-Reply-To: <45209@nixpkgs.nixlore.dev>
+References: <45209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45076#issuecomment-414755734
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45209
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot find `gengs` in in Nixpkgs. `grep` doesn't help
+Merged into master as 13f719a3a94c5c182f3f9dd27cad6cf84e589171.
