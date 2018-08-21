@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-slim-10_x: 10.7.0 -> 10.9.0
-Date: Tue, 21 Aug 2018 19:55:00 +0000
-Message-ID: <45172.c414800872@nixpkgs.nixlore.dev>
-In-Reply-To: <45172@nixpkgs.nixlore.dev>
-References: <45172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] singular: 4.1.1p2 -> 4.1.1p3
+Date: Tue, 21 Aug 2018 20:01:45 +0000
+Message-ID: <45439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45172#issuecomment-414800872
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45439
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45172&attempt_id=68248c01-eb9f-4143-a036-861edca96a7a)
+###### Motivation for this change
 
-Attempted: nodejs-slim-10_x
+Adds proper tests to avoid something like #39370 in the future. Upstream is [unclear](https://www.singular.uni-kl.de/forum/viewtopic.php?f=10&t=2773) about weather or not they are appropriate for packaging though. Since its a bit of a pain to contact upstream and they've been unresponsive for a while, I thought we may as well just try.
 
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/yh02scq25f5bh2z79z1aq6b22mm6hnc8-nodejs-slim-10.9.0
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/yh02scq25f5bh2z79z1aq6b22mm6hnc8-nodejs-slim-10.9.0
-shrinking /nix/store/yh02scq25f5bh2z79z1aq6b22mm6hnc8-nodejs-slim-10.9.0/bin/node
-gzipping man pages under /nix/store/yh02scq25f5bh2z79z1aq6b22mm6hnc8-nodejs-slim-10.9.0/share/man/
-/nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip is /nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip
-stripping (with command /nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip and flags -S) in /nix/store/yh02scq25f5bh2z79z1aq6b22mm6hnc8-nodejs-slim-10.9.0/bin
-patching script interpreter paths in /nix/store/yh02scq25f5bh2z79z1aq6b22mm6hnc8-nodejs-slim-10.9.0
-checking for references to /build in /nix/store/yh02scq25f5bh2z79z1aq6b22mm6hnc8-nodejs-slim-10.9.0...
-/nix/store/yh02scq25f5bh2z79z1aq6b22mm6hnc8-nodejs-slim-10.9.0
-```
+According to upstream, there may be difficulties with the tests running on 32 bit. Currently we don't compile on 32 bit anyways (reported that upstream too). As soon as we do, we can sort that out or disable some (or all if need be) tests.
+
+Also removes the "enableFactory" option because singular actually enables factory by default and explicitly disabling it breaks the build. So the option was never really available.
+
+@7c6f434c
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45439
+base-commit: 28e51c7ceac1c3df219dbf8388bf122f817459b7
