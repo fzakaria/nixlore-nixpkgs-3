@@ -1,12 +1,12 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libqmi: 1.20.0 -> 1.20.2
-Date: Tue, 21 Aug 2018 17:29:55 +0000
-Message-ID: <45206.c414756409@nixpkgs.nixlore.dev>
-In-Reply-To: <45206@nixpkgs.nixlore.dev>
-References: <45206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmbim: 1.16.0 -> 1.16.2
+Date: Tue, 21 Aug 2018 17:30:52 +0000
+Message-ID: <45201.c414756725@nixpkgs.nixlore.dev>
+In-Reply-To: <45201@nixpkgs.nixlore.dev>
+References: <45201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45206#issuecomment-414756409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45201#issuecomment-414756725
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
