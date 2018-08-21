@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Newtonsoft.Json: 6.0.8 -> 11.0.2
-Date: Tue, 21 Aug 2018 20:09:02 +0000
-Message-ID: <44478.c414804875@nixpkgs.nixlore.dev>
-In-Reply-To: <44478@nixpkgs.nixlore.dev>
-References: <44478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cfssl: Add new module for cfssl
+Date: Tue, 21 Aug 2018 20:18:55 +0000
+Message-ID: <44127.c414807957@nixpkgs.nixlore.dev>
+In-Reply-To: <44127@nixpkgs.nixlore.dev>
+References: <44127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44478#issuecomment-414804875
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44127#issuecomment-414807957
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this fix the original issue though? We can just cherrypick c6323844e96af9932330f68293c66cc3c2de02e9 if so.
+The user creation is not guarded by the `mkIf cfg.enable` which is causing a `cfssl` user to be created on every NixOS user's system, as well as the `/var/lib/cfssl` directory.
