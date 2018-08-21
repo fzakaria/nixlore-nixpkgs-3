@@ -1,35 +1,32 @@
-From: "Ptival" <Ptival@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vscode: No GSettings schemas are installed on the system
-Date: Tue, 21 Aug 2018 21:13:16 +0000
-Message-ID: <45445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] spdlib: init at 3.3.0
+Date: Tue, 21 Aug 2018 21:15:23 +0000
+Message-ID: <45446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45445
-X-GitHub-Login: Ptival
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45446
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-On nixos-unstable:
-When trying to open file dialogs in VSCode, it crashes.
-Running `code --verbose` gives me this error message:
+###### Things done
 
-```
-(code:31701): GLib-GIO-ERROR **: 14:04:00.754: No GSettings schemas are installed on the system
-```
-
-There seems to be many instances of such a problem:
-https://github.com/NixOS/nixpkgs/issues/26560
-https://github.com/NixOS/nixpkgs/issues/24880
-https://github.com/NixOS/nixpkgs/issues/21647
-
-Here are two instance of fixes:
-https://github.com/NixOS/nixpkgs/pull/26614/commits/87e6fde07250794d47819bad2f45863095b51ca4
-https://github.com/NixOS/nixpkgs/commit/55657286709b481a2c6e31d8447d006e1fdd25d1
-
-Not sure how to generalize those fixes to the vscode derivation though! :-(
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/45445
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45446
+base-commit: 60970294550aa78517ae8b19b4f99c0ccf170f4a
