@@ -1,26 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] linux-libre: init
-Date: Tue, 21 Aug 2018 09:58:07 +0000
-Message-ID: <45411.rc211547582@nixpkgs.nixlore.dev>
-In-Reply-To: <45411.patch.34a7e678b2f0@nixpkgs.nixlore.dev>
-References: <45411@nixpkgs.nixlore.dev> <45411.patch.34a7e678b2f0@nixpkgs.nixlore.dev>
+Date: Tue, 21 Aug 2018 09:58:38 +0000
+Message-ID: <45411.rc211547728@nixpkgs.nixlore.dev>
+In-Reply-To: <45411.patch.be356b3d4a2b@nixpkgs.nixlore.dev>
+References: <45411@nixpkgs.nixlore.dev> <45411.patch.be356b3d4a2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45411#discussion_r211547582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45411#discussion_r211547728
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14210,6 +14210,12 @@ with pkgs;
->    linuxPackages_hardkernel_latest = linuxPackages_hardkernel_4_14;
->    linux_hardkernel_latest = linuxPackages_hardkernel_latest.kernel;
->  
-> +  # GNU Linux-libre kernels
-> +  linuxPackages-libre = recurseIntoAttrs (linuxPackagesFor linux-libre);
-> +  linux-libre = callPackage ../os-specific/linux/kernel/linux-libre.nix {};
-> +  linuxPackages_latest-libre = recurseIntoAttrs (linuxPackagesFor linux_latest-libre);
-> +  linux_latest-libre = linux-libre.override { linux = linux_latest; };
+> diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +let
+> +  majorMinor = lib.versions.majorMinor linux.modDirVersion;
+> +
+> +  major = lib.versions.major linux.modDirVersion;
+> +  minor = lib.versions.minor linux.modDirVersion;
+> +  patch = lib.versions.patch linux.modDirVersion;
+> +
+> +in linux.override {
 
-Do we really need both latest and stable?
+For things like kernels, I would like to see a maintainer.
