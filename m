@@ -1,13 +1,13 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iwd: 0.4 -> 0.7
-Date: Tue, 21 Aug 2018 07:37:35 +0000
-Message-ID: <44890.rc211505823@nixpkgs.nixlore.dev>
+Date: Tue, 21 Aug 2018 09:44:59 +0000
+Message-ID: <44890.rc211543851@nixpkgs.nixlore.dev>
 In-Reply-To: <44890.rc209558689@nixpkgs.nixlore.dev>
 References: <44890@nixpkgs.nixlore.dev> <44890.rc209558689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44890#discussion_r211505823
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44890#discussion_r211543851
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    systemd.services."net-connman-iwd" = {
 
-Should we use `iwd.service` from the package too?
+If it works, this is the preferred way.
