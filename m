@@ -1,34 +1,45 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "Thomas Mader" <thomas.mader@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Literate: 2017-05-28 -> 2018-08-20
-Date: Tue, 21 Aug 2018 06:10:30 +0000
-Message-ID: <45418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Literate: 2017-05-28 -> 2018-08-20
+Date: Tue, 21 Aug 2018 06:10:31 +0000
+Message-ID: <45418.patch.2616568541a6@nixpkgs.nixlore.dev>
+In-Reply-To: <45418@nixpkgs.nixlore.dev>
+References: <45418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45418/commits/2616568541a6dac46e10303d29eafed698213c91
 X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix package by using newest revision.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/literate-programming/Literate/default.nix        | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45418
-base-commit: 4826f9b828a751ce18316f8341cf1f2a38f1aea7
+diff --git a/pkgs/development/tools/literate-programming/Literate/default.nix b/pkgs/development/tools/literate-programming/Literate/default.nix
+index 3f22f5b775f7..8fbbcdb6e5f7 100644
+--- a/pkgs/development/tools/literate-programming/Literate/default.nix
++++ b/pkgs/development/tools/literate-programming/Literate/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchgit, dmd, dub }:
+ 
+ stdenv.mkDerivation {
+-  name = "Literate-2017-05-28";
++  name = "Literate-2018-08-20";
+ 
+   src = fetchgit {
+     url = "https://github.com/zyedidia/Literate.git";
+-    rev = "23928d64bb19b5101dbcc794da6119beaf59f679";
+-    sha256 = "094lramvacarzj8443ns18zyv7dxnivwi7kdk5xi5r2z4gx338iq";
++    rev = "737567e49c9e12ac56222c147191da58ea1521e2";
++    sha256 = "19v8v66lv8ayg3irqkbk7ln5lkmgwpx4wgz8h3yr81arl40bbzqs";
+   };
+ 
+   buildInputs = [ dmd dub ];
+@@ -18,6 +18,5 @@ stdenv.mkDerivation {
+     homepage    = http://literate.zbyedidia.webfactional.com/;
+     license = licenses.mit;
+     platforms = platforms.unix;
+-    broken = true; # 2018-08-20 (https://github.com/NixOS/nixpkgs/pull/45355#issuecomment-414285384)
+   };
+ }
