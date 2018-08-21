@@ -1,30 +1,15 @@
-From: "andrewchambers" <andrewchambers@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/modules/testing/minimal-kernel does not build
-Date: Tue, 21 Aug 2018 09:53:11 +0000
-Message-ID: <45427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fd: 7.0.0 -> 7.1.0
+Date: Tue, 21 Aug 2018 09:53:39 +0000
+Message-ID: <45422.merged.1534845219@nixpkgs.nixlore.dev>
+In-Reply-To: <45422@nixpkgs.nixlore.dev>
+References: <45422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45427
-X-GitHub-Login: andrewchambers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45422
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/testing/minimal-kernel.nix
-
-kernel configuration does not build
-
-### Steps to reproduce
-
-set that to your nixos config and try to build it:
-
-```
-building Nix...
-building the system configuration...
-error: anonymous function at pkgs/os-specific/linux/kernel/generic.nix:9:1 called without required argument 'buildPackages'
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/45427
+Merged into master as 50eb4a08da1b6f4795f33bac11a85dce723558a0.
