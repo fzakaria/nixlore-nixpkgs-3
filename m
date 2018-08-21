@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: add pkg-config aliases
-Date: Tue, 21 Aug 2018 14:41:40 +0000
-Message-ID: <45257.c414698780@nixpkgs.nixlore.dev>
-In-Reply-To: <45257@nixpkgs.nixlore.dev>
-References: <45257@nixpkgs.nixlore.dev>
+Subject: Re: Derivations with dead download links
+Date: Tue, 21 Aug 2018 14:57:36 +0000
+Message-ID: <45076.c414704770@nixpkgs.nixlore.dev>
+In-Reply-To: <45076@nixpkgs.nixlore.dev>
+References: <45076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45257#issuecomment-414698780
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45076#issuecomment-414704770
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done, but still testing.
+Marked `fusesmb` as broken — maybe it should be dropped (Samba 3 is also bad)
