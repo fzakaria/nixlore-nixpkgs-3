@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] home-assistant: 0.75.2 -> 0.76.1
-Date: Tue, 21 Aug 2018 14:03:25 +0000
-Message-ID: <45414.c414685436@nixpkgs.nixlore.dev>
-In-Reply-To: <45414@nixpkgs.nixlore.dev>
-References: <45414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] redmine: 2.5.2 -> 3.4.6
+Date: Tue, 21 Aug 2018 14:03:58 +0000
+Message-ID: <45353.c414685629@nixpkgs.nixlore.dev>
+In-Reply-To: <45353@nixpkgs.nixlore.dev>
+References: <45353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45414#issuecomment-414685436
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45353#issuecomment-414685629
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45414&attempt_id=403de2ae-d75b-44f0-8566-a4e1549e849d)
+Seems OK, better than broken…
 
-Attempted: home-assistant
-
-Partial log (click to expand)
-```
-tests/components/test_init.py ................                           [ 73%]
-tests/components/test_introduction.py .                                  [ 73%]
-tests/components/test_logger.py ......                                   [ 76%]
-tests/components/test_script.py .....                                    [ 78%]
-tests/components/test_shell_command.py ........                          [ 82%]
-tests/components/test_system_log.py ................                     [ 90%]
-tests/components/test_websocket_api.py .....................             [100%]
-
-========================= 212 passed in 27.26 seconds ==========================
-/nix/store/w9kcjqsgmhvxdi0d3xjjwyvd0x2sk3n8-homeassistant-0.76.1
-```
+Wishlist item: a NixOS test, maybe?
