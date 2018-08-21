@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gf2x: disable hardware-specific code
-Date: Tue, 21 Aug 2018 14:10:32 +0000
-Message-ID: <45299.c414687838@nixpkgs.nixlore.dev>
-In-Reply-To: <45299@nixpkgs.nixlore.dev>
-References: <45299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: New installer note on unattended installs
+Date: Tue, 21 Aug 2018 14:25:09 +0000
+Message-ID: <45215.merged.1534861509@nixpkgs.nixlore.dev>
+In-Reply-To: <45215@nixpkgs.nixlore.dev>
+References: <45215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45299#issuecomment-414687838
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45215
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emmanuelthome, you opened the upstream ticket about `--disable-hardware-specific-codes`. Do you have any idea what may cause the error described [here](https://github.com/NixOS/nixpkgs/pull/45299#issuecomment-414240280)?
+Merged into master as 73d348c8eb161984e69e8755ea798dfce83324fe.
