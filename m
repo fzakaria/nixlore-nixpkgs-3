@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "RumataEstor" <RumataEstor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] home-assistant: 0.75.2 -> 0.76.1
-Date: Tue, 21 Aug 2018 02:25:57 +0000
-Message-ID: <45414.c414528917@nixpkgs.nixlore.dev>
-In-Reply-To: <45414@nixpkgs.nixlore.dev>
-References: <45414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] NIX_PATH: don't prepend $HOME-based value in session variable, set later
+Date: Tue, 21 Aug 2018 02:31:47 +0000
+Message-ID: <45400.rc211462639@nixpkgs.nixlore.dev>
+In-Reply-To: <45400.patch.68f3081f9ad0@nixpkgs.nixlore.dev>
+References: <45400@nixpkgs.nixlore.dev> <45400.patch.68f3081f9ad0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45414#issuecomment-414528917
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45400#discussion_r211462639
+X-GitHub-Login: RumataEstor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45414&attempt_id=644848e9-ffb9-4389-ac82-ba044c3f72ee)
+> diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+> @@ -446,6 +445,8 @@ in
+>          if [ "$USER" != root -o ! -w /nix/var/nix/db ]; then
+>              export NIX_REMOTE=daemon
+>          fi
+> +      '' + ''
+> +        export NIX_PATH="$HOME/.nix-defexpr/channels''${NIX_PATH:+:$NIX_PATH}"
 
-Attempted: home-assistant
-
-Partial log (click to expand)
-```
-tests/components/test_init.py ................                           [ 73%]
-tests/components/test_introduction.py .                                  [ 73%]
-tests/components/test_logger.py ......                                   [ 76%]
-tests/components/test_script.py .....                                    [ 78%]
-tests/components/test_shell_command.py ........                          [ 82%]
-tests/components/test_system_log.py ................                     [ 90%]
-tests/components/test_websocket_api.py .....................             [100%]
-
-========================= 212 passed in 30.35 seconds ==========================
-/nix/store/w9kcjqsgmhvxdi0d3xjjwyvd0x2sk3n8-homeassistant-0.76.1
-```
+Are these two single quotes necessary here?
