@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Revert "Define wrapper env vars as full paths"
-Date: Tue, 21 Aug 2018 21:28:20 +0000
-Message-ID: <45442.r148258556@nixpkgs.nixlore.dev>
-In-Reply-To: <45442@nixpkgs.nixlore.dev>
-References: <45442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] numix-icon-theme-circle: 18-02-16 -> 18.08.17
+Date: Tue, 21 Aug 2018 21:29:06 +0000
+Message-ID: <45388.merged.1534886946@nixpkgs.nixlore.dev>
+In-Reply-To: <45388@nixpkgs.nixlore.dev>
+References: <45388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45442#pullrequestreview-148258556
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45388
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+Merged into master as 4086c16d8b7e070334d283e0d208ea8b252023da.
