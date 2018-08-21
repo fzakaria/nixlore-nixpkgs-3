@@ -1,15 +1,21 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] numix-icon-theme: 2017-12-25 -> 18.07.17
-Date: Tue, 21 Aug 2018 21:29:28 +0000
-Message-ID: <45387.merged.1534886968@nixpkgs.nixlore.dev>
-In-Reply-To: <45387@nixpkgs.nixlore.dev>
-References: <45387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] singular: 4.1.1p2 -> 4.1.1p3
+Date: Tue, 21 Aug 2018 21:30:10 +0000
+Message-ID: <45439.c414828196@nixpkgs.nixlore.dev>
+In-Reply-To: <45439@nixpkgs.nixlore.dev>
+References: <45439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45387
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45439#issuecomment-414828196
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 744be28c5d06c8030dea0f1bc65d4ac6fb250380.
+>I generally prefer to go through PRs. In this case especially because I need ofBorg to see if the tests fail on other platforms. So I'll keep this open until the cddlib issue is resolved.
+
+Yes, ofBorg testing is nice.
+
+>I already did a lot of `git bisect skip` hoping that I can get around the huge rebuilds but it looks like I'll just have to wait for them.
+
+Maybe you want to look at https://github.com/NixOS/nixpkgs/pull/45442 and related discussion at the commit being reverted.
