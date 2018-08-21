@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rainloop: Init at 1.12.1
-Date: Fri, 17 Aug 2018 15:05:22 +0000
-Message-ID: <42740.merged.1534518322@nixpkgs.nixlore.dev>
-In-Reply-To: <42740@nixpkgs.nixlore.dev>
-References: <42740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xapian: 1.4.5 -> 1.4.7
+Date: Tue, 21 Aug 2018 09:15:29 +0000
+Message-ID: <42940.c414607945@nixpkgs.nixlore.dev>
+In-Reply-To: <42940@nixpkgs.nixlore.dev>
+References: <42940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42740
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42940#issuecomment-414607945
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d941593d44611b6d3d4574d8cc5db3cbba51d1f.
+Thanks, fixed in #45424
