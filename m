@@ -1,15 +1,15 @@
-From: "equalunique" <equalunique@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: When /boot is full, system rebuilds fail
-Date: Mon, 20 Aug 2018 16:40:11 +0000
-Message-ID: <23926.c414382636@nixpkgs.nixlore.dev>
+Date: Tue, 21 Aug 2018 09:36:49 +0000
+Message-ID: <23926.c414614320@nixpkgs.nixlore.dev>
 In-Reply-To: <23926@nixpkgs.nixlore.dev>
 References: <23926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23926#issuecomment-414382636
-X-GitHub-Login: equalunique
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23926#issuecomment-414614320
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rubenmoor on my UEFI system had success with the command supplied by @rick68 only after I ran it as sudo. Cleared out 250MB+ of old files from /boot/EFI/nixos/
+Yes, system-changing commands need to be ran with root privileges.  EDIT: I'm afraid even the documentation doesn't say such things explicitly.
