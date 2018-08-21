@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] singular: 4.1.1p2 -> 4.1.1p3
-Date: Tue, 21 Aug 2018 20:18:30 +0000
-Message-ID: <45439.c414807831@nixpkgs.nixlore.dev>
-In-Reply-To: <45439@nixpkgs.nixlore.dev>
-References: <45439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Revert "libvirt: 4.5.0 -> 4.6.0" and attempted fixes
+Date: Tue, 21 Aug 2018 20:19:45 +0000
+Message-ID: <45440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45439#issuecomment-414807831
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45440
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45439&attempt_id=66ddfc5a-455f-4e81-bccf-0a774de7b288)
+###### Motivation for this change
 
-Attempted: singular
+Libvirt 4.6.0 is broken (runtime errors). The cause seems to be a migration from yajl to jansson for JSON support. Upstream has reverted this after 4.6.0. Instead of applying a large number of patches, 
+let's revert to libvirt 4.5.0 (which worked fine) and wait for the next upstream release.
 
-Partial log (click to expand)
-```
-mktexfmt: mktexfmt is using the following fmtutil.cnf file for writing changes:
-mktexfmt:   /homeless-shelter/.texlive2017/texmf-config/web2c/fmtutil.cnf
-/nix/store/1phb2n8pfxf4adl21f178x5anr0j6gp4-texlive-combined-small-2017/bin/mktexfmt: mkdir(/homeless-shelter/) failed, goodbye: Permission denied
-I can't find the format file `pdflatex.fmt'!
-make[1]: *** [Makefile:525: cddlibman.pdf] Error 1
-make[1]: Leaving directory '/build/source/doc'
-make: *** [Makefile:445: all-recursive] Error 1
-builder for '/nix/store/h8dlk92xlfviqnn1csh59dma1fvcjxcc-cddlib-0.94j.drv' failed with exit code 2
-cannot build derivation '/nix/store/syzc1lxj7n0k913qw8ikp49wbifamzx8-singular-4.1.1p3.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/syzc1lxj7n0k913qw8ikp49wbifamzx8-singular-4.1.1p3.drv' failed
-```
+This reverts the version bump and some unsuccessful attempts to fix it.
+
+See also discussion  in #45409 . 
+
+###### Things done
+
+Built on NixOS.
+
+---
+
+cc @volth @LnL7 @fpletz @pikajude @VShell
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45440
+base-commit: 28e51c7ceac1c3df219dbf8388bf122f817459b7
