@@ -1,15 +1,33 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vdiff-magit: Include git in nativeBuildInputs
-Date: Tue, 21 Aug 2018 01:23:54 +0000
-Message-ID: <45314.merged.1534814634@nixpkgs.nixlore.dev>
-In-Reply-To: <45314@nixpkgs.nixlore.dev>
-References: <45314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] home-assistant: 0.75.2 -> 0.76.1
+Date: Tue, 21 Aug 2018 01:45:22 +0000
+Message-ID: <45414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45314
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45414
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23340918d97df787735b62b50090db72a69c8dc4.
+###### Motivation for this change
+I also revamped the way vesions are pinned using `lib.composeExtensions`. Cf. #44426.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45414
+base-commit: 690a8017de9f9e9bed8609c1798d6d4309d9794a
