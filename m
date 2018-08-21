@@ -1,27 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [staging]: texlive: 2017 -> 2018
-Date: Tue, 21 Aug 2018 21:34:28 +0000
-Message-ID: <45432.rc211767617@nixpkgs.nixlore.dev>
-In-Reply-To: <45432.rc211766826@nixpkgs.nixlore.dev>
-References: <45432@nixpkgs.nixlore.dev> <45432.rc211766826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spdlib: init at 3.3.0
+Date: Tue, 21 Aug 2018 21:38:57 +0000
+Message-ID: <45446.c414830388@nixpkgs.nixlore.dev>
+In-Reply-To: <45446@nixpkgs.nixlore.dev>
+References: <45446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45432#discussion_r211767617
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45446#issuecomment-414830388
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-> @@ -24,16 +24,16 @@ let
-> [...]
-> -        url = https://git.archlinux.org/svntogit/packages.git/plain/trunk/texlive-poppler-0.59.patch?h=packages/texlive-bin&id=6308ec39bce2a4d735f6ff8a4e94473748d7b450;
-> -        sha256 = "1c4ikq4kxw48bi3i33bzpabrjvbk01fwjr2lz20gkc9kv8l0bg3n";
-> -      })
-> +       (fetchurl {
-> +         name = "texlive-poppler-0.64.patch";
-> +         url = https://git.archlinux.org/svntogit/packages.git/plain/trunk/texlive-poppler-0.64.patch?h=packages/texlive-bin;
-> +         sha256 = "0443d074zl3c5raba8jyhavish706arjcd80ibb84zwnwck4ai0w";
-> +       })
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45446&attempt_id=d2eed175-eaed-4fb4-af01-c8cba9c83052)
 
-That wasn't intentional, maybe my editor's autoindent. Will clean it up before this is merged.
+Attempted: LAStools, spdlib
+
+Partial log (click to expand)
+```
+shrinking /nix/store/9wpbc0n3fhfmcd96s6vfsbp7627vva6c-spdlib-3.3.0/bin/spdtranslate
+shrinking /nix/store/9wpbc0n3fhfmcd96s6vfsbp7627vva6c-spdlib-3.3.0/lib/libspdnn.so.1.0.0
+shrinking /nix/store/9wpbc0n3fhfmcd96s6vfsbp7627vva6c-spdlib-3.3.0/lib/libspd.so.3.3.0
+shrinking /nix/store/9wpbc0n3fhfmcd96s6vfsbp7627vva6c-spdlib-3.3.0/lib/libspdio.so.3.0.0
+shrinking /nix/store/9wpbc0n3fhfmcd96s6vfsbp7627vva6c-spdlib-3.3.0/lib/libspdalg.so.3.8.0
+/nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip is /nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip
+stripping (with command /nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip and flags -S) in /nix/store/9wpbc0n3fhfmcd96s6vfsbp7627vva6c-spdlib-3.3.0/lib  /nix/store/9wpbc0n3fhfmcd96s6vfsbp7627vva6c-spdlib-3.3.0/bin
+patching script interpreter paths in /nix/store/9wpbc0n3fhfmcd96s6vfsbp7627vva6c-spdlib-3.3.0
+/nix/store/9wpbc0n3fhfmcd96s6vfsbp7627vva6c-spdlib-3.3.0/bin/spd-config: interpreter directive changed from "/bin/sh" to "/nix/store/6v88ick1cxnn5g91m8qrrqww0lrlr27x-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/9wpbc0n3fhfmcd96s6vfsbp7627vva6c-spdlib-3.3.0...
+```
