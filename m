@@ -1,15 +1,22 @@
-From: "shmish111" <shmish111@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/curator: init elasticsearch curator
-Date: Tue, 21 Aug 2018 08:42:06 +0000
-Message-ID: <44340.c414598124@nixpkgs.nixlore.dev>
-In-Reply-To: <44340@nixpkgs.nixlore.dev>
-References: <44340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: fix bash completion, halve build time
+Date: Tue, 21 Aug 2018 10:30:36 +0000
+Message-ID: <44097.c414628640@nixpkgs.nixlore.dev>
+In-Reply-To: <44097@nixpkgs.nixlore.dev>
+References: <44097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44340#issuecomment-414598124
-X-GitHub-Login: shmish111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44097#issuecomment-414628640
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@basvandijk ok, I've fixed the `cfg.enable` thing. I've also added a test for curator, this just runs curator after the other tests and checks that the logstash index has been deleted. This index must have been created for the logstash queries to succeed. Can you run these tests because I have no access to a NixOS machine that isn't on AWS at the moment, and I suspect you are correct and that VMs aren't running correctly on AWS instances.
+Thanks for the pull request.
+
+A diff between generated completion scripts shows me that it didn’t change, so moving from the `//scripts/bash_completion` target to calling the script directly seems to be correct (assuming the target does not introduce changes in the future).
+This closes https://github.com/NixOS/nixpkgs/issues/43654.
+
+It would have been awesome to ping the maintainers for a review before self-merging, please keep that in mind.
+
+The long-term solution should be to change the build to a two-step setup, where first the bazel is built and a cache populated, then afterwards binaries and completion scripts are generated using that cache.
