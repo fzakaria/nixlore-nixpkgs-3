@@ -1,27 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iwd: 0.4 -> 0.7
-Date: Tue, 21 Aug 2018 09:44:59 +0000
-Message-ID: <44890.rc211543851@nixpkgs.nixlore.dev>
-In-Reply-To: <44890.rc209558689@nixpkgs.nixlore.dev>
-References: <44890@nixpkgs.nixlore.dev> <44890.rc209558689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eagle: 7.7 -> 9.1.2
+Date: Tue, 21 Aug 2018 09:50:17 +0000
+Message-ID: <44951.c414618059@nixpkgs.nixlore.dev>
+In-Reply-To: <44951@nixpkgs.nixlore.dev>
+References: <44951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44890#discussion_r211543851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44951#issuecomment-414618059
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/iwd.nix b/nixos/modules/services/networking/iwd.nix
-> @@ -26,7 +26,21 @@ in {
-> [...]
-> +      serviceConfig = {
-> +        Type = "dbus";
-> +        BusName = "net.connman.iwd";
-> +        ExecStart = "${pkgs.iwd}/libexec/iwd";
-> +      };
-> +    };
-> +
-> +    systemd.services."net-connman-iwd" = {
-
-If it works, this is the preferred way.
+This looks to me, like something that should be rather solved in stdenv, then in every package.
