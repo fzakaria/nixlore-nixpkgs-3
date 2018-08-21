@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add some substitutions for the ip calls in ManagedRoutes. Fixes #45022
-Date: Tue, 21 Aug 2018 12:30:37 +0000
-Message-ID: <45391.c414657060@nixpkgs.nixlore.dev>
-In-Reply-To: <45391@nixpkgs.nixlore.dev>
-References: <45391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bazel patch perl
+Date: Tue, 21 Aug 2018 12:32:51 +0000
+Message-ID: <45428.c414657627@nixpkgs.nixlore.dev>
+In-Reply-To: <45428@nixpkgs.nixlore.dev>
+References: <45428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45391#issuecomment-414657060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45428#issuecomment-414657627
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45391&attempt_id=0a518e9a-2479-436a-86f5-4aae5f884ea9)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45428&attempt_id=cc54e16a-8f26-4128-aeb6-ba6836c6c815)
 
-Attempted: zerotierone
+Attempted: bazel
 
 Partial log (click to expand)
 ```
-strip is /nix/store/4md2i310zklkkl5j41yw70gcwgn4kav5-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/c6x83hawvqlprr6b4w58r8vhcsykgmmm-zerotierone-1.2.12/bin
-patching script interpreter paths in /nix/store/c6x83hawvqlprr6b4w58r8vhcsykgmmm-zerotierone-1.2.12
-checking for references to /build in /nix/store/c6x83hawvqlprr6b4w58r8vhcsykgmmm-zerotierone-1.2.12...
-shrinking RPATHs of ELF executables and libraries in /nix/store/2bnv19r57r17a2xaixk9aj5ydkz11mk6-zerotierone-1.2.12-man
-gzipping man pages under /nix/store/2bnv19r57r17a2xaixk9aj5ydkz11mk6-zerotierone-1.2.12-man/share/man/
-strip is /nix/store/4md2i310zklkkl5j41yw70gcwgn4kav5-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/2bnv19r57r17a2xaixk9aj5ydkz11mk6-zerotierone-1.2.12-man
-checking for references to /build in /nix/store/2bnv19r57r17a2xaixk9aj5ydkz11mk6-zerotierone-1.2.12-man...
-/nix/store/c6x83hawvqlprr6b4w58r8vhcsykgmmm-zerotierone-1.2.12
+//examples/cpp:hello-success_test                                        PASSED in 0.1s
+//examples/java-native/src/test/java/com/example/myproject:hello         PASSED in 0.3s
+
+Executed 2 out of 2 tests: 2 tests pass.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.
+INFO: Build completed successfully, 20 total actions
+installing
+post-installation fixup
+patching script interpreter paths in /nix/store/9akfj738h56c6a87rk69s6k31ly0zglc-bazel-0.15.2
+/nix/store/9akfj738h56c6a87rk69s6k31ly0zglc-bazel-0.15.2
 ```
