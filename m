@@ -1,15 +1,26 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.47 -> 0.47.1
-Date: Tue, 21 Aug 2018 09:57:36 +0000
-Message-ID: <45419.merged.1534845456@nixpkgs.nixlore.dev>
-In-Reply-To: <45419@nixpkgs.nixlore.dev>
-References: <45419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux-libre: init
+Date: Tue, 21 Aug 2018 09:58:07 +0000
+Message-ID: <45411.rc211547582@nixpkgs.nixlore.dev>
+In-Reply-To: <45411.patch.34a7e678b2f0@nixpkgs.nixlore.dev>
+References: <45411@nixpkgs.nixlore.dev> <45411.patch.34a7e678b2f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45419
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45411#discussion_r211547582
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78c8520c86a909151218cd2258a11d776845a8db.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14210,6 +14210,12 @@ with pkgs;
+>    linuxPackages_hardkernel_latest = linuxPackages_hardkernel_4_14;
+>    linux_hardkernel_latest = linuxPackages_hardkernel_latest.kernel;
+>  
+> +  # GNU Linux-libre kernels
+> +  linuxPackages-libre = recurseIntoAttrs (linuxPackagesFor linux-libre);
+> +  linux-libre = callPackage ../os-specific/linux/kernel/linux-libre.nix {};
+> +  linuxPackages_latest-libre = recurseIntoAttrs (linuxPackagesFor linux_latest-libre);
+> +  linux_latest-libre = linux-libre.override { linux = linux_latest; };
+
+Do we really need both latest and stable?
