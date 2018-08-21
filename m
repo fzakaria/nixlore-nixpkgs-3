@@ -1,32 +1,32 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xapian_1_2_22: fix build
-Date: Tue, 21 Aug 2018 09:14:06 +0000
-Message-ID: <45424.patch.570f0b0a21bc@nixpkgs.nixlore.dev>
-In-Reply-To: <45424@nixpkgs.nixlore.dev>
-References: <45424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bat: 0.4.1 -> 0.5.0
+Date: Tue, 21 Aug 2018 09:22:56 +0000
+Message-ID: <45425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45424/commits/570f0b0a21bc097545cd3594ae5ad30841bd9ba4
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45425
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-apply notmuch patch conditionally for 1.4.7 only
----
- pkgs/development/libraries/xapian/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://github.com/sharkdp/bat/releases/tag/v0.5.0
 
-diff --git a/pkgs/development/libraries/xapian/default.nix b/pkgs/development/libraries/xapian/default.nix
-index 8c0d065247b4..f93f7ed87460 100644
---- a/pkgs/development/libraries/xapian/default.nix
-+++ b/pkgs/development/libraries/xapian/default.nix
-@@ -11,7 +11,7 @@ let
-       inherit sha256;
-     };
- 
--    patches = [
-+    patches = stdenv.lib.optional (version == "1.4.7") [
-       # fix notmuch build, see https://notmuchmail.org/faq/#index12h2
-       # cannot fetchpatch this because base directory differs
-       # TODO: remove on next xapian update
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45425
+base-commit: 6864680cbb5931b1903e39ce4fc4e07d0505c915
