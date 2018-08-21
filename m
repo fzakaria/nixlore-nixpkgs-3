@@ -1,21 +1,31 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] singular: 4.1.1p2 -> 4.1.1p3
-Date: Tue, 21 Aug 2018 21:30:10 +0000
-Message-ID: <45439.c414828196@nixpkgs.nixlore.dev>
-In-Reply-To: <45439@nixpkgs.nixlore.dev>
-References: <45439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obuild: 0.1.8 -> 0.1.10
+Date: Tue, 21 Aug 2018 21:30:49 +0000
+Message-ID: <45444.c414828360@nixpkgs.nixlore.dev>
+In-Reply-To: <45444@nixpkgs.nixlore.dev>
+References: <45444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45439#issuecomment-414828196
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45444#issuecomment-414828360
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->I generally prefer to go through PRs. In this case especially because I need ofBorg to see if the tests fail on other platforms. So I'll keep this open until the cddlib issue is resolved.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45444&attempt_id=18a4b121-b4f7-4e45-8cc0-b4fafd82c102)
 
-Yes, ofBorg testing is nice.
+Attempted: obuild
 
->I already did a lot of `git bisect skip` hoping that I can get around the huge rebuilds but it looks like I'll just have to wait for them.
+Partial log (click to expand)
+```
 
-Maybe you want to look at https://github.com/NixOS/nixpkgs/pull/45442 and related discussion at the commit being reverted.
+real    0m3.964s
+user    0m3.625s
+sys     0m1.645s
+installing
+post-installation fixup
+/nix/store/5im29qx9rni3w8l3j8i2yr22sin55kxv-cctools-binutils-darwin/bin/strip is /nix/store/5im29qx9rni3w8l3j8i2yr22sin55kxv-cctools-binutils-darwin/bin/strip
+stripping (with command /nix/store/5im29qx9rni3w8l3j8i2yr22sin55kxv-cctools-binutils-darwin/bin/strip and flags -S) in /nix/store/dl05i62a993byc65jj4md8vbpyh3j2r4-obuild-0.1.10/bin
+patching script interpreter paths in /nix/store/dl05i62a993byc65jj4md8vbpyh3j2r4-obuild-0.1.10
+/nix/store/dl05i62a993byc65jj4md8vbpyh3j2r4-obuild-0.1.10
+```
