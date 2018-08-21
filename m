@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-8_x: 8.11.3 -> 8.11.4
-Date: Tue, 21 Aug 2018 11:02:31 +0000
-Message-ID: <45374.c414636407@nixpkgs.nixlore.dev>
-In-Reply-To: <45374@nixpkgs.nixlore.dev>
-References: <45374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gf2x: disable hardware-specific code
+Date: Tue, 21 Aug 2018 11:02:36 +0000
+Message-ID: <45299.c414636433@nixpkgs.nixlore.dev>
+In-Reply-To: <45299@nixpkgs.nixlore.dev>
+References: <45299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45374#issuecomment-414636407
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45299#issuecomment-414636433
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! :)
+Yes, but I thought it may be worth a try anyways since the problem appears to be with sse2 support.
