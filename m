@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.io-page: 1.6.1 -> 2.0.1
-Date: Tue, 21 Aug 2018 22:07:36 +0000
-Message-ID: <45393.merged.1534889256@nixpkgs.nixlore.dev>
-In-Reply-To: <45393@nixpkgs.nixlore.dev>
-References: <45393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: replace range with assertRange
+Date: Tue, 21 Aug 2018 22:11:15 +0000
+Message-ID: <45447.merged.1534889475@nixpkgs.nixlore.dev>
+In-Reply-To: <45447@nixpkgs.nixlore.dev>
+References: <45447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45393
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45447
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35ae816e17dcd215e6f8ade19436e5730ee95902.
+Merged into master as 6897945879859956c4165efdd4bdf04ab930fa69.
