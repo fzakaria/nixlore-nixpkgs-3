@@ -1,18 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next
-Date: Tue, 21 Aug 2018 10:43:49 +0000
-Message-ID: <44867.c414631809@nixpkgs.nixlore.dev>
-In-Reply-To: <44867@nixpkgs.nixlore.dev>
-References: <44867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Minor cross nixos fixes
+Date: Tue, 21 Aug 2018 11:05:24 +0000
+Message-ID: <44621.merged.1534849524@nixpkgs.nixlore.dev>
+In-Reply-To: <44621@nixpkgs.nixlore.dev>
+References: <44621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44867#issuecomment-414631809
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44621
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remaining regressions affecting multiple packages:
- - [x] something around `libtool --tag`  https://hydra.nixos.org/build/79858747
- - [x] `/homeless-shelter` around TeX Live https://hydra.nixos.org/build/79876544
- - [x] older firefox (and tor) versions https://hydra.nixos.org/build/79874738
+Merged into master as f0957b9477822fde2403324ffb4b4780d7b353ae.
