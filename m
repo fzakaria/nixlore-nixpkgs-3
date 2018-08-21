@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gf2x: disable hardware-specific code
-Date: Tue, 21 Aug 2018 11:02:36 +0000
-Message-ID: <45299.c414636433@nixpkgs.nixlore.dev>
-In-Reply-To: <45299@nixpkgs.nixlore.dev>
-References: <45299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel-headers: 4.15 -> 4.18.3
+Date: Tue, 21 Aug 2018 11:09:29 +0000
+Message-ID: <45337.c414638028@nixpkgs.nixlore.dev>
+In-Reply-To: <45337@nixpkgs.nixlore.dev>
+References: <45337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45299#issuecomment-414636433
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45337#issuecomment-414638028
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, but I thought it may be worth a try anyways since the problem appears to be with sse2 support.
+I don't think it really matters whether the version used for userspace headers is unsupported or not.
