@@ -1,56 +1,31 @@
-From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] watchexec: 1.8.6 -> 1.9.0
-Date: Tue, 21 Aug 2018 09:36:55 +0000
-Message-ID: <45426.patch.77599fbc5e67@nixpkgs.nixlore.dev>
-In-Reply-To: <45426@nixpkgs.nixlore.dev>
-References: <45426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xapian_1_2_22: fix build
+Date: Tue, 21 Aug 2018 09:38:18 +0000
+Message-ID: <45424.c414614716@nixpkgs.nixlore.dev>
+In-Reply-To: <45424@nixpkgs.nixlore.dev>
+References: <45424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45426/commits/77599fbc5e671da5270c60330a70e5e044ddc89f
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45424#issuecomment-414614716
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/watchexec/default.nix | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45424&attempt_id=8c2bdfb7-0c57-4388-9619-8bca5e2649b4)
 
-diff --git a/pkgs/tools/misc/watchexec/default.nix b/pkgs/tools/misc/watchexec/default.nix
-index b1704c3b46c6..e376568d3503 100644
---- a/pkgs/tools/misc/watchexec/default.nix
-+++ b/pkgs/tools/misc/watchexec/default.nix
-@@ -1,25 +1,23 @@
- { stdenv, rustPlatform, fetchFromGitHub }:
- 
--with rustPlatform;
--
--buildRustPackage rec {
-+rustPlatform.buildRustPackage rec {
-   name = "watchexec-${version}";
--  version = "1.8.6";
-+  version = "1.9.0";
- 
-   src = fetchFromGitHub {
--    owner = "mattgreen";
-+    owner = "watchexec";
-     repo = "watchexec";
--    rev = "${version}";
--    sha256 = "1jib51dbr6s1iq21inm2xfsjnz1730nyd3af1x977iqivmwdisax";
-+    rev = version;
-+    sha256 = "0zp5s2dy5zbar0virvy1izjpvvgwbz7rvjmcy6bph6rb5c4bhm70";
-   };
- 
--  cargoSha256 = "0sm1jvx1y18h7y66ilphsqmkbdxc76xly8y7kxmqwdi4lw54i9vl";
-+  cargoSha256 = "1li84kq9myaw0zwx69y72f3lx01s7i9p8yays4rwvl1ymr614y1l";
- 
-   meta = with stdenv.lib; {
-     description = "Executes commands in response to file modifications";
--    homepage = https://github.com/mattgreen/watchexec;
-+    homepage = https://github.com/watchexec/watchexec;
-     license = with licenses; [ asl20 ];
-     maintainers = [ maintainers.michalrus ];
--    platforms = [ "x86_64-linux" ];
-+    platforms = platforms.linux;
-   };
- }
+Attempted: xapian_1_2_22
+
+Partial log (click to expand)
+```
+strip is /nix/store/bg39mxc401qqxgjasxfgardi6xl2ikmc-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gbi6r54r786jsnmhak6zdfjba20fsgpz-xapian-1.2.22/lib  /nix/store/gbi6r54r786jsnmhak6zdfjba20fsgpz-xapian-1.2.22/bin
+patching script interpreter paths in /nix/store/gbi6r54r786jsnmhak6zdfjba20fsgpz-xapian-1.2.22
+/nix/store/gbi6r54r786jsnmhak6zdfjba20fsgpz-xapian-1.2.22/bin/xapian-config: interpreter directive changed from "/bin/sh" to "/nix/store/avxlkpsr36xpnsy0byq2c4vxk6sw157a-bash-4.4-p23/bin/sh"
+gzipping man pages under /nix/store/b3azwj730vcizfiy1nd5wl0s54gbmban-xapian-1.2.22-man/share/man/
+strip is /nix/store/bg39mxc401qqxgjasxfgardi6xl2ikmc-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/b3azwj730vcizfiy1nd5wl0s54gbmban-xapian-1.2.22-man
+strip is /nix/store/bg39mxc401qqxgjasxfgardi6xl2ikmc-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/249a6jqhjch3akld3gp5q45v141g8yh7-xapian-1.2.22-doc
+/nix/store/gbi6r54r786jsnmhak6zdfjba20fsgpz-xapian-1.2.22
+```
