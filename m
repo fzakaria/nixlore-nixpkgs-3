@@ -1,26 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel-headers: 4.15 -> 4.18.3
-Date: Tue, 21 Aug 2018 09:38:55 +0000
-Message-ID: <45337.c414614885@nixpkgs.nixlore.dev>
-In-Reply-To: <45337@nixpkgs.nixlore.dev>
-References: <45337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bat: 0.4.1 -> 0.5.0
+Date: Tue, 21 Aug 2018 09:40:41 +0000
+Message-ID: <45425.c414615374@nixpkgs.nixlore.dev>
+In-Reply-To: <45425@nixpkgs.nixlore.dev>
+References: <45425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45337#issuecomment-414614885
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45425#issuecomment-414615374
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45337&attempt_id=f895a305-f2c3-4468-ac95-2cf40feea136)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: linuxHeaders
-
-Partial log (click to expand)
-```
-Cannot nix-instantiate `linuxHeaders' because:
-error: while evaluating 'callPackagesWith' at /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix:118:36, called from /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/all-packages.nix:13834:12:
-while evaluating anonymous function at /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/os-specific/linux/kernel-headers/default.nix:1:1, called from /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix:123:14:
-assertion failed at /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/os-specific/linux/kernel-headers/default.nix:6:1
-
-```
+source hash mismatch
