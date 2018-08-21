@@ -1,19 +1,17 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eagle: 7.7 -> 9.1.2
-Date: Tue, 21 Aug 2018 02:34:56 +0000
-Message-ID: <44951.c414530270@nixpkgs.nixlore.dev>
+Date: Tue, 21 Aug 2018 02:47:02 +0000
+Message-ID: <44951.c414532080@nixpkgs.nixlore.dev>
 In-Reply-To: <44951@nixpkgs.nixlore.dev>
 References: <44951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44951#issuecomment-414530270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44951#issuecomment-414532080
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rittelle: I build and run with ```git checkout origin/pr/44951 && nix-build -A eagle && ./result/bin/eagle```.
+I found what's wrong. The $LOCALE_ARCHIVE on NixOS 18.03 is incompatible (EDIT: too old -> incompatible). It works when the application is wrapped with ```LOCALE_ARCHIVE=${glibcLocales}/lib/locale/locale-archive``` when ```${glibcLocales}``` is from master.
 
-Using  ```nix-build -E 'with import <nixpkgs> { }; libsForQt5.callPackage ./eagle.nix {}'``` is not reproducible since ```<nixpkgs>``` resolves to different things depending on what's in $NIX_PATH (different glibc, qt etc.). When I'm on NixOS 18.03 it works. When I switch to unstable/master it fails, in the same way as running ```nix-build -A eagle && ./result/bin/eagle``` in the nixpkgs tree.
-
-@Mic92: Yes, I still get the problem when using ```nix-review pr 44951``` and invoking ```eagle``` in its nix-shell. How weird that we get different result.
+It appears $LOCALE_ARCHIVE is set globally on NixOS. I don't know if there is a policy against wrapping applications with $LOCALE_ARCHIVE, but in this case it would definitely fix an impurity.
