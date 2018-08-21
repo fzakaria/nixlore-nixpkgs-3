@@ -1,34 +1,29 @@
-From: "timbertson" <timbertson@users.noreply.github.com>
+From: "Tim Cuthbertson" <tim@gfxmonk.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker-credential-gcr: remove platforms
-Date: Tue, 21 Aug 2018 06:03:06 +0000
-Message-ID: <45417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker-credential-gcr: remove platforms
+Date: Tue, 21 Aug 2018 06:03:07 +0000
+Message-ID: <45417.patch.8e533df3ab63@nixpkgs.nixlore.dev>
+In-Reply-To: <45417@nixpkgs.nixlore.dev>
+References: <45417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45417/commits/8e533df3ab63784cdf608783e92bc129c521d3b3
 X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It works fine in OSX, so let's just inherit go's supported platforms. /cc @suvash
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/admin/docker-credential-gcr/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45417
-base-commit: 4826f9b828a751ce18316f8341cf1f2a38f1aea7
+diff --git a/pkgs/tools/admin/docker-credential-gcr/default.nix b/pkgs/tools/admin/docker-credential-gcr/default.nix
+index 52b68a7477cc..71bef3805441 100644
+--- a/pkgs/tools/admin/docker-credential-gcr/default.nix
++++ b/pkgs/tools/admin/docker-credential-gcr/default.nix
+@@ -23,6 +23,5 @@ buildGoPackage rec {
+     homepage = https://github.com/GoogleCloudPlatform/docker-credential-gcr;
+     license = licenses.asl20;
+     maintainers = with maintainers; [ suvash ];
+-    platforms = platforms.linux;
+   };
+ }
