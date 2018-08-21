@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hugo: 0.47 -> 0.47.1
-Date: Tue, 21 Aug 2018 09:51:40 +0000
-Message-ID: <45419.c414618458@nixpkgs.nixlore.dev>
+Date: Tue, 21 Aug 2018 09:51:55 +0000
+Message-ID: <45419.c414618527@nixpkgs.nixlore.dev>
 In-Reply-To: <45419@nixpkgs.nixlore.dev>
 References: <45419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45419#issuecomment-414618458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45419#issuecomment-414618527
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45419&attempt_id=15ebaa85-012e-4285-a2a5-11b47da15db3)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45419&attempt_id=38d7290c-e401-4cbf-912c-6836824e703b)
 
 Attempted: hugo
 
 Partial log (click to expand)
 ```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/k04332g7859ak4fvxr82hg0wldkmz088-hugo-0.47.1-bin
-shrinking /nix/store/k04332g7859ak4fvxr82hg0wldkmz088-hugo-0.47.1-bin/bin/hugo
-strip is /nix/store/553rihc190vsyy8b22iqcq25a6489h8y-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/k04332g7859ak4fvxr82hg0wldkmz088-hugo-0.47.1-bin/bin
-patching script interpreter paths in /nix/store/k04332g7859ak4fvxr82hg0wldkmz088-hugo-0.47.1-bin
-checking for references to /build in /nix/store/k04332g7859ak4fvxr82hg0wldkmz088-hugo-0.47.1-bin...
-strip is /nix/store/553rihc190vsyy8b22iqcq25a6489h8y-binutils-2.30/bin/strip
-/nix/store/k04332g7859ak4fvxr82hg0wldkmz088-hugo-0.47.1-bin
+github.com/alecthomas/chroma/lexers/c
+github.com/alecthomas/chroma/lexers/h
+github.com/alecthomas/chroma/lexers/circular
+github.com/alecthomas/chroma/lexers/g
+github.com/alecthomas/chroma/lexers/m
+github.com/alecthomas/chroma/lexers/s
+github.com/alecthomas/chroma/lexers
+github.com/bep/go-tocss/scss/libsass
+builder for '/nix/store/c48b66qs1rkw0xr3kxziiv4cdhrdzs5z-hugo-0.47.1.drv' failed with exit code 49
+error: build of '/nix/store/c48b66qs1rkw0xr3kxziiv4cdhrdzs5z-hugo-0.47.1.drv' failed
 ```
