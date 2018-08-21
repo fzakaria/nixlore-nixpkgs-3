@@ -1,70 +1,35 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vips: Add darwin support
-Date: Tue, 21 Aug 2018 07:56:07 +0000
-Message-ID: <45420.patch.5d4e3cc2f55c@nixpkgs.nixlore.dev>
-In-Reply-To: <45420@nixpkgs.nixlore.dev>
-References: <45420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dhcpcd: Wait for devices to settle, unblock nixos-unstable
+Date: Tue, 21 Aug 2018 07:57:14 +0000
+Message-ID: <45421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45420/commits/5d4e3cc2f55c03f125c40fad52c1eb6a4a718b23
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45421
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/vips/default.nix | 14 +++++++-------
- pkgs/top-level/all-packages.nix      |  4 +++-
- 2 files changed, 10 insertions(+), 8 deletions(-)
+###### Motivation for this change
+This works around #45346 and removes the channel blocker on unstable by waiting for the devices to settle via udevadm. This is needed to avoid a race condition where dhcpcd grabs the interface before predictable interface renaming is done after dhcpcd was moved to before `networking.target` in #44524
 
-diff --git a/pkgs/tools/graphics/vips/default.nix b/pkgs/tools/graphics/vips/default.nix
-index 4a5a19fefcab..e2688e930cf6 100644
---- a/pkgs/tools/graphics/vips/default.nix
-+++ b/pkgs/tools/graphics/vips/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, fetchurl, pkgconfig, glib, libxml2, expat,
-   fftw, orc, lcms, imagemagick, openexr, libtiff, libjpeg, libgsf, libexif,
-+  ApplicationServices,
-   python27, libpng ? null
- }:
- 
-@@ -12,18 +13,17 @@ stdenv.mkDerivation rec {
-     sha256 = "1nymm4vzscb68aifin9q742ff64b4k4ddppq1060w8hf6h7ay0l7";
-   };
- 
--  buildInputs =
--    [ pkgconfig glib libxml2 fftw orc lcms
--      imagemagick openexr libtiff libjpeg
--      libgsf libexif python27 libpng
--      expat
--    ];
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ glib libxml2 fftw orc lcms
-+    imagemagick openexr libtiff libjpeg
-+    libgsf libexif python27 libpng expat ]
-+    ++ stdenv.lib.optional stdenv.isDarwin ApplicationServices;
- 
-   meta = with stdenv.lib; {
-     homepage = http://www.vips.ecs.soton.ac.uk;
-     description = "Image processing system for large images";
-     license = licenses.lgpl2Plus;
-     maintainers = with maintainers; [ kovirobi ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a7491632fb5b..13912f76a992 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21893,7 +21893,9 @@ with pkgs;
-   vimb-unwrapped = callPackage ../applications/networking/browsers/vimb { };
-   vimb = wrapFirefox vimb-unwrapped { };
- 
--  vips = callPackage ../tools/graphics/vips { };
-+  vips = callPackage ../tools/graphics/vips {
-+    inherit (darwin.apple_sdk.frameworks) ApplicationServices;
-+  };
-   nip2 = callPackage ../tools/graphics/nip2 { };
- 
-   virglrenderer = callPackage ../development/libraries/virglrenderer { };
+I still feel that it seems more logical that dhcpcd should be _after_ `networking.target` (all interfaces are ready and renamed,) but since that is not desired (per the discussion in the aforementioned issue,) this should work.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45421
+base-commit: 28e51c7ceac1c3df219dbf8388bf122f817459b7
