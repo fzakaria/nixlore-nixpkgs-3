@@ -1,32 +1,70 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "Bignaux Ronan" <ronan@aimao.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] astrolabe-generator: init at 3.3
-Date: Tue, 21 Aug 2018 13:43:17 +0000
-Message-ID: <45429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] astrolabe-generator: init at 3.3
+Date: Tue, 21 Aug 2018 13:43:18 +0000
+Message-ID: <45429.patch.1fdbe60d3c98@nixpkgs.nixlore.dev>
+In-Reply-To: <45429@nixpkgs.nixlore.dev>
+References: <45429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45429/commits/1fdbe60d3c98644a7135ad5c590dab4fca6edae3
 X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../astronomy/astrolabe-generator/default.nix | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/applications/science/astronomy/astrolabe-generator/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45429
-base-commit: 903306a74d31542935f6cd32758d5df2359b3b98
+diff --git a/pkgs/applications/science/astronomy/astrolabe-generator/default.nix b/pkgs/applications/science/astronomy/astrolabe-generator/default.nix
+new file mode 100644
+index 000000000000..3150d41ca9f6
+--- /dev/null
++++ b/pkgs/applications/science/astronomy/astrolabe-generator/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchurl, jre, makeWrapper, unzip }:
++
++stdenv.mkDerivation rec {
++  name = "astrolabe-generator-${version}";
++  version = "3.3";
++
++  src = fetchurl {
++    url = "https://github.com/wymarc/astrolabe-generator/releases/download/v${version}/AstrolabeGenerator-${version}.zip";
++    sha256 = "141gfmrqa1mf2qas87qig4phym9fg9gbrcfl2idzd5gi91824dn9";
++  };
++
++  buildInputs = [ jre ];
++  nativeBuildInputs = [ makeWrapper unzip ];
++  sourceRoot = ".";
++
++  installPhase = ''
++    mkdir -p $out/{bin,share/java}
++    cp AstrolabeGenerator-${version}.jar $out/share/java
++
++    makeWrapper ${jre}/bin/java $out/bin/AstrolabeGenerator \
++      --add-flags "-jar $out/share/java/AstrolabeGenerator-${version}.jar"
++  '';
++
++  meta = with stdenv.lib;{
++    homepage = https://www.astrolabeproject.com;
++    description = "A Java-based tool for generating EPS files for constructing astrolabes and related tools";
++    license = licenses.gpl3;
++    maintainers = [ maintainers.genesis ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d65691ba2b7a..183541ab4025 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21093,6 +21093,8 @@ with pkgs;
+ 
+   stellarium = libsForQt5.callPackage ../applications/science/astronomy/stellarium { };
+ 
++  astrolabe-generator = callPackage ../applications/science/astronomy/astrolabe-generator { };
++
+   tulip = callPackage ../applications/science/misc/tulip {
+     cmake = cmake_2_8;
+   };
