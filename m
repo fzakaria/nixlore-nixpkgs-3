@@ -1,33 +1,33 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wt: 3.3.10 -> 3.3.11, 4.0.3 -> 4.0.4
-Date: Wed, 22 Aug 2018 22:28:03 +0000
-Message-ID: <45491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wt3: 3.3.10 -> 3.3.11
+Date: Wed, 22 Aug 2018 22:28:04 +0000
+Message-ID: <45491.patch.c40e9f94556e@nixpkgs.nixlore.dev>
+In-Reply-To: <45491@nixpkgs.nixlore.dev>
+References: <45491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45491/commits/c40e9f94556e37d50f702437e369f27ca24c63b9
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New patch releases for [wt3](https://github.com/emweb/wt/releases/tag/3.3.11) and [wt4](https://github.com/emweb/wt/releases/tag/4.0.4)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- N/A Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/wt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45491
-base-commit: ecd9d74d973e9942574e77697cfb8db6c76d1764
+diff --git a/pkgs/development/libraries/wt/default.nix b/pkgs/development/libraries/wt/default.nix
+index 99f73add795a..52bf46db5c54 100644
+--- a/pkgs/development/libraries/wt/default.nix
++++ b/pkgs/development/libraries/wt/default.nix
+@@ -43,8 +43,8 @@ let
+     };
+ in {
+   wt3 = generic {
+-    version = "3.3.10";
+-    sha256 = "1y25mhghgbgjgycpny0x4z95xn98q0wraab1c5gkwnay097bgwdy";
++    version = "3.3.11";
++    sha256 = "1s1bwg3s7brnspr9ya1vg5mr29dbvhf05s606fiv409b7ladqvxq";
+   };
+ 
+   wt4 = generic {
