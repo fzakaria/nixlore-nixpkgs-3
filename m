@@ -1,31 +1,22 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Help w/ `pijul: 0.8.0 -> 0.10.0`: error: the lock file needs to be updated but --frozen was passed to prevent this
-Date: Wed, 22 Aug 2018 02:27:59 +0000
-Message-ID: <45367.c414886984@nixpkgs.nixlore.dev>
-In-Reply-To: <45367@nixpkgs.nixlore.dev>
-References: <45367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [staging]: texlive: 2017 -> 2018
+Date: Wed, 22 Aug 2018 02:47:29 +0000
+Message-ID: <45432.rc211815808@nixpkgs.nixlore.dev>
+In-Reply-To: <45432.patch.831551a9a19b@nixpkgs.nixlore.dev>
+References: <45432@nixpkgs.nixlore.dev> <45432.patch.831551a9a19b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45367#issuecomment-414886984
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45432#discussion_r211815808
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, it looks like I've got it to the point where it builds all of `pijul`'s dependencies and then it fails due to compilation errors in `libpijul`. I'm not sure if it's related to the version of the toolchain being used, or what.
+> diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+> @@ -24,15 +24,15 @@ let
+>        # FIXME: a proper mirror, though tarballs.nixos.org saves this case ATM
 
-Here's the full build log: https://gist.github.com/colemickens/267bf3c7b7e6830c00f90f7f48fe9af4
+IIRC tarballs.nixos.org does not add everything automatically to the content-address source store; a maintainer has to run this:
+https://github.com/NixOS/nixpkgs/blob/master/maintainers/scripts/copy-tarballs.pl
 
-Related issue on the upstream repo: https://nest.pijul.com/pijul_org/pijul/discussions/291
-
-Looks like errors like this are the problem:
-```
-error[E0277]: the trait bound `R: rand_core::RngCore` is not satisfied                                                                                                                                                                    
-    --> libpijul/src/backend/mod.rs:1353:21                                                                                                                                                                                               
-     |                                                                                                                                                                                                                                    
-1353 |         Ok(self.txn.del(&mut self.rng,
-     |                     ^^^ the trait `rand_core::RngCore` is not implemented for `R`
-     |
-     = help: consider adding a `where R: rand_core::RngCore` bound
-     = note: required because of the requirements on the impl of `rand::Rng` for `R`
-```
+Finding broken/moved tarballs should be easier now, because we're using upstream's `sha512` hashes as published on CTAN instead of adding the layer of indirection to download -> verify -> re-hash with `sha1`; but nevertheless it'd be nice to have the ability to fetch the missing source tarballs from Hydra!
