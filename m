@@ -1,32 +1,36 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] photivo: add license
-Date: Wed, 22 Aug 2018 22:08:05 +0000
-Message-ID: <45490.patch.7a052946396f@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] qiv: add license
+Date: Wed, 22 Aug 2018 22:08:06 +0000
+Message-ID: <45490.patch.c365453fed32@nixpkgs.nixlore.dev>
 In-Reply-To: <45490@nixpkgs.nixlore.dev>
 References: <45490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45490/commits/7a052946396f95190317cf19fe4fe2d1c17c1689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45490/commits/c365453fed32b553aa1eba8f6a8023a2dcb2c41a
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/photivo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/qiv/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/photivo/default.nix b/pkgs/applications/graphics/photivo/default.nix
-index 73bbd5003bd8..4843898eb645 100644
---- a/pkgs/applications/graphics/photivo/default.nix
-+++ b/pkgs/applications/graphics/photivo/default.nix
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
+diff --git a/pkgs/applications/graphics/qiv/default.nix b/pkgs/applications/graphics/qiv/default.nix
+index 02f5f33f6e6b..8e6058d69980 100644
+--- a/pkgs/applications/graphics/qiv/default.nix
++++ b/pkgs/applications/graphics/qiv/default.nix
+@@ -17,10 +17,11 @@ stdenv.mkDerivation (rec {
+     substituteInPlace Makefile --replace /man/ /share/man/
+   '';
  
-   meta = with stdenv.lib; {
--      platforms = platforms.linux;
--      maintainers = [ ];
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "Quick image viewer";
+     homepage = http://spiegl.de/qiv/;
+     inherit version;
+-    platforms = stdenv.lib.platforms.linux;
++    license = licenses.gpl2;
 +    platforms = platforms.linux;
-+    license = licenses.gpl3;
    };
- }
+ })
