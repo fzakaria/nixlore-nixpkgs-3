@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-cbindgen: 0.6.1 -> 0.6.2
-Date: Wed, 22 Aug 2018 11:41:48 +0000
-Message-ID: <45454.c415003593@nixpkgs.nixlore.dev>
-In-Reply-To: <45454@nixpkgs.nixlore.dev>
-References: <45454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navit: svn-5576 -> 0.5.1
+Date: Wed, 22 Aug 2018 11:43:55 +0000
+Message-ID: <45465.c415004105@nixpkgs.nixlore.dev>
+In-Reply-To: <45465@nixpkgs.nixlore.dev>
+References: <45465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45454#issuecomment-415003593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45465#issuecomment-415004105
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45454&attempt_id=15dee175-7c58-4aa1-ac0d-e3f038399809)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45465&attempt_id=1a637589-d2d3-413e-861f-32db4069e5be)
 
-Attempted: rust-cbindgen
+Attempted: navit
 
 Partial log (click to expand)
 ```
-
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/jb5va3j7f2z181ih5nc8l3khsiwxnwnc-rust-cbindgen-0.6.2
-shrinking /nix/store/jb5va3j7f2z181ih5nc8l3khsiwxnwnc-rust-cbindgen-0.6.2/bin/cbindgen
-/nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip is /nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip
-stripping (with command /nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip and flags -S) in /nix/store/jb5va3j7f2z181ih5nc8l3khsiwxnwnc-rust-cbindgen-0.6.2/bin
-patching script interpreter paths in /nix/store/jb5va3j7f2z181ih5nc8l3khsiwxnwnc-rust-cbindgen-0.6.2
-checking for references to /build in /nix/store/jb5va3j7f2z181ih5nc8l3khsiwxnwnc-rust-cbindgen-0.6.2...
-/nix/store/jb5va3j7f2z181ih5nc8l3khsiwxnwnc-rust-cbindgen-0.6.2
+[100%] Generating nav_right_2.xpm
+[100%] Generating nav_right_2_32.xpm
+[100%] Generating nav_straight.xpm
+[100%] Generating nav_straight_32.xpm
+[100%] Generating trailerpark.xpm
+[100%] Generating restroom.xpm
+[100%] Built target images
+make: *** [Makefile:152: all] Error 2
+builder for '/nix/store/swvnlsr55yyi8fd657ald2cxfi35c528-navit-0.5.1.drv' failed with exit code 2
+error: build of '/nix/store/swvnlsr55yyi8fd657ald2cxfi35c528-navit-0.5.1.drv' failed
 ```
