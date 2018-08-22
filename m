@@ -1,27 +1,33 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wireguard: setup interface with systemd-networkd
-Date: Wed, 22 Aug 2018 02:50:50 +0000
-Message-ID: <45392.rc211816153@nixpkgs.nixlore.dev>
-In-Reply-To: <45392@nixpkgs.nixlore.dev>
-References: <45392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [staging]: texlive: 2017 -> 2018
+Date: Wed, 22 Aug 2018 03:16:39 +0000
+Message-ID: <45432.c414895666@nixpkgs.nixlore.dev>
+In-Reply-To: <45432@nixpkgs.nixlore.dev>
+References: <45432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45392#discussion_r211816153
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45432#issuecomment-414895666
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-> @@ -201,45 +225,14 @@ let
-> [...]
-> -          ${concatMapStringsSep "\n" (ip:
-> -            "ip address add ${ip} dev ${name}"
-> -          ) values.ips}
-> -
-> -          wg set ${name} private-key ${privKey} ${
-> -            optionalString (values.listenPort != null) " listen-port ${toString values.listenPort}"}
-> -
-> +          wg set ${name} private-key ${values.privateKeyFile}
+Thanks for carrying the torch on this one @xeji!  
 
-This should be wrapped in `optionalString (values.privateKeyFile != null)` to handle the use of `privateKey`
+I'm having some issues compiling `texlive.bin`, though.  Are you building with the sandboxes?
+
+```
+In file included from ../../../texk/web2c/luatexdir/luasocket/src/auxiliar.c:8:0:
+../../../texk/web2c/luatexdir/luasocket/src/auxiliar.h:32:10: fatal error: lua.h: No such file or directory
+ #include "lua.h"
+          ^~~~~~~
+compilation terminated.
+make[2]: *** [Makefile:7258: luatexdir/luasocket/src/liblua53socket_a-auxiliar.o] Error 1
+make[2]: Leaving directory '/build/texlive-20180414-source/WorkDir/texk/web2c'
+```
+
+IIRC this one isn't too big for the bot to build (plus everyone should be asleep now anyways).  Let's see:
+
+@GrahamcOfBorg build texlive.bin
+
+EDIT: Hmm, I guess it's just something on my computer then . . .
