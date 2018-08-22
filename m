@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] harfbuzz: add CoreText support for darwin
-Date: Tue, 21 Aug 2018 19:26:29 +0000
-Message-ID: <39502.c414793099@nixpkgs.nixlore.dev>
+Date: Wed, 22 Aug 2018 19:49:01 +0000
+Message-ID: <39502.merged.1534967341@nixpkgs.nixlore.dev>
 In-Reply-To: <39502@nixpkgs.nixlore.dev>
 References: <39502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39502#issuecomment-414793099
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39502
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39502&attempt_id=4a84f9bf-ac80-4c7d-a86b-cfa26a07017e)
-
-Attempted: harfbuzz
-
-Partial log (click to expand)
-```
-/nix/store/q5m8a12nn78qgbdbx7qfyfc4rhwgvy25-harfbuzz-1.8.8
-```
+Merged into master as 6a335f993e87edc7f4aeb933dad5eea99d728386.
