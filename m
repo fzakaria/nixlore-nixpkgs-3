@@ -1,23 +1,15 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Wrong user groups when using lightdm
-Date: Wed, 22 Aug 2018 21:32:09 +0000
-Message-ID: <45485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webtorrent-desktop: fix .desktop Path entries
+Date: Wed, 22 Aug 2018 21:32:11 +0000
+Message-ID: <45477.merged.1534973531@nixpkgs.nixlore.dev>
+In-Reply-To: <45477@nixpkgs.nixlore.dev>
+References: <45477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45485
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45477
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using "lightdm" as displayManager in nixos 18.03 makes the session lack the proper groups.
-
-```
-$ id
-uid=1000(viric) gid=444(viric) grups=444(viric)
-```
-
-Using the slim displayManager the extra groups appear just fine, as in console logins as well.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/45485
+Merged into master as a89492b0f067bd0171557a40ce771b6b477bdb90.
