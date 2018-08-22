@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] busybox: 1.29.1 -> 1.29.2
-Date: Wed, 22 Aug 2018 19:07:05 +0000
-Message-ID: <45473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] busybox: 1.29.1 -> 1.29.2
+Date: Wed, 22 Aug 2018 19:07:06 +0000
+Message-ID: <45473.patch.05aeaca3b797@nixpkgs.nixlore.dev>
+In-Reply-To: <45473@nixpkgs.nixlore.dev>
+References: <45473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45473/commits/05aeaca3b79723cf8e2d1da266699bc01f5bfec7
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,22 +15,28 @@ Content-Transfer-Encoding: 8bit
 Website's summary of changes:
 
 > Bug fix release. 1.29.2 has fixes for fdisk (compat fixes, allow 2TB+ sizes), gzip (FEATURE_GZIP_LEVELS was producing badly-compressed .gz), hexedit (segfault fix).
-
-Fixy fix fixerson the fourth.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/busybox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45473
-base-commit: e78fd235649e52180198f9f65ca9f172f8fe8161
+diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+index c5f63d6671c8..69fe94a1fe47 100644
+--- a/pkgs/os-specific/linux/busybox/default.nix
++++ b/pkgs/os-specific/linux/busybox/default.nix
+@@ -32,14 +32,14 @@ let
+ in
+ 
+ stdenv.mkDerivation rec {
+-  name = "busybox-1.29.1";
++  name = "busybox-1.29.2";
+ 
+   # Note to whoever is updating busybox: please verify that:
+   # nix-build pkgs/stdenv/linux/make-bootstrap-tools.nix -A test
+   # still builds after the update.
+   src = fetchurl {
+     url = "https://busybox.net/downloads/${name}.tar.bz2";
+-    sha256 = "1hqlr5b3bsyb6avadz1z4za6pyl32r1krnpcpwwqilhnx8q0f9gw";
++    sha256 = "0qax9926qx9lpxiw75f4hkknz1pg0zcn5pkjx5gqfibs2ipgmlk7";
+   };
+ 
+   hardeningDisable = [ "format" ] ++ lib.optionals enableStatic [ "fortify" ];
