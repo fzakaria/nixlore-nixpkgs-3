@@ -1,15 +1,29 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libblockdev: 2.18 -> 2.19
-Date: Wed, 22 Aug 2018 10:54:37 +0000
-Message-ID: <45193.merged.1534935277@nixpkgs.nixlore.dev>
-In-Reply-To: <45193@nixpkgs.nixlore.dev>
-References: <45193@nixpkgs.nixlore.dev>
+Subject: OpenSSL closure size increase
+Date: Wed, 22 Aug 2018 10:57:55 +0000
+Message-ID: <45460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45193
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45460
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42545f528800fe0ecc3402dafff5f0ceeaaa0a7d.
+## Issue description
+
+The closure size of `openssl` has increased from 79 MiB in NixOS 18.03 to 451 MiB on master. This appears to be due to the fact that `libcrypto.so` now has a reference to `gcc-wrapper`, which in turn pulls in `binutils` and `glibc.dev`:
+
+```
+$ nix why-depends -f . openssl glibc.dev
+/nix/store/gmw7hcg1zjqzlbhwx89ldfb477jb4hi0-openssl-1.0.2p-bin
+╚═══bin/c_rehash: … values...my $dir = "/nix/store/clp002qa61cjy9ab0zaasb9w97p4yyk2-openssl-1.0.2p/etc/ssl";.my $pr…
+    => /nix/store/clp002qa61cjy9ab0zaasb9w97p4yyk2-openssl-1.0.2p
+    ╚═══lib/libcrypto.so.1.0.0: …...........compiler: /nix/store/9z650yzczx5zyhcw5n36ya6x4jq436mr-gcc-wrapper-7.3.0/bin/gcc -I. -…
+        => /nix/store/9z650yzczx5zyhcw5n36ya6x4jq436mr-gcc-wrapper-7.3.0
+        ╚═══nix-support/libc-cflags: …2.27/lib/ -idirafter /nix/store/i4n918fnq0wgryan523pfbdck57fpqzc-glibc-2.27-dev/include -idiraft…
+            => /nix/store/i4n918fnq0wgryan523pfbdck57fpqzc-glibc-2.27-dev
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45460
