@@ -1,19 +1,34 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [staging]: texlive: 2017 -> 2018
-Date: Wed, 22 Aug 2018 20:05:59 +0000
-Message-ID: <45432.c415161978@nixpkgs.nixlore.dev>
-In-Reply-To: <45432@nixpkgs.nixlore.dev>
-References: <45432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner: 11.1.0 -> 11.2.0
+Date: Wed, 22 Aug 2018 20:07:29 +0000
+Message-ID: <45479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45432#issuecomment-415161978
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45479
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before the last texlive-2017 update in #40826 , the non-binary TeX packages were built as fixed-output derivations. This property was dropped in #40826 for reasons explained there (mainly maintainability, transparency). @vcunat has voiced [concerns about that and suggested](https://github.com/NixOS/nixpkgs/pull/40826#issuecomment-415139963)  that we go back to fixed-output.
+###### Motivation for this change
 
-It's not a question directly related to the 2017->2018 update. But if we want to go back to fixed-output we should make it part of this update. 
+https://gitlab.com/gitlab-org/gitlab-runner/blob/v11.2.0/CHANGELOG.md
 
-So I would like to hear people's opinions please.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45479
+base-commit: e2d67d2bf5d2d66d510823bccb1f6b85fca3bd27
