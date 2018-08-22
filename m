@@ -1,15 +1,22 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] keybase: 2.1.0 -> 2.5.0
-Date: Wed, 22 Aug 2018 20:20:21 +0000
-Message-ID: <44698.c415166164@nixpkgs.nixlore.dev>
+Date: Wed, 22 Aug 2018 20:20:50 +0000
+Message-ID: <44698.c415166289@nixpkgs.nixlore.dev>
 In-Reply-To: <44698@nixpkgs.nixlore.dev>
 References: <44698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44698#issuecomment-415166164
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44698#issuecomment-415166289
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build keybase
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44698&attempt_id=f16afe68-a728-46c8-af88-8ff89dd4b49e)
+
+Attempted: keybase
+
+Partial log (click to expand)
+```
+/nix/store/vn0yiljaxzm8cjspfy94f3dwm3b73r9q-keybase-2.5.0-bin
+```
