@@ -1,59 +1,33 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wireguard: setup interface with systemd-networkd
-Date: Wed, 22 Aug 2018 02:03:36 +0000
-Message-ID: <45392.r148306868@nixpkgs.nixlore.dev>
-In-Reply-To: <45392@nixpkgs.nixlore.dev>
-References: <45392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: ensure fsck Requires/After links are created in mount units
+Date: Wed, 22 Aug 2018 02:18:47 +0000
+Message-ID: <45451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45392#pullrequestreview-148306868
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45451
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+systemd-fsck-generator only produces these lines if it can find the
+necessary fsck executable in its PATH.
 
-This misses creating routes, which was done before.
+fixes #29139.
 
-Patch for the inline comment on privateKey below.
-Also added back postShutdown using `ip set link down`. We might not want to do this in case we handle routes with networkd, too.
-```patch
-From 854ce74e6eb0e7362ec9a749bdda3a83b7343795 Mon Sep 17 00:00:00 2001
-From: Robin Gloster <mail@glob.in>
-Date: Wed, 22 Aug 2018 04:01:51 +0200
-Subject: [PATCH] wireguard: fix privateKey handling, add back postShutdown
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
- nixos/modules/services/networking/wireguard.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-index 43eecca1b6c..75301179706 100644
---- a/nixos/modules/services/networking/wireguard.nix
-+++ b/nixos/modules/services/networking/wireguard.nix
-@@ -225,14 +225,19 @@ let
-         };
- 
-         script = ''
--          wg set ${name} private-key ${values.privateKeyFile}
-+          ${optionalString (values.privateKeyFile != null) "wg set ${name} private-key ${values.privateKeyFile}"}
-           ${concatMapStringsSep "\n" (peer:
--              optionalString (peer.presharedKeyFile != null) "wg set ${name} peer  preshared-key ${peer.presharedKeyFile}"
-+              optionalString (peer.presharedKeyFile != null) "wg set ${name} peer preshared-key ${peer.presharedKeyFile}"
-             ) values.peers}
- 
-           ip link set up dev ${name}
-           ${values.postSetup}
-         '';
-+
-+        preStop = ''
-+          ip link set down dev ${name}
-+          ${values.postShutdown}
-+        '';
-       };
- 
- in
--- 
-2.16.4
-```
+GitHub: https://github.com/NixOS/nixpkgs/pull/45451
+base-commit: 61c0adfbc11da6cbc20ec7482ac1b96ae7d1d2a5
