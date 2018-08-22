@@ -1,15 +1,26 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minecraft-server: 1.12.2 -> 1.13.2 + service refactor
-Date: Wed, 22 Aug 2018 13:26:54 +0000
-Message-ID: <45412.c415031038@nixpkgs.nixlore.dev>
-In-Reply-To: <45412@nixpkgs.nixlore.dev>
-References: <45412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [staging]: texlive: 2017 -> 2018
+Date: Wed, 22 Aug 2018 13:38:42 +0000
+Message-ID: <45432.c415034737@nixpkgs.nixlore.dev>
+In-Reply-To: <45432@nixpkgs.nixlore.dev>
+References: <45432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45412#issuecomment-415031038
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45432#issuecomment-415034737
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should not expand all these options as NixOS options right now. Maybe enough options to make it possible to configure it using extraConfig for example, but this is probably too much to have in NixOS directly.
+Suggested commit: https://github.com/dtzWill/nixpkgs/commit/f05ce5d744440cc56cff011924843cc3c173c878
+
+Otherwise our fmtutil invocation doesn't do anything (compare to TL2017 behavior on NixOS).
+
+------------
+
+
+
+> I'm having some issues compiling texlive.bin, though. Are you building with the sandboxes?
+
+I saw this as well, but when I went to debug it with some prints/changes it went away and now I can't reproduce :(.
+EDIT: I mean the lua.h errors, I believe building teckit or so.
