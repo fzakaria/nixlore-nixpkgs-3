@@ -1,22 +1,31 @@
-From: "CrystalGamma" <CrystalGamma@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [RFC] ppc64le enablement
-Date: Wed, 22 Aug 2018 22:05:36 +0000
-Message-ID: <45340.rc212125507@nixpkgs.nixlore.dev>
-In-Reply-To: <45340.rc212009161@nixpkgs.nixlore.dev>
-References: <45340@nixpkgs.nixlore.dev> <45340.rc212009161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 5.2.2 -> 5.2.3
+Date: Wed, 22 Aug 2018 22:05:38 +0000
+Message-ID: <45486.c415196971@nixpkgs.nixlore.dev>
+In-Reply-To: <45486@nixpkgs.nixlore.dev>
+References: <45486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45340#discussion_r212125507
-X-GitHub-Login: CrystalGamma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45486#issuecomment-415196971
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
-> @@ -61,11 +61,12 @@ stdenv.mkDerivation rec {
->      configureFlagsArray+=("--syslibdir=$out/lib")
->    '';
->  
-> +  CFLAGS="-fstack-protector-strong" + lib.optionalString hostPlatform.isPower " -mlong-double-64";
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45486&attempt_id=7b5cb0a0-90f4-49be-a6ae-a37bdddaf48f)
 
-The rationale here was that since CFLAGS might contain a space now, it might show up as two options, one of which ./configure will not understand.
+Attempted: grafana
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/dc8xyqrzdlm9vq6af3ypjjci75k4sc0f-grafana-5.2.3-bin
+shrinking /nix/store/dc8xyqrzdlm9vq6af3ypjjci75k4sc0f-grafana-5.2.3-bin/bin/build
+shrinking /nix/store/dc8xyqrzdlm9vq6af3ypjjci75k4sc0f-grafana-5.2.3-bin/bin/grafana-server
+shrinking /nix/store/dc8xyqrzdlm9vq6af3ypjjci75k4sc0f-grafana-5.2.3-bin/bin/grafana-cli
+/nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip is /nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip
+stripping (with command /nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip and flags -S) in /nix/store/dc8xyqrzdlm9vq6af3ypjjci75k4sc0f-grafana-5.2.3-bin/bin
+patching script interpreter paths in /nix/store/dc8xyqrzdlm9vq6af3ypjjci75k4sc0f-grafana-5.2.3-bin
+checking for references to /build in /nix/store/dc8xyqrzdlm9vq6af3ypjjci75k4sc0f-grafana-5.2.3-bin...
+/nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip is /nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip
+```
