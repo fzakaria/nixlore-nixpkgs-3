@@ -1,16 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost168: init
-Date: Wed, 22 Aug 2018 15:43:14 +0000
-Message-ID: <45468.c415078971@nixpkgs.nixlore.dev>
-In-Reply-To: <45468@nixpkgs.nixlore.dev>
-References: <45468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: fix fmtutil invocation, generate all formats
+Date: Wed, 22 Aug 2018 15:43:16 +0000
+Message-ID: <45466.r148545717@nixpkgs.nixlore.dev>
+In-Reply-To: <45466@nixpkgs.nixlore.dev>
+References: <45466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45468#issuecomment-415078971
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45466#pullrequestreview-148545717
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A bit off-topic: we currently have 9 boost versions in nixpkgs, this will be the 10th!
-We should really start dumping old versions...
+Approved.
+
+Reviewed-by: timokau <timokau@users.noreply.github.com>
