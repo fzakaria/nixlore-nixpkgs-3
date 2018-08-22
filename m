@@ -1,37 +1,45 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/znc: Add release note entry for removed options
-Date: Wed, 22 Aug 2018 16:53:17 +0000
-Message-ID: <45470.patch.7e316780438b@nixpkgs.nixlore.dev>
-In-Reply-To: <45470@nixpkgs.nixlore.dev>
-References: <45470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/wireguard: setup interface with systemd-networkd
+Date: Wed, 22 Aug 2018 17:17:20 +0000
+Message-ID: <45392.c415109335@nixpkgs.nixlore.dev>
+In-Reply-To: <45392@nixpkgs.nixlore.dev>
+References: <45392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45470/commits/7e316780438b01cbb0ae79d0516fc204a11a5881
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45392#issuecomment-415109335
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1903.xml | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Ah I have one more minor nitpick to the route handling that already had existed before this PR. When adding routes without specifying `proto`, this makes some dynamic routing daemons ignore them (e.g. babel, probably more). Citing from `ip(8)`:
+> If the routing protocol ID is not  given,  ip  assumes  protocol boot (i.e. it assumes the route was added by someone who doesn't understand what they are doing).
 
-diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
-index c4847b60e274..ac5a2201c869 100644
---- a/nixos/doc/manual/release-notes/rl-1903.xml
-+++ b/nixos/doc/manual/release-notes/rl-1903.xml
-@@ -122,6 +122,14 @@
-      the Python 2 or 3 version of the package.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+      Options
-+      <literal>services.znc.confOptions.networks.<replaceable>name</replaceable>.userName</literal> and
-+      <literal>services.znc.confOptions.networks.<replaceable>name</replaceable>.modulePackages</literal>
-+      were removed. They were never used for anything and can therefore safely be removed.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
+Patch to add `proto static`:
+```patch
+From 9e699b21199d2d05025c069efe60afd03546742a Mon Sep 17 00:00:00 2001
+From: Robin Gloster <mail@glob.in>
+Date: Wed, 22 Aug 2018 19:10:32 +0200
+Subject: [PATCH] wireguard: make wg routes proto static
+
+This fixes distributing routes with e.g. babel that ignores `proto boot`
+---
+ nixos/modules/services/networking/wireguard.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+index f6d45c9d357..46fcb03d32f 100644
+--- a/nixos/modules/services/networking/wireguard.nix
++++ b/nixos/modules/services/networking/wireguard.nix
+@@ -234,7 +234,7 @@ let
  
+           ${optionalString (values.allowedIPsAsRoutes != false) (concatStringsSep "\n" (concatMap (peer:
+               (map (allowedIP:
+-                "ip route replace ${allowedIP} dev ${name} table ${values.table}"
++                "ip route replace ${allowedIP} dev ${name} table ${values.table} proto static"
+               ) peer.allowedIPs)
+             ) values.peers))}
+ 
+-- 
+2.16.4
+```
