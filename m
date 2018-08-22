@@ -1,15 +1,32 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Revert "Define wrapper env vars as full paths"
-Date: Wed, 22 Aug 2018 08:37:20 +0000
-Message-ID: <45442.c414956968@nixpkgs.nixlore.dev>
-In-Reply-To: <45442@nixpkgs.nixlore.dev>
-References: <45442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust-cbindgen: 0.6.1 -> 0.6.2
+Date: Wed, 22 Aug 2018 08:41:42 +0000
+Message-ID: <45454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45442#issuecomment-414956968
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45454
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How much breakage should this be shown to fix on master to be merged to master ahead of the other changes in `staging`? Or is `staging` merge including this imminent?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @jtojnar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45454
+base-commit: 61c0adfbc11da6cbc20ec7482ac1b96ae7d1d2a5
