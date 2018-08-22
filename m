@@ -1,31 +1,44 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tgharib" <tgharib@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wt: 3.3.10 -> 3.3.11, 4.0.3 -> 4.0.4
-Date: Wed, 22 Aug 2018 23:13:43 +0000
-Message-ID: <45491.c415217446@nixpkgs.nixlore.dev>
-In-Reply-To: <45491@nixpkgs.nixlore.dev>
-References: <45491@nixpkgs.nixlore.dev>
+Subject: Steam's "Steam Play" feature does not work on NixOS
+Date: Wed, 22 Aug 2018 23:36:18 +0000
+Message-ID: <45492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45491#issuecomment-415217446
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45492
+X-GitHub-Login: tgharib
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45491&attempt_id=464db26b-a3bc-44c1-a5ac-e543ca1a75da)
+## Issue description
 
-Attempted: wt3
+For background info, Steam Play is Valve's new compatibility layer that allows you to run any Windows-only game as long as you have Steam installed. [Here](https://steamcommunity.com/games/221410/announcements/detail/1696055855739350561) is the announcement.
 
-Partial log (click to expand)
+The feature partially works on NixOS. It allows you run a Windows game for about a minute but it eventually crashes with error `eventfd: Too many open files`. This issue is documented [here](https://github.com/ValveSoftware/Proton/issues/32) and is ultimately because the linux kernel is not configured to support enough file descriptors. Running `ulimit -Hn`, I get a result of 4096 file descriptors per process.
+
+This is not the first time this issue has caused problems for NixOS. See https://github.com/NixOS/nix/issues/875 and https://github.com/NixOS/nixpkgs/issues/22454. For modules, I see [here](https://search.nix.gsc.io/?q=LimitNOFILE) that it is possible to increase the limit. Is this possible to do so on a per-package basis (for steam)? Or should this limit be increased globally for the entire distro?
+
+### Steps to reproduce
+
+1. Install steam
+2. Try to run a windows-only game via Steam Play
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
 ```
-[ 98%] Built target test.http
-[ 98%] Building CXX object test/CMakeFiles/test.sqlite3.dir/dbo/DboTest2.C.o
-[ 98%] Building CXX object test/CMakeFiles/test.sqlite3.dir/dbo/DboTest3.C.o
-[ 98%] Building CXX object test/CMakeFiles/test.sqlite3.dir/dbo/DboTest4.C.o
-[ 98%] Building CXX object test/CMakeFiles/test.sqlite3.dir/dbo/DboTest5.C.o
-[100%] Building CXX object test/CMakeFiles/test.sqlite3.dir/dbo/Benchmark.C.o
-[100%] Building CXX object test/CMakeFiles/test.sqlite3.dir/dbo/Benchmark2.C.o
-[100%] Building CXX object test/CMakeFiles/test.sqlite3.dir/dbo/JsonTest.C.o
-building of '/nix/store/l591d62g8yxvbf0g5sj10mw7ky9g6hzx-wt-3.3.11.drv' timed out after 1800 seconds
-error: build of '/nix/store/l591d62g8yxvbf0g5sj10mw7ky9g6hzx-wt-3.3.11.drv' failed
+[owner@Taha-Desktop-Linux:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.63, NixOS, 18.09pre149415.8395f9aa85e (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(owner): `"nixos-18.09pre145524.2a8a5533d18, stable-18.03.132845.5e10df3982d"`
+ - channels(root): `"nixos-18.09pre149415.8395f9aa85e, stable-18.03.133017.0e55dde2eaa"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45492
