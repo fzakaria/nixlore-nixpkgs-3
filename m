@@ -1,36 +1,30 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] qiv: add license
-Date: Wed, 22 Aug 2018 22:08:06 +0000
-Message-ID: <45490.patch.c365453fed32@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] flac: add license
+Date: Wed, 22 Aug 2018 22:08:07 +0000
+Message-ID: <45490.patch.a58466596f50@nixpkgs.nixlore.dev>
 In-Reply-To: <45490@nixpkgs.nixlore.dev>
 References: <45490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45490/commits/c365453fed32b553aa1eba8f6a8023a2dcb2c41a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45490/commits/a58466596f508b34d7feaa919a8511734608817e
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/qiv/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/flac/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/graphics/qiv/default.nix b/pkgs/applications/graphics/qiv/default.nix
-index 02f5f33f6e6b..8e6058d69980 100644
---- a/pkgs/applications/graphics/qiv/default.nix
-+++ b/pkgs/applications/graphics/qiv/default.nix
-@@ -17,10 +17,11 @@ stdenv.mkDerivation (rec {
-     substituteInPlace Makefile --replace /man/ /share/man/
-   '';
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "Quick image viewer";
-     homepage = http://spiegl.de/qiv/;
-     inherit version;
--    platforms = stdenv.lib.platforms.linux;
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
+diff --git a/pkgs/applications/audio/flac/default.nix b/pkgs/applications/audio/flac/default.nix
+index 99aedae19124..fb5390cb46ef 100644
+--- a/pkgs/applications/audio/flac/default.nix
++++ b/pkgs/applications/audio/flac/default.nix
+@@ -18,6 +18,6 @@ stdenv.mkDerivation rec {
+     homepage = https://xiph.org/flac/;
+     description = "Library and tools for encoding and decoding the FLAC lossless audio file format";
+     platforms = platforms.all;
+-    maintainers = [ ];
++    license = licenses.bsd3;
    };
- })
+ }
