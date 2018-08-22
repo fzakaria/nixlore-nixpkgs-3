@@ -1,15 +1,15 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wireguard: setup interface with systemd-networkd
-Date: Wed, 22 Aug 2018 14:06:55 +0000
-Message-ID: <45392.c415044165@nixpkgs.nixlore.dev>
-In-Reply-To: <45392@nixpkgs.nixlore.dev>
-References: <45392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [staging]: texlive: 2017 -> 2018
+Date: Wed, 22 Aug 2018 14:37:12 +0000
+Message-ID: <45432.c415054990@nixpkgs.nixlore.dev>
+In-Reply-To: <45432@nixpkgs.nixlore.dev>
+References: <45432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45392#issuecomment-415044165
-X-GitHub-Login: dguibert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45432#issuecomment-415054990
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin, I've applied your patch and restored the option allowedIPsAsRoutes.
+Great, thanks for looking into that @dtzWill! Will you backport that change to 2017 @xeji? Or just go to 2018 with that fix included?
