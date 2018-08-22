@@ -1,15 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 11.1.0 -> 11.2.0
-Date: Wed, 22 Aug 2018 20:48:33 +0000
-Message-ID: <45479.merged.1534970913@nixpkgs.nixlore.dev>
-In-Reply-To: <45479@nixpkgs.nixlore.dev>
-References: <45479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/znc: More flexible module, cleanups
+Date: Wed, 22 Aug 2018 20:48:34 +0000
+Message-ID: <45470.rc212102803@nixpkgs.nixlore.dev>
+In-Reply-To: <45470.rc212078416@nixpkgs.nixlore.dev>
+References: <45470@nixpkgs.nixlore.dev> <45470.rc212078416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45479
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45470#discussion_r212102803
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d6cb40afb9806e9f2960499ae7adfa97b7086c4.
+> diff --git a/nixos/modules/services/networking/znc.nix b/nixos/modules/services/networking/znc.nix
+> @@ -1,431 +0,0 @@
+> [...]
+> -        description = ''
+> -          Config file as generated with `znc --makeconf` to use for the whole ZNC configuration.
+> -          If specified, `confOptions` will be ignored, and this value, as-is, will be used.
+> -          If left empty, a conf file with default values will be used.
+> -        '';
+> -      };
+> -
+> -      confOptions = {
+
+I mean it is a valid point though!
