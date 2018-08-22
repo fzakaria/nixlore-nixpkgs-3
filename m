@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "CrystalGamma" <CrystalGamma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 5.2.2 -> 5.2.3
-Date: Wed, 22 Aug 2018 22:02:17 +0000
-Message-ID: <45486.c415196088@nixpkgs.nixlore.dev>
-In-Reply-To: <45486@nixpkgs.nixlore.dev>
-References: <45486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [RFC] ppc64le enablement
+Date: Wed, 22 Aug 2018 22:05:36 +0000
+Message-ID: <45340.rc212125507@nixpkgs.nixlore.dev>
+In-Reply-To: <45340.rc212009161@nixpkgs.nixlore.dev>
+References: <45340@nixpkgs.nixlore.dev> <45340.rc212009161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45486#issuecomment-415196088
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45340#discussion_r212125507
+X-GitHub-Login: CrystalGamma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45486&attempt_id=1c852856-ffe2-4b77-8eaf-6f8a5550c8e1)
+> diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
+> @@ -61,11 +61,12 @@ stdenv.mkDerivation rec {
+>      configureFlagsArray+=("--syslibdir=$out/lib")
+>    '';
+>  
+> +  CFLAGS="-fstack-protector-strong" + lib.optionalString hostPlatform.isPower " -mlong-double-64";
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: grafana
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+The rationale here was that since CFLAGS might contain a space now, it might show up as two options, one of which ./configure will not understand.
