@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: 1.29.1 -> 1.29.2
-Date: Wed, 22 Aug 2018 19:21:51 +0000
-Message-ID: <45473.c415149231@nixpkgs.nixlore.dev>
-In-Reply-To: <45473@nixpkgs.nixlore.dev>
-References: <45473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sudo: 1.8.23 -> 1.8.24
+Date: Wed, 22 Aug 2018 19:21:52 +0000
+Message-ID: <45476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45473#issuecomment-415149231
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45476
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45473&attempt_id=d3862148-de48-4383-9efb-775b31c9b78a)
+Changes here:
 
-Attempted: busybox
+https://www.sudo.ws/stable.html
 
-Partial log (click to expand)
-```
---------------------------------------------------
+Only basic testing done, if nothing else
+should keep an eye on this one :).
 
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/gldxyj6q7mgqrla7s4fzas11d0f2mvv0-busybox-1.29.2
-shrinking /nix/store/gldxyj6q7mgqrla7s4fzas11d0f2mvv0-busybox-1.29.2/bin/busybox
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/gldxyj6q7mgqrla7s4fzas11d0f2mvv0-busybox-1.29.2/bin  /nix/store/gldxyj6q7mgqrla7s4fzas11d0f2mvv0-busybox-1.29.2/sbin
-patching script interpreter paths in /nix/store/gldxyj6q7mgqrla7s4fzas11d0f2mvv0-busybox-1.29.2
-checking for references to /build in /nix/store/gldxyj6q7mgqrla7s4fzas11d0f2mvv0-busybox-1.29.2...
-moving /nix/store/gldxyj6q7mgqrla7s4fzas11d0f2mvv0-busybox-1.29.2/sbin/* to /nix/store/gldxyj6q7mgqrla7s4fzas11d0f2mvv0-busybox-1.29.2/bin
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45476
+base-commit: e78fd235649e52180198f9f65ca9f172f8fe8161
