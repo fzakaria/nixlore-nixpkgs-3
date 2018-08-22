@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "CrystalGamma" <CrystalGamma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: 2.3.3 -> 2.3.4
-Date: Wed, 22 Aug 2018 21:51:57 +0000
-Message-ID: <45482.merged.1534974717@nixpkgs.nixlore.dev>
-In-Reply-To: <45482@nixpkgs.nixlore.dev>
-References: <45482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mesa: restructure driver selection to be more architecture-neutral
+Date: Wed, 22 Aug 2018 21:52:28 +0000
+Message-ID: <45474.c415193375@nixpkgs.nixlore.dev>
+In-Reply-To: <45474@nixpkgs.nixlore.dev>
+References: <45474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45482
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45474#issuecomment-415193375
+X-GitHub-Login: CrystalGamma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69512da1850036b1346790a459b3e01ede3863ac.
+@edolstra Where can I access that process? FWIW, the initial platform enablement PR was marked as [RFC] …
