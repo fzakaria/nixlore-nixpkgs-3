@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libblockdev: 2.18 -> 2.19
-Date: Wed, 22 Aug 2018 10:51:02 +0000
-Message-ID: <45193.c414992232@nixpkgs.nixlore.dev>
-In-Reply-To: <45193@nixpkgs.nixlore.dev>
-References: <45193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openmpi: fix hwloc NUMA cpu allocation capability
+Date: Wed, 22 Aug 2018 10:54:24 +0000
+Message-ID: <45459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45193#issuecomment-414992232
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45459
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45193&attempt_id=02ea52c9-b04b-4541-8a3c-bc37af0ae935)
+###### Motivation for this change
+openmpi uses an internal version of `hwloc`. However, `hwloc` requires `numctl` for cpu binding.
+This patch allows to use the `--bind-to` option with `mpirun` and to respect numa domains.
 
-Attempted: udisks2
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/8jpa2qqxsqhvaqrx881mcpjmv7zmn5w5-udisks-2.7.7-dev
-/nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip is /nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip
-stripping (with command /nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip and flags -S) in /nix/store/8jpa2qqxsqhvaqrx881mcpjmv7zmn5w5-udisks-2.7.7-dev/lib
-patching script interpreter paths in /nix/store/8jpa2qqxsqhvaqrx881mcpjmv7zmn5w5-udisks-2.7.7-dev
-checking for references to /build in /nix/store/8jpa2qqxsqhvaqrx881mcpjmv7zmn5w5-udisks-2.7.7-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/2m8g0ffwx5pbg0wgc7ckwz99q8m8g248-udisks-2.7.7-devdoc
-/nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip is /nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/2m8g0ffwx5pbg0wgc7ckwz99q8m8g248-udisks-2.7.7-devdoc
-checking for references to /build in /nix/store/2m8g0ffwx5pbg0wgc7ckwz99q8m8g248-udisks-2.7.7-devdoc...
-/nix/store/mz2n0f6ncrjga2aj03qmcgmsk93jhsxp-udisks-2.7.7
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45459
+base-commit: 49b151464008863df16648005e38fe50c5077c96
