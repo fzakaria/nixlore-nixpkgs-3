@@ -1,36 +1,39 @@
-From: "CrystalGamma" <CrystalGamma@users.noreply.github.com>
+From: "Jona Stubbe" <nixos@crystalgamma.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive-bin: disable mfluajit on ppc64(le)
-Date: Wed, 22 Aug 2018 19:16:29 +0000
-Message-ID: <45475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive-bin: disable mfluajit on ppc64(le)
+Date: Wed, 22 Aug 2018 19:16:30 +0000
+Message-ID: <45475.patch.8c73d2b48a77@nixpkgs.nixlore.dev>
+In-Reply-To: <45475@nixpkgs.nixlore.dev>
+References: <45475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45475/commits/8c73d2b48a778d1dba59261920a59cca4049e165
 X-GitHub-Login: CrystalGamma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 LuaJIT currently has no 64-bit Power support and so breaks the build on such platforms.
-Part of [my roadmap](https://crystalgamma.github.io/nixpkgs-prs.html) to bring NixOS to OpenPower platforms.
-
-(If mfluajit should be disabled for all platforms instead of just ppc64(le) for consistency, I wouldn't mind either …)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/typesetting/tex/texlive/bin.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45475
-base-commit: 7deef2e869bb8c9f49887e800074da98457b7c7a
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+index 8e7551b4e410..b313fc0b53de 100644
+--- a/pkgs/tools/typesetting/tex/texlive/bin.nix
++++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
+@@ -95,12 +95,13 @@ core = stdenv.mkDerivation rec {
+ 
+   configureFlags = common.configureFlags
+     ++ [ "--without-x" ] # disable xdvik and xpdfopen
+-    ++ map (what: "--disable-${what}") [
++    ++ map (what: "--disable-${what}") ([
+       "dvisvgm" "dvipng" # ghostscript dependency
+       "luatex" "luajittex" "mp" "pmp" "upmp" "mf" # cairo would bring in X and more
+       "xetex" "bibtexu" "bibtex8" "bibtex-x" "upmendex" # ICU isn't small
+-    ]
++    ] ++ stdenv.lib.optional (stdenv.hostPlatform.isPower && stdenv.hostPlatform.is64bit) "mfluajit")
+     ++ [ "--without-system-harfbuzz" "--without-system-icu" ] # bogus configure
++    
+     ;
+ 
+   enableParallelBuilding = true;
