@@ -1,34 +1,29 @@
-From: "ejpcmac" <ejpcmac@users.noreply.github.com>
+From: "Jean-Philippe Cugnet" <jean-philippe@cugnet.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] elixir: Fix minimum OTP version
-Date: Wed, 22 Aug 2018 22:05:43 +0000
-Message-ID: <45489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] elixir_1_6: fix minimum OTP version
+Date: Wed, 22 Aug 2018 22:05:44 +0000
+Message-ID: <45489.patch.7fa62f2df0c4@nixpkgs.nixlore.dev>
+In-Reply-To: <45489@nixpkgs.nixlore.dev>
+References: <45489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45489/commits/7fa62f2df0c416ab520ba34290d2c91c6ab2539e
 X-GitHub-Login: ejpcmac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-According to the [official Elixir documentation](https://hexdocs.pm/elixir/compatibility-and-deprecations.html#compatibility-between-elixir-and-erlang-otp), Elixir 1.6 and 1.7 need OTP 19 at minimum. The variable `minimumOTPVersion` was set to `18` for both `elixir_1_6` and `elixir_1_7`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/elixir/1.6.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45489
-base-commit: 69512da1850036b1346790a459b3e01ede3863ac
+diff --git a/pkgs/development/interpreters/elixir/1.6.nix b/pkgs/development/interpreters/elixir/1.6.nix
+index fa631ebb3876..ebd6a7ea5110 100644
+--- a/pkgs/development/interpreters/elixir/1.6.nix
++++ b/pkgs/development/interpreters/elixir/1.6.nix
+@@ -3,5 +3,5 @@
+ mkDerivation rec {
+   version = "1.6.5";
+   sha256 = "0il1fraz6c8qbqv4wrp16jqrkf3xglfa9f3sdm6q4vv8kjf3lxxb";
+-  minimumOTPVersion = "18";
++  minimumOTPVersion = "19";
+ }
