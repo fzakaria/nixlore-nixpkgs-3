@@ -1,45 +1,52 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "Clemens Fruhwirth" <clemens@endorphin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix hostapd's place in systemd dependency tree.
-Date: Wed, 22 Aug 2018 11:23:06 +0000
-Message-ID: <45464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix hostapd's place in systemd dependency tree.
+Date: Wed, 22 Aug 2018 11:23:07 +0000
+Message-ID: <45464.patch.4b14f01c09f3@nixpkgs.nixlore.dev>
+In-Reply-To: <45464@nixpkgs.nixlore.dev>
+References: <45464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45464/commits/4b14f01c09f381f7f2a52c43fbbdd02447d83edf
 X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-after clause:
-* Remove unrelated services. They don't need to be there for a link-level service
-* Only retain sys-subsystem-net-devices-${if}.device as this is only what hostapd needs
+* nat/bind/dhcp.service:
+  Remove. Those services have nothing to do with a link-level service.
 
-requiredBy clause:
-* Add hostapd as a requirement for the ${if} link to be brought up.
+* sys-subsystem-net-devices-${if}.device:
+  Add as BindsTo dependency as this will make hostapd stop when the
+  device is unplugged.
 
-wantedBy clause:
-* Remove general network.target, as this is already implied from dependencies
-stacked above hostapd. And if it's not implied than starting hostapd is not required
-for this particular network configuration.
+* network-link-${if}.service:
+  Add hostapd as dependency for this service via requiredBy clause,
+  so that the network link is only considered to be established
+  only after hostapd has started.
 
-###### Motivation for this change
-bridge setup races with hostapd, and if it wins, the bridge fails to start, see:  https://github.com/NixOS/nixpkgs/issues/16090
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+* network.target:
+  Remove this from wantedBy clause as this is already implied from
+  dependencies stacked above hostapd. And if it's not implied than
+  starting hostapd is not required for this particular network
+  configuration.
 ---
+ nixos/modules/services/networking/hostapd.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45464
-base-commit: 29d0eec15faa315b45bbae08f43ac40e7cb2b4aa
+diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
+index 3af0441a89d8..9f74e4963296 100644
+--- a/nixos/modules/services/networking/hostapd.nix
++++ b/nixos/modules/services/networking/hostapd.nix
+@@ -157,9 +157,9 @@ in
+       { description = "hostapd wireless AP";
+ 
+         path = [ pkgs.hostapd ];
+-        wantedBy = [ "network.target" ];
+-
+-        after = [ "${cfg.interface}-cfg.service" "nat.service" "bind.service" "dhcpd.service" "sys-subsystem-net-devices-${cfg.interface}.device" ];
++        after = [ "sys-subsystem-net-devices-${cfg.interface}.device" ];
++        bindsTo = [ "sys-subsystem-net-devices-${cfg.interface}.device" ];
++        requiredBy = [ "network-link-${cfg.interface}.service" ];
+ 
+         serviceConfig =
+           { ExecStart = "${pkgs.hostapd}/bin/hostapd ${configFile}";
