@@ -1,23 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] patchelf: 0.10-pre-20180108 -> 0.10-pre-20180509, minor touchup
-Date: Wed, 22 Aug 2018 00:21:08 +0000
-Message-ID: <45449.c414864237@nixpkgs.nixlore.dev>
-In-Reply-To: <45449@nixpkgs.nixlore.dev>
-References: <45449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [staging]: texlive: 2017 -> 2018
+Date: Wed, 22 Aug 2018 00:37:13 +0000
+Message-ID: <45432.c414866891@nixpkgs.nixlore.dev>
+In-Reply-To: <45432@nixpkgs.nixlore.dev>
+References: <45432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45449#issuecomment-414864237
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45432#issuecomment-414866891
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45449&attempt_id=161035f9-23f3-492b-af42-9a9837a6f246)
+Hmm, tried building a collection of papers and slides and ran into this:
 
-Attempted: patchelf, patchelfUnstable
+```
+fixed-output derivation produced path '/nix/store/jjmbfglqfz0xlz96dphvi3as4k7i6dfb-ESIEEcv.tar.xz' with sha512 hash '11b0d4anf4r3xawpdcw89v2xf6b91qkmra9z4nhv26p49ra9pqwgnmviksz92dwhyhg6sd9slcsqq2h1hapk51z5548apj9lyf8grvs' instead of the expected hash '0qlm8xnxxpmr3lbbw0jxqsxs5k8n057d10vx2zj0rm8gw43vg0r2np8rm4ah2wx979v52jip4kp4pi6qjglfdrpq88psclirb1dlxkl'
+fixed-output derivation produced path '/nix/store/vrch5hq89igspipan0hmf8vgb7ca3zmf-a5comb.tar.xz' with sha512 hash '347chqnshq7vz89nypaa27b6l9g071rgmc50l9f914hdg4fbw3nhyg7v51rndadl322crgvfjd22wpv38p6yc7gywg7cf6ifb2kwm7c' instead of the expected hash '3yicpqj0jicsxp8i0macyjwjmq4l64rwg0saqcj6sbdpvvrps088hmagd6rk1j68rmfp17366bxx6z0d1b3wamb9yi1hsyk3dybndv9'
+```
 
-Partial log (click to expand)
-```
-/nix/store/j77p2fcr9rin2scxc912q3ydw4jyd19l-patchelf-0.9
-/nix/store/75s48viz7qw1k0flrz4raa3xdgf2ziq8-patchelf-0.10-pre-20180509
-```
+(but only after pulling down many many packages first)
+
+I seem to recall hashes change "quickly" (mentioned somewhere in these expressions)--is that what's going on here, or a missed hash? (or? hehe).
+
+Thanks for working on this, I can at least help test a bit! ^_^
