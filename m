@@ -1,15 +1,15 @@
 From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elixir: Fix minimum OTP version
-Date: Wed, 22 Aug 2018 22:19:02 +0000
-Message-ID: <45489.merged.1534976342@nixpkgs.nixlore.dev>
-In-Reply-To: <45489@nixpkgs.nixlore.dev>
-References: <45489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir_1_6: 1.6.5 -> 1.6.6
+Date: Wed, 22 Aug 2018 22:19:55 +0000
+Message-ID: <45488.c415200576@nixpkgs.nixlore.dev>
+In-Reply-To: <45488@nixpkgs.nixlore.dev>
+References: <45488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45488#issuecomment-415200576
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3bf9610e98dcf9418b8d638014b33813190ec69.
+@GrahamcOfBorg build elixir_1_6
