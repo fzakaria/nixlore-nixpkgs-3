@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] [staging]: texlive: 2017 -> 2018
-Date: Wed, 22 Aug 2018 03:41:53 +0000
-Message-ID: <45432.c414899838@nixpkgs.nixlore.dev>
+Date: Wed, 22 Aug 2018 03:42:51 +0000
+Message-ID: <45432.c414900004@nixpkgs.nixlore.dev>
 In-Reply-To: <45432@nixpkgs.nixlore.dev>
 References: <45432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45432#issuecomment-414899838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45432#issuecomment-414900004
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45432&attempt_id=e2b46347-893e-4898-b61f-b89ec377e122)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45432&attempt_id=ec60e829-b3c1-4458-8505-0a58508d38d0)
 
 Attempted: texlive.bin
 
