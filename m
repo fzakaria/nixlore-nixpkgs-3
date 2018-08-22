@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [staging]: texlive: 2017 -> 2018
-Date: Wed, 22 Aug 2018 10:00:55 +0000
-Message-ID: <45432.c414980282@nixpkgs.nixlore.dev>
-In-Reply-To: <45432@nixpkgs.nixlore.dev>
-References: <45432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] imagemagick: disable ghostscript vector formats
+Date: Wed, 22 Aug 2018 10:06:16 +0000
+Message-ID: <45457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45432#issuecomment-414980282
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45457
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45432&attempt_id=2bbeceac-98f7-4958-829b-cc2c5e6c4c17)
+###### Motivation for this change
+Prevent a wecurity hole in ghostscript to be abused.
+See https://www.kb.cert.org/vuls/id/332928 for more details
 
-Attempted: texlive.bin.core
+###### Things done
 
-Partial log (click to expand)
-```
-/nix/store/30hr83q4przagg5dssq03ajqji4sbi34-texlive-bin-2018/bin/cef5latex: interpreter directive changed from " /bin/sh" to "/nix/store/zbhk0jhc9y8hmbcax9nvddbik3rgsary-bash-4.4-p23/bin/sh"
-/nix/store/30hr83q4przagg5dssq03ajqji4sbi34-texlive-bin-2018/bin/bg5pdflatex: interpreter directive changed from " /bin/sh" to "/nix/store/zbhk0jhc9y8hmbcax9nvddbik3rgsary-bash-4.4-p23/bin/sh"
-/nix/store/30hr83q4przagg5dssq03ajqji4sbi34-texlive-bin-2018/bin/cefspdflatex: interpreter directive changed from " /bin/sh" to "/nix/store/zbhk0jhc9y8hmbcax9nvddbik3rgsary-bash-4.4-p23/bin/sh"
-/nix/store/30hr83q4przagg5dssq03ajqji4sbi34-texlive-bin-2018/bin/sjislatex: interpreter directive changed from " /bin/sh" to "/nix/store/zbhk0jhc9y8hmbcax9nvddbik3rgsary-bash-4.4-p23/bin/sh"
-/nix/store/30hr83q4przagg5dssq03ajqji4sbi34-texlive-bin-2018/bin/mkocp: interpreter directive changed from "/bin/sh" to "/nix/store/zbhk0jhc9y8hmbcax9nvddbik3rgsary-bash-4.4-p23/bin/sh"
-/nix/store/30hr83q4przagg5dssq03ajqji4sbi34-texlive-bin-2018/bin/tpic2pdftex: interpreter directive changed from "/bin/sh -" to "/nix/store/zbhk0jhc9y8hmbcax9nvddbik3rgsary-bash-4.4-p23/bin/sh -"
-/nix/store/30hr83q4przagg5dssq03ajqji4sbi34-texlive-bin-2018/bin/mktextfm: interpreter directive changed from "/bin/sh" to "/nix/store/zbhk0jhc9y8hmbcax9nvddbik3rgsary-bash-4.4-p23/bin/sh"
-/nix/store/5im29qx9rni3w8l3j8i2yr22sin55kxv-cctools-binutils-darwin/bin/strip is /nix/store/5im29qx9rni3w8l3j8i2yr22sin55kxv-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/wifif85srw6pkkcx9bc0qwlsfkdsd6g8-texlive-bin-2018-doc
-/nix/store/30hr83q4przagg5dssq03ajqji4sbi34-texlive-bin-2018
-```
+- Patch for `policy.xml`  disallowing conversion of PS/EPS/PDF/XPS files
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45457
+base-commit: 61c0adfbc11da6cbc20ec7482ac1b96ae7d1d2a5
