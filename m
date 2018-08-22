@@ -1,88 +1,943 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/znc: More flexible module, cleanups
-Date: Wed, 22 Aug 2018 16:53:14 +0000
-Message-ID: <45470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/znc: move to own folder
+Date: Wed, 22 Aug 2018 16:53:15 +0000
+Message-ID: <45470.patch.4eee2cd0e036@nixpkgs.nixlore.dev>
+In-Reply-To: <45470@nixpkgs.nixlore.dev>
+References: <45470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45470/commits/4eee2cd0e03657dfb39e3e7c93460442e3d2d86c
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is the follow up on https://github.com/NixOS/nixpkgs/pull/41467, which I needed to clean up for a while, and I finally did it.
-
-This adds a new option `services.znc.config`, which can represent the full ZNC configuration as a Nix value, see its description for more info. It's much more flexible than the older `services.znc.confOptions.*` options. It allows the user to override previously fixed values and to set options that the module system might not know about, as it happens on every ZNC upgrade.
-
-Because this new option doesn't know about all valid ZNC options however, it can't do any checks for it to be correct. This doesn't have an easy solution unfortunately. It will generate a syntactically valid file though.
-
-Other changes:
-- Clean up everything, remove unused options
-
-It's now possible to:
-- Have multiple users
-- Set channels as detached
-- Define QuitMsg
-- And everything else that wasn't previously possible
-
-The new config option will get converted into the xml-like syntax znc expects, works with all config values, see https://wiki.znc.in/Configuration. This is what one could look like:
-```nix
-services.znc.useLegacyConfig = false;
-services.znc.config = {
-  # Listener.l.Port = 5000; <- This is added by default
-  LoadModule = [ "webadmin" "adminlog" ];
-  User.paul = {
-    Admin = true;
-    Nick = "paul";
-    AltNick = "paul1";
-    LoadModule = [ "chansaver" "controlpanel" ];
-    Network.freenode = {
-      Server = "chat.freenode.net +6697";
-      LoadModule = [ "simple_away" ];
-      Chan = {
-        "#nixos" = { Detached = false; };
-        "##linux" = { Disabled = true; };
-      };
-    };
-    Pass.password = {
-      Method = "sha256";
-      Hash = "e2ce303c7ea75c571d80d8540a8699b46535be6a085be3414947d638e48d9e93";
-      Salt = "l5Xryew4g*!oa(ECfX2o";
-    };
-  };
-}
-```
-To see the current config, you can either inspect it via `nix-instantiate`:
-```
-$ nix-instantiate --eval --strict '<nixpkgs/nixos>' -A config.services.znc.config
-{ Listener = { l = { IPv4 = true; IPv6 = true; Port = 5000; SSL = true; }; }; LoadModule = [ "webadmin" "adminlog" ]; User = { znc = { Admin = true; AltNick = "znc-user_"; Ident = "znc-user"; LoadModule = [ "chansaver" "controlpanel" ]; Network = { freenode = { Chan = { }; LoadModule = [ "simple_away" ]; Server = "test +6697 "; extraConfig = null; }; }; Nick = "znc-user"; RealName = "znc-user"; extraConfig = [ "<Pass password>\n     Method = sha256\n     Hash = e2ce303c7ea75c571d80d8540a8699b46535be6a085be3414947d638e48d9e93\n     Salt = l5Xryew4g*!oa(ECfX2o\n</Pass>\n" ]; }; }; Version = "1.7.1"; }
-```
-Or directly build the config file and look at that:
-```
-$ nix-build '<nixpkgs/nixos>' -A config.services.znc.configFile
-/nix/store/330zxcdjai2ciw3risy9iqymnda46i2i-znc-generated.conf
-```
-Unless you disable the new option `services.znc.useLegacyConfig`, the values in `services.znc.confOptions.*` will also have influence on `services.znc.config`, such as a default list of modules, default user, etc. This isn't problematic, the new `config` options handles merging without trouble.
-###### Things done
-
-Ping @nocoolnametom @viric @schneefux @LnL7
-
-Review commit by commit
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Move legacy options to separate file
 ---
+ nixos/modules/module-list.nix                 |   2 +-
+ nixos/modules/services/networking/znc.nix     | 431 ------------------
+ .../services/networking/znc/default.nix       | 170 +++++++
+ .../services/networking/znc/options.nix       | 286 ++++++++++++
+ 4 files changed, 457 insertions(+), 432 deletions(-)
+ delete mode 100644 nixos/modules/services/networking/znc.nix
+ create mode 100644 nixos/modules/services/networking/znc/default.nix
+ create mode 100644 nixos/modules/services/networking/znc/options.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45470
-base-commit: 4207f01f27fb6f3ba22c4720d529812601ad87f1
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index f55c32fa511d..290db674c68e 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -634,7 +634,7 @@
+   ./services/networking/zerobin.nix
+   ./services/networking/zeronet.nix
+   ./services/networking/zerotierone.nix
+-  ./services/networking/znc.nix
++  ./services/networking/znc/default.nix
+   ./services/printing/cupsd.nix
+   ./services/scheduling/atd.nix
+   ./services/scheduling/chronos.nix
+diff --git a/nixos/modules/services/networking/znc.nix b/nixos/modules/services/networking/znc.nix
+deleted file mode 100644
+index f817db2ad000..000000000000
+--- a/nixos/modules/services/networking/znc.nix
++++ /dev/null
+@@ -1,431 +0,0 @@
+-{ config, lib, pkgs, ...}:
+-
+-with lib;
+-
+-let
+-  cfg = config.services.znc;
+-
+-  defaultUser = "znc"; # Default user to own process.
+-
+-  # Default user and pass:
+-  # un=znc
+-  # pw=nixospass
+-
+-  defaultUserName = "znc";
+-  defaultPassBlock = "
+-        <Pass password>
+-                Method = sha256
+-                Hash = e2ce303c7ea75c571d80d8540a8699b46535be6a085be3414947d638e48d9e93
+-                Salt = l5Xryew4g*!oa(ECfX2o
+-        </Pass>
+-  ";
+-
+-  modules = pkgs.buildEnv {
+-    name = "znc-modules";
+-    paths = cfg.modulePackages;
+-  };
+-
+-  # Keep znc.conf in nix store, then symlink or copy into `dataDir`, depending on `mutable`.
+-  mkZncConf = confOpts: ''
+-    Version = 1.6.3
+-    ${concatMapStrings (n: "LoadModule = ${n}\n") confOpts.modules}
+-
+-    <Listener l>
+-            Port = ${toString confOpts.port}
+-            IPv4 = true
+-            IPv6 = true
+-            SSL = ${boolToString confOpts.useSSL}
+-            ${lib.optionalString (confOpts.uriPrefix != null) "URIPrefix = ${confOpts.uriPrefix}"}
+-    </Listener>
+-
+-    <User ${confOpts.userName}>
+-            ${confOpts.passBlock}
+-            Admin = true
+-            Nick = ${confOpts.nick}
+-            AltNick = ${confOpts.nick}_
+-            Ident = ${confOpts.nick}
+-            RealName = ${confOpts.nick}
+-            ${concatMapStrings (n: "LoadModule = ${n}\n") confOpts.userModules}
+-
+-            ${ lib.concatStringsSep "\n" (lib.mapAttrsToList (name: net: ''
+-              <Network ${name}>
+-                  ${concatMapStrings (m: "LoadModule = ${m}\n") net.modules}
+-                  Server = ${net.server} ${lib.optionalString net.useSSL "+"}${toString net.port} ${net.password}
+-                  ${concatMapStrings (c: "<Chan #${c}>\n</Chan>\n") net.channels}
+-                  ${lib.optionalString net.hasBitlbeeControlChannel ''
+-                    <Chan &bitlbee>
+-                    </Chan>
+-                  ''}
+-                  ${net.extraConf}
+-              </Network>
+-              '') confOpts.networks) }
+-    </User>
+-    ${confOpts.extraZncConf}
+-  '';
+-
+-  zncConfFile = pkgs.writeTextFile {
+-    name = "znc.conf";
+-    text = if cfg.zncConf != ""
+-      then cfg.zncConf
+-      else mkZncConf cfg.confOptions;
+-  };
+-
+-  networkOpts = { ... }: {
+-    options = {
+-      server = mkOption {
+-        type = types.str;
+-        example = "chat.freenode.net";
+-        description = ''
+-          IRC server address.
+-        '';
+-      };
+-
+-      port = mkOption {
+-        type = types.int;
+-        default = 6697;
+-        example = 6697;
+-        description = ''
+-          IRC server port.
+-        '';
+-      };
+-
+-      userName = mkOption {
+-        default = "";
+-        example = "johntron";
+-        type = types.string;
+-        description = ''
+-          A nick identity specific to the IRC server.
+-        '';
+-      };
+-
+-      password = mkOption {
+-        type = types.str;
+-        default = "";
+-        description = ''
+-          IRC server password, such as for a Slack gateway.
+-        '';
+-      };
+-
+-      useSSL = mkOption {
+-        type = types.bool;
+-        default = true;
+-        description = ''
+-          Whether to use SSL to connect to the IRC server.
+-        '';
+-      };
+-
+-      modulePackages = mkOption {
+-        type = types.listOf types.package;
+-        default = [];
+-        example = [ "pkgs.zncModules.push" "pkgs.zncModules.fish" ];
+-        description = ''
+-          External ZNC modules to build.
+-        '';
+-      };
+-
+-      modules = mkOption {
+-        type = types.listOf types.str;
+-        default = [ "simple_away" ];
+-        example = literalExample "[ simple_away sasl ]";
+-        description = ''
+-          ZNC modules to load.
+-        '';
+-      };
+-
+-      channels = mkOption {
+-        type = types.listOf types.str;
+-        default = [];
+-        example = [ "nixos" ];
+-        description = ''
+-          IRC channels to join.
+-        '';
+-      };
+-
+-      hasBitlbeeControlChannel = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Whether to add the special Bitlbee operations channel.
+-        '';
+-      };
+-
+-      extraConf = mkOption {
+-        default = "";
+-        type = types.lines;
+-        example = ''
+-          Encoding = ^UTF-8
+-          FloodBurst = 4
+-          FloodRate = 1.00
+-          IRCConnectEnabled = true
+-          Ident = johntron
+-          JoinDelay = 0
+-          Nick = johntron
+-        '';
+-        description = ''
+-          Extra config for the network.
+-        '';
+-      };
+-    };
+-  };
+-
+-in
+-
+-{
+-
+-  ###### Interface
+-
+-  options = {
+-    services.znc = {
+-      enable = mkOption {
+-        default = false;
+-        type = types.bool;
+-        description = ''
+-          Enable a ZNC service for a user.
+-        '';
+-      };
+-
+-      user = mkOption {
+-        default = "znc";
+-        example = "john";
+-        type = types.string;
+-        description = ''
+-          The name of an existing user account to use to own the ZNC server process.
+-          If not specified, a default user will be created to own the process.
+-        '';
+-      };
+-
+-      group = mkOption {
+-        default = "";
+-        example = "users";
+-        type = types.string;
+-        description = ''
+-          Group to own the ZNCserver process.
+-        '';
+-      };
+-
+-      dataDir = mkOption {
+-        default = "/var/lib/znc/";
+-        example = "/home/john/.znc/";
+-        type = types.path;
+-        description = ''
+-          The data directory. Used for configuration files and modules.
+-        '';
+-      };
+-
+-      openFirewall = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Whether to open ports in the firewall for ZNC.
+-        '';
+-      };
+-
+-      zncConf = mkOption {
+-        default = "";
+-        example = "See: http://wiki.znc.in/Configuration";
+-        type = types.lines;
+-        description = ''
+-          Config file as generated with `znc --makeconf` to use for the whole ZNC configuration.
+-          If specified, `confOptions` will be ignored, and this value, as-is, will be used.
+-          If left empty, a conf file with default values will be used.
+-        '';
+-      };
+-
+-      confOptions = {
+-        modules = mkOption {
+-          type = types.listOf types.str;
+-          default = [ "webadmin" "adminlog" ];
+-          example = [ "partyline" "webadmin" "adminlog" "log" ];
+-          description = ''
+-            A list of modules to include in the `znc.conf` file.
+-          '';
+-        };
+-
+-        userModules = mkOption {
+-          type = types.listOf types.str;
+-          default = [ "chansaver" "controlpanel" ];
+-          example = [ "chansaver" "controlpanel" "fish" "push" ];
+-          description = ''
+-            A list of user modules to include in the `znc.conf` file.
+-          '';
+-        };
+-
+-        userName = mkOption {
+-          default = defaultUserName;
+-          example = "johntron";
+-          type = types.string;
+-          description = ''
+-            The user name used to log in to the ZNC web admin interface.
+-          '';
+-        };
+-
+-        networks = mkOption {
+-          default = { };
+-          type = with types; attrsOf (submodule networkOpts);
+-          description = ''
+-            IRC networks to connect the user to.
+-          '';
+-          example = {
+-            "freenode" = {
+-              server = "chat.freenode.net";
+-              port = 6697;
+-              useSSL = true;
+-              modules = [ "simple_away" ];
+-            };
+-          };
+-        };
+-
+-        nick = mkOption {
+-          default = "znc-user";
+-          example = "john";
+-          type = types.string;
+-          description = ''
+-            The IRC nick.
+-          '';
+-        };
+-
+-        passBlock = mkOption {
+-          example = defaultPassBlock;
+-          type = types.string;
+-          description = ''
+-            Generate with `nix-shell -p znc --command "znc --makepass"`.
+-            This is the password used to log in to the ZNC web admin interface.
+-          '';
+-        };
+-
+-        port = mkOption {
+-          default = 5000;
+-          example = 5000;
+-          type = types.int;
+-          description = ''
+-            Specifies the port on which to listen.
+-          '';
+-        };
+-
+-        useSSL = mkOption {
+-          default = true;
+-          type = types.bool;
+-          description = ''
+-            Indicates whether the ZNC server should use SSL when listening on the specified port. A self-signed certificate will be generated.
+-          '';
+-        };
+-
+-        uriPrefix = mkOption {
+-          type = types.nullOr types.str;
+-          default = null;
+-          example = "/znc/";
+-          description = ''
+-            An optional URI prefix for the ZNC web interface. Can be
+-            used to make ZNC available behind a reverse proxy.
+-          '';
+-        };
+-
+-        extraZncConf = mkOption {
+-          default = "";
+-          type = types.lines;
+-          description = ''
+-            Extra config to `znc.conf` file.
+-          '';
+-        };
+-      };
+-
+-      modulePackages = mkOption {
+-        type = types.listOf types.package;
+-        default = [ ];
+-        example = literalExample "[ pkgs.zncModules.fish pkgs.zncModules.push ]";
+-        description = ''
+-          A list of global znc module packages to add to znc.
+-        '';
+-      };
+-
+-      mutable = mkOption {
+-        default = true;
+-        type = types.bool;
+-        description = ''
+-          Indicates whether to allow the contents of the `dataDir` directory to be changed
+-          by the user at run-time.
+-          If true, modifications to the ZNC configuration after its initial creation are not
+-            overwritten by a NixOS system rebuild.
+-          If false, the ZNC configuration is rebuilt by every system rebuild.
+-          If the user wants to manage the ZNC service using the web admin interface, this value
+-            should be set to true.
+-        '';
+-      };
+-
+-      extraFlags = mkOption {
+-        default = [ ];
+-        example = [ "--debug" ];
+-        type = types.listOf types.str;
+-        description = ''
+-          Extra flags to use when executing znc command.
+-        '';
+-      };
+-    };
+-  };
+-
+-
+-  ###### Implementation
+-
+-  config = mkIf cfg.enable {
+-
+-    networking.firewall = mkIf cfg.openFirewall {
+-      allowedTCPPorts = [ cfg.confOptions.port ];
+-    };
+-
+-    systemd.services.znc = {
+-      description = "ZNC Server";
+-      wantedBy = [ "multi-user.target" ];
+-      after = [ "network.service" ];
+-      serviceConfig = {
+-        User = cfg.user;
+-        Group = cfg.group;
+-        Restart = "always";
+-        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+-        ExecStop   = "${pkgs.coreutils}/bin/kill -INT $MAINPID";
+-      };
+-      preStart = ''
+-        ${pkgs.coreutils}/bin/mkdir -p ${cfg.dataDir}/configs
+-
+-        # If mutable, regenerate conf file every time.
+-        ${optionalString (!cfg.mutable) ''
+-          ${pkgs.coreutils}/bin/echo "znc is set to be system-managed. Now deleting old znc.conf file to be regenerated."
+-          ${pkgs.coreutils}/bin/rm -f ${cfg.dataDir}/configs/znc.conf
+-        ''}
+-
+-        # Ensure essential files exist.
+-        if [[ ! -f ${cfg.dataDir}/configs/znc.conf ]]; then
+-            ${pkgs.coreutils}/bin/echo "No znc.conf file found in ${cfg.dataDir}. Creating one now."
+-            ${pkgs.coreutils}/bin/cp --no-clobber ${zncConfFile} ${cfg.dataDir}/configs/znc.conf
+-            ${pkgs.coreutils}/bin/chmod u+rw ${cfg.dataDir}/configs/znc.conf
+-            ${pkgs.coreutils}/bin/chown ${cfg.user} ${cfg.dataDir}/configs/znc.conf
+-        fi
+-
+-        if [[ ! -f ${cfg.dataDir}/znc.pem ]]; then
+-          ${pkgs.coreutils}/bin/echo "No znc.pem file found in ${cfg.dataDir}. Creating one now."
+-          ${pkgs.znc}/bin/znc --makepem --datadir ${cfg.dataDir}
+-        fi
+-
+-        # Symlink modules
+-        rm ${cfg.dataDir}/modules || true
+-        ln -fs ${modules}/lib/znc ${cfg.dataDir}/modules
+-      '';
+-      script = "${pkgs.znc}/bin/znc --foreground --datadir ${cfg.dataDir} ${toString cfg.extraFlags}";
+-    };
+-
+-    users.users = optional (cfg.user == defaultUser)
+-      { name = defaultUser;
+-        description = "ZNC server daemon owner";
+-        group = defaultUser;
+-        uid = config.ids.uids.znc;
+-        home = cfg.dataDir;
+-        createHome = true;
+-      };
+-
+-    users.groups = optional (cfg.user == defaultUser)
+-      { name = defaultUser;
+-        gid = config.ids.gids.znc;
+-        members = [ defaultUser ];
+-      };
+-
+-  };
+-}
+diff --git a/nixos/modules/services/networking/znc/default.nix b/nixos/modules/services/networking/znc/default.nix
+new file mode 100644
+index 000000000000..e2526550caf3
+--- /dev/null
++++ b/nixos/modules/services/networking/znc/default.nix
+@@ -0,0 +1,170 @@
++{ config, lib, pkgs, ...}:
++
++with lib;
++
++let
++  cfg = config.services.znc;
++
++  defaultUser = "znc"; # Default user to own process.
++
++  modules = pkgs.buildEnv {
++    name = "znc-modules";
++    paths = cfg.modulePackages;
++  };
++
++in
++
++{
++
++  imports = [
++    ./options.nix
++  ];
++
++  ###### Interface
++
++  options = {
++    services.znc = {
++      enable = mkOption {
++        default = false;
++        type = types.bool;
++        description = ''
++          Enable a ZNC service for a user.
++        '';
++      };
++
++      user = mkOption {
++        default = "znc";
++        example = "john";
++        type = types.string;
++        description = ''
++          The name of an existing user account to use to own the ZNC server process.
++          If not specified, a default user will be created to own the process.
++        '';
++      };
++
++      group = mkOption {
++        default = "";
++        example = "users";
++        type = types.string;
++        description = ''
++          Group to own the ZNCserver process.
++        '';
++      };
++
++      dataDir = mkOption {
++        default = "/var/lib/znc/";
++        example = "/home/john/.znc/";
++        type = types.path;
++        description = ''
++          The data directory. Used for configuration files and modules.
++        '';
++      };
++
++      openFirewall = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to open ports in the firewall for ZNC.
++        '';
++      };
++
++      modulePackages = mkOption {
++        type = types.listOf types.package;
++        default = [ ];
++        example = literalExample "[ pkgs.zncModules.fish pkgs.zncModules.push ]";
++        description = ''
++          A list of global znc module packages to add to znc.
++        '';
++      };
++
++      mutable = mkOption {
++        default = true;
++        type = types.bool;
++        description = ''
++          Indicates whether to allow the contents of the `dataDir` directory to be changed
++          by the user at run-time.
++          If true, modifications to the ZNC configuration after its initial creation are not
++            overwritten by a NixOS system rebuild.
++          If false, the ZNC configuration is rebuilt by every system rebuild.
++          If the user wants to manage the ZNC service using the web admin interface, this value
++            should be set to true.
++        '';
++      };
++
++      extraFlags = mkOption {
++        default = [ ];
++        example = [ "--debug" ];
++        type = types.listOf types.str;
++        description = ''
++          Extra flags to use when executing znc command.
++        '';
++      };
++    };
++  };
++
++
++  ###### Implementation
++
++  config = mkIf cfg.enable {
++
++    networking.firewall = mkIf cfg.openFirewall {
++      allowedTCPPorts = [ ]; # TODO: Add port
++    };
++
++    systemd.services.znc = {
++      description = "ZNC Server";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.service" ];
++      serviceConfig = {
++        User = cfg.user;
++        Group = cfg.group;
++        Restart = "always";
++        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
++        ExecStop   = "${pkgs.coreutils}/bin/kill -INT $MAINPID";
++      };
++      preStart = ''
++        ${pkgs.coreutils}/bin/mkdir -p ${cfg.dataDir}/configs
++
++        # If mutable, regenerate conf file every time.
++        ${optionalString (!cfg.mutable) ''
++          ${pkgs.coreutils}/bin/echo "znc is set to be system-managed. Now deleting old znc.conf file to be regenerated."
++          ${pkgs.coreutils}/bin/rm -f ${cfg.dataDir}/configs/znc.conf
++        ''}
++
++        # Ensure essential files exist.
++        if [[ ! -f ${cfg.dataDir}/configs/znc.conf ]]; then
++            ${pkgs.coreutils}/bin/echo "No znc.conf file found in ${cfg.dataDir}. Creating one now."
++            ${pkgs.coreutils}/bin/cp --no-clobber ${/* TODO */"zncConfFile"} ${cfg.dataDir}/configs/znc.conf
++            ${pkgs.coreutils}/bin/chmod u+rw ${cfg.dataDir}/configs/znc.conf
++            ${pkgs.coreutils}/bin/chown ${cfg.user} ${cfg.dataDir}/configs/znc.conf
++        fi
++
++        if [[ ! -f ${cfg.dataDir}/znc.pem ]]; then
++          ${pkgs.coreutils}/bin/echo "No znc.pem file found in ${cfg.dataDir}. Creating one now."
++          ${pkgs.znc}/bin/znc --makepem --datadir ${cfg.dataDir}
++        fi
++
++        # Symlink modules
++        rm ${cfg.dataDir}/modules || true
++        ln -fs ${modules}/lib/znc ${cfg.dataDir}/modules
++      '';
++      script = "${pkgs.znc}/bin/znc --foreground --datadir ${cfg.dataDir} ${toString cfg.extraFlags}";
++    };
++
++    users.users = optional (cfg.user == defaultUser)
++      { name = defaultUser;
++        description = "ZNC server daemon owner";
++        group = defaultUser;
++        uid = config.ids.uids.znc;
++        home = cfg.dataDir;
++        createHome = true;
++      };
++
++    users.groups = optional (cfg.user == defaultUser)
++      { name = defaultUser;
++        gid = config.ids.gids.znc;
++        members = [ defaultUser ];
++      };
++
++  };
++}
+diff --git a/nixos/modules/services/networking/znc/options.nix b/nixos/modules/services/networking/znc/options.nix
+new file mode 100644
+index 000000000000..ce5ca0a9a3b6
+--- /dev/null
++++ b/nixos/modules/services/networking/znc/options.nix
+@@ -0,0 +1,286 @@
++{ lib, config, ... }:
++
++with lib;
++
++let
++
++  cfg = config.services.znc;
++
++  # Default user and pass:
++  # un=znc
++  # pw=nixospass
++
++  defaultUserName = "znc";
++  defaultPassBlock = "
++        <Pass password>
++                Method = sha256
++                Hash = e2ce303c7ea75c571d80d8540a8699b46535be6a085be3414947d638e48d9e93
++                Salt = l5Xryew4g*!oa(ECfX2o
++        </Pass>
++  ";
++
++  # Keep znc.conf in nix store, then symlink or copy into `dataDir`, depending on `mutable`.
++  mkZncConf = confOpts: ''
++    Version = 1.6.3
++    ${concatMapStrings (n: "LoadModule = ${n}\n") confOpts.modules}
++
++    <Listener l>
++            Port = ${toString confOpts.port}
++            IPv4 = true
++            IPv6 = true
++            SSL = ${boolToString confOpts.useSSL}
++            ${lib.optionalString (confOpts.uriPrefix != null) "URIPrefix = ${confOpts.uriPrefix}"}
++    </Listener>
++
++    <User ${confOpts.userName}>
++            ${confOpts.passBlock}
++            Admin = true
++            Nick = ${confOpts.nick}
++            AltNick = ${confOpts.nick}_
++            Ident = ${confOpts.nick}
++            RealName = ${confOpts.nick}
++            ${concatMapStrings (n: "LoadModule = ${n}\n") confOpts.userModules}
++
++            ${ lib.concatStringsSep "\n" (lib.mapAttrsToList (name: net: ''
++              <Network ${name}>
++                  ${concatMapStrings (m: "LoadModule = ${m}\n") net.modules}
++                  Server = ${net.server} ${lib.optionalString net.useSSL "+"}${toString net.port} ${net.password}
++                  ${concatMapStrings (c: "<Chan #${c}>\n</Chan>\n") net.channels}
++                  ${lib.optionalString net.hasBitlbeeControlChannel ''
++                    <Chan &bitlbee>
++                    </Chan>
++                  ''}
++                  ${net.extraConf}
++              </Network>
++              '') confOpts.networks) }
++    </User>
++    ${confOpts.extraZncConf}
++  '';
++
++  zncConfFile = pkgs.writeTextFile {
++    name = "znc.conf";
++    text = if cfg.zncConf != ""
++      then cfg.zncConf
++      else mkZncConf cfg.confOptions;
++  };
++
++  networkOpts = {
++    options = {
++      server = mkOption {
++        type = types.str;
++        example = "chat.freenode.net";
++        description = ''
++          IRC server address.
++        '';
++      };
++
++      port = mkOption {
++        type = types.int;
++        default = 6697;
++        example = 6697;
++        description = ''
++          IRC server port.
++        '';
++      };
++
++      userName = mkOption {
++        default = "";
++        example = "johntron";
++        type = types.string;
++        description = ''
++          A nick identity specific to the IRC server.
++        '';
++      };
++
++      password = mkOption {
++        type = types.str;
++        default = "";
++        description = ''
++          IRC server password, such as for a Slack gateway.
++        '';
++      };
++
++      useSSL = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to use SSL to connect to the IRC server.
++        '';
++      };
++
++      modulePackages = mkOption {
++        type = types.listOf types.package;
++        default = [];
++        example = [ "pkgs.zncModules.push" "pkgs.zncModules.fish" ];
++        description = ''
++          External ZNC modules to build.
++        '';
++      };
++
++      modules = mkOption {
++        type = types.listOf types.str;
++        default = [ "simple_away" ];
++        example = literalExample "[ simple_away sasl ]";
++        description = ''
++          ZNC modules to load.
++        '';
++      };
++
++      channels = mkOption {
++        type = types.listOf types.str;
++        default = [];
++        example = [ "nixos" ];
++        description = ''
++          IRC channels to join.
++        '';
++      };
++
++      hasBitlbeeControlChannel = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to add the special Bitlbee operations channel.
++        '';
++      };
++
++      extraConf = mkOption {
++        default = "";
++        type = types.lines;
++        example = ''
++          Encoding = ^UTF-8
++          FloodBurst = 4
++          FloodRate = 1.00
++          IRCConnectEnabled = true
++          Ident = johntron
++          JoinDelay = 0
++          Nick = johntron
++        '';
++        description = ''
++          Extra config for the network.
++        '';
++      };
++    };
++  };
++
++in
++
++{
++
++  ###### Interface
++
++  options = {
++    services.znc = {
++
++      zncConf = mkOption {
++        default = "";
++        example = "See: http://wiki.znc.in/Configuration";
++        type = types.lines;
++        description = ''
++          Config file as generated with `znc --makeconf` to use for the whole ZNC configuration.
++          If specified, `confOptions` will be ignored, and this value, as-is, will be used.
++          If left empty, a conf file with default values will be used.
++        '';
++      };
++
++
++      confOptions = {
++        modules = mkOption {
++          type = types.listOf types.str;
++          default = [ "webadmin" "adminlog" ];
++          example = [ "partyline" "webadmin" "adminlog" "log" ];
++          description = ''
++            A list of modules to include in the `znc.conf` file.
++          '';
++        };
++
++        userModules = mkOption {
++          type = types.listOf types.str;
++          default = [ "chansaver" "controlpanel" ];
++          example = [ "chansaver" "controlpanel" "fish" "push" ];
++          description = ''
++            A list of user modules to include in the `znc.conf` file.
++          '';
++        };
++
++        userName = mkOption {
++          default = defaultUserName;
++          example = "johntron";
++          type = types.string;
++          description = ''
++            The user name used to log in to the ZNC web admin interface.
++          '';
++        };
++
++        networks = mkOption {
++          default = { };
++          type = with types; attrsOf (submodule networkOpts);
++          description = ''
++            IRC networks to connect the user to.
++          '';
++          example = {
++            "freenode" = {
++              server = "chat.freenode.net";
++              port = 6697;
++              useSSL = true;
++              modules = [ "simple_away" ];
++            };
++          };
++        };
++
++        nick = mkOption {
++          default = "znc-user";
++          example = "john";
++          type = types.string;
++          description = ''
++            The IRC nick.
++          '';
++        };
++
++        passBlock = mkOption {
++          example = defaultPassBlock;
++          type = types.string;
++          description = ''
++            Generate with `nix-shell -p znc --command "znc --makepass"`.
++            This is the password used to log in to the ZNC web admin interface.
++          '';
++        };
++
++        port = mkOption {
++          default = 5000;
++          example = 5000;
++          type = types.int;
++          description = ''
++            Specifies the port on which to listen.
++          '';
++        };
++
++        useSSL = mkOption {
++          default = true;
++          type = types.bool;
++          description = ''
++            Indicates whether the ZNC server should use SSL when listening on the specified port. A self-signed certificate will be generated.
++          '';
++        };
++
++        uriPrefix = mkOption {
++          type = types.nullOr types.str;
++          default = null;
++          example = "/znc/";
++          description = ''
++            An optional URI prefix for the ZNC web interface. Can be
++            used to make ZNC available behind a reverse proxy.
++          '';
++        };
++
++        extraZncConf = mkOption {
++          default = "";
++          type = types.lines;
++          description = ''
++            Extra config to `znc.conf` file.
++          '';
++        };
++      };
++
++    };
++  };
++}
