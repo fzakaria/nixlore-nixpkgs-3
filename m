@@ -1,21 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] [staging]: texlive: 2017 -> 2018
-Date: Wed, 22 Aug 2018 09:51:36 +0000
-Message-ID: <45432.rc211895041@nixpkgs.nixlore.dev>
-In-Reply-To: <45432.rc211815808@nixpkgs.nixlore.dev>
-References: <45432@nixpkgs.nixlore.dev> <45432.rc211815808@nixpkgs.nixlore.dev>
+Date: Wed, 22 Aug 2018 10:00:55 +0000
+Message-ID: <45432.c414980282@nixpkgs.nixlore.dev>
+In-Reply-To: <45432@nixpkgs.nixlore.dev>
+References: <45432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45432#discussion_r211895041
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45432#issuecomment-414980282
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-> @@ -24,15 +24,15 @@ let
->        # FIXME: a proper mirror, though tarballs.nixos.org saves this case ATM
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45432&attempt_id=2bbeceac-98f7-4958-829b-cc2c5e6c4c17)
 
-The sources for the binary in this file (`bin.nix`) should be ok, they are archived by release date and should be stable enough. 
+Attempted: texlive.bin.core
 
-The issue is with the thousands of package source tarballs (see `default.nix`), which are not under version control. For packages, the upstream package database file and our generated `pkgs.nix` now both use unmodified `sha512` hashes of the downloaded `.tar.xz` files - so maybe uploading them to `tarballs.nixos.org` could work now?
+Partial log (click to expand)
+```
+/nix/store/30hr83q4przagg5dssq03ajqji4sbi34-texlive-bin-2018/bin/cef5latex: interpreter directive changed from " /bin/sh" to "/nix/store/zbhk0jhc9y8hmbcax9nvddbik3rgsary-bash-4.4-p23/bin/sh"
+/nix/store/30hr83q4przagg5dssq03ajqji4sbi34-texlive-bin-2018/bin/bg5pdflatex: interpreter directive changed from " /bin/sh" to "/nix/store/zbhk0jhc9y8hmbcax9nvddbik3rgsary-bash-4.4-p23/bin/sh"
+/nix/store/30hr83q4przagg5dssq03ajqji4sbi34-texlive-bin-2018/bin/cefspdflatex: interpreter directive changed from " /bin/sh" to "/nix/store/zbhk0jhc9y8hmbcax9nvddbik3rgsary-bash-4.4-p23/bin/sh"
+/nix/store/30hr83q4przagg5dssq03ajqji4sbi34-texlive-bin-2018/bin/sjislatex: interpreter directive changed from " /bin/sh" to "/nix/store/zbhk0jhc9y8hmbcax9nvddbik3rgsary-bash-4.4-p23/bin/sh"
+/nix/store/30hr83q4przagg5dssq03ajqji4sbi34-texlive-bin-2018/bin/mkocp: interpreter directive changed from "/bin/sh" to "/nix/store/zbhk0jhc9y8hmbcax9nvddbik3rgsary-bash-4.4-p23/bin/sh"
+/nix/store/30hr83q4przagg5dssq03ajqji4sbi34-texlive-bin-2018/bin/tpic2pdftex: interpreter directive changed from "/bin/sh -" to "/nix/store/zbhk0jhc9y8hmbcax9nvddbik3rgsary-bash-4.4-p23/bin/sh -"
+/nix/store/30hr83q4przagg5dssq03ajqji4sbi34-texlive-bin-2018/bin/mktextfm: interpreter directive changed from "/bin/sh" to "/nix/store/zbhk0jhc9y8hmbcax9nvddbik3rgsary-bash-4.4-p23/bin/sh"
+/nix/store/5im29qx9rni3w8l3j8i2yr22sin55kxv-cctools-binutils-darwin/bin/strip is /nix/store/5im29qx9rni3w8l3j8i2yr22sin55kxv-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/wifif85srw6pkkcx9bc0qwlsfkdsd6g8-texlive-bin-2018-doc
+/nix/store/30hr83q4przagg5dssq03ajqji4sbi34-texlive-bin-2018
+```
