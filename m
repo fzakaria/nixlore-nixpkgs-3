@@ -1,19 +1,18 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: Change the virtualbox tests to not build the unfree tests by default
-Date: Wed, 22 Aug 2018 10:44:26 +0000
-Message-ID: <45415.c414990702@nixpkgs.nixlore.dev>
-In-Reply-To: <45415@nixpkgs.nixlore.dev>
-References: <45415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] imagemagick: disable ghostscript vector formats
+Date: Wed, 22 Aug 2018 10:44:58 +0000
+Message-ID: <45457.c414990816@nixpkgs.nixlore.dev>
+In-Reply-To: <45457@nixpkgs.nixlore.dev>
+References: <45457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45415#issuecomment-414990702
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45457#issuecomment-414990816
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux
+> for example, GIMP uses libgs.so
 
-Attempted: tests.virtualbox
-
-No partial log is available.
+OK, this makes it a bigger problem.
+The quick work around for imagemagick could also be generating two derivations. One would then be called `*-trusted` and has the policy patch disabled.
