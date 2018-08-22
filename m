@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navit: svn-5576 -> 0.5.1
-Date: Wed, 22 Aug 2018 11:41:46 +0000
-Message-ID: <45465.c415003588@nixpkgs.nixlore.dev>
-In-Reply-To: <45465@nixpkgs.nixlore.dev>
-References: <45465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-cbindgen: 0.6.1 -> 0.6.2
+Date: Wed, 22 Aug 2018 11:41:48 +0000
+Message-ID: <45454.c415003593@nixpkgs.nixlore.dev>
+In-Reply-To: <45454@nixpkgs.nixlore.dev>
+References: <45454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45465#issuecomment-415003588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45454#issuecomment-415003593
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45465&attempt_id=4323175e-7339-4d1a-a700-e6ec9237d9d1)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45454&attempt_id=15dee175-7c58-4aa1-ac0d-e3f038399809)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: navit
+Attempted: rust-cbindgen
 
 Partial log (click to expand)
 ```
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/jb5va3j7f2z181ih5nc8l3khsiwxnwnc-rust-cbindgen-0.6.2
+shrinking /nix/store/jb5va3j7f2z181ih5nc8l3khsiwxnwnc-rust-cbindgen-0.6.2/bin/cbindgen
+/nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip is /nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip
+stripping (with command /nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip and flags -S) in /nix/store/jb5va3j7f2z181ih5nc8l3khsiwxnwnc-rust-cbindgen-0.6.2/bin
+patching script interpreter paths in /nix/store/jb5va3j7f2z181ih5nc8l3khsiwxnwnc-rust-cbindgen-0.6.2
+checking for references to /build in /nix/store/jb5va3j7f2z181ih5nc8l3khsiwxnwnc-rust-cbindgen-0.6.2...
+/nix/store/jb5va3j7f2z181ih5nc8l3khsiwxnwnc-rust-cbindgen-0.6.2
 ```
