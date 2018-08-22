@@ -1,32 +1,31 @@
-From: "Jean-Philippe Cugnet" <jean-philippe@cugnet.eu>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elixir_1_6: 1.6.5 -> 1.6.6
-Date: Wed, 22 Aug 2018 21:53:54 +0000
-Message-ID: <45488.patch.bd054f64f5e0@nixpkgs.nixlore.dev>
-In-Reply-To: <45488@nixpkgs.nixlore.dev>
-References: <45488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 5.2.2 -> 5.2.3
+Date: Wed, 22 Aug 2018 22:02:17 +0000
+Message-ID: <45486.c415196088@nixpkgs.nixlore.dev>
+In-Reply-To: <45486@nixpkgs.nixlore.dev>
+References: <45486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45488/commits/bd054f64f5e03994fee7fcb4c629ca6eab8576a4
-X-GitHub-Login: ejpcmac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45486#issuecomment-415196088
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/elixir/1.6.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45486&attempt_id=1c852856-ffe2-4b77-8eaf-6f8a5550c8e1)
 
-diff --git a/pkgs/development/interpreters/elixir/1.6.nix b/pkgs/development/interpreters/elixir/1.6.nix
-index ebd6a7ea5110..73afcbd1597e 100644
---- a/pkgs/development/interpreters/elixir/1.6.nix
-+++ b/pkgs/development/interpreters/elixir/1.6.nix
-@@ -1,7 +1,7 @@
- { mkDerivation }:
- 
- mkDerivation rec {
--  version = "1.6.5";
--  sha256 = "0il1fraz6c8qbqv4wrp16jqrkf3xglfa9f3sdm6q4vv8kjf3lxxb";
-+  version = "1.6.6";
-+  sha256 = "1wl8rfpw0dxacq4f7xf6wjr8v2ww5691d0cfw9pzw7phd19vazgl";
-   minimumOTPVersion = "19";
- }
+The following builds were skipped because they don't evaluate on x86_64-darwin: grafana
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
