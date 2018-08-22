@@ -1,22 +1,24 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "andrewchambers" <andrewchambers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wireguard: setup interface with systemd-networkd
-Date: Wed, 22 Aug 2018 01:27:54 +0000
-Message-ID: <45392.rc211806802@nixpkgs.nixlore.dev>
-In-Reply-To: <45392.patch.0528816570bf@nixpkgs.nixlore.dev>
-References: <45392@nixpkgs.nixlore.dev> <45392.patch.0528816570bf@nixpkgs.nixlore.dev>
+Subject: container DNS config broken on update
+Date: Wed, 22 Aug 2018 01:37:25 +0000
+Message-ID: <45450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45392#discussion_r211806802
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45450
+X-GitHub-Login: andrewchambers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-> @@ -46,11 +46,26 @@ let
->        "bond" "bridge" "dummy" "gre" "gretap" "ip6gre" "ip6tnl" "ip6gretap" "ipip"
->        "ipvlan" "macvlan" "macvtap" "sit" "tap" "tun" "veth" "vlan" "vti" "vti6"
->        "vxlan" "geneve" "vrf" "vcan" "vxcan" "wireguard" "netdevsim"
-> +      "wireguard"
+## Issue description
 
-wireguard is in the line above already
+Using 18.03 channel I have a container which worked fine initially. After an update DNS resolution broke in the container, and it could be seen that resolv.conf did not match the host and did not contain a valid DNS server.
+
+### Steps to reproduce
+
+Run a container with host networking.
+Update system configuration.
+Find resolv.conf is incorrect.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45450
