@@ -1,17 +1,24 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] imagemagick: disable ghostscript vector formats
-Date: Wed, 22 Aug 2018 11:12:29 +0000
-Message-ID: <45457.c414997200@nixpkgs.nixlore.dev>
-In-Reply-To: <45457@nixpkgs.nixlore.dev>
-References: <45457@nixpkgs.nixlore.dev>
+Subject: Split boost into multiple packages
+Date: Wed, 22 Aug 2018 11:19:39 +0000
+Message-ID: <45462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45457#issuecomment-414997200
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45462
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I understand it, the only `imagemagick` that includes `ghostscript` is `imagemagickBig`, and the only difference from the default version is the inclusion of Ghostscript.
+## Original Issue description
 
-Maybe the correct solution for Nixpkgs is to mark ghostscript vulnerable?
+Currently all Boost libraries are installed into the same output (`out`). This means that a package that uses *any* library gets all of them in its closure, plus assorted crap like `icu4c` (31 MiB). Also, it includes static libraries.
+
+So we should move at least some of them to separate outputs. E.g. Nix only uses `libboost_context` so it would be nice if there was a `boost.context` output.
+
+### Addendum
+
+A number of people in the thread agree that multiple *packages* would be strictly preferable over multiple outputs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45462
