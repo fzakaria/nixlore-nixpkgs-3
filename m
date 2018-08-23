@@ -1,15 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lilv 0.24.0 -> 0.24.4
-Date: Thu, 23 Aug 2018 23:02:07 +0000
-Message-ID: <45523.c415599232@nixpkgs.nixlore.dev>
-In-Reply-To: <45523@nixpkgs.nixlore.dev>
-References: <45523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] padthv1: 0.9.0 -> 0.9.2
+Date: Thu, 23 Aug 2018 23:02:34 +0000
+Message-ID: <45520.merged.1535065354@nixpkgs.nixlore.dev>
+In-Reply-To: <45520@nixpkgs.nixlore.dev>
+References: <45520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45523#issuecomment-415599232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45520
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand. The update was already done in #44743. What is this change good for?
+Merged into master as 33aa225a9d9a9a8877f14a0e2bf0077216709db1.
