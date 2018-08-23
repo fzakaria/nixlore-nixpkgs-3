@@ -1,31 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Not work nftable on linux kernel 4.17
-Date: Thu, 23 Aug 2018 19:48:07 +0000
-Message-ID: <45483.c415548516@nixpkgs.nixlore.dev>
-In-Reply-To: <45483@nixpkgs.nixlore.dev>
-References: <45483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airwindows: init at 20-08-2018
+Date: Thu, 23 Aug 2018 20:32:31 +0000
+Message-ID: <45430.c415561605@nixpkgs.nixlore.dev>
+In-Reply-To: <45430@nixpkgs.nixlore.dev>
+References: <45430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45483#issuecomment-415548516
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45430#issuecomment-415561605
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Found workin variant - 
-
-```
-  nixpkgs.config.packageOverrides = pkgs: {
-    linux_4_17 = pkgs.linux_4_17.override {
-      extraConfig = ''
-        NF_TABLES_INET y
-        NF_TABLES_NETDEV y
-        NF_TABLES_IPV4 y
-        NF_TABLES_ARP y
-        NF_TABLES_IPV6 y
-        NF_TABLES_BRIDGE y
-      '';
-    };
-  };
-```
-How to need to enble default?
+Build checked locally. But I think the package should be classified as unfree as it requires the unfree SDK. You cannot mark only the SDK as unfree since is only a local derivation, not a separate package in nixpgs. The way it is structured now, `airwindows` is unfree.
