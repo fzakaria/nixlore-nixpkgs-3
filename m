@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Fully static Haskell executables - overview issue
-Date: Wed, 22 Aug 2018 21:11:36 +0000
-Message-ID: <43795.c415181648@nixpkgs.nixlore.dev>
+Date: Thu, 23 Aug 2018 00:29:19 +0000
+Message-ID: <43795.c415231833@nixpkgs.nixlore.dev>
 In-Reply-To: <43795@nixpkgs.nixlore.dev>
 References: <43795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-415181648
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-415231833
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But that's not an all-static Nixpkgs, that's just tediously manually overriding the runtime dependencies of various libraries to their static counterparts. I'm gonna bet that if you try the same for all of Nixpkgs you're gonna have real fun with building something like CMake statically with it's gajillon own dependencies.
+A static-only Nixpkgs need not support as much as regular nixpkgs! `meta.platforms` trickery can be used to cordon off what's in scope and what's not in scope. It's similar to a cross package set in that regard.
