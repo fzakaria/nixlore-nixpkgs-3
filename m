@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtcreator: apply patch on aarch64
-Date: Thu, 23 Aug 2018 18:52:54 +0000
-Message-ID: <45510.merged.1535050374@nixpkgs.nixlore.dev>
-In-Reply-To: <45510@nixpkgs.nixlore.dev>
-References: <45510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faustlive: init at 2017-12-05
+Date: Thu, 23 Aug 2018 18:53:08 +0000
+Message-ID: <45493.c415529507@nixpkgs.nixlore.dev>
+In-Reply-To: <45493@nixpkgs.nixlore.dev>
+References: <45493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45510
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45493#issuecomment-415529507
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e34b30764795cc7143fcc0ece2f67a9c845aa593.
+Well, I think we need some hints of style here! Are you ready? :)
