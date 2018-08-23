@@ -1,44 +1,31 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor: fix build by upgrading openssl
-Date: Thu, 23 Aug 2018 21:12:27 +0000
-Message-ID: <45513.patch.e3d262e0d4ab@nixpkgs.nixlore.dev>
-In-Reply-To: <45513@nixpkgs.nixlore.dev>
-References: <45513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] eunomia-font: init at 0.200
+Date: Thu, 23 Aug 2018 21:12:33 +0000
+Message-ID: <45358.c415572729@nixpkgs.nixlore.dev>
+In-Reply-To: <45358@nixpkgs.nixlore.dev>
+References: <45358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45513/commits/e3d262e0d4abe85e3e165641ab258f447a0dbe78
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45358#issuecomment-415572729
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One test segfaulted with openssl_1_0_x. openssl_1_1 seems to work fine.
-As libevent still uses openssl_1_0_x we disable ssl support there to
-avoid having to different ssl versions linked into tor. Longterm it
-would be a better solution to upgrade openssl also in libevent. But this
-would require more testing/time as we have many dependent packages of
-libevent and we would probably need turn to on openssl 1.1 by default
-globally. After all libevent is rather small compared to tor.
----
- pkgs/top-level/all-packages.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45358&attempt_id=eae9cd3f-5530-4e30-a622-4b23deea5e8c)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 83def4938035..12d5c542c433 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5527,7 +5527,13 @@ with pkgs;
- 
-   tokei = callPackage ../development/tools/misc/tokei { };
- 
--  tor = callPackage ../tools/security/tor { };
-+  tor = callPackage ../tools/security/tor {
-+    openssl = openssl_1_1_0;
-+    # remove this, when libevent's openssl is upgraded to 1_1_0 or newer.
-+    libevent = libevent.override {
-+      sslSupport = false;
-+    };
-+  };
- 
-   tor-arm = callPackage ../tools/security/tor/tor-arm.nix { };
- 
+Attempted: eunomia, f5_6, ferrum, aileron, route159, penna, seshat, medio, tenderness
+
+Partial log (click to expand)
+```
+  inflating: /nix/store/pywndlibqpz5nzawhvijhfv6af8w9idl-tenderness-font-0.601/share/fonts/opentype/tenderness/Tenderness-Regular.otf
+/nix/store/78ylai83mmshqdhzfh6n6r20h6b4kr6w-eunomia-font-0.200
+/nix/store/90hw3qfv4iy951sch6hp1agv9s9nkjjs-f5_6-font-0.110
+/nix/store/4vb6dk0iwsvaks147awyyf5a4mmmwrq3-ferrum-font-0.200
+/nix/store/hzncrdx20mcfnx901q14crshzdffsxzb-aileron-font-0.102
+/nix/store/yc429q010vq0qnvv8jjar7vf7jmqxgi3-route159-font-1.10
+/nix/store/xbsp217n9zs329cpmy035ysl9212jxdy-penna-font-0.10
+/nix/store/8xr0y18q6p0ani5a1cvn6cbnx829aa6i-seshat-font-0.100
+/nix/store/j0mvh6f6bkhy4jsw19jdizpfkhyyzssq-medio-font-0.200
+/nix/store/pywndlibqpz5nzawhvijhfv6af8w9idl-tenderness-font-0.601
+```
