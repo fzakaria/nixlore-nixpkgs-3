@@ -1,34 +1,37 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "Herman Fries" <h.fries@nyris.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Update Jetbrains IDEs
-Date: Thu, 23 Aug 2018 16:08:18 +0000
-Message-ID: <45507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] clion: 2018.2.1 -> 2018.2.2
+Date: Thu, 23 Aug 2018 16:08:19 +0000
+Message-ID: <45507.patch.ce19fc55abf6@nixpkgs.nixlore.dev>
+In-Reply-To: <45507@nixpkgs.nixlore.dev>
+References: <45507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45507/commits/ce19fc55abf65f22dc7c36bf7792fba8f1266c4d
 X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New versions of jetbrains IDEs available
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/jetbrains/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45507
-base-commit: f31bd3afeae283c1832a68bf9f98f189d8b17ac6
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index 676514a614a6..b41ce5b0545c 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -249,12 +249,12 @@ in
+ 
+   clion = buildClion rec {
+     name = "clion-${version}";
+-    version = "2018.2.1"; /* updated by script */
++    version = "2018.2.2"; /* updated by script */
+     description  = "C/C++ IDE. New. Intelligent. Cross-platform";
+     license = stdenv.lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/cpp/CLion-${version}.tar.gz";
+-      sha256 = "16fr5760nkzgx8785x6hh7s96x097y6vdx7w1f9ipg71vv25cscq"; /* updated by script */
++      sha256 = "1wjrki0awjyjmv7hh5rkhbpx40yqjssgh4nv61fvg189aric4rzj"; /* updated by script */
+     };
+     wmClass = "jetbrains-clion";
+     update-channel = "CLion Release"; # channel's id as in http://www.jetbrains.com/updates/updates.xml
