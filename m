@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] eunomia-font: init at 0.200
-Date: Thu, 23 Aug 2018 21:12:33 +0000
-Message-ID: <45358.c415572729@nixpkgs.nixlore.dev>
+Date: Thu, 23 Aug 2018 21:12:49 +0000
+Message-ID: <45358.merged.1535058769@nixpkgs.nixlore.dev>
 In-Reply-To: <45358@nixpkgs.nixlore.dev>
 References: <45358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45358#issuecomment-415572729
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45358
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45358&attempt_id=eae9cd3f-5530-4e30-a622-4b23deea5e8c)
-
-Attempted: eunomia, f5_6, ferrum, aileron, route159, penna, seshat, medio, tenderness
-
-Partial log (click to expand)
-```
-  inflating: /nix/store/pywndlibqpz5nzawhvijhfv6af8w9idl-tenderness-font-0.601/share/fonts/opentype/tenderness/Tenderness-Regular.otf
-/nix/store/78ylai83mmshqdhzfh6n6r20h6b4kr6w-eunomia-font-0.200
-/nix/store/90hw3qfv4iy951sch6hp1agv9s9nkjjs-f5_6-font-0.110
-/nix/store/4vb6dk0iwsvaks147awyyf5a4mmmwrq3-ferrum-font-0.200
-/nix/store/hzncrdx20mcfnx901q14crshzdffsxzb-aileron-font-0.102
-/nix/store/yc429q010vq0qnvv8jjar7vf7jmqxgi3-route159-font-1.10
-/nix/store/xbsp217n9zs329cpmy035ysl9212jxdy-penna-font-0.10
-/nix/store/8xr0y18q6p0ani5a1cvn6cbnx829aa6i-seshat-font-0.100
-/nix/store/j0mvh6f6bkhy4jsw19jdizpfkhyyzssq-medio-font-0.200
-/nix/store/pywndlibqpz5nzawhvijhfv6af8w9idl-tenderness-font-0.601
-```
+Merged into master as 2df53dee435b446b613f18a92353a05825abdc80.
