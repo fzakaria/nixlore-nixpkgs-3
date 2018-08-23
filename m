@@ -1,17 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerabilities in ghostscript and imagemagick
-Date: Thu, 23 Aug 2018 11:14:08 +0000
-Message-ID: <45458.c415378910@nixpkgs.nixlore.dev>
-In-Reply-To: <45458@nixpkgs.nixlore.dev>
-References: <45458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel-deps: update to 2018-08-16
+Date: Thu, 23 Aug 2018 11:22:08 +0000
+Message-ID: <45499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45458#issuecomment-415378910
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45499
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd hope for patches to ghostscript, soon.
+###### Motivation for this change
 
-BTW, do I read this correctly that the vulnerabilities were just published in full detail without giving upstream time to search for solutions?  The author would like to purge ghostscript from everywhere, but that isn't really a solution for evince and similar SW.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45499
+base-commit: d943490dc9a18d1867d33d2141f9f951da424ad8
