@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drumkv1: 0.9.0 -> 0.9.2
-Date: Thu, 23 Aug 2018 22:44:24 +0000
-Message-ID: <45519.c415594531@nixpkgs.nixlore.dev>
-In-Reply-To: <45519@nixpkgs.nixlore.dev>
-References: <45519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synthv1: 0.9.0 -> 0.9.2
+Date: Thu, 23 Aug 2018 22:45:06 +0000
+Message-ID: <45517.c415594665@nixpkgs.nixlore.dev>
+In-Reply-To: <45517@nixpkgs.nixlore.dev>
+References: <45517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45519#issuecomment-415594531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45517#issuecomment-415594665
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45519&attempt_id=16603569-e345-469e-8d05-ed7d626c9453)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45517&attempt_id=54e1792e-41a9-4614-8f0f-f0c7fd578aad)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: drumkv1
+Attempted: synthv1
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking /nix/store/5lv352q9xal5aiyr2qaz18hfhkxwfc0s-synthv1-0.9.2/lib/libsynthv1_ui.so.0.9.2
+shrinking /nix/store/5lv352q9xal5aiyr2qaz18hfhkxwfc0s-synthv1-0.9.2/lib/libsynthv1.so.0.9.2
+gzipping man pages under /nix/store/5lv352q9xal5aiyr2qaz18hfhkxwfc0s-synthv1-0.9.2/share/man/
+/nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip is /nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip
+stripping (with command /nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip and flags -S) in /nix/store/5lv352q9xal5aiyr2qaz18hfhkxwfc0s-synthv1-0.9.2/lib  /nix/store/5lv352q9xal5aiyr2qaz18hfhkxwfc0s-synthv1-0.9.2/bin
+patching script interpreter paths in /nix/store/5lv352q9xal5aiyr2qaz18hfhkxwfc0s-synthv1-0.9.2
+checking for references to /build in /nix/store/5lv352q9xal5aiyr2qaz18hfhkxwfc0s-synthv1-0.9.2...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/5lv352q9xal5aiyr2qaz18hfhkxwfc0s-synthv1-0.9.2
 ```
