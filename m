@@ -1,15 +1,15 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam's "Steam Play" feature does not work on NixOS
-Date: Thu, 23 Aug 2018 02:33:05 +0000
-Message-ID: <45492.c415262420@nixpkgs.nixlore.dev>
-In-Reply-To: <45492@nixpkgs.nixlore.dev>
-References: <45492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Elm 0.19
+Date: Thu, 23 Aug 2018 02:58:26 +0000
+Message-ID: <45448.c415266915@nixpkgs.nixlore.dev>
+In-Reply-To: <45448@nixpkgs.nixlore.dev>
+References: <45448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45492#issuecomment-415262420
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45448#issuecomment-415266915
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another option is to disable esync via `PROTON_NO_ESYNC=1`. You can set this per-game in Steam's launch options (`PROTON_NO_ESYNC=1 %command%`) or in Steam's environment.
+I tried some things in https://github.com/jerith666/nixpkgs/commit/815b8375c65041137ea0c9ee3c2e1667fc598afd to avoid the http request to https://package.elm-lang.org/all-packages, but it's still happening.  Maybe my flailing will inspire someone else ... ?
