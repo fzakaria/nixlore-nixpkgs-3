@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.camlp5: 7.05 -> 7.06
-Date: Thu, 23 Aug 2018 18:43:47 +0000
-Message-ID: <45326.c415526565@nixpkgs.nixlore.dev>
-In-Reply-To: <45326@nixpkgs.nixlore.dev>
-References: <45326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ydiff: init at 1.1
+Date: Thu, 23 Aug 2018 18:47:25 +0000
+Message-ID: <45323.rc212417914@nixpkgs.nixlore.dev>
+In-Reply-To: <45323.patch.de61d0da2038@nixpkgs.nixlore.dev>
+References: <45323@nixpkgs.nixlore.dev> <45323.patch.de61d0da2038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45326#issuecomment-415526565
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45323#discussion_r212417914
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45326&attempt_id=505032c1-af07-4a1c-868c-3fdf673e057e)
+> diff --git a/pkgs/development/tools/ydiff/default.nix b/pkgs/development/tools/ydiff/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    patchShebangs tests/*.sh
+> +  '';
+> +
+> +  buildInputs = [ docutils pygments ];
+> +  propagatedBuildInputs = [ less patchutils ];
+> +  checkInputs = [ coverage coreutils git subversion which ];
+> +
+> +  checkPhase = if isPy3k then "make test3" else "make test";
 
-Attempted: coq
-
-Partial log (click to expand)
-```
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-wrong ELF type
-/nix/store/f2d9injkbic74c80a1yhbn55yzfcfw5f-coq-8.8.1
-```
+You can use checkTarget instead of checkPhase here.
