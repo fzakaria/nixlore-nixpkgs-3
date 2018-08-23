@@ -1,48 +1,31 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] distrho: unstable-2018-01-01 -> 2018-04-16
-Date: Thu, 23 Aug 2018 22:49:09 +0000
-Message-ID: <45522.patch.6245ea3116e1@nixpkgs.nixlore.dev>
-In-Reply-To: <45522@nixpkgs.nixlore.dev>
-References: <45522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samplv1: 0.9.0 -> 0.9.2
+Date: Thu, 23 Aug 2018 22:50:02 +0000
+Message-ID: <45521.c415595821@nixpkgs.nixlore.dev>
+In-Reply-To: <45521@nixpkgs.nixlore.dev>
+References: <45521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45522/commits/6245ea3116e1dd65a460263607cce69d3964cf86
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45521#issuecomment-415595821
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/distrho/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45521&attempt_id=7fd55f82-1fd7-413c-99eb-650d536a57b8)
 
-diff --git a/pkgs/applications/audio/distrho/default.nix b/pkgs/applications/audio/distrho/default.nix
-index 3aa8aa371e65..5885e0f73f53 100644
---- a/pkgs/applications/audio/distrho/default.nix
-+++ b/pkgs/applications/audio/distrho/default.nix
-@@ -2,13 +2,14 @@
- , pkgconfig, premake3, xorg, ladspa-sdk }:
- 
- stdenv.mkDerivation rec {
--  name = "distrho-ports-unstable-2018-01-01";
-+  name = "distrho-ports-${version}";
-+  version = "2018-04-16";
- 
-   src = fetchFromGitHub {
-     owner = "DISTRHO";
-     repo = "DISTRHO-Ports";
--    rev = "b200e7409aa9f6612c4d948932f6ce6f0a087f5a";
--    sha256 = "0672r0a9s6skzkxpjdraziwh5k8ivrfzvi4zcpkcg3zrv2hia2vz";
-+    rev = version;
-+    sha256 = "0l4zwl4mli8jzch32a1fh7c88r9q17xnkxsdw17ds5hadnxlk12v";
-   };
- 
-   patchPhase = ''
-@@ -46,6 +47,6 @@ stdenv.mkDerivation rec {
-       TAL-Vocoder-2 TheFunction ThePilgrim Vex Wolpertinger
-     '';
-     maintainers = [ maintainers.goibhniu ];
--    platforms = platforms.linux;
-+    platforms = [ "x86_64-linux" ];
-   };
- }
+Attempted: samplv1
+
+Partial log (click to expand)
+```
+shrinking /nix/store/dv45srgiw8idq9wz4z9vyz8v4r8g5pw4-samplv1-0.9.2/lib/lv2/samplv1.lv2/samplv1.so
+shrinking /nix/store/dv45srgiw8idq9wz4z9vyz8v4r8g5pw4-samplv1-0.9.2/lib/libsamplv1.so.0.9.2
+shrinking /nix/store/dv45srgiw8idq9wz4z9vyz8v4r8g5pw4-samplv1-0.9.2/bin/samplv1_jack
+gzipping man pages under /nix/store/dv45srgiw8idq9wz4z9vyz8v4r8g5pw4-samplv1-0.9.2/share/man/
+/nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip is /nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip
+stripping (with command /nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip and flags -S) in /nix/store/dv45srgiw8idq9wz4z9vyz8v4r8g5pw4-samplv1-0.9.2/lib  /nix/store/dv45srgiw8idq9wz4z9vyz8v4r8g5pw4-samplv1-0.9.2/bin
+patching script interpreter paths in /nix/store/dv45srgiw8idq9wz4z9vyz8v4r8g5pw4-samplv1-0.9.2
+checking for references to /build in /nix/store/dv45srgiw8idq9wz4z9vyz8v4r8g5pw4-samplv1-0.9.2...
+postPatchMkspecs
+/nix/store/dv45srgiw8idq9wz4z9vyz8v4r8g5pw4-samplv1-0.9.2
+```
