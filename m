@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] elasticsearch: use 6.x as default version, remove unsupported releases
-Date: Thu, 23 Aug 2018 22:03:17 +0000
-Message-ID: <44389.c415585670@nixpkgs.nixlore.dev>
+Date: Thu, 23 Aug 2018 22:05:04 +0000
+Message-ID: <44389.c415586091@nixpkgs.nixlore.dev>
 In-Reply-To: <44389@nixpkgs.nixlore.dev>
 References: <44389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44389#issuecomment-415585670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44389#issuecomment-415586091
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44389&attempt_id=f449e374-8c93-4201-a811-759913ff43bd)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44389&attempt_id=550bf134-d136-4000-969a-21935f88d6d7)
 
-Attempted: tests.elk.ELK-5, tests.elk.ELK-6
+Attempted: elasticsearchPlugins.discovery-ec2, elasticsearchPlugins.elasticsearch_analysis_lemmagen
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: elasticsearch, elasticsearch6, kibana, logstash
 
 Partial log (click to expand)
 ```
-syncing
-one: running command: sync
-one: exit status 0
-test script finished in 159.73s
-cleaning up
-killing one (pid 609)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/8mizvwwigf9g8wlrsf4ikzb0j96bb1f3-vm-test-run-ELK-5
-/nix/store/4qpnb1k8ssm6mdrhh0wfki6mysinw6p5-vm-test-run-ELK-6
+* java.lang.RuntimePermission getClassLoader
+* java.net.SocketPermission * connect,resolve
+See http://docs.oracle.com/javase/8/docs/technotes/guides/security/permissions.html
+for descriptions of what these permissions allow and the associated risks.
+-> Installed discovery-ec2
+post-installation fixup
+/nix/store/5im29qx9rni3w8l3j8i2yr22sin55kxv-cctools-binutils-darwin/bin/strip is /nix/store/5im29qx9rni3w8l3j8i2yr22sin55kxv-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/8zq6jzd4jglrfaahli2a4yxfl66p7wy2-elasticsearch-discovery-ec2-18.09pre-git
+/nix/store/8zq6jzd4jglrfaahli2a4yxfl66p7wy2-elasticsearch-discovery-ec2-18.09pre-git
+/nix/store/bp0lbinr2qc62gn9g0m8xgfg0f8mj6zd-elasticsearch-analysis-lemmagen-6.3.2
 ```
