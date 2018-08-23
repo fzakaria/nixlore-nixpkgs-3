@@ -1,15 +1,15 @@
 From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] elasticsearch: use 6.x as default version, remove unsupported releases
-Date: Thu, 23 Aug 2018 21:53:38 +0000
-Message-ID: <44389.c415583375@nixpkgs.nixlore.dev>
+Date: Thu, 23 Aug 2018 21:55:27 +0000
+Message-ID: <44389.c415583803@nixpkgs.nixlore.dev>
 In-Reply-To: <44389@nixpkgs.nixlore.dev>
 References: <44389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44389#issuecomment-415583375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44389#issuecomment-415583803
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 I fixed some conflicts with `master`. I think this is ready to be merged right?
+@GrahamcOfBorg test elk.ELK-5 elk.ELK-6
