@@ -1,15 +1,20 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scs: init at 2.0.2
-Date: Thu, 23 Aug 2018 21:26:42 +0000
-Message-ID: <45294.merged.1535059602@nixpkgs.nixlore.dev>
-In-Reply-To: <45294@nixpkgs.nixlore.dev>
-References: <45294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] @vue/cli: init at 3.0.1
+Date: Thu, 23 Aug 2018 21:31:28 +0000
+Message-ID: <45456.rc212463940@nixpkgs.nixlore.dev>
+In-Reply-To: <45456.patch.bbbced18c949@nixpkgs.nixlore.dev>
+References: <45456@nixpkgs.nixlore.dev> <45456.patch.bbbced18c949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45294
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45456#discussion_r212463940
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 291de70ed6b736285ae4de6e3e556c0fc86c2348.
+> diff --git a/pkgs/development/node-packages/node-packages-v8.json b/pkgs/development/node-packages/node-packages-v8.json
+> @@ -14,6 +14,7 @@
+>  , "sloc"
+>  , "vue-cli"
+
+So `vue-cli` is the old `@vue/cli`?
