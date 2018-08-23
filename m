@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass: Fix dependencies on Darwin
-Date: Thu, 23 Aug 2018 09:15:45 +0000
-Message-ID: <45495.c415348854@nixpkgs.nixlore.dev>
-In-Reply-To: <45495@nixpkgs.nixlore.dev>
-References: <45495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spdlib: init at 3.3.0
+Date: Thu, 23 Aug 2018 09:18:51 +0000
+Message-ID: <45446.c415349724@nixpkgs.nixlore.dev>
+In-Reply-To: <45446@nixpkgs.nixlore.dev>
+References: <45446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45495#issuecomment-415348854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45446#issuecomment-415349724
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45495&attempt_id=f5c21732-5182-41ad-b5a6-ddee2773ea21)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45446&attempt_id=e3658884-0f06-4c2e-9c5f-191d69d6b9cc)
 
-Attempted: pass
+Attempted: LAStools, spdlib
 
 Partial log (click to expand)
 ```
-copying path '/nix/store/ppkgd6f742l17ax694vsnbvqmyv6zjxj-cairo-1.15.12' from 'https://cache.nixos.org'...
-copying path '/nix/store/kvznziygw2fi17whyb297gngd7aqf22h-xclip-0.13' from 'https://cache.nixos.org'...
-copying path '/nix/store/6i2ll7cvqh75ha90yn1rp0lm17yhalvz-xdotool-3.20160805.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/kzsrw07a4x3sivm80msgd30g8xp4wwqr-cups-2.2.6-lib' from 'https://cache.nixos.org'...
-copying path '/nix/store/l8ivddgqzgylvrivgaja58nk2fjmbn97-pango-1.42.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/1a98rf1lffkkjphld7p6bs1nf1c6fy28-gtk+-2.24.32' from 'https://cache.nixos.org'...
-copying path '/nix/store/70wlg23bvyl8vy1gghmdnirk428b2fa7-pinentry-1.1.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/qzl9r3zrj45wi8wwn1c9y03yd7mangxs-gnupg-2.2.9' from 'https://cache.nixos.org'...
-copying path '/nix/store/f04yx04cqf9c4a180javih9cfhvlaz0m-password-store-1.7.3' from 'https://cache.nixos.org'...
-/nix/store/f04yx04cqf9c4a180javih9cfhvlaz0m-password-store-1.7.3
+shrinking /nix/store/9wpbc0n3fhfmcd96s6vfsbp7627vva6c-spdlib-3.3.0/bin/spdmccgrd
+shrinking /nix/store/9wpbc0n3fhfmcd96s6vfsbp7627vva6c-spdlib-3.3.0/bin/spddefheight
+shrinking /nix/store/9wpbc0n3fhfmcd96s6vfsbp7627vva6c-spdlib-3.3.0/bin/spdinfo
+shrinking /nix/store/9wpbc0n3fhfmcd96s6vfsbp7627vva6c-spdlib-3.3.0/bin/spdclassify
+shrinking /nix/store/9wpbc0n3fhfmcd96s6vfsbp7627vva6c-spdlib-3.3.0/bin/spdelevation
+/nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip is /nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip
+stripping (with command /nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip and flags -S) in /nix/store/9wpbc0n3fhfmcd96s6vfsbp7627vva6c-spdlib-3.3.0/lib  /nix/store/9wpbc0n3fhfmcd96s6vfsbp7627vva6c-spdlib-3.3.0/bin
+patching script interpreter paths in /nix/store/9wpbc0n3fhfmcd96s6vfsbp7627vva6c-spdlib-3.3.0
+/nix/store/9wpbc0n3fhfmcd96s6vfsbp7627vva6c-spdlib-3.3.0/bin/spd-config: interpreter directive changed from "/bin/sh" to "/nix/store/6v88ick1cxnn5g91m8qrrqww0lrlr27x-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/9wpbc0n3fhfmcd96s6vfsbp7627vva6c-spdlib-3.3.0...
 ```
