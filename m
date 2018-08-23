@@ -1,18 +1,22 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "imuli" <imuli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nextcloud module: init
-Date: Thu, 23 Aug 2018 10:57:56 +0000
-Message-ID: <44994.c415375162@nixpkgs.nixlore.dev>
-In-Reply-To: <44994@nixpkgs.nixlore.dev>
-References: <44994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: set broadcast address
+Date: Thu, 23 Aug 2018 11:53:17 +0000
+Message-ID: <45003.rc212279267@nixpkgs.nixlore.dev>
+In-Reply-To: <45003.rc212261518@nixpkgs.nixlore.dev>
+References: <45003@nixpkgs.nixlore.dev> <45003.rc212261518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44994#issuecomment-415375162
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45003#discussion_r212279267
+X-GitHub-Login: imuli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like nextcloud writes its own list of trusted domains on first request to that configuration file.
-After removing the configuration file and switching configuration again, it happily picked up the domain I was accessing it from and added it to the configuration file.
+> diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
+> @@ -183,14 +183,15 @@ let
+>                  ${flip concatMapStrings ips (ip:
+>                    let
+>                      cidr = "${ip.address}/${toString ip.prefixLength}";
+> +                    brd = if ip.broadcast == null then "+" else ip.broadcast;
 
-Does nextcloud necessary needs to be able to write that configuration on it's own, or is that something we could explicitly configure with Nix, too? Would look a bit cleaner to me if possible…
+Gah. Only tested the systemd one with IPv6.
