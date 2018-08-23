@@ -1,25 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Not work nftable on linux kernel 4.17
-Date: Thu, 23 Aug 2018 17:16:03 +0000
-Message-ID: <45483.c415498184@nixpkgs.nixlore.dev>
-In-Reply-To: <45483@nixpkgs.nixlore.dev>
-References: <45483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicale: 2.1.9 -> 2.1.10
+Date: Thu, 23 Aug 2018 17:18:04 +0000
+Message-ID: <45504.c415498851@nixpkgs.nixlore.dev>
+In-Reply-To: <45504@nixpkgs.nixlore.dev>
+References: <45504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45483#issuecomment-415498184
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45504#issuecomment-415498851
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So it means, that it still works with older kernels?
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45504&attempt_id=482c5c61-b8f1-4ce0-a917-03898b79bfa3)
 
-When I saw the error my first idea was,
- that it cannot resolve the protocol string `icmp` to its protocol number `1`:
-Usually this is done by reading `/etc/protocols`.
+Attempted: tests.radicale
 
+Partial log (click to expand)
 ```
-$ grep icmp /etc/protocols
-icmp             1 ICMP           # Internet Control Message
-ipv6-icmp        58 IPv6-ICMP     # ICMP for IPv6
+radicale: exit status 1
+syncing
+radicale: running command: sync
+radicale: exit status 0
+test script finished in 380.08s
+cleaning up
+killing radicale (pid 612)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/30gbcw24a7k9qmwj4f82fyr1lw3img4v-vm-test-run-radicale
 ```
