@@ -1,32 +1,36 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] padthv1: 0.9.0 -> 0.9.2
-Date: Thu, 23 Aug 2018 22:46:21 +0000
-Message-ID: <45520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] padthv1: 0.9.0 -> 0.9.2
+Date: Thu, 23 Aug 2018 22:46:22 +0000
+Message-ID: <45520.patch.c194e34854b6@nixpkgs.nixlore.dev>
+In-Reply-To: <45520@nixpkgs.nixlore.dev>
+References: <45520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45520/commits/c194e34854b6753cb31699d1d4275d4a86009e36
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/padthv1/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45520
-base-commit: 8018df51f1f0840e242e28e349f55efed676a440
+diff --git a/pkgs/applications/audio/padthv1/default.nix b/pkgs/applications/audio/padthv1/default.nix
+index 5cecdc8187d8..ece0a70a7e97 100644
+--- a/pkgs/applications/audio/padthv1/default.nix
++++ b/pkgs/applications/audio/padthv1/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "padthv1-${version}";
+-  version = "0.9.0";
++  version = "0.9.2";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/padthv1/${name}.tar.gz";
+-    sha256 = "0c519qk2g0dk8gqf9ywqfp7dnr4b25lsnxxbf2l1spnnvf8nysvh";
++    sha256 = "1alfl0l5qdll0w5lwhrwzj5dina1big1zmjg5imi9h06dzhz51xl";
+   };
+ 
+   buildInputs = [ libjack2 alsaLib libsndfile liblo lv2 qt5.qtbase qt5.qttools fftw ];
