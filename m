@@ -1,36 +1,31 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spl: fix version
-Date: Thu, 23 Aug 2018 21:15:56 +0000
-Message-ID: <45514.patch.35f80e39cc09@nixpkgs.nixlore.dev>
-In-Reply-To: <45514@nixpkgs.nixlore.dev>
-References: <45514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor: fix build by upgrading openssl
+Date: Thu, 23 Aug 2018 21:16:21 +0000
+Message-ID: <45513.c415573749@nixpkgs.nixlore.dev>
+In-Reply-To: <45513@nixpkgs.nixlore.dev>
+References: <45513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45514/commits/35f80e39cc09376efdea635a9824c8dfb765bbfb
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45513#issuecomment-415573749
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/spl/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45513&attempt_id=1a4cfa88-9707-4564-9858-53ba68857f72)
 
-diff --git a/pkgs/os-specific/linux/spl/default.nix b/pkgs/os-specific/linux/spl/default.nix
-index 58c4fc53a419..b171dd6c0a74 100644
---- a/pkgs/os-specific/linux/spl/default.nix
-+++ b/pkgs/os-specific/linux/spl/default.nix
-@@ -10,11 +10,12 @@ assert kernel != null;
- 
- stdenv.mkDerivation rec {
-   name = "spl-${version}-${kernel.version}";
-+  version = "0.7.9";
- 
-   src = fetchFromGitHub {
-     owner = "zfsonlinux";
-     repo = "spl";
--    rev = "spl-0.7.9";
-+    rev = "spl-${version}";
-     sha256 = "0540m1dv9jvrzk9kw61glg0h0cwj976mr9zb42y3nh17k47ywff0";
-   };
- 
+Attempted: tests.tor
+
+Partial log (click to expand)
+```
+client: exit status 1
+syncing
+client: running command: sync
+client: exit status 0
+test script finished in 8.53s
+cleaning up
+killing client (pid 609)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/ms7icvwrf9ck72p8y2yv3ah95rzxkv5d-vm-test-run-tor
+```
