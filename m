@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] eunomia-font: init at 0.200
-Date: Thu, 23 Aug 2018 21:12:13 +0000
-Message-ID: <45358.c415572653@nixpkgs.nixlore.dev>
+Date: Thu, 23 Aug 2018 21:12:14 +0000
+Message-ID: <45358.c415572657@nixpkgs.nixlore.dev>
 In-Reply-To: <45358@nixpkgs.nixlore.dev>
 References: <45358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45358#issuecomment-415572653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45358#issuecomment-415572657
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45358&attempt_id=4f18de1b-8e5c-491e-9699-6830b10dbba7)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45358&attempt_id=47bcb9f3-7aaf-4a65-850f-0d9c78b4459b)
 
 Attempted: eunomia, f5_6, ferrum, aileron, route159, penna, seshat, medio, tenderness
 
