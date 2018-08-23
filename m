@@ -1,22 +1,60 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tolstikh" <tolstikh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcre2: fetch src from HTTPS instead of FTP
-Date: Thu, 23 Aug 2018 15:08:36 +0000
-Message-ID: <45505.c415452938@nixpkgs.nixlore.dev>
-In-Reply-To: <45505@nixpkgs.nixlore.dev>
-References: <45505@nixpkgs.nixlore.dev>
+Subject: Cannot have OpenCV binding for python 2 and python 3 active at the same time
+Date: Thu, 23 Aug 2018 15:34:34 +0000
+Message-ID: <45506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45505#issuecomment-415452938
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45506
+X-GitHub-Login: tolstikh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45505&attempt_id=23fd63b6-0d1e-4bc3-94da-83fe3c7d4820)
+## Issue description
 
-Attempted: pcre2
+I would like to have python bindings accessible to Python 2 and Python3 at the same time.
 
-Partial log (click to expand)
+I can make the bindings work in Python 2 and Python 3 individually, but not at the same time.
+
+### Steps to reproduce
+expression:
 ```
-/nix/store/5pjbamrais8x81nxbaiz0hgx9292w3in-pcre2-10.31-bin
+with import <nixpkgs> {};
+stdenv.mkDerivation rec {
+  name = "env";
+  env = buildEnv { name = name; paths = buildInputs; };
+  buildInputs = [
+    python27
+    python27Packages.opencv3
+    python36
+    python36Packages.opencv3
+  ];
+}
 ```
+then run
+```
+$ nix-shell
+[nix-shell:~/env]$ python2 -c "import cv2"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ImportError: No module named cv2
+[nix-shell:~/env]$ python3 -c "import cv2"
+[nix-shell:~/env]$
+```
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.0-32-generic, Ubuntu, 16.04.5 LTS (Xenial Xerus)`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(user): `"nixpkgs-18.09pre147772.d1ae60cbad7"`
+ - nixpkgs: `/home/user/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45506
