@@ -1,32 +1,36 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] serd: 0.28.0-> 0.30.0
-Date: Thu, 23 Aug 2018 22:56:29 +0000
-Message-ID: <45525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] serd: 0.28.0-> 0.30.0
+Date: Thu, 23 Aug 2018 22:56:30 +0000
+Message-ID: <45525.patch.a2fb6c0dfa77@nixpkgs.nixlore.dev>
+In-Reply-To: <45525@nixpkgs.nixlore.dev>
+References: <45525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45525/commits/a2fb6c0dfa77f2e98208737774dd63814d339649
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/serd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45525
-base-commit: 8018df51f1f0840e242e28e349f55efed676a440
+diff --git a/pkgs/development/libraries/serd/default.nix b/pkgs/development/libraries/serd/default.nix
+index ac9183cffe9b..67e0ff31c8e5 100644
+--- a/pkgs/development/libraries/serd/default.nix
++++ b/pkgs/development/libraries/serd/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "serd-${version}";
+-  version = "0.28.0";
++  version = "0.30.0";
+ 
+   src = fetchurl {
+     url = "https://download.drobilla.net/${name}.tar.bz2";
+-    sha256 = "1v4ai4zyj1q3255nghicns9817jkwb3bh60ssprsjmnjfj41mwhx";
++    sha256 = "1yyfyvc6kwagi5w43ljp1bbjdvdpmgpds74lmjxycm91bkx0xyvf";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig python ];
