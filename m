@@ -1,38 +1,88 @@
-From: "mgeisler" <mgeisler@users.noreply.github.com>
+From: "Martin Geisler" <martin@geisler.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pythonPackages.pex: 1.2.7 -> 1.4.5
-Date: Thu, 23 Aug 2018 09:48:16 +0000
-Message-ID: <45497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pex: move definition to python-modules/pex
+Date: Thu, 23 Aug 2018 09:48:17 +0000
+Message-ID: <45497.patch.16047f93c0f2@nixpkgs.nixlore.dev>
+In-Reply-To: <45497@nixpkgs.nixlore.dev>
+References: <45497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45497/commits/16047f93c0f2f6c88690ade9854b0c286296d06a
 X-GitHub-Login: mgeisler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This packages a new version of pex and moves it to a top-level tool, similarly to how Pipenv is packaged.
-
-I'm not sure what the impact is of the move from `pkgs/top-level/python-packages.nix` to `pkgs/top-level/all-packages.nix`, but since pex is more of a command line tool than a Python library, the change makes sense to me :-) Please advice if this is bad for some reason or if there is followup work to be done!
-
-The packaging was tested locally on a MacOS machine and a Ubuntu VM. The packaging was also executed on a Hydra installation with the sandbox enabled.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] Ubuntu
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pex/default.nix            | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 25 +-----------------
+ 2 files changed, 27 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pex/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45497
-base-commit: e301589013e4f99dcb4fb7d0df00c3c7037c046e
+diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
+new file mode 100644
+index 000000000000..b5681e61aea1
+--- /dev/null
++++ b/pkgs/development/python-modules/pex/default.nix
+@@ -0,0 +1,26 @@
++{lib, buildPythonPackage, fetchPypi}:
++
++buildPythonPackage rec {
++  name = "pex-${version}";
++  version = "1.2.7";
++
++  src = fetchPypi {
++    pname  = "pex";
++    sha256 = "1m0gx9182w1dybkyjwwjyd6i87x2dzv252ks2fj8yn6avlcp5z4q";
++    inherit version;
++  };
++
++  prePatch = ''
++    substituteInPlace setup.py --replace 'SETUPTOOLS_REQUIREMENT,' '"setuptools"'
++  '';
++
++  # A few more dependencies I don't want to handle right now...
++  doCheck = false;
++
++  meta = {
++    description = "A library and tool for generating .pex (Python EXecutable) files";
++    homepage = "https://github.com/pantsbuild/pex";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ copumpkin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3ba335146ce3..c92576cd41e3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3707,30 +3707,7 @@ in {
+     };
+   };
+ 
+-  pex = buildPythonPackage rec {
+-    name = "pex-${version}";
+-    version = "1.2.7";
+-
+-    src = self.fetchPypi {
+-      pname  = "pex";
+-      sha256 = "1m0gx9182w1dybkyjwwjyd6i87x2dzv252ks2fj8yn6avlcp5z4q";
+-      inherit version;
+-    };
+-
+-    prePatch = ''
+-      substituteInPlace setup.py --replace 'SETUPTOOLS_REQUIREMENT,' '"setuptools"'
+-    '';
+-
+-    # A few more dependencies I don't want to handle right now...
+-    doCheck = false;
+-
+-    meta = {
+-      description = "A library and tool for generating .pex (Python EXecutable) files";
+-      homepage = "https://github.com/pantsbuild/pex";
+-      license = licenses.asl20;
+-      maintainers = with maintainers; [ copumpkin ];
+-    };
+-  };
++  pex = callPackage ../development/python-modules/pex { };
+ 
+   phpserialize = callPackage ../development/python-modules/phpserialize { };
+ 
