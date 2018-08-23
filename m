@@ -1,31 +1,32 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faustlive: init at 2017-12-05
-Date: Thu, 23 Aug 2018 19:15:33 +0000
-Message-ID: <45493.rc212426211@nixpkgs.nixlore.dev>
-In-Reply-To: <45493.patch.7ef0a74d1b80@nixpkgs.nixlore.dev>
-References: <45493@nixpkgs.nixlore.dev> <45493.patch.7ef0a74d1b80@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bats: 0.4.0 -> 1.1.0
+Date: Thu, 23 Aug 2018 19:15:48 +0000
+Message-ID: <45511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45493#discussion_r212426211
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45511
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/faust/faustlive.nix b/pkgs/applications/audio/faust/faustlive.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    src = fetchgit {
-> +        url = "git://github.com/grame-cncm/faustlive.git";
-> +        rev = "281fcb852dcd94f8c57ade1b2a7a3937542e1b2d";
-> +        sha256 = "0sw44yd9928rid9ib0b5mx2x129m7zljrayfm6jz6hrwdc5q3k9a";
-> +    };
-> +
-> +    meta = with stdenv.lib; {
-> +        description = "FaustLive is a standalone just-in-time Faust compiler";
+###### Motivation for this change
 
-No self-reference is needed in a small `description`. You can just rewrite it as
+###### Things done
 
-> A standalone just-in-time Faust compiler
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-(No ending period, as you already did).
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45511
+base-commit: c230f56f4849bcaaeeed22a63a7c37758cad2e92
