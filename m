@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] eunomia-font: init at 0.200
-Date: Thu, 23 Aug 2018 21:12:14 +0000
-Message-ID: <45358.c415572657@nixpkgs.nixlore.dev>
-In-Reply-To: <45358@nixpkgs.nixlore.dev>
-References: <45358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor: fix build by upgrading openssl
+Date: Thu, 23 Aug 2018 21:12:26 +0000
+Message-ID: <45513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45358#issuecomment-415572657
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45513
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45358&attempt_id=47bcb9f3-7aaf-4a65-850f-0d9c78b4459b)
+One test segfaulted with openssl_1_0_x. openssl_1_1 seems to work fine.
+As libevent still uses openssl_1_0_x we disable ssl support there to
+avoid having to different ssl versions linked into tor. Longterm it
+would be a better solution to upgrade openssl also in libevent. But this
+would require more testing/time as we have many dependent packages of
+libevent and we would probably need turn to on openssl 1.1 by default
+globally. After all libevent is rather small compared to tor.
 
-Attempted: eunomia, f5_6, ferrum, aileron, route159, penna, seshat, medio, tenderness
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-  inflating: /nix/store/yc429q010vq0qnvv8jjar7vf7jmqxgi3-route159-font-1.10/share/fonts/opentype/route159/Route159-UltraLightItalic.otf
-/nix/store/78ylai83mmshqdhzfh6n6r20h6b4kr6w-eunomia-font-0.200
-/nix/store/90hw3qfv4iy951sch6hp1agv9s9nkjjs-f5_6-font-0.110
-/nix/store/4vb6dk0iwsvaks147awyyf5a4mmmwrq3-ferrum-font-0.200
-/nix/store/hzncrdx20mcfnx901q14crshzdffsxzb-aileron-font-0.102
-/nix/store/yc429q010vq0qnvv8jjar7vf7jmqxgi3-route159-font-1.10
-/nix/store/xbsp217n9zs329cpmy035ysl9212jxdy-penna-font-0.10
-/nix/store/8xr0y18q6p0ani5a1cvn6cbnx829aa6i-seshat-font-0.100
-/nix/store/j0mvh6f6bkhy4jsw19jdizpfkhyyzssq-medio-font-0.200
-/nix/store/pywndlibqpz5nzawhvijhfv6af8w9idl-tenderness-font-0.601
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45513
+base-commit: af5b528c9577f0fd6ce311fc68727eb1815b1422
