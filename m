@@ -1,23 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vim_configurable: fix darwin build with guiSupport
-Date: Thu, 23 Aug 2018 17:49:05 +0000
-Message-ID: <45352.rc212399419@nixpkgs.nixlore.dev>
-In-Reply-To: <45352.patch.cfc3d7c9181f@nixpkgs.nixlore.dev>
-References: <45352@nixpkgs.nixlore.dev> <45352.patch.cfc3d7c9181f@nixpkgs.nixlore.dev>
+Subject: Re: Derivations with dead download links
+Date: Thu, 23 Aug 2018 17:49:39 +0000
+Message-ID: <45076.c415509258@nixpkgs.nixlore.dev>
+In-Reply-To: <45076@nixpkgs.nixlore.dev>
+References: <45076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45352#discussion_r212399419
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45076#issuecomment-415509258
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9682,6 +9682,10 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) AppKit Cocoa;
->    };
->  
-> +  gtk3-x11 = gtk3.override {
-> +    x11Support = true;
-
-Can you maybe add a comment that is for macOS where by default gtk3 uses Cocoa (?) instead of x11?
+Of course, GitHub notifies about the reopening, but not about the description change, so it looks like a mistake. Writing a reopen-message with the package names could be nice…
