@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faustlive: init at 2017-12-05
-Date: Thu, 23 Aug 2018 21:17:31 +0000
-Message-ID: <45493.r149054146@nixpkgs.nixlore.dev>
-In-Reply-To: <45493@nixpkgs.nixlore.dev>
-References: <45493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arangodb: 3.3.12 -> 3.3.14
+Date: Thu, 23 Aug 2018 21:18:05 +0000
+Message-ID: <45272.merged.1535059085@nixpkgs.nixlore.dev>
+In-Reply-To: <45272@nixpkgs.nixlore.dev>
+References: <45272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45493#pullrequestreview-149054146
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45272
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 3852e136b0c4aa2ebaf453219c7763500fcd7248.
