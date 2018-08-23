@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtcreator: enable on aarch64 and armv7
-Date: Thu, 23 Aug 2018 18:50:07 +0000
-Message-ID: <45312.c415528616@nixpkgs.nixlore.dev>
-In-Reply-To: <45312@nixpkgs.nixlore.dev>
-References: <45312@nixpkgs.nixlore.dev>
+Subject: Re: Not work nftable on linux kernel 4.17
+Date: Thu, 23 Aug 2018 18:51:12 +0000
+Message-ID: <45483.c415528940@nixpkgs.nixlore.dev>
+In-Reply-To: <45483@nixpkgs.nixlore.dev>
+References: <45483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45312#issuecomment-415528616
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45483#issuecomment-415528940
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, I'm sorry for the mistake, thanks.
+@Mic92 not worked in 4.18.4
