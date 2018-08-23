@@ -1,27 +1,25 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] radare2: 2.7.0 -> 2.8.0, radare2-cutter: 1.6 -> 1.7, refactor
-Date: Thu, 23 Aug 2018 09:25:25 +0000
-Message-ID: <44650.rc212240327@nixpkgs.nixlore.dev>
-In-Reply-To: <44650.patch.36d8beb426a1@nixpkgs.nixlore.dev>
-References: <44650@nixpkgs.nixlore.dev> <44650.patch.36d8beb426a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nix-repl: Remove"
+Date: Thu, 23 Aug 2018 22:20:50 +0000
+Message-ID: <44903.c415589620@nixpkgs.nixlore.dev>
+In-Reply-To: <44903@nixpkgs.nixlore.dev>
+References: <44903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44650#discussion_r212240327
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44903#issuecomment-415589620
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/radare2/update.py b/pkgs/development/tools/analysis/radare2/update.py
-> @@ -18,50 +20,107 @@ def sh(*args: str) -> str:
-> [...]
->          release = json.load(response)  # type: ignore
-> -    version = release["tag_name"]
-> -    with tempfile.TemporaryDirectory() as dirname:
-> +    return release["tag_name"]
-> +
-> +
-> +def get_r2_cutter_rev() -> str:
-> +    url = "https://api.github.com/repos/radareorg/cutter/contents/"
+Can we merge this? This change is in unstable now, and I'm getting
 
-This should be the current version of cutter not the latest. I probably need to fix this in future.
+```
+error: undefined variable 'nix-repl' at /home/infinisil/cfg/config/new-modules/console.nix:35:7
+(use '--show-trace' to show detailed location information)
+error: unable to build all machine configurations
+```
+
+Now because I know what's going on and know that there's `nix repl` too, I know what to do, but I doubt that's the case for everybody.
+
+I can also open a PR to change it to a `throw` if that's preferred
