@@ -1,34 +1,36 @@
-From: "zsedem" <zsedem@users.noreply.github.com>
+From: "Adam Oliver Zsigmond" <azsigmond@hiya.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postman: 6.1.4 -> 6.2.5
-Date: Thu, 23 Aug 2018 10:27:04 +0000
-Message-ID: <45498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postman: 6.1.4 -> 6.2.5
+Date: Thu, 23 Aug 2018 10:27:05 +0000
+Message-ID: <45498.patch.29b92e9cb0bb@nixpkgs.nixlore.dev>
+In-Reply-To: <45498@nixpkgs.nixlore.dev>
+References: <45498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45498/commits/29b92e9cb0bbc3f946c78fcc23067daaaa747e9f
 X-GitHub-Login: zsedem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-I needed some configuration value available in newest version
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/web/postman/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45498
-base-commit: 74d1acd762798ac4b29ac18b6eaec27e01c85877
+diff --git a/pkgs/development/web/postman/default.nix b/pkgs/development/web/postman/default.nix
+index 277c53b26e62..0c8daaee6ef1 100644
+--- a/pkgs/development/web/postman/default.nix
++++ b/pkgs/development/web/postman/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "postman-${version}";
+-  version = "6.1.4";
++  version = "6.2.5";
+ 
+   src = fetchurl {
+     url = "https://dl.pstmn.io/download/version/${version}/linux64";
+-    sha256 = "2f93a860f87d842c0e0433b55cd7c46e04d1d20c0adcae8680332585dffd86eb";
++    sha256 = "9fd52b4c4ac744d3c70f28e39dbfeda3d03a8640c562e82e3744c2f9d0f8ade1";
+     name = "${name}.tar.gz";
+   };
+ 
