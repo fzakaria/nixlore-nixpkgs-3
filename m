@@ -1,34 +1,32 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pcre2: fetch src from HTTPS instead of FTP
-Date: Thu, 23 Aug 2018 14:55:17 +0000
-Message-ID: <45505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pcre2: fetch src from HTTPS instead of FTP
+Date: Thu, 23 Aug 2018 14:55:18 +0000
+Message-ID: <45505.patch.4e65df60d96e@nixpkgs.nixlore.dev>
+In-Reply-To: <45505@nixpkgs.nixlore.dev>
+References: <45505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45505/commits/4e65df60d96e17ba604bb7f834349b1b2627f83d
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Same change as in https://github.com/NixOS/nixpkgs/pull/44828, for the same reasons.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/pcre2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45505
-base-commit: 0d80f9659c7cda766a5309f74378aba7d4f9a304
+diff --git a/pkgs/development/libraries/pcre2/default.nix b/pkgs/development/libraries/pcre2/default.nix
+index 49357a5970c0..bbc4dfae86cf 100644
+--- a/pkgs/development/libraries/pcre2/default.nix
++++ b/pkgs/development/libraries/pcre2/default.nix
+@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
+   name = "pcre2-${version}";
+   version = "10.31";
+   src = fetchurl {
+-    url = "ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/${name}.tar.bz2";
++    url = "https://ftp.pcre.org/pub/pcre/${name}.tar.bz2";
+     sha256 = "1b389pzw91k1hzydsh4smdsxyppwz4pv74m3nrvy8rda0j3m6zg0";
+   };
+ 
