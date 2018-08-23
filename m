@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synthv1: 0.9.0 -> 0.9.2
-Date: Thu, 23 Aug 2018 22:45:06 +0000
-Message-ID: <45517.c415594665@nixpkgs.nixlore.dev>
-In-Reply-To: <45517@nixpkgs.nixlore.dev>
-References: <45517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drumkv1: 0.9.0 -> 0.9.2
+Date: Thu, 23 Aug 2018 22:45:23 +0000
+Message-ID: <45519.c415594716@nixpkgs.nixlore.dev>
+In-Reply-To: <45519@nixpkgs.nixlore.dev>
+References: <45519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45517#issuecomment-415594665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45519#issuecomment-415594716
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45517&attempt_id=54e1792e-41a9-4614-8f0f-f0c7fd578aad)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45519&attempt_id=1cd6808b-98bd-4e76-b552-09b3b6306dc4)
 
-Attempted: synthv1
+Attempted: drumkv1
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/5lv352q9xal5aiyr2qaz18hfhkxwfc0s-synthv1-0.9.2/lib/libsynthv1_ui.so.0.9.2
-shrinking /nix/store/5lv352q9xal5aiyr2qaz18hfhkxwfc0s-synthv1-0.9.2/lib/libsynthv1.so.0.9.2
-gzipping man pages under /nix/store/5lv352q9xal5aiyr2qaz18hfhkxwfc0s-synthv1-0.9.2/share/man/
-/nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip is /nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip
-stripping (with command /nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip and flags -S) in /nix/store/5lv352q9xal5aiyr2qaz18hfhkxwfc0s-synthv1-0.9.2/lib  /nix/store/5lv352q9xal5aiyr2qaz18hfhkxwfc0s-synthv1-0.9.2/bin
-patching script interpreter paths in /nix/store/5lv352q9xal5aiyr2qaz18hfhkxwfc0s-synthv1-0.9.2
-checking for references to /build in /nix/store/5lv352q9xal5aiyr2qaz18hfhkxwfc0s-synthv1-0.9.2...
+shrinking /nix/store/sly7crb7s44ill8i9h14vpbddknrpk78-drumkv1-0.9.2/lib/libdrumkv1.so.0.9.2
+shrinking /nix/store/sly7crb7s44ill8i9h14vpbddknrpk78-drumkv1-0.9.2/lib/libdrumkv1_ui.so.0.9.2
+shrinking /nix/store/sly7crb7s44ill8i9h14vpbddknrpk78-drumkv1-0.9.2/bin/drumkv1_jack
+gzipping man pages under /nix/store/sly7crb7s44ill8i9h14vpbddknrpk78-drumkv1-0.9.2/share/man/
+/nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip is /nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip
+stripping (with command /nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip and flags -S) in /nix/store/sly7crb7s44ill8i9h14vpbddknrpk78-drumkv1-0.9.2/lib  /nix/store/sly7crb7s44ill8i9h14vpbddknrpk78-drumkv1-0.9.2/bin
+patching script interpreter paths in /nix/store/sly7crb7s44ill8i9h14vpbddknrpk78-drumkv1-0.9.2
+checking for references to /build in /nix/store/sly7crb7s44ill8i9h14vpbddknrpk78-drumkv1-0.9.2...
 postPatchMkspecs
-postPatchMkspecs
-/nix/store/5lv352q9xal5aiyr2qaz18hfhkxwfc0s-synthv1-0.9.2
+/nix/store/sly7crb7s44ill8i9h14vpbddknrpk78-drumkv1-0.9.2
 ```
