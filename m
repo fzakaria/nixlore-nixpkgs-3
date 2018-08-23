@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] padthv1: 0.9.0 -> 0.9.2
-Date: Thu, 23 Aug 2018 22:53:41 +0000
-Message-ID: <45520.c415596769@nixpkgs.nixlore.dev>
-In-Reply-To: <45520@nixpkgs.nixlore.dev>
-References: <45520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vim_configurable: fix darwin build with guiSupport
+Date: Thu, 23 Aug 2018 22:54:10 +0000
+Message-ID: <45352.c415596876@nixpkgs.nixlore.dev>
+In-Reply-To: <45352@nixpkgs.nixlore.dev>
+References: <45352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45520#issuecomment-415596769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45352#issuecomment-415596876
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45520&attempt_id=883e96b5-68cb-4fa3-9bf8-de113e968c6e)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45352&attempt_id=c20fee64-ebfe-4e07-9597-a67bcfa9c75c)
 
-Attempted: padthv1
+Attempted: vim_configurable
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/v3i6jkilfgc3vzwkrdv5lsp8kvjd9siz-padthv1-0.9.2/lib/lv2/padthv1.lv2/padthv1.so
-shrinking /nix/store/v3i6jkilfgc3vzwkrdv5lsp8kvjd9siz-padthv1-0.9.2/lib/libpadthv1_ui.so.0.9.2
-shrinking /nix/store/v3i6jkilfgc3vzwkrdv5lsp8kvjd9siz-padthv1-0.9.2/lib/libpadthv1.so.0.9.2
-gzipping man pages under /nix/store/v3i6jkilfgc3vzwkrdv5lsp8kvjd9siz-padthv1-0.9.2/share/man/
-/nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip is /nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip
-stripping (with command /nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip and flags -S) in /nix/store/v3i6jkilfgc3vzwkrdv5lsp8kvjd9siz-padthv1-0.9.2/lib  /nix/store/v3i6jkilfgc3vzwkrdv5lsp8kvjd9siz-padthv1-0.9.2/bin
-patching script interpreter paths in /nix/store/v3i6jkilfgc3vzwkrdv5lsp8kvjd9siz-padthv1-0.9.2
-checking for references to /build in /nix/store/v3i6jkilfgc3vzwkrdv5lsp8kvjd9siz-padthv1-0.9.2...
-postPatchMkspecs
-/nix/store/v3i6jkilfgc3vzwkrdv5lsp8kvjd9siz-padthv1-0.9.2
+/nix/store/khgylr5gmp4fq8219c3j37a8zsxpsnsd-vim_configurable-8.1.0146/bin/.gvimtutor-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/9hsgp158m12qi4dsvz6x6dxy5rkiind9-bash-4.4-p23/bin/sh"
+/nix/store/khgylr5gmp4fq8219c3j37a8zsxpsnsd-vim_configurable-8.1.0146/share/vim/vim81/tools/vimspell.sh: interpreter directive changed from "/bin/sh" to "/nix/store/9hsgp158m12qi4dsvz6x6dxy5rkiind9-bash-4.4-p23/bin/sh"
+/nix/store/khgylr5gmp4fq8219c3j37a8zsxpsnsd-vim_configurable-8.1.0146/share/vim/vim81/tools/vimm: interpreter directive changed from "/bin/sh" to "/nix/store/9hsgp158m12qi4dsvz6x6dxy5rkiind9-bash-4.4-p23/bin/sh"
+/nix/store/khgylr5gmp4fq8219c3j37a8zsxpsnsd-vim_configurable-8.1.0146/share/vim/vim81/tools/ref: interpreter directive changed from "/bin/sh" to "/nix/store/9hsgp158m12qi4dsvz6x6dxy5rkiind9-bash-4.4-p23/bin/sh"
+basename: invalid option -- 'w'
+Try 'basename --help' for more information.
+/nix/store/khgylr5gmp4fq8219c3j37a8zsxpsnsd-vim_configurable-8.1.0146/share/vim/vim81/tools/demoserver.py: interpreter directive changed from "/usr/bin/python" to "/nix/store/45d25r4g15j2kmblgyhnd9v03p04fwfg-python-2.7.15/bin/python"
+/nix/store/khgylr5gmp4fq8219c3j37a8zsxpsnsd-vim_configurable-8.1.0146/share/vim/vim81/macros/less.sh: interpreter directive changed from "/bin/sh" to "/nix/store/9hsgp158m12qi4dsvz6x6dxy5rkiind9-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/khgylr5gmp4fq8219c3j37a8zsxpsnsd-vim_configurable-8.1.0146...
+/nix/store/khgylr5gmp4fq8219c3j37a8zsxpsnsd-vim_configurable-8.1.0146
 ```
