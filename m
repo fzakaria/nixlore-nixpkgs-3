@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerabilities in ghostscript and imagemagick
-Date: Thu, 23 Aug 2018 11:33:58 +0000
-Message-ID: <45458.c415383510@nixpkgs.nixlore.dev>
-In-Reply-To: <45458@nixpkgs.nixlore.dev>
-References: <45458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postman: 6.1.4 -> 6.2.5
+Date: Thu, 23 Aug 2018 11:35:00 +0000
+Message-ID: <45498.merged.1535024100@nixpkgs.nixlore.dev>
+In-Reply-To: <45498@nixpkgs.nixlore.dev>
+References: <45498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45458#issuecomment-415383510
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45498
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I guess bottlenecking all the external access through a compatibility layer that is replaced with `return 0;` when `-dSAFER` is specified might work in the long term, but without familiarity with the codebase I cannot say if it is a lot of work or a huge amount of work.
+Merged into master as b0fe3c4b515f06baa3aeb8d764e693d588e9944e.
