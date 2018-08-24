@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/matrix-synapse: fix test
-Date: Fri, 24 Aug 2018 18:57:12 +0000
-Message-ID: <45596.c415851529@nixpkgs.nixlore.dev>
-In-Reply-To: <45596@nixpkgs.nixlore.dev>
-References: <45596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e2fsprogs: 1.44.3 -> 1.44.4
+Date: Fri, 24 Aug 2018 18:58:07 +0000
+Message-ID: <45602.c415851763@nixpkgs.nixlore.dev>
+In-Reply-To: <45602@nixpkgs.nixlore.dev>
+References: <45602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45596#issuecomment-415851529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45602#issuecomment-415851763
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45596&attempt_id=54a1978f-a761-42c7-a065-b501f0c61e37)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45602&attempt_id=a2eaecd4-4009-4632-a501-7c7e5c6f6ed4)
 
-Attempted: tests.matrix-synapse
+Attempted: e2fsprogs
 
 Partial log (click to expand)
 ```
-serversqlite# [  267.727708] synapse[788]: synapse.storage.background_updates: [] Adding index access_tokens_device_id to access_tokens
-serversqlite# [  267.749789] synapse[788]: synapse.storage.background_updates: [] Updating u'access_tokens_device_index'. Updated 1 items in 34ms. (total_rate=None/ms, current_rate=None/ms, total_updated=0, batch_size=100)
-serversqlite: exit status 0
-test script finished in 272.74s
-cleaning up
-killing serverpostgres (pid 631)
-killing serversqlite (pid 643)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/mlkzsx2svhcfzi57a8i5ljb6m4m0z1as-vm-test-run-matrix-synapse
+shrinking RPATHs of ELF executables and libraries in /nix/store/gkyz0p86nm2a7hsl363l4mrfaagzqbpd-e2fsprogs-1.44.4-man
+gzipping man pages under /nix/store/gkyz0p86nm2a7hsl363l4mrfaagzqbpd-e2fsprogs-1.44.4-man/share/man/
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/gkyz0p86nm2a7hsl363l4mrfaagzqbpd-e2fsprogs-1.44.4-man
+checking for references to /build in /nix/store/gkyz0p86nm2a7hsl363l4mrfaagzqbpd-e2fsprogs-1.44.4-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/m9jc521ihxqr0i80vmxah2pzkilcirdd-e2fsprogs-1.44.4-info
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/m9jc521ihxqr0i80vmxah2pzkilcirdd-e2fsprogs-1.44.4-info
+checking for references to /build in /nix/store/m9jc521ihxqr0i80vmxah2pzkilcirdd-e2fsprogs-1.44.4-info...
+/nix/store/yck6xb7kdksrdmlcd0k5bld6x1gsajsq-e2fsprogs-1.44.4-bin
 ```
