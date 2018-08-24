@@ -1,17 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.pex: 1.2.7 -> 1.4.5
-Date: Fri, 24 Aug 2018 15:40:36 +0000
-Message-ID: <45497.c415798024@nixpkgs.nixlore.dev>
-In-Reply-To: <45497@nixpkgs.nixlore.dev>
-References: <45497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundlerApp: take buildInputs
+Date: Fri, 24 Aug 2018 15:49:58 +0000
+Message-ID: <45435.c415800729@nixpkgs.nixlore.dev>
+In-Reply-To: <45435@nixpkgs.nixlore.dev>
+References: <45435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45497#issuecomment-415798024
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45435#issuecomment-415800729
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes otherwise pantsbuild might break because no dependencies from pex to pantsbuild are propagated: https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/python-packages.nix#L66
-
-@FRidh would it make sense to have also a `buildPythonApplication` variant of the same package that does not propagate dependencies?
+> anonymous function at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/eval-1-lassulus.ewr1.nix.ci/pkgs/build-support/buildenv/default.nix:8:2 called with unexpected argument 'propagatedNativeBuildInputs', at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/eval-1-lassulus.ewr1.nix.ci/lib/customisation.nix:69:12
