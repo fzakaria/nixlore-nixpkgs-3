@@ -1,22 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libyaml: 0.1.7 -> 0.2.1
-Date: Fri, 24 Aug 2018 10:40:00 +0000
-Message-ID: <45560.c415722373@nixpkgs.nixlore.dev>
-In-Reply-To: <45560@nixpkgs.nixlore.dev>
-References: <45560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome3.gconf: re-add as a pointer to the removal PR
+Date: Fri, 24 Aug 2018 10:55:00 +0000
+Message-ID: <45571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45560#issuecomment-415722373
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45571
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45560&attempt_id=c779b6d9-6b76-46b4-bce4-3d93071011ee)
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/43268 removed GConf from GNOME 3 package set, let’s add an error for a little while to save people digging through the commit log.
 
-Attempted: libyaml
+###### Things done
 
-Partial log (click to expand)
-```
-/nix/store/f77l9nxln2zf6kmkfyls8bjnr6b1ka89-libyaml-0.2.1
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45571
+base-commit: 1b2cc51031a6334dcd8934e0584dd7b594217b85
