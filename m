@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parallel: 20180722 -> 20180822
-Date: Fri, 24 Aug 2018 06:41:58 +0000
-Message-ID: <45548.c415666907@nixpkgs.nixlore.dev>
-In-Reply-To: <45548@nixpkgs.nixlore.dev>
-References: <45548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidgin-sipe: 1.23.2 -> 1.23.3
+Date: Fri, 24 Aug 2018 06:43:59 +0000
+Message-ID: <45547.c415667284@nixpkgs.nixlore.dev>
+In-Reply-To: <45547@nixpkgs.nixlore.dev>
+References: <45547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45548#issuecomment-415666907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45547#issuecomment-415667284
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45548&attempt_id=fdf3757a-9afb-46c1-bbcb-b7e7c9f61280)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45547&attempt_id=5d56e9ce-794c-4e59-bcda-840d5827acd2)
 
-Attempted: parallel
+Attempted: pidgin-sipe
 
 Partial log (click to expand)
 ```
-/nix/store/3g5x0akrw1mp1mlni5zxc3ay17vjyzk2-parallel-20180822/bin/.parallel-wrapped: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/vnzim0vq77xybp501l6mf6idlnqcs07z-perl-5.28.0/bin/perl"
-/nix/store/3g5x0akrw1mp1mlni5zxc3ay17vjyzk2-parallel-20180822/bin/env_parallel.sh: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/9hsgp158m12qi4dsvz6x6dxy5rkiind9-bash-4.4-p23/bin/sh"
-/nix/store/3g5x0akrw1mp1mlni5zxc3ay17vjyzk2-parallel-20180822/bin/env_parallel.bash: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/9hsgp158m12qi4dsvz6x6dxy5rkiind9-bash-4.4-p23/bin/bash"
-/nix/store/3g5x0akrw1mp1mlni5zxc3ay17vjyzk2-parallel-20180822/bin/env_parallel: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/9hsgp158m12qi4dsvz6x6dxy5rkiind9-bash-4.4-p23/bin/bash"
-/nix/store/3g5x0akrw1mp1mlni5zxc3ay17vjyzk2-parallel-20180822/bin/parset: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/9hsgp158m12qi4dsvz6x6dxy5rkiind9-bash-4.4-p23/bin/bash"
-/nix/store/3g5x0akrw1mp1mlni5zxc3ay17vjyzk2-parallel-20180822/bin/parcat: interpreter directive changed from "/usr/bin/perl" to "/nix/store/vnzim0vq77xybp501l6mf6idlnqcs07z-perl-5.28.0/bin/perl"
-/nix/store/3g5x0akrw1mp1mlni5zxc3ay17vjyzk2-parallel-20180822/bin/niceload: interpreter directive changed from "/usr/bin/perl -w" to "/nix/store/vnzim0vq77xybp501l6mf6idlnqcs07z-perl-5.28.0/bin/perl -w"
-/nix/store/3g5x0akrw1mp1mlni5zxc3ay17vjyzk2-parallel-20180822/bin/sql: interpreter directive changed from "/usr/bin/perl -w" to "/nix/store/vnzim0vq77xybp501l6mf6idlnqcs07z-perl-5.28.0/bin/perl -w"
-checking for references to /build in /nix/store/3g5x0akrw1mp1mlni5zxc3ay17vjyzk2-parallel-20180822...
-/nix/store/3g5x0akrw1mp1mlni5zxc3ay17vjyzk2-parallel-20180822
+146505947      4 -rw-r--r--   1  nixbld   nixbld        456 Aug 24 06:43 /nix/store/jzh8v47axs6fgdqky1nx37fc2xv4jws1-pidgin-sipe-1.23.3/share/appdata/pidgin-sipe.metainfo.xml
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/jzh8v47axs6fgdqky1nx37fc2xv4jws1-pidgin-sipe-1.23.3
+shrinking /nix/store/jzh8v47axs6fgdqky1nx37fc2xv4jws1-pidgin-sipe-1.23.3/lib/purple-2/libsipe.so
+/nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip is /nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip
+stripping (with command /nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip and flags -S) in /nix/store/jzh8v47axs6fgdqky1nx37fc2xv4jws1-pidgin-sipe-1.23.3/lib
+patching script interpreter paths in /nix/store/jzh8v47axs6fgdqky1nx37fc2xv4jws1-pidgin-sipe-1.23.3
+checking for references to /build in /nix/store/jzh8v47axs6fgdqky1nx37fc2xv4jws1-pidgin-sipe-1.23.3...
+/nix/store/jzh8v47axs6fgdqky1nx37fc2xv4jws1-pidgin-sipe-1.23.3
 ```
