@@ -1,15 +1,31 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] s4cmd: 2.0.1 -> 2.1.0
-Date: Fri, 24 Aug 2018 03:05:55 +0000
-Message-ID: <45536.c415637296@nixpkgs.nixlore.dev>
+Date: Fri, 24 Aug 2018 03:05:59 +0000
+Message-ID: <45536.c415637303@nixpkgs.nixlore.dev>
 In-Reply-To: <45536@nixpkgs.nixlore.dev>
 References: <45536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45536#issuecomment-415637296
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45536#issuecomment-415637303
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM :+1:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45536&attempt_id=c6dcc6bd-6557-405c-9d7a-7b64bcfbc07c)
+
+Attempted: s4cmd
+
+Partial log (click to expand)
+```
+Successfully installed s4cmd-2.1.0
+/build/s4cmd-2.1.0
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/5n3x2y36znhfmc57hs1l12bsdw0084a9-s4cmd-2.1.0
+/nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip is /nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip
+stripping (with command /nix/store/8wl4dykwswy42wxj671b6k7vk2ydxg86-binutils-2.30/bin/strip and flags -S) in /nix/store/5n3x2y36znhfmc57hs1l12bsdw0084a9-s4cmd-2.1.0/lib  /nix/store/5n3x2y36znhfmc57hs1l12bsdw0084a9-s4cmd-2.1.0/bin
+patching script interpreter paths in /nix/store/5n3x2y36znhfmc57hs1l12bsdw0084a9-s4cmd-2.1.0
+checking for references to /build in /nix/store/5n3x2y36znhfmc57hs1l12bsdw0084a9-s4cmd-2.1.0...
+wrapping `/nix/store/5n3x2y36znhfmc57hs1l12bsdw0084a9-s4cmd-2.1.0/bin/s4cmd.py'...
+/nix/store/5n3x2y36znhfmc57hs1l12bsdw0084a9-s4cmd-2.1.0
+```
