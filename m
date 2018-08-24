@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hamlib: 3.2 -> 3.3
-Date: Fri, 24 Aug 2018 11:45:11 +0000
-Message-ID: <45577.c415735184@nixpkgs.nixlore.dev>
-In-Reply-To: <45577@nixpkgs.nixlore.dev>
-References: <45577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.menhir: 20170712 -> 20180530
+Date: Fri, 24 Aug 2018 11:46:53 +0000
+Message-ID: <45566.c415735508@nixpkgs.nixlore.dev>
+In-Reply-To: <45566@nixpkgs.nixlore.dev>
+References: <45566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45577#issuecomment-415735184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45566#issuecomment-415735508
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45577&attempt_id=2ee26cc4-ed7f-4118-9746-b24fd71cf73c)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45566&attempt_id=23efc8e9-6c37-47d7-8397-06b3ed88741a)
 
-Attempted: hamlib
+Attempted: reason
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/cwh2mvxicqrpmcndmvrpn38bizh874fz-hamlib-3.3/lib/tcl/Hamlib/hamlibtcl-3.3.so
-shrinking /nix/store/cwh2mvxicqrpmcndmvrpn38bizh874fz-hamlib-3.3/lib/libhamlib++.so.2.1.3
-shrinking /nix/store/cwh2mvxicqrpmcndmvrpn38bizh874fz-hamlib-3.3/lib/python2.7/site-packages/_Hamlib.so
-shrinking /nix/store/cwh2mvxicqrpmcndmvrpn38bizh874fz-hamlib-3.3/lib/perl5/site_perl/5.28.0/x86_64-linux-thread-multi/auto/Hamlib/Hamlib.so
-shrinking /nix/store/cwh2mvxicqrpmcndmvrpn38bizh874fz-hamlib-3.3/lib/libhamlib.so.2.1.3
-gzipping man pages under /nix/store/cwh2mvxicqrpmcndmvrpn38bizh874fz-hamlib-3.3/share/man/
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/cwh2mvxicqrpmcndmvrpn38bizh874fz-hamlib-3.3/lib  /nix/store/cwh2mvxicqrpmcndmvrpn38bizh874fz-hamlib-3.3/bin
-patching script interpreter paths in /nix/store/cwh2mvxicqrpmcndmvrpn38bizh874fz-hamlib-3.3
-checking for references to /build in /nix/store/cwh2mvxicqrpmcndmvrpn38bizh874fz-hamlib-3.3...
+make[3]: *** [../OCamlMakefile:792: byte-code-library] Error 2
+make[3]: Leaving directory '/build/opam-1.2.2/src_ext'
+make[2]: *** [../OCamlMakefile:1227: subproj_extlib] Error 2
+make[2]: Leaving directory '/build/opam-1.2.2/src_ext'
+make[1]: *** [Makefile:39: build] Error 2
+make[1]: Leaving directory '/build/opam-1.2.2/src_ext'
+make: *** [Makefile:29: lib-ext] Error 2
+builder for '/nix/store/64jbf424i0rk6jfxr1bs7kwbk0n3mgl4-opam-1.2.2.drv' failed with exit code 2
+cannot build derivation '/nix/store/jjqa1nibbycq8vhpnbs712v5fqb7718a-ocaml-reason-3.3.3.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/jjqa1nibbycq8vhpnbs712v5fqb7718a-ocaml-reason-3.3.3.drv' failed
 ```
