@@ -1,29 +1,38 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] verasco: mark as broken
-Date: Fri, 24 Aug 2018 10:09:35 +0000
-Message-ID: <45566.patch.883b896c2963@nixpkgs.nixlore.dev>
-In-Reply-To: <45566@nixpkgs.nixlore.dev>
-References: <45566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] certmgr: Add patch for optional trust of self-signed certificates at remote cfssl apiserver
+Date: Fri, 24 Aug 2018 10:10:18 +0000
+Message-ID: <45567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45566/commits/883b896c2963f3a4d59a31b406d1ffd88cc087b5
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45567
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/verasco/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/analysis/verasco/default.nix b/pkgs/development/tools/analysis/verasco/default.nix
-index 7f623e72dc31..448a9f480ec6 100644
---- a/pkgs/development/tools/analysis/verasco/default.nix
-+++ b/pkgs/development/tools/analysis/verasco/default.nix
-@@ -47,5 +47,6 @@ stdenv.mkDerivation rec {
-     maintainers = with stdenv.lib.maintainers; [ vbgl ];
-     license = stdenv.lib.licenses.unfree;
-     platforms = with stdenv.lib.platforms; darwin ++ linux;
-+    broken = true; # 2018-08-24
-   };
- }
+Without this patch, it is not possible to use a self-signed certificate for a remote cfssl server without certmgr rejecting the cert as untrusted. 
+
+This patch allows for the user to configure (optionally) a trusted CA-cert as part of any certmgr cert-spec.
+
+See also: https://github.com/cloudflare/certmgr/pull/51
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45567
+base-commit: 79e699096d949d50d70e266b6964f9200f236b82
