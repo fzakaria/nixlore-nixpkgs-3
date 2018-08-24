@@ -1,27 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vk-messenger: init
-Date: Fri, 24 Aug 2018 20:09:39 +0000
-Message-ID: <45605.rc212742331@nixpkgs.nixlore.dev>
-In-Reply-To: <45605.patch.f086c4bb339e@nixpkgs.nixlore.dev>
-References: <45605@nixpkgs.nixlore.dev> <45605.patch.f086c4bb339e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] charybdis: 4.1 -> 4.1.1
+Date: Fri, 24 Aug 2018 20:12:11 +0000
+Message-ID: <45606.c415869900@nixpkgs.nixlore.dev>
+In-Reply-To: <45606@nixpkgs.nixlore.dev>
+References: <45606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45605#discussion_r212742331
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45606#issuecomment-415869900
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/vk-messenger/default.nix b/pkgs/applications/networking/instant-messengers/vk-messenger/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    cp -r --parents share/applications $out
-> +    cp -r --parents share/pixmaps $out
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Simple and Convenient Messaging App for VK";
-> +    homepage = https://vk.com/messenger;
-> +    license = licenses.free;
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45606&attempt_id=0c8c3d7d-206e-4894-acb6-286953ef30bf)
 
-You sure?
+Attempted: charybdis
+
+Partial log (click to expand)
+```
+shrinking /nix/store/2rbp0lfgjllrp8sacqg56qmvbki5nlld-charybdis-4.1.1/bin/charybdis
+shrinking /nix/store/2rbp0lfgjllrp8sacqg56qmvbki5nlld-charybdis-4.1.1/bin/charybdis-mkfingerprint
+shrinking /nix/store/2rbp0lfgjllrp8sacqg56qmvbki5nlld-charybdis-4.1.1/bin/bantool
+shrinking /nix/store/2rbp0lfgjllrp8sacqg56qmvbki5nlld-charybdis-4.1.1/bin/authd
+shrinking /nix/store/2rbp0lfgjllrp8sacqg56qmvbki5nlld-charybdis-4.1.1/bin/ssld
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/2rbp0lfgjllrp8sacqg56qmvbki5nlld-charybdis-4.1.1/lib  /nix/store/2rbp0lfgjllrp8sacqg56qmvbki5nlld-charybdis-4.1.1/bin
+patching script interpreter paths in /nix/store/2rbp0lfgjllrp8sacqg56qmvbki5nlld-charybdis-4.1.1
+checking for references to /build in /nix/store/2rbp0lfgjllrp8sacqg56qmvbki5nlld-charybdis-4.1.1...
+/nix/store/2rbp0lfgjllrp8sacqg56qmvbki5nlld-charybdis-4.1.1
+```
