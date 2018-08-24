@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages.menhir: 20170712 -> 20180530
-Date: Fri, 24 Aug 2018 11:20:49 +0000
-Message-ID: <45566.c415730411@nixpkgs.nixlore.dev>
-In-Reply-To: <45566@nixpkgs.nixlore.dev>
-References: <45566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inadyn: 2.3.1 -> 2.4
+Date: Fri, 24 Aug 2018 11:23:24 +0000
+Message-ID: <45573.c415730912@nixpkgs.nixlore.dev>
+In-Reply-To: <45573@nixpkgs.nixlore.dev>
+References: <45573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45566#issuecomment-415730411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45573#issuecomment-415730912
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45566&attempt_id=71bb3d50-5854-484a-8dab-800411f0a6cc)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45573&attempt_id=c6fe9a2c-0ae1-4d73-a51b-937bf3b910df)
 
-Attempted: reason
+The following builds were skipped because they don't evaluate on x86_64-darwin: inadyn
 
 Partial log (click to expand)
 ```
-Warning 3: deprecated: String.lowercase
-Use String.lowercase_ascii instead.
-    ocamlopt src/reason-parser/.reason.objs/reason_oprint.{cmx,o}
-File "src/reason-parser/reason_oprint.ml", line 201, characters 27-42:
-Warning 52: Code should not depend on the actual values of
-this constructor's arguments. They are only for information
-and may change in future versions. (See manual section 8.5)
-make: *** [Makefile:8: build] Error 1
-builder for '/nix/store/sx8y6yfyap9ns9izfhw0r9dqbd9775zb-ocaml-reason-3.3.3.drv' failed with exit code 2
-error: build of '/nix/store/sx8y6yfyap9ns9izfhw0r9dqbd9775zb-ocaml-reason-3.3.3.drv' failed
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
