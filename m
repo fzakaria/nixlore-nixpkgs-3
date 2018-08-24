@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/zeronet: init
-Date: Fri, 24 Aug 2018 15:36:12 +0000
-Message-ID: <44842.rc212668838@nixpkgs.nixlore.dev>
+Date: Fri, 24 Aug 2018 15:37:19 +0000
+Message-ID: <44842.rc212669182@nixpkgs.nixlore.dev>
 In-Reply-To: <44842.rc212645620@nixpkgs.nixlore.dev>
 References: <44842@nixpkgs.nixlore.dev> <44842.rc212645620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44842#discussion_r212668838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44842#discussion_r212669182
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      example = "/home/okina/zeronet/log";
 > +      description = "Path to the zeronet log directory.";
 
-https://github.com/HelloZeroNet/ZeroNet/blob/d677eb1698d55f878801bc2751bb6fa93473e08c/zeronet.py#L53
+Does not seems like it can at the moment. It also does not do log rotation.
