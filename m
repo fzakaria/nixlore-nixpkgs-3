@@ -1,33 +1,31 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] munin: fix build
-Date: Fri, 24 Aug 2018 23:04:21 +0000
-Message-ID: <45610.patch.da0ce8ca52e4@nixpkgs.nixlore.dev>
-In-Reply-To: <45610@nixpkgs.nixlore.dev>
-References: <45610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtensorflow: 1.9.0 -> 1.10.0
+Date: Fri, 24 Aug 2018 23:04:27 +0000
+Message-ID: <45564.c415904403@nixpkgs.nixlore.dev>
+In-Reply-To: <45564@nixpkgs.nixlore.dev>
+References: <45564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45610/commits/da0ce8ca52e425b548ace5e118c0dc9c0aafa90f
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45564#issuecomment-415904403
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fallout from perl 5.24 -> 5.28 update
----
- pkgs/servers/monitoring/munin/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45564&attempt_id=259c91a5-ebf5-4faa-b1ac-ce4af637e0c2)
 
-diff --git a/pkgs/servers/monitoring/munin/default.nix b/pkgs/servers/monitoring/munin/default.nix
-index 8bf9da22e728..2fec42edff33 100644
---- a/pkgs/servers/monitoring/munin/default.nix
-+++ b/pkgs/servers/monitoring/munin/default.nix
-@@ -52,6 +52,9 @@ stdenv.mkDerivation rec {
-     perlPackages.IOStringy
-   ];
- 
-+  # needs to find a local perl module during build
-+  PERL_USE_UNSAFE_INC = stdenv.lib.optionalString (stdenv.lib.versionAtLeast (stdenv.lib.getVersion perl) "5.26") "1";
-+
-   # TODO: tests are failing http://munin-monitoring.org/ticket/1390#comment:1
-   # NOTE: important, test command always exits with 0, think of a way to abort the build once tests pass
-   doCheck = false;
+Attempted: haskell.packages.ghc822.tensorflow
+
+Partial log (click to expand)
+```
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/v4qw47cx6729pnbjakxbwrsh8b08ajmw-tensorflow-0.2.0.0/lib
+patching script interpreter paths in /nix/store/v4qw47cx6729pnbjakxbwrsh8b08ajmw-tensorflow-0.2.0.0
+checking for references to /build in /nix/store/v4qw47cx6729pnbjakxbwrsh8b08ajmw-tensorflow-0.2.0.0...
+wrong ELF type
+shrinking RPATHs of ELF executables and libraries in /nix/store/vgzd4ix4wggq3hwcf4f1zchpa71x8742-tensorflow-0.2.0.0-doc
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/vgzd4ix4wggq3hwcf4f1zchpa71x8742-tensorflow-0.2.0.0-doc
+checking for references to /build in /nix/store/vgzd4ix4wggq3hwcf4f1zchpa71x8742-tensorflow-0.2.0.0-doc...
+/nix/store/v4qw47cx6729pnbjakxbwrsh8b08ajmw-tensorflow-0.2.0.0
+```
