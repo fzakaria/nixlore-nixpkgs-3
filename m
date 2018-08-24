@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/zeronet: init
-Date: Fri, 24 Aug 2018 15:43:13 +0000
-Message-ID: <44842.rc212670973@nixpkgs.nixlore.dev>
-In-Reply-To: <44842.rc209245579@nixpkgs.nixlore.dev>
-References: <44842@nixpkgs.nixlore.dev> <44842.rc209245579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia_x11: 390.67 -> 390.77
+Date: Fri, 24 Aug 2018 18:30:24 +0000
+Message-ID: <44822.c415844264@nixpkgs.nixlore.dev>
+In-Reply-To: <44822@nixpkgs.nixlore.dev>
+References: <44822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44842#discussion_r212670973
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44822#issuecomment-415844264
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/zeronet.nix b/nixos/modules/services/networking/zeronet.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +      wantedBy = [ "multi-user.target" ];
-> +      restartTriggers = [ zConfFile ];
-> +
-> +      preStart = ''
-> +        # Ensure folder exists or create it and permissions are correct
-> +        mkdir -p ${escapeShellArg cfg.dataDir} ${escapeShellArg cfg.logDir}
-> +        chmod 750 ${escapeShellArg cfg.dataDir} ${escapeShellArg cfg.logDir}
-> +        chown -R zeronet:zeronet ${escapeShellArg cfg.dataDir} ${escapeShellArg cfg.logDir}
-
-Oh, I see what you mean now.
+I think bumps after the dot are generally safe, but I'll try to test this PR tomorrow and merge afterwards.
