@@ -1,25 +1,37 @@
 From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: Ask for docs
-Date: Fri, 24 Aug 2018 00:58:23 +0000
-Message-ID: <27331.c415618200@nixpkgs.nixlore.dev>
-In-Reply-To: <27331@nixpkgs.nixlore.dev>
-References: <27331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] i3 man & doc
+Date: Fri, 24 Aug 2018 02:34:59 +0000
+Message-ID: <27068.c415632968@nixpkgs.nixlore.dev>
+In-Reply-To: <27068@nixpkgs.nixlore.dev>
+References: <27068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27331#issuecomment-415618200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27068#issuecomment-415632968
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're not.
+A year later, what's the verdict?
 
-I believe you're right that emphasis on amending and writing proper documentation should be added to the submitting changes manual.
+Have we seen situations where the helper would be required? Should this be merged?
 
-That is, anything requiring release notes to add release notes; anything else affecting the truthfulness of existing documentation.
+Though, I'm not sure the helper is right.
 
-Though, it shouldn't block updating and merging this PR.
+ * I don't think it handles compressed (`$x.1.gz`) man pages?
+ * I don't think it handles non-standard (other than 0-9) manpages
 
-Do we think the re-phrased checkbox is fine? The clarification from 138eba0 has meanwhile been removed anew; but the way @FRidh phrased the box makes it checkable even when there's nothing to write.
+```
+~/.../nixos/tests $ nix-locate -r 'man/man' | cut -d'/' -f6-7 | sort -u | grep ^man/
+man/man
+man/man0p
+man/man1p
+man/man1x
+man/man3p
+man/manm
+man/mann
+man/mant
+man/manx
+```
 
-👍 to either move this forward or close this PR if deemed irrelevant.
+While I can understand the value of the helper, I'm not sure the implementation fills the role (yet).
