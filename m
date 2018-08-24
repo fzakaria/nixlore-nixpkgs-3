@@ -1,36 +1,31 @@
-From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopidy-iris: 3.23.2 -> 3.24.0
-Date: Fri, 24 Aug 2018 06:27:50 +0000
-Message-ID: <45549.patch.a883bbbfbed7@nixpkgs.nixlore.dev>
-In-Reply-To: <45549@nixpkgs.nixlore.dev>
-References: <45549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidgin-sipe: 1.23.2 -> 1.23.3
+Date: Fri, 24 Aug 2018 06:31:57 +0000
+Message-ID: <45547.c415665057@nixpkgs.nixlore.dev>
+In-Reply-To: <45547@nixpkgs.nixlore.dev>
+References: <45547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45549/commits/a883bbbfbed7db87f622aa494af8104ce769471c
-X-GitHub-Login: Tomahna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45547#issuecomment-415665057
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mopidy/iris.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45547&attempt_id=55161fe7-a30b-41b1-8e51-b2f2c2ac5a29)
 
-diff --git a/pkgs/applications/audio/mopidy/iris.nix b/pkgs/applications/audio/mopidy/iris.nix
-index 01d7befddd67..9d47018055c4 100644
---- a/pkgs/applications/audio/mopidy/iris.nix
-+++ b/pkgs/applications/audio/mopidy/iris.nix
-@@ -2,11 +2,11 @@
- 
- pythonPackages.buildPythonApplication rec {
-   pname = "Mopidy-Iris";
--  version = "3.23.2";
-+  version = "3.24.0";
- 
-   src = pythonPackages.fetchPypi {
-     inherit pname version;
--    sha256 = "1zf4ck19z3nh1x9a847ay1qnkyvi6s6866kp6q6dh1xpn7i9rmx7";
-+    sha256 = "19aympbkiil68j9jpvk1pgl4hplfs0vpc0d4vmzmpbcslkpirx2g";
-   };
- 
-   propagatedBuildInputs = [
+The following builds were skipped because they don't evaluate on x86_64-darwin: pidgin-sipe
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
