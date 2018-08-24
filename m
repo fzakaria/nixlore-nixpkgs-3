@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages.menhir: 20170712 -> 20180530
-Date: Fri, 24 Aug 2018 11:30:52 +0000
-Message-ID: <45566.c415732346@nixpkgs.nixlore.dev>
-In-Reply-To: <45566@nixpkgs.nixlore.dev>
-References: <45566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Plex: 1.13.4 -> 1.13.5
+Date: Fri, 24 Aug 2018 11:33:48 +0000
+Message-ID: <45578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45566#issuecomment-415732346
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45578
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45566&attempt_id=3a5183ef-7f9b-451f-bed2-2e0cb5f48a0e)
+###### Motivation for this change
 
-Attempted: reason
+Plex: 1.13.4 -> 1.13.5
 
-Partial log (click to expand)
-```
-make[3]: *** [../OCamlMakefile:792: byte-code-library] Error 2
-make[3]: Leaving directory '/build/opam-1.2.2/src_ext'
-make[2]: *** [../OCamlMakefile:1227: subproj_extlib] Error 2
-make[2]: Leaving directory '/build/opam-1.2.2/src_ext'
-make[1]: *** [Makefile:39: build] Error 2
-make[1]: Leaving directory '/build/opam-1.2.2/src_ext'
-make: *** [Makefile:29: lib-ext] Error 2
-builder for '/nix/store/64jbf424i0rk6jfxr1bs7kwbk0n3mgl4-opam-1.2.2.drv' failed with exit code 2
-cannot build derivation '/nix/store/jjqa1nibbycq8vhpnbs712v5fqb7718a-ocaml-reason-3.3.3.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/jjqa1nibbycq8vhpnbs712v5fqb7718a-ocaml-reason-3.3.3.drv' failed
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45578
+base-commit: beaa0984c63f6e93a9ddfae18c70d39602e90cca
