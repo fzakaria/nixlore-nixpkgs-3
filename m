@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive-bin: disable mfluajit on ppc64(le)
-Date: Fri, 24 Aug 2018 13:51:48 +0000
-Message-ID: <45475.c415765148@nixpkgs.nixlore.dev>
-In-Reply-To: <45475@nixpkgs.nixlore.dev>
-References: <45475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/wireguard: setup interface with systemd-networkd
+Date: Fri, 24 Aug 2018 14:05:01 +0000
+Message-ID: <45392.rc212638941@nixpkgs.nixlore.dev>
+In-Reply-To: <45392@nixpkgs.nixlore.dev>
+References: <45392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45475#issuecomment-415765148
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45392#discussion_r212638941
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I've seen this support for LuaJIT, either in official commits past the last release, or in some fork.  In any case, I don't expect LuaJIT to be among your priorities right now...
+> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+> @@ -201,43 +230,30 @@ let
+> [...]
+> -
+> -          wg set ${name} private-key ${privKey} ${
+> -            optionalString (values.listenPort != null) " listen-port ${toString values.listenPort}"}
+> +	  # wait for ${name} to be configured
+> +	  while ! networkctl status $DEVICE | grep configured 1>/dev/null; do
+> +	    sleep 1
+> +	  done
+> +          sleep 1
+
+Why this sleep?
