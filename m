@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] media-player-info: 23 -> 24
-Date: Fri, 24 Aug 2018 08:44:12 +0000
-Message-ID: <45556.c415694553@nixpkgs.nixlore.dev>
-In-Reply-To: <45556@nixpkgs.nixlore.dev>
-References: <45556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nagios: 4.4.1 -> 4.4.2
+Date: Fri, 24 Aug 2018 08:44:28 +0000
+Message-ID: <45558.c415694601@nixpkgs.nixlore.dev>
+In-Reply-To: <45558@nixpkgs.nixlore.dev>
+References: <45558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45556#issuecomment-415694553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45558#issuecomment-415694601
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45556&attempt_id=aec459c2-dad3-408d-a28e-c4a6fa3a39a1)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45558&attempt_id=759f5690-000f-455f-8260-8ecc176f6bbe)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: media-player-info
+The following builds were skipped because they don't evaluate on x86_64-darwin: nagios
 
 Partial log (click to expand)
 ```
