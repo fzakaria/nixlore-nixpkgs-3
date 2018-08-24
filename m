@@ -1,31 +1,62 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mredaelli" <mredaelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] munin: fix build
-Date: Fri, 24 Aug 2018 23:16:56 +0000
-Message-ID: <45610.c415906135@nixpkgs.nixlore.dev>
-In-Reply-To: <45610@nixpkgs.nixlore.dev>
-References: <45610@nixpkgs.nixlore.dev>
+Subject: mongolite rPackage
+Date: Fri, 24 Aug 2018 23:17:33 +0000
+Message-ID: <45611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45610#issuecomment-415906135
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45611
+X-GitHub-Login: mredaelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45610&attempt_id=65359bac-f043-4364-97a5-8309c9056b33)
+## Issue description
 
-Attempted: munin
+Installing mongolite rPackage fails
 
-Partial log (click to expand)
+### Steps to reproduce
+Create a default.nix:
 ```
-/nix/store/dn3p0i7j3k1igcs5fb94mjkw108bvms3-munin-2.0.37/lib/plugins/digitemp_: interpreter directive changed from "" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
-/nix/store/dn3p0i7j3k1igcs5fb94mjkw108bvms3-munin-2.0.37/lib/plugins/perdition: interpreter directive changed from "" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
-/nix/store/dn3p0i7j3k1igcs5fb94mjkw108bvms3-munin-2.0.37/lib/plugins/if_: interpreter directive changed from "/bin/bash" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/bash"
-/nix/store/dn3p0i7j3k1igcs5fb94mjkw108bvms3-munin-2.0.37/lib/plugins/vserver_loadavg: interpreter directive changed from "/bin/bash" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/bash"
-/nix/store/dn3p0i7j3k1igcs5fb94mjkw108bvms3-munin-2.0.37/bin/munin-check: interpreter directive changed from "/bin/bash" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/bash"
-/nix/store/dn3p0i7j3k1igcs5fb94mjkw108bvms3-munin-2.0.37/bin/munin-cron: interpreter directive changed from "" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/dn3p0i7j3k1igcs5fb94mjkw108bvms3-munin-2.0.37...
-moving /nix/store/dn3p0i7j3k1igcs5fb94mjkw108bvms3-munin-2.0.37/sbin/* to /nix/store/dn3p0i7j3k1igcs5fb94mjkw108bvms3-munin-2.0.37/bin
-Removing references to /usr/{bin,sbin}/ from munin plugins...
-/nix/store/dn3p0i7j3k1igcs5fb94mjkw108bvms3-munin-2.0.37
+with import <nixpkgs> {};
+let
+  R-stuff = rWrapper.override{ packages = with rPackages; [ mongolite ]; };
+in stdenv.mkDerivation {
+  name = "rtest";
+  buildInputs = [ R-stuff ];
+}
 ```
+and nix-shell.
+```
+* installing *source* package 'mongolite' ...
+** package 'mongolite' successfully unpacked and MD5 sums checked
+Using PKG_CFLAGS=
+Using PKG_LIBS=-lssl -lcrypto -lsasl2 -lresolv
+** help
+*** installing help indices
+** building package indices
+** testing if installed package can be loaded
+------------------------- ANTICONF ERROR ---------------------------
+Configuration failed because openssl/sasl was not found. Try installing:
+ * deb: libssl-dev, libsasl2-dev (Debian, Ubuntu, etc)
+ * rpm: openssl-devel, cyrus-sasl-devel (Fedora, CentOS, RHEL)
+ * csw: libssl_dev, sasl_dev (Solaris)
+ * brew: openssl (Mac OSX)
+If openssl is already installed, check that 'pkg-config' is in your
+PATH and PKG_CONFIG_PATH contains a openssl.pc file. If pkg-config
+is unavailable you can set INCLUDE_DIR and LIB_DIR manually via:
+R CMD INSTALL --configure-vars='INCLUDE_DIR=... LIB_DIR=...'
+--------------------------------------------------------------------
+ERROR: configuration failed for package 'mongolite'
+```
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.62, NixOS, 18.03.133126.4df3426f5a5 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-18.03.133126.4df3426f5a5, nixos-unstable-18.09pre143771.a8c71037e04"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45611
