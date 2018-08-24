@@ -1,41 +1,31 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] packer: 1.2.4 -> 1.2.5
-Date: Fri, 24 Aug 2018 00:31:23 +0000
-Message-ID: <45527.patch.5d6deea5ab5b@nixpkgs.nixlore.dev>
-In-Reply-To: <45527@nixpkgs.nixlore.dev>
-References: <45527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distrho: unstable-2018-01-01 -> 2018-04-16
+Date: Fri, 24 Aug 2018 00:32:33 +0000
+Message-ID: <45522.c415614364@nixpkgs.nixlore.dev>
+In-Reply-To: <45522@nixpkgs.nixlore.dev>
+References: <45522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45527/commits/5d6deea5ab5b3e39c8fb7e5026b2e57c7568d448
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45522#issuecomment-415614364
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hashicorp/packer/blob/master/CHANGELOG.md#125-july-16-2018
----
- pkgs/development/tools/packer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45522&attempt_id=1a0baecb-77d4-48ac-bf55-e5cd1bce263c)
 
-diff --git a/pkgs/development/tools/packer/default.nix b/pkgs/development/tools/packer/default.nix
-index ae624c549eb1..851c6f01b20f 100644
---- a/pkgs/development/tools/packer/default.nix
-+++ b/pkgs/development/tools/packer/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, buildGoPackage, fetchFromGitHub }:
- buildGoPackage rec {
-   name = "packer-${version}";
--  version = "1.2.4";
-+  version = "1.2.5";
- 
-   goPackagePath = "github.com/hashicorp/packer";
- 
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     owner = "hashicorp";
-     repo = "packer";
-     rev = "v${version}";
--    sha256 = "06prn2mq199476zlxi5hxk5yn21mqzbqk8v0fy8s6h91g8h6205n";
-+    sha256 = "0wbf0iqfqphwy2snspf34j16ar4ghk0f1zsw8n8vj8gviiivlr7p";
-   };
- 
-   meta = with stdenv.lib; {
+Attempted: distrho
+
+Partial log (click to expand)
+```
+shrinking /nix/store/kjngmib3nxjp9fks4bgnl8jh5mmpqkc2-distrho-ports-2018-04-16/lib/lv2/Luftikus.lv2/Luftikus.so
+shrinking /nix/store/kjngmib3nxjp9fks4bgnl8jh5mmpqkc2-distrho-ports-2018-04-16/lib/lv2/Obxd.lv2/Obxd.so
+shrinking /nix/store/kjngmib3nxjp9fks4bgnl8jh5mmpqkc2-distrho-ports-2018-04-16/lib/lv2/KlangFalter.lv2/KlangFalter.so
+shrinking /nix/store/kjngmib3nxjp9fks4bgnl8jh5mmpqkc2-distrho-ports-2018-04-16/lib/lv2/TAL-Filter.lv2/TAL-Filter.so
+shrinking /nix/store/kjngmib3nxjp9fks4bgnl8jh5mmpqkc2-distrho-ports-2018-04-16/lib/lv2/drowaudio-distortion.lv2/drowaudio-distortion.so
+/nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip is /nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip
+stripping (with command /nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip and flags -S) in /nix/store/kjngmib3nxjp9fks4bgnl8jh5mmpqkc2-distrho-ports-2018-04-16/lib  /nix/store/kjngmib3nxjp9fks4bgnl8jh5mmpqkc2-distrho-ports-2018-04-16/bin
+patching script interpreter paths in /nix/store/kjngmib3nxjp9fks4bgnl8jh5mmpqkc2-distrho-ports-2018-04-16
+checking for references to /build in /nix/store/kjngmib3nxjp9fks4bgnl8jh5mmpqkc2-distrho-ports-2018-04-16...
+/nix/store/kjngmib3nxjp9fks4bgnl8jh5mmpqkc2-distrho-ports-2018-04-16
+```
