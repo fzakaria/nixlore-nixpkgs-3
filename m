@@ -1,36 +1,39 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wireguard: change preStop to postStop, require network.target
-Date: Fri, 24 Aug 2018 10:19:07 +0000
-Message-ID: <45569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wireguard: change preStop to postStop, require network.target
+Date: Fri, 24 Aug 2018 10:19:08 +0000
+Message-ID: <45569.patch.c9d03694c6fd@nixpkgs.nixlore.dev>
+In-Reply-To: <45569@nixpkgs.nixlore.dev>
+References: <45569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45569/commits/c9d03694c6fdb7ed5d84d1ad73295dad3cfcce80
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-If the wireguard service fails, the teardown script is not executed and it cannot be restarted cleanly, because the device still exists. This changes `preStop` to `postStop`, in order to execute the teardown script in all cases.
-
-Also, if the wireguard service has to do a dns resolve and there is no network available, the service fails to start. Add a 'network.target' requirement.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/wireguard.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45569
-base-commit: beaa0984c63f6e93a9ddfae18c70d39602e90cca
+diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+index 1b87b77f9768..a061f0efcaaf 100644
+--- a/nixos/modules/services/networking/wireguard.nix
++++ b/nixos/modules/services/networking/wireguard.nix
+@@ -190,6 +190,7 @@ let
+     nameValuePair "wireguard-${name}"
+       {
+         description = "WireGuard Tunnel - ${name}";
++        requires = [ "network.target" ];
+         after = [ "network.target" ];
+         wantedBy = [ "multi-user.target" ];
+         environment.DEVICE = name;
+@@ -236,7 +237,7 @@ let
+           ${values.postSetup}
+         '';
+ 
+-        preStop = ''
++        postStop = ''
+           ip link del dev ${name}
+           ${values.postShutdown}
+         '';
