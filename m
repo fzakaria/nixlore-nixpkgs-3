@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clipgrab: 3.6.8 -> 3.6.9
-Date: Fri, 24 Aug 2018 19:02:53 +0000
-Message-ID: <45603.c415853111@nixpkgs.nixlore.dev>
+Date: Fri, 24 Aug 2018 19:03:46 +0000
+Message-ID: <45603.c415853349@nixpkgs.nixlore.dev>
 In-Reply-To: <45603@nixpkgs.nixlore.dev>
 References: <45603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45603#issuecomment-415853111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45603#issuecomment-415853349
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45603&attempt_id=6849c24e-fecc-43d2-a0e8-9df9f2eff143)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45603&attempt_id=6f195a9b-44c6-4773-8602-1ebf3b5097fa)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: clipgrab
+Attempted: clipgrab
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+installing
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/5vz1qdv1v15wdi4fjcqk5gsziypk2b7f-clipgrab-3.6.9
+shrinking /nix/store/5vz1qdv1v15wdi4fjcqk5gsziypk2b7f-clipgrab-3.6.9/bin/clipgrab
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5vz1qdv1v15wdi4fjcqk5gsziypk2b7f-clipgrab-3.6.9/bin
+patching script interpreter paths in /nix/store/5vz1qdv1v15wdi4fjcqk5gsziypk2b7f-clipgrab-3.6.9
+checking for references to /build in /nix/store/5vz1qdv1v15wdi4fjcqk5gsziypk2b7f-clipgrab-3.6.9...
+/nix/store/5vz1qdv1v15wdi4fjcqk5gsziypk2b7f-clipgrab-3.6.9
 ```
