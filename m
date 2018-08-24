@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkcs11helper: 1.25 -> 1.25.1
-Date: Fri, 24 Aug 2018 06:19:43 +0000
-Message-ID: <45546.c415662919@nixpkgs.nixlore.dev>
-In-Reply-To: <45546@nixpkgs.nixlore.dev>
-References: <45546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] praat: 6.0.40 -> 6.0.42
+Date: Fri, 24 Aug 2018 06:24:31 +0000
+Message-ID: <45545.c415663729@nixpkgs.nixlore.dev>
+In-Reply-To: <45545@nixpkgs.nixlore.dev>
+References: <45545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45546#issuecomment-415662919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45545#issuecomment-415663729
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45546&attempt_id=3008c0b7-e390-412b-8d69-3eb8ef10701e)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45545&attempt_id=6870b340-823b-4bc4-9739-a15cd4c7fa79)
 
-Attempted: pkcs11helper
+Attempted: praat
 
 Partial log (click to expand)
 ```
-make[2]: Nothing to be done for 'install-exec-am'.
- /nix/store/rm5hs2mg6rw6p1j2fsaiyx4jnspr3qxs-coreutils-8.29/bin/mkdir -p '/nix/store/j36rgqmhxn760qjabb4fd5h53m8dsh95-pkcs11-helper-1.25.1/share/doc/pkcs11-helper'
- /nix/store/rm5hs2mg6rw6p1j2fsaiyx4jnspr3qxs-coreutils-8.29/bin/install -c -m 644 README COPYING.GPL COPYING.BSD COPYING '/nix/store/j36rgqmhxn760qjabb4fd5h53m8dsh95-pkcs11-helper-1.25.1/share/doc/pkcs11-helper'
-make[2]: Leaving directory '/private/tmp/nix-build-pkcs11-helper-1.25.1.drv-0/source'
-make[1]: Leaving directory '/private/tmp/nix-build-pkcs11-helper-1.25.1.drv-0/source'
+installing
+glibPreFixupPhase
 post-installation fixup
-gzipping man pages under /nix/store/j36rgqmhxn760qjabb4fd5h53m8dsh95-pkcs11-helper-1.25.1/share/man/
-/nix/store/5im29qx9rni3w8l3j8i2yr22sin55kxv-cctools-binutils-darwin/bin/strip is /nix/store/5im29qx9rni3w8l3j8i2yr22sin55kxv-cctools-binutils-darwin/bin/strip
-stripping (with command /nix/store/5im29qx9rni3w8l3j8i2yr22sin55kxv-cctools-binutils-darwin/bin/strip and flags -S) in /nix/store/j36rgqmhxn760qjabb4fd5h53m8dsh95-pkcs11-helper-1.25.1/lib
-patching script interpreter paths in /nix/store/j36rgqmhxn760qjabb4fd5h53m8dsh95-pkcs11-helper-1.25.1
+shrinking RPATHs of ELF executables and libraries in /nix/store/rnbaknaffm980mqs0f57kmcbvcg5n2gv-praat-6.0.42
+shrinking /nix/store/rnbaknaffm980mqs0f57kmcbvcg5n2gv-praat-6.0.42/bin/praat
+/nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip is /nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip
+stripping (with command /nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip and flags -S) in /nix/store/rnbaknaffm980mqs0f57kmcbvcg5n2gv-praat-6.0.42/bin
+patching script interpreter paths in /nix/store/rnbaknaffm980mqs0f57kmcbvcg5n2gv-praat-6.0.42
+checking for references to /build in /nix/store/rnbaknaffm980mqs0f57kmcbvcg5n2gv-praat-6.0.42...
+/nix/store/rnbaknaffm980mqs0f57kmcbvcg5n2gv-praat-6.0.42
 ```
