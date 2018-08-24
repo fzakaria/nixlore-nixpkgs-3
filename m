@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] praat: 6.0.40 -> 6.0.42
-Date: Fri, 24 Aug 2018 07:15:49 +0000
-Message-ID: <45545.c415673620@nixpkgs.nixlore.dev>
-In-Reply-To: <45545@nixpkgs.nixlore.dev>
-References: <45545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openorienteering-mapper: 0.8.1.2 -> 0.8.2
+Date: Fri, 24 Aug 2018 07:16:42 +0000
+Message-ID: <45552.c415673810@nixpkgs.nixlore.dev>
+In-Reply-To: <45552@nixpkgs.nixlore.dev>
+References: <45552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45545#issuecomment-415673620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45552#issuecomment-415673810
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45545&attempt_id=0e9c89a7-75f7-4e8c-b572-ad74cfd9f961)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45552&attempt_id=851964fb-c3af-4769-930e-b4be060d10c2)
 
-Attempted: praat
+Attempted: openorienteering-mapper
 
 Partial log (click to expand)
 ```
-Sound_extensions.cpp:819:10: warning: unused variable 'response_re' [-Wunused-variable]
-   double response_re, response_im;
-          ^~~~~~~~~~~
-Sound_extensions.cpp:819:23: warning: unused variable 'response_im' [-Wunused-variable]
-   double response_re, response_im;
-                       ^~~~~~~~~~~
-g++ -std=c++17 -DUNIX -Dlinux -DALSA -D_FILE_OFFSET_BITS=64 `pkg-config --cflags gtk+-2.0` -Werror=missing-prototypes -Werror=implicit -Wreturn-type -Wunused -Wunused-parameter -Wuninitialized -O1 -g1 -pthread -Wshadow -I ../kar -I ../melder -I ../LPC -I ../fon -I ../sys -I ../stat -I ../dwsys -I ../external/portaudio -I ../external/espeak -I ../EEG -I ../kar  -c -o Sound_to_MFCC.o Sound_to_MFCC.cpp
-g++ -std=c++17 -DUNIX -Dlinux -DALSA -D_FILE_OFFSET_BITS=64 `pkg-config --cflags gtk+-2.0` -Werror=missing-prototypes -Werror=implicit -Wreturn-type -Wunused -Wunused-parameter -Wuninitialized -O1 -g1 -pthread -Wshadow -I ../kar -I ../melder -I ../LPC -I ../fon -I ../sys -I ../stat -I ../dwsys -I ../external/portaudio -I ../external/espeak -I ../EEG -I ../kar  -c -o Sounds_to_DTW.o Sounds_to_DTW.cpp
-building of '/nix/store/2l3qq2qkpzks0l3y71bz5if7kiw87yi5-praat-6.0.42.drv' timed out after 3600 seconds
-error: build of '/nix/store/2l3qq2qkpzks0l3y71bz5if7kiw87yi5-praat-6.0.42.drv' failed
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/im0b7hxir5w5m568364v72y2gm4ccv32-OpenOrienteering-Mapper-0.8.2
+shrinking /nix/store/im0b7hxir5w5m568364v72y2gm4ccv32-OpenOrienteering-Mapper-0.8.2/bin/Mapper
+gzipping man pages under /nix/store/im0b7hxir5w5m568364v72y2gm4ccv32-OpenOrienteering-Mapper-0.8.2/share/man/
+/nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip is /nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip
+stripping (with command /nix/store/vp40my263xk32f07788srrgl59rycsna-binutils-2.30/bin/strip and flags -S) in /nix/store/im0b7hxir5w5m568364v72y2gm4ccv32-OpenOrienteering-Mapper-0.8.2/bin
+patching script interpreter paths in /nix/store/im0b7hxir5w5m568364v72y2gm4ccv32-OpenOrienteering-Mapper-0.8.2
+checking for references to /build in /nix/store/im0b7hxir5w5m568364v72y2gm4ccv32-OpenOrienteering-Mapper-0.8.2...
+postPatchMkspecs
 ```
