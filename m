@@ -1,15 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11_beta: reinit at 410.57
-Date: Thu, 23 Aug 2018 16:41:01 +0000
-Message-ID: <45030.c415484547@nixpkgs.nixlore.dev>
-In-Reply-To: <45030@nixpkgs.nixlore.dev>
-References: <45030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nextcloud module: init
+Date: Fri, 24 Aug 2018 14:16:00 +0000
+Message-ID: <44994.c415772197@nixpkgs.nixlore.dev>
+In-Reply-To: <44994@nixpkgs.nixlore.dev>
+References: <44994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45030#issuecomment-415484547
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44994#issuecomment-415772197
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah alright I'll look at that later when I have more time.
+We already write the autoconfig.php and override.config.php for that, and as you have noticed nextcloud modifies the config.php at various stages including initial config. IMHO how it is implemented now is the best we can get from combining static configuration from the nixos for overrides  and initial config and the dynamic configuration approach nextcloud includes.
