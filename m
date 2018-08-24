@@ -1,35 +1,31 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] nixos/gitlab: rebuild authorized_keys during preStart
-Date: Fri, 24 Aug 2018 11:12:13 +0000
-Message-ID: <45574.patch.64113f183ca7@nixpkgs.nixlore.dev>
-In-Reply-To: <45574@nixpkgs.nixlore.dev>
-References: <45574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] certmgr: Add patch for optional trust of self-signed certificates at remote cfssl apiserver
+Date: Fri, 24 Aug 2018 11:12:51 +0000
+Message-ID: <45567.c415728736@nixpkgs.nixlore.dev>
+In-Reply-To: <45567@nixpkgs.nixlore.dev>
+References: <45567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45574/commits/64113f183ca7255152b95e84e39590ce445d0ba6
-X-GitHub-Login: krav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45567#issuecomment-415728736
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates the path to the 'gitlab-shell' to the
-correct store path when gitlab is restarted.
----
- nixos/modules/services/misc/gitlab.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45567&attempt_id=701e052e-f4cc-4199-a95c-5b2aaf3558a9)
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index fe2dd2798bff..d81aa5643e53 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -630,6 +630,10 @@ in {
-           touch "${cfg.statePath}/db-seeded"
-         fi
- 
-+        # The gitlab:shell:setup regenerates the authorized_keys file so that
-+        # the store path to the gitlab-shell in it gets updated
-+        ${pkgs.sudo}/bin/sudo -u ${cfg.user} force=yes ${gitlab-rake}/bin/gitlab-rake gitlab:shell:setup RAILS_ENV=production
-+
-         # The gitlab:shell:create_hooks task seems broken for fixing links
-         # so we instead delete all the hooks and create them anew
-         rm -f ${cfg.statePath}/repositories/**/*.git/hooks
+Attempted: tests.certmgr.command, tests.certmgr.systemd
+
+Partial log (click to expand)
+```
+syncing
+machine: running command: sync
+machine: exit status 0
+test script finished in 197.18s
+cleaning up
+killing machine (pid 600)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/bqpzcjwjs6islx9hmdzzq1b99df7ga40-vm-test-run-certmgr-command
+/nix/store/vwys7jlxylhbl5dc1grgm9lvxzcwkgdh-vm-test-run-certmgr-systemd
+```
