@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claws-mail: 3.16.0 -> 3.17.0
-Date: Fri, 24 Aug 2018 19:38:46 +0000
-Message-ID: <45600.c415861989@nixpkgs.nixlore.dev>
-In-Reply-To: <45600@nixpkgs.nixlore.dev>
-References: <45600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipmenu: 5.4.0 -> 5.5.0
+Date: Fri, 24 Aug 2018 19:39:01 +0000
+Message-ID: <45604.c415862051@nixpkgs.nixlore.dev>
+In-Reply-To: <45604@nixpkgs.nixlore.dev>
+References: <45604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45600#issuecomment-415861989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45604#issuecomment-415862051
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45600&attempt_id=6b109151-f65e-4fff-9287-23e3d03ae39a)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45604&attempt_id=14d90798-7f81-4c2a-97cc-a2742bf75645)
 
-Attempted: claws-mail
+Attempted: clipmenu
 
 Partial log (click to expand)
 ```
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/czdk806im0wh90lanchvsncwq2xskkka-claws-mail-3.17.0/lib  /nix/store/czdk806im0wh90lanchvsncwq2xskkka-claws-mail-3.17.0/bin
-patching script interpreter paths in /nix/store/czdk806im0wh90lanchvsncwq2xskkka-claws-mail-3.17.0
-checking for references to /build in /nix/store/czdk806im0wh90lanchvsncwq2xskkka-claws-mail-3.17.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/i14sv0bzqrjlrn3wklx76rv27ql7yv57-claws-mail-3.17.0-dev
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/i14sv0bzqrjlrn3wklx76rv27ql7yv57-claws-mail-3.17.0-dev/lib
-patching script interpreter paths in /nix/store/i14sv0bzqrjlrn3wklx76rv27ql7yv57-claws-mail-3.17.0-dev
-checking for references to /build in /nix/store/i14sv0bzqrjlrn3wklx76rv27ql7yv57-claws-mail-3.17.0-dev...
-/nix/store/czdk806im0wh90lanchvsncwq2xskkka-claws-mail-3.17.0
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/ak4qfjfldp6778rs4ir451f8f4a8m9fi-clipmenu-5.5.0
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ak4qfjfldp6778rs4ir451f8f4a8m9fi-clipmenu-5.5.0/bin
+patching script interpreter paths in /nix/store/ak4qfjfldp6778rs4ir451f8f4a8m9fi-clipmenu-5.5.0
+/nix/store/ak4qfjfldp6778rs4ir451f8f4a8m9fi-clipmenu-5.5.0/bin/.clipmenud-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/bash"
+/nix/store/ak4qfjfldp6778rs4ir451f8f4a8m9fi-clipmenu-5.5.0/bin/.clipmenu-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/bash"
+/nix/store/ak4qfjfldp6778rs4ir451f8f4a8m9fi-clipmenu-5.5.0/bin/.clipdel-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/ak4qfjfldp6778rs4ir451f8f4a8m9fi-clipmenu-5.5.0...
+/nix/store/ak4qfjfldp6778rs4ir451f8f4a8m9fi-clipmenu-5.5.0
 ```
