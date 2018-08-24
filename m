@@ -1,34 +1,41 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] packer: 1.2.4 -> 1.2.5
-Date: Fri, 24 Aug 2018 00:31:22 +0000
-Message-ID: <45527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] packer: 1.2.4 -> 1.2.5
+Date: Fri, 24 Aug 2018 00:31:23 +0000
+Message-ID: <45527.patch.5d6deea5ab5b@nixpkgs.nixlore.dev>
+In-Reply-To: <45527@nixpkgs.nixlore.dev>
+References: <45527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45527/commits/5d6deea5ab5b3e39c8fb7e5026b2e57c7568d448
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/hashicorp/packer/blob/master/CHANGELOG.md#125-july-16-2018
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/packer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45527
-base-commit: 7c826371c492d673eab5a20b185e4ac312deeae5
+diff --git a/pkgs/development/tools/packer/default.nix b/pkgs/development/tools/packer/default.nix
+index ae624c549eb1..851c6f01b20f 100644
+--- a/pkgs/development/tools/packer/default.nix
++++ b/pkgs/development/tools/packer/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, buildGoPackage, fetchFromGitHub }:
+ buildGoPackage rec {
+   name = "packer-${version}";
+-  version = "1.2.4";
++  version = "1.2.5";
+ 
+   goPackagePath = "github.com/hashicorp/packer";
+ 
+@@ -11,7 +11,7 @@ buildGoPackage rec {
+     owner = "hashicorp";
+     repo = "packer";
+     rev = "v${version}";
+-    sha256 = "06prn2mq199476zlxi5hxk5yn21mqzbqk8v0fy8s6h91g8h6205n";
++    sha256 = "0wbf0iqfqphwy2snspf34j16ar4ghk0f1zsw8n8vj8gviiivlr7p";
+   };
+ 
+   meta = with stdenv.lib; {
