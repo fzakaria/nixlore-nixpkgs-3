@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udisks: 2.7.7 -> 2.8.0
-Date: Fri, 24 Aug 2018 12:22:11 +0000
-Message-ID: <45533.c415742906@nixpkgs.nixlore.dev>
-In-Reply-To: <45533@nixpkgs.nixlore.dev>
-References: <45533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: move darwin ad hoc code to darwin patch
+Date: Fri, 24 Aug 2018 12:29:19 +0000
+Message-ID: <45512.c415744410@nixpkgs.nixlore.dev>
+In-Reply-To: <45512@nixpkgs.nixlore.dev>
+References: <45512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45533#issuecomment-415742906
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45512#issuecomment-415744410
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45533&attempt_id=ac6386fc-0f35-4376-bbbc-dcbc4a8392dd)
+> Doesn't diff output also hardcode numbers? I suppose if it's more lenient we could generate a patch and apply it, but it would still depend either on the exact number, or the exact text surrounding the place where we want to add text.
 
-Attempted: tests.udisks2
-
-Partial log (click to expand)
-```
-machine: exit status 1
-syncing
-machine: running command: sync
-machine: exit status 0
-test script finished in 29.87s
-cleaning up
-killing machine (pid 632)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/8sfx0b81kqmbilxvfm9lkdw74b4g4s26-vm-test-run-udisks2
-```
+`scripts/bootstrap/compile.sh` takes `"${@}"` as last argument, so it has built-in support for passing additional arguments, no line-based ad-hoc patching needed that will throw strange errors should the file change with an update.
