@@ -1,50 +1,33 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] makeWrapper: document --set-default
-Date: Fri, 24 Aug 2018 13:04:33 +0000
-Message-ID: <45581.patch.7966f28ac4bc@nixpkgs.nixlore.dev>
-In-Reply-To: <45581@nixpkgs.nixlore.dev>
-References: <45581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/wordpress: fix test
+Date: Fri, 24 Aug 2018 13:04:52 +0000
+Message-ID: <45582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45581/commits/7966f28ac4bc404f227ee5da99a3bc8441bb2596
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45582
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../build-support/setup-hooks/make-wrapper.sh | 21 +++++++++++--------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
-index f75b285bacf2..5d5ddcaa8d72 100644
---- a/pkgs/build-support/setup-hooks/make-wrapper.sh
-+++ b/pkgs/build-support/setup-hooks/make-wrapper.sh
-@@ -11,15 +11,18 @@ assertExecutable() {
- # makeWrapper EXECUTABLE ARGS
- 
- # ARGS:
--# --argv0 NAME      : set name of executed process to NAME
--#                     (otherwise it’s called …-wrapped)
--# --set   VAR VAL   : add VAR with value VAL to the executable’s environment
--# --unset VAR       : remove VAR from the environment
--# --run   COMMAND   : run command before the executable
--#                     The command can push extra flags to a magic list variable
--#                     extraFlagsArray, which are then added to the invocation
--#                     of the executable
--# --add-flags FLAGS : add FLAGS to invocation of executable
-+# --argv0       NAME    : set name of executed process to NAME
-+#                         (otherwise it’s called …-wrapped)
-+# --set         VAR VAL : add VAR with value VAL to the executable’s
-+#                         environment
-+# --set-default VAR VAL : like --set, but only adds VAR if not already set in
-+#                         the environment
-+# --unset       VAR     : remove VAR from the environment
-+# --run         COMMAND : run command before the executable
-+#                         The command can push extra flags to a magic list
-+#                         variable extraFlagsArray, which are then added to
-+#                         the invocation of the executable
-+# --add-flags   FLAGS   : add FLAGS to invocation of executable
- 
- # --prefix          ENV SEP VAL   : suffix/prefix ENV with VAL, separated by SEP
- # --suffix
+Test was broken on [hydra](https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.wordpress.x86_64-linux/all).
+
+- explicitly add dbHost to fix test
+- while at it, remove unnecessary options that the wordpress module sets by default anyway
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45582
+base-commit: beaa0984c63f6e93a9ddfae18c70d39602e90cca
