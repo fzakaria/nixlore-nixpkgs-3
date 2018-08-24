@@ -1,21 +1,22 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mbrola: init at 3.0.1h
-Date: Fri, 24 Aug 2018 13:54:14 +0000
-Message-ID: <45580.c415765852@nixpkgs.nixlore.dev>
-In-Reply-To: <45580@nixpkgs.nixlore.dev>
-References: <45580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wireguard: change preStop to postStop, require network.target
+Date: Fri, 24 Aug 2018 13:55:46 +0000
+Message-ID: <45569.rc212635904@nixpkgs.nixlore.dev>
+In-Reply-To: <45569.patch.f896e97341a6@nixpkgs.nixlore.dev>
+References: <45569@nixpkgs.nixlore.dev> <45569.patch.f896e97341a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45580#issuecomment-415765852
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45569#discussion_r212635904
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aske : since you are maintainer of espeak-ng, it could interesting you.
-From eSpeak version 1.44 onwards, eSpeak calls the mbrola program directly, rather than passing phoneme data to it using a pipe :+1: 
+> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+> @@ -190,6 +190,7 @@ let
+>      nameValuePair "wireguard-${name}"
+>        {
+>          description = "WireGuard Tunnel - ${name}";
+> +        requires = [ "network.target" ];
 
-$ espeak -v mb-fr1 "Hello world"
-mbrola: mbrola: No such file or directory
-mbrowrap error: write(): Broken pipe
-Error: Could not load the specified mbrola voice file.
+`network-online.target` tries gives you connectivity guarantees.
