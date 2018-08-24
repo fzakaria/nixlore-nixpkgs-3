@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] media-player-info: 23 -> 24
-Date: Fri, 24 Aug 2018 07:57:34 +0000
-Message-ID: <45556.c415683121@nixpkgs.nixlore.dev>
-In-Reply-To: <45556@nixpkgs.nixlore.dev>
-References: <45556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.bjoern: init at 2.2.2
+Date: Fri, 24 Aug 2018 08:03:28 +0000
+Message-ID: <45557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45556#issuecomment-415683121
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45557
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45556&attempt_id=f5f9f4ee-f33a-4e78-90ea-16a71ffd6e7d)
+###### Motivation for this change
 
-Attempted: media-player-info
+Added bjoern. A screaming fast WSGI server!
 
-Partial log (click to expand)
-```
- /nix/store/wm8va53fh5158ipi0ic9gir64hrvqv1z-coreutils-8.29/bin/mkdir -p '/nix/store/a9gzzcrlz98yz7x4kymvpy4cmrzz7k4i-media-player-info-24/lib/udev/rules.d'
- /nix/store/wm8va53fh5158ipi0ic9gir64hrvqv1z-coreutils-8.29/bin/install -c -m 644 40-usb-media-players.rules '/nix/store/a9gzzcrlz98yz7x4kymvpy4cmrzz7k4i-media-player-info-24/lib/udev/rules.d'
-make[1]: Leaving directory '/build/media-player-info-24'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/a9gzzcrlz98yz7x4kymvpy4cmrzz7k4i-media-player-info-24
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/a9gzzcrlz98yz7x4kymvpy4cmrzz7k4i-media-player-info-24/lib
-patching script interpreter paths in /nix/store/a9gzzcrlz98yz7x4kymvpy4cmrzz7k4i-media-player-info-24
-checking for references to /build in /nix/store/a9gzzcrlz98yz7x4kymvpy4cmrzz7k4i-media-player-info-24...
-/nix/store/a9gzzcrlz98yz7x4kymvpy4cmrzz7k4i-media-player-info-24
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45557
+base-commit: 033964f5417b64dc0e74d2d7e3b16f52531791c4
