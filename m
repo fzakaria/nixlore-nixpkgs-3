@@ -1,25 +1,29 @@
 From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.timezone: set TZ to :/etc/localtime
-Date: Fri, 24 Aug 2018 01:34:55 +0000
-Message-ID: <23078.c415623922@nixpkgs.nixlore.dev>
-In-Reply-To: <23078@nixpkgs.nixlore.dev>
-References: <23078@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_Use_EnvironmentFile_instead_of_Environment_in_s?= =?utf-8?q?ystemd_units._Closes_#=E2=80=A6?=
+Date: Fri, 24 Aug 2018 02:13:33 +0000
+Message-ID: <23337.c415629735@nixpkgs.nixlore.dev>
+In-Reply-To: <23337@nixpkgs.nixlore.dev>
+References: <23337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23078#issuecomment-415623922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23337#issuecomment-415629735
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything blocking this from either an in-extremis merge for 18.09 or an early merge for 19.03?
+Making rounds in the older PRs, this seems a worthwhile addition, what's left to do, if anything, before reviewing and then merging?
 
-I'm don't have the required knowledge about glibc to confirm the speed assertions, neither the setup to test, but [reading the appropriate manual section](http://www.gnu.org/software/libc/manual/html_node/TZ-Variable.html) confirms this approach seems implemented right
+I ran the added test:
 
-> The third format looks like this:
->
->  * `:characters`
->
-> Each operating system interprets this format differently; in the GNU C Library, characters is the name of a file which describes the time zone.
->
->If the `TZ` environment variable does not have a value, the operation chooses a time zone by default. In the GNU C Library, the default time zone is like the specification ‘`TZ=:/etc/localtime`’ (or ‘`TZ=:/usr/local/etc/localtime`’, depending on how the GNU C Library was configured; see Installation). Other C libraries use their own rule for choosing the default time zone, so there is little we can say about them.
+```
+~/.../nixos/tests $ nix-build systemd-spill-to-environmentfile.nix
+```
+
+And everything ran fine, while running the same test on `nixpkgs-unstable` (without the fix from this patch) fails as expected
+
+```
+~/.../nixos/tests $ nix-build systemd-spill-to-environmentfile.nix
+error: The value of the environment variable ‘LONGVAR’ in systemd service ‘long-env-unit.service’ is too long.
+(use '--show-trace' to show detailed location information)
+```
