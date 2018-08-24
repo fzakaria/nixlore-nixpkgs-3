@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firehol: 3.1.5 -> 3.1.6
-Date: Fri, 24 Aug 2018 18:05:23 +0000
-Message-ID: <45598.c415837420@nixpkgs.nixlore.dev>
-In-Reply-To: <45598@nixpkgs.nixlore.dev>
-References: <45598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmsh: 3.0.6 -> 4.0.0
+Date: Fri, 24 Aug 2018 18:06:11 +0000
+Message-ID: <45592.c415837623@nixpkgs.nixlore.dev>
+In-Reply-To: <45592@nixpkgs.nixlore.dev>
+References: <45592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45598#issuecomment-415837420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45592#issuecomment-415837623
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45598&attempt_id=b8c34bc9-4a84-492f-8f83-05268c200d15)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45592&attempt_id=7a43272a-7821-428f-9daa-9159c3b542e9)
 
-Attempted: firehol
+Attempted: gmsh
 
 Partial log (click to expand)
 ```
-/nix/store/wr5wl6v4scj4raigsxy61amvid00l8mm-firehol-3.1.6/share/doc/firehol/contrib/dnsbl-ipset.sh: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-/nix/store/wr5wl6v4scj4raigsxy61amvid00l8mm-firehol-3.1.6/share/doc/firehol/examples/adblock.sh: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
-/nix/store/wr5wl6v4scj4raigsxy61amvid00l8mm-firehol-3.1.6/libexec/firehol/3.1.6/vnetbuild: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-/nix/store/wr5wl6v4scj4raigsxy61amvid00l8mm-firehol-3.1.6/libexec/firehol/3.1.6/update-ipsets: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-/nix/store/wr5wl6v4scj4raigsxy61amvid00l8mm-firehol-3.1.6/libexec/firehol/3.1.6/link-balancer: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-/nix/store/wr5wl6v4scj4raigsxy61amvid00l8mm-firehol-3.1.6/libexec/firehol/3.1.6/fireqos: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-/nix/store/wr5wl6v4scj4raigsxy61amvid00l8mm-firehol-3.1.6/libexec/firehol/3.1.6/firehol: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/wr5wl6v4scj4raigsxy61amvid00l8mm-firehol-3.1.6...
-moving /nix/store/wr5wl6v4scj4raigsxy61amvid00l8mm-firehol-3.1.6/sbin/* to /nix/store/wr5wl6v4scj4raigsxy61amvid00l8mm-firehol-3.1.6/bin
-/nix/store/wr5wl6v4scj4raigsxy61amvid00l8mm-firehol-3.1.6
+warning: unable to download 'https://cache.nixos.org/nar/12akvhm3fkxr9v2qjlpvx3wjb7nyccb0ap6rg5qxszp1cckyp13x.nar.xz': Error in the HTTP2 framing layer (16); retrying in 260 ms
+cannot build derivation '/nix/store/648adrbgdfprrfalc0cinc7wl40b0jf4-liblapack-3.8.0.drv': 1 dependencies couldn't be built
+building '/nix/store/r9xqcc2a5i99h44gfxr8610dwpjkzxgh-gmsh-4.0.0-source.tgz.drv'...
+
+trying http://gmsh.info/src/gmsh-4.0.0-source.tgz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 12.1M  100 12.1M    0     0  5435k      0  0:00:02  0:00:02 --:--:-- 5435k
+cannot build derivation '/nix/store/q3yk5l3ky4v56r3s5q2x9x9f3mcw6hsi-gmsh-4.0.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/q3yk5l3ky4v56r3s5q2x9x9f3mcw6hsi-gmsh-4.0.0.drv' failed
 ```
