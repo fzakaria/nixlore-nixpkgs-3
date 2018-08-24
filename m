@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] certmgr: Add patch for optional trust of self-signed certificates at remote cfssl apiserver
-Date: Fri, 24 Aug 2018 12:24:08 +0000
-Message-ID: <45567.c415743317@nixpkgs.nixlore.dev>
-In-Reply-To: <45567@nixpkgs.nixlore.dev>
-References: <45567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] mbrola: init at 3.0.1h
+Date: Fri, 24 Aug 2018 12:33:05 +0000
+Message-ID: <45580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45567#issuecomment-415743317
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45580
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45567&attempt_id=c44a3e6a-65ae-4df7-bd62-7eba98f0cada)
+###### Motivation for this change
 
-Attempted: tests.certmgr.command, tests.certmgr.systemd
+old abandonneware, but still relevant for good tts. Lot of stuff to make it works!
 
-Partial log (click to expand)
-```
-machine: running command: systemctl --no-pager show "nginx.service"
-machine: exit status 0
-error: unit ‘nginx.service’ reached state ‘failed’
-unit ‘nginx.service’ reached state ‘failed’
-cleaning up
-killing machine (pid 631)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-builder for '/nix/store/viz555bk4g0dkdmwhyy0dgnni9vwsg03-vm-test-run-certmgr-systemd.drv' failed with exit code 255
-error: build of '/nix/store/viz555bk4g0dkdmwhyy0dgnni9vwsg03-vm-test-run-certmgr-systemd.drv' failed
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45580
+base-commit: 4f519e5dc8d41acfc31ded7b1bbb46b55aa23e3a
