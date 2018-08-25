@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests/munin: fix non-deterministic failure
-Date: Sat, 25 Aug 2018 12:58:17 +0000
-Message-ID: <45622.c415967585@nixpkgs.nixlore.dev>
+Date: Sat, 25 Aug 2018 13:00:40 +0000
+Message-ID: <45622.c415967701@nixpkgs.nixlore.dev>
 In-Reply-To: <45622@nixpkgs.nixlore.dev>
 References: <45622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45622#issuecomment-415967585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45622#issuecomment-415967701
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45622&attempt_id=c43f94b0-ba58-41d6-bf19-242b237634e8)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45622&attempt_id=81fc91b3-d18f-45e6-9d64-5d81bfb69bb2)
 
-Attempted: tests.munin
+The following builds were skipped because they don't evaluate on aarch64-linux: tests.munin
 
 Partial log (click to expand)
 ```
-one: exit status 1
-syncing
-one: running command: sync
-one: exit status 0
-test script finished in 32.81s
-cleaning up
-killing one (pid 597)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/l009a408j4pp7d86fr6xz8anxk4m2x58-vm-test-run-munin
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
