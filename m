@@ -1,16 +1,15 @@
-From: "p-alik" <p-alik@users.noreply.github.com>
+From: "alex-ameen" <alex-ameen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-nm: fix path to mobile broadband provider file
-Date: Sat, 25 Aug 2018 05:04:25 +0000
-Message-ID: <44302.c415937496@nixpkgs.nixlore.dev>
-In-Reply-To: <44302@nixpkgs.nixlore.dev>
-References: <44302@nixpkgs.nixlore.dev>
+Subject: Re: buildRustpackage: failed to load source for a dependency on $x
+Date: Sat, 25 Aug 2018 08:14:12 +0000
+Message-ID: <44465.c415952367@nixpkgs.nixlore.dev>
+In-Reply-To: <44465@nixpkgs.nixlore.dev>
+References: <44465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44302#issuecomment-415937496
-X-GitHub-Login: p-alik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44465#issuecomment-415952367
+X-GitHub-Login: alex-ameen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @xeji. Unfortunately I still get the same error on `18.03.133157.fde20125199 (Impala)`.
-I'm using the channel `https://nixos.org/channels/nixos-18.03`
+I have had similar issues. I tried for several days to work around it and eventually gave up.
