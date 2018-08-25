@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nek0" <nek0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Migrate to Python 3 as default install
-Date: Fri, 03 Aug 2018 15:50:43 +0000
-Message-ID: <18185.c410295852@nixpkgs.nixlore.dev>
-In-Reply-To: <18185@nixpkgs.nixlore.dev>
-References: <18185@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox nixos guest missing 3D acceleration
+Date: Sat, 25 Aug 2018 10:40:16 +0000
+Message-ID: <18457.c415960239@nixpkgs.nixlore.dev>
+In-Reply-To: <18457@nixpkgs.nixlore.dev>
+References: <18457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18185#issuecomment-410295852
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18457#issuecomment-415960239
+X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that, in the long run, we might want to remove the `python` and `pythonPackages` attributes from `all-packages.nix`.
+any movement on this?
