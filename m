@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] futhark: init at 0.6.2
-Date: Sat, 25 Aug 2018 13:39:40 +0000
-Message-ID: <43865.c415969890@nixpkgs.nixlore.dev>
+Date: Sat, 25 Aug 2018 13:45:24 +0000
+Message-ID: <43865.c415970229@nixpkgs.nixlore.dev>
 In-Reply-To: <43865@nixpkgs.nixlore.dev>
 References: <43865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43865#issuecomment-415969890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43865#issuecomment-415970229
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43865&attempt_id=1b30f61b-1d4b-4528-be24-b3adf2962e91)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43865&attempt_id=4cc520b0-fcb5-4322-8636-f313a082a6f6)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: futhark
+The following builds were skipped because they don't evaluate on x86_64-darwin: futhark
 
 Partial log (click to expand)
 ```
