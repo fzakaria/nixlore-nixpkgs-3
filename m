@@ -1,15 +1,15 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xkbd: init at 0.8.18
-Date: Sat, 25 Aug 2018 12:50:34 +0000
-Message-ID: <45623.r149509312@nixpkgs.nixlore.dev>
-In-Reply-To: <45623@nixpkgs.nixlore.dev>
-References: <45623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/munin: fix non-deterministic failure
+Date: Sat, 25 Aug 2018 12:56:30 +0000
+Message-ID: <45622.c415967490@nixpkgs.nixlore.dev>
+In-Reply-To: <45622@nixpkgs.nixlore.dev>
+References: <45622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45623#pullrequestreview-149509312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45622#issuecomment-415967490
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@GrahamcOfBorg test munin
