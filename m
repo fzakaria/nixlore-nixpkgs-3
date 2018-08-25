@@ -1,27 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libtensorflow: 1.9.0 -> 1.10.0
-Date: Sat, 25 Aug 2018 10:25:38 +0000
-Message-ID: <45564.c415959431@nixpkgs.nixlore.dev>
+Date: Sat, 25 Aug 2018 10:27:20 +0000
+Message-ID: <45564.c415959518@nixpkgs.nixlore.dev>
 In-Reply-To: <45564@nixpkgs.nixlore.dev>
 References: <45564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45564#issuecomment-415959431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45564#issuecomment-415959518
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45564&attempt_id=b8bae6a4-329c-44c8-969e-b3ba793d4b3b)
+Unexpected error: command failed with exit code 1 on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45564&attempt_id=930250be-e413-4201-a677-9d96b219c2e9)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: haskellPackages.tensorflow
+Attempted: haskellPackages.tensorflow
 
 Partial log (click to expand)
 ```
-Cannot nix-instantiate `haskellPackages.tensorflow' because:
-error: while evaluating the attribute 'buildInputs' of the derivation 'tensorflow-0.2.0.0' at /var/lib/gc-of-borg/nix-test-rs-1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-1/pkgs/stdenv/generic/make-derivation.nix:179:11:
-while evaluating the attribute 'src' of the derivation 'libtensorflow-1.10.0' at /var/lib/gc-of-borg/nix-test-rs-1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-1/pkgs/stdenv/generic/make-derivation.nix:179:11:
-while evaluating the derivation attribute 'name' at /var/lib/gc-of-borg/nix-test-rs-1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-1/pkgs/stdenv/generic/make-derivation.nix:179:11:
-libtensorflow is not available for this platform!
-
+strip is /nix/store/vvbmqsh5ikrxkiwj71dwfbzcwf4bfav8-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8z2k1p0r716v3jjzx6jr9xcp0r9jih1i-haskell-src-exts-1.19.1/lib
+patching script interpreter paths in /nix/store/8z2k1p0r716v3jjzx6jr9xcp0r9jih1i-haskell-src-exts-1.19.1
+strip is /nix/store/vvbmqsh5ikrxkiwj71dwfbzcwf4bfav8-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/42s3i57cmnz1kyapzxsgjmjdjihn9k0j-haskell-src-exts-1.19.1-doc
+cannot build derivation '/nix/store/g0l8dapls86fc2zdwjp6l6vcr9qa1nvb-proto-lens-protoc-0.2.2.3.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/phhcdx27yd8s75550rhm0kyw72gs3gjg-proto-lens-protobuf-types-0.2.2.0.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/2h7fb4z717svvj9qk2mqyz2scymg8d76-tensorflow-proto-0.2.0.0.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/5ggarbsmw9g5898ah64vrpra12g6yp6d-tensorflow-0.2.0.0.drv': 5 dependencies couldn't be built
+error: build of '/nix/store/5ggarbsmw9g5898ah64vrpra12g6yp6d-tensorflow-0.2.0.0.drv' failed
 ```
