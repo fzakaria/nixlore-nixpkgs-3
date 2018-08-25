@@ -1,27 +1,31 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] extract_url: init at 1.6.2
-Date: Sat, 25 Aug 2018 15:22:44 +0000
-Message-ID: <45624.rc212801147@nixpkgs.nixlore.dev>
-In-Reply-To: <45624.rc212800667@nixpkgs.nixlore.dev>
-References: <45624@nixpkgs.nixlore.dev> <45624.rc212800667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xkbd: init at 0.8.18
+Date: Sat, 25 Aug 2018 15:26:03 +0000
+Message-ID: <45623.c415976763@nixpkgs.nixlore.dev>
+In-Reply-To: <45623@nixpkgs.nixlore.dev>
+References: <45623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45624#discussion_r212801147
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45623#issuecomment-415976763
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/extract_url/default.nix b/pkgs/applications/misc/extract_url/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    owner = "m3m0ryh0l3";
-> +    repo = "extracturl";
-> +    rev = "v${version}";
-> +    sha256 = "05589lp15jmcpbj4y9a3hmf6n2gsqrm4ybcyh3hd4j6pc7hmnhny";
-> +  };
-> +
-> +  meta = with lib; {
-> +    homepage = "https://www.memoryhole.net/~kyle/extract_url/";
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45623&attempt_id=66b3f791-75c0-4086-8263-1499b7982b5c)
 
-I didn't know Nix could do that. Nice! :)
+Attempted: xkbd
+
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/build/source'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/xk2pnin7z9yshf33rs8s7kb7qp1nzyhn-xkbd-0.8.18
+shrinking /nix/store/xk2pnin7z9yshf33rs8s7kb7qp1nzyhn-xkbd-0.8.18/bin/xkbd
+gzipping man pages under /nix/store/xk2pnin7z9yshf33rs8s7kb7qp1nzyhn-xkbd-0.8.18/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/xk2pnin7z9yshf33rs8s7kb7qp1nzyhn-xkbd-0.8.18/bin
+patching script interpreter paths in /nix/store/xk2pnin7z9yshf33rs8s7kb7qp1nzyhn-xkbd-0.8.18
+checking for references to /build in /nix/store/xk2pnin7z9yshf33rs8s7kb7qp1nzyhn-xkbd-0.8.18...
+/nix/store/xk2pnin7z9yshf33rs8s7kb7qp1nzyhn-xkbd-0.8.18
+```
