@@ -1,37 +1,51 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] modemmanager: remove unneeded dependency
-Date: Sat, 25 Aug 2018 15:30:05 +0000
-Message-ID: <45627.patch.b47e4e76445e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] gnome3.gnome-desktop: use substituteAll for patch
+Date: Sat, 25 Aug 2018 15:30:06 +0000
+Message-ID: <45627.patch.6e2c1152350a@nixpkgs.nixlore.dev>
 In-Reply-To: <45627@nixpkgs.nixlore.dev>
 References: <45627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45627/commits/b47e4e76445e22b6d0d575242ab09c243b2de012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45627/commits/6e2c1152350a1080e84da36941651e59c64f568d
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/modem-manager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/core/gnome-desktop/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/networking/modem-manager/default.nix b/pkgs/tools/networking/modem-manager/default.nix
-index 8612808687e8..6ca8c8925621 100644
---- a/pkgs/tools/networking/modem-manager/default.nix
-+++ b/pkgs/tools/networking/modem-manager/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
+index e909a356866c..d6402a3b5b6c 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, udev, libgudev, polkit, dbus-glib, ppp, gettext, pkgconfig
-+{ stdenv, fetchurl, glib, udev, libgudev, polkit, ppp, gettext, pkgconfig
- , libmbim, libqmi, systemd, fetchpatch }:
+-{ stdenv, fetchurl, pkgconfig, libxslt, which, libX11, gnome3, gtk3, glib
++{ stdenv, fetchurl, substituteAll, pkgconfig, libxslt, which, libX11, gnome3, gtk3, glib
+ , intltool, libxml2, xkeyboard_config, isocodes, itstool, wayland
+ , libseccomp, bubblewrap, gobjectIntrospection, gtk-doc, docbook_xsl }:
  
- stdenv.mkDerivation rec {
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ gettext pkgconfig ];
- 
--  buildInputs = [ udev libgudev polkit dbus-glib ppp libmbim libqmi systemd ];
-+  buildInputs = [ glib udev libgudev polkit ppp libmbim libqmi systemd ];
+@@ -30,18 +30,16 @@ stdenv.mkDerivation rec {
+   propagatedBuildInputs = [ gnome3.gsettings-desktop-schemas ];
  
    patches = [
-     # Patch dependency on glib headers, this breaks packages using core headers (networkmanager-qt)
+-    ./bubblewrap-paths.patch
++    (substituteAll {
++      src = ./bubblewrap-paths.patch;
++      BUBBLEWRAP_BIN = "${bubblewrap}/bin/bwrap";
++    })
+   ];
+ 
+   configureFlags = [
+     "--enable-gtk-doc"
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace libgnome-desktop/gnome-desktop-thumbnail-script.c --subst-var-by \
+-      BUBBLEWRAP_BIN "${bubblewrap}/bin/bwrap"
+-  '';
+-
+   passthru = {
+     updateScript = gnome3.updateScript {
+       packageName = "gnome-desktop";
