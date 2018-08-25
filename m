@@ -1,27 +1,27 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xkbd: init at 0.8.18
-Date: Sat, 25 Aug 2018 15:14:22 +0000
-Message-ID: <45623.rc212800952@nixpkgs.nixlore.dev>
-In-Reply-To: <45623.rc212800860@nixpkgs.nixlore.dev>
-References: <45623@nixpkgs.nixlore.dev> <45623.rc212800860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] extract_url: init at 1.6.2
+Date: Sat, 25 Aug 2018 15:22:44 +0000
+Message-ID: <45624.rc212801147@nixpkgs.nixlore.dev>
+In-Reply-To: <45624.rc212800667@nixpkgs.nixlore.dev>
+References: <45624@nixpkgs.nixlore.dev> <45624.rc212800667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45623#discussion_r212800952
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45624#discussion_r212801147
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/xkbd/default.nix b/pkgs/applications/misc/xkbd/default.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/applications/misc/extract_url/default.nix b/pkgs/applications/misc/extract_url/default.nix
+> @@ -0,0 +1,45 @@
 > [...]
-> +    autoconf
-> +    automake
-> +    libtool
-> +    pkgconfig
-> +  ];
+> +    owner = "m3m0ryh0l3";
+> +    repo = "extracturl";
+> +    rev = "v${version}";
+> +    sha256 = "05589lp15jmcpbj4y9a3hmf6n2gsqrm4ybcyh3hd4j6pc7hmnhny";
+> +  };
 > +
-> +  preConfigure = ''
-> +    aclocal
+> +  meta = with lib; {
+> +    homepage = "https://www.memoryhole.net/~kyle/extract_url/";
 
-i'm in a "Release early, release often" , i improve navit derivation and need that. I always keep a lot of improvement in a zim wiki, and i improve step by step.
+I didn't know Nix could do that. Nice! :)
