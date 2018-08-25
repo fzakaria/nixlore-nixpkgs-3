@@ -1,27 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/curator: init elasticsearch curator
-Date: Sat, 25 Aug 2018 14:59:07 +0000
-Message-ID: <44340.c415974934@nixpkgs.nixlore.dev>
-In-Reply-To: <44340@nixpkgs.nixlore.dev>
-References: <44340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] elasticsearch: use 6.x as default version, remove unsupported releases
+Date: Sat, 25 Aug 2018 15:04:08 +0000
+Message-ID: <44389.merged.1535209448@nixpkgs.nixlore.dev>
+In-Reply-To: <44389@nixpkgs.nixlore.dev>
+References: <44389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44340#issuecomment-415974934
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44389
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44340&attempt_id=f4cdbe04-d1ba-42de-be9b-5b0a3eb1d90c)
-
-The following builds were skipped because they don't evaluate on aarch64-linux: tests.elk.ELK-5, tests.elk.ELK-6
-
-Partial log (click to expand)
-```
-Cannot nix-instantiate `tests.elk.ELK-5' because:
-error: attribute 'ELK-5' in selection path 'tests.elk.ELK-5' not found
-
-Cannot nix-instantiate `tests.elk.ELK-6' because:
-error: attribute 'ELK-6' in selection path 'tests.elk.ELK-6' not found
-
-```
+Merged into master as 7d04961c959c8bd89a90aee993b90166ae5a211f.
