@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: Symlink gitea locales to match running gitea version
-Date: Sat, 25 Aug 2018 07:25:27 +0000
-Message-ID: <45608.merged.1535181927@nixpkgs.nixlore.dev>
-In-Reply-To: <45608@nixpkgs.nixlore.dev>
-References: <45608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesos: fix build
+Date: Sat, 25 Aug 2018 07:34:26 +0000
+Message-ID: <45613.merged.1535182466@nixpkgs.nixlore.dev>
+In-Reply-To: <45613@nixpkgs.nixlore.dev>
+References: <45613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45608
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45613
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dff43f10f60eb87395707d03c973e1a2817624e6.
+Merged into master as 671888aeaab735321921daf2c8fd40689c899f97.
