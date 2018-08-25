@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamspeak_server: 3.0.13.6 -> 3.3.0
-Date: Sat, 25 Aug 2018 09:29:41 +0000
-Message-ID: <45161.c415956404@nixpkgs.nixlore.dev>
-In-Reply-To: <45161@nixpkgs.nixlore.dev>
-References: <45161@nixpkgs.nixlore.dev>
+Subject: Re: systemd: Idempotency problem
+Date: Sat, 25 Aug 2018 09:35:51 +0000
+Message-ID: <45113.c415956780@nixpkgs.nixlore.dev>
+In-Reply-To: <45113@nixpkgs.nixlore.dev>
+References: <45113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45161#issuecomment-415956404
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45113#issuecomment-415956780
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I see your point. Not sure what's best, will try to solicit some more input.
+I cannot reproduce this either with a system service, @coretemp is that a user service? That would be fixed by #44990 as @jtojnar mentioned.
