@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] cb2bib: 1.9.7 -> 1.9.8
-Date: Sat, 25 Aug 2018 02:42:28 +0000
-Message-ID: <45616.c415926925@nixpkgs.nixlore.dev>
-In-Reply-To: <45616@nixpkgs.nixlore.dev>
-References: <45616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sequeler: 0.5.9 -> 0.6.0
+Date: Sat, 25 Aug 2018 06:37:21 +0000
+Message-ID: <45617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45616#issuecomment-415926925
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45617
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45616&attempt_id=98ea5eaf-4b07-4661-8c43-db3a82b8f8ea)
+###### Motivation for this change
+Changelog: https://github.com/Alecaddd/sequeler/releases/tag/v0.6.0
 
-Attempted: cb2bib
+###### Things done
 
-Partial log (click to expand)
-```
-[ 67%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/__/__/DerivedSources/WebCore/SelectorPseudoElementTypeMap.cpp.o
-[ 67%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/__/__/DerivedSources/WebCore/UserAgentStyleSheetsData.cpp.o
-[ 67%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/__/__/DerivedSources/WebCore/PlugInsResourcesData.cpp.o
-[ 67%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/__/__/DerivedSources/WebCore/CSSGrammar.cpp.o
-[ 67%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/__/__/DerivedSources/WebCore/XPathGrammar.cpp.o
-[ 67%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/__/__/DerivedSources/WebCore/JSWebKitPlaybackTargetAvailabilityEvent.cpp.o
-[ 67%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/__/__/DerivedSources/WebCore/JSBatteryManager.cpp.o
-building of '/nix/store/4dcc0qp8l11bwmb0kpb9jjlq9xzb5wvh-qtwebkit-5.212-alpha-01-26-2018.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/gb0sl1832dqv1rbx9q7jpiciic781can-cb2bib-1.9.8.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/gb0sl1832dqv1rbx9q7jpiciic781can-cb2bib-1.9.8.drv' failed
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45617
+base-commit: 7f8b1dd32f45463b2fce58e8f33f4ddffbaa1a76
