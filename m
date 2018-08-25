@@ -1,27 +1,31 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mbrola: init at 3.0.1h
-Date: Sat, 25 Aug 2018 22:20:07 +0000
-Message-ID: <45580.rc212810350@nixpkgs.nixlore.dev>
-In-Reply-To: <45580.rc212809317@nixpkgs.nixlore.dev>
-References: <45580@nixpkgs.nixlore.dev> <45580.rc212809317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: 18.5.1 -> 18.10.3
+Date: Sat, 25 Aug 2018 22:21:08 +0000
+Message-ID: <45585.c416000235@nixpkgs.nixlore.dev>
+In-Reply-To: <45585@nixpkgs.nixlore.dev>
+References: <45585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45580#discussion_r212810350
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45585#issuecomment-416000235
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/mbrola/default.nix b/pkgs/applications/misc/mbrola/default.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +	};
-> +in
-> +
-> +stdenv.mkDerivation rec {
-> +
-> +pname = "mbrola";
-> +name = "${pname}-${version}";
-> +version = "3.0.1h";
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45585&attempt_id=4af9fc3b-d96e-4e30-b8c8-96dfeb39dca1)
 
-hum i always look at gentoo ebuild https://gitweb.gentoo.org/repo/gentoo.git/tree/app-accessibility/mbrola/mbrola-3.0.1h-r6.ebuild?id=4a409a1ecd75d064e8b471f6131bb1feb83c37a8 . I will look and decide. I'm a bit tired to spend so much time on review and not advanced work.
+Attempted: clickhouse
+
+Partial log (click to expand)
+```
+../libcpuid/.libs/libcpuid.so: undefined reference to `exec_cpuid'
+collect2: error: ld returned 1 exit status
+make[2]: *** [Makefile:389: cpuid_tool] Error 1
+make[2]: Leaving directory '/build/source/cpuid_tool'
+make[1]: *** [Makefile:459: all-recursive] Error 1
+make[1]: Leaving directory '/build/source'
+make: *** [Makefile:368: all] Error 2
+builder for '/nix/store/x1c07idcqvh204g0hkwjk7rz3xfa7rhb-libcpuid-0.4.0.drv' failed with exit code 2
+cannot build derivation '/nix/store/6gg8vk00r6df3xi7vj3dbrdv9vcxyxw8-clickhouse-18.10.3.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/6gg8vk00r6df3xi7vj3dbrdv9vcxyxw8-clickhouse-18.10.3.drv' failed
+```
