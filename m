@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-nm: fix path to mobile broadband provider file
-Date: Sat, 25 Aug 2018 10:36:00 +0000
-Message-ID: <44302.c415959988@nixpkgs.nixlore.dev>
-In-Reply-To: <44302@nixpkgs.nixlore.dev>
-References: <44302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/curator: init elasticsearch curator
+Date: Sat, 25 Aug 2018 14:54:51 +0000
+Message-ID: <44340.c415974661@nixpkgs.nixlore.dev>
+In-Reply-To: <44340@nixpkgs.nixlore.dev>
+References: <44340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44302#issuecomment-415959988
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44340#issuecomment-415974661
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's because the channel has not advanced to include the fix yet. Please wait a little.
+@GrahamcOfBorg test elk.ELK-5 elk.ELK-6
