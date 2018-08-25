@@ -1,15 +1,25 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libtensorflow: 1.9.0 -> 1.10.0
-Date: Sat, 25 Aug 2018 11:55:30 +0000
-Message-ID: <45564.merged.1535198130@nixpkgs.nixlore.dev>
-In-Reply-To: <45564@nixpkgs.nixlore.dev>
-References: <45564@nixpkgs.nixlore.dev>
+Subject: Re: OpenGL packages on master branch segfaulting when ~/.drirc is missing
+Date: Sat, 25 Aug 2018 12:11:43 +0000
+Message-ID: <45620.c415965225@nixpkgs.nixlore.dev>
+In-Reply-To: <45620@nixpkgs.nixlore.dev>
+References: <45620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45564
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45620#issuecomment-415965225
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de8ed9edbf138eb1b2361830928e73ef614f102b.
+When running strace against glxinfo I get at the end
+
+```
+openat(AT_FDCWD, "/home/addy/.drirc", O_RDONLY) = -1 ENOENT (No such file or directory)
+--- SIGSEGV {si_signo=SIGSEGV, si_code=SI_KERNEL, si_addr=NULL} ---
++++ killed by SIGSEGV +++
+```
+
+After touching `~/.drirc`  glxinfo works.... oO
+
+The issue with flightgear might be different, it still segfaults with that file present.
