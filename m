@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: enable texture floats
-Date: Sat, 25 Aug 2018 18:45:10 +0000
-Message-ID: <45631.c415988899@nixpkgs.nixlore.dev>
-In-Reply-To: <45631@nixpkgs.nixlore.dev>
-References: <45631@nixpkgs.nixlore.dev>
+Subject: Re: Suspicious-looking gc profiles root in NixOS 18.03
+Date: Sat, 25 Aug 2018 18:49:06 +0000
+Message-ID: <45626.c415989116@nixpkgs.nixlore.dev>
+In-Reply-To: <45626@nixpkgs.nixlore.dev>
+References: <45626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45631#issuecomment-415988899
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45626#issuecomment-415989116
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's strange.  I'm confident I've read upstream claiming to compile them in by default.
+Configurations look normal. On my 18.03 system `/nix/var/nix/gcroots/profiles` doesn't exist. I have no idea what could have caused this. Maybe it disappears after garbage collecting the system? Worth a try.
