@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mrkkrp" <mrkkrp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [staging]: texlive: 2017 -> 2018
-Date: Sat, 25 Aug 2018 14:57:26 +0000
-Message-ID: <45432.c415974818@nixpkgs.nixlore.dev>
-In-Reply-To: <45432@nixpkgs.nixlore.dev>
-References: <45432@nixpkgs.nixlore.dev>
+Subject: Re: VLC segfaults on opening of a file
+Date: Sat, 25 Aug 2018 15:18:41 +0000
+Message-ID: <45508.c415976310@nixpkgs.nixlore.dev>
+In-Reply-To: <45508@nixpkgs.nixlore.dev>
+References: <45508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45432#issuecomment-415974818
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45508#issuecomment-415976310
+X-GitHub-Login: mrkkrp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hmemcpy: this TeX update was merged recently #40826, so it's more likely that one is related.
+It worked in July I think...
