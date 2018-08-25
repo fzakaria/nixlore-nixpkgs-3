@@ -1,23 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vim_configurable: fix darwin build with guiSupport
-Date: Sat, 25 Aug 2018 11:22:58 +0000
-Message-ID: <45352.rc212796204@nixpkgs.nixlore.dev>
-In-Reply-To: <45352.rc212399419@nixpkgs.nixlore.dev>
-References: <45352@nixpkgs.nixlore.dev> <45352.rc212399419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Elm 0.19
+Date: Sat, 25 Aug 2018 11:26:45 +0000
+Message-ID: <45448.c415962822@nixpkgs.nixlore.dev>
+In-Reply-To: <45448@nixpkgs.nixlore.dev>
+References: <45448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45352#discussion_r212796204
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45448#issuecomment-415962822
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9682,6 +9682,10 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) AppKit Cocoa;
->    };
->  
-> +  gtk3-x11 = gtk3.override {
-> +    x11Support = true;
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45448&attempt_id=4b597b51-6a6d-46de-bbaf-1f8f2cf64470)
 
-I see now. Is it intentional that gtk3 is built without x11 support by default on Darwin? Should we do this also on Linux?
+Attempted: elmPackages
+
+Partial log (click to expand)
+```
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/y41846kz1286wgy0mf15dgzb47lll4n2-elm-0.19.0/bin
+patching script interpreter paths in /nix/store/y41846kz1286wgy0mf15dgzb47lll4n2-elm-0.19.0
+checking for references to /build in /nix/store/y41846kz1286wgy0mf15dgzb47lll4n2-elm-0.19.0...
+shrinking RPATHs of ELF executables and libraries in /nix/store/09fahwlfq4zijyavk7bvjlkf08xh6agq-elm-0.19.0-doc
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/09fahwlfq4zijyavk7bvjlkf08xh6agq-elm-0.19.0-doc
+checking for references to /build in /nix/store/09fahwlfq4zijyavk7bvjlkf08xh6agq-elm-0.19.0-doc...
+/nix/store/y41846kz1286wgy0mf15dgzb47lll4n2-elm-0.19.0
+/nix/store/rf7jqpp5nx3lwlwdvb0xr3g5dhfrq32r-elm-format-0.8.0
+```
