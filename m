@@ -1,15 +1,31 @@
-From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mxnet: 1.1.0 -> 1.2.0
-Date: Sat, 25 Aug 2018 20:01:13 +0000
-Message-ID: <42807.c415993125@nixpkgs.nixlore.dev>
+Date: Sat, 25 Aug 2018 20:15:32 +0000
+Message-ID: <42807.c415993883@nixpkgs.nixlore.dev>
 In-Reply-To: <42807@nixpkgs.nixlore.dev>
 References: <42807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42807#issuecomment-415993125
-X-GitHub-Login: sergei-mironov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42807#issuecomment-415993883
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python2.pkgs.mxnet python3.pkgs.mxnet
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42807&attempt_id=0c69e3c8-47ff-4bea-9e41-f462fc664840)
+
+Attempted: python2.pkgs.mxnet, python3.pkgs.mxnet
+
+Partial log (click to expand)
+```
+wrapping `/nix/store/f46a0ymk2rrvy84b8yqqnj3dsy1qzlxh-python3.6-onnx-1.2.2/bin/check-node'...
+wrapping `/nix/store/f46a0ymk2rrvy84b8yqqnj3dsy1qzlxh-python3.6-onnx-1.2.2/bin/check-model'...
+wrapping `/nix/store/f46a0ymk2rrvy84b8yqqnj3dsy1qzlxh-python3.6-onnx-1.2.2/bin/backend-test-tools'...
+[ 62%] Linking CXX static library libmxnet.a
+[ 62%] Built target mxnet_static
+make: *** [Makefile:141: all] Error 2
+builder for '/nix/store/ikhnf36pac97vf1b7rjvmnzdgrj0d86b-mxnet-1.2.0.drv' failed with exit code 2
+cannot build derivation '/nix/store/isgfwf12k2vk0wqxhdwwcsz3sjpa3g0c-python2.7-mxnet-1.2.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/1clggraq7nxlmgps6w8d9ma8bh9vfqdy-python3.6-mxnet-1.2.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/1clggraq7nxlmgps6w8d9ma8bh9vfqdy-python3.6-mxnet-1.2.0.drv', '/nix/store/isgfwf12k2vk0wqxhdwwcsz3sjpa3g0c-python2.7-mxnet-1.2.0.drv' failed
+```
