@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sdk-cpp: 1.4.82 -> 1.5.17
-Date: Sat, 25 Aug 2018 00:21:46 +0000
-Message-ID: <45614.c415913868@nixpkgs.nixlore.dev>
-In-Reply-To: <45614@nixpkgs.nixlore.dev>
-References: <45614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maven: 3.5.3 -> 3.5.4
+Date: Sat, 25 Aug 2018 00:22:38 +0000
+Message-ID: <45615.c415913980@nixpkgs.nixlore.dev>
+In-Reply-To: <45615@nixpkgs.nixlore.dev>
+References: <45615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45614#issuecomment-415913868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45615#issuecomment-415913980
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45614&attempt_id=cf0d3f7a-093b-4b9d-b78f-5d323f5a8473)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45615&attempt_id=eb2441fb-72ff-44aa-9259-e433f37ffe4e)
 
-Attempted: aws-sdk-cpp
+Attempted: maven
 
 Partial log (click to expand)
 ```
-[  1%] Building CXX object aws-cpp-sdk-alexaforbusiness/CMakeFiles/aws-cpp-sdk-alexaforbusiness.dir/source/model/UpdateSkillGroupRequest.cpp.o
-[  1%] Building CXX object aws-cpp-sdk-alexaforbusiness/CMakeFiles/aws-cpp-sdk-alexaforbusiness.dir/source/model/UpdateSkillGroupResult.cpp.o
-[  1%] Building CXX object aws-cpp-sdk-alexaforbusiness/CMakeFiles/aws-cpp-sdk-alexaforbusiness.dir/source/model/UserData.cpp.o
-[  1%] Building CXX object aws-cpp-sdk-alexaforbusiness/CMakeFiles/aws-cpp-sdk-alexaforbusiness.dir/source/model/WakeWord.cpp.o
-[  1%] Linking CXX shared library libaws-cpp-sdk-alexaforbusiness.dylib
-[  1%] Built target aws-cpp-sdk-alexaforbusiness
-Scanning dependencies of target aws-cpp-sdk-apigateway
-[  1%] Building CXX object aws-cpp-sdk-apigateway/CMakeFiles/aws-cpp-sdk-apigateway.dir/source/APIGatewayClient.cpp.o
-building of '/nix/store/1giyanrw59lpxqpqgw3ijmlcrzav87j7-aws-sdk-cpp-1.5.17.drv' timed out after 1800 seconds
-error: build of '/nix/store/1giyanrw59lpxqpqgw3ijmlcrzav87j7-aws-sdk-cpp-1.5.17.drv' failed
+
+trying http://www.eu.apache.org/dist/maven/maven-3/3.5.4/binaries/apache-maven-3.5.4-bin.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 8635k  100 8635k    0     0  3802k      0  0:00:02  0:00:02 --:--:-- 3802k
+building '/nix/store/9dn3x7ppagcq0sp0cznxdag31s3mzamq-apache-maven-3.5.4.drv'...
+unpacking source archive /nix/store/qp5mfwk4i3lvjzdz3df5vl43ciqhpfh6-apache-maven-3.5.4-bin.tar.gz
+source root is apache-maven-3.5.4
+setting SOURCE_DATE_EPOCH to timestamp 1529260529 of file apache-maven-3.5.4/lib/slf4j-api.license
+/nix/store/0blx7brqzsqa5jg4vvkj0fa06jl9xgmg-apache-maven-3.5.4
 ```
