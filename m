@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maven: 3.5.3 -> 3.5.4
-Date: Sat, 25 Aug 2018 00:22:38 +0000
-Message-ID: <45615.c415913980@nixpkgs.nixlore.dev>
-In-Reply-To: <45615@nixpkgs.nixlore.dev>
-References: <45615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sdk-cpp: 1.4.82 -> 1.5.17
+Date: Sat, 25 Aug 2018 00:29:01 +0000
+Message-ID: <45614.c415914739@nixpkgs.nixlore.dev>
+In-Reply-To: <45614@nixpkgs.nixlore.dev>
+References: <45614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45615#issuecomment-415913980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45614#issuecomment-415914739
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45615&attempt_id=eb2441fb-72ff-44aa-9259-e433f37ffe4e)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45614&attempt_id=194cf2af-2fab-4530-921f-7e810864f037)
 
-Attempted: maven
+Attempted: aws-sdk-cpp
 
 Partial log (click to expand)
 ```
-
-trying http://www.eu.apache.org/dist/maven/maven-3/3.5.4/binaries/apache-maven-3.5.4-bin.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100 8635k  100 8635k    0     0  3802k      0  0:00:02  0:00:02 --:--:-- 3802k
-building '/nix/store/9dn3x7ppagcq0sp0cznxdag31s3mzamq-apache-maven-3.5.4.drv'...
-unpacking source archive /nix/store/qp5mfwk4i3lvjzdz3df5vl43ciqhpfh6-apache-maven-3.5.4-bin.tar.gz
-source root is apache-maven-3.5.4
-setting SOURCE_DATE_EPOCH to timestamp 1529260529 of file apache-maven-3.5.4/lib/slf4j-api.license
-/nix/store/0blx7brqzsqa5jg4vvkj0fa06jl9xgmg-apache-maven-3.5.4
+[ 38%] Building CXX object aws-cpp-sdk-firehose/CMakeFiles/aws-cpp-sdk-firehose.dir/source/model/DeliveryStreamDescription.cpp.o
+[ 38%] Building CXX object aws-cpp-sdk-email/CMakeFiles/aws-cpp-sdk-email.dir/source/model/IdentityNotificationAttributes.cpp.o
+[ 38%] Building CXX object aws-cpp-sdk-es/CMakeFiles/aws-cpp-sdk-es.dir/source/model/RecurringCharge.cpp.o
+[ 38%] Building CXX object aws-cpp-sdk-email/CMakeFiles/aws-cpp-sdk-email.dir/source/model/IdentityType.cpp.o
+[ 38%] Building CXX object aws-cpp-sdk-es/CMakeFiles/aws-cpp-sdk-es.dir/source/model/RemoveTagsRequest.cpp.o
+[ 38%] Building CXX object aws-cpp-sdk-email/CMakeFiles/aws-cpp-sdk-email.dir/source/model/IdentityVerificationAttributes.cpp.o
+[ 38%] Building CXX object aws-cpp-sdk-ec2/CMakeFiles/aws-cpp-sdk-ec2.dir/source/model/DescribeInstancesResponse.cpp.o
+[ 38%] Building CXX object aws-cpp-sdk-email/CMakeFiles/aws-cpp-sdk-email.dir/source/model/InvocationType.cpp.o
+building of '/nix/store/b6dykwiswggvbnd6kd64yn0w5r6va010-aws-sdk-cpp-1.5.17.drv' timed out after 1800 seconds
+error: build of '/nix/store/b6dykwiswggvbnd6kd64yn0w5r6va010-aws-sdk-cpp-1.5.17.drv' failed
 ```
