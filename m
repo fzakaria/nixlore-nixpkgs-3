@@ -1,23 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gconf: re-add as a pointer to the removal PR
-Date: Sat, 25 Aug 2018 18:12:16 +0000
-Message-ID: <45571.rc212805112@nixpkgs.nixlore.dev>
-In-Reply-To: <45571.rc212641238@nixpkgs.nixlore.dev>
-References: <45571@nixpkgs.nixlore.dev> <45571.rc212641238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xkbd: init at 0.8.18
+Date: Sat, 25 Aug 2018 18:24:09 +0000
+Message-ID: <45623.c415987722@nixpkgs.nixlore.dev>
+In-Reply-To: <45623@nixpkgs.nixlore.dev>
+References: <45623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45571#discussion_r212805112
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45623#issuecomment-415987722
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
-> @@ -399,6 +399,8 @@ lib.makeScope pkgs.newScope (self: with self; {
->  
->    gnome-packagekit = callPackage ./misc/gnome-packagekit { };
->  
-> +  # TODO: remove this after 18.09 has forked off
-> +  gconf = throw "gconf has been removed because it’s a pile of trash, see https://github.com/NixOS/nixpkgs/pull/43268";
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45623&attempt_id=a3b21575-f8cc-4bff-b6de-07c0cf220001)
 
-~Note, referring people to https://github.com/NixOS/nixpkgs/pull/43268 is not even especially helpful: it doesn't have any instructions about what the user should do, just that it is evidently feces.~ Yes it does ;)
+Attempted: xkbd
+
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/build/source'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/znsisldnxhkd1c181436npjidhxdy7a2-xkbd-0.8.18
+shrinking /nix/store/znsisldnxhkd1c181436npjidhxdy7a2-xkbd-0.8.18/bin/xkbd
+gzipping man pages under /nix/store/znsisldnxhkd1c181436npjidhxdy7a2-xkbd-0.8.18/share/man/
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/znsisldnxhkd1c181436npjidhxdy7a2-xkbd-0.8.18/bin
+patching script interpreter paths in /nix/store/znsisldnxhkd1c181436npjidhxdy7a2-xkbd-0.8.18
+checking for references to /build in /nix/store/znsisldnxhkd1c181436npjidhxdy7a2-xkbd-0.8.18...
+/nix/store/znsisldnxhkd1c181436npjidhxdy7a2-xkbd-0.8.18
+```
