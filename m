@@ -1,22 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xkbd: init at 0.8.18
-Date: Sat, 25 Aug 2018 13:23:28 +0000
-Message-ID: <45623.c415969014@nixpkgs.nixlore.dev>
-In-Reply-To: <45623@nixpkgs.nixlore.dev>
-References: <45623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] extract_url: init at 1.6.2
+Date: Sat, 25 Aug 2018 13:27:49 +0000
+Message-ID: <45624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45623#issuecomment-415969014
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45624
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45623&attempt_id=39c55938-3797-45e7-9737-6301d2890ce5)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Attempted: xkbd
+---
 
-Partial log (click to expand)
-```
-/nix/store/mya1w3z0x4dmh8zzi36ycxqyjb5pjl2z-xkbd-0.8.18
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45624
+base-commit: b74dc6f0f0211860731d31d508027b6d31a342a8
