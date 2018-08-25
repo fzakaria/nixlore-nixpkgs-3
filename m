@@ -1,15 +1,37 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibtool: impure-symlink-style Darwin package
-Date: Sat, 25 Aug 2018 23:32:22 +0000
-Message-ID: <45634.c416003103@nixpkgs.nixlore.dev>
-In-Reply-To: <45634@nixpkgs.nixlore.dev>
-References: <45634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Throw error for removed nix-repl attribute
+Date: Sat, 25 Aug 2018 23:58:30 +0000
+Message-ID: <45636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45634#issuecomment-416003103
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45636
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agree with @matthewbauer. If the "pure" one works, that'd make me happier than this. The only other idea I have around `ibtool` (which I think we all really want in some form or other) is something like https://github.com/davidquesada/ibtool or hacking at https://github.com/Microsoft/WinObjC, neither of which are super good fits.
+###### Motivation for this change
+Implementation of my suggestion in https://github.com/NixOS/nixpkgs/pull/44903
+
+Ping @edolstra @LnL7 @vcunat @samueldr
+
+Related: https://github.com/NixOS/nixpkgs/pull/45571
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45636
+base-commit: 85d5d714443afd64b24c44e236b00ea056de223a
