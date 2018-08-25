@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/curator: init elasticsearch curator
-Date: Sat, 25 Aug 2018 16:54:58 +0000
-Message-ID: <44340.rc212803410@nixpkgs.nixlore.dev>
-In-Reply-To: <44340.patch.d5e7d48f5e10@nixpkgs.nixlore.dev>
-References: <44340@nixpkgs.nixlore.dev> <44340.patch.d5e7d48f5e10@nixpkgs.nixlore.dev>
+Date: Sat, 25 Aug 2018 20:58:02 +0000
+Message-ID: <44340.rc212808808@nixpkgs.nixlore.dev>
+In-Reply-To: <44340.rc212803410@nixpkgs.nixlore.dev>
+References: <44340@nixpkgs.nixlore.dev> <44340.rc212803410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44340#discussion_r212803410
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44340#discussion_r212808808
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
-Why are the tests disabled? Please include a comment.
+The test hang. I'm not sure why. Good point about adding a comment. Will do.
