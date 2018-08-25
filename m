@@ -1,27 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xkbd: init at 0.8.18
-Date: Sat, 25 Aug 2018 15:31:20 +0000
-Message-ID: <45623.rc212801343@nixpkgs.nixlore.dev>
-In-Reply-To: <45623.rc212800860@nixpkgs.nixlore.dev>
-References: <45623@nixpkgs.nixlore.dev> <45623.rc212800860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Gnome cleanup
+Date: Sat, 25 Aug 2018 15:42:53 +0000
+Message-ID: <45627.c415977884@nixpkgs.nixlore.dev>
+In-Reply-To: <45627@nixpkgs.nixlore.dev>
+References: <45627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45623#discussion_r212801343
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45627#issuecomment-415977884
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/xkbd/default.nix b/pkgs/applications/misc/xkbd/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    autoconf
-> +    automake
-> +    libtool
-> +    pkgconfig
-> +  ];
-> +
-> +  preConfigure = ''
-> +    aclocal
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45627&attempt_id=9d539d55-29ac-44b0-ac78-a6f1e85689bb)
 
-Ah right, you can just set `nativeBuildInputs = [ autoreconfHook ];` and remove `preConfigure` and it will work (tested this myself).
+The following builds were skipped because they don't evaluate on x86_64-darwin: gnome3.gnome-desktop, gnome3.gnome-keyring, modemmanager, pan, umockdev, xfce.xfce4-settings
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
