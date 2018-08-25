@@ -1,45 +1,72 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pan: clean up
-Date: Sat, 25 Aug 2018 15:30:02 +0000
-Message-ID: <45627.patch.e2414dcbaac0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] gnome3.gnome-keyring: clean up
+Date: Sat, 25 Aug 2018 15:30:03 +0000
+Message-ID: <45627.patch.1bd430e3d444@nixpkgs.nixlore.dev>
 In-Reply-To: <45627@nixpkgs.nixlore.dev>
 References: <45627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45627/commits/e2414dcbaac057509d7a29feefceb3bc0bd678c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45627/commits/1bd430e3d444aa566d55a668f424033e2dcc782f
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/newsreaders/pan/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../gnome-3/core/gnome-keyring/default.nix    | 27 ++++++++++---------
+ 1 file changed, 14 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/networking/newsreaders/pan/default.nix b/pkgs/applications/networking/newsreaders/pan/default.nix
-index 4a1940ae6545..9d51a76f5360 100644
---- a/pkgs/applications/networking/newsreaders/pan/default.nix
-+++ b/pkgs/applications/networking/newsreaders/pan/default.nix
-@@ -2,7 +2,7 @@
- , stdenv, fetchurl, pkgconfig, gtk3, gtkspell3 ? null
- , perl, gmime2, gettext, intltool, itstool, libxml2, dbus-glib, libnotify, gnutls
- , makeWrapper, gnupg
--, gnomeSupport ? true, libgnome-keyring3
-+, gnomeSupport ? true, gnome3, libsecret
- }:
+diff --git a/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix b/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix
+index acb32bc174ca..cce192c9f29d 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, fetchurl, pkgconfig, dbus, libgcrypt, libtasn1, pam, python2, glib, libxslt
+-, intltool, pango, gcr, gdk_pixbuf, atk, p11-kit, openssh, wrapGAppsHook
+-, docbook_xsl, docbook_xml_dtd_42, gnome3 }:
++{ stdenv, fetchurl, pkgconfig, dbus, libgcrypt, pam, python2, glib, libxslt
++, gettext, gcr, libcap_ng, libselinux, p11-kit, openssh, wrapGAppsHook
++, docbook_xsl, docbook_xml_dtd_43, gnome3 }:
  
- assert spellChecking -> gtkspell3 != null;
-@@ -17,10 +17,10 @@ stdenv.mkDerivation {
-     sha256 = "1b4wamv33hprghcjk903bpvnd233yxyrm18qnh13alc8h1553nk8";
+ stdenv.mkDerivation rec {
+   name = "gnome-keyring-${version}";
+@@ -11,21 +11,15 @@ stdenv.mkDerivation rec {
+     sha256 = "0sk4las4ji8wv9nx8mldzqccmpmkvvr9pdwv9imj26r10xyin5w1";
    };
  
--  nativeBuildInputs = [ pkgconfig makeWrapper ];
--  buildInputs = [ gtk3 perl gmime2 gettext intltool itstool libxml2 dbus-glib libnotify gnutls ]
-+  nativeBuildInputs = [ pkgconfig gettext intltool itstool libxml2 makeWrapper ];
-+  buildInputs = [ gtk3 gmime2 libnotify gnutls ]
-     ++ stdenv.lib.optional spellChecking gtkspell3
--    ++ stdenv.lib.optional gnomeSupport libgnome-keyring3;
-+    ++ stdenv.lib.optionals gnomeSupport [ libsecret gnome3.gcr ];
+-  passthru = {
+-    updateScript = gnome3.updateScript { packageName = "gnome-keyring"; attrPath = "gnome3.gnome-keyring"; };
+-  };
+-
+   outputs = [ "out" "dev" ];
+ 
+-  buildInputs = with gnome3; [
+-    dbus libgcrypt pam gtk3 libgnome-keyring openssh
+-    pango gcr gdk_pixbuf atk p11-kit
++  buildInputs = [
++    glib libgcrypt pam openssh libcap_ng libselinux
++    gcr p11-kit
+   ];
+ 
+-  propagatedBuildInputs = [ glib libtasn1 libxslt ];
+-
+   nativeBuildInputs = [
+-    pkgconfig intltool docbook_xsl docbook_xml_dtd_42 wrapGAppsHook
++    pkgconfig gettext libxslt docbook_xsl docbook_xml_dtd_43 wrapGAppsHook
+   ];
  
    configureFlags = [
-     "--with-dbus"
+@@ -48,6 +42,13 @@ stdenv.mkDerivation rec {
+       make check
+   '';
+ 
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = "gnome-keyring";
++      attrPath = "gnome3.gnome-keyring";
++    };
++  };
++
+   meta = with stdenv.lib; {
+     description = "Collection of components in GNOME that store secrets, passwords, keys, certificates and make them available to applications";
+     homepage = https://wiki.gnome.org/Projects/GnomeKeyring;
