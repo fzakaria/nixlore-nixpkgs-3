@@ -1,15 +1,21 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: binutils and gcc manpages hidden by wrappers
-Date: Fri, 24 Aug 2018 16:43:01 +0000
-Message-ID: <43547.closed.1535128981@nixpkgs.nixlore.dev>
-In-Reply-To: <43547@nixpkgs.nixlore.dev>
-References: <43547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firejail: add nixos module
+Date: Sat, 25 Aug 2018 00:22:15 +0000
+Message-ID: <43511.c415913931@nixpkgs.nixlore.dev>
+In-Reply-To: <43511@nixpkgs.nixlore.dev>
+References: <43511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43547
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43511#issuecomment-415913931
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm having an issue with this so far. I have created a profile for vlc under ~/.config/firejail which should make everything except the ~/Downloads folder invisible:
+`whitelist ~/Downloads`
+If I try to browse the file system with vlc I can see everything in the File Open dialog, but if I click on anything outside of ~/Downloads I get an error that it doesn't exist.
+
+So it appears that vlc is properly jailed, but the file open dialog is not...
+
+Any thoughts @peterhoeg ?
