@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xkbd: init at 0.8.18
-Date: Sat, 25 Aug 2018 18:24:16 +0000
-Message-ID: <45623.c415987729@nixpkgs.nixlore.dev>
-In-Reply-To: <45623@nixpkgs.nixlore.dev>
-References: <45623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gconf: re-add as a pointer to the removal PR
+Date: Sat, 25 Aug 2018 18:38:38 +0000
+Message-ID: <45571.rc212805757@nixpkgs.nixlore.dev>
+In-Reply-To: <45571.rc212641238@nixpkgs.nixlore.dev>
+References: <45571@nixpkgs.nixlore.dev> <45571.rc212641238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45623#issuecomment-415987729
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45571#discussion_r212805757
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45623&attempt_id=85eb2e11-5963-480d-9f66-1a9f0bf5bf3c)
+> diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
+> @@ -399,6 +399,8 @@ lib.makeScope pkgs.newScope (self: with self; {
+>  
+>    gnome-packagekit = callPackage ./misc/gnome-packagekit { };
+>  
+> +  # TODO: remove this after 18.09 has forked off
+> +  gconf = throw "gconf has been removed because it’s a pile of trash, see https://github.com/NixOS/nixpkgs/pull/43268";
 
-Attempted: xkbd
-
-Partial log (click to expand)
-```
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/xdxvj6a0w74n8jnazyar253n7b8ldwkd-xkbd-0.8.18
-shrinking /nix/store/xdxvj6a0w74n8jnazyar253n7b8ldwkd-xkbd-0.8.18/bin/xkbd
-gzipping man pages under /nix/store/xdxvj6a0w74n8jnazyar253n7b8ldwkd-xkbd-0.8.18/share/man/
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/xdxvj6a0w74n8jnazyar253n7b8ldwkd-xkbd-0.8.18/bin
-patching script interpreter paths in /nix/store/xdxvj6a0w74n8jnazyar253n7b8ldwkd-xkbd-0.8.18
-checking for references to /build in /nix/store/xdxvj6a0w74n8jnazyar253n7b8ldwkd-xkbd-0.8.18...
-/nix/store/xdxvj6a0w74n8jnazyar253n7b8ldwkd-xkbd-0.8.18
-```
+I did not really mean anything too bad by that, the fact is the majority of software is bad, including all of mine. Though I agree that the comment does not really add anything and some people might be offended by it so I will tone it down.
