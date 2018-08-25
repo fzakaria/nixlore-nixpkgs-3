@@ -1,19 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunspell-hs: fix build
-Date: Sat, 25 Aug 2018 21:11:02 +0000
-Message-ID: <45633.rc212809106@nixpkgs.nixlore.dev>
-In-Reply-To: <45633@nixpkgs.nixlore.dev>
-References: <45633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mbrola: init at 3.0.1h
+Date: Sat, 25 Aug 2018 21:20:15 +0000
+Message-ID: <45580.rc212809300@nixpkgs.nixlore.dev>
+In-Reply-To: <45580.rc212770655@nixpkgs.nixlore.dev>
+References: <45580@nixpkgs.nixlore.dev> <45580.rc212770655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45633#discussion_r212809106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45580#discussion_r212809300
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/patches/hunspell-1.6.patch b/pkgs/development/haskell-modules/patches/hunspell-1.6.patch
-> @@ -0,0 +1,30 @@
-> +diff -Naur hunspell-hs-0.1.0.0.orig/hunspell-hs.cabal hunspell-hs-0.1.0.0/hunspell-hs.cabal
+> diff --git a/pkgs/applications/misc/mbrola/default.nix b/pkgs/applications/misc/mbrola/default.nix
+> @@ -0,0 +1,105 @@
+> [...]
+> +
+> +		mkdir -p $out/lib/
+> +		cp libstrongexit.so $out/lib/
+> +		wrapProgram $out/bin/mbrola \
+> +		--prefix LD_PRELOAD : "$out/lib/libstrongexit.so"
+> +
+> +		for voice in ??[0-9]; do
+> +		cp -a $voice $out/share/mbrola/voices
 
-It might be nicer to obtain the patch with `fetchpatch` from the commit in the PR.
+Debian seems to install them to `share/mbrola/$lang/$lang`[¹](https://packages.debian.org/wheezy/all/mbrola-fr1/filelist), which does not seem particularly elegant. I like the `share/mbrola/voices/$lang` but we should coordinate with espeak-ng, if they add `--with-mbrola-voices-directory` configure flag.
