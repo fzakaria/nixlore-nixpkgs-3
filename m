@@ -1,19 +1,15 @@
-From: "Ekdohibs" <Ekdohibs@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suspicious-looking gc profiles root in NixOS 18.03
-Date: Sat, 25 Aug 2018 18:43:12 +0000
-Message-ID: <45626.c415988798@nixpkgs.nixlore.dev>
-In-Reply-To: <45626@nixpkgs.nixlore.dev>
-References: <45626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: enable texture floats
+Date: Sat, 25 Aug 2018 18:45:10 +0000
+Message-ID: <45631.c415988899@nixpkgs.nixlore.dev>
+In-Reply-To: <45631@nixpkgs.nixlore.dev>
+References: <45631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45626#issuecomment-415988798
-X-GitHub-Login: Ekdohibs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45631#issuecomment-415988899
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am pretty sure I did not omit the `--root /mnt`.
-`configuration.nix`:
-https://paste.tobast.fr/?108f122733477c23#dhg+UhsbzBpALHIzZeksQxb4OlZL7dnbfl2JLPj3ygk=
-`hardware-configuration.nix`:
-https://paste.tobast.fr/?b6b5e594f31f2cb6#tbqfPiFcuF1t9pYMcMkEGaKl8fG7oEJeEzE0gJ3bd6E=
+That's strange.  I'm confident I've read upstream claiming to compile them in by default.
