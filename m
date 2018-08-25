@@ -1,35 +1,66 @@
-From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
+From: "Travis Whitaker" <pi.boy.travis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ibtool: impure-symlink-style Darwin package
-Date: Sat, 25 Aug 2018 19:30:26 +0000
-Message-ID: <45634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ibtool: impure-symlink-style Darwin package
+Date: Sat, 25 Aug 2018 19:30:27 +0000
+Message-ID: <45634.patch.ae84760708bf@nixpkgs.nixlore.dev>
+In-Reply-To: <45634@nixpkgs.nixlore.dev>
+References: <45634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45634/commits/ae84760708bfdfafb9e21737e941d8c7d2bd402a
 X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adding an impure derivation for `ibtool`. My current motivation for doing this is packaging MoltenVK.
-
-There are a few other impure Darwin derivations that work by making symlinks to system libraries/tools, but I'm sure I've broken some convention or something here. @copumpkin, I'm curious about the _right_ way to do this.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/darwin/ibtool/default.nix | 29 ++++++++++++++++++++++
+ pkgs/top-level/darwin-packages.nix         |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/os-specific/darwin/ibtool/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45634
-base-commit: 3d1331f438b536f65fa4f5a07cbcb9eaaae8ce2f
+diff --git a/pkgs/os-specific/darwin/ibtool/default.nix b/pkgs/os-specific/darwin/ibtool/default.nix
+new file mode 100644
+index 000000000000..23c73269da22
+--- /dev/null
++++ b/pkgs/os-specific/darwin/ibtool/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv
++}:
++
++stdenv.mkDerivation rec
++{
++    name = "ibtool";
++
++    # Copying local files.
++    preferLocalBuild = true;
++
++    __propagatedImpureHostDeps = [ "/usr/lib/libxcselect.dylib"
++                                   "/usr/lib/libSystem.B.dylib"
++                                 ];
++
++    phases = [ "installPhase"
++               "fixupPhase"
++             ];
++
++    installPhase = ''
++        mkdir -p $out/bin
++        ln -s -L /usr/bin/ibtool $out/bin/ibtool
++    '';
++
++    meta = with stdenv.lib;
++    {
++        description = "ibtool xib compiler";
++        platforms = platforms.darwin;
++    };
++}
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+index 047eab83bb42..86f2f4ae4191 100644
+--- a/pkgs/top-level/darwin-packages.nix
++++ b/pkgs/top-level/darwin-packages.nix
+@@ -80,4 +80,6 @@ in
+ 
+   darling = callPackage ../os-specific/darwin/darling/default.nix { };
+ 
++  ibtool = callPackage ../os-specific/darwin/ibtool/default.nix { };
++
+ })
