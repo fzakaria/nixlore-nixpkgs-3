@@ -1,15 +1,21 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtwebengine: Use system ffmpeg on aarch64
-Date: Sat, 25 Aug 2018 12:20:05 +0000
-Message-ID: <45122.merged.1535199605@nixpkgs.nixlore.dev>
-In-Reply-To: <45122@nixpkgs.nixlore.dev>
-References: <45122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flightgear: 2017.3.1 -> 2018.2.2
+Date: Sat, 25 Aug 2018 12:41:34 +0000
+Message-ID: <45487.c415966695@nixpkgs.nixlore.dev>
+In-Reply-To: <45487@nixpkgs.nixlore.dev>
+References: <45487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45122
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45487#issuecomment-415966695
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b74dc6f0f0211860731d31d508027b6d31a342a8.
+> Is it the same for glxinfo?
+
+No, that seems to run fine here.
+
+> Can you try creating an empty file for ~/.drirc please?
+
+Still segfaults, same error.
