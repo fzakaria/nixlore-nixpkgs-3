@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: abort -> throw where it makes sense
-Date: Sun, 26 Aug 2018 05:25:51 +0000
-Message-ID: <45637.c416015029@nixpkgs.nixlore.dev>
-In-Reply-To: <45637@nixpkgs.nixlore.dev>
-References: <45637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] go_1_11: init at 1.11 and set as default
+Date: Sun, 26 Aug 2018 05:42:37 +0000
+Message-ID: <45630.c416015582@nixpkgs.nixlore.dev>
+In-Reply-To: <45630@nixpkgs.nixlore.dev>
+References: <45630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45637#issuecomment-416015029
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45630#issuecomment-416015582
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I 've never seen any consistency in one or the other. I assume people use one cause they didn't know of the other.
+Does `buildGoPackage` need to change to support the new go modules because it doesn't use GOPATH?
