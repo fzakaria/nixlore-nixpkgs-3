@@ -1,15 +1,19 @@
-From: "Lunaticzy" <Lunaticzy@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to build a mirror of cache.nixos.org or anything else to speed up nixos-install?
-Date: Sat, 25 Aug 2018 04:43:49 +0000
-Message-ID: <32659.c415935940@nixpkgs.nixlore.dev>
-In-Reply-To: <32659@nixpkgs.nixlore.dev>
-References: <32659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] RFC: Separate profiles
+Date: Sun, 26 Aug 2018 20:08:05 +0000
+Message-ID: <32776.c416067152@nixpkgs.nixlore.dev>
+In-Reply-To: <32776@nixpkgs.nixlore.dev>
+References: <32776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32659#issuecomment-415935940
-X-GitHub-Login: Lunaticzy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32776#issuecomment-416067152
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-唉~
+*Checks watch* we're way past "after 18.03" ;).
+
+Do you think you'll be able to review and shape this up for 19.03? I'm :+1: for the idea and approach.
+
+Now that I have commented, this'll be easy to find using `involves:samueldr` with github search
