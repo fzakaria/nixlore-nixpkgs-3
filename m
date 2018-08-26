@@ -1,19 +1,29 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "kyrias" <kyrias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunspell-hs: fix build
-Date: Sun, 26 Aug 2018 03:47:19 +0000
-Message-ID: <45633.rc212814133@nixpkgs.nixlore.dev>
-In-Reply-To: <45633.rc212809106@nixpkgs.nixlore.dev>
-References: <45633@nixpkgs.nixlore.dev> <45633.rc212809106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dex: 0.7 -> 0.8.0
+Date: Sun, 26 Aug 2018 03:52:33 +0000
+Message-ID: <45639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45633#discussion_r212814133
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45639
+X-GitHub-Login: kyrias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/patches/hunspell-1.6.patch b/pkgs/development/haskell-modules/patches/hunspell-1.6.patch
-> @@ -0,0 +1,30 @@
-> +diff -Naur hunspell-hs-0.1.0.0.orig/hunspell-hs.cabal hunspell-hs-0.1.0.0/hunspell-hs.cabal
+###### Motivation for this change
+Upstream update
 
-That would include the `extra-source-files:` line mentioning files, which aren't present on hackage. I think Cabal would stumble about that, but I can try it.
+###### Things done
+
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45639
+base-commit: 0c2a50ec9ead516d393e08c23ae7aa1ae76e3b8f
