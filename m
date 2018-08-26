@@ -1,31 +1,48 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "kenogo" <kenogo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dex: 0.7 -> 0.8.0
-Date: Sun, 26 Aug 2018 20:12:53 +0000
-Message-ID: <45639.c416067615@nixpkgs.nixlore.dev>
-In-Reply-To: <45639@nixpkgs.nixlore.dev>
-References: <45639@nixpkgs.nixlore.dev>
+Subject: pygobject3 introspection typelib not found
+Date: Sun, 26 Aug 2018 20:14:04 +0000
+Message-ID: <45662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45639#issuecomment-416067615
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45662
+X-GitHub-Login: kenogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45639&attempt_id=a31655b2-4a0a-4739-be2b-49e750c967cb)
+## Issue description
 
-Attempted: dex
+I tried installing the pygobject3 package for python 3.6 and when I try to use it, I get the following error:
+```
+>>> from gi.repository import Gtk
+Traceback (most recent call last):
+  File "<frozen importlib._bootstrap>", line 888, in _find_spec
+AttributeError: 'DanymicImporter' object has no attribute 'find_spec'
 
-Partial log (click to expand)
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/nix/store/bijj10xrw03pzc3f9i7zaiqj3bgzc2pf-python3-3.6.6-env/lib/python3.6/site-packages/gi/importer.py", line 127, in find_module
+    'introspection typelib not found' % namespace)
+ImportError: cannot import name Gtk, introspection typelib not found
 ```
-post-installation fixup
-moving /nix/store/3jix4cz5kqdirhc67n5gjn9cfk4xhvls-dex-0.8.0/man to /nix/store/3jix4cz5kqdirhc67n5gjn9cfk4xhvls-dex-0.8.0/share/man
-shrinking RPATHs of ELF executables and libraries in /nix/store/3jix4cz5kqdirhc67n5gjn9cfk4xhvls-dex-0.8.0
-gzipping man pages under /nix/store/3jix4cz5kqdirhc67n5gjn9cfk4xhvls-dex-0.8.0/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/3jix4cz5kqdirhc67n5gjn9cfk4xhvls-dex-0.8.0/bin
-patching script interpreter paths in /nix/store/3jix4cz5kqdirhc67n5gjn9cfk4xhvls-dex-0.8.0
-/nix/store/3jix4cz5kqdirhc67n5gjn9cfk4xhvls-dex-0.8.0/bin/dex: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/dpv31nky5xrvcc3lahrdpid9y0m7cijq-python3-3.6.6/bin/python3"
-checking for references to /build in /nix/store/3jix4cz5kqdirhc67n5gjn9cfk4xhvls-dex-0.8.0...
-/nix/store/3jix4cz5kqdirhc67n5gjn9cfk4xhvls-dex-0.8.0
+### Steps to reproduce
+
+Install the package `nixpkgs.python36Packages.pygobject3` and run the command above.
+
+## Technical details
 ```
+$ nix-shell -p nix-info --run "nix-info -m "
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.63, NixOS, 18.09pre149415.8395f9aa85e (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(keno): `""`
+ - channels(root): `"nixos-18.09pre149415.8395f9aa85e"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45662
