@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] Merge master into staging
-Date: Sun, 26 Aug 2018 10:11:03 +0000
-Message-ID: <45643.patch.8fbe3a484a42@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] Merge staging into staging-next
+Date: Sun, 26 Aug 2018 10:11:04 +0000
+Message-ID: <45643.patch.6d35919fcb67@nixpkgs.nixlore.dev>
 In-Reply-To: <45643@nixpkgs.nixlore.dev>
 References: <45643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45643/commits/8fbe3a484a42e8d73dc82419723706377c9b8634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45643/commits/6d35919fcb678d7d3604a40ae5641ba98612820a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8fbe3a484a42e8d73dc82419723706377c9b8634 is a merge and has no patch of its own.]
+[nixlore: commit 6d35919fcb678d7d3604a40ae5641ba98612820a is a merge and has no patch of its own.]
