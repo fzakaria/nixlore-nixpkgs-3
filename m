@@ -1,15 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xkbd: init at 0.8.18
-Date: Sun, 26 Aug 2018 14:57:59 +0000
-Message-ID: <45623.merged.1535295479@nixpkgs.nixlore.dev>
-In-Reply-To: <45623@nixpkgs.nixlore.dev>
-References: <45623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] go_1_11: init at 1.11 and set as default
+Date: Sun, 26 Aug 2018 14:59:24 +0000
+Message-ID: <45630.c416044905@nixpkgs.nixlore.dev>
+In-Reply-To: <45630@nixpkgs.nixlore.dev>
+References: <45630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45623
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45630#issuecomment-416044905
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cca57171707ec2e367c3d9b158cd8cfd0766dd13.
+Hopefully the last darwin issues are now sorted.
+
+@GrahamcOfBorg build go_1_11
