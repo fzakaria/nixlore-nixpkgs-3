@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subsurface: 4.7.5 -> 4.8.1
-Date: Sun, 26 Aug 2018 06:31:04 +0000
-Message-ID: <45640.c416017318@nixpkgs.nixlore.dev>
-In-Reply-To: <45640@nixpkgs.nixlore.dev>
-References: <45640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Throw error for removed nix-repl attribute
+Date: Sun, 26 Aug 2018 07:18:17 +0000
+Message-ID: <45636.c416019440@nixpkgs.nixlore.dev>
+In-Reply-To: <45636@nixpkgs.nixlore.dev>
+References: <45636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45640#issuecomment-416017318
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45636#issuecomment-416019440
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45640&attempt_id=ed95959f-ecb6-4e44-aee2-0ced27460737)
-
-Attempted: subsurface
-
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/jmjip7xgnc5p57lpsqv8anq849zr1c6q-subsurface-4.8.1
-shrinking /nix/store/jmjip7xgnc5p57lpsqv8anq849zr1c6q-subsurface-4.8.1/bin/.subsurface-wrapped
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/jmjip7xgnc5p57lpsqv8anq849zr1c6q-subsurface-4.8.1/bin
-patching script interpreter paths in /nix/store/jmjip7xgnc5p57lpsqv8anq849zr1c6q-subsurface-4.8.1
-checking for references to /build in /nix/store/jmjip7xgnc5p57lpsqv8anq849zr1c6q-subsurface-4.8.1...
-postPatchMkspecs
-/nix/store/jmjip7xgnc5p57lpsqv8anq849zr1c6q-subsurface-4.8.1
-```
+Also, saying «no longer maintained» about software that has less annoyances than some of the new Nix 2.0 commands (I am comparing with the `nix` command, not with the package as a whole that includes working inherited tools) and that is normally used in a non-security-sensitive way (your Nixpkgs checkout is untrusted → you have already lost) doesn't sound like a strong argument in favour of anything. Globally, software maintenance is a problem to eventually remove, not a goal in itself, and Nix allows some pretty cheap workarounds for this problem.
