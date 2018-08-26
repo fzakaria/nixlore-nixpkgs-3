@@ -1,34 +1,29 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] changed from forking to simple as recommended by @aszlig
-Date: Sun, 26 Aug 2018 01:14:46 +0000
-Message-ID: <45638.patch.9b12db692854@nixpkgs.nixlore.dev>
-In-Reply-To: <45638@nixpkgs.nixlore.dev>
-References: <45638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] incron: init at 0.5.12
+Date: Sun, 26 Aug 2018 01:16:01 +0000
+Message-ID: <45638.rc212812399@nixpkgs.nixlore.dev>
+In-Reply-To: <45638.patch.d7d7533c1853@nixpkgs.nixlore.dev>
+References: <45638@nixpkgs.nixlore.dev> <45638.patch.d7d7533c1853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45638/commits/9b12db6928543dd33a02e7964e82e2291c48a3f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45638#discussion_r212812399
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/incron.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/tools/system/incron/default.nix b/pkgs/tools/system/incron/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    url = "https://github.com/ar-/incron/archive/0.5.12.tar.gz";
+> +    sha256 = "14cgsfyl43pd86wy40m1xwr7ww023n2jyks66ngybz5s4gbhps6c";
+> +  };
+> +
+> +  patchPhase = ''
+> +    sed -i "s|PREFIX = /usr/local|PREFIX = $out|g" Makefile
+> +    sed -i "s|/bin/bash|${bash}/bin/bash|g" usertable.cpp
+> +    sed -i "s|/usr/local/bin:/usr/bin:/bin:/usr/X11R6/bin|/run/current-system/sw/bin|g" usertable.cpp
 
-diff --git a/nixos/modules/services/monitoring/incron.nix b/nixos/modules/services/monitoring/incron.nix
-index cac93ad47127..1789fd9f2051 100644
---- a/nixos/modules/services/monitoring/incron.nix
-+++ b/nixos/modules/services/monitoring/incron.nix
-@@ -89,10 +89,9 @@ in
-       description = "File System Events Scheduler";
-       wantedBy = [ "multi-user.target" ];
-       path = cfg.extraPackages;
--      serviceConfig.Type = "forking";
-       serviceConfig.PIDFile = "/run/incrond.pid";
-       serviceConfig.ExecStartPre = "${pkgs.coreutils}/bin/mkdir -m 710 -p /var/spool/incron";
--      serviceConfig.ExecStart = "${pkgs.incron}/bin/incrond";
-+      serviceConfig.ExecStart = "${pkgs.incron}/bin/incrond --foreground";
-     };
-   };
- 
+I have some concerns whether line 13 is correct or not. For context see
+https://github.com/ar-/incron/blob/master/usertable.cpp#L47 and
+https://github.com/ar-/incron/blob/master/usertable.cpp#L605
