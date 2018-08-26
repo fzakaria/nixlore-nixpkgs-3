@@ -1,17 +1,29 @@
-From: "vmandela" <vmandela@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/install-grub: include child configs in grub menu
-Date: Sun, 26 Aug 2018 13:05:39 +0000
-Message-ID: <45345.c416037676@nixpkgs.nixlore.dev>
+Date: Sun, 26 Aug 2018 15:07:26 +0000
+Message-ID: <45345.rc212829348@nixpkgs.nixlore.dev>
 In-Reply-To: <45345@nixpkgs.nixlore.dev>
 References: <45345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45345#issuecomment-416037676
-X-GitHub-Login: vmandela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45345#discussion_r212829348
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueldr Thanks for the review. I apologize if I was pushy. My only intent was to get some comments over the weekend so that I could address them. Once the work week starts, it becomes difficult to take time out.
+> diff --git a/nixos/tests/installer-child.nix b/nixos/tests/installer-child.nix
+> @@ -0,0 +1,246 @@
+> [...]
+> +          nesting.clone = [
+> +          {
+> +            boot.loader.grub.configurationName = "Work";
+> +
+> +            environment.etc = {
+> +              "gitconfig".text = "
+> +[core]
+> +  gitproxy = none for work.com
 
-I have fixed the indenting in `installer-child.nix`. Please let me know if there are other changes to be done.
+In an [*indented string*](https://nixos.org/nix/manual/#idm140737318050944), the initial white spaces will be removed (keeping indentation in the final string).
+
+This is a bit nitpicky, but makes for a more readable file.
