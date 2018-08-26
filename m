@@ -1,25 +1,31 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navit: add supports, xkdb, and many fixes
-Date: Sun, 26 Aug 2018 19:05:52 +0000
-Message-ID: <45657.rc212835943@nixpkgs.nixlore.dev>
-In-Reply-To: <45657.rc212835337@nixpkgs.nixlore.dev>
-References: <45657@nixpkgs.nixlore.dev> <45657.rc212835337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunspell-hs: fix build
+Date: Sun, 26 Aug 2018 19:05:58 +0000
+Message-ID: <45633.c416061170@nixpkgs.nixlore.dev>
+In-Reply-To: <45633@nixpkgs.nixlore.dev>
+References: <45633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45657#discussion_r212835943
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45633#issuecomment-416061170
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/navit/default.nix b/pkgs/applications/misc/navit/default.nix
-> @@ -21,34 +31,54 @@ stdenv.mkDerivation rec {
->      sha256 = "0vg6b6rhsa2cxqj4rbhfhhfss71syhnfa6f1jg2i2d7l88dm5x7d";
->    };
->  
-> -  #hardeningDisable = [ "format" ];
-> -  NIX_CFLAGS_COMPILE = [ "-I${SDL.dev}/include/SDL" ];
-> +  patches = [ ./CMakeLists.txt.patch ];
-> +  hardeningDisable = [ "format" ];
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45633&attempt_id=23c25d1d-5ed3-49dd-8994-a5a2e61e26d7)
 
-i don't understand well and i restore from the original navit since it was not failing.
+Attempted: haskellPackages.hunspell-hs
+
+Partial log (click to expand)
+```
+dist/doc/html/hunspell-hs/hunspell-hs.txt
+installing
+Installing library in /nix/store/b5vkz9j0lvd860hh8dihs8zdm3x9wcrl-hunspell-hs-0.1.0.0/lib/ghc-8.4.3/hunspell-hs-0.1.0.0
+post-installation fixup
+strip is /nix/store/vvbmqsh5ikrxkiwj71dwfbzcwf4bfav8-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/b5vkz9j0lvd860hh8dihs8zdm3x9wcrl-hunspell-hs-0.1.0.0/lib
+patching script interpreter paths in /nix/store/b5vkz9j0lvd860hh8dihs8zdm3x9wcrl-hunspell-hs-0.1.0.0
+strip is /nix/store/vvbmqsh5ikrxkiwj71dwfbzcwf4bfav8-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/bxcibxjydn15pbrxn4c9pqzc4zpfn1br-hunspell-hs-0.1.0.0-doc
+/nix/store/b5vkz9j0lvd860hh8dihs8zdm3x9wcrl-hunspell-hs-0.1.0.0
+```
