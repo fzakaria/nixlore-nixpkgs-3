@@ -1,32 +1,39 @@
-From: "Jona Stubbe" <nixos@crystalgamma.de>
+From: "Will Dietz" <github@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] strace: check machine personalities for all non-x86 architectures
-Date: Sun, 26 Aug 2018 10:10:57 +0000
-Message-ID: <45643.patch.ee152d568724@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] sudo: 1.8.23 -> 1.8.24 (#45476)
+Date: Sun, 26 Aug 2018 10:10:58 +0000
+Message-ID: <45643.patch.7c62994271cb@nixpkgs.nixlore.dev>
 In-Reply-To: <45643@nixpkgs.nixlore.dev>
 References: <45643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45643/commits/ee152d56872404413e4856a3962daf248eae02da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45643/commits/7c62994271cbaa2026076e7b554640325524217e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows strace to be built for ppc64le as well.
 ---
- pkgs/development/tools/misc/strace/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/security/sudo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
-index 1e449d722c35..33a46e16a3ab 100644
---- a/pkgs/development/tools/misc/strace/default.nix
-+++ b/pkgs/development/tools/misc/strace/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
+index 0a760807afbc..71cf239d72cb 100644
+--- a/pkgs/tools/security/sudo/default.nix
++++ b/pkgs/tools/security/sudo/default.nix
+@@ -5,14 +5,14 @@
+ }:
  
-   buildInputs = stdenv.lib.optional libunwind.supportsHost libunwind; # support -k
+ stdenv.mkDerivation rec {
+-  name = "sudo-1.8.23";
++  name = "sudo-1.8.24";
  
--  configureFlags = stdenv.lib.optional (stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isRiscV) "--enable-mpers=check";
-+  configureFlags = stdenv.lib.optional (!stdenv.hostPlatform.isx86) "--enable-mpers=check";
+   src = fetchurl {
+     urls =
+       [ "ftp://ftp.sudo.ws/pub/sudo/${name}.tar.gz"
+         "ftp://ftp.sudo.ws/pub/sudo/OLD/${name}.tar.gz"
+       ];
+-    sha256 = "0yg62wq8rcrbr7qvh3wgfg2g4bwanbi50cr2lf2cfyy8dydx4qyq";
++    sha256 = "1s2v49n905wf3phmdnaa6v1dwck2lrcin0flg85z7klf35x5b25l";
+   };
  
-   # fails 1 out of 523 tests with
-   # "strace-k.test: failed test: ../../strace -e getpid -k ../stack-fcall output mismatch"
+   prePatch = ''
