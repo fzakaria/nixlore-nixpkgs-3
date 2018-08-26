@@ -1,39 +1,50 @@
-From: "CrystalGamma" <github@crystalgamma.de>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] texlive-bin: disable mfluajit on ppc64(le) (#45475)
-Date: Sun, 26 Aug 2018 10:11:01 +0000
-Message-ID: <45643.patch.43eb8b9a9346@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] makeWrapper: document --set-default
+Date: Sun, 26 Aug 2018 10:11:02 +0000
+Message-ID: <45643.patch.f4745bef6c3e@nixpkgs.nixlore.dev>
 In-Reply-To: <45643@nixpkgs.nixlore.dev>
 References: <45643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45643/commits/43eb8b9a9346359671395cb85f6a747e4f9b42f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45643/commits/f4745bef6c3e18b40b8f696dc7ed6f5976c4541b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LuaJIT currently has no 64-bit Power support and so breaks the build on such platforms.
 ---
- pkgs/tools/typesetting/tex/texlive/bin.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../build-support/setup-hooks/make-wrapper.sh | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-index 8e7551b4e410..b313fc0b53de 100644
---- a/pkgs/tools/typesetting/tex/texlive/bin.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
-@@ -95,12 +95,13 @@ core = stdenv.mkDerivation rec {
+diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
+index f75b285bacf2..5d5ddcaa8d72 100644
+--- a/pkgs/build-support/setup-hooks/make-wrapper.sh
++++ b/pkgs/build-support/setup-hooks/make-wrapper.sh
+@@ -11,15 +11,18 @@ assertExecutable() {
+ # makeWrapper EXECUTABLE ARGS
  
-   configureFlags = common.configureFlags
-     ++ [ "--without-x" ] # disable xdvik and xpdfopen
--    ++ map (what: "--disable-${what}") [
-+    ++ map (what: "--disable-${what}") ([
-       "dvisvgm" "dvipng" # ghostscript dependency
-       "luatex" "luajittex" "mp" "pmp" "upmp" "mf" # cairo would bring in X and more
-       "xetex" "bibtexu" "bibtex8" "bibtex-x" "upmendex" # ICU isn't small
--    ]
-+    ] ++ stdenv.lib.optional (stdenv.hostPlatform.isPower && stdenv.hostPlatform.is64bit) "mfluajit")
-     ++ [ "--without-system-harfbuzz" "--without-system-icu" ] # bogus configure
-+    
-     ;
+ # ARGS:
+-# --argv0 NAME      : set name of executed process to NAME
+-#                     (otherwise it’s called …-wrapped)
+-# --set   VAR VAL   : add VAR with value VAL to the executable’s environment
+-# --unset VAR       : remove VAR from the environment
+-# --run   COMMAND   : run command before the executable
+-#                     The command can push extra flags to a magic list variable
+-#                     extraFlagsArray, which are then added to the invocation
+-#                     of the executable
+-# --add-flags FLAGS : add FLAGS to invocation of executable
++# --argv0       NAME    : set name of executed process to NAME
++#                         (otherwise it’s called …-wrapped)
++# --set         VAR VAL : add VAR with value VAL to the executable’s
++#                         environment
++# --set-default VAR VAL : like --set, but only adds VAR if not already set in
++#                         the environment
++# --unset       VAR     : remove VAR from the environment
++# --run         COMMAND : run command before the executable
++#                         The command can push extra flags to a magic list
++#                         variable extraFlagsArray, which are then added to
++#                         the invocation of the executable
++# --add-flags   FLAGS   : add FLAGS to invocation of executable
  
-   enableParallelBuilding = true;
+ # --prefix          ENV SEP VAL   : suffix/prefix ENV with VAL, separated by SEP
+ # --suffix
