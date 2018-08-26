@@ -1,15 +1,33 @@
-From: "a12l" <a12l@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't create new project with Stack
-Date: Sun, 26 Aug 2018 15:26:03 +0000
-Message-ID: <45652.c416046624@nixpkgs.nixlore.dev>
-In-Reply-To: <45652@nixpkgs.nixlore.dev>
-References: <45652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] go_1_11: init at 1.11 and set as default
+Date: Sun, 26 Aug 2018 15:27:51 +0000
+Message-ID: <45630.c416046764@nixpkgs.nixlore.dev>
+In-Reply-To: <45630@nixpkgs.nixlore.dev>
+References: <45630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45652#issuecomment-416046624
-X-GitHub-Login: a12l
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45630#issuecomment-416046764
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil was able to reproduce the problem.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45630&attempt_id=df6a67b6-765e-47bb-8c0e-267f0c701cb3)
+
+Attempted: go_1_11
+
+The following builds were skipped because they don't evaluate on x86_64-linux: goa, gopherclient
+
+Partial log (click to expand)
+```
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+/nix/store/x6xaljnw9ldhzvhy0j35ai4r2n090p3k-go-1.11
+```
