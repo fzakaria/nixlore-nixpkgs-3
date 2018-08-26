@@ -1,17 +1,19 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "kyrias" <kyrias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: Luks-based FDE with Yubikey PBA and btrfs on UEFI NixOS
-Date: Wed, 27 Jun 2018 00:32:04 +0000
-Message-ID: <13275.c400505417@nixpkgs.nixlore.dev>
-In-Reply-To: <13275@nixpkgs.nixlore.dev>
-References: <13275@nixpkgs.nixlore.dev>
+Subject: Re: wiki: Using X without a Display Manager
+Date: Sun, 26 Aug 2018 00:55:02 +0000
+Message-ID: <13339.c416006151@nixpkgs.nixlore.dev>
+In-Reply-To: <13339@nixpkgs.nixlore.dev>
+References: <13339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13275#issuecomment-400505417
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13339#issuecomment-416006151
+X-GitHub-Login: kyrias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some yubikey-related open PRs and issues: #29441 (by me, ready to be merged), #40805 (probably ready), #11886 (no idea), #34747 (should be fixed, but needs confirmation).
+Old issue, but since this readily comes up when searching for this topic, I figured I'd at least respond to this:
 
-Could please someone with a yubikey test whenever https://github.com/oxij/nixpkgs/tree/pull/40805-yubikey-linking (rebase of #40805 onto #29441) works?
+> In particular, this makes it impossible to use a logged in session at some terminal to launch an Xorg session (that will naturally be on another terminal)
+
+No, it will not necessarily "naturally" be on another terminal, you can just tell Xorg to start on the current tty and it will happily comply.
