@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Elm 0.19
-Date: Sun, 26 Aug 2018 22:20:42 +0000
-Message-ID: <45448.merged.1535322042@nixpkgs.nixlore.dev>
-In-Reply-To: <45448@nixpkgs.nixlore.dev>
-References: <45448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rpcbind: 0.2.4 -> 1.2.5
+Date: Sun, 26 Aug 2018 22:27:00 +0000
+Message-ID: <45154.c416077306@nixpkgs.nixlore.dev>
+In-Reply-To: <45154@nixpkgs.nixlore.dev>
+References: <45154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45448
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45154#issuecomment-416077306
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa8bdaf0c4ed67acfab6a1977b70c356bbf0543a.
+@grahamcofborg test nfs3
