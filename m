@@ -1,35 +1,37 @@
-From: "vincentbernat" <vincentbernat@users.noreply.github.com>
+From: "Vincent Bernat" <vincent@bernat.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Small nginx tweaks
-Date: Sun, 26 Aug 2018 19:53:57 +0000
-Message-ID: <45659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nginx: use a compression level of 5 in recommended configuration
+Date: Sun, 26 Aug 2018 19:53:58 +0000
+Message-ID: <45659.patch.06a5fb2adab4@nixpkgs.nixlore.dev>
+In-Reply-To: <45659@nixpkgs.nixlore.dev>
+References: <45659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45659/commits/06a5fb2adab413ff761a303d5de7914032b08ed2
 X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+While there is little gain of space to use a compression level of 9,
+the CPU usage is significant. Many experiments point to use something
+between 4 and 6. For example:
 
- - reduce gzip compression in recommended settings (see commit message for details)
- - add 2 additional MIME types to be compressed (SVG and atom feeds)
-
-These two changes are independent but I thought it would be silly to have two PR for such small changes. If one of these changes only is rejected, I'll rebase the PR to remove it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+ - https://mjanja.ch/2015/03/finding-the-nginx-gzip_comp_level-sweet-spot/
+ - https://github.com/h5bp/server-configs-nginx/blob/3bda5b93edba147d51760e900c2079828a7dc274/nginx.conf#L93
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/45659
-base-commit: 3f002f1acaa666a5b90bc3c1d6ea86e44a8d84c8
+ nixos/modules/services/web-servers/nginx/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 355976c4b7cb..4359b3f8b6f2 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -92,7 +92,7 @@ let
+         gzip on;
+         gzip_disable "msie6";
+         gzip_proxied any;
+-        gzip_comp_level 9;
++        gzip_comp_level 5;
+         gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
+         gzip_vary on;
+       ''}
