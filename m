@@ -1,15 +1,16 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sshd: add options for kexAlgorithms, ciphers and MACs
-Date: Sun, 26 Aug 2018 19:43:53 +0000
-Message-ID: <39232.c416064981@nixpkgs.nixlore.dev>
-In-Reply-To: <39232@nixpkgs.nixlore.dev>
-References: <39232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/boot: rename network interfaces already in stage 1
+Date: Sun, 26 Aug 2018 22:03:55 +0000
+Message-ID: <39329.c416075894@nixpkgs.nixlore.dev>
+In-Reply-To: <39329@nixpkgs.nixlore.dev>
+References: <39329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39232#issuecomment-416064981
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39329#issuecomment-416075894
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could this please be back ported to stable? Currently there is no way to specify ciphers there and the defaults lead to breakage with syncorg git integration on android.
+Refactored and added a test for initrd networking (which is the case breaking old configs).
+This is ready for review now.
