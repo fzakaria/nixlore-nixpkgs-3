@@ -1,15 +1,27 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Elm 0.19
-Date: Sun, 26 Aug 2018 20:54:46 +0000
-Message-ID: <45448.c416071385@nixpkgs.nixlore.dev>
-In-Reply-To: <45448@nixpkgs.nixlore.dev>
-References: <45448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firejail: add wrappedPackages option
+Date: Sun, 26 Aug 2018 20:55:45 +0000
+Message-ID: <45469.rc212838678@nixpkgs.nixlore.dev>
+In-Reply-To: <45469.patch.a85e19bc6a81@nixpkgs.nixlore.dev>
+References: <45469@nixpkgs.nixlore.dev> <45469.patch.a85e19bc6a81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45448#issuecomment-416071385
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45469#discussion_r212838678
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-instructions for `versions.dat` and `elm-elm.nix` are in fcabcb2e41a.
+> diff --git a/nixos/modules/programs/firejail.nix b/nixos/modules/programs/firejail.nix
+> @@ -20,13 +19,38 @@ let
+> [...]
+>    };
+>  
+> +  wrappedPkgs = map (pkg:
+> +    pkgs.stdenv.mkDerivation {
+> +      name = "firejail-" + pkg.name;
+> +      buildCommand = ''
+> +        mkdir -p $out
+> +        ln -s ${pkg}/* $out
+
+You should quote variables like `${pkg}` and `$out` as they may contain spaces (in case of a store path with spaces) and confuse bash.
