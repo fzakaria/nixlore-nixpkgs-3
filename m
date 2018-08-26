@@ -1,35 +1,45 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/18] added a check to make sure a situation where a defined configuration wouldn't be unused as per recommended by @maurer
-Date: Sun, 26 Aug 2018 01:14:42 +0000
-Message-ID: <45638.patch.3d1091eb5b50@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/18] added option to specify which packages are available to the system incrontab recommendation by @jtojnar and @maurer
+Date: Sun, 26 Aug 2018 01:14:43 +0000
+Message-ID: <45638.patch.d9943e6bba6c@nixpkgs.nixlore.dev>
 In-Reply-To: <45638@nixpkgs.nixlore.dev>
 References: <45638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45638/commits/3d1091eb5b50667b71cd174b0beaadddceba2364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45638/commits/d9943e6bba6c325c8d7bf11f4c91ad00f861e566
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/monitoring/incron.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ nixos/modules/services/monitoring/incron.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/monitoring/incron.nix b/nixos/modules/services/monitoring/incron.nix
-index edba38140c6c..c850bad881c4 100644
+index c850bad881c4..b366597fb2b2 100644
 --- a/nixos/modules/services/monitoring/incron.nix
 +++ b/nixos/modules/services/monitoring/incron.nix
-@@ -59,6 +59,12 @@ in
+@@ -53,6 +53,13 @@ in
+         '';
+       };
  
-   config = mkIf cfg.enable {
- 
-+    assertions = [
-+      { assertion = cfg.allow != null -> cfg.deny == null;
-+        message = "If `services.incron.allow` is set then `services.incron.deny` will be ignored.";
-+      }
-+    ];
++      extraPackages = mkOption {
++        type = types.listOf types.package;
++        default = [];
++        example = "[ pkgs.rsync ];";
++        description = "Extra packages available to the system incrontab.";
++      };
 +
-     environment.systemPackages = [ pkgs.incron ];
+     };
  
-     security.wrappers.incrontab.source = "${pkgs.incron}/bin/incrontab";
+   };
+@@ -84,7 +91,7 @@ in
+     systemd.services.incron = {
+       description = "File system events scheduler";
+       wantedBy = [ "multi-user.target" ];
+-      path = [ config.system.path ];
++      path = cfg.extraPackages;
+       preStart = "mkdir -m 710 -p /var/spool/incron";
+       serviceConfig.Type = "forking";
+       serviceConfig.PIDFile = "/run/incrond.pid";
