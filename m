@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] racket: 6.12 -> 7.0
-Date: Sun, 26 Aug 2018 13:55:49 +0000
-Message-ID: <45650.c416040721@nixpkgs.nixlore.dev>
-In-Reply-To: <45650@nixpkgs.nixlore.dev>
-References: <45650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nano-wallet: 14.2 -> 15.2
+Date: Sun, 26 Aug 2018 14:30:22 +0000
+Message-ID: <45651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45650#issuecomment-416040721
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45651
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45650&attempt_id=fff4c7f1-1458-4630-9837-ed8aede0b72a)
+###### Motivation for this change
 
-Attempted: racket
+Update Nano cryptocurrency wallet from 14.2 to 15.2
 
-Partial log (click to expand)
-```
-raco setup: 0 making: <pkgs>/srfi-lib/srfi/%3a28
-raco setup: 0 making: <pkgs>/srfi-lib/srfi/%3a29
-raco setup: 0 making: <pkgs>/srfi-lib/srfi/%3a31
-raco setup: 0 making: <pkgs>/srfi-lib/srfi/%3a38
-raco setup: 0 making: <pkgs>/srfi-lib/srfi/%3a39
-raco setup: 0 making: <pkgs>/srfi-lib/srfi/%3a41
-raco setup: 0 making: <pkgs>/srfi-lib/srfi/%3a42
-raco setup: 3 making: <pkgs>/typed-racket-more/typed
-building of '/nix/store/r4xqjx5yfkdlxnwmsbqv9gcv8ifh9rc2-racket-7.0.drv' timed out after 3600 seconds
-error: build of '/nix/store/r4xqjx5yfkdlxnwmsbqv9gcv8ifh9rc2-racket-7.0.drv' failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45651
+base-commit: 3d97ddce00c28c86619415d0b6d1532377e327d8
