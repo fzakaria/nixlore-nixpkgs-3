@@ -1,17 +1,27 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] go_1_11: init at 1.11 and set as default
-Date: Sun, 26 Aug 2018 10:46:38 +0000
-Message-ID: <45630.c416029535@nixpkgs.nixlore.dev>
-In-Reply-To: <45630@nixpkgs.nixlore.dev>
-References: <45630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mandoc: 1.13.4 -> 1.14.4
+Date: Sun, 26 Aug 2018 10:56:03 +0000
+Message-ID: <45642.rc212821930@nixpkgs.nixlore.dev>
+In-Reply-To: <45642.patch.df4696cf2d60@nixpkgs.nixlore.dev>
+References: <45642@nixpkgs.nixlore.dev> <45642.patch.df4696cf2d60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45630#issuecomment-416029535
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45642#discussion_r212821930
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adisbladis I discovered this after experimenting with it. The problem is that I wish to shared dependencies between what is loaded by Nix and what can be used by the Go 1.11 compiler when in module mode. That way I'm not downloading the same dependency twice, once during `nix-build`, and another time during `nix-shell` and then using `go build... etc`.
+> diff --git a/pkgs/tools/misc/mandoc/default.nix b/pkgs/tools/misc/mandoc/default.nix
+> @@ -26,8 +26,9 @@ stdenv.mkDerivation rec {
+> [...]
+>    meta = with stdenv.lib; {
+> -    homepage = http://mdocml.bsd.lv/;
+> +    homepage = http://mandoc.bsd.lv/;
+>      description = "suite of tools compiling mdoc and man";
+> +    downloadPage = "http://mandoc.bsd.lv/snapshots/";
+>      license = licenses.bsd3;
+>      platforms = platforms.all;
+>      maintainers = with maintainers; [ ramkromberg ];
 
-FYI: This sharing of deps between building and development is achieved in the Python Nix.
+Do you want to add yourself as maintainer instead?
