@@ -1,29 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] incron: init at 0.5.12
-Date: Sun, 26 Aug 2018 01:16:01 +0000
-Message-ID: <45638.rc212812399@nixpkgs.nixlore.dev>
-In-Reply-To: <45638.patch.d7d7533c1853@nixpkgs.nixlore.dev>
-References: <45638@nixpkgs.nixlore.dev> <45638.patch.d7d7533c1853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Throw error for removed nix-repl attribute
+Date: Sun, 26 Aug 2018 01:32:54 +0000
+Message-ID: <45636.c416007523@nixpkgs.nixlore.dev>
+In-Reply-To: <45636@nixpkgs.nixlore.dev>
+References: <45636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45638#discussion_r212812399
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45636#issuecomment-416007523
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/incron/default.nix b/pkgs/tools/system/incron/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    url = "https://github.com/ar-/incron/archive/0.5.12.tar.gz";
-> +    sha256 = "14cgsfyl43pd86wy40m1xwr7ww023n2jyks66ngybz5s4gbhps6c";
-> +  };
-> +
-> +  patchPhase = ''
-> +    sed -i "s|PREFIX = /usr/local|PREFIX = $out|g" Makefile
-> +    sed -i "s|/bin/bash|${bash}/bin/bash|g" usertable.cpp
-> +    sed -i "s|/usr/local/bin:/usr/bin:/bin:/usr/X11R6/bin|/run/current-system/sw/bin|g" usertable.cpp
+@xeji nix 1.11 deprecation won't happen for 18.09 https://github.com/NixOS/nixpkgs/pull/37693 and is scheduled for 19.03.
 
-I have some concerns whether line 13 is correct or not. For context see
-https://github.com/ar-/incron/blob/master/usertable.cpp#L47 and
-https://github.com/ar-/incron/blob/master/usertable.cpp#L605
+* * *
+
+And I am :+1: for better user experience. Ideally, I would prefer something semantically better than `throw`, but there is none in nixpkgs. In my opinion, simply dropping an attribute is what at my work would be a "help desk call situation", an update that is bound to cause confusion for the end-user.
