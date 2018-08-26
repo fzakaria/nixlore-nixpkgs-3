@@ -1,33 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Staging next
-Date: Sun, 26 Aug 2018 10:56:04 +0000
-Message-ID: <45643.c416030055@nixpkgs.nixlore.dev>
-In-Reply-To: <45643@nixpkgs.nixlore.dev>
-References: <45643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mandoc: 1.13.4 -> 1.14.4
+Date: Sun, 26 Aug 2018 11:00:02 +0000
+Message-ID: <45642.rc212822038@nixpkgs.nixlore.dev>
+In-Reply-To: <45642.patch.df4696cf2d60@nixpkgs.nixlore.dev>
+References: <45642@nixpkgs.nixlore.dev> <45642.patch.df4696cf2d60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45643#issuecomment-416030055
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45642#discussion_r212822038
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45643&attempt_id=ecf9c171-6020-4087-80e6-a0501ea12c03)
+> diff --git a/pkgs/tools/misc/mandoc/default.nix b/pkgs/tools/misc/mandoc/default.nix
+> @@ -2,11 +2,11 @@
+> [...]
+>    name = "mandoc-${version}";
+> -  version = "1.13.4";
+> +  version = "1.14.4";
+>  
+>    src = fetchurl {
+> -    url = "http://mdocml.bsd.lv/snapshots/mdocml-${version}.tar.gz";
+> -    sha256 = "1vz0g5nvjbz1ckrg9cn6ivlnb13bcl1r6nc4yzb7300qvfnw2m8a";
+> +    url = "http://mandoc.bsd.lv/snapshots/mandoc-${version}.tar.gz";
 
-Attempted: makeWrapper
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: busybox, strace, sudo
-
-Partial log (click to expand)
-```
-[ 31%] Building CXX object lib/MC/CMakeFiles/LLVMMC.dir/MCInst.cpp.o
-[ 31%] Building CXX object lib/MC/CMakeFiles/LLVMMC.dir/MCInstPrinter.cpp.o
-[ 31%] Building CXX object lib/MC/CMakeFiles/LLVMMC.dir/MCInstrAnalysis.cpp.o
-building of '/nix/store/i91d6rspjnk60yfxglk6bz9lz6dxv3kg-llvm-5.0.2.drv' timed out after 1800 seconds
-cannot build derivation '/nix/store/yp6s3409lw8wh7pr0kq425waigjwvzpw-clang-5.0.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/rxw1v9rj2vqp7ar1ssirfbzfi0g238mb-compiler-rt-5.0.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/ichywrxzdq5p5hm8a6mn6wd02z19skza-stdenv-darwin.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/jfkr2pif609ga7jwzab4hh5y0wrldm4r-hook.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/hkgivhpibpk00pj1cccn4z26qj3z1afx-hook.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/hkgivhpibpk00pj1cccn4z26qj3z1afx-hook.drv' failed
-```
+I get no dns records for this domain and the older version.
