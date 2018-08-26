@@ -1,27 +1,15 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navit: add supports, xkdb, and many fixes
-Date: Sun, 26 Aug 2018 19:05:05 +0000
-Message-ID: <45657.rc212835919@nixpkgs.nixlore.dev>
-In-Reply-To: <45657.rc212835315@nixpkgs.nixlore.dev>
-References: <45657@nixpkgs.nixlore.dev> <45657.rc212835315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunspell-hs: fix build
+Date: Sun, 26 Aug 2018 19:05:17 +0000
+Message-ID: <45633.c416061108@nixpkgs.nixlore.dev>
+In-Reply-To: <45633@nixpkgs.nixlore.dev>
+References: <45633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45657#discussion_r212835919
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45633#issuecomment-416061108
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/navit/CMakeLists.txt.patch b/pkgs/applications/misc/navit/CMakeLists.txt.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +index 763f75b..defa74a 100755
-> +--- a/CMakeLists.txt
-> ++++ b/CMakeLists.txt
-> +@@ -212,7 +212,7 @@ CHECK_INCLUDE_FILES(endian.h HAVE_ENDIAN_H)
-> + CHECK_INCLUDE_FILES(stdint.h HAVE_STDINT_H)
-> + CHECK_INCLUDE_FILES(byteswap.h HAVE_BYTESWAP_H)
-> + CHECK_LIBRARY_EXISTS(gypsy gypsy_control_get_default "" GYPSY_FOUND)
-> +-CHECK_INCLUDE_FILES(libspeechd.h HAVE_LIBSPEECHD)
-
-you think we should symlink the headers here like other distros ? i wonder  it was the new place and i've fix it.
+@GrahamcOfBorg build haskellPackages.hunspell-hs
