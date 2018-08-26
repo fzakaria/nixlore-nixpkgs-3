@@ -1,15 +1,23 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 20kly: init at 1.4
-Date: Sun, 26 Aug 2018 00:23:32 +0000
-Message-ID: <45056.merged.1535243012@nixpkgs.nixlore.dev>
-In-Reply-To: <45056@nixpkgs.nixlore.dev>
-References: <45056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] endgame-singularity: init at 0.30c
+Date: Sun, 26 Aug 2018 01:12:58 +0000
+Message-ID: <45057.rc212812358@nixpkgs.nixlore.dev>
+In-Reply-To: <45057.rc210429759@nixpkgs.nixlore.dev>
+References: <45057@nixpkgs.nixlore.dev> <45057.rc210429759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45056
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45057#discussion_r212812358
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fd58ed0997009431306e9b0ad36016f8bdab73e.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19578,6 +19578,8 @@ with pkgs;
+>  
+>    EmptyEpsilon = callPackage ../games/empty-epsilon { };
+>  
+> +  endgame-singularity = callPackage ../games/endgame-singularity { };
+> +
+
+@fgaz is right.
