@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vkleen" <vkleen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] go_1_11: init at 1.11 and set as default
-Date: Sun, 26 Aug 2018 17:36:10 +0000
-Message-ID: <45630.c416055354@nixpkgs.nixlore.dev>
-In-Reply-To: <45630@nixpkgs.nixlore.dev>
-References: <45630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchpatch: should use the buildPackages patchutils
+Date: Sun, 26 Aug 2018 17:41:21 +0000
+Message-ID: <45655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45630#issuecomment-416055354
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45655
+X-GitHub-Login: vkleen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45630&attempt_id=f8eed13e-2b00-4e75-82bb-4d2732e8fac3)
+###### Motivation for this change
 
-Attempted: tests.docker
+When crossbuilding fetchpatch tries to use the target's patchutils and fails accordingly.
 
-Partial log (click to expand)
-```
-docker: exit status 1
-syncing
-docker: running command: sync
-docker: exit status 0
-test script finished in 40.61s
-cleaning up
-killing docker (pid 597)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/k22vlvkw0hyacnzin0gbqyimadwj8dah-vm-test-run-docker
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45655
+base-commit: ff583d81146f8f7b3c988204fb2237faa5b0976f
