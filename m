@@ -1,27 +1,19 @@
 From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] navit: add supports, xkdb, and many fixes
-Date: Sun, 26 Aug 2018 19:07:58 +0000
-Message-ID: <45657.rc212836000@nixpkgs.nixlore.dev>
-In-Reply-To: <45657.rc212835488@nixpkgs.nixlore.dev>
-References: <45657@nixpkgs.nixlore.dev> <45657.rc212835488@nixpkgs.nixlore.dev>
+Date: Sun, 26 Aug 2018 19:09:11 +0000
+Message-ID: <45657.rc212836038@nixpkgs.nixlore.dev>
+In-Reply-To: <45657.rc212835523@nixpkgs.nixlore.dev>
+References: <45657@nixpkgs.nixlore.dev> <45657.rc212835523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45657#discussion_r212836000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45657#discussion_r212836038
 X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/navit/default.nix b/pkgs/applications/misc/navit/default.nix
-> @@ -21,34 +31,54 @@ stdenv.mkDerivation rec {
-> [...]
->    # TODO: fix upstream?
->    postFixup = ''
->      for lib in $(find "$out/lib/navit/" -iname "*.so" ); do
-> -      patchelf --set-rpath ${stdenv.lib.makeLibraryPath buildInputs} $lib
-> +      patchelf --set-rpath ${makeLibraryPath buildInputs} $lib
->      done
-> +    wrapProgram $out/bin/navit \
-> +      --prefix PATH : ${makeBinPath ([ espeak xkbd ] ++ optional speechdSupport [ speechd ]) }
+> diff --git a/pkgs/applications/misc/navit/navit.xml b/pkgs/applications/misc/navit/navit.xml
+> @@ -0,0 +1,7324 @@
+> +<?xml version="1.0" encoding="UTF-8"?><!--
 
-i don't make that optional since i think a gps navitation has to have it. It's forbidden to look at screen when we drive here. i can make it optional, but previously, i didn't.
+i'd like to introduce a better config for nixos.
