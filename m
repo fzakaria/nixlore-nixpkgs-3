@@ -1,57 +1,34 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "bfortz" <bfortz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ceph: fix build, 12.2.2 -> 12.2.7
-Date: Sun, 26 Aug 2018 11:26:51 +0000
-Message-ID: <45645.patch.cd8bcb5f9f02@nixpkgs.nixlore.dev>
-In-Reply-To: <45645@nixpkgs.nixlore.dev>
-References: <45645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mixxx: 2.0.0 -> 2.1.3
+Date: Sun, 26 Aug 2018 11:27:42 +0000
+Message-ID: <45646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45645/commits/cd8bcb5f9f02557a04781679fc450c8e6cf08a68
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45646
+X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 772eef91686974b7710081a9a77e5c0e287c25e8, Boost
-doesn't support by python by default, which broke ceph.
+###### Motivation for this change
 
-Also bump to 12.2.7, the latest release of ceph 12.
+Version bump. Switched to releases on GitHub.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/tools/filesystems/ceph/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix         | 4 +++-
- 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-index 0f712853f24a..ef3e36ff6275 100644
---- a/pkgs/tools/filesystems/ceph/default.nix
-+++ b/pkgs/tools/filesystems/ceph/default.nix
-@@ -1,12 +1,12 @@
- { callPackage, fetchgit, fetchpatch, ... } @ args:
- 
- callPackage ./generic.nix (args // rec {
--  version = "12.2.2";
-+  version = "12.2.7";
- 
-   src = fetchgit {
-     url = "https://github.com/ceph/ceph.git";
-     rev = "refs/tags/v${version}";
--    sha256 = "01anqxyffa8l2lzgyb0dj6fjicfjdx2cq9y1klh24x69gxwkdh00";
-+    sha256 = "031nfw2g2fdpxxx39g862phgmdx68hj9r54axazandghfhc1bzrl";
-   };
- 
- })
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6a25ec7c561f..410c1a3fe7bc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1706,7 +1706,9 @@ with pkgs;
-   nrg2iso = callPackage ../tools/cd-dvd/nrg2iso { };
- 
-   libceph = ceph.lib;
--  ceph = callPackage ../tools/filesystems/ceph { boost = boost165; };
-+  ceph = callPackage ../tools/filesystems/ceph {
-+    boost = boost166.override { enablePython = true; };
-+  };
-   ceph-dev = ceph;
- 
-   certmgr = callPackage ../tools/security/certmgr { };
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45646
+base-commit: a04cf8fdb7f0cfe8876c7a4d9a63c312ce2a407a
