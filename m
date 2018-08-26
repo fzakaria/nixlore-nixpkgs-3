@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunspell-hs: fix build
-Date: Sun, 26 Aug 2018 19:06:44 +0000
-Message-ID: <45633.c416061221@nixpkgs.nixlore.dev>
-In-Reply-To: <45633@nixpkgs.nixlore.dev>
-References: <45633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navit: add supports, xkdb, and many fixes
+Date: Sun, 26 Aug 2018 19:07:58 +0000
+Message-ID: <45657.rc212836000@nixpkgs.nixlore.dev>
+In-Reply-To: <45657.rc212835488@nixpkgs.nixlore.dev>
+References: <45657@nixpkgs.nixlore.dev> <45657.rc212835488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45633#issuecomment-416061221
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45657#discussion_r212836000
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45633&attempt_id=c2be1f3b-609d-48c6-bdd8-a0258ef5a662)
+> diff --git a/pkgs/applications/misc/navit/default.nix b/pkgs/applications/misc/navit/default.nix
+> @@ -21,34 +31,54 @@ stdenv.mkDerivation rec {
+> [...]
+>    # TODO: fix upstream?
+>    postFixup = ''
+>      for lib in $(find "$out/lib/navit/" -iname "*.so" ); do
+> -      patchelf --set-rpath ${stdenv.lib.makeLibraryPath buildInputs} $lib
+> +      patchelf --set-rpath ${makeLibraryPath buildInputs} $lib
+>      done
+> +    wrapProgram $out/bin/navit \
+> +      --prefix PATH : ${makeBinPath ([ espeak xkbd ] ++ optional speechdSupport [ speechd ]) }
 
-Attempted: haskellPackages.hunspell-hs
-
-Partial log (click to expand)
-```
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8dxaxybp9qrhyxj8ci5nxja4h5qjk0qn-hunspell-hs-0.1.0.0/lib
-patching script interpreter paths in /nix/store/8dxaxybp9qrhyxj8ci5nxja4h5qjk0qn-hunspell-hs-0.1.0.0
-checking for references to /build in /nix/store/8dxaxybp9qrhyxj8ci5nxja4h5qjk0qn-hunspell-hs-0.1.0.0...
-wrong ELF type
-shrinking RPATHs of ELF executables and libraries in /nix/store/a69dcdpg0zf7k09nynn00pgs1ag10khf-hunspell-hs-0.1.0.0-doc
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/a69dcdpg0zf7k09nynn00pgs1ag10khf-hunspell-hs-0.1.0.0-doc
-checking for references to /build in /nix/store/a69dcdpg0zf7k09nynn00pgs1ag10khf-hunspell-hs-0.1.0.0-doc...
-/nix/store/8dxaxybp9qrhyxj8ci5nxja4h5qjk0qn-hunspell-hs-0.1.0.0
-```
+i don't make that optional since i think a gps navitation has to have it. It's forbidden to look at screen when we drive here. i can make it optional, but previously, i didn't.
