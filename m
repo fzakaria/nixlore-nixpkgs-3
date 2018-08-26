@@ -1,60 +1,47 @@
 From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] pythonPackage.backports-shutil-which: init at 3.5.1
-Date: Sun, 26 Aug 2018 11:20:39 +0000
-Message-ID: <45644.patch.80b64a2e049a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] pythonPackages.libagent: fix propagatedBuildInputs
+Date: Sun, 26 Aug 2018 11:20:40 +0000
+Message-ID: <45644.patch.d0ce8834ae3b@nixpkgs.nixlore.dev>
 In-Reply-To: <45644@nixpkgs.nixlore.dev>
 References: <45644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45644/commits/80b64a2e049a9cb3b722de8520af4cfb08fef52a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45644/commits/d0ce8834ae3b47ed01482eecb93d1e5e38f7ee01
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../backports-shutil-which/default.nix        | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/backports-shutil-which/default.nix
+ .../python-modules/libagent/default.nix            | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/backports-shutil-which/default.nix b/pkgs/development/python-modules/backports-shutil-which/default.nix
-new file mode 100644
-index 000000000000..69a80b530d64
---- /dev/null
-+++ b/pkgs/development/python-modules/backports-shutil-which/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, fetchPypi, buildPythonPackage }:
-+
-+buildPythonPackage rec {
-+  pname = "backports.shutil_which";
-+  version = "3.5.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "16sa3adkf71862cb9pk747pw80a2f1v5m915ijb4fgj309xrlhyx";
-+  };
-+
-+  # Tests fail: "ValueError: underlying buffer has been detached"
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    description = "Backport of shutil.which from Python 3.3";
-+    homepage = https://github.com/minrk/backports.shutil_which;
-+    license = licenses.psfl;
-+    maintainers = with maintainers; [ jluttine ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e718fbd33230..537a1773e54e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -216,6 +216,8 @@ in {
+diff --git a/pkgs/development/python-modules/libagent/default.nix b/pkgs/development/python-modules/libagent/default.nix
+index 950a0dd5ba6f..f70d538bb8d0 100644
+--- a/pkgs/development/python-modules/libagent/default.nix
++++ b/pkgs/development/python-modules/libagent/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, fetchPypi, buildPythonPackage, ed25519, ecdsa
+-, semver, keepkey, trezor, mnemonic, ledgerblue, unidecode, mock, pytest
+-}:
++{ stdenv, fetchPypi, buildPythonPackage, ed25519, ecdsa , semver, mnemonic,
++  unidecode, mock, pytest , backports-shutil-which, ConfigArgParse,
++  pythondaemon, pymsgbox }:
  
-   backports_csv = callPackage ../development/python-modules/backports_csv {};
- 
-+  backports-shutil-which = callPackage ../development/python-modules/backports-shutil-which {};
-+
-   bap = callPackage ../development/python-modules/bap {
-     bap = pkgs.ocamlPackages.bap;
+ buildPythonPackage rec {
+   pname = "libagent";
+@@ -11,12 +11,8 @@ buildPythonPackage rec {
+     sha256 = "55af1ad2a6c95aef1fc5588c2002c9e54edbb14e248776b64d00628235ceda3e";
    };
+ 
+-  buildInputs = [
+-    ed25519 ecdsa semver keepkey
+-    trezor mnemonic ledgerblue
+-  ];
+-
+-  propagatedBuildInputs = [ unidecode ];
++  propagatedBuildInputs = [ unidecode backports-shutil-which ConfigArgParse
++    pythondaemon pymsgbox ecdsa ed25519 mnemonic semver ];
+ 
+   checkInputs = [ mock pytest ];
+ 
