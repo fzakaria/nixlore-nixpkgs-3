@@ -1,34 +1,34 @@
-From: "vkleen" <vkleen@users.noreply.github.com>
+From: "Viktor Kleen" <viktor@kleen.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchpatch: should use the buildPackages patchutils
-Date: Sun, 26 Aug 2018 17:41:21 +0000
-Message-ID: <45655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchpatch: should use the buildPackages patchutils
+Date: Sun, 26 Aug 2018 17:41:22 +0000
+Message-ID: <45655.patch.b668a5f93877@nixpkgs.nixlore.dev>
+In-Reply-To: <45655@nixpkgs.nixlore.dev>
+References: <45655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45655/commits/b668a5f93877e3d0f65ace62df9f8f7f0477cc45
 X-GitHub-Login: vkleen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-When crossbuilding fetchpatch tries to use the target's patchutils and fails accordingly.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Crossbuilding packages using fetchpatch fails because fetchpatch tries to use
+the target's patchutils.
 ---
+ pkgs/build-support/fetchpatch/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45655
-base-commit: ff583d81146f8f7b3c988204fb2237faa5b0976f
+diff --git a/pkgs/build-support/fetchpatch/default.nix b/pkgs/build-support/fetchpatch/default.nix
+index 89d72f512f7f..42f3895a84ff 100644
+--- a/pkgs/build-support/fetchpatch/default.nix
++++ b/pkgs/build-support/fetchpatch/default.nix
+@@ -5,7 +5,8 @@
+ # stripLen acts as the -p parameter when applying a patch.
+ 
+ { lib, fetchurl, buildPackages }:
+-{ stripLen ? 0, extraPrefix ? null, excludes ? [], includes ? [], revert ? false, ... }@args:
++let patchutils = buildPackages.patchutils;
++in { stripLen ? 0, extraPrefix ? null, excludes ? [], includes ? [], revert ? false, ... }@args:
+ 
+ fetchurl ({
+   postFetch = ''
