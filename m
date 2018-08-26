@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subsurface: 4.7.5 -> 4.8.1
-Date: Sun, 26 Aug 2018 12:45:07 +0000
-Message-ID: <45640.merged.1535287507@nixpkgs.nixlore.dev>
-In-Reply-To: <45640@nixpkgs.nixlore.dev>
-References: <45640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/networking: fix routes and virtual tests
+Date: Sun, 26 Aug 2018 12:45:56 +0000
+Message-ID: <45649.merged.1535287556@nixpkgs.nixlore.dev>
+In-Reply-To: <45649@nixpkgs.nixlore.dev>
+References: <45649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45640
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45649
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3099c9d35c255603c5ee4b450ac00ffc347f2cf.
+Merged into master as b1aa9cbdbfaa4a49f9721a6c1c65b82fa1a8f467.
