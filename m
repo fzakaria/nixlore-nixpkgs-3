@@ -1,15 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-generate-config` multi-device file systems: only one luks device entry generated
-Date: Sun, 26 Aug 2018 13:11:08 +0000
-Message-ID: <44917.c416037984@nixpkgs.nixlore.dev>
-In-Reply-To: <44917@nixpkgs.nixlore.dev>
-References: <44917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iwd: 0.4 -> 0.7
+Date: Sun, 26 Aug 2018 16:25:42 +0000
+Message-ID: <44890.merged.1535300742@nixpkgs.nixlore.dev>
+In-Reply-To: <44890@nixpkgs.nixlore.dev>
+References: <44890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44917#issuecomment-416037984
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44890
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same occurs here though sda2 is a swap partition in my case while sda3 is a btrfs partition. Creates a `luks.devices` for the btrfs partition only.
+Merged into master as a78b364ed487dd1287c69772c816a57211f021f5.
