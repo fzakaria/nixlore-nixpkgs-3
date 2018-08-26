@@ -1,31 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: fix build, 12.2.2 -> 12.2.7
-Date: Sun, 26 Aug 2018 11:39:49 +0000
-Message-ID: <45645.c416032551@nixpkgs.nixlore.dev>
-In-Reply-To: <45645@nixpkgs.nixlore.dev>
-References: <45645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/netdata: fix non-deterministic failure
+Date: Sun, 26 Aug 2018 11:43:39 +0000
+Message-ID: <45647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45645#issuecomment-416032551
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45647
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45645&attempt_id=357f8f9e-df19-44c3-ad1f-32f3cf8d4439)
+###### Motivation for this change
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: ceph
+The test sporadically failed on hydra for [x86_64-linux](https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.netdata.x86_64-linux)  and [i686](https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.netdata.i686-linux) when a request was made
+before the service was actually listening on its port.
 
-Partial log (click to expand)
-```
+Explicitly wait for the port to open.
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+###### Things done
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
 
+---
 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45647
+base-commit: 99dc074720664efec074f7db0ae45bbb9a00a461
