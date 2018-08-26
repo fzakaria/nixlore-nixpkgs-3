@@ -1,15 +1,46 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Throw error for removed nix-repl attribute
-Date: Sun, 26 Aug 2018 07:18:17 +0000
-Message-ID: <45636.c416019440@nixpkgs.nixlore.dev>
-In-Reply-To: <45636@nixpkgs.nixlore.dev>
-References: <45636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] go_1_11: init at 1.11 and set as default
+Date: Sun, 26 Aug 2018 07:52:19 +0000
+Message-ID: <45630.c416020945@nixpkgs.nixlore.dev>
+In-Reply-To: <45630@nixpkgs.nixlore.dev>
+References: <45630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45636#issuecomment-416019440
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45630#issuecomment-416020945
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, saying «no longer maintained» about software that has less annoyances than some of the new Nix 2.0 commands (I am comparing with the `nix` command, not with the package as a whole that includes working inherited tools) and that is normally used in a non-security-sensitive way (your Nixpkgs checkout is untrusted → you have already lost) doesn't sound like a strong argument in favour of anything. Globally, software maintenance is a problem to eventually remove, not a goal in itself, and Nix allows some pretty cheap workarounds for this problem.
+I noticed that `buildGoPackage` with go overridden to this go version and when running it in a nix-shell to try and build something, it replies with:
+
+```
+go: cannot use modules with build cache disabled
+```
+
+This is because the `$GOCACHE` is `off` inside the `nix-shell`.
+
+Furthermore this is the `$GOPATH`:
+
+```
+/nix/store/wmhb04kda7jqzh4jgn94fva8v8iksci6-go-1.11/share/go:/nix/store/wmhb04kda7jqzh4jgn94fva8v8iksci6-go-1.11/share/go:/nix/store/wmhb04kda7jqzh4jgn94fva8v8iksci6-go-1.11/share/go:/nix/store/wmhb04kda7jqzh4jgn94fva8v8iksci6-go-1.11/share/go:/nix/store/wmhb04kda7jqzh4jgn94fva8v8iksci6-go-1.11/share/go:/nix/store/wmhb04kda7jqzh4jgn94fva8v8iksci6-go-1.11/share/go
+```
+
+I'm not sure why it's repeating the same path over and over again.
+
+I think this means `buildGoPackage` for Go modules might have work differently.
+
+To test:
+
+```
+{
+  pkgs ? import (fetchTarball https://github.com/NixOS/nixpkgs/archive/86c4c0699aad5331da6950dfa0727d19ddc3ce09.tar.gz) {},
+  goPath ? "go_1_11"
+}:
+  with pkgs;
+  let
+    go = lib.getAttrFromPath (lib.splitString "." goPath) pkgs;
+    buildGoPackage = pkgs.buildGoPackage.override { go = go; };
+  in
+    buildGoPackage { ... };
+```
