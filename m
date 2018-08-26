@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xkbd: init at 0.8.18
-Date: Sun, 26 Aug 2018 13:20:51 +0000
-Message-ID: <45623.c416038443@nixpkgs.nixlore.dev>
+Date: Sun, 26 Aug 2018 13:20:52 +0000
+Message-ID: <45623.c416038446@nixpkgs.nixlore.dev>
 In-Reply-To: <45623@nixpkgs.nixlore.dev>
 References: <45623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45623#issuecomment-416038443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45623#issuecomment-416038446
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45623&attempt_id=6ce0a5e3-19d8-4b5f-b812-4de0394ba911)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45623&attempt_id=2b9e18b3-2d87-4591-89c4-dc535eeb75ce)
 
 Attempted: xkbd
 
 Partial log (click to expand)
 ```
-/nix/store/znsisldnxhkd1c181436npjidhxdy7a2-xkbd-0.8.18
+make[2]: Leaving directory '/build/source'
+make[1]: Leaving directory '/build/source'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/xdxvj6a0w74n8jnazyar253n7b8ldwkd-xkbd-0.8.18
+shrinking /nix/store/xdxvj6a0w74n8jnazyar253n7b8ldwkd-xkbd-0.8.18/bin/xkbd
+gzipping man pages under /nix/store/xdxvj6a0w74n8jnazyar253n7b8ldwkd-xkbd-0.8.18/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/xdxvj6a0w74n8jnazyar253n7b8ldwkd-xkbd-0.8.18/bin
+patching script interpreter paths in /nix/store/xdxvj6a0w74n8jnazyar253n7b8ldwkd-xkbd-0.8.18
+checking for references to /build in /nix/store/xdxvj6a0w74n8jnazyar253n7b8ldwkd-xkbd-0.8.18...
 ```
