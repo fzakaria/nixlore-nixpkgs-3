@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "typetetris" <typetetris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Staging next
-Date: Sun, 26 Aug 2018 15:12:38 +0000
-Message-ID: <45643.c416045783@nixpkgs.nixlore.dev>
-In-Reply-To: <45643@nixpkgs.nixlore.dev>
-References: <45643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunspell-hs: fix build
+Date: Sun, 26 Aug 2018 15:18:17 +0000
+Message-ID: <45633.rc212829700@nixpkgs.nixlore.dev>
+In-Reply-To: <45633.rc212809106@nixpkgs.nixlore.dev>
+References: <45633@nixpkgs.nixlore.dev> <45633.rc212809106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45643#issuecomment-416045783
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45633#discussion_r212829700
+X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see nothing dangerous in there. Hydra [shows](https://hydra.nixos.org/eval/1475544?compare=1475427#tabs-now-fail) several regressions, but they're probably transient, e.g. libreoffice and erlang succeeded on the second try (but I didn't restart their reverse deps).   The other two platforms still have lots to build, though...
+> diff --git a/pkgs/development/haskell-modules/patches/hunspell-1.6.patch b/pkgs/development/haskell-modules/patches/hunspell-1.6.patch
+> @@ -0,0 +1,30 @@
+> +diff -Naur hunspell-hs-0.1.0.0.orig/hunspell-hs.cabal hunspell-hs-0.1.0.0/hunspell-hs.cabal
+
+That doesn't work at all. For nixpkgs I alter a `.cabal` file, which only exists in the hackage upload. For the PR to hunspell-hs I alter a `package.yaml` file.
