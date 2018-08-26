@@ -1,15 +1,27 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nano-wallet: 14.2 -> 15.2
-Date: Sun, 26 Aug 2018 19:29:31 +0000
-Message-ID: <45651.merged.1535311771@nixpkgs.nixlore.dev>
-In-Reply-To: <45651@nixpkgs.nixlore.dev>
-References: <45651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navit: add supports, xkdb, and many fixes
+Date: Sun, 26 Aug 2018 19:34:02 +0000
+Message-ID: <45657.rc212836722@nixpkgs.nixlore.dev>
+In-Reply-To: <45657.rc212835315@nixpkgs.nixlore.dev>
+References: <45657@nixpkgs.nixlore.dev> <45657.rc212835315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45657#discussion_r212836722
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f002f1acaa666a5b90bc3c1d6ea86e44a8d84c8.
+> diff --git a/pkgs/applications/misc/navit/CMakeLists.txt.patch b/pkgs/applications/misc/navit/CMakeLists.txt.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +index 763f75b..defa74a 100755
+> +--- a/CMakeLists.txt
+> ++++ b/CMakeLists.txt
+> +@@ -212,7 +212,7 @@ CHECK_INCLUDE_FILES(endian.h HAVE_ENDIAN_H)
+> + CHECK_INCLUDE_FILES(stdint.h HAVE_STDINT_H)
+> + CHECK_INCLUDE_FILES(byteswap.h HAVE_BYTESWAP_H)
+> + CHECK_LIBRARY_EXISTS(gypsy gypsy_control_get_default "" GYPSY_FOUND)
+> +-CHECK_INCLUDE_FILES(libspeechd.h HAVE_LIBSPEECHD)
+
+Are other distros doing that?
