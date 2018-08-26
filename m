@@ -1,15 +1,27 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: abort -> throw where it makes sense
-Date: Sun, 26 Aug 2018 18:50:54 +0000
-Message-ID: <45637.c416060226@nixpkgs.nixlore.dev>
-In-Reply-To: <45637@nixpkgs.nixlore.dev>
-References: <45637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navit: add supports, xkdb, and many fixes
+Date: Sun, 26 Aug 2018 18:51:40 +0000
+Message-ID: <45657.rc212835488@nixpkgs.nixlore.dev>
+In-Reply-To: <45657.patch.866f9bb578d4@nixpkgs.nixlore.dev>
+References: <45657@nixpkgs.nixlore.dev> <45657.patch.866f9bb578d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45637#issuecomment-416060226
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45657#discussion_r212835488
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As @Mic92 said, `abort` can’t be skipped, while `throw` is skipped by `nix-env`. Most changes from `lib` signal programmer errors, so should stay `abort`. It doesn’t make sense for packages to use `abort` however.
+> diff --git a/pkgs/applications/misc/navit/default.nix b/pkgs/applications/misc/navit/default.nix
+> @@ -21,34 +31,54 @@ stdenv.mkDerivation rec {
+> [...]
+>    # TODO: fix upstream?
+>    postFixup = ''
+>      for lib in $(find "$out/lib/navit/" -iname "*.so" ); do
+> -      patchelf --set-rpath ${stdenv.lib.makeLibraryPath buildInputs} $lib
+> +      patchelf --set-rpath ${makeLibraryPath buildInputs} $lib
+>      done
+> +    wrapProgram $out/bin/navit \
+> +      --prefix PATH : ${makeBinPath ([ espeak xkbd ] ++ optional speechdSupport [ speechd ]) }
+
+Why is `[ espeak xkbd ]` necessary now? Should that be optional?
