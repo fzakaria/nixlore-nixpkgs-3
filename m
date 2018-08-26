@@ -1,68 +1,55 @@
-From: "Brayden Banks" <bb010g@gmail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mandoc: 1.13.4 -> 1.14.4
-Date: Sun, 26 Aug 2018 08:27:46 +0000
-Message-ID: <45642.patch.a28dc898a5bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mandoc: fix cc detection
+Date: Sun, 26 Aug 2018 08:27:47 +0000
+Message-ID: <45642.patch.df4696cf2d60@nixpkgs.nixlore.dev>
 In-Reply-To: <45642@nixpkgs.nixlore.dev>
 References: <45642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45642/commits/a28dc898a5bb8a28aa5813009a8c43275d3cee0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45642/commits/df4696cf2d606e2e55158d975d1050bb820b0221
 X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix    |  5 +++++
- pkgs/tools/misc/mandoc/default.nix | 11 ++++++-----
- 2 files changed, 11 insertions(+), 5 deletions(-)
+ pkgs/tools/misc/mandoc/default.nix                  |  5 +++++
+ pkgs/tools/misc/mandoc/remove-broken-cc-check.patch | 11 +++++++++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/tools/misc/mandoc/remove-broken-cc-check.patch
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 657e5696041c..eb5bf0f54f85 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -425,6 +425,11 @@
-     github = "Baughn";
-     name = "Svein Ove Aas";
-   };
-+  bb010g = {
-+    email = "me@bb010g.com";
-+    github = "bb010g";
-+    name = "Brayden Banks";
-+  };
-   bbarker = {
-     email = "brandon.barker@gmail.com";
-     github = "bbarker";
 diff --git a/pkgs/tools/misc/mandoc/default.nix b/pkgs/tools/misc/mandoc/default.nix
-index 8a62ccffa490..bf665a122d4f 100644
+index bf665a122d4f..f485cb95f5d7 100644
 --- a/pkgs/tools/misc/mandoc/default.nix
 +++ b/pkgs/tools/misc/mandoc/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "mandoc-${version}";
--  version = "1.13.4";
-+  version = "1.14.4";
- 
-   src = fetchurl {
--    url = "http://mdocml.bsd.lv/snapshots/mdocml-${version}.tar.gz";
--    sha256 = "1vz0g5nvjbz1ckrg9cn6ivlnb13bcl1r6nc4yzb7300qvfnw2m8a";
-+    url = "https://mandoc.bsd.lv/snapshots/mandoc-${version}.tar.gz";
-+    sha256 = "24eb72103768987dcc63b53d27fdc085796330782f44b3b40c4660b1e1ee9b9c";
-   };
- 
-   buildInputs = [ zlib ];
-@@ -26,10 +26,11 @@ stdenv.mkDerivation rec {
+@@ -19,8 +19,13 @@ stdenv.mkDerivation rec {
+     HAVE_MANPATH=1
+     LD_OHASH="-lutil"
+     BUILD_DB=0
++    CC=${stdenv.cc.targetPrefix}cc
    '';
  
-   meta = with stdenv.lib; {
--    homepage = http://mdocml.bsd.lv/;
-+    homepage = https://mandoc.bsd.lv/;
-     description = "suite of tools compiling mdoc and man";
-+    downloadPage = "http://mandoc.bsd.lv/snapshots/";
-     license = licenses.bsd3;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ ramkromberg ];
-+    maintainers = with maintainers; [ bb010g ramkromberg ];
-   };
- }
++  patches = [
++    ./remove-broken-cc-check.patch
++  ];
++
+   preConfigure = ''
+     echo $configureLocal > configure.local
+   '';
+diff --git a/pkgs/tools/misc/mandoc/remove-broken-cc-check.patch b/pkgs/tools/misc/mandoc/remove-broken-cc-check.patch
+new file mode 100644
+index 000000000000..580226d165bb
+--- /dev/null
++++ b/pkgs/tools/misc/mandoc/remove-broken-cc-check.patch
+@@ -0,0 +1,11 @@
++--- mandoc-1.14.4.org/configure	2018-08-08 15:51:51.000000000 +0100
+++++ mandoc-1.14.4/configure	2018-08-27 08:19:40.391912427 +0100
++@@ -40,7 +40,7 @@
++ OSNAME=
++ UTF8_LOCALE=
++ 
++-CC=`printf "all:\\n\\t@echo \\\$(CC)\\n" | env -i make -sf -`
+++CC=
++ CFLAGS=
++ LDADD=
++ LDFLAGS=
