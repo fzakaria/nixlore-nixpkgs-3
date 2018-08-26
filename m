@@ -1,48 +1,33 @@
-From: "Vincent Bernat" <vincent@bernat.ch>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nginx: add more gzipped MIME types
-Date: Sun, 26 Aug 2018 19:53:59 +0000
-Message-ID: <45659.patch.bd075eb914ca@nixpkgs.nixlore.dev>
-In-Reply-To: <45659@nixpkgs.nixlore.dev>
-References: <45659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] udunits: 2.2.26 -> 2.2.27.6
+Date: Sun, 26 Aug 2018 19:59:12 +0000
+Message-ID: <45660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45659/commits/bd075eb914ca16ce9f35211445733f72ddaf0127
-X-GitHub-Login: vincentbernat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45660
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The additions are:
+###### Motivation for this change
+Update to latest version (which is only available via the official github repository).
 
- - image/svg+xml for SVG images
- - application/atom+xml for Atom feeds
+###### Things done
 
-These types are also present in mime.types. For better readability,
-the list is sorted and formatted with one type per line.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/web-servers/nginx/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 4359b3f8b6f2..17b169f7c696 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -93,7 +93,17 @@ let
-         gzip_disable "msie6";
-         gzip_proxied any;
-         gzip_comp_level 5;
--        gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
-+        gzip_types
-+          application/atom+xml
-+          application/javascript
-+          application/json
-+          application/xml
-+          application/xml+rss
-+          image/svg+xml
-+          text/css
-+          text/javascript
-+          text/plain
-+          text/xml;
-         gzip_vary on;
-       ''}
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45660
+base-commit: 3f002f1acaa666a5b90bc3c1d6ea86e44a8d84c8
