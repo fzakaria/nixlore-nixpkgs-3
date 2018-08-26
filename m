@@ -1,32 +1,32 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Jona Stubbe" <nixos@crystalgamma.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Staging next
-Date: Sun, 26 Aug 2018 10:10:56 +0000
-Message-ID: <45643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] strace: check machine personalities for all non-x86 architectures
+Date: Sun, 26 Aug 2018 10:10:57 +0000
+Message-ID: <45643.patch.ee152d568724@nixpkgs.nixlore.dev>
+In-Reply-To: <45643@nixpkgs.nixlore.dev>
+References: <45643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45643/commits/ee152d56872404413e4856a3962daf248eae02da
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This allows strace to be built for ppc64le as well.
 ---
+ pkgs/development/tools/misc/strace/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45643
-base-commit: 4d3ce5ca36a145748a4938cb0127c115d8fbacf0
+diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
+index 1e449d722c35..33a46e16a3ab 100644
+--- a/pkgs/development/tools/misc/strace/default.nix
++++ b/pkgs/development/tools/misc/strace/default.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = stdenv.lib.optional libunwind.supportsHost libunwind; # support -k
+ 
+-  configureFlags = stdenv.lib.optional (stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isRiscV) "--enable-mpers=check";
++  configureFlags = stdenv.lib.optional (!stdenv.hostPlatform.isx86) "--enable-mpers=check";
+ 
+   # fails 1 out of 523 tests with
+   # "strace-k.test: failed test: ../../strace -e getpid -k ../stack-fcall output mismatch"
