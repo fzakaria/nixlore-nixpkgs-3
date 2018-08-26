@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tokei: 7.0.3 -> 8.0.0
-Date: Sun, 26 Aug 2018 08:36:50 +0000
-Message-ID: <45641.c416023091@nixpkgs.nixlore.dev>
-In-Reply-To: <45641@nixpkgs.nixlore.dev>
-References: <45641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/matrix-synapse: fix test
+Date: Sun, 26 Aug 2018 08:38:13 +0000
+Message-ID: <45596.c416023154@nixpkgs.nixlore.dev>
+In-Reply-To: <45596@nixpkgs.nixlore.dev>
+References: <45596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45641#issuecomment-416023091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45596#issuecomment-416023154
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45641&attempt_id=b721d8bf-46dc-4ed9-8c94-5193242ce3ce)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45596&attempt_id=b286f73c-585a-48d1-bd11-5f76d1f9f0f0)
 
-Attempted: tokei
+Attempted: tests.matrix-synapse
 
 Partial log (click to expand)
 ```
-
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/805iync8b9z0hxzgxycxmf6j98xn11rp-tokei-8.0.0
-shrinking /nix/store/805iync8b9z0hxzgxycxmf6j98xn11rp-tokei-8.0.0/bin/tokei
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/805iync8b9z0hxzgxycxmf6j98xn11rp-tokei-8.0.0/bin
-patching script interpreter paths in /nix/store/805iync8b9z0hxzgxycxmf6j98xn11rp-tokei-8.0.0
-checking for references to /build in /nix/store/805iync8b9z0hxzgxycxmf6j98xn11rp-tokei-8.0.0...
-/nix/store/805iync8b9z0hxzgxycxmf6j98xn11rp-tokei-8.0.0
+serverpostgres: running command: sync
+serverpostgres# [  114.616315] synapse[1173]: synapse.storage.background_updates: [] Updating u'user_ips_device_index'. Updated 1 items in 18ms. (total_rate=None/ms, current_rate=None/ms, total_updated=0, batch_size=100)
+serverpostgres: exit status 0
+test script finished in 116.17s
+cleaning up
+killing serversqlite (pid 631)
+killing serverpostgres (pid 643)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/fcn8r5v67m132wbhy8957d4gkjbv8rd1-vm-test-run-matrix-synapse
 ```
