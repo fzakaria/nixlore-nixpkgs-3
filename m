@@ -1,25 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] endgame-singularity: init at 0.30c
-Date: Sun, 26 Aug 2018 01:27:08 +0000
-Message-ID: <45057.rc212812525@nixpkgs.nixlore.dev>
-In-Reply-To: <45057.patch.46fcc119e44a@nixpkgs.nixlore.dev>
-References: <45057@nixpkgs.nixlore.dev> <45057.patch.46fcc119e44a@nixpkgs.nixlore.dev>
+Subject: Re: VLC segfaults on opening of a file
+Date: Sun, 26 Aug 2018 03:11:01 +0000
+Message-ID: <45508.c416010646@nixpkgs.nixlore.dev>
+In-Reply-To: <45508@nixpkgs.nixlore.dev>
+References: <45508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45057#discussion_r212812525
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45508#issuecomment-416010646
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/endgame-singularity/default.nix b/pkgs/games/endgame-singularity/default.nix
-> @@ -0,0 +1,57 @@
-> +{ stdenv, fetchurl, unzip, python }:
-> +
-> +python.pkgs.buildPythonApplication rec {
-> +  pname = "endgame-singularity";
-> +  version = "0.30c";
-> +  format = "other";
-> +  disabled = !(python.isPy3 or true);
-
-not needed
+What you can do is use a clone of this repo with `git bisect` to figure out which commit caused the problem. You already have a bad commit, but you'll need to find a good one manually. Once you have those you can use `git bisect` with `cvlc [file]` as your test. That would help automate the process.
