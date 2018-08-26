@@ -1,31 +1,27 @@
 From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] endgame-singularity: init at 0.30c
-Date: Sun, 26 Aug 2018 10:31:45 +0000
-Message-ID: <45057.rc212821408@nixpkgs.nixlore.dev>
-In-Reply-To: <45057.rc210429759@nixpkgs.nixlore.dev>
-References: <45057@nixpkgs.nixlore.dev> <45057.rc210429759@nixpkgs.nixlore.dev>
+Date: Sun, 26 Aug 2018 10:34:33 +0000
+Message-ID: <45057.rc212821472@nixpkgs.nixlore.dev>
+In-Reply-To: <45057.rc210429512@nixpkgs.nixlore.dev>
+References: <45057@nixpkgs.nixlore.dev> <45057.rc210429512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45057#discussion_r212821408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45057#discussion_r212821472
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -19578,6 +19578,8 @@ with pkgs;
->  
->    EmptyEpsilon = callPackage ../games/empty-epsilon { };
->  
-> +  endgame-singularity = callPackage ../games/endgame-singularity { };
+> diff --git a/pkgs/games/endgame-singularity/default.nix b/pkgs/games/endgame-singularity/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    cp -R "endgame-singularity-music-007" "$out/share/music"
+> +  '';
 > +
+> +  # Tell it where to find python libraries
+> +  # Also cd to the same directory as the code, since it uses relative paths
+> +  postFixup = ''
+> +  makeWrapper "${python}/bin/python" "$out/bin/endgame-singularity" \
+> +        --set PYTHONPATH "$PYTHONPATH" \
 
-Singularity is taken:
-```
-Attribute name: nixpkgs.singularity
-Package name: singularity
-Version: 2.5.1
-Description: Designed around the notion of extreme mobility of compute and reproducible science, Singularity enables users to have full control of their operating system environment
-```
-
-For the same reason I also changed the exe name (not that bad since an exe name equal to the pkg name is not surprising). Should I revert it to `singularity`?
+This use of `makeWrapper` is officially documented in the nixpkgs manual. The symlink does not work since imports are relative
