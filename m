@@ -1,24 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dex: 0.7 -> 0.8.0
-Date: Sun, 26 Aug 2018 12:50:41 +0000
-Message-ID: <45639.rc212825230@nixpkgs.nixlore.dev>
-In-Reply-To: <45639@nixpkgs.nixlore.dev>
-References: <45639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: fix build, 12.2.2 -> 12.2.7
+Date: Sun, 26 Aug 2018 12:51:04 +0000
+Message-ID: <45645.merged.1535287864@nixpkgs.nixlore.dev>
+In-Reply-To: <45645@nixpkgs.nixlore.dev>
+References: <45645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45639#discussion_r212825230
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45645
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2063,7 +2063,9 @@ with pkgs;
->      gtk = gtk3;
->    };
->  
-> -  dex = callPackage ../tools/X11/dex { };
-> +  dex = callPackage ../tools/X11/dex {
-> +    sphinx = python3Packages.sphinx;
-
-This is not necessary, see comments above.
+Merged into master as 110b7b224ae1e30926f88b93bdae1b88d91b0451.
