@@ -1,31 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Small nginx tweaks
-Date: Mon, 27 Aug 2018 09:51:25 +0000
-Message-ID: <45659.c416175690@nixpkgs.nixlore.dev>
-In-Reply-To: <45659@nixpkgs.nixlore.dev>
-References: <45659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] incron: init at 0.5.12
+Date: Mon, 27 Aug 2018 09:52:04 +0000
+Message-ID: <45638.rc212923905@nixpkgs.nixlore.dev>
+In-Reply-To: <45638.rc212812399@nixpkgs.nixlore.dev>
+References: <45638@nixpkgs.nixlore.dev> <45638.rc212812399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45659#issuecomment-416175690
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45638#discussion_r212923905
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45659&attempt_id=8630eafc-cfe8-47fc-825a-8c73e062f682)
+> diff --git a/pkgs/tools/system/incron/default.nix b/pkgs/tools/system/incron/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    url = "https://github.com/ar-/incron/archive/0.5.12.tar.gz";
+> +    sha256 = "14cgsfyl43pd86wy40m1xwr7ww023n2jyks66ngybz5s4gbhps6c";
+> +  };
+> +
+> +  patchPhase = ''
+> +    sed -i "s|PREFIX = /usr/local|PREFIX = $out|g" Makefile
+> +    sed -i "s|/bin/bash|${bash}/bin/bash|g" usertable.cpp
+> +    sed -i "s|/usr/local/bin:/usr/bin:/bin:/usr/X11R6/bin|/run/current-system/sw/bin|g" usertable.cpp
 
-Attempted: tests.nginx
+@srhb my assumption is that since the user defined command runs as the user it doesn't seem entirely crazy to clear any unwanted  extras out of the environment. By adding PATH back in as the standard list of installed software the command can execute in a clean state I guess?
 
-Partial log (click to expand)
-```
-webserver: exit status 1
-syncing
-webserver: running command: sync
-webserver: exit status 0
-test script finished in 140.68s
-cleaning up
-killing webserver (pid 600)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/3lp9304pacdgqs6nnlnq75swgx54p2wj-vm-test-run-nginx
-```
+Is the path I used valid to grant the command access to the full list of software available to the user? Even if the path is valid does it make sense in the context of nixos? We want to balance changing the intended behavior of the software and what users would expect vs. what makes sense for nixos.
