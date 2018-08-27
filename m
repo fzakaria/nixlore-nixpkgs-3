@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] incron: init at 0.5.12
-Date: Mon, 27 Aug 2018 21:20:27 +0000
-Message-ID: <45638.rc213119404@nixpkgs.nixlore.dev>
+Date: Mon, 27 Aug 2018 21:20:44 +0000
+Message-ID: <45638.rc213119478@nixpkgs.nixlore.dev>
 In-Reply-To: <45638.rc213104742@nixpkgs.nixlore.dev>
 References: <45638@nixpkgs.nixlore.dev> <45638.rc213104742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45638#discussion_r213119404
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45638#discussion_r213119478
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > + 
 > ++    // try to recreate the user path as best as possible
 
-No, but that is why ~/.nix-profile/bin is included in the path as well.
+Oh right, `pwd->pw_name` is probably the user’s name. Maybe this would be good enough until the upstream adds user service support, if a comment that this is does not support other profiles than the common ones is added.
