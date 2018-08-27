@@ -1,27 +1,16 @@
-From: "OlivierMarty" <OlivierMarty@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] weechat: add NixOS module
-Date: Fri, 17 Aug 2018 15:18:18 +0000
-Message-ID: <33523.rc210943732@nixpkgs.nixlore.dev>
-In-Reply-To: <33523.rc160031277@nixpkgs.nixlore.dev>
-References: <33523@nixpkgs.nixlore.dev> <33523.rc160031277@nixpkgs.nixlore.dev>
+Date: Mon, 27 Aug 2018 11:52:29 +0000
+Message-ID: <33523.c416201865@nixpkgs.nixlore.dev>
+In-Reply-To: <33523@nixpkgs.nixlore.dev>
+References: <33523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33523#discussion_r210943732
-X-GitHub-Login: OlivierMarty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33523#issuecomment-416201865
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/weechat.nix b/nixos/modules/services/misc/weechat.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +
-> +    systemd.services.weechat = {
-> +      environment.WEECHAT_HOME = cfg.root;
-> +      serviceConfig = {
-> +        User = "weechat";
-> +        Group = "weechat";
-> +      };
-> +      script = "exec ${pkgs.screen}/bin/screen -D -m ${pkgs.weechat}/bin/weechat";
-
-Weechat 2.1 has a headless mode.
+@fpletz except the removal of the static uid/gid there's nothing else to change, right?
+If that's the case I'd fix the PR as I'd really love to see this in 18.09! :)
