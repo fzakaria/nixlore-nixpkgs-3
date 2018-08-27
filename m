@@ -1,33 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vk-messenger: init
-Date: Mon, 27 Aug 2018 16:55:32 +0000
-Message-ID: <45605.rc213042174@nixpkgs.nixlore.dev>
-In-Reply-To: <45605.rc212742286@nixpkgs.nixlore.dev>
-References: <45605@nixpkgs.nixlore.dev> <45605.rc212742286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdftag: init at 1.0.4
+Date: Mon, 27 Aug 2018 16:57:57 +0000
+Message-ID: <45666.rc213042778@nixpkgs.nixlore.dev>
+In-Reply-To: <45666.rc212943962@nixpkgs.nixlore.dev>
+References: <45666@nixpkgs.nixlore.dev> <45666.rc212943962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45605#discussion_r213042174
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45666#discussion_r213042778
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/vk-messenger/default.nix b/pkgs/applications/networking/instant-messengers/vk-messenger/default.nix
-> @@ -0,0 +1,53 @@
+> diff --git a/pkgs/tools/graphics/pdftag/default.nix b/pkgs/tools/graphics/pdftag/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +, udev, libnotify }:
+> +  nativeBuildInputs = [ pkgconfig meson ninja gtk3 poppler wrapGAppsHook ];
+> +  buildInputs = [ vala ];
 > +
-> +stdenv.mkDerivation rec {
-> +  name = "vk-messenger-3.9.0";
-> +  src = {
-> +    name = "${name}.deb";
-> +    i686-linux = fetchurl {
-> +      url = "https://desktop.userapi.com/get_last?platform=linux32&branch=master&packet=deb";
+> +  patchPhase = ''substituteInPlace meson.build \
+> +    --replace "install_dir: '/usr" "install_dir: '$out"
+> +  '';
+> +
+> +  preInstall = "mkdir -p $out/share/licenses/${pname}";
 
-@dotlambda 
-As of official urls
-https://desktop.userapi.com/debian/pool/master/v/vk/
-https://desktop.userapi.com/rpm/master/
-https://desktop.userapi.com/linux64/master/
-
-Only https://desktop.userapi.com/rpm/master/ keeps archives so I took that one. Unfortunately it doesn't ship arm version, so I dropped support for arm
+@jtojnar: I filed an issue upstream. Note that in some cases the license text *has* to be distributed alongside the rest as part of the license itself. Installing it in $prefix seems a sane way to go.
