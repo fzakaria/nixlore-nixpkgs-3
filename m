@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libyaml: update from 0.1.7 to 0.2.1
-Date: Mon, 27 Aug 2018 08:05:25 +0000
-Message-ID: <45658.closed.1535357125@nixpkgs.nixlore.dev>
-In-Reply-To: <45658@nixpkgs.nixlore.dev>
-References: <45658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] racket: 6.12 -> 7.0
+Date: Mon, 27 Aug 2018 08:10:40 +0000
+Message-ID: <45650.c416149898@nixpkgs.nixlore.dev>
+In-Reply-To: <45650@nixpkgs.nixlore.dev>
+References: <45650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45658
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45650#issuecomment-416149898
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Confirm that it builds on Linux. Anything else needed?
