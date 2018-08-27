@@ -1,15 +1,27 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: 1.6.6 -> 1.7.3 (Update from elixir_1_6 to elixir_1_7)
-Date: Mon, 27 Aug 2018 19:57:08 +0000
-Message-ID: <45680.merged.1535399828@nixpkgs.nixlore.dev>
-In-Reply-To: <45680@nixpkgs.nixlore.dev>
-References: <45680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] incron: init at 0.5.12
+Date: Mon, 27 Aug 2018 20:19:09 +0000
+Message-ID: <45638.rc213101541@nixpkgs.nixlore.dev>
+In-Reply-To: <45638.patch.9b12db692854@nixpkgs.nixlore.dev>
+References: <45638@nixpkgs.nixlore.dev> <45638.patch.9b12db692854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45680
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45638#discussion_r213101541
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 440b09e22814c38012464286348dc55d51834ad8.
+> diff --git a/nixos/modules/services/monitoring/incron.nix b/nixos/modules/services/monitoring/incron.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +        type = types.bool;
+> +        default = false;
+> +        description = "Whether to enable the incron daemon.";
+> +      };
+> +
+> +      allow = mkOption {
+> +        type = types.nullOr (types.listOf types.str);
+> +        default = null;
+
+Is there some reason for using null instead of an empty list?
