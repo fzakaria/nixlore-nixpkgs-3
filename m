@@ -1,15 +1,15 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Does setting cryptoModules in tasks/encrypted-devices.nix make sense?
-Date: Sat, 25 Aug 2018 12:17:45 +0000
-Message-ID: <29346.closed.1535199465@nixpkgs.nixlore.dev>
-In-Reply-To: <29346@nixpkgs.nixlore.dev>
-References: <29346@nixpkgs.nixlore.dev>
+Subject: Re: enable cgroup accounting
+Date: Mon, 27 Aug 2018 01:58:28 +0000
+Message-ID: <29095.c416093249@nixpkgs.nixlore.dev>
+In-Reply-To: <29095@nixpkgs.nixlore.dev>
+References: <29095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29346
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29095#issuecomment-416093249
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Is this still open for the discussion about defaulting to `true` or is this still open simply because it wasn't closed? Unless something else than the PR is required? (@davidak)
