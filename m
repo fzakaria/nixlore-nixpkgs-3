@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] incron: init at 0.5.12
-Date: Mon, 27 Aug 2018 09:52:04 +0000
-Message-ID: <45638.rc212923905@nixpkgs.nixlore.dev>
+Date: Mon, 27 Aug 2018 09:58:53 +0000
+Message-ID: <45638.rc212925625@nixpkgs.nixlore.dev>
 In-Reply-To: <45638.rc212812399@nixpkgs.nixlore.dev>
 References: <45638@nixpkgs.nixlore.dev> <45638.rc212812399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45638#discussion_r212923905
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45638#discussion_r212925625
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    sed -i "s|/bin/bash|${bash}/bin/bash|g" usertable.cpp
 > +    sed -i "s|/usr/local/bin:/usr/bin:/bin:/usr/X11R6/bin|/run/current-system/sw/bin|g" usertable.cpp
 
-@srhb my assumption is that since the user defined command runs as the user it doesn't seem entirely crazy to clear any unwanted  extras out of the environment. By adding PATH back in as the standard list of installed software the command can execute in a clean state I guess?
+Yes, this might be a case of conflicting logic especially with NixOS.
 
-Is the path I used valid to grant the command access to the full list of software available to the user? Even if the path is valid does it make sense in the context of nixos? We want to balance changing the intended behavior of the software and what users would expect vs. what makes sense for nixos.
+The path you added adds in the system profile, but not the user's profile, which is what seems like what incron should really be doing (or possibly both of them.) I'm not really sure how to do this in a sensible way aside from using `~/.nix-profile/bin` on PATH as well. I feel like it isn't correct to try to reconstruct the user's PATH by manually adding these things onto it. After all, that's what the normal login process would take care of, so I guess I don't have any terribly good ideas on how to deal with the assumptions in this program.
