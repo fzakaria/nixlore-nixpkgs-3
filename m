@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/boot: rename network interfaces already in stage 1
-Date: Mon, 27 Aug 2018 00:32:12 +0000
-Message-ID: <39329.c416084742@nixpkgs.nixlore.dev>
+Date: Mon, 27 Aug 2018 00:43:42 +0000
+Message-ID: <39329.c416085578@nixpkgs.nixlore.dev>
 In-Reply-To: <39329@nixpkgs.nixlore.dev>
 References: <39329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39329#issuecomment-416084742
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39329#issuecomment-416085578
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.39329&attempt_id=4ba85492-d21c-408e-8293-7138f12449ca)
+Well, I see what happened here: on the ofborg builder the relevant interface has the name `ens8`. On my machine (and in the tests) it's `ens4`. With initrd networking you need to give `udhcpc` the interface name as an argument (unless it's the default `eth0`), so this failed to configure the interface. 
 
-Attempted: tests.initrd-network-ssh.predictable
+This is strange. I would have thought that our qemu test setup would give VMs the same emulated hardware on every host, so interfaces should always have the same predictable names. Apparently not.
 
-Partial log (click to expand)
-```
-client: exit status 1
-client: running command: ping -c 1 server
-client: exit status 1
-client: running command: ping -c 1 server
-client: exit status 1
-client: running command: ping -c 1 server
-client: exit status 1
-client: running command: ping -c 1 server
-building of '/nix/store/92cijh2iqx8c2ysmfpaqhaiw8j7zncfg-vm-test-run-initrd-network-sshpredictable.drv' timed out after 1800 seconds
-error: build of '/nix/store/92cijh2iqx8c2ysmfpaqhaiw8j7zncfg-vm-test-run-initrd-network-sshpredictable.drv' failed
-```
+Don't really know how to fix this. If we cannot rely on qemu giving a reproducible environment on each build host, we're fundamentally screwed...
