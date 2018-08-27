@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencolorio: use system lcms2 on aarch64
-Date: Mon, 27 Aug 2018 20:24:08 +0000
-Message-ID: <45682.c416356317@nixpkgs.nixlore.dev>
-In-Reply-To: <45682@nixpkgs.nixlore.dev>
-References: <45682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcloud: 1.6.0 -> 1.6.1
+Date: Mon, 27 Aug 2018 20:24:45 +0000
+Message-ID: <45681.merged.1535401485@nixpkgs.nixlore.dev>
+In-Reply-To: <45681@nixpkgs.nixlore.dev>
+References: <45681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45682#issuecomment-416356317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45681
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build opencolorio
+Merged into master as 9b2f1145e7fecea81e7be7a0a2dbaee20effc8bc.
