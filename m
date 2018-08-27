@@ -1,16 +1,15 @@
-From: "CrystalGamma" <CrystalGamma@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mesa: restructure driver selection to be more architecture-neutral
-Date: Mon, 27 Aug 2018 18:14:58 +0000
-Message-ID: <45474.c416317867@nixpkgs.nixlore.dev>
-In-Reply-To: <45474@nixpkgs.nixlore.dev>
-References: <45474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [staging]: texlive: 2017 -> 2018
+Date: Mon, 27 Aug 2018 18:16:43 +0000
+Message-ID: <45432.c416318439@nixpkgs.nixlore.dev>
+In-Reply-To: <45432@nixpkgs.nixlore.dev>
+References: <45432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45474#issuecomment-416317867
-X-GitHub-Login: CrystalGamma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45432#issuecomment-416318439
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see discussion on NixOS/rfcs#31 has largely concluded without major unaddressed objections …
-Maybe we should just (squash &) merge this (even though the RFC hasn't been merged)?
+No luck, will remove that commit later. Any help fixing the `texlive.bin.core-big` build on Darwin will be greatly appreciated :smile:  Once that's fixed this should be good to go.
