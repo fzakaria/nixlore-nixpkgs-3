@@ -1,27 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] incron: init at 0.5.12
-Date: Mon, 27 Aug 2018 20:29:46 +0000
-Message-ID: <45638.rc213104742@nixpkgs.nixlore.dev>
-In-Reply-To: <45638.patch.64fd3f10aaac@nixpkgs.nixlore.dev>
-References: <45638@nixpkgs.nixlore.dev> <45638.patch.64fd3f10aaac@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nvidia_x11: 390.77 -> 390.87
+Date: Mon, 27 Aug 2018 20:32:24 +0000
+Message-ID: <45683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45638#discussion_r213104742
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45683
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/incron/default_path.patch b/pkgs/tools/system/incron/default_path.patch
-> @@ -0,0 +1,36 @@
-> [...]
-> + 
-> + PROC_MAP UserTable::s_procMap;
-> + 
-> +@@ -597,12 +594,20 @@ void UserTable::RunAsUser(std::string cmd) const
-> +     if (clearenv() != 0)
-> +       goto failed;
-> + 
-> ++    // try to recreate the user path as best as possible
+###### Motivation for this change
 
-The profiles are arbitrary. `NIX_PROFILES` environment variable would contain all of them but that probably will not be available to the systemd service. Instead, it is common to provide `extraPackages` option in the NixOS module and then add them to the service ([example](https://github.com/NixOS/nixpkgs/blob/9b2f1145e7fecea81e7be7a0a2dbaee20effc8bc/nixos/modules/services/networking/firewall.nix#L554)).
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45683
+base-commit: 9b2f1145e7fecea81e7be7a0a2dbaee20effc8bc
