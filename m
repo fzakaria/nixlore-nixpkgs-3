@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [staging]: texlive: 2017 -> 2018
-Date: Mon, 27 Aug 2018 21:33:20 +0000
-Message-ID: <45432.c416376173@nixpkgs.nixlore.dev>
-In-Reply-To: <45432@nixpkgs.nixlore.dev>
-References: <45432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tootle: init 0.1.5
+Date: Mon, 27 Aug 2018 22:06:04 +0000
+Message-ID: <45431.c416384583@nixpkgs.nixlore.dev>
+In-Reply-To: <45431@nixpkgs.nixlore.dev>
+References: <45431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45432#issuecomment-416376173
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45431#issuecomment-416384583
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting. My initial guess was that it is an issue with parallel builds, but at least on Darwin disabling them didn't help.
+@dtzWill Thanks for doing this, it was on my todo list for the things I needed to do for elementary in NixOS :hand:
