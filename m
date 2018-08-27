@@ -1,20 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonefl: 1.20.0 -> 1.21.0
-Date: Mon, 27 Aug 2018 18:29:37 +0000
-Message-ID: <45668.rc213070054@nixpkgs.nixlore.dev>
-In-Reply-To: <45668.rc212928692@nixpkgs.nixlore.dev>
-References: <45668@nixpkgs.nixlore.dev> <45668.rc212928692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vitetris: init at 0.57.2
+Date: Mon, 27 Aug 2018 18:30:06 +0000
+Message-ID: <45672.r149828686@nixpkgs.nixlore.dev>
+In-Reply-To: <45672@nixpkgs.nixlore.dev>
+References: <45672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45668#discussion_r213070054
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45672#pullrequestreview-149828686
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -15649,10 +15649,10 @@ EOF
->    # Should be bumped along with EFL!
->    pythonefl = buildPythonPackage rec {
+Approved.
 
-https://github.com/NixOS/ofborg/issues/41
+Nice retro game, thank you!
+
+Reviewed-by: xeji <xeji@users.noreply.github.com>
