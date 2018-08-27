@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gmsh: 3.0.6 -> 4.0.0
-Date: Mon, 27 Aug 2018 13:27:28 +0000
-Message-ID: <45592.c416226162@nixpkgs.nixlore.dev>
+Date: Mon, 27 Aug 2018 13:32:22 +0000
+Message-ID: <45592.c416227736@nixpkgs.nixlore.dev>
 In-Reply-To: <45592@nixpkgs.nixlore.dev>
 References: <45592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45592#issuecomment-416226162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45592#issuecomment-416227736
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45592&attempt_id=e1f1de06-729b-45b2-9256-b01b7de273e9)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45592&attempt_id=dd169163-8fbb-4cd6-a207-d57022292904)
 
 Attempted: gmsh
 
 Partial log (click to expand)
 ```
-../configure: line 483: can't create lib/Makefile: nonexistent directory
-../configure: line 484: can't create lib/Makefile: nonexistent directory
-../configure: line 485: can't create lib/Makefile: nonexistent directory
-../configure: line 541: can't create lib/Makefile: nonexistent directory
-DONE configure
-/nix/store/pjq5v1xgljr4ygb1h1xfybdjydczcqiw-stdenv-linux/setup: line 100: include/atlas_cacheedge.h: No such file or directory
-builder for '/nix/store/3f8q0yi3w7vrah5pqkr9kxm05skdi22v-atlas-3.10.3.drv' failed with exit code 1
-cannot build derivation '/nix/store/k29s67dbqkkq2cib5xr09bf3gilq57fs-liblapack-3.8.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/6kmnx0cjhjxnqd27lj2rkhrj3vjbsk5q-gmsh-4.0.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/6kmnx0cjhjxnqd27lj2rkhrj3vjbsk5q-gmsh-4.0.0.drv' failed
+-- Installing: /nix/store/rs19fk1zvmxs2aqcgyr7hpslshsdyhz2-gmsh-4.0.0/share/doc/gmsh/demos/struct/struct.geo
+-- Installing: /nix/store/rs19fk1zvmxs2aqcgyr7hpslshsdyhz2-gmsh-4.0.0/share/man/man1/gmsh.1
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/rs19fk1zvmxs2aqcgyr7hpslshsdyhz2-gmsh-4.0.0
+shrinking /nix/store/rs19fk1zvmxs2aqcgyr7hpslshsdyhz2-gmsh-4.0.0/bin/gmsh
+gzipping man pages under /nix/store/rs19fk1zvmxs2aqcgyr7hpslshsdyhz2-gmsh-4.0.0/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rs19fk1zvmxs2aqcgyr7hpslshsdyhz2-gmsh-4.0.0/bin
+patching script interpreter paths in /nix/store/rs19fk1zvmxs2aqcgyr7hpslshsdyhz2-gmsh-4.0.0
+checking for references to /build in /nix/store/rs19fk1zvmxs2aqcgyr7hpslshsdyhz2-gmsh-4.0.0...
 ```
