@@ -1,28 +1,15 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navit: add supports, xkdb, and many fixes
-Date: Mon, 27 Aug 2018 09:07:35 +0000
-Message-ID: <45657.rc212912252@nixpkgs.nixlore.dev>
-In-Reply-To: <45657.rc212835315@nixpkgs.nixlore.dev>
-References: <45657@nixpkgs.nixlore.dev> <45657.rc212835315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libyaml: 0.1.7 -> 0.2.1
+Date: Mon, 27 Aug 2018 09:24:40 +0000
+Message-ID: <45560.c416168856@nixpkgs.nixlore.dev>
+In-Reply-To: <45560@nixpkgs.nixlore.dev>
+References: <45560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45657#discussion_r212912252
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45560#issuecomment-416168856
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/navit/CMakeLists.txt.patch b/pkgs/applications/misc/navit/CMakeLists.txt.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +index 763f75b..defa74a 100755
-> +--- a/CMakeLists.txt
-> ++++ b/CMakeLists.txt
-> +@@ -212,7 +212,7 @@ CHECK_INCLUDE_FILES(endian.h HAVE_ENDIAN_H)
-> + CHECK_INCLUDE_FILES(stdint.h HAVE_STDINT_H)
-> + CHECK_INCLUDE_FILES(byteswap.h HAVE_BYTESWAP_H)
-> + CHECK_LIBRARY_EXISTS(gypsy gypsy_control_get_default "" GYPSY_FOUND)
-> +-CHECK_INCLUDE_FILES(libspeechd.h HAVE_LIBSPEECHD)
-
-or copy https://packages.debian.org/sid/amd64/libspeechd-dev/filelist
-@berce : what do you think ?
+I'm contacting upstream about how to resolve it.
