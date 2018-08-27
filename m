@@ -1,17 +1,17 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] Fix gi vte haskell pkg
-Date: Mon, 27 Aug 2018 06:03:05 +0000
-Message-ID: <44529.c416123252@nixpkgs.nixlore.dev>
+Date: Mon, 27 Aug 2018 07:10:41 +0000
+Message-ID: <44529.c416135696@nixpkgs.nixlore.dev>
 In-Reply-To: <44529@nixpkgs.nixlore.dev>
 References: <44529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44529#issuecomment-416123252
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44529#issuecomment-416135696
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great. Could you also rename your commit according to [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md)? Something like:
+@basvandijk No problem.  I made the recommended change in commit 76943f7.
 
-`gi-vte: remove from dont-distribute-packages`
+Sorry for not following the recommendation in `CONTRIBUTING.md` from the beginning!
