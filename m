@@ -1,27 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] incron: init at 0.5.12
-Date: Mon, 27 Aug 2018 11:40:56 +0000
-Message-ID: <45638.rc212946597@nixpkgs.nixlore.dev>
-In-Reply-To: <45638.rc212812399@nixpkgs.nixlore.dev>
-References: <45638@nixpkgs.nixlore.dev> <45638.rc212812399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] go_1_11: init at 1.11 and set as default
+Date: Mon, 27 Aug 2018 11:47:43 +0000
+Message-ID: <45630.r149678307@nixpkgs.nixlore.dev>
+In-Reply-To: <45630@nixpkgs.nixlore.dev>
+References: <45630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45638#discussion_r212946597
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45630#pullrequestreview-149678307
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/incron/default.nix b/pkgs/tools/system/incron/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    url = "https://github.com/ar-/incron/archive/0.5.12.tar.gz";
-> +    sha256 = "14cgsfyl43pd86wy40m1xwr7ww023n2jyks66ngybz5s4gbhps6c";
-> +  };
-> +
-> +  patchPhase = ''
-> +    sed -i "s|PREFIX = /usr/local|PREFIX = $out|g" Makefile
-> +    sed -i "s|/bin/bash|${bash}/bin/bash|g" usertable.cpp
-> +    sed -i "s|/usr/local/bin:/usr/bin:/bin:/usr/X11R6/bin|/run/current-system/sw/bin|g" usertable.cpp
+Approved.
 
-@srhb I recall the issue now. The process is run as root and therefore it can't simply inherit PATH. So the issue becomes how to best reproduce what PATH would look like for a given user.
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
