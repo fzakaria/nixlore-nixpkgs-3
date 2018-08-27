@@ -1,29 +1,31 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] incron: init at 0.5.12
-Date: Mon, 27 Aug 2018 09:58:53 +0000
-Message-ID: <45638.rc212925625@nixpkgs.nixlore.dev>
-In-Reply-To: <45638.rc212812399@nixpkgs.nixlore.dev>
-References: <45638@nixpkgs.nixlore.dev> <45638.rc212812399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navit: add supports, xkdb, and many fixes
+Date: Mon, 27 Aug 2018 10:06:50 +0000
+Message-ID: <45657.rc212927529@nixpkgs.nixlore.dev>
+In-Reply-To: <45657.rc212835434@nixpkgs.nixlore.dev>
+References: <45657@nixpkgs.nixlore.dev> <45657.rc212835434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45638#discussion_r212925625
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45657#discussion_r212927529
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/incron/default.nix b/pkgs/tools/system/incron/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/applications/misc/navit/default.nix b/pkgs/applications/misc/navit/default.nix
+> @@ -21,34 +31,54 @@ stdenv.mkDerivation rec {
 > [...]
-> +    url = "https://github.com/ar-/incron/archive/0.5.12.tar.gz";
-> +    sha256 = "14cgsfyl43pd86wy40m1xwr7ww023n2jyks66ngybz5s4gbhps6c";
-> +  };
-> +
-> +  patchPhase = ''
-> +    sed -i "s|PREFIX = /usr/local|PREFIX = $out|g" Makefile
-> +    sed -i "s|/bin/bash|${bash}/bin/bash|g" usertable.cpp
-> +    sed -i "s|/usr/local/bin:/usr/bin:/bin:/usr/X11R6/bin|/run/current-system/sw/bin|g" usertable.cpp
+>  
+>    # we dont want blank screen by defaut
+>    postInstall = ''
+> +    # copy a better configuration for nixos desktop
+> +    cp "${./navit.xml}" $out/share/navit/
+>      # emulate DSAMPLE_MAP
+> -    mkdir -p $out/share/navit/maps/maps
+> +    mkdir -p $out/share/navit/maps/
 
-Yes, this might be a case of conflicting logic especially with NixOS.
+I didn't know that we do not support that, do you have a source on that? I agree that it would probably lead to a multitude of problems and be impractical at the moment, but that doesn't mean that we shouldn't try to do the "right" thing as much as possible.
 
-The path you added adds in the system profile, but not the user's profile, which is what seems like what incron should really be doing (or possibly both of them.) I'm not really sure how to do this in a sensible way aside from using `~/.nix-profile/bin` on PATH as well. I feel like it isn't correct to try to reconstruct the user's PATH by manually adding these things onto it. After all, that's what the normal login process would take care of, so I guess I don't have any terribly good ideas on how to deal with the assumptions in this program.
+I also disagree that leaving out the quotes makes the code simpler. It makes it necessary to reason about weather or not this variable may have spaces. It is far simpler in my opinion to always quote variables except in the cases where splitting on whitespace is explicitly wanted. Otherwise it always comes back to bite you in the future. Also quoting unconditionally would allow us to run shellcheck on scripts, as was proposed somewhere before.
+
+So I don't see any disadvantage to quoting but quite some advantages.
