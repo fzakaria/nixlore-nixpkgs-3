@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cryptsetup: 2.0.3 -> 2.0.4
-Date: Mon, 27 Aug 2018 20:59:15 +0000
-Message-ID: <45385.c416366763@nixpkgs.nixlore.dev>
-In-Reply-To: <45385@nixpkgs.nixlore.dev>
-References: <45385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udisks: 2.7.7 -> 2.8.0
+Date: Mon, 27 Aug 2018 21:03:24 +0000
+Message-ID: <45533.c416367926@nixpkgs.nixlore.dev>
+In-Reply-To: <45533@nixpkgs.nixlore.dev>
+References: <45533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45385#issuecomment-416366763
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45533#issuecomment-416367926
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I did the same locally.
+None of the extra modules (iSCSI, btrfs, LVM, bache, VDO,...) are enabled. Same for our current version. Since adding extras would increase closure size let's keep it that way unless someone actually requests them :smile:
