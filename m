@@ -1,45 +1,29 @@
-From: "Thibaut Marty" <thibaut.marty@irisa.fr>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] herbstluftwm: 0.7.0 -> 0.7.1
-Date: Mon, 27 Aug 2018 10:09:18 +0000
-Message-ID: <45669.patch.e13f0e9e9081@nixpkgs.nixlore.dev>
-In-Reply-To: <45669@nixpkgs.nixlore.dev>
-References: <45669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navit: add supports, xkdb, and many fixes
+Date: Mon, 27 Aug 2018 10:09:54 +0000
+Message-ID: <45657.rc212928183@nixpkgs.nixlore.dev>
+In-Reply-To: <45657.rc212835315@nixpkgs.nixlore.dev>
+References: <45657@nixpkgs.nixlore.dev> <45657.rc212835315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45669/commits/e13f0e9e90812cbf37fbd035012c49de8d4d4faf
-X-GitHub-Login: ThibautMarty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45657#discussion_r212928183
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/herbstluftwm/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/misc/navit/CMakeLists.txt.patch b/pkgs/applications/misc/navit/CMakeLists.txt.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +index 763f75b..defa74a 100755
+> +--- a/CMakeLists.txt
+> ++++ b/CMakeLists.txt
+> +@@ -212,7 +212,7 @@ CHECK_INCLUDE_FILES(endian.h HAVE_ENDIAN_H)
+> + CHECK_INCLUDE_FILES(stdint.h HAVE_STDINT_H)
+> + CHECK_INCLUDE_FILES(byteswap.h HAVE_BYTESWAP_H)
+> + CHECK_LIBRARY_EXISTS(gypsy gypsy_control_get_default "" GYPSY_FOUND)
+> +-CHECK_INCLUDE_FILES(libspeechd.h HAVE_LIBSPEECHD)
 
-diff --git a/pkgs/applications/window-managers/herbstluftwm/default.nix b/pkgs/applications/window-managers/herbstluftwm/default.nix
-index 6f3505056c37..d49c893ca145 100644
---- a/pkgs/applications/window-managers/herbstluftwm/default.nix
-+++ b/pkgs/applications/window-managers/herbstluftwm/default.nix
-@@ -1,18 +1,19 @@
- { stdenv, fetchurl, pkgconfig, glib, libX11, libXext, libXinerama }:
- 
- stdenv.mkDerivation rec {
--  name = "herbstluftwm-0.7.0";
-+  name = "herbstluftwm-0.7.1";
- 
-   src = fetchurl {
-     url = "https://herbstluftwm.org/tarballs/${name}.tar.gz";
--    sha256 = "09xfs213vg1dpird61wik5bqb9yf8kh63ssy18ihf54inwqgqbvy";
-+    sha256 = "0d47lbjxxqd8d96hby47bdhyn9mlih7h28712j1vckiz05ig63nw";
-   };
- 
-   patchPhase = ''
-     substituteInPlace config.mk \
-       --replace "/usr/local" "$out" \
-       --replace "/etc" "$out/etc" \
--      --replace "/zsh/functions/Completion/X" "/zsh/site-functions"
-+      --replace "/zsh/functions/Completion/X" "/zsh/site-functions" \
-+      --replace "/usr/share" "\$(PREFIX)/share"
-   '';
- 
-   nativeBuildInputs = [ pkgconfig ];
+I feel like navit should be able to handle upstream behaviour. Or maybe there is some configure option for libspeechd that tells it to make those symlinks.
+
+However if making those links is a de-facto standard among distributions, we should do it too. And we should notify upstream of that standard so that they can include the links in future releases.
