@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] navit: add supports, xkdb, and many fixes
-Date: Mon, 27 Aug 2018 10:24:27 +0000
-Message-ID: <45657.rc212931555@nixpkgs.nixlore.dev>
+Date: Mon, 27 Aug 2018 10:26:47 +0000
+Message-ID: <45657.rc212931997@nixpkgs.nixlore.dev>
 In-Reply-To: <45657.rc212835434@nixpkgs.nixlore.dev>
 References: <45657@nixpkgs.nixlore.dev> <45657.rc212835434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45657#discussion_r212931555
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45657#discussion_r212931997
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    mkdir -p $out/share/navit/maps/maps
 > +    mkdir -p $out/share/navit/maps/
 
-Nix does not allow spaces in its grammar for paths: https://github.com/NixOS/nix/blob/master/src/libexpr/lexer.l#L92
-I don't see this will changing in future.
+Okay, good to know. Thanks. My other points are still valid though.
