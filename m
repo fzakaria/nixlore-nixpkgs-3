@@ -1,15 +1,32 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "siers" <siers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libyaml: 0.1.7 -> 0.2.1
-Date: Mon, 27 Aug 2018 12:34:08 +0000
-Message-ID: <45560.closed.1535373248@nixpkgs.nixlore.dev>
-In-Reply-To: <45560@nixpkgs.nixlore.dev>
-References: <45560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vitetris: init at 0.57.2
+Date: Mon, 27 Aug 2018 12:57:18 +0000
+Message-ID: <45672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45560
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45672
+X-GitHub-Login: siers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+
+I need more tetris in my life and so should you.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45672
+base-commit: d6b418cb12b1798801572d7c5e2988ebe3a89dbb
