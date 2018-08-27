@@ -1,15 +1,15 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.distributed: 1.15.1 -> 1.22.1
-Date: Mon, 27 Aug 2018 16:36:11 +0000
-Message-ID: <44657.c416286774@nixpkgs.nixlore.dev>
-In-Reply-To: <44657@nixpkgs.nixlore.dev>
-References: <44657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libxnd and libndypes: init at 0.2.0dev3
+Date: Mon, 27 Aug 2018 17:40:34 +0000
+Message-ID: <44914.merged.1535391634@nixpkgs.nixlore.dev>
+In-Reply-To: <44914@nixpkgs.nixlore.dev>
+References: <44914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#issuecomment-416286774
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44914
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be ready for merge now with all the requested changes made.
+Merged into master as c383462c7946f0a7567a30ecd2f584b7a0e9d70c.
