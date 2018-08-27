@@ -1,34 +1,39 @@
-From: "elmarx" <elmarx@users.noreply.github.com>
+From: "Elmar Athmer" <elmar@athmer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hcloud: 1.6.0 -> 1.6.1
-Date: Mon, 27 Aug 2018 19:47:26 +0000
-Message-ID: <45681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hcloud: 1.6.0 -> 1.6.1
+Date: Mon, 27 Aug 2018 19:47:27 +0000
+Message-ID: <45681.patch.bf112ccef75c@nixpkgs.nixlore.dev>
+In-Reply-To: <45681@nixpkgs.nixlore.dev>
+References: <45681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45681/commits/bf112ccef75c32625d7a6519e789f025adf407f4
 X-GitHub-Login: elmarx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-update hcloud 1.6.0 -> 1.6.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/hcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45681
-base-commit: a3f016f9f709f0926da903b7c3161a36dc577efe
+diff --git a/pkgs/development/tools/hcloud/default.nix b/pkgs/development/tools/hcloud/default.nix
+index 2ef6b4a1d548..877080508d40 100644
+--- a/pkgs/development/tools/hcloud/default.nix
++++ b/pkgs/development/tools/hcloud/default.nix
+@@ -2,14 +2,14 @@
+ 
+ buildGoPackage rec {
+   name = "hcloud-${version}";
+-  version = "1.6.0";
++  version = "1.6.1";
+   goPackagePath = "github.com/hetznercloud/cli";
+ 
+   src = fetchFromGitHub {
+     owner = "hetznercloud";
+     repo = "cli";
+     rev = "v${version}";
+-    sha256 = "0iswy8xjqvshwk9w2vz3miph953qdh21xga9hl6aili84x25xzbx";
++    sha256 = "0v5n7y8vb23iva51kb15da198yk7glc1fix193icrk3pvcbj5bjr";
+   };
+ 
+   buildFlagsArray = [ "-ldflags=" "-w -X github.com/hetznercloud/cli/cli.Version=${version}" ];
