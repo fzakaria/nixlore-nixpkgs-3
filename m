@@ -1,23 +1,21 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: abort -> throw where it makes sense
-Date: Mon, 27 Aug 2018 09:00:56 +0000
-Message-ID: <45637.rc212910559@nixpkgs.nixlore.dev>
-In-Reply-To: <45637.r149633150@nixpkgs.nixlore.dev>
-References: <45637@nixpkgs.nixlore.dev> <45637.r149633150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libyaml: 0.1.7 -> 0.2.1
+Date: Mon, 27 Aug 2018 09:01:03 +0000
+Message-ID: <45560.rc212910588@nixpkgs.nixlore.dev>
+In-Reply-To: <45560.rc212899293@nixpkgs.nixlore.dev>
+References: <45560@nixpkgs.nixlore.dev> <45560.rc212899293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45637#discussion_r212910559
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45560#discussion_r212910588
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/generators.nix b/lib/generators.nix
-> @@ -184,7 +184,7 @@ rec {
->        if isList x   then list ind x else
->        if isAttrs x  then attrs ind x else
->        if isFloat x  then float ind x else
-> -      abort "generators.toPlist: should never happen (v = ${v})";
-> +      throw "generators.toPlist: should never happen (v = ${v})";
+> diff --git a/pkgs/development/libraries/libyaml/default.nix b/pkgs/development/libraries/libyaml/default.nix
+> @@ -1,14 +1,14 @@
+>  { stdenv, fetchurl }:
+>  let
+>    # 0.2.1 broke the tests of pythonPackages.pyyaml 3.13
 
-as above
+Well, yes, but first the issue needs to be solved :-)
