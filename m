@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] incron: init at 0.5.12
-Date: Mon, 27 Aug 2018 22:35:01 +0000
-Message-ID: <45638.rc213136424@nixpkgs.nixlore.dev>
-In-Reply-To: <45638.rc213102024@nixpkgs.nixlore.dev>
-References: <45638@nixpkgs.nixlore.dev> <45638.rc213102024@nixpkgs.nixlore.dev>
+Subject: Re: git-annex: lost support for s3 remotes
+Date: Mon, 27 Aug 2018 23:38:12 +0000
+Message-ID: <45686.c416402948@nixpkgs.nixlore.dev>
+In-Reply-To: <45686@nixpkgs.nixlore.dev>
+References: <45686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45638#discussion_r213136424
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45686#issuecomment-416402948
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/incron/default.nix b/pkgs/tools/system/incron/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    url = "https://github.com/ar-/incron/archive/0.5.12.tar.gz";
-> +    sha256 = "14cgsfyl43pd86wy40m1xwr7ww023n2jyks66ngybz5s4gbhps6c";
-> +  };
-> +
-> +  patches = [ ./default_path.patch ];
-> +
-> +  prePatch = ''
-> +    sed -i "s|PREFIX = /usr/local|PREFIX = $out|g" Makefile
-
-Yeah missed that on the last commit. Thanks for the explanation, that makes sense.
+cc maintainer @peti
