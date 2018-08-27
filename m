@@ -1,27 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] incron: init at 0.5.12
-Date: Mon, 27 Aug 2018 20:20:44 +0000
-Message-ID: <45638.rc213102024@nixpkgs.nixlore.dev>
-In-Reply-To: <45638.patch.d7d7533c1853@nixpkgs.nixlore.dev>
-References: <45638@nixpkgs.nixlore.dev> <45638.patch.d7d7533c1853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcloud: 1.6.0 -> 1.6.1
+Date: Mon, 27 Aug 2018 20:20:49 +0000
+Message-ID: <45681.c416355337@nixpkgs.nixlore.dev>
+In-Reply-To: <45681@nixpkgs.nixlore.dev>
+References: <45681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45638#discussion_r213102024
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45681#issuecomment-416355337
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/incron/default.nix b/pkgs/tools/system/incron/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    url = "https://github.com/ar-/incron/archive/0.5.12.tar.gz";
-> +    sha256 = "14cgsfyl43pd86wy40m1xwr7ww023n2jyks66ngybz5s4gbhps6c";
-> +  };
-> +
-> +  patches = [ ./default_path.patch ];
-> +
-> +  prePatch = ''
-> +    sed -i "s|PREFIX = /usr/local|PREFIX = $out|g" Makefile
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45681&attempt_id=1aa35f9c-e68d-423a-a683-b73b4291a535)
 
-Is it not possible to use `makeFlags = [ "PREFIX=$(out)" ];`?
+The following builds were skipped because they don't evaluate on x86_64-linux: hdcloud
+
+Partial log (click to expand)
+```
+Cannot nix-instantiate `hdcloud' because:
+error: attribute 'hdcloud' in selection path 'hdcloud' not found
+
+```
