@@ -1,19 +1,15 @@
-From: "mgeisler" <mgeisler@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.pex: 1.2.7 -> 1.4.5
-Date: Mon, 27 Aug 2018 09:05:01 +0000
-Message-ID: <45497.c416163788@nixpkgs.nixlore.dev>
-In-Reply-To: <45497@nixpkgs.nixlore.dev>
-References: <45497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/zsh: Adds enableGlobalCompInit option
+Date: Mon, 27 Aug 2018 09:45:30 +0000
+Message-ID: <45281.merged.1535363130@nixpkgs.nixlore.dev>
+In-Reply-To: <45281@nixpkgs.nixlore.dev>
+References: <45281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45497#issuecomment-416163788
-X-GitHub-Login: mgeisler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45281
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't really see the value in having a `buildPythonApplication` variant.
-
-Oh, I don't know if there's any value in it either :-) I just saw that Pipenv was packaged that way and since PEX is also a command line too, I thought that using `buildPythonApplication` would be a little  more correct somehow.
-
-I'll try updating it back to `buildPythonPackage` and see if that works better. Thanks for the tips!
+Merged into master as 831ecca60f9ba0c9563cc4e0e67387f32197c8e3.
