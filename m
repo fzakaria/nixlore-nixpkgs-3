@@ -1,31 +1,32 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navit: add supports, xkdb, and many fixes
-Date: Mon, 27 Aug 2018 10:06:50 +0000
-Message-ID: <45657.rc212927529@nixpkgs.nixlore.dev>
-In-Reply-To: <45657.rc212835434@nixpkgs.nixlore.dev>
-References: <45657@nixpkgs.nixlore.dev> <45657.rc212835434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonefl: 1.20.0 -> 1.21.0
+Date: Mon, 27 Aug 2018 10:07:50 +0000
+Message-ID: <45668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45657#discussion_r212927529
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45668
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/navit/default.nix b/pkgs/applications/misc/navit/default.nix
-> @@ -21,34 +31,54 @@ stdenv.mkDerivation rec {
-> [...]
->  
->    # we dont want blank screen by defaut
->    postInstall = ''
-> +    # copy a better configuration for nixos desktop
-> +    cp "${./navit.xml}" $out/share/navit/
->      # emulate DSAMPLE_MAP
-> -    mkdir -p $out/share/navit/maps/maps
-> +    mkdir -p $out/share/navit/maps/
+###### Motivation for this change
 
-I didn't know that we do not support that, do you have a source on that? I agree that it would probably lead to a multitude of problems and be impractical at the moment, but that doesn't mean that we shouldn't try to do the "right" thing as much as possible.
+Update to version [1.21.0](https://sourceforge.net/p/enlightenment/mailman/message/36399913/)
 
-I also disagree that leaving out the quotes makes the code simpler. It makes it necessary to reason about weather or not this variable may have spaces. It is far simpler in my opinion to always quote variables except in the cases where splitting on whitespace is explicitly wanted. Otherwise it always comes back to bite you in the future. Also quoting unconditionally would allow us to run shellcheck on scripts, as was proposed somewhere before.
+###### Things done
 
-So I don't see any disadvantage to quoting but quite some advantages.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45668
+base-commit: c748ac5bdd4891bc837885b63e0144b9ef0e5ac3
