@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: 0.25.1 -> 0.26.0
-Date: Mon, 27 Aug 2018 18:19:24 +0000
-Message-ID: <45675.c416319222@nixpkgs.nixlore.dev>
-In-Reply-To: <45675@nixpkgs.nixlore.dev>
-References: <45675@nixpkgs.nixlore.dev>
+Subject: Re: nix-info "breaks" on missing NIX_PATH entries
+Date: Mon, 27 Aug 2018 18:21:19 +0000
+Message-ID: <45588.c416319853@nixpkgs.nixlore.dev>
+In-Reply-To: <45588@nixpkgs.nixlore.dev>
+References: <45588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45675#issuecomment-416319222
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45588#issuecomment-416319853
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45675&attempt_id=03f22544-49f4-4e88-a488-e5591cd19d6c)
-
-The following builds were skipped because they don't evaluate on aarch64-linux: crystal
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+related: #40165
