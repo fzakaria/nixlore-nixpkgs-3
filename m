@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mandoc: 1.13.4 -> 1.14.4
-Date: Mon, 27 Aug 2018 07:08:47 +0000
-Message-ID: <45642.c416135287@nixpkgs.nixlore.dev>
-In-Reply-To: <45642@nixpkgs.nixlore.dev>
-References: <45642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdftag: init at 1.0.4
+Date: Mon, 27 Aug 2018 07:12:50 +0000
+Message-ID: <45666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45642#issuecomment-416135287
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45666
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45642&attempt_id=c09daafa-fb95-408b-ba84-d9445ddce71e)
+###### Motivation for this change
 
-Attempted: mandoc
+User friendly tool for editing metadata was still missing.
 
-Partial log (click to expand)
-```
-install -m 0444 makewhatis.8 \
-        /nix/store/42xxpcrn7ql7sp76zzvahk1gdhgw69la-mandoc-1.14.4/man/man8/makewhatis.8
-post-installation fixup
-moving /nix/store/42xxpcrn7ql7sp76zzvahk1gdhgw69la-mandoc-1.14.4/man to /nix/store/42xxpcrn7ql7sp76zzvahk1gdhgw69la-mandoc-1.14.4/share/man
-gzipping man pages under /nix/store/42xxpcrn7ql7sp76zzvahk1gdhgw69la-mandoc-1.14.4/share/man/
-strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/42xxpcrn7ql7sp76zzvahk1gdhgw69la-mandoc-1.14.4/bin  /nix/store/42xxpcrn7ql7sp76zzvahk1gdhgw69la-mandoc-1.14.4/sbin
-patching script interpreter paths in /nix/store/42xxpcrn7ql7sp76zzvahk1gdhgw69la-mandoc-1.14.4
-moving /nix/store/42xxpcrn7ql7sp76zzvahk1gdhgw69la-mandoc-1.14.4/sbin/* to /nix/store/42xxpcrn7ql7sp76zzvahk1gdhgw69la-mandoc-1.14.4/bin
-/nix/store/42xxpcrn7ql7sp76zzvahk1gdhgw69la-mandoc-1.14.4
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45666
+base-commit: 2031c0ebfeba4cd2bf24058030da95a56c9b6e91
