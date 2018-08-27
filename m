@@ -1,27 +1,27 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] pythonPackages.rlp: 1.0.1 -> 1.0.2 (with some new deps)
-Date: Mon, 27 Aug 2018 07:47:23 +0000
-Message-ID: <45644.rc212892068@nixpkgs.nixlore.dev>
-In-Reply-To: <45644.rc212891052@nixpkgs.nixlore.dev>
-References: <45644@nixpkgs.nixlore.dev> <45644.rc212891052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navit: add supports, xkdb, and many fixes
+Date: Mon, 27 Aug 2018 07:50:23 +0000
+Message-ID: <45657.rc212892861@nixpkgs.nixlore.dev>
+In-Reply-To: <45657.rc212835434@nixpkgs.nixlore.dev>
+References: <45657@nixpkgs.nixlore.dev> <45657.rc212835434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45644#discussion_r212892068
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45657#discussion_r212892861
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/backports_shutil_which/default.nix b/pkgs/development/python-modules/backports_shutil_which/default.nix
-> @@ -0,0 +1,21 @@
+> diff --git a/pkgs/applications/misc/navit/default.nix b/pkgs/applications/misc/navit/default.nix
+> @@ -21,34 +31,54 @@ stdenv.mkDerivation rec {
 > [...]
-> +  version = "3.5.1";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "16sa3adkf71862cb9pk747pw80a2f1v5m915ijb4fgj309xrlhyx";
-> +  };
-> +
-> +  # Tests fail: "ValueError: underlying buffer has been detached"
+>  
+>    # we dont want blank screen by defaut
+>    postInstall = ''
+> +    # copy a better configuration for nixos desktop
+> +    cp "${./navit.xml}" $out/share/navit/
+>      # emulate DSAMPLE_MAP
+> -    mkdir -p $out/share/navit/maps/maps
+> +    mkdir -p $out/share/navit/maps/
 
-I tried to build and the test phase raised that error. I tried to fix it but it has probably something to do with the test environment in nix. Not sure though.
+Quoting is not necessary. We do not support spaces in nix store path. Even if would fix all our code we cannot fix all upstream projects. Therefore we keep code simple and do not quote at all.
