@@ -1,23 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] incron: init at 0.5.12
-Date: Mon, 27 Aug 2018 20:48:55 +0000
-Message-ID: <45638.rc213110405@nixpkgs.nixlore.dev>
-In-Reply-To: <45638.rc213102702@nixpkgs.nixlore.dev>
-References: <45638@nixpkgs.nixlore.dev> <45638.rc213102702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hamlib: 3.2 -> 3.3
+Date: Mon, 27 Aug 2018 20:49:23 +0000
+Message-ID: <45577.merged.1535402963@nixpkgs.nixlore.dev>
+In-Reply-To: <45577@nixpkgs.nixlore.dev>
+References: <45577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45638#discussion_r213110405
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45577
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/incron/default.nix b/pkgs/tools/system/incron/default.nix
-> @@ -0,0 +1,35 @@
-> +{ stdenv, fetchurl, bash }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "incron-0.5.12";
-> +  src = fetchurl {
-
-Generally speaking, is fetchFromGitLab/fetchFromGitHub preferred over fetchurl?
+Merged into master as 1a16c4add4dc366bfc7d93f855a0cd81935b9ce1.
