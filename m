@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdftag: init at 1.0.4
-Date: Mon, 27 Aug 2018 11:19:08 +0000
-Message-ID: <45666.rc212942260@nixpkgs.nixlore.dev>
-In-Reply-To: <45666.patch.f3b308df565c@nixpkgs.nixlore.dev>
-References: <45666@nixpkgs.nixlore.dev> <45666.patch.f3b308df565c@nixpkgs.nixlore.dev>
+Subject: Re: pygobject3 introspection typelib not found
+Date: Mon, 27 Aug 2018 11:21:16 +0000
+Message-ID: <45662.c416195202@nixpkgs.nixlore.dev>
+In-Reply-To: <45662@nixpkgs.nixlore.dev>
+References: <45662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45666#discussion_r212942260
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45662#issuecomment-416195202
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/pdftag/default.nix b/pkgs/tools/graphics/pdftag/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    owner = "arrufat";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "17zk42h0n33b4p8fqlq2riqwcdi8y9m5n0ccydnk6a4x8rli97b3";
-> +  };
-> +
-> +  nativeBuildInputs = [ pkgconfig meson ninja gtk3 poppler wrapGAppsHook ];
-> +  buildInputs = [ vala ];
-
-`vala` on the other hand needs to run on the builder thus it should go to `nativeBuildInputs`.
+Thanks @jtojnar ! I always tried avoiding this part but now I get it as well.
