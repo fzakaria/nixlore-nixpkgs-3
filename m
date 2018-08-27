@@ -1,27 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencolorio: use system lcms2 on aarch64
-Date: Mon, 27 Aug 2018 20:51:42 +0000
-Message-ID: <45682.rc213111286@nixpkgs.nixlore.dev>
-In-Reply-To: <45682.rc213102890@nixpkgs.nixlore.dev>
-References: <45682@nixpkgs.nixlore.dev> <45682.rc213102890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mint: 0.2.0 -> 0.2.1
+Date: Mon, 27 Aug 2018 20:53:58 +0000
+Message-ID: <45684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45682#discussion_r213111286
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45684
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencolorio/default.nix b/pkgs/development/libraries/opencolorio/default.nix
-> @@ -11,9 +13,15 @@ stdenv.mkDerivation rec {
-> [...]
-> +
-> +  buildInputs = optional stdenv.isDarwin boost
-> +              ++ optional (stdenv.hostPlatform.isAarch32 || stdenv.hostPlatform.isAarch64) lcms2;
->  
-> -  cmakeFlags = lib.optional stdenv.isDarwin "-DOCIO_USE_BOOST_PTR=ON";
-> +  cmakeFlags = optional stdenv.isDarwin "-DOCIO_USE_BOOST_PTR=ON"
-> +              ++ optional (!stdenv.hostPlatform.isi686 && !stdenv.hostPlatform.isx86_64) "-DOCIO_USE_SSE=OFF"
-> +              ++ optional (stdenv.hostPlatform.isAarch32 || stdenv.hostPlatform.isAarch64) "-DUSE_EXTERNAL_LCMS=ON";
+###### Motivation for this change
 
-No, this pull request is fine. Yaml/tinyxml can be also de-vendored.
+Now builds with crystal 0.26.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45684
+base-commit: 1a16c4add4dc366bfc7d93f855a0cd81935b9ce1
