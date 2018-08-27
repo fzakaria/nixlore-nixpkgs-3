@@ -1,27 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] incron: init at 0.5.12
-Date: Mon, 27 Aug 2018 21:20:44 +0000
-Message-ID: <45638.rc213119478@nixpkgs.nixlore.dev>
-In-Reply-To: <45638.rc213104742@nixpkgs.nixlore.dev>
-References: <45638@nixpkgs.nixlore.dev> <45638.rc213104742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcloud: 1.6.0 -> 1.6.1
+Date: Mon, 27 Aug 2018 21:20:52 +0000
+Message-ID: <45681.c416372729@nixpkgs.nixlore.dev>
+In-Reply-To: <45681@nixpkgs.nixlore.dev>
+References: <45681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45638#discussion_r213119478
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45681#issuecomment-416372729
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/incron/default_path.patch b/pkgs/tools/system/incron/default_path.patch
-> @@ -0,0 +1,36 @@
-> [...]
-> + 
-> + PROC_MAP UserTable::s_procMap;
-> + 
-> +@@ -597,12 +594,20 @@ void UserTable::RunAsUser(std::string cmd) const
-> +     if (clearenv() != 0)
-> +       goto failed;
-> + 
-> ++    // try to recreate the user path as best as possible
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45681&attempt_id=6f981c05-a082-4a03-97a2-4a9867186b3e)
 
-Oh right, `pwd->pw_name` is probably the user’s name. Maybe this would be good enough until the upstream adds user service support, if a comment that this is does not support other profiles than the common ones is added.
+Attempted: hcloud
+
+Partial log (click to expand)
+```
+find: '/nix/store/d2653vdrp21l7714hcqmvrp3nyjf3nrq-hcloud-1.6.1': No such file or directory
+find: '/nix/store/d2653vdrp21l7714hcqmvrp3nyjf3nrq-hcloud-1.6.1': No such file or directory
+find: '/nix/store/d2653vdrp21l7714hcqmvrp3nyjf3nrq-hcloud-1.6.1': No such file or directory
+find: '/nix/store/d2653vdrp21l7714hcqmvrp3nyjf3nrq-hcloud-1.6.1': No such file or directory
+find: '/nix/store/d2653vdrp21l7714hcqmvrp3nyjf3nrq-hcloud-1.6.1': No such file or directory
+find: '/nix/store/d2653vdrp21l7714hcqmvrp3nyjf3nrq-hcloud-1.6.1': No such file or directory
+find: '/nix/store/d2653vdrp21l7714hcqmvrp3nyjf3nrq-hcloud-1.6.1': No such file or directory
+find: '/nix/store/d2653vdrp21l7714hcqmvrp3nyjf3nrq-hcloud-1.6.1': No such file or directory
+find: '/nix/store/d2653vdrp21l7714hcqmvrp3nyjf3nrq-hcloud-1.6.1': No such file or directory
+/nix/store/lxag9ma7cdzxn5jyfklnn9gvhsy93cnw-hcloud-1.6.1-bin
+```
