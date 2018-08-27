@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "alexbiehl" <alexbiehl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir_1_7: 1.7.2 -> 1.7.3
-Date: Mon, 27 Aug 2018 13:40:03 +0000
-Message-ID: <45673.c416230001@nixpkgs.nixlore.dev>
-In-Reply-To: <45673@nixpkgs.nixlore.dev>
-References: <45673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] More conservative SCC tagging for Haskell libraries
+Date: Mon, 27 Aug 2018 13:50:49 +0000
+Message-ID: <45674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45673#issuecomment-416230001
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45674
+X-GitHub-Login: alexbiehl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45673&attempt_id=caf907cd-c6be-408a-bfff-2304ca49539f)
+`all-functions` corresponds to `-fprof-auto` which places an SCC on every binding. It is well known that SCCs hinder GHC from doing its optimization magic and really slows down profiled code to a point where the profiling reports are completely skewed towards things that were completely optimized away in production settings. Concretely this shows up with things like lenses which do not carry runtime overhead when properly simplified.
 
-Attempted: elixir_1_7
+`exported-functions` corresponds to GHCs `-fprof-auto-exported` which doesn't put SCCs on `INLINE`d code and in turn doesn't influence simplification of this basic but important stuff.
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/xn85mvy50s8s0sb9gjjigs8nv45d1570-elixir-1.7.3
-gzipping man pages under /nix/store/xn85mvy50s8s0sb9gjjigs8nv45d1570-elixir-1.7.3/share/man/
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/xn85mvy50s8s0sb9gjjigs8nv45d1570-elixir-1.7.3/lib  /nix/store/xn85mvy50s8s0sb9gjjigs8nv45d1570-elixir-1.7.3/bin
-patching script interpreter paths in /nix/store/xn85mvy50s8s0sb9gjjigs8nv45d1570-elixir-1.7.3
-/nix/store/xn85mvy50s8s0sb9gjjigs8nv45d1570-elixir-1.7.3/lib/elixir/bin/iex: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
-/nix/store/xn85mvy50s8s0sb9gjjigs8nv45d1570-elixir-1.7.3/lib/elixir/bin/elixirc: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
-/nix/store/xn85mvy50s8s0sb9gjjigs8nv45d1570-elixir-1.7.3/lib/elixir/bin/elixir: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/xn85mvy50s8s0sb9gjjigs8nv45d1570-elixir-1.7.3...
-/nix/store/xn85mvy50s8s0sb9gjjigs8nv45d1570-elixir-1.7.3
-```
+This is even more important as per GHC-8.4 SCCs are also put into unfoldings which make you pay for it at each call site.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45674
+base-commit: faf2f0b0e1bc1c3ee2eae9eaa01594758e795cf5
