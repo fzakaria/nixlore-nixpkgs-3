@@ -1,10 +1,12 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "Tom Hall" <tahall256@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencolorio: use system lcms2 on aarch64
-Date: Mon, 27 Aug 2018 20:20:02 +0000
-Message-ID: <45682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencolorio: refactor to use system lcms2 and tinyxml
+Date: Mon, 27 Aug 2018 20:20:03 +0000
+Message-ID: <45682.patch.43110d8af50e@nixpkgs.nixlore.dev>
+In-Reply-To: <45682@nixpkgs.nixlore.dev>
+References: <45682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45682/commits/43110d8af50ed3c1e1ed4f540a34499733c726a9
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,32 +16,65 @@ The version of LCMS bundled with opencolorio is too old to build on
 aarch64, simply because its config files date from before aarch64
 was announced. However, it can use the system lcms2 if it is found.
 
-###### Motivation for this change
-OpenColorIO fails to build on AArch64.
+Also de-vendor tinyxml.
 
-###### Things done
-* Added cmake flag to disable SSE on non x86 platforms.
-* Added cmake flag on arm and aarch64 which in theory forces it to use the system LCMS (In practice, it appears to be defined but unused, but I figured it should be set to the correct value in case it gets fixed in future).
-* Added pkgconfig as a native build input and lcms2 as a buildInput on aarch64, so OCIO's cmake config can find this 'system' lcms2 instead of using the bundled one.
+In addition, the version had been bumped to 1.1.0, but 1.0.9 was still
+hard-coded in the fetch uri. Some changes were necessary for 1.1.0 to build.
 
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @cillianderoiste
-
+As the sources are fetched from github, use fetchFromGitHub instead of
+fetchurl.
 ---
+ .../libraries/opencolorio/default.nix         | 31 ++++++++++++++-----
+ 1 file changed, 24 insertions(+), 7 deletions(-)
 
-This will probably trigger rebuilds on i686 and x86_64 too, as I moved cmake and unzip from buildInputs to nativeBuildInputs.
-We could probably switch to building against system LCMS on all platforms if we wanted to simplify things by removing all the `optional` bits. However, I haven't tested that.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45682
-base-commit: 4caab41c1b4b57d9d971a1c1e5c4da35648615d4
+diff --git a/pkgs/development/libraries/opencolorio/default.nix b/pkgs/development/libraries/opencolorio/default.nix
+index 751d845f773e..42c0de4d493c 100644
+--- a/pkgs/development/libraries/opencolorio/default.nix
++++ b/pkgs/development/libraries/opencolorio/default.nix
+@@ -1,22 +1,39 @@
+-{ stdenv, lib, fetchurl, cmake, unzip, boost }:
++{ stdenv, lib, fetchFromGitHub, cmake, boost, pkgconfig, lcms2, tinyxml, git }:
++
++with lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "opencolorio-${version}";
+   version = "1.1.0";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/imageworks/OpenColorIO/archive/v1.0.9.zip";
+-    sha256 = "1vi5pcgj7gv8fp6cdnhszwfh7lh38rl2rk4c5yzsvmgcb7xf48bx";
++  src = fetchFromGitHub {
++    owner = "imageworks";
++    repo = "OpenColorIO";
++    rev = "v${version}";
++    sha256 = "0cjsyn681xsg89lirlll5pqlsqg2vnk1278iiicmzjy2a2v8x7zq";
+   };
+ 
+   outputs = [ "bin" "out" "dev" ];
+ 
+-  buildInputs = [ cmake unzip ] ++ lib.optional stdenv.isDarwin boost;
++  # TODO: Investigate whether git can be dropped: It's only used to apply patches
++  nativeBuildInputs = [ cmake pkgconfig git ];
++
++  buildInputs = [ lcms2 tinyxml ] ++ optional stdenv.isDarwin boost;
++
++  postPatch = ''
++    substituteInPlace src/core/CMakeLists.txt --replace "-Werror" ""
++    substituteInPlace src/pyglue/CMakeLists.txt --replace "-Werror" ""
++  '';
+ 
+-  cmakeFlags = lib.optional stdenv.isDarwin "-DOCIO_USE_BOOST_PTR=ON";
++  cmakeFlags = [
++    "-DUSE_EXTERNAL_LCMS=ON"
++    "-DUSE_EXTERNAL_TINYXML=ON"
++    # External libyamlcpp 0.6.* not compatible: https://github.com/imageworks/OpenColorIO/issues/517
++    "-DUSE_EXTERNAL_YAML=OFF"
++  ] ++ optional stdenv.isDarwin "-DOCIO_USE_BOOST_PTR=ON"
++    ++ optional (!stdenv.hostPlatform.isi686 && !stdenv.hostPlatform.isx86_64) "-DOCIO_USE_SSE=OFF";
+ 
+   postInstall = ''
+-    rm $out/lib/*.a
+     mkdir -p $bin/bin; mv $out/bin $bin/
+   '';
+ 
