@@ -1,30 +1,19 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11_beta: reinit at 410.57
-Date: Mon, 27 Aug 2018 00:00:43 +0000
-Message-ID: <45030.c416082711@nixpkgs.nixlore.dev>
-In-Reply-To: <45030@nixpkgs.nixlore.dev>
-References: <45030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] module system: rework module merging
+Date: Mon, 27 Aug 2018 02:38:06 +0000
+Message-ID: <45038.c416098230@nixpkgs.nixlore.dev>
+In-Reply-To: <45038@nixpkgs.nixlore.dev>
+References: <45038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45030#issuecomment-416082711
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45038#issuecomment-416098230
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally I just use a local nixpkgs in which I rebase the changes and run `nixos-rebuild` like `nixos-rebuild -I nixpkgs=/home/xps/Downloads/nixpkgs`. As for overriding linuxPackages, I believe it should it should be
-```
-  nixpkgs = {
-    overlays = [
-      (self: super: {
-        linuxPackages = super.linuxPackages.extend (linuxSelf: linuxSuper: {
-          nvidia_x11 = nvidia_beta.linuxPackages.nvidia_x11_beta;
-        });
-      })
-    ];
-  };
-```
+@Infinisil could you refresh your review?
 
-The `disabledModules` and `import` shouldn't be necessary.
+* * *
 
-Also on 4.19-rc1 `nvidia_x11` and `nvidia_x11_beta` both don't work.
+@vcunat @edolstra any opinions? Thinking of merging this before branching off.
