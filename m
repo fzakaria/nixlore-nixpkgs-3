@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/switch-to-configuration: reload user units
-Date: Mon, 27 Aug 2018 10:12:42 +0000
-Message-ID: <44990.merged.1535364762@nixpkgs.nixlore.dev>
-In-Reply-To: <44990@nixpkgs.nixlore.dev>
-References: <44990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] module system: rework module merging
+Date: Mon, 27 Aug 2018 13:25:27 +0000
+Message-ID: <45038.rc212973808@nixpkgs.nixlore.dev>
+In-Reply-To: <45038.patch.526d604670a4@nixpkgs.nixlore.dev>
+References: <45038@nixpkgs.nixlore.dev> <45038.patch.526d604670a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44990
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45038#discussion_r212973808
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6ced42c606dab553922936a4cbf8f94626d62ff.
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -192,29 +192,53 @@ rec {
+> [...]
+> +      byName = attr: f: modules: foldl' (acc: module:
+> +        foldl' (inner: name:
+> +          inner // { ${name} = (acc.${name} or []) ++ (f module module.${attr}.${name}); }
+> +          ) acc (attrNames module.${attr})
+> +        ) {} modules;
+> +      # an attrset 'name' => list of submodules that declare ‘name’.
+> +      declsByName = byName "options"
+> +        (module: option: [{ inherit (module) file; options= option; }])
+
+I was hoping you would fix the spacing here, but oh well
