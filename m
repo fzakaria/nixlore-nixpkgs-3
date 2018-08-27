@@ -1,16 +1,22 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] [staging]: texlive: 2017 -> 2018
-Date: Mon, 27 Aug 2018 14:21:17 +0000
-Message-ID: <45432.c416243056@nixpkgs.nixlore.dev>
+Date: Mon, 27 Aug 2018 14:21:39 +0000
+Message-ID: <45432.c416243162@nixpkgs.nixlore.dev>
 In-Reply-To: <45432@nixpkgs.nixlore.dev>
 References: <45432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45432#issuecomment-416243056
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45432#issuecomment-416243162
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See if it works this time
-@GrahamcOfBorg build texlive.bin.core-big
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45432&attempt_id=f1dba3e2-8bb3-40d6-bbfe-bf6cddb57aba)
+
+Attempted: texlive.bin.core-big
+
+Partial log (click to expand)
+```
+/nix/store/5lm5vq1ajj7glf6y76bp88z3pm7xgcx6-texlive-core-big.bin-2018
+```
