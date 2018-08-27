@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libyaml: 0.1.7 -> 0.2.1
-Date: Mon, 27 Aug 2018 09:24:40 +0000
-Message-ID: <45560.c416168856@nixpkgs.nixlore.dev>
-In-Reply-To: <45560@nixpkgs.nixlore.dev>
-References: <45560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] pythonPackages.rlp: 1.0.1 -> 1.0.2 (with some new deps)
+Date: Mon, 27 Aug 2018 09:36:44 +0000
+Message-ID: <45644.c416172035@nixpkgs.nixlore.dev>
+In-Reply-To: <45644@nixpkgs.nixlore.dev>
+References: <45644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45560#issuecomment-416168856
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45644#issuecomment-416172035
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm contacting upstream about how to resolve it.
+@GrahamcOfBorg build python3Packages.backports_shutil_which
