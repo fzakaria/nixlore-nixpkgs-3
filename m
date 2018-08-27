@@ -1,29 +1,29 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] incron: init at 0.5.12
-Date: Mon, 27 Aug 2018 20:43:02 +0000
-Message-ID: <45638.rc213108631@nixpkgs.nixlore.dev>
-In-Reply-To: <45638.rc213101541@nixpkgs.nixlore.dev>
-References: <45638@nixpkgs.nixlore.dev> <45638.rc213101541@nixpkgs.nixlore.dev>
+Date: Mon, 27 Aug 2018 20:45:38 +0000
+Message-ID: <45638.rc213109382@nixpkgs.nixlore.dev>
+In-Reply-To: <45638.rc213102024@nixpkgs.nixlore.dev>
+References: <45638@nixpkgs.nixlore.dev> <45638.rc213102024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45638#discussion_r213108631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45638#discussion_r213109382
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/incron.nix b/nixos/modules/services/monitoring/incron.nix
-> @@ -0,0 +1,77 @@
+> diff --git a/pkgs/tools/system/incron/default.nix b/pkgs/tools/system/incron/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +        type = types.bool;
-> +        default = false;
-> +        description = "Whether to enable the incron daemon.";
-> +      };
+> +    url = "https://github.com/ar-/incron/archive/0.5.12.tar.gz";
+> +    sha256 = "14cgsfyl43pd86wy40m1xwr7ww023n2jyks66ngybz5s4gbhps6c";
+> +  };
 > +
-> +      allow = mkOption {
-> +        type = types.nullOr (types.listOf types.str);
-> +        default = null;
+> +  patches = [ ./default_path.patch ];
+> +
+> +  prePatch = ''
+> +    sed -i "s|PREFIX = /usr/local|PREFIX = $out|g" Makefile
 
-Yes. In the case that allow is null no file will be created. In the case that an empty array is passed an empty file would be created. These two situations have a different outcome.
+Unfortunately this would get overridden:
 
-An empty allow file means all users are allowed to have their own incrontab.
+https://github.com/ar-/incron/blob/master/Makefile#L2
