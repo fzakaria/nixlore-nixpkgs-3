@@ -1,17 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: libgcc_s is from bootstrap tools??
-Date: Mon, 27 Aug 2018 13:35:31 +0000
-Message-ID: <36947.c416228613@nixpkgs.nixlore.dev>
+Date: Mon, 27 Aug 2018 21:21:19 +0000
+Message-ID: <36947.c416372860@nixpkgs.nixlore.dev>
 In-Reply-To: <36947@nixpkgs.nixlore.dev>
 References: <36947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36947#issuecomment-416228613
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36947#issuecomment-416372860
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I have the branch at https://github.com/dezgeg/nixpkgs/tree/update-bootstrap. IT seemed to work for me, as in fixing the i686 packages that used to be broken. Just need someone to upload them to an official location, for which the commit message has a script for whoever is responsible for that.
+OK, I tested stdenv and some other builds on the rebased branch: x86_64, i686, and aarch64 (via the community machine).  I confirm that i686 problem doesn't appear anymore.
 
-(edit: https://github.com/dezgeg/nixpkgs/tree/update-bootstrap-rebased rebased to today's staging to fix a conflict, not tested)
+@edolstra: can you upload the tarballs?  I don't know who else has credentials for this.  Paths to Hydra builds are linked [in that commit](https://github.com/dezgeg/nixpkgs/commit/d9dd94ab7).  I suppose it might be enough to update i686 to work around the worst part, but it's probably better to keep them all in sync.
