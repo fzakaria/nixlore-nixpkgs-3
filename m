@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcloud: 1.6.0 -> 1.6.1
-Date: Mon, 27 Aug 2018 20:23:32 +0000
-Message-ID: <45681.c416356149@nixpkgs.nixlore.dev>
-In-Reply-To: <45681@nixpkgs.nixlore.dev>
-References: <45681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencolorio: use system lcms2 on aarch64
+Date: Mon, 27 Aug 2018 20:23:36 +0000
+Message-ID: <45682.rc213102890@nixpkgs.nixlore.dev>
+In-Reply-To: <45682.patch.43110d8af50e@nixpkgs.nixlore.dev>
+References: <45682@nixpkgs.nixlore.dev> <45682.patch.43110d8af50e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45681#issuecomment-416356149
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45682#discussion_r213102890
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45681&attempt_id=85ab470d-d5c2-4673-a20e-1bbb4a8e9df8)
+> diff --git a/pkgs/development/libraries/opencolorio/default.nix b/pkgs/development/libraries/opencolorio/default.nix
+> @@ -11,9 +13,15 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+> +  buildInputs = optional stdenv.isDarwin boost
+> +              ++ optional (stdenv.hostPlatform.isAarch32 || stdenv.hostPlatform.isAarch64) lcms2;
+>  
+> -  cmakeFlags = lib.optional stdenv.isDarwin "-DOCIO_USE_BOOST_PTR=ON";
+> +  cmakeFlags = optional stdenv.isDarwin "-DOCIO_USE_BOOST_PTR=ON"
+> +              ++ optional (!stdenv.hostPlatform.isi686 && !stdenv.hostPlatform.isx86_64) "-DOCIO_USE_SSE=OFF"
+> +              ++ optional (stdenv.hostPlatform.isAarch32 || stdenv.hostPlatform.isAarch64) "-DUSE_EXTERNAL_LCMS=ON";
 
-Attempted: hcloud
-
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/389nfsa378m1zki4b1f2qwjpqqx4smcx-hcloud-1.6.1-bin
-shrinking /nix/store/389nfsa378m1zki4b1f2qwjpqqx4smcx-hcloud-1.6.1-bin/bin/hcloud
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/389nfsa378m1zki4b1f2qwjpqqx4smcx-hcloud-1.6.1-bin/bin
-patching script interpreter paths in /nix/store/389nfsa378m1zki4b1f2qwjpqqx4smcx-hcloud-1.6.1-bin
-checking for references to /build in /nix/store/389nfsa378m1zki4b1f2qwjpqqx4smcx-hcloud-1.6.1-bin...
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-/nix/store/389nfsa378m1zki4b1f2qwjpqqx4smcx-hcloud-1.6.1-bin
-```
+Probably we can switch to a non-vendored lcms on all platforms. This makes testing easier.
