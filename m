@@ -1,27 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] incron: init at 0.5.12
-Date: Tue, 28 Aug 2018 23:52:04 +0000
-Message-ID: <45638.rc213507800@nixpkgs.nixlore.dev>
-In-Reply-To: <45638.rc213499436@nixpkgs.nixlore.dev>
-References: <45638@nixpkgs.nixlore.dev> <45638.rc213499436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: Deprecate platform aliases
+Date: Tue, 28 Aug 2018 23:52:07 +0000
+Message-ID: <45717.c416777266@nixpkgs.nixlore.dev>
+In-Reply-To: <45717@nixpkgs.nixlore.dev>
+References: <45717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45638#discussion_r213507800
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#issuecomment-416777266
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/incron.nix b/nixos/modules/services/monitoring/incron.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +    environment.etc."incron.d/system" = {
-> +      mode = "0444";
-> +      text = "${cfg.systab}";
-> +    };
-> +    environment.etc."incron.allow" = mkIf (cfg.allow != null) {
-> +      text = "${concatStringsSep "\n" cfg.allow}";
-> +    };
-> +    environment.etc."incron.deny" = mkIf (cfg.deny != null) {
+> I don't understand how this configureFlags stuff is related at all. No reason to do that either.
 
-Good idea. Implemented. Thank you.
+I edited the OP to address that. The reason is the same as everything else. No reason to support multiple ways of doing things, it's just a maintenance burden and makes packages' source harder to decipher and imitate for people new to nixpkgs.
