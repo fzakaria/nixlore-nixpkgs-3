@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git-annex: lost support for s3 remotes
-Date: Tue, 28 Aug 2018 15:21:55 +0000
-Message-ID: <45686.c416628418@nixpkgs.nixlore.dev>
-In-Reply-To: <45686@nixpkgs.nixlore.dev>
-References: <45686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tensorflow: 1.9.0 -> 1.11.0
+Date: Tue, 28 Aug 2018 15:21:58 +0000
+Message-ID: <45709.c416628437@nixpkgs.nixlore.dev>
+In-Reply-To: <45709@nixpkgs.nixlore.dev>
+References: <45709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45686#issuecomment-416628418
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45709#issuecomment-416628437
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-S3 support has been disabled intentionally in https://github.com/NixOS/cabal2nix/commit/4702a5058f0a70fa910a3c9407ad18dbba370fe5 because we cannot compile `git-annex` with that feature enabled. If I recall it correctly, then the problem was that recent versions of `aws` conflict with all kinds of other dependencies from the `conduit` ecosystem. I'm not entirely sure, though, it's been a while.
+@GrahamcOfBorg build python3.pkgs.tensorflow python2.pkgs.tensorflow
