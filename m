@@ -1,13 +1,13 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: Deprecate platform aliases
-Date: Tue, 28 Aug 2018 22:18:15 +0000
-Message-ID: <45717.rc213490739@nixpkgs.nixlore.dev>
-In-Reply-To: <45717@nixpkgs.nixlore.dev>
-References: <45717@nixpkgs.nixlore.dev>
+Date: Tue, 28 Aug 2018 22:19:06 +0000
+Message-ID: <45717.rc213490901@nixpkgs.nixlore.dev>
+In-Reply-To: <45717.rc213490739@nixpkgs.nixlore.dev>
+References: <45717@nixpkgs.nixlore.dev> <45717.rc213490739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#discussion_r213490739
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#discussion_r213490901
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    else throw "missing bootstrap url for platform ${stdenv.system}";
 > +    else throw "missing bootstrap url for platform ${stdenv.hostPlatform.system}";
 
-@Ericson2314 Ah I think I know why I was confused about it now, this is an example of a binary tarball, there's no build steps except patching binaries. This and any other cases like it should be using targetPlatform, right?
+Nope, host platform. @Dezgeg is right that "target" sounds great but isn't what you want, and is therefore sort of a trap.
