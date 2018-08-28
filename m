@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Drop libnm-gtk
-Date: Tue, 28 Aug 2018 13:45:16 +0000
-Message-ID: <45707.c416589621@nixpkgs.nixlore.dev>
-In-Reply-To: <45707@nixpkgs.nixlore.dev>
-References: <45707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e2fsprogs: fix w/musl, __GNUC_PREREQ is glibc-ism
+Date: Tue, 28 Aug 2018 13:49:37 +0000
+Message-ID: <45703.c416591079@nixpkgs.nixlore.dev>
+In-Reply-To: <45703@nixpkgs.nixlore.dev>
+References: <45703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45707#issuecomment-416589621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45703#issuecomment-416591079
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45707&attempt_id=4396f4d3-2455-4a7a-9366-0c611dab5a94)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45703&attempt_id=a903331c-54fa-436f-833c-adef772f854c)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: networkmanager-fortisslvpn, networkmanager-iodine, networkmanager-l2tp, networkmanager-openvpn, networkmanager-vpnc, networkmanager_strongswan, networkmanagerapplet
+The following builds were skipped because they don't evaluate on x86_64-darwin: e2fsprogs
 
 Partial log (click to expand)
 ```
