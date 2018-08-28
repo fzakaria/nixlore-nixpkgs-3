@@ -1,17 +1,16 @@
-From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Include Tensorflow C++ Artifacts
-Date: Tue, 28 Aug 2018 00:33:18 +0000
-Message-ID: <31046.c416412032@nixpkgs.nixlore.dev>
-In-Reply-To: <31046@nixpkgs.nixlore.dev>
-References: <31046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] display-managers: make lightdm the default
+Date: Tue, 28 Aug 2018 06:58:30 +0000
+Message-ID: <30890.c416472759@nixpkgs.nixlore.dev>
+In-Reply-To: <30890@nixpkgs.nixlore.dev>
+References: <30890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31046#issuecomment-416412032
-X-GitHub-Login: TravisWhitaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30890#issuecomment-416472759
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jyp Thanks for pointing that out; I hadn't noticed it.
-
-The existing libtensorflow derivation isn't great, though. It just grabs upstream's binary, and TF has loads of build-time options. I suppose that's separate from this issue.
+lightdm is now tested via the gnome3 test (see: https://github.com/NixOS/nixpkgs/pull/41742).
+Is this enough or should we write a seperate test?
