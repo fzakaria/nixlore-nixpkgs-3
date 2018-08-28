@@ -1,34 +1,33 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "Kamil Chmielewski" <kamil.chm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Show the filename on unsupported shebang error
-Date: Tue, 28 Aug 2018 09:10:39 +0000
-Message-ID: <45698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] patch-shebangs: filename on unsupported shebang
+Date: Tue, 28 Aug 2018 09:10:40 +0000
+Message-ID: <45698.patch.383de74f883a@nixpkgs.nixlore.dev>
+In-Reply-To: <45698@nixpkgs.nixlore.dev>
+References: <45698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45698/commits/383de74f883ab544ef2c9811f5735592160a765d
 X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
+Show the filename on unsupported shebang error.
 Simplifies debugging packages with large set of scripts.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/setup-hooks/patch-shebangs.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45698
-base-commit: 4c2d822fad93901b18a7ddcc1c9c17f9311c1413
+diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+index 1433d1e1f144..d5586fccae67 100644
+--- a/pkgs/build-support/setup-hooks/patch-shebangs.sh
++++ b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+@@ -32,7 +32,7 @@ patchShebangs() {
+             # - options: something starting with a '-'
+             # - environment variables: foo=bar
+             if $(echo "$arg0" | grep -q -- "^-.*\|.*=.*"); then
+-                echo "unsupported interpreter directive \"$oldInterpreterLine\" (set dontPatchShebangs=1 and handle shebang patching yourself)"
++                echo "$f: unsupported interpreter directive \"$oldInterpreterLine\" (set dontPatchShebangs=1 and handle shebang patching yourself)"
+                 exit 1
+             fi
+             newPath="$(command -v "$arg0" || true)"
