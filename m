@@ -1,27 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e2fsprogs: fix w/musl, __GNUC_PREREQ is glibc-ism
-Date: Tue, 28 Aug 2018 13:40:33 +0000
-Message-ID: <45703.rc213317009@nixpkgs.nixlore.dev>
-In-Reply-To: <45703.rc213303832@nixpkgs.nixlore.dev>
-References: <45703@nixpkgs.nixlore.dev> <45703.rc213303832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Drop libnm-gtk
+Date: Tue, 28 Aug 2018 13:45:16 +0000
+Message-ID: <45707.c416589621@nixpkgs.nixlore.dev>
+In-Reply-To: <45707@nixpkgs.nixlore.dev>
+References: <45707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45703#discussion_r213317009
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45707#issuecomment-416589621
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
-> @@ -14,6 +14,11 @@ stdenv.mkDerivation rec {
->    nativeBuildInputs = [ pkgconfig texinfo ];
->    buildInputs = [ libuuid gettext ];
->  
-> +  # Only use glibc's __GNUC_PREREQ(X,Y) (checks if compiler is gcc version >= X.Y) when using glibc
-> +  # It's safe to use on non-gcc is glibc's features.h is being used.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45707&attempt_id=4396f4d3-2455-4a7a-9366-0c611dab5a94)
 
-Typo "is" -> "if"; dropping that line since not really useful.
+The following builds were skipped because they don't evaluate on x86_64-darwin: networkmanager-fortisslvpn, networkmanager-iodine, networkmanager-l2tp, networkmanager-openvpn, networkmanager-vpnc, networkmanager_strongswan, networkmanagerapplet
 
-What I was intending to say was that this is glibc-specific, not (glibc+gcc)-specific, despite checking for a gcc version number.  At least it will be defined to something, instead of failing to compile.
+Partial log (click to expand)
+```
 
-For "special reasons" clang defines macros claiming to be GCC 4.2, so this is all a bit confusing anyway :grin:.
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
