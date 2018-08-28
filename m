@@ -1,25 +1,31 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] More conservative SCC tagging for Haskell libraries
-Date: Tue, 28 Aug 2018 11:44:35 +0000
-Message-ID: <45677.c416554089@nixpkgs.nixlore.dev>
-In-Reply-To: <45677@nixpkgs.nixlore.dev>
-References: <45677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: add upstream patch of perl replacement
+Date: Tue, 28 Aug 2018 11:49:01 +0000
+Message-ID: <45702.c416555167@nixpkgs.nixlore.dev>
+In-Reply-To: <45702@nixpkgs.nixlore.dev>
+References: <45702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45677#issuecomment-416554089
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45702#issuecomment-416555167
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti 
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45702&attempt_id=68e93a9a-0414-4246-ba48-46e3658167b0)
 
-> are there any use-cases where people would actually want profiling for all-functions rather than exported-functions?
+The following builds were skipped because they don't evaluate on aarch64-linux: bazel
 
-When you're working on a collection of packages people might want to profile with `all-functions` to investigate how the packages work together. However in that case people are likely in full control of those packages and will be able to override them with `profilingDetail="all-functions"`.
+Partial log (click to expand)
+```
 
-> I wonder because the authors of ghc and Cabal chose all-functions profiling as their default, and I have to assume there are reasons for that choice?
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
 
-I think the reason is what I explained above. It's the proper default for profiling the package you're working on. Probably not for dependencies.
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
 
-We could ask the GHC devs for advise if we're unsure.
+
+```
