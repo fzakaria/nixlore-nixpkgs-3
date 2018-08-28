@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] e2fsprogs: fix w/musl, __GNUC_PREREQ is glibc-ism
-Date: Tue, 28 Aug 2018 12:04:18 +0000
-Message-ID: <45703.c416559039@nixpkgs.nixlore.dev>
+Date: Tue, 28 Aug 2018 12:05:05 +0000
+Message-ID: <45703.c416559279@nixpkgs.nixlore.dev>
 In-Reply-To: <45703@nixpkgs.nixlore.dev>
 References: <45703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45703#issuecomment-416559039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45703#issuecomment-416559279
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45703&attempt_id=2403e42c-e4b2-4d4f-a977-72d1723e51a7)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45703&attempt_id=0e29b2f0-f7c7-4996-a538-2e894484b802)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: e2fsprogs
+Attempted: e2fsprogs
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+checking for references to /build in /nix/store/d98jijjcb12kb6najv6ikchqbillp4kz-e2fsprogs-1.44.4...
+shrinking RPATHs of ELF executables and libraries in /nix/store/i4dv4crg437zq74ydl83s7amhfbqkjk5-e2fsprogs-1.44.4-man
+gzipping man pages under /nix/store/i4dv4crg437zq74ydl83s7amhfbqkjk5-e2fsprogs-1.44.4-man/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/i4dv4crg437zq74ydl83s7amhfbqkjk5-e2fsprogs-1.44.4-man
+checking for references to /build in /nix/store/i4dv4crg437zq74ydl83s7amhfbqkjk5-e2fsprogs-1.44.4-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/di0n8lz46vzavvfp8fy7070cjfhwqd0s-e2fsprogs-1.44.4-info
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/di0n8lz46vzavvfp8fy7070cjfhwqd0s-e2fsprogs-1.44.4-info
+checking for references to /build in /nix/store/di0n8lz46vzavvfp8fy7070cjfhwqd0s-e2fsprogs-1.44.4-info...
 ```
