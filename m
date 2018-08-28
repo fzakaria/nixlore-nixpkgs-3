@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rpcbind: 0.2.4 -> 1.2.5
-Date: Mon, 27 Aug 2018 23:05:26 +0000
-Message-ID: <45154.c416397160@nixpkgs.nixlore.dev>
-In-Reply-To: <45154@nixpkgs.nixlore.dev>
-References: <45154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel-headers: 4.15 -> 4.18.3
+Date: Tue, 28 Aug 2018 00:08:54 +0000
+Message-ID: <45337.c416408429@nixpkgs.nixlore.dev>
+In-Reply-To: <45337@nixpkgs.nixlore.dev>
+References: <45337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45154#issuecomment-416397160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45337#issuecomment-416408429
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45154&attempt_id=64dbf8ac-3f2e-4d4f-bf3e-77ad13082963)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45337&attempt_id=3414c4c4-1292-4c8e-bd43-1dba337d6fdc)
 
-Attempted: tests.nfs3
+Attempted: linuxHeaders
 
 Partial log (click to expand)
 ```
-syncing
-client2: running command: sync
-client2: exit status 0
-test script finished in 284.90s
-cleaning up
-killing server (pid 741)
-killing client2 (pid 650)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/j36hx7jwcrbqdbdp6pkmydk2kmdsjzw5-vm-test-run-nfs
+  INSTALL include/scsi/fc (4 files)
+  INSTALL include/sound (16 files)
+  INSTALL include/video (3 files)
+  INSTALL include/xen (4 files)
+  INSTALL include/asm (36 files)
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/4if443ivyk2kd9lcqaa361y8flzwbrvg-linux-headers-4.18.3
+patching script interpreter paths in /nix/store/4if443ivyk2kd9lcqaa361y8flzwbrvg-linux-headers-4.18.3
+checking for references to /build in /nix/store/4if443ivyk2kd9lcqaa361y8flzwbrvg-linux-headers-4.18.3...
+/nix/store/4if443ivyk2kd9lcqaa361y8flzwbrvg-linux-headers-4.18.3
 ```
