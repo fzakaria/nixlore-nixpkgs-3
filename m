@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vim_configurable: fix darwin build with guiSupport
-Date: Tue, 28 Aug 2018 19:14:23 +0000
-Message-ID: <45352.merged.1535483663@nixpkgs.nixlore.dev>
-In-Reply-To: <45352@nixpkgs.nixlore.dev>
-References: <45352@nixpkgs.nixlore.dev>
+Subject: Re: fwupd: Cannot upgrade Lenovo T460s firmware
+Date: Tue, 28 Aug 2018 19:30:57 +0000
+Message-ID: <45075.c416711938@nixpkgs.nixlore.dev>
+In-Reply-To: <45075@nixpkgs.nixlore.dev>
+References: <45075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45352
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45075#issuecomment-416711938
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c66c46943380a2f09df07c913098f5feeae5c6cf.
+Tried with `efivar` master, same issue. I reported an issue on [their tracker](https://github.com/rhboot/efivar/issues/120).
