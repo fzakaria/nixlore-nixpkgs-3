@@ -1,15 +1,33 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pygobject3 introspection typelib not found
-Date: Tue, 28 Aug 2018 13:24:50 +0000
-Message-ID: <45662.c416582660@nixpkgs.nixlore.dev>
-In-Reply-To: <45662@nixpkgs.nixlore.dev>
-References: <45662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Drop libnm-gtk
+Date: Tue, 28 Aug 2018 13:30:10 +0000
+Message-ID: <45707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45662#issuecomment-416582660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45707
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, trivial builder do not run `fixupPhase` so you need to run `wrapGAppsHook` manually. I updated the examples, hopefully fixing the issues.
+###### Motivation for this change
+It is not used for anything any more (it was used by GNOME 2 control center).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45707
+base-commit: b52794d6851754ce9f3f1349099a987026cef166
