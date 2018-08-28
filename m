@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpdf: 8.1.0 -> 8.2.1
-Date: Tue, 28 Aug 2018 04:54:18 +0000
-Message-ID: <45543.c416450963@nixpkgs.nixlore.dev>
-In-Reply-To: <45543@nixpkgs.nixlore.dev>
-References: <45543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] @vue/cli: init at 3.0.1
+Date: Tue, 28 Aug 2018 04:55:59 +0000
+Message-ID: <45456.rc213184249@nixpkgs.nixlore.dev>
+In-Reply-To: <45456.rc211917725@nixpkgs.nixlore.dev>
+References: <45456@nixpkgs.nixlore.dev> <45456.rc211917725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45543#issuecomment-416450963
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45456#discussion_r213184249
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45543&attempt_id=7bc3c117-852c-43fe-9282-0b6b16e78a4e)
+> diff --git a/pkgs/development/node-packages/node-packages-v8.json b/pkgs/development/node-packages/node-packages-v8.json
+> @@ -14,6 +14,7 @@
+>  , "sloc"
+>  , "vue-cli"
+>  , "swagger"
+> +, "@vue/cli"
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: cups_filters
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+@Mic92 v6 is still supported by upstream https://github.com/nodejs/Release#release-schedule
