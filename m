@@ -1,33 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] coreutils: split a coreutils-full version
-Date: Tue, 28 Aug 2018 21:18:20 +0000
-Message-ID: <45720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] coreutils nitpick: add --with-packager
+Date: Tue, 28 Aug 2018 21:18:21 +0000
+Message-ID: <45720.patch.85facc4a7002@nixpkgs.nixlore.dev>
+In-Reply-To: <45720@nixpkgs.nixlore.dev>
+References: <45720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45720/commits/85facc4a7002ca04c8e2ac365e0cd1a80a633373
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Have faster `*sum` utilities.  Details in commits and previous discussion threads: https://github.com/NixOS/nixpkgs/pull/44937   Please comment what you think.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+`tool --version` now gets additional line:
+Packaged by https://NixOS.org
 ---
+ pkgs/tools/misc/coreutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45720
-base-commit: 4c2d822fad93901b18a7ddcc1c9c17f9311c1413
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index 69d751a629ea..ee1ac7c5d183 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -37,8 +37,8 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "info" ];
+ 
+   nativeBuildInputs = [ perl xz.bin ];
+-  configureFlags =
+-    optional (singleBinary != false)
++  configureFlags = [ "--with-packager=https://NixOS.org" ]
++    ++ optional (singleBinary != false)
+       ("--enable-single-binary" + optionalString (isString singleBinary) "=${singleBinary}")
+     ++ optional hostPlatform.isSunOS "ac_cv_func_inotify_init=no"
+     ++ optional withPrefix "--program-prefix=g"
