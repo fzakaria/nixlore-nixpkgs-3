@@ -1,23 +1,24 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "kendricktan" <kendricktan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e2fsprogs: fix w/musl, __GNUC_PREREQ is glibc-ism
-Date: Tue, 28 Aug 2018 12:56:16 +0000
-Message-ID: <45703.rc213301520@nixpkgs.nixlore.dev>
-In-Reply-To: <45703.rc213292859@nixpkgs.nixlore.dev>
-References: <45703@nixpkgs.nixlore.dev> <45703.rc213292859@nixpkgs.nixlore.dev>
+Subject: Re: Unable to Install PyTorch CUDA on non NixOS Machines
+Date: Tue, 28 Aug 2018 13:00:26 +0000
+Message-ID: <45692.c416575026@nixpkgs.nixlore.dev>
+In-Reply-To: <45692@nixpkgs.nixlore.dev>
+References: <45692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45703#discussion_r213301520
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45692#issuecomment-416575026
+X-GitHub-Login: kendricktan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
-> @@ -14,6 +14,10 @@ stdenv.mkDerivation rec {
->    nativeBuildInputs = [ pkgconfig texinfo ];
->    buildInputs = [ libuuid gettext ];
->  
-> +  preConfigure = stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
-> +    NIX_CFLAGS_COMPILE+=" -D__GNUC_PREREQ(maj,min)=0"
+Hi there, the error I get is: (Its on the original post)
+```
+impure path /usr/local/cuda/lib64/libcudart.so' used in link
+```
 
-Good call, updated thank you! How's it look now? :)
+I've tried to add 
+```nix
+{ sandbox = true; }
+```
+ it as per the suggestions from the IRC to `config.nix` but the same error still surfaces.
