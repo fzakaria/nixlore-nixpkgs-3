@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: Deprecate platform aliases
-Date: Tue, 28 Aug 2018 22:19:06 +0000
-Message-ID: <45717.rc213490901@nixpkgs.nixlore.dev>
+Date: Tue, 28 Aug 2018 22:21:07 +0000
+Message-ID: <45717.rc213491331@nixpkgs.nixlore.dev>
 In-Reply-To: <45717.rc213490739@nixpkgs.nixlore.dev>
 References: <45717@nixpkgs.nixlore.dev> <45717.rc213490739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#discussion_r213490901
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#discussion_r213491331
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    else throw "missing bootstrap url for platform ${stdenv.system}";
 > +    else throw "missing bootstrap url for platform ${stdenv.hostPlatform.system}";
 
-Nope, host platform. @Dezgeg is right that "target" sounds great but isn't what you want, and is therefore sort of a trap.
+Urgh, every time I think I understand the differences I don't look at cross stuff for a while and forget. 😕
