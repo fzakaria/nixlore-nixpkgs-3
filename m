@@ -1,19 +1,17 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] display-managers: make lightdm the default
-Date: Mon, 27 Aug 2018 23:14:16 +0000
-Message-ID: <30890.c416398727@nixpkgs.nixlore.dev>
-In-Reply-To: <30890@nixpkgs.nixlore.dev>
-References: <30890@nixpkgs.nixlore.dev>
+Subject: Re: Include Tensorflow C++ Artifacts
+Date: Tue, 28 Aug 2018 00:33:18 +0000
+Message-ID: <31046.c416412032@nixpkgs.nixlore.dev>
+In-Reply-To: <31046@nixpkgs.nixlore.dev>
+References: <31046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30890#issuecomment-416398727
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31046#issuecomment-416412032
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also note that currently lightdm test is not part of the tested release (which it probably should if it were to become default dm).
+@jyp Thanks for pointing that out; I hadn't noticed it.
 
-I also think it should become part of the tested release, otherwise when (not if!) it breaks, it won't be caught.
-
-AFAICT this should be the only blocker for merging, objections?
+The existing libtensorflow derivation isn't great, though. It just grabs upstream's binary, and TF has loads of build-time options. I suppose that's separate from this issue.
