@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: Deprecate platform aliases
-Date: Tue, 28 Aug 2018 22:39:27 +0000
-Message-ID: <45717.c416763616@nixpkgs.nixlore.dev>
-In-Reply-To: <45717@nixpkgs.nixlore.dev>
-References: <45717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonefl: 1.20.0 -> 1.21.0
+Date: Tue, 28 Aug 2018 22:40:32 +0000
+Message-ID: <45668.rc213495290@nixpkgs.nixlore.dev>
+In-Reply-To: <45668.patch.4637166ead62@nixpkgs.nixlore.dev>
+References: <45668@nixpkgs.nixlore.dev> <45668.patch.4637166ead62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#issuecomment-416763616
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45668#discussion_r213495290
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dezgeg as to just removing `targetPlatform`, I am highly sympathetic, but the alternative of referring to `targetPackages.hostPlatform` is just as bad, because we would like each bootstrapping stage to only depend on the previous stage as much as possible. My preferred long-shot is just to make all the compilers multi target :D.
+> diff --git a/pkgs/development/python-modules/python-efl/default.nix b/pkgs/development/python-modules/python-efl/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [ python.pkgs.dbus-python ];
+> +
+> +  preConfigure = ''
+> +    export NIX_CFLAGS_COMPILE="$(pkg-config --cflags efl) -I${python.pkgs.dbus-python}/include/dbus-1.0 $NIX_CFLAGS_COMPILE"
+> +  '';
+> +  
+> +  preBuild = "${python}/bin/${python.executable} setup.py build_ext";
+
+Use `${python.interpreter}`.
