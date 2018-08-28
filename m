@@ -1,24 +1,27 @@
-From: "kendricktan" <kendricktan@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to Install PyTorch CUDA on non NixOS Machines
-Date: Tue, 28 Aug 2018 13:00:26 +0000
-Message-ID: <45692.c416575026@nixpkgs.nixlore.dev>
-In-Reply-To: <45692@nixpkgs.nixlore.dev>
-References: <45692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e2fsprogs: fix w/musl, __GNUC_PREREQ is glibc-ism
+Date: Tue, 28 Aug 2018 13:03:38 +0000
+Message-ID: <45703.rc213303832@nixpkgs.nixlore.dev>
+In-Reply-To: <45703.patch.a3f8a2c56f8e@nixpkgs.nixlore.dev>
+References: <45703@nixpkgs.nixlore.dev> <45703.patch.a3f8a2c56f8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45692#issuecomment-416575026
-X-GitHub-Login: kendricktan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45703#discussion_r213303832
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi there, the error I get is: (Its on the original post)
-```
-impure path /usr/local/cuda/lib64/libcudart.so' used in link
-```
+> diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
+> @@ -14,6 +14,11 @@ stdenv.mkDerivation rec {
+>    nativeBuildInputs = [ pkgconfig texinfo ];
+>    buildInputs = [ libuuid gettext ];
+>  
+> +  # Only use glibc's __GNUC_PREREQ(X,Y) (checks if compiler is gcc version >= X.Y) when using glibc
+> +  # It's safe to use on non-gcc is glibc's features.h is being used.
 
-I've tried to add 
-```nix
-{ sandbox = true; }
+It is not clear to me what you mean with:
+
 ```
- it as per the suggestions from the IRC to `config.nix` but the same error still surfaces.
+# It's safe to use on non-gcc is glibc's features.h is being used. 
+```
