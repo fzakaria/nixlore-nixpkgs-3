@@ -1,41 +1,31 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbeaver: 5.1.5 -> 5.1.6
-Date: Tue, 28 Aug 2018 15:59:19 +0000
-Message-ID: <45711.patch.3a06fa00a7ce@nixpkgs.nixlore.dev>
-In-Reply-To: <45711@nixpkgs.nixlore.dev>
-References: <45711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tensorflow: 1.9.0 -> 1.11.0
+Date: Tue, 28 Aug 2018 16:12:15 +0000
+Message-ID: <45709.c416646793@nixpkgs.nixlore.dev>
+In-Reply-To: <45709@nixpkgs.nixlore.dev>
+References: <45709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45711/commits/3a06fa00a7ce643d0d9c0f86376ecb05456f4284
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45709#issuecomment-416646793
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 452ce3915d0d4c8b803cba54888ac03250ec9ced)
----
- pkgs/applications/misc/dbeaver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45709&attempt_id=e7edab7e-6256-4793-9fa1-cd819b98fffb)
 
-diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index b8eff972ebdd..35698a323319 100644
---- a/pkgs/applications/misc/dbeaver/default.nix
-+++ b/pkgs/applications/misc/dbeaver/default.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "dbeaver-ce-${version}";
--  version = "5.1.5";
-+  version = "5.1.6";
- 
-   desktopItem = makeDesktopItem {
-     name = "dbeaver";
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://dbeaver.io/files/${version}/dbeaver-ce-${version}-linux.gtk.x86_64.tar.gz";
--    sha256 = "17ai2gxnz1wj5m282sib9qhvy3665km2ig1ixxdklmk8apgdl1xr";
-+    sha256 = "1zypadnyhinm6mfv91s7zs2s55bhzgkqhl6ai6x3yqwhvayc02nn";
-   };
- 
-   installPhase = ''
+Attempted: python3.pkgs.tensorflow, python2.pkgs.tensorflow
+
+Partial log (click to expand)
+```
+patching script interpreter paths in /nix/store/li1j6jpgin0h8x9w34nxcc3p3d3vncyq-python3.6-tensorflow-1.10.1
+/nix/store/li1j6jpgin0h8x9w34nxcc3p3d3vncyq-python3.6-tensorflow-1.10.1/lib/python3.6/site-packages/tensorflow/aux-bin/tflite_convert: interpreter directive changed from "/usr/bin/env python" to "/nix/store/hy65mn4wjswqih75gfr6g4q3xgqdm325-python3-3.6.6/bin/python"
+checking for references to /build in /nix/store/li1j6jpgin0h8x9w34nxcc3p3d3vncyq-python3.6-tensorflow-1.10.1...
+wrapping `/nix/store/li1j6jpgin0h8x9w34nxcc3p3d3vncyq-python3.6-tensorflow-1.10.1/bin/toco'...
+wrapping `/nix/store/li1j6jpgin0h8x9w34nxcc3p3d3vncyq-python3.6-tensorflow-1.10.1/bin/saved_model_cli'...
+wrapping `/nix/store/li1j6jpgin0h8x9w34nxcc3p3d3vncyq-python3.6-tensorflow-1.10.1/bin/tflite_convert'...
+wrapping `/nix/store/li1j6jpgin0h8x9w34nxcc3p3d3vncyq-python3.6-tensorflow-1.10.1/bin/toco_from_protos'...
+wrapping `/nix/store/li1j6jpgin0h8x9w34nxcc3p3d3vncyq-python3.6-tensorflow-1.10.1/bin/freeze_graph'...
+/nix/store/li1j6jpgin0h8x9w34nxcc3p3d3vncyq-python3.6-tensorflow-1.10.1
+/nix/store/85m63m4f503xfdb73ana1napizsz83zd-python2.7-tensorflow-1.10.1
+```
