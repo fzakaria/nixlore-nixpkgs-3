@@ -1,48 +1,36 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to Install PyTorch CUDA on non NixOS Machines
-Date: Tue, 28 Aug 2018 11:55:38 +0000
-Message-ID: <45692.c416556810@nixpkgs.nixlore.dev>
-In-Reply-To: <45692@nixpkgs.nixlore.dev>
-References: <45692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruby: default to version 2.5
+Date: Tue, 28 Aug 2018 12:01:45 +0000
+Message-ID: <45705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45692#issuecomment-416556810
-X-GitHub-Login: jyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45705
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you say what error you get? Note that pytorch is already packaged in nix. It currently fails with this error:
-```
-======================================================================
-FAIL: test_gesv (test_autograd.TestAutograd)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/tmp/nix-build-python3.6-pytorch-0.4.0.drv-0/source/test/common.py", line 66, in wrapper
-    fn(*args, **kwargs)
-  File "/tmp/nix-build-python3.6-pytorch-0.4.0.drv-0/source/test/test_autograd.py", line 3152, in do_test
-    check(name)
-  File "/tmp/nix-build-python3.6-pytorch-0.4.0.drv-0/source/test/test_autograd.py", line 3078, in check
-    self.assertEqual(unpack_variables(output_variable), output_tensor)
-  File "/tmp/nix-build-python3.6-pytorch-0.4.0.drv-0/source/test/common.py", line 251, in assertEqual
-    self.assertEqual(x_, y_, prec, message)
-  File "/tmp/nix-build-python3.6-pytorch-0.4.0.drv-0/source/test/common.py", line 243, in assertEqual
-    assertTensorsEqual(x, y)
-  File "/tmp/nix-build-python3.6-pytorch-0.4.0.drv-0/source/test/common.py", line 235, in assertTensorsEqual
-    self.assertLessEqual(max_err, prec, message)
-AssertionError: tensor(2.5489) not less than or equal to 1e-05 :
+###### Motivation for this change
 
-----------------------------------------------------------------------
-Ran 784 tests in 69.388s
+Should be done before 18.09, Ruby 2.6 is almost out as well.
 
-FAILED (failures=1, errors=1, skipped=7)
-Traceback (most recent call last):
-  File "test/run_test.py", line 354, in <module>
-    main()
-  File "test/run_test.py", line 346, in main
-    raise RuntimeError(message)
-RuntimeError: test_autograd failed!
-```
-https://hydra.nixos.org/build/80376800/nixlog/1
+@zimbatm
 
-Perhaps the maintainer @teh will have some idea.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45705
+base-commit: c251ec691a559e3769879bf3e4a8a22e78f4e6ce
