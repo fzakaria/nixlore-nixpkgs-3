@@ -1,15 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armadillo: 8.600.0 -> 9.100.5
-Date: Tue, 28 Aug 2018 21:28:20 +0000
-Message-ID: <45266.merged.1535491700@nixpkgs.nixlore.dev>
-In-Reply-To: <45266@nixpkgs.nixlore.dev>
-References: <45266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vulkan: 1.1.77.0 -> 1.1.82.1
+Date: Tue, 28 Aug 2018 22:22:53 +0000
+Message-ID: <45195.rc213491691@nixpkgs.nixlore.dev>
+In-Reply-To: <45195.rc212602802@nixpkgs.nixlore.dev>
+References: <45195@nixpkgs.nixlore.dev> <45195.rc212602802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45266
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45195#discussion_r213491691
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 045c4d8f646db2a19fed990e1f29c256a5ceae8c.
+> diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
+> @@ -2,13 +2,13 @@
+> [...]
+>  stdenv.mkDerivation rec {
+>    name = "glslang-git-${version}";
+> -  version = "2018-06-21";
+> +  version = "2018-08-16";
+>  
+>    src = fetchFromGitHub {
+> -    owner = "KhronosGroup";
+> +    owner = "lenny-lunarg";
+
+Is it just one commit?
