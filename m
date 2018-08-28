@@ -1,33 +1,23 @@
-From: "Kamil Chmielewski" <kamil.chm@gmail.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] patch-shebangs: filename on unsupported shebang
-Date: Tue, 28 Aug 2018 09:10:40 +0000
-Message-ID: <45698.patch.383de74f883a@nixpkgs.nixlore.dev>
-In-Reply-To: <45698@nixpkgs.nixlore.dev>
-References: <45698@nixpkgs.nixlore.dev>
+Subject: Re: Enable -O2 for haskell packages by default
+Date: Tue, 28 Aug 2018 09:18:14 +0000
+Message-ID: <45579.c416512207@nixpkgs.nixlore.dev>
+In-Reply-To: <45579@nixpkgs.nixlore.dev>
+References: <45579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45698/commits/383de74f883ab544ef2c9811f5735592160a765d
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45579#issuecomment-416512207
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Show the filename on unsupported shebang error.
-Simplifies debugging packages with large set of scripts.
----
- pkgs/build-support/setup-hooks/patch-shebangs.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Currently haskell packages are not built with any optimizations
 
-diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-index 1433d1e1f144..d5586fccae67 100644
---- a/pkgs/build-support/setup-hooks/patch-shebangs.sh
-+++ b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-@@ -32,7 +32,7 @@ patchShebangs() {
-             # - options: something starting with a '-'
-             # - environment variables: foo=bar
-             if $(echo "$arg0" | grep -q -- "^-.*\|.*=.*"); then
--                echo "unsupported interpreter directive \"$oldInterpreterLine\" (set dontPatchShebangs=1 and handle shebang patching yourself)"
-+                echo "$f: unsupported interpreter directive \"$oldInterpreterLine\" (set dontPatchShebangs=1 and handle shebang patching yourself)"
-                 exit 1
-             fi
-             newPath="$(command -v "$arg0" || true)"
+Certainly not, I would have noticed that by now. It is the case that
+
+> Cabal defaults to -O1.
+
+The confusing bit is that `ghc` (like GCC) defaults to `-O0` but `Cabal` defaults to `-01`. Crops up all the time.
+
+I think the best idea is to keep it as is, letting cabal files of packages decide the optimisation level.
