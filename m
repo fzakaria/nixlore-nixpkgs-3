@@ -1,42 +1,36 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fwupd: fwupdx64.efi is improperly wrapped
-Date: Tue, 28 Aug 2018 19:15:52 +0000
-Message-ID: <45715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dwm-git: init at 20180602
+Date: Tue, 28 Aug 2018 19:21:25 +0000
+Message-ID: <45716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45715
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45716
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-`libexec/fwupd/efi/fwupdx64.efi` appears to be a shell-script wrapper, which is then copied to the ESP and cannot be booted for firmware updates.
+The latest tagged release dwm 6.1 is from 2015. Newer patches/add-ons target the development version from git, which sucks even less :smile:
 
-```
-[/nix/store/4nhrasbzgnixzbwffpslqz7n9l04j5ps-fwupd-1.1.1/libexec/fwupd/efi]$ l
-total 76K
-dr-xr-xr-x 1 root root   66 Dec 31  1969 .
-dr-xr-xr-x 1 root root  148 Dec 31  1969 ..
--r-xr-xr-x 1 root root 7.2K Dec 31  1969 fwupdx64.efi
--r-xr-xr-x 1 root root  65K Dec 31  1969 .fwupdx64.efi-wrapped
-```
+Also add an option to override the entire config file instead of generating a patch for it.
 
-This should definitely not be wrapped as it's not an ELF executable and is entirely static.
+###### Things done
 
-cc @jtojnar
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.18.1, NixOS, 18.09pre149415.8395f9aa85e (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.09pre149415.8395f9aa85e"`
- - channels(tad): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/45715
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45716
+base-commit: fa817fb9f703e290344f383b66bb67576458970f
