@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode crash on 'open folder'
-Date: Tue, 28 Aug 2018 03:23:41 +0000
-Message-ID: <45286.c416438549@nixpkgs.nixlore.dev>
-In-Reply-To: <45286@nixpkgs.nixlore.dev>
-References: <45286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpdf: 8.1.0 -> 8.2.1
+Date: Tue, 28 Aug 2018 04:53:50 +0000
+Message-ID: <45543.c416450901@nixpkgs.nixlore.dev>
+In-Reply-To: <45543@nixpkgs.nixlore.dev>
+References: <45543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45286#issuecomment-416438549
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45543#issuecomment-416450901
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The unstable channel hasn't really updated yet, or at least it hasn't for me.
+@GrahamcOfBorg build cups_filters
