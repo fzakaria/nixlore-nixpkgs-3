@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Powershell
-Date: Fri, 24 Aug 2018 12:41:53 +0000
-Message-ID: <36269.c415747132@nixpkgs.nixlore.dev>
-In-Reply-To: <36269@nixpkgs.nixlore.dev>
-References: <36269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp_ethereum: mark as broken
+Date: Tue, 28 Aug 2018 20:19:30 +0000
+Message-ID: <36156.c416726517@nixpkgs.nixlore.dev>
+In-Reply-To: <36156@nixpkgs.nixlore.dev>
+References: <36156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36269#issuecomment-415747132
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36156#issuecomment-416726517
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need the unstable channel: https://nixos.org/nix/manual/#sec-channels
+`cpp_ethereum` was marked broken in ccbefc66bbe528f70fd77a69b30d9d9838638249 (April 10),  and the gcc6 downgrade didn't work. Should we close this as obsolete?
