@@ -1,15 +1,31 @@
-From: "kenogo" <kenogo@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pygobject3 introspection typelib not found
-Date: Tue, 28 Aug 2018 13:05:52 +0000
-Message-ID: <45662.c416576664@nixpkgs.nixlore.dev>
-In-Reply-To: <45662@nixpkgs.nixlore.dev>
-References: <45662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] e2fsprogs: fix w/musl, __GNUC_PREREQ is glibc-ism
+Date: Tue, 28 Aug 2018 13:08:15 +0000
+Message-ID: <45703.c416577430@nixpkgs.nixlore.dev>
+In-Reply-To: <45703@nixpkgs.nixlore.dev>
+References: <45703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45662#issuecomment-416576664
-X-GitHub-Login: kenogo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45703#issuecomment-416577430
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtjonar Thank you very much. The third example with `wrapGappsHook` now installs but the resulting `python-with-gtk` still returns the same error about missing typelib. The second example installs (after also adding `chmod +x $out/bin/python-with-gtk` and works, except for some reason python only starts interactively. So running `python-with-gtk program.py` gives me an interactive shell instead of launching the program...
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45703&attempt_id=5087d908-c48f-4b79-8484-5f400e5780b6)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: e2fsprogs
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
