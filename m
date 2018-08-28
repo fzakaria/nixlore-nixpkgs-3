@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: Deprecate platform aliases
-Date: Tue, 28 Aug 2018 20:49:15 +0000
-Message-ID: <45717.c416735420@nixpkgs.nixlore.dev>
+Date: Tue, 28 Aug 2018 20:53:58 +0000
+Message-ID: <45717.c416736851@nixpkgs.nixlore.dev>
 In-Reply-To: <45717@nixpkgs.nixlore.dev>
 References: <45717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#issuecomment-416735420
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#issuecomment-416736851
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45717&attempt_id=43134788-1ea3-4398-95f9-9636d3c80f5b)
-
-Attempted: stdenv
-
-Partial log (click to expand)
-```
-/nix/store/i6vl5lwlz5jbkg4r6p340dwmj6fha3xq-stdenv-linux
-```
+~~Actually `isArm` was deprecated in 18.03, so it can be removed immediately.~~ https://github.com/NixOS/nixpkgs/blob/18.03/lib/systems/inspect.nix doesn't have it, only https://github.com/NixOS/nixpkgs/blob/release-18.03/lib/systems/inspect.nix . So we need remove no earlier than after 18.09 for that too.
