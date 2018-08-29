@@ -1,29 +1,19 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/weechat: add module
-Date: Wed, 29 Aug 2018 15:54:37 +0000
-Message-ID: <45728.rc213736018@nixpkgs.nixlore.dev>
-In-Reply-To: <45728.rc213715831@nixpkgs.nixlore.dev>
-References: <45728@nixpkgs.nixlore.dev> <45728.rc213715831@nixpkgs.nixlore.dev>
+Date: Wed, 29 Aug 2018 16:01:07 +0000
+Message-ID: <45728.c417007021@nixpkgs.nixlore.dev>
+In-Reply-To: <45728@nixpkgs.nixlore.dev>
+References: <45728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45728#discussion_r213736018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45728#issuecomment-417007021
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/weechat.nix b/nixos/modules/services/misc/weechat.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +    };
-> +    scripts = mkOption {
-> +      description = "Custom scripts to be loaded by the weechat module.";
-> +      type = with types; listOf (submodule {
-> +        options = {
-> +          name = mkOption {
-> +            type = str;
-> +            description = "Path to the script in the derivation.";
+> Any reason you went with a nixos module? I feel like adding the configuration through a package wrapper may be nicer.
 
-I was thinking about "name of the script", but well, there are only two hard things in computer science, right? ;)
+I originally wanted to make the weechat module of @yegortimoshenko ready to merge and wanted to see if it's possible to easily add support for scripts (which is easily doable by adding `/script load $path` to `services.weechat.init`). Previously I assumed that scripts are only loadable if they're installed in `~/.weechat`, however absolute paths are possible as well.
 
-But seriously, you're right, `path` is much better, however this can be dropped as you stated later on.
+I'm not sure if we want to duplicate the `weechat_fifo` the logic of the previously written module in the package (and if it's even possible), but I'm happy to discuss about it to see which is the best decision for nixpkgs :)
