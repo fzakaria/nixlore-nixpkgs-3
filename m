@@ -1,15 +1,21 @@
-From: "SebMdB" <SebMdB@users.noreply.github.com>
+From: "nlvw" <nlvw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snakemake: init at 5.2.2
-Date: Wed, 29 Aug 2018 16:15:01 +0000
-Message-ID: <45730.c417012068@nixpkgs.nixlore.dev>
-In-Reply-To: <45730@nixpkgs.nixlore.dev>
-References: <45730@nixpkgs.nixlore.dev>
+Subject: Request: Package for Lutris
+Date: Wed, 29 Aug 2018 16:17:13 +0000
+Message-ID: <45756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45730#issuecomment-417012068
-X-GitHub-Login: SebMdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45756
+X-GitHub-Login: nlvw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Jan. Thanks for the review! The packages are moved to separate default.nix files and I updated the commit messages.
+Not sure if this is the right place but would it be possible to get a package for Lutris?
+
+[https://github.com/lutris/lutris](https://github.com/lutris/lutris)
+[https://lutris.net/](https://lutris.net/)
+
+![image](https://user-images.githubusercontent.com/5723368/44800919-e3ba6600-ab74-11e8-959e-238be2f69b03.png)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45756
