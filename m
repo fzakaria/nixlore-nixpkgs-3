@@ -1,31 +1,47 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corgi: init at 0.2.3
-Date: Wed, 29 Aug 2018 23:19:44 +0000
-Message-ID: <45766.c417138510@nixpkgs.nixlore.dev>
-In-Reply-To: <45766@nixpkgs.nixlore.dev>
-References: <45766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: Deprecate platform aliases
+Date: Wed, 29 Aug 2018 23:20:53 +0000
+Message-ID: <45717.c417138757@nixpkgs.nixlore.dev>
+In-Reply-To: <45717@nixpkgs.nixlore.dev>
+References: <45717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45766#issuecomment-417138510
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#issuecomment-417138757
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45766&attempt_id=c0528651-0845-4836-935f-da7d8cde0de3)
+> **NOTE**: *This comment has to be read with the express idea that the changes are assumed to be correct and wanted with regards to deprecation and the features, please do not reply derailing this comment if the assumption does not hold. Thank you*
 
-Attempted: corgi
+I hateopinion how this commit changes too much at the same time. This looks like an omnibus PR, built in a way to hide an agenda into innocuous changes.
 
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/rjjn5i6pbxcl9w7bzbmvpcks972q4km9-corgi-v0.2.3-bin
-shrinking /nix/store/rjjn5i6pbxcl9w7bzbmvpcks972q4km9-corgi-v0.2.3-bin/bin/corgi
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rjjn5i6pbxcl9w7bzbmvpcks972q4km9-corgi-v0.2.3-bin/bin
-patching script interpreter paths in /nix/store/rjjn5i6pbxcl9w7bzbmvpcks972q4km9-corgi-v0.2.3-bin
-checking for references to /build in /nix/store/rjjn5i6pbxcl9w7bzbmvpcks972q4km9-corgi-v0.2.3-bin...
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-/nix/store/rjjn5i6pbxcl9w7bzbmvpcks972q4km9-corgi-v0.2.3-bin
-```
+What I'm referring to mainly is how disconnected some of the changes are.
+
+My opinion is that this should be split into changes going per topic. Follows my understanding and interpretation
+
+##### Subject 1 [unnamed]
+
+I'm pretty sure this is a unit, and it's all fine to go together. I would probably have made the related changes  in one-commit per change just because, but then this becomes noisier in commits for no real value (so a +1-1 on that last sentence).
+
+ * `system ==> stdenv.buildPlatform.system`
+ * `stdenv.system ==> stdenv.buildPlatform.system`
+ * `buildPlatform ==> stdenv.buildPlatform`
+ * `hostPlatform ==> stdenv.hostPlatform`
+ * `targetPlatform ==> stdenv.targetPlatform`
+
+##### Subject 2: Improving an existing deprecation message
+
+(If the improved message requires the changes from subject 1, it should be opened in relation to that change.)
+
+ * `isArm ==> isAarch32 # Already done during 18.03 but message improved`
+
+##### Subject 3: Deprecate use of string `configureFlags`
+
+This one AFAIUI does not relate at all to the two previous subject. This is another PR. This should be handled separately, with a different technical discussion.
+
+ * `configureFlags = "--foo --bar"; ==> configureFlags = [ "--foo" "--bar" ];`
+
+ * * *
+
+> PRs are not threaded, discussing disjointed changes, or having parallel discussion can quickly become arduous. Splitting the PR would at least keep the technical side of the discussion easier to follow.
