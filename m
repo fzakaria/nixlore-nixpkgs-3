@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python: uproot: 2.9.6 -> 2.9.11
-Date: Wed, 29 Aug 2018 18:55:14 +0000
-Message-ID: <45761.patch.f42c1ef89847@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python: voluptuous: 0.11.1 -> 0.11.5
+Date: Wed, 29 Aug 2018 18:55:15 +0000
+Message-ID: <45761.patch.5dbc860c1fa6@nixpkgs.nixlore.dev>
 In-Reply-To: <45761@nixpkgs.nixlore.dev>
 References: <45761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45761/commits/f42c1ef89847ea78dad7929f4e53e99f4ff43a48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45761/commits/5dbc860c1fa661e7f19d04dea70b5631dc6450fa
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/uproot/default.nix | 4 ++--
+ pkgs/development/python-modules/voluptuous/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uproot/default.nix b/pkgs/development/python-modules/uproot/default.nix
-index 368f787313b6..e2cc1105f093 100644
---- a/pkgs/development/python-modules/uproot/default.nix
-+++ b/pkgs/development/python-modules/uproot/default.nix
+diff --git a/pkgs/development/python-modules/voluptuous/default.nix b/pkgs/development/python-modules/voluptuous/default.nix
+index 0d4f250509f0..b45a46b3a839 100644
+--- a/pkgs/development/python-modules/voluptuous/default.nix
++++ b/pkgs/development/python-modules/voluptuous/default.nix
 @@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "uproot";
--  version = "2.9.6";
-+  version = "2.9.11";
+   pname = "voluptuous";
+-  version = "0.11.1";
++  version = "0.11.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1fb8dd19bd1f1ed376a96e92b32ff44f7d3688bda55eda9055898111fdac8391";
-+    sha256 = "da71e9e239129ec2ae7a62f9d35aebd46456f05e000ef14f32fe2c9fa8ec92c2";
+-    sha256 = "af7315c9fa99e0bfd195a21106c82c81619b42f0bd9b6e287b797c6b6b6a9918";
++    sha256 = "567a56286ef82a9d7ae0628c5842f65f516abcb496e74f3f59f1d7b28df314ef";
    };
  
-   propagatedBuildInputs = [
+   checkInputs = [ nose ];
