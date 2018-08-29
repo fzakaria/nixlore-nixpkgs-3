@@ -1,15 +1,15 @@
-From: "nlvw" <nlvw@users.noreply.github.com>
+From: "superm1" <superm1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam's "Steam Play" feature does not work on NixOS
-Date: Wed, 29 Aug 2018 16:26:24 +0000
-Message-ID: <45492.c417016100@nixpkgs.nixlore.dev>
-In-Reply-To: <45492@nixpkgs.nixlore.dev>
-References: <45492@nixpkgs.nixlore.dev>
+Subject: Re: fwupd: Cannot upgrade Lenovo T460s firmware
+Date: Wed, 29 Aug 2018 17:28:56 +0000
+Message-ID: <45075.c417037395@nixpkgs.nixlore.dev>
+In-Reply-To: <45075@nixpkgs.nixlore.dev>
+References: <45075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45492#issuecomment-417016100
-X-GitHub-Login: nlvw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45075#issuecomment-417037395
+X-GitHub-Login: superm1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tadfisher Thank you for the info.  I haven't tried to install Steam yet but that cleared up alot of confusion that I had.  My apologies for derailing the thread a bit.
+Hum.  Is it tied to a newer kernel and the interface that efivar is using maybe then?
