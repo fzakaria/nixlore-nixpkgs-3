@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kcov: 35 -> 36
-Date: Wed, 29 Aug 2018 17:21:15 +0000
-Message-ID: <45755.c417034700@nixpkgs.nixlore.dev>
-In-Reply-To: <45755@nixpkgs.nixlore.dev>
-References: <45755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/mesos: fix test
+Date: Wed, 29 Aug 2018 17:38:00 +0000
+Message-ID: <45758.merged.1535564280@nixpkgs.nixlore.dev>
+In-Reply-To: <45758@nixpkgs.nixlore.dev>
+References: <45758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45755#issuecomment-417034700
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45758
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my kernel reported something like `recursive fault fixed, but rebooting required` and systemd rebooted.
+Merged into master as ff6a61ad1bfd0aa27f663f0c3d2714144ee30171.
