@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hhvm: mark as broken
-Date: Wed, 29 Aug 2018 12:51:02 +0000
-Message-ID: <45745.c416940933@nixpkgs.nixlore.dev>
-In-Reply-To: <45745@nixpkgs.nixlore.dev>
-References: <45745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 5.1.4 -> 5.2.3
+Date: Wed, 29 Aug 2018 12:53:25 +0000
+Message-ID: <45746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45745#issuecomment-416940933
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45746
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45745&attempt_id=2e9846b1-d45f-4284-8e66-72c6c339c52f)
+includes fix for [CVE-2018-558213](https://community.grafana.com/t/grafana-5-2-3-and-4-6-4-security-update/10050)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: hhvm
+(cherry picked from commit c847fbb54eec529556ab0c9816ff6da50e462554)
 
-Partial log (click to expand)
-```
+###### Things done
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
+---
+/cc @fpletz @vcunat
 
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45746
+base-commit: 561866ab17b6b51ec2aa59f8dbd229f9848b1385
