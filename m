@@ -1,43 +1,34 @@
-From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bat: 0.5.0 -> 0.6.0
-Date: Wed, 29 Aug 2018 10:39:04 +0000
-Message-ID: <45742.patch.341a531c3d8c@nixpkgs.nixlore.dev>
-In-Reply-To: <45742@nixpkgs.nixlore.dev>
-References: <45742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vala: 0.34.17 -> 0.34.18, 0.36.13 -> 0.36.15, 0.38.9 -> 0.38.10, 0.40.6 -> 0.40.9
+Date: Wed, 29 Aug 2018 10:48:54 +0000
+Message-ID: <45743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45742/commits/341a531c3d8c2c963652b8e31cebc2c969b01f96
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45743
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/bat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/bat/default.nix b/pkgs/tools/misc/bat/default.nix
-index b8a2b3913955..6503dadf4573 100644
---- a/pkgs/tools/misc/bat/default.nix
-+++ b/pkgs/tools/misc/bat/default.nix
-@@ -2,17 +2,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   name    = "bat-${version}";
--  version = "0.5.0";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner  = "sharkdp";
-     repo   = "bat";
-     rev    = "v${version}";
--    sha256 = "0ms1hmv6qx15p47l07h7szwq0bgphhskc0xca2l641159h55r6dg";
-+    sha256 = "04ip0h1n7wavd7j7r7ppcy3v4987yv44mgw8qm8d56pcw67f9vwk";
-     fetchSubmodules = true;
-   };
- 
--  cargoSha256 = "1dzm44kcx3plh74qr4wghl3wqwr62hcxzlcv7mhh0vvk3z36c8d4";
-+  cargoSha256 = "062vvpj514h85h9gm3jipp6z256cnnbxbjy7ja6bm7i6bpglyvvi";
- 
-   nativeBuildInputs = [ cmake pkgconfig zlib ];
- 
+###### Things done
+
+builds for me, but nix-review is not finished yet.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45743
+base-commit: d93aa1c50fc8a83be1c709f905d8c94e1677845f
