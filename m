@@ -1,36 +1,35 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] [cpan2nix] perlPackages.XMLParserLite: 0.721 -> 0.722
-Date: Wed, 29 Aug 2018 18:55:55 +0000
-Message-ID: <45761.patch.4aae8f0fa6a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] [cpan2nix] perlPackages.NetDNS: 1.16 -> 1.17
+Date: Wed, 29 Aug 2018 18:55:56 +0000
+Message-ID: <45761.patch.0eda6c26a651@nixpkgs.nixlore.dev>
 In-Reply-To: <45761@nixpkgs.nixlore.dev>
 References: <45761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45761/commits/4aae8f0fa6a86c3af51e24c8cef55082fd1d6b03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45761/commits/0eda6c26a651f08e4d18e2b324233e7656fa8f10
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index eff17c6e7e5f..a38b03c344ae 100644
+index a38b03c344ae..4209b0486f43 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -17687,10 +17687,10 @@ let
+@@ -11204,10 +11204,10 @@ let
    };
  
-   XMLParserLite = buildPerlPackage {
--    name = "XML-Parser-Lite-0.721";
-+    name = "XML-Parser-Lite-0.722";
+   NetDNS = buildPerlPackage rec {
+-    name = "Net-DNS-1.16";
++    name = "Net-DNS-1.17";
      src = fetchurl {
--      url = mirror://cpan/authors/id/P/PH/PHRED/XML-Parser-Lite-0.721.tar.gz;
--      sha256 = "1fh8g77nkfv9n07ivilnfxdapx6jx13whf8q0anrmnxrr9pa6qjq";
-+      url = mirror://cpan/authors/id/P/PH/PHRED/XML-Parser-Lite-0.722.tar.gz;
-+      sha256 = "1vk3jwh1kfcsmc5kvxzqdnb1cllvf0yf27fg0ra0w6jkw4ks143g";
+       url = "mirror://cpan/authors/id/N/NL/NLNETLABS/${name}.tar.gz";
+-      sha256 = "8163eebaf46d1a870b6f596684f345da7c3a7461d7dba2b85f23e02d8982ea37";
++      sha256 = "9a79fd8fea1a708726c18d193ae4437479206ccb20ffa7f0971371e172e2c2e0";
      };
-     buildInputs = [ TestRequires ];
-     meta = {
+     propagatedBuildInputs = [ DigestHMAC IOSocketIP ];
+     makeMakerFlags = "--noonline-tests";
