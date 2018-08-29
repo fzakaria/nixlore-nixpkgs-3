@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/mesos: fix test
-Date: Wed, 29 Aug 2018 16:57:53 +0000
-Message-ID: <45758.c417027077@nixpkgs.nixlore.dev>
-In-Reply-To: <45758@nixpkgs.nixlore.dev>
-References: <45758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: Deprecate platform aliases
+Date: Wed, 29 Aug 2018 17:04:59 +0000
+Message-ID: <45717.c417029477@nixpkgs.nixlore.dev>
+In-Reply-To: <45717@nixpkgs.nixlore.dev>
+References: <45717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45758#issuecomment-417027077
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#issuecomment-417029477
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45758&attempt_id=e24dcf47-9caa-475b-bc5c-6575718b4360)
+And as for my opinion on what to do with this PR: Since we currently don't yet have a set of good functions for deprecation (that would only warn at a later release), I think it's best to keep the old attributes around for compatibility without emitting any warnings. If we keep the warnings, then it might turn out similar to https://github.com/NixOS/nixpkgs/pull/44107, because a consensus wasn't reached.
 
-Attempted: tests.mesos
+Also: Having warnings and then removing them again is very bad UX, users could get confused as to why something suddenly got "undeprecated". Not showing any warnings leaves us open with the possibility of adding them later on. Once you show a warning, you can't turn back (ideally).
 
-Partial log (click to expand)
-```
-slave: exit status 0
-master: running command: sync
-master: exit status 0
-test script finished in 18.91s
-cleaning up
-killing slave (pid 600)
-killing master (pid 612)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/y7c49cw4l1ss9b67lj91xvmilhq69bm6-vm-test-run-mesos
-```
+And lastly: It's right before the release, I'd rather not introduce controversial changes without extended, non-rushed discussion.
