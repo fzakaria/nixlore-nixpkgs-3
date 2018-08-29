@@ -1,36 +1,38 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python: channels: 2.1.2 -> 2.1.3
-Date: Wed, 29 Aug 2018 18:55:37 +0000
-Message-ID: <45761.patch.e2d4d0a3b579@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] [cpan2nix] perlPackages.ArchiveZip: 1.60 -> 1.62
+Date: Wed, 29 Aug 2018 18:55:38 +0000
+Message-ID: <45761.patch.87232bc38266@nixpkgs.nixlore.dev>
 In-Reply-To: <45761@nixpkgs.nixlore.dev>
 References: <45761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45761/commits/e2d4d0a3b579c5668ba32ce40c924743953c3db3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45761/commits/87232bc38266476277072f501118cb4f28c34050
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/channels/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/channels/default.nix b/pkgs/development/python-modules/channels/default.nix
-index c63fe87dedcd..cdcfc72000d5 100644
---- a/pkgs/development/python-modules/channels/default.nix
-+++ b/pkgs/development/python-modules/channels/default.nix
-@@ -3,11 +3,11 @@
- }:
- buildPythonPackage rec {
-   pname = "channels";
--  version = "2.1.2";
-+  version = "2.1.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "173441ccf2ac3a93c3b4f86135db301cbe95be58f5815c1e071f2e7154c192a2";
-+    sha256 = "8d503d18b92cef488ba68808a2205e055d29a6a1abae92d277f8f7a9c8752f13";
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 5add53c0dc24..5a455f9fc951 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -526,12 +526,11 @@ let
    };
  
-   # Files are missing in the distribution
+   ArchiveZip = buildPerlPackage {
+-    name = "Archive-Zip-1.60";
++    name = "Archive-Zip-1.62";
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/P/PH/PHRED/Archive-Zip-1.60.tar.gz;
+-      sha256 = "02y2ylq83hy9kgj57sc0239x65br9sm98c0chsm61s08yc2mpiza";
++      url = mirror://cpan/authors/id/P/PH/PHRED/Archive-Zip-1.62.tar.gz;
++      sha256 = "1jax173w7nm5r6k7ymfcskvs1rw590lyscbqrnfbkjj4cxc65wrb";
+     };
+-    buildInputs = [ TestMockModule ];
+     meta = {
+       description = "Provide an interface to ZIP archive files";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
