@@ -1,15 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [staging]: texlive: 2017 -> 2018
-Date: Wed, 29 Aug 2018 10:00:34 +0000
-Message-ID: <45432.c416897464@nixpkgs.nixlore.dev>
-In-Reply-To: <45432@nixpkgs.nixlore.dev>
-References: <45432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vulkan: 1.1.77.0 -> 1.1.82.1
+Date: Wed, 29 Aug 2018 10:42:33 +0000
+Message-ID: <45195.rc213628100@nixpkgs.nixlore.dev>
+In-Reply-To: <45195.rc212602802@nixpkgs.nixlore.dev>
+References: <45195@nixpkgs.nixlore.dev> <45195.rc212602802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45432#issuecomment-416897464
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45195#discussion_r213628100
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this can be merged now. Thanks everyone for your help.
+> diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
+> @@ -2,13 +2,13 @@
+> [...]
+>  stdenv.mkDerivation rec {
+>    name = "glslang-git-${version}";
+> -  version = "2018-06-21";
+> +  version = "2018-08-16";
+>  
+>    src = fetchFromGitHub {
+> -    owner = "KhronosGroup";
+> +    owner = "lenny-lunarg";
+
+You can use the upstream url and `fetchpatch` then.
