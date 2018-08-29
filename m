@@ -1,36 +1,35 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] [cpan2nix] perlPackages.TextCSV: 1.95 -> 1.97
-Date: Wed, 29 Aug 2018 18:55:51 +0000
-Message-ID: <45761.patch.e6fa561afc84@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] [cpan2nix] perlPackages.IOSocketSSL: 2.058 -> 2.059
+Date: Wed, 29 Aug 2018 18:55:52 +0000
+Message-ID: <45761.patch.ad6d0e42f7ba@nixpkgs.nixlore.dev>
 In-Reply-To: <45761@nixpkgs.nixlore.dev>
 References: <45761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45761/commits/e6fa561afc84e28607a7b9b9b1091e286bcf1200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45761/commits/ad6d0e42f7ba938b80d069d52adedf7aee230331
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 048fb3054078..838a7cc30c0c 100644
+index 838a7cc30c0c..854524487b9d 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -16189,10 +16189,10 @@ let
+@@ -7781,10 +7781,10 @@ let
    };
  
-   TextCSV = buildPerlPackage rec {
--    name = "Text-CSV-1.95";
-+    name = "Text-CSV-1.97";
+   IOSocketSSL = buildPerlPackage rec {
+-    name = "IO-Socket-SSL-2.058";
++    name = "IO-Socket-SSL-2.059";
      src = fetchurl {
--      url = mirror://cpan/authors/id/I/IS/ISHIGAKI/Text-CSV-1.95.tar.gz;
--      sha256 = "7e0a11d9c1129a55b68a26aa4b37c894279df255aa63ec8341d514ab848dbf61";
-+      url = mirror://cpan/authors/id/I/IS/ISHIGAKI/Text-CSV-1.97.tar.gz;
-+      sha256 = "cc350462efa8d39d5c8a1da5f205bc31620cd52d9865a769c8e3ed1b41640fd5";
+       url = "mirror://cpan/authors/id/S/SU/SULLR/${name}.tar.gz";
+-      sha256 = "746cd17c292cfc206b394497a060b0582d0b06a1040e6bb27e6530d56786e40b";
++      sha256 = "217debbe0a79f0b7c5669978b4d733271998df4497f4718f78456e5f54d64849";
      };
-     meta = {
-       description = "Comma-separated values manipulator (using XS or PurePerl)";
+     propagatedBuildInputs = [ NetSSLeay ];
+     # Fix path to default certificate store.
