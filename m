@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat: 0.5.0 -> 0.6.0
-Date: Wed, 29 Aug 2018 11:27:55 +0000
-Message-ID: <45742.c416919335@nixpkgs.nixlore.dev>
-In-Reply-To: <45742@nixpkgs.nixlore.dev>
-References: <45742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencolorio: use system lcms2 on aarch64
+Date: Wed, 29 Aug 2018 12:11:42 +0000
+Message-ID: <45682.c416930040@nixpkgs.nixlore.dev>
+In-Reply-To: <45682@nixpkgs.nixlore.dev>
+References: <45682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45742#issuecomment-416919335
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45682#issuecomment-416930040
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45742&attempt_id=14904051-4887-40bd-8bda-a94ada77b763)
+No problem de-vendoring tinyxml as well. The current version of libyamlcpp is incompatible (changes in iterator API), so we can either stick with the vendored yaml, build an older system yaml, or patch ocio to work with the more recent yaml (I haven't seen any such patches in the wild yet).
 
-Attempted: bat
+Another minor issue I noticed is that the last commit (https://github.com/NixOS/nixpkgs/commit/8ea7ad67fd19f3fc7866084c8648b6fd2d1c79e9#diff-2e251a0e479090d497b6670fee265f97) bumps the package version but doesn't actually change the sources (version is hardcoded in the fetch url). If I do change the fetch url to 1.1.0, it starts requiring git if using system lcms (haven't looked into why yet, something to do with patches) and no longer compiles.
 
-Partial log (click to expand)
-```
-
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/vn81lc2v6blj8vzrhanj16v3ccvc700m-bat-0.6.0
-shrinking /nix/store/vn81lc2v6blj8vzrhanj16v3ccvc700m-bat-0.6.0/bin/bat
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vn81lc2v6blj8vzrhanj16v3ccvc700m-bat-0.6.0/bin
-patching script interpreter paths in /nix/store/vn81lc2v6blj8vzrhanj16v3ccvc700m-bat-0.6.0
-checking for references to /build in /nix/store/vn81lc2v6blj8vzrhanj16v3ccvc700m-bat-0.6.0...
-/nix/store/vn81lc2v6blj8vzrhanj16v3ccvc700m-bat-0.6.0
-```
+My inclination is to, at least initially, take the lazy route:
+* De-vendor lcms and tinyxml, but leave yaml vendored
+* Drop the package version back down to match the source url
