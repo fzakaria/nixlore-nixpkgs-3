@@ -1,21 +1,33 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencolorio: use system lcms2 on aarch64
-Date: Wed, 29 Aug 2018 12:11:42 +0000
-Message-ID: <45682.c416930040@nixpkgs.nixlore.dev>
-In-Reply-To: <45682@nixpkgs.nixlore.dev>
-References: <45682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Measure phase metrics in stdenv
+Date: Wed, 29 Aug 2018 12:23:07 +0000
+Message-ID: <45744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45682#issuecomment-416930040
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45744
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem de-vendoring tinyxml as well. The current version of libyamlcpp is incompatible (changes in iterator API), so we can either stick with the vendored yaml, build an older system yaml, or patch ocio to work with the more recent yaml (I haven't seen any such patches in the wild yet).
+###### Motivation for this change
+This adds ability to record time it takes for each phase to run in a derivation. Note that this breaks reproducibility but is useful on CI systems for determining what's taking the longest in a derivation to complete. This is an optional parameter that most people won't want on most of the time.
 
-Another minor issue I noticed is that the last commit (https://github.com/NixOS/nixpkgs/commit/8ea7ad67fd19f3fc7866084c8648b6fd2d1c79e9#diff-2e251a0e479090d497b6670fee265f97) bumps the package version but doesn't actually change the sources (version is hardcoded in the fetch url). If I do change the fetch url to 1.1.0, it starts requiring git if using system lcms (haven't looked into why yet, something to do with patches) and no longer compiles.
+###### Things done
 
-My inclination is to, at least initially, take the lazy route:
-* De-vendor lcms and tinyxml, but leave yaml vendored
-* Drop the package version back down to match the source url
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45744
+base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
