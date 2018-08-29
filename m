@@ -1,85 +1,19 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.sphinx-jinja: 0.2.1 -> 1.1.0, Python 3 support
-Date: Wed, 29 Aug 2018 19:06:50 +0000
-Message-ID: <45763.patch.c48d46adeef5@nixpkgs.nixlore.dev>
-In-Reply-To: <45763@nixpkgs.nixlore.dev>
-References: <45763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Remove meta.available checks
+Date: Wed, 29 Aug 2018 19:07:46 +0000
+Message-ID: <45727.c417069829@nixpkgs.nixlore.dev>
+In-Reply-To: <45727@nixpkgs.nixlore.dev>
+References: <45727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45763/commits/c48d46adeef5ad240a05bc6c5a4d8381ce656780
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45727#issuecomment-417069829
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sphinx-jinja/default.nix   | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +--------------
- 2 files changed, 28 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/sphinx-jinja/default.nix
+I agree on getting rid of meta.available as much as possible. IMO it is much clearer to be more specific when something is 'available' and include the condition directly. ```libseccomp.meta.available``` and ```kexectools.meta.available``` are two cases where it is legitimate to use and in those cases I think it would be best to replace with ```any (x: x == stdenv.system) libseccomp.meta.platforms``` and ```any (x: x == stdenv.system) kexectools.meta.platforms```. This gets more complicated by the fact that there are other things like ```badPlatforms``` (which IMO should be replaced with ```subtractLists platforms.riscv platforms.linux``` so that ```platforms``` is the one true value).
 
-diff --git a/pkgs/development/python-modules/sphinx-jinja/default.nix b/pkgs/development/python-modules/sphinx-jinja/default.nix
-new file mode 100644
-index 000000000000..375f59ec3f91
---- /dev/null
-+++ b/pkgs/development/python-modules/sphinx-jinja/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, buildPythonPackage, fetchPypi, pbr, sphinx, sphinx-testing, nose, glibcLocales }:
-+
-+buildPythonPackage rec {
-+  pname = "sphinx-jinja";
-+  version = "1.1.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "02pgp9pbn0zrs0lggrc74mv6cvlnlq8wib84ga6yjvq30gda9v8q";
-+  };
-+
-+  buildInputs = [ pbr ];
-+  propagatedBuildInputs = [ sphinx ];
-+
-+  checkInputs = [ sphinx-testing nose glibcLocales ];
-+
-+  checkPhase = ''
-+    # Zip (epub) does not support files with epoch timestamp
-+    LC_ALL="en_US.UTF-8" nosetests -e test_build_epub
-+  '';
-+
-+  meta = with lib; {
-+    description = "Sphinx extension to include jinja templates in documentation";
-+    maintainers = with maintainers; [ nand0p ];
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3ba335146ce3..f366ccca3298 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13170,26 +13170,7 @@ in {
-     };
-   });
- 
--  sphinx-jinja = buildPythonPackage (rec {
--    name = "${pname}-${version}";
--    pname = "sphinx-jinja";
--    version = "0.2.1";
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/s/${pname}/${name}.tar.gz";
--      sha256 = "1zsnhc573rvaww9qqyzs4f5h4hhvxklvppv14450vi5dk8rij81z";
--    };
--    buildInputs = with self; [ sphinx-testing pytest pbr];
--    propagatedBuildInputs = with self; [ sphinx blockdiag ];
--    checkPhase = ''
--      py.test -k "not test_build_epub"
--    '';
--    disabled = isPy3k;
--    meta = {
--      description = "includes jinja templates in a documentation";
--      maintainers = with maintainers; [ nand0p ];
--      license = licenses.mit;
--    };
--  });
-+  sphinx-jinja = callPackage ../development/python-modules/sphinx-jinja { };
- 
-   sphinx_pypi_upload = buildPythonPackage (rec {
-     name = "Sphinx-PyPI-upload-0.2.1";
+> Since there's a demand now, let's just implement `meta.supported`.
+
+I think that's a bad idea. It doesn't make sense to put these things in meta in the first place. Let's just use ```any (x: x == stdenv.system) pkg.meta.platforms```. ```meta``` should avoid calculated values as much as possible.
