@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python: chainer: 4.3.1 -> 4.4.0
-Date: Wed, 29 Aug 2018 18:55:36 +0000
-Message-ID: <45761.patch.236a2e57b993@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python: channels: 2.1.2 -> 2.1.3
+Date: Wed, 29 Aug 2018 18:55:37 +0000
+Message-ID: <45761.patch.e2d4d0a3b579@nixpkgs.nixlore.dev>
 In-Reply-To: <45761@nixpkgs.nixlore.dev>
 References: <45761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45761/commits/236a2e57b9936892dbae90603bbf41a6a1ecb6a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45761/commits/e2d4d0a3b579c5668ba32ce40c924743953c3db3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/chainer/default.nix | 4 ++--
+ pkgs/development/python-modules/channels/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/chainer/default.nix b/pkgs/development/python-modules/chainer/default.nix
-index 80219c3f95a2..d0467888a885 100644
---- a/pkgs/development/python-modules/chainer/default.nix
-+++ b/pkgs/development/python-modules/chainer/default.nix
-@@ -6,11 +6,11 @@
- 
+diff --git a/pkgs/development/python-modules/channels/default.nix b/pkgs/development/python-modules/channels/default.nix
+index c63fe87dedcd..cdcfc72000d5 100644
+--- a/pkgs/development/python-modules/channels/default.nix
++++ b/pkgs/development/python-modules/channels/default.nix
+@@ -3,11 +3,11 @@
+ }:
  buildPythonPackage rec {
-   pname = "chainer";
--  version = "4.3.1";
-+  version = "4.4.0";
+   pname = "channels";
+-  version = "2.1.2";
++  version = "2.1.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d56b769720ef9de93d5b74faea96729b076beb5362f97565654de3c723f2c822";
-+    sha256 = "9cc4d43e1ea3e0766e211e4e755dbb879f2cf27a805cfa52e32b99fd1e5f24dd";
+-    sha256 = "173441ccf2ac3a93c3b4f86135db301cbe95be58f5815c1e071f2e7154c192a2";
++    sha256 = "8d503d18b92cef488ba68808a2205e055d29a6a1abae92d277f8f7a9c8752f13";
    };
  
-   checkInputs = [
+   # Files are missing in the distribution
