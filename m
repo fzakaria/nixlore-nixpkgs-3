@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "johannesloetzsch" <johannesloetzsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Grafana LDAP & OAuth login vulnerability CVE-2018-558213
-Date: Wed, 29 Aug 2018 14:13:00 +0000
-Message-ID: <45749.closed.1535551980@nixpkgs.nixlore.dev>
-In-Reply-To: <45749@nixpkgs.nixlore.dev>
-References: <45749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/zabbix: fix initial database creation
+Date: Wed, 29 Aug 2018 14:13:18 +0000
+Message-ID: <45750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45749
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45750
+X-GitHub-Login: johannesloetzsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+without this fix the database setup fails with „could not connect to database postgres: FATAL:  role "root" does not exist“
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45750
+base-commit: eecfebdcd35e881dec7992d9e1adc1e62acc8696
