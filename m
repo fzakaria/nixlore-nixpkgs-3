@@ -1,38 +1,85 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sphinx-jinja: 0.2.1 -> 1.1.0, Python 3 support
-Date: Wed, 29 Aug 2018 19:06:49 +0000
-Message-ID: <45763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.sphinx-jinja: 0.2.1 -> 1.1.0, Python 3 support
+Date: Wed, 29 Aug 2018 19:06:50 +0000
+Message-ID: <45763.patch.c48d46adeef5@nixpkgs.nixlore.dev>
+In-Reply-To: <45763@nixpkgs.nixlore.dev>
+References: <45763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45763/commits/c48d46adeef5ad240a05bc6c5a4d8381ce656780
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updates sphinx-jinja to the latest version, and enables Python 3 support.
-
-###### Things done
-
-The main issues with Python 3 support were that the tests were run with pytest when they were designed to be run with nose (pytest tried to inject fixtures into function arguments). Also there is an issue where a UTF-8 file is read in the tests without specifying a codec, which requires the locale to be set to UTF-8.
-
-I also removed the blockdiag dependency, because I could not see how it was required. @nand0p why was blockdiag necessary?
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/sphinx-jinja/default.nix   | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +--------------
+ 2 files changed, 28 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/sphinx-jinja/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45763
-base-commit: 5f598234c602133006a2d6c8e4aebcd18fe9b2e8
+diff --git a/pkgs/development/python-modules/sphinx-jinja/default.nix b/pkgs/development/python-modules/sphinx-jinja/default.nix
+new file mode 100644
+index 000000000000..375f59ec3f91
+--- /dev/null
++++ b/pkgs/development/python-modules/sphinx-jinja/default.nix
+@@ -0,0 +1,27 @@
++{ lib, buildPythonPackage, fetchPypi, pbr, sphinx, sphinx-testing, nose, glibcLocales }:
++
++buildPythonPackage rec {
++  pname = "sphinx-jinja";
++  version = "1.1.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "02pgp9pbn0zrs0lggrc74mv6cvlnlq8wib84ga6yjvq30gda9v8q";
++  };
++
++  buildInputs = [ pbr ];
++  propagatedBuildInputs = [ sphinx ];
++
++  checkInputs = [ sphinx-testing nose glibcLocales ];
++
++  checkPhase = ''
++    # Zip (epub) does not support files with epoch timestamp
++    LC_ALL="en_US.UTF-8" nosetests -e test_build_epub
++  '';
++
++  meta = with lib; {
++    description = "Sphinx extension to include jinja templates in documentation";
++    maintainers = with maintainers; [ nand0p ];
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3ba335146ce3..f366ccca3298 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13170,26 +13170,7 @@ in {
+     };
+   });
+ 
+-  sphinx-jinja = buildPythonPackage (rec {
+-    name = "${pname}-${version}";
+-    pname = "sphinx-jinja";
+-    version = "0.2.1";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/s/${pname}/${name}.tar.gz";
+-      sha256 = "1zsnhc573rvaww9qqyzs4f5h4hhvxklvppv14450vi5dk8rij81z";
+-    };
+-    buildInputs = with self; [ sphinx-testing pytest pbr];
+-    propagatedBuildInputs = with self; [ sphinx blockdiag ];
+-    checkPhase = ''
+-      py.test -k "not test_build_epub"
+-    '';
+-    disabled = isPy3k;
+-    meta = {
+-      description = "includes jinja templates in a documentation";
+-      maintainers = with maintainers; [ nand0p ];
+-      license = licenses.mit;
+-    };
+-  });
++  sphinx-jinja = callPackage ../development/python-modules/sphinx-jinja { };
+ 
+   sphinx_pypi_upload = buildPythonPackage (rec {
+     name = "Sphinx-PyPI-upload-0.2.1";
