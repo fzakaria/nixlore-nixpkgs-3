@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python: python-ctags3: 1.2.4 -> 1.3.0
-Date: Wed, 29 Aug 2018 18:54:56 +0000
-Message-ID: <45761.patch.a025deaa0156@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python: python_openzwave: 0.4.7 -> 0.4.9
+Date: Wed, 29 Aug 2018 18:54:57 +0000
+Message-ID: <45761.patch.36e7ea630f33@nixpkgs.nixlore.dev>
 In-Reply-To: <45761@nixpkgs.nixlore.dev>
 References: <45761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45761/commits/a025deaa01569c3960764ba8e7c85350923bfbba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45761/commits/36e7ea630f3323235bcbc27e20fb207b2a4d1a61
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-ctags3/default.nix | 4 ++--
+ pkgs/development/python-modules/python_openzwave/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-ctags3/default.nix b/pkgs/development/python-modules/python-ctags3/default.nix
-index ba29154df3ad..c37abf7b55f4 100644
---- a/pkgs/development/python-modules/python-ctags3/default.nix
-+++ b/pkgs/development/python-modules/python-ctags3/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/python_openzwave/default.nix b/pkgs/development/python-modules/python_openzwave/default.nix
+index d29365c86bad..e04915a503db 100644
+--- a/pkgs/development/python-modules/python_openzwave/default.nix
++++ b/pkgs/development/python-modules/python_openzwave/default.nix
+@@ -5,13 +5,13 @@
  
  buildPythonPackage rec {
-   pname = "python-ctags3";
--  version = "1.2.4";
-+  version = "1.3.0";
+   pname = "python_openzwave";
+-  version = "0.4.7";
++  version = "0.4.9";
+ 
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "62e1d48a8cd88756767f3f5e3f1b1a81bc84deeb736f0c9480a5b5d066f63c3e";
-+    sha256 = "69029185ec70db4180be2b58e9a7245700c7ddcdc9049bf0641448f439112176";
+-    sha256 = "b28a3abefc04d1d04dd68ee5a695b091e96ba7ab9a9eaa67db43dd55b61a4664";
++    sha256 = "97ddd104f52e3a4d7115c3de5d2136631d1f66627fc9b45d56956c3f2b6e0cdb";
+     extension = "zip";
    };
  
-   meta = with lib; {
