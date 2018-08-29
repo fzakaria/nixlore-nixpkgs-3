@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] vulkan: 1.1.77.0 -> 1.1.82.1
-Date: Tue, 28 Aug 2018 22:24:52 +0000
-Message-ID: <45195.rc213492102@nixpkgs.nixlore.dev>
-In-Reply-To: <45195.patch.328cb60be553@nixpkgs.nixlore.dev>
-References: <45195@nixpkgs.nixlore.dev> <45195.patch.328cb60be553@nixpkgs.nixlore.dev>
+Date: Wed, 29 Aug 2018 00:13:43 +0000
+Message-ID: <45195.rc213511127@nixpkgs.nixlore.dev>
+In-Reply-To: <45195.rc213492102@nixpkgs.nixlore.dev>
+References: <45195@nixpkgs.nixlore.dev> <45195.rc213492102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45195#discussion_r213492102
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45195#discussion_r213511127
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  version = "1.1.77.0";
 > +  version = "1.1.82.1";
 
-Does it have to be `version = "1.1.82.1";` instead of `version = "1.1.82.0";`?
+I could restrict the version change to -validation-layers; would that be preferable?
