@@ -1,80 +1,48 @@
-From: "Sebastian Meric de Bellefon" <sebastian.meric.de.bellefon@umontreal.ca>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python.pkgs.snakemake: init at 5.2.2
-Date: Wed, 29 Aug 2018 03:31:18 +0000
-Message-ID: <45730.patch.93ce77af405b@nixpkgs.nixlore.dev>
-In-Reply-To: <45730@nixpkgs.nixlore.dev>
-References: <45730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Removes old logo use by changing the backgrounds used
+Date: Wed, 29 Aug 2018 04:01:22 +0000
+Message-ID: <45731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45730/commits/93ce77af405b0be6a6f5f5108b8e59cbac97249d
-X-GitHub-Login: SebMdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45731
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/misc/snakemake/default.nix        | 41 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/applications/science/misc/snakemake/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/misc/snakemake/default.nix b/pkgs/applications/science/misc/snakemake/default.nix
-new file mode 100644
-index 000000000000..6b0570814f2b
---- /dev/null
-+++ b/pkgs/applications/science/misc/snakemake/default.nix
-@@ -0,0 +1,41 @@
-+{
-+  stdenv
-+, python
-+}:
-+
-+python.buildPythonPackage rec {
-+  pname = "snakemake";
-+  version = "5.2.2";
-+
-+  propagatedBuildInputs = with python; [
-+    appdirs
-+    ConfigArgParse
-+    datrie
-+    docutils
-+    jsonschema
-+    pyyaml
-+    ratelimiter
-+    requests
-+    wrapt
-+  ];
-+
-+  src = python.fetchPypi {
-+    inherit pname version;
-+    sha256 = "adffe7e24b4a613a9e8bf0a2a320b3cea236d86afb9132bb0bbbc08b8e35a3a3";
-+  };
-+
-+  doCheck = false; # Tests depend on Google Cloud credentials at ${HOME}/gcloud-service-key.json
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://snakemake.bitbucket.io;
-+    license = licenses.mit;
-+    description = "Python-based execution environment for make-like workflows";
-+    longDescription = ''
-+      Snakemake is a workflow management system that aims to reduce the complexity of
-+      creating workflows by providing a fast and comfortable execution environment,
-+      together with a clean and readable specification language in Python style. Snakemake
-+      workflows are essentially Python scripts extended by declarative code to define
-+      rules. Rules describe how to create output files from input files.
-+    '';
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 975b526bc222..46e8b0e2dd7d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8677,6 +8677,8 @@ with pkgs;
- 
-   smc = callPackage ../tools/misc/smc { };
- 
-+  snakemake = callPackage ../applications/science/misc/snakemake { python = python3Packages; };
-+
-   snowman = qt5.callPackage ../development/tools/analysis/snowman { };
- 
-   sparse = callPackage ../development/tools/analysis/sparse { };
+![image](https://user-images.githubusercontent.com/132835/44764501-0d946e00-ab1e-11e8-9e70-5731528bb842.png)
+
+![image](https://user-images.githubusercontent.com/132835/44764524-28ff7900-ab1e-11e8-9eee-98556da9aaa5.png)
+
+They are the defaults used *in an installed system*.
+
+Need I say more?
+
+This also adds a set of necessary options to the grub2 module.
+
+The PR in nixos-artwork does not strictly needs to be merged beforehand, but should be merged at the same time. This is using the GitHub feature where commit hashes of forks can be used in the source repository.
+
+ * https://github.com/NixOS/nixos-artwork/pull/34
+
+This partially addresses #11305
+
+###### Things done
+
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+   - 🆖 macOS
+   - ⬜ other Linux distributions
+- ✔️ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) → **lightdm screenshot from the ligthdm test**
+- ⬜ Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- ⬜ Tested execution of all binary files (usually in `./result/bin/`)
+- ⬜ Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45731
+base-commit: 34e60f3ccb9d486b869dd1f1b36006f053a02aa1
