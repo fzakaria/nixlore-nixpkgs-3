@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pango:_1.42.1_=E2=86=92_1.42.4?=
-Date: Wed, 29 Aug 2018 21:57:08 +0000
-Message-ID: <45764.c417119748@nixpkgs.nixlore.dev>
-In-Reply-To: <45764@nixpkgs.nixlore.dev>
-References: <45764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Remove meta.available checks
+Date: Wed, 29 Aug 2018 22:06:27 +0000
+Message-ID: <45727.c417122157@nixpkgs.nixlore.dev>
+In-Reply-To: <45727@nixpkgs.nixlore.dev>
+References: <45727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45764#issuecomment-417119748
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45727#issuecomment-417122157
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45764&attempt_id=3379261c-b0cb-423b-91d8-f839bdc4759c)
+> Yes, trying to build something is the exact thing I want to achieve. But before these meta.available checks, I could do that without editing a single line of code in Nixpkgs. After them, I no longer can. The task has been made harder due to those checks.
 
-Attempted: pango
-
-Partial log (click to expand)
-```
-shrinking /nix/store/fpignlm7cxnqnx52vzvlfbvmdwx16nn0-pango-1.42.4/lib/libpango-1.0.so.0.4200.4
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fpignlm7cxnqnx52vzvlfbvmdwx16nn0-pango-1.42.4/lib
-patching script interpreter paths in /nix/store/fpignlm7cxnqnx52vzvlfbvmdwx16nn0-pango-1.42.4
-checking for references to /build in /nix/store/fpignlm7cxnqnx52vzvlfbvmdwx16nn0-pango-1.42.4...
-shrinking RPATHs of ELF executables and libraries in /nix/store/j5d33jdzpf8hxi4nw53b0zzzw10qg9c1-pango-1.42.4-devdoc
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/j5d33jdzpf8hxi4nw53b0zzzw10qg9c1-pango-1.42.4-devdoc
-checking for references to /build in /nix/store/j5d33jdzpf8hxi4nw53b0zzzw10qg9c1-pango-1.42.4-devdoc...
-/nix/store/4sp8l9awjvb766l0dg6xrvhhcqacc4a1-pango-1.42.4-bin
-```
+You can only do that assuming rampant duplication where downstream packages constantly guess when their optional dependencies are available. Even with @matthewbauer's plan, then `allowedUnsupportedSystems` will not save you if the thing in question is a dependency rather than the root derivation: you need to do the 1 step of editing the `meta.platform` so all the `isSupportedOn` stuff works. But unlike before, there's one edit per formally broken node, not that + one edit per dependency edge on such node.
