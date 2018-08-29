@@ -1,29 +1,40 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "cawilliamson" <cawilliamson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] incron: init at 0.5.12
-Date: Wed, 29 Aug 2018 14:22:02 +0000
-Message-ID: <45638.rc213697486@nixpkgs.nixlore.dev>
-In-Reply-To: <45638.rc213695248@nixpkgs.nixlore.dev>
-References: <45638@nixpkgs.nixlore.dev> <45638.rc213695248@nixpkgs.nixlore.dev>
+Subject: open-vm-tools doesn't enable display autoscaling on Wayland
+Date: Wed, 29 Aug 2018 14:22:09 +0000
+Message-ID: <45751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45638#discussion_r213697486
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45751
+X-GitHub-Login: cawilliamson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/incron/default_path.patch b/pkgs/tools/system/incron/default_path.patch
-> @@ -0,0 +1,36 @@
-> [...]
-> ++
-> +     if (    setenv("LOGNAME",   pwd->pw_name,   1) != 0
-> +         ||  setenv("USER",      pwd->pw_name,   1) != 0
-> +         ||  setenv("USERNAME",  pwd->pw_name,   1) != 0
-> +         ||  setenv("HOME",      pwd->pw_dir,    1) != 0
-> +         ||  setenv("SHELL",     pwd->pw_shell,  1) != 0
-> +-        ||  setenv("PATH",      DEFAULT_PATH,   1) != 0)
-> ++        ||  setenv("PATH",      DEFAULT_PATH.c_str(),   1) != 0)
+## Issue description
 
-I think that sounds like a fairly large change which would really belong upstream.
+When you set `services.vmwareGuest.enable = true` on NixOS and then start a wayland display manager (in my case - sway) display autoscaling should be enabled (i.e. when you resize the VM window on VMWare it should stretch the display resolution out.)
 
-I went with the logic as I thought it best preserves the intended behaviour of the application.
+That doesn't happen and when you try to run the `vmware-user-suid-wrapper` or `vmware-user` and instead you get the following error:
+
+```
+Xlib:  extension "VMWARE_CTRL" missing on display ":0".
+```
+
+### Steps to reproduce
+
+1.) Enable `services.vmwareGuest.enable = true;`
+2.) Rebuild `nixos-rebuild switch`
+3.) Start sway (or alternative Wayland-Based DM)
+4.) Start `vmware-user-suid-wrapper`
+5.) See the error above.
+
+## Technical details
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.17.15, NixOS, 18.09pre149415.8395f9aa85e (Jellyfish)`
+ - multi-user?: `yes`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45751
