@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python: bitmath: 1.3.1.2 -> 1.3.3.1
-Date: Wed, 29 Aug 2018 18:55:29 +0000
-Message-ID: <45761.patch.c0321ebb179e@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python: bleach: 2.1.3 -> 2.1.4
+Date: Wed, 29 Aug 2018 18:55:30 +0000
+Message-ID: <45761.patch.d810c70f6cec@nixpkgs.nixlore.dev>
 In-Reply-To: <45761@nixpkgs.nixlore.dev>
 References: <45761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45761/commits/c0321ebb179e4357331f45a08d3c5f58e4407451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45761/commits/d810c70f6cec9d0d68a7997774aa9e1dcc129490
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bitmath/default.nix | 4 ++--
+ pkgs/development/python-modules/bleach/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bitmath/default.nix b/pkgs/development/python-modules/bitmath/default.nix
-index bb2e60468861..092ad6c10035 100644
---- a/pkgs/development/python-modules/bitmath/default.nix
-+++ b/pkgs/development/python-modules/bitmath/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/bleach/default.nix b/pkgs/development/python-modules/bleach/default.nix
+index 786564b92e01..3c5f1d441906 100644
+--- a/pkgs/development/python-modules/bleach/default.nix
++++ b/pkgs/development/python-modules/bleach/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "bitmath";
--  version = "1.3.1.2";
-+  version = "1.3.3.1";
+   pname = "bleach";
+-  version = "2.1.3";
++  version = "2.1.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1k8d1wmxqjc8cqzaixpxf45k6dl1kqhblr0g4wyjl0qa18q8wasd";
-+    sha256 = "293325f01e65defe966853111df11d39215eb705a967cb115851da8c4cfa3eb8";
+-    sha256 = "eb7386f632349d10d9ce9d4a838b134d4731571851149f9cc2c05a9a837a9a44";
++    sha256 = "0ee95f6167129859c5dce9b1ca291ebdb5d8cd7e382ca0e237dfd0dad63f63d8";
    };
  
-   checkInputs = [ (if isPy3k then progressbar33 else progressbar231) mock ];
+   checkInputs = [ pytest pytestrunner ];
