@@ -1,29 +1,31 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hhvm: mark as broken
-Date: Wed, 29 Aug 2018 12:37:27 +0000
-Message-ID: <45745.patch.f23c7658271e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hhvm: mark as broken
+Date: Wed, 29 Aug 2018 12:50:48 +0000
+Message-ID: <45745.c416940849@nixpkgs.nixlore.dev>
 In-Reply-To: <45745@nixpkgs.nixlore.dev>
 References: <45745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45745/commits/f23c7658271e83d3ba903c8bd9655737ee959b39
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45745#issuecomment-416940849
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/hhvm/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45745&attempt_id=b177d68a-21c7-4cc3-a03b-64a43254a144)
 
-diff --git a/pkgs/development/compilers/hhvm/default.nix b/pkgs/development/compilers/hhvm/default.nix
-index 749e4125a0b3..010dacd0c71a 100644
---- a/pkgs/development/compilers/hhvm/default.nix
-+++ b/pkgs/development/compilers/hhvm/default.nix
-@@ -63,5 +63,6 @@ stdenv.mkDerivation rec {
-     license     = "PHP/Zend";
-     platforms   = [ "x86_64-linux" ];
-     maintainers = [ stdenv.lib.maintainers.thoughtpolice ];
-+    broken = true; # Since 2018-04-21, see https://hydra.nixos.org/build/73059373
-   };
- }
+The following builds were skipped because they don't evaluate on x86_64-linux: hhvm
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
