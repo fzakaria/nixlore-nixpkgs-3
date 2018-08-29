@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] [cpan2nix] perlPackages.IOSocketSSL: 2.058 -> 2.059
-Date: Wed, 29 Aug 2018 18:55:52 +0000
-Message-ID: <45761.patch.ad6d0e42f7ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] [cpan2nix] perlPackages.ModuleScanDeps: 1.24 -> 1.25
+Date: Wed, 29 Aug 2018 18:55:53 +0000
+Message-ID: <45761.patch.c184a1be9503@nixpkgs.nixlore.dev>
 In-Reply-To: <45761@nixpkgs.nixlore.dev>
 References: <45761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45761/commits/ad6d0e42f7ba938b80d069d52adedf7aee230331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45761/commits/c184a1be95034e7db06c6ba91b15871f10ab5db5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 838a7cc30c0c..854524487b9d 100644
+index 854524487b9d..408da5a59b08 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -7781,10 +7781,10 @@ let
+@@ -9938,11 +9938,11 @@ let
+     };
    };
  
-   IOSocketSSL = buildPerlPackage rec {
--    name = "IO-Socket-SSL-2.058";
-+    name = "IO-Socket-SSL-2.059";
+-  ModuleScanDeps = let version = "1.24"; in buildPerlPackage {
++  ModuleScanDeps = let version = "1.25"; in buildPerlPackage {
+     name = "Module-ScanDeps-${version}";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/S/SU/SULLR/${name}.tar.gz";
--      sha256 = "746cd17c292cfc206b394497a060b0582d0b06a1040e6bb27e6530d56786e40b";
-+      sha256 = "217debbe0a79f0b7c5669978b4d733271998df4497f4718f78456e5f54d64849";
+       url = "mirror://cpan/authors/id/R/RS/RSCHUPP/Module-ScanDeps-${version}.tar.gz";
+-      sha256 = "0s6cj90ckhy351gql52ksh4ms1x8piv26iadl09fcpzkx7j0srw9";
++      sha256 = "13280nq0d6zc58mcz3kvs2m85a741czq0fabk69ks1nr4j1w2nl4";
      };
-     propagatedBuildInputs = [ NetSSLeay ];
-     # Fix path to default certificate store.
+     buildInputs = [ TestRequires ];
+     meta = {
