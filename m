@@ -1,40 +1,25 @@
-From: "cawilliamson" <cawilliamson@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: open-vm-tools doesn't enable display autoscaling on Wayland
-Date: Wed, 29 Aug 2018 14:22:09 +0000
-Message-ID: <45751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Measure phase metrics in stdenv
+Date: Wed, 29 Aug 2018 14:22:20 +0000
+Message-ID: <45744.rc213697635@nixpkgs.nixlore.dev>
+In-Reply-To: <45744.patch.c14f5dd48422@nixpkgs.nixlore.dev>
+References: <45744@nixpkgs.nixlore.dev> <45744.patch.c14f5dd48422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45751
-X-GitHub-Login: cawilliamson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45744#discussion_r213697635
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -1280,6 +1299,11 @@ genericBuild() {
+>          if [ "$curPhase" = unpackPhase ]; then
+>              cd "${sourceRoot:-.}"
+>          fi
+> +        phase_end_time=$(date '+%s')
+> +        duration=$((phase_end_time - phase_start_time))
+> +        if [ -n "${enablePhaseMetrics:-}" ]; then
+> +            echo "time.$curPhase $duration" >> "$NIX_BUILD_TOP/metrics"
 
-When you set `services.vmwareGuest.enable = true` on NixOS and then start a wayland display manager (in my case - sway) display autoscaling should be enabled (i.e. when you resize the VM window on VMWare it should stretch the display resolution out.)
-
-That doesn't happen and when you try to run the `vmware-user-suid-wrapper` or `vmware-user` and instead you get the following error:
-
-```
-Xlib:  extension "VMWARE_CTRL" missing on display ":0".
-```
-
-### Steps to reproduce
-
-1.) Enable `services.vmwareGuest.enable = true;`
-2.) Rebuild `nixos-rebuild switch`
-3.) Start sway (or alternative Wayland-Based DM)
-4.) Start `vmware-user-suid-wrapper`
-5.) See the error above.
-
-## Technical details
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.17.15, NixOS, 18.09pre149415.8395f9aa85e (Jellyfish)`
- - multi-user?: `yes`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/45751
+Maybe set it to `time.$curPhase.user` or whichever of user/system/real is wall clock time, to be consistent with the other metrics emitted.
