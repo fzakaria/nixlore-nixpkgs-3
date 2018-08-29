@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 5.1.4 -> 5.2.3
-Date: Wed, 29 Aug 2018 13:26:43 +0000
-Message-ID: <45746.c416952659@nixpkgs.nixlore.dev>
-In-Reply-To: <45746@nixpkgs.nixlore.dev>
-References: <45746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Measure phase metrics in stdenv
+Date: Wed, 29 Aug 2018 13:28:09 +0000
+Message-ID: <45744.c416953154@nixpkgs.nixlore.dev>
+In-Reply-To: <45744@nixpkgs.nixlore.dev>
+References: <45744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45746#issuecomment-416952659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45744#issuecomment-416953154
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45746&attempt_id=f30a2ac3-3e1c-47e8-8067-75c98bcef341)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45744&attempt_id=1e32edd7-dfe1-4ac0-b9c4-2f09f330dda2)
 
-Attempted: tests.grafana
+Attempted: stdenv
 
 Partial log (click to expand)
 ```
-machine: running command: sync
-machine# [    6.133121] grafana-server[522]: t=2018-08-29T13:26:40+0000 lvl=info msg="Executing migration" logger=migrator id="add index alert_notification org_id & name"[    6.142996] NET: Registered protocol family 17
-machine#
-machine: exit status 0
-test script finished in 7.13s
-cleaning up
-killing machine (pid 596)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/r7idbmpgz06llg01435kr42r2f8239w1-vm-test-run-grafana
+cannot build derivation '/nix/store/ks0xjq5gfb2gmnzhvy9zh0b02wczd8a8-help2man-1.47.6.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/032hwidp9yyymfp9mi69m39fa9hmbsqm-binutils-wrapper-2.30.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/hwik710wq9x15jk4dgn1xh24z0v18jlh-diffutils-3.6.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/zw9wf254gxcn0a224ksqp1ksnrvshbai-findutils-4.6.0.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/g2p3sz1qldqjwawpk3c7mqnjyayk5v9x-libtool-2.4.6.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/k438gp6mxbpi1qfdpi995m50addsa8cd-gcc-wrapper-7.3.0.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/6zr2zsc2yis0ih9gp30fndxjb72w5pcf-hook.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/ri4vrlwdxj4m6134fm69i2jznfqsip6s-patch-2.7.6.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/qfzy3bc32gfvhqnbgpri4n16c5zzz99q-stdenv-linux.drv': 23 dependencies couldn't be built
+error: build of '/nix/store/qfzy3bc32gfvhqnbgpri4n16c5zzz99q-stdenv-linux.drv' failed
 ```
