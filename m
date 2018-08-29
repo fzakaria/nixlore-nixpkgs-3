@@ -1,49 +1,17 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/grub: Uses the new artwork as the default option.
-Date: Wed, 29 Aug 2018 04:01:25 +0000
-Message-ID: <45731.patch.01259ef98f97@nixpkgs.nixlore.dev>
-In-Reply-To: <45731@nixpkgs.nixlore.dev>
-References: <45731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: Deprecate platform aliases
+Date: Wed, 29 Aug 2018 04:06:13 +0000
+Message-ID: <45717.c416817409@nixpkgs.nixlore.dev>
+In-Reply-To: <45717@nixpkgs.nixlore.dev>
+References: <45717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45731/commits/01259ef98f9789b722360aa9295e8c7eedaf103f
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#issuecomment-416817409
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also includes a set of defaults *for this option*, where when not
-used, other saner defaults are used.
----
- nixos/modules/system/boot/loader/grub/grub.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+At least with xyzPlatform, @dezgeg says these have only existed since 17.09. Honestly, that's a fairly short time frame. If we *ever* want to remove them, this is the absolute optimal time to start warning people that it could happen in the future. So the question becomes: Are we to support this API until the end of nixpkgs as we know it? If we expect we'd want them removed at any point in the distant future, we have to start discouraging their use now, or we'll never be able to do it.
 
-diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
-index a9c5e8e30d32..3a33b3f65d36 100644
---- a/nixos/modules/system/boot/loader/grub/grub.nix
-+++ b/nixos/modules/system/boot/loader/grub/grub.nix
-@@ -82,6 +82,8 @@ let
-                "--output" "$out"
-              ] ++ (optional (cfg.fontSize!=null) "--size ${toString cfg.fontSize}")))
-          );
-+
-+  defaultSplash = "${pkgs.nixos-artwork.wallpapers.simple-dark-gray-bootloader}/share/artwork/gnome/nix-wallpaper-simple-dark-gray_bootloader.png";
- in
- 
- {
-@@ -558,9 +560,14 @@ in
-           sha256 = "14kqdx2lfqvh40h6fjjzqgff1mwk74dmbjvmqphi6azzra7z8d59";
-         }
-         # GRUB 1.97 doesn't support gzipped XPMs.
--        else "${pkgs.nixos-artwork.wallpapers.gnome-dark}/share/artwork/gnome/Gnome_Dark.png");
-+        else defaultSplash);
-     }
- 
-+    (mkIf (cfg.splashImage == defaultSplash) {
-+      boot.loader.grub.backgroundColor = mkDefault "#2F302F";
-+      boot.loader.grub.splashMode = mkDefault "normal";
-+    })
-+
-     (mkIf cfg.enable {
- 
-       boot.loader.grub.devices = optional (cfg.device != "") cfg.device;
+IMO (again, only w.r.t. to the xzyPlatform aspect of this PR; sidenote, this PR does too many things), the difference is very minor either way. The breakage should be tiny both because of the newness of the symbols and the relative niche-ness of caring about them right now. But the benefit also isn't huge. However, the cost of having something that's slightly wrong is the kind of thing that can balloon in the future due to unforeseen circumstances, whereas current breakage is more easily understood immediately. So I lean toward adding these warnings for now and removing if and only if it ever makes sense.
