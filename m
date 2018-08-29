@@ -1,23 +1,21 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Remove meta.available checks
-Date: Wed, 29 Aug 2018 19:10:06 +0000
-Message-ID: <45727.rc213800203@nixpkgs.nixlore.dev>
-In-Reply-To: <45727.patch.2cbde8479981@nixpkgs.nixlore.dev>
-References: <45727@nixpkgs.nixlore.dev> <45727.patch.2cbde8479981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sphinx-jinja: 0.2.1 -> 1.1.0, Python 3 support
+Date: Wed, 29 Aug 2018 19:10:29 +0000
+Message-ID: <45763.rc213800315@nixpkgs.nixlore.dev>
+In-Reply-To: <45763.patch.c48d46adeef5@nixpkgs.nixlore.dev>
+References: <45763@nixpkgs.nixlore.dev> <45763.patch.c48d46adeef5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45727#discussion_r213800203
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45763#discussion_r213800315
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/7.10.3.nix b/pkgs/development/compilers/ghc/7.10.3.nix
-> @@ -16,7 +16,7 @@
->  
->  , # If enabled, GHC will be built with the GPL-free but slower integer-simple
->    # library instead of the faster but GPLed integer-gmp library.
-> -  enableIntegerSimple ? !(gmp.meta.available or false), gmp
-> +  enableIntegerSimple ? false, gmp ? null
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -13173,19 +13173,20 @@ in {
+>    sphinx-jinja = buildPythonPackage (rec {
 
-IMO ```gmp ? null``` is confusing to new users. gmp will never be null even if gmp is broken.
+We are moving Python expressions out of `pkgs/top-level/python-packages.nix` into `pkgs/development/python-modules/<module>/default.nix`.
+
+Please move the expression there, and call it from `pkgs/top-level/python-packages.nix` using `callPackage ../development/python-modules/<package> { };`.
