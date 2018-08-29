@@ -1,34 +1,30 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] Add licenses
-Date: Wed, 29 Aug 2018 22:41:08 +0000
-Message-ID: <45765@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] dmidecode: add license
+Date: Wed, 29 Aug 2018 22:41:09 +0000
+Message-ID: <45765.patch.80dd1456d005@nixpkgs.nixlore.dev>
+In-Reply-To: <45765@nixpkgs.nixlore.dev>
+References: <45765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45765/commits/80dd1456d0054615ee774b79aa8490667bbfa900
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Another round for https://github.com/NixOS/nixpkgs/issues/43716
-
-###### Things done
--
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/dmidecode/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45765
-base-commit: a141b3aad84e13b5274815c7674a96c581436aa1
+diff --git a/pkgs/os-specific/linux/dmidecode/default.nix b/pkgs/os-specific/linux/dmidecode/default.nix
+index 65908fd18e27..0216e48d58f5 100644
+--- a/pkgs/os-specific/linux/dmidecode/default.nix
++++ b/pkgs/os-specific/linux/dmidecode/default.nix
+@@ -13,6 +13,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     homepage = http://www.nongnu.org/dmidecode/;
+     description = "A tool that reads information about your system's hardware from the BIOS according to the SMBIOS/DMI standard";
++    license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+   };
+ }
