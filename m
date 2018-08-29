@@ -1,19 +1,23 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: Deprecate platform aliases
-Date: Wed, 29 Aug 2018 22:42:41 +0000
-Message-ID: <45717.c417130703@nixpkgs.nixlore.dev>
+Date: Wed, 29 Aug 2018 23:09:05 +0000
+Message-ID: <45717.c417136294@nixpkgs.nixlore.dev>
 In-Reply-To: <45717@nixpkgs.nixlore.dev>
 References: <45717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#issuecomment-417130703
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#issuecomment-417136294
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But I simply don't understand the desire to go and deliberately cause hassle to people using those names.
+> where there are (hopefully!) people watching out that code merged to Nixpkgs has at least some form of internal consistency (or if not, you're going to have consistency problems anyway).
 
-Simply put, they may not even aware they wrote something sub-par.
+In the past, I have experiences the anti-pattern where on two different contributions, I was told to go from A to B, then on the second, from B to A. (Don't remember if this was code style, or API use.)
 
-I defer to what the deprecation RFC looks like, but if we put in a lower bound on the removal date as @oxij says, then we can prioritize depredations and let users choose a threshold at which to care. If these, say, would never be removed, then they would have lowest priority and could even be muted by default.
+Given a mechanism that keeps the code working, but alerts usage of deprecated (removed **later** in the future / not right now) allows code to keep being backwards compatible, and mechanizes the consistency on those APIs.
+
+And this comment is out of scope of the technical side of this PR, and should go into considering the deprecation mechanisms and policies later.
+
+Splitting my comment so I can later hide this one as being irrelevant to the discussion
