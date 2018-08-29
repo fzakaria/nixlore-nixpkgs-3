@@ -1,32 +1,32 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_41/45]_ocamlPackages.cil:_disable_for_OCaml_=E2=89=A5_4.?= =?utf-8?q?06?=
-Date: Wed, 29 Aug 2018 12:54:45 +0000
-Message-ID: <45747.patch.8a62ad06c2dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/45] ocamlPackages.ocaml_extlib_maximal: remove at 1.7.5
+Date: Wed, 29 Aug 2018 12:54:46 +0000
+Message-ID: <45747.patch.bdaec23d14de@nixpkgs.nixlore.dev>
 In-Reply-To: <45747@nixpkgs.nixlore.dev>
 References: <45747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45747/commits/8a62ad06c2ddb5af80028f78524ff16cd29bc327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45747/commits/bdaec23d14de5c4b9c9a402baab1ade3c56c153f
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/cil/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/top-level/ocaml-packages.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/cil/default.nix b/pkgs/development/ocaml-modules/cil/default.nix
-index 0394266353ce..5fbb141b6cce 100644
---- a/pkgs/development/ocaml-modules/cil/default.nix
-+++ b/pkgs/development/ocaml-modules/cil/default.nix
-@@ -1,4 +1,9 @@
- { stdenv, fetchurl, perl, ocaml, findlib, ocamlbuild }:
-+
-+if stdenv.lib.versionAtLeast ocaml.version "4.06"
-+then throw "cil is not available for OCaml ${ocaml.version}"
-+else
-+
- stdenv.mkDerivation {
-   name = "ocaml-cil-1.7.3";
-   src = fetchurl {
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 5787f84335b0..c94e0d5fb204 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -610,9 +610,6 @@ let
+       else null;
+ 
+     ocaml_extlib = callPackage ../development/ocaml-modules/extlib { };
+-    ocaml_extlib_maximal = callPackage ../development/ocaml-modules/extlib {
+-      minimal = false;
+-    };
+ 
+     ocb-stubblr = callPackage ../development/ocaml-modules/ocb-stubblr { };
+ 
