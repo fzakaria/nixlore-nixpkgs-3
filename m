@@ -1,37 +1,32 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python: zodbpickle: 1.0.1 -> 1.0.2
-Date: Wed, 29 Aug 2018 18:55:19 +0000
-Message-ID: <45761.patch.95ae8956cdc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] pythonPackages.backports_lzma: fix build
+Date: Wed, 29 Aug 2018 18:55:20 +0000
+Message-ID: <45761.patch.381639716f7d@nixpkgs.nixlore.dev>
 In-Reply-To: <45761@nixpkgs.nixlore.dev>
 References: <45761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45761/commits/95ae8956cdc3f96baf1313ffb39e015fa62acfbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45761/commits/381639716f7d72efffc6ec3f6530555c6349bcf3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zodbpickle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/backports_lzma/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/zodbpickle/default.nix b/pkgs/development/python-modules/zodbpickle/default.nix
-index c3f41d281c66..746099368fba 100644
---- a/pkgs/development/python-modules/zodbpickle/default.nix
-+++ b/pkgs/development/python-modules/zodbpickle/default.nix
-@@ -5,12 +5,12 @@
+diff --git a/pkgs/development/python-modules/backports_lzma/default.nix b/pkgs/development/python-modules/backports_lzma/default.nix
+index c650076d4c00..409546e559a6 100644
+--- a/pkgs/development/python-modules/backports_lzma/default.nix
++++ b/pkgs/development/python-modules/backports_lzma/default.nix
+@@ -25,6 +25,9 @@ if !(pythonOlder "3.3") then null else buildPythonPackage rec {
+     PYTHONPATH=$out/${python.sitePackages}:$PYTHONPATH ${python.interpreter} -m unittest discover -s test
+   '';
  
- buildPythonPackage rec {
-   pname = "zodbpickle";
--  version = "1.0.1";
-+  version = "1.0.2";
-   disabled = isPyPy; # https://github.com/zopefoundation/zodbpickle/issues/10
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "5fdfa84f05b25511a4e1190ec98728aa487e2eb6db016a951fdbb79bcc7307e0";
-+    sha256 = "f26e6eba6550ff1575ef2f2831fc8bc0b465f17f9757d0b6c7db55fab5702061";
-   };
- 
-   # fails..
++  # Relative import does not seem to function.
++  doCheck = false;
++
+   meta = {
+     description = "Backport of Python 3.3's 'lzma' module for XZ/LZMA compressed files";
+     homepage = https://github.com/peterjc/backports.lzma;
