@@ -1,66 +1,44 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/45] ocamlPackages: default to 4.06
-Date: Wed, 29 Aug 2018 12:54:49 +0000
-Message-ID: <45747.patch.474c0aa2218f@nixpkgs.nixlore.dev>
-In-Reply-To: <45747@nixpkgs.nixlore.dev>
-References: <45747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nfs-utils: 2.1.1 -> 2.3.2, integrate libnfsidmap
+Date: Wed, 29 Aug 2018 13:01:56 +0000
+Message-ID: <45748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45747/commits/474c0aa2218fa5b70eed8c43cd2f04d7dfba6c65
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45748
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix   | 12 +++---------
- pkgs/top-level/ocaml-packages.nix |  7 +------
- 2 files changed, 4 insertions(+), 15 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 98ed8a046d96..f599477fe583 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6735,13 +6735,9 @@ with pkgs;
-     mono = mono46;
-   };
- 
--  fstar = callPackage ../development/compilers/fstar {
--    ocamlPackages = ocaml-ng.ocamlPackages_4_06;
--  };
-+  fstar = callPackage ../development/compilers/fstar { };
- 
--  pyre = callPackage ../development/tools/pyre {
--    ocamlPackages = ocaml-ng.ocamlPackages_4_06;
--  };
-+  pyre = callPackage ../development/tools/pyre { };
- 
-   dotnetPackages = recurseIntoAttrs (callPackage ./dotnet-packages.nix {});
- 
-@@ -21862,9 +21858,7 @@ with pkgs;
- 
-   sane-frontends = callPackage ../applications/graphics/sane/frontends.nix { };
- 
--  satysfi = callPackage ../tools/typesetting/satysfi {
--    ocamlPackages = ocaml-ng.ocamlPackages_4_06;
--  };
-+  satysfi = callPackage ../tools/typesetting/satysfi { };
- 
-   sc-controller = pythonPackages.callPackage ../misc/drivers/sc-controller {
-     inherit libusb1; # Shadow python.pkgs.libusb1.
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index c94e0d5fb204..459a76143043 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1072,10 +1072,5 @@ in rec
- 
-   ocamlPackages_latest = ocamlPackages_4_07;
- 
--  ocamlPackages =
--    # OCaml 4.05 is broken on aarch64
--    if system == "aarch64-linux" then
--      ocamlPackages_4_06
--    else
--      ocamlPackages_4_05;
-+  ocamlPackages = ocamlPackages_4_06;
- }
+Update, replaces #41285 .
+
+Previously, `nfs-utils` (2.1.1) and `libnfsidmap` (0.25) had different versions and different (potentially inconsistent) sources. Switch the source to kernel.org.
+
+Current version `nfs-utils` 2.3.2 integrates building `libnfsidmap` from the same source, so there's no need for a separate package. Put `libnfsidmap` in `nfs-utils.lib` and remove `libnfsidmap` as a separate package.
+
+Adapt `sssd`, the only other package using libnfsidmap.
+
+nfs3 test passes.  ~~WIP becuse the NFS4 test still fails with this update (like with the nfs-utils bump in #41285) - still need to investigate that.~~  Update: nfs4 test fixed.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @abbradar @dtzWill
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45748
+base-commit: 4caab41c1b4b57d9d971a1c1e5c4da35648615d4
