@@ -1,33 +1,34 @@
-From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/kexec: Replace meta.available checks
-Date: Wed, 29 Aug 2018 01:16:59 +0000
-Message-ID: <45727.patch.2666fb018e24@nixpkgs.nixlore.dev>
-In-Reply-To: <45727@nixpkgs.nixlore.dev>
-References: <45727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/weechat: add module
+Date: Wed, 29 Aug 2018 01:53:08 +0000
+Message-ID: <45728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45727/commits/2666fb018e2445218c005f07ea3ded73600a4e44
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45728
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This sort of code breaks config.{allowBroken, allowUnsupportedSystem} =
-true by making them do unpredictable things.
----
- nixos/modules/system/boot/kexec.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/system/boot/kexec.nix b/nixos/modules/system/boot/kexec.nix
-index 3e5d7b40f2c5..b95673d825b3 100644
---- a/nixos/modules/system/boot/kexec.nix
-+++ b/nixos/modules/system/boot/kexec.nix
-@@ -1,7 +1,7 @@
- { pkgs, lib, ... }:
- 
- {
--  config = lib.mkIf (pkgs.kexectools.meta.available) {
-+  config = lib.mkIf (lib.any (lib.meta.platformMatch pkgs.stdenv.hostPlatform) pkgs.kexectools.meta.platform) {
-     environment.systemPackages = [ pkgs.kexectools ];
- 
-     systemd.services."prepare-kexec" =
+Follow-up for #33523. Removed static uid/gid as proposed here (https://github.com/nixos/nixpkgs/pull/33523#issuecomment-372455264) and added support for loading custom scripts.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45728
+base-commit: d261df5fc15d41a4745e1f1482fd630d207d3f79
