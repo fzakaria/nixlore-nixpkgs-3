@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kcov: 35 -> 36
-Date: Wed, 29 Aug 2018 16:26:52 +0000
-Message-ID: <45755.c417016278@nixpkgs.nixlore.dev>
-In-Reply-To: <45755@nixpkgs.nixlore.dev>
-References: <45755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: fix the xkb search path
+Date: Wed, 29 Aug 2018 16:26:57 +0000
+Message-ID: <45752.c417016313@nixpkgs.nixlore.dev>
+In-Reply-To: <45752@nixpkgs.nixlore.dev>
+References: <45752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45755#issuecomment-417016278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45752#issuecomment-417016313
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45755&attempt_id=34612fe4-ff58-4f0c-8932-02707a72bcf6)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45752&attempt_id=aa05b8b2-e0b7-4055-b45f-05e0999aab00)
 
-Attempted: kcov
+The following builds were skipped because they don't evaluate on x86_64-darwin: xpra
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/f7bc87f53ki8w7pj2qp3xfy34hazvq2q-kcov-36
-shrinking /nix/store/f7bc87f53ki8w7pj2qp3xfy34hazvq2q-kcov-36/bin/kcov-system-daemon
-shrinking /nix/store/f7bc87f53ki8w7pj2qp3xfy34hazvq2q-kcov-36/bin/kcov
-gzipping man pages under /nix/store/f7bc87f53ki8w7pj2qp3xfy34hazvq2q-kcov-36/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/f7bc87f53ki8w7pj2qp3xfy34hazvq2q-kcov-36/bin
-patching script interpreter paths in /nix/store/f7bc87f53ki8w7pj2qp3xfy34hazvq2q-kcov-36
-checking for references to /build in /nix/store/f7bc87f53ki8w7pj2qp3xfy34hazvq2q-kcov-36...
-/nix/store/f7bc87f53ki8w7pj2qp3xfy34hazvq2q-kcov-36
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
