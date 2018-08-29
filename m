@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] [cpan2nix] perlPackages.CPANPerlReleases: 3.70 -> 3.74
-Date: Wed, 29 Aug 2018 18:55:39 +0000
-Message-ID: <45761.patch.9fa1b9e0d8b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] [cpan2nix] perlPackages.CpanelJSONXS: 4.04 -> 4.05
+Date: Wed, 29 Aug 2018 18:55:40 +0000
+Message-ID: <45761.patch.0ed9c00de0fb@nixpkgs.nixlore.dev>
 In-Reply-To: <45761@nixpkgs.nixlore.dev>
 References: <45761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45761/commits/9fa1b9e0d8b232792febc0a75751950421cf754d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45761/commits/0ed9c00de0fbb63c917be951377691296bd09924
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 5a455f9fc951..0046b3008728 100644
+index 0046b3008728..a80fdda4c7aa 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2870,10 +2870,10 @@ let
+@@ -2780,10 +2780,10 @@ let
    };
  
-   CPANPerlReleases = buildPerlPackage rec {
--    name = "CPAN-Perl-Releases-3.70";
-+    name = "CPAN-Perl-Releases-3.74";
+   CpanelJSONXS = buildPerlPackage rec {
+-    name = "Cpanel-JSON-XS-4.04";
++    name = "Cpanel-JSON-XS-4.05";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/B/BI/BINGOS/${name}.tar.gz";
--      sha256 = "1yv9gq3rzhccskmpd9nn2n8v8zc6r9rlq5x47l0yva29yfgqb16r";
-+      sha256 = "0qdh79fl38cyq9kp2g2s934gl1nn5jd88rgmqarqcmja8xhpfcp3";
+       url = "mirror://cpan/authors/id/R/RU/RURBAN/${name}.tar.gz";
+-      sha256 = "e128702a266b9a690bd3d380f726c229f9d6d795e8e206b9d32309d06825b2cd";
++      sha256 = "dd2b69265604ac6f18b47131565f712d55ed8df3b85f8f58f0c98cad17383663";
      };
      meta = {
-       homepage = https://github.com/bingos/cpan-perl-releases;
+       description = "CPanel fork of JSON::XS, fast and correct serializing";
