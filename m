@@ -1,33 +1,30 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/45] coccinelle: use OCaml 4.05
-Date: Wed, 29 Aug 2018 12:54:14 +0000
-Message-ID: <45747.patch.271af919e352@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/45] coq_8_6: use OCaml 4.05
+Date: Wed, 29 Aug 2018 12:54:15 +0000
+Message-ID: <45747.patch.9edd1875bc07@nixpkgs.nixlore.dev>
 In-Reply-To: <45747@nixpkgs.nixlore.dev>
 References: <45747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45747/commits/271af919e352c1a0d301fd364e1b5482701aff96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45747/commits/9edd1875bc07fae5d5ac7e5beb0d4d26b8ad191f
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/coq-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 519f695c039b..2d7672b77f63 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8089,7 +8089,9 @@ with pkgs;
-   # Does not actually depend on Qt 5
-   inherit (kdeFrameworks) extra-cmake-modules kapidox kdoctools;
- 
--  coccinelle = callPackage ../development/tools/misc/coccinelle { };
-+  coccinelle = callPackage ../development/tools/misc/coccinelle {
-+    ocamlPackages = ocaml-ng.ocamlPackages_4_05;
-+  };
- 
-   cpptest = callPackage ../development/libraries/cpptest { };
- 
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index 907c2eb0e27e..818f896048ba 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -70,6 +70,7 @@ in rec {
+     version = "8.5pl3";
+   };
+   coq_8_6 = callPackage ../applications/science/logic/coq {
++    ocamlPackages = ocamlPackages_4_05;
+     version = "8.6.1";
+   };
+   coq_8_7 = callPackage ../applications/science/logic/coq {
