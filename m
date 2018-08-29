@@ -1,27 +1,23 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] vulkan: 1.1.77.0 -> 1.1.82.1
-Date: Wed, 29 Aug 2018 10:42:33 +0000
-Message-ID: <45195.rc213628100@nixpkgs.nixlore.dev>
-In-Reply-To: <45195.rc212602802@nixpkgs.nixlore.dev>
-References: <45195@nixpkgs.nixlore.dev> <45195.rc212602802@nixpkgs.nixlore.dev>
+Date: Wed, 29 Aug 2018 10:43:32 +0000
+Message-ID: <45195.rc213628352@nixpkgs.nixlore.dev>
+In-Reply-To: <45195.rc213492102@nixpkgs.nixlore.dev>
+References: <45195@nixpkgs.nixlore.dev> <45195.rc213492102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45195#discussion_r213628100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45195#discussion_r213628352
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
-> @@ -2,13 +2,13 @@
-> [...]
+> diff --git a/pkgs/development/libraries/vulkan-headers/default.nix b/pkgs/development/libraries/vulkan-headers/default.nix
+> @@ -1,15 +1,15 @@
+>  { stdenv, fetchFromGitHub, cmake }:
 >  stdenv.mkDerivation rec {
->    name = "glslang-git-${version}";
-> -  version = "2018-06-21";
-> +  version = "2018-08-16";
->  
->    src = fetchFromGitHub {
-> -    owner = "KhronosGroup";
-> +    owner = "lenny-lunarg";
+>    name = "vulkan-headers-${version}";
+> -  version = "1.1.77.0";
+> +  version = "1.1.82.1";
 
-You can use the upstream url and `fetchpatch` then.
+Keeping `version` and `rev` in sync looks less confusing to me.
