@@ -1,17 +1,22 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't upgrade from 17.03
-Date: Wed, 29 Aug 2018 07:58:03 +0000
-Message-ID: <45685.c416861461@nixpkgs.nixlore.dev>
-In-Reply-To: <45685@nixpkgs.nixlore.dev>
-References: <45685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pywatchman: 1.3.0 -> 1.4.1
+Date: Wed, 29 Aug 2018 07:59:39 +0000
+Message-ID: <45732.rc213579753@nixpkgs.nixlore.dev>
+In-Reply-To: <45732.patch.58db095c86d3@nixpkgs.nixlore.dev>
+References: <45732@nixpkgs.nixlore.dev> <45732.patch.58db095c86d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45685#issuecomment-416861461
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45732#discussion_r213579753
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For people of the future: The problem is that the version of nix in 17.03 (1.11.14) is unable to parse the nixpkgs of 18.03 due to subtle changes to the language.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4431,17 +4431,15 @@ in {
+>  
+>    pywatchman = buildPythonPackage rec {
 
-1.11.14 can however parse the nixpkgs of 17.09 which has nix 1.11.16, which in turn is also able to parse nixpkgs in 18.03
+We are moving Python expressions out of `pkgs/top-level/python-packages.nix` into `pkgs/development/python-modules/<module>/default.nix`.
+
+Please move the expression there, and call it from `pkgs/top-level/python-packages.nix` using `callPackage ../development/python-modules/<package> { };`.
