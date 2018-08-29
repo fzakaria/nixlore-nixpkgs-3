@@ -1,17 +1,24 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sphinx-jinja: 0.2.1 -> 1.1.0, Python 3 support
-Date: Wed, 29 Aug 2018 19:11:07 +0000
-Message-ID: <45763.c417070841@nixpkgs.nixlore.dev>
-In-Reply-To: <45763@nixpkgs.nixlore.dev>
-References: <45763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Remove meta.available checks
+Date: Wed, 29 Aug 2018 19:11:20 +0000
+Message-ID: <45727.rc213800562@nixpkgs.nixlore.dev>
+In-Reply-To: <45727.patch.c4c6df7f58e3@nixpkgs.nixlore.dev>
+References: <45727@nixpkgs.nixlore.dev> <45727.patch.c4c6df7f58e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45763#issuecomment-417070841
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45727#discussion_r213800562
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also there is an issue where a UTF-8 file is read in the tests without specifying a codec, which requires the locale to be set to UTF-8.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -11,8 +11,8 @@
+>  , hostPlatform
+>  , buildPackages
+>  , withSelinux ? false, libselinux
+> -, withLibseccomp ? libseccomp.meta.available, libseccomp
+> -, withKexectools ? kexectools.meta.available, kexectools
+> +, withLibseccomp ? !stdenv.hostPlatform.isRiscV, libseccomp
 
-That's described in the Nixpkgs manual.
+As mentioned in my comment, I think this can be replaced with ```any (x: x == stdenv.system) libseccomp.meta.platforms```. This avoids the ```allowBroken``` issue while also making it more reusable for other platforms.
