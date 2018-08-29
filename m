@@ -1,23 +1,31 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Measure phase metrics in stdenv
-Date: Wed, 29 Aug 2018 14:53:15 +0000
-Message-ID: <45744.rc213711045@nixpkgs.nixlore.dev>
-In-Reply-To: <45744.patch.c14f5dd48422@nixpkgs.nixlore.dev>
-References: <45744@nixpkgs.nixlore.dev> <45744.patch.c14f5dd48422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hhvm: mark as broken
+Date: Wed, 29 Aug 2018 14:57:49 +0000
+Message-ID: <45745.c416985017@nixpkgs.nixlore.dev>
+In-Reply-To: <45745@nixpkgs.nixlore.dev>
+References: <45745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45744#discussion_r213711045
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45745#issuecomment-416985017
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -1012,7 +1030,7 @@ buildPhase() {
->          )
->  
->          echoCmd 'build flags' "${flagsArray[@]}"
-> -        make ${makefile:+-f $makefile} "${flagsArray[@]}"
-> +        performance-metrics "build" make ${makefile:+-f $makefile} "${flagsArray[@]}"
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45745&attempt_id=67cc670d-2967-4e32-b9c3-d357b04fae9b)
 
-Is this and the other calls to `performance-metrics` actually needed given that the duration of the phase is already tracked? The overhead of the phase is probably neglible.
+The following builds were skipped because they don't evaluate on x86_64-linux: hhvm
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
