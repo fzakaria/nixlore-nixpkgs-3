@@ -1,31 +1,43 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pango:_1.42.1_=E2=86=92_1.42.4?=
-Date: Wed, 29 Aug 2018 20:56:34 +0000
-Message-ID: <45764.c417103002@nixpkgs.nixlore.dev>
-In-Reply-To: <45764@nixpkgs.nixlore.dev>
-References: <45764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Remove meta.available checks
+Date: Wed, 29 Aug 2018 21:01:07 +0000
+Message-ID: <45727.c417104467@nixpkgs.nixlore.dev>
+In-Reply-To: <45727@nixpkgs.nixlore.dev>
+References: <45727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45764#issuecomment-417103002
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45727#issuecomment-417104467
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45764&attempt_id=c9de835c-b5b1-463a-9719-351539afbcb6)
+@Ericson2314
 
-Attempted: pango
+> anything is better than `null`
 
-Partial log (click to expand)
+Oops, I missed those while skimmind through the thing. I wholeheartedly agree that no new `null`s should be introduced into package arguments. Those are cancer.
+
+@matthewbauer
+
+>> Since there's a demand now, let's just implement `meta.supported`.
+>
+> I think that's a bad idea. It doesn't make sense to put these things in meta in the first place. Let's just use ```any (x: x == stdenv.system) pkg.meta.platforms```. ```meta``` should avoid calculated values as much as possible.
+
+It's lazy, though, so I don't think this argument works out. It might even be more efficient to keep it there, since nix does no common expression elimination itself. That needs to be measured, thought, I have no idea if one new thunk in `meta` would cost more than some `n` reevaluations of `any (x: x == stdenv.system) pkg.meta.platforms`.
+
+@dezgeg
+
+> With all that said, I got the impression from the people commenting on this (including me) that code of the form `any (x: /* something here */) libseccomp.meta.platforms` (or an equivalent helper function) would be either equivalent or better compared to `libseccomp.meta.available`.
+
+I agree. I think that binding that expression to `meta.supported` would be cleaner, but I'm inclined to yield to a helper function like
+
 ```
-shrinking /nix/store/p8fcljdqdm1i5qsgz2hkrrh7wbzqz57n-pango-1.42.4/lib/libpango-1.0.so.0.4200.3
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/p8fcljdqdm1i5qsgz2hkrrh7wbzqz57n-pango-1.42.4/lib  /nix/store/p8fcljdqdm1i5qsgz2hkrrh7wbzqz57n-pango-1.42.4/libexec
-patching script interpreter paths in /nix/store/p8fcljdqdm1i5qsgz2hkrrh7wbzqz57n-pango-1.42.4
-checking for references to /build in /nix/store/p8fcljdqdm1i5qsgz2hkrrh7wbzqz57n-pango-1.42.4...
-shrinking RPATHs of ELF executables and libraries in /nix/store/mvvr12dqp4kn4xqymymsc3g8qms5dayj-pango-1.42.4-devdoc
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/mvvr12dqp4kn4xqymymsc3g8qms5dayj-pango-1.42.4-devdoc
-checking for references to /build in /nix/store/mvvr12dqp4kn4xqymymsc3g8qms5dayj-pango-1.42.4-devdoc...
-/nix/store/cv9jmav4hgd9w8hr425fwhclymscw2yh-pango-1.42.4-bin
+withLibseccomp ? lib.isSupportedOnTheHostPlatform libseccomp
 ```
+
+(with a better name that eludes me ATM).
+
+--
+
+Thinking some more about this, I'm pretty sure that doing the `meta.supported` thing will make memory consumption go up a little, so a helper function is probably a better choice, considering current problems with #38635.
