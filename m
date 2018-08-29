@@ -1,17 +1,22 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install NixOS with systemd-boot
-Date: Wed, 29 Aug 2018 00:22:33 +0000
-Message-ID: <45032.c416782446@nixpkgs.nixlore.dev>
-In-Reply-To: <45032@nixpkgs.nixlore.dev>
-References: <45032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: set broadcast address
+Date: Wed, 29 Aug 2018 05:47:56 +0000
+Message-ID: <45003.rc213551068@nixpkgs.nixlore.dev>
+In-Reply-To: <45003.patch.74633687703f@nixpkgs.nixlore.dev>
+References: <45003@nixpkgs.nixlore.dev> <45003.patch.74633687703f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45032#issuecomment-416782446
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45003#discussion_r213551068
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm glad you got it working by using Grub. It's interesting systemd-boot didn't work for you.
+> diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
+> @@ -183,14 +183,15 @@ let
+>                  ${flip concatMapStrings ips (ip:
+>                    let
+>                      cidr = "${ip.address}/${toString ip.prefixLength}";
+> +                    brd = if ip ? broadcast then (if ip.broadcast == null then "brd +" else "brd ${ip.broadcast}") else "";
 
-Note, you forgot to enable the swap LV prior to running `nixos-generate-config`, which is why `swapDevices = [ ]` is an empty list in your `hardware-configuration.nix`. It's an easy fix, just boot the system, use `swapon` to enable your swap LV, run `nixos-generate-config` again, and finally `nixos-rebuild switch`.
+As you set a default value you can be sure that the `broadcast` option exists. You can remove the outer `if` here.
