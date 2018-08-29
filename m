@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hhvm: mark as broken
-Date: Wed, 29 Aug 2018 12:51:01 +0000
-Message-ID: <45745.c416940929@nixpkgs.nixlore.dev>
+Date: Wed, 29 Aug 2018 12:51:02 +0000
+Message-ID: <45745.c416940933@nixpkgs.nixlore.dev>
 In-Reply-To: <45745@nixpkgs.nixlore.dev>
 References: <45745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45745#issuecomment-416940929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45745#issuecomment-416940933
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45745&attempt_id=4174f536-da35-4a32-9c31-34d32fd7facd)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45745&attempt_id=2e9846b1-d45f-4284-8e66-72c6c339c52f)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: hhvm
+The following builds were skipped because they don't evaluate on aarch64-linux: hhvm
 
 Partial log (click to expand)
 ```
