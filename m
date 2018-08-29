@@ -1,15 +1,15 @@
-From: "S-NA" <S-NA@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs/nixos/modules/system/boot/stage-1-init.sh tries to find fsck when its a nilfs2 filesystem
-Date: Fri, 24 Aug 2018 18:50:43 +0000
-Message-ID: <41458.c415849711@nixpkgs.nixlore.dev>
-In-Reply-To: <41458@nixpkgs.nixlore.dev>
-References: <41458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nfs-utils: 2.1.1 -> 2.3.2
+Date: Wed, 29 Aug 2018 13:03:18 +0000
+Message-ID: <41285.c416944580@nixpkgs.nixlore.dev>
+In-Reply-To: <41285@nixpkgs.nixlore.dev>
+References: <41285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41458#issuecomment-415849711
-X-GitHub-Login: S-NA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41285#issuecomment-416944580
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be closed due to the fix landing in ee4bb94.
+closed in favor of #45748
