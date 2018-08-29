@@ -1,34 +1,29 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hhvm: mark as broken
-Date: Wed, 29 Aug 2018 12:37:26 +0000
-Message-ID: <45745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hhvm: mark as broken
+Date: Wed, 29 Aug 2018 12:37:27 +0000
+Message-ID: <45745.patch.f23c7658271e@nixpkgs.nixlore.dev>
+In-Reply-To: <45745@nixpkgs.nixlore.dev>
+References: <45745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45745/commits/f23c7658271e83d3ba903c8bd9655737ee959b39
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#43911
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/hhvm/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45745
-base-commit: eecfebdcd35e881dec7992d9e1adc1e62acc8696
+diff --git a/pkgs/development/compilers/hhvm/default.nix b/pkgs/development/compilers/hhvm/default.nix
+index 749e4125a0b3..010dacd0c71a 100644
+--- a/pkgs/development/compilers/hhvm/default.nix
++++ b/pkgs/development/compilers/hhvm/default.nix
+@@ -63,5 +63,6 @@ stdenv.mkDerivation rec {
+     license     = "PHP/Zend";
+     platforms   = [ "x86_64-linux" ];
+     maintainers = [ stdenv.lib.maintainers.thoughtpolice ];
++    broken = true; # Since 2018-04-21, see https://hydra.nixos.org/build/73059373
+   };
+ }
