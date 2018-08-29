@@ -1,25 +1,17 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Measure phase metrics in stdenv
-Date: Wed, 29 Aug 2018 14:22:20 +0000
-Message-ID: <45744.rc213697635@nixpkgs.nixlore.dev>
-In-Reply-To: <45744.patch.c14f5dd48422@nixpkgs.nixlore.dev>
-References: <45744@nixpkgs.nixlore.dev> <45744.patch.c14f5dd48422@nixpkgs.nixlore.dev>
+Date: Wed, 29 Aug 2018 14:26:30 +0000
+Message-ID: <45744.c416973442@nixpkgs.nixlore.dev>
+In-Reply-To: <45744@nixpkgs.nixlore.dev>
+References: <45744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45744#discussion_r213697635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45744#issuecomment-416973442
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -1280,6 +1299,11 @@ genericBuild() {
->          if [ "$curPhase" = unpackPhase ]; then
->              cd "${sourceRoot:-.}"
->          fi
-> +        phase_end_time=$(date '+%s')
-> +        duration=$((phase_end_time - phase_start_time))
-> +        if [ -n "${enablePhaseMetrics:-}" ]; then
-> +            echo "time.$curPhase $duration" >> "$NIX_BUILD_TOP/metrics"
-
-Maybe set it to `time.$curPhase.user` or whichever of user/system/real is wall clock time, to be consistent with the other metrics emitted.
+1. this should probably be targeting the `staging` branch (cc @vcunat)
+2. "This is an optional parameter that most people won't want on most of the time." not sure that is really true, but I think it is smart to leave it off by default for now.
+3. cc @edolstra will Hydra be unhappy about an increase of metrics being created?
