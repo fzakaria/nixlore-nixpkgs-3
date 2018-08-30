@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/41] python: absl-py: 0.4.0 -> 0.4.1
-Date: Thu, 30 Aug 2018 15:58:10 +0000
-Message-ID: <45792.patch.4e937230788c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/41] python: aws-adfs: 0.12.0 -> 0.12.1
+Date: Thu, 30 Aug 2018 15:58:11 +0000
+Message-ID: <45792.patch.5bdb67a636f0@nixpkgs.nixlore.dev>
 In-Reply-To: <45792@nixpkgs.nixlore.dev>
 References: <45792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45792/commits/4e937230788c1d285d767eac54b7a6218499ac93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45792/commits/5bdb67a636f0c49cc4d9cfee7fdfe70d274d9cac
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/absl-py/default.nix | 4 ++--
+ pkgs/development/python-modules/aws-adfs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/absl-py/default.nix b/pkgs/development/python-modules/absl-py/default.nix
-index 17a0240f7e8c..a087eaeca834 100644
---- a/pkgs/development/python-modules/absl-py/default.nix
-+++ b/pkgs/development/python-modules/absl-py/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/aws-adfs/default.nix b/pkgs/development/python-modules/aws-adfs/default.nix
+index c42ad6f1d6c9..bce64a635e37 100644
+--- a/pkgs/development/python-modules/aws-adfs/default.nix
++++ b/pkgs/development/python-modules/aws-adfs/default.nix
+@@ -2,12 +2,12 @@
+ , pytest, pytestrunner, pytestcov, mock, glibcLocales, lxml, boto3, requests, click, configparser }:
  
  buildPythonPackage rec {
-   pname = "absl-py";
--  version = "0.4.0";
-+  version = "0.4.1";
+-  version = "0.12.0";
++  version = "0.12.1";
+   pname = "aws-adfs";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "932e6acb1a57bdcfb784a1ce6ad46a2f50b89d355a5619ed6df60db1414173d2";
-+    sha256 = "1e6e70506fb4d867cf269af7bcc27b744c36bbc4c516f0f8ccf2039956deea72";
+-    sha256 = "1cjrm61k6905dmhgrqyc5caxx5hbhj3sr6cx4r6sbdyz453i7pc6";
++    sha256 = "72725d7005252b96ccfa9719fe4beec2b86301bff894d4d97a50fc1d05393fd8";
    };
  
-   propagatedBuildInputs = [ six ];
+   # Relax version constraint
