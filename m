@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Fix neovim PYTHONPATH handling
-Date: Thu, 30 Aug 2018 07:35:30 +0000
-Message-ID: <43388.c417220022@nixpkgs.nixlore.dev>
+Date: Thu, 30 Aug 2018 07:35:52 +0000
+Message-ID: <43388.c417220110@nixpkgs.nixlore.dev>
 In-Reply-To: <43388@nixpkgs.nixlore.dev>
 References: <43388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43388#issuecomment-417220022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43388#issuecomment-417220110
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43388&attempt_id=9c658e6d-7574-43e5-b805-5f1b3cb5d749)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.43388&attempt_id=9560f419-375a-4a11-8005-857ca3b9e58d)
 
 Attempted: vimPlugins.ensime-vim, neovim-qt
 
 Partial log (click to expand)
 ```
-        [C]: in function 'match'
-        /build/source/src/nvim/generators/gen_declarations.lua:255: in main chunk
-        [C]: at 0x00405660
-make[2]: *** [src/nvim/CMakeFiles/nvim.dir/build.make:379: src/nvim/auto/ex_cmds.c.generated.h] Error 1
-make[1]: *** [CMakeFiles/Makefile2:2865: src/nvim/CMakeFiles/nvim.dir/all] Error 2
-make: *** [Makefile:152: all] Error 2
-builder for '/nix/store/8wlprfis36fzvqd5a8shbxi0rp6qrshv-neovim-unwrapped-0.3.1.drv' failed with exit code 2
-cannot build derivation '/nix/store/a1b5hvm78zx5d1k5vcnkv3dq6cxihc1x-neovim-0.3.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/4292n7x7fwqgp2g0qhx9pav86wjd30av-neovim-qt-0.2.9.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/4292n7x7fwqgp2g0qhx9pav86wjd30av-neovim-qt-0.2.9.drv' failed
+-- Installing: /nix/store/5gbxqi5lqxkv4srr9qx62a38l43jsk7q-neovim-qt-0.2.9/bin/nvim-qt.app/Contents/Resources/runtime/doc/nvim_gui_shim.txt
+-- Installing: /nix/store/5gbxqi5lqxkv4srr9qx62a38l43jsk7q-neovim-qt-0.2.9/bin/nvim-qt.app/Contents/Resources/runtime/doc/tags
+-- Installing: /nix/store/5gbxqi5lqxkv4srr9qx62a38l43jsk7q-neovim-qt-0.2.9/bin/nvim-qt.app/Contents/Resources/neovim.icns
+-- Installing: /nix/store/5gbxqi5lqxkv4srr9qx62a38l43jsk7q-neovim-qt-0.2.9/bin/nvim-qt.app/Contents/Info.plist
+post-installation fixup
+strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/5gbxqi5lqxkv4srr9qx62a38l43jsk7q-neovim-qt-0.2.9
+postPatchMkspecs
+/nix/store/ignjgbp7yypzvxz3iq6g4wrdj43i3fqs-vimplugin-ensime-vim-2018-04-21
+/nix/store/5gbxqi5lqxkv4srr9qx62a38l43jsk7q-neovim-qt-0.2.9
 ```
