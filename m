@@ -1,30 +1,32 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] perl: Text-Unaccent: fixup build
-Date: Thu, 30 Aug 2018 01:12:10 +0000
-Message-ID: <45768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] perl: Text-Unaccent: fixup build
+Date: Thu, 30 Aug 2018 01:12:11 +0000
+Message-ID: <45768.patch.41f17aab20cf@nixpkgs.nixlore.dev>
+In-Reply-To: <45768@nixpkgs.nixlore.dev>
+References: <45768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45768/commits/41f17aab20cf4f6cee97404b67da2321b255893b
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 workaround as mentioned at https://rt.cpan.org/Public/Bug/Display.html?id=124815
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/45768
-base-commit: 16b3217148b02ad5a2149b500dbfcfa08d7b46d7
+ pkgs/top-level/perl-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 5add53c0dc24..5310464d9640 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -16575,6 +16575,8 @@ let
+       url = mirror://cpan/authors/id/L/LD/LDACHARY/Text-Unaccent-1.08.tar.gz;
+       sha256 = "0avk50kia78kxryh2whmaj5l18q2wvmkdyqyjsf6kwr4kgy6x3i7";
+     };
++    # https://rt.cpan.org/Public/Bug/Display.html?id=124815
++    NIX_CFLAGS_COMPILE = [ "-DHAS_VPRINTF" ];
+     meta = {
+       maintainers = with maintainers; [ ];
+       platforms   = stdenv.lib.platforms.unix;
