@@ -1,15 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improve organization of PHP ecosystem
-Date: Thu, 16 Aug 2018 02:22:37 +0000
-Message-ID: <24432.c413402547@nixpkgs.nixlore.dev>
-In-Reply-To: <24432@nixpkgs.nixlore.dev>
-References: <24432@nixpkgs.nixlore.dev>
+Subject: Re: Handle "eager NixOS options" differently
+Date: Thu, 30 Aug 2018 14:37:38 +0000
+Message-ID: <24167.c417342932@nixpkgs.nixlore.dev>
+In-Reply-To: <24167@nixpkgs.nixlore.dev>
+References: <24167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24432#issuecomment-413402547
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24167#issuecomment-417342932
+X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should also be clarified why PHP extensions are called PHP packages, but most PHP packages (from the PHP community) are not available in Nixpkgs. I think eventually language-specific package sets should be abstracted out of nixpkgs and be brought in as overlays or something else.
+@vcunat That won't be enough for cases where we changed e.g. binary caches or network settings, because then we want to first build a partial configuration that sets only the right binary caches/network settings, and then rebuild the whole configuration with those new settings enabled.
