@@ -1,25 +1,31 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Remove meta.available checks
-Date: Thu, 30 Aug 2018 16:14:36 +0000
-Message-ID: <45727.c417377183@nixpkgs.nixlore.dev>
-In-Reply-To: <45727@nixpkgs.nixlore.dev>
-References: <45727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urh: 2.2.3 -> 2.2.4
+Date: Thu, 30 Aug 2018 16:15:16 +0000
+Message-ID: <45793.c417377392@nixpkgs.nixlore.dev>
+In-Reply-To: <45793@nixpkgs.nixlore.dev>
+References: <45793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45727#issuecomment-417377183
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45793#issuecomment-417377392
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->> I cannot know if that workaround can be removed safely (without potentially breaking some other system) or not without digging into the definition of libseccomp.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45793&attempt_id=178fc57a-6fb3-4b3f-9cad-e42e4aacd0f1)
 
-> Ah, I think this is the core of the misunderstanding. Read this as is "it is always permitted to build without libseccomp, but it is enabled by default on a best-effort basis".
+The following builds were skipped because they don't evaluate on x86_64-darwin: urh
 
-No. I repeat: the fact that libseccomp was made optional on Linux is only due to libseccomp not having support for RISC-V yet. It is a workaround. Once libseccomp gains support for RISC-V, the code for the workaround should be dropped entirely, since it is no longer needed. `withSeccomp` should not be a function parameter to `nix` at all, it wasn't initially and I don't know why c37b93bd52f3f5a0dd6ba2a41823c56e7f31f71e added it as a parameter. 
+Partial log (click to expand)
+```
 
-@LnL7,
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
 
-> libseccomp isn't required on linux, I have an arm box where I disabled that because because it didn't work. 
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
 
-I suppose by "it doesn't work" you mean Nix builds fail at runtime due to some ancient kernel which lacks support for it?  But that doesn't affect building Nix, right? All you need is the runtime configuration switch you mentioned?
+
+```
