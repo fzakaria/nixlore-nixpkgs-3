@@ -1,37 +1,37 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] perf-tools: add license
-Date: Thu, 30 Aug 2018 20:11:05 +0000
-Message-ID: <45808.patch.74470d51c387@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] rfkill: add license
+Date: Thu, 30 Aug 2018 20:11:06 +0000
+Message-ID: <45808.patch.a5dd0609b3d4@nixpkgs.nixlore.dev>
 In-Reply-To: <45808@nixpkgs.nixlore.dev>
 References: <45808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45808/commits/74470d51c3875a6459ca66014ec7760998cdd79e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45808/commits/a5dd0609b3d4587cc3ccd2f071eaa0ef3cd01bf0
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/perf-tools/default.nix | 7 ++++---
+ pkgs/os-specific/linux/rfkill/default.nix | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/perf-tools/default.nix b/pkgs/os-specific/linux/perf-tools/default.nix
-index 31f86965ee8d..ee12251ae5e3 100644
---- a/pkgs/os-specific/linux/perf-tools/default.nix
-+++ b/pkgs/os-specific/linux/perf-tools/default.nix
-@@ -34,10 +34,11 @@ stdenv.mkDerivation {
-       mv $d/man $out/share/
-     '';
+diff --git a/pkgs/os-specific/linux/rfkill/default.nix b/pkgs/os-specific/linux/rfkill/default.nix
+index 48be4fbc3438..6b6bef29cc36 100644
+--- a/pkgs/os-specific/linux/rfkill/default.nix
++++ b/pkgs/os-specific/linux/rfkill/default.nix
+@@ -10,10 +10,11 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = "PREFIX=$(out)";
  
 -  meta = {
--    platforms = lib.platforms.linux;
 +  meta = with stdenv.lib; {
+     homepage = http://wireless.kernel.org/en/users/Documentation/rfkill;
+     description = "A tool to query, enable and disable wireless devices";
+-    platforms = stdenv.lib.platforms.linux;
+-    maintainers = [ stdenv.lib.maintainers.eelco ];
 +    platforms = platforms.linux;
-     homepage = https://github.com/brendangregg/perf-tools;
-     description = "Performance analysis tools based on Linux perf_events (aka perf) and ftrace";
--    maintainers = [ lib.maintainers.eelco ];
 +    maintainers = [ maintainers.eelco ];
-+    license = licenses.gpl2;
++    license = licenses.isc;
    };
  }
