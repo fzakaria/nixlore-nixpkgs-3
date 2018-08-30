@@ -1,17 +1,17 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/shells: Avoid overriding the environment for other child shells
-Date: Thu, 30 Aug 2018 13:32:22 +0000
-Message-ID: <45784.c417320520@nixpkgs.nixlore.dev>
-In-Reply-To: <45784@nixpkgs.nixlore.dev>
-References: <45784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Nix minimal version: 1.11 -> 2.0
+Date: Thu, 30 Aug 2018 13:42:19 +0000
+Message-ID: <45779.c417323726@nixpkgs.nixlore.dev>
+In-Reply-To: <45779@nixpkgs.nixlore.dev>
+References: <45779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45784#issuecomment-417320520
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45779#issuecomment-417323726
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What if someone wants to `. /etc/profile` after upgrading?
+@GrahamcOfBorg eval
 
-Everything would stay as it was before this PR as it sets `__ETC_PROFILE_SOURCED=1`.
+~DO NOT MERGE even if this passes!~ good to go!
