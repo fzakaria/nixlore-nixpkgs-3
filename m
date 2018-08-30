@@ -1,30 +1,15 @@
-From: "mfossen" <mfossen@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: enabling systemd.network leads to "cannot compare an integer with a string"
-Date: Thu, 30 Aug 2018 00:11:45 +0000
-Message-ID: <45724.c417148167@nixpkgs.nixlore.dev>
-In-Reply-To: <45724@nixpkgs.nixlore.dev>
-References: <45724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcov: 35 -> 36
+Date: Thu, 30 Aug 2018 00:32:30 +0000
+Message-ID: <45755.c417151386@nixpkgs.nixlore.dev>
+In-Reply-To: <45755@nixpkgs.nixlore.dev>
+References: <45755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45724#issuecomment-417148167
-X-GitHub-Login: mfossen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45755#issuecomment-417151386
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sure, full lines I had that were working prior to upgrading the other day:
-```
-  systemd.network = {                                                                       
-    enable = true;                                                   
-    links = {                                 
-      enp4s0 = {                                                                             
-        enable = true;                                                                       
-        linkConfig = { WakeOnLan="magic" ; };                                                
-      };                                                
-    };                                                                                      
-  };                                                  
-  services.wakeonlan.interfaces = [{                                                        
-    interface = "enp4s0";                 
-    method = "magicpacket";                                                   
-  } ]; 
-```
+Oh wow.
