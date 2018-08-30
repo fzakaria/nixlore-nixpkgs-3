@@ -1,23 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Gstreamer: 1.14.0 -> 1.14.2
-Date: Thu, 30 Aug 2018 13:13:50 +0000
-Message-ID: <45776.rc214024812@nixpkgs.nixlore.dev>
-In-Reply-To: <45776.patch.3947c7b2a4ee@nixpkgs.nixlore.dev>
-References: <45776@nixpkgs.nixlore.dev> <45776.patch.3947c7b2a4ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Nix minimal version: 1.11 -> 2.0
+Date: Thu, 30 Aug 2018 13:16:23 +0000
+Message-ID: <45779.c417315372@nixpkgs.nixlore.dev>
+In-Reply-To: <45779@nixpkgs.nixlore.dev>
+References: <45779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45776#discussion_r214024812
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45779#issuecomment-417315372
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/vaapi/default.nix b/pkgs/development/libraries/gstreamer/vaapi/default.nix
-> @@ -5,7 +5,7 @@
->  
->  stdenv.mkDerivation rec {
->    name = "gst-vaapi-${version}";
-> -  version = "1.14.0";
-> +  version = "1.14.2";
+Yay!
 
-The hash also needs an update.
+But: While nix upgrade-nix *should* be a good answer, I think it's pretty dangerous to advertise its existence as long as https://github.com/NixOS/nix/issues/2175 exists.
