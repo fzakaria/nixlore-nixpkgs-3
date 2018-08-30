@@ -1,33 +1,31 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "Nadrieril" <nadrieril@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/usbguard: ensure the audit log file can be created
-Date: Thu, 30 Aug 2018 20:57:56 +0000
-Message-ID: <45811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/usbguard: disable debug output
+Date: Thu, 30 Aug 2018 20:57:57 +0000
+Message-ID: <45811.patch.08148a746a47@nixpkgs.nixlore.dev>
+In-Reply-To: <45811@nixpkgs.nixlore.dev>
+References: <45811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45811/commits/08148a746a47bd1a6888485226a5b55bb2754549
 X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Since version 0.7.3, usbguard-daemon won't start if the file cannot be opened.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/security/usbguard.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45811
-base-commit: 94f71d800db2ef7afb9fc8dad9e9aa503bfa2941
+diff --git a/nixos/modules/services/security/usbguard.nix b/nixos/modules/services/security/usbguard.nix
+index 5d469cabe2cb..48950fe4c227 100644
+--- a/nixos/modules/services/security/usbguard.nix
++++ b/nixos/modules/services/security/usbguard.nix
+@@ -192,7 +192,7 @@ in {
+ 
+       serviceConfig = {
+         Type = "simple";
+-        ExecStart = ''${pkgs.usbguard}/bin/usbguard-daemon -P -d -k -c ${daemonConfFile}'';
++        ExecStart = ''${pkgs.usbguard}/bin/usbguard-daemon -P -k -c ${daemonConfFile}'';
+         Restart = "on-failure";
+       };
+     };
