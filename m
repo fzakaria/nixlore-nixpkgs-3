@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencolorio: use system lcms2 on aarch64
-Date: Thu, 30 Aug 2018 07:38:57 +0000
-Message-ID: <45682.rc213930843@nixpkgs.nixlore.dev>
-In-Reply-To: <45682.rc213923082@nixpkgs.nixlore.dev>
-References: <45682@nixpkgs.nixlore.dev> <45682.rc213923082@nixpkgs.nixlore.dev>
+Subject: Re: enabling systemd.network leads to "cannot compare an integer with a string"
+Date: Thu, 30 Aug 2018 07:40:14 +0000
+Message-ID: <45724.c417221298@nixpkgs.nixlore.dev>
+In-Reply-To: <45724@nixpkgs.nixlore.dev>
+References: <45724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45682#discussion_r213930843
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45724#issuecomment-417221298
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencolorio/default.nix b/pkgs/development/libraries/opencolorio/default.nix
-> @@ -1,22 +1,36 @@
-> [...]
->  
-> -  buildInputs = [ cmake unzip ] ++ lib.optional stdenv.isDarwin boost;
-> +  # TODO: Investigate whether git can be dropped: It's only used to apply patches
-> +  nativeBuildInputs = [ cmake pkgconfig git ];
-> +
-> +  buildInputs = [ lcms2 tinyxml ] ++ optional stdenv.isDarwin boost;
-> +
-> +  CXXFLAGS = "-Wno-error=unused-function -Wno-error=deprecated-declarations";
-
-And could you also report the `-Werror` issue to uptream and add a comment with a link here.
+Is this fixed after? https://github.com/NixOS/nixpkgs/pull/45722/files
