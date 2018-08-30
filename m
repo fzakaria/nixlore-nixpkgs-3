@@ -1,25 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libircclient: 1.9 -> 1.10
-Date: Thu, 30 Aug 2018 22:19:21 +0000
-Message-ID: <45821.c417485742@nixpkgs.nixlore.dev>
+Date: Thu, 30 Aug 2018 22:19:24 +0000
+Message-ID: <45821.c417485755@nixpkgs.nixlore.dev>
 In-Reply-To: <45821@nixpkgs.nixlore.dev>
 References: <45821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45821#issuecomment-417485742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45821#issuecomment-417485755
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45821&attempt_id=fd461733-4da5-4b43-bb6d-a092cb7ba0b5)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45821&attempt_id=6552dc15-53a7-43e9-bad7-6a343b77de8b)
 
-The following builds were skipped because they don't evaluate on x86_64-linux: libircclient
+Attempted: libircclient
 
 Partial log (click to expand)
 ```
-Cannot nix-instantiate `libircclient' because:
-GC Warning: Failed to expand heap by 10737418240 bytes
-Can't start up: not enough memory
-
+shrinking /nix/store/nvbhqm21f1gixr41fj62nyd9n7l8x9p0-libircclient-1.10/lib/libircclient.so.1
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/nvbhqm21f1gixr41fj62nyd9n7l8x9p0-libircclient-1.10/lib
+patching script interpreter paths in /nix/store/nvbhqm21f1gixr41fj62nyd9n7l8x9p0-libircclient-1.10
+checking for references to /build in /nix/store/nvbhqm21f1gixr41fj62nyd9n7l8x9p0-libircclient-1.10...
+shrinking RPATHs of ELF executables and libraries in /nix/store/z2wg3r5h03jmmf9h2a1d13q8cxzqrbw7-libircclient-1.10-dev
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/z2wg3r5h03jmmf9h2a1d13q8cxzqrbw7-libircclient-1.10-dev
+checking for references to /build in /nix/store/z2wg3r5h03jmmf9h2a1d13q8cxzqrbw7-libircclient-1.10-dev...
+/nix/store/nvbhqm21f1gixr41fj62nyd9n7l8x9p0-libircclient-1.10
 ```
