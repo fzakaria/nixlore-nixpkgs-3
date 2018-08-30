@@ -1,34 +1,34 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/dhcpcd: Expose less information to servers
-Date: Thu, 30 Aug 2018 21:15:58 +0000
-Message-ID: <45813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/dhcpcd: Expose less information to servers
+Date: Thu, 30 Aug 2018 21:15:59 +0000
+Message-ID: <45813.patch.21fdc460361e@nixpkgs.nixlore.dev>
+In-Reply-To: <45813@nixpkgs.nixlore.dev>
+References: <45813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45813/commits/21fdc460361e60daced9271f0a50ccb5fdea22de
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-dhcpcd exposes a lot of information which is IMO not necessary and a possible security risk because of exposed version numbers.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/dhcpcd.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45813
-base-commit: 94f71d800db2ef7afb9fc8dad9e9aa503bfa2941
+diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
+index efdbca5d52e8..568238dc5730 100644
+--- a/nixos/modules/services/networking/dhcpcd.nix
++++ b/nixos/modules/services/networking/dhcpcd.nix
+@@ -59,6 +59,11 @@ let
+       # Use the list of allowed interfaces if specified
+       ${optionalString (allowInterfaces != null) "allowinterfaces ${toString allowInterfaces}"}
+ 
++      # Expose less information to the DHCP server. The default is to send a string like
++      # dhcpcd-<version>:<os>:<machine>:<platform>
++      # This option keeps the vendor ID of the dhcpcd project and changes the string to "dhcpcd".
++      vendclass 40712 dhcpcd
++
+       ${cfg.extraConfig}
+     '';
+ 
