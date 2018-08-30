@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/41] python: aws-adfs: 0.12.0 -> 0.12.1
-Date: Thu, 30 Aug 2018 15:58:11 +0000
-Message-ID: <45792.patch.5bdb67a636f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/41] python: botocore: 1.11.1 -> 1.11.4
+Date: Thu, 30 Aug 2018 15:58:12 +0000
+Message-ID: <45792.patch.7b9d1f0a4c91@nixpkgs.nixlore.dev>
 In-Reply-To: <45792@nixpkgs.nixlore.dev>
 References: <45792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45792/commits/5bdb67a636f0c49cc4d9cfee7fdfe70d274d9cac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45792/commits/7b9d1f0a4c91fc5ee570f5a87c8022d54449ceaa
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aws-adfs/default.nix | 4 ++--
+ pkgs/development/python-modules/botocore/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aws-adfs/default.nix b/pkgs/development/python-modules/aws-adfs/default.nix
-index c42ad6f1d6c9..bce64a635e37 100644
---- a/pkgs/development/python-modules/aws-adfs/default.nix
-+++ b/pkgs/development/python-modules/aws-adfs/default.nix
-@@ -2,12 +2,12 @@
- , pytest, pytestrunner, pytestcov, mock, glibcLocales, lxml, boto3, requests, click, configparser }:
+diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
+index 32e527e8b676..40de7c384e5a 100644
+--- a/pkgs/development/python-modules/botocore/default.nix
++++ b/pkgs/development/python-modules/botocore/default.nix
+@@ -12,11 +12,11 @@
  
  buildPythonPackage rec {
--  version = "0.12.0";
-+  version = "0.12.1";
-   pname = "aws-adfs";
+   pname = "botocore";
+-  version = "1.11.1";
++  version = "1.11.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1cjrm61k6905dmhgrqyc5caxx5hbhj3sr6cx4r6sbdyz453i7pc6";
-+    sha256 = "72725d7005252b96ccfa9719fe4beec2b86301bff894d4d97a50fc1d05393fd8";
+-    sha256 = "5b2d2393c02a082d605dac13c1322c3c553a4d4cf23de7b48268ae7f4a105eb3";
++    sha256 = "284f25a67fa3470314ce78a53e57df8591549652ae31dce1097acefec195b694";
    };
  
-   # Relax version constraint
+   propagatedBuildInputs = [
