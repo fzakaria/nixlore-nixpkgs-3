@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerabilities in ghostscript and imagemagick
-Date: Thu, 30 Aug 2018 15:28:41 +0000
-Message-ID: <45458.c417361298@nixpkgs.nixlore.dev>
-In-Reply-To: <45458@nixpkgs.nixlore.dev>
-References: <45458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rpcbind: 0.2.4 -> 1.2.5
+Date: Thu, 30 Aug 2018 18:05:34 +0000
+Message-ID: <45154.c417413881@nixpkgs.nixlore.dev>
+In-Reply-To: <45154@nixpkgs.nixlore.dev>
+References: <45154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45458#issuecomment-417361298
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45154#issuecomment-417413881
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ghostscript-9.24-rc2 was released just a few moments ago, fixing some security stuff: https://git.ghostscript.com/?p=ghostpdl.git;a=blob;f=doc/News.htm;hb=ghostpdl-9.24rc2#l132  Hopefully it includes fix to this CVE and there will be a stable release with tarball within a couple days.
+Let's merge the `nfs-utils` bump in #45748 first and retry the tests then.
