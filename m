@@ -1,21 +1,34 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Remove meta.available checks
-Date: Thu, 30 Aug 2018 21:14:29 +0000
-Message-ID: <45727.c417469382@nixpkgs.nixlore.dev>
-In-Reply-To: <45727@nixpkgs.nixlore.dev>
-References: <45727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dhcpcd: Expose less information to servers
+Date: Thu, 30 Aug 2018 21:15:58 +0000
+Message-ID: <45813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45727#issuecomment-417469382
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45813
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Disabling something conditionally on a subset of platforms is something to be done as a last resort
+###### Motivation for this change
 
-Agreed.
+dhcpcd exposes a lot of information which is IMO not necessary and a possible security risk because of exposed version numbers.
 
-> If I find with `config.allowWhatever = true` that building package foo fails because a dependency libbar also doesn't compile on my platform, it tells me that the first thing I need to do is to fix libbar on my platform. And only if that fails, I can consider investigating whether libbar is optional, or alternatively give up and conclude that foo doesn't work on my platform. 
+###### Things done
 
-I don't think the facts you describe are that different from the current situation. To take your Cocoa UI x11 example, a package that so far only is expected to work on Linux might well make a bunch of such things unconditional. If this is an end application, rather than library, it's probably fairly likely, I think it's only practical to always consider the possibility that the dependency may not be needed. And this risk of "overly needed dependencies" is always there, whether one uses `meta.available` with  `config.allowWhatever = true`, or manual conditions or @matthewbauer's thing without: it's just simpler to right mandatory than conditional/optional dependencies.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45813
+base-commit: 94f71d800db2ef7afb9fc8dad9e9aa503bfa2941
