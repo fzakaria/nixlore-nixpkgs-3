@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "ian-ross" <ian-ross@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pytorch: 0.4.0 -> 0.4.1
-Date: Thu, 30 Aug 2018 15:30:30 +0000
-Message-ID: <45773.merged.1535643030@nixpkgs.nixlore.dev>
-In-Reply-To: <45773@nixpkgs.nixlore.dev>
-References: <45773@nixpkgs.nixlore.dev>
+Subject: Re: buildbot broken by pylint upgrade
+Date: Thu, 30 Aug 2018 15:31:16 +0000
+Message-ID: <45782.c417362315@nixpkgs.nixlore.dev>
+In-Reply-To: <45782@nixpkgs.nixlore.dev>
+References: <45782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45773
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45782#issuecomment-417362315
+X-GitHub-Login: ian-ross
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c3514609b3b7d93a256f8255eaa7351fdfa940e.
+Wow.  That was an awesomely quick response.  Thanks, @dotlambda!
