@@ -1,31 +1,25 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lightdm: 1.26.0 -> 1.28.0
-Date: Thu, 30 Aug 2018 21:49:49 +0000
-Message-ID: <45817.c417478352@nixpkgs.nixlore.dev>
+Date: Thu, 30 Aug 2018 21:49:54 +0000
+Message-ID: <45817.c417478369@nixpkgs.nixlore.dev>
 In-Reply-To: <45817@nixpkgs.nixlore.dev>
 References: <45817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45817#issuecomment-417478352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45817#issuecomment-417478369
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45817&attempt_id=f0b85b70-42da-4529-8dfd-0a6674f96431)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45817&attempt_id=8bf49dbb-6475-45e1-b41e-6e5e2a7ba9fb)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: lightdm
+The following builds were skipped because they don't evaluate on x86_64-linux: lightdm
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
+Cannot nix-instantiate `lightdm' because:
+GC Warning: Failed to expand heap by 10737418240 bytes
+Can't start up: not enough memory
 
 ```
