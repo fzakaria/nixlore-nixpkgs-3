@@ -1,15 +1,27 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Nix minimal version: 1.11 -> 2.0
-Date: Thu, 30 Aug 2018 13:21:20 +0000
-Message-ID: <45779.c417316880@nixpkgs.nixlore.dev>
-In-Reply-To: <45779@nixpkgs.nixlore.dev>
-References: <45779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/shells: Avoid overriding the environment for other child shells
+Date: Thu, 30 Aug 2018 13:22:55 +0000
+Message-ID: <45784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45779#issuecomment-417316880
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45784
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat OK, just pointing the danger out. :) Hopefully fixed soon anyway.
+###### Motivation for this change
+
+An edited version of #44720.
+
+###### Things done
+
+- [X] It boots.
+- [X] bash and zsh in tty, pty and over ssh work.
+- [X] Checked fish.
+
+/cc @lnl7 @pxc @rnhmjoj from git-blame
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45784
+base-commit: 523a7c879fcc10de84ebc917a2e1915efc25375d
