@@ -1,103 +1,209 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/shells: avoid overriding the environment for child shells
-Date: Thu, 30 Aug 2018 13:22:56 +0000
-Message-ID: <45784.patch.d273db48c6e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/shells: fix indent everywhere
+Date: Thu, 30 Aug 2018 13:22:57 +0000
+Message-ID: <45784.patch.8952375b484e@nixpkgs.nixlore.dev>
 In-Reply-To: <45784@nixpkgs.nixlore.dev>
 References: <45784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45784/commits/d273db48c6e95d6547f02845f1921211f113c0c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45784/commits/8952375b484ecb65593be4e81fb8cc5ffde09428
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A shared exported guard `__NIXOS_SET_ENVIRONMENT_DONE` is introduced that can
-be used to prevent child shells from sourcing `system.build.setEnvironment`
-the second time.
-
-This fixes e.g. `nix run derivation` when run from e.g. ZSH through the console or
-ssh. Before this Bash would resource the common environment resetting the `PATH`
-environment variable.
-
-We also export `system.build.setEnvironment` to `/etc/set-environment` making it
-easy to reset the common environment with `. /etc/set-environment` when
-needed and to grep for environment variables in `/etc` (which was the
-motivation of #30418).
-
-This reverts changes made in b00a3fc6fd82834114771f2115a2b032f0ebfe29
-(the original #30418).
+to comply with `doc/coding-conventions.xml`
 ---
- nixos/modules/config/shells-environment.nix | 9 +++++++++
- nixos/modules/programs/bash/bash.nix        | 4 +++-
- nixos/modules/programs/fish.nix             | 4 +++-
- nixos/modules/programs/zsh/zsh.nix          | 4 +++-
- 4 files changed, 18 insertions(+), 3 deletions(-)
+ nixos/modules/config/shells-environment.nix | 18 +++++++++---------
+ nixos/modules/programs/bash/bash.nix        |  8 ++++----
+ nixos/modules/programs/fish.nix             | 15 +++++++--------
+ nixos/modules/programs/zsh/zsh.nix          | 10 +++++-----
+ 4 files changed, 25 insertions(+), 26 deletions(-)
 
 diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
-index 9dc4749b08d1..41b1b32768ff 100644
+index 41b1b32768ff..b6dcb9aed4e7 100644
 --- a/nixos/modules/config/shells-environment.nix
 +++ b/nixos/modules/config/shells-environment.nix
-@@ -162,8 +162,17 @@ in
-         /bin/sh
-       '';
+@@ -167,19 +167,19 @@ in
+     environment.etc."set-environment".source = config.system.build.setEnvironment;
  
-+    # For resetting environment with `. /etc/set-environment` when needed
-+    # and discoverability (see motivation of #30418).
-+    environment.etc."set-environment".source = config.system.build.setEnvironment;
-+
      system.build.setEnvironment = pkgs.writeText "set-environment"
-        ''
-+         # DO NOT EDIT -- this file has been generated automatically.
-+
-+         # Prevent this file from being sourced by child shells.
-+         export __NIXOS_SET_ENVIRONMENT_DONE=1
-+
-          ${exportedEnvVars}
+-       ''
+-         # DO NOT EDIT -- this file has been generated automatically.
++      ''
++        # DO NOT EDIT -- this file has been generated automatically.
  
-          ${cfg.extraInit}
+-         # Prevent this file from being sourced by child shells.
+-         export __NIXOS_SET_ENVIRONMENT_DONE=1
++        # Prevent this file from being sourced by child shells.
++        export __NIXOS_SET_ENVIRONMENT_DONE=1
+ 
+-         ${exportedEnvVars}
++        ${exportedEnvVars}
+ 
+-         ${cfg.extraInit}
++        ${cfg.extraInit}
+ 
+-         # ~/bin if it exists overrides other bin directories.
+-         export PATH="$HOME/bin:$PATH"
+-       '';
++        # ~/bin if it exists overrides other bin directories.
++        export PATH="$HOME/bin:$PATH"
++      '';
+ 
+     system.activationScripts.binsh = stringAfter [ "stdio" ]
+       ''
 diff --git a/nixos/modules/programs/bash/bash.nix b/nixos/modules/programs/bash/bash.nix
-index 69a1a482d074..e5f5c8d09438 100644
+index e5f5c8d09438..424e1506b4c5 100644
 --- a/nixos/modules/programs/bash/bash.nix
 +++ b/nixos/modules/programs/bash/bash.nix
-@@ -126,7 +126,9 @@ in
-     programs.bash = {
+@@ -168,11 +168,11 @@ in
  
-       shellInit = ''
--        ${config.system.build.setEnvironment.text}
-+        if [ -z "$__NIXOS_SET_ENVIRONMENT_DONE" ]; then
-+            . ${config.system.build.setEnvironment}
-+        fi
+         # Read system-wide modifications.
+         if test -f /etc/profile.local; then
+-          . /etc/profile.local
++            . /etc/profile.local
+         fi
  
-         ${cfge.shellInit}
+         if [ -n "''${BASH_VERSION:-}" ]; then
+-          . /etc/bashrc
++            . /etc/bashrc
+         fi
        '';
+ 
+@@ -193,12 +193,12 @@ in
+ 
+         # We are not always an interactive shell.
+         if [ -n "$PS1" ]; then
+-          ${cfg.interactiveShellInit}
++            ${cfg.interactiveShellInit}
+         fi
+ 
+         # Read system-wide modifications.
+         if test -f /etc/bashrc.local; then
+-          . /etc/bashrc.local
++            . /etc/bashrc.local
+         fi
+       '';
+ 
 diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
-index c8d94a47be28..40b3ff37289f 100644
+index 40b3ff37289f..c3f742acde2e 100644
 --- a/nixos/modules/programs/fish.nix
 +++ b/nixos/modules/programs/fish.nix
-@@ -109,7 +109,9 @@ in
+@@ -27,7 +27,7 @@ in
+         '';
+         type = types.bool;
+       };
+-      
++
+       vendor.config.enable = mkOption {
+         type = types.bool;
+         default = true;
+@@ -43,7 +43,7 @@ in
+           Whether fish should use completion files provided by other packages.
+         '';
+       };
+-      
++
+       vendor.functions.enable = mkOption {
+         type = types.bool;
+         default = true;
+@@ -107,7 +107,7 @@ in
+       # This happens before $__fish_datadir/config.fish sets fish_function_path, so it is currently
+       # unset. We set it and then completely erase it, leaving its configuration to $__fish_datadir/config.fish
        set fish_function_path ${pkgs.fish-foreign-env}/share/fish-foreign-env/functions $__fish_datadir/functions
-       
+-      
++
        # source the NixOS environment config
--      fenv source ${config.system.build.setEnvironment}
-+      if [ -z "$__NIXOS_SET_ENVIRONMENT_DONE" ]
-+          fenv source ${config.system.build.setEnvironment}
-+      end
+       if [ -z "$__NIXOS_SET_ENVIRONMENT_DONE" ]
+           fenv source ${config.system.build.setEnvironment}
+@@ -125,7 +125,7 @@ in
+         set fish_function_path ${pkgs.fish-foreign-env}/share/fish-foreign-env/functions $fish_function_path
+         fenv source /etc/fish/foreign-env/shellInit > /dev/null
+         set -e fish_function_path[1]
+-        
++
+         ${cfg.shellInit}
  
-       # clear fish_function_path so that it will be correctly set when we return to $__fish_datadir/config.fish
-       set -e fish_function_path
+         # and leave a note so we don't source this config section again from
+@@ -139,7 +139,7 @@ in
+         set fish_function_path ${pkgs.fish-foreign-env}/share/fish-foreign-env/functions $fish_function_path
+         fenv source /etc/fish/foreign-env/loginShellInit > /dev/null
+         set -e fish_function_path[1]
+-        
++
+         ${cfg.loginShellInit}
+ 
+         # and leave a note so we don't source this config section again from
+@@ -151,12 +151,11 @@ in
+       status --is-interactive; and not set -q __fish_nixos_interactive_config_sourced
+       and begin
+         ${fishAliases}
+-        
+ 
+         set fish_function_path ${pkgs.fish-foreign-env}/share/fish-foreign-env/functions $fish_function_path
+         fenv source /etc/fish/foreign-env/interactiveShellInit > /dev/null
+         set -e fish_function_path[1]
+-        
++
+         ${cfg.promptInit}
+         ${cfg.interactiveShellInit}
+ 
+@@ -172,7 +171,7 @@ in
+       ++ optional cfg.vendor.config.enable "/share/fish/vendor_conf.d"
+       ++ optional cfg.vendor.completions.enable "/share/fish/vendor_completions.d"
+       ++ optional cfg.vendor.functions.enable "/share/fish/vendor_functions.d";
+-    
++
+     environment.systemPackages = [ pkgs.fish ];
+ 
+     environment.shells = [
 diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
-index 42d4e1d4ada0..c6ab637160d5 100644
+index c6ab637160d5..2ef575f8f642 100644
 --- a/nixos/modules/programs/zsh/zsh.nix
 +++ b/nixos/modules/programs/zsh/zsh.nix
-@@ -103,7 +103,9 @@ in
-         if [ -n "$__ETC_ZSHENV_SOURCED" ]; then return; fi
-         export __ETC_ZSHENV_SOURCED=1
+@@ -70,7 +70,7 @@ in
+       promptInit = mkOption {
+         default = ''
+           if [ "$TERM" != dumb ]; then
+-            autoload -U promptinit && promptinit && prompt walters
++              autoload -U promptinit && promptinit && prompt walters
+           fi
+         '';
+         description = ''
+@@ -113,7 +113,7 @@ in
  
--        ${config.system.build.setEnvironment.text}
-+        if [ -z "$__NIXOS_SET_ENVIRONMENT_DONE" ]; then
-+            . ${config.system.build.setEnvironment}
-+        fi
+         # Read system-wide modifications.
+         if test -f /etc/zshenv.local; then
+-          . /etc/zshenv.local
++            . /etc/zshenv.local
+         fi
+       '';
  
-         ${cfge.shellInit}
+@@ -132,7 +132,7 @@ in
+ 
+         # Read system-wide modifications.
+         if test -f /etc/zprofile.local; then
+-          . /etc/zprofile.local
++            . /etc/zprofile.local
+         fi
+       '';
+ 
+@@ -158,7 +158,7 @@ in
+ 
+         # Tell zsh how to find installed completions
+         for p in ''${(z)NIX_PROFILES}; do
+-          fpath+=($p/share/zsh/site-functions $p/share/zsh/$ZSH_VERSION/functions $p/share/zsh/vendor-completions)
++            fpath+=($p/share/zsh/site-functions $p/share/zsh/$ZSH_VERSION/functions $p/share/zsh/vendor-completions)
+         done
+ 
+         ${optionalString cfg.enableCompletion "autoload -U compinit && compinit"}
+@@ -173,7 +173,7 @@ in
+ 
+         # Read system-wide modifications.
+         if test -f /etc/zshrc.local; then
+-          . /etc/zshrc.local
++            . /etc/zshrc.local
+         fi
+       '';
  
