@@ -1,41 +1,41 @@
 From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] gst_all_1.gst-plugins-base: 1.14.0 -> 1.14.2
-Date: Thu, 30 Aug 2018 11:33:15 +0000
-Message-ID: <45776.patch.a29e9edfc068@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] gst_all_1.gst-plugins-good: 1.14.0 -> 1.14.2
+Date: Thu, 30 Aug 2018 11:33:16 +0000
+Message-ID: <45776.patch.effef4f3ecfd@nixpkgs.nixlore.dev>
 In-Reply-To: <45776@nixpkgs.nixlore.dev>
 References: <45776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45776/commits/a29e9edfc0684539bc70dfe39ac5f70d06802538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45776/commits/effef4f3ecfdb60f340091fd7091d99820e77d1b
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gstreamer/base/default.nix | 5 +++--
+ pkgs/development/libraries/gstreamer/good/default.nix | 5 +++--
  1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
-index dd4007bd142b..a5f8e3406423 100644
---- a/pkgs/development/libraries/gstreamer/base/default.nix
-+++ b/pkgs/development/libraries/gstreamer/base/default.nix
-@@ -9,7 +9,8 @@
- , enableCdparanoia ? (!stdenv.isDarwin), cdparanoia }:
- 
+diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
+index 99d27523b1c9..45f700e158a9 100644
+--- a/pkgs/development/libraries/gstreamer/good/default.nix
++++ b/pkgs/development/libraries/gstreamer/good/default.nix
+@@ -15,7 +15,8 @@ let
+   inherit (stdenv.lib) optional optionals;
+ in
  stdenv.mkDerivation rec {
--  name = "gst-plugins-base-1.14.0";
-+  name = "gst-plugins-base-${version}";
+-  name = "gst-plugins-good-1.14.0";
++  name = "gst-plugins-good-${version}";
 +  version = "1.14.2";
  
-   meta = with lib; {
-     description = "Base plugins and helper libraries";
-@@ -21,7 +22,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "Gstreamer Good Plugins";
+@@ -32,7 +33,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "${meta.homepage}/src/gst-plugins-base/${name}.tar.xz";
--    sha256 = "0h39bcp7fcd9kgb189lxr8l0hm0almvzpzgpdh1jpq2nzxh4d43y";
-+    sha256 = "0z0wy0p0nxxqhsis3n517d6ykldm02g7rca9fhq9kxb9m05yidx4";
+     url = "${meta.homepage}/src/gst-plugins-good/${name}.tar.xz";
+-    sha256 = "1226s30cf7pqg3fj8shd20l7sp93yw9sqplgxns3m3ajgms3byka";
++    sha256 = "1bfa4n6xhr4v4wga8pv1y00rm1aka498snw6kgszy2w624l5wmy0";
    };
  
    outputs = [ "out" "dev" ];
