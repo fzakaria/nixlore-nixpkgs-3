@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: More specific dependencies for arbtt are needed
-Date: Wed, 29 Aug 2018 14:30:04 +0000
-Message-ID: <33375.closed.1535553004@nixpkgs.nixlore.dev>
-In-Reply-To: <33375@nixpkgs.nixlore.dev>
-References: <33375@nixpkgs.nixlore.dev>
+Subject: Re: XDG_DATA_DIRS reinitalized to an incomplete value by zshenv
+Date: Thu, 30 Aug 2018 13:36:22 +0000
+Message-ID: <33219.c417321761@nixpkgs.nixlore.dev>
+In-Reply-To: <33219@nixpkgs.nixlore.dev>
+References: <33219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33375
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33219#issuecomment-417321761
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Follow up: #45784.
