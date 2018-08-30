@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/41] python: deform: 2.0.5 -> 2.0.6
-Date: Thu, 30 Aug 2018 15:58:13 +0000
-Message-ID: <45792.patch.ef6f34a4e0ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/41] python: dftfit: 0.4.11 -> 0.4.22
+Date: Thu, 30 Aug 2018 15:58:14 +0000
+Message-ID: <45792.patch.489e2e250f61@nixpkgs.nixlore.dev>
 In-Reply-To: <45792@nixpkgs.nixlore.dev>
 References: <45792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45792/commits/ef6f34a4e0ecfd2eefe7ad30fb7ff0bba8280eec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45792/commits/489e2e250f616b9493305fea7c073e518f2d7a93
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/deform/default.nix | 4 ++--
+ pkgs/development/python-modules/dftfit/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/deform/default.nix b/pkgs/development/python-modules/deform/default.nix
-index 53286b38722b..3951558cf270 100644
---- a/pkgs/development/python-modules/deform/default.nix
-+++ b/pkgs/development/python-modules/deform/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/dftfit/default.nix b/pkgs/development/python-modules/dftfit/default.nix
+index 711f4ac1e0ec..01bd23c4b6ff 100644
+--- a/pkgs/development/python-modules/dftfit/default.nix
++++ b/pkgs/development/python-modules/dftfit/default.nix
+@@ -21,12 +21,12 @@
  
  buildPythonPackage rec {
-   pname = "deform";
--  version = "2.0.5";
-+  version = "2.0.6";
+   pname = "dftfit";
+-  version = "0.4.11";
++  version = "0.4.22";
+   disabled = (!isPy3k);
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "874d3346a02c500432efdcc73b1a7174aa0ea69cd52a99bb9a812967f54f6f79";
-+    sha256 = "bda0b809c8a668e105e30650a6766103207eafdd12c313acd59274ccd2c4d297";
+      inherit pname version;
+-     sha256 = "c6e36a793f9f94746bb8a04fb8316404aeacfa918704de07b15e1b4b8b62242d";
++     sha256 = "06dbdc21cf9ed199bfceae5301172bee2164a3b9ef6f0814a089530c320ebb3a";
    };
  
-   postPatch = ''
+   buildInputs = [ pytestrunner ];
