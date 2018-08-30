@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel-headers: 4.15 -> 4.18.3
-Date: Thu, 30 Aug 2018 12:35:39 +0000
-Message-ID: <45337.c417303501@nixpkgs.nixlore.dev>
-In-Reply-To: <45337@nixpkgs.nixlore.dev>
-References: <45337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linux-libre: init
+Date: Thu, 30 Aug 2018 12:46:17 +0000
+Message-ID: <45411.c417306517@nixpkgs.nixlore.dev>
+In-Reply-To: <45411@nixpkgs.nixlore.dev>
+References: <45411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45337#issuecomment-417303501
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45411#issuecomment-417306517
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My bad, it's used during stdenv bootstrapping, so rebuilding all is inevitable...
+I suppose non-gpl third-party modules should be blacklisted for this kernel? https://hydra.nixos.org/eval/1476119?filter=linuxPackages-libre&compare=1476064&full=#tabs-new
