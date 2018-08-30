@@ -1,36 +1,35 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] libatasmart: add license, update homepage
-Date: Thu, 30 Aug 2018 20:10:59 +0000
-Message-ID: <45808.patch.e0c319cee3e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] lksctp-tools: add license
+Date: Thu, 30 Aug 2018 20:11:00 +0000
+Message-ID: <45808.patch.bbb8d5c25030@nixpkgs.nixlore.dev>
 In-Reply-To: <45808@nixpkgs.nixlore.dev>
 References: <45808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45808/commits/e0c319cee3e72ec0dd8408736cc05296ba8c7d0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45808/commits/bbb8d5c2503099b0f8fa750bab797fd65739e768
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/libatasmart/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/lksctp-tools/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/libatasmart/default.nix b/pkgs/os-specific/linux/libatasmart/default.nix
-index 81333ce790ed..3c8c71bdde57 100644
---- a/pkgs/os-specific/linux/libatasmart/default.nix
-+++ b/pkgs/os-specific/linux/libatasmart/default.nix
-@@ -11,9 +11,10 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ udev ];
+diff --git a/pkgs/os-specific/linux/lksctp-tools/default.nix b/pkgs/os-specific/linux/lksctp-tools/default.nix
+index f5f08a3e7c69..6c644c9482a3 100644
+--- a/pkgs/os-specific/linux/lksctp-tools/default.nix
++++ b/pkgs/os-specific/linux/lksctp-tools/default.nix
+@@ -8,9 +8,10 @@ stdenv.mkDerivation rec {
+     sha256 = "05da6c2v3acc18ndvmkrag6x5lf914b7s0xkkr6wkvrbvd621sqs";
+   };
  
 -  meta = {
--    homepage = http://0pointer.de/public/;
 +  meta = with stdenv.lib; {
-+    homepage = http://0pointer.de/blog/projects/being-smart.html;
-     description = "Library for querying ATA SMART status";
+     description = "Linux Kernel Stream Control Transmission Protocol Tools.";
+     homepage = http://lksctp.sourceforge.net/;
 -    platforms = stdenv.lib.platforms.linux;
-+    license = licenses.lgpl21;
++    license = with licenses; [ gpl2 lgpl21 ]; # library is lgpl21
 +    platforms = platforms.linux;
    };
  }
