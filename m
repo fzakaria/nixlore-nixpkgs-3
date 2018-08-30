@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libivykis: 0.42.2 -> 0.42.3
-Date: Thu, 30 Aug 2018 22:44:35 +0000
-Message-ID: <45824.c417491343@nixpkgs.nixlore.dev>
-In-Reply-To: <45824@nixpkgs.nixlore.dev>
-References: <45824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libconfuse: 3.2.1 -> 3.2.2
+Date: Thu, 30 Aug 2018 22:47:54 +0000
+Message-ID: <45825.c417492004@nixpkgs.nixlore.dev>
+In-Reply-To: <45825@nixpkgs.nixlore.dev>
+References: <45825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45824#issuecomment-417491343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45825#issuecomment-417492004
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45824&attempt_id=aed74b70-5ef5-4e2e-a0af-f0ae9b785ad3)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45825&attempt_id=3a5a1cc3-c796-4e6f-b82c-77e7723d97ad)
 
-Attempted: libivykis
+Attempted: libconfuse
 
 Partial log (click to expand)
 ```
-make[1]: Leaving directory '/build/ivykis-0.42.3'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/dsh1cgj7gi4xlkw6rrhjj6md302gi92s-libivykis-0.42.3
-shrinking /nix/store/dsh1cgj7gi4xlkw6rrhjj6md302gi92s-libivykis-0.42.3/lib/libivykis.so.0.5.5
-gzipping man pages under /nix/store/dsh1cgj7gi4xlkw6rrhjj6md302gi92s-libivykis-0.42.3/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/dsh1cgj7gi4xlkw6rrhjj6md302gi92s-libivykis-0.42.3/lib
-patching script interpreter paths in /nix/store/dsh1cgj7gi4xlkw6rrhjj6md302gi92s-libivykis-0.42.3
-checking for references to /build in /nix/store/dsh1cgj7gi4xlkw6rrhjj6md302gi92s-libivykis-0.42.3...
-/nix/store/dsh1cgj7gi4xlkw6rrhjj6md302gi92s-libivykis-0.42.3
+make[3]: Leaving directory '/build/source/tests'
+make[2]: Leaving directory '/build/source/tests'
+make[1]: Leaving directory '/build/source/tests'
+Making check in doc
+make[1]: Entering directory '/build/source/doc'
+make[1]: Nothing to be done for 'check'.
+make[1]: Leaving directory '/build/source/doc'
+make[1]: Entering directory '/build/source'
+make[1]: Leaving directory '/build/source'
+/nix/store/p3j4myzl7hgkh2p5dgydkxa3a05b3pm0-libconfuse-3.2.2
 ```
