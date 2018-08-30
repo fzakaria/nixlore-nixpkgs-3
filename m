@@ -1,32 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/41] python.pkgs.sarge: disable tests
-Date: Thu, 30 Aug 2018 15:58:32 +0000
-Message-ID: <45792.patch.dce031023712@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/41] pythonPackages.boto3: 1.7.84 -> 1.8.4
+Date: Thu, 30 Aug 2018 15:58:33 +0000
+Message-ID: <45792.patch.037627961e39@nixpkgs.nixlore.dev>
 In-Reply-To: <45792@nixpkgs.nixlore.dev>
 References: <45792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45792/commits/dce0310237122b71ee79c709c70482a9c98d3d50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45792/commits/037627961e39f1fa7990d9b9de8fa7faf4b4e940
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sarge/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/boto3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sarge/default.nix b/pkgs/development/python-modules/sarge/default.nix
-index cf9e175490dd..b2eb0668de6c 100644
---- a/pkgs/development/python-modules/sarge/default.nix
-+++ b/pkgs/development/python-modules/sarge/default.nix
-@@ -9,6 +9,9 @@ buildPythonPackage rec {
-     sha256 = "da8cc90883f8e5ab4af0d746438f608662f5f2a35da2e858517927edefa134b0";
+diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
+index 31f050007a68..6aba6e102894 100644
+--- a/pkgs/development/python-modules/boto3/default.nix
++++ b/pkgs/development/python-modules/boto3/default.nix
+@@ -13,13 +13,13 @@
+ 
+ buildPythonPackage rec {
+   pname =  "boto3";
+-  version = "1.7.84";
++  version = "1.8.4";
+ 
+   src = fetchFromGitHub {
+     owner = "boto";
+     repo  = "boto3";
+     rev   = version;
+-    sha256 = "0d9kqjqmnn53p1xpmdbbjxcxv2482yx3vjhxw8izp0mpq58i5c14";
++    sha256 = "1ja71r7xsijfy0qqqqxanhhg5fk4ad0mgvxyjg7ag0z3z04s1169";
    };
  
-+  # No tests in PyPI tarball
-+  doCheck = false;
-+
-   meta = with lib; {
-     homepage = http://sarge.readthedocs.org/;
-     description = "A wrapper for subprocess which provides command pipeline functionality";
+   propagatedBuildInputs = [ botocore jmespath s3transfer ] ++ lib.optionals (!isPy3k) [ futures ];
