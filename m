@@ -1,32 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] enlightenment: 0.22.3 -> 0.22.4
-Date: Thu, 30 Aug 2018 14:46:06 +0000
-Message-ID: <45788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] enlightenment: 0.22.3 -> 0.22.4
+Date: Thu, 30 Aug 2018 14:46:07 +0000
+Message-ID: <45788.patch.bba65b6652ba@nixpkgs.nixlore.dev>
+In-Reply-To: <45788@nixpkgs.nixlore.dev>
+References: <45788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45788/commits/bba65b6652ba0a0f8dc2f2f4c7335f1e98961b0f
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [0.22.4](https://www.enlightenment.org/news/e0.22.4_release).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/45788
-base-commit: 4b4c871401345e9c4a679a6d3700409acc05858d
+ pkgs/desktops/enlightenment/enlightenment.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/enlightenment/enlightenment.nix b/pkgs/desktops/enlightenment/enlightenment.nix
+index 9119d5e93d81..ac10b82b004f 100644
+--- a/pkgs/desktops/enlightenment/enlightenment.nix
++++ b/pkgs/desktops/enlightenment/enlightenment.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "enlightenment-${version}";
+-  version = "0.22.3";
++  version = "0.22.4";
+ 
+   src = fetchurl {
+     url = "http://download.enlightenment.org/rel/apps/enlightenment/${name}.tar.xz";
+-    sha256 = "16zydv7z94aw3rywmb9gr8ya85k7b75h22wng95lfx1x0y1yb0ad";
++    sha256 = "0ygy891rrw5c7lhk539nhif77j88phvz2h0fhx172iaridy9kx2r";
+   };
+ 
+   nativeBuildInputs = [
