@@ -1,15 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Remove meta.available checks
-Date: Thu, 30 Aug 2018 21:16:11 +0000
-Message-ID: <45727.c417469859@nixpkgs.nixlore.dev>
-In-Reply-To: <45727@nixpkgs.nixlore.dev>
-References: <45727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 25.0.0 -> 26.0.0
+Date: Thu, 30 Aug 2018 21:22:07 +0000
+Message-ID: <45812.c417471442@nixpkgs.nixlore.dev>
+In-Reply-To: <45812@nixpkgs.nixlore.dev>
+References: <45812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45727#issuecomment-417469859
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45812#issuecomment-417471442
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyways, the 18.09 fork is soon, so I suppose we better get drafting on the compromise. We can debate the points of things obviated by the compromise after. One of you all want to do it? I have a few too many other last minute things to do.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45812&attempt_id=0a1ae4e5-8dd1-4f06-890e-287d5a94d783)
+
+Attempted: mkvtoolnix
+
+Partial log (click to expand)
+```
+shrinking /nix/store/28n3vypy12x3v257afxap7wbwzxb8585-mkvtoolnix-26.0.0/bin/mkvinfo
+shrinking /nix/store/28n3vypy12x3v257afxap7wbwzxb8585-mkvtoolnix-26.0.0/bin/mkvtoolnix-gui
+shrinking /nix/store/28n3vypy12x3v257afxap7wbwzxb8585-mkvtoolnix-26.0.0/bin/mkvextract
+gzipping man pages under /nix/store/28n3vypy12x3v257afxap7wbwzxb8585-mkvtoolnix-26.0.0/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+/nix/store/28n3vypy12x3v257afxap7wbwzxb8585-mkvtoolnix-26.0.0
+stripping (with command strip and flags -S) in /nix/store/28n3vypy12x3v257afxap7wbwzxb8585-mkvtoolnix-26.0.0/bin
+patching script interpreter paths in /nix/store/28n3vypy12x3v257afxap7wbwzxb8585-mkvtoolnix-26.0.0
+checking for references to /build in /nix/store/28n3vypy12x3v257afxap7wbwzxb8585-mkvtoolnix-26.0.0...
+postPatchMkspecs
+```
