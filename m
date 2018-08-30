@@ -1,40 +1,22 @@
-From: "mfossen" <mfossen@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: linux_testing_bcachefs broken on commits earlier than 8/21
-Date: Thu, 30 Aug 2018 01:21:59 +0000
-Message-ID: <45769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] perl: Text-Unaccent: fixup build
+Date: Thu, 30 Aug 2018 05:50:32 +0000
+Message-ID: <45768.rc213910478@nixpkgs.nixlore.dev>
+In-Reply-To: <45768.patch.3c3b8a4843de@nixpkgs.nixlore.dev>
+References: <45768@nixpkgs.nixlore.dev> <45768.patch.3c3b8a4843de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45769
-X-GitHub-Login: mfossen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45768#discussion_r213910478
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -16575,6 +16575,7 @@ let
+>        url = mirror://cpan/authors/id/L/LD/LDACHARY/Text-Unaccent-1.08.tar.gz;
+>        sha256 = "0avk50kia78kxryh2whmaj5l18q2wvmkdyqyjsf6kwr4kgy6x3i7";
+>      };
+> +    patches = [ ../development/perl-modules/Text-Unaccent-vprintf.patch ];
 
-Older bcachefs kernels were writing invalid dirents which were broken on newer kernels up until recently when the following commit fixed the issue:
-
-https://evilpiepirate.org/git/bcachefs.git/commit/?id=446219cb11af8b6a4c6b837e336bac45f43854c9
-
-### Steps to reproduce
-
-Create a bcachefs filesystem on the older Nixos version from the following link: https://github.com/NixOS/nixpkgs/commit/d043a30d62ad60bc7a1eb3d0f750a5b9c2d98936
-
-Upgrade to more recent one, attempt to mount and use the filesystem. Get tons of errors and broken fsck attempts.
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.0, NixOS, 18.03.133174.edd63e05d1e (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.03"`
- - channels(mitch): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/45769
+You could also set this without a patch: `NIX_CFLAGS_COMPILE = [ "-DHAS_VPRINTF" ];`
