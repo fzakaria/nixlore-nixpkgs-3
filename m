@@ -1,37 +1,35 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] rfkill: add license
-Date: Thu, 30 Aug 2018 20:11:06 +0000
-Message-ID: <45808.patch.a5dd0609b3d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] rtkit: add licenses
+Date: Thu, 30 Aug 2018 20:11:07 +0000
+Message-ID: <45808.patch.b67770e03354@nixpkgs.nixlore.dev>
 In-Reply-To: <45808@nixpkgs.nixlore.dev>
 References: <45808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45808/commits/a5dd0609b3d4587cc3ccd2f071eaa0ef3cd01bf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45808/commits/b67770e03354616893620561d2a8584b61582853
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/rfkill/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/rtkit/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/rfkill/default.nix b/pkgs/os-specific/linux/rfkill/default.nix
-index 48be4fbc3438..6b6bef29cc36 100644
---- a/pkgs/os-specific/linux/rfkill/default.nix
-+++ b/pkgs/os-specific/linux/rfkill/default.nix
-@@ -10,10 +10,11 @@ stdenv.mkDerivation rec {
- 
-   makeFlags = "PREFIX=$(out)";
+diff --git a/pkgs/os-specific/linux/rtkit/default.nix b/pkgs/os-specific/linux/rtkit/default.nix
+index 868dcc9a58ea..059b09449619 100644
+--- a/pkgs/os-specific/linux/rtkit/default.nix
++++ b/pkgs/os-specific/linux/rtkit/default.nix
+@@ -35,9 +35,10 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ dbus libcap ];
  
 -  meta = {
 +  meta = with stdenv.lib; {
-     homepage = http://wireless.kernel.org/en/users/Documentation/rfkill;
-     description = "A tool to query, enable and disable wireless devices";
+     homepage = http://0pointer.de/blog/projects/rtkit;
+     description = "A daemon that hands out real-time priority to processes";
 -    platforms = stdenv.lib.platforms.linux;
--    maintainers = [ stdenv.lib.maintainers.eelco ];
++    license = with licenses; [ gpl3 bsd0 ]; # lib is bsd license
 +    platforms = platforms.linux;
-+    maintainers = [ maintainers.eelco ];
-+    license = licenses.isc;
    };
  }
