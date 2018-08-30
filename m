@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencolorio: use system lcms2 on aarch64
-Date: Thu, 30 Aug 2018 08:09:14 +0000
-Message-ID: <45682.rc213938761@nixpkgs.nixlore.dev>
-In-Reply-To: <45682.rc213923082@nixpkgs.nixlore.dev>
-References: <45682@nixpkgs.nixlore.dev> <45682.rc213923082@nixpkgs.nixlore.dev>
+Subject: Re: linux_testing_bcachefs broken on commits earlier than 8/21
+Date: Thu, 30 Aug 2018 08:09:15 +0000
+Message-ID: <45769.c417229426@nixpkgs.nixlore.dev>
+In-Reply-To: <45769@nixpkgs.nixlore.dev>
+References: <45769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45682#discussion_r213938761
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45769#issuecomment-417229426
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencolorio/default.nix b/pkgs/development/libraries/opencolorio/default.nix
-> @@ -1,22 +1,36 @@
-> [...]
->  
-> -  buildInputs = [ cmake unzip ] ++ lib.optional stdenv.isDarwin boost;
-> +  # TODO: Investigate whether git can be dropped: It's only used to apply patches
-> +  nativeBuildInputs = [ cmake pkgconfig git ];
-> +
-> +  buildInputs = [ lcms2 tinyxml ] ++ optional stdenv.isDarwin boost;
-> +
-> +  CXXFLAGS = "-Wno-error=unused-function -Wno-error=deprecated-declarations";
-
-http://blog.schmorp.de/2016-02-27-tidbits-for-the-love-of-god-dont-use-werror.html
+cc @Chiiruno
