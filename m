@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: 25.0.0 -> 26.0.0
-Date: Thu, 30 Aug 2018 21:22:07 +0000
-Message-ID: <45812.c417471442@nixpkgs.nixlore.dev>
-In-Reply-To: <45812@nixpkgs.nixlore.dev>
-References: <45812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Remove meta.available checks
+Date: Thu, 30 Aug 2018 21:22:10 +0000
+Message-ID: <45727.c417471465@nixpkgs.nixlore.dev>
+In-Reply-To: <45727@nixpkgs.nixlore.dev>
+References: <45727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45812#issuecomment-417471442
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45727#issuecomment-417471465
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45812&attempt_id=0a1ae4e5-8dd1-4f06-890e-287d5a94d783)
+> withSeccomp should not be a function parameter to nix at all
 
-Attempted: mkvtoolnix
-
-Partial log (click to expand)
-```
-shrinking /nix/store/28n3vypy12x3v257afxap7wbwzxb8585-mkvtoolnix-26.0.0/bin/mkvinfo
-shrinking /nix/store/28n3vypy12x3v257afxap7wbwzxb8585-mkvtoolnix-26.0.0/bin/mkvtoolnix-gui
-shrinking /nix/store/28n3vypy12x3v257afxap7wbwzxb8585-mkvtoolnix-26.0.0/bin/mkvextract
-gzipping man pages under /nix/store/28n3vypy12x3v257afxap7wbwzxb8585-mkvtoolnix-26.0.0/share/man/
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-/nix/store/28n3vypy12x3v257afxap7wbwzxb8585-mkvtoolnix-26.0.0
-stripping (with command strip and flags -S) in /nix/store/28n3vypy12x3v257afxap7wbwzxb8585-mkvtoolnix-26.0.0/bin
-patching script interpreter paths in /nix/store/28n3vypy12x3v257afxap7wbwzxb8585-mkvtoolnix-26.0.0
-checking for references to /build in /nix/store/28n3vypy12x3v257afxap7wbwzxb8585-mkvtoolnix-26.0.0...
-postPatchMkspecs
-```
+Maybe we need to have a separate platform «Linux with userns and seccomp and all the new interfaces like that turned off in the kernel» then? Because it annoyingly still exists in practice.
