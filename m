@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencolorio: use system lcms2 on aarch64
-Date: Thu, 30 Aug 2018 08:08:23 +0000
-Message-ID: <45682.rc213938550@nixpkgs.nixlore.dev>
+Date: Thu, 30 Aug 2018 08:09:14 +0000
+Message-ID: <45682.rc213938761@nixpkgs.nixlore.dev>
 In-Reply-To: <45682.rc213923082@nixpkgs.nixlore.dev>
 References: <45682@nixpkgs.nixlore.dev> <45682.rc213923082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45682#discussion_r213938550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45682#discussion_r213938761
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  CXXFLAGS = "-Wno-error=unused-function -Wno-error=deprecated-declarations";
 
-They can set it explicit in CFLAGS when running their CI build: https://github.com/imageworks/OpenColorIO/blob/master/.travis.yml
-Apart from that they should default to `-Wall`.
+http://blog.schmorp.de/2016-02-27-tidbits-for-the-love-of-god-dont-use-werror.html
