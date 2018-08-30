@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux_testing_bcachefs: 4.16.2018.08.03 -> 4.18.2018.08.31
-Date: Thu, 30 Aug 2018 12:06:58 +0000
-Message-ID: <45774.c417295871@nixpkgs.nixlore.dev>
-In-Reply-To: <45774@nixpkgs.nixlore.dev>
-References: <45774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Nix minimal version: 1.11 -> 2.0
+Date: Thu, 30 Aug 2018 12:11:16 +0000
+Message-ID: <45779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45774#issuecomment-417295871
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45779
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build also works on my machine.
+Placeholders are just too convenient.
+
+Extracted from https://github.com/NixOS/nixpkgs/pull/37693
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45779
+base-commit: d347eed514244a8832f88dab1f402b06e724e18d
