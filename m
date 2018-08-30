@@ -1,17 +1,31 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: debian-style version comparison
-Date: Thu, 30 Aug 2018 18:48:53 +0000
-Message-ID: <45801.c417427381@nixpkgs.nixlore.dev>
-In-Reply-To: <45801@nixpkgs.nixlore.dev>
-References: <45801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nfs-utils: 2.1.1 -> 2.3.2, integrate libnfsidmap
+Date: Thu, 30 Aug 2018 18:49:01 +0000
+Message-ID: <45748.c417427422@nixpkgs.nixlore.dev>
+In-Reply-To: <45748@nixpkgs.nixlore.dev>
+References: <45748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45801#issuecomment-417427381
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45748#issuecomment-417427422
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No please. Nix is not a general-purpose language. We should not do any non-trivial parsing in Nix expressions.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45748&attempt_id=85a71470-523f-416f-8220-84e38ddd111e)
 
-It's also not clear to me *why* we would need Debian-style version comparisons.
+Attempted: tests.nfs4
+
+Partial log (click to expand)
+```
+syncing
+client2: running command: sync
+client2: exit status 0
+test script finished in 359.24s
+cleaning up
+killing client2 (pid 662)
+killing server (pid 747)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/hlkx391808lzijg8rl17ajyzq7xs7c8d-vm-test-run-nfs
+```
