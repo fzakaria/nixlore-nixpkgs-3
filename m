@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bond device with wlp3s0 and enp0s25 breaks networking when rfkill on wireless is active
-Date: Thu, 30 Aug 2018 07:37:39 +0000
-Message-ID: <45738.c417220600@nixpkgs.nixlore.dev>
-In-Reply-To: <45738@nixpkgs.nixlore.dev>
-References: <45738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencolorio: use system lcms2 on aarch64
+Date: Thu, 30 Aug 2018 07:38:57 +0000
+Message-ID: <45682.rc213930843@nixpkgs.nixlore.dev>
+In-Reply-To: <45682.rc213923082@nixpkgs.nixlore.dev>
+References: <45682@nixpkgs.nixlore.dev> <45682.rc213923082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45738#issuecomment-417220600
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45682#discussion_r213930843
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the moment networkd might not have this issue. For the networking script hackery I don't know if we can consider all those cases.
+> diff --git a/pkgs/development/libraries/opencolorio/default.nix b/pkgs/development/libraries/opencolorio/default.nix
+> @@ -1,22 +1,36 @@
+> [...]
+>  
+> -  buildInputs = [ cmake unzip ] ++ lib.optional stdenv.isDarwin boost;
+> +  # TODO: Investigate whether git can be dropped: It's only used to apply patches
+> +  nativeBuildInputs = [ cmake pkgconfig git ];
+> +
+> +  buildInputs = [ lcms2 tinyxml ] ++ optional stdenv.isDarwin boost;
+> +
+> +  CXXFLAGS = "-Wno-error=unused-function -Wno-error=deprecated-declarations";
+
+And could you also report the `-Werror` issue to uptream and add a comment with a link here.
