@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Gstreamer: 1.14.0 -> 1.14.2
-Date: Thu, 30 Aug 2018 21:46:46 +0000
-Message-ID: <45776.c417477566@nixpkgs.nixlore.dev>
-In-Reply-To: <45776@nixpkgs.nixlore.dev>
-References: <45776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dhcpcd: Expose less information to servers
+Date: Thu, 30 Aug 2018 21:49:12 +0000
+Message-ID: <45813.c417478176@nixpkgs.nixlore.dev>
+In-Reply-To: <45813@nixpkgs.nixlore.dev>
+References: <45813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45776#issuecomment-417477566
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45813#issuecomment-417478176
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45776&attempt_id=adcf3739-c55b-4d16-9de1-733d182ebf23)
+@vcunat To elaborate more: The data is sent during DHCPv6 solicitation. The packet looks like this (look at the last two):
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: gst_all_1
+![Wireshark Screenshot](https://user-images.githubusercontent.com/4971975/44881222-21bba500-acaf-11e8-8544-643475b01c7b.png)
 
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+It surely works here with my router, but I don't know if other routers could fail. I doubt it but you never be sure…
