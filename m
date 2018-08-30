@@ -1,17 +1,15 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: datadog version 6: datadog API keys are not being used/are empty.
-Date: Thu, 30 Aug 2018 09:32:00 +0000
-Message-ID: <45739.c417254821@nixpkgs.nixlore.dev>
+Date: Thu, 30 Aug 2018 09:35:49 +0000
+Message-ID: <45739.c417256104@nixpkgs.nixlore.dev>
 In-Reply-To: <45739@nixpkgs.nixlore.dev>
 References: <45739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45739#issuecomment-417254821
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45739#issuecomment-417256104
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I just discovered that too :)
-
-IMHO, the datadog service should have an option named `use_nixops_deployment_keys` and then do the right thing.
+The same issue affects all NixOS services which depend on keys being present at start time. There is probably already a ticket open for this feature request.
