@@ -1,24 +1,36 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/python: convention for attributes names
-Date: Thu, 30 Aug 2018 22:22:52 +0000
-Message-ID: <45822.rc214198961@nixpkgs.nixlore.dev>
-In-Reply-To: <45822.patch.e5124b0f7571@nixpkgs.nixlore.dev>
-References: <45822@nixpkgs.nixlore.dev> <45822.patch.e5124b0f7571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] lightdm: 1.26.0 -> 1.28.0
+Date: Thu, 30 Aug 2018 22:23:56 +0000
+Message-ID: <45823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45822#discussion_r214198961
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45823
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -1074,4 +1074,5 @@ Following rules are desired to be respected:
->  * Make sure libraries build for all Python interpreters.
->  * By default we enable tests. Make sure the tests are found and, in the case of libraries, are passing for all interpreters. If certain tests fail they can be disabled individually. Try to avoid disabling the tests altogether. In any case, when you disable tests, leave a comment explaining why.
->  * Commit names of Python libraries should reflect that they are Python libraries, so write for example `pythonPackages.numpy: 1.11 -> 1.12`.
-> -
-> +* Attribute names in `python-packages.nix` should be normalized according to [PEP 0503](https://www.python.org/dev/peps/pep-0503/#normalized-names).
-> +  This means that characters should be converted to lowercase and `.` and `_` should be replaced by a single `-` (Foo_Bar.baz -> foo-bar-baz)
+###### Motivation for this change
+The same as #45817 but adds the missing description and adds a 'dev' output.
+Closes #45817
 
-Period is missing. I'd prefer using "instead of" or "→" instead of "->". Maybe use `Foo__Bar.baz` as example.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+87151912
+87029760
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45823
+base-commit: d6ace3a4ad2adcebd883765731570fb8276ce284
