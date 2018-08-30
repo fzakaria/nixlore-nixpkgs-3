@@ -1,19 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildbot: use python3Packages
-Date: Thu, 30 Aug 2018 16:10:38 +0000
-Message-ID: <45789.c417375773@nixpkgs.nixlore.dev>
-In-Reply-To: <45789@nixpkgs.nixlore.dev>
-References: <45789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] Python packages fixes
+Date: Thu, 30 Aug 2018 16:12:08 +0000
+Message-ID: <45792.c417376237@nixpkgs.nixlore.dev>
+In-Reply-To: <45792@nixpkgs.nixlore.dev>
+References: <45792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45789#issuecomment-417375773
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45792#issuecomment-417376237
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, we can make it configurable using the usual `package` option found in many modules.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45792&attempt_id=79d3d527-ed3d-44ee-9e7a-8832e03bf08c)
 
-Citing from https://github.com/NixOS/nixpkgs/issues/45782#issuecomment-417371669
-> I think we should provide indeed provide pylint 1.9 as `python2Packages.pylint` until support ends. I also think we should move buildbot to `pythonPackages` as @FRidh suggested.
-@lopsided98 Do you want to continue my work?
+Attempted: python
+
+Partial log (click to expand)
+```
+/nix/store/imv54r70hay2sjrbjiw9l5hhmq3zdkkx-python-2.7.15
+```
