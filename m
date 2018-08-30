@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/41] python: botocore: 1.11.1 -> 1.11.4
-Date: Thu, 30 Aug 2018 15:58:12 +0000
-Message-ID: <45792.patch.7b9d1f0a4c91@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/41] python: deform: 2.0.5 -> 2.0.6
+Date: Thu, 30 Aug 2018 15:58:13 +0000
+Message-ID: <45792.patch.ef6f34a4e0ec@nixpkgs.nixlore.dev>
 In-Reply-To: <45792@nixpkgs.nixlore.dev>
 References: <45792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45792/commits/7b9d1f0a4c91fc5ee570f5a87c8022d54449ceaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45792/commits/ef6f34a4e0ecfd2eefe7ad30fb7ff0bba8280eec
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/botocore/default.nix | 4 ++--
+ pkgs/development/python-modules/deform/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
-index 32e527e8b676..40de7c384e5a 100644
---- a/pkgs/development/python-modules/botocore/default.nix
-+++ b/pkgs/development/python-modules/botocore/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/deform/default.nix b/pkgs/development/python-modules/deform/default.nix
+index 53286b38722b..3951558cf270 100644
+--- a/pkgs/development/python-modules/deform/default.nix
++++ b/pkgs/development/python-modules/deform/default.nix
+@@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
-   pname = "botocore";
--  version = "1.11.1";
-+  version = "1.11.4";
+   pname = "deform";
+-  version = "2.0.5";
++  version = "2.0.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5b2d2393c02a082d605dac13c1322c3c553a4d4cf23de7b48268ae7f4a105eb3";
-+    sha256 = "284f25a67fa3470314ce78a53e57df8591549652ae31dce1097acefec195b694";
+-    sha256 = "874d3346a02c500432efdcc73b1a7174aa0ea69cd52a99bb9a812967f54f6f79";
++    sha256 = "bda0b809c8a668e105e30650a6766103207eafdd12c313acd59274ccd2c4d297";
    };
  
-   propagatedBuildInputs = [
+   postPatch = ''
