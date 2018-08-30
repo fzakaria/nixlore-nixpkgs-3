@@ -1,31 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nfs-utils: 2.1.1 -> 2.3.2, integrate libnfsidmap
-Date: Thu, 30 Aug 2018 18:42:52 +0000
-Message-ID: <45748.c417425634@nixpkgs.nixlore.dev>
-In-Reply-To: <45748@nixpkgs.nixlore.dev>
-References: <45748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland: 1.15.0 -> 1.16.0
+Date: Thu, 30 Aug 2018 18:45:39 +0000
+Message-ID: <45795.c417426448@nixpkgs.nixlore.dev>
+In-Reply-To: <45795@nixpkgs.nixlore.dev>
+References: <45795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45748#issuecomment-417425634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45795#issuecomment-417426448
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45748&attempt_id=65bf7ac5-2846-4484-9a89-c02df1bc90f5)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45795&attempt_id=76851588-ea39-41db-a566-cf9cc0e7f300)
 
-Attempted: tests.nfs3
+Attempted: wayland
 
 Partial log (click to expand)
 ```
-syncing
-client2: running command: sync
-client2: exit status 0
-test script finished in 973.76s
-cleaning up
-killing server (pid 695)
-killing client2 (pid 627)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/fhb2aqpmdsdzv886g1wnnmr08vymyhdv-vm-test-run-nfs
+/nix/store/jym3c7h2v2i8vk4n2fd87nk1xcj7srjq-wayland-1.16.0
 ```
