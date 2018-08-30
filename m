@@ -1,23 +1,30 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.termonad: Add dontCheck and remove from dont-distribute-packages.
-Date: Thu, 30 Aug 2018 00:37:56 +0000
-Message-ID: <45690.rc213875017@nixpkgs.nixlore.dev>
-In-Reply-To: <45690.rc213782090@nixpkgs.nixlore.dev>
-References: <45690@nixpkgs.nixlore.dev> <45690.rc213782090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] perl: Text-Unaccent: fixup build
+Date: Thu, 30 Aug 2018 01:12:10 +0000
+Message-ID: <45768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45690#discussion_r213875017
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45768
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -27168,15 +27168,15 @@ self: {
->       }) {};
+workaround as mentioned at https://rt.cpan.org/Public/Bug/Display.html?id=124815
 
-Hi @mpickering thanks for the review.
+###### Things done
 
-When I originally sent this PR, I think I might have based it on the wrong commit, which is why it appeared that I had made changes to `pkgs/development/haskell-modules/hackage-packages.nix`.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I have fixed it in commit e0e2b3f.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45768
+base-commit: 16b3217148b02ad5a2149b500dbfcfa08d7b46d7
