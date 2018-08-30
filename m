@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightdm: 1.26.0 -> 1.28.0
-Date: Thu, 30 Aug 2018 21:54:26 +0000
-Message-ID: <45817.c417479491@nixpkgs.nixlore.dev>
-In-Reply-To: <45817@nixpkgs.nixlore.dev>
-References: <45817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_testing_bcachefs: 4.16.2018.08.03 -> 4.18.2018.08.31
+Date: Thu, 30 Aug 2018 21:56:42 +0000
+Message-ID: <45774.rc214193470@nixpkgs.nixlore.dev>
+In-Reply-To: <45774.patch.3d1fecd5bd92@nixpkgs.nixlore.dev>
+References: <45774@nixpkgs.nixlore.dev> <45774.patch.3d1fecd5bd92@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45817#issuecomment-417479491
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45774#discussion_r214193470
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45817&attempt_id=9f391481-509a-4cc5-8877-912649288c9b)
+> diff --git a/nixos/tests/bcachefs.nix b/nixos/tests/bcachefs.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +          "udevadm settle"
+> +        );
+> +      '' + extraTest;
+> +
+> +        meta.maintainers = [ pkgs.stdenv.lib.maintainers.chiiruno ];
+> +    };
+> +in {
+> +  stable = makeBcachefsTest "stable" { };
 
-Attempted: lightdm
-
-Partial log (click to expand)
-```
-shrinking /nix/store/gpalm2krsp0jwbxi5041w16wcn2mw8p7-lightdm-1.28.0/libexec/lightdm-guest-session
-shrinking /nix/store/gpalm2krsp0jwbxi5041w16wcn2mw8p7-lightdm-1.28.0/bin/dm-tool
-shrinking /nix/store/gpalm2krsp0jwbxi5041w16wcn2mw8p7-lightdm-1.28.0/lib/liblightdm-gobject-1.so.0.0.0
-gzipping man pages under /nix/store/gpalm2krsp0jwbxi5041w16wcn2mw8p7-lightdm-1.28.0/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/gpalm2krsp0jwbxi5041w16wcn2mw8p7-lightdm-1.28.0/lib  /nix/store/gpalm2krsp0jwbxi5041w16wcn2mw8p7-lightdm-1.28.0/libexec  /nix/store/gpalm2krsp0jwbxi5041w16wcn2mw8p7-lightdm-1.28.0/bin  /nix/store/gpalm2krsp0jwbxi5041w16wcn2mw8p7-lightdm-1.28.0/sbin
-patching script interpreter paths in /nix/store/gpalm2krsp0jwbxi5041w16wcn2mw8p7-lightdm-1.28.0
-checking for references to /build in /nix/store/gpalm2krsp0jwbxi5041w16wcn2mw8p7-lightdm-1.28.0...
-moving /nix/store/gpalm2krsp0jwbxi5041w16wcn2mw8p7-lightdm-1.28.0/sbin/* to /nix/store/gpalm2krsp0jwbxi5041w16wcn2mw8p7-lightdm-1.28.0/bin
-/nix/store/gpalm2krsp0jwbxi5041w16wcn2mw8p7-lightdm-1.28.0
-```
+if the test is supposed to be run by hydra, it should be also referenced in `nixpkgs/nixos/release.nix`
