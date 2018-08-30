@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] ocamlPackages: default to 4.06
-Date: Thu, 30 Aug 2018 22:10:25 +0000
-Message-ID: <45747.merged.1535667025@nixpkgs.nixlore.dev>
-In-Reply-To: <45747@nixpkgs.nixlore.dev>
-References: <45747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulseeffects: 4.2.8 -> 4.3.1
+Date: Thu, 30 Aug 2018 22:16:37 +0000
+Message-ID: <45804.merged.1535667397@nixpkgs.nixlore.dev>
+In-Reply-To: <45804@nixpkgs.nixlore.dev>
+References: <45804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45747
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45804
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 875714968c455f98b5ed4a255d79c58498c5fbe3.
+Merged into master as d6ace3a4ad2adcebd883765731570fb8276ce284.
