@@ -1,15 +1,15 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kythe: init at 0.0.28
-Date: Thu, 30 Aug 2018 15:49:01 +0000
-Message-ID: <45778.c417368511@nixpkgs.nixlore.dev>
-In-Reply-To: <45778@nixpkgs.nixlore.dev>
-References: <45778@nixpkgs.nixlore.dev>
+Subject: Re: buildbot broken by pylint upgrade
+Date: Thu, 30 Aug 2018 15:51:55 +0000
+Message-ID: <45782.c417369464@nixpkgs.nixlore.dev>
+In-Reply-To: <45782@nixpkgs.nixlore.dev>
+References: <45782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45778#issuecomment-417368511
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45782#issuecomment-417369464
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @xeji, good suggestions. I have updated the patch now.
+Regardless, I wouldn't delay migration to python3 as the default without a good reason, even if the official un-supporting is still a bit over a year away.
