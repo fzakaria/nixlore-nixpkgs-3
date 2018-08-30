@@ -1,88 +1,84 @@
 From: "Renato Florentino Garcia" <fgarcia.renato@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ratelimiter: init at 1.2.0.post0
-Date: Thu, 30 Aug 2018 23:30:07 +0000
-Message-ID: <45828.patch.96dba9304c29@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] snakemake: init at 5.2.2
+Date: Thu, 30 Aug 2018 23:30:08 +0000
+Message-ID: <45828.patch.d44ff4fe7760@nixpkgs.nixlore.dev>
 In-Reply-To: <45828@nixpkgs.nixlore.dev>
 References: <45828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45828/commits/96dba9304c2963f12f56e7b15171b030dee9a75d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45828/commits/d44ff4fe77607983228121e78bd7bd234b794eb7
 X-GitHub-Login: renatoGarcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix               |  5 +++
- .../python-modules/ratelimiter/default.nix    | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/ratelimiter/default.nix
+ .../science/misc/snakemake/default.nix        | 45 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/applications/science/misc/snakemake/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1800c6d8f49a..d0791741ada6 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3381,6 +3381,11 @@
-     github = "relrod";
-     name = "Ricky Elrod";
-   };
-+  renatoGarcia = {
-+    email = "fgarcia.renato@gmail.com";
-+    github = "renatoGarcia";
-+    name = "Renato Garcia";
-+  };
-   renzo = {
-     email = "renzocarbonara@gmail.com";
-     github = "k0001";
-diff --git a/pkgs/development/python-modules/ratelimiter/default.nix b/pkgs/development/python-modules/ratelimiter/default.nix
+diff --git a/pkgs/applications/science/misc/snakemake/default.nix b/pkgs/applications/science/misc/snakemake/default.nix
 new file mode 100644
-index 000000000000..b799a8ac8c3f
+index 000000000000..485293a66f20
 --- /dev/null
-+++ b/pkgs/development/python-modules/ratelimiter/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pytest }:
++++ b/pkgs/applications/science/misc/snakemake/default.nix
+@@ -0,0 +1,45 @@
++{ stdenv, fetchFromBitbucket, python }:
 +
 +let
-+  pname = "ratelimiter";
-+  version = "1.2.0.post0";
-+in buildPythonPackage {
-+  inherit pname version;
++  version = "5.2.2";
++  sha256 = "08nf0kfkj9wipaskmxpsv3ndha0wgkmmgb2hpdkkkzdz6n3l9bkq";
++in python.buildPythonApplication {
++  inherit version;
++  pname = "snakemake";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "5c395dcabdbbde2e5178ef3f89b568a3066454a6ddc223b76473dac22f89b4f7";
++  src = fetchFromBitbucket {
++    owner = "snakemake";
++    repo = "snakemake";
++    rev = "v${version}";
++    inherit sha256;
 +  };
 +
-+  preConfigure = ''
-+    export LC_ALL="en_US.UTF-8"
-+  '';
++  doCheck = false;
 +
-+  buildInputs = [ pytest ];
++  propagatedBuildInputs = [
++    python.appdirs
++    python.datrie
++    python.ConfigArgParse
++    python.pyyaml
++    python.jsonschema
++    python.ratelimiter
++    python.docutils
++    python.wrapt
++    python.requests
++  ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/RazerM/ratelimiter;
-+    description = "Simple Python module providing rate limiting";
-+    license = licenses.asl20;
++    homepage = https://snakemake.bitbucket.io;
++    description = "Workflow management system that aims to reduce the complexity of creating workflows.";
++    license = licenses.mit;
 +    longDescription = ''
-+    The RateLimiter module ensures that an operation will not be executed more than a
-+    given number of times on a given period. This can prove useful when working with third
-+    parties APIs which require for example a maximum of 10 requests per second.
++      Snakemake is a workflow management system that aims to reduce the complexity of
++      creating workflows by providing a fast and comfortable execution environment,
++      together with a clean and readable specification language in Python style. Snakemake
++      workflows are essentially Python scripts extended by declarative code to define
++      rules. Rules describe how to create output files from input files.
 +    '';
 +    platforms = platforms.all;
 +    maintainers = [ maintainers.renatoGarcia ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5647bc5fdd7a..32903106eea1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17377,6 +17377,8 @@ EOF
-   libtorrentRasterbar = (toPythonModule (pkgs.libtorrentRasterbar.override {
-     inherit python;
-   })).python;
-+
-+  ratelimiter = callPackage ../development/python-modules/ratelimiter { };
- });
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7604bf494149..099335fc825e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8679,6 +8679,8 @@ with pkgs;
  
- in fix' (extends overrides packages)
+   smc = callPackage ../tools/misc/smc { };
+ 
++  snakemake = callPackage ../applications/science/misc/snakemake { python = python3Packages; };
++
+   snowman = qt5.callPackage ../development/tools/analysis/snowman { };
+ 
+   sparse = callPackage ../development/tools/analysis/sparse { };
