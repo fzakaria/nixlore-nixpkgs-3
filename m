@@ -1,30 +1,31 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] jool: add license
-Date: Thu, 30 Aug 2018 20:10:57 +0000
-Message-ID: <45808.patch.d6aabb1f9a06@nixpkgs.nixlore.dev>
-In-Reply-To: <45808@nixpkgs.nixlore.dev>
-References: <45808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wallabag: 2.3.2 -> 2.3.3
+Date: Thu, 30 Aug 2018 20:10:58 +0000
+Message-ID: <45794.c417451449@nixpkgs.nixlore.dev>
+In-Reply-To: <45794@nixpkgs.nixlore.dev>
+References: <45794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45808/commits/d6aabb1f9a06eae6a83bbd7e99b86b066cf91eca
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45794#issuecomment-417451449
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/jool/cli.nix | 1 +
- 1 file changed, 1 insertion(+)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45794&attempt_id=cc58c5eb-cae9-47ba-a090-84fff44068fc)
 
-diff --git a/pkgs/os-specific/linux/jool/cli.nix b/pkgs/os-specific/linux/jool/cli.nix
-index 50f0398e1343..d851a47924d6 100644
---- a/pkgs/os-specific/linux/jool/cli.nix
-+++ b/pkgs/os-specific/linux/jool/cli.nix
-@@ -24,6 +24,7 @@ stdenv.mkDerivation {
-     homepage = https://www.jool.mx/;
-     description = "Fairly compliant SIIT and Stateful NAT64 for Linux - CLI tools";
-     platforms = platforms.linux;
-+    license = licenses.gpl2;
-     maintainers = with maintainers; [ fpletz ];
-   };
- }
+Attempted: wallabag
+
+Partial log (click to expand)
+```
+/nix/store/sgnqk4n0iyrqpr50lsi7wq17lybjkmmr-wallabag-2.3.3/vendor/paragonie/random_compat/build-phar.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/bash"
+/nix/store/sgnqk4n0iyrqpr50lsi7wq17lybjkmmr-wallabag-2.3.3/vendor/symfony/symfony/src/Symfony/Component/Intl/Tests/Data/Bundle/Reader/Fixtures/build.sh: interpreter directive changed from "/bin/bash" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/bash"
+/nix/store/sgnqk4n0iyrqpr50lsi7wq17lybjkmmr-wallabag-2.3.3/vendor/doctrine/migrations/build-phar.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/bash"
+/nix/store/sgnqk4n0iyrqpr50lsi7wq17lybjkmmr-wallabag-2.3.3/vendor/doctrine/instantiator/.travis.install.sh: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+/nix/store/sgnqk4n0iyrqpr50lsi7wq17lybjkmmr-wallabag-2.3.3/vendor/doctrine/orm/docs/bin/generate-docs.sh: interpreter directive changed from "/bin/bash" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/bash"
+/nix/store/sgnqk4n0iyrqpr50lsi7wq17lybjkmmr-wallabag-2.3.3/vendor/doctrine/doctrine-cache-bundle/Tests/travis/install-deps.sh: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+/nix/store/sgnqk4n0iyrqpr50lsi7wq17lybjkmmr-wallabag-2.3.3/vendor/sensio/distribution-bundle/Resources/bin/build_demo.sh: interpreter directive changed from "/bin/bash" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/bash"
+/nix/store/sgnqk4n0iyrqpr50lsi7wq17lybjkmmr-wallabag-2.3.3/vendor/sensio/distribution-bundle/Resources/bin/build.sh: interpreter directive changed from "/bin/bash" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/sgnqk4n0iyrqpr50lsi7wq17lybjkmmr-wallabag-2.3.3...
+/nix/store/sgnqk4n0iyrqpr50lsi7wq17lybjkmmr-wallabag-2.3.3
+```
