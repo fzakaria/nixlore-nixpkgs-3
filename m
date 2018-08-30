@@ -1,41 +1,40 @@
 From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] gst_all_1.gst-libav: 1.14.0 -> 1.14.2
-Date: Thu, 30 Aug 2018 11:33:23 +0000
-Message-ID: <45776.patch.00a879ccda2c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_11/11]_pythonPackages.gst-python:_1.14.0_=E2=86=92_1.14.?= =?utf-8?q?2?=
+Date: Thu, 30 Aug 2018 11:33:24 +0000
+Message-ID: <45776.patch.d87c8f6cad4a@nixpkgs.nixlore.dev>
 In-Reply-To: <45776@nixpkgs.nixlore.dev>
 References: <45776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45776/commits/00a879ccda2c34e385c811a84619718d114d660b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45776/commits/d87c8f6cad4afddcf1c28ca25cdbc318f6762906
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gstreamer/libav/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/gst-python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/libav/default.nix b/pkgs/development/libraries/gstreamer/libav/default.nix
-index 564b37fab794..f78015704fce 100644
---- a/pkgs/development/libraries/gstreamer/libav/default.nix
-+++ b/pkgs/development/libraries/gstreamer/libav/default.nix
-@@ -9,7 +9,8 @@
- assert withSystemLibav -> libav != null;
+diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
+index bc855b5bc1cf..49f44bb16e44 100644
+--- a/pkgs/development/python-modules/gst-python/default.nix
++++ b/pkgs/development/python-modules/gst-python/default.nix
+@@ -4,7 +4,7 @@
  
- stdenv.mkDerivation rec {
--  name = "gst-libav-1.14.0";
-+  name = "gst-libav-${version}";
+ let
+   pname = "gst-python";
+-  version = "1.14.0";
 +  version = "1.14.2";
- 
-   meta = {
-     homepage = https://gstreamer.freedesktop.org;
-@@ -19,7 +20,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "${meta.homepage}/src/gst-libav/${name}.tar.xz";
--    sha256 = "12gglx6rarnxbaj0h1wivlgkv467n1bz2bwjigplciq57r6ln4zv";
-+    sha256 = "1pknqpjxq1l3vlprdsmxxwk0lwqa555fqd543k9vphngqlwiqdca";
+   name = "${pname}-${version}";
+ in buildPythonPackage rec {
+   inherit pname version;
+@@ -15,7 +15,7 @@ in buildPythonPackage rec {
+       "${meta.homepage}/src/gst-python/${name}.tar.xz"
+       "mirror://gentoo/distfiles/${name}.tar.xz"
+       ];
+-    sha256 = "1rlr6gl4lg97ng4jxh3gb2ldmywm15vwsa72nvggr8qa2l8q3fg0";
++    sha256 = "08nb011acyvlz48fqh8c084k0dlssz9b7wha7zzk797inidbwh6w";
    };
  
    outputs = [ "out" "dev" ];
