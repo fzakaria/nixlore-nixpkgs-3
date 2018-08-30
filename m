@@ -1,48 +1,38 @@
 From: "Okina Matara" <okinan@chiru.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] linux_testing_bcachefs: 4.16.2018.08.03 -> 4.18.2018.08.31
-Date: Thu, 30 Aug 2018 09:07:23 +0000
-Message-ID: <45774.patch.b74ec60bd3bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] bcachefs-tools: 2018-07-21 -> 2018-08-22
+Date: Thu, 30 Aug 2018 09:07:24 +0000
+Message-ID: <45774.patch.f7d1953d8f6f@nixpkgs.nixlore.dev>
 In-Reply-To: <45774@nixpkgs.nixlore.dev>
 References: <45774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45774/commits/b74ec60bd3bc2db9ad17b933b84d5e88b627bf38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45774/commits/f7d1953d8f6f7ebc727db904d11ccf246d24c1f7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/tools/filesystems/bcachefs-tools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-index 1fb9866f4e95..9724417eca28 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-@@ -1,13 +1,13 @@
- { stdenv, buildPackages, hostPlatform, fetchgit, perl, buildLinux, ... } @ args:
+diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+index b919d5808756..ee1ee2e61789 100644
+--- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
++++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+@@ -2,12 +2,12 @@
+ , liburcu, zlib, libaio, zstd, lz4 }:
  
- buildLinux (args // rec {
--  version = "4.16.2018.08.03";
--  modDirVersion = "4.16.0";
-+  version = "4.18.2018.08.31";
-+  modDirVersion = "4.18.0";
+ stdenv.mkDerivation rec {
+-  name = "bcachefs-tools-unstable-2018-07-21";
++  name = "bcachefs-tools-unstable-2018-08-22";
  
    src = fetchgit {
-     url = "https://evilpiepirate.org/git/bcachefs.git";
--    rev = "e7a00a52b57336c04d1043c6fa0a67a7c8301cfb";
--    sha256 = "1a0kvpazvvh0rfb9hkyr4zw55ndh060j95fvhf2aaaj9qyc7p7wp";
-+    rev = "9c08efd02b827e6ee2a6e5a751045c6c6bd484d4";
-+    sha256 = "0xnkg0fpilmwckyb1drspggv3ibx8vkqic9ai53d5vx2rrnvvafw";
+     url = "https://evilpiepirate.org/git/bcachefs-tools.git";
+-    rev = "cecf7e05e151499a3e96dc05f97f37c14162e94b";
+-    sha256 = "18vmyrjwza1iv0apkykbqsnnic5lrqlwfsrj85pgrpwzii36i8i0";
++    rev = "ebf97e8e01a8e76ff4bec23f29106430852c3081";
++    sha256 = "0f2ycin0gmi1a4fm7qln0c10zn451gljfbc2piy1fm768xqqrmld";
    };
  
-   extraConfig = "BCACHEFS_FS m";
-@@ -16,6 +16,7 @@ buildLinux (args // rec {
-     branch = "master";
-     hydraPlatforms = []; # Should the testing kernels ever be built on Hydra?
-     maintainers = with stdenv.lib.maintainers; [ davidak chiiruno ];
-+    platforms = [ "x86_64-linux" ];
-   };
- 
- } // (args.argsOverride or {}))
+   enableParallelBuilding = true;
