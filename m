@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland: 1.15.0 -> 1.16.0
-Date: Thu, 30 Aug 2018 18:45:46 +0000
-Message-ID: <45795.c417426480@nixpkgs.nixlore.dev>
-In-Reply-To: <45795@nixpkgs.nixlore.dev>
-References: <45795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nfs-utils: 2.1.1 -> 2.3.2, integrate libnfsidmap
+Date: Thu, 30 Aug 2018 18:47:37 +0000
+Message-ID: <45748.c417427018@nixpkgs.nixlore.dev>
+In-Reply-To: <45748@nixpkgs.nixlore.dev>
+References: <45748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45795#issuecomment-417426480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45748#issuecomment-417427018
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45795&attempt_id=dece5db8-6d01-476a-92c1-295cf2fed7cd)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45748&attempt_id=13df71dc-b7bf-41ca-951c-bf6a79a1b8fa)
 
-Attempted: wayland
+Attempted: tests.nfs3
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/q6dxx22af29q1l0j7vfykqy6w33nrvcc-wayland-1.16.0/lib/libwayland-cursor.so.0.0.0
-shrinking /nix/store/q6dxx22af29q1l0j7vfykqy6w33nrvcc-wayland-1.16.0/lib/libwayland-client.so.0.3.0
-shrinking /nix/store/q6dxx22af29q1l0j7vfykqy6w33nrvcc-wayland-1.16.0/lib/libwayland-egl.so.1.0.0
-shrinking /nix/store/q6dxx22af29q1l0j7vfykqy6w33nrvcc-wayland-1.16.0/lib/libwayland-server.so.0.1.0
-shrinking /nix/store/q6dxx22af29q1l0j7vfykqy6w33nrvcc-wayland-1.16.0/bin/wayland-scanner
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/q6dxx22af29q1l0j7vfykqy6w33nrvcc-wayland-1.16.0/lib  /nix/store/q6dxx22af29q1l0j7vfykqy6w33nrvcc-wayland-1.16.0/bin
-patching script interpreter paths in /nix/store/q6dxx22af29q1l0j7vfykqy6w33nrvcc-wayland-1.16.0
-checking for references to /build in /nix/store/q6dxx22af29q1l0j7vfykqy6w33nrvcc-wayland-1.16.0...
-/nix/store/q6dxx22af29q1l0j7vfykqy6w33nrvcc-wayland-1.16.0
+syncing
+client2: running command: sync
+client2: exit status 0
+test script finished in 281.51s
+cleaning up
+killing server (pid 728)
+killing client2 (pid 666)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/wcgdc9hlqyf1arj20aq4sxpnqgavv1m4-vm-test-run-nfs
 ```
