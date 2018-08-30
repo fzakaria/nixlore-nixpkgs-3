@@ -1,37 +1,31 @@
-From: "Joseph Lukasik" <joseph@jgl.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Add gx-go to nativeBuildInputs for ipfs-cluster
-Date: Thu, 30 Aug 2018 21:45:43 +0000
-Message-ID: <45818.patch.314d1fcdcb5b@nixpkgs.nixlore.dev>
-In-Reply-To: <45818@nixpkgs.nixlore.dev>
-References: <45818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minizinc: 2.1.7 -> 2.2.0
+Date: Thu, 30 Aug 2018 21:46:16 +0000
+Message-ID: <45816.c417477430@nixpkgs.nixlore.dev>
+In-Reply-To: <45816@nixpkgs.nixlore.dev>
+References: <45816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45818/commits/314d1fcdcb5b8602d634beaf577757ee5e8b6aee
-X-GitHub-Login: jglukasik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45816#issuecomment-417477430
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/ipfs-cluster/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45816&attempt_id=d36e6840-4d1c-4204-a0ae-89b52ed2bad6)
 
-diff --git a/pkgs/applications/networking/ipfs-cluster/default.nix b/pkgs/applications/networking/ipfs-cluster/default.nix
-index d073593d4880..33b9f6151399 100644
---- a/pkgs/applications/networking/ipfs-cluster/default.nix
-+++ b/pkgs/applications/networking/ipfs-cluster/default.nix
-@@ -21,11 +21,13 @@ buildGoPackage rec {
-     sha256 = "132whjyplcifq8747hcdrgbc0amhp618dg049jq5nyslcxfgdypm";
-   };
- 
-+  nativeBuildInputs = [ gx-go ];
-+
-   preBuild = ''
-     # fetchgx stores packages by their ipfs hash
-     # this will rewrite github.com/ imports to gx/ipfs/
-     cd go/src/${goPackagePath}
--    ${gx-go}/bin/gx-go rewrite
-+    gx-go rewrite
-   '';
- 
-   meta = with stdenv.lib; {
+Attempted: minizinc
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/8qcp6vmprdjb1i9xq4hpg21cjadrc38b-minizinc-2.2.0
+shrinking /nix/store/8qcp6vmprdjb1i9xq4hpg21cjadrc38b-minizinc-2.2.0/bin/mzn2doc
+shrinking /nix/store/8qcp6vmprdjb1i9xq4hpg21cjadrc38b-minizinc-2.2.0/bin/solns2out
+shrinking /nix/store/8qcp6vmprdjb1i9xq4hpg21cjadrc38b-minizinc-2.2.0/bin/mzn2fzn
+shrinking /nix/store/8qcp6vmprdjb1i9xq4hpg21cjadrc38b-minizinc-2.2.0/bin/minizinc
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8qcp6vmprdjb1i9xq4hpg21cjadrc38b-minizinc-2.2.0/lib  /nix/store/8qcp6vmprdjb1i9xq4hpg21cjadrc38b-minizinc-2.2.0/bin
+patching script interpreter paths in /nix/store/8qcp6vmprdjb1i9xq4hpg21cjadrc38b-minizinc-2.2.0
+checking for references to /build in /nix/store/8qcp6vmprdjb1i9xq4hpg21cjadrc38b-minizinc-2.2.0...
+/nix/store/8qcp6vmprdjb1i9xq4hpg21cjadrc38b-minizinc-2.2.0
+```
