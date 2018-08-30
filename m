@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: buildbot broken by pylint upgrade
-Date: Thu, 30 Aug 2018 15:51:55 +0000
-Message-ID: <45782.c417369464@nixpkgs.nixlore.dev>
+Date: Thu, 30 Aug 2018 15:54:16 +0000
+Message-ID: <45782.c417370234@nixpkgs.nixlore.dev>
 In-Reply-To: <45782@nixpkgs.nixlore.dev>
 References: <45782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45782#issuecomment-417369464
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45782#issuecomment-417370234
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regardless, I wouldn't delay migration to python3 as the default without a good reason, even if the official un-supporting is still a bit over a year away.
+Moving exclusively to Python 3 has the potential to break configurations, because they are written in Python. This might be fine, but we should be aware of it. See #45789 for more of this discussion.
