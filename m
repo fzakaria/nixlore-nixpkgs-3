@@ -1,19 +1,31 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dhcpcd: Expose less information to servers
-Date: Thu, 30 Aug 2018 21:49:12 +0000
-Message-ID: <45813.c417478176@nixpkgs.nixlore.dev>
-In-Reply-To: <45813@nixpkgs.nixlore.dev>
-References: <45813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightdm: 1.26.0 -> 1.28.0
+Date: Thu, 30 Aug 2018 21:49:49 +0000
+Message-ID: <45817.c417478352@nixpkgs.nixlore.dev>
+In-Reply-To: <45817@nixpkgs.nixlore.dev>
+References: <45817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45813#issuecomment-417478176
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45817#issuecomment-417478352
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat To elaborate more: The data is sent during DHCPv6 solicitation. The packet looks like this (look at the last two):
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45817&attempt_id=f0b85b70-42da-4529-8dfd-0a6674f96431)
 
-![Wireshark Screenshot](https://user-images.githubusercontent.com/4971975/44881222-21bba500-acaf-11e8-8544-643475b01c7b.png)
+The following builds were skipped because they don't evaluate on x86_64-darwin: lightdm
 
-It surely works here with my router, but I don't know if other routers could fail. I doubt it but you never be sure…
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
