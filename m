@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "caugner" <caugner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput: split utilities to a bin output
-Date: Thu, 30 Aug 2018 13:40:36 +0000
-Message-ID: <42193.c417323163@nixpkgs.nixlore.dev>
-In-Reply-To: <42193@nixpkgs.nixlore.dev>
-References: <42193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: add imagick + mailparse support
+Date: Thu, 30 Aug 2018 18:32:16 +0000
+Message-ID: <42363.c417422369@nixpkgs.nixlore.dev>
+In-Reply-To: <42363@nixpkgs.nixlore.dev>
+References: <42363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42193#issuecomment-417323163
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42363#issuecomment-417422369
+X-GitHub-Login: caugner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Amended in ab539ab8634.
+Thanks, @fpletz. Looks like it is indeed not needed. :-)
