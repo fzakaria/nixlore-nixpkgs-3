@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildbot: use python3Packages
-Date: Thu, 30 Aug 2018 15:32:44 +0000
-Message-ID: <45789.c417362799@nixpkgs.nixlore.dev>
-In-Reply-To: <45789@nixpkgs.nixlore.dev>
-References: <45789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] firefox-esr-52: remove, it's EOL around now
+Date: Thu, 30 Aug 2018 15:35:33 +0000
+Message-ID: <45787.c417363838@nixpkgs.nixlore.dev>
+In-Reply-To: <45787@nixpkgs.nixlore.dev>
+References: <45787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45789#issuecomment-417362799
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45787#issuecomment-417363838
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Switching to Python 3 has the potential to break deployments because buildbot's configuration files are written in Python. That was why I tried to make the Python version configurable.
-
-These configuration files are typically quite small and trivial, I suppose?
+`firefoxPackages.tor-browser` builds with this PR (well I didn't build it to the end but it evals and starts to build). Looks like it fetches the complete source from SLNOS.
