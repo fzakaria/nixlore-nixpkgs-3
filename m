@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: debian-style version comparison
-Date: Thu, 30 Aug 2018 19:49:55 +0000
-Message-ID: <45801.c417445535@nixpkgs.nixlore.dev>
-In-Reply-To: <45801@nixpkgs.nixlore.dev>
-References: <45801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_testing_bcachefs: 4.16.2018.08.03 -> 4.18.2018.08.31
+Date: Thu, 30 Aug 2018 19:52:06 +0000
+Message-ID: <45774.c417446151@nixpkgs.nixlore.dev>
+In-Reply-To: <45774@nixpkgs.nixlore.dev>
+References: <45774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45801#issuecomment-417445535
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45774#issuecomment-417446151
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also fail to see any use case for this.  Can you provide some?  It really feels like relatively complex code to keep "just in case".
+My apologies, I stopped using bcachefs after I lost a lot of data, ironically due to the error this commit supposedly fixes. I'll see what I can do about tests, and at the very least I'll run this in a standard VM now that I have the chance. (Is there a way to easily add an empty disk to a nixos vm, though?)
