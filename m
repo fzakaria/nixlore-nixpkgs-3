@@ -1,34 +1,41 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] Gstreamer: 1.14.0 -> 1.14.2
-Date: Thu, 30 Aug 2018 11:33:13 +0000
-Message-ID: <45776@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] gst_all_1.gstreamer: 1.14.0 -> 1.14.2
+Date: Thu, 30 Aug 2018 11:33:14 +0000
+Message-ID: <45776.patch.cc1b9b408e26@nixpkgs.nixlore.dev>
+In-Reply-To: <45776@nixpkgs.nixlore.dev>
+References: <45776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45776/commits/cc1b9b408e26a1ce54f20534b8dc7b5164046f8e
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I could not run `nox-review wip`, as the resulting `nix-build` used more than 20GB of RAM...
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gstreamer/core/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45776
-base-commit: de419917a3bd72c7b60632bd77eff1201c546050
+diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
+index 5845c8c50db2..b4a324d68d96 100644
+--- a/pkgs/development/libraries/gstreamer/core/default.nix
++++ b/pkgs/development/libraries/gstreamer/core/default.nix
+@@ -6,7 +6,8 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gstreamer-1.14.0";
++  name = "gstreamer-${version}";
++  version = "1.14.2";
+ 
+   meta = with lib ;{
+     description = "Open source multimedia framework";
+@@ -18,7 +19,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "${meta.homepage}/src/gstreamer/${name}.tar.xz";
+-    sha256 = "0vj6k01lp2yva6rfd95fkyng9jdr62gkz0x8d2l81dyly1ki6dpw";
++    sha256 = "029fi3v0vrravysgfwhfkrb3ndg64sjmigbb0iwr7wpkk5r15mjb";
+   };
+ 
+   patches = [
