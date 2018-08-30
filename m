@@ -1,15 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildbot broken by pylint upgrade
-Date: Thu, 30 Aug 2018 15:54:16 +0000
-Message-ID: <45782.c417370234@nixpkgs.nixlore.dev>
-In-Reply-To: <45782@nixpkgs.nixlore.dev>
-References: <45782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pywatchman: 1.3.0 -> 1.4.1
+Date: Thu, 30 Aug 2018 15:54:54 +0000
+Message-ID: <45732.merged.1535644494@nixpkgs.nixlore.dev>
+In-Reply-To: <45732@nixpkgs.nixlore.dev>
+References: <45732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45782#issuecomment-417370234
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45732
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moving exclusively to Python 3 has the potential to break configurations, because they are written in Python. This might be fine, but we should be aware of it. See #45789 for more of this discussion.
+Merged into master as ca6442bc33cf3d1c96c34012817b84ab93cd63a5.
