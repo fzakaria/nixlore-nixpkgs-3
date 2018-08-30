@@ -1,50 +1,31 @@
-From: "Tom Hunger" <tehunger@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pytorch: 0.4.0 -> 0.4.1
-Date: Thu, 30 Aug 2018 08:31:07 +0000
-Message-ID: <45773.patch.0d9d31f14554@nixpkgs.nixlore.dev>
-In-Reply-To: <45773@nixpkgs.nixlore.dev>
-References: <45773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine{Unstable,Staging}: 3.13 -> 3.14
+Date: Thu, 30 Aug 2018 08:31:31 +0000
+Message-ID: <45753.c417236010@nixpkgs.nixlore.dev>
+In-Reply-To: <45753@nixpkgs.nixlore.dev>
+References: <45753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45773/commits/0d9d31f1455427448a839428e18217540780513c
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45753#issuecomment-417236010
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also disable tests that fail in sandbox.
----
- pkgs/development/python-modules/pytorch/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Unexpected error: command failed with exit code 1 on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45753&attempt_id=e2d2dfe5-8698-4dd2-a11d-f71e905d5377)
 
-diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
-index 962ebbecbaaa..d31719efa172 100644
---- a/pkgs/development/python-modules/pytorch/default.nix
-+++ b/pkgs/development/python-modules/pytorch/default.nix
-@@ -25,7 +25,7 @@ let
-     "LD_LIBRARY_PATH=${cudaStub}\${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH} ";
- 
- in buildPythonPackage rec {
--  version = "0.4.0";
-+  version = "0.4.1";
-   pname = "pytorch";
- 
-   src = fetchFromGitHub {
-@@ -33,7 +33,7 @@ in buildPythonPackage rec {
-     repo   = "pytorch";
-     rev    = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "12d5vqqaprk0igmih7fwa65ldmaawgijxl58h6dnw660wysc132j";
-+    sha256 = "1cr8h47jxgfar5bamyvlayvqymnb2qvp7rr0ka2d2d4rdldf9lrp";
-   };
- 
-   preConfigure = lib.optionalString cudaSupport ''
-@@ -56,7 +56,7 @@ in buildPythonPackage rec {
-   ] ++ lib.optional (pythonOlder "3.5") typing;
- 
-   checkPhase = ''
--    ${cudaStubEnv}python test/run_test.py --exclude distributed
-+    ${cudaStubEnv}python test/run_test.py --exclude distributed autograd distributions jit sparse torch utils nn
-   '';
- 
-   meta = {
+Attempted: wineUnstable, wineStaging
+
+Partial log (click to expand)
+```
+copying path '/nix/store/jx05xvfdzd0mkrc6lvwbc0qbxpmhgyma-gcc-wrapper-7.3.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/5bd9r11dj22g75ajn4dqaz0sfb7k19g6-stdenv-linux' from 'https://cache.nixos.org'...
+copying path '/nix/store/m4w591cxljd4w2hybjhrppg5r7qyrxcv-mesa-noglu-18.1.5-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/xghvfnvycywisdplc8khr0v1108q9pxa-mesa-noglu-18.1.5-osmesa' from 'https://cache.nixos.org'...
+copying path '/nix/store/9nb22yw6g9ij0y4nf51mm7hysz9imqnf-libGL-1.0.0-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/pxksvp6a71k3xjsv6wkc20qjcz80c7iq-cairo-1.15.12-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/qdhfgfjfqn0x0hhdf42hl7n952i2b2n5-glu-9.0.0-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/s6lvbpc2icpbzzwnsxgjgxyd5qyvhlkl-libGLU-combined' from 'https://cache.nixos.org'...
+copying path '/nix/store/lykqf91xgad0slvqgp89hz3h3hd5j85w-pango-1.42.1-dev' from 'https://cache.nixos.org'...
+error: a 'i686-linux' is required to build '/nix/store/wba1zb762qsa0vsd1yr8l66qar4v313b-wine-3.14.drv', but I am a 'aarch64-linux'
+```
