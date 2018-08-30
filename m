@@ -1,27 +1,31 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencolorio: use system lcms2 on aarch64
-Date: Thu, 30 Aug 2018 18:09:53 +0000
-Message-ID: <45682.rc214129406@nixpkgs.nixlore.dev>
-In-Reply-To: <45682.rc213923082@nixpkgs.nixlore.dev>
-References: <45682@nixpkgs.nixlore.dev> <45682.rc213923082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re2c: 1.0.3 -> 1.1
+Date: Thu, 30 Aug 2018 18:12:15 +0000
+Message-ID: <45800.c417416008@nixpkgs.nixlore.dev>
+In-Reply-To: <45800@nixpkgs.nixlore.dev>
+References: <45800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45682#discussion_r214129406
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45800#issuecomment-417416008
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencolorio/default.nix b/pkgs/development/libraries/opencolorio/default.nix
-> @@ -1,22 +1,36 @@
-> [...]
->  
-> -  buildInputs = [ cmake unzip ] ++ lib.optional stdenv.isDarwin boost;
-> +  # TODO: Investigate whether git can be dropped: It's only used to apply patches
-> +  nativeBuildInputs = [ cmake pkgconfig git ];
-> +
-> +  buildInputs = [ lcms2 tinyxml ] ++ optional stdenv.isDarwin boost;
-> +
-> +  CXXFLAGS = "-Wno-error=unused-function -Wno-error=deprecated-declarations";
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45800&attempt_id=da34be8e-4cc4-4bad-869c-fe206d4443c0)
 
-I've replaced the CXX_FLAGS expression which disabled errors on unused-function and deprecated-declarations with a postPatch that strips both occurences of -Werror.
+Attempted: re2c
+
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/build/source/re2c'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/54v98hqp66zvpxqk32h3kgfm61lgbam2-re2c-1.1
+shrinking /nix/store/54v98hqp66zvpxqk32h3kgfm61lgbam2-re2c-1.1/bin/re2c
+gzipping man pages under /nix/store/54v98hqp66zvpxqk32h3kgfm61lgbam2-re2c-1.1/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/54v98hqp66zvpxqk32h3kgfm61lgbam2-re2c-1.1/bin
+patching script interpreter paths in /nix/store/54v98hqp66zvpxqk32h3kgfm61lgbam2-re2c-1.1
+checking for references to /build in /nix/store/54v98hqp66zvpxqk32h3kgfm61lgbam2-re2c-1.1...
+/nix/store/54v98hqp66zvpxqk32h3kgfm61lgbam2-re2c-1.1
+```
