@@ -1,27 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kythe: init at 0.0.28
-Date: Thu, 30 Aug 2018 15:14:55 +0000
-Message-ID: <45778.rc214071423@nixpkgs.nixlore.dev>
-In-Reply-To: <45778.patch.1177d9f49925@nixpkgs.nixlore.dev>
-References: <45778@nixpkgs.nixlore.dev> <45778.patch.1177d9f49925@nixpkgs.nixlore.dev>
+Subject: Re: Rename StartLimitInterval to StartLimitIntervalSec for all systemd services
+Date: Thu, 30 Aug 2018 15:15:05 +0000
+Message-ID: <45785.c417356537@nixpkgs.nixlore.dev>
+In-Reply-To: <45785@nixpkgs.nixlore.dev>
+References: <45785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45778#discussion_r214071423
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45785#issuecomment-417356537
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/kythe/default.nix b/pkgs/development/tools/kythe/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +  buildInputs =
-> +    [ binutils ];
-> +
-> +  doCheck = false;
-> +
-> +  buildPhase = ''
-> +  '';
-
-Please write `dontBuild = true;` instead.
+Oh, I didn't notice the alias (it's not in their docs).  Systemd generally ignores unknown options (silently IIRC) &ndash; that's what I meant and dislike.
