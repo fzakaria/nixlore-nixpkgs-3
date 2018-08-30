@@ -1,17 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux_testing_bcachefs: 4.16.2018.08.03 -> 4.18.2018.08.31
-Date: Thu, 30 Aug 2018 11:32:07 +0000
-Message-ID: <45774.c417287156@nixpkgs.nixlore.dev>
-In-Reply-To: <45774@nixpkgs.nixlore.dev>
-References: <45774@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] Gstreamer: 1.14.0 -> 1.14.2
+Date: Thu, 30 Aug 2018 11:33:13 +0000
+Message-ID: <45776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45774#issuecomment-417287156
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45776
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I only tested compilation and what was checked off in the OP.
-I'm not savvy enough about nix vm to do that, unfortunately.
-I have, however, tested bcachefs before, and it's worked, so I would assume this one does too, but (I hope) this probably means very little.
+###### Motivation for this change
+
+I could not run `nox-review wip`, as the resulting `nix-build` used more than 20GB of RAM...
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45776
+base-commit: de419917a3bd72c7b60632bd77eff1201c546050
