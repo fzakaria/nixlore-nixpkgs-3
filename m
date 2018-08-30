@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "monokrome" <monokrome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/boot: rename network interfaces already in stage 1
-Date: Mon, 27 Aug 2018 08:17:08 +0000
-Message-ID: <39329.c416151421@nixpkgs.nixlore.dev>
-In-Reply-To: <39329@nixpkgs.nixlore.dev>
-References: <39329@nixpkgs.nixlore.dev>
+Subject: Re: Alacritty using separate repository?
+Date: Thu, 30 Aug 2018 04:03:45 +0000
+Message-ID: <39446.c417183059@nixpkgs.nixlore.dev>
+In-Reply-To: <39446@nixpkgs.nixlore.dev>
+References: <39446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39329#issuecomment-416151421
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39446#issuecomment-417183059
+X-GitHub-Login: monokrome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra then what mechanism do you suggest for preventing breakage of existing configs?
+@Mic92 I called it outdated because it wasn't up-to-date with `master` branch on Alacritty's actual repository, which contained fixes I needed at the time.
