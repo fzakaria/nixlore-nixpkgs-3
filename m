@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: 2.6.2 -> 2.6.3
-Date: Thu, 30 Aug 2018 17:09:31 +0000
-Message-ID: <45796.c417395347@nixpkgs.nixlore.dev>
-In-Reply-To: <45796@nixpkgs.nixlore.dev>
-References: <45796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] enlightenment: 0.22.3 -> 0.22.4
+Date: Thu, 30 Aug 2018 17:10:07 +0000
+Message-ID: <45788.c417395519@nixpkgs.nixlore.dev>
+In-Reply-To: <45788@nixpkgs.nixlore.dev>
+References: <45788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45796#issuecomment-417395347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45788#issuecomment-417395519
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45796&attempt_id=a26cf9a4-423e-4186-b38d-00c5c8d9bf12)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45788&attempt_id=58d5a430-9606-494a-a6f5-dc0f93b4c568)
 
-Attempted: wireshark
+The following builds were skipped because they don't evaluate on x86_64-darwin: enlightenment.enlightenment
 
 Partial log (click to expand)
 ```
-/nix/store/lskpvm8zx6xjkmmwk98jb29d5yhyh1r3-wireshark-qt-2.6.3/lib/libwsutil.9.0.0.dylib: fixing dylib
-/nix/store/lskpvm8zx6xjkmmwk98jb29d5yhyh1r3-wireshark-qt-2.6.3/Applications/Wireshark.app/Contents/Frameworks/libwireshark.11.1.3.dylib: fixing dylib
-/nix/store/lskpvm8zx6xjkmmwk98jb29d5yhyh1r3-wireshark-qt-2.6.3/Applications/Wireshark.app/Contents/Frameworks/libwiretap.8.0.3.dylib: fixing dylib
-/nix/store/lskpvm8zx6xjkmmwk98jb29d5yhyh1r3-wireshark-qt-2.6.3/Applications/Wireshark.app/Contents/Frameworks/libwscodecs.2.0.0.dylib: fixing dylib
-/nix/store/lskpvm8zx6xjkmmwk98jb29d5yhyh1r3-wireshark-qt-2.6.3/Applications/Wireshark.app/Contents/Frameworks/libwsutil.9.0.0.dylib: fixing dylib
-/nix/store/lskpvm8zx6xjkmmwk98jb29d5yhyh1r3-wireshark-qt-2.6.3/lib/libwireshark.11.1.3.dylib: fixing dylib
-/nix/store/lskpvm8zx6xjkmmwk98jb29d5yhyh1r3-wireshark-qt-2.6.3/lib/libwiretap.8.0.3.dylib: fixing dylib
-/nix/store/lskpvm8zx6xjkmmwk98jb29d5yhyh1r3-wireshark-qt-2.6.3/lib/libwscodecs.2.0.0.dylib: fixing dylib
-/nix/store/lskpvm8zx6xjkmmwk98jb29d5yhyh1r3-wireshark-qt-2.6.3/lib/libwsutil.9.0.0.dylib: fixing dylib
-postPatchMkspecs
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
