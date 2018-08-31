@@ -1,27 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] paperless: add package and service
-Date: Fri, 31 Aug 2018 05:38:59 +0000
-Message-ID: <44086.rc214248335@nixpkgs.nixlore.dev>
-In-Reply-To: <44086.patch.0231273a5768@nixpkgs.nixlore.dev>
-References: <44086@nixpkgs.nixlore.dev> <44086.patch.0231273a5768@nixpkgs.nixlore.dev>
+Date: Fri, 31 Aug 2018 05:39:19 +0000
+Message-ID: <44086.r151263422@nixpkgs.nixlore.dev>
+In-Reply-To: <44086@nixpkgs.nixlore.dev>
+References: <44086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#discussion_r214248335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#pullrequestreview-151263422
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/paperless/default.nix b/pkgs/applications/office/paperless/default.nix
-> @@ -0,0 +1,204 @@
-> [...]
-> +      EOF
-> +
-> +      ${optionalString enableTests ''
-> +        echo "Running tests. This might take a while..."
-> +        (source $out/share/paperless/setup-env.sh
-> +         export HOME=$(pwd)
-> +         cd $paperlessSrc
-> +         pytest -p no:cacheprovider)
-
-Why without cache? Explain with a comment.
+Changes requested.
