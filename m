@@ -1,163 +1,94 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] all-packages.nix: recurse into all small package subsets
-Date: Fri, 31 Aug 2018 04:18:39 +0000
-Message-ID: <45841.patch.01382b35c149@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] all-packages.nix: introduce and use `recurseIntoAttrsMaybe`
+Date: Fri, 31 Aug 2018 04:18:40 +0000
+Message-ID: <45841.patch.123362faaaf1@nixpkgs.nixlore.dev>
 In-Reply-To: <45841@nixpkgs.nixlore.dev>
 References: <45841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45841/commits/01382b35c149f1bef1473091600cbb4e0ac119c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45841/commits/123362faaaf1e54faaee0642de64032d85cdff73
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This provides a controlled way to recurse into package subsets with
+`config.recurseIntoAttrs`.
 ---
- pkgs/top-level/all-packages.nix | 32 ++++++++++++++++----------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+ pkgs/top-level/all-packages.nix | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e1befeceef6d..1836d92b54c0 100644
+index 1836d92b54c0..0cfe558acad0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2310,7 +2310,7 @@ with pkgs;
+@@ -51,6 +51,11 @@ with pkgs;
+   # inside the set for derivations.
+   recurseIntoAttrs = attrs: attrs // { recurseForDerivations = true; };
  
-   emscripten = callPackage ../development/compilers/emscripten { };
++  # Similarly to the above, but optional.
++  recurseIntoAttrsMaybe = name: let
++    allow = e: lib.elem e (config.recurseIntoAttrs or []);
++  in if allow "all" || allow name then recurseIntoAttrs else (attrs: attrs);
++
+   # for documentation purposes
+   dontRecurseIntoAttrs = x: x;
  
--  emscriptenfastcompPackages = dontRecurseIntoAttrs (callPackage ../development/compilers/emscripten/fastcomp { });
-+  emscriptenfastcompPackages = recurseIntoAttrs (callPackage ../development/compilers/emscripten/fastcomp { });
- 
-   emscriptenfastcomp = emscriptenfastcompPackages.emscriptenfastcomp;
- 
-@@ -2630,7 +2630,7 @@ with pkgs;
- 
-   fuseiso = callPackage ../tools/filesystems/fuseiso { };
- 
--  fdbPackages = dontRecurseIntoAttrs (callPackage ../servers/foundationdb {
-+  fdbPackages = recurseIntoAttrs (callPackage ../servers/foundationdb {
-     stdenv49 = overrideCC stdenv gcc49;
+@@ -3702,7 +3707,7 @@ with pkgs;
+     nodejs = pkgs.nodejs-6_x;
    });
  
-@@ -4674,7 +4674,7 @@ with pkgs;
+-  nodePackages = nodePackages_8_x;
++  nodePackages = recurseIntoAttrsMaybe "nodePackages" nodePackages_8_x;
  
-   plan9port = callPackage ../tools/system/plan9port { };
+   npm2nix = nodePackages.npm2nix;
  
--  platformioPackages = dontRecurseIntoAttrs (callPackage ../development/arduino/platformio { });
-+  platformioPackages = recurseIntoAttrs (callPackage ../development/arduino/platformio { });
-   platformio = platformioPackages.platformio-chrootenv;
+@@ -6707,7 +6712,7 @@ with pkgs;
  
-   platinum-searcher = callPackage ../tools/text/platinum-searcher { };
-@@ -6797,7 +6797,7 @@ with pkgs;
+   haskell = callPackage ./haskell-packages.nix { };
  
-   icedtea_web = icedtea8_web;
- 
--  idrisPackages = dontRecurseIntoAttrs (callPackage ../development/idris-modules {
-+  idrisPackages = recurseIntoAttrs (callPackage ../development/idris-modules {
-     idris-no-deps = haskellPackages.idris;
+-  haskellPackages = dontRecurseIntoAttrs (haskell.packages.ghc843.override {
++  haskellPackages = recurseIntoAttrsMaybe "haskellPackages" (haskell.packages.ghc843.override {
+     overrides = config.haskellPackageOverrides or haskell.packageOverrides;
    });
  
-@@ -8657,7 +8657,7 @@ with pkgs;
+@@ -12765,7 +12770,7 @@ with pkgs;
+   };
+   quicklispPackagesClisp = dontRecurseIntoAttrs (quicklispPackagesFor (wrapLisp clisp));
+   quicklispPackagesSBCL = dontRecurseIntoAttrs (quicklispPackagesFor (wrapLisp sbcl));
+-  quicklispPackages = quicklispPackagesSBCL;
++  quicklispPackages = recurseIntoAttrsMaybe "quicklispPackages" quicklispPackagesSBCL;
+   quicklispPackages_asdf_3_1 = quicklispPackagesFor
+     ((wrapLisp sbcl).override { asdf = asdf_3_1; });
  
-   selendroid = callPackage ../development/tools/selenium/selendroid { };
- 
--  sconsPackages = dontRecurseIntoAttrs (callPackage ../development/tools/build-managers/scons { });
-+  sconsPackages = recurseIntoAttrs (callPackage ../development/tools/build-managers/scons { });
-   scons = sconsPackages.scons_3_0_1;
-   scons_2_5_1 = sconsPackages.scons_2_5_1;
- 
-@@ -9599,7 +9599,7 @@ with pkgs;
-   # A GMP fork
-   mpir = callPackage ../development/libraries/mpir {};
- 
--  gns3Packages = dontRecurseIntoAttrs (callPackage ../applications/networking/gns3 { });
-+  gns3Packages = recurseIntoAttrs (callPackage ../applications/networking/gns3 { });
-   gns3-gui = gns3Packages.guiStable;
-   gns3-server = gns3Packages.serverStable;
- 
-@@ -12873,7 +12873,7 @@ with pkgs;
-     subversion = pkgs.subversion.override { httpServer = true; inherit apacheHttpd; };
+@@ -12836,7 +12841,7 @@ with pkgs;
+     packages = [];
    };
  
--  apacheHttpdPackages_2_4 = dontRecurseIntoAttrs (apacheHttpdPackagesFor pkgs.apacheHttpd_2_4 pkgs.apacheHttpdPackages_2_4);
-+  apacheHttpdPackages_2_4 = recurseIntoAttrs (apacheHttpdPackagesFor pkgs.apacheHttpd_2_4 pkgs.apacheHttpdPackages_2_4);
-   apacheHttpdPackages = apacheHttpdPackages_2_4;
- 
-   appdaemon = callPackage ../servers/home-assistant/appdaemon.nix { };
-@@ -13807,7 +13807,7 @@ with pkgs;
-     inherit (linuxPackages) kernel;
-   };
- 
--  fusePackages = dontRecurseIntoAttrs (callPackage ../os-specific/linux/fuse {
-+  fusePackages = recurseIntoAttrs (callPackage ../os-specific/linux/fuse {
-     utillinux = utillinuxMinimal;
-   });
-   fuse = lowPrio fusePackages.fuse_2;
-@@ -14146,7 +14146,7 @@ with pkgs;
- 
-     nvidiabl = callPackage ../os-specific/linux/nvidiabl { };
- 
--    nvidiaPackages = dontRecurseIntoAttrs (callPackage ../os-specific/linux/nvidia-x11 { });
-+    nvidiaPackages = recurseIntoAttrs (callPackage ../os-specific/linux/nvidia-x11 { });
- 
-     nvidia_x11_legacy304 = nvidiaPackages.legacy_304;
-     nvidia_x11_legacy340 = nvidiaPackages.legacy_340;
-@@ -15225,12 +15225,12 @@ with pkgs;
- 
-   source-han-code-jp = callPackage ../data/fonts/source-han-code-jp { };
- 
--  sourceHanSansPackages = dontRecurseIntoAttrs (callPackage ../data/fonts/source-han-sans { });
-+  sourceHanSansPackages = recurseIntoAttrs (callPackage ../data/fonts/source-han-sans { });
-   source-han-sans-japanese = sourceHanSansPackages.japanese;
-   source-han-sans-korean = sourceHanSansPackages.korean;
-   source-han-sans-simplified-chinese = sourceHanSansPackages.simplified-chinese;
-   source-han-sans-traditional-chinese = sourceHanSansPackages.traditional-chinese;
--  sourceHanSerifPackages = dontRecurseIntoAttrs (callPackage ../data/fonts/source-han-serif { });
-+  sourceHanSerifPackages = recurseIntoAttrs (callPackage ../data/fonts/source-han-serif { });
-   source-han-serif-japanese = sourceHanSerifPackages.japanese;
-   source-han-serif-korean = sourceHanSerifPackages.korean;
-   source-han-serif-simplified-chinese = sourceHanSerifPackages.simplified-chinese;
-@@ -15427,7 +15427,7 @@ with pkgs;
-     gconf = gnome2.GConf;
-   };
- 
--  atomPackages = dontRecurseIntoAttrs (callPackage ../applications/editors/atom { });
-+  atomPackages = recurseIntoAttrs (callPackage ../applications/editors/atom { });
- 
-   inherit (atomPackages) atom atom-beta;
- 
-@@ -18787,7 +18787,7 @@ with pkgs;
- 
-   taskserver = callPackage ../servers/misc/taskserver { };
- 
--  tdesktopPackages = dontRecurseIntoAttrs (callPackage ../applications/networking/instant-messengers/telegram/tdesktop { });
-+  tdesktopPackages = recurseIntoAttrs (callPackage ../applications/networking/instant-messengers/telegram/tdesktop { });
-   tdesktop = tdesktopPackages.stable;
- 
-   telegram-cli = callPackage ../applications/networking/instant-messengers/telegram/telegram-cli { };
-@@ -20206,7 +20206,7 @@ with pkgs;
- 
-   stockfish = callPackage ../games/stockfish { };
- 
--  steamPackages = dontRecurseIntoAttrs (callPackage ../games/steam { });
-+  steamPackages = recurseIntoAttrs (callPackage ../games/steam { });
- 
-   steam = steamPackages.steam-chrootenv.override {
-     # DEPRECATED
-@@ -20308,7 +20308,7 @@ with pkgs;
- 
-   ue4demos = recurseIntoAttrs (callPackage ../games/ue4demos { });
- 
--  ut2004Packages = dontRecurseIntoAttrs (callPackage ../games/ut2004 { });
-+  ut2004Packages = recurseIntoAttrs (callPackage ../games/ut2004 { });
- 
-   ut2004demo = self.ut2004Packages.ut2004 [ self.ut2004Packages.ut2004-demo ];
- 
-@@ -20417,7 +20417,7 @@ with pkgs;
- 
-   keen4 = callPackage ../games/keen4 { };
- 
--  zeroadPackages = dontRecurseIntoAttrs (callPackage ../games/0ad {
-+  zeroadPackages = recurseIntoAttrs (callPackage ../games/0ad {
-     wxGTK = wxGTK30;
+-  rPackages = dontRecurseIntoAttrs (callPackage ../development/r-modules {
++  rPackages = recurseIntoAttrsMaybe "rPackages" (callPackage ../development/r-modules {
+     overrides = (config.rPackageOverrides or (p: {})) pkgs;
    });
  
+@@ -16189,8 +16194,8 @@ with pkgs;
+     cask = callPackage ../applications/editors/emacs-modes/cask { };
+   };
+ 
+-  emacs25Packages = dontRecurseIntoAttrs (emacsPackagesFor emacs25 pkgs.emacs25Packages);
+-  emacs26Packages = dontRecurseIntoAttrs (emacsPackagesFor emacs26 pkgs.emacs26Packages);
++  emacs25Packages = recurseIntoAttrsMaybe "emacsPackages" (emacsPackagesFor emacs25 pkgs.emacs25Packages);
++  emacs26Packages = recurseIntoAttrsMaybe "emacsPackages" (emacsPackagesFor emacs26 pkgs.emacs26Packages);
+ 
+   emacsPackagesNgFor = emacs: import ./emacs-packages.nix {
+     inherit lib newScope stdenv;
+@@ -16214,8 +16219,8 @@ with pkgs;
+     };
+   };
+ 
+-  emacs25PackagesNg = dontRecurseIntoAttrs (emacsPackagesNgFor emacs25);
+-  emacs26PackagesNg = dontRecurseIntoAttrs (emacsPackagesNgFor emacs26);
++  emacs25PackagesNg = recurseIntoAttrsMaybe "emacsPackages" (emacsPackagesNgFor emacs25);
++  emacs26PackagesNg = recurseIntoAttrsMaybe "emacsPackages" (emacsPackagesNgFor emacs26);
+ 
+   emacs25WithPackages = emacs25PackagesNg.emacsWithPackages;
+   emacs26WithPackages = emacs26PackagesNg.emacsWithPackages;
