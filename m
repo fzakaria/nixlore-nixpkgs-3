@@ -1,41 +1,36 @@
-From: "ejpcmac" <ejpcmac@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vim_configurable starts XQuartz on startup on darwin
-Date: Fri, 31 Aug 2018 20:00:50 +0000
-Message-ID: <45883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] stdenv: Better message for deprecated `isArm`
+Date: Fri, 31 Aug 2018 20:03:39 +0000
+Message-ID: <45884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45883
-X-GitHub-Login: ejpcmac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45884
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Also, libgpg-error: Don't use deprecated `isArm`.
 
-Since the last `nixpkgs-unstable` update, XQuartz is started when running `vim` in a terminal. This slows down vim startup a lot if XQuartz is not already started. vim should start without GUI.
+###### Motivation for this change
 
-### Steps to reproduce
+The message should say what to do instead.
 
-1. Install vim on macOS via Nix
-2. Start vim from a terminal
+###### Things done
 
-## Technical details
-
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 15.6.0, macOS 10.11.6`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - channels(***): `"darwin"`
- - channels(root): `"nixpkgs-18.09pre151001.1e1221c1c15"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
-
-## Temporary workaround
-
-One can alias `vim` to `vim -X` to avoid starting XQuartz.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/45883
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45884
+base-commit: 1a1d544eac923eaff73c238181f213b1315b5da1
