@@ -1,15 +1,22 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.03] openjdk10: 10.0.1 -> 10.0.2
-Date: Fri, 31 Aug 2018 20:47:44 +0000
-Message-ID: <45882.merged.1535748464@nixpkgs.nixlore.dev>
-In-Reply-To: <45882@nixpkgs.nixlore.dev>
-References: <45882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: Deprecate platform aliases
+Date: Fri, 31 Aug 2018 20:48:15 +0000
+Message-ID: <45717.c417785166@nixpkgs.nixlore.dev>
+In-Reply-To: <45717@nixpkgs.nixlore.dev>
+References: <45717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45882
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#issuecomment-417785166
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.03 as 8252400a0da4e3b929ac3b49241d66258bf4f759.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45717&attempt_id=418cb973-183a-4853-826f-f6d224fcde19)
+
+Attempted: stdenv
+
+Partial log (click to expand)
+```
+/nix/store/95bw3cdcgc8c0rrvqwvhvc805pdv7rmx-stdenv-darwin
+```
