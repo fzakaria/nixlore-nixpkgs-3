@@ -1,31 +1,31 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libgpg-error: Don't use deprecated `isArm`
-Date: Fri, 31 Aug 2018 20:03:41 +0000
-Message-ID: <45884.patch.0a948673f4d6@nixpkgs.nixlore.dev>
-In-Reply-To: <45884@nixpkgs.nixlore.dev>
-References: <45884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbs: 1.8 -> 1.12
+Date: Fri, 31 Aug 2018 20:07:48 +0000
+Message-ID: <45877.c417776004@nixpkgs.nixlore.dev>
+In-Reply-To: <45877@nixpkgs.nixlore.dev>
+References: <45877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45884/commits/0a948673f4d66380d7dc522e6641cdeb2e3b99e9
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45877#issuecomment-417776004
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libgpg-error/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45877&attempt_id=e127bdd1-0973-491b-91f6-33f7b80f9944)
 
-diff --git a/pkgs/development/libraries/libgpg-error/default.nix b/pkgs/development/libraries/libgpg-error/default.nix
-index ccac20c90774..9d1427f7f451 100644
---- a/pkgs/development/libraries/libgpg-error/default.nix
-+++ b/pkgs/development/libraries/libgpg-error/default.nix
-@@ -34,7 +34,7 @@ in stdenv.mkDerivation (rec {
- 
-   postPatch = ''
-     sed '/BUILD_TIMESTAMP=/s/=.*/=1970-01-01T00:01+0000/' -i ./configure
--  '' + lib.optionalString (stdenv.hostPlatform.isArm && stdenv.buildPlatform != stdenv.hostPlatform ) ''
-+  '' + lib.optionalString (stdenv.hostPlatform.isAarch32 && stdenv.buildPlatform != stdenv.hostPlatform) ''
-     ln -s lock-obj-pub.arm-unknown-linux-gnueabi.h src/syscfg/lock-obj-pub.linux-gnueabihf.h
-   '' + lib.optionalString stdenv.hostPlatform.isMusl ''
-     ln -s lock-obj-pub.x86_64-pc-linux-musl.h src/syscfg/lock-obj-pub.linux-musl.h
+Attempted: qbs
+
+Partial log (click to expand)
+```
+shrinking /nix/store/zrl9cdlm15a2j99gsb15mqzdqigjillc-qbs-1.12/bin/qbs-create-project
+shrinking /nix/store/zrl9cdlm15a2j99gsb15mqzdqigjillc-qbs-1.12/bin/qbs
+gzipping man pages under /nix/store/zrl9cdlm15a2j99gsb15mqzdqigjillc-qbs-1.12/share/man/
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zrl9cdlm15a2j99gsb15mqzdqigjillc-qbs-1.12/lib  /nix/store/zrl9cdlm15a2j99gsb15mqzdqigjillc-qbs-1.12/libexec  /nix/store/zrl9cdlm15a2j99gsb15mqzdqigjillc-qbs-1.12/bin
+patching script interpreter paths in /nix/store/zrl9cdlm15a2j99gsb15mqzdqigjillc-qbs-1.12
+checking for references to /build in /nix/store/zrl9cdlm15a2j99gsb15mqzdqigjillc-qbs-1.12...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/zrl9cdlm15a2j99gsb15mqzdqigjillc-qbs-1.12
+```
