@@ -1,15 +1,24 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rpcbind: 0.2.4 -> 1.2.5
-Date: Fri, 31 Aug 2018 18:15:23 +0000
-Message-ID: <45154.merged.1535739323@nixpkgs.nixlore.dev>
-In-Reply-To: <45154@nixpkgs.nixlore.dev>
-References: <45154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] buildRustPackage: optionally use vendor config from cargo-vendor
+Date: Fri, 31 Aug 2018 23:23:14 +0000
+Message-ID: <45402.rc214494250@nixpkgs.nixlore.dev>
+In-Reply-To: <45402.rc211383115@nixpkgs.nixlore.dev>
+References: <45402@nixpkgs.nixlore.dev> <45402.rc211383115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45154
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45402#discussion_r214494250
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5da41a3d71a166b733a0cec804287fe2694087b3.
+> diff --git a/pkgs/build-support/rust/fetchcargo.nix b/pkgs/build-support/rust/fetchcargo.nix
+> @@ -23,9 +23,11 @@ stdenv.mkDerivation {
+>  
+>      ${cargoUpdateHook}
+>  
+> -    cargo vendor
+> +    mkdir $out
+> +    cargo vendor > $out/config
+
+thanks for the hints! I changed it in #45889
