@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland: 1.15.0 -> 1.16.0
-Date: Fri, 31 Aug 2018 08:40:33 +0000
-Message-ID: <45795.c417595638@nixpkgs.nixlore.dev>
-In-Reply-To: <45795@nixpkgs.nixlore.dev>
-References: <45795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] folium: 0.5.0 -> 0.6.0
+Date: Fri, 31 Aug 2018 08:41:11 +0000
+Message-ID: <45851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45795#issuecomment-417595638
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45851
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45795&attempt_id=9b2771f7-4d9f-490e-a21e-5e1772fe97f1)
+###### Motivation for this change
 
-Attempted: weston, sway
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking /nix/store/kjh81sbaq9nnlynglkl5dysc1wczmzl2-weston-4.0.0/bin/weston
-shrinking /nix/store/kjh81sbaq9nnlynglkl5dysc1wczmzl2-weston-4.0.0/bin/weston-info
-shrinking /nix/store/kjh81sbaq9nnlynglkl5dysc1wczmzl2-weston-4.0.0/bin/wcap-decode
-gzipping man pages under /nix/store/kjh81sbaq9nnlynglkl5dysc1wczmzl2-weston-4.0.0/share/man/
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/kjh81sbaq9nnlynglkl5dysc1wczmzl2-weston-4.0.0/lib  /nix/store/kjh81sbaq9nnlynglkl5dysc1wczmzl2-weston-4.0.0/libexec  /nix/store/kjh81sbaq9nnlynglkl5dysc1wczmzl2-weston-4.0.0/bin
-patching script interpreter paths in /nix/store/kjh81sbaq9nnlynglkl5dysc1wczmzl2-weston-4.0.0
-checking for references to /build in /nix/store/kjh81sbaq9nnlynglkl5dysc1wczmzl2-weston-4.0.0...
-/nix/store/kjh81sbaq9nnlynglkl5dysc1wczmzl2-weston-4.0.0
-/nix/store/rqa0s8z7a91qlpm6p7a704w6an1dschr-sway-0.15.2
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45851
+base-commit: 5c0423eff41f064fd31656e1604dddd4b3d8362a
