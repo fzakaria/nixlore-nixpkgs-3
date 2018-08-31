@@ -1,38 +1,32 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: Deprecate non-list configureFlags
-Date: Fri, 31 Aug 2018 21:24:51 +0000
-Message-ID: <45886.patch.7c82effc8c16@nixpkgs.nixlore.dev>
-In-Reply-To: <45886@nixpkgs.nixlore.dev>
-References: <45886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dtkcore: init at 2.0.9
+Date: Fri, 31 Aug 2018 21:36:04 +0000
+Message-ID: <45887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45886/commits/7c82effc8c165c6d6cf0a1a7a9cdeb79f4200f0b
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45887
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At some point it would be nice to remove suppport for this altogether.
----
- pkgs/stdenv/generic/make-derivation.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 8af6d0e04008..f3c58a0a9c25 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -209,8 +209,12 @@ rec {
- 
-           # This parameter is sometimes a string, sometimes null, and sometimes a list, yuck
-           configureFlags = let inherit (lib) optional elem; in
--            (/**/ if lib.isString configureFlags then [configureFlags]
--             else if configureFlags == null      then []
-+            (/**/ if lib.isString configureFlags then builtins.trace
-+               "String `configureFlags` is deprecated since 18.09. Please use a list of flags, each a string."
-+               [configureFlags]
-+             else if configureFlags == null then builtins.trace
-+               "Null `configureFlags` is deprecated since 18.09. Please use the empty list, `[]`"
-+               []
-              else                                     configureFlags)
-             ++ optional (elem "build"  configurePlatforms) "--build=${stdenv.buildPlatform.config}"
-             ++ optional (elem "host"   configurePlatforms) "--host=${stdenv.hostPlatform.config}"
+Add [dtkcore](https://github.com/linuxdeepin/dtkcore), the Deepin tool kit core modules.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45887
+base-commit: 19a94e60da098a02c5055ce46a26d00d03381847
