@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: Deprecate platform aliases
+Subject: Re: [PATCH 0/2] openjdk: 10.0.1 -> 10.0.2
 Date: Fri, 31 Aug 2018 21:07:04 +0000
-Message-ID: <45717.c417789216@nixpkgs.nixlore.dev>
-In-Reply-To: <45717@nixpkgs.nixlore.dev>
-References: <45717@nixpkgs.nixlore.dev>
+Message-ID: <45881.c417789214@nixpkgs.nixlore.dev>
+In-Reply-To: <45881@nixpkgs.nixlore.dev>
+References: <45881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#issuecomment-417789216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45881#issuecomment-417789214
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45717&attempt_id=da426e39-b2db-4550-9f15-af8f51b7753f)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45881&attempt_id=ca0eadbd-40f6-4497-9892-95e20f4f77ba)
 
-Attempted: stdenv
+The following builds were skipped because they don't evaluate on aarch64-linux: openjdk10
 
 Partial log (click to expand)
 ```
-/nix/store/pjq5v1xgljr4ygb1h1xfybdjydczcqiw-stdenv-linux
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
