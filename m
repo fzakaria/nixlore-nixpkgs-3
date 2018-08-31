@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: all installer tests are broken
-Date: Fri, 31 Aug 2018 13:01:43 +0000
-Message-ID: <45866.c417656786@nixpkgs.nixlore.dev>
-In-Reply-To: <45866@nixpkgs.nixlore.dev>
-References: <45866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opam: 1.2.2 -> 2.0.0
+Date: Fri, 31 Aug 2018 13:01:45 +0000
+Message-ID: <45806.c417656805@nixpkgs.nixlore.dev>
+In-Reply-To: <45806@nixpkgs.nixlore.dev>
+References: <45806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45866#issuecomment-417656786
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45806#issuecomment-417656805
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @vcunat @samueldr
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45806&attempt_id=77b66696-64db-42ad-8e53-72f1948b041c)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: opam
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
