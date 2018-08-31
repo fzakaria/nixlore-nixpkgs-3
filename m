@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/weechat: add module
-Date: Fri, 31 Aug 2018 19:22:38 +0000
-Message-ID: <45728.c417765774@nixpkgs.nixlore.dev>
-In-Reply-To: <45728@nixpkgs.nixlore.dev>
-References: <45728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin-terminal: 3.0.0 -> 3.0.3
+Date: Fri, 31 Aug 2018 19:23:27 +0000
+Message-ID: <45879.c417765962@nixpkgs.nixlore.dev>
+In-Reply-To: <45879@nixpkgs.nixlore.dev>
+References: <45879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45728#issuecomment-417765774
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45879#issuecomment-417765962
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of course, looking forward to it :)
+@GrahamcOfBorg build deepin.deepin-terminal
