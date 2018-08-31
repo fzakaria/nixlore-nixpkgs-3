@@ -1,25 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pbrt: 2017-01-12 -> 2018-08-15; cmake 3.12 compatibility
-Date: Fri, 31 Aug 2018 14:09:44 +0000
-Message-ID: <45863.c417676127@nixpkgs.nixlore.dev>
-In-Reply-To: <45863@nixpkgs.nixlore.dev>
-References: <45863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catfish: 1.4.4 -> 1.4.6
+Date: Fri, 31 Aug 2018 14:09:45 +0000
+Message-ID: <45860.c417676132@nixpkgs.nixlore.dev>
+In-Reply-To: <45860@nixpkgs.nixlore.dev>
+References: <45860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45863#issuecomment-417676127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45860#issuecomment-417676132
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45863&attempt_id=00836c16-bb26-4c20-8ef8-37aa2fc5dcb1)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45860&attempt_id=ee2321bd-7d0c-4f2f-9735-55e8b41c9498)
 
-The following builds were skipped because they don't evaluate on x86_64-linux: pbrt
+The following builds were skipped because they don't evaluate on x86_64-darwin: catfish
 
 Partial log (click to expand)
 ```
-Cannot nix-instantiate `pbrt' because:
-GC Warning: Failed to expand heap by 10737418240 bytes
-Can't start up: not enough memory
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
 
 ```
