@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: all installer tests are broken
-Date: Fri, 31 Aug 2018 13:50:29 +0000
-Message-ID: <45866.c417670370@nixpkgs.nixlore.dev>
-In-Reply-To: <45866@nixpkgs.nixlore.dev>
-References: <45866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: Dont use obsolete platform aliases
+Date: Fri, 31 Aug 2018 13:56:10 +0000
+Message-ID: <45820.merged.1535723770@nixpkgs.nixlore.dev>
+In-Reply-To: <45820@nixpkgs.nixlore.dev>
+References: <45820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45866#issuecomment-417670370
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45820
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, it's while the rest is already running in the VM and builds the system to be installed.
+Merged into master as 2c4a75e9ef9721d2c1a96701a6271f94ee0bdc93.
