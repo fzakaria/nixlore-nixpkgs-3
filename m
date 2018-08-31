@@ -1,25 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libgpgerror: 1.28 -> 1.32
-Date: Fri, 31 Aug 2018 08:17:28 +0000
-Message-ID: <45850.c417589962@nixpkgs.nixlore.dev>
+Date: Fri, 31 Aug 2018 08:19:41 +0000
+Message-ID: <45850.c417590500@nixpkgs.nixlore.dev>
 In-Reply-To: <45850@nixpkgs.nixlore.dev>
 References: <45850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45850#issuecomment-417589962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45850#issuecomment-417590500
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45850&attempt_id=7dc4f6d3-54c7-4a46-a4ea-6cad4b60ae50)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45850&attempt_id=91b53e9a-4830-4092-b3e1-0c8af0fcdc87)
 
-The following builds were skipped because they don't evaluate on x86_64-linux: libgpgerror
+Attempted: libgpgerror
 
 Partial log (click to expand)
 ```
-Cannot nix-instantiate `libgpgerror' because:
-GC Warning: Failed to expand heap by 10737418240 bytes
-Can't start up: not enough memory
-
+stripping (with command strip and flags -S) in /nix/store/z6zrhkjm10gyjdj3v5m0sgmk5pr403f5-libgpg-error-1.32-dev/bin
+patching script interpreter paths in /nix/store/z6zrhkjm10gyjdj3v5m0sgmk5pr403f5-libgpg-error-1.32-dev
+/nix/store/z6zrhkjm10gyjdj3v5m0sgmk5pr403f5-libgpg-error-1.32-dev/bin/gpgrt-config: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
+/nix/store/z6zrhkjm10gyjdj3v5m0sgmk5pr403f5-libgpg-error-1.32-dev/bin/gpg-error-config: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/z6zrhkjm10gyjdj3v5m0sgmk5pr403f5-libgpg-error-1.32-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/pvpg28xxa024pq59v9w6942n4kimwqnq-libgpg-error-1.32-info
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/pvpg28xxa024pq59v9w6942n4kimwqnq-libgpg-error-1.32-info
+checking for references to /build in /nix/store/pvpg28xxa024pq59v9w6942n4kimwqnq-libgpg-error-1.32-info...
+/nix/store/hj3k7nlpw8vmkh7785qdk8ql0qq7i1r1-libgpg-error-1.32
 ```
