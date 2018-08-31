@@ -1,36 +1,45 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] podofo: patch for compatibility with cmake 3.12
-Date: Fri, 31 Aug 2018 11:25:27 +0000
-Message-ID: <45857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] podofo: patch for compatibility with cmake 3.12
+Date: Fri, 31 Aug 2018 11:25:28 +0000
+Message-ID: <45857.patch.37b1c3cf4ab9@nixpkgs.nixlore.dev>
+In-Reply-To: <45857@nixpkgs.nixlore.dev>
+References: <45857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45857/commits/37b1c3cf4ab940f045898b3c2bbdcae4ecdf7e23
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Broken by update to CMake in #44910. See [upstream ticket][] for details.
-
-[upstream ticket]: https://sourceforge.net/p/podofo/tickets/24/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/podofo/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45857
-base-commit: 12874e4f81a14bb4237292527f248cbe79a51da4
+diff --git a/pkgs/development/libraries/podofo/default.nix b/pkgs/development/libraries/podofo/default.nix
+index 9a43470de3b7..bcc57f09af45 100644
+--- a/pkgs/development/libraries/podofo/default.nix
++++ b/pkgs/development/libraries/podofo/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, cmake, zlib, freetype, libjpeg, libtiff, fontconfig
+-, openssl, libpng, lua5, pkgconfig, libidn, expat
++, openssl, libpng, lua5, pkgconfig, libidn, expat, fetchpatch
+ , gcc5 # TODO(@Dridus) remove this at next hash break
+ }:
+ 
+@@ -13,6 +13,15 @@ stdenv.mkDerivation rec {
+ 
+   propagatedBuildInputs = [ zlib freetype libjpeg libtiff fontconfig openssl libpng libidn expat ];
+ 
++  patches = [
++    # https://sourceforge.net/p/podofo/tickets/24/
++    (fetchpatch {
++      url = "https://sourceforge.net/p/podofo/tickets/24/attachment/podofo-cmake-3.12.patch";
++      extraPrefix = "";
++      sha256 = "087h51x60zrakzx09baan77hwz99cwb5l1j802r5g4wj7pbjz0mb";
++    })
++  ];
++
+   # TODO(@Dridus) remove the ++ ghc5 at next hash break
+   nativeBuildInputs = [ cmake pkgconfig ] ++ stdenv.lib.optional stdenv.isLinux gcc5;
+ 
