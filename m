@@ -1,41 +1,32 @@
-From: "Matthew Pickering" <matthewtpickering@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] folium: 0.5.0 -> 0.6.0
-Date: Fri, 31 Aug 2018 08:41:12 +0000
-Message-ID: <45851.patch.9b375a34e586@nixpkgs.nixlore.dev>
-In-Reply-To: <45851@nixpkgs.nixlore.dev>
-References: <45851@nixpkgs.nixlore.dev>
+Subject: Re: haskell developPackage error: creating directory '/nix/var
+Date: Fri, 31 Aug 2018 08:48:16 +0000
+Message-ID: <45775.c417597690@nixpkgs.nixlore.dev>
+In-Reply-To: <45775@nixpkgs.nixlore.dev>
+References: <45775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45851/commits/9b375a34e5865bea30f1b8189ccf5e6ccecb88de
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45775#issuecomment-417597690
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/folium/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+thanks !
+hs.cabal  is a symlink towards /home/teto/mptcpnetlink/hs/netlink-pm.cabal, ie, the netlink-pm.cabal in the same folder (https://github.com/teto/netlink_pm/blob/new/hs/netlink-pm.cabal). Depending on the tool (I don't remember if it's cabal/stack or another one), the name of the .cabal file must adopt different conventions. Either way, I am not sure why developPackage has this constraint. Wouldn't it be possible to search for a *.cabal and warn if there are several.
 
-diff --git a/pkgs/development/python-modules/folium/default.nix b/pkgs/development/python-modules/folium/default.nix
-index eeb787ea3c09..9cef17dc7724 100644
---- a/pkgs/development/python-modules/folium/default.nix
-+++ b/pkgs/development/python-modules/folium/default.nix
-@@ -14,15 +14,15 @@
- 
- buildPythonPackage rec {
-   pname = "folium";
--  version = "0.5.0";
-+  version = "0.6.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "748944521146d85c6cd6230acf234e885864cd0f42fea3758d655488517e5e6e";
-+    sha256 = "0yfb8ygq67m149n72bb8h7dk9mx8d3ivc5ygqwdj4q8qggj1ns08";
-   };
- 
-   checkInputs = [ pytest numpy nbconvert pandas mock ];
--  propagatedBuildInputs = [ jinja2 branca six requests ];
-+  propagatedBuildInputs = [ jinja2 branca six requests numpy ];
- 
-   # No tests in archive
-   doCheck = false;
+The symlink is valid
+```
+$ head /home/teto/mptcpnetlink/hs/hs.cabal                                                                                                                                                                                                       
+name: netlink-pm
+version: 1.0.0
+license: GPL-3
+license-file: LICENSE
+cabal-version: >= 1.18
+build-type: Simple
+
+executable project1
+    build-depends: base < 5, netlink
+    main-is: daemon.hs
+```
+but it's cool you could reproduce it with an empty dir.
