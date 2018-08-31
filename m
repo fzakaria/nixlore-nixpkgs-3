@@ -1,15 +1,31 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin-terminal: 3.0.0 -> 3.0.3
-Date: Fri, 31 Aug 2018 19:51:42 +0000
-Message-ID: <45879.merged.1535745102@nixpkgs.nixlore.dev>
-In-Reply-To: <45879@nixpkgs.nixlore.dev>
-References: <45879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openjdk: 10.0.1 -> 10.0.2
+Date: Fri, 31 Aug 2018 19:51:45 +0000
+Message-ID: <45881.c417772263@nixpkgs.nixlore.dev>
+In-Reply-To: <45881@nixpkgs.nixlore.dev>
+References: <45881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45879
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45881#issuecomment-417772263
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a1d544eac923eaff73c238181f213b1315b5da1.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45881&attempt_id=55ad9cab-fd66-4cf0-a4d3-5456bf41763f)
+
+Attempted: openjdk10
+
+Partial log (click to expand)
+```
+strange: no string table
+strange: no string table
+strange: no string table
+strange: no string table
+strange: no string table
+strange: no string table
+strange: no string table
+strange: no string table
+strange: no string table
+/nix/store/ya6xkhdibdnxhhkij897gyrjqp8s5j43-openjdk-10.0.2-b13
+```
