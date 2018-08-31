@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.distributed: 1.15.1 -> 1.22.1
-Date: Fri, 31 Aug 2018 11:14:55 +0000
-Message-ID: <44657.rc214321022@nixpkgs.nixlore.dev>
-In-Reply-To: <44657.patch.7b920172dbd6@nixpkgs.nixlore.dev>
-References: <44657@nixpkgs.nixlore.dev> <44657.patch.7b920172dbd6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beam-packages: default erlangR19 -> erlangR20
+Date: Fri, 31 Aug 2018 18:09:33 +0000
+Message-ID: <44640.c417747275@nixpkgs.nixlore.dev>
+In-Reply-To: <44640@nixpkgs.nixlore.dev>
+References: <44640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#discussion_r214321022
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44640#issuecomment-417747275
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-repeat/default.nix b/pkgs/development/python-modules/pytest-repeat/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "84aba2fcca5dc2f32ae626a01708f469f17b3384ec3d1f507698077f274909d6";
-> +  };
-> +
-> +  buildInputs = [ setuptools_scm ];
-> +  propagatedBuildInputs = [ pytest ];
-
-Don't propagate pytest, it's a special case. Plugins should only use it for build time of itself.
+Looks like `cuter` broke.
