@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput: split utilities to a bin output
-Date: Fri, 31 Aug 2018 09:31:29 +0000
-Message-ID: <42193.c417609127@nixpkgs.nixlore.dev>
-In-Reply-To: <42193@nixpkgs.nixlore.dev>
-References: <42193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: Improve import handling
+Date: Fri, 31 Aug 2018 16:22:32 +0000
+Message-ID: <42269.c417716304@nixpkgs.nixlore.dev>
+In-Reply-To: <42269@nixpkgs.nixlore.dev>
+References: <42269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42193#issuecomment-417609127
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42269#issuecomment-417716304
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, all the references I see seem OK.  There's been lots of effort put into the multiple-output framework to cover the most common cases automatically.
+@Baughn Thanks for fixing this!  I just spent a few hours yesterday trying to figure out why two of the devices in my pool were UNAVAIL ("label is missing or invalid"), even though the disks were clearly there in `/dev/`...
