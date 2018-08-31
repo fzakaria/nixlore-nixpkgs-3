@@ -1,31 +1,37 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: deprecation, warnRenamed, release constants
-Date: Fri, 24 Aug 2018 14:18:28 +0000
-Message-ID: <19315.c415772897@nixpkgs.nixlore.dev>
-In-Reply-To: <19315@nixpkgs.nixlore.dev>
-References: <19315@nixpkgs.nixlore.dev>
+Subject: Re: NixOS Firewall should automatically allow ports for enabled services.
+Date: Fri, 31 Aug 2018 13:45:12 +0000
+Message-ID: <19504.c417668844@nixpkgs.nixlore.dev>
+In-Reply-To: <19504@nixpkgs.nixlore.dev>
+References: <19504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19315#issuecomment-415772897
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19504#issuecomment-417668844
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am operating only under the assumption that there is a need or want to remove compatibility aliases.
+@Mic92 I have a working prototype of more or less what you described here: https://github.com/Infinisil/nixpkgs/blob/ports/nixos/modules/config/ports.nix
 
-Though, something similar would be needed if something is going to be dropped, right? Dropping something from Nixpkgs will cause issues to the end-users (we can easily manage the change inside Nixpkgs).
+It allows setting
 
-* * *
+```nix
+networking.tcpServicePorts = {
+  bar = [
+    { addr = "192.168.1.1"; port = 80; }
+  ];
+  foo = [
+    { addr = "any"; port = 80; }
+    { addr = "127.0.0.1"; port = 8080; }
+  ];
+}
+```
 
-About complicating with pre-deprecation:
+Which would result in a warning
+```
+Port 80 problems:
+  has both bindings for any and addresses 192.168.1.1
+```
 
-This is for end-user user-friendliness. The warnings *will* cause headaches to the end-user using additional tools built on top of nixpkgs. The integrator (a nixpkgs user that *built* the tool built on top of nixpkgs) would be expected to follow up with the news (reading the release notes, hoping it made it in) or better with the option, using the the option opting-in for the warning one release beforehand. This is not for the simple "nixpkgs and nixpkgs users" situation, but one that has to be thought of, users using tools built by other users of nixpkgs.
-
-* * *
-
-I will add a bit, and maybe be a bit harsh:
-
-Let's not stop or stall the discussion about the deprecation feature *because there is no need since we can keep compatibility aliases*. Please either review under the assumption the feature being implemented in whole is required and needed, or reject the feature as a whole if undesirable. Right now the half-rejection-because-we-keep-everything makes this a less desirable feature to look at and work on since there's a heavyweight decision maker casting a negative cloud over the future of the feature.
-
-In the event the feature is desirable only or some uses, and a technical solution does not exist restricting its use (e.g. dropping aliases for renamed attributes), it'll have to be documented and rely on the committers/members to review appropriately.
+I originally made this to prevent errors from services starting at the same port, but this could also be extended to support some nice firewall opening mechanism.
