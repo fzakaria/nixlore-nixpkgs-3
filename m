@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ethtool: 4.17 -> 4.18
-Date: Fri, 31 Aug 2018 15:06:01 +0000
-Message-ID: <45833.c417693416@nixpkgs.nixlore.dev>
-In-Reply-To: <45833@nixpkgs.nixlore.dev>
-References: <45833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] geoclue2: add patch to whitelist elementary's agent
+Date: Fri, 31 Aug 2018 15:08:44 +0000
+Message-ID: <45872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45833#issuecomment-417693416
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45872
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45833&attempt_id=0308f4dd-c5d2-450a-8b28-1b32096a47ef)
+###### Motivation for this change
+Getting elementary's geoclue2 agent to work.
 
-Attempted: networkmanager, rdma-core
+###### Things done
 
-Partial log (click to expand)
-```
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/62sdka3kpb0lld89x890f7pyk3a4bngv-network-manager-1.12.2/lib  /nix/store/62sdka3kpb0lld89x890f7pyk3a4bngv-network-manager-1.12.2/libexec  /nix/store/62sdka3kpb0lld89x890f7pyk3a4bngv-network-manager-1.12.2/bin  /nix/store/62sdka3kpb0lld89x890f7pyk3a4bngv-network-manager-1.12.2/sbin
-patching script interpreter paths in /nix/store/62sdka3kpb0lld89x890f7pyk3a4bngv-network-manager-1.12.2
-checking for references to /build in /nix/store/62sdka3kpb0lld89x890f7pyk3a4bngv-network-manager-1.12.2...
-moving /nix/store/62sdka3kpb0lld89x890f7pyk3a4bngv-network-manager-1.12.2/sbin/* to /nix/store/62sdka3kpb0lld89x890f7pyk3a4bngv-network-manager-1.12.2/bin
-shrinking RPATHs of ELF executables and libraries in /nix/store/dbxf7qidc6nx7hzznyyrq19ldw8ix3jr-network-manager-1.12.2-dev
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/dbxf7qidc6nx7hzznyyrq19ldw8ix3jr-network-manager-1.12.2-dev/lib
-patching script interpreter paths in /nix/store/dbxf7qidc6nx7hzznyyrq19ldw8ix3jr-network-manager-1.12.2-dev
-checking for references to /build in /nix/store/dbxf7qidc6nx7hzznyyrq19ldw8ix3jr-network-manager-1.12.2-dev...
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+cc @jtojnar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45872
+base-commit: 4477cf04b6779a537cdb5f0bd3dd30e75aeb4a3b
