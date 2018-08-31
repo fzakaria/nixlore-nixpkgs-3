@@ -1,19 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Removes old logo use by changing the backgrounds used
-Date: Fri, 31 Aug 2018 08:07:45 +0000
-Message-ID: <45731.r151294590@nixpkgs.nixlore.dev>
-In-Reply-To: <45731@nixpkgs.nixlore.dev>
-References: <45731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgpgerror: 1.28 -> 1.32
+Date: Fri, 31 Aug 2018 08:17:28 +0000
+Message-ID: <45850.c417589962@nixpkgs.nixlore.dev>
+In-Reply-To: <45850@nixpkgs.nixlore.dev>
+References: <45850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45731#pullrequestreview-151294590
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45850#issuecomment-417589962
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45850&attempt_id=7dc4f6d3-54c7-4a46-a4ea-6cad4b60ae50)
 
-Seems good to me.  I tried grub2 + lightdm.
+The following builds were skipped because they don't evaluate on x86_64-linux: libgpgerror
 
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Partial log (click to expand)
+```
+Cannot nix-instantiate `libgpgerror' because:
+GC Warning: Failed to expand heap by 10737418240 bytes
+Can't start up: not enough memory
+
+```
