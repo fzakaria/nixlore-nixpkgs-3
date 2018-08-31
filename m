@@ -1,71 +1,49 @@
-From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
+From: "AmandaCameron" <AmandaCameron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.httpsig: init at 1.2.0
-Date: Fri, 31 Aug 2018 00:14:28 +0000
-Message-ID: <45829.patch.b25d46980044@nixpkgs.nixlore.dev>
-In-Reply-To: <45829@nixpkgs.nixlore.dev>
-References: <45829@nixpkgs.nixlore.dev>
+Subject: powershell: Unable to use as a login shell
+Date: Fri, 31 Aug 2018 00:26:43 +0000
+Message-ID: <45830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45829/commits/b25d469800440e81961dde9ea71ca6ac6c8bf957
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45830
+X-GitHub-Login: AmandaCameron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/httpsig/default.nix        | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/httpsig/default.nix
+## Issue description
+Attempting to add `unstable.powershell` to `environment.shells` or `users.extraUsers.<username>.shell` results in the following error:
+```
+error: /nix/store/4km9l5rdin6iz57g3p229v92jbl1cg5w-powershell-6.0.4 is not a shell package
+```
+### Steps to reproduce
+Add the following to your configuration.nix:
+```nix
+let 
+ unstable = import <unstable> {};
 
-diff --git a/pkgs/development/python-modules/httpsig/default.nix b/pkgs/development/python-modules/httpsig/default.nix
-new file mode 100644
-index 000000000000..cff72de36077
---- /dev/null
-+++ b/pkgs/development/python-modules/httpsig/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, setuptools_scm
-+, pycryptodome
-+, requests
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "httpsig";
-+  version = "1.2.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "19ng7y7blp13z081z5a6dxng1p8xlih7g6frmsg3q5ri8lvpybc7";
-+  };
-+
-+  buildInputs = [ setuptools_scm ];
-+  propagatedBuildInputs = [ pycryptodome requests ];
-+
-+  # Jailbreak pycryptodome
-+  preBuild = ''
-+    substituteInPlace setup.py --replace "==3.4.7" ""
-+  '';
-+
-+  meta = with lib; {
-+    description = "Sign HTTP requests with secure signatures";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ srhb ];
-+    homepage = https://github.com/ahknight/httpsig;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2e40e1e56e34..7fa76089a10a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -304,6 +304,8 @@ in {
- 
-   habanero = callPackage ../development/python-modules/habanero { };
- 
-+  httpsig = callPackage ../development/python-modules/httpsig { };
-+
-   i3ipc = callPackage ../development/python-modules/i3ipc { };
- 
-   intelhex = callPackage ../development/python-modules/intelhex { };
+{
+ environment.systemPackages = [ unstable.powershell ];
+
+ environment.shells = [ unstable.powershell ];
+
+ users.extraUsers.test = {
+  isNormalUser = true;
+  uid = 1000;
+  shell = unstable.powershell;
+ };
+}
+```
+## Technical details
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.67, NixOS, 18.03.133174.edd63e05d1e (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-18.03.133174.edd63e05d1e, unstable"`
+ - channels(amandac): `"nixpkgs-18.09pre150352.7c826371c49"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45830
