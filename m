@@ -1,25 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bro: 2.5.4 -> 2.5.5
-Date: Fri, 31 Aug 2018 05:34:58 +0000
-Message-ID: <45844.c417556777@nixpkgs.nixlore.dev>
-In-Reply-To: <45844@nixpkgs.nixlore.dev>
-References: <45844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snakemake: init at 5.2.2
+Date: Fri, 31 Aug 2018 05:34:59 +0000
+Message-ID: <45730.rc214247853@nixpkgs.nixlore.dev>
+In-Reply-To: <45730.patch.c49e507bbc32@nixpkgs.nixlore.dev>
+References: <45730@nixpkgs.nixlore.dev> <45730.patch.c49e507bbc32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45844#issuecomment-417556777
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45730#discussion_r214247853
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45844&attempt_id=f1e0cec6-eed6-49d4-9d94-bef3a40891f6)
+> diff --git a/pkgs/development/python-modules/ratelimiter/default.nix b/pkgs/development/python-modules/ratelimiter/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    sed -i -e 's/\x80//g' README.rst
+> +    sed -i -e 's/\x9c//g' README.rst
+> +    sed -i -e 's/\x9d//g' README.rst
+> +  '';
+> +
+> +  doCheck = true;
+> +
+> +  buildInputs = [ pytest ];
 
-The following builds were skipped because they don't evaluate on x86_64-linux: bro
-
-Partial log (click to expand)
-```
-Cannot nix-instantiate `bro' because:
-GC Warning: Failed to expand heap by 10737418240 bytes
-Can't start up: not enough memory
-
-```
+You can use `checkInputs`.
