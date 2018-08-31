@@ -1,25 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: Deprecate platform aliases
-Date: Fri, 31 Aug 2018 19:46:19 +0000
-Message-ID: <45717.c417771100@nixpkgs.nixlore.dev>
-In-Reply-To: <45717@nixpkgs.nixlore.dev>
-References: <45717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin-terminal: 3.0.0 -> 3.0.3
+Date: Fri, 31 Aug 2018 19:51:37 +0000
+Message-ID: <45879.c417772235@nixpkgs.nixlore.dev>
+In-Reply-To: <45879@nixpkgs.nixlore.dev>
+References: <45879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#issuecomment-417771100
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45879#issuecomment-417772235
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45717&attempt_id=aa821620-0f71-4a04-9fbc-fc45316b592a)
-
-The following builds were skipped because they don't evaluate on x86_64-linux: stdenv
-
-Partial log (click to expand)
-```
-Cannot nix-instantiate `stdenv' because:
-GC Warning: Failed to expand heap by 10737418240 bytes
-Can't start up: not enough memory
-
-```
+Thanks!
