@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openjdk: 10.0.1 -> 10.0.2
-Date: Fri, 31 Aug 2018 21:12:17 +0000
-Message-ID: <45881.c417790453@nixpkgs.nixlore.dev>
-In-Reply-To: <45881@nixpkgs.nixlore.dev>
-References: <45881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bdf2psf: 1.184 -> 1.185
+Date: Fri, 31 Aug 2018 21:12:49 +0000
+Message-ID: <45845.merged.1535749969@nixpkgs.nixlore.dev>
+In-Reply-To: <45845@nixpkgs.nixlore.dev>
+References: <45845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45881#issuecomment-417790453
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45845
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45881&attempt_id=90f77e75-19f9-428e-8604-e81bc873af06)
-
-Attempted: openjdk10
-
-Partial log (click to expand)
-```
-/nix/store/ya6xkhdibdnxhhkij897gyrjqp8s5j43-openjdk-10.0.2-b13
-```
+Merged into master as 19a94e60da098a02c5055ce46a26d00d03381847.
