@@ -1,15 +1,22 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: Dont use obsolete platform aliases
-Date: Fri, 31 Aug 2018 21:44:53 +0000
-Message-ID: <45820.c417797140@nixpkgs.nixlore.dev>
-In-Reply-To: <45820@nixpkgs.nixlore.dev>
-References: <45820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Deprecate string configureFlags
+Date: Fri, 31 Aug 2018 21:48:20 +0000
+Message-ID: <45886.c417797750@nixpkgs.nixlore.dev>
+In-Reply-To: <45886@nixpkgs.nixlore.dev>
+References: <45886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45820#issuecomment-417797140
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45886#issuecomment-417797750
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd counter that inspecting `system` at all is a pretty low-level operation, so full explicitness is warranted.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45886&attempt_id=4768d8f8-ff8c-468d-9ce6-e62d3c29c96b)
+
+Attempted: stdenv
+
+Partial log (click to expand)
+```
+/nix/store/95bw3cdcgc8c0rrvqwvhvc805pdv7rmx-stdenv-darwin
+```
