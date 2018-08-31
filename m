@@ -1,15 +1,15 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] DataDog Agent v6
-Date: Wed, 29 Aug 2018 10:07:46 +0000
-Message-ID: <40399.c416899544@nixpkgs.nixlore.dev>
-In-Reply-To: <40399@nixpkgs.nixlore.dev>
-References: <40399@nixpkgs.nixlore.dev>
+Subject: Re: pytest: do not store .pytest_cache in $out
+Date: Fri, 31 Aug 2018 17:06:56 +0000
+Message-ID: <40273.c417730406@nixpkgs.nixlore.dev>
+In-Reply-To: <40273@nixpkgs.nixlore.dev>
+References: <40273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40399#issuecomment-416899544
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40273#issuecomment-417730406
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tazjin There is no error. I am certain that if you try to send a flare, that it will also not work.
+This doesn't seem to fix the problem, because `fixupPhase` is run before `installCheckPhase`, which is where python packages run their tests.
