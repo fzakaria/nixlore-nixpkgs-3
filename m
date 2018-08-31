@@ -1,31 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam: 1.2.2 -> 2.0.0
-Date: Fri, 31 Aug 2018 13:23:01 +0000
-Message-ID: <45806.c417662479@nixpkgs.nixlore.dev>
-In-Reply-To: <45806@nixpkgs.nixlore.dev>
-References: <45806@nixpkgs.nixlore.dev>
+Subject: emacs magit-todos: git not found
+Date: Fri, 31 Aug 2018 13:26:06 +0000
+Message-ID: <45868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45806#issuecomment-417662479
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45868
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45806&attempt_id=396d6cf6-f092-4cd6-9bec-7e6e3082c048)
+## Issue description
+magit-todos needs the git command
 
-Attempted: opam
 
-Partial log (click to expand)
+### Steps to reproduce
 ```
-make[3]: *** [../Makefile:74: unix.cmxs] Error 2
-make[3]: Leaving directory '/build/ocaml-4.05.0/otherlibs/unix'
-make[2]: *** [Makefile:1055: otherlibrariesopt] Error 2
-make[2]: Leaving directory '/build/ocaml-4.05.0'
-make[1]: *** [Makefile:465: opt.opt] Error 2
-make[1]: Leaving directory '/build/ocaml-4.05.0'
-make: *** [Makefile:531: world.opt] Error 2
-builder for '/nix/store/p1lp5bg6y0cyzxxhg5520lzj74vln086-ocaml-4.05.0.drv' failed with exit code 2
-cannot build derivation '/nix/store/b6cp8cf27ryf9nixkr5qss0xh0xqav7k-opam-2.0.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/b6cp8cf27ryf9nixkr5qss0xh0xqav7k-opam-2.0.0.drv' failed
+nix-shell -p emacsPackagesNg.melpaPackages.magit-todo
 ```
+results in:
+> Searching for program: No such file or directory, git                                                                                                                                            
+and the installation fails
+
+
+## Technical details
+
+ - system: `"x86_64-linux"`                                                                                                                                                                      
+ - host os: `Linux 4.14.63, NixOS, 18.09pre149415.8395f9aa85e (Jellyfish)`                                                                                                                       
+ - multi-user?: `yes`                                                                                                                                                                            
+ - sandbox: `yes`                                                                                                                                                                                
+ - version: `nix-env (Nix) 2.0.4`                                                                                                                                                                
+ - channels(IITaudio): `"master, nixos"`                                                                                                                                                         
+ - channels(gitlab-runner): `"nixpkgs-18.03pre117013.aebdc892d6"`                                                                                                                                
+ - channels(root): `"nixos-18.09pre149415.8395f9aa85e"`                                                                                                                                          
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45868
