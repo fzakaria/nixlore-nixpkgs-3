@@ -1,33 +1,31 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "Philipp Steinpass" <philipp@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] steam: Add python3 to runtime for steam play / proton
-Date: Fri, 31 Aug 2018 10:47:38 +0000
-Message-ID: <45855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steam: Add python3 to runtime for steam play / proton
+Date: Fri, 31 Aug 2018 10:47:39 +0000
+Message-ID: <45855.patch.f563a3b2a940@nixpkgs.nixlore.dev>
+In-Reply-To: <45855@nixpkgs.nixlore.dev>
+References: <45855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45855/commits/f563a3b2a940c40ecaaff86ee223ccdc20ebb22b
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Proton stable added python3 as a hard dependency (can't find any official statements but games crashed with a file not found notice and it's mentioned on multiple places in the official issue tracker.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/steam/chrootenv.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45855
-base-commit: 17564e0ed9e5948c6c34cecf63bc45fd08c7135a
+diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
+index 4de5f6608186..2762155d63ce 100644
+--- a/pkgs/games/steam/chrootenv.nix
++++ b/pkgs/games/steam/chrootenv.nix
+@@ -23,6 +23,8 @@ let
+       # Open URLs
+       xdg_utils
+       iana-etc
++      # Steam Play / Proton
++      python3
+     ] ++ lib.optional withJava jdk
+       ++ lib.optional withPrimus primus
+       ++ extraPkgs pkgs;
