@@ -1,20 +1,35 @@
-From: "renatoGarcia" <renatoGarcia@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snakemake: init at 5.2.2
-Date: Fri, 31 Aug 2018 15:55:48 +0000
-Message-ID: <45828.rc214399534@nixpkgs.nixlore.dev>
-In-Reply-To: <45828.rc214238888@nixpkgs.nixlore.dev>
-References: <45828@nixpkgs.nixlore.dev> <45828.rc214238888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deepin-icon-theme: 15.12.52 -> 15.12.59
+Date: Fri, 31 Aug 2018 15:59:41 +0000
+Message-ID: <45876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45828#discussion_r214399534
-X-GitHub-Login: renatoGarcia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45876
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/snakemake/default.nix b/pkgs/applications/science/misc/snakemake/default.nix
-> @@ -0,0 +1,42 @@
-> +{ stdenv, fetchurl, python3Packages }:
+###### Motivation for this change
 
-Yes, Snakemake [requires python >= 3.5](https://bitbucket.org/snakemake/snakemake/src/4e41054b509aa0a0913c708e859b50833aa08769/setup.py?at=v5.2.2&fileviewer=file-view-default#setup.py-12).
-However, it's makes sense set the python version at `top-level/all-packages.nix`. Done.
+- Update to version 115.12.59
+- Keep `*.cache` files instead of rebuilding them after installation.
+- Slight better description
+- Change platform to `unix`, as there are no file names differing only in case (which was a problem for darwin) anymore
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45876
+base-commit: dde959a8965af69e19a4bf7b246095a97dc3dbc8
