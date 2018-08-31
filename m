@@ -1,34 +1,30 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/transmission: fix AppArmor profile to include keyutils
-Date: Fri, 31 Aug 2018 15:24:26 +0000
-Message-ID: <45875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/transmission: fix AppArmor profile to include keyutils
+Date: Fri, 31 Aug 2018 15:24:27 +0000
+Message-ID: <45875.patch.6376c5df8741@nixpkgs.nixlore.dev>
+In-Reply-To: <45875@nixpkgs.nixlore.dev>
+References: <45875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45875/commits/6376c5df8741a749eebb6cd3f6351ce88969decf
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Otherwise the transmission service fails to start in NixOS 18.03 when AppArmor is enabled (at least, under my configuration).
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/torrent/transmission.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45875
-base-commit: dde959a8965af69e19a4bf7b246095a97dc3dbc8
+diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+index 96413d2dd563..719eb76f42c2 100644
+--- a/nixos/modules/services/torrent/transmission.nix
++++ b/nixos/modules/services/torrent/transmission.nix
+@@ -142,6 +142,7 @@ in
+           ${getLib pkgs.attr}/lib/libattr*.so*             mr,
+           ${getLib pkgs.lz4}/lib/liblz4*.so*               mr,
+           ${getLib pkgs.libkrb5}/lib/lib*.so*              mr,
++          ${getLib pkgs.keyutils}/lib/libkeyutils*.so*     mr,
+ 
+           @{PROC}/sys/kernel/random/uuid   r,
+           @{PROC}/sys/vm/overcommit_memory r,
