@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencolorio: use system lcms2 on aarch64
-Date: Fri, 31 Aug 2018 06:12:32 +0000
-Message-ID: <45682.c417562737@nixpkgs.nixlore.dev>
-In-Reply-To: <45682@nixpkgs.nixlore.dev>
-References: <45682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bison: 3.0.5 -> 3.1
+Date: Fri, 31 Aug 2018 06:14:36 +0000
+Message-ID: <45843.c417563075@nixpkgs.nixlore.dev>
+In-Reply-To: <45843@nixpkgs.nixlore.dev>
+References: <45843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45682#issuecomment-417562737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45843#issuecomment-417563075
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45682&attempt_id=dad7f19c-57bd-4872-b9c2-72cdd8b162ca)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45843&attempt_id=6f5d8cc4-2619-41a9-93e5-ed100e89d652)
 
-Attempted: opencolorio
+Attempted: bison
 
 Partial log (click to expand)
 ```
-stripping (with command strip and flags -S) in /nix/store/mj3mpn9aky3p7hw5a8gjbsc2mh5rjxs7-opencolorio-1.1.0/lib
-patching script interpreter paths in /nix/store/mj3mpn9aky3p7hw5a8gjbsc2mh5rjxs7-opencolorio-1.1.0
-/nix/store/mj3mpn9aky3p7hw5a8gjbsc2mh5rjxs7-opencolorio-1.1.0/share/ocio/setup_ocio.sh: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/mj3mpn9aky3p7hw5a8gjbsc2mh5rjxs7-opencolorio-1.1.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/iz3hbqlz2dc3973jnw22pvlrxmv2n2qc-opencolorio-1.1.0-dev
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/iz3hbqlz2dc3973jnw22pvlrxmv2n2qc-opencolorio-1.1.0-dev/lib
-patching script interpreter paths in /nix/store/iz3hbqlz2dc3973jnw22pvlrxmv2n2qc-opencolorio-1.1.0-dev
-checking for references to /build in /nix/store/iz3hbqlz2dc3973jnw22pvlrxmv2n2qc-opencolorio-1.1.0-dev...
-/nix/store/0nvhnhqhjdyz3sa8jypp5ip3vhfc6qbs-opencolorio-1.1.0-bin
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/i4iaap4vyxrymacvwy1fpy9xf52qgc9r-bison-3.1
+shrinking /nix/store/i4iaap4vyxrymacvwy1fpy9xf52qgc9r-bison-3.1/bin/bison
+gzipping man pages under /nix/store/i4iaap4vyxrymacvwy1fpy9xf52qgc9r-bison-3.1/share/man/
+strip is /nix/store/w6b38w7c74b34hp7nf6spsjwzq66dn0r-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/i4iaap4vyxrymacvwy1fpy9xf52qgc9r-bison-3.1/lib  /nix/store/i4iaap4vyxrymacvwy1fpy9xf52qgc9r-bison-3.1/bin
+patching script interpreter paths in /nix/store/i4iaap4vyxrymacvwy1fpy9xf52qgc9r-bison-3.1
+/nix/store/i4iaap4vyxrymacvwy1fpy9xf52qgc9r-bison-3.1
+/nix/store/i4iaap4vyxrymacvwy1fpy9xf52qgc9r-bison-3.1/bin/yacc: interpreter directive changed from " /bin/sh" to "/nix/store/cj0waazdki4xi37ama5s8znd8n850x9a-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/i4iaap4vyxrymacvwy1fpy9xf52qgc9r-bison-3.1...
 ```
