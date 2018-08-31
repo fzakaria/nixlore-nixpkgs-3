@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: Dont use obsolete platform aliases
-Date: Fri, 31 Aug 2018 13:57:44 +0000
-Message-ID: <45820.c417672488@nixpkgs.nixlore.dev>
-In-Reply-To: <45820@nixpkgs.nixlore.dev>
-References: <45820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curaengine: patch for compatibility with cmake 3.12
+Date: Fri, 31 Aug 2018 14:07:49 +0000
+Message-ID: <45869.c417675549@nixpkgs.nixlore.dev>
+In-Reply-To: <45869@nixpkgs.nixlore.dev>
+References: <45869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45820#issuecomment-417672488
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45869#issuecomment-417675549
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh yeah I'm going to try to make most of these ones be `stdenv.is*` over time.
+@GrahamcOfBorg build curaengine
