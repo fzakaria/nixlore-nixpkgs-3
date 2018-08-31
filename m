@@ -1,30 +1,31 @@
-From: "Ricardo M. Correia" <rcorreia@wizy.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/transmission: fix AppArmor profile to include keyutils
-Date: Fri, 31 Aug 2018 15:24:27 +0000
-Message-ID: <45875.patch.6376c5df8741@nixpkgs.nixlore.dev>
-In-Reply-To: <45875@nixpkgs.nixlore.dev>
-References: <45875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify: 1.0.80.474.gef6b503e-7 -> 1.0.88.353.g15c26ea1-14
+Date: Fri, 31 Aug 2018 15:35:03 +0000
+Message-ID: <45874.c417702252@nixpkgs.nixlore.dev>
+In-Reply-To: <45874@nixpkgs.nixlore.dev>
+References: <45874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45875/commits/6376c5df8741a749eebb6cd3f6351ce88969decf
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45874#issuecomment-417702252
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/torrent/transmission.nix | 1 +
- 1 file changed, 1 insertion(+)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45874&attempt_id=f3cd8b2b-5730-4af6-83de-66d4d47ca2f7)
 
-diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-index 96413d2dd563..719eb76f42c2 100644
---- a/nixos/modules/services/torrent/transmission.nix
-+++ b/nixos/modules/services/torrent/transmission.nix
-@@ -142,6 +142,7 @@ in
-           ${getLib pkgs.attr}/lib/libattr*.so*             mr,
-           ${getLib pkgs.lz4}/lib/liblz4*.so*               mr,
-           ${getLib pkgs.libkrb5}/lib/lib*.so*              mr,
-+          ${getLib pkgs.keyutils}/lib/libkeyutils*.so*     mr,
- 
-           @{PROC}/sys/kernel/random/uuid   r,
-           @{PROC}/sys/vm/overcommit_memory r,
+The following builds were skipped because they don't evaluate on x86_64-linux: spotify
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
