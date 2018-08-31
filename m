@@ -1,31 +1,41 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ejpcmac" <ejpcmac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.03] openjdk10: 10.0.1 -> 10.0.2
-Date: Fri, 31 Aug 2018 19:56:48 +0000
-Message-ID: <45882.c417773427@nixpkgs.nixlore.dev>
-In-Reply-To: <45882@nixpkgs.nixlore.dev>
-References: <45882@nixpkgs.nixlore.dev>
+Subject: vim_configurable starts XQuartz on startup on darwin
+Date: Fri, 31 Aug 2018 20:00:50 +0000
+Message-ID: <45883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45882#issuecomment-417773427
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45883
+X-GitHub-Login: ejpcmac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45882&attempt_id=fdb9ab14-ca50-4f7b-bedf-0c58098dc296)
+## Issue description
 
-Attempted: openjdk10
+Since the last `nixpkgs-unstable` update, XQuartz is started when running `vim` in a terminal. This slows down vim startup a lot if XQuartz is not already started. vim should start without GUI.
 
-Partial log (click to expand)
+### Steps to reproduce
+
+1. Install vim on macOS via Nix
+2. Start vim from a terminal
+
+## Technical details
+
 ```
-strange: no string table
-strange: no string table
-strange: no string table
-strange: no string table
-strange: no string table
-strange: no string table
-strange: no string table
-strange: no string table
-strange: no string table
-/nix/store/303wzcn6xsj6m10fbwa4z232hgbv86l1-openjdk-10.0.2-b13
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 15.6.0, macOS 10.11.6`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(***): `"darwin"`
+ - channels(root): `"nixpkgs-18.09pre151001.1e1221c1c15"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
 ```
+
+## Temporary workaround
+
+One can alias `vim` to `vim -X` to avoid starting XQuartz.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45883
