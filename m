@@ -1,39 +1,34 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: emacs magit-todos: git not found
-Date: Fri, 31 Aug 2018 13:26:06 +0000
-Message-ID: <45868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curaengine: patch for compatibility with cmake 3.12
+Date: Fri, 31 Aug 2018 13:35:18 +0000
+Message-ID: <45869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45868
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45869
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-magit-todos needs the git command
+###### Motivation for this change
 
+Work with cmake from #44910.
 
-### Steps to reproduce
-```
-nix-shell -p emacsPackagesNg.melpaPackages.magit-todo
-```
-results in:
-> Searching for program: No such file or directory, git                                                                                                                                            
-and the installation fails
+###### Things done
 
-
-## Technical details
-
- - system: `"x86_64-linux"`                                                                                                                                                                      
- - host os: `Linux 4.14.63, NixOS, 18.09pre149415.8395f9aa85e (Jellyfish)`                                                                                                                       
- - multi-user?: `yes`                                                                                                                                                                            
- - sandbox: `yes`                                                                                                                                                                                
- - version: `nix-env (Nix) 2.0.4`                                                                                                                                                                
- - channels(IITaudio): `"master, nixos"`                                                                                                                                                         
- - channels(gitlab-runner): `"nixpkgs-18.03pre117013.aebdc892d6"`                                                                                                                                
- - channels(root): `"nixos-18.09pre149415.8395f9aa85e"`                                                                                                                                          
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/45868
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45869
+base-commit: 51680c6560ec3f777bf5e4f921dedd3f5bd4b8a4
