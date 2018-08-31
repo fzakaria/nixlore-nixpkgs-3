@@ -1,27 +1,17 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "kristoff3r" <kristoff3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/usbguard: ensure the audit log file can be created
-Date: Fri, 31 Aug 2018 09:35:20 +0000
-Message-ID: <45811.rc214296967@nixpkgs.nixlore.dev>
-In-Reply-To: <45811.rc214296824@nixpkgs.nixlore.dev>
-References: <45811@nixpkgs.nixlore.dev> <45811.rc214296824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/kubernetes: Module refactor
+Date: Fri, 31 Aug 2018 09:38:05 +0000
+Message-ID: <45670.c417610770@nixpkgs.nixlore.dev>
+In-Reply-To: <45670@nixpkgs.nixlore.dev>
+References: <45670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45811#discussion_r214296967
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45670#issuecomment-417610770
+X-GitHub-Login: kristoff3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/usbguard.nix b/nixos/modules/services/security/usbguard.nix
-> @@ -188,11 +188,14 @@ in {
-> [...]
-> +      preStart = ''
-> +        mkdir -p $(dirname "${cfg.ruleFile}") $(dirname "${cfg.auditFilePath}") "${cfg.IPCAccessControlFiles}" \
-> +          && ([ -f "${cfg.ruleFile}" ] || touch ${cfg.ruleFile})
-> +      '';
->  
->        serviceConfig = {
->          Type = "simple";
-> -        ExecStart = ''${pkgs.usbguard}/bin/usbguard-daemon -P -d -k -c ${daemonConfFile}'';
+Thanks for the work!
 
-Woops, nevermind, I just saw that there were two commits here.
+I just tried it out using nixops, and most stuff seems to work well. The only issue so far is that I have to manually restart etcd and flannel after reboots, but I'm not sure if that is an issue with this pull request or something else.
