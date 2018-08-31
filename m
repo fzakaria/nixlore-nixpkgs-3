@@ -1,32 +1,46 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libgpgerror: 1.28 -> 1.32
-Date: Fri, 31 Aug 2018 08:05:30 +0000
-Message-ID: <45850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgpgerror: 1.28 -> 1.32
+Date: Fri, 31 Aug 2018 08:05:31 +0000
+Message-ID: <45850.patch.8531763f8902@nixpkgs.nixlore.dev>
+In-Reply-To: <45850@nixpkgs.nixlore.dev>
+References: <45850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45850/commits/8531763f8902c63a283ab3defcd182de4bfb2493
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libgpg-error/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45850
-base-commit: e2d8e06a9fcb11deec09e32c7d636cb300f7f82d
+diff --git a/pkgs/development/libraries/libgpg-error/default.nix b/pkgs/development/libraries/libgpg-error/default.nix
+index ccac20c90774..a68e45101aca 100644
+--- a/pkgs/development/libraries/libgpg-error/default.nix
++++ b/pkgs/development/libraries/libgpg-error/default.nix
+@@ -17,21 +17,13 @@
+   };
+ in stdenv.mkDerivation (rec {
+   name = "libgpg-error-${version}";
+-  version = "1.28";
++  version = "1.32";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/libgpg-error/${name}.tar.bz2";
+-    sha256 = "0jfsfnh9bxlxiwxws60yah4ybjw2hshmvqp31pri4m4h8ivrbnry";
++    sha256 = "1jj08ns4sh1hmafqp1giskvdicdz18la516va26jycy27kkwaif3";
+   };
+ 
+-  patches = [
+-    # Fix builds on ARM, AArch64
+-    (fetchpatch {
+-      url = "https://github.com/gpg/libgpg-error/commit/791177de023574223eddf7288eb7c5a0721ac623.patch";
+-      sha256 = "0vqfw0ak1j37wf6sk9y9vmdyk3kxdxkldhs0bv2waa76s11cmdx0";
+-    })
+-  ];
+-
+   postPatch = ''
+     sed '/BUILD_TIMESTAMP=/s/=.*/=1970-01-01T00:01+0000/' -i ./configure
+   '' + lib.optionalString (stdenv.hostPlatform.isArm && stdenv.buildPlatform != stdenv.hostPlatform ) ''
