@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: Deprecate platform aliases
-Date: Fri, 31 Aug 2018 20:48:15 +0000
-Message-ID: <45717.c417785166@nixpkgs.nixlore.dev>
-In-Reply-To: <45717@nixpkgs.nixlore.dev>
-References: <45717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis: patch for compatibility with cmake 3.12
+Date: Fri, 31 Aug 2018 20:52:01 +0000
+Message-ID: <45880.c417785935@nixpkgs.nixlore.dev>
+In-Reply-To: <45880@nixpkgs.nixlore.dev>
+References: <45880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#issuecomment-417785166
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45880#issuecomment-417785935
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45717&attempt_id=418cb973-183a-4853-826f-f6d224fcde19)
-
-Attempted: stdenv
-
-Partial log (click to expand)
-```
-/nix/store/95bw3cdcgc8c0rrvqwvhvc805pdv7rmx-stdenv-darwin
-```
+@grahamc did you change the message format? Looks like there's a newline where there shouldn't be.
