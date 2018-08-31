@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snakemake: init at 5.2.2
-Date: Fri, 31 Aug 2018 05:34:59 +0000
-Message-ID: <45730.rc214247853@nixpkgs.nixlore.dev>
-In-Reply-To: <45730.patch.c49e507bbc32@nixpkgs.nixlore.dev>
-References: <45730@nixpkgs.nixlore.dev> <45730.patch.c49e507bbc32@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] Python packages fixes
+Date: Fri, 31 Aug 2018 05:35:16 +0000
+Message-ID: <45792.c417556821@nixpkgs.nixlore.dev>
+In-Reply-To: <45792@nixpkgs.nixlore.dev>
+References: <45792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45730#discussion_r214247853
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45792#issuecomment-417556821
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ratelimiter/default.nix b/pkgs/development/python-modules/ratelimiter/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    sed -i -e 's/\x80//g' README.rst
-> +    sed -i -e 's/\x9c//g' README.rst
-> +    sed -i -e 's/\x9d//g' README.rst
-> +  '';
-> +
-> +  doCheck = true;
-> +
-> +  buildInputs = [ pytest ];
-
-You can use `checkInputs`.
+@dotlambda no I cannot
