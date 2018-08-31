@@ -1,37 +1,46 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openjdk: 10.0.1 -> 10.0.2
-Date: Fri, 31 Aug 2018 19:25:19 +0000
-Message-ID: <45881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openjdk10: 10.0.1 -> 10.0.2
+Date: Fri, 31 Aug 2018 19:25:20 +0000
+Message-ID: <45881.patch.f9788aa118a8@nixpkgs.nixlore.dev>
+In-Reply-To: <45881@nixpkgs.nixlore.dev>
+References: <45881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45881/commits/f9788aa118a873f3dfb21c78035f29b0996f0710
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 this fixes a series of potential security issues:
 
 CVE-2018-2940, CVE-2018-2941, CVE-2018-2952, CVE-2018-2964,
 CVE-2018-2972 & CVE-2018-2973
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/openjdk/10.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45881
-base-commit: 03bb7def46a8282cb554644c28631601663d31c9
+diff --git a/pkgs/development/compilers/openjdk/10.nix b/pkgs/development/compilers/openjdk/10.nix
+index 750a4efe4968..1c125fac62f1 100644
+--- a/pkgs/development/compilers/openjdk/10.nix
++++ b/pkgs/development/compilers/openjdk/10.nix
+@@ -17,8 +17,8 @@ let
+       "i386"
+     else "amd64";
+ 
+-  update = "10.0.1";
+-  build = "10";
++  update = "10.0.2";
++  build = "13";
+   repover = "jdk-${update}+${build}";
+   paxflags = if stdenv.isi686 then "msp" else "m";
+ 
+@@ -27,7 +27,7 @@ let
+ 
+     src = fetchurl {
+       url = "http://hg.openjdk.java.net/jdk-updates/jdk10u/archive/${repover}.tar.gz";
+-      sha256 = "1fg0rl5pd3f2y3v3bq8p3zdkrpa1pyslwdln4s64clyr7spvxkjw";
++      sha256 = "0y7hyzgvn6z8gyp3h9xvxwj6zda899y6i629jn6yxqzj96q56jpk";
+     };
+ 
+     outputs = [ "out" "jre" ];
