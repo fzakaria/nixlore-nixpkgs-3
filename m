@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] buildbot: Python 3 support and other improvements
-Date: Sat, 01 Sep 2018 11:05:28 +0000
-Message-ID: <45890.rc214510820@nixpkgs.nixlore.dev>
-In-Reply-To: <45890.patch.225b8de73dd0@nixpkgs.nixlore.dev>
-References: <45890@nixpkgs.nixlore.dev> <45890.patch.225b8de73dd0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Navit
+Date: Sat, 01 Sep 2018 11:09:12 +0000
+Message-ID: <45870.rc214510889@nixpkgs.nixlore.dev>
+In-Reply-To: <45870.rc214499173@nixpkgs.nixlore.dev>
+References: <45870@nixpkgs.nixlore.dev> <45870.rc214499173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45890#discussion_r214510820
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45870#discussion_r214510889
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinx-jinja/default.nix b/pkgs/development/python-modules/sphinx-jinja/default.nix
-> @@ -0,0 +1,23 @@
+> diff --git a/pkgs/applications/misc/navit/default.nix b/pkgs/applications/misc/navit/default.nix
+> @@ -68,10 +68,11 @@ stdenv.mkDerivation rec {
 > [...]
-> +  buildInputs = [ pbr ];
-> +  checkInputs = [ sphinx-testing nose glibcLocales ];
-> +  propagatedBuildInputs = [ sphinx ];
-> +  checkPhase = ''
-> +    # Zip (epub) does not support files with epoch timestamp
-> +    LC_ALL="en_US.UTF-8" nosetests -e test_build_epub
-> +  '';
-> +  meta = with lib; {
+> -  postFixup = ''
+> -    for lib in $(find "$out/lib/navit/" -iname "*.so" ); do
+> -      patchelf --set-rpath ${makeLibraryPath buildInputs} $lib
+> -    done
+> +  libPath = stdenv.lib.makeLibraryPath ([ stdenv.cc.libc ] ++ buildInputs );
+> +  postFixup =
+> +  ''
+> +	  find "$out/lib" -type f -name "*.so" -exec patchelf --set-rpath $libPath {} \;
 
-Please and some blank lines to make this more readable.
+autoPatchelfHook doesn't fix glibc missing library.
