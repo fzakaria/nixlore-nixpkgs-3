@@ -1,37 +1,32 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/20] posterazor: add license
-Date: Sat, 01 Sep 2018 15:07:27 +0000
-Message-ID: <45909.patch.c7808a90139e@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/20] terminal-notifier: add license
+Date: Sat, 01 Sep 2018 15:07:28 +0000
+Message-ID: <45909.patch.e279a7858e78@nixpkgs.nixlore.dev>
 In-Reply-To: <45909@nixpkgs.nixlore.dev>
 References: <45909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45909/commits/c7808a90139e784eb7bbe321e3f5bdaf3ed156b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45909/commits/e279a7858e7887eb2f00dd809ee19358fd8b4067
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/posterazor/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/terminal-notifier/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/posterazor/default.nix b/pkgs/applications/misc/posterazor/default.nix
-index 6cb00fb1525c..45db856dbb9e 100644
---- a/pkgs/applications/misc/posterazor/default.nix
-+++ b/pkgs/applications/misc/posterazor/default.nix
-@@ -28,10 +28,11 @@ stdenv.mkDerivation rec {
-     cp PosteRazor $out/bin
-   '';
+diff --git a/pkgs/applications/misc/terminal-notifier/default.nix b/pkgs/applications/misc/terminal-notifier/default.nix
+index c838eca50659..b05c8a803996 100644
+--- a/pkgs/applications/misc/terminal-notifier/default.nix
++++ b/pkgs/applications/misc/terminal-notifier/default.nix
+@@ -27,6 +27,8 @@ stdenv.mkDerivation rec {
  
--  meta = {
-+  meta = with stdenv.lib; {
-     homepage = http://posterazor.sourceforge.net/;
-     description = "Cuts a raster image into pieces which can afterwards be printed out and assembled to a poster";
--    maintainers = [ stdenv.lib.maintainers.madjar ];
--    platforms = stdenv.lib.platforms.linux;
-+    maintainers = [ maintainers.madjar ];
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
+   meta = with lib; {
+     maintainers = with maintainers; [ cstrahan ];
+-    platforms   = platforms.darwin;
++    homepage = https://github.com/julienXX/terminal-notifier;
++    license = licenses.mit;
++    platforms  = platforms.darwin;
    };
  }
