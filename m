@@ -1,50 +1,31 @@
-From: "vmandela" <vmandela@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: byobu: wrong python path (python3)
-Date: Sat, 01 Sep 2018 06:52:38 +0000
-Message-ID: <45895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bat: 0.6.0 -> 0.6.1
+Date: Sat, 01 Sep 2018 07:09:30 +0000
+Message-ID: <45894.c417838776@nixpkgs.nixlore.dev>
+In-Reply-To: <45894@nixpkgs.nixlore.dev>
+References: <45894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45895
-X-GitHub-Login: vmandela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45894#issuecomment-417838776
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45894&attempt_id=41e87f4a-0799-4690-a311-ba9f5f3f1a15)
 
-Trying to reconnect to `byobu` returns an error:
+Attempted: bat
 
-~~~
-/run/current-system/sw/bin/byobu-select-session: /nix/store/gibcpdj55srzw5rjq9f7k6vf99cdpwh2-byobu-5.127/lib/byobu/include/select-session.py: 
-/usr/bin/python3: bad interpreter: No such file or directory
-~~~
+Partial log (click to expand)
+```
 
-Attaching via `tmux attach-session` works.
-
-This issue seems to be a variant of #9865 . Two files below have references to python3 outside of nix store.
-
-~~~
-lib/byobu/include/select-session.py
-[3] 1: #!/usr/bin/python3
-
-lib/byobu/include/config.py
-[5] 1: #!/usr/bin/python3
-~~~
-
-### Steps to reproduce
-
-1. Launch byobu, open some sessions, disconnect with F6.
-2. Try to reconnect by launching byobu again.
-
-## Technical details
-~~~
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.67, NixOS, 18.09.git.526887b (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-~~~
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/45895
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/r5scqmf4iflsnidb6sdvd6zsbi4px0mq-bat-0.6.1
+shrinking /nix/store/r5scqmf4iflsnidb6sdvd6zsbi4px0mq-bat-0.6.1/bin/bat
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/r5scqmf4iflsnidb6sdvd6zsbi4px0mq-bat-0.6.1/bin
+patching script interpreter paths in /nix/store/r5scqmf4iflsnidb6sdvd6zsbi4px0mq-bat-0.6.1
+checking for references to /build in /nix/store/r5scqmf4iflsnidb6sdvd6zsbi4px0mq-bat-0.6.1...
+/nix/store/r5scqmf4iflsnidb6sdvd6zsbi4px0mq-bat-0.6.1
+```
