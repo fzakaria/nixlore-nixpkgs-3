@@ -1,27 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bluez: 5.48 -> 5.50
-Date: Sat, 01 Sep 2018 12:44:18 +0000
-Message-ID: <45901.c417857224@nixpkgs.nixlore.dev>
+Date: Sat, 01 Sep 2018 12:44:52 +0000
+Message-ID: <45901.c417857256@nixpkgs.nixlore.dev>
 In-Reply-To: <45901@nixpkgs.nixlore.dev>
 References: <45901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45901#issuecomment-417857224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45901#issuecomment-417857256
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45901&attempt_id=c4f45ea8-fd32-4049-959c-f3a0e17fe7d6)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45901&attempt_id=a6f13c1c-31c0-440e-a69f-bd977b492774)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: bluez
+Attempted: bluez
 
 Partial log (click to expand)
 ```
-Cannot nix-instantiate `bluez' because:
-error: while evaluating 'callPackageWith' at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:113:35, called from /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/top-level/all-packages.nix:12965:12:
-while evaluating 'makeOverridable' at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:72:24, called from /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:117:8:
-while evaluating anonymous function at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/bluez/default.nix:1:1, called from /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:74:12:
-assertion failed at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/bluez/default.nix:5:1
-
+/nix/store/qjs3r9z1a80v8v0rgq28dc962p9446wf-bluez-5.50-test/test/.list-devices-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/xy90bg50sp8ngd0vm8j2mw3knkj8i81s-python-2.7.15/bin/python"
+/nix/store/qjs3r9z1a80v8v0rgq28dc962p9446wf-bluez-5.50-test/test/.test-sap-server-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/xy90bg50sp8ngd0vm8j2mw3knkj8i81s-python-2.7.15/bin/python"
+/nix/store/qjs3r9z1a80v8v0rgq28dc962p9446wf-bluez-5.50-test/test/.simple-agent-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/xy90bg50sp8ngd0vm8j2mw3knkj8i81s-python-2.7.15/bin/python"
+/nix/store/qjs3r9z1a80v8v0rgq28dc962p9446wf-bluez-5.50-test/test/.simple-endpoint-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/xy90bg50sp8ngd0vm8j2mw3knkj8i81s-python-2.7.15/bin/python"
+/nix/store/qjs3r9z1a80v8v0rgq28dc962p9446wf-bluez-5.50-test/test/.test-hfp-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/xy90bg50sp8ngd0vm8j2mw3knkj8i81s-python-2.7.15/bin/python"
+/nix/store/qjs3r9z1a80v8v0rgq28dc962p9446wf-bluez-5.50-test/test/.test-network-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/xy90bg50sp8ngd0vm8j2mw3knkj8i81s-python-2.7.15/bin/python"
+/nix/store/qjs3r9z1a80v8v0rgq28dc962p9446wf-bluez-5.50-test/test/.opp-client-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/xy90bg50sp8ngd0vm8j2mw3knkj8i81s-python-2.7.15/bin/python"
+/nix/store/qjs3r9z1a80v8v0rgq28dc962p9446wf-bluez-5.50-test/test/.simple-player-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/xy90bg50sp8ngd0vm8j2mw3knkj8i81s-python-2.7.15/bin/python"
+checking for references to /build in /nix/store/qjs3r9z1a80v8v0rgq28dc962p9446wf-bluez-5.50-test...
+/nix/store/b3qj5ya4jnzr6pq23277cmy48rq0ibjm-bluez-5.50
 ```
