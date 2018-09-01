@@ -1,27 +1,39 @@
-From: "xplat" <xplat@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam: 1.2.2 -> 2.0.0
-Date: Sat, 01 Sep 2018 21:36:56 +0000
-Message-ID: <45806.rc214523562@nixpkgs.nixlore.dev>
-In-Reply-To: <45806.rc214521066@nixpkgs.nixlore.dev>
-References: <45806@nixpkgs.nixlore.dev> <45806.rc214521066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freedesktop modules: disable by default
+Date: Sat, 01 Sep 2018 21:42:14 +0000
+Message-ID: <45920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45806#discussion_r214523562
-X-GitHub-Login: xplat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45920
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/opam/default.nix b/pkgs/development/tools/ocaml/opam/default.nix
-> @@ -1,83 +1,105 @@
-> [...]
->    # change argv0 to "opam" as a workaround for
->    # https://github.com/ocaml/opam/issues/2142
->    postInstall = ''
->      mv $out/bin/opam $out/bin/.opam-wrapped
->      makeWrapper $out/bin/.opam-wrapped $out/bin/opam \
->        --argv0 "opam" \
-> -      --suffix PATH : ${aspcud}/bin:${unzip}/bin:${curl}/bin
-> +      --suffix PATH : ${aspcud}/bin:${unzip}/bin:${curl}/bin:${lib.optionalString stdenv.isLinux "${bubblewrap}/bin:"}${getconf}/bin
+###### Motivation for this change
+In the spirit of not asking for things unless they're actually needed, this sets the options introduced in https://github.com/NixOS/nixpkgs/pull/45058 to false by default.
 
-As I've never tried using opam without aspcud installed I don't know if it might require configuration, so if possible I'd like to leave that for a separate patch.
+This should only affect headless systems, since they're set in `xserver.nix`. I think it's plausible that you don't need most of these on a headless system. *Maybe* some people use MIME info, but I wouldn't have thought so.
+
+This should only be merged after the 18.09 branch off.
+
+@jtojnar @samueldr
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45920
+base-commit: 028b64ab08b1377d7c4a708869f94ac8d2f7b7bf
