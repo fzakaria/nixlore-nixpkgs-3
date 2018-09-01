@@ -1,35 +1,33 @@
-From: "AmandaCameron" <AmandaCameron@users.noreply.github.com>
+From: "Amanda Cameron" <amandac@athens.lan>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pam: Include the "cue" option to the pam_u2f.so invocation.
-Date: Sat, 01 Sep 2018 14:49:00 +0000
-Message-ID: <45905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pam: Include the "cue" option to the pam_u2f.so invocation.
+Date: Sat, 01 Sep 2018 14:49:01 +0000
+Message-ID: <45905.patch.8e24f4089d9a@nixpkgs.nixlore.dev>
+In-Reply-To: <45905@nixpkgs.nixlore.dev>
+References: <45905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45905/commits/8e24f4089d9adddda1c7eaa6fb04dc0b789c63f9
 X-GitHub-Login: AmandaCameron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This makes it clear to the user that they are expected to touch the button on their U2F token to do the action that they're requesting.
-
-I'm having some trouble finding resources for how to test this, so as of yet it's untested, however since it's just a string change I'm not sure there would be any issues.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This makes it much clearer to the user what's happening, and that they
+need to touch the u2f token.
 ---
+ nixos/modules/security/pam.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45905
-base-commit: cb1ca420092c8854592afcf1cc0245b7245358f1
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index bef10b4fe614..9a34478f4d6a 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -291,7 +291,7 @@ let
+           ${optionalString cfg.fprintAuth
+               "auth sufficient ${pkgs.fprintd}/lib/security/pam_fprintd.so"}
+           ${optionalString cfg.u2fAuth
+-              "auth sufficient ${pkgs.pam_u2f}/lib/security/pam_u2f.so"}
++              "auth sufficient ${pkgs.pam_u2f}/lib/security/pam_u2f.so cue"}
+           ${optionalString cfg.usbAuth
+               "auth sufficient ${pkgs.pam_usb}/lib/security/pam_usb.so"}
+           ${let oath = config.security.pam.oath; in optionalString cfg.oathAuth
