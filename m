@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] buildbot: Python 3 support and other improvements
-Date: Sat, 01 Sep 2018 10:49:09 +0000
-Message-ID: <45890.rc214510533@nixpkgs.nixlore.dev>
-In-Reply-To: <45890.patch.73c523a605d4@nixpkgs.nixlore.dev>
-References: <45890@nixpkgs.nixlore.dev> <45890.patch.73c523a605d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firmware-linux-nonfree: 2018-03-20 -> 2018-08-25
+Date: Sat, 01 Sep 2018 10:51:29 +0000
+Message-ID: <45896.c417850355@nixpkgs.nixlore.dev>
+In-Reply-To: <45896@nixpkgs.nixlore.dev>
+References: <45896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45890#discussion_r214510533
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45896#issuecomment-417850355
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/buildbot.nix b/nixos/tests/buildbot.nix
-> @@ -1,111 +1,117 @@
-> [...]
-> +    '';
-> +
-> +    meta.maintainers = with pkgs.stdenv.lib.maintainers; [ nand0p ];
-> +
-> +  };
-> +in {
-> +  python2 = mkBuildbotTest pkgs.python2;
-> +  python3 = mkBuildbotTest pkgs.python3;
-
-Very nice!
+for the record: build checked locally
