@@ -1,35 +1,39 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/20] xchm: add license
-Date: Sat, 01 Sep 2018 15:07:31 +0000
-Message-ID: <45909.patch.bf0a57172577@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/20] xpdf: add license, update homepage
+Date: Sat, 01 Sep 2018 15:07:32 +0000
+Message-ID: <45909.patch.0c0656bcdcee@nixpkgs.nixlore.dev>
 In-Reply-To: <45909@nixpkgs.nixlore.dev>
 References: <45909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45909/commits/bf0a571725778ea1cfc2a8508758f13c7c9ce270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45909/commits/0c0656bcdceea0e86316aa386197a275fa6b8ca9
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/xchm/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/xpdf/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/misc/xchm/default.nix b/pkgs/applications/misc/xchm/default.nix
-index 74c9c807b81e..a7a6500fd22a 100644
---- a/pkgs/applications/misc/xchm/default.nix
-+++ b/pkgs/applications/misc/xchm/default.nix
-@@ -13,9 +13,10 @@ stdenv.mkDerivation {
-     echo $NIX_LDFLAGS
+diff --git a/pkgs/applications/misc/xpdf/default.nix b/pkgs/applications/misc/xpdf/default.nix
+index 3cb416a5f7cb..7e0369b277d3 100644
+--- a/pkgs/applications/misc/xpdf/default.nix
++++ b/pkgs/applications/misc/xpdf/default.nix
+@@ -41,11 +41,11 @@ stdenv.mkDerivation {
+       --set QT_PLUGIN_PATH ${qtbase.bin}/${qtbase.qtPluginPrefix}:${qtsvg.bin}/${qtbase.qtPluginPrefix}
    '';
  
 -  meta = {
+-    homepage = http://www.foolabs.com/xpdf/;
 +  meta = with stdenv.lib; {
-     description = "A viewer for Microsoft HTML Help files";
-     homepage = http://xchm.sourceforge.net;
--    platforms = stdenv.lib.platforms.linux;
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
++    homepage = https://www.xpdfreader.com;
+     description = "Viewer for Portable Document Format (PDF) files";
+-
+-    platforms = stdenv.lib.platforms.unix;
+-    maintainers = [ stdenv.lib.maintainers.peti ];
++    license = with licenses; [ gpl2 gpl3 ];
++    platforms = platforms.unix;
++    maintainers = [ maintainers.peti ];
    };
  }
