@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdftag: init at 1.0.4
-Date: Sat, 01 Sep 2018 10:33:34 +0000
-Message-ID: <45666.c417849335@nixpkgs.nixlore.dev>
-In-Reply-To: <45666@nixpkgs.nixlore.dev>
-References: <45666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pytest: fix .pytest_cache, again
+Date: Sat, 01 Sep 2018 10:33:49 +0000
+Message-ID: <45898.rc214510251@nixpkgs.nixlore.dev>
+In-Reply-To: <45898.rc214510155@nixpkgs.nixlore.dev>
+References: <45898@nixpkgs.nixlore.dev> <45898.rc214510155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45666#issuecomment-417849335
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45898#discussion_r214510251
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45666&attempt_id=b8c34a5e-11fe-4815-9f57-a97b5174d75b)
+> diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
+> @@ -29,7 +29,7 @@ buildPythonPackage rec {
+>  
+>    # Remove .pytest_cache when using py.test in a Nix build
+>    setupHook = writeText "pytest-hook" ''
+> -    postFixupHooks+=(
+> +    postCheckHooks+=(
 
-Attempted: pdftag
+Yes, we would have to, unless we get https://github.com/NixOS/rfcs/pull/32. The other option is to set `PYTEST_ADDOPTS` again with `nocacheprovider`. This will, however, break packages that require it, so in those cases we would have to unset `PYTEST_ADDOPTS`.
 
-Partial log (click to expand)
-```
-Installing /build/source/data/pdftag.desktop to /nix/store/170lizr2c3pbk7yzk7x3pj7vixkgwvl1-pdftag-1.0.4/share/applications
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/170lizr2c3pbk7yzk7x3pj7vixkgwvl1-pdftag-1.0.4
-shrinking /nix/store/170lizr2c3pbk7yzk7x3pj7vixkgwvl1-pdftag-1.0.4/bin/pdftag
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/170lizr2c3pbk7yzk7x3pj7vixkgwvl1-pdftag-1.0.4/bin
-patching script interpreter paths in /nix/store/170lizr2c3pbk7yzk7x3pj7vixkgwvl1-pdftag-1.0.4
-checking for references to /build in /nix/store/170lizr2c3pbk7yzk7x3pj7vixkgwvl1-pdftag-1.0.4...
-/nix/store/170lizr2c3pbk7yzk7x3pj7vixkgwvl1-pdftag-1.0.4
-```
+Neither option is nice, but I prefer us to do what upstream documents, "the cache is created by default", even though it affects reproducibility and causes issues with `python.buildEnv`.
