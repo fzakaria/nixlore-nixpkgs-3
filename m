@@ -1,13 +1,13 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] buildRustPackage: optionally use vendor config from cargo-vendor
-Date: Fri, 31 Aug 2018 23:23:32 +0000
-Message-ID: <45402.closed.1535757812@nixpkgs.nixlore.dev>
-In-Reply-To: <45402@nixpkgs.nixlore.dev>
-References: <45402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] @vue/cli: init at 3.0.1
+Date: Sat, 01 Sep 2018 08:13:23 +0000
+Message-ID: <45456.closed.1535789603@nixpkgs.nixlore.dev>
+In-Reply-To: <45456@nixpkgs.nixlore.dev>
+References: <45456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45402
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45456
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
