@@ -1,17 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nextcloud module: init
-Date: Fri, 31 Aug 2018 23:31:32 +0000
-Message-ID: <44994.r151569098@nixpkgs.nixlore.dev>
-In-Reply-To: <44994@nixpkgs.nixlore.dev>
-References: <44994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-download: init at 0.1.1
+Date: Sat, 01 Sep 2018 12:40:14 +0000
+Message-ID: <44978.rc214512798@nixpkgs.nixlore.dev>
+In-Reply-To: <44978.patch.9f3707d83aad@nixpkgs.nixlore.dev>
+References: <44978@nixpkgs.nixlore.dev> <44978.patch.9f3707d83aad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44994#pullrequestreview-151569098
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44978#discussion_r214512798
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just started to set this up on my private server and I found some minor nitpicks worth considering. I wanted to discuss about this first, but if you agree with my comments I'd volunteer to implement it myself.
+> diff --git a/pkgs/tools/package-management/cargo-download/default.nix b/pkgs/tools/package-management/cargo-download/default.nix
+> @@ -0,0 +1,5 @@
+> +{ lib, buildPlatform, buildRustCrate, fetchgit }:
+> +
+> +((import ./Cargo.nix { inherit lib buildPlatform buildRustCrate fetchgit; }).cargo_download {}).override {
+> +
+> +}
 
-Furthermore I think that some documentation might be helpful (@globin's comment about how to setup nextcloud with postgres might have saved me some time). I'd volunteer for this as well, but I'd do this in a separate PR as I'd love to see this merged soon and for writing docs for the NixOS manual takes some time IMHO.
+Why the empty override?
