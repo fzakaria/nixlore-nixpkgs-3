@@ -1,29 +1,27 @@
-From: "eddyb" <eddyb@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cc-wrapper: Hygiene and `set -u`
-Date: Mon, 30 Jul 2018 07:36:33 +0000
-Message-ID: <27672.rc206037754@nixpkgs.nixlore.dev>
-In-Reply-To: <27672.rc206037445@nixpkgs.nixlore.dev>
-References: <27672@nixpkgs.nixlore.dev> <27672.rc206037445@nixpkgs.nixlore.dev>
+Subject: Re: cups and SANE backend for samsung printer/scanner m2070w
+Date: Sat, 01 Sep 2018 08:36:56 +0000
+Message-ID: <27995.c417843169@nixpkgs.nixlore.dev>
+In-Reply-To: <27995@nixpkgs.nixlore.dev>
+References: <27995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27672#discussion_r206037754
-X-GitHub-Login: eddyb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27995#issuecomment-417843169
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/add-flags.sh b/pkgs/build-support/cc-wrapper/add-flags.sh
-> @@ -1,37 +1,112 @@
-> [...]
-> +        local outputVar="${firstPre}@infixSalt@_${varname}"
-> +        local delimiter=''
-> +        if [[ -n "${!outputVar:-}" && -n "${!inputVar:-}" ]]; then
-> +            delimiter=' '
-> +        fi
-> +        # Easiest to just do this to deal with either the input or (old) output.
-> +        set +u
-> +        export ${outputVar}+="${delimiter}${!inputVar}"
+pasqui23 <notifications@github.com> writes:
+> According to http://www.bchemnet.com/suldr/forum/index.php?topic=260.0
+> the problem is libsane-smfp.so.1.0.1 needing
+> /opt/samsung/scanner/share/oem.conf in the exact path
 
-Probably the right fix is to use `${NIX_CXXSTDLIB_COMPILE:-@default_cxx_stdlib_compile@}` instead of `${NIX_CXXSTDLIB_COMPILE-@default_cxx_stdlib_compile@}`, in `cc-wrapper.sh` to treat the empty variable the same way as if it was uninitialized, IIRC.
+i have replaced /opt with /etc and defined used module with
+environment.etc with link to the expected files
 
-**EDIT**: opened as #44221.
+this works but requires nixos module
+
+is there a way to specify directly in package, which /etc files and
+directories should be installed together with the package, without
+having to use nixos module just for environment.etc?
