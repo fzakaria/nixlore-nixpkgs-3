@@ -1,60 +1,53 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] pythonPackages.autobahn: use checkInputs
-Date: Sat, 01 Sep 2018 01:48:03 +0000
-Message-ID: <45890.patch.1c3f7302faa5@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] pythonPackages.sqlalchemy_migrate: patch backslash escapes
+Date: Sat, 01 Sep 2018 01:48:04 +0000
+Message-ID: <45890.patch.5b2a1db2e334@nixpkgs.nixlore.dev>
 In-Reply-To: <45890@nixpkgs.nixlore.dev>
 References: <45890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45890/commits/1c3f7302faa5da6e42f5a1c471b934124106d71a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45890/commits/5b2a1db2e334542bb590d19950a5b136c6a0d40a
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/autobahn/default.nix       | 20 ++++++++-----------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+ .../python-modules/sqlalchemy-migrate/default.nix    | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/autobahn/default.nix b/pkgs/development/python-modules/autobahn/default.nix
-index 04aa9411247e..f618b05373a7 100644
---- a/pkgs/development/python-modules/autobahn/default.nix
-+++ b/pkgs/development/python-modules/autobahn/default.nix
-@@ -1,7 +1,6 @@
--{ stdenv, buildPythonPackage, fetchPypi, isPy3k, isPy33,
--  unittest2, mock, pytest, trollius, asyncio,
--  pytest-asyncio, futures, cffi,
--  six, twisted, txaio, zope_interface
-+{ lib, buildPythonPackage, fetchPypi, isPy3k, isPy33,
-+  six, txaio, twisted, zope_interface, cffi, asyncio, trollius, futures,
-+  mock, pytest
- }:
- buildPythonPackage rec {
-   pname = "autobahn";
-@@ -12,21 +11,18 @@ buildPythonPackage rec {
-     sha256 = "b69858e0be4bff8437b0bd82a0db1cbef7405e16bd9354ba587c043d6d5e1ad9";
+diff --git a/pkgs/development/python-modules/sqlalchemy-migrate/default.nix b/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
+index 8a5609c1cd9f..41269aa6567f 100644
+--- a/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchPypi, python
++{ stdenv, buildPythonPackage, fetchPypi, fetchpatch, python
+ , unittest2, scripttest, pytz, pylint, mock
+ , testtools, pbr, tempita, decorator, sqlalchemy
+ , six, sqlparse, testrepository
+@@ -12,6 +12,12 @@ buildPythonPackage rec {
+     sha256 = "0ld2bihp9kmf57ykgzrfgxs4j9kxlw79sgdj9sfn47snw3izb2p6";
    };
  
--  # Upstream claim python2 support, but tests require pytest-asyncio which
--  # is pythn3 only. Therefore, tests are skipped for python2.
--  doCheck = isPy3k;
--  checkInputs = stdenv.lib.optionals isPy3k [ unittest2 mock pytest pytest-asyncio ];
--  propagatedBuildInputs = [ cffi six twisted zope_interface txaio ] ++
--    (stdenv.lib.optional isPy33 asyncio) ++
--    (stdenv.lib.optionals (!isPy3k) [ trollius futures ]);
-+  propagatedBuildInputs = [ six txaio twisted zope_interface cffi ] ++
-+    (lib.optional isPy33 asyncio) ++
-+    (lib.optionals (!isPy3k) [ trollius futures ]);
++  # See: https://review.openstack.org/#/c/608382/
++  patches = [ (fetchpatch {
++    url = https://github.com/openstack/sqlalchemy-migrate/pull/18.patch;
++    sha256 = "1qyfq2m7w7xqf0r9bc2x42qcra4r9k9l9g1jy5j0fvlb6bvvjj07";
++  }) ];
++
+   checkInputs = [ unittest2 scripttest pytz mock testtools testrepository ];
+   propagatedBuildInputs = [ pbr tempita decorator sqlalchemy six sqlparse ];
  
-+  checkInputs = [ mock pytest ];
-   checkPhase = ''
-     runHook preCheck
-     USE_TWISTED=true py.test $out
-     runHook postCheck
+@@ -32,10 +38,8 @@ buildPythonPackage rec {
+     ${python.interpreter} setup.py test
    '';
  
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "WebSocket and WAMP in Python for Twisted and asyncio.";
-     homepage    = "https://crossbar.io/autobahn";
-     license     = licenses.mit;
+-  doCheck = true;
+-
+   meta = with stdenv.lib; {
+-    homepage = http://code.google.com/p/sqlalchemy-migrate/;
++    homepage = https://github.com/openstack/sqlalchemy-migrate;
+     description = "Schema migration tools for SQLAlchemy";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ makefu ];
