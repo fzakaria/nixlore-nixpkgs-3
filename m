@@ -1,21 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdftag: init at 1.0.4
-Date: Sat, 01 Sep 2018 10:42:19 +0000
-Message-ID: <45666.c417849802@nixpkgs.nixlore.dev>
-In-Reply-To: <45666@nixpkgs.nixlore.dev>
-References: <45666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vala: 0.34.17 -> 0.34.18, 0.36.13 -> 0.36.15, 0.38.9 -> 0.38.10, 0.40.6 -> 0.40.9
+Date: Sat, 01 Sep 2018 10:43:49 +0000
+Message-ID: <45743.c417849878@nixpkgs.nixlore.dev>
+In-Reply-To: <45743@nixpkgs.nixlore.dev>
+References: <45743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45666#issuecomment-417849802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45743#issuecomment-417849878
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I install this with `nix-env`, it runs but the icons are missing  (I do have `hicolor-icon-theme` installed), and if I click any button it crashes with
-```
-(pdftag:2713): GLib-GIO-CRITICAL **: 12:39:19.985: g_app_info_get_name: assertion 'G_IS_APP_INFO (appinfo)' failed
-(pdftag:2713): GLib-GIO-ERROR **: 12:39:21.963: No GSettings schemas are installed on the system
-```
-
-Not sure if it is a bug in this package, or just a defective setup on my system.
+Is this ready to merge? If yes, it should  go to staging.
