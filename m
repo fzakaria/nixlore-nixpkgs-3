@@ -1,32 +1,41 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.pytest: fix .pytest_cache, again
-Date: Sat, 01 Sep 2018 09:59:59 +0000
-Message-ID: <45898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.pytest.setupHook: run in correct phase
+Date: Sat, 01 Sep 2018 10:00:00 +0000
+Message-ID: <45898.patch.636b5c34da88@nixpkgs.nixlore.dev>
+In-Reply-To: <45898@nixpkgs.nixlore.dev>
+References: <45898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45898/commits/636b5c34da88e944af97facf652c72893db86d97
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+It was reported that the 2nd solution wasn't working as expected because
+it was ran in the wrong phase.
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This commit creates a new phase, in between the installCheckPhase and distPhase.
 ---
+ pkgs/development/python-modules/pytest/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45898
-base-commit: b910b697f69cbe44ccc5e4ea56c30a97b47afc52
+diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
+index 3770f62f1a5b..6146159ad0ab 100644
+--- a/pkgs/development/python-modules/pytest/default.nix
++++ b/pkgs/development/python-modules/pytest/default.nix
+@@ -29,9 +29,11 @@ buildPythonPackage rec {
+ 
+   # Remove .pytest_cache when using py.test in a Nix build
+   setupHook = writeText "pytest-hook" ''
+-    postFixupHooks+=(
+-        'find $out -name .pytest_cache -type d -exec rm -rf {} +'
+-    )
++    pytestcachePhase() {
++        find $out -name .pytest_cache -type d -exec rm -rf {} +
++    }
++
++    preDistPhases+=" pytestcachePhase"
+   '';
+ 
+   meta = with stdenv.lib; {
