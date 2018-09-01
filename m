@@ -1,85 +1,77 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] pythonPackages.sphinx-jinja: 0.2.1 -> 1.1.0, Python 3 support
-Date: Sat, 01 Sep 2018 01:47:57 +0000
-Message-ID: <45890.patch.225b8de73dd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] pythonPackages.tempita: 0.5.2 -> 0.5.3-2016-09-28
+Date: Sat, 01 Sep 2018 01:47:58 +0000
+Message-ID: <45890.patch.511d651e583c@nixpkgs.nixlore.dev>
 In-Reply-To: <45890@nixpkgs.nixlore.dev>
 References: <45890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45890/commits/225b8de73dd0d61a87c5c50e4d4199a56beb863b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45890/commits/511d651e583c37df146d5fe8af3477334c3e174f
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinx-jinja/default.nix   | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +--------------
- 2 files changed, 28 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/sphinx-jinja/default.nix
+ .../python-modules/tempita/default.nix        | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +----------------
+ 2 files changed, 22 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/tempita/default.nix
 
-diff --git a/pkgs/development/python-modules/sphinx-jinja/default.nix b/pkgs/development/python-modules/sphinx-jinja/default.nix
+diff --git a/pkgs/development/python-modules/tempita/default.nix b/pkgs/development/python-modules/tempita/default.nix
 new file mode 100644
-index 000000000000..375f59ec3f91
+index 000000000000..318c47d21608
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinx-jinja/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, buildPythonPackage, fetchPypi, pbr, sphinx, sphinx-testing, nose, glibcLocales }:
++++ b/pkgs/development/python-modules/tempita/default.nix
+@@ -0,0 +1,21 @@
++{ lib, buildPythonPackage, fetchFromGitHub, nose }:
 +
 +buildPythonPackage rec {
-+  pname = "sphinx-jinja";
-+  version = "1.1.0";
++  version = "0.5.3-2016-09-28";
++  name = "tempita-${version}";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "02pgp9pbn0zrs0lggrc74mv6cvlnlq8wib84ga6yjvq30gda9v8q";
++  src = fetchFromGitHub {
++    owner = "gjhiggins";
++    repo = "tempita";
++    rev = "47414a7c6e46a9a9afe78f0bce2ea299fa84d10";
++    sha256 = "0f33jjjs5rvp7ar2j6ggyfykcrsrn04jaqcq71qfvycf6b7nw3rn";
 +  };
 +
-+  buildInputs = [ pbr ];
-+  propagatedBuildInputs = [ sphinx ];
++  buildInputs = [ nose ];
 +
-+  checkInputs = [ sphinx-testing nose glibcLocales ];
-+
-+  checkPhase = ''
-+    # Zip (epub) does not support files with epoch timestamp
-+    LC_ALL="en_US.UTF-8" nosetests -e test_build_epub
-+  '';
-+
-+  meta = with lib; {
-+    description = "Sphinx extension to include jinja templates in documentation";
-+    maintainers = with maintainers; [ nand0p ];
-+    license = licenses.mit;
++  meta = {
++    homepage = https://github.com/gjhiggins/tempita;
++    description = "A very small text templating language";
++    license = lib.licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b8677cf5eeae..0df3f855c3ae 100644
+index 0df3f855c3ae..28ba36f1ccba 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12977,26 +12977,7 @@ in {
+@@ -13310,24 +13310,7 @@ in {
      };
-   });
+   };
  
--  sphinx-jinja = buildPythonPackage (rec {
--    name = "${pname}-${version}";
--    pname = "sphinx-jinja";
--    version = "0.2.1";
+-  tempita = buildPythonPackage rec {
+-    version = "0.5.2";
+-    name = "tempita-${version}";
+-
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/s/${pname}/${name}.tar.gz";
--      sha256 = "1zsnhc573rvaww9qqyzs4f5h4hhvxklvppv14450vi5dk8rij81z";
+-      url = "mirror://pypi/T/Tempita/Tempita-${version}.tar.gz";
+-      sha256 = "cacecf0baa674d356641f1d406b8bff1d756d739c46b869a54de515d08e6fc9c";
 -    };
--    buildInputs = with self; [ sphinx-testing pytest pbr];
--    propagatedBuildInputs = with self; [ sphinx blockdiag ];
--    checkPhase = ''
--      py.test -k "not test_build_epub"
--    '';
+-
 -    disabled = isPy3k;
+-
+-    buildInputs = with self; [ nose ];
+-
 -    meta = {
--      description = "includes jinja templates in a documentation";
--      maintainers = with maintainers; [ nand0p ];
--      license = licenses.mit;
+-      homepage = http://pythonpaste.org/tempita/;
+-      description = "A very small text templating language";
 -    };
--  });
-+  sphinx-jinja = callPackage ../development/python-modules/sphinx-jinja { };
+-  };
++  tempita = callPackage ../development/python-modules/tempita { };
  
-   sphinx_pypi_upload = buildPythonPackage (rec {
-     name = "Sphinx-PyPI-upload-0.2.1";
+   terminado = callPackage ../development/python-modules/terminado { };
+ 
