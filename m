@@ -1,18 +1,35 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "AmandaCameron" <AmandaCameron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Deprecate string configureFlags
-Date: Sat, 01 Sep 2018 14:46:18 +0000
-Message-ID: <45886.c417864406@nixpkgs.nixlore.dev>
-In-Reply-To: <45886@nixpkgs.nixlore.dev>
-References: <45886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/pam: Include the "cue" option to the pam_u2f.so invocation.
+Date: Sat, 01 Sep 2018 14:49:00 +0000
+Message-ID: <45905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45886#issuecomment-417864406
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45905
+X-GitHub-Login: AmandaCameron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Isn't something like this necessary as a first step to get nixpkgs ready for structured builder attributes? 
+###### Motivation for this change
+This makes it clear to the user that they are expected to touch the button on their U2F token to do the action that they're requesting.
 
-Well, for one we first need a transition plan for not silently breaking code which has list elements 
-with spaces (i.e. things like `[ "--foo 123" "--bar 456" ]`) and assume the current behaviour.
+I'm having some trouble finding resources for how to test this, so as of yet it's untested, however since it's just a string change I'm not sure there would be any issues.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45905
+base-commit: cb1ca420092c8854592afcf1cc0245b7245358f1
