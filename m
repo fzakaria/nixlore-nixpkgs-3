@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: binutils is huge
-Date: Sat, 01 Sep 2018 19:42:38 +0000
-Message-ID: <44936.c417882565@nixpkgs.nixlore.dev>
+Date: Sat, 01 Sep 2018 19:57:36 +0000
+Message-ID: <44936.c417883575@nixpkgs.nixlore.dev>
 In-Reply-To: <44936@nixpkgs.nixlore.dev>
 References: <44936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44936#issuecomment-417882565
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44936#issuecomment-417883575
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, both guessed causes play a role.  Using all dynamic (from the separate libs), I get on ~110 MiB total with all targets.  ~50 MiB of `ldscripts` is conspicuous in there.  ~27 MiB from the two libraries could be shared with other packages, with some small adjustment of stdenv bootstrap, but such packages are few, so that's probably not a significant advantage.
-
-I suppose we don't need all the targets in the default version.
+@vcunat Sorry, that is my mistake. I didn't binutils to install any libraries when I made the separate libopcodes derivation. But that's what `--disable-install-libbfd` is should do. I have no idea why I also switched to static linking.
