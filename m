@@ -1,32 +1,15 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/iso-image.nix: fixes i686 installer iso build.
-Date: Sat, 01 Sep 2018 17:02:05 +0000
-Message-ID: <45910.patch.3aae9fc3f9cd@nixpkgs.nixlore.dev>
-In-Reply-To: <45910@nixpkgs.nixlore.dev>
-References: <45910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Add licenses
+Date: Sat, 01 Sep 2018 17:09:29 +0000
+Message-ID: <45909.c417873746@nixpkgs.nixlore.dev>
+In-Reply-To: <45909@nixpkgs.nixlore.dev>
+References: <45909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45910/commits/3aae9fc3f9cda64a808d294b34ecc683559644fe
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45909#issuecomment-417873746
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #45908
----
- nixos/modules/installer/cd-dvd/iso-image.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-index 74fce0d1721d..98712f0759a9 100644
---- a/nixos/modules/installer/cd-dvd/iso-image.nix
-+++ b/nixos/modules/installer/cd-dvd/iso-image.nix
-@@ -233,7 +233,7 @@ let
-             "
-     # Make our own efi program, we can't rely on "grub-install" since it seems to
-     # probe for devices, even with --skip-fs-probe.
--    ${pkgs.grub2_efi}/bin/grub-mkimage -o $out/EFI/boot/bootx64.efi -p /EFI/boot -O x86_64-efi \
-+    ${pkgs.grub2_efi}/bin/grub-mkimage -o $out/EFI/boot/${if targetArch == "x64" then "bootx64" else "bootx32"}.efi -p /EFI/boot -O ${if targetArch == "x64" then "x86_64" else "i386"}-efi \
-       $MODULES
-     cp ${pkgs.grub2_efi}/share/grub/unicode.pf2 $out/EFI/boot/
- 
+Thank you for doing this important work!
