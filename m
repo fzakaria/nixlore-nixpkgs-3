@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] buildbot: Python 3 support and other improvements
-Date: Sat, 01 Sep 2018 10:55:41 +0000
-Message-ID: <45890.rc214510663@nixpkgs.nixlore.dev>
-In-Reply-To: <45890.patch.73c523a605d4@nixpkgs.nixlore.dev>
-References: <45890@nixpkgs.nixlore.dev> <45890.patch.73c523a605d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firmware-linux-nonfree: 2018-03-20 -> 2018-08-25
+Date: Sat, 01 Sep 2018 10:55:43 +0000
+Message-ID: <45896.c417850648@nixpkgs.nixlore.dev>
+In-Reply-To: <45896@nixpkgs.nixlore.dev>
+References: <45896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45890#discussion_r214510663
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45896#issuecomment-417850648
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/buildbot/plugins.nix b/pkgs/development/tools/build-managers/buildbot/plugins.nix
-> @@ -1,105 +1,108 @@
-> [...]
->        maintainers = with maintainers; [ nand0p ];
->        license = licenses.gpl2;
->      };
->    };
->  
-> -  wsgi-dashboards = pythonPackages.buildPythonPackage rec {
-> +  wsgi-dashboards = buildPythonPackage rec {
->      name = "${pname}-${version}";
-
-Drop this line.
+I had done that too, but almost nothing else.
