@@ -1,41 +1,32 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.pytest.setupHook: run in correct phase
-Date: Sat, 01 Sep 2018 10:00:00 +0000
-Message-ID: <45898.patch.636b5c34da88@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.autobahn: run hooks
+Date: Sat, 01 Sep 2018 10:00:01 +0000
+Message-ID: <45898.patch.ccabf5fab905@nixpkgs.nixlore.dev>
 In-Reply-To: <45898@nixpkgs.nixlore.dev>
 References: <45898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45898/commits/636b5c34da88e944af97facf652c72893db86d97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45898/commits/ccabf5fab9059cf6065557cc4c70dcb158dd7abb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was reported that the 2nd solution wasn't working as expected because
-it was ran in the wrong phase.
-
-This commit creates a new phase, in between the installCheckPhase and distPhase.
 ---
- pkgs/development/python-modules/pytest/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/autobahn/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
-index 3770f62f1a5b..6146159ad0ab 100644
---- a/pkgs/development/python-modules/pytest/default.nix
-+++ b/pkgs/development/python-modules/pytest/default.nix
-@@ -29,9 +29,11 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/autobahn/default.nix b/pkgs/development/python-modules/autobahn/default.nix
+index 87a337a154dd..04aa9411247e 100644
+--- a/pkgs/development/python-modules/autobahn/default.nix
++++ b/pkgs/development/python-modules/autobahn/default.nix
+@@ -21,7 +21,9 @@ buildPythonPackage rec {
+     (stdenv.lib.optionals (!isPy3k) [ trollius futures ]);
  
-   # Remove .pytest_cache when using py.test in a Nix build
-   setupHook = writeText "pytest-hook" ''
--    postFixupHooks+=(
--        'find $out -name .pytest_cache -type d -exec rm -rf {} +'
--    )
-+    pytestcachePhase() {
-+        find $out -name .pytest_cache -type d -exec rm -rf {} +
-+    }
-+
-+    preDistPhases+=" pytestcachePhase"
+   checkPhase = ''
++    runHook preCheck
+     USE_TWISTED=true py.test $out
++    runHook postCheck
    '';
  
    meta = with stdenv.lib; {
