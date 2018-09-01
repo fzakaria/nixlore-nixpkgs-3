@@ -1,77 +1,95 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] pythonPackages.tempita: 0.5.2 -> 0.5.3-2016-09-28
-Date: Sat, 01 Sep 2018 01:47:58 +0000
-Message-ID: <45890.patch.511d651e583c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] python2Packages.astroid: init at 1.6.5
+Date: Sat, 01 Sep 2018 01:47:59 +0000
+Message-ID: <45890.patch.4f09e0584906@nixpkgs.nixlore.dev>
 In-Reply-To: <45890@nixpkgs.nixlore.dev>
 References: <45890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45890/commits/511d651e583c37df146d5fe8af3477334c3e174f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45890/commits/4f09e0584906a6792128330a9b44bfe6e729b94c
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tempita/default.nix        | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +----------------
- 2 files changed, 22 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/tempita/default.nix
+ .../python-modules/astroid/1.6.nix            | 39 +++++++++++++++++++
+ .../python-modules/astroid/default.nix        |  4 +-
+ pkgs/top-level/python-packages.nix            |  3 +-
+ 3 files changed, 43 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/python-modules/astroid/1.6.nix
 
-diff --git a/pkgs/development/python-modules/tempita/default.nix b/pkgs/development/python-modules/tempita/default.nix
+diff --git a/pkgs/development/python-modules/astroid/1.6.nix b/pkgs/development/python-modules/astroid/1.6.nix
 new file mode 100644
-index 000000000000..318c47d21608
+index 000000000000..ca26da5a3737
 --- /dev/null
-+++ b/pkgs/development/python-modules/tempita/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, nose }:
++++ b/pkgs/development/python-modules/astroid/1.6.nix
+@@ -0,0 +1,39 @@
++{ lib, fetchPypi, buildPythonPackage, pythonOlder, isPyPy
++, lazy-object-proxy, six, wrapt, enum34, singledispatch, backports_functools_lru_cache
++, pytest
++}:
 +
 +buildPythonPackage rec {
-+  version = "0.5.3-2016-09-28";
-+  name = "tempita-${version}";
++  pname = "astroid";
++  version = "1.6.5";
 +
-+  src = fetchFromGitHub {
-+    owner = "gjhiggins";
-+    repo = "tempita";
-+    rev = "47414a7c6e46a9a9afe78f0bce2ea299fa84d10";
-+    sha256 = "0f33jjjs5rvp7ar2j6ggyfykcrsrn04jaqcq71qfvycf6b7nw3rn";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0fir4b67sm7shcacah9n61pvq313m523jb4q80sycrh3p8nmi6zw";
 +  };
 +
-+  buildInputs = [ nose ];
++  # From astroid/__pkginfo__.py
++  propagatedBuildInputs = [
++    lazy-object-proxy
++    six
++    wrapt
++    enum34
++    singledispatch
++    backports_functools_lru_cache
++  ];
 +
-+  meta = {
-+    homepage = https://github.com/gjhiggins/tempita;
-+    description = "A very small text templating language";
-+    license = lib.licenses.mit;
++  checkInputs = [ pytest ];
++
++  checkPhase = ''
++    # test_builtin_help is broken
++    pytest -k "not test_builtin_help" astroid
++  '';
++
++  meta = with lib; {
++    description = "An abstract syntax tree for Python with inference support";
++    homepage = https://github.com/PyCQA/astroid;
++    license = licenses.lgpl2;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ nand0p ];
 +  };
 +}
+diff --git a/pkgs/development/python-modules/astroid/default.nix b/pkgs/development/python-modules/astroid/default.nix
+index ccf6f4055269..d773c08e189a 100644
+--- a/pkgs/development/python-modules/astroid/default.nix
++++ b/pkgs/development/python-modules/astroid/default.nix
+@@ -22,8 +22,8 @@ buildPythonPackage rec {
+   checkInputs = [ pytestrunner pytest ];
+ 
+   meta = with lib; {
+-    description = "A abstract syntax tree for Python with inference support";
+-    homepage = https://bitbucket.org/logilab/astroid;
++    description = "An abstract syntax tree for Python with inference support";
++    homepage = https://github.com/PyCQA/astroid;
+     license = licenses.lgpl2;
+     platforms = platforms.all;
+     maintainers = with maintainers; [ nand0p ];
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0df3f855c3ae..28ba36f1ccba 100644
+index 28ba36f1ccba..11aa73a04bf8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13310,24 +13310,7 @@ in {
-     };
-   };
+@@ -736,7 +736,8 @@ in {
+   # argparse is part of stdlib in 2.7 and 3.2+
+   argparse = null;
  
--  tempita = buildPythonPackage rec {
--    version = "0.5.2";
--    name = "tempita-${version}";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/T/Tempita/Tempita-${version}.tar.gz";
--      sha256 = "cacecf0baa674d356641f1d406b8bff1d756d739c46b869a54de515d08e6fc9c";
--    };
--
--    disabled = isPy3k;
--
--    buildInputs = with self; [ nose ];
--
--    meta = {
--      homepage = http://pythonpaste.org/tempita/;
--      description = "A very small text templating language";
--    };
--  };
-+  tempita = callPackage ../development/python-modules/tempita { };
+-  astroid = callPackage ../development/python-modules/astroid { };
++  astroid = if isPy3k then callPackage ../development/python-modules/astroid { }
++            else callPackage ../development/python-modules/astroid/1.6.nix { };
  
-   terminado = callPackage ../development/python-modules/terminado { };
+   attrdict = callPackage ../development/python-modules/attrdict { };
  
