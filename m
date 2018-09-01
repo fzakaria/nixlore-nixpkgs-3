@@ -1,44 +1,29 @@
-From: "Tom Hall" <tahall256@protonmail.ch>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krita: refactor to fix build on aarch64
-Date: Sat, 01 Sep 2018 14:50:30 +0000
-Message-ID: <45906.patch.d6e5be025e1b@nixpkgs.nixlore.dev>
-In-Reply-To: <45906@nixpkgs.nixlore.dev>
-References: <45906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Deprecate string configureFlags
+Date: Sat, 01 Sep 2018 14:52:48 +0000
+Message-ID: <45886.rc214515688@nixpkgs.nixlore.dev>
+In-Reply-To: <45886.rc214512619@nixpkgs.nixlore.dev>
+References: <45886@nixpkgs.nixlore.dev> <45886.rc214512619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45906/commits/d6e5be025e1b2a2d8a0038c1baa5632972130c2d
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45886#discussion_r214515688
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An optional dependency, Vc, doesn't currently provide any optimisations
-on aarch64 and causes a build failure in krita. Exclude it from the
-build inputs on arm and aarch64.
----
- pkgs/applications/graphics/krita/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -209,8 +209,12 @@ rec {
+> [...]
+>            # This parameter is sometimes a string, sometimes null, and sometimes a list, yuck
+>            configureFlags = let inherit (lib) optional elem; in
+> -            (/**/ if lib.isString configureFlags then [configureFlags]
+> -             else if configureFlags == null      then []
+> +            (/**/ if lib.isString configureFlags then builtins.trace
+> +               "String `configureFlags` is deprecated since 18.09. Please use a list of flags, each a string."
+> +               [configureFlags]
+> +             else if configureFlags == null then builtins.trace
 
-diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
-index 836a78ce058b..d4ac9720e15f 100644
---- a/pkgs/applications/graphics/krita/default.nix
-+++ b/pkgs/applications/graphics/krita/default.nix
-@@ -1,4 +1,4 @@
--{ mkDerivation, lib, fetchurl, cmake, extra-cmake-modules
-+{ mkDerivation, lib, stdenv, fetchurl, cmake, extra-cmake-modules
- , karchive, kconfig, kwidgetsaddons, kcompletion, kcoreaddons
- , kguiaddons, ki18n, kitemmodels, kitemviews, kwindowsystem
- , kio, kcrash
-@@ -23,10 +23,10 @@ mkDerivation rec {
-     karchive kconfig kwidgetsaddons kcompletion kcoreaddons kguiaddons
-     ki18n kitemmodels kitemviews kwindowsystem kio kcrash
-     boost libraw fftw eigen exiv2 lcms2 gsl openexr libheif giflib
--    openjpeg opencolorio vc poppler_qt5 curl ilmbase
-+    openjpeg opencolorio poppler_qt5 curl ilmbase
-     qtmultimedia qtx11extras
-     python3
--  ];
-+  ] ++ lib.optional (stdenv.hostPlatform.isi686 || stdenv.hostPlatform.isx86_64) vc;
- 
-   NIX_CFLAGS_COMPILE = [ "-I${ilmbase.dev}/include/OpenEXR" ];
- 
+@edolstra Currently because of the way configurePlatforms is handled, it's already a list anyways, so there is no risk of mass rebuilds.
+
+In general, I rather default everything to `[]`, `false`, etc (or conversely filter out everything that isn't needed) so that the no-rebuild trick happens automatically without needing to write awkward things at the package level.
