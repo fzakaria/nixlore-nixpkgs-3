@@ -1,31 +1,31 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] makefile: auto-format xml docs outside of the doc subdir
-Date: Sat, 01 Sep 2018 20:25:42 +0000
-Message-ID: <45917.patch.73bff467d2c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos docs: footnotes: give IDs
+Date: Sat, 01 Sep 2018 20:25:43 +0000
+Message-ID: <45917.patch.53c77e64fec6@nixpkgs.nixlore.dev>
 In-Reply-To: <45917@nixpkgs.nixlore.dev>
 References: <45917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45917/commits/73bff467d2c95f33a99adf58588c66624d34fa12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45917/commits/53c77e64fec665bbd2a807c5b3500912b7dad1f7
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/Makefile | 2 +-
+ nixos/doc/manual/configuration/modularity.xml | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/Makefile b/nixos/doc/manual/Makefile
-index 5cbbf140869a..2e9adf70c396 100644
---- a/nixos/doc/manual/Makefile
-+++ b/nixos/doc/manual/Makefile
-@@ -11,7 +11,7 @@ manual-combined.xml: generated *.xml
- 
- .PHONY: format
- format:
--	find . -iname '*.xml' -type f -print0 | xargs -0 -I{} -n1 \
-+	find ../../ -iname '*.xml' -type f -print0 | xargs -0 -I{} -n1 \
- 		xmlformat --config-file "../xmlformat.conf" -i {}
- 
- .PHONY: fix-misc-xml
+diff --git a/nixos/doc/manual/configuration/modularity.xml b/nixos/doc/manual/configuration/modularity.xml
+index 3ff96f719ec5..298ffd661f67 100644
+--- a/nixos/doc/manual/configuration/modularity.xml
++++ b/nixos/doc/manual/configuration/modularity.xml
+@@ -74,7 +74,7 @@ The unique option `services.httpd.adminAddr' is defined multiple times, in `/etc
+   argument is for: it contains the complete, merged system configuration. That
+   is, <varname>config</varname> is the result of combining the configurations
+   returned by every module
+-  <footnote>
++  <footnote xml:id="footnote-nix-is-lazy">
+    <para>
+     If you’re wondering how it’s possible that the (indirect)
+     <emphasis>result</emphasis> of a function is passed as an
