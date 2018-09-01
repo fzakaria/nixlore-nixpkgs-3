@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jglukasik" <jglukasik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler 0.61: patch against CVE-2018-13988
-Date: Sat, 01 Sep 2018 22:38:52 +0000
-Message-ID: <45916.c417892193@nixpkgs.nixlore.dev>
-In-Reply-To: <45916@nixpkgs.nixlore.dev>
-References: <45916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ipfs-cluster: init at v0.5.0
+Date: Sat, 01 Sep 2018 23:04:15 +0000
+Message-ID: <45818.rc214524791@nixpkgs.nixlore.dev>
+In-Reply-To: <45818.rc214512629@nixpkgs.nixlore.dev>
+References: <45818@nixpkgs.nixlore.dev> <45818.rc214512629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45916#issuecomment-417892193
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45818#discussion_r214524791
+X-GitHub-Login: jglukasik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45916&attempt_id=482faf2f-73a2-4b0f-a195-36ea6fec4eb5)
+> diff --git a/pkgs/applications/networking/ipfs-cluster/default.nix b/pkgs/applications/networking/ipfs-cluster/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    sha256 = "132whjyplcifq8747hcdrgbc0amhp618dg049jq5nyslcxfgdypm";
+> +  };
+> +
+> +  preBuild = ''
+> +    # fetchgx stores packages by their ipfs hash
+> +    # this will rewrite github.com/ imports to gx/ipfs/
+> +    cd go/src/${goPackagePath}
+> +    ${gx-go}/bin/gx-go rewrite
 
-Attempted: poppler_0_61
-
-Partial log (click to expand)
-```
-shrinking /nix/store/pz74m7a6sbzam34725cmnjsk17z0c7i9-poppler-glib-0.61.0/lib/libpoppler.so.72.0.0
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/pz74m7a6sbzam34725cmnjsk17z0c7i9-poppler-glib-0.61.0/lib
-patching script interpreter paths in /nix/store/pz74m7a6sbzam34725cmnjsk17z0c7i9-poppler-glib-0.61.0
-checking for references to /build in /nix/store/pz74m7a6sbzam34725cmnjsk17z0c7i9-poppler-glib-0.61.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/v8xm3yklq7fmc5cq469pqcsadv270k1x-poppler-glib-0.61.0-dev
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/v8xm3yklq7fmc5cq469pqcsadv270k1x-poppler-glib-0.61.0-dev/lib
-patching script interpreter paths in /nix/store/v8xm3yklq7fmc5cq469pqcsadv270k1x-poppler-glib-0.61.0-dev
-checking for references to /build in /nix/store/v8xm3yklq7fmc5cq469pqcsadv270k1x-poppler-glib-0.61.0-dev...
-```
+Thank you for your help @xeji , addressed in 314d1fcdcb5b8602d634beaf577757ee5e8b6aee
