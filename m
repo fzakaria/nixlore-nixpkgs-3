@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "Invalid integer '4294967295'" prevents installation of latest NixOS unstable ISO on i686
-Date: Sat, 01 Sep 2018 12:39:53 +0000
-Message-ID: <45902.c417856976@nixpkgs.nixlore.dev>
-In-Reply-To: <45902@nixpkgs.nixlore.dev>
-References: <45902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: ensure directories of linkFarm links exist
+Date: Sat, 01 Sep 2018 12:42:08 +0000
+Message-ID: <45628.c417857096@nixpkgs.nixlore.dev>
+In-Reply-To: <45628@nixpkgs.nixlore.dev>
+References: <45628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45902#issuecomment-417856976
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45628#issuecomment-417857096
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this should have been fixed by https://github.com/NixOS/nixpkgs/pull/45722  (your ISO's commit is before that fix)
+@GrahamcOfBorg  build yarn2nix python27Packages.pytorchWithCuda python36Packages.pytorchWithCuda
