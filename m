@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pianobar: 2016.06.02 -> 2018.06.22
-Date: Sat, 01 Sep 2018 19:35:11 +0000
-Message-ID: <45913.merged.1535830511@nixpkgs.nixlore.dev>
-In-Reply-To: <45913@nixpkgs.nixlore.dev>
-References: <45913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt-3: Make `configureFlags` a list
+Date: Sat, 01 Sep 2018 19:37:24 +0000
+Message-ID: <45888.c417882263@nixpkgs.nixlore.dev>
+In-Reply-To: <45888@nixpkgs.nixlore.dev>
+References: <45888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45913
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45888#issuecomment-417882263
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a1257898ee8b6338cd51970ced7808e844e7975.
+I think I'll merge this now to help with my proposed configure flags deprecation, but yes I approve of just deleting Qt 3 too.
