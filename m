@@ -1,34 +1,35 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/20] wordnet: add license
-Date: Sat, 01 Sep 2018 15:07:29 +0000
-Message-ID: <45909.patch.e134ce139eeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/20] xautoclick: add license
+Date: Sat, 01 Sep 2018 15:07:30 +0000
+Message-ID: <45909.patch.0bd9864dd814@nixpkgs.nixlore.dev>
 In-Reply-To: <45909@nixpkgs.nixlore.dev>
 References: <45909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45909/commits/e134ce139eebd93d76c7afbc9894527e9e07e28b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45909/commits/0bd9864dd8148135fd7912f044d49f84e25822f5
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/wordnet/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/xautoclick/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/wordnet/default.nix b/pkgs/applications/misc/wordnet/default.nix
-index a2e3fa13fc6a..5d153a0e417f 100644
---- a/pkgs/applications/misc/wordnet/default.nix
-+++ b/pkgs/applications/misc/wordnet/default.nix
-@@ -42,7 +42,10 @@ stdenv.mkDerivation rec {
-       '';
+diff --git a/pkgs/applications/misc/xautoclick/default.nix b/pkgs/applications/misc/xautoclick/default.nix
+index bb18da4d4ada..045354da3d60 100644
+--- a/pkgs/applications/misc/xautoclick/default.nix
++++ b/pkgs/applications/misc/xautoclick/default.nix
+@@ -23,7 +23,10 @@ stdenv.mkDerivation rec {
+     addToSearchPath PATH .bin
+   '';
  
-     homepage = https://wordnet.princeton.edu/;
--
-+    license = {
-+      fullName = "WordNet 3.0 license";
-+      url = https://wordnet.princeton.edu/license-and-commercial-use;
-+    };
-     maintainers = [ ];
-     platforms = with stdenv.lib.platforms; linux ++ darwin;
+-  meta = {
+-    platforms = stdenv.lib.platforms.linux;
++  meta = with stdenv.lib; {
++    description = "Autoclicker application, which enables you to automatically click the left mousebutton";
++    homepage = http://xautoclick.sourceforge.net;
++    license = licenses.gpl2;
++    platforms = platforms.linux;
    };
+ }
