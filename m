@@ -1,19 +1,31 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: default to version 2.5
-Date: Sat, 01 Sep 2018 04:36:22 +0000
-Message-ID: <45705.c417832298@nixpkgs.nixlore.dev>
-In-Reply-To: <45705@nixpkgs.nixlore.dev>
-References: <45705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bison: 3.0.5 -> 3.1
+Date: Sat, 01 Sep 2018 04:54:08 +0000
+Message-ID: <45843.c417833055@nixpkgs.nixlore.dev>
+In-Reply-To: <45843@nixpkgs.nixlore.dev>
+References: <45843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45705#issuecomment-417832298
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45843#issuecomment-417833055
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't looked at existing failures, and haven't looked at the logs, but the build *just* finished with those failures, when merging your branch into current nixpkgs-unstable (254bb9dc41fe957f86fc3640137f06463d111c7b)
+@xeji - Just out of curiosity, I took a look at the changelog, and I _think_ the backwards-incompatible changes won't affect anything here?  Specifically, they are:
 
- * https://gist.github.com/samueldr/4958b74e32c4aeb5044034a26b5b1d8b
+> Compiling Bison now requires a C99 compiler---as announced during the
+> release of Bison 3.0, five years ago.  Generated parsers do not require a
+> C99 compiler.
 
-This is raw data, I'm off and will be checking this during the following day if you haven't already by the time I come to that.
+Since this doesn't change requirements for generated parsers, and Nix provides a C99 compiler, this should have no effect.
+
+> Support for DJGPP, which have been unmaintained and untested for years, is
+> obsolete. Unless there is activity to revive it, the next release of Bison
+> will have it removed.
+
+From [here][dj], DJGPP is described as "a complete 32-bit C/C++ development system for Intel 80386 (and higher) PCs running DOS.", which is not supported by Nixpkgs, so this should also not have any effect.
+
+Thoughts?
+
+[dj]: http://www.delorie.com/djgpp/
