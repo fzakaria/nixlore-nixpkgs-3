@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cocoapods: 1.5.0 -> 1.5.3
-Date: Sat, 01 Sep 2018 00:36:32 +0000
-Message-ID: <45842.c417820008@nixpkgs.nixlore.dev>
-In-Reply-To: <45842@nixpkgs.nixlore.dev>
-References: <45842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Navit
+Date: Sat, 01 Sep 2018 00:37:06 +0000
+Message-ID: <45870.rc214499173@nixpkgs.nixlore.dev>
+In-Reply-To: <45870.patch.9cd5e292e3ad@nixpkgs.nixlore.dev>
+References: <45870@nixpkgs.nixlore.dev> <45870.patch.9cd5e292e3ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45842#issuecomment-417820008
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45870#discussion_r214499173
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45842&attempt_id=cdd58cd6-1880-4c61-8a76-0cf4ace1280c)
+> diff --git a/pkgs/applications/misc/navit/default.nix b/pkgs/applications/misc/navit/default.nix
+> @@ -68,10 +68,11 @@ stdenv.mkDerivation rec {
+> [...]
+> -  postFixup = ''
+> -    for lib in $(find "$out/lib/navit/" -iname "*.so" ); do
+> -      patchelf --set-rpath ${makeLibraryPath buildInputs} $lib
+> -    done
+> +  libPath = stdenv.lib.makeLibraryPath ([ stdenv.cc.libc ] ++ buildInputs );
+> +  postFixup =
+> +  ''
+> +	  find "$out/lib" -type f -name "*.so" -exec patchelf --set-rpath $libPath {} \;
 
-The following builds were skipped because they don't evaluate on x86_64-linux: cocoapods
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Have you tried `autoPatchelfHook` in `nativeBuildInputs`? I found it usually more reliable then manual patchelf.
