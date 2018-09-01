@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdftag: init at 1.0.4
-Date: Sat, 01 Sep 2018 10:48:58 +0000
-Message-ID: <45666.c417850240@nixpkgs.nixlore.dev>
-In-Reply-To: <45666@nixpkgs.nixlore.dev>
-References: <45666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] buildbot: Python 3 support and other improvements
+Date: Sat, 01 Sep 2018 10:49:09 +0000
+Message-ID: <45890.rc214510533@nixpkgs.nixlore.dev>
+In-Reply-To: <45890.patch.73c523a605d4@nixpkgs.nixlore.dev>
+References: <45890@nixpkgs.nixlore.dev> <45890.patch.73c523a605d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45666#issuecomment-417850240
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45890#discussion_r214510533
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like `wrapGAppsHook` is missing from `nativeBuildInputs`. Also hicolor-icon-theme does not contain any actual icons, you need to install a real theme like Adwaita.
+> diff --git a/nixos/tests/buildbot.nix b/nixos/tests/buildbot.nix
+> @@ -1,111 +1,117 @@
+> [...]
+> +    '';
+> +
+> +    meta.maintainers = with pkgs.stdenv.lib.maintainers; [ nand0p ];
+> +
+> +  };
+> +in {
+> +  python2 = mkBuildbotTest pkgs.python2;
+> +  python3 = mkBuildbotTest pkgs.python3;
+
+Very nice!
