@@ -1,27 +1,31 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam: 1.2.2 -> 2.0.0
-Date: Sat, 01 Sep 2018 19:15:06 +0000
-Message-ID: <45806.rc214521066@nixpkgs.nixlore.dev>
-In-Reply-To: <45806.patch.6c294338f51d@nixpkgs.nixlore.dev>
-References: <45806@nixpkgs.nixlore.dev> <45806.patch.6c294338f51d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pianobar: 2016.06.02 -> 2018.06.22
+Date: Sat, 01 Sep 2018 19:15:53 +0000
+Message-ID: <45913.c417881092@nixpkgs.nixlore.dev>
+In-Reply-To: <45913@nixpkgs.nixlore.dev>
+References: <45913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45806#discussion_r214521066
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45913#issuecomment-417881092
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/opam/default.nix b/pkgs/development/tools/ocaml/opam/default.nix
-> @@ -1,83 +1,105 @@
-> [...]
->    # change argv0 to "opam" as a workaround for
->    # https://github.com/ocaml/opam/issues/2142
->    postInstall = ''
->      mv $out/bin/opam $out/bin/.opam-wrapped
->      makeWrapper $out/bin/.opam-wrapped $out/bin/opam \
->        --argv0 "opam" \
-> -      --suffix PATH : ${aspcud}/bin:${unzip}/bin:${curl}/bin
-> +      --suffix PATH : ${aspcud}/bin:${unzip}/bin:${curl}/bin:${lib.optionalString stdenv.isLinux "${bubblewrap}/bin:"}${getconf}/bin
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45913&attempt_id=42ad0f29-2fff-4312-b052-e17437976038)
 
-since opam2 includes a [built-in solver](https://github.com/ocaml/opam/blob/c35eb977d19457d3f13b31c1aa60de4fb210865d/doc/pages/Upgrade_guide.md#what-you-need-to-be-aware-of) can we remove aspcud
+Attempted: pianobar
+
+Partial log (click to expand)
+```
+install -m644 contrib/pianobar.1 /nix/store/gnilx195gx3n4yv6vb1b1f85ii5hfa53-pianobar-2018.06.22/share/man/man1/
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/gnilx195gx3n4yv6vb1b1f85ii5hfa53-pianobar-2018.06.22
+shrinking /nix/store/gnilx195gx3n4yv6vb1b1f85ii5hfa53-pianobar-2018.06.22/bin/pianobar
+gzipping man pages under /nix/store/gnilx195gx3n4yv6vb1b1f85ii5hfa53-pianobar-2018.06.22/share/man/
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gnilx195gx3n4yv6vb1b1f85ii5hfa53-pianobar-2018.06.22/bin
+patching script interpreter paths in /nix/store/gnilx195gx3n4yv6vb1b1f85ii5hfa53-pianobar-2018.06.22
+checking for references to /build in /nix/store/gnilx195gx3n4yv6vb1b1f85ii5hfa53-pianobar-2018.06.22...
+/nix/store/gnilx195gx3n4yv6vb1b1f85ii5hfa53-pianobar-2018.06.22
+```
