@@ -1,38 +1,50 @@
-From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
+From: "vmandela" <vmandela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bat: 0.6.0 -> 0.6.1
-Date: Sat, 01 Sep 2018 06:46:56 +0000
-Message-ID: <45894.patch.5d088b26019f@nixpkgs.nixlore.dev>
-In-Reply-To: <45894@nixpkgs.nixlore.dev>
-References: <45894@nixpkgs.nixlore.dev>
+Subject: byobu: wrong python path (python3)
+Date: Sat, 01 Sep 2018 06:52:38 +0000
+Message-ID: <45895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45894/commits/5d088b26019fb6584b6c7c9ac621c3d700b4553a
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45895
+X-GitHub-Login: vmandela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/bat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/tools/misc/bat/default.nix b/pkgs/tools/misc/bat/default.nix
-index 6503dadf4573..03895f6c8478 100644
---- a/pkgs/tools/misc/bat/default.nix
-+++ b/pkgs/tools/misc/bat/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   name    = "bat-${version}";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner  = "sharkdp";
-     repo   = "bat";
-     rev    = "v${version}";
--    sha256 = "04ip0h1n7wavd7j7r7ppcy3v4987yv44mgw8qm8d56pcw67f9vwk";
-+    sha256 = "19xmj3a3npx4v1mlvd31r3icml73mxjq6la5qifb2i35ciqnx9bd";
-     fetchSubmodules = true;
-   };
- 
+Trying to reconnect to `byobu` returns an error:
+
+~~~
+/run/current-system/sw/bin/byobu-select-session: /nix/store/gibcpdj55srzw5rjq9f7k6vf99cdpwh2-byobu-5.127/lib/byobu/include/select-session.py: 
+/usr/bin/python3: bad interpreter: No such file or directory
+~~~
+
+Attaching via `tmux attach-session` works.
+
+This issue seems to be a variant of #9865 . Two files below have references to python3 outside of nix store.
+
+~~~
+lib/byobu/include/select-session.py
+[3] 1: #!/usr/bin/python3
+
+lib/byobu/include/config.py
+[5] 1: #!/usr/bin/python3
+~~~
+
+### Steps to reproduce
+
+1. Launch byobu, open some sessions, disconnect with F6.
+2. Try to reconnect by launching byobu again.
+
+## Technical details
+~~~
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.67, NixOS, 18.09.git.526887b (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+~~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45895
