@@ -1,15 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firmware-linux-nonfree: 2018-03-20 -> 2018-08-25
-Date: Sat, 01 Sep 2018 14:53:52 +0000
-Message-ID: <45896.merged.1535813632@nixpkgs.nixlore.dev>
-In-Reply-To: <45896@nixpkgs.nixlore.dev>
-References: <45896@nixpkgs.nixlore.dev>
+Subject: i686 installer image generation broke with new grub setup
+Date: Sat, 01 Sep 2018 15:04:15 +0000
+Message-ID: <45908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45896
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45908
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdb244a3d4355a2d8c08d1f3f9b3cef031ecc9bb.
+> This broke generating i686 image: https://nix-cache.s3.amazonaws.com/log/0z6fqv1dmxbngw2r65r53y0qw20h0qkp-efi-directory.drv (I know very little about EFI).
+
+See
+ * https://github.com/NixOS/nixpkgs/commit/41e7de42de030e47d273ab143732cdcb3547ab9a#commitcomment-30365838
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45908
