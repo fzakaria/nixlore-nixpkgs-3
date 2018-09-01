@@ -1,27 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] buildbot: Python 3 support and other improvements
-Date: Sat, 01 Sep 2018 10:54:13 +0000
-Message-ID: <45890.rc214510639@nixpkgs.nixlore.dev>
+Date: Sat, 01 Sep 2018 10:54:47 +0000
+Message-ID: <45890.rc214510645@nixpkgs.nixlore.dev>
 In-Reply-To: <45890.patch.73c523a605d4@nixpkgs.nixlore.dev>
 References: <45890@nixpkgs.nixlore.dev> <45890.patch.73c523a605d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45890#discussion_r214510639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45890#discussion_r214510645
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/buildbot/worker.nix b/pkgs/development/tools/build-managers/buildbot/worker.nix
-> @@ -1,23 +1,27 @@
+> diff --git a/pkgs/development/tools/build-managers/buildbot/plugins.nix b/pkgs/development/tools/build-managers/buildbot/plugins.nix
+> @@ -1,105 +1,108 @@
 > [...]
->    postPatch = ''
->      substituteInPlace buildbot_worker/scripts/logwatcher.py --replace '/usr/bin/tail' "$(type -P tail)"
->    '';
+>        maintainers = with maintainers; [ nand0p ryansydnor ];
+>        license = licenses.gpl2;
+>      };
+>    };
 >  
-> -  meta = with stdenv.lib; {
-> +  passthru = {
-> +    inherit python;
-> +  };
+> -  console-view = pythonPackages.buildPythonPackage rec {
+> +  console-view = buildPythonPackage rec {
+>      name = "${pname}-${version}";
 
-Why is this necessary?
+Drop this line.
