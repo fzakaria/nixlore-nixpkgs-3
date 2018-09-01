@@ -1,146 +1,35 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] python2Packages.pylint: init at 1.9.2
-Date: Sat, 01 Sep 2018 01:48:00 +0000
-Message-ID: <45890.patch.67ea56717a54@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] pythonPackages.hyperlink: don't create .pytest_cache
+Date: Sat, 01 Sep 2018 01:48:01 +0000
+Message-ID: <45890.patch.fcaae4fc356a@nixpkgs.nixlore.dev>
 In-Reply-To: <45890@nixpkgs.nixlore.dev>
 References: <45890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45890/commits/67ea56717a54096f499b195a4f44d11fdbbcda2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45890/commits/fcaae4fc356adf6ca8c9708fa7939a0a97cffd92
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/pylint/1.9.nix | 49 +++++++++++++++++++
- .../python-modules/pylint/default.nix         | 26 +++++-----
- pkgs/top-level/python-packages.nix            |  3 +-
- 3 files changed, 66 insertions(+), 12 deletions(-)
- create mode 100644 pkgs/development/python-modules/pylint/1.9.nix
+ pkgs/development/python-modules/hyperlink/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylint/1.9.nix b/pkgs/development/python-modules/pylint/1.9.nix
-new file mode 100644
-index 000000000000..ad3140cf1572
---- /dev/null
-+++ b/pkgs/development/python-modules/pylint/1.9.nix
-@@ -0,0 +1,49 @@
-+{ stdenv, lib, buildPythonPackage, fetchPypi, python, astroid, six, isort,
-+  mccabe, configparser, backports_functools_lru_cache, singledispatch,
-+  pytest, pytestrunner, pyenchant }:
-+
-+buildPythonPackage rec {
-+  pname = "pylint";
-+  version = "1.9.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1cxr1j037hsm4spmvl64v2j2rdq72pc2z0gnn3iggd4np6y21wpz";
-+  };
-+
-+  checkInputs = [ pytest pytestrunner pyenchant ];
-+
-+  propagatedBuildInputs = [ astroid six isort mccabe configparser backports_functools_lru_cache singledispatch ];
-+
-+  postPatch = lib.optionalString stdenv.isDarwin ''
-+    # Remove broken darwin test
-+    rm -vf pylint/test/test_functional.py
-+  '';
-+
-+  checkPhase = ''
-+    pytest pylint/test -k "not ${lib.concatStringsSep " and not " (
-+      [ # Broken test
-+        "test_good_comprehension_checks"
-+        # See PyCQA/pylint#2535
-+        "test_libmodule" ] ++
-+      # Disable broken darwin tests
-+      lib.optionals stdenv.isDarwin [
-+        "test_parallel_execution"
-+        "test_py3k_jobs_option"
-+      ]
-+    )}"
-+  '';
-+
-+  postInstall = ''
-+    mkdir -p $out/share/emacs/site-lisp
-+    cp "elisp/"*.el $out/share/emacs/site-lisp/
-+  '';
-+
-+  meta = with lib; {
-+    homepage = https://github.com/PyCQA/pylint;
-+    description = "A bug and style checker for Python";
-+    platforms = platforms.all;
-+    license = licenses.gpl1Plus;
-+    maintainers = with maintainers; [ nand0p ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
-index c9a44548c142..4f4eb3cfc731 100644
---- a/pkgs/development/python-modules/pylint/default.nix
-+++ b/pkgs/development/python-modules/pylint/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, buildPythonPackage, fetchPypi, python, pythonOlder, astroid, isort,
--  pytest, pytestrunner,  mccabe, pytest_xdist, pyenchant }:
-+{ stdenv, lib, buildPythonPackage, fetchPypi, python, pythonOlder, astroid,
-+  isort, mccabe, pytest, pytestrunner, pyenchant }:
+diff --git a/pkgs/development/python-modules/hyperlink/default.nix b/pkgs/development/python-modules/hyperlink/default.nix
+index 53a245c45dcf..2e2e4e1cb774 100644
+--- a/pkgs/development/python-modules/hyperlink/default.nix
++++ b/pkgs/development/python-modules/hyperlink/default.nix
+@@ -11,12 +11,6 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "pylint";
-@@ -12,21 +12,25 @@ buildPythonPackage rec {
-     sha256 = "31142f764d2a7cd41df5196f9933b12b7ee55e73ef12204b648ad7e556c119fb";
-   };
+   propagatedBuildInputs = [ idna ];
  
--  checkInputs = [ pytest pytestrunner pytest_xdist pyenchant ];
-+  checkInputs = [ pytest pytestrunner pyenchant ];
- 
-   propagatedBuildInputs = [ astroid isort mccabe ];
- 
--  postPatch = ''
-+  postPatch = lib.optionalString stdenv.isDarwin ''
-     # Remove broken darwin test
-     rm -vf pylint/test/test_functional.py
-   '';
- 
-   checkPhase = ''
--    cat pylint/test/test_self.py
--    # Disable broken darwin tests
--    pytest pylint/test -k "not test_parallel_execution \
--                       and not test_py3k_jobs_option \
--                       and not test_good_comprehension_checks"
-+    pytest pylint/test -k "not ${lib.concatStringsSep " and not " (
-+      # Broken test
-+      [ "test_good_comprehension_checks" ] ++
-+      # Disable broken darwin tests
-+      lib.optionals stdenv.isDarwin [
-+        "test_parallel_execution"
-+        "test_py3k_jobs_option"
-+      ]
-+    )}"
-   '';
- 
-   postInstall = ''
-@@ -34,8 +38,8 @@ buildPythonPackage rec {
-     cp "elisp/"*.el $out/share/emacs/site-lisp/
-   '';
- 
--  meta = with stdenv.lib; {
--    homepage = https://www.logilab.org/project/pylint;
-+  meta = with lib; {
-+    homepage = https://github.com/PyCQA/pylint;
-     description = "A bug and style checker for Python";
-     platforms = platforms.all;
-     license = licenses.gpl1Plus;
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 11aa73a04bf8..73d2cf6d2ac6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10227,7 +10227,8 @@ in {
- 
-   pygpgme = callPackage ../development/python-modules/pygpgme { };
- 
--  pylint = callPackage ../development/python-modules/pylint { };
-+  pylint = if isPy3k then callPackage ../development/python-modules/pylint { }
-+           else callPackage ../development/python-modules/pylint/1.9.nix { };
- 
-   pyopencl = callPackage ../development/python-modules/pyopencl { };
- 
+-  checkInputs = [ pytest ];
+-
+-  checkPhase = ''
+-    py.test $out
+-  '';
+-
+   meta = with stdenv.lib; {
+     description = "A featureful, correct URL for Python";
+     license = licenses.mit;
