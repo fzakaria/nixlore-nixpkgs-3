@@ -1,43 +1,27 @@
-From: "Ricardo M. Correia" <rcorreia@wizy.org>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pianobar: 2016.06.02 -> 2018.06.22
-Date: Sat, 01 Sep 2018 19:04:03 +0000
-Message-ID: <45913.patch.e75090178746@nixpkgs.nixlore.dev>
-In-Reply-To: <45913@nixpkgs.nixlore.dev>
-References: <45913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opam: 1.2.2 -> 2.0.0
+Date: Sat, 01 Sep 2018 19:15:06 +0000
+Message-ID: <45806.rc214521066@nixpkgs.nixlore.dev>
+In-Reply-To: <45806.patch.6c294338f51d@nixpkgs.nixlore.dev>
+References: <45806@nixpkgs.nixlore.dev> <45806.patch.6c294338f51d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45913/commits/e750901787460617a91f3556fb84bd2ab7b98020
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45806#discussion_r214521066
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/pianobar/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/tools/ocaml/opam/default.nix b/pkgs/development/tools/ocaml/opam/default.nix
+> @@ -1,83 +1,105 @@
+> [...]
+>    # change argv0 to "opam" as a workaround for
+>    # https://github.com/ocaml/opam/issues/2142
+>    postInstall = ''
+>      mv $out/bin/opam $out/bin/.opam-wrapped
+>      makeWrapper $out/bin/.opam-wrapped $out/bin/opam \
+>        --argv0 "opam" \
+> -      --suffix PATH : ${aspcud}/bin:${unzip}/bin:${curl}/bin
+> +      --suffix PATH : ${aspcud}/bin:${unzip}/bin:${curl}/bin:${lib.optionalString stdenv.isLinux "${bubblewrap}/bin:"}${getconf}/bin
 
-diff --git a/pkgs/applications/audio/pianobar/default.nix b/pkgs/applications/audio/pianobar/default.nix
-index 1518ed9b7942..60cd2567f625 100644
---- a/pkgs/applications/audio/pianobar/default.nix
-+++ b/pkgs/applications/audio/pianobar/default.nix
-@@ -1,16 +1,16 @@
--{ fetchurl, stdenv, pkgconfig, libao, json_c, libgcrypt, libav, curl }:
-+{ fetchurl, stdenv, pkgconfig, libao, json_c, libgcrypt, ffmpeg, curl }:
- 
- stdenv.mkDerivation rec {
--  name = "pianobar-2016.06.02";
-+  name = "pianobar-2018.06.22";
- 
-   src = fetchurl {
-     url = "http://6xq.net/projects/pianobar/${name}.tar.bz2";
--    sha256 = "0n9544bfsdp04xqcjm4nhfvp357dx0c3gpys0rjkq09nzv8b1vy6";
-+    sha256 = "1hnlif62vsxgh8j9mcibxwj4gybpgqc11ba729kflpvvi9qmfqwl";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [
--    libao json_c libgcrypt libav curl
-+    libao json_c libgcrypt ffmpeg curl
-   ];
- 
-   makeFlags="PREFIX=$(out)";
+since opam2 includes a [built-in solver](https://github.com/ocaml/opam/blob/c35eb977d19457d3f13b31c1aa60de4fb210865d/doc/pages/Upgrade_guide.md#what-you-need-to-be-aware-of) can we remove aspcud
