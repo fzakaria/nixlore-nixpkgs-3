@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firmware-linux-nonfree: 2018-03-20 -> 2018-08-25
-Date: Sat, 01 Sep 2018 10:55:43 +0000
-Message-ID: <45896.c417850648@nixpkgs.nixlore.dev>
-In-Reply-To: <45896@nixpkgs.nixlore.dev>
-References: <45896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] buildbot: Python 3 support and other improvements
+Date: Sat, 01 Sep 2018 10:56:45 +0000
+Message-ID: <45890.rc214510679@nixpkgs.nixlore.dev>
+In-Reply-To: <45890.patch.73c523a605d4@nixpkgs.nixlore.dev>
+References: <45890@nixpkgs.nixlore.dev> <45890.patch.73c523a605d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45896#issuecomment-417850648
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45890#discussion_r214510679
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had done that too, but almost nothing else.
+> diff --git a/pkgs/development/tools/build-managers/buildbot/pkg.nix b/pkgs/development/tools/build-managers/buildbot/pkg.nix
+> @@ -1,13 +1,13 @@
+> -{ stdenv, buildPythonPackage, fetchPypi, setuptools }:
+> +{ lib, buildPythonPackage, fetchPypi, setuptools }:
+>  
+>  buildPythonPackage rec {
+>    name = "${pname}-${version}";
+
+Drop this line.
