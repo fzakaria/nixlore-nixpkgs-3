@@ -1,31 +1,45 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] findlib: make scripts using `#use "topfind"` work
-Date: Sat, 01 Sep 2018 16:41:12 +0000
-Message-ID: <45799.c417871591@nixpkgs.nixlore.dev>
-In-Reply-To: <45799@nixpkgs.nixlore.dev>
-References: <45799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fixes i686 installer iso build.
+Date: Sat, 01 Sep 2018 17:02:04 +0000
+Message-ID: <45910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45799#issuecomment-417871591
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45910
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45799&attempt_id=02badf3b-d18d-4051-83b0-15389a6747a0)
+Fixes #45908
 
-Attempted: ocamlPackages.decompress
+###### What was tested
 
-Partial log (click to expand)
-```
-unpacking source archive /nix/store/lrdsqf4imhdzm99x0j28azzfiwr65m2k-source
-source root is source
-patching sources
-configuring
-no configure script, doing nothing
-building
-Cannot find file topfind.
-Unknown directive `require'.
-builder for '/nix/store/9jlrvqjg1052mk4alb44xa9rxfzh8rmp-ocaml4.06.1-decompress-0.6.drv' failed with exit code 2
-error: build of '/nix/store/9jlrvqjg1052mk4alb44xa9rxfzh8rmp-ocaml4.06.1-decompress-0.6.drv' failed
-```
+The legacy boot using `qemu-system-i386 -m 1024 -cdrom result/iso/*.iso`, and also using the x86_64 variant of qemu.
+
+###### What was **not** tested
+
+EFI; while the file is at the right location, I have no 32 bit efi, and copying the 32 bit efi file at the bootx64.efi location won't make this work. I do not know how to boot a 32 bit EFI with QEMU, and initial searches weren't good in finding options.
+
+The risks of having a 32-bit only EFI boot is low enough, though, but it would be better to have it be tested.
+
+
+###### Things done
+
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+   - 🆖 macOS
+   - ⬜ other Linux distributions
+- ⬜ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- ⬜ Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- ✔️ Tested execution of all binary files (usually in `./result/bin/`) → **the iso itself**
+- ⬜ Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @vcunat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45910
+base-commit: bae886a95189e041440c70ceb468c3157f3fa50f
