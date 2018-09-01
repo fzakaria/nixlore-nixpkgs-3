@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.dependency-injector: init at 3.13.1
-Date: Sat, 01 Sep 2018 11:39:57 +0000
-Message-ID: <45871.c417853629@nixpkgs.nixlore.dev>
-In-Reply-To: <45871@nixpkgs.nixlore.dev>
-References: <45871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dde-qt-dbus-factory: init at 1.0.4
+Date: Sat, 01 Sep 2018 11:40:28 +0000
+Message-ID: <45900.c417853653@nixpkgs.nixlore.dev>
+In-Reply-To: <45900@nixpkgs.nixlore.dev>
+References: <45900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45871#issuecomment-417853629
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45900#issuecomment-417853653
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ran 0 tests in 0.000s
-
-Please provide an appropriate `checkPhase`. If there are no tests, please set `doCheck = false` and add a comment with the reason.
+@GrahamcOfBorg build deepin.dde-qt-dbus-factory
