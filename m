@@ -1,33 +1,36 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/20] Add licenses
-Date: Sat, 01 Sep 2018 15:07:12 +0000
-Message-ID: <45909@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/20] axoloti/libusb1: add license
+Date: Sat, 01 Sep 2018 15:07:13 +0000
+Message-ID: <45909.patch.b2710b53abce@nixpkgs.nixlore.dev>
+In-Reply-To: <45909@nixpkgs.nixlore.dev>
+References: <45909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45909/commits/b2710b53abce8c8c3f06b8e6885d384e1ed09dd9
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Another round for https://github.com/NixOS/nixpkgs/issues/43716
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/axoloti/libusb1.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45909
-base-commit: 342d3db703bed61a576a42a57b97c71d123371de
+diff --git a/pkgs/applications/audio/axoloti/libusb1.nix b/pkgs/applications/audio/axoloti/libusb1.nix
+index cf71c006046e..1a6ebd346cca 100644
+--- a/pkgs/applications/audio/axoloti/libusb1.nix
++++ b/pkgs/applications/audio/axoloti/libusb1.nix
+@@ -29,10 +29,10 @@ stdenv.mkDerivation rec {
+     sed 's,-ludev,-L${systemd.lib}/lib -ludev,' -i $out/lib/libusb-1.0.la
+   '';
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = http://www.libusb.info;
+     description = "User-space USB library";
+-    platforms = stdenv.lib.platforms.unix;
+-    maintainers = [ ];
++    platforms = platforms.unix;
++    license = licenses.lgpl21;
+   };
+ }
