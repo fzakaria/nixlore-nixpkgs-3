@@ -1,15 +1,19 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild fails to reload user service files due to bug in switch-to-configuration.pl
-Date: Sun, 02 Sep 2018 12:33:19 +0000
-Message-ID: <45897.c417927676@nixpkgs.nixlore.dev>
-In-Reply-To: <45897@nixpkgs.nixlore.dev>
-References: <45897@nixpkgs.nixlore.dev>
+Subject: Re: Some applications are missing icons in gnome-shell activity and dock (not reproducible in a fresh account)
+Date: Sun, 02 Sep 2018 12:35:32 +0000
+Message-ID: <45935.c417927787@nixpkgs.nixlore.dev>
+In-Reply-To: <45935@nixpkgs.nixlore.dev>
+References: <45935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45897#issuecomment-417927676
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45935#issuecomment-417927787
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While #45945 does fix my problem, I also think its probably better to tell su to explicitly use bash. Fish is not the only potential login shell around, and the set of possible login shells may change in the future (adding shells with totally different syntax).
+One thing that comes to mind is `gtk-update-icon-cache` in system-path module:
+
+https://github.com/NixOS/nixpkgs/blob/8c172c4426529d245a65b55da2997ab2aca9d331/nixos/modules/config/system-path.nix#L140-L142
+
+Try `nix-env -iA gtk3`. (Though, I do not have it installed in user profile and icons still works for me.)
