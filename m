@@ -1,27 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cups and SANE backend for samsung printer/scanner m2070w
-Date: Sat, 01 Sep 2018 08:36:56 +0000
-Message-ID: <27995.c417843169@nixpkgs.nixlore.dev>
-In-Reply-To: <27995@nixpkgs.nixlore.dev>
-References: <27995@nixpkgs.nixlore.dev>
+Subject: Re: Cannot load kvm_intel inside a VM (nested virtualisation)
+Date: Sun, 02 Sep 2018 16:49:38 +0000
+Message-ID: <27930.c417943781@nixpkgs.nixlore.dev>
+In-Reply-To: <27930@nixpkgs.nixlore.dev>
+References: <27930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27995#issuecomment-417843169
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27930#issuecomment-417943781
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pasqui23 <notifications@github.com> writes:
-> According to http://www.bchemnet.com/suldr/forum/index.php?topic=260.0
-> the problem is libsane-smfp.so.1.0.1 needing
-> /opt/samsung/scanner/share/oem.conf in the exact path
+Do others still have this issue today?
 
-i have replaced /opt with /etc and defined used module with
-environment.etc with link to the expected files
-
-this works but requires nixos module
-
-is there a way to specify directly in package, which /etc files and
-directories should be installed together with the package, without
-having to use nixos module just for environment.etc?
+On a host with current nixos-unstable and kernel 4.14, I can run nested kvm guests inside a libvirt qemu guest (NixOS or Arch) without problems.
+All I had to do is  `boot.kernelModules = [ "kvm-intel" ];` and
+`boot.extraModprobeConfig = "options kvm_intel nested=1";`.
