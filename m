@@ -1,15 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Solve the libGL ABI problem
-Date: Wed, 29 Aug 2018 23:01:11 +0000
-Message-ID: <31189.c417134627@nixpkgs.nixlore.dev>
-In-Reply-To: <31189@nixpkgs.nixlore.dev>
-References: <31189@nixpkgs.nixlore.dev>
+Subject: Re: QGIS icon missing in GNOME 3 applications menu
+Date: Sun, 02 Sep 2018 14:08:24 +0000
+Message-ID: <31199.c417933421@nixpkgs.nixlore.dev>
+In-Reply-To: <31199@nixpkgs.nixlore.dev>
+References: <31199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31189#issuecomment-417134627
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31199#issuecomment-417933421
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Neat! I hope to have time to take a look at this again sometime this year. Especially since (IIRC) in my fork I added some potentially useful things like DT_RUNPATH support.
+The issue is that QGIS does not install a desktop file. We would need to copy what Arch is doing:
+
+https://git.archlinux.org/svntogit/community.git/tree/trunk/PKGBUILD?h=packages/qgis&id=118f28ad41a686a4067848438aeeff08edda397e#n90
