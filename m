@@ -1,69 +1,72 @@
-From: "Alexey Lebedeff" <binarin@binarin.ru>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/74] procps: enable systemd support when available
-Date: Sun, 02 Sep 2018 10:16:36 +0000
-Message-ID: <45941.patch.86b097432aef@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/74] cmake: 3.11.2 -> 3.12.1
+Date: Sun, 02 Sep 2018 10:16:37 +0000
+Message-ID: <45941.patch.32cc3eb899e3@nixpkgs.nixlore.dev>
 In-Reply-To: <45941@nixpkgs.nixlore.dev>
 References: <45941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45941/commits/86b097432aef616552715f3f2ef6d183aee6da22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45941/commits/32cc3eb899e348a3178840e61280c6c328f78f10
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ps` can show various systemd-related information, like a unit to
-which a process belongs. But when it's not compiled it, it shows only
-'?' in such fields.
-
-Can be tested with:
-
-    ps -o unit= ax
 ---
- pkgs/os-specific/linux/procps-ng/default.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ .../cmake/application-services-3.12.patch         | 15 +++++++++++++++
+ .../tools/build-managers/cmake/default.nix        |  7 ++++++-
+ 2 files changed, 21 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/tools/build-managers/cmake/application-services-3.12.patch
 
-diff --git a/pkgs/os-specific/linux/procps-ng/default.nix b/pkgs/os-specific/linux/procps-ng/default.nix
-index 7f1e93c072da..dd269c447df8 100644
---- a/pkgs/os-specific/linux/procps-ng/default.nix
-+++ b/pkgs/os-specific/linux/procps-ng/default.nix
-@@ -1,10 +1,20 @@
- { lib, stdenv, fetchurl, ncurses, pkgconfig
+diff --git a/pkgs/development/tools/build-managers/cmake/application-services-3.12.patch b/pkgs/development/tools/build-managers/cmake/application-services-3.12.patch
+new file mode 100644
+index 000000000000..c83f56ae5720
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/cmake/application-services-3.12.patch
+@@ -0,0 +1,15 @@
++diff -ur cmake-3.12.1/Source/cmGlobalXCodeGenerator.cxx cmake-3.12.1-patched/Source/cmGlobalXCodeGenerator.cxx
++--- cmake-3.12.1/Source/cmGlobalXCodeGenerator.cxx	2018-08-09 21:14:08.000000000 +0900
+++++ cmake-3.12.1-patched/Source/cmGlobalXCodeGenerator.cxx	2018-08-12 02:47:28.719691934 +0900
++@@ -35,11 +35,6 @@
++ 
++ struct cmLinkImplementation;
++ 
++-#if defined(CMAKE_BUILD_WITH_CMAKE) && defined(__APPLE__)
++-#  define HAVE_APPLICATION_SERVICES
++-#  include <ApplicationServices/ApplicationServices.h>
++-#endif
++-
++ #if defined(CMAKE_BUILD_WITH_CMAKE)
++ #  include "cmXMLParser.h"
++ 
+diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
+index ed0928febe29..9836aec1bff3 100644
+--- a/pkgs/development/tools/build-managers/cmake/default.nix
++++ b/pkgs/development/tools/build-managers/cmake/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, fetchpatch, pkgconfig
+ , bzip2, curl, expat, libarchive, xz, zlib, libuv, rhash
+-, majorVersion ? "3.11"
++, majorVersion ? "3.12"
+ # darwin attributes
+ , ps
+ , isBootstrap ? false
+@@ -17,6 +17,10 @@ with stdenv.lib;
  
-+# `ps` with systemd support is able to properly report different
-+# attributes like unit name, so we want to have it on linux.
-+# The strange `boostrap` condition is here because `procps` can be
-+# pulled in to early in bootstrap process, when `stdenv` is not yet
-+# functional enought to build `systemd` (or its dependencies).
-+# See https://github.com/NixOS/nixpkgs/pull/43817#issuecomment-408346135
-+, withSystemd ? stdenv.isLinux && !(lib.hasPrefix "bootstrap" stdenv.name)
-+, systemd
-+
- # procps is mostly Linux-only. Most commands require a running Linux
- # system (or very similar like that found in Cygwin). The one
- # exception is ‘watch’ which is portable enough to run on pretty much
- # any UNIX-compatible system.
--, watchOnly ? !(stdenv.isLinux || stdenv.isCygwin) }:
-+, watchOnly ? !(stdenv.isLinux || stdenv.isCygwin)
-+}:
+ with (
+   {
++    "3.12" = {
++      minorVersion = "1";
++      sha256 = "1ckswlaid3p2is1a80fmr4hgwpfsiif66giyx1z9ayhxx0n5qgf5";
++    };
+     "3.11" = {
+       minorVersion = "2";
+       sha256 = "0j2jpx94lnqx5w59i9xihl56hf6ghk04438rqhh7lk1bryxj5g2y";
+@@ -64,6 +68,7 @@ stdenv.mkDerivation rec {
+     })
+     # Don't depend on frameworks.
+     ++ optional (useSharedLibraries && majorVersion == "3.11") ./application-services.patch  # TODO: remove conditional
++    ++ optional (useSharedLibraries && majorVersion == "3.12") ./application-services-3.12.patch
+     ++ optional stdenv.isCygwin ./3.2.2-cygwin.patch;
  
- stdenv.mkDerivation rec {
-   name = "procps-${version}";
-@@ -16,7 +26,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0r84kwa5fl0sjdashcn4vh7hgfm7ahdcysig3mcjvpmkzi7p9g8h";
-   };
- 
--  buildInputs = [ ncurses ];
-+  buildInputs = [ ncurses ]
-+    ++ lib.optional withSystemd systemd;
-   nativeBuildInputs = [ pkgconfig ];
- 
-   makeFlags = [ "usrbin_execdir=$(out)/bin" ]
-@@ -26,6 +37,7 @@ stdenv.mkDerivation rec {
- 
-   # Too red
-   configureFlags = [ "--disable-modern-top" ]
-+    ++ lib.optional withSystemd "--with-systemd"
-     ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform)
-     [ "ac_cv_func_malloc_0_nonnull=yes"
-       "ac_cv_func_realloc_0_nonnull=yes" ];
+   outputs = [ "out" ];
