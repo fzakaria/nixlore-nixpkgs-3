@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "psmisc: 23.1 -> 23.2 (#45169)"
-Date: Sun, 02 Sep 2018 00:26:54 +0000
-Message-ID: <45918.c417896425@nixpkgs.nixlore.dev>
-In-Reply-To: <45918@nixpkgs.nixlore.dev>
-References: <45918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: 1.2018.9 -> 1.2018.10
+Date: Sun, 02 Sep 2018 00:29:58 +0000
+Message-ID: <45802.c417896531@nixpkgs.nixlore.dev>
+In-Reply-To: <45802@nixpkgs.nixlore.dev>
+References: <45802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45918#issuecomment-417896425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45802#issuecomment-417896531
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45918&attempt_id=c236581d-e7dd-45cc-826b-082e9404cc0a)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45802&attempt_id=8f53bc44-eb3a-40c7-9ce3-be42e284c847)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: psmisc
+Attempted: plantuml
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+trying http://downloads.sourceforge.net/project/plantuml/1.2018.10/plantuml.1.2018.10.jar
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   351  100   351    0     0    969      0 --:--:-- --:--:-- --:--:--   969
+100 7260k  100 7260k    0     0  2229k      0  0:00:03  0:00:03 --:--:-- 3105k
+copying path '/nix/store/zv8mv73jz0fax44vwj6lfnyssy0nxrsb-gts-0.7.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/8qb2lhf4lk6v54zajjhk67ixhxrjdskq-graphviz-2.40.1' from 'https://cache.nixos.org'...
+building '/nix/store/682ab6hgd7fqj4rzdac6nwfnnrpkdqqm-plantuml-1.2018.10.drv'...
+installing
+/nix/store/qb531q3wc601h5dq8zw7sj97ksqip546-plantuml-1.2018.10
 ```
