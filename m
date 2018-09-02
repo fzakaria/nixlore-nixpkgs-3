@@ -1,17 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos manual: releases workflow improvements
-Date: Sun, 02 Sep 2018 21:03:30 +0000
-Message-ID: <45957.c417959738@nixpkgs.nixlore.dev>
-In-Reply-To: <45957@nixpkgs.nixlore.dev>
-References: <45957@nixpkgs.nixlore.dev>
+Subject: Re: Some applications are missing icons in gnome-shell activity and dock (not reproducible in a fresh account)
+Date: Sun, 02 Sep 2018 21:08:52 +0000
+Message-ID: <45935.c417960057@nixpkgs.nixlore.dev>
+In-Reply-To: <45935@nixpkgs.nixlore.dev>
+References: <45935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45957#issuecomment-417959738
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45935#issuecomment-417960057
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-[17:06:20] <gchristensen> ^ should expand the docs to include nixpkgs-N-darwin
-```
+The output of `echo $XDG_DATA_DIRS` is identical in old and fresh accounts -- apart from the difference in the account name.
