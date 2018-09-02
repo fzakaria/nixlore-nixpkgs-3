@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml: 1.2018.9 -> 1.2018.10
-Date: Sun, 02 Sep 2018 00:29:58 +0000
-Message-ID: <45802.c417896531@nixpkgs.nixlore.dev>
-In-Reply-To: <45802@nixpkgs.nixlore.dev>
-References: <45802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libircclient: 1.9 -> 1.10
+Date: Sun, 02 Sep 2018 00:30:22 +0000
+Message-ID: <45821.c417896543@nixpkgs.nixlore.dev>
+In-Reply-To: <45821@nixpkgs.nixlore.dev>
+References: <45821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45802#issuecomment-417896531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45821#issuecomment-417896543
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45802&attempt_id=8f53bc44-eb3a-40c7-9ce3-be42e284c847)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45821&attempt_id=9ef836ef-141a-4f26-ad39-0c234e2f2e2b)
 
-Attempted: plantuml
+The following builds were skipped because they don't evaluate on x86_64-darwin: libircclient
 
 Partial log (click to expand)
 ```
-trying http://downloads.sourceforge.net/project/plantuml/1.2018.10/plantuml.1.2018.10.jar
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   351  100   351    0     0    969      0 --:--:-- --:--:-- --:--:--   969
-100 7260k  100 7260k    0     0  2229k      0  0:00:03  0:00:03 --:--:-- 3105k
-copying path '/nix/store/zv8mv73jz0fax44vwj6lfnyssy0nxrsb-gts-0.7.6' from 'https://cache.nixos.org'...
-copying path '/nix/store/8qb2lhf4lk6v54zajjhk67ixhxrjdskq-graphviz-2.40.1' from 'https://cache.nixos.org'...
-building '/nix/store/682ab6hgd7fqj4rzdac6nwfnnrpkdqqm-plantuml-1.2018.10.drv'...
-installing
-/nix/store/qb531q3wc601h5dq8zw7sj97ksqip546-plantuml-1.2018.10
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
