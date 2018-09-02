@@ -1,52 +1,31 @@
-From: "Roman Volosatovs" <rvolosatovs@riseup.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kitty: Add terminfo attr
-Date: Sun, 02 Sep 2018 18:13:43 +0000
-Message-ID: <45953.patch.c3cf7b8fdd56@nixpkgs.nixlore.dev>
-In-Reply-To: <45953@nixpkgs.nixlore.dev>
-References: <45953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sc-controller: 0.4.3 -> 0.4.4
+Date: Sun, 02 Sep 2018 18:16:57 +0000
+Message-ID: <45939.c417949076@nixpkgs.nixlore.dev>
+In-Reply-To: <45939@nixpkgs.nixlore.dev>
+References: <45939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45953/commits/c3cf7b8fdd5627c2f4c58413b165314776194d13
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45939#issuecomment-417949076
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/kitty/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45939&attempt_id=8afd65c1-85bd-4fe2-b3d3-b9d731905206)
 
-diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
-index d3fff65a3995..c34167b4ddb8 100644
---- a/pkgs/applications/misc/kitty/default.nix
-+++ b/pkgs/applications/misc/kitty/default.nix
-@@ -26,6 +26,8 @@ buildPythonApplication rec {
- 
-   nativeBuildInputs = [ pkgconfig which sphinx ];
- 
-+  outputs = [ "out" "terminfo" ];
-+
-   postPatch = ''
-     substituteInPlace kitty/utils.py \
-       --replace "find_library('startup-notification-1')" "'${libstartup_notification}/lib/libstartup-notification-1.so'"
-@@ -47,11 +49,19 @@ buildPythonApplication rec {
-     runHook postInstall
-   '';
- 
-+  postInstall = ''
-+    mkdir -p $terminfo/share
-+    mv $out/share/terminfo $terminfo/share/terminfo
-+
-+    mkdir -p $out/nix-support
-+    echo "$terminfo" >> $out/nix-support/propagated-user-env-packages
-+  '';
-+
-   meta = with stdenv.lib; {
-     homepage = https://github.com/kovidgoyal/kitty;
-     description = "A modern, hackable, featureful, OpenGL based terminal emulator";
-     license = licenses.gpl3;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ tex ];
-+    maintainers = with maintainers; [ tex rvolosatovs ];
-   };
- }
+The following builds were skipped because they don't evaluate on x86_64-darwin: sc-controller
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
