@@ -1,34 +1,39 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/release.nix: disable blivet test
-Date: Sun, 02 Sep 2018 07:24:28 +0000
-Message-ID: <45931.patch.3373e32e720e@nixpkgs.nixlore.dev>
-In-Reply-To: <45931@nixpkgs.nixlore.dev>
-References: <45931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/switch-to-configuration: Fix reload of user units for users of fish shell
+Date: Sun, 02 Sep 2018 07:25:08 +0000
+Message-ID: <45932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45931/commits/3373e32e720e885f65049d3577e97a95f42e3f4e
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45932
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- has been broken since 2017-07-24
-- no attempts to fix it
-- it tests an outdated blivet version (Oct 2014)
----
- nixos/release.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/release.nix b/nixos/release.nix
-index a91dda5fa74b..1013053b5b3b 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -249,7 +249,7 @@ in rec {
-   tests.beegfs = callTest tests/beegfs.nix {};
-   tests.bittorrent = callTest tests/bittorrent.nix {};
-   tests.bind = callTest tests/bind.nix {};
--  tests.blivet = callTest tests/blivet.nix {};
-+  #tests.blivet = callTest tests/blivet.nix {};   # broken since 2017-07024
-   tests.boot = callSubTests tests/boot.nix {};
-   tests.boot-stage1 = callTest tests/boot-stage1.nix {};
-   tests.borgbackup = callTest tests/borgbackup.nix {};
+Since fish doesn't allow environment variables to be set before a
+command by syntax one needs to use `env`. Using `env` works in both
+fish as well as bash and zsh.
+
+My only concern with this is that we might want to do something like `@env@` and replace it somewhere. If someone can point out where I'll change it.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+cc @Ma27
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45932
+base-commit: ffde2e71bc8e12c57ddc79504edd8e883cd7d293
