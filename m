@@ -1,22 +1,35 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/accountservice: Don't restart account-daemon on upgrades
-Date: Sun, 02 Sep 2018 09:19:47 +0000
-Message-ID: <45936.rc214534143@nixpkgs.nixlore.dev>
-In-Reply-To: <45936.rc214533412@nixpkgs.nixlore.dev>
-References: <45936@nixpkgs.nixlore.dev> <45936.rc214533412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] sc-controller: 0.4.3 -> 0.4.4
+Date: Sun, 02 Sep 2018 09:21:19 +0000
+Message-ID: <45939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45936#discussion_r214534143
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45939
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/accountsservice.nix b/nixos/modules/services/desktops/accountsservice.nix
-> @@ -11,6 +11,7 @@ with lib;
->    options = {
->  
->      services.accounts-daemon = {
-> +      restartIfChanged = false;
+###### Motivation for this change
+Fix #45144 
 
-I'm not sure if this is applicable here, but many other modules use `reloadIfChanged = true` instead  to have the service reload its config without restarting it. Might be worth a try.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s)
+- [ ] Tested compilation of all pkgs that depend on this change
+- [x] Tested execution of all binary files
+- [x] Determined the impact on package closure size (x1.9 increase)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I submitted to upstream this patch and it was confirmed to work on other systems as well as NixOS, it should be removed in the next release.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45939
+base-commit: e2a731fc5cc18a37434cf209bbcb785d0769b06f
