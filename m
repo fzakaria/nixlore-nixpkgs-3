@@ -1,37 +1,29 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_097/100]_gnome3.gnome-applets:_3.28.0_=E2=86=92_3.30.0?=
-Date: Sun, 02 Sep 2018 16:44:47 +0000
-Message-ID: <45950.patch.305c7114a490@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_098/100]_gnome3.gnome-flashback:_3.28.0_=E2=86=92_3.30.0?=
+Date: Sun, 02 Sep 2018 16:44:48 +0000
+Message-ID: <45950.patch.05dff03bc16f@nixpkgs.nixlore.dev>
 In-Reply-To: <45950@nixpkgs.nixlore.dev>
 References: <45950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45950/commits/305c7114a4903b4d6cf771fcecf2805663d23d54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45950/commits/05dff03bc16f14002aa4a7369e2e16263cd6c875
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/misc/gnome-applets/default.nix    | 26 ++-----------------
- 1 file changed, 2 insertions(+), 24 deletions(-)
+ .../gnome-3/misc/gnome-flashback/default.nix         | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/misc/gnome-applets/default.nix b/pkgs/desktops/gnome-3/misc/gnome-applets/default.nix
-index cbf8bc9707bf..de0d70ae42f4 100644
---- a/pkgs/desktops/gnome-3/misc/gnome-applets/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/gnome-applets/default.nix
-@@ -1,7 +1,5 @@
- { stdenv
- , fetchurl
--, fetchpatch
--, autoreconfHook
- , intltool
- , itstool
- , libxml2
-@@ -28,36 +26,16 @@
+diff --git a/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix b/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix
+index f3f2cf992571..fe5345f1a6e2 100644
+--- a/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix
++++ b/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix
+@@ -25,13 +25,13 @@
  
  let
-   pname = "gnome-applets";
+   pname = "gnome-flashback";
 -  version = "3.28.0";
 +  version = "3.30.0";
  in stdenv.mkDerivation rec {
@@ -39,31 +31,24 @@ index cbf8bc9707bf..de0d70ae42f4 100644
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "0wd6pirv57rcxm5d32r1s3ni7sp26gnqd4qhjciw0pn5ak627y5h";
-+    sha256 = "1cvl32486kqw301wy40l1a1sdhanra7bx4smq0a3lmnl3x01zg43";
+-    sha256 = "1ra8bfwgwqw47zx2h1q999g7l4dnqh7sv02if3zk8pkw3sm769hg";
++    sha256 = "18rwql2pi78155l9zp1i50xfi5z8xz2l08m9d81x6qqbfr1nyy57";
    };
  
--  patches = [
+   patches =[
+@@ -41,11 +41,11 @@ in stdenv.mkDerivation rec {
+       gnomeSession = gnome-session;
+     })
+ 
 -    # https://github.com/NixOS/nixpkgs/issues/36468
--    # https://gitlab.gnome.org/GNOME/gnome-applets/issues/3
--    (fetchpatch {
--      url = https://gitlab.gnome.org/GNOME/gnome-applets/commit/1ee719581c33d7d640ae9f656e4e9b192bafef78.patch;
--      sha256 = "05wim7d2ii3pxph3n3am76cvnxmkfpggk0cpy8p5xgm3hcibwfrf";
--    })
--    (fetchpatch {
--      url = https://gitlab.gnome.org/GNOME/gnome-applets/commit/1fa778b01f0e6b70678b0e5755ca0ed7a093fa75.patch;
--      sha256 = "0kppqywn0ab18p64ixz0b58cn5bpqf0xy71bycldlc5ybpdx5mq0";
--    })
--
--    # https://gitlab.gnome.org/GNOME/gnome-applets/issues/4
--    (fetchpatch {
--      url = https://gitlab.gnome.org/GNOME/gnome-applets/commit/e14482a90e6113f211e9328d8c39a69bdf5111d8.patch;
--      sha256 = "10ac0kk38hxqh8yvdlriyyv809qrxbpy9ihp01gizhiw7qpz97ff";
--    })
--  ];
--
-   nativeBuildInputs = [
--    autoreconfHook
-     intltool
-     itstool
-     pkgconfig
+-    # https://gitlab.gnome.org/GNOME/gnome-flashback/issues/3
++    # overrides do not respect gsettingsschemasdir
++    # https://gitlab.gnome.org/GNOME/gnome-flashback/issues/9
+     (fetchpatch {
+-      url = https://gitlab.gnome.org/GNOME/gnome-flashback/commit/eabd34f64adc43b8783920bd7a2177ce21f83fbc.patch;
+-      sha256 = "116c5zy8cp7d06mrsn943q7vj166086jzrfzfqg7yli14pmf9w1a";
++     url = https://gitlab.gnome.org/GNOME/gnome-flashback/commit/a55530f58ccd600414a5420b287868ab7d219705.patch;
++     sha256 = "1la94lhhb9zlw7bnbpl6hl26zv3kxbsvgx996mhph720wxg426mh";
+     })
+   ];
+ 
