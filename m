@@ -1,15 +1,18 @@
-From: "xavierleroy" <xavierleroy@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocamlPackages.menhir: 20170712 -> 20180530
-Date: Sun, 02 Sep 2018 08:24:57 +0000
-Message-ID: <45566.c417913555@nixpkgs.nixlore.dev>
-In-Reply-To: <45566@nixpkgs.nixlore.dev>
-References: <45566@nixpkgs.nixlore.dev>
+Subject: [emacs-packages]: Any need for outdated find-file-in-project anymore or should drop it?
+Date: Sun, 02 Sep 2018 08:25:28 +0000
+Message-ID: <45937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45566#issuecomment-417913555
-X-GitHub-Login: xavierleroy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45937
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am hoping to have a v3.4 public release of CompCert by the end of the month (sept 2018).  I agree with @bschommer that the current Git master is in good shape and has no known major issues.  Now it's up to the package maintainers to decide whether to base a package on unreleased code.
+My all-day emacs workflow includes heavy usage of find-file-in-project, thus i have it on my standard package set for `emacsWithPackages`. This packages is a nice wrapper over fs search utilities like `ag`, `fd` and so on. However, i noticed that my installation always fetches the outdated version (3.5) we have in `emacs-packages.nix` and not the one from `melpa-generated.nix` or `melpa-stable-generated.nix`. Thus i wanted to ask if we still need this extracted package anymore?
+
+cc @ttuegel, @Mic92, @oxij
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45937
