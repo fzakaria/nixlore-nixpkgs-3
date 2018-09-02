@@ -1,15 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Deprecate string configureFlags
-Date: Sun, 02 Sep 2018 22:04:21 +0000
-Message-ID: <45886.c417963036@nixpkgs.nixlore.dev>
-In-Reply-To: <45886@nixpkgs.nixlore.dev>
-References: <45886@nixpkgs.nixlore.dev>
+Subject: 18.09 Zero Hydra Failures
+Date: Sun, 02 Sep 2018 22:18:50 +0000
+Message-ID: <45960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45886#issuecomment-417963036
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45960
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra if we wait until when we actually make the transition, then there's no time to deprecate. The whole point of depreciations is to clear the way for breaking changes that happen later; they must happen in advance to provide any benefit.
+![image](https://user-images.githubusercontent.com/132835/44961199-0f25b380-aedb-11e8-98ec-8e09d46a5573.png)
+
+Let's make Jellyfish the best release so far!
+
+We have: [the main jobset](https://hydra.nixos.org/jobset/nixos/release-18.09) starting at **425** failures, [x86_64-darwin](https://hydra.nixos.org/jobset/nixpkgs/nixpkgs-18.09-darwin) at **829**, and [aarch64-linux](https://hydra.nixos.org/jobset/nixos/release-18.09-aarch64) at **~1120**.  The numbers may seem large, but one ~~weird trick~~ appropriate fix may fix many at once.
+
+### How can I help???
+
+- Choose some package from those that fail on Hydra.  Hurry before the good ones have been taken!
+- Find a fix.  That may mean simply restricting `meta.platforms`, in case the package inherently doesn't support what it has in there ATM.
+- Typically the package was broken on master already.  You can verify that on Hydra - example URL: https://hydra.nixos.org/job/nixpkgs/trunk/bash.x86_64-linux  In that case base the fix on master and request backporting in the description of the pull request.
+- Ping this issue from the PR, e.g. /cc ZHF #45960.  Do this also if you have some WIP.  Alternatively you may just post a note in this issue.  If the breakage is specific to darwin #45961 or aarch64 #45962 mention the respective issue instead.
+
+The remaining packages will be marked as broken before the release (on the failing platforms), i.e. at the end of September.  /cc @NixOS/nixpkgs-committers, but **everyone** can help out!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/45960
