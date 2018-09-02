@@ -1,15 +1,15 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio: Add desktop item
-Date: Sun, 02 Sep 2018 15:40:48 +0000
-Message-ID: <45853.c417939463@nixpkgs.nixlore.dev>
-In-Reply-To: <45853@nixpkgs.nixlore.dev>
-References: <45853@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gcolor3:_2.2_=E2=86=92_2.3?=
+Date: Sun, 02 Sep 2018 15:45:16 +0000
+Message-ID: <45949.c417939722@nixpkgs.nixlore.dev>
+In-Reply-To: <45949@nixpkgs.nixlore.dev>
+References: <45949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45853#issuecomment-417939463
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45949#issuecomment-417939722
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahh okay. I would have done that today.
+works and looks nice :+1:
