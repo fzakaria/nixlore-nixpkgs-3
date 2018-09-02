@@ -1,15 +1,34 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idea: move meta to each package
-Date: Sun, 02 Sep 2018 17:45:04 +0000
-Message-ID: <45948.c417947183@nixpkgs.nixlore.dev>
-In-Reply-To: <45948@nixpkgs.nixlore.dev>
-References: <45948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] racket-minimal: fix hash
+Date: Sun, 02 Sep 2018 18:00:15 +0000
+Message-ID: <45952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45948#issuecomment-417947183
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45952
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 hat do you mean position tricks?
+###### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/pull/45650 updated Racket to 7.0 but missed to update racket-minimal hash
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45952
+base-commit: e2a731fc5cc18a37434cf209bbcb785d0769b06f
