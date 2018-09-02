@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "sellout" <sellout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sc-controller: 0.4.3 -> 0.4.4
-Date: Sun, 02 Sep 2018 09:34:55 +0000
-Message-ID: <45144.closed.1535880895@nixpkgs.nixlore.dev>
-In-Reply-To: <45144@nixpkgs.nixlore.dev>
-References: <45144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.shellFor: fix after recent getHaskellBuildInputs fix.
+Date: Sun, 02 Sep 2018 13:35:29 +0000
+Message-ID: <45348.c417931356@nixpkgs.nixlore.dev>
+In-Reply-To: <45348@nixpkgs.nixlore.dev>
+References: <45348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45144
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45348#issuecomment-417931356
+X-GitHub-Login: sellout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hey, sorry. I am in the wilderness. But I don’t think I use shellFor at all either.
