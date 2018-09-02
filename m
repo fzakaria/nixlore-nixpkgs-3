@@ -1,37 +1,69 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Alexey Lebedeff" <binarin@binarin.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/74] coreutils: 8.29 -> 8.30
-Date: Sun, 02 Sep 2018 10:16:35 +0000
-Message-ID: <45941.patch.7f308aa7b167@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/74] procps: enable systemd support when available
+Date: Sun, 02 Sep 2018 10:16:36 +0000
+Message-ID: <45941.patch.86b097432aef@nixpkgs.nixlore.dev>
 In-Reply-To: <45941@nixpkgs.nixlore.dev>
 References: <45941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45941/commits/7f308aa7b16727211868e233f29eca060f810352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45941/commits/86b097432aef616552715f3f2ef6d183aee6da22
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://savannah.gnu.org/forum/forum.php?forum_id=9187
----
- pkgs/tools/misc/coreutils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`ps` can show various systemd-related information, like a unit to
+which a process belongs. But when it's not compiled it, it shows only
+'?' in such fields.
 
-diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-index 589c58d0acc0..d06d761d9a5b 100644
---- a/pkgs/tools/misc/coreutils/default.nix
-+++ b/pkgs/tools/misc/coreutils/default.nix
-@@ -14,11 +14,11 @@ assert selinuxSupport -> libselinux != null && libsepol != null;
- with lib;
+Can be tested with:
+
+    ps -o unit= ax
+---
+ pkgs/os-specific/linux/procps-ng/default.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/procps-ng/default.nix b/pkgs/os-specific/linux/procps-ng/default.nix
+index 7f1e93c072da..dd269c447df8 100644
+--- a/pkgs/os-specific/linux/procps-ng/default.nix
++++ b/pkgs/os-specific/linux/procps-ng/default.nix
+@@ -1,10 +1,20 @@
+ { lib, stdenv, fetchurl, ncurses, pkgconfig
+ 
++# `ps` with systemd support is able to properly report different
++# attributes like unit name, so we want to have it on linux.
++# The strange `boostrap` condition is here because `procps` can be
++# pulled in to early in bootstrap process, when `stdenv` is not yet
++# functional enought to build `systemd` (or its dependencies).
++# See https://github.com/NixOS/nixpkgs/pull/43817#issuecomment-408346135
++, withSystemd ? stdenv.isLinux && !(lib.hasPrefix "bootstrap" stdenv.name)
++, systemd
++
+ # procps is mostly Linux-only. Most commands require a running Linux
+ # system (or very similar like that found in Cygwin). The one
+ # exception is ‘watch’ which is portable enough to run on pretty much
+ # any UNIX-compatible system.
+-, watchOnly ? !(stdenv.isLinux || stdenv.isCygwin) }:
++, watchOnly ? !(stdenv.isLinux || stdenv.isCygwin)
++}:
  
  stdenv.mkDerivation rec {
--  name = "coreutils-8.29";
-+  name = "coreutils-8.30";
- 
-   src = fetchurl {
-     url = "mirror://gnu/coreutils/${name}.tar.xz";
--    sha256 = "0plm1zs9il6bb5mk881qvbghq4glc8ybbgakk2lfzb0w64fgml4j";
-+    sha256 = "0mxhw43d4wpqmvg0l4znk1vm10fy92biyh90lzdnqjcic2lb6cg8";
+   name = "procps-${version}";
+@@ -16,7 +26,8 @@ stdenv.mkDerivation rec {
+     sha256 = "0r84kwa5fl0sjdashcn4vh7hgfm7ahdcysig3mcjvpmkzi7p9g8h";
    };
  
-   patches = optional hostPlatform.isCygwin ./coreutils-8.23-4.cygwin.patch;
+-  buildInputs = [ ncurses ];
++  buildInputs = [ ncurses ]
++    ++ lib.optional withSystemd systemd;
+   nativeBuildInputs = [ pkgconfig ];
+ 
+   makeFlags = [ "usrbin_execdir=$(out)/bin" ]
+@@ -26,6 +37,7 @@ stdenv.mkDerivation rec {
+ 
+   # Too red
+   configureFlags = [ "--disable-modern-top" ]
++    ++ lib.optional withSystemd "--with-systemd"
+     ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform)
+     [ "ac_cv_func_malloc_0_nonnull=yes"
+       "ac_cv_func_realloc_0_nonnull=yes" ];
