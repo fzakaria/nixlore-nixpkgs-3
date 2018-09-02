@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "cocreature" <cocreature@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vulkan: 1.1.77.0 -> 1.1.82.1
-Date: Sun, 02 Sep 2018 01:35:07 +0000
-Message-ID: <45195.merged.1535852107@nixpkgs.nixlore.dev>
-In-Reply-To: <45195@nixpkgs.nixlore.dev>
-References: <45195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.shellFor: fix after recent getHaskellBuildInputs fix.
+Date: Sun, 02 Sep 2018 06:06:44 +0000
+Message-ID: <45348.c417907581@nixpkgs.nixlore.dev>
+In-Reply-To: <45348@nixpkgs.nixlore.dev>
+References: <45348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45195
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45348#issuecomment-417907581
+X-GitHub-Login: cocreature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 121a7d743a4c5eb934877c36403a4e714cb65218.
+Ping :) I can confirm that this fixes things for me (after applying the patch to HEAD) so it would be nice if this could be merged.
