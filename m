@@ -1,15 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] augeas: 1.10.1 -> 1.11.0
-Date: Sun, 02 Sep 2018 23:05:14 +0000
-Message-ID: <45848.merged.1535929514@nixpkgs.nixlore.dev>
-In-Reply-To: <45848@nixpkgs.nixlore.dev>
-References: <45848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uefitool: init at 0.25.1
+Date: Sun, 02 Sep 2018 23:28:55 +0000
+Message-ID: <45963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45848
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45963
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb9f6ea6248966be6839526afcc7d83879b0f1b2.
+###### Motivation for this change
+
+Add the UEFITool application for examining and modifying UEFI firmware images.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ x Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45963
+base-commit: 4652f2f87ebfa82b3c9fde3dd0cd7a84fe90ff58
