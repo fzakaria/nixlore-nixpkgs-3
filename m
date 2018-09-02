@@ -1,39 +1,25 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pyslurm: 20180811 -> 20180908
-Date: Sun, 02 Sep 2018 00:47:39 +0000
-Message-ID: <45925.patch.7dd2f4ec9c5e@nixpkgs.nixlore.dev>
-In-Reply-To: <45925@nixpkgs.nixlore.dev>
-References: <45925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bird: set reloadIfChanged to true
+Date: Sun, 02 Sep 2018 00:49:41 +0000
+Message-ID: <45924.c417897158@nixpkgs.nixlore.dev>
+In-Reply-To: <45924@nixpkgs.nixlore.dev>
+References: <45924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45925/commits/7dd2f4ec9c5e4c5b53f912554cb899dbacae6f10
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45924#issuecomment-417897158
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyslurm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45924&attempt_id=37418164-5d5b-4332-8202-4161d9d07d9e)
 
-diff --git a/pkgs/development/python-modules/pyslurm/default.nix b/pkgs/development/python-modules/pyslurm/default.nix
-index 24704bd8f309..f004ab1054dd 100644
---- a/pkgs/development/python-modules/pyslurm/default.nix
-+++ b/pkgs/development/python-modules/pyslurm/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonPackage rec {
-   pname = "pyslurm";
--  version = "20180811";
-+  version = "20180908";
- 
-   src = fetchFromGitHub {
-     repo = "pyslurm";
-     owner = "PySlurm";
--    rev = "2d4f0553de971309b7e465d4d64528b8a5fafb05";
--    sha256 = "1cy57gyvvmzx0c8fx4h6p8dgan0ay6pdivdf24k1xiancjnw20xr";
-+    rev = "50dc113e99d82e70e84fc2e812333733708be4ed";
-+    sha256 = "1j2i4rvhmk2ihhcvsjdlqlxqb5a05jg8k9bqkv3zrvdj71yn4z9k";
-   };
- 
-   buildInputs = [ cython slurm ];
+Attempted: bird
+
+Partial log (click to expand)
+```
+these paths will be fetched (0.23 MiB download, 0.59 MiB unpacked):
+  /nix/store/6c8d24cc8x0r1p61jh7y8988dl94ngr5-bird-1.6.3
+copying path '/nix/store/6c8d24cc8x0r1p61jh7y8988dl94ngr5-bird-1.6.3' from 'https://nix-cache.s3.amazonaws.com'...
+/nix/store/6c8d24cc8x0r1p61jh7y8988dl94ngr5-bird-1.6.3
+```
