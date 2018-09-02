@@ -1,15 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] Cleanup homepage links
-Date: Sun, 02 Sep 2018 06:39:31 +0000
-Message-ID: <45921.merged.1535870371@nixpkgs.nixlore.dev>
-In-Reply-To: <45921@nixpkgs.nixlore.dev>
-References: <45921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backblaze-b2: 1.1.0 -> 1.3.6
+Date: Sun, 02 Sep 2018 06:42:29 +0000
+Message-ID: <45929.c417908902@nixpkgs.nixlore.dev>
+In-Reply-To: <45929@nixpkgs.nixlore.dev>
+References: <45929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45929#issuecomment-417908902
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3434cf4e5a7fc8677058f72858127fbf378ae02.
+@GrahamcOfBorg build backblaze-b2
