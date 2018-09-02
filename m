@@ -1,15 +1,16 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.shellFor: fix after recent getHaskellBuildInputs fix.
-Date: Sun, 02 Sep 2018 14:11:44 +0000
-Message-ID: <45348.merged.1535897504@nixpkgs.nixlore.dev>
-In-Reply-To: <45348@nixpkgs.nixlore.dev>
-References: <45348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/wireguard: setup interface with systemd-networkd
+Date: Sun, 02 Sep 2018 15:12:45 +0000
+Message-ID: <45392.c417937588@nixpkgs.nixlore.dev>
+In-Reply-To: <45392@nixpkgs.nixlore.dev>
+References: <45392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45348
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45392#issuecomment-417937588
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b35b8badddc72a23e6a5017120334627b9540d82.
+I merged #45569 because I am not sure this is ready yet, and we should get at least one of these improvements into 18.09. The merge does *not* imply a vote against this change.
+It just needs a trivial rebase. Sorry for the inconvenience.
