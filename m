@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packet: v20161215 -> v2.2.2
-Date: Sun, 02 Sep 2018 00:26:18 +0000
-Message-ID: <45923.c417896408@nixpkgs.nixlore.dev>
-In-Reply-To: <45923@nixpkgs.nixlore.dev>
-References: <45923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "psmisc: 23.1 -> 23.2 (#45169)"
+Date: Sun, 02 Sep 2018 00:26:54 +0000
+Message-ID: <45918.c417896425@nixpkgs.nixlore.dev>
+In-Reply-To: <45918@nixpkgs.nixlore.dev>
+References: <45918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45923#issuecomment-417896408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45918#issuecomment-417896425
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45923&attempt_id=44431d9f-2d4b-4aae-8794-866ea9b01845)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45918&attempt_id=c236581d-e7dd-45cc-826b-082e9404cc0a)
 
-Attempted: packet
+The following builds were skipped because they don't evaluate on x86_64-darwin: psmisc
 
 Partial log (click to expand)
 ```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/fz8q5adxsbvdcjx8v7z4q4691plzqrhd-packet-v2.2.2-bin
-shrinking /nix/store/fz8q5adxsbvdcjx8v7z4q4691plzqrhd-packet-v2.2.2-bin/bin/packet
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fz8q5adxsbvdcjx8v7z4q4691plzqrhd-packet-v2.2.2-bin/bin
-patching script interpreter paths in /nix/store/fz8q5adxsbvdcjx8v7z4q4691plzqrhd-packet-v2.2.2-bin
-checking for references to /build in /nix/store/fz8q5adxsbvdcjx8v7z4q4691plzqrhd-packet-v2.2.2-bin...
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-/nix/store/fz8q5adxsbvdcjx8v7z4q4691plzqrhd-packet-v2.2.2-bin
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
