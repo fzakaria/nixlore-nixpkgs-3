@@ -1,27 +1,27 @@
 From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/kubernetes: Module refactor
-Date: Sun, 02 Sep 2018 19:36:37 +0000
-Message-ID: <45670.rc214550788@nixpkgs.nixlore.dev>
+Date: Sun, 02 Sep 2018 19:39:55 +0000
+Message-ID: <45670.rc214550865@nixpkgs.nixlore.dev>
 In-Reply-To: <45670.patch.466beb02143f@nixpkgs.nixlore.dev>
 References: <45670@nixpkgs.nixlore.dev> <45670.patch.466beb02143f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45670#discussion_r214550788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45670#discussion_r214550865
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
-> @@ -230,556 +126,22 @@ in {
+> diff --git a/nixos/modules/services/cluster/kubernetes/pki.nix b/nixos/modules/services/cluster/kubernetes/pki.nix
+> @@ -0,0 +1,376 @@
 > [...]
-> +      description = "Automatically setup x509 certificates and keys for the entire cluster.";
-> +      default = false;
-> +      type = types.bool;
-> +    };
+> +{
+> +  ###### interface
+> +  options.services.kubernetes.pki = with lib.types; {
 > +
->      featureGates = mkOption {
-> -      description = "List set of feature gates";
-> +      description = "List set of feature gates.";
+> +    enable = mkEnableOption "Whether to enable easyCert issuer service.";
+> +
+> +    certs = mkOption {
+> +      description = "List of certificate specs to feed to cert generator.";
 
-Another "list set"
+Can we refer the user to the specs docs here?
