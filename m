@@ -1,15 +1,15 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some applications are missing icons in gnome-shell activity and dock (not reproducible in a fresh account)
-Date: Sun, 02 Sep 2018 21:08:52 +0000
-Message-ID: <45935.c417960057@nixpkgs.nixlore.dev>
-In-Reply-To: <45935@nixpkgs.nixlore.dev>
-References: <45935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findlib: make scripts using `#use "topfind"` work
+Date: Sun, 02 Sep 2018 21:09:44 +0000
+Message-ID: <45799.c417960098@nixpkgs.nixlore.dev>
+In-Reply-To: <45799@nixpkgs.nixlore.dev>
+References: <45799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45935#issuecomment-417960057
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45799#issuecomment-417960098
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The output of `echo $XDG_DATA_DIRS` is identical in old and fresh accounts -- apart from the difference in the account name.
+You can also try [nix-review](https://github.com/Mic92/nix-review) instead of `nox-review`, which takes less memory for evaluation.
