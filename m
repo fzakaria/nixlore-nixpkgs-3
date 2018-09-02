@@ -1,27 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/kubernetes: Module refactor
-Date: Sun, 02 Sep 2018 19:48:11 +0000
-Message-ID: <45670.rc214551092@nixpkgs.nixlore.dev>
-In-Reply-To: <45670.patch.466beb02143f@nixpkgs.nixlore.dev>
-References: <45670@nixpkgs.nixlore.dev> <45670.patch.466beb02143f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] racket-minimal: fix hash
+Date: Sun, 02 Sep 2018 19:51:50 +0000
+Message-ID: <45952.merged.1535917910@nixpkgs.nixlore.dev>
+In-Reply-To: <45952@nixpkgs.nixlore.dev>
+References: <45952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45670#discussion_r214551092
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45952
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/kubernetes/base.nix b/nixos/tests/kubernetes/base.nix
-> @@ -42,34 +46,27 @@ let
-> [...]
-> -                ETCDCTL_CA_FILE = "${certs.worker}/ca.pem";
-> -                ETCDCTL_PEERS = "https://etcd.${domain}:2379";
-> -              };
-> +              environment.systemPackages = [ kubectl ];
->                services.flannel.iface = "eth1";
-> -              services.kubernetes.apiserver.advertiseAddress = master.ip;
-> +              services.kubernetes = {
-> +                featureGates = ["AllAlpha"];
-
-Why this gate?
+Merged into master as a3872f66b73a603a6b030e5bcae537c4daf35643.
