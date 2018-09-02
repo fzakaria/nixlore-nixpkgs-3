@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bird: set reloadIfChanged to true
-Date: Sun, 02 Sep 2018 00:38:09 +0000
-Message-ID: <45924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bird: set reloadIfChanged to true
+Date: Sun, 02 Sep 2018 00:38:10 +0000
+Message-ID: <45924.patch.fe8ec4087bd0@nixpkgs.nixlore.dev>
+In-Reply-To: <45924@nixpkgs.nixlore.dev>
+References: <45924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45924/commits/fe8ec4087bd0d818d4c734499ab048172fda4045
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 This will trigger the reload instead of restart command if a definition
 changes, which is much more desireable for a routing daemon.
-
-###### Motivation for this change
-Currently bird restarts every time its configuration is changed, causing bgp sessions to be re-established for example.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/bird.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45924
-base-commit: 2b71201708fd0b30e832c1c306b66ca76601eb39
+diff --git a/nixos/modules/services/networking/bird.nix b/nixos/modules/services/networking/bird.nix
+index 9f08cc0a79ed..555733aab7c0 100644
+--- a/nixos/modules/services/networking/bird.nix
++++ b/nixos/modules/services/networking/bird.nix
+@@ -44,6 +44,7 @@ let
+         systemd.services.${variant} = {
+           description = "BIRD Internet Routing Daemon (${descr})";
+           wantedBy = [ "multi-user.target" ];
++          reloadIfChanged = true;
+           serviceConfig = {
+             Type = "forking";
+             Restart = "on-failure";
