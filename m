@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/74] Merge #42880: libinput: split .bin output
-Date: Sun, 02 Sep 2018 10:17:10 +0000
-Message-ID: <45941.patch.6f2f91f30706@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/74] Merge #44910: cmake: 3.11.2 -> 3.12.1
+Date: Sun, 02 Sep 2018 10:17:11 +0000
+Message-ID: <45941.patch.b71b222b4cce@nixpkgs.nixlore.dev>
 In-Reply-To: <45941@nixpkgs.nixlore.dev>
 References: <45941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45941/commits/6f2f91f3070631cad8eca4569663a859ddd3774c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45941/commits/b71b222b4cce67af6c0d305f5bf735f83239b93e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6f2f91f3070631cad8eca4569663a859ddd3774c is a merge and has no patch of its own.]
+[nixlore: commit b71b222b4cce67af6c0d305f5bf735f83239b93e is a merge and has no patch of its own.]
