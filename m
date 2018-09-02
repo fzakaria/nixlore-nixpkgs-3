@@ -1,50 +1,37 @@
-From: "Jamey Sharp" <jamey@minilop.net>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/74] libinput: split utilities to a bin output
-Date: Sun, 02 Sep 2018 10:16:34 +0000
-Message-ID: <45941.patch.ae09fe25e994@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/74] coreutils: 8.29 -> 8.30
+Date: Sun, 02 Sep 2018 10:16:35 +0000
+Message-ID: <45941.patch.7f308aa7b167@nixpkgs.nixlore.dev>
 In-Reply-To: <45941@nixpkgs.nixlore.dev>
 References: <45941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45941/commits/ae09fe25e994ca6fe51681ebfcdcf32fa2e8b769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45941/commits/7f308aa7b16727211868e233f29eca060f810352
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libinput builds some executables which are useful for debugging or
-unusual configurations, but not necessary in normal use of the library.
-(See libinput(1) and the other referenced man pages.)
-
-Some of these programs require Python, which makes the closure
-significantly larger. Splitting /libexec/ and /bin/ to a separate "bin"
-output allows systems that don't need these utilities to avoid the
-substantial size hit.
+http://savannah.gnu.org/forum/forum.php?forum_id=9187
 ---
- pkgs/development/libraries/libinput/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/tools/misc/coreutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
-index 3b4e3233d554..61c8095911f6 100644
---- a/pkgs/development/libraries/libinput/default.nix
-+++ b/pkgs/development/libraries/libinput/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     sha256 = "04mwl1v51b785h7q3v23hahr0qzr48qq1jzj7d3msjvgh97nr8v4";
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index 589c58d0acc0..d06d761d9a5b 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -14,11 +14,11 @@ assert selinuxSupport -> libselinux != null && libsepol != null;
+ with lib;
+ 
+ stdenv.mkDerivation rec {
+-  name = "coreutils-8.29";
++  name = "coreutils-8.30";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/coreutils/${name}.tar.xz";
+-    sha256 = "0plm1zs9il6bb5mk881qvbghq4glc8ybbgakk2lfzb0w64fgml4j";
++    sha256 = "0mxhw43d4wpqmvg0l4znk1vm10fy92biyh90lzdnqjcic2lb6cg8";
    };
  
--  outputs = [ "out" "dev" ];
-+  outputs = [ "out" "dev" "bin" ];
- 
-   mesonFlags = [
-     (mkFlag documentationSupport "documentation")
-@@ -31,6 +31,10 @@ stdenv.mkDerivation rec {
-     (mkFlag testsSupport "tests")
-   ];
- 
-+  preConfigure = ''
-+    mesonFlags="$mesonFlags --libexecdir=$bin/libexec"
-+  '';
-+
-   nativeBuildInputs = [ pkgconfig meson ninja ]
-     ++ optionals documentationSupport [ doxygen graphviz ]
-     ++ optionals testsSupport [ check valgrind python3Packages.pyparsing ];
+   patches = optional hostPlatform.isCygwin ./coreutils-8.23-4.cygwin.patch;
