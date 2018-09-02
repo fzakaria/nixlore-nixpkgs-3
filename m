@@ -1,15 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidndk: fix eval
-Date: Sun, 02 Sep 2018 03:05:59 +0000
-Message-ID: <45922.merged.1535857559@nixpkgs.nixlore.dev>
-In-Reply-To: <45922@nixpkgs.nixlore.dev>
-References: <45922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deepin-gettext-tools: init at 1.0.8
+Date: Sun, 02 Sep 2018 03:44:27 +0000
+Message-ID: <45926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45922
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45926
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a8a80d9b0a1584849cc5f9b91409861fbe42e69.
+###### Motivation for this change
+
+Add [deepin-gettext-tools](https://github.com/linuxdeepin/deepin-gettext-tools) (Deepin Internationalization utilities).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45926
+base-commit: ca47cc90c2d5502afddfb575c01d17aff13373b8
