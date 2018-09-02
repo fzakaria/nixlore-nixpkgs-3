@@ -1,19 +1,17 @@
 From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos manual: releases workflow improvements
-Date: Sun, 02 Sep 2018 20:55:00 +0000
-Message-ID: <45957.c417959178@nixpkgs.nixlore.dev>
-In-Reply-To: <45957@nixpkgs.nixlore.dev>
-References: <45957@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: Sets default channel for 18.09
+Date: Sun, 02 Sep 2018 21:00:52 +0000
+Message-ID: <45958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45957#issuecomment-417959178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45958
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- * Update versionSuffix in nixos/release.nix, use git log --format=%an|wc -l to get the commit count
+~~Blocked by https://github.com/NixOS/nixos-org-configurations/pull/53~~
 
-This seemingly isn't done anymore.
-
- * https://github.com/NixOS/nixpkgs/blob/release-18.03/nixos/modules/misc/version.nix
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45958
+base-commit: 61deecdc34fc609d0f805b434101f3c8ae3b807a
