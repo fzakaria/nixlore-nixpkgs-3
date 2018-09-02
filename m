@@ -1,31 +1,27 @@
 From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] msbuild: init at 15.6
-Date: Sun, 02 Sep 2018 02:11:01 +0000
-Message-ID: <43680.c417899819@nixpkgs.nixlore.dev>
-In-Reply-To: <43680@nixpkgs.nixlore.dev>
-References: <43680@nixpkgs.nixlore.dev>
+Date: Sun, 02 Sep 2018 02:20:29 +0000
+Message-ID: <43680.rc214526917@nixpkgs.nixlore.dev>
+In-Reply-To: <43680.patch.e97256adbf4d@nixpkgs.nixlore.dev>
+References: <43680@nixpkgs.nixlore.dev> <43680.patch.e97256adbf4d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43680#issuecomment-417899819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43680#discussion_r214526917
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, just dropping `-xm` seems to do the trick... Though it compiles I don't really know what it is I compiled and how to run it 😃.
+> diff --git a/pkgs/development/tools/build-managers/msbuild/default.nix b/pkgs/development/tools/build-managers/msbuild/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  unpackPhase = "dpkg-deb -x $src .";
+> +  installPhase = "
+> +    substituteInPlace usr/bin/msbuild --replace /usr/bin/mono ${mono}/bin/mono --replace /usr/lib/mono/msbuild/15.0/bin/MSBuild.dll '$(dirname $0)/../usr/lib/mono/msbuild/15.0/bin/MSBuild.dll'
+> +    mv usr/bin .
+> +    cp -r . $out
+> +    rm $out/env-vars
+> +    cp -r ${mono}/lib/mono/msbuild/15.0/bin/Roslyn $out/usr/lib/mono/msbuild/15.0/bin/Roslyn
+> +    cp -r ${mono}/lib/mono/4.5 $out/usr/lib/mono/4.5
 
-I have confirmed that your added file does (seemingly) fix an issue. This was used to verify:
-
-```
- $ mkdir -p tmp
- $ cd tmp
- $ dotnet new etoapp -sln -m xaml
- $ dotnet restore
- $ msbuild
-```
-
-With and without the added line to generic-cmake.
-
-* * *
-
-EDIT: How was the fix decided upon? Was this a recommendation from some other issue? (I'd like to keep a trail leading to an upstream issue, if there is one.)
+Why is it necessary to copy stuff from `mono`? Wouldn't it be better to use the existing files from mono? This adds around 100MB of duplicated stuff.
