@@ -1,38 +1,46 @@
 From: "Lancelot SIX" <lsix+github@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/74] gnupg22: 2.2.9 -> 2.2.10 (#45809)
-Date: Sun, 02 Sep 2018 10:17:24 +0000
-Message-ID: <45941.patch.e2d8e06a9fcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/74] libgpgerror: 1.28 -> 1.32 (#45850)
+Date: Sun, 02 Sep 2018 10:17:25 +0000
+Message-ID: <45941.patch.4d4da6e59818@nixpkgs.nixlore.dev>
 In-Reply-To: <45941@nixpkgs.nixlore.dev>
 References: <45941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45941/commits/e2d8e06a9fcb11deec09e32c7d636cb300f7f82d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45941/commits/4d4da6e598183d926759041a709433009067a369
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://lists.gnu.org/archive/html/info-gnu/2018-08/msg00010.html
-for release information
 ---
- pkgs/tools/security/gnupg/22.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libgpg-error/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
-index ded07cb5dad3..06a06f5721c9 100644
---- a/pkgs/tools/security/gnupg/22.nix
-+++ b/pkgs/tools/security/gnupg/22.nix
-@@ -15,11 +15,11 @@ assert guiSupport -> pinentry != null;
- stdenv.mkDerivation rec {
-   name = "gnupg-${version}";
- 
--  version = "2.2.9";
-+  version = "2.2.10";
+diff --git a/pkgs/development/libraries/libgpg-error/default.nix b/pkgs/development/libraries/libgpg-error/default.nix
+index ccac20c90774..a68e45101aca 100644
+--- a/pkgs/development/libraries/libgpg-error/default.nix
++++ b/pkgs/development/libraries/libgpg-error/default.nix
+@@ -17,21 +17,13 @@
+   };
+ in stdenv.mkDerivation (rec {
+   name = "libgpg-error-${version}";
+-  version = "1.28";
++  version = "1.32";
  
    src = fetchurl {
-     url = "mirror://gnupg/gnupg/${name}.tar.bz2";
--    sha256 = "0r11mx8nkh7ysrnshs560amha5csx8zcaggb5kxcksx1zymyly32";
-+    sha256 = "05f9804g72pffdxgvxjmjzkfcpjg1x221g9rwcr8fi51hrxd77br";
+     url = "mirror://gnupg/libgpg-error/${name}.tar.bz2";
+-    sha256 = "0jfsfnh9bxlxiwxws60yah4ybjw2hshmvqp31pri4m4h8ivrbnry";
++    sha256 = "1jj08ns4sh1hmafqp1giskvdicdz18la516va26jycy27kkwaif3";
    };
  
-   nativeBuildInputs = [ pkgconfig ];
+-  patches = [
+-    # Fix builds on ARM, AArch64
+-    (fetchpatch {
+-      url = "https://github.com/gpg/libgpg-error/commit/791177de023574223eddf7288eb7c5a0721ac623.patch";
+-      sha256 = "0vqfw0ak1j37wf6sk9y9vmdyk3kxdxkldhs0bv2waa76s11cmdx0";
+-    })
+-  ];
+-
+   postPatch = ''
+     sed '/BUILD_TIMESTAMP=/s/=.*/=1970-01-01T00:01+0000/' -i ./configure
+   '' + lib.optionalString (stdenv.hostPlatform.isArm && stdenv.buildPlatform != stdenv.hostPlatform ) ''
