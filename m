@@ -1,34 +1,52 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kitty: Add terminfo attr
-Date: Sun, 02 Sep 2018 18:13:42 +0000
-Message-ID: <45953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kitty: Add terminfo attr
+Date: Sun, 02 Sep 2018 18:13:43 +0000
+Message-ID: <45953.patch.c3cf7b8fdd56@nixpkgs.nixlore.dev>
+In-Reply-To: <45953@nixpkgs.nixlore.dev>
+References: <45953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45953/commits/c3cf7b8fdd5627c2f4c58413b165314776194d13
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It is desireable to install only the `TERMINFO` of the package on headless systems, e.g. for `ssh` to work properly.
-Adapted the solution from `termite`
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/kitty/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45953
-base-commit: e2a731fc5cc18a37434cf209bbcb785d0769b06f
+diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
+index d3fff65a3995..c34167b4ddb8 100644
+--- a/pkgs/applications/misc/kitty/default.nix
++++ b/pkgs/applications/misc/kitty/default.nix
+@@ -26,6 +26,8 @@ buildPythonApplication rec {
+ 
+   nativeBuildInputs = [ pkgconfig which sphinx ];
+ 
++  outputs = [ "out" "terminfo" ];
++
+   postPatch = ''
+     substituteInPlace kitty/utils.py \
+       --replace "find_library('startup-notification-1')" "'${libstartup_notification}/lib/libstartup-notification-1.so'"
+@@ -47,11 +49,19 @@ buildPythonApplication rec {
+     runHook postInstall
+   '';
+ 
++  postInstall = ''
++    mkdir -p $terminfo/share
++    mv $out/share/terminfo $terminfo/share/terminfo
++
++    mkdir -p $out/nix-support
++    echo "$terminfo" >> $out/nix-support/propagated-user-env-packages
++  '';
++
+   meta = with stdenv.lib; {
+     homepage = https://github.com/kovidgoyal/kitty;
+     description = "A modern, hackable, featureful, OpenGL based terminal emulator";
+     license = licenses.gpl3;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ tex ];
++    maintainers = with maintainers; [ tex rvolosatovs ];
+   };
+ }
