@@ -1,30 +1,33 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dhcpcd: 6.11.5 -> 7.0.8
-Date: Sun, 02 Sep 2018 10:53:04 +0000
-Message-ID: <45912.c417921275@nixpkgs.nixlore.dev>
-In-Reply-To: <45912@nixpkgs.nixlore.dev>
-References: <45912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] FreeOrion 0.4.7.1 -> 0.4.8
+Date: Sun, 02 Sep 2018 11:05:09 +0000
+Message-ID: <45943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45912#issuecomment-417921275
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45943
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This took a loot of testing but was very interesting...
+###### Motivation for this change
+Update to working version of FreeOrion.
 
-What happens in the macvlan test looks different from previous hypotheses (in particular, it doesn't seem related to qemu at all,  we're running a newer qemu now):
+###### Things done
 
-The generated firewall reverse path filtering rules for the macvlan interface on the client are incorrect, causing the test to fail. This can be reproduced 
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- in about 30% of test runs with dhcpcd 6.11.5 and networkd, depending on what interface gets which address, see also  [hydra](https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.networking.networkd.macvlan.x86_64-linux)
-- "never"  with dhcpcd 6.11.5 and scripted network
-- "always" with dhcpcd 7.0.8 for both scripted and networkd
+---
 
-So it looks like a firewall-related issue that also depends on the interaction with dhcpcd. I'm not yet sure if this is a general bug in our firewall code, or just occurs in combination with our specific test setup. This will need (a lot) more investigation, and I'll open an issue to track it.
-
-I have disabled reverse path filtering in the macvlan test for now. 
-It now reliably passes with dhcpcd 7.0.8.
-
-@vcunat we can go ahead with the dhcpcd update - I don't see anything wrong with it atm. All networking tests succeed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45943
+base-commit: e2a731fc5cc18a37434cf209bbcb785d0769b06f
