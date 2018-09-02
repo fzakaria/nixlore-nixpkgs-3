@@ -1,56 +1,105 @@
 From: "Uli Baum" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/74] texlive: update server URLs
-Date: Sun, 02 Sep 2018 10:16:51 +0000
-Message-ID: <45941.patch.d5816c9bcb17@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/74] texlive: make packages fixed-output derivations
+Date: Sun, 02 Sep 2018 10:16:52 +0000
+Message-ID: <45941.patch.738bae4ec2a7@nixpkgs.nixlore.dev>
 In-Reply-To: <45941@nixpkgs.nixlore.dev>
 References: <45941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45941/commits/d5816c9bcb170281ba2b13acb0f19edf4b3cd1c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45941/commits/738bae4ec2a73c16fa8d4f76b0a41474937a366c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts a part of the changes made in #40826.
+Fixed-output derivations save time and space on rebuilds.
 ---
- .../tools/typesetting/tex/texlive/default.nix | 21 +++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+ .../tools/typesetting/tex/texlive/default.nix | 35 ++++++++++++++++---
+ .../typesetting/tex/texlive/fixHashes.sh      | 10 ++++++
+ 2 files changed, 40 insertions(+), 5 deletions(-)
+ create mode 100755 pkgs/tools/typesetting/tex/texlive/fixHashes.sh
 
 diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index ba03956ac325..e4799e39c434 100644
+index e4799e39c434..c10b9c992968 100644
 --- a/pkgs/tools/typesetting/tex/texlive/default.nix
 +++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -121,18 +121,27 @@ let
+@@ -29,6 +29,7 @@
+ { stdenv, lib, fetchurl, runCommand, writeText, buildEnv
+ , callPackage, ghostscriptX, harfbuzz, poppler_min
+ , makeWrapper, python, ruby, perl
++, useFixedHashes ? true
+ , recurseIntoAttrs
+ }:
+ let
+@@ -41,6 +42,10 @@ let
+     };
+   };
+ 
++  # map: name -> fixed-output hash
++  # sha1 in base32 was chosen as a compromise between security and length
++  fixedHashes = lib.optionalAttrs useFixedHashes (import ./fixedHashes.nix);
++
+   # function for creating a working environment from a set of TL packages
+   combine = import ./combine.nix {
+     inherit bin combinePkgs buildEnv fastUnique lib makeWrapper writeText
+@@ -116,6 +121,7 @@ let
+       # the basename used by upstream (without ".tar.xz" suffix)
+       urlName = pname + lib.optionalString (tlType != "run") ".${tlType}";
+       tlName = urlName + "-${version}";
++      fixedHash = fixedHashes.${tlName} or null; # be graceful about missing hashes
+ 
+       urls = args.urls or (if args ? url then [ args.url ] else
                map (up: "${up}/${urlName}.tar.xz") urlPrefixes
-             );
+@@ -155,11 +161,30 @@ let
+           -C "$out" --anchored --exclude=tlpkg --keep-old-files
+       '' + postUnpack;
  
--      # Upstream refuses to distribute stable tarballs, so we host snapshots on IPFS.
-+      # Upstream refuses to distribute stable tarballs,
-+      # so we host snapshots on IPFS or on our own servers.
-       # Common packages should get served from the binary cache anyway.
-       # See discussions, e.g. https://github.com/NixOS/nixpkgs/issues/24683
-       urlPrefixes = args.urlPrefixes or [
--        # Should be stable for historic, archived releases
--        http://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2017/tlnet-final/archive
-+        # A snapshot temporarily hosted by @xeji.
-+        # TODO: remove when there is a reliable long-term solution
-+        https://cat3.de/texlive-2018/tlnet/archive
+-    in runCommand "texlive-${tlName}" {
+-        # lots of derivations, not meant to be cached
+-        preferLocalBuild = true; allowSubstitutes = false;
+-        inherit passthru;
+-      }
++    in if sha512 == "" then
++      # hash stripped from pkgs.nix to save space -> fetch&unpack in a single step
++      fetchurl {
++        inherit urls;
++        sha1 = if fixedHash == null then throw "TeX Live package ${tlName} is missing hash!"
++          else fixedHash;
++        name = tlName;
++        recursiveHash = true;
++        downloadToTemp = true;
++        postFetch = ''mkdir "$out";'' + unpackCmd "$downloadedFile";
++        # TODO: perhaps override preferHashedMirrors and allowSubstitutes
++     }
++        // passthru
 +
-+        # TODO: Add another snapshot mirror
- 
--        # TODO: Add IPFS and see if @veprbl is willing to add a texlive-2017-final mirror,
--        # or if we should just dump it and go to 2018.
-+        # TODO: Add IPFS storage or host snapshot elsewhere,
-+        # maybe on one of our project's servers
- 
-         # The canonical source moves quickly and will be broken almost immediately
--        # http://mirror.ctan.org/tex-archive/systems/texlive/tlnet/archive
-+        http://mirror.ctan.org/tex-archive/systems/texlive/tlnet/archive
++    else runCommand "texlive-${tlName}"
++      ( { # lots of derivations, not meant to be cached
++          preferLocalBuild = true; allowSubstitutes = false;
++          inherit passthru;
++        } // lib.optionalAttrs (fixedHash != null) {
++          outputHash = fixedHash;
++          outputHashAlgo = "sha1";
++          outputHashMode = "recursive";
++        }
++      )
+       ( ''
+           mkdir "$out"
+         '' + unpackCmd "'${src}'"
+diff --git a/pkgs/tools/typesetting/tex/texlive/fixHashes.sh b/pkgs/tools/typesetting/tex/texlive/fixHashes.sh
+new file mode 100755
+index 000000000000..439660682e2e
+--- /dev/null
++++ b/pkgs/tools/typesetting/tex/texlive/fixHashes.sh
+@@ -0,0 +1,10 @@
++#!/bin/sh
 +
-+        # Should be stable for historic, archived releases
-+        # http://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2018/tlnet-final/archive
-+        # TODO: use this later when 2018 is archived
++echo "{"
++grep -v -F '.bin-' | while read path; do
++    hash=`nix-hash --type sha1 --base32 "$path"`
++    echo -n "$path" | sed -E 's/[^-]*-texlive-(.*)/"\1"/'
++    echo "=\"$hash\";"
++done
++echo "}"
 +
-       ];
- 
-       src = fetchurl { inherit urls sha512; };
