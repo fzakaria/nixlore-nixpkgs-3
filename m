@@ -1,24 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.28_=E2=86=92_3.30?=
-Date: Sun, 02 Sep 2018 19:21:45 +0000
-Message-ID: <45950.c417953801@nixpkgs.nixlore.dev>
-In-Reply-To: <45950@nixpkgs.nixlore.dev>
-References: <45950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/kubernetes: Module refactor
+Date: Sun, 02 Sep 2018 19:23:21 +0000
+Message-ID: <45670.c417953895@nixpkgs.nixlore.dev>
+In-Reply-To: <45670@nixpkgs.nixlore.dev>
+References: <45670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45950#issuecomment-417953801
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45670#issuecomment-417953895
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup.
+I'm afraid I don't have time to do a very thorough review right now unfortunately, and I would appreciate it if someone who actively uses k8s on NixOS right now would chime in -- I no longer do.
 
-On Sun, 2 Sep, 2018 at 9:21 PM, worldofpeace <notifications@github.com>
-wrote:
-> You mean this?
-> https://github.com/NixOS/nixpkgs/blob/c429c9a8bb92ce5cb3a81a518e4c1505725c12d8/pkgs/desktops/gnome-3/default.nix#L233
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub, or mute the thread.
+I will add a few notes (and some that @johanot and I have already talked about, for visibility.)
+
+- I'm very happy about the documentation, especially coupled with the improvements to the `roles` setup, which now seems robust and secure. Thanks for this!
+
+- I'm very happy that `roles` now works better than ever before!
+
+- I wish we could reduce the number of options. I think it's OK to accept this right now, especially with a push for 18.09, but it should be a priority to try and reduce the number and simplify the module in general in the future (we've already talked about this.)
+
+- I wish we could rely on mechanisms internal to k8s for bootstrapping. Maybe in the future...
+
+- I would like some in-code comments about how mkCert works, if possible. :)
+
+I'll do a quick line-by-line driveby as well.
