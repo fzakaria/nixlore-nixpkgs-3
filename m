@@ -1,34 +1,31 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] racket-minimal: fix hash
-Date: Sun, 02 Sep 2018 18:00:15 +0000
-Message-ID: <45952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] racket-minimal: fix hash
+Date: Sun, 02 Sep 2018 18:00:16 +0000
+Message-ID: <45952.patch.864a0e4d78ef@nixpkgs.nixlore.dev>
+In-Reply-To: <45952@nixpkgs.nixlore.dev>
+References: <45952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45952/commits/864a0e4d78ef3a3d9a831a871c2a006832272000
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/45650 updated Racket to 7.0 but missed to update racket-minimal hash
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/racket/minimal.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45952
-base-commit: e2a731fc5cc18a37434cf209bbcb785d0769b06f
+diff --git a/pkgs/development/interpreters/racket/minimal.nix b/pkgs/development/interpreters/racket/minimal.nix
+index c63d0040cfee..ba4e94cbf13f 100644
+--- a/pkgs/development/interpreters/racket/minimal.nix
++++ b/pkgs/development/interpreters/racket/minimal.nix
+@@ -5,7 +5,7 @@ racket.overrideAttrs (oldAttrs: rec {
+   name = "racket-minimal-${oldAttrs.version}";
+   src = oldAttrs.src.override {
+     inherit name;
+-    sha256 = "0c565jy2y3gjl5lncd5adjsrj8c24p4i062kphv26ni5q1nn5ip5";
++    sha256 = "0ivpr1a2w1ln1lx91q11rj9wp3rbfq33acrz2gxxvd80qqaq3zyh";
+   };
+ 
+   meta = oldAttrs.meta // {
