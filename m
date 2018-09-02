@@ -1,29 +1,73 @@
-From: "luigy" <luigy@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: Get rid off `crossAttrs`, and `makeStdenvCross`
-Date: Sun, 02 Sep 2018 15:42:37 +0000
-Message-ID: <44068.c417939577@nixpkgs.nixlore.dev>
-In-Reply-To: <44068@nixpkgs.nixlore.dev>
-References: <44068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/activation: Identifies the snippet that failed
+Date: Sun, 02 Sep 2018 18:27:09 +0000
+Message-ID: <44526.c417949663@nixpkgs.nixlore.dev>
+In-Reply-To: <44526@nixpkgs.nixlore.dev>
+References: <44526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44068#issuecomment-417939577
-X-GitHub-Login: luigy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44526#issuecomment-417949663
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-edit: This is being tracked on https://github.com/NixOS/nixpkgs/issues/45993
+I have amended the description...
 
-@Ericson2314 still getting other errors for `aarch64-{android-prebuilt,multiplatform}'` that I suspect are related to this?
+What wat previously in the description was a small request for comments:
+
+* * *
+
+This, though feels a bit barren. It would be nice if there was some other mechanisms allowing to match the start of the output to the specific snippet, and not only the failure state.
+
+For that, I had something like what follows in mind, though it causes a very verbose output (which, too, follows).
+
+```diff
+diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
+index 1058b212b7a..d632b20e930 100644
+--- a/nixos/modules/system/activation/activation-script.nix
++++ b/nixos/modules/system/activation/activation-script.nix
+@@ -8,6 +8,7 @@ let
+   addAttributeName = mapAttrs (a: v: v // {
+     text = ''
+       #### Activation script snippet ${a}:
++      printf " -> '%s'\n" "${a}"
+       _localstatus=0
+       ${v.text}
 
 ```
-> nix-build -A hello --arg crossSystem '(import ./. {}).lib.systems.examples.aarch64-android-prebuilt'
 
-these derivations will be built:
-  /nix/store/3lhbi028d2ad4i9vddrn7xh4kasx2j7x-bionic-prebuilt-aarch64-unknown-linux-android.drv
-  /nix/store/w4nnfxjd7scfb4ri8djhhij8y2f7zzx3-aarch64-unknown-linux-android-ndk-gcc-binutils-wrapper.drv
-  /nix/store/871ky1r0n0qsfsxgd6gq3yi4fafzh3jx-aarch64-unknown-linux-android-ndk-gcc-binutils-wrapper.drv
-  /nix/store/ffhgm7mh8zh7rr745mzhrd20808b7i9k-stdenv-linux.drv
-  /nix/store/if4794r90qv69cs4z262xpq0nh72nw0b-hello-2.10-aarch64-unknown-linux-android.drv
-error: a 'aarch64-linux' is required to build '/nix/store/3lhbi028d2ad4i9vddrn7xh4kasx2j7x-bionic-prebuilt-aarch64-unknown-linux-android.drv', but I am a 'x86_64-linux'
 ```
+@santaslittlehelper .../nixos/nixpkgs $ time sudo nixos-rebuild switch --build-host samuel@duffman.local
+building Nix...
+warning: you did not specify '--add-root'; the result might be removed by the garbage collector
+building the system configuration...
+warning: you did not specify '--add-root'; the result might be removed by the garbage collector
+warning: you did not specify '--add-root'; the result might be removed by the garbage collector
+updating GRUB 2 menu...
+activating the configuration...
+ -> 'stdio'
+ -> 'binsh'
+ -> 'domain'
+ -> 'users'
+ -> 'groups'
+ -> 'etc'
+setting up /etc...
+ -> 'hostname'
+ -> 'specialfs'
+ -> 'modprobe'
+ -> 'nix'
+ -> 'polkit'
+ -> 'var'
+ -> 'resolvconf'
+ -> 'setup-opengl'
+ -> 'systemd'
+ -> 'udevd'
+ -> 'udisks2'
+ -> 'upower'
+ -> 'usrbinenv'
+ -> 'wrappers'
+setting up tmpfiles
+```
+
+Suggestions welcome.
