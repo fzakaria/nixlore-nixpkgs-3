@@ -1,22 +1,34 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sc-controller: 0.4.3 -> 0.4.4
-Date: Sun, 02 Sep 2018 18:06:51 +0000
-Message-ID: <45939.rc214548580@nixpkgs.nixlore.dev>
-In-Reply-To: <45939.rc214534644@nixpkgs.nixlore.dev>
-References: <45939@nixpkgs.nixlore.dev> <45939.rc214534644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitty: Add terminfo attr
+Date: Sun, 02 Sep 2018 18:13:42 +0000
+Message-ID: <45953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45939#discussion_r214548580
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45953
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/sc-controller/default.nix b/pkgs/misc/drivers/sc-controller/default.nix
-> @@ -24,12 +24,15 @@ buildPythonApplication rec {
->  
->    checkInputs = [ pytest ];
->  
-> +  patches = [ ./fix-udev.patch ];
+###### Motivation for this change
+It is desireable to install only the `TERMINFO` of the package on headless systems, e.g. for `ssh` to work properly.
+Adapted the solution from `termite`
 
-Done.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45953
+base-commit: e2a731fc5cc18a37434cf209bbcb785d0769b06f
