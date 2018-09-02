@@ -1,35 +1,54 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_000/100]_gnome3:_3.28_=E2=86=92_3.30?=
-Date: Sun, 02 Sep 2018 16:43:10 +0000
-Message-ID: <45950@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_001/100]_gnome3.adwaita-icon-theme:_3.28.0_=E2=86=92_3.3?= =?utf-8?q?0.1?=
+Date: Sun, 02 Sep 2018 16:43:11 +0000
+Message-ID: <45950.patch.7ba6b65c4370@nixpkgs.nixlore.dev>
+In-Reply-To: <45950@nixpkgs.nixlore.dev>
+References: <45950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45950/commits/7ba6b65c43706ef7f33a9096272b0c2df6c22f43
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Requires [Meson 0.47.0](https://github.com/NixOS/nixpkgs/pull/46020), it will need to be fixed first.
-
-https://hydra.nixos.org/jobset/nixpkgs/gnome
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../gnome-3/core/adwaita-icon-theme/default.nix   | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45950
-base-commit: c5881ec2c91da7bcb4b0299f5842019c70cb90f5
+diff --git a/pkgs/desktops/gnome-3/core/adwaita-icon-theme/default.nix b/pkgs/desktops/gnome-3/core/adwaita-icon-theme/default.nix
+index 1313527e20f1..4fa40a6c1b08 100644
+--- a/pkgs/desktops/gnome-3/core/adwaita-icon-theme/default.nix
++++ b/pkgs/desktops/gnome-3/core/adwaita-icon-theme/default.nix
+@@ -3,15 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "adwaita-icon-theme-${version}";
+-  version = "3.30.0";
++  version = "3.30.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/adwaita-icon-theme/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0jz6wiq2yw5jda56jgi1dys7hlvzk1a49xql7lccrrm3fj8p41li";
+-  };
+-
+-  passthru = {
+-    updateScript = gnome3.updateScript { packageName = "adwaita-icon-theme"; attrPath = "gnome3.adwaita-icon-theme"; };
++    sha256 = "1kp1lis3dr16jmlgycz1b29jsr6ir8wmqj6laqwlhs663cmjlxbd";
+   };
+ 
+   # For convenience, we can specify adwaita-icon-theme only in packages
+@@ -24,6 +20,13 @@ stdenv.mkDerivation rec {
+   # remove a tree of dirs with no files within
+   postInstall = '' rm -rf "$out/locale" '';
+ 
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = "adwaita-icon-theme";
++      attrPath = "gnome3.adwaita-icon-theme";
++    };
++  };
++
+   meta = with stdenv.lib; {
+     platforms = with platforms; linux ++ darwin;
+     maintainers = gnome3.maintainers;
