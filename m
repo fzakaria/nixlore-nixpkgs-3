@@ -1,30 +1,15 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] geant4: limit platforms to linux
-Date: Mon, 03 Sep 2018 22:51:08 +0000
-Message-ID: <46019.patch.8d063d92a4c4@nixpkgs.nixlore.dev>
-In-Reply-To: <46019@nixpkgs.nixlore.dev>
-References: <46019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] masscan: 1.0.4 -> 1.0.5
+Date: Mon, 03 Sep 2018 22:51:58 +0000
+Message-ID: <46017.merged.1536015118@nixpkgs.nixlore.dev>
+In-Reply-To: <46017@nixpkgs.nixlore.dev>
+References: <46017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46019/commits/8d063d92a4c4337ae01590f1eff4d417ed8fb412
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46017
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/physics/geant4/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/physics/geant4/default.nix b/pkgs/development/libraries/physics/geant4/default.nix
-index 57d6a87b5943..7123858b8edc 100644
---- a/pkgs/development/libraries/physics/geant4/default.nix
-+++ b/pkgs/development/libraries/physics/geant4/default.nix
-@@ -96,6 +96,6 @@ stdenv.mkDerivation rec {
-     homepage = http://www.geant4.org;
-     license = licenses.g4sl;
-     maintainers = with maintainers; [ tmplt ];
--    platforms = platforms.all;
-+    platforms = platforms.linux;
-   };
- }
+Merged into master as a6fa300cf7192b61234436dd199f3678b648a096.
