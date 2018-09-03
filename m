@@ -1,33 +1,31 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [rdy] pythonPackages.alot: install zsh completion
-Date: Mon, 03 Sep 2018 17:24:11 +0000
-Message-ID: <45996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.alot: install zsh completion
+Date: Mon, 03 Sep 2018 17:24:12 +0000
+Message-ID: <45996.patch.97816bed335a@nixpkgs.nixlore.dev>
+In-Reply-To: <45996@nixpkgs.nixlore.dev>
+References: <45996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45996/commits/97816bed335aaa55e8a897835d96602db9f080d2
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-provide zsh completion
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/alot/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45996
-base-commit: 9d1bd7c8806366b299d32e40cf8545b07da901bd
+diff --git a/pkgs/development/python-modules/alot/default.nix b/pkgs/development/python-modules/alot/default.nix
+index dd06d4dde7a6..7c4e15f85683 100644
+--- a/pkgs/development/python-modules/alot/default.nix
++++ b/pkgs/development/python-modules/alot/default.nix
+@@ -47,6 +47,8 @@ buildPythonPackage rec {
+     mkdir -p $out/share/{applications,alot}
+     cp -r extra/themes $out/share/alot
+ 
++    install -D extra/completion/alot-completion.zsh $out/share/zsh/site-functions/_alot
++
+     sed "s,/usr/bin,$out/bin,g" extra/alot.desktop > $out/share/applications/alot.desktop
+   '';
+ 
