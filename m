@@ -1,37 +1,32 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodi: fix nfs support
-Date: Mon, 03 Sep 2018 19:21:16 +0000
-Message-ID: <46006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libnfs is required to be in the LD_LIBRARY_PATH for kodi if you want nfs support
+Date: Mon, 03 Sep 2018 19:21:17 +0000
+Message-ID: <46006.patch.8d07b86996cd@nixpkgs.nixlore.dev>
+In-Reply-To: <46006@nixpkgs.nixlore.dev>
+References: <46006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46006/commits/8d07b86996cd612e7e5b3ad38d2fbbfb1784653b
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently nfs support is broken in kodi on NixOS because libnfs is required to be in the LD_LIBRARY_PATH.
-
 see: https://www.reddit.com/r/NixOS/comments/9aiquo/how_to_enable_nfs_support_in_kodi/
-
-###### Motivation for this change
-Fix nfs support in kodi. I would suggest this is change is minor enough it could be backported to 18.09 as well.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/kodi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46006
-base-commit: f46d23996c5fc2172051a81baca1704259ed7edc
+diff --git a/pkgs/applications/video/kodi/default.nix b/pkgs/applications/video/kodi/default.nix
+index 5ca678a2e175..454665455c51 100644
+--- a/pkgs/applications/video/kodi/default.nix
++++ b/pkgs/applications/video/kodi/default.nix
+@@ -189,7 +189,7 @@ in stdenv.mkDerivation rec {
+         wrapProgram $out/bin/$p \
+           --prefix PATH            ":" "${lib.makeBinPath [ python2 glxinfo xdpyinfo ]}" \
+           --prefix LD_LIBRARY_PATH ":" "${lib.makeLibraryPath
+-              [ curl systemd libmad libvdpau libcec libcec_platform rtmpdump libass ]}"
++              ([ curl systemd libmad libvdpau libcec libcec_platform rtmpdump libass ] ++ lib.optional nfsSupport libnfs)}"
+       done
+ 
+       substituteInPlace $out/share/xsessions/kodi.desktop \
