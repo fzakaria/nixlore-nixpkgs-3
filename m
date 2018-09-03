@@ -1,67 +1,78 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python.pkgs.jaraco.itertools: 1.7.1 -> 2.4
-Date: Mon, 03 Sep 2018 00:26:10 +0000
-Message-ID: <45964.patch.6b1b6c84bf18@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python.pkgs.jaraco.collections: 1.3.2 -> 1.5.3
+Date: Mon, 03 Sep 2018 00:26:11 +0000
+Message-ID: <45964.patch.c4bf056c0855@nixpkgs.nixlore.dev>
 In-Reply-To: <45964@nixpkgs.nixlore.dev>
 References: <45964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45964/commits/6b1b6c84bf188f016b29071c57b744187c499c2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45964/commits/c4bf056c085518abf4ca9740480eb59cdcb6aa21
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jaraco_itertools/default.nix  | 14 ++++++++++++++
- pkgs/top-level/python-packages.nix               | 16 +---------------
- 2 files changed, 15 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/jaraco_itertools/default.nix
+ .../jaraco_collections/default.nix            | 20 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +------------------
+ 2 files changed, 21 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/jaraco_collections/default.nix
 
-diff --git a/pkgs/development/python-modules/jaraco_itertools/default.nix b/pkgs/development/python-modules/jaraco_itertools/default.nix
+diff --git a/pkgs/development/python-modules/jaraco_collections/default.nix b/pkgs/development/python-modules/jaraco_collections/default.nix
 new file mode 100644
-index 000000000000..c7a66c890407
+index 000000000000..0f2e53715cc3
 --- /dev/null
-+++ b/pkgs/development/python-modules/jaraco_itertools/default.nix
-@@ -0,0 +1,14 @@
++++ b/pkgs/development/python-modules/jaraco_collections/default.nix
+@@ -0,0 +1,20 @@
 +{ buildPythonPackage, fetchPypi, setuptools_scm
-+, inflect, more-itertools, six }:
++, six, jaraco_classes }:
 +
 +buildPythonPackage rec {
-+  pname = "jaraco.itertools";
-+  version = "2.4";
++  pname = "jaraco.collections";
++  version = "1.5.3";
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "18cwjbnnnbwld70s3r24sys3blcss84d9ha9hhxsg2d35f9vywd5";
++    sha256 = "05cmcq5k39bx73kjr00xfm2yr0npyrv89cxdh41ni6x8pkki1jyr";
 +  };
++
 +  doCheck = false;
 +  buildInputs = [ setuptools_scm ];
-+  propagatedBuildInputs = [ inflect more-itertools six ];
++  propagatedBuildInputs = [ six jaraco_classes ];
++
++  # break dependency cycle
++  patchPhase = ''
++    sed -i "/'jaraco.text',/d" setup.py
++  '';
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2b814d02bbbf..bc95c5952af5 100644
+index bc95c5952af5..4bfcf8871629 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17051,21 +17051,7 @@ EOF
-     '';
+@@ -17030,26 +17030,7 @@ EOF
+     propagatedBuildInputs = with self; [ jaraco_functools jaraco_collections ];
    };
  
--  jaraco_itertools = buildPythonPackage rec {
--    name = "jaraco.itertools-${version}";
--    version = "1.7.1";
+-  jaraco_collections = buildPythonPackage rec {
+-    name = "jaraco.collections-${version}";
+-    version = "1.3.2";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/j/jaraco.itertools/${name}.tar.gz";
--      sha256 = "0yvxp5nwhy4wc4naq5v152vbnxqcn5k031g089chq2lk5kr7np5z";
+-      url = "mirror://pypi/j/jaraco.collections/${name}.tar.gz";
+-      sha256 = "0mvyn9d4bs5zw9z84wwsbgff6s28vg6h4i8qhyb667fqi7xgr1w5";
 -    };
 -
 -    doCheck = false;
 -
 -    buildInputs = with self; [ setuptools_scm ];
 -
--    propagatedBuildInputs = with self; [ inflect more-itertools six ];
+-    propagatedBuildInputs = with self; [ six jaraco_classes ];
+-
+-    # break dependency cycle
+-    patchPhase = ''
+-      sed -i "/'jaraco.text',/d" setup.py
+-    '';
 -  };
-+  jaraco_itertools = callPackage ../development/python-modules/jaraco_itertools { };
++  jaraco_collections = callPackage ../development/python-modules/jaraco_collections { };
  
-   inflect = callPackage ../development/python-modules/inflect { };
+   jaraco_itertools = callPackage ../development/python-modules/jaraco_itertools { };
  
