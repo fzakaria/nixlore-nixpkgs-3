@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Various build fixes
-Date: Mon, 03 Sep 2018 18:26:17 +0000
-Message-ID: <45967.c418173602@nixpkgs.nixlore.dev>
+Date: Mon, 03 Sep 2018 18:26:18 +0000
+Message-ID: <45967.c418173608@nixpkgs.nixlore.dev>
 In-Reply-To: <45967@nixpkgs.nixlore.dev>
 References: <45967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45967#issuecomment-418173602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45967#issuecomment-418173608
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45967&attempt_id=06ce9a0d-99f4-4a79-bccf-c0392e7db1a9)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45967&attempt_id=3560f106-d074-4a29-85fa-8fcca91f6a4c)
 
-Attempted: imgcat, photoflow, sayonara
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: valadoc, SkypeExport, amule, xfce4-13.xfce4-mixer
+Attempted: valadoc, SkypeExport, amule, imgcat, photoflow, sayonara, xfce4-13.xfce4-mixer
 
 Partial log (click to expand)
 ```
-        ^~~~~~~~~~~~~~~~~~~~~~~~~~
-/nix/store/69j5d16l94pbnpjaf6ngk0m6a0i9bb7i-gstreamer-1.14.0-dev/include/gstreamer-1.0/gst/gstutils.h:1051:25: note: candidate function not viable: no known conversion from 'NanoSeconds *' (aka 'long long *') to 'gint64 *' (aka 'long *') for 3rd argument
-gboolean                gst_element_query_position      (GstElement *element, GstFormat format, gint64 *cur);
-                        ^
-5 errors generated.
-make[2]: *** [src/Components/Engine/CMakeFiles/say_comp_engine.dir/build.make:76: src/Components/Engine/CMakeFiles/say_comp_engine.dir/AbstractPipeline.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:3289: src/Components/Engine/CMakeFiles/say_comp_engine.dir/all] Error 2
-make: *** [Makefile:130: all] Error 2
-builder for '/nix/store/n6w6b411v02jx5vjfvwzbpk0y3q0vgy1-sayonara-player-1.1.1-git1-20180828.drv' failed with exit code 2
-error: build of '/nix/store/n6w6b411v02jx5vjfvwzbpk0y3q0vgy1-sayonara-player-1.1.1-git1-20180828.drv', '/nix/store/qsg0mmm0ggfcsjzpgfv0i8ybb4bm66lf-photoflow-unstable-2018-08-28.drv' failed
+[120/311] Building CXX object src/CMakeFiles/pfbase.dir/operations/gmic/emulate_film_negative_color.cc.o
+[121/311] Building CXX object src/CMakeFiles/pfbase.dir/operations/gmic/emulate_film_colorslide.cc.o
+[122/311] Building CXX object src/CMakeFiles/pfbase.dir/operations/gmic/emulate_film_instant_consumer.cc.o
+[123/311] Building CXX object src/CMakeFiles/pfbase.dir/operations/gmic/emulate_film_instant_pro.cc.o
+[124/311] Building CXX object src/CMakeFiles/pfbase.dir/operations/gmic/emulate_film_negative_old.cc.o
+[125/311] Building CXX object src/CMakeFiles/pfbase.dir/operations/gmic/gmic_untiled_op.cc.o
+[126/311] Building CXX object src/CMakeFiles/pfbase.dir/operations/gmic/emulate_film_print_films.cc.o
+[127/311] Building CXX object src/CMakeFiles/pfbase.dir/operations/gmic/emulate_film_various.cc.o
+building of '/nix/store/lc55v48m9g0zirwk0q5jysh3x1q7llcr-photoflow-unstable-2018-08-28.drv' timed out after 3600 seconds
+error: build of '/nix/store/lc55v48m9g0zirwk0q5jysh3x1q7llcr-photoflow-unstable-2018-08-28.drv' failed
 ```
