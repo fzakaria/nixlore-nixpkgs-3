@@ -1,31 +1,26 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.alot: install zsh completion
-Date: Mon, 03 Sep 2018 17:24:12 +0000
-Message-ID: <45996.patch.97816bed335a@nixpkgs.nixlore.dev>
-In-Reply-To: <45996@nixpkgs.nixlore.dev>
-References: <45996@nixpkgs.nixlore.dev>
+Subject: Re: overrideDerivation doesn't propagate passthru which was added by `extendDerivation`
+Date: Mon, 03 Sep 2018 17:33:07 +0000
+Message-ID: <45933.c418166662@nixpkgs.nixlore.dev>
+In-Reply-To: <45933@nixpkgs.nixlore.dev>
+References: <45933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45996/commits/97816bed335aaa55e8a897835d96602db9f080d2
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45933#issuecomment-418166662
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/alot/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+This is not a bug, WONTFIX.
 
-diff --git a/pkgs/development/python-modules/alot/default.nix b/pkgs/development/python-modules/alot/default.nix
-index dd06d4dde7a6..7c4e15f85683 100644
---- a/pkgs/development/python-modules/alot/default.nix
-+++ b/pkgs/development/python-modules/alot/default.nix
-@@ -47,6 +47,8 @@ buildPythonPackage rec {
-     mkdir -p $out/share/{applications,alot}
-     cp -r extra/themes $out/share/alot
- 
-+    install -D extra/completion/alot-completion.zsh $out/share/zsh/site-functions/_alot
-+
-     sed "s,/usr/bin,$out/bin,g" extra/alot.desktop > $out/share/applications/alot.desktop
-   '';
- 
+> hasOtherAttrExtended = lib.extendDerivation true { attr = 3; } hasOtherAttr;
+> hasOtherAttrOverride = lib.overrideDerivation hasOtherAttrExtended (orig: {});
+
+The problem is that you're only supposed to call `extendDerivation` over plain builtin `derivation`s. It's not designed to be called over its own result, in particular, over the results of `stdenv.mkDerivation` and `overrideDerivation`. (Nix lacks types, so the problem here is that we can't express that fact in the code explicitly without losing some good chunk of performance (`extendDerivation` is a very hot function).) Note that if you look at the source of `overrideDerivation` carefully, you'll notice that it unwraps the given derivation's original `drvAttrs`, and rewraps that into new builtin `derivation` before using `extendDerivation`. That's not an accident.
+
+In your use case, if you want to override passthru, you are expected to do something like
+
+> hasOtherAttrOverrideP = hasOtherAttr.overrideAttrs (orig: { passthru = orig.passthru // { attr = 3; }; });
+
+The documentation can be improved, though, I agree.
