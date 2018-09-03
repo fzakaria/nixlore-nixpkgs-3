@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] 18.03/microcode
-Date: Mon, 03 Sep 2018 23:01:12 +0000
-Message-ID: <46018.c418203013@nixpkgs.nixlore.dev>
-In-Reply-To: <46018@nixpkgs.nixlore.dev>
-References: <46018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 25.0.0 -> 26.0.0
+Date: Mon, 03 Sep 2018 23:02:02 +0000
+Message-ID: <45812.merged.1536015722@nixpkgs.nixlore.dev>
+In-Reply-To: <45812@nixpkgs.nixlore.dev>
+References: <45812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46018#issuecomment-418203013
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45812
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46018&attempt_id=26df143f-92d3-44f9-9415-5ea5c32484c1)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: microcodeIntel
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Merged into master as a2f490c5764c1372d72bd512707d1c703dacdcbc.
