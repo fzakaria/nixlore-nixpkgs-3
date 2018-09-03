@@ -1,36 +1,54 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] magit-todos: fix build by providing git as input.
-Date: Mon, 03 Sep 2018 18:24:14 +0000
-Message-ID: <45999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] magit-todos: fix build by providing git as input.
+Date: Mon, 03 Sep 2018 18:24:15 +0000
+Message-ID: <45999.patch.194a1f9bbcf8@nixpkgs.nixlore.dev>
+In-Reply-To: <45999@nixpkgs.nixlore.dev>
+References: <45999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45999/commits/194a1f9bbcf8668b1413e63f535498f176ee902c
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 magit-todos requires git during builds. Fixes #45868.
-
-###### Motivation for this change
-
-magit-todos build fails because git is required at build time.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/emacs-modes/melpa-packages.nix    | 6 ++++++
+ .../editors/emacs-modes/melpa-stable-packages.nix           | 6 ++++++
+ 2 files changed, 12 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45999
-base-commit: 9d1bd7c8806366b299d32e40cf8545b07da901bd
+diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+index bec845b815ce..addae2674684 100644
+--- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+@@ -146,6 +146,12 @@ self:
+           (attrs.nativeBuildInputs or []) ++ [ external.git ];
+       });
+ 
++      magit-todos = super.magit-todos.overrideAttrs (attrs: {
++        # searches for Git at build time
++        nativeBuildInputs =
++          (attrs.nativeBuildInputs or []) ++ [ external.git ];
++      });
++
+       # missing OCaml
+       merlin = markBroken super.merlin;
+ 
+diff --git a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
+index 61086b96230e..98927cbd9873 100644
+--- a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
++++ b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
+@@ -151,6 +151,12 @@ self:
+             (attrs.nativeBuildInputs or []) ++ [ external.git ];
+         });
+ 
++      magit-todos = super.magit-todos.overrideAttrs (attrs: {
++        # searches for Git at build time
++        nativeBuildInputs =
++          (attrs.nativeBuildInputs or []) ++ [ external.git ];
++      });
++
+       # missing OCaml
+       merlin = markBroken super.merlin;
+ 
