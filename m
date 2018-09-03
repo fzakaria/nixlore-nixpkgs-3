@@ -1,38 +1,32 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pirate-get: 0.3.1 -> 0.3.2
-Date: Mon, 03 Sep 2018 12:28:02 +0000
-Message-ID: <45975.patch.cd0403982ee1@nixpkgs.nixlore.dev>
-In-Reply-To: <45975@nixpkgs.nixlore.dev>
-References: <45975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] imv: 2.1.3 -> 3.0.0
+Date: Mon, 03 Sep 2018 12:29:57 +0000
+Message-ID: <45976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45975/commits/cd0403982ee1c568e799a7194d074e1bb790dbdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45976
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/pirate-get/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Version bump
 
-diff --git a/pkgs/tools/networking/pirate-get/default.nix b/pkgs/tools/networking/pirate-get/default.nix
-index 5258d53a18ae..3acf625fd00b 100644
---- a/pkgs/tools/networking/pirate-get/default.nix
-+++ b/pkgs/tools/networking/pirate-get/default.nix
-@@ -4,13 +4,13 @@ with python3Packages;
- 
- buildPythonApplication rec {
-   pname = "pirate-get";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   doCheck = false;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "9d7cc4b15dd8c6a82f9e03a666372e38613ccafdc846ad4c1226ba936beea68d";
-+    sha256 = "1iirip12zrxm2nqsib5wfqqnlfmhh432y3kkyih9crk4q2p914df";
-   };
- 
-   propagatedBuildInputs = [ colorama veryprettytable beautifulsoup4 pyperclip ];
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change
+- [x] Tested compilation of all pkgs that depend on this change (none)
+- [x] Tested execution of all binary files
+- [x] Determined the impact on package closure size (1.1x)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45976
+base-commit: 8d7439eb19892bb91653fb597398b30828d7d8da
