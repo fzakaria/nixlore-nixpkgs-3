@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.5.0 -> 1.5.1
-Date: Mon, 03 Sep 2018 18:19:01 +0000
-Message-ID: <45968.c418172691@nixpkgs.nixlore.dev>
-In-Reply-To: <45968@nixpkgs.nixlore.dev>
-References: <45968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Various build fixes
+Date: Mon, 03 Sep 2018 18:19:02 +0000
+Message-ID: <45967.c418172697@nixpkgs.nixlore.dev>
+In-Reply-To: <45967@nixpkgs.nixlore.dev>
+References: <45967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45968#issuecomment-418172691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45967#issuecomment-418172697
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45968&attempt_id=086e15da-2e57-4e46-9b90-fe1b6861601f)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45967&attempt_id=8e4909a9-8c2e-4bc8-bcd2-0879dfa06d31)
 
-Attempted: gitea
+Attempted: imgcat, photoflow, sayonara
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: valadoc, SkypeExport, amule, xfce4-13.xfce4-mixer
 
 Partial log (click to expand)
 ```
-checking for references to /build in /nix/store/0cj7l9rl1qssjck1djqf1w5cc4l3c3gv-gitea-1.5.1-bin...
-shrinking RPATHs of ELF executables and libraries in /nix/store/q55bf9rlxylgc19jammawpk6gsh98vgb-gitea-1.5.1
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/q55bf9rlxylgc19jammawpk6gsh98vgb-gitea-1.5.1
-checking for references to /build in /nix/store/q55bf9rlxylgc19jammawpk6gsh98vgb-gitea-1.5.1...
-shrinking RPATHs of ELF executables and libraries in /nix/store/1gd6ga0j6wzx993cyw5fmbagy3n752gk-gitea-1.5.1-data
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/1gd6ga0j6wzx993cyw5fmbagy3n752gk-gitea-1.5.1-data
-checking for references to /build in /nix/store/1gd6ga0j6wzx993cyw5fmbagy3n752gk-gitea-1.5.1-data...
-/nix/store/0cj7l9rl1qssjck1djqf1w5cc4l3c3gv-gitea-1.5.1-bin
+  /nix/store/8xgahdxgi031di7pwd2b5hz436qlk2xx-cmake-3.11.2/share/cmake-3.11/Modules/FindPackageHandleStandardArgs.cmake:378 (_FPHSA_FAILURE_MESSAGE)
+  cmake/modules/FindMacIntegration.cmake:27 (find_package_handle_standard_args)
+  CMakeLists.txt:121 (find_package)
+
+
+-- Configuring incomplete, errors occurred!
+See also "/tmp/nix-build-photoflow-unstable-2018-08-28.drv-0/source/build/CMakeFiles/CMakeOutput.log".
+See also "/tmp/nix-build-photoflow-unstable-2018-08-28.drv-0/source/build/CMakeFiles/CMakeError.log".
+builder for '/nix/store/qsg0mmm0ggfcsjzpgfv0i8ybb4bm66lf-photoflow-unstable-2018-08-28.drv' failed with exit code 1
+error: build of '/nix/store/n6w6b411v02jx5vjfvwzbpk0y3q0vgy1-sayonara-player-1.1.1-git1-20180828.drv', '/nix/store/qsg0mmm0ggfcsjzpgfv0i8ybb4bm66lf-photoflow-unstable-2018-08-28.drv' failed
 ```
