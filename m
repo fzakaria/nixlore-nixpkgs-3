@@ -1,15 +1,26 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5dxcb-plugin: init at 1.1.11
-Date: Mon, 03 Sep 2018 10:16:52 +0000
-Message-ID: <45966.c418070007@nixpkgs.nixlore.dev>
-In-Reply-To: <45966@nixpkgs.nixlore.dev>
-References: <45966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Skaware summer 2018 release
+Date: Mon, 03 Sep 2018 10:31:37 +0000
+Message-ID: <45970.rc214643745@nixpkgs.nixlore.dev>
+In-Reply-To: <45970.rc214616731@nixpkgs.nixlore.dev>
+References: <45970@nixpkgs.nixlore.dev> <45970.rc214616731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45966#issuecomment-418070007
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45970#discussion_r214643745
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build deepin.qt5dxcb-plugin
+> diff --git a/pkgs/os-specific/linux/s6-linux-utils/default.nix b/pkgs/os-specific/linux/s6-linux-utils/default.nix
+> @@ -28,16 +23,10 @@ in stdenv.mkDerivation rec {
+>    ];
+>  
+>    postInstall = ''
+> -    mkdir -p $doc/share/doc/s6-networking/
+> -    mv doc $doc/share/doc/s6-networking/html
+> -  '';
+> +    # remove all s6 executables from build directory
+> +    rm $(find -name "s6-*" -type f -mindepth 1 -maxdepth 1 -executable)
+
+I don’t know if it’s a common problem, other builds don’t register when new files are added. I strongly suspect it, since many (many!) packages don’t copy documentation, READMEs, or even manpages to their outputs.
