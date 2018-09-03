@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone: 1.42 -> 1.43
-Date: Mon, 03 Sep 2018 20:45:03 +0000
-Message-ID: <46009.c418190620@nixpkgs.nixlore.dev>
-In-Reply-To: <46009@nixpkgs.nixlore.dev>
-References: <46009@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/20] Cleanup homepage links
+Date: Mon, 03 Sep 2018 20:47:35 +0000
+Message-ID: <46011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46009#issuecomment-418190620
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46011
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46009&attempt_id=667adc69-2603-4700-99c2-2440cf545ca3)
+###### Motivation for this change
+Update dead homepage meta data with dead links. Added some license on the fly.
 
-Attempted: rclone
+###### Things done
 
-Partial log (click to expand)
-```
-building
-no Makefile, doing nothing
-installing
-Building Go cmd/dist using /nix/store/29gizw0x73zc6zwgpxsiqcgid7sq57wx-go-bootstrap/share/go.
-# _/nix/store/mm8wbc2ybpzy7azlxylv3wsl0c65hj6k-go-1.11/share/go/src/cmd/dist
-2018/09/03 20:45:02 Invalid GOARM value. Must be 5, 6, or 7.
-builder for '/nix/store/w0i02n2imx2wgifv6nqmhbhgz07fvp24-go-1.11.drv' failed with exit code 2
-cannot build derivation '/nix/store/mwfnrw7y2cdqx46z4b5qkcyw81nd71wl-govers-20150109-3b5f175.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/j02d173lph7kwg2fb6fvyn7w9mjdqvaq-rclone-1.43.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/j02d173lph7kwg2fb6fvyn7w9mjdqvaq-rclone-1.43.drv' failed
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46011
+base-commit: 8954c1f71919af8fe9eeae966aa1e8861cc4de5c
