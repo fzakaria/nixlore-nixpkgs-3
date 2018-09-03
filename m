@@ -1,19 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swift: 4.1 -> 4.1.3
-Date: Mon, 03 Sep 2018 20:00:04 +0000
-Message-ID: <45777.r151868551@nixpkgs.nixlore.dev>
-In-Reply-To: <45777@nixpkgs.nixlore.dev>
-References: <45777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gede: 2.6.1 -> 2.10.9
+Date: Mon, 03 Sep 2018 20:00:34 +0000
+Message-ID: <45995.c418185443@nixpkgs.nixlore.dev>
+In-Reply-To: <45995@nixpkgs.nixlore.dev>
+References: <45995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45777#pullrequestreview-151868551
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45995#issuecomment-418185443
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45995&attempt_id=1f44b5cd-0c68-4179-ba1f-345ae986df02)
 
-Swift itself works for me!
+Attempted: gede
 
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+Partial log (click to expand)
+```
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/adz2wzz3nc0avcn9gyaxp1gyhcv4k91i-gede-2.10.9
+shrinking /nix/store/adz2wzz3nc0avcn9gyaxp1gyhcv4k91i-gede-2.10.9/bin/.gede-wrapped
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/adz2wzz3nc0avcn9gyaxp1gyhcv4k91i-gede-2.10.9/bin
+patching script interpreter paths in /nix/store/adz2wzz3nc0avcn9gyaxp1gyhcv4k91i-gede-2.10.9
+checking for references to /build in /nix/store/adz2wzz3nc0avcn9gyaxp1gyhcv4k91i-gede-2.10.9...
+postPatchMkspecs
+/nix/store/adz2wzz3nc0avcn9gyaxp1gyhcv4k91i-gede-2.10.9
+```
