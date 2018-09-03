@@ -1,37 +1,31 @@
-From: "Urban Skudnik" <urban.skudnik@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] backblaze-b2: Fix autocompletion support
-Date: Mon, 03 Sep 2018 19:06:09 +0000
-Message-ID: <46004.patch.b86306236767@nixpkgs.nixlore.dev>
-In-Reply-To: <46004@nixpkgs.nixlore.dev>
-References: <46004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: Mark as broken on aarch64
+Date: Mon, 03 Sep 2018 19:09:08 +0000
+Message-ID: <46002.c418179073@nixpkgs.nixlore.dev>
+In-Reply-To: <46002@nixpkgs.nixlore.dev>
+References: <46002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46004/commits/b86306236767c007b56b00f5a255ce4b08b1dd37
-X-GitHub-Login: uskudnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46002#issuecomment-418179073
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backblaze v1.3.6 incorporates[1] a fix[2] for autocompletion that replaced
-`have` function with `_have`. The postInstall hook therefore needs
-to be updated to replace `_have`.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46002&attempt_id=53561129-1dfa-4654-a13d-a726b616d564)
 
-[1] https://github.com/Backblaze/B2_Command_Line_Tool#136-august-21-2018
-[2] https://github.com/Backblaze/B2_Command_Line_Tool/pull/497
----
- pkgs/development/tools/backblaze-b2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Attempted: gitea
 
-diff --git a/pkgs/development/tools/backblaze-b2/default.nix b/pkgs/development/tools/backblaze-b2/default.nix
-index 6b133d959ccb..79041b055579 100644
---- a/pkgs/development/tools/backblaze-b2/default.nix
-+++ b/pkgs/development/tools/backblaze-b2/default.nix
-@@ -33,7 +33,7 @@ buildPythonApplication rec {
-   postInstall = ''
-     mv "$out/bin/b2" "$out/bin/backblaze-b2"
- 
--    sed 's/^have b2 \&\&$/_have backblaze-b2 \&\&/'  -i contrib/bash_completion/b2
-+    sed 's/^_have b2 \&\&$/_have backblaze-b2 \&\&/'  -i contrib/bash_completion/b2
-     sed 's/^\(complete -F _b2\) b2/\1 backblaze-b2/' -i contrib/bash_completion/b2
- 
-     mkdir -p "$out/etc/bash_completion.d"
+Partial log (click to expand)
+```
+checking for references to /build in /nix/store/0cj7l9rl1qssjck1djqf1w5cc4l3c3gv-gitea-1.5.1-bin...
+shrinking RPATHs of ELF executables and libraries in /nix/store/q55bf9rlxylgc19jammawpk6gsh98vgb-gitea-1.5.1
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/q55bf9rlxylgc19jammawpk6gsh98vgb-gitea-1.5.1
+checking for references to /build in /nix/store/q55bf9rlxylgc19jammawpk6gsh98vgb-gitea-1.5.1...
+shrinking RPATHs of ELF executables and libraries in /nix/store/1gd6ga0j6wzx993cyw5fmbagy3n752gk-gitea-1.5.1-data
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/1gd6ga0j6wzx993cyw5fmbagy3n752gk-gitea-1.5.1-data
+checking for references to /build in /nix/store/1gd6ga0j6wzx993cyw5fmbagy3n752gk-gitea-1.5.1-data...
+/nix/store/0cj7l9rl1qssjck1djqf1w5cc4l3c3gv-gitea-1.5.1-bin
+```
