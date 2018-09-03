@@ -1,67 +1,67 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python.pkgs.jaraco_text: 1.7 -> 1.10.1
-Date: Mon, 03 Sep 2018 00:26:12 +0000
-Message-ID: <45964.patch.7cd2bf48f78b@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python.pkgs.jaraco_logging: 1.5 -> 1.5.2
+Date: Mon, 03 Sep 2018 00:26:13 +0000
+Message-ID: <45964.patch.9bc1b13983ae@nixpkgs.nixlore.dev>
 In-Reply-To: <45964@nixpkgs.nixlore.dev>
 References: <45964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45964/commits/7cd2bf48f78bd8465c884f39e6a87c3cb4bfffae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45964/commits/9bc1b13983ae8da91295c00714a9dd40203e45bc
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jaraco_text/default.nix       | 14 ++++++++++++++
+ .../python-modules/jaraco_logging/default.nix    | 14 ++++++++++++++
  pkgs/top-level/python-packages.nix               | 16 +---------------
  2 files changed, 15 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/jaraco_text/default.nix
+ create mode 100644 pkgs/development/python-modules/jaraco_logging/default.nix
 
-diff --git a/pkgs/development/python-modules/jaraco_text/default.nix b/pkgs/development/python-modules/jaraco_text/default.nix
+diff --git a/pkgs/development/python-modules/jaraco_logging/default.nix b/pkgs/development/python-modules/jaraco_logging/default.nix
 new file mode 100644
-index 000000000000..01309e0c4d92
+index 000000000000..2aeb0dc3fa40
 --- /dev/null
-+++ b/pkgs/development/python-modules/jaraco_text/default.nix
++++ b/pkgs/development/python-modules/jaraco_logging/default.nix
 @@ -0,0 +1,14 @@
 +{ buildPythonPackage, fetchPypi, setuptools_scm
-+, jaraco_functools, jaraco_collections }:
++, tempora, six }:
 +
 +buildPythonPackage rec {
-+  pname = "jaraco.text";
-+  version = "1.10.1";
++  pname = "jaraco.logging";
++  version = "1.5.2";
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "07ccc0zc28sb1kyfyviw3n8f581qynrshqvqg1xsp4gkf1m2ibhh";
++    sha256 = "199pgwx9ziab3gxg6p0c24z8dp3bjpsvvshnmlph9zjsssq0xc93";
 +  };
 +  doCheck = false;
-+  buildInputs =[ setuptools_scm ];
-+  propagatedBuildInputs = [ jaraco_functools jaraco_collections ];
++  buildInputs = [ setuptools_scm ];
++  propagatedBuildInputs = [ tempora six ];
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4bfcf8871629..93bf55127ac4 100644
+index 93bf55127ac4..ba9dcb0868ed 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17014,21 +17014,7 @@ EOF
-     propagatedBuildInputs = with self; [ tempora six ];
+@@ -16998,21 +16998,7 @@ EOF
+     ];
    };
  
--  jaraco_text = buildPythonPackage rec {
--    name = "jaraco.text-${version}";
--    version = "1.7";
+-  jaraco_logging = buildPythonPackage rec {
+-    name = "jaraco.logging-${version}";
+-    version = "1.5";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/j/jaraco.text/${name}.tar.gz";
--      sha256 = "07ccc0zc28sb1kyfyviw3n8f581qynrshqvqg1xsp4gkf1m2ibhh";
+-      url = "mirror://pypi/j/jaraco.logging/${name}.tar.gz";
+-      sha256 = "1lvw9zphiymiiar47kd0x0dbc9x2jks8w1kirg3ff8nd80k95j05";
 -    };
 -
 -    doCheck = false;
 -
 -    buildInputs = with self; [ setuptools_scm ];
 -
--    propagatedBuildInputs = with self; [ jaraco_functools jaraco_collections ];
+-    propagatedBuildInputs = with self; [ tempora six ];
 -  };
-+  jaraco_text = callPackage ../development/python-modules/jaraco_text { };
++  jaraco_logging = callPackage ../development/python-modules/jaraco_logging { };
  
-   jaraco_collections = callPackage ../development/python-modules/jaraco_collections { };
+   jaraco_text = callPackage ../development/python-modules/jaraco_text { };
  
