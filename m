@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vowpalwabbit: fix build against boost-python.
+Subject: Re: [PATCH 0/1] Keras: fix build by updating expected dependencies.
 Date: Mon, 03 Sep 2018 18:26:15 +0000
-Message-ID: <45987.c418173593@nixpkgs.nixlore.dev>
-In-Reply-To: <45987@nixpkgs.nixlore.dev>
-References: <45987@nixpkgs.nixlore.dev>
+Message-ID: <45992.c418173592@nixpkgs.nixlore.dev>
+In-Reply-To: <45992@nixpkgs.nixlore.dev>
+References: <45992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45987#issuecomment-418173593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45992#issuecomment-418173592
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45987&attempt_id=5ad2d518-3a62-4bad-b4b5-ef9773841493)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45992&attempt_id=9d7efa7b-91be-4d4f-9d4b-7954b99e1efa)
 
-Attempted: python2Packages.vowpalwabbit, python3Packages.vowpalwabbit
+Attempted: python3.pkgs.Keras
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/4jqjjk5cdcs6psha5wrpb41xn0fqxryf-python3.6-vowpalwabbit-8.5.0
-shrinking /nix/store/4jqjjk5cdcs6psha5wrpb41xn0fqxryf-python3.6-vowpalwabbit-8.5.0/lib/python3.6/site-packages/pylibvw.cpython-36m-x86_64-linux-gnu.so
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4jqjjk5cdcs6psha5wrpb41xn0fqxryf-python3.6-vowpalwabbit-8.5.0/lib
-patching script interpreter paths in /nix/store/4jqjjk5cdcs6psha5wrpb41xn0fqxryf-python3.6-vowpalwabbit-8.5.0
-checking for references to /build in /nix/store/4jqjjk5cdcs6psha5wrpb41xn0fqxryf-python3.6-vowpalwabbit-8.5.0...
-running install tests
-running check
-/nix/store/n6qm2ygsvb25nr7rmsq6rpkmhs6cvxfp-python2.7-vowpalwabbit-8.5.0
-/nix/store/4jqjjk5cdcs6psha5wrpb41xn0fqxryf-python3.6-vowpalwabbit-8.5.0
+Installing collected packages: Keras
+Successfully installed Keras-2.2.2
+/build/Keras-2.2.2
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/sdy0i28s1gcm68v843dmq2pbpvwm3444-python3.6-Keras-2.2.2
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/sdy0i28s1gcm68v843dmq2pbpvwm3444-python3.6-Keras-2.2.2/lib
+patching script interpreter paths in /nix/store/sdy0i28s1gcm68v843dmq2pbpvwm3444-python3.6-Keras-2.2.2
+checking for references to /build in /nix/store/sdy0i28s1gcm68v843dmq2pbpvwm3444-python3.6-Keras-2.2.2...
+/nix/store/sdy0i28s1gcm68v843dmq2pbpvwm3444-python3.6-Keras-2.2.2
 ```
