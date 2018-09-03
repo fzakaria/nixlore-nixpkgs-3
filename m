@@ -1,20 +1,34 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gconf: re-add as a pointer to the removal PR
-Date: Mon, 03 Sep 2018 18:09:01 +0000
-Message-ID: <45571.c418171472@nixpkgs.nixlore.dev>
-In-Reply-To: <45571@nixpkgs.nixlore.dev>
-References: <45571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: initrd/luks: make uuid specified devices discoverable
+Date: Mon, 03 Sep 2018 18:18:12 +0000
+Message-ID: <45998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45571#issuecomment-418171472
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45998
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bah, this breaks building `gnome3` attribute set:
+###### Motivation for this change
 
-```
-$ nix-build -A gnome3
-error: gconf is deprecated since 2009 and has been removed from the package set. Use gnome2.GConf instead. For more details see https://github.com/NixOS/nixpkgs/pull/43268
-```
+Previously it was possible to use uuid specifiers in ```encrypted.blkDev="UUID=XXXXXXXX-YYY-..."```. Perhaps it was by accident and not design but this ability was recently lost. This PR makes the system initrd accept resolvable UUIDs for encrypted block devices.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45998
+base-commit: 9d1bd7c8806366b299d32e40cf8545b07da901bd
