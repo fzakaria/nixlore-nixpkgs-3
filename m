@@ -1,30 +1,35 @@
-From: "Francesco Gazzetta" <fgaz@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos docs: system restart to apply containers nat
-Date: Mon, 03 Sep 2018 12:44:58 +0000
-Message-ID: <45978.patch.25a14fc261b0@nixpkgs.nixlore.dev>
-In-Reply-To: <45978@nixpkgs.nixlore.dev>
-References: <45978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dotnet-sdk: 2.1.302 -> 2.1.401
+Date: Mon, 03 Sep 2018 12:53:00 +0000
+Message-ID: <45979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45978/commits/25a14fc261b0ffd5a4b157c5f663d025913fc3b5
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45979
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/administration/container-networking.xml | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/doc/manual/administration/container-networking.xml b/nixos/doc/manual/administration/container-networking.xml
-index 4b977d1d82eb..8aca329c8f1f 100644
---- a/nixos/doc/manual/administration/container-networking.xml
-+++ b/nixos/doc/manual/administration/container-networking.xml
-@@ -52,4 +52,7 @@ $ ping -c1 10.233.4.2
- networking.networkmanager.unmanaged = [ "interface-name:ve-*" ];
- </programlisting>
-  </para>
-+ <para>
-+  You may need to restart your system for the changes to take effect.
-+ </para>
- </section>
+Fix version of dotnet-sdk released, this is required for some newer packages.
+I have changed `sha256` to `sha512`, since it ca be copy pasted from the website directly.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45979
+base-commit: 0a5b8ef8c4661580959e792c4e6b2135233f9cd7
