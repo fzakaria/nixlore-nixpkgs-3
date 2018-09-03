@@ -1,35 +1,38 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "Herman Fries" <h.fries@nyris.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dotnet-sdk: 2.1.302 -> 2.1.401
-Date: Mon, 03 Sep 2018 12:53:00 +0000
-Message-ID: <45979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dotnet-sdk: 2.1.302 -> 2.1.401
+Date: Mon, 03 Sep 2018 12:53:01 +0000
+Message-ID: <45979.patch.b30826a04a33@nixpkgs.nixlore.dev>
+In-Reply-To: <45979@nixpkgs.nixlore.dev>
+References: <45979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45979/commits/b30826a04a33cc750acbc6005b4f74c43e1b6470
 X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix version of dotnet-sdk released, this is required for some newer packages.
-I have changed `sha256` to `sha512`, since it ca be copy pasted from the website directly.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/dotnet/sdk/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45979
-base-commit: 0a5b8ef8c4661580959e792c4e6b2135233f9cd7
+diff --git a/pkgs/development/compilers/dotnet/sdk/default.nix b/pkgs/development/compilers/dotnet/sdk/default.nix
+index 50057f91e804..0e28e041cc5d 100644
+--- a/pkgs/development/compilers/dotnet/sdk/default.nix
++++ b/pkgs/development/compilers/dotnet/sdk/default.nix
+@@ -12,12 +12,13 @@ let
+   rpath = stdenv.lib.makeLibraryPath [ stdenv.cc.cc libunwind libuuid icu openssl zlib curl ];
+ in
+   stdenv.mkDerivation rec {
+-    version = "2.1.302";
++    version = "2.1.401";
+     name = "dotnet-sdk-${version}";
+ 
+     src = fetchurl {
+       url = "https://dotnetcli.azureedge.net/dotnet/Sdk/${version}/dotnet-sdk-${version}-linux-x64.tar.gz";
+-      sha256 = "1a8z9q69cd9a33j7fr7907abm5z4qiivw5k379cgsjmmvxwyvjia";
++      # use sha512 from the download page
++      sha512 = "639f9f68f225246d9cce798d72d011f65c7eda0d775914d1394df050bddf93e2886555f5eed85a75d6c72e9063a54d8aa053c64c326c683b94e9e0a0570e5654";
+     };
+ 
+     unpackPhase = "tar xvzf $src";
