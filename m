@@ -1,30 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage, fetchcargo: optionally use the real config from cargo vendor
-Date: Mon, 03 Sep 2018 08:24:15 +0000
-Message-ID: <45889.rc214609644@nixpkgs.nixlore.dev>
-In-Reply-To: <45889.patch.c90de4c48d0d@nixpkgs.nixlore.dev>
-References: <45889@nixpkgs.nixlore.dev> <45889.patch.c90de4c48d0d@nixpkgs.nixlore.dev>
+Subject: Re: Some applications are missing icons in gnome-shell activity and dock (not reproducible in a fresh account)
+Date: Mon, 03 Sep 2018 08:26:39 +0000
+Message-ID: <45935.c418040145@nixpkgs.nixlore.dev>
+In-Reply-To: <45935@nixpkgs.nixlore.dev>
+References: <45935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45889#discussion_r214609644
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45935#issuecomment-418040145
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-> @@ -61,14 +68,19 @@ in stdenv.mkDerivation (args // {
-> [...]
-> -      replace-with = 'vendored-sources'
-> -
-> -      [source.vendored-sources]
-> -      directory = '$(pwd)/$cargoDepsCopy'
-> -    EOF
-> +  '' + (if useRealVendorConfig then ''
-> +      sed "s|directory = \".*\"|directory = \"$(pwd)/$cargoDepsCopy\"|g" \
-> +        "$(pwd)/$cargoDepsCopy/.cargo/config" > .cargo/config
+It seems that my icons are in place:
+```shellSession
+$ ls /nix/store/*-vlc-*/share/icons/hicolor/*/apps/*.png
+/nix/store/bjh7z6mcx1jhgmdfn72gp70j049cw6b3-vlc-3.0.3/share/icons/hicolor/128x128/apps/vlc-kb.png
+/nix/store/bjh7z6mcx1jhgmdfn72gp70j049cw6b3-vlc-3.0.3/share/icons/hicolor/128x128/apps/vlc.png
+/nix/store/bjh7z6mcx1jhgmdfn72gp70j049cw6b3-vlc-3.0.3/share/icons/hicolor/128x128/apps/vlc-xmas.png
+/nix/store/bjh7z6mcx1jhgmdfn72gp70j049cw6b3-vlc-3.0.3/share/icons/hicolor/16x16/apps/vlc.png
+/nix/store/bjh7z6mcx1jhgmdfn72gp70j049cw6b3-vlc-3.0.3/share/icons/hicolor/256x256/apps/vlc.png
+/nix/store/bjh7z6mcx1jhgmdfn72gp70j049cw6b3-vlc-3.0.3/share/icons/hicolor/32x32/apps/vlc.png
+/nix/store/bjh7z6mcx1jhgmdfn72gp70j049cw6b3-vlc-3.0.3/share/icons/hicolor/48x48/apps/vlc.png
+/nix/store/bjh7z6mcx1jhgmdfn72gp70j049cw6b3-vlc-3.0.3/share/icons/hicolor/48x48/apps/vlc-xmas.png
+```
 
-Not that someone tried this before and there the idea was to enable it by [default](https://github.com/NixOS/nixpkgs/pull/34034).
-I have a better feeling if we only do this on a subset on packages like this pull request does, since the output of `cargo-vendor` can still change in future.
+@jtojnar, could you suggest me some documentation or explain how icon lookup works in GNOME Shell, so that i could try to trace where it breaks?
 
-Can you also add a check to read the generated configuration of `cargo-vendor` and emits an error if the it contains git repositories but `useRealVendorConfig` is not enabled?
+By the way, from which directory did you execute this line?
+```ShellSession
+$ find $(nix-build -A chromium)/share/icons -follow -name chromium.png
+```
