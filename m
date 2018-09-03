@@ -1,15 +1,16 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Various build fixes
-Date: Mon, 03 Sep 2018 18:27:43 +0000
-Message-ID: <45967.c418173774@nixpkgs.nixlore.dev>
-In-Reply-To: <45967@nixpkgs.nixlore.dev>
-References: <45967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.5.0 -> 1.5.1
+Date: Mon, 03 Sep 2018 18:29:18 +0000
+Message-ID: <45968.c418173972@nixpkgs.nixlore.dev>
+In-Reply-To: <45968@nixpkgs.nixlore.dev>
+References: <45968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45967#issuecomment-418173774
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45968#issuecomment-418173972
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should probably restrict the platforms on the ones that failed on darwin right?
+actuall ofborg hit a github abuse detection mechanism because it posted too many comments :smile: 
+aarch64 failure is unrelated, has been there before.
