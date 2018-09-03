@@ -1,27 +1,33 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/kubernetes: Module refactor
-Date: Mon, 03 Sep 2018 13:00:41 +0000
-Message-ID: <45670.rc214682559@nixpkgs.nixlore.dev>
-In-Reply-To: <45670.rc214551092@nixpkgs.nixlore.dev>
-References: <45670@nixpkgs.nixlore.dev> <45670.rc214551092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Vapoursynth updates
+Date: Mon, 03 Sep 2018 13:12:07 +0000
+Message-ID: <45982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45670#discussion_r214682559
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45982
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/kubernetes/base.nix b/nixos/tests/kubernetes/base.nix
-> @@ -42,34 +46,27 @@ let
-> [...]
-> -                ETCDCTL_CA_FILE = "${certs.worker}/ca.pem";
-> -                ETCDCTL_PEERS = "https://etcd.${domain}:2379";
-> -              };
-> +              environment.systemPackages = [ kubectl ];
->                services.flannel.iface = "eth1";
-> -              services.kubernetes.apiserver.advertiseAddress = master.ip;
-> +              services.kubernetes = {
-> +                featureGates = ["AllAlpha"];
+###### Motivation for this change
+Version bumps
 
-Removed in https://github.com/NixOS/nixpkgs/pull/45670/commits/b6ea77f764b00cedd4e7783ccb9b0a87793d1b72 . Some remnant from the days where the test depended on alpha features, I guess. It doesn't anymore.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change
+- [x] Tested compilation of all pkgs that depend on this change (mpv)
+- [x] Tested execution of all binary files
+- [ ] Determined the impact on package closure size
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45982
+base-commit: 0a5b8ef8c4661580959e792c4e6b2135233f9cd7
