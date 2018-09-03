@@ -1,16 +1,24 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.09] Revert "arrow-cpp: 0.9.0 -> 0.10.0"
-Date: Mon, 03 Sep 2018 15:28:24 +0000
-Message-ID: <45991.c418145649@nixpkgs.nixlore.dev>
-In-Reply-To: <45991@nixpkgs.nixlore.dev>
-References: <45991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: Dont use obsolete platform aliases
+Date: Mon, 03 Sep 2018 15:42:40 +0000
+Message-ID: <45820.c418148588@nixpkgs.nixlore.dev>
+In-Reply-To: <45820@nixpkgs.nixlore.dev>
+References: <45820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45991#issuecomment-418145649
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45820#issuecomment-418148588
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Check if there is any remaining issues:
-@GrahamcOfBorg build arrow-cpp python2Packages.pyarrow python3Packages.pyarrow parquet-cpp
+Yes, this breaks stuff.  Have you noticed the windows builds on Hydra?  Before:
+```
+$ nix eval -f pkgs/top-level/release-cross.nix crossMingw32.boehmgc.x86_64-linux.system
+"x86_64-linux"
+```
+After:
+```
+$ nix eval -f pkgs/top-level/release-cross.nix crossMingw32.boehmgc.x86_64-linux.system
+"i686-windows"
+```
