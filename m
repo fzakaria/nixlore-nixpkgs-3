@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uefitool: init at 0.25.1
-Date: Sun, 02 Sep 2018 23:43:00 +0000
-Message-ID: <45963.c417968062@nixpkgs.nixlore.dev>
-In-Reply-To: <45963@nixpkgs.nixlore.dev>
-References: <45963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] python.pkgs.irc: 14.2.2 -> 16.4
+Date: Mon, 03 Sep 2018 00:26:06 +0000
+Message-ID: <45964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45963#issuecomment-417968062
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45964
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45963&attempt_id=25fd9d5f-6ae4-4a88-aaf3-3aa11ba87b3a)
+###### Motivation for this change
 
-Attempted: uefitool
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/57y410c2q62ix6dvm3m8algjj26f9hli-UEFITool-0.25.1
-shrinking /nix/store/57y410c2q62ix6dvm3m8algjj26f9hli-UEFITool-0.25.1/bin/UEFIReplace
-shrinking /nix/store/57y410c2q62ix6dvm3m8algjj26f9hli-UEFITool-0.25.1/bin/UEFIPatch
-shrinking /nix/store/57y410c2q62ix6dvm3m8algjj26f9hli-UEFITool-0.25.1/bin/UEFITool
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/57y410c2q62ix6dvm3m8algjj26f9hli-UEFITool-0.25.1/bin
-patching script interpreter paths in /nix/store/57y410c2q62ix6dvm3m8algjj26f9hli-UEFITool-0.25.1
-checking for references to /build in /nix/store/57y410c2q62ix6dvm3m8algjj26f9hli-UEFITool-0.25.1...
-postPatchMkspecs
-/nix/store/57y410c2q62ix6dvm3m8algjj26f9hli-UEFITool-0.25.1
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45964
+base-commit: 347638ccfee74c06cae53983ea741d39d1efc032
