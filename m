@@ -1,36 +1,65 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] 18.03/microcode
-Date: Mon, 03 Sep 2018 22:30:11 +0000
-Message-ID: <46018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] uicode-tool: init at 2.3.1
+Date: Mon, 03 Sep 2018 22:30:12 +0000
+Message-ID: <46018.patch.797657a0b636@nixpkgs.nixlore.dev>
+In-Reply-To: <46018@nixpkgs.nixlore.dev>
+References: <46018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46018/commits/797657a0b6364b5cfba219e514ffa9c3d915c750
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport from #45101.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/cc @Moredread @peterhoeg
-
+(cherry picked from commit fda7df678ddc0f8c99eb25649c40014fc316b45d)
 ---
+ .../linux/microcode/iucode-tool.nix           | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/microcode/iucode-tool.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46018
-base-commit: f82b65bd3eb0774bae6c2b645e3b0afefca0edbd
+diff --git a/pkgs/os-specific/linux/microcode/iucode-tool.nix b/pkgs/os-specific/linux/microcode/iucode-tool.nix
+new file mode 100644
+index 000000000000..485272b1401b
+--- /dev/null
++++ b/pkgs/os-specific/linux/microcode/iucode-tool.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchFromGitLab, autoreconfHook }:
++
++stdenv.mkDerivation rec {
++  name = "iucode-tool-${version}";
++  version = "2.3.1";
++
++  src = fetchFromGitLab {
++    owner  = "iucode-tool";
++    repo   = "iucode-tool";
++    rev    = "v${version}";
++    sha256 = "04dlisw87dd3q3hhmkqc5dd58cp22fzx3rzah7pvcyij135yjc3a";
++  };
++
++  nativeBuildInputs = [ autoreconfHook ];
++
++  enableParallelBuilding = true;
++
++  meta = with stdenv.lib; {
++    description = "Intel® 64 and IA-32 processor microcode tool";
++    homepage = https://gitlab.com/iucode-tool/iucode-tool;
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ peterhoeg ];
++    platforms = [ "x86_64-linux" "i686-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bfa0012a8a65..bfdcc4dd33d1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12939,6 +12939,8 @@ with pkgs;
+ 
+   microcodeIntel = callPackage ../os-specific/linux/microcode/intel.nix { };
+ 
++  iucode-tool = callPackage ../os-specific/linux/microcode/iucode-tool.nix { };
++
+   inherit (callPackages ../os-specific/linux/apparmor { python = python3; })
+     libapparmor apparmor-utils apparmor-bin-utils apparmor-parser apparmor-pam
+     apparmor-profiles apparmor-kernel-patches;
