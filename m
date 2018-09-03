@@ -1,32 +1,46 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ddcutil: 0.9.1 -> 0.9.2
-Date: Mon, 03 Sep 2018 12:37:27 +0000
-Message-ID: <45977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ddcutil: 0.9.1 -> 0.9.2
+Date: Mon, 03 Sep 2018 12:37:28 +0000
+Message-ID: <45977.patch.f3b9c397d373@nixpkgs.nixlore.dev>
+In-Reply-To: <45977@nixpkgs.nixlore.dev>
+References: <45977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45977/commits/f3b9c397d373639fa6051bb416551ed7fd43af17
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change
-- [x] Tested compilation of all pkgs that depend on this change (none)
-- [x] Tested execution of all binary files
-- [x] Determined the impact on package closure size (1.1x)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/ddcutil/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45977
-base-commit: 0a5b8ef8c4661580959e792c4e6b2135233f9cd7
+diff --git a/pkgs/tools/misc/ddcutil/default.nix b/pkgs/tools/misc/ddcutil/default.nix
+index 35c18954bf3f..ec2a2e4b7dd7 100644
+--- a/pkgs/tools/misc/ddcutil/default.nix
++++ b/pkgs/tools/misc/ddcutil/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ddcutil-${version}";
+-  version = "0.9.1";
++  version = "0.9.2";
+ 
+   src = fetchFromGitHub {
+     owner  = "rockowitz";
+     repo   = "ddcutil";
+     rev    = "v${version}";
+-    sha256 = "0chs5bfw4yjnr7brhxxqydybcxdkjv4gnik2s0cvjzcj3bqnz73b";
++    sha256 = "0mpd3j570yyfm9ki5in9i92nzg25ahmdfp2f7yby7xnqiy53zd8w";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
+     homepage    = http://www.ddcutil.com/;
+     description = "Query and change Linux monitor settings using DDC/CI and USB";
+     license     = licenses.gpl2;
++    platforms   = platforms.linux;
+     maintainers = with maintainers; [ rnhmjoj ];
+   };
+ }
