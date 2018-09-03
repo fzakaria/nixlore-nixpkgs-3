@@ -1,48 +1,31 @@
-From: "tv" <tv@krebsco.de>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] urlwatch: 2.13 -> 2.14
-Date: Mon, 03 Sep 2018 14:27:48 +0000
-Message-ID: <45989.patch.e4695c20aeff@nixpkgs.nixlore.dev>
-In-Reply-To: <45989@nixpkgs.nixlore.dev>
-References: <45989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage, fetchcargo: optionally use the real config from cargo vendor
+Date: Mon, 03 Sep 2018 14:43:24 +0000
+Message-ID: <45889.rc214710616@nixpkgs.nixlore.dev>
+In-Reply-To: <45889.rc214609644@nixpkgs.nixlore.dev>
+References: <45889@nixpkgs.nixlore.dev> <45889.rc214609644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45989/commits/e4695c20aeff84fa24efee4719d2f61a23f6ca34
-X-GitHub-Login: 4z3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45889#discussion_r214710616
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/urlwatch/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+> @@ -61,14 +68,19 @@ in stdenv.mkDerivation (args // {
+> [...]
+> -      replace-with = 'vendored-sources'
+> -
+> -      [source.vendored-sources]
+> -      directory = '$(pwd)/$cargoDepsCopy'
+> -    EOF
+> +  '' + (if useRealVendorConfig then ''
+> +      sed "s|directory = \".*\"|directory = \"$(pwd)/$cargoDepsCopy\"|g" \
+> +        "$(pwd)/$cargoDepsCopy/.cargo/config" > .cargo/config
 
-diff --git a/pkgs/tools/networking/urlwatch/default.nix b/pkgs/tools/networking/urlwatch/default.nix
-index ecaf498da42d..850a33db58cf 100644
---- a/pkgs/tools/networking/urlwatch/default.nix
-+++ b/pkgs/tools/networking/urlwatch/default.nix
-@@ -2,21 +2,22 @@
- 
- python3Packages.buildPythonApplication rec {
-   name = "urlwatch-${version}";
--  version = "2.13";
-+  version = "2.14";
- 
-   src = fetchFromGitHub {
-     owner  = "thp";
-     repo   = "urlwatch";
-     rev    = version;
--    sha256 = "0rspb5j02mmb0r2dnfryx7jaczvb22lsnysgrr1l9iag0djcgdf5";
-+    sha256 = "1m7qdh2lk5napncmfnk86dj4wqcahq8y24xnylxa4qlx2ivwkr6b";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
-     appdirs
-     keyring
-+    lxml
-     minidb
--    pyyaml
-     pycodestyle
-+    pyyaml
-     requests
-   ];
- 
+The fact, that there are so many prior issues and PRs about this is annoying. I really should've done my research, sorry for that.
+
+Also, the fact that the output of cargo-vendor can change really did not come to my mind. As you say it, it is clear to me that my PR wouldn't be the good solution I was hoping for, but more of a hack.
+
+I wonder if it would be better to close this PR and open another one, as your proposal really changes the direction where this is going?
