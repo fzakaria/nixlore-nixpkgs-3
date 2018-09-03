@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5dxcb-plugin: init at 1.1.11
-Date: Mon, 03 Sep 2018 18:18:59 +0000
-Message-ID: <45966.c418172680@nixpkgs.nixlore.dev>
-In-Reply-To: <45966@nixpkgs.nixlore.dev>
-References: <45966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.5.0 -> 1.5.1
+Date: Mon, 03 Sep 2018 18:19:00 +0000
+Message-ID: <45968.c418172682@nixpkgs.nixlore.dev>
+In-Reply-To: <45968@nixpkgs.nixlore.dev>
+References: <45968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45966#issuecomment-418172680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45968#issuecomment-418172682
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45966&attempt_id=2204593b-ad2b-42bb-8a3e-982e8d00a6d9)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45968&attempt_id=3a724857-35de-4633-a549-02b5cf86864f)
 
-Attempted: deepin.qt5dxcb-plugin
+Attempted: gitea
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/bjnnym7wzldj0xizjbpj6f0i3kmnyxri-qt5dxcb-plugin-1.1.11
-shrinking /nix/store/bjnnym7wzldj0xizjbpj6f0i3kmnyxri-qt5dxcb-plugin-1.1.11/lib/qt-5.11/plugins/platforms/libdxcb.so
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/bjnnym7wzldj0xizjbpj6f0i3kmnyxri-qt5dxcb-plugin-1.1.11/lib
-patching script interpreter paths in /nix/store/bjnnym7wzldj0xizjbpj6f0i3kmnyxri-qt5dxcb-plugin-1.1.11
-checking for references to /build in /nix/store/bjnnym7wzldj0xizjbpj6f0i3kmnyxri-qt5dxcb-plugin-1.1.11...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/bjnnym7wzldj0xizjbpj6f0i3kmnyxri-qt5dxcb-plugin-1.1.11
+building
+no Makefile, doing nothing
+installing
+Building Go cmd/dist using /nix/store/29gizw0x73zc6zwgpxsiqcgid7sq57wx-go-bootstrap/share/go.
+# _/nix/store/mm8wbc2ybpzy7azlxylv3wsl0c65hj6k-go-1.11/share/go/src/cmd/dist
+2018/09/03 06:17:49 Invalid GOARM value. Must be 5, 6, or 7.
+builder for '/nix/store/w0i02n2imx2wgifv6nqmhbhgz07fvp24-go-1.11.drv' failed with exit code 2
+cannot build derivation '/nix/store/mwfnrw7y2cdqx46z4b5qkcyw81nd71wl-govers-20150109-3b5f175.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/fwmhia60610xnmqk9pg9qg0vf5w4s6va-gitea-1.5.1.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/fwmhia60610xnmqk9pg9qg0vf5w4s6va-gitea-1.5.1.drv' failed
 ```
