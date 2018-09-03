@@ -1,34 +1,63 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] geant4 overhaul
-Date: Mon, 03 Sep 2018 22:51:00 +0000
-Message-ID: <46019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] geant4: refactor cmakeFlags to use lists
+Date: Mon, 03 Sep 2018 22:51:01 +0000
+Message-ID: <46019.patch.d22be10e667d@nixpkgs.nixlore.dev>
+In-Reply-To: <46019@nixpkgs.nixlore.dev>
+References: <46019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46019/commits/d22be10e667d233fe38ae6b8f23dc8505798492b
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update geant4 expression to conform to usual practices used in nixpkgs.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/physics/geant4/default.nix      | 34 +++++++++----------
+ 1 file changed, 16 insertions(+), 18 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46019
-base-commit: 6f91e44b6a7f668f6eadf60e2dc4ed4770d21145
+diff --git a/pkgs/development/libraries/physics/geant4/default.nix b/pkgs/development/libraries/physics/geant4/default.nix
+index 87af069c18a5..8b3166cdea0b 100644
+--- a/pkgs/development/libraries/physics/geant4/default.nix
++++ b/pkgs/development/libraries/physics/geant4/default.nix
+@@ -58,24 +58,22 @@ let
+       inherit version src;
+       name = "geant4-${version}";
+ 
+-      multiThreadingFlag = if multiThreadingCapable then "-DGEANT4_BUILD_MULTITHREADED=${if enableMultiThreading then "ON" else "OFF"}" else "";
+-
+-      cmakeFlags = ''
+-        ${multiThreadingFlag}
+-        -DGEANT4_INSTALL_DATA=OFF
+-        -DGEANT4_USE_GDML=${if enableGDML then "ON" else "OFF"}
+-        -DGEANT4_USE_G3TOG4=${if enableG3toG4 then "ON" else "OFF"}
+-        -DGEANT4_USE_QT=${if enableQT then "ON" else "OFF"}
+-        -DGEANT4_USE_XM=${if enableXM then "ON" else "OFF"}
+-        -DGEANT4_USE_OPENGL_X11=${if enableOpenGLX11 then "ON" else "OFF"}
+-        -DGEANT4_USE_INVENTOR=${if enableInventor then "ON" else "OFF"}
+-        -DGEANT4_USE_RAYTRACER_X11=${if enableRaytracerX11 then "ON" else "OFF"}
+-        -DGEANT4_USE_SYSTEM_CLHEP=${if clhep != null then "ON" else "OFF"}
+-        -DGEANT4_USE_SYSTEM_EXPAT=${if expat != null then "ON" else "OFF"}
+-        -DGEANT4_USE_SYSTEM_ZLIB=${if zlib != null then "ON" else "OFF"}
+-        -DINVENTOR_INCLUDE_DIR=${coin3d}/include
+-        -DINVENTOR_LIBRARY_RELEASE=${coin3d}/lib/libCoin.so
+-      '';
++      cmakeFlags = [
++        "-DGEANT4_INSTALL_DATA=OFF"
++        "-DGEANT4_USE_GDML=${if enableGDML then "ON" else "OFF"}"
++        "-DGEANT4_USE_G3TOG4=${if enableG3toG4 then "ON" else "OFF"}"
++        "-DGEANT4_USE_QT=${if enableQT then "ON" else "OFF"}"
++        "-DGEANT4_USE_XM=${if enableXM then "ON" else "OFF"}"
++        "-DGEANT4_USE_OPENGL_X11=${if enableOpenGLX11 then "ON" else "OFF"}"
++        "-DGEANT4_USE_INVENTOR=${if enableInventor then "ON" else "OFF"}"
++        "-DGEANT4_USE_RAYTRACER_X11=${if enableRaytracerX11 then "ON" else "OFF"}"
++        "-DGEANT4_USE_SYSTEM_CLHEP=${if clhep != null then "ON" else "OFF"}"
++        "-DGEANT4_USE_SYSTEM_EXPAT=${if expat != null then "ON" else "OFF"}"
++        "-DGEANT4_USE_SYSTEM_ZLIB=${if zlib != null then "ON" else "OFF"}"
++        "-DINVENTOR_INCLUDE_DIR=${coin3d}/include"
++        "-DINVENTOR_LIBRARY_RELEASE=${coin3d}/lib/libCoin.so"
++      ] ++ stdenv.lib.optional multiThreadingCapable
++        "-DGEANT4_BUILD_MULTITHREADED=${if enableMultiThreading then "ON" else "OFF"}";
+ 
+       enableParallelBuilding = true;
+       buildInputs = [ cmake clhep expat zlib xercesc qt motif libGLU_combined xlibsWrapper libXmu libXpm coin3d soxt ];
