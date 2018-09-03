@@ -1,17 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prettyping: init 1.0.1
-Date: Mon, 03 Sep 2018 21:51:53 +0000
-Message-ID: <46008.r151876481@nixpkgs.nixlore.dev>
-In-Reply-To: <46008@nixpkgs.nixlore.dev>
-References: <46008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnss-sdr: set boost version to 1.66
+Date: Mon, 03 Sep 2018 21:52:22 +0000
+Message-ID: <46014.c418197345@nixpkgs.nixlore.dev>
+In-Reply-To: <46014@nixpkgs.nixlore.dev>
+References: <46014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46008#pullrequestreview-151876481
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46014#issuecomment-418197345
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-You also need to add the package to `top-level/all-packages.nix` to be able to build and use it.
+@GrahamcOfBorg build gnss-sdr
