@@ -1,47 +1,48 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] photoflow: 2018-03-06 -> 2018-08-28
-Date: Mon, 03 Sep 2018 04:24:19 +0000
-Message-ID: <45967.patch.a3db67282d88@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] sayonara: 1.0.0-git5-20180115 -> 1.1.1-git1-20180828
+Date: Mon, 03 Sep 2018 04:24:20 +0000
+Message-ID: <45967.patch.3149f84a9242@nixpkgs.nixlore.dev>
 In-Reply-To: <45967@nixpkgs.nixlore.dev>
 References: <45967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45967/commits/a3db67282d88072918a93f9e9ee6e490123040f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45967/commits/3149f84a924263416fdbef09d84c9f8df76bb516
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/photoflow/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/audio/sayonara/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/graphics/photoflow/default.nix b/pkgs/applications/graphics/photoflow/default.nix
-index ffef558e84dd..2d42ea3f18f9 100644
---- a/pkgs/applications/graphics/photoflow/default.nix
-+++ b/pkgs/applications/graphics/photoflow/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchFromGitHub, gettext, glib, libxml2, pkgconfig, swig, automake, gobjectIntrospection, cmake, ninja, libtiff, libjpeg, fftw, exiv2, lensfun, gtkmm2, libraw, lcms2, libexif, vips, expat, pcre, pugixml }:
+diff --git a/pkgs/applications/audio/sayonara/default.nix b/pkgs/applications/audio/sayonara/default.nix
+index 1bf1a8b2c49e..fbe90c5377df 100644
+--- a/pkgs/applications/audio/sayonara/default.nix
++++ b/pkgs/applications/audio/sayonara/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, cmake, qt5, zlib, taglib, pkgconfig, pcre, gst_all_1 }:
  
+ let
+-  version = "1.0.0-git5-20180115";
++  version = "1.1.1-git1-20180828";
+ in
  stdenv.mkDerivation {
--  name = "photoflow-unstable-2018-03-06";
-+  name = "photoflow-unstable-2018-08-28";
+   name = "sayonara-player-${version}";
  
-   src = fetchFromGitHub {
-     owner = "aferrero2707";
-     repo = "PhotoFlow";
--    rev = "f9bbea183fa02412d1d17075955d2284eeaf8174";
--    sha256 = "1fsk7kdmlkd64wcswbxrl87aqwmzqak6p3s38ggxzx2h51fa7lmf";
-+    rev = "df03f2538ddd232e693c307db4ab63eb5bdfea38";
-+    sha256 = "08ybhv08h24y4li8wb4m89xgrz1szlwpksf6vjharp8cznn4y4x9";
+   src = fetchurl {
+     url = "https://sayonara-player.com/sw/sayonara-player-${version}.tar.gz";
+-    sha256 = "1fl7zplnrrvbv1xm4g348bpd46jj39jvbm808hyjjq92i64wqg37";
++    sha256 = "0rvy47qvavrp03zjdrw025dmq9fq5aaii3q1qq8b94byarl0c5kn";
    };
  
-   nativeBuildInputs = [
-@@ -50,6 +50,6 @@ stdenv.mkDerivation {
-     homepage = https://aferrero2707.github.io/PhotoFlow/;
-     license = licenses.gpl3Plus;
-     maintainers = [ maintainers.MtP ];
--    platforms = platforms.all;
-+    platforms = platforms.linux;
-   };
+   nativeBuildInputs = [ cmake pkgconfig ];
+@@ -39,7 +39,7 @@ stdenv.mkDerivation {
+     { description = "Sayonara music player";
+       homepage = https://sayonara-player.com/;
+       license = licenses.gpl3;
+-      platforms = qt5.qtbase.meta.platforms;
++      platforms = platforms.linux;
+       maintainers = [ maintainers.deepfire ];
+     };
  }
