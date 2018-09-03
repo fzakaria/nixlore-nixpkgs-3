@@ -1,34 +1,55 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: initrd/luks: make uuid specified devices discoverable
-Date: Mon, 03 Sep 2018 18:18:12 +0000
-Message-ID: <45998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: initrd/luks: make uuid specified devices discoverable
+Date: Mon, 03 Sep 2018 18:18:13 +0000
+Message-ID: <45998.patch.cdd5ae4a5fe2@nixpkgs.nixlore.dev>
+In-Reply-To: <45998@nixpkgs.nixlore.dev>
+References: <45998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45998/commits/cdd5ae4a5fe2b3617366ef2084dc54a9f11db600
 X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Previously it was possible to use uuid specifiers in ```encrypted.blkDev="UUID=XXXXXXXX-YYY-..."```. Perhaps it was by accident and not design but this ability was recently lost. This PR makes the system initrd accept resolvable UUIDs for encrypted block devices.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/luksroot.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45998
-base-commit: 9d1bd7c8806366b299d32e40cf8545b07da901bd
+diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+index ed8b9f01e275..1079089bc5a8 100644
+--- a/nixos/modules/system/boot/luksroot.nix
++++ b/nixos/modules/system/boot/luksroot.nix
+@@ -11,19 +11,30 @@ let
+       exit 1
+     }
+ 
++    dev_exist() {
++      local target="$1"
++      if [ -e $target ]; then
++        return 0
++      else
++        local uuid=$(echo -n $target | sed -e 's,UUID=\(.*\),\1,g')
++        local dev=$(blkid --uuid $uuid)
++        return $?
++      fi
++    }
++
+     wait_target() {
+         local name="$1"
+         local target="$2"
+         local secs="''${3:-10}"
+         local desc="''${4:-$name $target to appear}"
+ 
+-        if [ ! -e $target ]; then
++        if ! dev_exist $target; then
+             echo -n "Waiting $secs seconds for $desc..."
+             local success=false;
+             for try in $(seq $secs); do
+                 echo -n "."
+                 sleep 1
+-                if [ -e $target ]; then
++                if dev_exist $target; then
+                     success=true
+                     break
+                 fi
