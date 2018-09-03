@@ -1,31 +1,34 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/20] ilixi: update homepage
-Date: Mon, 03 Sep 2018 20:47:36 +0000
-Message-ID: <46011.patch.96dc7a1c54d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/20] iso-codes: update homepage + add license
+Date: Mon, 03 Sep 2018 20:47:37 +0000
+Message-ID: <46011.patch.e8c6b0f763cf@nixpkgs.nixlore.dev>
 In-Reply-To: <46011@nixpkgs.nixlore.dev>
 References: <46011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46011/commits/96dc7a1c54d6762e6413f18316dba051e788db7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46011/commits/e8c6b0f763cfd769a30ea8be584ff170a47b7721
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ilixi/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/iso-codes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/ilixi/default.nix b/pkgs/development/libraries/ilixi/default.nix
-index 99f6df9c5f06..bb6e23937c05 100644
---- a/pkgs/development/libraries/ilixi/default.nix
-+++ b/pkgs/development/libraries/ilixi/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/iso-codes/default.nix b/pkgs/development/libraries/iso-codes/default.nix
+index d78c59e9c25a..80154f504d41 100644
+--- a/pkgs/development/libraries/iso-codes/default.nix
++++ b/pkgs/development/libraries/iso-codes/default.nix
+@@ -17,9 +17,9 @@ stdenv.mkDerivation rec {
+   buildInputs = [ gettext python3 ];
  
    meta = with stdenv.lib; {
-     description = "Lightweight C++ GUI toolkit for embedded Linux systems";
--    homepage = http://ilixi.org/;
-+    homepage = https://github.com/ilixi/ilixi;
-     license = licenses.lgpl3;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.bjornfor ];
+-    homepage = http://pkg-isocodes.alioth.debian.org/;
++    homepage = https://salsa.debian.org/iso-codes-team/iso-codes;
+     description = "Various ISO codes packaged as XML files";
+-    maintainers = [ ];
++    license = licenses.lgpl21;
+     platforms = platforms.all;
+   };
+ }
