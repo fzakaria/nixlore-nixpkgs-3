@@ -1,67 +1,81 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python.pkgs.jaraco_logging: 1.5 -> 1.5.2
-Date: Mon, 03 Sep 2018 00:26:13 +0000
-Message-ID: <45964.patch.9bc1b13983ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python.pkgs.irc: 14.2.2 -> 16.4
+Date: Mon, 03 Sep 2018 00:26:14 +0000
+Message-ID: <45964.patch.35c9408ca4a7@nixpkgs.nixlore.dev>
 In-Reply-To: <45964@nixpkgs.nixlore.dev>
 References: <45964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45964/commits/9bc1b13983ae8da91295c00714a9dd40203e45bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45964/commits/35c9408ca4a78792227a3cbc47857fa3d99ec8b8
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jaraco_logging/default.nix    | 14 ++++++++++++++
- pkgs/top-level/python-packages.nix               | 16 +---------------
- 2 files changed, 15 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/jaraco_logging/default.nix
+ .../python-modules/irc/default.nix            | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +-------------
+ 2 files changed, 26 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/irc/default.nix
 
-diff --git a/pkgs/development/python-modules/jaraco_logging/default.nix b/pkgs/development/python-modules/jaraco_logging/default.nix
+diff --git a/pkgs/development/python-modules/irc/default.nix b/pkgs/development/python-modules/irc/default.nix
 new file mode 100644
-index 000000000000..2aeb0dc3fa40
+index 000000000000..2df571dde8e6
 --- /dev/null
-+++ b/pkgs/development/python-modules/jaraco_logging/default.nix
-@@ -0,0 +1,14 @@
-+{ buildPythonPackage, fetchPypi, setuptools_scm
-+, tempora, six }:
++++ b/pkgs/development/python-modules/irc/default.nix
+@@ -0,0 +1,25 @@
++{ buildPythonPackage, fetchPypi
++, six, jaraco_logging, jaraco_text, jaraco_stream, pytz, jaraco_itertools
++, setuptools_scm }:
 +
 +buildPythonPackage rec {
-+  pname = "jaraco.logging";
-+  version = "1.5.2";
++  pname = "irc";
++  version = "16.4";
++
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "199pgwx9ziab3gxg6p0c24z8dp3bjpsvvshnmlph9zjsssq0xc93";
++    sha256 = "0l2fh2aqs54w4xihckgyz575qkd6mgzbp3zll4g0z9j6h88ghqf1";
 +  };
++
 +  doCheck = false;
++
 +  buildInputs = [ setuptools_scm ];
-+  propagatedBuildInputs = [ tempora six ];
++  propagatedBuildInputs = [
++    six
++    jaraco_logging
++    jaraco_text
++    jaraco_stream
++    pytz
++    jaraco_itertools
++  ];
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 93bf55127ac4..ba9dcb0868ed 100644
+index ba9dcb0868ed..354d2f341904 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16998,21 +16998,7 @@ EOF
-     ];
-   };
+@@ -16979,24 +16979,7 @@ EOF
  
--  jaraco_logging = buildPythonPackage rec {
--    name = "jaraco.logging-${version}";
--    version = "1.5";
+   python-telegram-bot = callPackage ../development/python-modules/python-telegram-bot { };
+ 
+-  irc = buildPythonPackage rec {
+-    name = "irc-${version}";
+-    version = "14.2.2";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/j/jaraco.logging/${name}.tar.gz";
--      sha256 = "1lvw9zphiymiiar47kd0x0dbc9x2jks8w1kirg3ff8nd80k95j05";
+-      url = "mirror://pypi/i/irc/${name}.tar.gz";
+-      sha256 = "0a6qjl4fjj98wxc8gaf5rxg94v7a0ydjdiw6pcka5fy814xl2i28";
 -    };
 -
 -    doCheck = false;
 -
 -    buildInputs = with self; [ setuptools_scm ];
 -
--    propagatedBuildInputs = with self; [ tempora six ];
+-    propagatedBuildInputs = with self; [
+-      six jaraco_logging jaraco_text jaraco_stream jaraco_stream pytz
+-      jaraco_itertools
+-    ];
 -  };
-+  jaraco_logging = callPackage ../development/python-modules/jaraco_logging { };
++  irc = callPackage ../development/python-modules/irc { };
  
-   jaraco_text = callPackage ../development/python-modules/jaraco_text { };
+   jaraco_logging = callPackage ../development/python-modules/jaraco_logging { };
  
