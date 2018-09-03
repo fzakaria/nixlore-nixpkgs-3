@@ -1,37 +1,31 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/20] rogue: add license
-Date: Mon, 03 Sep 2018 20:47:51 +0000
-Message-ID: <46011.patch.6600a405c228@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/20] urbanterror: update homepage
+Date: Mon, 03 Sep 2018 20:47:52 +0000
+Message-ID: <46011.patch.ee8b87a3596c@nixpkgs.nixlore.dev>
 In-Reply-To: <46011@nixpkgs.nixlore.dev>
 References: <46011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46011/commits/6600a405c22819f882f09e0ad2ba8667ce4421d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46011/commits/ee8b87a3596c4011e0be33ff9acd3d0c06cc27eb
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/rogue/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/games/urbanterror/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/games/rogue/default.nix b/pkgs/games/rogue/default.nix
-index bb93fafa3b50..c8af2331b080 100644
---- a/pkgs/games/rogue/default.nix
-+++ b/pkgs/games/rogue/default.nix
-@@ -17,10 +17,11 @@ stdenv.mkDerivation {
-   # Fix build for recent ncurses versions
-   NIX_CFLAGS_COMPILE = [ "-DNCURSES_INTERNALS=1" ];
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     homepage = http://rogue.rogueforge.net/rogue-5-4/;
-     description = "The final version of the original Rogue game developed for the UNIX operating system";
--    platforms = stdenv.lib.platforms.all;
--    maintainers = [ stdenv.lib.maintainers.eelco ];
-+    platforms = platforms.all;
-+    license = licenses.bsd3;
-+    maintainers = [ maintainers.eelco ];
-   };
- }
+diff --git a/pkgs/games/urbanterror/default.nix b/pkgs/games/urbanterror/default.nix
+index afff5a5c9eb3..8ceff15b93d0 100644
+--- a/pkgs/games/urbanterror/default.nix
++++ b/pkgs/games/urbanterror/default.nix
+@@ -65,7 +65,7 @@ stdenv.mkDerivation rec {
+       tactical shooter; somewhat realism based, but the motto is "fun over
+       realism". This results in a very unique, enjoyable and addictive game.
+     '';
+-    homepage = http://www.urbanterror.net;
++    homepage = http://www.urbanterror.info;
+     license = licenses.unfreeRedistributable;
+     maintainers = with maintainers; [ astsmtl fpletz ];
+     platforms = platforms.linux;
