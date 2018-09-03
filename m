@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some applications are missing icons in gnome-shell activity and dock (not reproducible in a fresh account)
-Date: Mon, 03 Sep 2018 23:10:58 +0000
-Message-ID: <45935.c418203782@nixpkgs.nixlore.dev>
-In-Reply-To: <45935@nixpkgs.nixlore.dev>
-References: <45935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swift: 4.1 -> 4.1.3
+Date: Mon, 03 Sep 2018 23:15:19 +0000
+Message-ID: <45777.c418204083@nixpkgs.nixlore.dev>
+In-Reply-To: <45777@nixpkgs.nixlore.dev>
+References: <45777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45935#issuecomment-418203782
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45777#issuecomment-418204083
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are the icons shown when you install the packages using `environment.systemPackages`?
+marked broken on aarch64 in e7a82cac35ecd7b1fb656bee587716ae07e85288
