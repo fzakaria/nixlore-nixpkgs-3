@@ -1,33 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcloud: Add autocomplete support for bash and zsh
-Date: Mon, 03 Sep 2018 20:20:29 +0000
-Message-ID: <46001.rc214752250@nixpkgs.nixlore.dev>
-In-Reply-To: <46001.patch.d23c357f1c02@nixpkgs.nixlore.dev>
-References: <46001@nixpkgs.nixlore.dev> <46001.patch.d23c357f1c02@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: 1.42 -> 1.43
+Date: Mon, 03 Sep 2018 20:20:51 +0000
+Message-ID: <46009.c418187810@nixpkgs.nixlore.dev>
+In-Reply-To: <46009@nixpkgs.nixlore.dev>
+References: <46009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46001#discussion_r214752250
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46009#issuecomment-418187810
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/hcloud/default.nix b/pkgs/development/tools/hcloud/default.nix
-> @@ -14,6 +14,15 @@ buildGoPackage rec {
-> [...]
->  
-> +  postInstall = ''
-> +    mkdir -p \
-> +      $bin/etc/bash_completion.d \
-> +      $bin/share/zsh/vendor-completions
-> +
-> +    $bin/bin/hcloud completion bash > "$bin/etc/bash_completion.d/hcloud"
-> +    $bin/bin/hcloud completion zsh > "$bin/share/zsh/vendor-completions/hcloud"
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46009&attempt_id=e7e190ae-32bb-41c1-9bd4-f38dcb706f64)
 
-Did not work for me with zsh, I had to use
-```
-source <(hcloud completion zsh)
-```
-instead.
+Attempted: rclone
 
-Also this variant did not work for me: https://git.archlinux.org/svntogit/community.git/tree/trunk/PKGBUILD?h=packages/hcloud#n49
+Partial log (click to expand)
+```
+building
+no Makefile, doing nothing
+installing
+Building Go cmd/dist using /nix/store/29gizw0x73zc6zwgpxsiqcgid7sq57wx-go-bootstrap/share/go.
+# _/nix/store/mm8wbc2ybpzy7azlxylv3wsl0c65hj6k-go-1.11/share/go/src/cmd/dist
+2018/09/03 20:20:50 Invalid GOARM value. Must be 5, 6, or 7.
+builder for '/nix/store/w0i02n2imx2wgifv6nqmhbhgz07fvp24-go-1.11.drv' failed with exit code 2
+cannot build derivation '/nix/store/mwfnrw7y2cdqx46z4b5qkcyw81nd71wl-govers-20150109-3b5f175.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/j02d173lph7kwg2fb6fvyn7w9mjdqvaq-rclone-1.43.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/j02d173lph7kwg2fb6fvyn7w9mjdqvaq-rclone-1.43.drv' failed
+```
