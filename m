@@ -1,33 +1,19 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some applications are missing icons in gnome-shell activity and dock (not reproducible in a fresh account)
-Date: Mon, 03 Sep 2018 08:26:39 +0000
-Message-ID: <45935.c418040145@nixpkgs.nixlore.dev>
-In-Reply-To: <45935@nixpkgs.nixlore.dev>
-References: <45935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 25.0.0 -> 26.0.0
+Date: Mon, 03 Sep 2018 08:28:57 +0000
+Message-ID: <45812.r151702147@nixpkgs.nixlore.dev>
+In-Reply-To: <45812@nixpkgs.nixlore.dev>
+References: <45812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45935#issuecomment-418040145
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45812#pullrequestreview-151702147
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that my icons are in place:
-```shellSession
-$ ls /nix/store/*-vlc-*/share/icons/hicolor/*/apps/*.png
-/nix/store/bjh7z6mcx1jhgmdfn72gp70j049cw6b3-vlc-3.0.3/share/icons/hicolor/128x128/apps/vlc-kb.png
-/nix/store/bjh7z6mcx1jhgmdfn72gp70j049cw6b3-vlc-3.0.3/share/icons/hicolor/128x128/apps/vlc.png
-/nix/store/bjh7z6mcx1jhgmdfn72gp70j049cw6b3-vlc-3.0.3/share/icons/hicolor/128x128/apps/vlc-xmas.png
-/nix/store/bjh7z6mcx1jhgmdfn72gp70j049cw6b3-vlc-3.0.3/share/icons/hicolor/16x16/apps/vlc.png
-/nix/store/bjh7z6mcx1jhgmdfn72gp70j049cw6b3-vlc-3.0.3/share/icons/hicolor/256x256/apps/vlc.png
-/nix/store/bjh7z6mcx1jhgmdfn72gp70j049cw6b3-vlc-3.0.3/share/icons/hicolor/32x32/apps/vlc.png
-/nix/store/bjh7z6mcx1jhgmdfn72gp70j049cw6b3-vlc-3.0.3/share/icons/hicolor/48x48/apps/vlc.png
-/nix/store/bjh7z6mcx1jhgmdfn72gp70j049cw6b3-vlc-3.0.3/share/icons/hicolor/48x48/apps/vlc-xmas.png
-```
+Approved.
 
-@jtojnar, could you suggest me some documentation or explain how icon lookup works in GNOME Shell, so that i could try to trace where it breaks?
+Tested every binary and everything seems ok.
 
-By the way, from which directory did you execute this line?
-```ShellSession
-$ find $(nix-build -A chromium)/share/icons -follow -name chromium.png
-```
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
