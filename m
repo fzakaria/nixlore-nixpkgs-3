@@ -1,15 +1,21 @@
-From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
+From: "timbertson" <timbertson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix xfce4-13.xfce4-mixer build https://hydra.nixos.org/build/80708915.
-Date: Mon, 03 Sep 2018 11:24:34 +0000
-Message-ID: <45971.c418086286@nixpkgs.nixlore.dev>
-In-Reply-To: <45971@nixpkgs.nixlore.dev>
-References: <45971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] set passthru in extendDerivation
+Date: Mon, 03 Sep 2018 11:28:17 +0000
+Message-ID: <45972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45971#issuecomment-418086286
-X-GitHub-Login: AmineChikhaoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45972
+X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build xfce4-13.xfce4-mixer
+###### Motivation for this change
+
+Fixes #45933
+
+I've only tested using the test cases in that issue, I'm hoping someone more familiar with this code can easily tell me if this is (a) fine or (b) a terrible idea for some reason :)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45972
+base-commit: 185f0015f230a26bbd1fdea156e5ea6fbb2f288a
