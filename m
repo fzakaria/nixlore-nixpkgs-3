@@ -2,17 +2,17 @@ From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitea: 1.5.0 -> 1.5.1
 Date: Mon, 03 Sep 2018 18:19:01 +0000
-Message-ID: <45968.c418172689@nixpkgs.nixlore.dev>
+Message-ID: <45968.c418172691@nixpkgs.nixlore.dev>
 In-Reply-To: <45968@nixpkgs.nixlore.dev>
 References: <45968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45968#issuecomment-418172689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45968#issuecomment-418172691
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45968&attempt_id=51da3a6d-d118-4d55-99d3-79d31db6c364)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45968&attempt_id=086e15da-2e57-4e46-9b90-fe1b6861601f)
 
 Attempted: gitea
 
