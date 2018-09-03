@@ -1,15 +1,33 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] More conservative SCC tagging for Haskell libraries
-Date: Mon, 03 Sep 2018 12:27:14 +0000
-Message-ID: <45677.merged.1535977634@nixpkgs.nixlore.dev>
-In-Reply-To: <45677@nixpkgs.nixlore.dev>
-References: <45677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pirate-get: 0.3.1 -> 0.3.2
+Date: Mon, 03 Sep 2018 12:28:01 +0000
+Message-ID: <45975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45677
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45975
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 3c70c4c6af75138565e6295cb801565e0a4b33e9.
+###### Motivation for this change
+Version bump
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s)
+- [x] Tested compilation of all pkgs that depend on this change (none)
+- [x] Tested execution of all binary files
+- [x] Determined the impact on package closure size (1.05x increase)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45975
+base-commit: 8d7439eb19892bb91653fb597398b30828d7d8da
