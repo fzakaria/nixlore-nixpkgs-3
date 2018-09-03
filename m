@@ -1,37 +1,44 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] SkypeExport: fix build
-Date: Mon, 03 Sep 2018 04:24:15 +0000
-Message-ID: <45967.patch.451e04fb4d1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] xfce4-mixer: fix build
+Date: Mon, 03 Sep 2018 04:24:16 +0000
+Message-ID: <45967.patch.6ed0823e1507@nixpkgs.nixlore.dev>
 In-Reply-To: <45967@nixpkgs.nixlore.dev>
 References: <45967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45967/commits/451e04fb4d1d258db8773e347c7cdaaaba1a9aad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45967/commits/6ed0823e1507c0674c8eb4cabb73ba30874a45e1
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/SkypeExport/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/xfce4-13/xfce4-mixer/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/SkypeExport/default.nix b/pkgs/applications/networking/instant-messengers/SkypeExport/default.nix
-index 9ec9a3451bef..163f0ba3f497 100644
---- a/pkgs/applications/networking/instant-messengers/SkypeExport/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/SkypeExport/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, cmake, boost }:
-+{ stdenv, fetchFromGitHub, cmake, boost166 }:
+diff --git a/pkgs/desktops/xfce4-13/xfce4-mixer/default.nix b/pkgs/desktops/xfce4-13/xfce4-mixer/default.nix
+index 266b05199ddb..a4bc0a3eaddb 100644
+--- a/pkgs/desktops/xfce4-13/xfce4-mixer/default.nix
++++ b/pkgs/desktops/xfce4-13/xfce4-mixer/default.nix
+@@ -1,5 +1,10 @@
+-{ mkXfceDerivation, automakeAddFlags, dbus-glib, gtk2, libxfce4ui, libxfce4util, xfce4-panel, xfconf }:
++{ mkXfceDerivation, automakeAddFlags, dbus-glib, gtk2, libxfce4ui, libxfce4util, xfce4-panel, xfconf, gst-plugins-base, libunique }:
  
- stdenv.mkDerivation rec {
-   name = "SkypeExport-${version}";
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   };
++let
++  gst_plugins_minimal = gst-plugins-base.override {
++    minimalDeps = true;
++  };
++in
+ mkXfceDerivation rec {
+   category = "apps";
+   pname = "xfce4-mixer";
+@@ -16,7 +21,9 @@ mkXfceDerivation rec {
  
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ boost ];
-+  buildInputs = [ boost166 ];
- 
-   preConfigure = "cd src/SkypeExport/_gccbuild/linux";
-   installPhase = "install -Dt $out/bin SkypeExport";
+   buildInputs = [
+     dbus-glib
++    gst_plugins_minimal
+     gtk2
++    libunique
+     libxfce4ui
+     libxfce4util
+     xfce4-panel
