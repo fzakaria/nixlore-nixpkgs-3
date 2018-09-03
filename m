@@ -1,33 +1,31 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/20] Cleanup homepage links
-Date: Mon, 03 Sep 2018 20:47:35 +0000
-Message-ID: <46011@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/20] ilixi: update homepage
+Date: Mon, 03 Sep 2018 20:47:36 +0000
+Message-ID: <46011.patch.96dc7a1c54d6@nixpkgs.nixlore.dev>
+In-Reply-To: <46011@nixpkgs.nixlore.dev>
+References: <46011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46011/commits/96dc7a1c54d6762e6413f18316dba051e788db7b
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update dead homepage meta data with dead links. Added some license on the fly.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/ilixi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46011
-base-commit: 8954c1f71919af8fe9eeae966aa1e8861cc4de5c
+diff --git a/pkgs/development/libraries/ilixi/default.nix b/pkgs/development/libraries/ilixi/default.nix
+index 99f6df9c5f06..bb6e23937c05 100644
+--- a/pkgs/development/libraries/ilixi/default.nix
++++ b/pkgs/development/libraries/ilixi/default.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Lightweight C++ GUI toolkit for embedded Linux systems";
+-    homepage = http://ilixi.org/;
++    homepage = https://github.com/ilixi/ilixi;
+     license = licenses.lgpl3;
+     platforms = platforms.linux;
+     maintainers = [ maintainers.bjornfor ];
