@@ -1,32 +1,62 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] python.pkgs.irc: 14.2.2 -> 16.4
-Date: Mon, 03 Sep 2018 00:26:06 +0000
-Message-ID: <45964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python.pkgs.inflect: 0.2.5 -> 1.0.0
+Date: Mon, 03 Sep 2018 00:26:07 +0000
+Message-ID: <45964.patch.8e15622cf36b@nixpkgs.nixlore.dev>
+In-Reply-To: <45964@nixpkgs.nixlore.dev>
+References: <45964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45964/commits/8e15622cf36ba78f69b539e6a991079f2d46a965
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/inflect/default.nix            | 15 +++++++++++++++
+ pkgs/top-level/python-packages.nix                | 10 +---------
+ 2 files changed, 16 insertions(+), 9 deletions(-)
+ create mode 100644 pkgs/development/python-modules/inflect/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/45964
-base-commit: 347638ccfee74c06cae53983ea741d39d1efc032
+diff --git a/pkgs/development/python-modules/inflect/default.nix b/pkgs/development/python-modules/inflect/default.nix
+new file mode 100644
+index 000000000000..94b0fc801fa9
+--- /dev/null
++++ b/pkgs/development/python-modules/inflect/default.nix
+@@ -0,0 +1,15 @@
++{ buildPythonPackage, fetchPypi, setuptools_scm, nose, six }:
++
++buildPythonPackage rec {
++  pname = "inflect";
++  version = "1.0.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0ll34l5b2wsbcw9i2hvkhmq6szxrp7fzc2hjmpz1cvny81bhg3kx";
++  };
++
++  buildInputs = [ setuptools_scm ];
++  checkInputs = [ nose ];
++  propagatedBuildInputs = [ six ];
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d2b45e979a3a..bcda67d2beee 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17067,15 +17067,7 @@ EOF
+     propagatedBuildInputs = with self; [ inflect more-itertools six ];
+   };
+ 
+-  inflect = buildPythonPackage rec {
+-    name = "inflect-${version}";
+-    version = "0.2.5";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/i/inflect/${name}.tar.gz";
+-      sha256 = "065866j9msrivbr74yrag53ch0lav7xz18qvjkiblkhinbfch510";
+-    };
+-  };
++  inflect = callPackage ../development/python-modules/inflect { };
+ 
+   more-itertools = callPackage ../development/python-modules/more-itertools { };
+ 
