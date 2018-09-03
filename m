@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage, fetchcargo: optionally use the real config from cargo vendor
-Date: Mon, 03 Sep 2018 00:47:17 +0000
-Message-ID: <45889.c417972760@nixpkgs.nixlore.dev>
-In-Reply-To: <45889@nixpkgs.nixlore.dev>
-References: <45889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.termonad: Add dontCheck and remove from dont-distribute-packages.
+Date: Mon, 03 Sep 2018 00:52:23 +0000
+Message-ID: <45690.c417973215@nixpkgs.nixlore.dev>
+In-Reply-To: <45690@nixpkgs.nixlore.dev>
+References: <45690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45889#issuecomment-417972760
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45690#issuecomment-417973215
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and rebased to current master...
+@ryanm thanks for the review.
+
+I've changed the commit message to have the full attr path before the colon (`haskellPackages.termonad`).
