@@ -1,26 +1,33 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Skaware summer 2018 release
-Date: Mon, 03 Sep 2018 10:31:37 +0000
-Message-ID: <45970.rc214643745@nixpkgs.nixlore.dev>
-In-Reply-To: <45970.rc214616731@nixpkgs.nixlore.dev>
-References: <45970@nixpkgs.nixlore.dev> <45970.rc214616731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix xfce4-13.xfce4-mixer build https://hydra.nixos.org/build/80708915.
+Date: Mon, 03 Sep 2018 11:11:54 +0000
+Message-ID: <45971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45970#discussion_r214643745
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45971
+X-GitHub-Login: AmineChikhaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/s6-linux-utils/default.nix b/pkgs/os-specific/linux/s6-linux-utils/default.nix
-> @@ -28,16 +23,10 @@ in stdenv.mkDerivation rec {
->    ];
->  
->    postInstall = ''
-> -    mkdir -p $doc/share/doc/s6-networking/
-> -    mv doc $doc/share/doc/s6-networking/html
-> -  '';
-> +    # remove all s6 executables from build directory
-> +    rm $(find -name "s6-*" -type f -mindepth 1 -maxdepth 1 -executable)
+###### Motivation for this change
+ /cc ZHF #45960.
 
-I don’t know if it’s a common problem, other builds don’t register when new files are added. I strongly suspect it, since many (many!) packages don’t copy documentation, READMEs, or even manpages to their outputs.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/45971
+base-commit: 185f0015f230a26bbd1fdea156e5ea6fbb2f288a
