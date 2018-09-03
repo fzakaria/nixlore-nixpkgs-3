@@ -1,17 +1,27 @@
-From: "vmandela" <vmandela@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/install-grub: include child configs in grub menu
-Date: Mon, 03 Sep 2018 05:21:13 +0000
-Message-ID: <45345.c418003037@nixpkgs.nixlore.dev>
-In-Reply-To: <45345@nixpkgs.nixlore.dev>
-References: <45345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ydiff: init at 1.1
+Date: Mon, 03 Sep 2018 21:57:55 +0000
+Message-ID: <45323.rc214758214@nixpkgs.nixlore.dev>
+In-Reply-To: <45323.rc212417914@nixpkgs.nixlore.dev>
+References: <45323@nixpkgs.nixlore.dev> <45323.rc212417914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45345#issuecomment-418003037
-X-GitHub-Login: vmandela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45323#discussion_r214758214
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueldr  I have looked at the changes in your commit and they look good to me. I see how you side stepped the string expansion problem I faced by using `_run_createMachine`. 
+> diff --git a/pkgs/development/tools/ydiff/default.nix b/pkgs/development/tools/ydiff/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    patchShebangs tests/*.sh
+> +  '';
+> +
+> +  buildInputs = [ docutils pygments ];
+> +  propagatedBuildInputs = [ less patchutils ];
+> +  checkInputs = [ coverage coreutils git subversion which ];
+> +
+> +  checkPhase = if isPy3k then "make test3" else "make test";
 
-Is there any chance these changes can make it into `18.09` or is it too late for that ?
+@matthewbauer: thanks, didn't know about that. Did that.
