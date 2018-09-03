@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk: 2.1.302 -> 2.1.401
-Date: Mon, 03 Sep 2018 20:14:08 +0000
-Message-ID: <45979.merged.1536005648@nixpkgs.nixlore.dev>
-In-Reply-To: <45979@nixpkgs.nixlore.dev>
-References: <45979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urlwatch: 2.13 -> 2.14
+Date: Mon, 03 Sep 2018 20:14:13 +0000
+Message-ID: <45989.c418187025@nixpkgs.nixlore.dev>
+In-Reply-To: <45989@nixpkgs.nixlore.dev>
+References: <45989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45979
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45989#issuecomment-418187025
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 328cf82838021b96aa8fdca78588cb800cbfdf4b.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45989&attempt_id=d14cec62-3857-4d1d-a7ca-c5f8ed4111b3)
+
+Attempted: urlwatch
+
+Partial log (click to expand)
+```
+reading manifest file 'lib/urlwatch.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'lib/urlwatch.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/606l62vwqg6halxjk678m8vf4d9284qs-urlwatch-2.14
+```
