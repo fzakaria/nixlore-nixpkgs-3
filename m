@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "uskudnik" <uskudnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: Mark as broken on aarch64
-Date: Mon, 03 Sep 2018 19:01:52 +0000
-Message-ID: <46002.c418178148@nixpkgs.nixlore.dev>
-In-Reply-To: <46002@nixpkgs.nixlore.dev>
-References: <46002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] backblaze-b2: Fix autocompletion support
+Date: Mon, 03 Sep 2018 19:06:08 +0000
+Message-ID: <46004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46002#issuecomment-418178148
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46004
+X-GitHub-Login: uskudnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46002&attempt_id=11e7a577-fda2-4567-8e17-070133e764a6)
+###### Motivation for this change
+backblaze v1.3.6 [incorporates](https://github.com/Backblaze/B2_Command_Line_Tool#136-august-21-2018) a [fix](https://github.com/Backblaze/B2_Command_Line_Tool/pull/497) for autocompletion that replaced `have` function with `_have`. The postInstall hook therefore needs to be updated to replace `_have`.
 
-The following builds were skipped because they don't evaluate on aarch64-linux: gitea
+###### Things done
 
-Partial log (click to expand)
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
+---
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46004
+base-commit: f46d23996c5fc2172051a81baca1704259ed7edc
