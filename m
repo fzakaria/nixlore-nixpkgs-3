@@ -1,30 +1,33 @@
-From: "Eric Wolf" <ericwolf42@gmail.com>
+From: "Thilo Uttendorfer" <tlo@sengaya.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] haskellPackages.sdl2: test-suite needs x server, so deactivate it
-Date: Tue, 04 Sep 2018 21:53:11 +0000
-Message-ID: <46069.patch.79dace1b3086@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] ansible_2_5: 2.5.2 -> 2.5.11
+Date: Tue, 04 Sep 2018 21:53:12 +0000
+Message-ID: <46069.patch.de8a3e3125ba@nixpkgs.nixlore.dev>
 In-Reply-To: <46069@nixpkgs.nixlore.dev>
 References: <46069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/79dace1b308667722543b16291b58628f8538f18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/de8a3e3125baddc22ef0472ca941b49acf5ca8fd
 X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/admin/ansible/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 2c9d9d307ae3..56ffd6ee54ee 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -370,6 +370,7 @@ self: super: {
-   safecopy = dontCheck super.safecopy;
-   sai-shape-syb = dontCheck super.sai-shape-syb;
-   scp-streams = dontCheck super.scp-streams;
-+  sdl2 = dontCheck super.sdl2; # the test suite needs an x server
-   sdl2-ttf = dontCheck super.sdl2-ttf; # as of version 0.2.1, the test suite requires user intervention
-   separated = dontCheck super.separated;
-   shadowsocks = dontCheck super.shadowsocks;
+diff --git a/pkgs/tools/admin/ansible/default.nix b/pkgs/tools/admin/ansible/default.nix
+index 2b6877cb25f5..b3abd230b74a 100644
+--- a/pkgs/tools/admin/ansible/default.nix
++++ b/pkgs/tools/admin/ansible/default.nix
+@@ -53,8 +53,8 @@ in rec {
+   };
+ 
+   ansible_2_5 = generic {
+-    version = "2.5.2";
+-    sha256  = "1r9sq30xz3jrvx6yqssj5wmkml1f75rx1amd7g89f3ryngrq6m59";
++    version = "2.5.11";
++    sha256  = "07rhgkl3a2ba59rqh9pyz1p661gc389shlwa2sw1m6wwifg4lm24";
+   };
+ 
+   ansible_2_6 = generic {
