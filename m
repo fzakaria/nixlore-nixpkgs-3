@@ -1,33 +1,67 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Monero updates
-Date: Tue, 04 Sep 2018 10:14:05 +0000
-Message-ID: <46033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] monero: 0.12.0.0 -> 0.12.3.0
+Date: Tue, 04 Sep 2018 10:14:06 +0000
+Message-ID: <46033.patch.90ab6c8400c5@nixpkgs.nixlore.dev>
+In-Reply-To: <46033@nixpkgs.nixlore.dev>
+References: <46033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46033/commits/90ab6c8400c5c68e32113441e8dc4166dae50e98
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change
-- [x] Tested compilation of all pkgs that depend on this change using (none)
-- [x] Tested execution of all binary files
-- [x] Determined the impact on package closure size (≈1)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/altcoins/monero/default.nix | 21 ++++++-------------
+ 1 file changed, 6 insertions(+), 15 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46033
-base-commit: 4295e225f568a61836bcb89e92aa27cbdcd4f19f
+diff --git a/pkgs/applications/altcoins/monero/default.nix b/pkgs/applications/altcoins/monero/default.nix
+index cbba1ecba145..a4a884707a98 100644
+--- a/pkgs/applications/altcoins/monero/default.nix
++++ b/pkgs/applications/altcoins/monero/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, fetchpatch
++{ stdenv, fetchgit
+ , cmake, pkgconfig, git
+ , boost, miniupnpc, openssl, unbound, cppzmq
+ , zeromq, pcsclite, readline
+@@ -11,25 +11,16 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name    = "monero-${version}";
+-  version = "0.12.0.0";
++  version = "0.12.3.0";
+ 
+-  src = fetchFromGitHub {
+-    owner  = "monero-project";
+-    repo   = "monero";
++  src = fetchgit {
++    url    = "https://github.com/monero-project/monero.git";
+     rev    = "v${version}";
+-    sha256 = "1lc9mkrl1m8mdbvj88y8y5rv44vinxf7dyv221ndmw5c5gs5zfgk";
++    sha256 = "1609k1qn9xx37a92ai36rajds9cmdjlkqyka95hks5xjr3l5ca8i";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig git ];
+ 
+-  patches = [
+-    # fix daemon crash, remove with 0.12.1.0 update
+-    (fetchpatch {
+-      url    = "https://github.com/monero-project/monero/commit/08343ab.diff";
+-      sha256 = "0f1snrl2mk2czwk1ysympzr8ismjx39fcqgy13276vcmw0cfqi83";
+-    })
+-  ];
+-
+   buildInputs = [
+     boost miniupnpc openssl unbound
+     cppzmq zeromq pcsclite readline
+@@ -39,7 +30,7 @@ stdenv.mkDerivation rec {
+     "-DCMAKE_BUILD_TYPE=Release"
+     "-DBUILD_GUI_DEPS=ON"
+     "-DReadline_ROOT_DIR=${readline.dev}"
+-  ];
++  ] ++ optional stdenv.isDarwin "-DBoost_USE_MULTITHREADED=OFF";
+ 
+   hardeningDisable = [ "fortify" ];
+ 
