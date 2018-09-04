@@ -1,15 +1,20 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stl: init at 0.1.0-alpha.79
-Date: Mon, 14 Dec 2026 12:05:03 +0000
-Message-ID: <497241.closed.1797249903@nixpkgs.nixlore.dev>
-In-Reply-To: <497241@nixpkgs.nixlore.dev>
-References: <497241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] binutils: use shared libs
+Date: Tue, 04 Sep 2018 19:42:14 +0000
+Message-ID: <46056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497241
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46056
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+Fixing https://github.com/NixOS/nixpkgs/issues/44936
+
+I had tested this on a different version of staging, including building various packages with the stdenv, the bootstrap-testing job, etc.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46056
+base-commit: b75ea627c6f290c0764d5ab8103dfd82ca309caa
