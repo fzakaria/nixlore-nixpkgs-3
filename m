@@ -1,88 +1,67 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] go-check: init unstable at 2018-09-12
-Date: Tue, 04 Sep 2018 21:53:41 +0000
-Message-ID: <46069.patch.f10fcf202bf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] gocyclo: init unstable at 2015-02-08
+Date: Tue, 04 Sep 2018 21:53:42 +0000
+Message-ID: <46069.patch.1efe4d900593@nixpkgs.nixlore.dev>
 In-Reply-To: <46069@nixpkgs.nixlore.dev>
 References: <46069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/f10fcf202bf2acac2d276b0689b932babe8998bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/1efe4d900593f0a34bbd2b32d34071d965fdfd06
 X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/check/default.nix | 30 ++++++++++++++++++++++++
- pkgs/development/tools/check/deps.nix    | 11 +++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 3 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/tools/check/default.nix
- create mode 100644 pkgs/development/tools/check/deps.nix
+ pkgs/development/tools/gocyclo/default.nix | 28 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/tools/gocyclo/default.nix
 
-diff --git a/pkgs/development/tools/check/default.nix b/pkgs/development/tools/check/default.nix
+diff --git a/pkgs/development/tools/gocyclo/default.nix b/pkgs/development/tools/gocyclo/default.nix
 new file mode 100644
-index 000000000000..dfa164e6755c
+index 000000000000..91ebaff803eb
 --- /dev/null
-+++ b/pkgs/development/tools/check/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/tools/gocyclo/default.nix
+@@ -0,0 +1,28 @@
 +{ buildGoPackage
 +, lib
-+, fetchFromGitLab
++, fetchFromGitHub
 +}:
 +
 +buildGoPackage rec {
-+  name = "check-unstable-${version}";
-+  version = "2018-09-12";
-+  rev = "88db195993f8e991ad402754accd0635490769f9";
++  name = "gocyclo-unstable-${version}";
++  version = "2015-02-08";
++  rev = "aa8f8b160214d8dfccfe3e17e578dd0fcc6fede7";
 +
-+  goPackagePath = "gitlab.com/opennota/check";
++  goPackagePath = "github.com/alecthomas/gocyclo";
 +
-+  src = fetchFromGitLab {
++  src = fetchFromGitHub {
 +    inherit rev;
 +
-+    owner = "opennota";
-+    repo = "check";
-+    sha256 = "1983xmdkgpqda4qz8ashc6xv1zg5jl4zly3w566grxc5sfxpgf0i";
++    owner = "alecthomas";
++    repo = "gocyclo";
++    sha256 = "094rj97q38j53lmn2scshrg8kws8c542yq5apih1ahm9wdkv8pxr";
 +  };
 +
-+  goDeps = ./deps.nix;
-+
 +  meta = with lib; {
-+    description = "A set of utilities for checking Go sources.";
-+    homepage = https://gitlab.com/opennota/check;
-+    license = licenses.gpl3;
++    description = "Calculate cyclomatic complexities of functions in Go source code.";
++    homepage = https://github.com/alecthomas/gocyclo;
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ kalbasit ];
 +    platforms = platforms.linux ++ platforms.darwin;
 +  };
 +}
-diff --git a/pkgs/development/tools/check/deps.nix b/pkgs/development/tools/check/deps.nix
-new file mode 100644
-index 000000000000..b9c50d95d117
---- /dev/null
-+++ b/pkgs/development/tools/check/deps.nix
-@@ -0,0 +1,11 @@
-+[
-+  {
-+    goPackagePath = "golang.org/x/tools";
-+    fetch = {
-+      type = "git";
-+      url = "https://go.googlesource.com/tools";
-+      rev = "677d2ff680c1";
-+      sha256 = "0vp1w1haqcjd82dxd6x9xrllbfwvm957rxwkpji96cgvhsli2bq5";
-+    };
-+  }
-+]
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9e52f8d1b2f9..784823d9be64 100644
+index 784823d9be64..4aeb27bd8d7e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -659,6 +659,8 @@ with pkgs;
+@@ -14739,6 +14739,8 @@ with pkgs;
  
-   cconv = callPackage ../tools/text/cconv { };
+   golangci-lint = callPackage ../development/tools/golangci-lint { };
  
-+  go-check = callPackage ../development/tools/check { };
++  gocyclo = callPackage ../development/tools/gocyclo { };
 +
-   chkcrontab = callPackage ../tools/admin/chkcrontab { };
+   godef = callPackage ../development/tools/godef { };
  
-   cozy = callPackage ../applications/audio/cozy-audiobooks { };
+   gopkgs = callPackage ../development/tools/gopkgs { };
