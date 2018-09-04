@@ -1,23 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus-sharp-2_0: fix build
-Date: Tue, 04 Sep 2018 21:11:18 +0000
-Message-ID: <46060.rc215068284@nixpkgs.nixlore.dev>
-In-Reply-To: <46060.rc215064554@nixpkgs.nixlore.dev>
-References: <46060@nixpkgs.nixlore.dev> <46060.rc215064554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/novacomd: prevent non-deterministic failure
+Date: Tue, 04 Sep 2018 21:12:24 +0000
+Message-ID: <46063.r152255706@nixpkgs.nixlore.dev>
+In-Reply-To: <46063@nixpkgs.nixlore.dev>
+References: <46063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46060#discussion_r215068284
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46063#pullrequestreview-152255706
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/dbus-sharp/default.nix b/pkgs/development/libraries/dbus-sharp/default.nix
-> @@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
->    };
->  
->    nativeBuildInputs = [ pkgconfig autoreconfHook ];
-> -  buildInputs = [ mono ];
-> +  buildInputs = [ mono48 ];
+Approved.
 
-Thanks, I always forget to do this :+1:
+Reviewed-by: dtzWill <dtzWill@users.noreply.github.com>
