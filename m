@@ -1,82 +1,65 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Langston Barrett" <langston.barrett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] nasc: 0.4.7 -> 0.5.0
-Date: Tue, 04 Sep 2018 21:52:53 +0000
-Message-ID: <46069.patch.0a2420bccd56@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] folly: 2018.08.27.00 -> 2018.10.29.00
+Date: Tue, 04 Sep 2018 21:52:54 +0000
+Message-ID: <46069.patch.45db4162014e@nixpkgs.nixlore.dev>
 In-Reply-To: <46069@nixpkgs.nixlore.dev>
 References: <46069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/0a2420bccd5660b3af642039d945e512490d51ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/45db4162014e32ac3039dbabe524766789c58413
 X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Folly disabled autotools-based builds in favor of CMake.
 ---
- .../science/math/nasc/default.nix             | 30 +++++++------------
- 1 file changed, 10 insertions(+), 20 deletions(-)
+ pkgs/development/libraries/folly/default.nix | 27 +++++++++++---------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/science/math/nasc/default.nix b/pkgs/applications/science/math/nasc/default.nix
-index cac403b131b8..bba08e3ae291 100644
---- a/pkgs/applications/science/math/nasc/default.nix
-+++ b/pkgs/applications/science/math/nasc/default.nix
-@@ -7,49 +7,39 @@
- , gnome3
- , cmake
- , ninja
--, vala
-+, vala_0_40
- , libqalculate
- , gobjectIntrospection
- , wrapGAppsHook }:
+diff --git a/pkgs/development/libraries/folly/default.nix b/pkgs/development/libraries/folly/default.nix
+index 9694765bb93f..1598dafaad05 100644
+--- a/pkgs/development/libraries/folly/default.nix
++++ b/pkgs/development/libraries/folly/default.nix
+@@ -1,26 +1,29 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, boost, libevent
+-, double-conversion, glog, google-gflags, python, libiberty, openssl }:
++{ stdenv, fetchFromGitHub, cmake, boost, libevent, double-conversion, glog
++, google-gflags, libiberty, openssl }:
  
  stdenv.mkDerivation rec {
-   name = "nasc-${version}";
--  version = "0.4.7";
-+  version = "0.5.0";
+   name = "folly-${version}";
+-  version = "2018.08.27.00";
++  version = "2018.10.29.00";
  
    src = fetchFromGitHub {
-     owner = "parnold-x";
-     repo = "nasc";
-     rev = version;
--    sha256 = "0p74953pdgsijvqj3msssqiwm6sc1hzp68dlmjamqrqirwgqv5aa";
-+    sha256 = "1rrp3djsv7lrgsqjn7x50msv0c5ffhz90lj1v11di0kp05m6q9j9";
+     owner = "facebook";
+     repo = "folly";
+     rev = "v${version}";
+-    sha256 = "0slnhn8q26mj23gm36c61b4ar857q8c844ifpvw4q329nndbrgcz";
++    sha256 = "0bbp4w8wbawh3ilgkl7rwvbqkdczpvfn92f9lcvxj8sili0nldab";
    };
  
--  patches = [
--    # Install libqalculatenasc.so
--    (fetchpatch {
--      url = https://github.com/parnold-x/nasc/commit/93a799f9afb3e32f3f1a54e056b59570aae2e437.patch;
--      sha256 = "1m32w2zaswzxnzbr7p3lf8s6fac4mjvfhm8v9k59b4jyzmvrl631";
--    })
--    (fetchpatch {
--      url = https://github.com/parnold-x/nasc/commit/570b49169326de154af2cf43c5f12268fff1dc6d.patch;
--      sha256 = "1y3w6rxn0453iscx2xg427wy1bd5kv4z1c41hhbjmg614ycp6bka";
--    })
--  ];
--
-   nativeBuildInputs = [
-     pkgconfig
-     wrapGAppsHook
--    vala
-+    vala_0_40 # should be `elementary.vala` when elementary attribute set is merged
-     cmake
-     ninja
-     gobjectIntrospection # for setup-hook
-   ];
-+  
-   buildInputs = [
--    libqalculate
--    gtk3
--    granite
-+    gnome3.defaultIconTheme # should be `elementary.defaultIconTheme`when elementary attribute set is merged
-+    gnome3.gtksourceview
-     gnome3.libgee
-     gnome3.libsoup
--    gnome3.gtksourceview
-+    granite
-+    gtk3
-+    libqalculate
-   ];
+-  nativeBuildInputs = [ autoreconfHook python pkgconfig ];
+-  buildInputs = [ libiberty boost libevent double-conversion glog google-gflags openssl ];
++  nativeBuildInputs = [ cmake ];
  
-   meta = with stdenv.lib; {
+-  postPatch = "cd folly";
+-  preBuild = ''
+-    patchShebangs build
+-  '';
+-
+-  configureFlags = [ "--with-boost-libdir=${boost.out}/lib" ];
++  # See CMake/folly-deps.cmake in the Folly source tree.
++  buildInputs = [
++    boost
++    double-conversion
++    glog
++    google-gflags
++    libevent
++    libiberty
++    openssl
++  ];
+ 
+   enableParallelBuilding = true;
+ 
