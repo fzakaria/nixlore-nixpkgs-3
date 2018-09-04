@@ -1,27 +1,19 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-applet-volumewin7mixer: init at v23
-Date: Tue, 04 Sep 2018 17:24:16 +0000
-Message-ID: <46045.rc214999803@nixpkgs.nixlore.dev>
-In-Reply-To: <46045.rc214967747@nixpkgs.nixlore.dev>
-References: <46045@nixpkgs.nixlore.dev> <46045.rc214967747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghostscript: 9.22 -> 9.24 (security)
+Date: Tue, 04 Sep 2018 17:26:08 +0000
+Message-ID: <46047.c418451438@nixpkgs.nixlore.dev>
+In-Reply-To: <46047@nixpkgs.nixlore.dev>
+References: <46047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46045#discussion_r214999803
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46047#issuecomment-418451438
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/plasma-applet-volumewin7mixer/default.nix b/pkgs/applications/misc/plasma-applet-volumewin7mixer/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  postPatch = '' rm build '';
-> +  nativeBuildInputs = [ cmake extra-cmake-modules ];
-> +  buildInputs = [ plasma-framework kwindowsystem ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A fork of the default volume plasmoid with a Windows 7 theme (vertical sliders).";
-> +    homepage = "https://github.com/Zren/plasma-applet-volumewin7mixer";
-> +    license = licenses.gpl3;
+Upstream claims there are no incompatible changes
+- https://www.ghostscript.com/doc/9.23/News.htm
+- https://www.ghostscript.com/doc/9.24/News.htm
 
-It'd be nice if the license is clearly indicated in the source repository. I don't know what this situation means in the context of nixpkgs, maybe some maintainer like @Mic92 can help out?
+so I guess we'll chance it.  I see [ABI changes](https://abi-laboratory.pro/index.php?view=timeline&l=ghostscript) but perhaps those were considered internal symbols or something.  EDIT: I also rebuilt several dependants successfully.
