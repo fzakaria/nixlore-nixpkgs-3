@@ -1,17 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Monero updates
-Date: Tue, 04 Sep 2018 14:33:03 +0000
-Message-ID: <46033.c418389650@nixpkgs.nixlore.dev>
-In-Reply-To: <46033@nixpkgs.nixlore.dev>
-References: <46033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkDerivation: Fix cross compilation
+Date: Tue, 04 Sep 2018 14:42:52 +0000
+Message-ID: <46023.c418393534@nixpkgs.nixlore.dev>
+In-Reply-To: <46023@nixpkgs.nixlore.dev>
+References: <46023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46033#issuecomment-418389650
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46023#issuecomment-418393534
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LnL7 fixed the build on darwin
-
-Hydra logs go back to 2018-01-28 and don't show a single successful build on darwin.
+thanks.
