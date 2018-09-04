@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblangtag: bump to CLDR 33.1 unicode data
-Date: Tue, 04 Sep 2018 21:47:21 +0000
-Message-ID: <46050.merged.1536097641@nixpkgs.nixlore.dev>
-In-Reply-To: <46050@nixpkgs.nixlore.dev>
-References: <46050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice-{fresh,still}: upgrade and clean
+Date: Tue, 04 Sep 2018 21:58:58 +0000
+Message-ID: <46049.c418531749@nixpkgs.nixlore.dev>
+In-Reply-To: <46049@nixpkgs.nixlore.dev>
+References: <46049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46050
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46049#issuecomment-418531749
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a36b861f804e0645fea97f39cc3a09985813938e.
+FWIW there's optional dconf support if that's preferred over gconf, but haven't tried it :).
