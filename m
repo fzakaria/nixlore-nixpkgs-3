@@ -1,68 +1,67 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] interfacer: init at unstable 2018-08-31
-Date: Tue, 04 Sep 2018 21:53:43 +0000
-Message-ID: <46069.patch.ed31a46727b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] maligned: init unstable at 2018-07-07
+Date: Tue, 04 Sep 2018 21:53:44 +0000
+Message-ID: <46069.patch.cfa5c7f89674@nixpkgs.nixlore.dev>
 In-Reply-To: <46069@nixpkgs.nixlore.dev>
 References: <46069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/ed31a46727b3fca8ed6a4ff5416fad9026cdc9b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/cfa5c7f89674e4d5505050dda54a73574ca2f294
 X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/interfacer/default.nix | 31 +++++++++++++++++++
- pkgs/development/tools/interfacer/deps.nix    | 29 +++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/tools/interfacer/default.nix
- create mode 100644 pkgs/development/tools/interfacer/deps.nix
+ pkgs/development/tools/maligned/default.nix | 30 +++++++++++++++++++++
+ pkgs/development/tools/maligned/deps.nix    | 20 ++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 3 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/tools/maligned/default.nix
+ create mode 100644 pkgs/development/tools/maligned/deps.nix
 
-diff --git a/pkgs/development/tools/interfacer/default.nix b/pkgs/development/tools/interfacer/default.nix
+diff --git a/pkgs/development/tools/maligned/default.nix b/pkgs/development/tools/maligned/default.nix
 new file mode 100644
-index 000000000000..274ced0b37cd
+index 000000000000..7e5cbaddd8b3
 --- /dev/null
-+++ b/pkgs/development/tools/interfacer/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/tools/maligned/default.nix
+@@ -0,0 +1,30 @@
 +{ buildGoPackage
 +, lib
 +, fetchFromGitHub
 +}:
 +
 +buildGoPackage rec {
-+  name = "interfacer-unstable-${version}";
-+  version = "2018-08-31";
-+  rev = "c20040233aedb03da82d460eca6130fcd91c629a";
++  name = "maligned-unstable-${version}";
++  version = "2018-07-07";
++  rev = "6e39bd26a8c8b58c5a22129593044655a9e25959";
 +
-+  goPackagePath = "mvdan.cc/interfacer";
-+  excludedPackages = ''check/testdata'';
++  goPackagePath = "github.com/mdempsky/maligned";
 +
 +  src = fetchFromGitHub {
 +    inherit rev;
 +
-+    owner = "mvdan";
-+    repo = "interfacer";
-+    sha256 = "0cx4m74mvn200360pmsqxx4z0apk9fcknwwqh8r94zd3jfv4akq2";
++    owner = "mdempsky";
++    repo = "maligned";
++    sha256 = "08inr5xjqv9flrlyhqd8ck1q26y5xb6iilz0xkb6bqa4dl5ialhi";
 +  };
 +
 +  goDeps = ./deps.nix;
 +
 +  meta = with lib; {
-+    description = "A linter that suggests interface types.";
-+    homepage = https://github.com/mvdan/interfacer;
++    description = "Tool to detect Go structs that would take less memory if their fields were sorted.";
++    homepage = https://github.com/mdempsky/maligned;
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ kalbasit ];
 +    platforms = platforms.linux ++ platforms.darwin;
 +  };
 +}
-diff --git a/pkgs/development/tools/interfacer/deps.nix b/pkgs/development/tools/interfacer/deps.nix
+diff --git a/pkgs/development/tools/maligned/deps.nix b/pkgs/development/tools/maligned/deps.nix
 new file mode 100644
-index 000000000000..6810950878be
+index 000000000000..afe5e50e47bd
 --- /dev/null
-+++ b/pkgs/development/tools/interfacer/deps.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/tools/maligned/deps.nix
+@@ -0,0 +1,20 @@
 +[
 +  {
 +    goPackagePath = "github.com/kisielk/gotool";
@@ -82,25 +81,16 @@ index 000000000000..6810950878be
 +      sha256 = "1zj9ck5sg9b0pphxybmvxf64hhcap7v7j37fx3v5aknf18crjjdg";
 +    };
 +  }
-+  {
-+    goPackagePath = "mvdan.cc/lint";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/mvdan/lint";
-+      rev = "adc824a0674b99099789b6188a058d485eaf61c0";
-+      sha256 = "17mi2rvkg9kzv1shxcyawzcj4jj3v738d1j82fp4yygx859yvr8r";
-+    };
-+  }
 +]
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4aeb27bd8d7e..b665ea1d393c 100644
+index b665ea1d393c..d358f043e380 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15526,6 +15526,8 @@ with pkgs;
+@@ -15528,6 +15528,8 @@ with pkgs;
  
-   hasklig = callPackage ../data/fonts/hasklig {};
+   interfacer = callPackage ../development/tools/interfacer { };
  
-+  interfacer = callPackage ../development/tools/interfacer { };
++  maligned = callPackage ../development/tools/maligned { };
 +
    inter-ui = callPackage ../data/fonts/inter-ui { };
  
