@@ -1,18 +1,33 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvmi: fix libxenctrl dynamic loading
-Date: Tue, 04 Sep 2018 10:13:04 +0000
-Message-ID: <45865.c418314213@nixpkgs.nixlore.dev>
-In-Reply-To: <45865@nixpkgs.nixlore.dev>
-References: <45865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Monero updates
+Date: Tue, 04 Sep 2018 10:14:05 +0000
+Message-ID: <46033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45865#issuecomment-418314213
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46033
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please test if this fixes your dlopen issue.
+###### Motivation for this change
+Version bump
 
-Works like a charm! Thank you very much.
-I've added a `libVersion` field as apparently they aren't consistent when it comes to versioning the shared objects. In addition to that, the fix-up is only done when Xen support is requested.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change
+- [x] Tested compilation of all pkgs that depend on this change using (none)
+- [x] Tested execution of all binary files
+- [x] Determined the impact on package closure size (≈1)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46033
+base-commit: 4295e225f568a61836bcb89e92aa27cbdcd4f19f
