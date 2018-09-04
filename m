@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] binutils: use shared libs
-Date: Tue, 04 Sep 2018 20:36:56 +0000
-Message-ID: <46056.c418509357@nixpkgs.nixlore.dev>
-In-Reply-To: <46056@nixpkgs.nixlore.dev>
-References: <46056@nixpkgs.nixlore.dev>
+Date: Tue, 04 Sep 2018 20:39:37 +0000
+Message-ID: <46056.rc215059233@nixpkgs.nixlore.dev>
+In-Reply-To: <46056.rc215052256@nixpkgs.nixlore.dev>
+References: <46056@nixpkgs.nixlore.dev> <46056.rc215052256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46056#issuecomment-418509357
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46056#discussion_r215059233
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46056&attempt_id=2580d80b-5b32-485a-8865-c4acee345ca5)
+> diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+> @@ -1,18 +1,23 @@
+> [...]
+> +# Enabling all targets increases output size to a multiple.
+> +, withAllTargets ? false, libbfd, libopcodes
+> +, enableShared ? true
+>  , noSysDirs, gold ? true, bison ? null
+>  }:
+>  
+>  let
+> +  reuseLibs = enableShared && withAllTargets;
 
-Attempted: binutils
-
-Partial log (click to expand)
-```
-building '/nix/store/4hsd39w3phx0n3vv35kxkkdavbhv84a2-binutils-wrapper-2.30.drv'...
-unpacking sources
-patching sources
-configuring
-no configure script, doing nothing
-installing
-post-installation fixup
-patching script interpreter paths in /nix/store/q1yv172qmsc9vlc8lcla4hpyamb2m00s-binutils-wrapper-2.30
-Using dynamic linker: '/usr/lib/dyld'
-/nix/store/q1yv172qmsc9vlc8lcla4hpyamb2m00s-binutils-wrapper-2.30
-```
+So far the design is that you have "simple" versions of the libs inside the binutils derivation, and then those more "featureful" variants built separately for use by other packages.
