@@ -1,19 +1,16 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/activation: fix activation script for non-POSIX shells (retry)
-Date: Tue, 04 Sep 2018 16:36:59 +0000
-Message-ID: <46042.r152153003@nixpkgs.nixlore.dev>
-In-Reply-To: <46042@nixpkgs.nixlore.dev>
-References: <46042@nixpkgs.nixlore.dev>
+Subject: Re: 18.09 Zero Hydra Failures
+Date: Tue, 04 Sep 2018 16:37:25 +0000
+Message-ID: <45960.c418435723@nixpkgs.nixlore.dev>
+In-Reply-To: <45960@nixpkgs.nixlore.dev>
+References: <45960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46042#pullrequestreview-152153003
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45960#issuecomment-418435723
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works fine with fish shell as my user shell :+1:
-
-Reviewed-by: etu <etu@users.noreply.github.com>
+`boost162` is fixed by c70ff28968a and 11c2595e40a (in `staging-18.09`, mass rebuild)
+Update: fixes are in `release-18.09` now, done.
