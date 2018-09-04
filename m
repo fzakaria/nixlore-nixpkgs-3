@@ -1,17 +1,15 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libvmi: fix libxenctrl dynamic loading
-Date: Tue, 04 Sep 2018 10:18:23 +0000
-Message-ID: <45865.c418315577@nixpkgs.nixlore.dev>
-In-Reply-To: <45865@nixpkgs.nixlore.dev>
-References: <45865@nixpkgs.nixlore.dev>
+Subject: Re: 18.09 Zero Hydra Failures
+Date: Tue, 04 Sep 2018 10:25:12 +0000
+Message-ID: <45960.c418317466@nixpkgs.nixlore.dev>
+In-Reply-To: <45960@nixpkgs.nixlore.dev>
+References: <45960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45865#issuecomment-418315577
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45960#issuecomment-418317466
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please also remove the obsolete libxenctrl.diff.
-
-Sorry, forgot about that. It's done.
+Since the fork point the `staging` branch won't get to 18.09 anymore.  Cherry-picking should be done if desired.  For this one I did it in 6f8e07ac0.
