@@ -1,19 +1,15 @@
-From: "choener" <choener@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell packages two-step checkout and build workflow.
-Date: Tue, 04 Sep 2018 22:57:50 +0000
-Message-ID: <45864.c418544202@nixpkgs.nixlore.dev>
-In-Reply-To: <45864@nixpkgs.nixlore.dev>
-References: <45864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.pytest-fixture-config: disable tests
+Date: Tue, 04 Sep 2018 23:02:06 +0000
+Message-ID: <46021.merged.1536102126@nixpkgs.nixlore.dev>
+In-Reply-To: <46021@nixpkgs.nixlore.dev>
+References: <46021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45864#issuecomment-418544202
-X-GitHub-Login: choener
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46021
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe this overlay [haskell-dev](https://github.com/choener/overlay-haskell-dev) of mine is helpful? It provides the option to give directories that contain my local packages that are all dependent on each other, but not yet on hackage.
-
-If you don't like having to use an overlay, you can just copy the function body into your default.nix (or wherever you like).
-
-Note: I'm a n00b (only with double-0's) when it comes to Nix.
+Merged into master as d814c98ec86d632e706ca71263e09be60eb23eb5.
