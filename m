@@ -1,68 +1,31 @@
-From: "Alberto Berti" <alberto@metapensiero.it>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Allow the definition of extra options on commandline
-Date: Tue, 04 Sep 2018 21:26:47 +0000
-Message-ID: <46068.patch.69e4e4934d0d@nixpkgs.nixlore.dev>
-In-Reply-To: <46068@nixpkgs.nixlore.dev>
-References: <46068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_4_18: HID: core: fix grouping by application
+Date: Tue, 04 Sep 2018 21:27:02 +0000
+Message-ID: <46061.c418523679@nixpkgs.nixlore.dev>
+In-Reply-To: <46061@nixpkgs.nixlore.dev>
+References: <46061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46068/commits/69e4e4934d0dc9e9a0c991abbcd00b7e81519c79
-X-GitHub-Login: azazel75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46061#issuecomment-418523679
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I stumbled upon an issue with the Alertmanager that required
-an additional comand line option. See https://groups.google.com/forum/#!msg/prometheus-users/-5wd-P13xCI/lGLBHHgnBgAJ
----
- .../monitoring/prometheus/alertmanager.nix    | 23 +++++++++++++++----
- 1 file changed, 18 insertions(+), 5 deletions(-)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46061&attempt_id=54cc0cea-9af4-4a52-909b-37dfd8ff31a3)
 
-diff --git a/nixos/modules/services/monitoring/prometheus/alertmanager.nix b/nixos/modules/services/monitoring/prometheus/alertmanager.nix
-index 8a47c9f1e7d8..8a44cf7fd8f6 100644
---- a/nixos/modules/services/monitoring/prometheus/alertmanager.nix
-+++ b/nixos/modules/services/monitoring/prometheus/alertmanager.nix
-@@ -9,6 +9,15 @@ let
-     if cfg.configText != null then
-       pkgs.writeText "alertmanager.yml" cfg.configText
-     else mkConfigFile;
-+  cmdlineArgs = cfg.extraFlags ++ [
-+    "--config.file ${alertmanagerYml}"
-+    "--web.listen-address ${cfg.listenAddress}:${toString cfg.port}"
-+    "--log.level ${cfg.logLevel}"
-+    ] ++ (optional (cfg.webExternalUrl != null)
-+      "--web.external-url ${cfg.webExternalUrl}"
-+    ) ++ (optional (cfg.logFormat != null)
-+      "--log.format ${cfg.logFormat}"
-+  );
- in {
-   options = {
-     services.prometheus.alertmanager = {
-@@ -99,6 +108,14 @@ in {
-           Open port in firewall for incoming connections.
-         '';
-       };
-+
-+      extraFlags = mkOption {
-+        type = types.listOf types.str;
-+        default = [];
-+        description = ''
-+          Extra commandline options when launching the Alertmanager.
-+        '';
-+      };
-     };
-   };
- 
-@@ -111,11 +128,7 @@ in {
-       after    = [ "network.target" ];
-       script = ''
-         ${pkgs.prometheus-alertmanager.bin}/bin/alertmanager \
--        --config.file ${alertmanagerYml} \
--        --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
--        --log.level ${cfg.logLevel} \
--        ${optionalString (cfg.webExternalUrl != null) ''--web.external-url ${cfg.webExternalUrl} \''}
--        ${optionalString (cfg.logFormat != null) "--log.format ${cfg.logFormat}"}
-+          ${concatStringsSep " \\\n  " cmdlineArgs}
-       '';
- 
-       serviceConfig = {
+Attempted: linux_4_18
+
+Partial log (click to expand)
+```
+  CC [M]  drivers/usb/usbip/stub_dev.o
+  CC [M]  drivers/staging/rtl8723bs/hal/HalPwrSeqCmd.o
+  CC [M]  drivers/usb/serial/sierra.o
+  CC [M]  drivers/usb/usbip/stub_main.o
+  CC [M]  drivers/staging/rtl8723bs/hal/odm.o
+  CC [M]  drivers/usb/serial/usb-serial-simple.o
+  CC [M]  drivers/usb/usbip/stub_rx.o
+  CC [M]  drivers/usb/serial/spcp8x5.o
+building of '/nix/store/j1wkjn2dhcyx62iqkgj2lg8wppivhb9k-linux-4.18.5.drv' timed out after 1800 seconds
+error: build of '/nix/store/j1wkjn2dhcyx62iqkgj2lg8wppivhb9k-linux-4.18.5.drv' failed
+```
