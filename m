@@ -1,31 +1,34 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.pytest-fixture-config: disable tests
-Date: Tue, 04 Sep 2018 11:49:18 +0000
-Message-ID: <46021.c418337988@nixpkgs.nixlore.dev>
-In-Reply-To: <46021@nixpkgs.nixlore.dev>
-References: <46021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] deepin-shortcut-viewer: init at 1.3.5
+Date: Tue, 04 Sep 2018 11:50:16 +0000
+Message-ID: <46037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46021#issuecomment-418337988
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46037
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also 1.3.1 wasn't on pypi yesterday the repo is just on that version for
-development IIRC.
+###### Motivation for this change
 
-On Tue, 4 Sep 2018, 12:02 xeji, <notifications@github.com> wrote:
+- Add [deepin-shortcut-viewer](https://github.com/linuxdeepin/deepin-shortcut-viewer) (pop-up shortcut viewer for Deepin applications).
 
-> Let's try bumping to 1.3.1 first
->
-> Forget it, I tried, same test failure.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/46021#issuecomment-418311541>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AAm_dEScQ6q43bH-d_Ercv0pR-nZ0xDbks5uXk-wgaJpZM4WYHiM>
-> .
->
+- deepin-terminal: add dependency on `deepin-shortcut-viewer`, and enable parallel building.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46037
+base-commit: 4295e225f568a61836bcb89e92aa27cbdcd4f19f
