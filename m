@@ -1,13 +1,13 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] binutils: use shared libs
-Date: Tue, 04 Sep 2018 20:39:37 +0000
-Message-ID: <46056.rc215059233@nixpkgs.nixlore.dev>
+Date: Tue, 04 Sep 2018 20:40:46 +0000
+Message-ID: <46056.rc215059565@nixpkgs.nixlore.dev>
 In-Reply-To: <46056.rc215052256@nixpkgs.nixlore.dev>
 References: <46056@nixpkgs.nixlore.dev> <46056.rc215052256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46056#discussion_r215059233
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46056#discussion_r215059565
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  let
 > +  reuseLibs = enableShared && withAllTargets;
 
-So far the design is that you have "simple" versions of the libs inside the binutils derivation, and then those more "featureful" variants built separately for use by other packages.
+Oh right, good point.
