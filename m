@@ -1,27 +1,27 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-applet-volumewin7mixer: init at v23
-Date: Tue, 04 Sep 2018 15:41:12 +0000
-Message-ID: <46045.rc214966366@nixpkgs.nixlore.dev>
-In-Reply-To: <46045.patch.aadd5b3f55cf@nixpkgs.nixlore.dev>
-References: <46045@nixpkgs.nixlore.dev> <46045.patch.aadd5b3f55cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcloud: Add autocomplete support for bash and zsh
+Date: Tue, 04 Sep 2018 15:43:49 +0000
+Message-ID: <46001.rc214967329@nixpkgs.nixlore.dev>
+In-Reply-To: <46001.rc214752250@nixpkgs.nixlore.dev>
+References: <46001@nixpkgs.nixlore.dev> <46001.rc214752250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46045#discussion_r214966366
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46001#discussion_r214967329
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/plasma-applet-volumewin7mixer/default.nix b/pkgs/applications/misc/plasma-applet-volumewin7mixer/default.nix
-> @@ -0,0 +1,27 @@
-> +{ stdenv, cmake, extra-cmake-modules, plasma-framework, kwindowsystem, fetchFromGitHub, }:
+> diff --git a/pkgs/development/tools/hcloud/default.nix b/pkgs/development/tools/hcloud/default.nix
+> @@ -14,6 +14,15 @@ buildGoPackage rec {
+> [...]
+>  
+> +  postInstall = ''
+> +    mkdir -p \
+> +      $bin/etc/bash_completion.d \
+> +      $bin/share/zsh/vendor-completions
 > +
-> +let version = "23"; in
+> +    $bin/bin/hcloud completion bash > "$bin/etc/bash_completion.d/hcloud"
+> +    $bin/bin/hcloud completion zsh > "$bin/share/zsh/vendor-completions/hcloud"
 
-Most packages integrate the `version` attribute into the attribute set passed to `mkDerivation`. This can be done by writing `rec` before the attribute set.
-
-    stdenv.mkDerivation rec {
-      name = "plasma-applet-volumewin7mixer-${version}";
-      version = "23";
-
-Also you should interpolate the version into the name.
+No, this was not the problem.
