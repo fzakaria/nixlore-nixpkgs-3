@@ -1,15 +1,17 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 18.09 Zero Hydra Failures
-Date: Tue, 04 Sep 2018 17:35:05 +0000
-Message-ID: <45960.c418454375@nixpkgs.nixlore.dev>
-In-Reply-To: <45960@nixpkgs.nixlore.dev>
-References: <45960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice-{fresh,still}: upgrade and clean
+Date: Tue, 04 Sep 2018 17:52:45 +0000
+Message-ID: <46049.c418459882@nixpkgs.nixlore.dev>
+In-Reply-To: <46049@nixpkgs.nixlore.dev>
+References: <46049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45960#issuecomment-418454375
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46049#issuecomment-418459882
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I removed the Copperhead kernel yesterday, so those kernel modules should no longer fail :) The whole kernel is unsupported and unmaintained.
+> So, printing still works without -lcups now?
+
+Sure seems to, at least with -fresh. If there is an environment/setup that is known to be tricky/broken in this way, please LMK or check that it still works! :)
