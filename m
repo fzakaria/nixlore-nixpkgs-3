@@ -1,27 +1,15 @@
-From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-applet-volumewin7mixer: init at v23
-Date: Tue, 04 Sep 2018 16:03:15 +0000
-Message-ID: <46045.rc214974308@nixpkgs.nixlore.dev>
-In-Reply-To: <46045.rc214967747@nixpkgs.nixlore.dev>
-References: <46045@nixpkgs.nixlore.dev> <46045.rc214967747@nixpkgs.nixlore.dev>
+Subject: Re: 18.09 Zero Hydra Failures
+Date: Tue, 04 Sep 2018 16:09:42 +0000
+Message-ID: <45960.c418426800@nixpkgs.nixlore.dev>
+In-Reply-To: <45960@nixpkgs.nixlore.dev>
+References: <45960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46045#discussion_r214974308
-X-GitHub-Login: mdevlamynck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45960#issuecomment-418426800
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/plasma-applet-volumewin7mixer/default.nix b/pkgs/applications/misc/plasma-applet-volumewin7mixer/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  postPatch = '' rm build '';
-> +  nativeBuildInputs = [ cmake extra-cmake-modules ];
-> +  buildInputs = [ plasma-framework kwindowsystem ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A fork of the default volume plasmoid with a Windows 7 theme (vertical sliders).";
-> +    homepage = "https://github.com/Zren/plasma-applet-volumewin7mixer";
-> +    license = licenses.gpl3;
-
-After a search on what GPL means on archlinux, it should probably be gpl2Plus.
+I've released stack2nix 0.2.1 to address version bump, once haskell packages are synced it should compile again.
