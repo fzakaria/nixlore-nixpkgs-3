@@ -1,70 +1,96 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] deadcode: init at unstable 2016-07-24
-Date: Tue, 04 Sep 2018 21:53:36 +0000
-Message-ID: <46069.patch.9795ad34ddff@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] go-tools: init at 2017.2.2
+Date: Tue, 04 Sep 2018 21:53:37 +0000
+Message-ID: <46069.patch.d225933b4e3f@nixpkgs.nixlore.dev>
 In-Reply-To: <46069@nixpkgs.nixlore.dev>
 References: <46069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/9795ad34ddffffe9a0389d29a0a001bcf61e082b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/d225933b4e3f543bea9e1935316669f27d4678e5
 X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/deadcode/default.nix | 31 +++++++++++++++++++++
+ pkgs/development/tools/go-tools/default.nix | 29 +++++++++++++++++++++
+ pkgs/development/tools/go-tools/deps.nix    | 20 ++++++++++++++
  pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/tools/deadcode/default.nix
+ 3 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/tools/go-tools/default.nix
+ create mode 100644 pkgs/development/tools/go-tools/deps.nix
 
-diff --git a/pkgs/development/tools/deadcode/default.nix b/pkgs/development/tools/deadcode/default.nix
+diff --git a/pkgs/development/tools/go-tools/default.nix b/pkgs/development/tools/go-tools/default.nix
 new file mode 100644
-index 000000000000..fbed4e905cfc
+index 000000000000..7e599ed8de71
 --- /dev/null
-+++ b/pkgs/development/tools/deadcode/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/tools/go-tools/default.nix
+@@ -0,0 +1,29 @@
 +{ buildGoPackage
 +, lib
 +, fetchFromGitHub
 +}:
 +
-+# TODO(yl): should we package https://github.com/remyoudompheng/go-misc instead of
-+# the standalone extract of deadcode from it?
 +buildGoPackage rec {
-+  name = "deadcode-unstable-${version}";
-+  version = "2016-07-24";
-+  rev = "210d2dc333e90c7e3eedf4f2242507a8e83ed4ab";
++  name = "go-tools-${version}";
++  version = "2017.2.2";
 +
-+  goPackagePath = "github.com/tsenart/deadcode";
-+  excludedPackages = "\\(cmd/fillswitch/test-fixtures\\)";
++  goPackagePath = "honnef.co/go/tools";
++  excludedPackages = ''\(simple\|ssa\|ssa/ssautil\|lint\|staticcheck\|unused\)/testdata'';
 +
 +  src = fetchFromGitHub {
-+    inherit rev;
-+
-+    owner = "tsenart";
-+    repo = "deadcode";
-+    sha256 = "05kif593f4wygnrq2fdjhn7kkcpdmgjnykcila85d0gqlb1f36g0";
++    owner = "dominikh";
++    repo = "go-tools";
++    rev = "${version}";
++    sha256 = "1khl6szjj0skkfqp234p9rf3icik7fw2pk2x0wbj3wa9q3f84hb7";
 +  };
 +
++  goDeps = ./deps.nix;
++
 +  meta = with lib; {
-+    description = "deadcode is a very simple utility which detects unused declarations in a Go package.";
-+    homepage = https://github.com/remyoudompheng/go-misc/tree/master/deadcode;
-+    license = licenses.bsd3;
++    description = "A collection of tools and libraries for working with Go code, including linters and static analysis.";
++    homepage = https://staticcheck.io;
++    license = licenses.mit;
 +    maintainers = with maintainers; [ kalbasit ];
 +    platforms = platforms.linux ++ platforms.darwin;
 +  };
 +}
+diff --git a/pkgs/development/tools/go-tools/deps.nix b/pkgs/development/tools/go-tools/deps.nix
+new file mode 100644
+index 000000000000..afe5e50e47bd
+--- /dev/null
++++ b/pkgs/development/tools/go-tools/deps.nix
+@@ -0,0 +1,20 @@
++[
++  {
++    goPackagePath = "github.com/kisielk/gotool";
++    fetch = {
++      type = "git";
++      url = "https://github.com/kisielk/gotool";
++      rev = "80517062f582ea3340cd4baf70e86d539ae7d84d";
++      sha256 = "14af2pa0ssyp8bp2mvdw184s5wcysk6akil3wzxmr05wwy951iwn";
++    };
++  }
++  {
++    goPackagePath = "golang.org/x/tools";
++    fetch = {
++      type = "git";
++      url = "https://go.googlesource.com/tools";
++      rev = "96e9e165b75e735822645eff82850b08c377be36";
++      sha256 = "1zj9ck5sg9b0pphxybmvxf64hhcap7v7j37fx3v5aknf18crjjdg";
++    };
++  }
++]
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 76ee48be1f4a..ce5d202eaca2 100644
+index ce5d202eaca2..0f2bf40435c6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -122,6 +122,8 @@ with pkgs;
-     inherit dhall-nix;
-   };
+@@ -14739,6 +14739,8 @@ with pkgs;
  
-+  deadcode = callPackage ../development/tools/deadcode { };
+   govendor = callPackage ../development/tools/govendor { };
+ 
++  go-tools = callPackage ../development/tools/go-tools { };
 +
-   diffPlugins = (callPackage ../build-support/plugins.nix {}).diffPlugins;
+   gotools = callPackage ../development/tools/gotools { };
  
-   dieHook = makeSetupHook {} ../build-support/setup-hooks/die.sh;
+   gotop = callPackage ../tools/system/gotop { };
