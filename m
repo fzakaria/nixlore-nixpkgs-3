@@ -1,31 +1,56 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Skaware summer 2018 release
-Date: Tue, 04 Sep 2018 08:57:23 +0000
-Message-ID: <45970.c418292877@nixpkgs.nixlore.dev>
-In-Reply-To: <45970@nixpkgs.nixlore.dev>
-References: <45970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libvmi: fix libxenctrl dynamic loading
+Date: Tue, 04 Sep 2018 08:57:54 +0000
+Message-ID: <45865.c418293059@nixpkgs.nixlore.dev>
+In-Reply-To: <45865@nixpkgs.nixlore.dev>
+References: <45865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45970#issuecomment-418292877
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45865#issuecomment-418293059
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45970&attempt_id=b5fb84fb-b34b-4ca9-aa13-6399168a004b)
+`autoPatchelfHook` doesn't work in all situations (I can't explain exactly when it does). 
+You can get xen into the runpath by manually applying `patchelf` with this:
 
-Attempted: skalibs, s6-linux-utils, execline, s6-portable-utils, s6-dns, s6-networking, s6-rc, s6
+```
+diff --git a/pkgs/development/libraries/libvmi/default.nix b/pkgs/development/libraries/libvmi/default.nix
+index 672804b7f39..d5a65b34e44 100644
+--- a/pkgs/development/libraries/libvmi/default.nix
++++ b/pkgs/development/libraries/libvmi/default.nix
+@@ -23,13 +23,17 @@ stdenv.mkDerivation rec {
+     sha256 = "0wbi2nasb1gbci6cq23g6kq7i10rwi1y7r44rl03icr5prqjpdyv";
+   };
 
-Partial log (click to expand)
+-  patches = optional xenSupport ./libxenctrl.diff;
+-
+   buildInputs = [ glib libvirt json_c ] ++ (optional xenSupport xen);
+   nativeBuildInputs = [ autoreconfHook bison flex pkgconfig ];
+
+   configureFlags = optional (!xenSupport) "--disable-xen";
+
++  postFixup = ''
++    libvmi="$out/lib/libvmi.so.0.0.12"
++    oldrpath=$(patchelf --print-rpath "$libvmi")
++    patchelf --set-rpath "$oldrpath:${makeLibraryPath [ xen ]}" "$libvmi"
++  '';
++
+   meta = with stdenv.lib; {
+     homepage = "http://libvmi.com/";
+     description = "A C library for virtual machine introspection";
+
 ```
-checking for references to /build in /nix/store/hfcwmf0lvbfb8yi3p88gxyb8rg77ynk1-s6-rc-0.4.1.0...
-Checking for remaining source files
-/nix/store/jkgdsxm15mnjqx3hi27wsf22655gx9fs-skalibs-2.7.0.0-lib
-/nix/store/nz6816pnrb2xcn19ispm38dag7cg91az-s6-linux-utils-2.5.0.0-bin
-/nix/store/2l42ipjaxrdsr7v1ijllnasr4980k4q4-execline-2.5.0.1-bin
-/nix/store/3hmv82xqrixb2pbz61x618qb45fg28i3-s6-portable-utils-2.2.1.2-bin
-/nix/store/6ldkklc6zrap7n4j7ncshc84232yppwj-s6-dns-2.3.0.1-bin
-/nix/store/j192jahc7yrjlwzz702zhv42kwdqpkqm-s6-networking-2.3.0.3-bin
-/nix/store/620v85h64fm336hznwycpz7yb91v8v3n-s6-rc-0.4.1.0-bin
-/nix/store/r53sfpdbf1jbz9n1mzsgkn502z7dnicg-s6-2.7.2.0
+
+With this change the runpath looks ok:
 ```
+$ readelf -d libvmi.so
+
+Dynamic section at offset 0x376c8 contains 35 entries:
+  Tag        Type                         Name/Value
+...
+ 0x000000000000001d (RUNPATH)            Library runpath: [/nix/store/kcsi934n6paxnhzqh1hjir4glm9qbrc0-glib-2.56.0/lib:/nix/store/ywwqxvba637x0hc5dj9p2k009p09wrzk-pcre-8.41/lib:/nix/store/sc0pnl3nvw7y46hbbm9zkbxbv6zifxlr-json-c-0.13.1/lib:/nix/store/83lrbvbmxrgv7iz49mgd42yvhi473xp6-glibc-2.27/lib:/nix/store/5a42h1jpphnkygvi5r6mmdxyx7wm6394-xen-4.8.3/lib]
+```
+
+Please test if this fixes your dlopen issue.
