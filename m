@@ -1,59 +1,41 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] gitlab: 11.4.3 -> 11.4.4
-Date: Tue, 04 Sep 2018 21:53:24 +0000
-Message-ID: <46069.patch.9e491f732a6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] bup: 0.29.1 -> 0.29.2
+Date: Tue, 04 Sep 2018 21:53:25 +0000
+Message-ID: <46069.patch.7959f77fadb4@nixpkgs.nixlore.dev>
 In-Reply-To: <46069@nixpkgs.nixlore.dev>
 References: <46069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/9e491f732a6c7d2ab61db0b9c0f625bf560c1b87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/7959f77fadb43616b1244a61b8a1c46cced4efa0
 X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SSRF in Kubernetes integration
-The GitLab Kubernetes integration was vulnerable to a SSRF issue which could allow an attacker to make requests to access any internal URLs. The issue is now mitigated in the latest release and is assigned CVE-2018-18843.
+https://github.com/bup/bup/blob/master/note/0.29.2-from-0.29.1.md
 ---
- .../applications/version-management/gitlab/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/tools/backup/bup/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
-index 933db40cfc0e..c1c4d20feacb 100644
---- a/pkgs/applications/version-management/gitlab/default.nix
-+++ b/pkgs/applications/version-management/gitlab/default.nix
-@@ -11,29 +11,29 @@ let
-     groups = [ "default" "unicorn" "ed25519" "metrics" ];
+diff --git a/pkgs/tools/backup/bup/default.nix b/pkgs/tools/backup/bup/default.nix
+index f24e89fcc840..bf10f556b6bb 100644
+--- a/pkgs/tools/backup/bup/default.nix
++++ b/pkgs/tools/backup/bup/default.nix
+@@ -5,7 +5,7 @@
+ 
+ assert par2Support -> par2cmdline != null;
+ 
+-let version = "0.29.1"; in
++let version = "0.29.2"; in
+ 
+ with stdenv.lib;
+ 
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+     repo = "bup";
+     owner = "bup";
+     rev = version;
+-    sha256 = "0wdr399jf64zzzsdvldhrwvnh5xpbghjvslr1j2cwr5y4i36znxf";
++    sha256 = "17lpbyhf43gcln5s43m2zzgichcx7jq6ragcawfklw6svg1vnj89";
    };
  
--  version = "11.4.3";
-+  version = "11.4.4";
- 
-   sources = if gitlabEnterprise then {
-     gitlabDeb = fetchurl {
-       url = "https://packages.gitlab.com/gitlab/gitlab-ee/packages/debian/stretch/gitlab-ee_${version}-ee.0_amd64.deb/download.deb";
--      sha256 = "1cw75qj508z6n00rqgqjzdm2013kyb7c57cypmq0m08nc6f3jspz";
-+      sha256 = "15lpcdjcw6lpmzlhqnpd6pgaxh7wvx2mldjd1vqr414r4bcnhgy4";
-     };
-     gitlab = fetchFromGitLab {
-       owner = "gitlab-org";
-       repo = "gitlab-ee";
-       rev = "v${version}-ee";
--      sha256 = "1vqc77whpbsifbm9vgcmpxnw13v8jz1s9q04i8jfv99c59fjlids";
-+      sha256 = "046hchr7q4jnx3j4yxg3rdixfzlva35al3ci26pf9vxrbbl5y8cg";
-     };
-   } else {
-     gitlabDeb = fetchurl {
-       url = "https://packages.gitlab.com/gitlab/gitlab-ce/packages/debian/stretch/gitlab-ce_${version}-ce.0_amd64.deb/download.deb";
--      sha256 = "0vk03k42pp92h520wnynl9czcigjhj9m7y68z1x0gwqr9m61r7zm";
-+      sha256 = "02p7azyjgb984bk491q6f4zk1mikbcd38rif08kl07bjjzzkir81";
-     };
-     gitlab = fetchFromGitLab {
-       owner = "gitlab-org";
-       repo = "gitlab-ce";
-       rev = "v${version}";
--      sha256 = "1zvjz2gv2vwqqjz52zcvi0ap3d8rdbpgsqk9wv80hqq4v37a5gfx";
-+      sha256 = "1hq9iyp0xrxwmncn61ja3pdj9h2hmdy1l63d1ic3r1dyacybaf2g";
-     };
-   };
- 
+   buildInputs = [
