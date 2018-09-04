@@ -1,15 +1,24 @@
-From: "rschardt" <rschardt@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Chordbook: init at 0.1
-Date: Tue, 04 Sep 2018 21:19:23 +0000
-Message-ID: <46066.c418521572@nixpkgs.nixlore.dev>
-In-Reply-To: <46066@nixpkgs.nixlore.dev>
-References: <46066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus-sharp-2_0: fix build
+Date: Tue, 04 Sep 2018 21:19:59 +0000
+Message-ID: <46060.rc215070652@nixpkgs.nixlore.dev>
+In-Reply-To: <46060.rc215070172@nixpkgs.nixlore.dev>
+References: <46060@nixpkgs.nixlore.dev> <46060.rc215070172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46066#issuecomment-418521572
-X-GitHub-Login: rschardt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46060#discussion_r215070652
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also need to add a module for this package because it needs a properly filled posgres-db before it is executed.
+> diff --git a/pkgs/development/libraries/dbus-sharp/default.nix b/pkgs/development/libraries/dbus-sharp/default.nix
+> @@ -13,7 +13,10 @@ stdenv.mkDerivation rec {
+>    };
+>  
+>    nativeBuildInputs = [ pkgconfig autoreconfHook ];
+> -  buildInputs = [ mono ];
+> +
+> +  # Use msbuild when https://github.com/NixOS/nixpkgs/pull/43680 is merged
+
+:+1:
