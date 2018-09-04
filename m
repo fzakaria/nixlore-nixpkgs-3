@@ -1,17 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 18.09 Zero Hydra Failures
-Date: Tue, 04 Sep 2018 10:28:32 +0000
-Message-ID: <45960.c418318247@nixpkgs.nixlore.dev>
-In-Reply-To: <45960@nixpkgs.nixlore.dev>
-References: <45960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] khal: add zsh completion
+Date: Tue, 04 Sep 2018 10:28:59 +0000
+Message-ID: <46034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45960#issuecomment-418318247
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46034
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xeji: we have `staging-18.09` already, I think we'll add a jobset soon as well to make ZHF easier.  (People don't want to rebuild everything when fixing other packages.)  This openblas commit wasn't a mass rebuild according to my measurements, so I pushed it directly.
+###### Motivation for this change
+seems to work fine :)
 
-Reminder: we should choose the changes a bit more carefully than for usual staging, so that real stabilization happens :-)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46034
+base-commit: 205f3e941a6fff6b8bb12fc20dfdd76ba3d64455
