@@ -1,27 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lschuermann" <lschuermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcloud: Add autocomplete support for bash and zsh
-Date: Tue, 04 Sep 2018 15:43:49 +0000
-Message-ID: <46001.rc214967329@nixpkgs.nixlore.dev>
-In-Reply-To: <46001.rc214752250@nixpkgs.nixlore.dev>
-References: <46001@nixpkgs.nixlore.dev> <46001.rc214752250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-applet-volumewin7mixer: init at v23
+Date: Tue, 04 Sep 2018 15:44:54 +0000
+Message-ID: <46045.rc214967747@nixpkgs.nixlore.dev>
+In-Reply-To: <46045.patch.aadd5b3f55cf@nixpkgs.nixlore.dev>
+References: <46045@nixpkgs.nixlore.dev> <46045.patch.aadd5b3f55cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46001#discussion_r214967329
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46045#discussion_r214967747
+X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/hcloud/default.nix b/pkgs/development/tools/hcloud/default.nix
-> @@ -14,6 +14,15 @@ buildGoPackage rec {
+> diff --git a/pkgs/applications/misc/plasma-applet-volumewin7mixer/default.nix b/pkgs/applications/misc/plasma-applet-volumewin7mixer/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
->  
-> +  postInstall = ''
-> +    mkdir -p \
-> +      $bin/etc/bash_completion.d \
-> +      $bin/share/zsh/vendor-completions
+> +  postPatch = '' rm build '';
+> +  nativeBuildInputs = [ cmake extra-cmake-modules ];
+> +  buildInputs = [ plasma-framework kwindowsystem ];
 > +
-> +    $bin/bin/hcloud completion bash > "$bin/etc/bash_completion.d/hcloud"
-> +    $bin/bin/hcloud completion zsh > "$bin/share/zsh/vendor-completions/hcloud"
+> +  meta = with stdenv.lib; {
+> +    description = "A fork of the default volume plasmoid with a Windows 7 theme (vertical sliders).";
+> +    homepage = "https://github.com/Zren/plasma-applet-volumewin7mixer";
+> +    license = licenses.gpl3;
 
-No, this was not the problem.
+I can't find a `LICENSE` file in the repository, or some other indication that its licensed under the terms and conditions of the GPL-3.
+
+It does say GPL-2 or later on the KDE store page, and some files have a GPL-2 / GPL-2.1 or later header. I'm not quite sure whether this is enough to say that the whole package is licensed under the GPL-3.
