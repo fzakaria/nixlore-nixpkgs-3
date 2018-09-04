@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Monero updates
-Date: Tue, 04 Sep 2018 10:31:11 +0000
-Message-ID: <46033.c418318859@nixpkgs.nixlore.dev>
-In-Reply-To: <46033@nixpkgs.nixlore.dev>
-References: <46033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] khal: add zsh completion
+Date: Tue, 04 Sep 2018 10:41:07 +0000
+Message-ID: <46034.c418321147@nixpkgs.nixlore.dev>
+In-Reply-To: <46034@nixpkgs.nixlore.dev>
+References: <46034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46033#issuecomment-418318859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46034#issuecomment-418321147
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46033&attempt_id=8301c023-d129-471c-835a-623537b45c0c)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46034&attempt_id=c33a0764-4fad-4335-b6ce-79584d812e64)
 
-Attempted: monero, monero-gui
+Attempted: khal
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/vy1alrbmg1s248ffqkhy4xjc29gq1ycb-monero-gui-0.12.3.0/bin/monero-wallet-gui
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vy1alrbmg1s248ffqkhy4xjc29gq1ycb-monero-gui-0.12.3.0/bin
-patching script interpreter paths in /nix/store/vy1alrbmg1s248ffqkhy4xjc29gq1ycb-monero-gui-0.12.3.0
-checking for references to /build in /nix/store/vy1alrbmg1s248ffqkhy4xjc29gq1ycb-monero-gui-0.12.3.0...
-postPatchMkspecs
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/kb5g4z4hk2a3ypzvk75zyr5ark8yf938-monero-0.12.3.0
-/nix/store/vy1alrbmg1s248ffqkhy4xjc29gq1ycb-monero-gui-0.12.3.0
+tests/utils_test.py .................................................... [ 94%]
+....                                                                     [ 95%]
+tests/vdir_test.py X..                                                   [ 96%]
+tests/vtimezone_test.py ...                                              [ 97%]
+tests/ui/test_calendarwidget.py ...                                      [ 98%]
+tests/ui/test_editor.py ..                                               [ 99%]
+tests/ui/test_widgets.py .                                               [100%]
+
+==================== 274 passed, 1 xpassed in 24.46 seconds ====================
+/nix/store/bn43lb0g8yddbm8mzjjmasqjv6ibx6bp-khal-0.9.9
 ```
