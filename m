@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: Deprecate platform aliases
-Date: Tue, 04 Sep 2018 16:02:03 +0000
-Message-ID: <45717.c418424080@nixpkgs.nixlore.dev>
-In-Reply-To: <45717@nixpkgs.nixlore.dev>
-References: <45717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-applet-volumewin7mixer: init at v23
+Date: Tue, 04 Sep 2018 16:03:15 +0000
+Message-ID: <46045.rc214974308@nixpkgs.nixlore.dev>
+In-Reply-To: <46045.rc214967747@nixpkgs.nixlore.dev>
+References: <46045@nixpkgs.nixlore.dev> <46045.rc214967747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#issuecomment-418424080
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46045#discussion_r214974308
+X-GitHub-Login: mdevlamynck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil pkgs/applications/editors/neovim/wrapper.nix that is the once extent deprecation I found so far, for sake of your RFC or a PR showing what it would look like in practice.
+> diff --git a/pkgs/applications/misc/plasma-applet-volumewin7mixer/default.nix b/pkgs/applications/misc/plasma-applet-volumewin7mixer/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  postPatch = '' rm build '';
+> +  nativeBuildInputs = [ cmake extra-cmake-modules ];
+> +  buildInputs = [ plasma-framework kwindowsystem ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A fork of the default volume plasmoid with a Windows 7 theme (vertical sliders).";
+> +    homepage = "https://github.com/Zren/plasma-applet-volumewin7mixer";
+> +    license = licenses.gpl3;
+
+After a search on what GPL means on archlinux, it should probably be gpl2Plus.
