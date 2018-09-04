@@ -1,48 +1,40 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] pythonPackages.PyICU: 2.0.3 -> 2.2
-Date: Tue, 04 Sep 2018 21:53:05 +0000
-Message-ID: <46069.patch.2db8372554d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] overpass: 3.0.2 -> 3.0.3
+Date: Tue, 04 Sep 2018 21:53:06 +0000
+Message-ID: <46069.patch.7bade1b0f3ab@nixpkgs.nixlore.dev>
 In-Reply-To: <46069@nixpkgs.nixlore.dev>
 References: <46069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/2db8372554d190c6fd00b990152eef196b740d9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/7bade1b0f3ab78c46d265d279b738c4b20037a4a
 X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/data/fonts/overpass/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 49bc322d4798..381cdea938e2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4454,21 +4454,21 @@ in {
-   };
+diff --git a/pkgs/data/fonts/overpass/default.nix b/pkgs/data/fonts/overpass/default.nix
+index 8bb4e82747ad..c39bb945f48d 100644
+--- a/pkgs/data/fonts/overpass/default.nix
++++ b/pkgs/data/fonts/overpass/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchzip }:
  
-   PyICU = buildPythonPackage rec {
--    name = "PyICU-2.0.3";
-+    name = "PyICU-2.2";
+ let
+-  version = "3.0.2";
++  version = "3.0.3";
+ in fetchzip rec {
+   name = "overpass-${version}";
  
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/P/PyICU/${name}.tar.gz";
--      sha256 = "0pzss3l0b0vcsyr7wlqdd6pkcqldspajfgd9k2iijf6r152d2ln4";
-+      sha256 = "0wq9y5fi1ighgf5aws9nr87vi1w44p7q1k83rx2y3qj5d2xyhspa";
-     };
+@@ -12,7 +12,7 @@ in fetchzip rec {
+     mkdir -p $out/share/doc/${name}    ; unzip -j $downloadedFile \*.md  -d $out/share/doc/${name}
+   '';
  
-     patches = [
-       (pkgs.fetchpatch {
--        url = https://sources.debian.org/data/main/p/pyicu/2.0.3-1/debian/patches/icu_test.patch;
-+        url = https://sources.debian.org/data/main/p/pyicu/2.2-1/debian/patches/icu_test.patch;
-         sha256 = "1iavdkyqixm9i753svl17barla93b7jzgkw09dn3hnggamx7zwx9";
-       })
-     ];
+-  sha256 = "05zv3zcfc9a707sn3hhf46b126k19d9byzvi5ixp5y2548vjvl6s";
++  sha256 = "1m6p7rrlyqikjvypp4698sn0lp3a4z0z5al4swblfhg8qaxzv5pg";
  
--    buildInputs = [ pkgs.icu self.pytest ];
-+    buildInputs = [ pkgs.icu60 self.pytest ];
- 
-     propagatedBuildInputs = [ self.six ];
- 
+   meta = with stdenv.lib; {
+     homepage = http://overpassfont.org/;
