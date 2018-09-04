@@ -1,10 +1,12 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [rdy] fetchFromGitLab: escape "repo" parameter
-Date: Tue, 04 Sep 2018 08:01:53 +0000
-Message-ID: <46027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fetchFromGitLab: escape "repo" parameter
+Date: Tue, 04 Sep 2018 08:01:54 +0000
+Message-ID: <46027.patch.3ac455624425@nixpkgs.nixlore.dev>
+In-Reply-To: <46027@nixpkgs.nixlore.dev>
+References: <46027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46027/commits/3ac4556244251275d15f6444517f0dee365a7ff1
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,24 +23,21 @@ while trying to fetch:
      sha256 = "0rn5xmh6391i9l69y613pjad3pzdilskr2xjfcir1vpk8wprvph3";
   };
 seems like the / needs to be escaped.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46027
-base-commit: da333a58a35ff9f62e8a4568244c7bc186a7a551
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 75f595c7605a..b5e4219c5a41 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -292,7 +292,8 @@ with pkgs;
+     ... # For hash agility
+   }@args: fetchzip ({
+     inherit name;
+-    url = "https://${domain}/api/v4/projects/${owner}%2F${repo}/repository/archive.tar.gz?sha=${rev}";
++    url = let escapedRepo=builtins.replaceStrings ["/"] ["%2F"] repo;
++    in "https://${domain}/api/v4/projects/${owner}%2F${escapedRepo}/repository/archive.tar.gz?sha=${rev}";
+     meta.homepage = "https://${domain}/${owner}/${repo}/";
+   } // removeAttrs args [ "domain" "owner" "repo" "rev" ]) // { inherit rev; };
+ 
