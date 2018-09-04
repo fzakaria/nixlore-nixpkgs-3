@@ -1,34 +1,57 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] r-rlang: patch shebang in configure script to fix the build
-Date: Tue, 04 Sep 2018 21:52:36 +0000
-Message-ID: <46069.patch.9b63cc631311@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] nlopt: update from 2.4.2 to 2.5.0
+Date: Tue, 04 Sep 2018 21:52:37 +0000
+Message-ID: <46069.patch.9f9fc7ae1545@nixpkgs.nixlore.dev>
 In-Reply-To: <46069@nixpkgs.nixlore.dev>
 References: <46069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/9b63cc63131176cf232d8677ba56b4e57563982c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/9f9fc7ae1545306837948cda08a16c10fdbcce2a
 X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/libraries/nlopt/default.nix | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 066ad48d9539..56c707c6fa76 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -942,6 +942,11 @@ let
-       PKGCONFIG_CFLAGS = "-I${pkgs.openssl.dev}/include -I${pkgs.cyrus_sasl.dev}/include -I${pkgs.zlib.dev}/include";
-       PKGCONFIG_LIBS = "-Wl,-rpath,${pkgs.openssl.out}/lib -L${pkgs.openssl.out}/lib -L${pkgs.cyrus_sasl.out}/lib -L${pkgs.zlib.out}/lib -lssl -lcrypto -lsasl2 -lz";
-     });
+diff --git a/pkgs/development/libraries/nlopt/default.nix b/pkgs/development/libraries/nlopt/default.nix
+index 904cdc6a3daa..48b7acf2896c 100644
+--- a/pkgs/development/libraries/nlopt/default.nix
++++ b/pkgs/development/libraries/nlopt/default.nix
+@@ -1,13 +1,20 @@
+-{ fetchurl, stdenv, octave ? null }:
++{ fetchurl, stdenv, octave ? null, cmake }:
+ 
+-stdenv.mkDerivation rec {
+-  name = "nlopt-2.4.2";
++let
 +
-+    rlang = old.rlang.overrideDerivation (attrs: {
-+      preConfigure = "patchShebangs configure";
-+    });
++  version = "2.5.0";
 +
++in
++
++stdenv.mkDerivation {
++  name = "nlopt-${version}";
+ 
+   src = fetchurl {
+-    url = "http://ab-initio.mit.edu/nlopt/${name}.tar.gz";
+-    sha256 = "12cfkkhcdf4zmb6h7y6qvvdvqjs2xf9sjpa3rl3bq76px4yn76c0";
++    url = "https://github.com/stevengj/nlopt/archive/v${version}.tar.gz";
++    sha256 = "1bmlsdzkw8xbigiihffyb0kdaqbyfn7dr8s5pdgavy7z05bpmpf6";
    };
- in
-   self
+ 
++  nativeBuildInputs = [ cmake ];
+   buildInputs = [ octave ];
+ 
+   configureFlags = [
+@@ -24,7 +31,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   meta = {
+-    homepage = http://ab-initio.mit.edu/nlopt/;
++    homepage = "https://nlopt.readthedocs.io/en/latest/";
+     description = "Free open-source library for nonlinear optimization";
+     license = stdenv.lib.licenses.lgpl21Plus;
+     hydraPlatforms = stdenv.lib.platforms.linux;
