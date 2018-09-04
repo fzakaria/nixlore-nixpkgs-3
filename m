@@ -1,56 +1,36 @@
-From: "ravloony" <ravloony@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Autossh cannot connect on boot.
-Date: Tue, 04 Sep 2018 09:24:40 +0000
-Message-ID: <46030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go_1_11: Allow only one of GOARM={5,6,7}
+Date: Tue, 04 Sep 2018 09:25:10 +0000
+Message-ID: <46031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46030
-X-GitHub-Login: ravloony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46031
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+According to https://github.com/golang/go/wiki/GoArm GOARM is allowed to be just one of 5,6 or 7.
+It is recommended to aways set it in order to support cross compilation.
 
-I have configured an autosshservice in my system, but when I reboot the computer, it refuses to connect, failing with errors like this:
+Fixes go and packages broken by the upgrade to go 1.11 on aarch
 
-Aug 30 10:03:46 juliana autossh[1177]: ssh child pid is 2164
-Aug 30 10:03:46 juliana autossh[1177]: OpenSSH_7.7p1, OpenSSL 1.0.2o  27 Mar 2018
-Aug 30 10:03:46 juliana autossh[1177]: debug2: resolving "autossh.endpoint" port 22
-Aug 30 10:03:46 juliana autossh[1177]: ssh: Could not resolve hostname autossh.endpoint: Name or service not known
-Aug 30 10:03:46 juliana autossh[1177]: ssh exited with error status 255; restarting ssh
-Aug 30 10:03:52 juliana autossh[1177]: starting ssh (count 14)
-Aug 30 10:03:52 juliana autossh[1177]: ssh child pid is 2773
-Aug 30 10:03:52 juliana autossh[1177]: OpenSSH_7.7p1, OpenSSL 1.0.2o  27 Mar 2018
+###### Things done
 
-Aug 30 10:03:52 juliana autossh[1177]: debug2: resolving "autossh.endpoint" port 22
-Aug 30 10:03:52 juliana autossh[1177]: ssh: Could not resolve hostname autossh.endpoint: Name or service not known
-Aug 30 10:03:52 juliana autossh[1177]: ssh exited with error status 255; restarting ssh
-Aug 30 10:04:00 juliana autossh[1177]: starting ssh (count 15)
-Aug 30 10:04:00 juliana autossh[1177]: ssh child pid is 2807
-Aug 30 10:04:00 juliana autossh[1177]: OpenSSH_7.7p1, OpenSSL 1.0.2o  27 Mar 2018
-Aug 30 10:04:00 juliana autossh[1177]: debug2: resolving "autossh.endpoint" port 22
-Aug 30 10:04:00 juliana autossh[1177]: ssh: Could not resolve hostname autossh.endpoint: Name or service not known
-Aug 30 10:04:00 juliana autossh[1177]: ssh exited with error status 255; restarting ssh
-Aug 30 10:04:06 juliana systemd[1]: autossh-simmons.service: Main process exited, code=killed, status=14/ALRM
-Aug 30 10:04:06 juliana systemd[1]: autossh-simmons.service: Failed with result 'signal'.
-
-From a brief research, it seems depending on the "network" systemd service is too early. I will try using a different one and make a PR  if it solves the issue.
-
-### Steps to reproduce
-
-
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.17.2, NixOS, 18.09.git.c27d3d2 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-17.09pre113138.96457d26dd"`
- - channels(ravloony): `"nixos-17.09pre105622.f0fac3b578"`
- - nixpkgs: `/etc/nixos/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/46030
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46031
+base-commit: 205f3e941a6fff6b8bb12fc20dfdd76ba3d64455
