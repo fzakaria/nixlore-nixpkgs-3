@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerabilities in ghostscript and imagemagick
-Date: Tue, 04 Sep 2018 17:31:20 +0000
-Message-ID: <45458.c418453161@nixpkgs.nixlore.dev>
-In-Reply-To: <45458@nixpkgs.nixlore.dev>
-References: <45458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] imagemagick: disable ghostscript vector formats
+Date: Tue, 04 Sep 2018 19:28:35 +0000
+Message-ID: <45457.c418489194@nixpkgs.nixlore.dev>
+In-Reply-To: <45457@nixpkgs.nixlore.dev>
+References: <45457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45458#issuecomment-418453161
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45457#issuecomment-418489194
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most likely fixed all these in master now via #46047.
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/46047
