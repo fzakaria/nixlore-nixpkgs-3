@@ -1,36 +1,84 @@
-From: "rschardt" <rschardt@users.noreply.github.com>
+From: "Robert Schardt" <robert.schardt@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Chordbook: init at 0.1
-Date: Tue, 04 Sep 2018 21:16:19 +0000
-Message-ID: <46066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] added web-app Chordbook
+Date: Tue, 04 Sep 2018 21:16:20 +0000
+Message-ID: <46066.patch.ff164e81feb8@nixpkgs.nixlore.dev>
+In-Reply-To: <46066@nixpkgs.nixlore.dev>
+References: <46066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46066/commits/ff164e81feb8f5d3967261a319694561025c69fa
 X-GitHub-Login: rschardt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I wanted to learn how to add a stack-application to nixpkgs and i would be happy if people could use my code as a template or if they are interested in the application itself.
-
-The Chordbook-Application is a hobby-project of mine.
-It is a web-application which allows to memorize Guitar-Chords and i also want to extend it with features as i progress with my guitar training.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix             |  5 ++++
+ pkgs/servers/web-apps/chordbook/default.nix | 28 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 3 files changed, 35 insertions(+)
+ create mode 100644 pkgs/servers/web-apps/chordbook/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46066
-base-commit: 8dc63ce9aa40614218728fc265121cb2e1dbbc80
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6356c0c7cefe..72e143e702f7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3511,6 +3511,11 @@
+     github = "rprospero";
+     name = "Adam Washington";
+   };
++  rschardt = {
++    email = "robert.schardt@gmx.de";
++    github = "rschardt";
++    name = "Robert Schardt";
++  };
+   rszibele = {
+     email = "richard@szibele.com";
+     github = "rszibele";
+diff --git a/pkgs/servers/web-apps/chordbook/default.nix b/pkgs/servers/web-apps/chordbook/default.nix
+new file mode 100644
+index 000000000000..687ec27de8a6
+--- /dev/null
++++ b/pkgs/servers/web-apps/chordbook/default.nix
+@@ -0,0 +1,28 @@
++### Chordbook-Package
++{ nixpkgs ? import <nixpkgs>, lib }:
++with (import <nixpkgs> { });
++
++haskell.lib.buildStackProject {
++
++  name = "Chordbook";
++
++  src = fetchFromGitLab {
++    owner = "bob-project";	
++    repo = "Chordbook";
++    rev = "1baf136ddc248011145c7709ffbed046f506e5fd";
++    sha256 = "02xqfwnzqby1sjbxwx5hm4lx6l94pjd99fzazszfcc4hayk96bk7";
++  };                                                                                              
++
++  buildInputs = [ 
++    postgresql100 
++    zlib
++    ghc
++  ];
++
++  meta = with lib; {
++    homepage = https://gitlab.com/bob-project/Chordbook;
++    description = "a digital chordbook for memorizing chords";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ rschardt ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c8ff605bbd09..32bdcf4462e2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -647,6 +647,8 @@ with pkgs;
+ 
+   chkcrontab = callPackage ../tools/admin/chkcrontab { };
+ 
++  chordbook = callPackage ../servers/web-apps/chordbook { };
++
+   djmount = callPackage ../tools/filesystems/djmount { };
+ 
+   dgsh = callPackage ../shells/dgsh { };
