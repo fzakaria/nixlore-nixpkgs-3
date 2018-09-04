@@ -1,27 +1,19 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Skaware summer 2018 release
-Date: Tue, 04 Sep 2018 19:56:37 +0000
-Message-ID: <45970.rc215046682@nixpkgs.nixlore.dev>
-In-Reply-To: <45970.rc214613813@nixpkgs.nixlore.dev>
-References: <45970@nixpkgs.nixlore.dev> <45970.rc214613813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] buildbot: Python 3 support and other improvements
+Date: Tue, 04 Sep 2018 20:00:14 +0000
+Message-ID: <45890.c418498641@nixpkgs.nixlore.dev>
+In-Reply-To: <45890@nixpkgs.nixlore.dev>
+References: <45890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45970#discussion_r215046682
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45890#issuecomment-418498641
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/skaware/build-skaware-package.nix b/pkgs/build-support/skaware/build-skaware-package.nix
-> @@ -0,0 +1,128 @@
-> [...]
-> +  '';
-> +
-> +
-> +in stdenv.mkDerivation {
-> +  name = "${pname}-${version}";
-> +
-> +  src = fetchgit {
-> +    url = "git://git.skarnet.org/${pname}";
+I think I have addressed all the issues that were brought up. I had to add a few new commits to fix `autobahn`'s tests with Python 2, and a commit to add a patch to `sqlalchemy_migrate` to make it compatible with Python 3.6 (I previously had this in an overlay and forgot about it).
 
-Done.
+@nand0p I kept you as the maintainer of the 1.x branches of `astroid` and `pylint`. Is this okay?
+
+Buildbot just updated to 1.4.0, and its tests now pass for Python 2 and 3.
