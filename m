@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: 0.46.1 -> 0.47.1
-Date: Mon, 03 Sep 2018 23:27:17 +0000
-Message-ID: <44748.closed.1536017237@nixpkgs.nixlore.dev>
-In-Reply-To: <44748@nixpkgs.nixlore.dev>
-References: <44748@nixpkgs.nixlore.dev>
+Subject: Re: binutils is huge
+Date: Tue, 04 Sep 2018 03:39:34 +0000
+Message-ID: <44936.c418232098@nixpkgs.nixlore.dev>
+In-Reply-To: <44936@nixpkgs.nixlore.dev>
+References: <44936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44748
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44936#issuecomment-418232098
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+You mean without those flags, those libraries still are installed despite `--disable-install-libbfd`?
