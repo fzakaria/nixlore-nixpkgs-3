@@ -1,15 +1,34 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Monero updates
-Date: Tue, 04 Sep 2018 13:43:13 +0000
-Message-ID: <46033.c418371808@nixpkgs.nixlore.dev>
-In-Reply-To: <46033@nixpkgs.nixlore.dev>
-References: <46033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nullidentdmod: Init at 1.3
+Date: Tue, 04 Sep 2018 14:09:27 +0000
+Message-ID: <46040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46033#issuecomment-418371808
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46040
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-monero-gui [never built on darwin](https://hydra.nixos.org/job/nixpkgs/trunk/monero-gui.x86_64-darwin/all), please restrict to `platforms.linux`.
+###### Motivation for this change
+
+I'd like to send fake idents from my system to prevent attackers from spying on my local users.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46040
+base-commit: 45ec8534b1ddb7ce1ac45e671fbc26fae04eea48
