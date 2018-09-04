@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh: 5.5.1 -> 5.6
-Date: Tue, 04 Sep 2018 18:38:38 +0000
-Message-ID: <46052.c418474256@nixpkgs.nixlore.dev>
-In-Reply-To: <46052@nixpkgs.nixlore.dev>
-References: <46052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages.mxnet: fix build
+Date: Tue, 04 Sep 2018 18:39:23 +0000
+Message-ID: <46053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46052#issuecomment-418474256
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46053
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46052&attempt_id=2f367642-79fe-409d-a0e3-9625b6ba540f)
+###### Motivation for this change
 
-Attempted: zsh
+The mxnet Python package did not build after the last mxnet changes. I found some more library issues with mxnet. Moreover the version of the Python module dependencies had to be relaxed a bit.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/hq9zyzydfmsz2zrjvg3jfjrsajv1rp9z-zsh-5.6/lib/zsh/5.6/zsh/rlimits.so
-shrinking /nix/store/hq9zyzydfmsz2zrjvg3jfjrsajv1rp9z-zsh-5.6/bin/zsh
-shrinking /nix/store/hq9zyzydfmsz2zrjvg3jfjrsajv1rp9z-zsh-5.6/bin/zsh-5.6
-gzipping man pages under /nix/store/hq9zyzydfmsz2zrjvg3jfjrsajv1rp9z-zsh-5.6/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hq9zyzydfmsz2zrjvg3jfjrsajv1rp9z-zsh-5.6/lib  /nix/store/hq9zyzydfmsz2zrjvg3jfjrsajv1rp9z-zsh-5.6/bin
-patching script interpreter paths in /nix/store/hq9zyzydfmsz2zrjvg3jfjrsajv1rp9z-zsh-5.6
-/nix/store/hq9zyzydfmsz2zrjvg3jfjrsajv1rp9z-zsh-5.6/share/zsh/5.6/functions/harden: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/hq9zyzydfmsz2zrjvg3jfjrsajv1rp9z-zsh-5.6...
-/nix/store/hq9zyzydfmsz2zrjvg3jfjrsajv1rp9z-zsh-5.6
-```
+I have bundled together the necessary changes in this pull request as multiple commits.
+
+I tested the mxnet Python module by using it to fetch the MNIST data set and training a feed forward neural network, both of which worked on my machine.
+
+ZHF #45960
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46053
+base-commit: 281a629c2adc7ec6a6691d378ff442d9ef8a423f
