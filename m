@@ -1,33 +1,34 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] liblangtag: bump to CLDR 33.1 unicode data
-Date: Tue, 04 Sep 2018 17:09:18 +0000
-Message-ID: <46050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] liblangtag: bump to CLDR 33.1 unicode data
+Date: Tue, 04 Sep 2018 17:09:19 +0000
+Message-ID: <46050.patch.d9fe1a0b6b96@nixpkgs.nixlore.dev>
+In-Reply-To: <46050@nixpkgs.nixlore.dev>
+References: <46050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46050/commits/d9fe1a0b6b9686cc1f47412660fb02d4852c265a
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 http://cldr.unicode.org/index/downloads/cldr-33-1
-
-Comment says to please update if an update is available,
-so... here's an update! :)
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/liblangtag/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46050
-base-commit: da0c385a691d38b56b17eb18b852c4cec2050c24
+diff --git a/pkgs/development/libraries/liblangtag/default.nix b/pkgs/development/libraries/liblangtag/default.nix
+index 6d9085e1741b..8ebfa53b7d13 100644
+--- a/pkgs/development/libraries/liblangtag/default.nix
++++ b/pkgs/development/libraries/liblangtag/default.nix
+@@ -16,8 +16,8 @@ stdenv.mkDerivation rec {
+ 
+   core_zip = fetchurl {
+     # please update if an update is available
+-    url = "http://www.unicode.org/Public/cldr/33/core.zip";
+-    sha256 = "1faq1p5dmxpkczz6cjfsry7piksgym19cq2kf4jj2v885h490d7s";
++    url = "http://www.unicode.org/Public/cldr/33.1/core.zip";
++    sha256 = "0f195aald02ng3ch2q1wf59b5lwp2bi1cd8ia7572pbyy2w8w8cp";
+   };
+ 
+   language_subtag_registry = fetchurl {
