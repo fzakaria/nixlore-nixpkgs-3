@@ -1,66 +1,88 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] goconst: init at 1.1.0
-Date: Tue, 04 Sep 2018 21:53:40 +0000
-Message-ID: <46069.patch.fe83c5c3f586@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] go-check: init unstable at 2018-09-12
+Date: Tue, 04 Sep 2018 21:53:41 +0000
+Message-ID: <46069.patch.f10fcf202bf2@nixpkgs.nixlore.dev>
 In-Reply-To: <46069@nixpkgs.nixlore.dev>
 References: <46069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/fe83c5c3f58636f78635d9ed721816f091e41470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/f10fcf202bf2acac2d276b0689b932babe8998bf
 X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/goconst/default.nix | 27 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/tools/goconst/default.nix
+ pkgs/development/tools/check/default.nix | 30 ++++++++++++++++++++++++
+ pkgs/development/tools/check/deps.nix    | 11 +++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 3 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/tools/check/default.nix
+ create mode 100644 pkgs/development/tools/check/deps.nix
 
-diff --git a/pkgs/development/tools/goconst/default.nix b/pkgs/development/tools/goconst/default.nix
+diff --git a/pkgs/development/tools/check/default.nix b/pkgs/development/tools/check/default.nix
 new file mode 100644
-index 000000000000..9ef94ffdc7fa
+index 000000000000..dfa164e6755c
 --- /dev/null
-+++ b/pkgs/development/tools/goconst/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/tools/check/default.nix
+@@ -0,0 +1,30 @@
 +{ buildGoPackage
 +, lib
-+, fetchFromGitHub
++, fetchFromGitLab
 +}:
 +
 +buildGoPackage rec {
-+  name = "goconst-${version}";
-+  version = "1.1.0";
++  name = "check-unstable-${version}";
++  version = "2018-09-12";
++  rev = "88db195993f8e991ad402754accd0635490769f9";
 +
-+  goPackagePath = "github.com/jgautheron/goconst";
-+  excludedPackages = ''testdata'';
++  goPackagePath = "gitlab.com/opennota/check";
 +
-+  src = fetchFromGitHub {
-+    owner = "jgautheron";
-+    repo = "goconst";
-+    rev = version;
-+    sha256 = "0zhscvv9w54q1h2vs8xx3qkz98cf36qhxjvdq0xyz3qvn4vhnyw6";
++  src = fetchFromGitLab {
++    inherit rev;
++
++    owner = "opennota";
++    repo = "check";
++    sha256 = "1983xmdkgpqda4qz8ashc6xv1zg5jl4zly3w566grxc5sfxpgf0i";
 +  };
 +
++  goDeps = ./deps.nix;
++
 +  meta = with lib; {
-+    description = "Find in Go repeated strings that could be replaced by a constant";
-+    homepage = https://github.com/jgautheron/goconst;
-+    license = licenses.mit;
++    description = "A set of utilities for checking Go sources.";
++    homepage = https://gitlab.com/opennota/check;
++    license = licenses.gpl3;
 +    maintainers = with maintainers; [ kalbasit ];
 +    platforms = platforms.linux ++ platforms.darwin;
 +  };
 +}
+diff --git a/pkgs/development/tools/check/deps.nix b/pkgs/development/tools/check/deps.nix
+new file mode 100644
+index 000000000000..b9c50d95d117
+--- /dev/null
++++ b/pkgs/development/tools/check/deps.nix
+@@ -0,0 +1,11 @@
++[
++  {
++    goPackagePath = "golang.org/x/tools";
++    fetch = {
++      type = "git";
++      url = "https://go.googlesource.com/tools";
++      rev = "677d2ff680c1";
++      sha256 = "0vp1w1haqcjd82dxd6x9xrllbfwvm957rxwkpji96cgvhsli2bq5";
++    };
++  }
++]
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5237133645d9..9e52f8d1b2f9 100644
+index 9e52f8d1b2f9..784823d9be64 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14727,6 +14727,8 @@ with pkgs;
+@@ -659,6 +659,8 @@ with pkgs;
  
-   gocode = callPackage ../development/tools/gocode { };
+   cconv = callPackage ../tools/text/cconv { };
  
-+  goconst = callPackage ../development/tools/goconst { };
++  go-check = callPackage ../development/tools/check { };
 +
-   goconvey = callPackage ../development/tools/goconvey { };
+   chkcrontab = callPackage ../tools/admin/chkcrontab { };
  
-   gotags = callPackage ../development/tools/gotags { };
+   cozy = callPackage ../applications/audio/cozy-audiobooks { };
