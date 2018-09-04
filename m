@@ -1,37 +1,70 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] knot-resolver: 3.0.0 -> 3.1.0
-Date: Tue, 04 Sep 2018 21:52:33 +0000
-Message-ID: <46069.patch.1fe3328593e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] granite: 5.1.0 -> 5.2.0
+Date: Tue, 04 Sep 2018 21:52:34 +0000
+Message-ID: <46069.patch.8cf1e97fcf8d@nixpkgs.nixlore.dev>
 In-Reply-To: <46069@nixpkgs.nixlore.dev>
 References: <46069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/1fe3328593e555668d38e4d48929bbea8b6f911e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/8cf1e97fcf8db2a4f8a4a3d2e52fc49b4e0c5ade
 X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.nic.cz/pipermail/knot-resolver-users/2018/000086.html
+- Correct License to LGPLv3+
 ---
- pkgs/servers/dns/knot-resolver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/libraries/granite/default.nix | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
-index b760b080ab78..ceefa542e6a4 100644
---- a/pkgs/servers/dns/knot-resolver/default.nix
-+++ b/pkgs/servers/dns/knot-resolver/default.nix
-@@ -12,11 +12,11 @@ inherit (stdenv.lib) optional concatStringsSep;
+diff --git a/pkgs/development/libraries/granite/default.nix b/pkgs/development/libraries/granite/default.nix
+index 1ee0970ffad2..6892ea6364d7 100644
+--- a/pkgs/development/libraries/granite/default.nix
++++ b/pkgs/development/libraries/granite/default.nix
+@@ -1,12 +1,14 @@
+-{ stdenv, fetchFromGitHub, perl, cmake, ninja, vala_0_40, pkgconfig, gobjectIntrospection, glib, gtk3, gnome3, gettext }:
++{ stdenv, fetchFromGitHub, cmake, ninja, vala_0_40, pkgconfig, gobjectIntrospection, gnome3, gtk3, glib, gettext }:
  
- unwrapped = stdenv.mkDerivation rec {
-   name = "knot-resolver-${version}";
--  version = "3.0.0";
-+  version = "3.1.0";
+ stdenv.mkDerivation rec {
+-  name = "granite-${version}";
+-  version = "5.1.0";
++  pname = "granite";
++  version = "5.2.0";
++
++  name = "${pname}-${version}";
  
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-resolver/${name}.tar.xz";
--    sha256 = "68a0137e0e15061ee7dec53a2e424aa3266611720db3843853c6e7774a414f40";
-+    sha256 = "8f3deba4695784a666cde317bc6af80ecf42ce1047b01f4b9c582fdc021c7492";
+   src = fetchFromGitHub {
+     owner = "elementary";
+-    repo = "granite";
++    repo = pname;
+     rev = version;
+     sha256 = "1v1yhz6rp616xi417m9r8072s6mpz5i8vkdyj264b73p0lgjwh40";
    };
+@@ -21,10 +23,10 @@ stdenv.mkDerivation rec {
+     gettext
+     gobjectIntrospection
+     ninja
+-    perl
+     pkgconfig
+-    vala_0_40
++    vala_0_40 # should be `elementary.vala` when elementary attribute set is merged
+   ];
++
+   buildInputs = [
+     glib
+     gnome3.libgee
+@@ -33,9 +35,12 @@ stdenv.mkDerivation rec {
  
-   outputs = [ "out" "dev" ];
+   meta = with stdenv.lib; {
+     description = "An extension to GTK+ used by elementary OS";
+-    longDescription = "An extension to GTK+ that provides several useful widgets and classes to ease application development. Designed for elementary OS.";
++    longDescription = ''
++      Granite is a companion library for GTK+ and GLib. Among other things, it provides complex widgets and convenience functions
++      designed for use in apps built for elementary OS.
++    '';
+     homepage = https://github.com/elementary/granite;
+-    license = licenses.lgpl3;
++    license = licenses.lgpl3Plus;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ vozz worldofpeace ];
+   };
