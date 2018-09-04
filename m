@@ -1,15 +1,19 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] microcodeIntel: 20180312 -> 20180807 and iucode-tool: init at 2.3.1
-Date: Mon, 03 Sep 2018 22:25:00 +0000
-Message-ID: <45101.c418199918@nixpkgs.nixlore.dev>
-In-Reply-To: <45101@nixpkgs.nixlore.dev>
-References: <45101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/wireguard: setup interface with systemd-networkd
+Date: Tue, 04 Sep 2018 09:43:04 +0000
+Message-ID: <45392.c418306452@nixpkgs.nixlore.dev>
+In-Reply-To: <45392@nixpkgs.nixlore.dev>
+References: <45392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45101#issuecomment-418199918
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45392#issuecomment-418306452
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moredread good idea. I am working on it.
+I've rebased this branch.
+
+I'm using it on my machines:
+ - with networkd enabled.
+ - with each privateKey coming from key file deployed with nixops (and not stored world-readable in nix store).
