@@ -1,40 +1,47 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pythonPackages.mxnet: fix build
-Date: Tue, 04 Sep 2018 18:39:23 +0000
-Message-ID: <46053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mxnet: fix library dependencies.
+Date: Tue, 04 Sep 2018 18:39:24 +0000
+Message-ID: <46053.patch.590ce7d1ae55@nixpkgs.nixlore.dev>
+In-Reply-To: <46053@nixpkgs.nixlore.dev>
+References: <46053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46053/commits/590ce7d1ae5512360da09257c4bf8936fc6b6827
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+- mxnet now builds the open source MKL DNN library. However, this
+  was not included with the build.
+- mxnet builds its own OpenMP library, even when OpenMP is provided
+  by the system. This leads to problems, so remove the included
+  OpenMP implementation:
 
-The mxnet Python package did not build after the last mxnet changes. I found some more library issues with mxnet. Moreover the version of the Python module dependencies had to be relaxed a bit.
-
-I have bundled together the necessary changes in this pull request as multiple commits.
-
-I tested the mxnet Python module by using it to fetch the MNIST data set and training a feed forward neural network, both of which worked on my machine.
-
-ZHF #45960
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+  https://github.com/apache/incubator-mxnet/pull/12160
 ---
+ pkgs/applications/science/math/mxnet/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46053
-base-commit: 281a629c2adc7ec6a6691d378ff442d9ef8a423f
+diff --git a/pkgs/applications/science/math/mxnet/default.nix b/pkgs/applications/science/math/mxnet/default.nix
+index a3043bcf6952..990d3f1a5d59 100644
+--- a/pkgs/applications/science/math/mxnet/default.nix
++++ b/pkgs/applications/science/math/mxnet/default.nix
+@@ -34,11 +34,14 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     substituteInPlace 3rdparty/mkldnn/tests/CMakeLists.txt \
+       --replace "/bin/bash" "${bash}/bin/bash"
++
++    # Build against the system version of OpenMP. 
++    # https://github.com/apache/incubator-mxnet/pull/12160
++    rm -rf 3rdparty/openmp
+   '';
+ 
+-  installPhase = ''
+-    install -Dm755 libmxnet.so $out/lib/libmxnet.so
+-    cp -r ../include $out
++  postInstall = ''
++    rm "$out"/lib/*.a
+   '';
+ 
+   enableParallelBuilding = true;
