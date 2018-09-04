@@ -1,60 +1,26 @@
-From: "geistesk" <github.jyf300hj@0x21.biz>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mpv: add cddaSupport-flag to play Audio CDs
-Date: Tue, 04 Sep 2018 10:54:14 +0000
-Message-ID: <46035.patch.14837a8277e4@nixpkgs.nixlore.dev>
-In-Reply-To: <46035@nixpkgs.nixlore.dev>
-References: <46035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Skaware summer 2018 release
+Date: Tue, 04 Sep 2018 11:11:32 +0000
+Message-ID: <45970.rc214875146@nixpkgs.nixlore.dev>
+In-Reply-To: <45970.rc214616731@nixpkgs.nixlore.dev>
+References: <45970@nixpkgs.nixlore.dev> <45970.rc214616731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46035/commits/14837a8277e4b751d8a8154b656321e40a5e34d4
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45970#discussion_r214875146
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduced `cddaSupport` for `mpv` which defaults to false. By enabling
-it, `mpv` will be compiled with cdda support (`libcdio{,-paranoia}`) to
-play audio CDs.
----
- pkgs/applications/video/mpv/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/pkgs/os-specific/linux/s6-linux-utils/default.nix b/pkgs/os-specific/linux/s6-linux-utils/default.nix
+> @@ -28,16 +23,10 @@ in stdenv.mkDerivation rec {
+>    ];
+>  
+>    postInstall = ''
+> -    mkdir -p $doc/share/doc/s6-networking/
+> -    mv doc $doc/share/doc/s6-networking/html
+> -  '';
+> +    # remove all s6 executables from build directory
+> +    rm $(find -name "s6-*" -type f -mindepth 1 -maxdepth 1 -executable)
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index bb96ed372e48..9d843a3bfefb 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -15,6 +15,10 @@
-   , libXxf86vm      ? null
-   , libXrandr       ? null
- 
-+, cddaSupport ? false
-+  , libcdio          ? null
-+  , libcdio-paranoia ? null
-+
- , alsaSupport        ? true,  alsaLib       ? null
- , bluraySupport      ? true,  libbluray     ? null
- , bs2bSupport        ? true,  libbs2b       ? null
-@@ -51,6 +55,7 @@ assert archiveSupport     -> available libarchive;
- assert bluraySupport      -> available libbluray;
- assert bs2bSupport        -> available libbs2b;
- assert cacaSupport        -> available libcaca;
-+assert cddaSupport        -> all available [libcdio libcdio-paranoia];
- assert cmsSupport         -> available lcms2;
- assert drmSupport         -> available libdrm;
- assert dvdnavSupport      -> available libdvdnav;
-@@ -116,6 +121,7 @@ in stdenv.mkDerivation rec {
-     "--disable-build-date" # Purity
-     "--disable-macos-cocoa-cb" # Disable whilst Swift isn't supported
-     (enableFeature archiveSupport  "libarchive")
-+    (enableFeature cddaSupport     "cdda")
-     (enableFeature dvdnavSupport   "dvdnav")
-     (enableFeature dvdreadSupport  "dvdread")
-     (enableFeature openalSupport   "openal")
-@@ -160,6 +166,7 @@ in stdenv.mkDerivation rec {
-     ++ optional xvSupport          libXv
-     ++ optional youtubeSupport     youtube-dl
-     ++ optional stdenv.isDarwin    libiconv
-+    ++ optionals cddaSupport       [ libcdio libcdio-paranoia ]
-     ++ optionals dvdnavSupport     [ libdvdnav libdvdnav.libdvdread ]
-     ++ optionals waylandSupport    [ wayland wayland-protocols libxkbcommon ]
-     ++ optionals x11Support        [ libX11 libXext libGLU_combined libXxf86vm libXrandr ]
+I am not so sure if many people are reading documentation from the nix store except for man/info pages though, which might be the reason, why it not installed by the build system in the first place. I know that debian has a policy that every command must have a man page.
