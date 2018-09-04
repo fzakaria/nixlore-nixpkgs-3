@@ -1,32 +1,39 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arx-libertatis: 2017-10-30 -> 2018-08-26
-Date: Tue, 04 Sep 2018 12:13:37 +0000
-Message-ID: <46039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arx-libertatis: 2017-10-30 -> 2018-08-26
+Date: Tue, 04 Sep 2018 12:13:38 +0000
+Message-ID: <46039.patch.fdb33fe7eebc@nixpkgs.nixlore.dev>
+In-Reply-To: <46039@nixpkgs.nixlore.dev>
+References: <46039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46039/commits/fdb33fe7eebcc79f195b6531ba58dbde0dfc5cb9
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change)
-- [x] Tested compilation of all pkgs that depend on this change
-- [x] Played the game a bit
-- [x] Determined the impact on package closure size (no changes)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/arx-libertatis/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46039
-base-commit: 4295e225f568a61836bcb89e92aa27cbdcd4f19f
+diff --git a/pkgs/games/arx-libertatis/default.nix b/pkgs/games/arx-libertatis/default.nix
+index e000f743173b..1ac5ce5007d9 100644
+--- a/pkgs/games/arx-libertatis/default.nix
++++ b/pkgs/games/arx-libertatis/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "arx-libertatis-${version}";
+-  version = "2017-10-30";
++  version = "2018-08-26";
+ 
+   src = fetchFromGitHub {
+     owner  = "arx";
+     repo   = "ArxLibertatis";
+-    rev    = "e5ea4e8f0f7e86102cfc9113c53daeb0bdee6dd3";
+-    sha256 = "11z0ndhk802jr3w3z5gfqw064g98v99xin883q1qd36jw96s27p5";
++    rev    = "7b551739cc22fa25dae83bcc1a2b784ddecc729c";
++    sha256 = "1ybv3p74rywn0ajdbw7pyk7pd7py1db9h6x2pav2d28ndkkj4z8n";
+   };
+ 
+   buildInputs = [
