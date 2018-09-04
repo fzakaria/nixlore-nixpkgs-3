@@ -1,40 +1,55 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbus-sharp-2_0: fix build
-Date: Tue, 04 Sep 2018 20:32:56 +0000
-Message-ID: <46060.patch.d05689052c63@nixpkgs.nixlore.dev>
-In-Reply-To: <46060@nixpkgs.nixlore.dev>
-References: <46060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_4_18: HID: core: fix grouping by application
+Date: Tue, 04 Sep 2018 20:33:49 +0000
+Message-ID: <46061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46060/commits/d05689052c63b694f77850d896ffbdb2da8708af
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46061
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/dbus-sharp/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/dbus-sharp/default.nix b/pkgs/development/libraries/dbus-sharp/default.nix
-index 40c633dda523..855dd9f3832e 100644
---- a/pkgs/development/libraries/dbus-sharp/default.nix
-+++ b/pkgs/development/libraries/dbus-sharp/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchFromGitHub, pkgconfig, mono, autoreconfHook }:
-+{stdenv, fetchFromGitHub, pkgconfig, mono48, autoreconfHook }:
- 
- stdenv.mkDerivation rec {
-   name = "dbus-sharp-${version}";
-@@ -13,7 +13,10 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ pkgconfig autoreconfHook ];
--  buildInputs = [ mono ];
-+
-+  # Use msbuild when https://github.com/NixOS/nixpkgs/pull/43680 is merged
-+  # See: https://github.com/NixOS/nixpkgs/pull/46060
-+  buildInputs = [ mono48 ];
- 
-   dontStrip = true;
- 
+This patch fixes #45165
+
+commit f07b3c1da92d ("HID: generic: create one input report per
+application type") was effectively the same as MULTI_INPUT:
+hidinput->report was never set, so hidinput_match_application()
+always returned null.
+
+Fix that by testing against the real application.
+
+Note that this breaks some old eGalax touchscreens that expect MULTI_INPUT
+instead of HID_QUIRK_INPUT_PER_APP. Enable this quirk for backward
+compatibility on all non-Win8 touchscreens.
+
+link: https://bugzilla.kernel.org/show_bug.cgi?id=200847
+link: https://bugzilla.kernel.org/show_bug.cgi?id=200849
+link: https://bugs.archlinux.org/task/59699
+link: https://github.com/NixOS/nixpkgs/issues/45165
+
+Cc: stable@vger.kernel.org # v4.18+
+Signed-off-by: Benjamin Tissoires <benjamin.tissoires@redhat.com>
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @NeQuissimus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46061
+base-commit: a36b861f804e0645fea97f39cc3a09985813938e
