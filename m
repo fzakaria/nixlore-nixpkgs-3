@@ -1,88 +1,32 @@
-From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] impl: init unstable at 2018-02-27
-Date: Tue, 04 Sep 2018 21:53:47 +0000
-Message-ID: <46069.patch.fce50a788065@nixpkgs.nixlore.dev>
-In-Reply-To: <46069@nixpkgs.nixlore.dev>
-References: <46069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] radare2: 2.8.0 -> 2.9.0, radare2-cutter: 1.7 -> 1.7.1
+Date: Tue, 04 Sep 2018 22:07:40 +0000
+Message-ID: <46070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/fce50a78806550974ddb4b402e72f4a00129fc96
-X-GitHub-Login: azazel75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46070
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/impl/default.nix | 30 +++++++++++++++++++++++++
- pkgs/development/tools/impl/deps.nix    | 11 +++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 3 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/tools/impl/default.nix
- create mode 100644 pkgs/development/tools/impl/deps.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/impl/default.nix b/pkgs/development/tools/impl/default.nix
-new file mode 100644
-index 000000000000..69bbf8afe5ac
---- /dev/null
-+++ b/pkgs/development/tools/impl/default.nix
-@@ -0,0 +1,30 @@
-+{ buildGoPackage
-+, lib
-+, fetchFromGitHub
-+}:
-+
-+buildGoPackage rec {
-+  name = "impl-unstable-${version}";
-+  version = "2018-02-27";
-+  rev = "3d0f908298c49598b6aa84f101c69670e15d1d03";
-+
-+  goPackagePath = "github.com/josharian/impl";
-+
-+  src = fetchFromGitHub {
-+    inherit rev;
-+
-+    owner = "josharian";
-+    repo = "impl";
-+    sha256 = "0xpip20x5vclrl0by1760lg73v6lj6nmkbiazlskyvpkw44h8a7c";
-+  };
-+
-+  goDeps = ./deps.nix;
-+
-+  meta = with lib; {
-+    description = "impl generates method stubs for implementing an interface.";
-+    homepage = https://github.com/josharian/impl;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ kalbasit ];
-+    platforms = platforms.linux ++ platforms.darwin;
-+  };
-+}
-diff --git a/pkgs/development/tools/impl/deps.nix b/pkgs/development/tools/impl/deps.nix
-new file mode 100644
-index 000000000000..3477aaed6075
---- /dev/null
-+++ b/pkgs/development/tools/impl/deps.nix
-@@ -0,0 +1,11 @@
-+[
-+  {
-+    goPackagePath = "golang.org/x/tools";
-+    fetch = {
-+      type = "git";
-+      url = "https://go.googlesource.com/tools";
-+      rev = "96e9e165b75e735822645eff82850b08c377be36";
-+      sha256 = "1zj9ck5sg9b0pphxybmvxf64hhcap7v7j37fx3v5aknf18crjjdg";
-+    };
-+  }
-+]
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 79940d958a99..d9ddee1454f9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14767,6 +14767,8 @@ with pkgs;
- 
-   gotests = callPackage ../development/tools/gotests { };
- 
-+  impl = callPackage ../development/tools/impl { };
-+
-   quicktemplate = callPackage ../development/tools/quicktemplate { };
- 
-   gogoclient = callPackage ../os-specific/linux/gogoclient { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46070
+base-commit: a36b861f804e0645fea97f39cc3a09985813938e
