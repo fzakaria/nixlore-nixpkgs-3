@@ -1,25 +1,16 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_11: Allow only one of GOARM={5,6,7}
-Date: Tue, 04 Sep 2018 10:05:04 +0000
-Message-ID: <46031.c418312249@nixpkgs.nixlore.dev>
-In-Reply-To: <46031@nixpkgs.nixlore.dev>
-References: <46031@nixpkgs.nixlore.dev>
+Subject: Re: 18.09 Zero Hydra Failures
+Date: Tue, 04 Sep 2018 10:07:17 +0000
+Message-ID: <45960.c418312822@nixpkgs.nixlore.dev>
+In-Reply-To: <45960@nixpkgs.nixlore.dev>
+References: <45960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46031#issuecomment-418312249
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45960#issuecomment-418312822
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46031&attempt_id=fbe9a5b6-9422-4fd3-b4e9-b5bab06e2155)
-
-Attempted: go_1_11
-
-Partial log (click to expand)
-```
-these paths will be fetched (188.49 MiB download, 907.74 MiB unpacked):
-  /nix/store/hl6lszwxw0irdcmlmgqrrg89q1zir8a7-go-1.11
-copying path '/nix/store/hl6lszwxw0irdcmlmgqrrg89q1zir8a7-go-1.11' from 'https://cache.nixos.org'...
-/nix/store/hl6lszwxw0irdcmlmgqrrg89q1zir8a7-go-1.11
-```
+@vcunat @samueldr there are a number of changes currently in staging/staging-next that should go to 18.09 once they reach master - openblas, texlive 2018, a systemd bugfix, etc.
+What's the workflow for these? Guess we'll need a `staging-18.09` branch + Hydra job.
