@@ -1,15 +1,32 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Monero updates
-Date: Tue, 04 Sep 2018 14:26:42 +0000
-Message-ID: <46033.c418387308@nixpkgs.nixlore.dev>
-In-Reply-To: <46033@nixpkgs.nixlore.dev>
-References: <46033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] all-cabal-hashes: update snapshot to Hackage at 2018-09-04T11:59:40Z
+Date: Tue, 04 Sep 2018 14:30:36 +0000
+Message-ID: <46043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46033#issuecomment-418387308
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46043
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It used to work at least around 18.03, @LnL7 fixed the build on darwin, see https://github.com/NixOS/nixpkgs/pull/38408
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46043
+base-commit: 45ec8534b1ddb7ce1ac45e671fbc26fae04eea48
