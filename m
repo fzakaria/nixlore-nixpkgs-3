@@ -1,10 +1,12 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dconf module: add dconf to services.dbus.packages
-Date: Tue, 04 Sep 2018 20:10:01 +0000
-Message-ID: <46058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dconf module: add dconf to services.dbus.packages
+Date: Tue, 04 Sep 2018 20:10:02 +0000
+Message-ID: <46058.patch.88ae8f7d55ef@nixpkgs.nixlore.dev>
+In-Reply-To: <46058@nixpkgs.nixlore.dev>
+References: <46058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46058/commits/88ae8f7d55efa457c95187011eb410d097108445
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 Some programs like eog seem to need dconf accessible on dbus.
 Without this change I get
-```
+
 (eog:1738): dconf-WARNING **: 21:20:52.770: failed to commit changes to
 dconf: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name
 ca.desrt.dconf was not provided by any .service files
-```
-cc @lethalman @jtojnar as maintainers.
-If this seem sensible to you, could you backport this to 18.09 ?
-
-###### Things done
-
-tested on nixos 18.09 beta, with xfce+i3.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) tested `tests.gnome3` and `tests.xfce`.
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/dconf.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46058
-base-commit: 16e776fde7130e9722e400a1606ba79526359898
+diff --git a/nixos/modules/programs/dconf.nix b/nixos/modules/programs/dconf.nix
+index b7d8a345e65c..9c9765b06b6f 100644
+--- a/nixos/modules/programs/dconf.nix
++++ b/nixos/modules/programs/dconf.nix
+@@ -32,6 +32,8 @@ in
+     environment.etc = optionals (cfg.profiles != {})
+       (mapAttrsToList mkDconfProfile cfg.profiles);
+ 
++    services.dbus.packages = [ pkgs.gnome3.dconf ];
++
+     environment.variables.GIO_EXTRA_MODULES = optional cfg.enable
+       "${pkgs.gnome3.dconf.lib}/lib/gio/modules";
+     # https://github.com/NixOS/nixpkgs/pull/31891
