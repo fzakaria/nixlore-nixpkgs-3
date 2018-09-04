@@ -1,16 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/activation: fix activation script for non-POSIX shells (retry)
-Date: Tue, 04 Sep 2018 14:21:54 +0000
-Message-ID: <46042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/activation: fix activation script for non-POSIX shells
+Date: Tue, 04 Sep 2018 14:21:55 +0000
+Message-ID: <46042.patch.b3b7e51cf5b7@nixpkgs.nixlore.dev>
+In-Reply-To: <46042@nixpkgs.nixlore.dev>
+References: <46042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46042/commits/b3b7e51cf5b7234c793e4684bd7db3fb3df0480d
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 This fixes an issue with shells like fish that are not fully POSIX
 compliant. The syntax `ENV=val cmd' doesn't work properly in there.
@@ -24,21 +24,34 @@ See https://github.com/NixOS/nixpkgs/issues/45897#issuecomment-417923464
 
 Fixes #45897
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+/cc @FRidh @xaverdh @etu
 ---
+ nixos/modules/system/activation/switch-to-configuration.pl | 2 +-
+ nixos/modules/system/activation/top-level.nix              | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46042
-base-commit: 45ec8534b1ddb7ce1ac45e671fbc26fae04eea48
+diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+index b3fe6caf62dc..c3e469e4b8a1 100644
+--- a/nixos/modules/system/activation/switch-to-configuration.pl
++++ b/nixos/modules/system/activation/switch-to-configuration.pl
+@@ -419,7 +419,7 @@ while (my $f = <$listActiveUsers>) {
+     my ($uid, $name) = ($+{uid}, $+{user});
+     print STDERR "reloading user units for $name...\n";
+ 
+-    system("su", "-l", $name, "-c", "XDG_RUNTIME_DIR=/run/user/$uid @systemd@/bin/systemctl --user daemon-reload");
++    system("su", "-s", "@shell@", "-l", $name, "-c", "XDG_RUNTIME_DIR=/run/user/$uid @systemd@/bin/systemctl --user daemon-reload");
+ }
+ 
+ close $listActiveUsers;
+diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
+index fff88e2c2bf3..9797ef641e4f 100644
+--- a/nixos/modules/system/activation/top-level.nix
++++ b/nixos/modules/system/activation/top-level.nix
+@@ -115,6 +115,7 @@ let
+ 
+       inherit (pkgs) utillinux coreutils;
+       systemd = config.systemd.package;
++      inherit (pkgs.stdenv) shell;
+ 
+       inherit children;
+       kernelParams = config.boot.kernelParams;
