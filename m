@@ -1,30 +1,28 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] errcheck: init at 1.1.0
-Date: Tue, 04 Sep 2018 21:53:33 +0000
-Message-ID: <46069.patch.6d7413e54aec@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] reftools: init at unstable 2018-09-14
+Date: Tue, 04 Sep 2018 21:53:34 +0000
+Message-ID: <46069.patch.f6e78e49fa6b@nixpkgs.nixlore.dev>
 In-Reply-To: <46069@nixpkgs.nixlore.dev>
 References: <46069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/6d7413e54aeca2c3fe0314fb3d964c53a9a7fa0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/f6e78e49fa6bc2f9e613ba95abc38bc4bb0083cc
 X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/errcheck/default.nix | 29 +++++++++++++++++++++
- pkgs/development/tools/errcheck/deps.nix    | 20 ++++++++++++++
+ pkgs/development/tools/reftools/default.nix | 29 +++++++++++++++++++++
  pkgs/top-level/all-packages.nix             |  2 ++
- 3 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/tools/errcheck/default.nix
- create mode 100644 pkgs/development/tools/errcheck/deps.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/tools/reftools/default.nix
 
-diff --git a/pkgs/development/tools/errcheck/default.nix b/pkgs/development/tools/errcheck/default.nix
+diff --git a/pkgs/development/tools/reftools/default.nix b/pkgs/development/tools/reftools/default.nix
 new file mode 100644
-index 000000000000..1ce49a4cbb9d
+index 000000000000..6ef724022e8c
 --- /dev/null
-+++ b/pkgs/development/tools/errcheck/default.nix
++++ b/pkgs/development/tools/reftools/default.nix
 @@ -0,0 +1,29 @@
 +{ buildGoPackage
 +, lib
@@ -32,65 +30,39 @@ index 000000000000..1ce49a4cbb9d
 +}:
 +
 +buildGoPackage rec {
-+  name = "errcheck-${version}";
-+  version = "1.1.0";
++  name = "reftools-unstable-${version}";
++  version = "2018-09-14";
++  rev = "654d0ba4f96d62286ca33cd46f7674b84f76d399";
 +
-+  goPackagePath = "github.com/kisielk/errcheck";
-+  excludedPackages = "\\(testdata\\)";
++  goPackagePath = "github.com/davidrjenni/reftools";
++  excludedPackages = "\\(cmd/fillswitch/test-fixtures\\)";
 +
 +  src = fetchFromGitHub {
-+    owner = "kisielk";
-+    repo = "errcheck";
-+    rev = "v${version}";
-+    sha256 = "19vd4rxmqbk5lpiav3pf7df3yjlz0l0dwx9mn0gjq5f998iyhy6y";
++    inherit rev;
++
++    owner = "davidrjenni";
++    repo = "reftools";
++    sha256 = "12y2h1h15xadc8pa3xsj11hpdxz5dss6k7xaa4h1ifkvnasjp5w2";
 +  };
 +
-+  goDeps = ./deps.nix;
-+
 +  meta = with lib; {
-+    description = "errcheck is a program for checking for unchecked errors in go programs.";
-+    homepage = https://github.com/kisielk/errcheck;
-+    license = licenses.mit;
++    description = "reftools - refactoring tools for Go";
++    homepage = https://github.com/davidrjenni/reftools;
++    license = licenses.bsd2;
 +    maintainers = with maintainers; [ kalbasit ];
 +    platforms = platforms.linux ++ platforms.darwin;
 +  };
 +}
-diff --git a/pkgs/development/tools/errcheck/deps.nix b/pkgs/development/tools/errcheck/deps.nix
-new file mode 100644
-index 000000000000..8470c9e12aa6
---- /dev/null
-+++ b/pkgs/development/tools/errcheck/deps.nix
-@@ -0,0 +1,20 @@
-+[
-+  {
-+    goPackagePath = "github.com/kisielk/gotool";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/kisielk/gotool";
-+      rev = "80517062f582ea3340cd4baf70e86d539ae7d84d";
-+      sha256 = "14af2pa0ssyp8bp2mvdw184s5wcysk6akil3wzxmr05wwy951iwn";
-+    };
-+  }
-+  {
-+    goPackagePath = "golang.org/x/tools";
-+    fetch = {
-+      type = "git";
-+      url = "https://go.googlesource.com/tools";
-+      rev = "3a10b9bf0a52df7e992a8c3eb712a86d3c896c75";
-+      sha256 = "19f3dijcc54jnd7458jab2dgpd0gzccmv2qympd9wi8cc8jpnhws";
-+    };
-+  }
-+]
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9ee9fc5ccd29..deea7f6b57c2 100644
+index deea7f6b57c2..6524cf2e1bda 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1313,6 +1313,8 @@ with pkgs;
+@@ -5095,6 +5095,8 @@ with pkgs;
  
-   envsubst = callPackage ../tools/misc/envsubst { };
+   recoverjpeg = callPackage ../tools/misc/recoverjpeg { };
  
-+  errcheck = callPackage ../development/tools/errcheck { };
++  reftools = callPackage ../development/tools/reftools { };
 +
-   eschalot = callPackage ../tools/security/eschalot { };
+   reposurgeon = callPackage ../applications/version-management/reposurgeon { };
  
-   esptool = callPackage ../tools/misc/esptool { };
+   reptyr = callPackage ../os-specific/linux/reptyr {};
