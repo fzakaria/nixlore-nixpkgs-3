@@ -1,32 +1,36 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] grpc: disable werror for unknown warning option
-Date: Tue, 04 Sep 2018 21:53:29 +0000
-Message-ID: <46069.patch.e9db1e29172f@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] stage.nix: pkgsi686Linux only works on x86 family
+Date: Tue, 04 Sep 2018 21:53:30 +0000
+Message-ID: <46069.patch.78ca6d885ffb@nixpkgs.nixlore.dev>
 In-Reply-To: <46069@nixpkgs.nixlore.dev>
 References: <46069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/e9db1e29172f478a51b34e317cc141886785e734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069/commits/78ca6d885ffbeba8b2cfe1fe68c3980e74fd4e5d
 X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems silly to do an error for. It breaks clang builds.
----
- pkgs/development/libraries/grpc/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+aarch64 cpus are going to break on pkgsi686Linux packages.
 
-diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
-index a21e2aacde2a..e568ea9eb650 100644
---- a/pkgs/development/libraries/grpc/default.nix
-+++ b/pkgs/development/libraries/grpc/default.nix
-@@ -26,6 +26,8 @@ stdenv.mkDerivation rec {
-     rm -vf BUILD
-   '';
+See this error:
+
+https://hydra.nixos.org/build/82962379/
+---
+ pkgs/top-level/stage.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index 37724a870a30..f838d707b0c0 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -150,7 +150,7 @@ let
  
-+  NIX_CFLAGS_COMPILE = "-Wno-error=unknown-warning-option";
-+
-   enableParallelBuilds = true;
- 
-   meta = with stdenv.lib; {
+     # All packages built for i686 Linux.
+     # Used by wine, firefox with debugging version of Flash, ...
+-    pkgsi686Linux = assert stdenv.hostPlatform.isLinux; nixpkgsFun {
++    pkgsi686Linux = assert stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86; nixpkgsFun {
+       inherit overlays config;
+       ${if stdenv.hostPlatform == stdenv.buildPlatform
+         then "localSystem" else "crossSystem"} = {
