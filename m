@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sound-juicer: fix build
-Date: Tue, 04 Sep 2018 19:14:53 +0000
-Message-ID: <46051.c418485250@nixpkgs.nixlore.dev>
+Date: Tue, 04 Sep 2018 19:16:02 +0000
+Message-ID: <46051.merged.1536088562@nixpkgs.nixlore.dev>
 In-Reply-To: <46051@nixpkgs.nixlore.dev>
 References: <46051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46051#issuecomment-418485250
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46051
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46051&attempt_id=2402d097-8b0f-49b1-9fb0-f73455a98264)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: sound-juicer
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Merged into master as 16e776fde7130e9722e400a1606ba79526359898.
