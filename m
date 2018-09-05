@@ -1,17 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qesteidutil: Fixes build from Qt upgrade.
-Date: Wed, 05 Sep 2018 07:10:13 +0000
-Message-ID: <46083.c418623422@nixpkgs.nixlore.dev>
-In-Reply-To: <46083@nixpkgs.nixlore.dev>
-References: <46083@nixpkgs.nixlore.dev>
+Subject: Re: Fixed-output derivation hash mismatch while building autoconf
+Date: Wed, 05 Sep 2018 07:22:21 +0000
+Message-ID: <46087.c418626384@nixpkgs.nixlore.dev>
+In-Reply-To: <46087@nixpkgs.nixlore.dev>
+References: <46087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46083#issuecomment-418623422
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46087#issuecomment-418626384
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now I may be overly cautious here, but after applying the patch it's not the officially released version any more, so we should even think about marking it as insecure and warning users about that.
-
-After all it's a government-sponsored app related to electronic id cards, and users deserve to know they're not installing the official release (which unfortunately doesn't build).
+Maybe https://github.com/NixOS/nix/issues/2393 ?
