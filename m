@@ -1,46 +1,38 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] dhcpcd: No need to hack around broken patchShebangs anymore
-Date: Wed, 05 Sep 2018 17:36:15 +0000
-Message-ID: <46108.patch.c64d76d0e682@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] stdenv: Define HOST_PATH more loosely when strictDeps isn't set
+Date: Wed, 05 Sep 2018 17:36:16 +0000
+Message-ID: <46108.patch.c72c8655600c@nixpkgs.nixlore.dev>
 In-Reply-To: <46108@nixpkgs.nixlore.dev>
 References: <46108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46108/commits/c64d76d0e682aa6094c3171e79475ad5be746b15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46108/commits/c72c8655600c297528c5a1d8e1a19dbbc5d6ecbd
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This ensures this change is safe last minute for 18.09. Master won't
+have this.
 ---
- pkgs/tools/networking/dhcpcd/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/stdenv/generic/setup.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/dhcpcd/default.nix b/pkgs/tools/networking/dhcpcd/default.nix
-index 1fe29b8b96ff..bb568bd2c1e7 100644
---- a/pkgs/tools/networking/dhcpcd/default.nix
-+++ b/pkgs/tools/networking/dhcpcd/default.nix
-@@ -11,7 +11,10 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 141e94c5ed46..83a34c58a956 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -500,11 +500,11 @@ activatePackage() {
+     # the transition, we do include everything in thatcase.
+     #
+     # TODO(@Ericson2314): Don't special-case native compilation
+-    if [[ ( -z "${strictDeps-}" ||  "$hostOffset" -le -1 ) && -d "$pkg/bin" ]]; then
++    if [[ ( -z "${strictDeps-}" || "$hostOffset" -le -1 ) && -d "$pkg/bin" ]]; then
+         addToSearchPath _PATH "$pkg/bin"
+     fi
  
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ udev ];
-+  buildInputs = [
-+    udev
-+    runtimeShellPackage # So patchShebangs finds a bash suitable for the installed scripts
-+  ];
+-    if [[ "$hostOffset" -eq 0 && -d "$pkg/bin" ]]; then
++    if [[ ( -z "${strictDeps-}" || "$hostOffset" -eq 0 ) && -d "$pkg/bin" ]]; then
+         addToSearchPath HOST_PATH "$pkg/bin"
+     fi
  
-   preConfigure = "patchShebangs ./configure";
- 
-@@ -29,11 +32,6 @@ stdenv.mkDerivation rec {
-   # Check that the udev plugin got built.
-   postInstall = stdenv.lib.optional (udev != null) "[ -e $out/lib/dhcpcd/dev/udev.so ]";
- 
--  # TODO shlevy remove once patchShebangs is fixed
--  postFixup = ''
--    find $out -type f -print0 | xargs --null sed -i 's|${stdenv.shellPackage}|${runtimeShellPackage}|'
--  '';
--
-   meta = {
-     description = "A client for the Dynamic Host Configuration Protocol (DHCP)";
-     homepage = https://roy.marples.name/projects/dhcpcd;
