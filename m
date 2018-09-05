@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] Cross-compiled NixOS
-Date: Tue, 04 Sep 2018 23:18:31 +0000
-Message-ID: <36187.c418548090@nixpkgs.nixlore.dev>
-In-Reply-To: <36187@nixpkgs.nixlore.dev>
-References: <36187@nixpkgs.nixlore.dev>
+Subject: Re: On system with nsscache required "cannot find name for user"
+Date: Wed, 05 Sep 2018 14:03:48 +0000
+Message-ID: <36297.c418742917@nixpkgs.nixlore.dev>
+In-Reply-To: <36297@nixpkgs.nixlore.dev>
+References: <36297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36187#issuecomment-418548090
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36297#issuecomment-418742917
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see any problems with referring to bash directly. I can't imagine the indirection buys us much. (If we ever get https://github.com/NixOS/nix/issues/1080, that might be another matter, but we don't have it.)
+I'd also love to know if there is a better solution than setting `LD_LIBRARY_PATH`?
