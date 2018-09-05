@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard: 0.0.20180809 -> 0.0.20180904
-Date: Wed, 05 Sep 2018 13:13:01 +0000
-Message-ID: <46093.c418725416@nixpkgs.nixlore.dev>
-In-Reply-To: <46093@nixpkgs.nixlore.dev>
-References: <46093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gildas: fix build failures
+Date: Wed, 05 Sep 2018 13:15:46 +0000
+Message-ID: <46095.c418726258@nixpkgs.nixlore.dev>
+In-Reply-To: <46095@nixpkgs.nixlore.dev>
+References: <46095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46093#issuecomment-418725416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46095#issuecomment-418726258
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46093&attempt_id=ca7249b2-e79d-499a-b2cf-b76374f0d397)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46095&attempt_id=6f3335b2-3534-4b04-b5c9-a7fbeb6a575f)
 
-Attempted: linuxPackages-libre.wireguard, linuxPackages.wireguard, linuxPackages_4_14.wireguard, linuxPackages_4_17.wireguard, linuxPackages_4_18.wireguard, linuxPackages_4_4.wireguard, linuxPackages_4_9.wireguard, linuxPackages_hardened.wireguard, linuxPackages_latest-libre.wireguard, linuxPackages_latest.wireguard, linuxPackages_latest_hardened.wireguard, linuxPackages_latest_xen_dom0.wireguard, linuxPackages_latest_xen_dom0_hardened.wireguard, linuxPackages_samus_4_12.wireguard, linuxPackages_samus_latest.wireguard, linuxPackages_testing_bcachefs.wireguard, linuxPackages_xen_dom0.wireguard, linuxPackages_xen_dom0_hardened.wireguard, wireguard-tools
+Attempted: gildas
 
 Partial log (click to expand)
 ```
-/nix/store/l79gz4rifiqpkv3lp96h03h7wlxdldbz-wireguard-0.0.20180904
-/nix/store/b208f5kscrvkvw0k6y4bqa2alplrza50-wireguard-0.0.20180904
-/nix/store/pmiz081x7xpi8jnpi3rc83w6my1vfwry-wireguard-0.0.20180904
-/nix/store/40jj4madywf6hwdpfgb94346ydybyk7r-wireguard-0.0.20180904
-/nix/store/jf4njq34p5nzplv0ghw9vk1y99bw1v7h-wireguard-0.0.20180904
-/nix/store/jf4njq34p5nzplv0ghw9vk1y99bw1v7h-wireguard-0.0.20180904
-/nix/store/3rwxvyf6sx4yw2xah7g3hqjqqsh60q2g-wireguard-0.0.20180904
-/nix/store/rfji71hm9niz2p2m3dswz8hssx3f8dd9-wireguard-0.0.20180904
-/nix/store/97j03d84q7lb6yvbspz8fzp840p40nrs-wireguard-0.0.20180904
-/nix/store/7ls4ln5gai5iv3dgpqym8r3wpmm5z5mg-wireguard-tools-0.0.20180904
+shrinking /nix/store/mbpxj7kpl52k3syg2xcc1j6bh1fjsa7l-gildas-20180801_a/libexec/lib/libginc.so
+shrinking /nix/store/mbpxj7kpl52k3syg2xcc1j6bh1fjsa7l-gildas-20180801_a/libexec/lib/libclassfit.so
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/mbpxj7kpl52k3syg2xcc1j6bh1fjsa7l-gildas-20180801_a/libexec  /nix/store/mbpxj7kpl52k3syg2xcc1j6bh1fjsa7l-gildas-20180801_a/bin
+patching script interpreter paths in /nix/store/mbpxj7kpl52k3syg2xcc1j6bh1fjsa7l-gildas-20180801_a
+/nix/store/mbpxj7kpl52k3syg2xcc1j6bh1fjsa7l-gildas-20180801_a/libexec/bin/gag-get-interfaces.pl: interpreter directive changed from "/usr/bin/perl -w" to "/nix/store/q9ajsngf2w3r10dg7b1148wzq1avp4gj-perl-5.28.0/bin/perl -w"
+/nix/store/mbpxj7kpl52k3syg2xcc1j6bh1fjsa7l-gildas-20180801_a/libexec/bin/gag-parse-messages.pl: interpreter directive changed from "/usr/bin/perl -w" to "/nix/store/q9ajsngf2w3r10dg7b1148wzq1avp4gj-perl-5.28.0/bin/perl -w"
+/nix/store/mbpxj7kpl52k3syg2xcc1j6bh1fjsa7l-gildas-20180801_a/libexec/bin/gag-format-f90.pl: interpreter directive changed from "/usr/bin/perl -w" to "/nix/store/q9ajsngf2w3r10dg7b1148wzq1avp4gj-perl-5.28.0/bin/perl -w"
+/nix/store/mbpxj7kpl52k3syg2xcc1j6bh1fjsa7l-gildas-20180801_a/bin/gildas-wrapper.sh: interpreter directive changed from "/bin/sh -e" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh -e"
+checking for references to /build in /nix/store/mbpxj7kpl52k3syg2xcc1j6bh1fjsa7l-gildas-20180801_a...
 ```
