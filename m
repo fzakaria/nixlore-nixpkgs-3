@@ -1,33 +1,46 @@
-From: "renatoGarcia" <renatoGarcia@users.noreply.github.com>
+From: "Renato Florentino Garcia" <fgarcia.renato@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snakemake: add maintainers
-Date: Wed, 05 Sep 2018 19:03:52 +0000
-Message-ID: <46117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snakemake: add maintainers
+Date: Wed, 05 Sep 2018 19:03:53 +0000
+Message-ID: <46117.patch.3acf6d69aa9f@nixpkgs.nixlore.dev>
+In-Reply-To: <46117@nixpkgs.nixlore.dev>
+References: <46117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46117/commits/3acf6d69aa9fa4f83395a10bf4049013a3ffda47
 X-GitHub-Login: renatoGarcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add missing maintainers on expression.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions (arch)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix                      | 5 +++++
+ pkgs/applications/science/misc/snakemake/default.nix | 1 +
+ 2 files changed, 6 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46117
-base-commit: 4120a9dda7a6bf314d0680f91cda9efd6140f6d1
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6356c0c7cefe..bd266dda300c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3396,6 +3396,11 @@
+     github = "relrod";
+     name = "Ricky Elrod";
+   };
++  renatoGarcia = {
++    email = "fgarcia.renato@gmail.com";
++    github = "renatoGarcia";
++    name = "Renato Garcia";
++  };
+   renzo = {
+     email = "renzocarbonara@gmail.com";
+     github = "k0001";
+diff --git a/pkgs/applications/science/misc/snakemake/default.nix b/pkgs/applications/science/misc/snakemake/default.nix
+index 6b0570814f2b..6f04d436877f 100644
+--- a/pkgs/applications/science/misc/snakemake/default.nix
++++ b/pkgs/applications/science/misc/snakemake/default.nix
+@@ -37,5 +37,6 @@ python.buildPythonPackage rec {
+       workflows are essentially Python scripts extended by declarative code to define
+       rules. Rules describe how to create output files from input files.
+     '';
++    maintainers = with maintainers; [ helkafen renatoGarcia ];
+   };
+ }
