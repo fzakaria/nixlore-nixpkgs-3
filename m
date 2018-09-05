@@ -1,34 +1,36 @@
-From: "Paul TREHIOU" <nyanloutre@users.noreply.github.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jackett: update mono to 5.8
-Date: Wed, 05 Sep 2018 18:43:56 +0000
-Message-ID: <46114.patch.bbee5e26e555@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jackett: 0.9.41 -> 0.10.160
+Date: Wed, 05 Sep 2018 18:43:57 +0000
+Message-ID: <46114.patch.1496a5ba48b7@nixpkgs.nixlore.dev>
 In-Reply-To: <46114@nixpkgs.nixlore.dev>
 References: <46114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46114/commits/bbee5e26e555c4c4302f2eb6abd9673e0272a54f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46114/commits/1496a5ba48b759c992eab51d9dbe75a46282105a
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jackett needs mono version >= 5.8
-
-https://github.com/Jackett/Jackett/blob/master/README.md#supported-systems
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/jackett/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f563f0dfe243..c51d685fcc16 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3356,7 +3356,7 @@ with pkgs;
-   jaaa = callPackage ../applications/audio/jaaa { };
+diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+index 774f8df94a7d..49f7b59ddc6f 100644
+--- a/pkgs/servers/jackett/default.nix
++++ b/pkgs/servers/jackett/default.nix
+@@ -2,11 +2,11 @@
  
-   jackett = callPackage ../servers/jackett {
--    mono = mono50;
-+    mono = mono5;
+ stdenv.mkDerivation rec {
+   name = "jackett-${version}";
+-  version = "0.9.41";
++  version = "0.10.160";
+ 
+   src = fetchurl {
+     url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.Mono.tar.gz";
+-    sha256 = "0ndzn1p876rkj56g6vscgkmyzi1k0gmqby4rmrb4ilxzjpskii8m";
++    sha256 = "1msy11s89r63vcan6d8mjn2jic1zwvl2j852mjj06bfb3yldx6vq";
    };
  
-   jade = callPackage ../tools/text/sgml/jade { };
+   buildInputs = [ makeWrapper ];
