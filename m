@@ -1,40 +1,31 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3.pkgs.tflearn: modernize
-Date: Wed, 05 Sep 2018 15:10:56 +0000
-Message-ID: <46102.patch.f95b0d49772d@nixpkgs.nixlore.dev>
-In-Reply-To: <46102@nixpkgs.nixlore.dev>
-References: <46102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: add support for libssh and speex
+Date: Wed, 05 Sep 2018 15:13:22 +0000
+Message-ID: <46078.c418768171@nixpkgs.nixlore.dev>
+In-Reply-To: <46078@nixpkgs.nixlore.dev>
+References: <46078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46102/commits/f95b0d49772d533722c05019961899751bf4f2c6
-X-GitHub-Login: jethrokuan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46078#issuecomment-418768171
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tflearn/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46078&attempt_id=4946dbfd-b264-4644-ba0a-c322779b0d0a)
 
-diff --git a/pkgs/development/python-modules/tflearn/default.nix b/pkgs/development/python-modules/tflearn/default.nix
-index 74f457e447c9..341c1da56801 100644
---- a/pkgs/development/python-modules/tflearn/default.nix
-+++ b/pkgs/development/python-modules/tflearn/default.nix
-@@ -1,12 +1,12 @@
--{ lib, buildPythonPackage, fetchurl, pytest, scipy, h5py,
--pillow, tensorflow }:
-+{ lib, fetchPypi, buildPythonPackage, fetchurl, pytest, scipy, h5py
-+, pillow, tensorflow }:
- 
- buildPythonPackage rec {
-+  pname = "tflearn";
-   version = "0.3.2";
--  name = "tflearn-${version}";
- 
--  src = fetchurl {
--    url = "mirror://pypi/t/tflearn/${name}.tar.gz";
-+  src = fetchPypi {
-+    inherit pname version;
-     sha256 = "034lvbslcivyj64r4w6xmr90ckmyxmrnkka9kal50x4175h02n1z";
-   };
- 
+Attempted: ffmpeg
+
+Partial log (click to expand)
+```
+gzipping man pages under /nix/store/08fpq3b1d5qbcml8cbjinyhw8jq50g4v-ffmpeg-3.4.4-man/share/man/
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/08fpq3b1d5qbcml8cbjinyhw8jq50g4v-ffmpeg-3.4.4-man
+checking for references to /build in /nix/store/08fpq3b1d5qbcml8cbjinyhw8jq50g4v-ffmpeg-3.4.4-man...
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+Moving /nix/store/y1ada7r1g6xv35y1k5485il4qlfvjn6j-ffmpeg-3.4.4/bin to /nix/store/0i5nlz58q5gkm0hl99ybx2w9dwcvgn57-ffmpeg-3.4.4-bin/bin
+rmdir: failed to remove '/nix/store/y1ada7r1g6xv35y1k5485il4qlfvjn6j-ffmpeg-3.4.4': Directory not empty
+Moving /nix/store/y1ada7r1g6xv35y1k5485il4qlfvjn6j-ffmpeg-3.4.4/share/ffmpeg/examples to /nix/store/15aah9cm9lb763r7j3qymbfdrb6kh4ms-ffmpeg-3.4.4-doc/share/ffmpeg/examples
+rmdir: failed to remove '/nix/store/y1ada7r1g6xv35y1k5485il4qlfvjn6j-ffmpeg-3.4.4/share/ffmpeg': Directory not empty
+/nix/store/0i5nlz58q5gkm0hl99ybx2w9dwcvgn57-ffmpeg-3.4.4-bin
+```
