@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bintools-wrapper, cc-wrapper: infer propagateDoc automatically
-Date: Wed, 05 Sep 2018 21:19:04 +0000
-Message-ID: <46119.c418885003@nixpkgs.nixlore.dev>
-In-Reply-To: <46119@nixpkgs.nixlore.dev>
-References: <46119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnu-smalltalk: fix build
+Date: Wed, 05 Sep 2018 21:22:30 +0000
+Message-ID: <46122.c418885893@nixpkgs.nixlore.dev>
+In-Reply-To: <46122@nixpkgs.nixlore.dev>
+References: <46122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46119#issuecomment-418885003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46122#issuecomment-418885893
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46119&attempt_id=c423d050-52fe-4f7d-9ce4-548ec2fb2720)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46122&attempt_id=b1b0ac52-ec4e-47d3-96d3-eda251148ec5)
 
-Attempted: stdenv
+Attempted: gnu-smalltalk
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/9w2ahaqdl9y8a0dpnkn6zll3gm55v2a7-help2man-1.47.6.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/yh5c89g34rdc85050syn8wkfh2f70v05-binutils-wrapper-2.30.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/qbg9v6hw9fkdd1r9h22n3ihdscklgrdx-diffutils-3.6.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/kk27kz3cxqvyrly28zzqz2mdbvbfwcf3-findutils-4.6.0.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/52ygs768ymfavvbgsyl783nzn116l9pc-libtool-2.4.6.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/1wspdr4iiz5nj1bp7szn6qz8ir3dzdym-gcc-wrapper-7.3.0.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/xs8f4lqq56hvpfcabwma5v1d5l90nrf8-hook.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/h0h0c6ss11qpxdmqxdsalh5lbp1my4rb-patch-2.7.6.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/filvacj4zdnnsjhw3d60qm324lhmmsdx-stdenv-linux.drv': 23 dependencies couldn't be built
-error: build of '/nix/store/filvacj4zdnnsjhw3d60qm324lhmmsdx-stdenv-linux.drv' failed
+/nix/store/rkdadfn2sccnrkx3v53pv6jfbh0rk16z-gnu-smalltalk-3.2.5/libexec/smalltalk/vfs/uzoo: interpreter directive changed from " /bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+/nix/store/rkdadfn2sccnrkx3v53pv6jfbh0rk16z-gnu-smalltalk-3.2.5/libexec/smalltalk/vfs/uzip: interpreter directive changed from " /bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+/nix/store/rkdadfn2sccnrkx3v53pv6jfbh0rk16z-gnu-smalltalk-3.2.5/libexec/smalltalk/vfs/patchfs: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+/nix/store/rkdadfn2sccnrkx3v53pv6jfbh0rk16z-gnu-smalltalk-3.2.5/libexec/smalltalk/vfs/lslR: interpreter directive changed from " /bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+/nix/store/rkdadfn2sccnrkx3v53pv6jfbh0rk16z-gnu-smalltalk-3.2.5/libexec/smalltalk/vfs/utar: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+/nix/store/rkdadfn2sccnrkx3v53pv6jfbh0rk16z-gnu-smalltalk-3.2.5/bin/gst-config: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+/nix/store/rkdadfn2sccnrkx3v53pv6jfbh0rk16z-gnu-smalltalk-3.2.5/share/smalltalk/examples/xml.sed: interpreter directive changed from " /bin/sed -f" to "/nix/store/ny5p32137wfyzdm485xfdck21w1gyl3g-gnused-4.5/bin/sed -f"
+/nix/store/rkdadfn2sccnrkx3v53pv6jfbh0rk16z-gnu-smalltalk-3.2.5/share/smalltalk/examples/pepe.sed: interpreter directive changed from " /bin/sed -nf" to "/nix/store/ny5p32137wfyzdm485xfdck21w1gyl3g-gnused-4.5/bin/sed -nf"
+/nix/store/rkdadfn2sccnrkx3v53pv6jfbh0rk16z-gnu-smalltalk-3.2.5/share/smalltalk/examples/shell: interpreter directive changed from " /bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/rkdadfn2sccnrkx3v53pv6jfbh0rk16z-gnu-smalltalk-3.2.5...
 ```
