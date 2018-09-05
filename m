@@ -1,39 +1,43 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thinc: fix darwin build
-Date: Wed, 05 Sep 2018 10:58:37 +0000
-Message-ID: <46092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thinc: fix darwin build
+Date: Wed, 05 Sep 2018 10:58:38 +0000
+Message-ID: <46092.patch.a3b03e0bc68e@nixpkgs.nixlore.dev>
+In-Reply-To: <46092@nixpkgs.nixlore.dev>
+References: <46092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46092/commits/a3b03e0bc68e37c542ec8bb2821d2223583652ca
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 thinc uses Accelerate on macOS as a blas library. Add the necessary
-dependencies to allow building on **unsandboxed** Darwin machines.
-
-With this change, spacy should also build on Darwin.
-
-ZHF #45961
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+dependencies to allow building on unsandboxed Darwin machines.
 ---
+ pkgs/development/python-modules/thinc/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46092
-base-commit: 3074027738f5ca724ddbd92bbb26ee059926fedc
+diff --git a/pkgs/development/python-modules/thinc/default.nix b/pkgs/development/python-modules/thinc/default.nix
+index 321b1fb11816..6217a4200574 100644
+--- a/pkgs/development/python-modules/thinc/default.nix
++++ b/pkgs/development/python-modules/thinc/default.nix
+@@ -6,6 +6,7 @@
+ , pytest
+ , cython
+ , cymem
++, darwin
+ , msgpack-numpy
+ , msgpack-python
+ , preshed
+@@ -40,6 +41,10 @@ buildPythonPackage rec {
+       --replace "hypothesis>=2,<3" "hypothesis>=2"
+   '';
+ 
++  buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
++    Accelerate CoreFoundation CoreGraphics CoreVideo
++  ]);
++
+   propagatedBuildInputs = [
+    cython
+    cymem
