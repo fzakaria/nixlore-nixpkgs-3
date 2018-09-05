@@ -1,18 +1,27 @@
-From: "aij" <aij@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrade to Ceph 13
-Date: Wed, 05 Sep 2018 02:18:00 +0000
-Message-ID: <42830.c418577397@nixpkgs.nixlore.dev>
-In-Reply-To: <42830@nixpkgs.nixlore.dev>
-References: <42830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.block-io: init at 1.1.8
+Date: Wed, 05 Sep 2018 20:27:38 +0000
+Message-ID: <42619.rc215414465@nixpkgs.nixlore.dev>
+In-Reply-To: <42619.rc208981636@nixpkgs.nixlore.dev>
+References: <42619@nixpkgs.nixlore.dev> <42619.rc208981636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42830#issuecomment-418577397
-X-GitHub-Login: aij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42619#discussion_r215414465
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I ended up spending the whole weekend with family...
+> diff --git a/pkgs/development/python-modules/base58/default.nix b/pkgs/development/python-modules/base58/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    repo = "base58";
+> +    rev = "871dbe14fe8e9675ef262a5e06fbf3874562a28c";
+> +    sha256 = "0f8isdpvbgw0sqn9bj7hk47y8akpvdl8sn6rkszla0xb92ywj0f6";
+> +  };
+> +
+> +  buildInputs = [ pytest pytestpep8 pytestflakes pytestcov pyhamcrest ];
+> +  checkPhase = ''
+> +    pytest --pep8 --flakes --cov=base58
 
-From what I can tell `node2nix` seems to be the way to go. I see you found it already. :smile: I was about to suggest using `package-lock.json` to get the exact versions upstream is using, but it seems they didn't include it until   
-https://github.com/ceph/ceph/commit/7299ee3555d4101bb9848636706224405a054e99 (only on master currently). Hopefully `package.json` still resolves to usable versions...
+done
