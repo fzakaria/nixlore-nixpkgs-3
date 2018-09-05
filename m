@@ -1,23 +1,19 @@
 From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: binutils and gcc manpages hidden by wrappers
-Date: Wed, 05 Sep 2018 18:07:00 +0000
-Message-ID: <43547.c418826571@nixpkgs.nixlore.dev>
+Date: Wed, 05 Sep 2018 18:50:53 +0000
+Message-ID: <43547.c418840628@nixpkgs.nixlore.dev>
 In-Reply-To: <43547@nixpkgs.nixlore.dev>
 References: <43547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43547#issuecomment-418826571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43547#issuecomment-418840628
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In c981787db951afb11c1328461df82d4277ebec07 and fa412972091538376d1d4ffd446803b5d9385cbb, to be precise.
+Correction. There's also fde7296a4749efadbeb8b608b7b4cc01c3a6e6d7, so `bintools` already does the `propagated-user-env-packages` thing on master.
 
-@edolstra, what exactly was not to your liking there? Reverting bugfixes without explanation isn't nice.
+I still don't understand why these changes were made, though. Please explain, @edolstra -sensei!
 
-Do you want `binutils-wrapper` to put docs into `propagated-user-env-packages` like `cc-wrapper` did (and does again after these reverts) or what? If yes, then why? I think symlinking is a cleaner solution, as, I think, wrappers should just reexport outputs of their inputs when possible.
-
-If Nixpkgs was SLNOS and SLNOS had centralized committer list like Nixpkgs I'd seriously think about removing you from that list after this and 4d1332e507fe55103bc5ddd0a384447dc7833e12.
-
-Did either of those break anything?
+I made #46115 with an edited revert. I think the first patch over master there needs to be reapplied again either way (unless it breaks something I'm not aware of) as that change did a useful and, I'd hope, non-controversial thing. The symlinking change is now a separate patch (which I still like).
