@@ -1,32 +1,34 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "Paul TREHIOU" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jackett: 0.9.41 -> 0.10.160
-Date: Wed, 05 Sep 2018 18:43:55 +0000
-Message-ID: <46114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jackett: update mono to 5.8
+Date: Wed, 05 Sep 2018 18:43:56 +0000
+Message-ID: <46114.patch.bbee5e26e555@nixpkgs.nixlore.dev>
+In-Reply-To: <46114@nixpkgs.nixlore.dev>
+References: <46114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46114/commits/bbee5e26e555c4c4302f2eb6abd9673e0272a54f
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Jackett needs mono version >= 5.8
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/Jackett/Jackett/blob/master/README.md#supported-systems
 ---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46114
-base-commit: 7e740131902cb455e20383431cf16b3ea4ab7c79
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f563f0dfe243..c51d685fcc16 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3356,7 +3356,7 @@ with pkgs;
+   jaaa = callPackage ../applications/audio/jaaa { };
+ 
+   jackett = callPackage ../servers/jackett {
+-    mono = mono50;
++    mono = mono5;
+   };
+ 
+   jade = callPackage ../tools/text/sgml/jade { };
