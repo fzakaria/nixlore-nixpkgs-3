@@ -1,37 +1,31 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qutebrowser: 1.4.1 -> 1.4.2
-Date: Wed, 05 Sep 2018 12:42:06 +0000
-Message-ID: <46096.patch.7e19816c42ba@nixpkgs.nixlore.dev>
-In-Reply-To: <46096@nixpkgs.nixlore.dev>
-References: <46096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] statsd: mark broken, disable nixos test
+Date: Wed, 05 Sep 2018 12:51:58 +0000
+Message-ID: <46097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46096/commits/7e19816c42ba990bffedfd4cbd94d1cd939ac299
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46097
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/qutebrowser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index 47a273e99f98..5ffb8a076bc8 100644
---- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
-+++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-@@ -28,12 +28,12 @@ let
- 
- in python3Packages.buildPythonApplication rec {
-   pname = "qutebrowser";
--  version = "1.4.1";
-+  version = "1.4.2";
- 
-   # the release tarballs are different from the git checkout!
-   src = fetchurl {
-     url = "https://github.com/qutebrowser/qutebrowser/releases/download/v${version}/${pname}-${version}.tar.gz";
--    sha256 = "0n2z92vb91gpfchdm9wsm712r9grbvxwdp4npl5c1nbq247dxwm3";
-+    sha256 = "1pnj47mllg1x34qakxs7s59x8mj262nfhdxgihsb2h2ywjq4fpgx";
-   };
- 
-   # Needs tox
+It's broken with node v8 and the upstream project is dead (last commit Nov. 2016), see #45946 and https://github.com/etsy/statsd/issues/646, so mark it broken and disable the NixOS test.
+
+Alternatives considered (but decided against): 
+
+- revert to node v6 ? Not worth the work and overhead for a dead project.
+- drop it completely: Not yet, because some other nixos modules seem to reference the term `statsd`, and we need time to figure out whether they actually  depend on our `statsd` package/module.
+
+Needs backporting ZHF #45960 
+
+closes #45946
+
+---
+cc @Ma27
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46097
+base-commit: 25cad43f85ae4b956bf4839d2b6c4b2a7ee06092
