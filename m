@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpv: Added flag for cddaSupport to play Audio CDs
-Date: Wed, 05 Sep 2018 16:11:52 +0000
-Message-ID: <46035.c418789305@nixpkgs.nixlore.dev>
-In-Reply-To: <46035@nixpkgs.nixlore.dev>
-References: <46035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-applet-volumewin7mixer: init at v23
+Date: Wed, 05 Sep 2018 16:44:16 +0000
+Message-ID: <46045.rc215345385@nixpkgs.nixlore.dev>
+In-Reply-To: <46045.rc214967747@nixpkgs.nixlore.dev>
+References: <46045@nixpkgs.nixlore.dev> <46045.rc214967747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46035#issuecomment-418789305
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46045#discussion_r215345385
+X-GitHub-Login: mdevlamynck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46035&attempt_id=d5a8c763-61cd-4db0-9e0d-3a79638acffe)
+> diff --git a/pkgs/applications/misc/plasma-applet-volumewin7mixer/default.nix b/pkgs/applications/misc/plasma-applet-volumewin7mixer/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  postPatch = '' rm build '';
+> +  nativeBuildInputs = [ cmake extra-cmake-modules ];
+> +  buildInputs = [ plasma-framework kwindowsystem ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A fork of the default volume plasmoid with a Windows 7 theme (vertical sliders).";
+> +    homepage = "https://github.com/Zren/plasma-applet-volumewin7mixer";
+> +    license = licenses.gpl3;
 
-Attempted: mpv
-
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/7321hjw448d2kl6i53x527r7n9as5lyx-mpv-0.29.0
-shrinking /nix/store/7321hjw448d2kl6i53x527r7n9as5lyx-mpv-0.29.0/lib/libmpv.so.1.101.0
-shrinking /nix/store/7321hjw448d2kl6i53x527r7n9as5lyx-mpv-0.29.0/bin/.mpv-wrapped
-gzipping man pages under /nix/store/7321hjw448d2kl6i53x527r7n9as5lyx-mpv-0.29.0/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7321hjw448d2kl6i53x527r7n9as5lyx-mpv-0.29.0/lib  /nix/store/7321hjw448d2kl6i53x527r7n9as5lyx-mpv-0.29.0/bin
-patching script interpreter paths in /nix/store/7321hjw448d2kl6i53x527r7n9as5lyx-mpv-0.29.0
-checking for references to /build in /nix/store/7321hjw448d2kl6i53x527r7n9as5lyx-mpv-0.29.0...
-/nix/store/7321hjw448d2kl6i53x527r7n9as5lyx-mpv-0.29.0
-```
+https://github.com/Zren/plasma-applet-volumewin7mixer/issues/3#issuecomment-418795091 Yep, this is GPL2.
