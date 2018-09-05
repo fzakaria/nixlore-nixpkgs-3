@@ -1,45 +1,31 @@
-From: "Andrey Golovizin" <ag@sologoc.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pythonPackages.pymetar: enable tests
-Date: Wed, 05 Sep 2018 21:14:18 +0000
-Message-ID: <46124.patch.7de5708e9ed3@nixpkgs.nixlore.dev>
-In-Reply-To: <46124@nixpkgs.nixlore.dev>
-References: <46124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bintools-wrapper, cc-wrapper: infer propagateDoc automatically
+Date: Wed, 05 Sep 2018 21:19:04 +0000
+Message-ID: <46119.c418885003@nixpkgs.nixlore.dev>
+In-Reply-To: <46119@nixpkgs.nixlore.dev>
+References: <46119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46124/commits/7de5708e9ed312b331bbf0953f4fd30ea8a94e22
-X-GitHub-Login: erosennin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46119#issuecomment-418885003
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymetar/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46119&attempt_id=c423d050-52fe-4f7d-9ce4-548ec2fb2720)
 
-diff --git a/pkgs/development/python-modules/pymetar/default.nix b/pkgs/development/python-modules/pymetar/default.nix
-index d41eec818183..339ddcbc7910 100644
---- a/pkgs/development/python-modules/pymetar/default.nix
-+++ b/pkgs/development/python-modules/pymetar/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPythonPackage, isPy3k, fetchPypi }:
-+{ stdenv, python, buildPythonPackage, isPy3k, fetchPypi }:
- 
- buildPythonPackage rec {
-   pname = "pymetar";
-@@ -11,6 +11,16 @@ buildPythonPackage rec {
-     sha256 = "1n4k5aic4sgp43ki6j3zdw9b21r3biqqws8ah57b77n44b8wzrap";
-   };
- 
-+  checkPhase = ''
-+    cd testing/smoketest
-+    tar xzf reports.tgz
-+    mkdir logs
-+    patchShebangs runtests.sh
-+    substituteInPlace runtests.sh --replace "break" "exit 1"  # fail properly
-+    export PYTHONPATH="$PYTHONPATH:$out/${python.sitePackages}"
-+    ./runtests.sh
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "A command-line tool to show the weather report by a given station ID";
-     homepage = http://www.schwarzvogel.de/software/pymetar.html;
+Attempted: stdenv
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/9w2ahaqdl9y8a0dpnkn6zll3gm55v2a7-help2man-1.47.6.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/yh5c89g34rdc85050syn8wkfh2f70v05-binutils-wrapper-2.30.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/qbg9v6hw9fkdd1r9h22n3ihdscklgrdx-diffutils-3.6.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/kk27kz3cxqvyrly28zzqz2mdbvbfwcf3-findutils-4.6.0.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/52ygs768ymfavvbgsyl783nzn116l9pc-libtool-2.4.6.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/1wspdr4iiz5nj1bp7szn6qz8ir3dzdym-gcc-wrapper-7.3.0.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/xs8f4lqq56hvpfcabwma5v1d5l90nrf8-hook.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/h0h0c6ss11qpxdmqxdsalh5lbp1my4rb-patch-2.7.6.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/filvacj4zdnnsjhw3d60qm324lhmmsdx-stdenv-linux.drv': 23 dependencies couldn't be built
+error: build of '/nix/store/filvacj4zdnnsjhw3d60qm324lhmmsdx-stdenv-linux.drv' failed
+```
