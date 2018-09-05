@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ashgillman" <ashgillman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-smalltalk: fix build
-Date: Wed, 05 Sep 2018 21:31:28 +0000
-Message-ID: <46122.c418888280@nixpkgs.nixlore.dev>
-In-Reply-To: <46122@nixpkgs.nixlore.dev>
-References: <46122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.pkgs.nipype: Futures is python 2 only. Also fix building.
+Date: Wed, 05 Sep 2018 21:32:30 +0000
+Message-ID: <46125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46122#issuecomment-418888280
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46125
+X-GitHub-Login: ashgillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46122&attempt_id=039c7184-2a59-445c-92f0-b0a355ecb441)
+###### Motivation for this change
+It seems like this commit: https://github.com/NixOS/nixpkgs/commit/ac21188b6eef7b2ff363a536f7608b74ff31ad27 may have broken nipype for Python 3.
 
-Attempted: gnu-smalltalk
+@FRidh I'm not sure why the `rm pytest.ini` command was added, but that file seemed not to exist. There is a `nipype/pytest.ini` file, but removing it led to testing errors.
 
-Partial log (click to expand)
-```
-/nix/store/75ac2v9bxyljh0gb4lls5bx3ywkgn1f4-gnu-smalltalk-3.2.5/libexec/smalltalk/vfs/urar: interpreter directive changed from " /bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
-/nix/store/75ac2v9bxyljh0gb4lls5bx3ywkgn1f4-gnu-smalltalk-3.2.5/libexec/smalltalk/vfs/uar: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
-/nix/store/75ac2v9bxyljh0gb4lls5bx3ywkgn1f4-gnu-smalltalk-3.2.5/libexec/smalltalk/vfs/patchfs: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
-/nix/store/75ac2v9bxyljh0gb4lls5bx3ywkgn1f4-gnu-smalltalk-3.2.5/libexec/smalltalk/vfs/lslR: interpreter directive changed from " /bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
-/nix/store/75ac2v9bxyljh0gb4lls5bx3ywkgn1f4-gnu-smalltalk-3.2.5/share/smalltalk/examples/xml.sed: interpreter directive changed from " /bin/sed -f" to "/nix/store/fsgavg2qz84pr86az19nlap7hg6qkq3q-gnused-4.5/bin/sed -f"
-/nix/store/75ac2v9bxyljh0gb4lls5bx3ywkgn1f4-gnu-smalltalk-3.2.5/share/smalltalk/examples/pepe.sed: interpreter directive changed from " /bin/sed -nf" to "/nix/store/fsgavg2qz84pr86az19nlap7hg6qkq3q-gnused-4.5/bin/sed -nf"
-/nix/store/75ac2v9bxyljh0gb4lls5bx3ywkgn1f4-gnu-smalltalk-3.2.5/share/smalltalk/examples/shell: interpreter directive changed from " /bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
-/nix/store/75ac2v9bxyljh0gb4lls5bx3ywkgn1f4-gnu-smalltalk-3.2.5/bin/gst-config: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/75ac2v9bxyljh0gb4lls5bx3ywkgn1f4-gnu-smalltalk-3.2.5...
-/nix/store/75ac2v9bxyljh0gb4lls5bx3ywkgn1f4-gnu-smalltalk-3.2.5
-```
+###### Things done
+
+Tested build for python 2 and 3.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46125
+base-commit: df05618f2a075c2c727bdcb6d44741d5d5c2ef16
