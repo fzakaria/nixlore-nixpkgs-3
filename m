@@ -1,19 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/shells: Avoid overriding the environment for other child shells
-Date: Wed, 05 Sep 2018 14:46:31 +0000
-Message-ID: <45784.c418758357@nixpkgs.nixlore.dev>
-In-Reply-To: <45784@nixpkgs.nixlore.dev>
-References: <45784@nixpkgs.nixlore.dev>
+Subject: Re: statsd 0.8.0: fails to start up (runtime error)
+Date: Wed, 05 Sep 2018 14:48:15 +0000
+Message-ID: <45946.closed.1536158895@nixpkgs.nixlore.dev>
+In-Reply-To: <45946@nixpkgs.nixlore.dev>
+References: <45946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45784#issuecomment-418758357
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45946
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If fish works, then LGTM.
-
-Can somebody merge this? Please also backport to 18.09.
-
-This fixes #18946, #33219, #46091 and unblocks #44497.
+Closed.
