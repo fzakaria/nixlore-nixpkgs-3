@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: Deprecate platform aliases
-Date: Wed, 05 Sep 2018 20:48:56 +0000
-Message-ID: <45717.c418876404@nixpkgs.nixlore.dev>
-In-Reply-To: <45717@nixpkgs.nixlore.dev>
-References: <45717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/activation: fix activation script for non-POSIX shells (retry)
+Date: Wed, 05 Sep 2018 20:50:42 +0000
+Message-ID: <46042.c418876926@nixpkgs.nixlore.dev>
+In-Reply-To: <46042@nixpkgs.nixlore.dev>
+References: <46042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#issuecomment-418876404
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46042#issuecomment-418876926
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To expand a bit: The current cross-compilation infrastructure was merged on the premise that it wouldn't affect users who don't care about cross-compilation, but being forced to write `stdenv.buildPlatform.system` *does* affect them.
+backport to 18.09: a015527b1b2
