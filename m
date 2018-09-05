@@ -1,17 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: Deprecate platform aliases
-Date: Wed, 05 Sep 2018 20:46:07 +0000
-Message-ID: <45717.c418875523@nixpkgs.nixlore.dev>
-In-Reply-To: <45717@nixpkgs.nixlore.dev>
-References: <45717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/activation: fix activation script for non-POSIX shells (retry)
+Date: Wed, 05 Sep 2018 20:48:05 +0000
+Message-ID: <46042.r152682548@nixpkgs.nixlore.dev>
+In-Reply-To: <46042@nixpkgs.nixlore.dev>
+References: <46042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45717#issuecomment-418875523
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46042#pullrequestreview-152682548
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't remove `system` and `stdenv.system`. I can remember those but not `stdenv.buildPlatform.system`. Also, how are these better, and who declared them to be obsolete? Even #45820 seems premature to me.
+Approved.
 
-On deprecation warnings or removals: they're very annoying in out-of-tree modules that have to support multiple Nixpkgs versions.
+Reviewed-by: xeji <xeji@users.noreply.github.com>
