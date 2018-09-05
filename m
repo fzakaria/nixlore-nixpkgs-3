@@ -1,46 +1,44 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qmapshack: 1.11.1 -> 1.12.0
-Date: Wed, 05 Sep 2018 02:46:19 +0000
-Message-ID: <46084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qmapshack: 1.11.1 -> 1.12.0
+Date: Wed, 05 Sep 2018 02:46:20 +0000
+Message-ID: <46084.patch.47fe1a6724cf@nixpkgs.nixlore.dev>
+In-Reply-To: <46084@nixpkgs.nixlore.dev>
+References: <46084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46084/commits/47fe1a6724cf70f2b789896237765e14ce6acfbd
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Plowing through #45960 failures.
-
-This is (with at least another failure) fallout from Qt 5.10 -> 5.11 from June.
-
-Also, a fresher version!
-
-It'll need cherry-picking to release-18.09
-
-
-###### Things done
-
-
-- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - ✔️ NixOS
-   - ⬜ macOS
-   - ⬜ other Linux distributions
-- ⬜ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- ⬜ Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- 🌶️ Tested execution of all binary files (usually in `./result/bin/`)
-- ⬜ Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-#44047 stops me from testing this :/.
-
-Some of the binaries could be executed and ran (without Qt).
-
 ---
+ pkgs/applications/misc/qmapshack/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46084
-base-commit: e9d4bab04458cd03cb9029d2d571c37cc017ffdc
+diff --git a/pkgs/applications/misc/qmapshack/default.nix b/pkgs/applications/misc/qmapshack/default.nix
+index 3b9e76aee4b8..a2c8c75dc245 100644
+--- a/pkgs/applications/misc/qmapshack/default.nix
++++ b/pkgs/applications/misc/qmapshack/default.nix
+@@ -1,17 +1,17 @@
+-{ stdenv, fetchurl, cmake, qtscript, qtwebkit, gdal, proj, routino, quazip }:
++{ stdenv, fetchurl, cmake, qtscript, qtwebengine, gdal, proj, routino, quazip }:
+ 
+ stdenv.mkDerivation rec {
+   name = "qmapshack-${version}";
+-  version = "1.11.1";
++  version = "1.12.0";
+ 
+   src = fetchurl {
+     url = "https://bitbucket.org/maproom/qmapshack/downloads/${name}.tar.gz";
+-    sha256 = "0yqilfldmfw8m18jbkffv4ar1px6kjs0zlgb216bnhahcr1y8r9y";
++    sha256 = "0d5p60kq9pa2hfql4nr8p42n88lr42jrsryrsllvaj45b8b6kvih";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  buildInputs = [ qtscript qtwebkit gdal proj routino quazip ];
++  buildInputs = [ qtscript qtwebengine gdal proj routino quazip ];
+ 
+   cmakeFlags = [
+     "-DROUTINO_XML_PATH=${routino}/share/routino"
