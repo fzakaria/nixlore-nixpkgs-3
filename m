@@ -1,10 +1,12 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "Paul TREHIOU" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jackett: update mono to 5.8
-Date: Wed, 05 Sep 2018 18:24:50 +0000
-Message-ID: <46110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jackett: update mono to 5.8
+Date: Wed, 05 Sep 2018 18:24:51 +0000
+Message-ID: <46110.patch.bbee5e26e555@nixpkgs.nixlore.dev>
+In-Reply-To: <46110@nixpkgs.nixlore.dev>
+References: <46110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46110/commits/bbee5e26e555c4c4302f2eb6abd9673e0272a54f
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,24 +15,20 @@ Content-Transfer-Encoding: 8bit
 Jackett needs mono version >= 5.8
 
 https://github.com/Jackett/Jackett/blob/master/README.md#supported-systems
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46110
-base-commit: b4dd956bb1920a70143cc672ed747f25c2bf6ea1
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f563f0dfe243..c51d685fcc16 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3356,7 +3356,7 @@ with pkgs;
+   jaaa = callPackage ../applications/audio/jaaa { };
+ 
+   jackett = callPackage ../servers/jackett {
+-    mono = mono50;
++    mono = mono5;
+   };
+ 
+   jade = callPackage ../tools/text/sgml/jade { };
