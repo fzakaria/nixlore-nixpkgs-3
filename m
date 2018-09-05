@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Split boost into multiple packages
-Date: Wed, 05 Sep 2018 10:22:11 +0000
-Message-ID: <45462.c418679574@nixpkgs.nixlore.dev>
-In-Reply-To: <45462@nixpkgs.nixlore.dev>
-References: <45462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.shellFor: fix after recent getHaskellBuildInputs fix.
+Date: Wed, 05 Sep 2018 18:05:06 +0000
+Message-ID: <45348.c418825974@nixpkgs.nixlore.dev>
+In-Reply-To: <45348@nixpkgs.nixlore.dev>
+References: <45348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45462#issuecomment-418679574
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45348#issuecomment-418825974
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC it's even possible to _build_ them separately.
+Oops, got my wires crossed, meant to ping @ElvishJerricco !
