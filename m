@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "azazel75" <azazel75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gildas: fix build failures
-Date: Wed, 05 Sep 2018 13:22:57 +0000
-Message-ID: <46095.c418728578@nixpkgs.nixlore.dev>
-In-Reply-To: <46095@nixpkgs.nixlore.dev>
-References: <46095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Prometheus: upgrade configuration module to use the 2.x package
+Date: Wed, 05 Sep 2018 13:24:35 +0000
+Message-ID: <46069.c418729094@nixpkgs.nixlore.dev>
+In-Reply-To: <46069@nixpkgs.nixlore.dev>
+References: <46069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46095#issuecomment-418728578
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46069#issuecomment-418729094
+X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46095&attempt_id=1a6d4452-67a2-4958-8884-bbd91c8f06af)
-
-Attempted: gildas
-
-Partial log (click to expand)
-```
-shrinking /nix/store/49bcdnkv34fsm7kriyns3lmr6ga98raz-gildas-20180801_a/libexec/lib/libimbfits.so
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/49bcdnkv34fsm7kriyns3lmr6ga98raz-gildas-20180801_a/libexec  /nix/store/49bcdnkv34fsm7kriyns3lmr6ga98raz-gildas-20180801_a/bin
-patching script interpreter paths in /nix/store/49bcdnkv34fsm7kriyns3lmr6ga98raz-gildas-20180801_a
-/nix/store/49bcdnkv34fsm7kriyns3lmr6ga98raz-gildas-20180801_a/libexec/bin/gag-parse-messages.pl: interpreter directive changed from "/usr/bin/perl -w" to "/nix/store/p3cg3qswdvq6vdjigs83did8km5dlqk7-perl-5.28.0/bin/perl -w"
-/nix/store/49bcdnkv34fsm7kriyns3lmr6ga98raz-gildas-20180801_a/libexec/bin/gag-get-interfaces.pl: interpreter directive changed from "/usr/bin/perl -w" to "/nix/store/p3cg3qswdvq6vdjigs83did8km5dlqk7-perl-5.28.0/bin/perl -w"
-/nix/store/49bcdnkv34fsm7kriyns3lmr6ga98raz-gildas-20180801_a/libexec/bin/gag-format-f90.pl: interpreter directive changed from "/usr/bin/perl -w" to "/nix/store/p3cg3qswdvq6vdjigs83did8km5dlqk7-perl-5.28.0/bin/perl -w"
-/nix/store/49bcdnkv34fsm7kriyns3lmr6ga98raz-gildas-20180801_a/bin/gildas-wrapper.sh: interpreter directive changed from "/bin/sh -e" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh -e"
-checking for references to /build in /nix/store/49bcdnkv34fsm7kriyns3lmr6ga98raz-gildas-20180801_a...
-/nix/store/49bcdnkv34fsm7kriyns3lmr6ga98raz-gildas-20180801_a
-```
+I would also favor a `prometheus2` module name as the recommended way to migrate from 1.x to 2.x is actually to run the two instances in parallel, see https://prometheus.io/docs/prometheus/latest/migration/#storage . I can make the necessary changes. @fpletz what options slightly changed? I only stumbled upon the recording and alerting rules (which are just superficially managed by the module) and the "alert manager service discovery" stuff (see https://prometheus.io/docs/prometheus/latest/migration/#alertmanager-service-discovery ) which my revised module handles "statically" as it was in 1.x (leaving the possibility to the user to use the textual rephresentation to specify a more "advanced" configuration)
