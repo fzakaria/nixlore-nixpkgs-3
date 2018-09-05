@@ -1,32 +1,32 @@
-From: "Sebastien Maret" <sebastien.maret@univ-grenoble-alpes.fr>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gildas: ignore clang warnings for unused command line arguments
-Date: Wed, 05 Sep 2018 12:11:14 +0000
-Message-ID: <46095.patch.b76cf0b54c6d@nixpkgs.nixlore.dev>
-In-Reply-To: <46095@nixpkgs.nixlore.dev>
-References: <46095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qutebrowser: 1.4.1 -> 1.4.2
+Date: Wed, 05 Sep 2018 12:42:05 +0000
+Message-ID: <46096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46095/commits/b76cf0b54c6d6108466a7ca67e4a952e6017bca7
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46096
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #46044
----
- pkgs/applications/science/astronomy/gildas/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/astronomy/gildas/default.nix b/pkgs/applications/science/astronomy/gildas/default.nix
-index 8b01ef0c7713..d74eee4190df 100644
---- a/pkgs/applications/science/astronomy/gildas/default.nix
-+++ b/pkgs/applications/science/astronomy/gildas/default.nix
-@@ -24,6 +24,8 @@ stdenv.mkDerivation rec {
- 
-   patches = [ ./wrapper.patch ./return-error-code.patch ./clang.patch ./aarch64.patch ./gag-font-bin-rule.patch ];
- 
-+  NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.cc.isClang "-Wno-unused-command-line-argument";
-+
-   configurePhase=''
-     substituteInPlace admin/wrapper.sh --replace '%%OUT%%' $out
-     substituteInPlace admin/wrapper.sh --replace '%%PYTHONHOME%%' ${python27Env}
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46096
+base-commit: 25cad43f85ae4b956bf4839d2b6c4b2a7ee06092
