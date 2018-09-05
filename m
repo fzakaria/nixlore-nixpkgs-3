@@ -1,23 +1,22 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: make NixOS more SSD-friendly
-Date: Wed, 05 Sep 2018 18:17:29 +0000
-Message-ID: <46109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] trivial: treewide: random noop cleanups
+Date: Wed, 05 Sep 2018 18:22:36 +0000
+Message-ID: <46076.c418831205@nixpkgs.nixlore.dev>
+In-Reply-To: <46076@nixpkgs.nixlore.dev>
+References: <46076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46109
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46076#issuecomment-418831205
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've installed NixOS on my 128 GB SSD, but every so often find myself running out of space, despite the occasional [maintenance](https://nixos.wiki/wiki/Garbage_Collection).
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46076&attempt_id=8d6c8adf-bf0a-4bcc-9aa8-65109718c047)
 
-NixOS solves reproducability at the cost of storing multiple OS revisions.
-SSDs give increased performance, but are costlier, meaning they'll generally easily get full.
+Attempted: stdenv
 
-It'd be great to get the best of both here. I think this would look like having most of `/nix/store` installed on an HDD, while allowing anything part of the 'active' revision to get copied to an SSD for the performance boost.
-
-I don't know if anyone has considered this so far, or if this should go in Nix instead, but I wanted to just put this out there to gather feedback / thoughts.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/46109
+Partial log (click to expand)
+```
+/nix/store/i6vl5lwlz5jbkg4r6p340dwmj6fha3xq-stdenv-linux
+```
