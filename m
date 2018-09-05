@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/shells: Avoid overriding the environment for other child shells
-Date: Wed, 05 Sep 2018 13:39:58 +0000
-Message-ID: <45784.c418734319@nixpkgs.nixlore.dev>
-In-Reply-To: <45784@nixpkgs.nixlore.dev>
-References: <45784@nixpkgs.nixlore.dev>
+Subject: Re: 18.09 Zero Hydra Failures
+Date: Wed, 05 Sep 2018 13:58:12 +0000
+Message-ID: <45960.c418740881@nixpkgs.nixlore.dev>
+In-Reply-To: <45960@nixpkgs.nixlore.dev>
+References: <45960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45784#issuecomment-418734319
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45960#issuecomment-418740881
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Everything seems to be working correctly, no problem so far.
+Is there a convenient way to backport a PR using github or do I have to push it direclty through the cli / create another PR? Specifically I want to backport #46099.
