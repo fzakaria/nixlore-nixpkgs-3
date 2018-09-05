@@ -1,27 +1,36 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_4_18: HID: core: fix grouping by application
-Date: Wed, 05 Sep 2018 00:11:19 +0000
-Message-ID: <46061.rc215103026@nixpkgs.nixlore.dev>
-In-Reply-To: <46061.rc215086080@nixpkgs.nixlore.dev>
-References: <46061@nixpkgs.nixlore.dev> <46061.rc215086080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kernel: increase build timeout to two hours
+Date: Wed, 05 Sep 2018 00:11:33 +0000
+Message-ID: <46073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46061#discussion_r215103026
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46073
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14016,6 +14016,18 @@ with pkgs;
-> [...]
-> +        # https://github.com/NixOS/nixpkgs/issues/45165
-> +        # TODO: remove this patch once it is merged upstream and released.
-> +        (rec {
-> +          name = "hid-core-fix-grouping-by-application";
-> +          patch = fetchpatch {
-> +            name = name + ".patch";
-> +            # https://patchwork.kernel.org/patch/10587369/
-> +            url = https://git.kernel.org/pub/scm/linux/kernel/git/jikos/hid.git/patch/?id=0d6c3011409135ea84e2a231b013a22017ff999a;
+###### Motivation for this change
 
-:+1:
+Increasing the build timeout so Hydra can build the kernel. See https://github.com/NixOS/nixpkgs/pull/46061#issuecomment-418552765
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @NeQuissimus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46073
+base-commit: de825a4eaacdfe092e7023159f351cbe6c9a988d
