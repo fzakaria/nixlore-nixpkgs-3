@@ -1,43 +1,43 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtchan: Fixes build from Qt upgrade.
-Date: Wed, 05 Sep 2018 02:18:27 +0000
-Message-ID: <46082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtchan: Fixes build from Qt upgrade.
+Date: Wed, 05 Sep 2018 02:18:28 +0000
+Message-ID: <46082.patch.c2f67d542854@nixpkgs.nixlore.dev>
+In-Reply-To: <46082@nixpkgs.nixlore.dev>
+References: <46082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46082/commits/c2f67d542854186da0ff1f5c6bc9dfa44c3ae4f9
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Uses an upstream fix.
-
-###### Motivation for this change
-
-Plowing through #45960 failures.
-
-This is (with at least another failure) fallout from Qt 5.10 -> 5.11 from June.
-
-It'll need cherry-picking to release-18.09
-
-###### Things done
-
-
-- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - ✔️ NixOS
-   - ⬜ macOS
-   - ⬜ other Linux distributions
-- ⬜ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- ⬜ Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- ✔️ Tested execution of all binary files (usually in `./result/bin/`)
-- ⬜ Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-#44047 wasn't an issue since this (wrongly?) wraps with qt plugin path...
-
 ---
+ pkgs/applications/networking/browsers/qtchan/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46082
-base-commit: e9d4bab04458cd03cb9029d2d571c37cc017ffdc
+diff --git a/pkgs/applications/networking/browsers/qtchan/default.nix b/pkgs/applications/networking/browsers/qtchan/default.nix
+index f6bc05371f30..df956addf5cc 100644
+--- a/pkgs/applications/networking/browsers/qtchan/default.nix
++++ b/pkgs/applications/networking/browsers/qtchan/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, qt, makeWrapper }:
++{ stdenv, fetchFromGitHub, fetchpatch, qt, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+   name = "qtchan-${version}";
+@@ -11,6 +11,13 @@ stdenv.mkDerivation rec {
+     sha256 = "0n94jd6b1y8v6x5lkinr9rzm4bjg9xh9m7zj3j73pgq829gpmj3a";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = https://github.com/siavash119/qtchan/commit/718abeee5cf4aca8c99b35b26f43909362a29ee6.patch;
++      sha256 = "11b72l5njvfsyapd479hp4yfvwwb1mhq3f077hwgg0waz5l7n00z";
++    })
++  ];
++
+   enableParallelBuilding = true;
+   nativeBuildInputs = [ qt.qmake makeWrapper ];
+   buildInputs = [ qt.qtbase ];
