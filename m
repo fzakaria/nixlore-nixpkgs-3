@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] patch-shebangs: respect cross compilation for 18.09
-Date: Wed, 05 Sep 2018 18:40:38 +0000
-Message-ID: <46108.c418837178@nixpkgs.nixlore.dev>
-In-Reply-To: <46108@nixpkgs.nixlore.dev>
-References: <46108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jackett: 0.9.41 -> 0.10.160
+Date: Wed, 05 Sep 2018 18:43:55 +0000
+Message-ID: <46114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46108#issuecomment-418837178
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46114
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46108&attempt_id=563a8b76-afda-452e-b5be-70c291c41a25)
+###### Motivation for this change
 
-Attempted: stdenv
+###### Things done
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/5nlybjij7qvxaf9wj8zmd06j4f1fksj6-help2man-1.47.6.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/z8ihiai14dik7af92k18a4ymygmvxksa-binutils-wrapper-2.30.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/hbcf7dzg9ajhkwsvx9cxjp143w02814q-diffutils-3.6.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/1zkyfc7cmkd6lg475777m3kjbm6y19ra-findutils-4.6.0.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/11cc22sh46nv3qfyv6b0mbf31chz724d-libtool-2.4.6.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/0ax7048h5k873ghkgj22nzdarw215xh4-gcc-wrapper-7.3.0.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/vxhj0jwm82dbw43bpykalzbmifgv1xpy-hook.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/hnjimxn482yismhqqic3psvvp5f4in86-patch-2.7.6.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/kvz4sdp8s9xd4bcy1wkv4xqx3lqfnkas-stdenv-linux.drv': 23 dependencies couldn't be built
-error: build of '/nix/store/kvz4sdp8s9xd4bcy1wkv4xqx3lqfnkas-stdenv-linux.drv' failed
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46114
+base-commit: 7e740131902cb455e20383431cf16b3ea4ab7c79
