@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghostscript: 9.22 -> 9.24 (security)
-Date: Wed, 05 Sep 2018 04:30:58 +0000
-Message-ID: <46047.c418596091@nixpkgs.nixlore.dev>
-In-Reply-To: <46047@nixpkgs.nixlore.dev>
-References: <46047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prettyping: init 1.0.1
+Date: Wed, 05 Sep 2018 05:48:57 +0000
+Message-ID: <46008.c418607085@nixpkgs.nixlore.dev>
+In-Reply-To: <46008@nixpkgs.nixlore.dev>
+References: <46008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46047#issuecomment-418596091
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46008#issuecomment-418607085
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jb55 Of course, even in principle closure sizes can be reported only for things that were built
+@GrahamcOfBorg build prettyping
