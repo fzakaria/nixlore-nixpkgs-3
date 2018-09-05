@@ -1,36 +1,38 @@
-From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireguard: 0.0.20180809 -> 0.0.20180904
-Date: Wed, 05 Sep 2018 11:37:28 +0000
-Message-ID: <46093.patch.4cd94bb5b898@nixpkgs.nixlore.dev>
-In-Reply-To: <46093@nixpkgs.nixlore.dev>
-References: <46093@nixpkgs.nixlore.dev>
+Subject: Cannot copy a file with mode 0444 in runInLinuxVM
+Date: Wed, 05 Sep 2018 11:44:23 +0000
+Message-ID: <46094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46093/commits/4cd94bb5b89821dcd7478420e3e8fa48d591a5e7
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46094
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/wireguard-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/tools/networking/wireguard-tools/default.nix b/pkgs/tools/networking/wireguard-tools/default.nix
-index 96e2a094ac0a..f93596b8e8fb 100644
---- a/pkgs/tools/networking/wireguard-tools/default.nix
-+++ b/pkgs/tools/networking/wireguard-tools/default.nix
-@@ -4,11 +4,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "wireguard-tools-${version}";
--  version = "0.0.20180809";
-+  version = "0.0.20180904";
- 
-   src = fetchzip {
-     url = "https://git.zx2c4.com/WireGuard/snapshot/WireGuard-${version}.tar.xz";
--    sha256 = "07sbaignf8l4lndfxypgacaf2qmgyfkv1j5z7kn0cw5mgfsphmkx";
-+    sha256 = "0slf6lchzhb2san1hsqnny1sdmxq8rzqwz355f33zsgaj6qh1gmk";
-   };
- 
-   sourceRoot = "source/src/tools";
+When trying to copy a file, whose mode is 0444 (i.e. r--r--r--), `cp` fails with permission denied.
+
+### Steps to reproduce
+```
+with import <nixpkgs> {};
+pkgs.vmTools.runInLinuxVM (stdenv.mkDerivation rec {
+  name = "asdf";
+  kernel = pkgs.linux_4_14; # used as an example of 0444 file
+  buildInputs = [ kernel ];
+  buildCommand = "cp $kernel/bzImage $out/"; #fails
+})
+```
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.17.19_1, void, noversion`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.1`
+ - channels(void): `"nixpkgs-18.09pre147700.03e47c388ac"`
+ - nixpkgs: `/home/void/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46094
