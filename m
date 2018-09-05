@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix: fix a tiny option bug, make AWS support optional
-Date: Wed, 05 Sep 2018 14:53:02 +0000
-Message-ID: <46101.c418760730@nixpkgs.nixlore.dev>
-In-Reply-To: <46101@nixpkgs.nixlore.dev>
-References: <46101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard: 0.0.20180809 -> 0.0.20180904
+Date: Wed, 05 Sep 2018 15:07:05 +0000
+Message-ID: <46093.merged.1536160025@nixpkgs.nixlore.dev>
+In-Reply-To: <46093@nixpkgs.nixlore.dev>
+References: <46093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46101#issuecomment-418760730
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46093
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46101&attempt_id=d41786d7-a3b0-4f1e-89a0-7a288a62d363)
-
-Attempted: nix
-
-Partial log (click to expand)
-```
-/nix/store/yl12ga4svrrq7qmzyxhig2mmrf0wmql6-nix-2.1
-```
+Merged into master as f7d87f7cbadb94543fd69340878b6c429ab99057.
