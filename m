@@ -1,36 +1,35 @@
-From: "uskudnik" <uskudnik@users.noreply.github.com>
+From: "Urban Skudnik" <urban.skudnik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] restic: Fix autocomplete for zsh
-Date: Wed, 05 Sep 2018 01:40:12 +0000
-Message-ID: <46080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] restic: Fix autocomplete for zsh
+Date: Wed, 05 Sep 2018 01:40:13 +0000
+Message-ID: <46080.patch.e9fe3a334bf0@nixpkgs.nixlore.dev>
+In-Reply-To: <46080@nixpkgs.nixlore.dev>
+References: <46080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46080/commits/e9fe3a334bf0b4509358b9c5d9cc5d9fcd0b6d9c
 X-GitHub-Login: uskudnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 zsh requires for files to be prepended with underscore to be
-recognized as widgets, [see for more details](https://github.com/NixOS/nixpkgs/pull/46001#issuecomment-418567160).
+recognized as widgets, see [1] for more details.
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+[1] https://github.com/NixOS/nixpkgs/pull/46001#issuecomment-418567160
 ---
+ pkgs/tools/backup/restic/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-(Note: I was testing this with `nixos-rebuild build-vm`)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46080
-base-commit: e9d4bab04458cd03cb9029d2d571c37cc017ffdc
+diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
+index feb7b4802630..453e31f5d13a 100644
+--- a/pkgs/tools/backup/restic/default.nix
++++ b/pkgs/tools/backup/restic/default.nix
+@@ -27,7 +27,7 @@ buildGoPackage rec {
+     cp restic $bin/bin/
+     $bin/bin/restic generate \
+       --bash-completion $bin/etc/bash_completion.d/restic.sh \
+-      --zsh-completion $bin/share/zsh/vendor-completions/restic.sh \
++      --zsh-completion $bin/share/zsh/vendor-completions/_restic \
+       --man $bin/share/man/man1
+   '';
+ 
