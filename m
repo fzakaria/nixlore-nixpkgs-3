@@ -1,15 +1,23 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: add support for libssh and speex
-Date: Wed, 05 Sep 2018 18:05:46 +0000
-Message-ID: <46078.c418826201@nixpkgs.nixlore.dev>
-In-Reply-To: <46078@nixpkgs.nixlore.dev>
-References: <46078@nixpkgs.nixlore.dev>
+Subject: make NixOS more SSD-friendly
+Date: Wed, 05 Sep 2018 18:17:29 +0000
+Message-ID: <46109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46078#issuecomment-418826201
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46109
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please make this optional and disabled by default. `ffmpeg` is already bloated enough.
+I've installed NixOS on my 128 GB SSD, but every so often find myself running out of space, despite the occasional [maintenance](https://nixos.wiki/wiki/Garbage_Collection).
+
+NixOS solves reproducability at the cost of storing multiple OS revisions.
+SSDs give increased performance, but are costlier, meaning they'll generally easily get full.
+
+It'd be great to get the best of both here. I think this would look like having most of `/nix/store` installed on an HDD, while allowing anything part of the 'active' revision to get copied to an SSD for the performance boost.
+
+I don't know if anyone has considered this so far, or if this should go in Nix instead, but I wanted to just put this out there to gather feedback / thoughts.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46109
