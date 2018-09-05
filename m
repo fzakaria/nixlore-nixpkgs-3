@@ -1,17 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/weechat: add module
-Date: Wed, 05 Sep 2018 22:05:17 +0000
-Message-ID: <45728.c418896841@nixpkgs.nixlore.dev>
-In-Reply-To: <45728@nixpkgs.nixlore.dev>
-References: <45728@nixpkgs.nixlore.dev>
+Subject: Re: antibody-3.6.1 binary is broken
+Date: Wed, 05 Sep 2018 22:18:37 +0000
+Message-ID: <45965.c418899960@nixpkgs.nixlore.dev>
+In-Reply-To: <45965@nixpkgs.nixlore.dev>
+References: <45965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45728#issuecomment-418896841
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45965#issuecomment-418899960
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 18.09
-
-Not sure what the policy for the "feature freeze" is. I'd be in favor (since this doesn't update weechat and is unlikely to break anything) but we should ask one of the release managers once this is merged.
+Oh that's fine, happens to even the best of us :+1:
