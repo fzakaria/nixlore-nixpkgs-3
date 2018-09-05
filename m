@@ -1,52 +1,33 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] statsd: mark broken, disable nixos test
-Date: Wed, 05 Sep 2018 12:51:59 +0000
-Message-ID: <46097.patch.545c37cc19f5@nixpkgs.nixlore.dev>
-In-Reply-To: <46097@nixpkgs.nixlore.dev>
-References: <46097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard: 0.0.20180809 -> 0.0.20180904
+Date: Wed, 05 Sep 2018 12:58:09 +0000
+Message-ID: <46093.c418720808@nixpkgs.nixlore.dev>
+In-Reply-To: <46093@nixpkgs.nixlore.dev>
+References: <46093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46097/commits/545c37cc19f55ec6211d2148d39c7a536217da2d
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46093#issuecomment-418720808
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's broken with node v8 and the upstream project is dead
-(last commit Nov. 2016), see #45946 and
-https://github.com/etsy/statsd/issues/646
----
- nixos/release.nix                             | 2 +-
- pkgs/development/node-packages/default-v8.nix | 6 ++++++
- 2 files changed, 7 insertions(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46093&attempt_id=4ba7f465-2905-4fea-8430-7ae5d412afae)
 
-diff --git a/nixos/release.nix b/nixos/release.nix
-index 17f51d977c98..0fd8d694641f 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -399,7 +399,7 @@ in rec {
-   tests.slurm = callTest tests/slurm.nix {};
-   tests.smokeping = callTest tests/smokeping.nix {};
-   tests.snapper = callTest tests/snapper.nix {};
--  tests.statsd = callTest tests/statsd.nix {};
-+  #tests.statsd = callTest tests/statsd.nix {}; # statsd is broken: #45946
-   tests.strongswan-swanctl = callTest tests/strongswan-swanctl.nix {};
-   tests.sudo = callTest tests/sudo.nix {};
-   tests.systemd = callTest tests/systemd.nix {};
-diff --git a/pkgs/development/node-packages/default-v8.nix b/pkgs/development/node-packages/default-v8.nix
-index 3b7182e27b37..e67a91b90a14 100644
---- a/pkgs/development/node-packages/default-v8.nix
-+++ b/pkgs/development/node-packages/default-v8.nix
-@@ -77,6 +77,12 @@ nodePackages // {
-     '';
-   };
- 
-+  statsd = nodePackages.statsd.override {
-+    # broken with node v8, dead upstream,
-+    # see #45946 and https://github.com/etsy/statsd/issues/646
-+    meta.broken = true;
-+  };
-+
-   webdrvr = nodePackages.webdrvr.override {
-     buildInputs = [ pkgs.phantomjs ];
- 
+Attempted: linuxPackages-libre.wireguard, linuxPackages.wireguard, linuxPackages_4_14.wireguard, linuxPackages_4_17.wireguard, linuxPackages_4_18.wireguard, linuxPackages_4_4.wireguard, linuxPackages_4_9.wireguard, linuxPackages_hardened.wireguard, linuxPackages_latest-libre.wireguard, linuxPackages_latest.wireguard, linuxPackages_latest_hardened.wireguard, linuxPackages_latest_xen_dom0.wireguard, linuxPackages_latest_xen_dom0_hardened.wireguard, linuxPackages_xen_dom0.wireguard, linuxPackages_xen_dom0_hardened.wireguard, wireguard-tools
+
+The following builds were skipped because they don't evaluate on aarch64-linux: linuxPackages_samus_4_12.wireguard, linuxPackages_samus_latest.wireguard, linuxPackages_testing_bcachefs.wireguard
+
+Partial log (click to expand)
+```
+/nix/store/pfxflqnk7z9mi9vmq8binjmf27wg2llz-wireguard-0.0.20180904
+/nix/store/gb8r34bgs3nfy0gbbispk0yi5lzy5lgi-wireguard-0.0.20180904
+/nix/store/37x3zhk3bvfjp0swws8zs67723d9cd6c-wireguard-0.0.20180904
+/nix/store/smq8qc1f3gx33kxpsz9dgm7989wjbb4z-wireguard-0.0.20180904
+/nix/store/jc4yxd788vmjgzc1vkb0w0z0hskijm4x-wireguard-0.0.20180904
+/nix/store/smq8qc1f3gx33kxpsz9dgm7989wjbb4z-wireguard-0.0.20180904
+/nix/store/jc4yxd788vmjgzc1vkb0w0z0hskijm4x-wireguard-0.0.20180904
+/nix/store/zr1acnj7338mwwpkqicfd3vjlmf0af7m-wireguard-0.0.20180904
+/nix/store/gb8r34bgs3nfy0gbbispk0yi5lzy5lgi-wireguard-0.0.20180904
+/nix/store/f548zkaw8wyjvjr8fi9a76hbavv8zvli-wireguard-tools-0.0.20180904
+```
