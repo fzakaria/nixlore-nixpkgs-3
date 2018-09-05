@@ -1,30 +1,51 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gettext: disable parallel checking
-Date: Wed, 05 Sep 2018 01:21:13 +0000
-Message-ID: <46079.patch.20106e1066f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tor: disable parallel checking
+Date: Wed, 05 Sep 2018 01:21:14 +0000
+Message-ID: <46079.patch.e48f2d02268f@nixpkgs.nixlore.dev>
 In-Reply-To: <46079@nixpkgs.nixlore.dev>
 References: <46079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46079/commits/20106e1066f8174ebb3c018966699181d1cf3706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46079/commits/e48f2d02268fe926ef16cbd8b2a87391bea739c4
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gettext/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/security/tor/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
-index 4531a5a01d4c..1b2f6bbc2225 100644
---- a/pkgs/development/libraries/gettext/default.nix
-+++ b/pkgs/development/libraries/gettext/default.nix
-@@ -51,6 +51,7 @@ stdenv.mkDerivation rec {
-   gettextNeedsLdflags = stdenv.hostPlatform.libc != "glibc" && !stdenv.hostPlatform.isMusl;
+diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
+index bb49e478910d..b03c753b0a32 100644
+--- a/pkgs/tools/security/tor/default.nix
++++ b/pkgs/tools/security/tor/default.nix
+@@ -23,8 +23,6 @@ stdenv.mkDerivation rec {
  
-   enableParallelBuilding = true;
-+  enableParallelChecking = false; # fails sometimes
+   outputs = [ "out" "geoip" ];
  
-   meta = with lib; {
-     description = "Well integrated set of translation tools and documentation";
+-  enableParallelBuilding = true;
+-
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ libevent openssl zlib ] ++
+     stdenv.lib.optionals stdenv.isLinux [ libseccomp systemd libcap ];
+@@ -37,14 +35,17 @@ stdenv.mkDerivation rec {
+       --replace 'exec torsocks' 'exec ${torsocks}/bin/torsocks'
+   '';
+ 
++  enableParallelBuilding = true;
++  enableParallelChecking = false; # 4 tests fail randomly
++
++  doCheck = true;
++
+   postInstall = ''
+     mkdir -p $geoip/share/tor
+     mv $out/share/tor/geoip{,6} $geoip/share/tor
+     rm -rf $out/share/tor
+   '';
+ 
+-  doCheck = true;
+-
+   passthru.updateScript = import ./update.nix {
+     inherit (stdenv) lib;
+     inherit
