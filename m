@@ -1,22 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv, neovim: Use `lib.warn` for deprecation warnings for 18.09
-Date: Wed, 05 Sep 2018 15:57:46 +0000
-Message-ID: <46105.c418784562@nixpkgs.nixlore.dev>
-In-Reply-To: <46105@nixpkgs.nixlore.dev>
-References: <46105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.tflearn: 0.2.1 -> 0.3.2
+Date: Wed, 05 Sep 2018 15:58:05 +0000
+Message-ID: <46102.rc215330043@nixpkgs.nixlore.dev>
+In-Reply-To: <46102.patch.03298fb9456d@nixpkgs.nixlore.dev>
+References: <46102@nixpkgs.nixlore.dev> <46102.patch.03298fb9456d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46105#issuecomment-418784562
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46102#discussion_r215330043
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46105&attempt_id=cded6ae0-a056-436e-b384-e2d58a32ff08)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -16810,19 +16810,24 @@ EOF
+> [...]
+> +    version = "0.3.2";
+> +    name = "tflearn-${version}";
+>  
+> -    meta = {
+> -      description = "Deep learning library featuring a higher-level API for TensorFlow";
+> -      homepage    = "https://github.com/tflearn/tflearn";
+> -      license     = licenses.mit;
+> +    src = pkgs.fetchurl {
 
-Attempted: stdenv
+We are moving Python expressions out of `pkgs/top-level/python-packages.nix` into `pkgs/development/python-modules/<module>/default.nix`.
 
-Partial log (click to expand)
-```
-/nix/store/i6vl5lwlz5jbkg4r6p340dwmj6fha3xq-stdenv-linux
-```
+Please move the expression there, and call it from `pkgs/top-level/python-packages.nix` using `callPackage ../development/python-modules/<package> { };`.
