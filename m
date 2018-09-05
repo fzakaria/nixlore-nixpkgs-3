@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bintools-wrapper, cc-wrapper: infer propagateDoc automatically
-Date: Wed, 05 Sep 2018 21:48:59 +0000
-Message-ID: <46119.c418892734@nixpkgs.nixlore.dev>
-In-Reply-To: <46119@nixpkgs.nixlore.dev>
-References: <46119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages: cleanup gmpy[2], add phe
+Date: Wed, 05 Sep 2018 21:49:12 +0000
+Message-ID: <46126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46119#issuecomment-418892734
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46126
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46119&attempt_id=2390cb00-394f-4050-85e3-330b36d451f6)
+###### Motivation for this change
 
-Attempted: stdenv
+This cleans up the `gmpy`, and `gmpy2` python packages and moves them into separate files.
+Additionally, this adds `phe`, a library for Partially Homomorphic Encryption in Python".
 
-Partial log (click to expand)
-```
-shrinking /nix/store/zf2q4xp1rsn76yafnqk4gn6qabxv3rxi-findutils-4.6.0/bin/find
-gzipping man pages under /nix/store/zf2q4xp1rsn76yafnqk4gn6qabxv3rxi-findutils-4.6.0/share/man/
-strip is /nix/store/8zbl35kgg8v7gircl3pvy9027vslll1q-bootstrap-tools/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zf2q4xp1rsn76yafnqk4gn6qabxv3rxi-findutils-4.6.0/libexec  /nix/store/zf2q4xp1rsn76yafnqk4gn6qabxv3rxi-findutils-4.6.0/bin
-checking for references to /build in /nix/store/zf2q4xp1rsn76yafnqk4gn6qabxv3rxi-findutils-4.6.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/5yhf7lm88vy6d7sk4rj3hjj0vrakwmap-findutils-4.6.0-info
-strip is /nix/store/8zbl35kgg8v7gircl3pvy9027vslll1q-bootstrap-tools/bin/strip
-checking for references to /build in /nix/store/5yhf7lm88vy6d7sk4rj3hjj0vrakwmap-findutils-4.6.0-info...
-building '/nix/store/w5d4c3lnmyd96lpqdcq86hja0v473imi-stdenv-linux.drv'...
-/nix/store/ihbnr7hbi3lwl0f8ws44wgxwm7h6s38v-stdenv-linux
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46126
+base-commit: 041043420f38842f4fb83bb5c3589ac374a80580
