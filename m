@@ -1,15 +1,16 @@
-From: "MMesch" <MMesch@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SSH substituter with nologin as shell should not result in serialized integer error
-Date: Tue, 04 Sep 2018 12:13:07 +0000
-Message-ID: <37287.c418344325@nixpkgs.nixlore.dev>
-In-Reply-To: <37287@nixpkgs.nixlore.dev>
-References: <37287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: patch scripts
+Date: Wed, 05 Sep 2018 16:59:47 +0000
+Message-ID: <37316.c418804826@nixpkgs.nixlore.dev>
+In-Reply-To: <37316@nixpkgs.nixlore.dev>
+References: <37316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37287#issuecomment-418344325
-X-GitHub-Login: MMesch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37316#issuecomment-418804826
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added some debug echo messages to my profile scripts and I got this error as well (with a different number). To fix it, I had to remove any output from the profiles ...
+Check the build again since there was a version bump
+@GrahamcOfBorg build qutebrowser
