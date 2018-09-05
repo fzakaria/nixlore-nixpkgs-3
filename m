@@ -1,15 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thinc: fix darwin build
-Date: Wed, 05 Sep 2018 14:24:26 +0000
-Message-ID: <46092.c418750024@nixpkgs.nixlore.dev>
-In-Reply-To: <46092@nixpkgs.nixlore.dev>
-References: <46092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: 1.4.1 -> 1.4.2
+Date: Wed, 05 Sep 2018 14:27:14 +0000
+Message-ID: <46096.c418751095@nixpkgs.nixlore.dev>
+In-Reply-To: <46096@nixpkgs.nixlore.dev>
+References: <46096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46092#issuecomment-418750024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46096#issuecomment-418751095
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported: e36e682d08f
+@GrahamcOfBorg build qutebrowser
