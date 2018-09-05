@@ -1,23 +1,39 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-artwork: Keeps new wallpaper compatible with old path.
-Date: Wed, 05 Sep 2018 10:04:28 +0000
-Message-ID: <46074.rc215208691@nixpkgs.nixlore.dev>
-In-Reply-To: <46074.rc215105872@nixpkgs.nixlore.dev>
-References: <46074@nixpkgs.nixlore.dev> <46074.rc215105872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thinc: fix darwin build
+Date: Wed, 05 Sep 2018 10:58:37 +0000
+Message-ID: <46092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46074#discussion_r215208691
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46092
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/misc/nixos-artwork/wallpapers.nix b/pkgs/data/misc/nixos-artwork/wallpapers.nix
-> @@ -1,7 +1,7 @@
->  { stdenv, fetchurl }:
->  
->  let
-> -  mkNixBackground = { name, src, description }:
-> +  mkNixBackground = { name, src, description, installPhase ? "" }:
+###### Motivation for this change
 
-I guess it is ok. Alterantives would be `overrideAttrs` or adding `runHook postInstall` in installPhase and inheriting `postInstall`.
+thinc uses Accelerate on macOS as a blas library. Add the necessary
+dependencies to allow building on **unsandboxed** Darwin machines.
+
+With this change, spacy should also build on Darwin.
+
+ZHF #45961
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46092
+base-commit: 3074027738f5ca724ddbd92bbb26ee059926fedc
