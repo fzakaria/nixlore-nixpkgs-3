@@ -1,86 +1,36 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gmpy2: 2.0.6 -> 2.0.8
-Date: Wed, 05 Sep 2018 21:49:15 +0000
-Message-ID: <46126.patch.e053386c9236@nixpkgs.nixlore.dev>
-In-Reply-To: <46126@nixpkgs.nixlore.dev>
-References: <46126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc-*: Clean up crossStageStatic logic
+Date: Wed, 05 Sep 2018 21:57:39 +0000
+Message-ID: <46127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46126/commits/e053386c9236f7f67b203c55ce6a63f39990f805
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46127
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also move outside python-packages.nix
----
- .../python-modules/gmpy2/default.nix          | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 +----------------
- 2 files changed, 26 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/gmpy2/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/gmpy2/default.nix b/pkgs/development/python-modules/gmpy2/default.nix
-new file mode 100644
-index 000000000000..5d1f82356a01
---- /dev/null
-+++ b/pkgs/development/python-modules/gmpy2/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, buildPythonPackage, fetchurl, isPyPy, gmp, mpfr, libmpc } :
-+
-+let
-+  pname = "gmpy2";
-+  version = "2.0.8";
-+in
-+
-+buildPythonPackage {
-+  inherit pname version;
-+
-+  disabled = isPyPy;
-+
-+  src = fetchurl {
-+    url = "mirror://pypi/g/gmpy2/${pname}-${version}.zip";
-+    sha256 = "0grx6zmi99iaslm07w6c2aqpnmbkgrxcqjrqpfq223xri0r3w8yx";
-+  };
-+
-+  buildInputs = [ gmp mpfr libmpc ];
-+
-+  meta = with stdenv.lib; {
-+    description = "GMP/MPIR, MPFR, and MPC interface to Python 2.6+ and 3.x";
-+    homepage = http://code.google.com/p/gmpy/;
-+    license = licenses.gpl3Plus;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c77cd8b64947..7e9e362b3dea 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2626,28 +2626,7 @@ in {
- 
-   gmpy = callPackage ../development/python-modules/gmpy { };
- 
--  gmpy2 = buildPythonPackage rec {
--    name = "gmpy2-2.0.6";
--    disabled = isPyPy;
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/g/gmpy2/${name}.zip";
--      sha256 = "5041d0ae24407c24487106099f5bcc4abb1a5f58d90e6712cc95321975eddbd4";
--    };
--
--    buildInputs = [
--      pkgs.gcc
--      pkgs.gmp
--      pkgs.mpfr
--      pkgs.libmpc
--    ];
--
--    meta = {
--      description = "GMP/MPIR, MPFR, and MPC interface to Python 2.6+ and 3.x";
--      homepage = http://code.google.com/p/gmpy/;
--      license = licenses.gpl3Plus;
--    };
--  };
-+  gmpy2 = callPackage ../development/python-modules/gmpy2 { };
- 
-   gmusicapi = with pkgs; buildPythonPackage rec {
-     name = "gmusicapi-10.1.0";
+54282b9610e80b1ed93136319e24cb79c5bbcc33 tread carefuly to avoid a mass rebuild. This embraces the mass rebuild to clean things up.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+CC @oxij
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46127
+base-commit: 9f0efc084c30516bba320f60e3066e1eef020c2a
