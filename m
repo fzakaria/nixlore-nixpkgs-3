@@ -1,19 +1,24 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] statsd: mark broken, disable nixos test
-Date: Wed, 05 Sep 2018 12:59:51 +0000
-Message-ID: <46097.r152481504@nixpkgs.nixlore.dev>
-In-Reply-To: <46097@nixpkgs.nixlore.dev>
-References: <46097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thinc: fix darwin build
+Date: Wed, 05 Sep 2018 13:00:10 +0000
+Message-ID: <46092.c418721425@nixpkgs.nixlore.dev>
+In-Reply-To: <46092@nixpkgs.nixlore.dev>
+References: <46092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46097#pullrequestreview-152481504
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46092#issuecomment-418721425
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46092&attempt_id=69916fa9-2eb5-4ec0-a613-fb1f79d1b592)
 
-I think this is the right approach. We can keep the infrastructure in place but commented out until we can try and shoehorn eg.  https://github.com/bitly/statsdaemon in. I don't think it should be hard.
+The following builds were skipped because they don't evaluate on aarch64-linux: thinc
 
-Reviewed-by: srhb <srhb@users.noreply.github.com>
+Partial log (click to expand)
+```
+Cannot nix-instantiate `thinc' because:
+error: attribute 'thinc' in selection path 'thinc' not found
+
+```
