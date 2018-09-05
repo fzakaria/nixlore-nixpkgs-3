@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] haskellPackages.tensorflow-mnist-input-data: fetch
-Date: Wed, 05 Sep 2018 15:35:42 +0000
-Message-ID: <46103.c418776433@nixpkgs.nixlore.dev>
-In-Reply-To: <46103@nixpkgs.nixlore.dev>
-References: <46103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv, neovim: Use `lib.warn` for deprecation warnings
+Date: Wed, 05 Sep 2018 15:42:57 +0000
+Message-ID: <46104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46103#issuecomment-418776433
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46104
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46103&attempt_id=5b4ae543-8aa8-46e6-a325-55e212ec1140)
+###### Motivation for this change
 
-Attempted: haskellPackages.tensorflow-mnist-input-data
+A good idea from @matthewbauer.
 
-Partial log (click to expand)
-```
-wrong ELF type
-shrinking RPATHs of ELF executables and libraries in /nix/store/fp6v86qrabyin8lrxm8zcrpdzvsbf1p1-tensorflow-mnist-input-data-0.1.0.0-data
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/fp6v86qrabyin8lrxm8zcrpdzvsbf1p1-tensorflow-mnist-input-data-0.1.0.0-data
-checking for references to /build in /nix/store/fp6v86qrabyin8lrxm8zcrpdzvsbf1p1-tensorflow-mnist-input-data-0.1.0.0-data...
-shrinking RPATHs of ELF executables and libraries in /nix/store/7b13qcpm3sf87jz5g8cixykkk78hgl1z-tensorflow-mnist-input-data-0.1.0.0-doc
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/7b13qcpm3sf87jz5g8cixykkk78hgl1z-tensorflow-mnist-input-data-0.1.0.0-doc
-checking for references to /build in /nix/store/7b13qcpm3sf87jz5g8cixykkk78hgl1z-tensorflow-mnist-input-data-0.1.0.0-doc...
-/nix/store/a53hbml3pfp0qjsb73m6n16ylajw8jx4-tensorflow-mnist-input-data-0.1.0.0
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46104
+base-commit: f7d87f7cbadb94543fd69340878b6c429ab99057
