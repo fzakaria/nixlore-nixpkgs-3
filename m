@@ -1,17 +1,15 @@
-From: "xplat" <xplat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam: 1.2.2 -> 2.0.0
-Date: Wed, 05 Sep 2018 21:02:14 +0000
-Message-ID: <45806.c418880375@nixpkgs.nixlore.dev>
-In-Reply-To: <45806@nixpkgs.nixlore.dev>
-References: <45806@nixpkgs.nixlore.dev>
+Subject: Re: setxkbmap: broken zsh completion
+Date: Wed, 05 Sep 2018 21:14:19 +0000
+Message-ID: <46025.c418883745@nixpkgs.nixlore.dev>
+In-Reply-To: <46025@nixpkgs.nixlore.dev>
+References: <46025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45806#issuecomment-418880375
-X-GitHub-Login: xplat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46025#issuecomment-418883745
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, done.
-
-(I went with `opam_1_2`.)
+I just managed to get it working by adding `substituteInPlace` to the `postInstall` hook of the ZSH package locally. I'm not sure though if it's the best solution. Let me think if there's something better to do, otherwise I'd file a patch :)
