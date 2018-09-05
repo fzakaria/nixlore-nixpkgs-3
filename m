@@ -1,36 +1,30 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kernel: increase build timeout to two hours
-Date: Wed, 05 Sep 2018 00:11:33 +0000
-Message-ID: <46073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kernel: increase build timeout to two hours
+Date: Wed, 05 Sep 2018 00:11:34 +0000
+Message-ID: <46073.patch.6ed40f92ea4d@nixpkgs.nixlore.dev>
+In-Reply-To: <46073@nixpkgs.nixlore.dev>
+References: <46073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46073/commits/6ed40f92ea4d432e92452f17d84e1dbeaee4bdca
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Increasing the build timeout so Hydra can build the kernel. See https://github.com/NixOS/nixpkgs/pull/46061#issuecomment-418552765
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/manual-config.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-cc @NeQuissimus
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46073
-base-commit: de825a4eaacdfe092e7023159f351cbe6c9a988d
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 2cc83e62d11e..97921f07e82c 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -247,6 +247,7 @@ let
+           maintainers.thoughtpolice
+         ];
+         platforms = platforms.linux;
++        timeout = 7200; # 2 hours
+       } // extraMeta;
+     };
+ in
