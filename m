@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vala: 0.34.17 -> 0.34.18, 0.36.13 -> 0.36.15, 0.38.9 -> 0.38.10, 0.40.6 -> 0.40.9
-Date: Wed, 05 Sep 2018 10:14:38 +0000
-Message-ID: <45743.c418677614@nixpkgs.nixlore.dev>
-In-Reply-To: <45743@nixpkgs.nixlore.dev>
-References: <45743@nixpkgs.nixlore.dev>
+Subject: Re: gfortran wrapper adds a number of unused arguments on Darwin
+Date: Wed, 05 Sep 2018 10:27:11 +0000
+Message-ID: <46044.c418680845@nixpkgs.nixlore.dev>
+In-Reply-To: <46044@nixpkgs.nixlore.dev>
+References: <46044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45743#issuecomment-418677614
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46044#issuecomment-418680845
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45743&attempt_id=0fe407e4-901f-4a97-ad27-82991c97aa3f)
+@LnL7 [suggested the following fix](https://discourse.nixos.org/t/remove-command-line-option-from-the-gfortran-wrapper/889/3) for packages that use `gfortran` and `clang` on Darwin:
 
-Attempted: vala_0_34, vala_0_36, vala_0_38
+```nix
+stdenv.mkDerivation {
+  # ...
+  NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.cc.isClang
+    "-Wno-unused-command-line-argument";
+}
+```
 
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/q7qrjgvyz3cnrwap40rq5dbb3cvc13z3-vala-0.38.10
-/nix/store/q7qrjgvyz3cnrwap40rq5dbb3cvc13z3-vala-0.38.10/bin/vala-gen-introspect-0.38: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/q7qrjgvyz3cnrwap40rq5dbb3cvc13z3-vala-0.38.10...
-shrinking RPATHs of ELF executables and libraries in /nix/store/xwk57408rw1c4pg5ab30w8py2g5bbx7a-vala-0.38.10-devdoc
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/xwk57408rw1c4pg5ab30w8py2g5bbx7a-vala-0.38.10-devdoc
-checking for references to /build in /nix/store/xwk57408rw1c4pg5ab30w8py2g5bbx7a-vala-0.38.10-devdoc...
-/nix/store/rp12hcg27zi4wfc3118czs3z1xsjbf4y-vala-0.34.18
-/nix/store/yyds6748ghl848zms8h691g5qnncv18f-vala-0.36.15
-/nix/store/q7qrjgvyz3cnrwap40rq5dbb3cvc13z3-vala-0.38.10
-```
+Could this be implemented in the wrapper itself rather than in each package that uses the wrapper?
