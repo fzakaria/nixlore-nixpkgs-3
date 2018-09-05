@@ -1,17 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pyopenssl: Disable some tests, for libressl support.
-Date: Wed, 05 Sep 2018 20:14:55 +0000
-Message-ID: <46072.c418866352@nixpkgs.nixlore.dev>
-In-Reply-To: <46072@nixpkgs.nixlore.dev>
-References: <46072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/opensmtpd: prevent non-deterministic failure
+Date: Wed, 05 Sep 2018 20:36:18 +0000
+Message-ID: <46071.merged.1536179778@nixpkgs.nixlore.dev>
+In-Reply-To: <46071@nixpkgs.nixlore.dev>
+References: <46071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46072#issuecomment-418866352
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46071
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ah, interesting. What would you recommend: should I make the derivation accept `libressl` as well, and do a literal `!=` comparison between the `openssl` and `libressl` attributes?
-
-I would do `lib.hasPrefix "libressl" openssl.meta.name` (`meta.name` is a clean version of `.name` that stays constant under cross compilation).
+Merged into master as f70dc57ad3b63211cdc348bb3346139519aefced.
