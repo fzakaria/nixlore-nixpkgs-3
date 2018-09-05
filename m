@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qutebrowser: 1.4.1 -> 1.4.2
-Date: Wed, 05 Sep 2018 14:27:41 +0000
-Message-ID: <46096.c418751275@nixpkgs.nixlore.dev>
+Date: Wed, 05 Sep 2018 14:28:47 +0000
+Message-ID: <46096.c418751664@nixpkgs.nixlore.dev>
 In-Reply-To: <46096@nixpkgs.nixlore.dev>
 References: <46096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46096#issuecomment-418751275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46096#issuecomment-418751664
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46096&attempt_id=75bd1744-857a-43d7-9fa8-48f35a3d1982)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46096&attempt_id=321b7202-0725-4f34-b496-e70960a129a2)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: qutebrowser
+Attempted: qutebrowser
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+/nix/store/1hxrlgwq8c4c2r8m5h8aslv1fx4nmx7f-qutebrowser-1.4.2/share/qutebrowser/userscripts/openfeeds: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/sb88r9crdhinhkm6vpxwzf5zmij86p8v-python3-3.6.6/bin/python3"
+/nix/store/1hxrlgwq8c4c2r8m5h8aslv1fx4nmx7f-qutebrowser-1.4.2/share/qutebrowser/userscripts/open_download: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
+/nix/store/1hxrlgwq8c4c2r8m5h8aslv1fx4nmx7f-qutebrowser-1.4.2/share/qutebrowser/userscripts/getbib: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/sb88r9crdhinhkm6vpxwzf5zmij86p8v-python3-3.6.6/bin/python3"
+/nix/store/1hxrlgwq8c4c2r8m5h8aslv1fx4nmx7f-qutebrowser-1.4.2/share/qutebrowser/userscripts/format_json: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
+/nix/store/1hxrlgwq8c4c2r8m5h8aslv1fx4nmx7f-qutebrowser-1.4.2/share/qutebrowser/userscripts/dmenu_qutebrowser: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
+/nix/store/1hxrlgwq8c4c2r8m5h8aslv1fx4nmx7f-qutebrowser-1.4.2/share/qutebrowser/userscripts/cast: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/1hxrlgwq8c4c2r8m5h8aslv1fx4nmx7f-qutebrowser-1.4.2...
+wrapping `/nix/store/1hxrlgwq8c4c2r8m5h8aslv1fx4nmx7f-qutebrowser-1.4.2/bin/.qutebrowser-wrapped'...
+postPatchMkspecs
+/nix/store/1hxrlgwq8c4c2r8m5h8aslv1fx4nmx7f-qutebrowser-1.4.2
 ```
