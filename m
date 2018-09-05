@@ -1,15 +1,23 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arx-libertatis: 2017-10-30 -> 2018-08-26
-Date: Wed, 05 Sep 2018 17:03:38 +0000
-Message-ID: <46039.c418806076@nixpkgs.nixlore.dev>
-In-Reply-To: <46039@nixpkgs.nixlore.dev>
-References: <46039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] khal: add zsh completion
+Date: Wed, 05 Sep 2018 17:13:55 +0000
+Message-ID: <46034.rc215355018@nixpkgs.nixlore.dev>
+In-Reply-To: <46034.patch.61df695f65fe@nixpkgs.nixlore.dev>
+References: <46034@nixpkgs.nixlore.dev> <46034.patch.61df695f65fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46039#issuecomment-418806076
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46034#discussion_r215355018
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aarch64 failure is a regression, please have a look at it.
+> diff --git a/pkgs/applications/misc/khal/default.nix b/pkgs/applications/misc/khal/default.nix
+> @@ -46,6 +46,10 @@ in with python.pkgs; buildPythonApplication rec {
+>    nativeBuildInputs = [ setuptools_scm pkgs.glibcLocales ];
+>    checkInputs = [ pytest ];
+>  
+> +  postInstall = ''
+> +    install -D misc/__khal $out/share/zsh/site-functions/__khal
+
+Is `__khal` the same as `_khal`?
