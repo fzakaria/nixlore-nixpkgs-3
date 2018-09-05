@@ -1,33 +1,55 @@
-From: "mkaito" <mkaito@users.noreply.github.com>
+From: =?utf-8?q?Christian_H=C3=B6ppner?= <christian.hoppner@serokell.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildkite-agent: rename option meta-data to tags
-Date: Wed, 05 Sep 2018 20:11:58 +0000
-Message-ID: <46120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildkite-agent: rename option meta-data to tags
+Date: Wed, 05 Sep 2018 20:11:59 +0000
+Message-ID: <46120.patch.8434f6364b54@nixpkgs.nixlore.dev>
+In-Reply-To: <46120@nixpkgs.nixlore.dev>
+References: <46120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46120/commits/8434f6364b542ac6cec66b8a91345196e8473d73
 X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-According to upstream changes
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/rename.nix                                      | 3 +++
+ .../services/continuous-integration/buildkite-agent.nix       | 4 ++--
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46120
-base-commit: 318c9296faff4ed6eec0ec508c696c4dc9a6598c
+diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+index 4a6bdfe83dd2..41752257e7d5 100644
+--- a/nixos/modules/rename.nix
++++ b/nixos/modules/rename.nix
+@@ -277,6 +277,9 @@ with lib;
+     (mkRenamedOptionModule [ "programs" "info" "enable" ] [ "documentation" "info" "enable" ])
+     (mkRenamedOptionModule [ "programs" "man"  "enable" ] [ "documentation" "man"  "enable" ])
+ 
++    # Buildkite Agent
++    (mkRenamedOptionModule [ "services" "buildkite-agent" "meta-data"] [ "services" "buildkite-agent" "tags" ])
++
+   ] ++ (flip map [ "blackboxExporter" "collectdExporter" "fritzboxExporter"
+                    "jsonExporter" "minioExporter" "nginxExporter" "nodeExporter"
+                    "snmpExporter" "unifiExporter" "varnishExporter" ]
+diff --git a/nixos/modules/services/continuous-integration/buildkite-agent.nix b/nixos/modules/services/continuous-integration/buildkite-agent.nix
+index 9daf391c73c4..1ecfb1e91243 100644
+--- a/nixos/modules/services/continuous-integration/buildkite-agent.nix
++++ b/nixos/modules/services/continuous-integration/buildkite-agent.nix
+@@ -74,7 +74,7 @@ in
+         '';
+       };
+ 
+-      meta-data = mkOption {
++      tags = mkOption {
+         type = types.str;
+         default = "";
+         example = "queue=default,docker=true,ruby2=true";
+@@ -219,7 +219,7 @@ in
+             cat > "${cfg.dataDir}/buildkite-agent.cfg" <<EOF
+             token="$(cat ${toString cfg.tokenPath})"
+             name="${cfg.name}"
+-            meta-data="${cfg.meta-data}"
++            tags="${cfg.tags}"
+             build-path="${cfg.dataDir}/builds"
+             hooks-path="${cfg.hooksPath}"
+             ${cfg.extraConfig}
