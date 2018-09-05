@@ -1,30 +1,15 @@
-From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kernel: increase build timeout to two hours
-Date: Wed, 05 Sep 2018 00:11:34 +0000
-Message-ID: <46073.patch.6ed40f92ea4d@nixpkgs.nixlore.dev>
-In-Reply-To: <46073@nixpkgs.nixlore.dev>
-References: <46073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_4_18: HID: core: fix grouping by application
+Date: Wed, 05 Sep 2018 00:11:43 +0000
+Message-ID: <46061.merged.1536106303@nixpkgs.nixlore.dev>
+In-Reply-To: <46061@nixpkgs.nixlore.dev>
+References: <46061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46073/commits/6ed40f92ea4d432e92452f17d84e1dbeaee4bdca
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46061
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/manual-config.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 2cc83e62d11e..97921f07e82c 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -247,6 +247,7 @@ let
-           maintainers.thoughtpolice
-         ];
-         platforms = platforms.linux;
-+        timeout = 7200; # 2 hours
-       } // extraMeta;
-     };
- in
+Merged into master as 107de747c7044736738916ff1442dd7f275955d2.
