@@ -1,15 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv: implement enableParallelChecking option
-Date: Wed, 05 Sep 2018 15:32:28 +0000
-Message-ID: <46079.merged.1536161548@nixpkgs.nixlore.dev>
-In-Reply-To: <46079@nixpkgs.nixlore.dev>
-References: <46079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] haskellPackages.tensorflow-mnist-input-data: fetch
+Date: Wed, 05 Sep 2018 15:33:53 +0000
+Message-ID: <46103.c418775790@nixpkgs.nixlore.dev>
+In-Reply-To: <46103@nixpkgs.nixlore.dev>
+References: <46103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46079
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46103#issuecomment-418775790
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2dda26c9d42b9bc18599c691905020272738608f.
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46103&attempt_id=08d88166-816c-4db0-aaa3-80d298bdded4)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: haskellPackages.tensorflow-mnist-input-data
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
