@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtkeychain: Fixes Qt4 build.
-Date: Wed, 05 Sep 2018 03:56:03 +0000
-Message-ID: <46085.c418591588@nixpkgs.nixlore.dev>
-In-Reply-To: <46085@nixpkgs.nixlore.dev>
-References: <46085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: implement enableParallelChecking option
+Date: Wed, 05 Sep 2018 03:56:13 +0000
+Message-ID: <46079.c418591610@nixpkgs.nixlore.dev>
+In-Reply-To: <46079@nixpkgs.nixlore.dev>
+References: <46079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46085#issuecomment-418591588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46079#issuecomment-418591610
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46085&attempt_id=902f7fb9-ce31-40c0-91df-d6078efd7562)
+Unexpected error: command failed with exit code 1 on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46079&attempt_id=b4d67adb-53e4-4107-9f52-b0271796b400)
 
-Attempted: qtkeychain
+Attempted: gettext, stdenv, tor
 
 Partial log (click to expand)
 ```
--- Installing: /nix/store/1g4gskj4i4sk6qcg240ph1g2yf6c0kvw-qtkeychain-qt4-0.9.1/lib/cmake/QtKeychain/QtKeychainConfigVersion.cmake
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/1g4gskj4i4sk6qcg240ph1g2yf6c0kvw-qtkeychain-qt4-0.9.1
-shrinking /nix/store/1g4gskj4i4sk6qcg240ph1g2yf6c0kvw-qtkeychain-qt4-0.9.1/lib/libqtkeychain.so.0.9.1
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/1g4gskj4i4sk6qcg240ph1g2yf6c0kvw-qtkeychain-qt4-0.9.1/lib
-patching script interpreter paths in /nix/store/1g4gskj4i4sk6qcg240ph1g2yf6c0kvw-qtkeychain-qt4-0.9.1
-checking for references to /build in /nix/store/1g4gskj4i4sk6qcg240ph1g2yf6c0kvw-qtkeychain-qt4-0.9.1...
-/nix/store/1g4gskj4i4sk6qcg240ph1g2yf6c0kvw-qtkeychain-qt4-0.9.1
+checking for references to /build in /nix/store/hljn7srinmriwz1jlgidw6c8ay9sak83-util-linux-2.32.1...
+shrinking RPATHs of ELF executables and libraries in /nix/store/lijzpjivqbqqsw0bpbyl9kx2kalvmrc6-util-linux-2.32.1-man
+gzipping man pages under /nix/store/lijzpjivqbqqsw0bpbyl9kx2kalvmrc6-util-linux-2.32.1-man/share/man/
+strip is /nix/store/b27fx9fb7dngr563b0dy9krhgk2ap01w-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/lijzpjivqbqqsw0bpbyl9kx2kalvmrc6-util-linux-2.32.1-man
+checking for references to /build in /nix/store/lijzpjivqbqqsw0bpbyl9kx2kalvmrc6-util-linux-2.32.1-man...
+cannot build derivation '/nix/store/nglpryb2sdfv7b0jma57504z4h351ywn-glib-2.56.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/1igiijfg9lymhcwribfn31iwbls6mf9y-systemd-239.drv': 19 dependencies couldn't be built
+cannot build derivation '/nix/store/vdni40p2ra3xj7i06wiv6nn7mva73slg-tor-0.3.3.9.drv': 4 dependencies couldn't be built
+error: build of '/nix/store/vdni40p2ra3xj7i06wiv6nn7mva73slg-tor-0.3.3.9.drv' failed
 ```
