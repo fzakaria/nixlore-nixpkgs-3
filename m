@@ -1,16 +1,15 @@
-From: "renatoGarcia" <renatoGarcia@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snakemake: init at 5.2.2
-Date: Wed, 05 Sep 2018 17:03:15 +0000
-Message-ID: <45730.c418805971@nixpkgs.nixlore.dev>
-In-Reply-To: <45730@nixpkgs.nixlore.dev>
-References: <45730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arx-libertatis: 2017-10-30 -> 2018-08-26
+Date: Wed, 05 Sep 2018 17:03:38 +0000
+Message-ID: <46039.c418806076@nixpkgs.nixlore.dev>
+In-Reply-To: <46039@nixpkgs.nixlore.dev>
+References: <46039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45730#issuecomment-418805971
-X-GitHub-Login: renatoGarcia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46039#issuecomment-418806076
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks both of you, @ryantm and @Helkafen, for the consideration.
-Helkafen, you didn't add a maintainers field on snakemake expression. Would you mind if I submit a PR with both our names like at [here](https://github.com/renatoGarcia/nixpkgs/blob/3acf6d69aa9fa4f83395a10bf4049013a3ffda47/pkgs/applications/science/misc/snakemake/default.nix#L40)?
+aarch64 failure is a regression, please have a look at it.
