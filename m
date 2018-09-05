@@ -1,33 +1,45 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] stdenv: linux: cleanup a bit
-Date: Wed, 05 Sep 2018 00:48:41 +0000
-Message-ID: <46076.patch.7931d455a469@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] treewide: cleanup some references to bash
+Date: Wed, 05 Sep 2018 00:48:42 +0000
+Message-ID: <46076.patch.409270826112@nixpkgs.nixlore.dev>
 In-Reply-To: <46076@nixpkgs.nixlore.dev>
 References: <46076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46076/commits/7931d455a469a3f5ac533f13f4f713ea8cb9c1cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46076/commits/409270826112d035934a6b7a0969aa47dac0bf35
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/linux/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/cc-wrapper/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix           | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index de58178a34ba..b29a96314d2c 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -343,8 +343,8 @@ in
-       # Mainly avoid reference to bootstrap tools
-       allowedRequisites = with prevStage; with lib;
-         # Simple executable tools
--        concatMap (p: [ (getBin p) (getLib p) ])
--          [ gzip bzip2 xz bash binutils.bintools coreutils diffutils findutils
-+        concatMap (p: [ (getBin p) (getLib p) ]) [
-+            gzip bzip2 xz bash binutils.bintools coreutils diffutils findutils
-             gawk gnumake gnused gnutar gnugrep gnupatch patchelf ed paxctl
-           ]
-         # Library dependencies
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index a981ffea7081..301bc2694c4f 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -75,7 +75,7 @@ stdenv.mkDerivation {
+   preferLocalBuild = true;
+ 
+   inherit cc libc_bin libc_dev libc_lib bintools coreutils_bin;
+-  shell = getBin shell + stdenv.lib.optionalString (stdenv ? shellPath) stdenv.shellPath;
++  shell = getBin shell + shell.shellPath or "";
+   gnugrep_bin = if nativeTools then "" else gnugrep;
+ 
+   inherit targetPrefix infixSalt;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 383c4838942e..e67d038c1ca1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6222,7 +6222,7 @@ with pkgs;
+ 
+   ### SHELLS
+ 
+-  runtimeShell = "${runtimeShellPackage}/bin/bash";
++  runtimeShell = "${runtimeShellPackage}${runtimeShellPackage.shellPath}";
+   runtimeShellPackage = bash;
+ 
+   bash = lowPrio (callPackage ../shells/bash/4.4.nix { });
