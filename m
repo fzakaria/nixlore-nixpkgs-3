@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] patch-shebangs: respect cross compilation for 18.09
-Date: Wed, 05 Sep 2018 21:01:55 +0000
-Message-ID: <46108.c418880279@nixpkgs.nixlore.dev>
-In-Reply-To: <46108@nixpkgs.nixlore.dev>
-References: <46108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnu-smalltalk: fix build
+Date: Wed, 05 Sep 2018 21:07:13 +0000
+Message-ID: <46122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46108#issuecomment-418880279
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46122
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46108&attempt_id=8ac0d418-5e6c-43dd-be1c-6132b2cd5a64)
+###### Motivation for this change
 
-Attempted: dhcpcd, stdenv
+One more fix for ZHF #45960. Disable format hardening to get it to build.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/a0pk7218d5skq55yg8a4sp820l22z9zx-dhcpcd-7.0.8/sbin/dhcpcd
-gzipping man pages under /nix/store/a0pk7218d5skq55yg8a4sp820l22z9zx-dhcpcd-7.0.8/share/man/
-strip is /nix/store/830hkkm6q88wx7zfrilbkl9xmv5n8yrg-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/a0pk7218d5skq55yg8a4sp820l22z9zx-dhcpcd-7.0.8/lib  /nix/store/a0pk7218d5skq55yg8a4sp820l22z9zx-dhcpcd-7.0.8/libexec  /nix/store/a0pk7218d5skq55yg8a4sp820l22z9zx-dhcpcd-7.0.8/sbin
-patching script interpreter paths in /nix/store/a0pk7218d5skq55yg8a4sp820l22z9zx-dhcpcd-7.0.8
-/nix/store/a0pk7218d5skq55yg8a4sp820l22z9zx-dhcpcd-7.0.8/libexec/dhcpcd-run-hooks: interpreter directive changed from "/bin/sh" to "/nix/store/1sdylxi5pq4ja5dr5g4m83bv1m3hc92f-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/a0pk7218d5skq55yg8a4sp820l22z9zx-dhcpcd-7.0.8...
-moving /nix/store/a0pk7218d5skq55yg8a4sp820l22z9zx-dhcpcd-7.0.8/sbin/* to /nix/store/a0pk7218d5skq55yg8a4sp820l22z9zx-dhcpcd-7.0.8/bin
-/nix/store/a0pk7218d5skq55yg8a4sp820l22z9zx-dhcpcd-7.0.8
-/nix/store/syn3p6a0xk1livqsqv41avdddh7660ww-stdenv-linux
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46122
+base-commit: df05618f2a075c2c727bdcb6d44741d5d5c2ef16
