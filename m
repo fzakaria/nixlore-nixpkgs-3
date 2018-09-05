@@ -1,27 +1,15 @@
-From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-applet-volumewin7mixer: init at v23
-Date: Wed, 05 Sep 2018 16:44:16 +0000
-Message-ID: <46045.rc215345385@nixpkgs.nixlore.dev>
-In-Reply-To: <46045.rc214967747@nixpkgs.nixlore.dev>
-References: <46045@nixpkgs.nixlore.dev> <46045.rc214967747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] firefox-esr-52: remove, it's EOL around now
+Date: Wed, 05 Sep 2018 16:45:29 +0000
+Message-ID: <45787.c418800033@nixpkgs.nixlore.dev>
+In-Reply-To: <45787@nixpkgs.nixlore.dev>
+References: <45787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46045#discussion_r215345385
-X-GitHub-Login: mdevlamynck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45787#issuecomment-418800033
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/plasma-applet-volumewin7mixer/default.nix b/pkgs/applications/misc/plasma-applet-volumewin7mixer/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  postPatch = '' rm build '';
-> +  nativeBuildInputs = [ cmake extra-cmake-modules ];
-> +  buildInputs = [ plasma-framework kwindowsystem ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A fork of the default volume plasmoid with a Windows 7 theme (vertical sliders).";
-> +    homepage = "https://github.com/Zren/plasma-applet-volumewin7mixer";
-> +    license = licenses.gpl3;
-
-https://github.com/Zren/plasma-applet-volumewin7mixer/issues/3#issuecomment-418795091 Yep, this is GPL2.
+I keep Firefox 52 ESR around for a pre-WebExtensions version of [EPUBReader](https://addons.mozilla.org/en-US/firefox/addon/epubreader/)… Of course, I can copy the deleted derivation, or install a binary release.
