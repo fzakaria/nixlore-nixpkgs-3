@@ -1,27 +1,31 @@
-From: "uskudnik" <uskudnik@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcloud: Add autocomplete support for bash and zsh
-Date: Wed, 05 Sep 2018 01:15:02 +0000
-Message-ID: <46001.c418567160@nixpkgs.nixlore.dev>
-In-Reply-To: <46001@nixpkgs.nixlore.dev>
-References: <46001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boehmgc: 7.6.6 -> 7.6.8
+Date: Wed, 05 Sep 2018 01:15:20 +0000
+Message-ID: <45708.c418567200@nixpkgs.nixlore.dev>
+In-Reply-To: <45708@nixpkgs.nixlore.dev>
+References: <45708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46001#issuecomment-418567160
-X-GitHub-Login: uskudnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45708#issuecomment-418567200
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto @Mic92 So, I'm no zsh/zsh-completion expert but I made a bit of investigation and per my understanding there are two things in play: first is the underscore - per my understanding, we need to mark it with underscore so that zsh [recognizes it as a widget](http://zsh.sourceforge.net/Doc/Release/Completion-System.html):
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45708&attempt_id=63d35af0-d47b-4351-89a4-0da2a5af2338)
 
-> those beginning ‘_’ are called by the completion code. The shell functions of this set, which implement completion behaviour and may be bound to keystrokes, are referred to as ‘widgets’. These proliferate as new completions are required.
+Attempted: nix, nixUnstable
 
-At least I couldn't find an explanation for filenames explicitly.
-
-The second is that `hcloud`'s zsh completions are [missing a definition](http://zsh.sourceforge.net/Doc/Release/Completion-System.html#Autoloaded-files):
-
-> When compinit is run, it searches all such files accessible via fpath/FPATH and reads the first line of each of them. This line should contain one of the tags described below. Files whose first line does not start with one of these tags are not considered to be part of the completion system and will not be treated specially.
-
-Anyway, should work now :slightly_smiling_face: 
-
-I'll be submitting a patch upstream but it might be a while before it it gets submitted so I propose we amend the file ourselves for the time being. I'll also submit a patch for restic since it doesn't seem to work for me either until I rename it to `_restic`.
+Partial log (click to expand)
+```
+running test tests/run.sh... [PASS]
+running test tests/brotli.sh... [PASS]
+running test tests/pure-eval.sh... [PASS]
+running test tests/check.sh... [PASS]
+running test tests/plugins.sh... [PASS]
+running test tests/search.sh... [PASS]
+running test tests/nix-copy-ssh.sh... [PASS]
+All tests succeeded
+/nix/store/cz581wjx7dr5rq5k287yysy8jisnmy96-nix-2.1
+/nix/store/lx9mk2xgn886dc8s3h9pvw5mk5wi5h4a-nix-2.1pre6377_954d1f4d
+```
