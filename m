@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texinfo: fix for the new perl
-Date: Wed, 05 Sep 2018 01:05:36 +0000
-Message-ID: <46075.c418565648@nixpkgs.nixlore.dev>
-In-Reply-To: <46075@nixpkgs.nixlore.dev>
-References: <46075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: add support for libssh and speex
+Date: Wed, 05 Sep 2018 01:15:02 +0000
+Message-ID: <46078.c418567162@nixpkgs.nixlore.dev>
+In-Reply-To: <46078@nixpkgs.nixlore.dev>
+References: <46078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46075#issuecomment-418565648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46078#issuecomment-418567162
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46075&attempt_id=66bbb1b7-c715-4850-8c5b-b75b76fe7988)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46078&attempt_id=ffa82d2e-4bfd-4e93-b05e-142f50645ae3)
 
-Attempted: texinfo
+Attempted: ffmpeg
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/zlfqhvv06my0xpn3wxwmd7f9vxhg202n-diffutils-3.6.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/4qx3kzdff6r38lkvrm7a3ns14cf9rnyf-findutils-4.6.0.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/xj0dwg3mwg5np6s87lvdlg903v029pi7-libtool-2.4.6.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/609q7nc4hyc9vrd8ax17xabplq0z45ra-gcc-wrapper-7.3.0.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/dilyz9aswf0pa293hwd8bmqngjc4c4v4-hook.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/5m5qmd7987ksgnm06iq9asxb40p08499-patch-2.7.6.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/ajfcjr7ciiw53zbwy56bphv42ci42c4a-stdenv-linux.drv': 25 dependencies couldn't be built
-cannot build derivation '/nix/store/xdh6pvq95dldk6wy64l2593rhs45kc3w-perl-5.28.0.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/8dhb3alamarg0dbarka9n9m3i538192n-texinfo-6.5.drv': 5 dependencies couldn't be built
-error: build of '/nix/store/8dhb3alamarg0dbarka9n9m3i538192n-texinfo-6.5.drv' failed
+shrinking RPATHs of ELF executables and libraries in /nix/store/2887rms3666syjnp5czaa8k0yy5zm04z-ffmpeg-3.4.4-man
+gzipping man pages under /nix/store/2887rms3666syjnp5czaa8k0yy5zm04z-ffmpeg-3.4.4-man/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/2887rms3666syjnp5czaa8k0yy5zm04z-ffmpeg-3.4.4-man
+checking for references to /build in /nix/store/2887rms3666syjnp5czaa8k0yy5zm04z-ffmpeg-3.4.4-man...
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+Moving /nix/store/3krsfky80xlm94x4lww7vjsdy3ny9hnd-ffmpeg-3.4.4/bin to /nix/store/b0bk70ndy3k7f12jiya1rhs1kmi7v9cs-ffmpeg-3.4.4-bin/bin
+rmdir: failed to remove '/nix/store/3krsfky80xlm94x4lww7vjsdy3ny9hnd-ffmpeg-3.4.4': Directory not empty
+Moving /nix/store/3krsfky80xlm94x4lww7vjsdy3ny9hnd-ffmpeg-3.4.4/share/ffmpeg/examples to /nix/store/5wkzjf3vjlh54qrh15fmj01i65g1xw4q-ffmpeg-3.4.4-doc/share/ffmpeg/examples
+rmdir: failed to remove '/nix/store/3krsfky80xlm94x4lww7vjsdy3ny9hnd-ffmpeg-3.4.4/share/ffmpeg': Directory not empty
 ```
