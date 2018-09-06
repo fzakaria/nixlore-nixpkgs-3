@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oniguruma: 6.8.2 -> 6.9.0
-Date: Thu, 06 Sep 2018 23:17:38 +0000
-Message-ID: <46228.c419271767@nixpkgs.nixlore.dev>
-In-Reply-To: <46228@nixpkgs.nixlore.dev>
-References: <46228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss_pam_ldapd: 0.9.7 -> 0.9.10
+Date: Thu, 06 Sep 2018 23:18:21 +0000
+Message-ID: <46226.c419271905@nixpkgs.nixlore.dev>
+In-Reply-To: <46226@nixpkgs.nixlore.dev>
+References: <46226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46228#issuecomment-419271767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46226#issuecomment-419271905
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46228&attempt_id=05971947-f5bc-4fda-80ad-005b9b988610)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46226&attempt_id=18ae202d-006e-498e-b8d6-53e2e8f93101)
 
-Attempted: oniguruma
+Attempted: nss_pam_ldapd
 
 Partial log (click to expand)
 ```
--- Installing: /nix/store/d8m2jafpjk2xi4qqjixdw5rx5r3g1n0v-onig-6.9.0/share/onig/README.md
--- Installing: /nix/store/d8m2jafpjk2xi4qqjixdw5rx5r3g1n0v-onig-6.9.0/lib/pkgconfig/oniguruma.pc
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/d8m2jafpjk2xi4qqjixdw5rx5r3g1n0v-onig-6.9.0
-shrinking /nix/store/d8m2jafpjk2xi4qqjixdw5rx5r3g1n0v-onig-6.9.0/lib/libonig.so
+shrinking /nix/store/s7wwvlqc2p6kazlbqv3zc0mrw839945l-nss-pam-ldapd-0.9.10/lib/libnss_ldap.so.2
+gzipping man pages under /nix/store/s7wwvlqc2p6kazlbqv3zc0mrw839945l-nss-pam-ldapd-0.9.10/share/man/
 strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/d8m2jafpjk2xi4qqjixdw5rx5r3g1n0v-onig-6.9.0/lib
-patching script interpreter paths in /nix/store/d8m2jafpjk2xi4qqjixdw5rx5r3g1n0v-onig-6.9.0
-checking for references to /build in /nix/store/d8m2jafpjk2xi4qqjixdw5rx5r3g1n0v-onig-6.9.0...
-/nix/store/d8m2jafpjk2xi4qqjixdw5rx5r3g1n0v-onig-6.9.0
+stripping (with command strip and flags -S) in /nix/store/s7wwvlqc2p6kazlbqv3zc0mrw839945l-nss-pam-ldapd-0.9.10/lib  /nix/store/s7wwvlqc2p6kazlbqv3zc0mrw839945l-nss-pam-ldapd-0.9.10/bin  /nix/store/s7wwvlqc2p6kazlbqv3zc0mrw839945l-nss-pam-ldapd-0.9.10/sbin
+patching script interpreter paths in /nix/store/s7wwvlqc2p6kazlbqv3zc0mrw839945l-nss-pam-ldapd-0.9.10
+/nix/store/s7wwvlqc2p6kazlbqv3zc0mrw839945l-nss-pam-ldapd-0.9.10/share/nslcd-utils/chsh.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/imv54r70hay2sjrbjiw9l5hhmq3zdkkx-python-2.7.15/bin/python"
+/nix/store/s7wwvlqc2p6kazlbqv3zc0mrw839945l-nss-pam-ldapd-0.9.10/share/nslcd-utils/getent.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/imv54r70hay2sjrbjiw9l5hhmq3zdkkx-python-2.7.15/bin/python"
+checking for references to /build in /nix/store/s7wwvlqc2p6kazlbqv3zc0mrw839945l-nss-pam-ldapd-0.9.10...
+moving /nix/store/s7wwvlqc2p6kazlbqv3zc0mrw839945l-nss-pam-ldapd-0.9.10/sbin/* to /nix/store/s7wwvlqc2p6kazlbqv3zc0mrw839945l-nss-pam-ldapd-0.9.10/bin
+/nix/store/s7wwvlqc2p6kazlbqv3zc0mrw839945l-nss-pam-ldapd-0.9.10
 ```
