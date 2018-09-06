@@ -1,18 +1,27 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-cabal-hashes: update snapshot to Hackage at 2018-09-04T11:59:40Z
-Date: Thu, 06 Sep 2018 15:49:16 +0000
-Message-ID: <46043.c419145159@nixpkgs.nixlore.dev>
-In-Reply-To: <46043@nixpkgs.nixlore.dev>
-References: <46043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.bjoern: init at 2.2.2
+Date: Thu, 06 Sep 2018 16:11:09 +0000
+Message-ID: <45557.rc215686958@nixpkgs.nixlore.dev>
+In-Reply-To: <45557.patch.5d5f4c5a0ba8@nixpkgs.nixlore.dev>
+References: <45557@nixpkgs.nixlore.dev> <45557.patch.5d5f4c5a0ba8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46043#issuecomment-419145159
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45557#discussion_r215686958
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I tested the change using:
-```
-$ nix-build --no-out-link -E 'with (import ./. {}); haskellPackages.callHackage "hsdns" "1.7.1" {}'
-```
+> diff --git a/pkgs/development/python-modules/bjoern/default.nix b/pkgs/development/python-modules/bjoern/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "1w5z9agacci4shmkg9gh46ifj2a724rrgbykdv14830f7jq3dcmi";
+> +  };
+> +
+> +  buildInputs = [ libev ];
+> +
+> +  checkPhase = ''
+> +    python tests/keep-alive-behaviour.py 2>/dev/null
+
+${python.interpreter}
