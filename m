@@ -1,23 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/weechat: add module
-Date: Thu, 06 Sep 2018 10:03:07 +0000
-Message-ID: <45728.rc215567689@nixpkgs.nixlore.dev>
-In-Reply-To: <45728.rc215436156@nixpkgs.nixlore.dev>
-References: <45728@nixpkgs.nixlore.dev> <45728.rc215436156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] pythonPackages.rlp: 1.0.1 -> 1.0.2 (with some new deps)
+Date: Thu, 06 Sep 2018 10:04:31 +0000
+Message-ID: <45644.c419038545@nixpkgs.nixlore.dev>
+In-Reply-To: <45644@nixpkgs.nixlore.dev>
+References: <45644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45728#discussion_r215567689
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45644#issuecomment-419038545
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/package-notes.xml b/doc/package-notes.xml
-> @@ -704,6 +704,42 @@ overrides = super: self: rec {
->  }; }
->  </programlisting>
->    </para>
-> +  <para>
-> +    WeeChat allows to set defaults on startup using the <literal>--run-command</literal>.
-
-Alright
+See review of @dotlambda
