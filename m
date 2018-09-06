@@ -1,32 +1,36 @@
-From: "caugner" <caugner@users.noreply.github.com>
+From: "Claas Augner" <github@caugner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages.psysh: 0.9.6 -> 0.9.8
-Date: Thu, 06 Sep 2018 20:59:43 +0000
-Message-ID: <46206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages.psysh: 0.9.6 -> 0.9.8
+Date: Thu, 06 Sep 2018 20:59:44 +0000
+Message-ID: <46206.patch.767331d16ef7@nixpkgs.nixlore.dev>
+In-Reply-To: <46206@nixpkgs.nixlore.dev>
+References: <46206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46206/commits/767331d16ef77abd0643d350206199bb483c8d5d
 X-GitHub-Login: caugner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/php-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46206
-base-commit: 56a605c8b9bce331bd562778b8f56cd957a8c90f
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index ef6da6ed8042..994ad64192f4 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -504,11 +504,11 @@ let
+ 
+   psysh = pkgs.stdenv.mkDerivation rec {
+     name = "psysh-${version}";
+-    version = "0.9.6";
++    version = "0.9.8";
+ 
+     src = pkgs.fetchurl {
+       url = "https://github.com/bobthecow/psysh/releases/download/v${version}/psysh-v${version}.tar.gz";
+-      sha256 = "06icmyn7v229mpfplqj76kjnp1gh4ns0nrxa7bsckyqhzi425kc6";
++      sha256 = "0xs9bl0hplkm2hajmm4qca65bm2x7wnx4vbmk0d2jxpvwrgqgnzd";
+     };
+ 
+     phases = [ "installPhase" ];
