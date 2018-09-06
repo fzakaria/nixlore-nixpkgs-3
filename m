@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/weechat: add module
-Date: Thu, 06 Sep 2018 11:44:14 +0000
-Message-ID: <45728.rc215594532@nixpkgs.nixlore.dev>
+Date: Thu, 06 Sep 2018 11:58:08 +0000
+Message-ID: <45728.rc215598054@nixpkgs.nixlore.dev>
 In-Reply-To: <45728.rc215436481@nixpkgs.nixlore.dev>
 References: <45728@nixpkgs.nixlore.dev> <45728.rc215436481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45728#discussion_r215594532
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45728#discussion_r215598054
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  configure = { availablePlugins, ... }: {
 > +    plugins = builtins.attrValues availablePlugins;
 
-The code before which configures a weechat environment with the specified plugins explicitly expects a `plugin` attr which returns a list of plugins to be activated. Unless they're given, an error will be thrown.
-The `init` and `scripts` attrs are completely optional.
+Why not change `inherit (config) plugins` to `plugins = config.plugins or availablePlugins`? Requiring that argument made sense when it was the only argument but makes less sense now. I suspect most people don't care much about a couple of MB in the closure size of an end user application.
