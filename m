@@ -1,40 +1,34 @@
-From: "Henry" <hcmensch@umich.edu>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Bump to latest stable release (0.44.0)
-Date: Thu, 06 Sep 2018 13:56:02 +0000
-Message-ID: <46153.patch.dc9a354cbb57@nixpkgs.nixlore.dev>
-In-Reply-To: <46153@nixpkgs.nixlore.dev>
-References: <46153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: Add release notes for top-level {build,host,target}Platform deprecation
+Date: Thu, 06 Sep 2018 13:56:28 +0000
+Message-ID: <46154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46153/commits/dc9a354cbb577f957ec346531b062f5fcacc0ec2
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46154
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/openmw/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/openmw/default.nix b/pkgs/games/openmw/default.nix
-index 4d01feaccc0d..fe8dadfe73d0 100644
---- a/pkgs/games/openmw/default.nix
-+++ b/pkgs/games/openmw/default.nix
-@@ -11,14 +11,14 @@ let
-     };
-   });
- in stdenv.mkDerivation rec {
--  version = "0.43.0";
-+  version = "0.44.0";
-   name = "openmw-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "OpenMW";
-     repo = "openmw";
--    rev = name;
--    sha256 = "1nybxwp77qswjayf0g9xayp4x1xxq799681rhjlggch127r07ifi";
-+    rev = "ef85b1393aeaec905f6310abca29b4e0f42db901";
-+    sha256 = "0rxkw0bzag7qffifg28dyyga47aaaf5ziiccpv7p8yax1wglvymh";
-   };
- 
-   enableParallelBuilding = true;
+I forgot to do this in e51f736076548459f36a1250de4bf6867f880b66. https://github.com/NixOS/nixpkgs/pull/46059 https://github.com/NixOS/nixpkgs/pull/46146
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46154
+base-commit: 24209d29f08c9f0dfeffffd2b30d0aebd536341e
