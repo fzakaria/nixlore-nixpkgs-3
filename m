@@ -1,36 +1,33 @@
-From: "Claas Augner" <github@caugner.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.composer: 1.6.5 -> 1.7.2
-Date: Thu, 06 Sep 2018 20:42:35 +0000
-Message-ID: <46203.patch.3b1efaec7a73@nixpkgs.nixlore.dev>
-In-Reply-To: <46203@nixpkgs.nixlore.dev>
-References: <46203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kodi: implement `kodiWithPlugins`, add more plugins
+Date: Thu, 06 Sep 2018 20:45:42 +0000
+Message-ID: <46196.c419235383@nixpkgs.nixlore.dev>
+In-Reply-To: <46196@nixpkgs.nixlore.dev>
+References: <46196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46203/commits/3b1efaec7a734a6c8168273525d49dd3de0ed88f
-X-GitHub-Login: caugner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46196#issuecomment-419235383
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/php-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46196&attempt_id=cb9d6359-61cd-4e0e-a926-22a0b2a29fa4)
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index ef6da6ed8042..e8c97f12676e 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -335,11 +335,11 @@ let
- 
-   composer = pkgs.stdenv.mkDerivation rec {
-     name = "composer-${version}";
--    version = "1.6.5";
-+    version = "1.7.2";
- 
-     src = pkgs.fetchurl {
-       url = "https://getcomposer.org/download/${version}/composer.phar";
--      sha256 = "0d1lpvq8wylh5qgxhbqb5r7j3c6qk0bz4b5vg187jsl6z6fvxgk7";
-+      sha256 = "03km8qw3nshj7qzk5pidziha2ldx1l2yxhh2s7vpg25f9782hd7c";
-     };
- 
-     unpackPhase = ":";
+Attempted: kodi, kodiPlugins.simpleplugin, kodiPlugins.yatp
+
+The following builds were skipped because they don't evaluate on x86_64-linux: kodiPlugins.steam-launcher
+
+Partial log (click to expand)
+```
+building
+no Makefile, doing nothing
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/0v7q2iifi2j10yfln9bkfa9h9j9ibcsy-kodi-plugin-yatp-3.3.2
+patching script interpreter paths in /nix/store/0v7q2iifi2j10yfln9bkfa9h9j9ibcsy-kodi-plugin-yatp-3.3.2
+checking for references to /build in /nix/store/0v7q2iifi2j10yfln9bkfa9h9j9ibcsy-kodi-plugin-yatp-3.3.2...
+/nix/store/n90qpxp56f81k6s94hakrbndwv8c0flc-kodi-with-plugins-17.6
+/nix/store/h51bg87wk936qlm7d0n53k165aif6zbg-kodi-plugin-simpleplugin-2.3.2
+/nix/store/0v7q2iifi2j10yfln9bkfa9h9j9ibcsy-kodi-plugin-yatp-3.3.2
+```
