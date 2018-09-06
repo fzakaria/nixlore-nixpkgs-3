@@ -1,22 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] top-level, stdenv: Make `system` and `stdenv.system` describe the hostPlatform
-Date: Thu, 06 Sep 2018 13:05:19 +0000
-Message-ID: <46148.c419085575@nixpkgs.nixlore.dev>
+Date: Thu, 06 Sep 2018 13:05:29 +0000
+Message-ID: <46148.c419085636@nixpkgs.nixlore.dev>
 In-Reply-To: <46148@nixpkgs.nixlore.dev>
 References: <46148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46148#issuecomment-419085575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46148#issuecomment-419085636
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46148&attempt_id=c59f0f2f-ca38-4d38-ad3f-3e627ce5d87f)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46148&attempt_id=93b28788-b9c8-45b3-babd-849176d265d0)
 
 Attempted: stdenv
 
 Partial log (click to expand)
 ```
-/nix/store/pjq5v1xgljr4ygb1h1xfybdjydczcqiw-stdenv-linux
+/nix/store/i6vl5lwlz5jbkg4r6p340dwmj6fha3xq-stdenv-linux
 ```
