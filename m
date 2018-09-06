@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libngspice: 26 -> 28
-Date: Thu, 06 Sep 2018 23:09:17 +0000
-Message-ID: <46225.c419270269@nixpkgs.nixlore.dev>
-In-Reply-To: <46225@nixpkgs.nixlore.dev>
-References: <46225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nspr: 4.19 -> 4.20
+Date: Thu, 06 Sep 2018 23:10:24 +0000
+Message-ID: <46227.c419270481@nixpkgs.nixlore.dev>
+In-Reply-To: <46227@nixpkgs.nixlore.dev>
+References: <46227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46225#issuecomment-419270269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46227#issuecomment-419270481
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46225&attempt_id=075c4bae-e989-428c-96d6-80e6e2b6ca0e)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46227&attempt_id=e6421cef-2bae-4637-826c-8af582d54236)
 
-Attempted: libngspice
+Attempted: nspr
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/6f8hkk296avgsc8dvlp6y6xh98qq7b2g-libngspice-28/lib/ngspice/xtradev.cm
-shrinking /nix/store/6f8hkk296avgsc8dvlp6y6xh98qq7b2g-libngspice-28/lib/ngspice/xtraevt.cm
-shrinking /nix/store/6f8hkk296avgsc8dvlp6y6xh98qq7b2g-libngspice-28/lib/ngspice/table.cm
-shrinking /nix/store/6f8hkk296avgsc8dvlp6y6xh98qq7b2g-libngspice-28/lib/ngspice/digital.cm
-shrinking /nix/store/6f8hkk296avgsc8dvlp6y6xh98qq7b2g-libngspice-28/lib/libngspice.so.0.0.0
-gzipping man pages under /nix/store/6f8hkk296avgsc8dvlp6y6xh98qq7b2g-libngspice-28/share/man/
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6f8hkk296avgsc8dvlp6y6xh98qq7b2g-libngspice-28/lib  /nix/store/6f8hkk296avgsc8dvlp6y6xh98qq7b2g-libngspice-28/bin
-patching script interpreter paths in /nix/store/6f8hkk296avgsc8dvlp6y6xh98qq7b2g-libngspice-28
-checking for references to /build in /nix/store/6f8hkk296avgsc8dvlp6y6xh98qq7b2g-libngspice-28...
+stripping (with command strip and flags -S) in /nix/store/2srby665qp6kskms48sfgz2lli50s9zw-nspr-4.20/lib
+patching script interpreter paths in /nix/store/2srby665qp6kskms48sfgz2lli50s9zw-nspr-4.20
+checking for references to /build in /nix/store/2srby665qp6kskms48sfgz2lli50s9zw-nspr-4.20...
+shrinking RPATHs of ELF executables and libraries in /nix/store/sizvz3vqk95n2gchwnvbbjda6wvv0cbh-nspr-4.20-dev
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/sizvz3vqk95n2gchwnvbbjda6wvv0cbh-nspr-4.20-dev/lib  /nix/store/sizvz3vqk95n2gchwnvbbjda6wvv0cbh-nspr-4.20-dev/bin
+patching script interpreter paths in /nix/store/sizvz3vqk95n2gchwnvbbjda6wvv0cbh-nspr-4.20-dev
+/nix/store/sizvz3vqk95n2gchwnvbbjda6wvv0cbh-nspr-4.20-dev/bin/nspr-config: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/sizvz3vqk95n2gchwnvbbjda6wvv0cbh-nspr-4.20-dev...
+/nix/store/2srby665qp6kskms48sfgz2lli50s9zw-nspr-4.20
 ```
