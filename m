@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smenu: 0.9.13 -> 0.9.14
-Date: Thu, 06 Sep 2018 19:33:29 +0000
-Message-ID: <46189.c419214978@nixpkgs.nixlore.dev>
-In-Reply-To: <46189@nixpkgs.nixlore.dev>
-References: <46189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Nix 2.1 on 18.09
+Date: Thu, 06 Sep 2018 19:33:34 +0000
+Message-ID: <46192.c419214996@nixpkgs.nixlore.dev>
+In-Reply-To: <46192@nixpkgs.nixlore.dev>
+References: <46192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46189#issuecomment-419214978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46192#issuecomment-419214996
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46189&attempt_id=7a72ba43-704e-42f3-b762-17d83e7aab21)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46192&attempt_id=37dd51e2-e171-410e-9f80-23fc517a3e6f)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: smenu
+Attempted: nix, nix-plugins
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+-- Installing: /nix/store/qds53k4bvgbl78c001bjzryg8cgfac0c-nix-plugins-5.0.0/lib/nix/plugins/libnix-extra-builtins.so
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/qds53k4bvgbl78c001bjzryg8cgfac0c-nix-plugins-5.0.0
+shrinking /nix/store/qds53k4bvgbl78c001bjzryg8cgfac0c-nix-plugins-5.0.0/lib/nix/plugins/libnix-extra-builtins.so
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/qds53k4bvgbl78c001bjzryg8cgfac0c-nix-plugins-5.0.0/lib
+patching script interpreter paths in /nix/store/qds53k4bvgbl78c001bjzryg8cgfac0c-nix-plugins-5.0.0
+checking for references to /build in /nix/store/qds53k4bvgbl78c001bjzryg8cgfac0c-nix-plugins-5.0.0...
+/nix/store/xps2684jmj85nak2bzi2ra1laanscxmd-nix-2.1.1
+/nix/store/qds53k4bvgbl78c001bjzryg8cgfac0c-nix-plugins-5.0.0
 ```
