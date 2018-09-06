@@ -1,15 +1,29 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-cabal-hashes: update snapshot to Hackage at 2018-09-04T11:59:40Z
-Date: Thu, 06 Sep 2018 16:26:17 +0000
-Message-ID: <46043.c419157314@nixpkgs.nixlore.dev>
-In-Reply-To: <46043@nixpkgs.nixlore.dev>
-References: <46043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/weechat: add module
+Date: Thu, 06 Sep 2018 16:48:56 +0000
+Message-ID: <45728.rc215699385@nixpkgs.nixlore.dev>
+In-Reply-To: <45728.rc215637514@nixpkgs.nixlore.dev>
+References: <45728@nixpkgs.nixlore.dev> <45728.rc215637514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46043#issuecomment-419157314
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45728#discussion_r215699385
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My pleasure :smile:
+> diff --git a/doc/package-notes.xml b/doc/package-notes.xml
+> @@ -704,6 +706,57 @@ overrides = super: self: rec {
+> [...]
+> +  name = "exemplary-weechat-script";
+> +  src = fetchurl {
+> +    url = "https://scripts.tld/your-scripts.tar.gz";
+> +    sha256 = "...";
+> +  };
+> +  passthru.scripts = [ "foo.py" "bar.lua" ];
+> +  installPhase = ''
+> +    mkdir $out/share
+
+Admittedly I've never seen this pattern. Furthermore it's IIRC documented in Nixpkgs (or even Nix?), that `$out` exists as reference to the pending store path.
+
+As you mention "some controversy about that", would you mind sending me the link to the discussion? I don't think that this is needed, but I'd like to see the arguments of both sides :)
