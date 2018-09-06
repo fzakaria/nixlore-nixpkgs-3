@@ -1,52 +1,67 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] default.nix: More thoroughly explain the macOS upgrade process
-Date: Thu, 06 Sep 2018 21:00:54 +0000
-Message-ID: <46207.patch.5dd13aa023c9@nixpkgs.nixlore.dev>
-In-Reply-To: <46207@nixpkgs.nixlore.dev>
-References: <46207@nixpkgs.nixlore.dev>
+Subject: RPostgres rPackage error
+Date: Thu, 06 Sep 2018 21:01:53 +0000
+Message-ID: <46208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46207/commits/5dd13aa023c9b063c6fc9ceb6b50f8ffcb0fd7c1
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46208
+X-GitHub-Login: ivanbrennan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- default.nix | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/default.nix b/default.nix
-index f4b2640ac5a0..e86193d289fb 100644
---- a/default.nix
-+++ b/default.nix
-@@ -1,15 +1,26 @@
- let requiredVersion = import ./lib/minver.nix; in
- 
- if ! builtins ? nixVersion || builtins.compareVersions requiredVersion builtins.nixVersion == 1 then
-+   let
-+    fallback-paths = import ./nixos/modules/installer/tools/nix-fallback-paths.nix;
- 
--  abort ''
-+   in abort ''
- 
-     This version of Nixpkgs requires Nix >= ${requiredVersion}, please upgrade:
- 
-     - If you are running NixOS, `nixos-rebuild' can be used to upgrade your system.
- 
--    - Alternatively, with Nix > 2.0 `nix upgrade-nix' can be used to imperatively
--      upgrade Nix. You may use `nix-env --version' to check which version you have.
-+    - If you have a multi-user Nix installation on macOS, update Nix by running:
-+
-+          sudo -i nix-store -r ${fallback-paths.x86_64-darwin};
-+          sudo -i ${fallback-paths.x86_64-darwin}/bin/nix-env --uninstall nix
-+          sudo -i ${fallback-paths.x86_64-darwin}/bin/nix-env -i ${fallback-paths.x86_64-darwin}
-+          sudo launchctl unload /Library/LaunchDaemons/org.nixos.nix-daemon.plist
-+          sudo launchctl load /Library/LaunchDaemons/org.nixos.nix-daemon.plist
-+
-+        if you have done that and still see this error message, also run:
-+
-+          ${fallback-paths.x86_64-darwin}/bin/nix-env -i ${fallback-paths.x86_64-darwin}
- 
-     - If you installed Nix using the install script (https://nixos.org/nix/install),
-       it is safe to upgrade by running it again:
+The compilation of RPostgres rPackage fails.
+
+### Steps to reproduce
+
+Create a `shell.nix`:
+```nix
+{ pkgs ? import <nixpkgs> {} }:
+
+let
+  rEnv = pkgs.rWrapper.override {
+    packages = with pkgs.rPackages; [ RPostgres ];
+  };
+
+in with pkgs; mkShell {
+  buildInputs = [ postgresql rEnv ];
+}
+```
+and run `nix-shell`.
+
+Result:
+```
+building '/nix/store/8ckwmk5ws5l94mzmqxf3xm6081alz69s-r-RPostgres-1.1.1.drv'...
+...
+* installing *source* package 'RPostgres' ...
+** package 'RPostgres' successfully unpacked and MD5 sums checked
+Using PKG_CFLAGS=
+Using PKG_LIBS=-lpq
+------------------------- ANTICONF ERROR ---------------------------
+Configuration failed because libpq was not found. Try installing:
+ * deb: libpq-dev (Debian, Ubuntu, etc)
+ * rpm: postgresql-devel (Fedora, EPEL)
+ * rpm: postgreql8-devel, psstgresql92-devel, postgresql93-devel, or postgresql94-devel (Amazon Linux)
+ * csw: postgresql_dev (Solaris)
+ * brew: libpq (OSX)
+If libpq is already installed, check that either:
+(i)  'pkg-config' is in your PATH AND PKG_CONFIG_PATH contains
+     a libpq.pc file; or
+(ii) 'pg_config' is in your PATH.
+```
+I tried adding `postgresql.lib`, `pkg-config`, and `libpqxx` (only because I didn't find a `libpq` package) to the buildInputs (individually and in combination), but none made any difference.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.0-33-generic, Ubuntu, 18.04.1 LTS (Bionic Beaver)`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0`
+ - channels(ivan): `"nixos-18.09pre143771.a8c71037e04, nixpkgs-18.09pre145919.adbd3ead271"`
+ - nixpkgs: `/home/ivan/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46208
