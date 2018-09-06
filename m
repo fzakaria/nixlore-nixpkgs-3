@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: 0.2.0.995 -> 0.2.0.1120
-Date: Thu, 06 Sep 2018 18:59:00 +0000
-Message-ID: <46185.c419205366@nixpkgs.nixlore.dev>
-In-Reply-To: <46185@nixpkgs.nixlore.dev>
-References: <46185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snd: 18.6 -> 18.7
+Date: Thu, 06 Sep 2018 18:59:36 +0000
+Message-ID: <46184.c419205541@nixpkgs.nixlore.dev>
+In-Reply-To: <46184@nixpkgs.nixlore.dev>
+References: <46184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46185#issuecomment-419205366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46184#issuecomment-419205541
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46185&attempt_id=41befd7a-01a1-4f2a-a0a0-4205de98e8c4)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46184&attempt_id=4d5a04bb-53e6-4ae4-959d-6f9ff1057022)
 
-Attempted: radarr
+Attempted: snd
 
 Partial log (click to expand)
 ```
-patching script interpreter paths in /nix/store/a0yvgnj1c8wgp8y6mf3rhd8yl54mxvhv-radarr-0.2.0.1120
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/gpy3r9ss5ngfkib8ylx7jzgahq7m0x5b-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-/nix/store/a0yvgnj1c8wgp8y6mf3rhd8yl54mxvhv-radarr-0.2.0.1120
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/dza7f9w0yrdgmvdsqz5bbrpwfrxli569-snd-18.7
+shrinking /nix/store/dza7f9w0yrdgmvdsqz5bbrpwfrxli569-snd-18.7/bin/snd
+gzipping man pages under /nix/store/dza7f9w0yrdgmvdsqz5bbrpwfrxli569-snd-18.7/share/man/
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/dza7f9w0yrdgmvdsqz5bbrpwfrxli569-snd-18.7/bin
+patching script interpreter paths in /nix/store/dza7f9w0yrdgmvdsqz5bbrpwfrxli569-snd-18.7
+checking for references to /build in /nix/store/dza7f9w0yrdgmvdsqz5bbrpwfrxli569-snd-18.7...
+/nix/store/dza7f9w0yrdgmvdsqz5bbrpwfrxli569-snd-18.7
 ```
