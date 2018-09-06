@@ -1,36 +1,31 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] phrasendrescher: fix 1.2.2c
-Date: Thu, 06 Sep 2018 21:54:16 +0000
-Message-ID: <46215.patch.297677c66624@nixpkgs.nixlore.dev>
-In-Reply-To: <46215@nixpkgs.nixlore.dev>
-References: <46215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmd: 6.5.0 -> 6.7.0
+Date: Thu, 06 Sep 2018 21:56:14 +0000
+Message-ID: <46213.c419254215@nixpkgs.nixlore.dev>
+In-Reply-To: <46213@nixpkgs.nixlore.dev>
+References: <46213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46215/commits/297677c66624dd4fc899772441aebf9ea729df92
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46213#issuecomment-419254215
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/phrasendrescher/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46213&attempt_id=0ea46601-2030-49c9-80ba-072890184df4)
 
-diff --git a/pkgs/tools/security/phrasendrescher/default.nix b/pkgs/tools/security/phrasendrescher/default.nix
-index 7fe5e04660bf..93dc75c1f32d 100644
---- a/pkgs/tools/security/phrasendrescher/default.nix
-+++ b/pkgs/tools/security/phrasendrescher/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "phrasendrescher";
--  version = "1.2.2b";
-+  version = "1.2.2c";
- 
-   src = fetchurl {
-     url = "http://leidecker.info/projects/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "0anlnjjw8wmvcsbz53xhlq2fna9hfdglmmrvr7granf0ga0r784j";
-+    sha256 = "18vg6h294219v14x5zqm8ddmq5amxlbz7pw81lcmpz8v678kwyph";
-   };
- 
-   postPatch = ''
+Attempted: pmd
+
+Partial log (click to expand)
+```
+no Makefile, doing nothing
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/6aslmn49p6mjbfs8k537zryljh31y74h-pmd-6.7.0
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/6aslmn49p6mjbfs8k537zryljh31y74h-pmd-6.7.0/lib  /nix/store/6aslmn49p6mjbfs8k537zryljh31y74h-pmd-6.7.0/bin
+patching script interpreter paths in /nix/store/6aslmn49p6mjbfs8k537zryljh31y74h-pmd-6.7.0
+/nix/store/6aslmn49p6mjbfs8k537zryljh31y74h-pmd-6.7.0/bin/run.sh: interpreter directive changed from "/bin/bash" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/6aslmn49p6mjbfs8k537zryljh31y74h-pmd-6.7.0...
+/nix/store/6aslmn49p6mjbfs8k537zryljh31y74h-pmd-6.7.0
+```
