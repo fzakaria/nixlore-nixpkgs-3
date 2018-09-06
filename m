@@ -1,17 +1,23 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/kubernetes: Module refactor
-Date: Thu, 06 Sep 2018 02:45:18 +0000
-Message-ID: <45670.c418945936@nixpkgs.nixlore.dev>
-In-Reply-To: <45670@nixpkgs.nixlore.dev>
-References: <45670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] khal: add zsh completion
+Date: Thu, 06 Sep 2018 03:10:59 +0000
+Message-ID: <46034.rc215483752@nixpkgs.nixlore.dev>
+In-Reply-To: <46034.rc215355018@nixpkgs.nixlore.dev>
+References: <46034@nixpkgs.nixlore.dev> <46034.rc215355018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45670#issuecomment-418945936
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46034#discussion_r215483752
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One thing I noticed: `kube-dns` fails to start up on a single node cluster, for me, until I disable the firewall (`netwoking.firewall.enable = false`).
+> diff --git a/pkgs/applications/misc/khal/default.nix b/pkgs/applications/misc/khal/default.nix
+> @@ -46,6 +46,10 @@ in with python.pkgs; buildPythonApplication rec {
+>    nativeBuildInputs = [ setuptools_scm pkgs.glibcLocales ];
+>    checkInputs = [ pytest ];
+>  
+> +  postInstall = ''
+> +    install -D misc/__khal $out/share/zsh/site-functions/__khal
 
-Should the module do this, or open the appropriate port(s)?
+I think so, at least it gets picked up by zsh, I suppose it just needs to start with _ .
