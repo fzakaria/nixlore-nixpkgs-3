@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/weechat: add module
-Date: Thu, 06 Sep 2018 22:08:10 +0000
-Message-ID: <45728.rc215793755@nixpkgs.nixlore.dev>
+Date: Thu, 06 Sep 2018 22:16:51 +0000
+Message-ID: <45728.rc215795467@nixpkgs.nixlore.dev>
 In-Reply-To: <45728.rc215763666@nixpkgs.nixlore.dev>
 References: <45728@nixpkgs.nixlore.dev> <45728.rc215763666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45728#discussion_r215793755
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45728#discussion_r215795467
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # check if $@ contains a `--run-command` option. If so,
 > +      # it will be merged with the `init' property from `weechat.override'.
 
-ah dammit, `src/core/weechat.c` contains some conflicts as well. But I'll think about this tomorrow, I'll catch some sleep now :)
+No need to spend too much time on this then. We just need to make sure that the code doesn't stay around forever and for that the comment should be enough.
