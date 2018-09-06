@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bintools-wrapper, cc-wrapper: infer propagateDoc automatically
-Date: Thu, 06 Sep 2018 12:32:27 +0000
-Message-ID: <46119.c419076040@nixpkgs.nixlore.dev>
-In-Reply-To: <46119@nixpkgs.nixlore.dev>
-References: <46119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kops: 1.9.0 -> 1.10.0
+Date: Thu, 06 Sep 2018 12:44:39 +0000
+Message-ID: <46143.merged.1536237879@nixpkgs.nixlore.dev>
+In-Reply-To: <46143@nixpkgs.nixlore.dev>
+References: <46143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46119#issuecomment-419076040
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46143
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46119&attempt_id=2b313deb-2a54-43a1-af05-08cc1e9623d2)
-
-Attempted: stdenv
-
-Partial log (click to expand)
-```
-/nix/store/i6vl5lwlz5jbkg4r6p340dwmj6fha3xq-stdenv-linux
-```
+Merged into master as 5574b6a152b1b3ae5f93ba37c4ffd1981f62bf5a.
