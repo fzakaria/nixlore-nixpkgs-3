@@ -1,22 +1,34 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cryptsetup: revert last update
-Date: Thu, 06 Sep 2018 14:59:38 +0000
-Message-ID: <46151.rc215659554@nixpkgs.nixlore.dev>
-In-Reply-To: <46151.rc215642536@nixpkgs.nixlore.dev>
-References: <46151@nixpkgs.nixlore.dev> <46151.rc215642536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gildas: 20180801_a -> 20180901_a
+Date: Thu, 06 Sep 2018 15:00:07 +0000
+Message-ID: <46159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46151#discussion_r215659554
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46159
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/cryptsetup/default.nix b/pkgs/os-specific/linux/cryptsetup/default.nix
-> @@ -38,6 +38,8 @@ stdenv.mkDerivation rec {
->    buildInputs = [ lvm2 json_c openssl libuuid popt ]
->      ++ stdenv.lib.optional enablePython python2;
->  
-> +  doCheck = true;
+###### Motivation for this change
 
-It fails most "compat" tests with some strange "file not found" errors. It might be just a bug in the tests, but I would feel uneasy running `cryptsetup` that could break something that is "compat".
+Update gildas to the latest upstream version.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46159
+base-commit: 3aa413e08cfb9548bf05555a4dd84c0a667d3f85
