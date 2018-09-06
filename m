@@ -1,38 +1,33 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "ysndr" <ysndr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc: Add changelog entry for new definition of `system` and `stdenv.system`
-Date: Thu, 06 Sep 2018 12:53:11 +0000
-Message-ID: <46149.patch.8ae27030aa49@nixpkgs.nixlore.dev>
-In-Reply-To: <46149@nixpkgs.nixlore.dev>
-References: <46149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix: Build solaar with pythonPackages
+Date: Thu, 06 Sep 2018 12:53:44 +0000
+Message-ID: <46150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46149/commits/8ae27030aa4989d42f9335d4b80a5a4d3d6d039c
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46150
+X-GitHub-Login: ysndr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the previous commit for details.
----
- nixos/doc/manual/release-notes/rl-1809.xml | 8 ++++++++
- 1 file changed, 8 insertions(+)
+###### Motivation for this change
+Python34Packags led into build errors with pytest when trying to install solaar, changing to pythonPackages solved this.
 
-diff --git a/nixos/doc/manual/release-notes/rl-1809.xml b/nixos/doc/manual/release-notes/rl-1809.xml
-index 421208ec0f8c..be225f18c24e 100644
---- a/nixos/doc/manual/release-notes/rl-1809.xml
-+++ b/nixos/doc/manual/release-notes/rl-1809.xml
-@@ -283,6 +283,14 @@ $ nix-instantiate -E '(import &lt;nixpkgsunstable&gt; {}).gitFull'
-       from your config without any issues.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+      <literal>stdenv.system</literal> and <literal>system</literal> in nixpkgs now refer to the host platform instead of the build platform.
-+      For native builds this is not change, let alone a breaking one.
-+      For cross builds, it is a breaking change, and <literal>stdenv.buildPlatform.system</literal> can be used instead for the old behavior.
-+      They should be using that anyways for clarity.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46150
+base-commit: 5574b6a152b1b3ae5f93ba37c4ffd1981f62bf5a
