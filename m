@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmd: 6.5.0 -> 6.7.0
-Date: Thu, 06 Sep 2018 21:57:32 +0000
-Message-ID: <46213.c419254511@nixpkgs.nixlore.dev>
-In-Reply-To: <46213@nixpkgs.nixlore.dev>
-References: <46213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] phrasendrescher: 1.0 -> 1.2.2c
+Date: Thu, 06 Sep 2018 22:05:40 +0000
+Message-ID: <46215.c419256476@nixpkgs.nixlore.dev>
+In-Reply-To: <46215@nixpkgs.nixlore.dev>
+References: <46215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46213#issuecomment-419254511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46215#issuecomment-419256476
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46213&attempt_id=19c1af57-2c9b-4713-a93d-0ca6c80b7694)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46215&attempt_id=2a212512-97c8-4004-a7ea-fcfc102c850d)
 
-Attempted: pmd
+Attempted: phrasendrescher
 
 Partial log (click to expand)
 ```
-no configure script, doing nothing
-building
-no Makefile, doing nothing
-installing
+make[1]: Leaving directory '/build/phrasendrescher-1.2.2b'
 post-installation fixup
-strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zkpqx55bsyvk8idwwfdlrsadn3ll8a4n-pmd-6.7.0/lib  /nix/store/zkpqx55bsyvk8idwwfdlrsadn3ll8a4n-pmd-6.7.0/bin
-patching script interpreter paths in /nix/store/zkpqx55bsyvk8idwwfdlrsadn3ll8a4n-pmd-6.7.0
-/nix/store/zkpqx55bsyvk8idwwfdlrsadn3ll8a4n-pmd-6.7.0/bin/run.sh: interpreter directive changed from "/bin/bash" to "/nix/store/cblfnvb5rmhd2z231mqasn0brzh1hhv4-bash-4.4-p23/bin/bash"
-/nix/store/zkpqx55bsyvk8idwwfdlrsadn3ll8a4n-pmd-6.7.0
+shrinking RPATHs of ELF executables and libraries in /nix/store/2dzzjx5fkh6cd1gg81gg286zj03w9hq5-phrasendrescher-1.2.2b
+shrinking /nix/store/2dzzjx5fkh6cd1gg81gg286zj03w9hq5-phrasendrescher-1.2.2b/bin/pd
+gzipping man pages under /nix/store/2dzzjx5fkh6cd1gg81gg286zj03w9hq5-phrasendrescher-1.2.2b/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/2dzzjx5fkh6cd1gg81gg286zj03w9hq5-phrasendrescher-1.2.2b/bin
+patching script interpreter paths in /nix/store/2dzzjx5fkh6cd1gg81gg286zj03w9hq5-phrasendrescher-1.2.2b
+checking for references to /build in /nix/store/2dzzjx5fkh6cd1gg81gg286zj03w9hq5-phrasendrescher-1.2.2b...
+/nix/store/2dzzjx5fkh6cd1gg81gg286zj03w9hq5-phrasendrescher-1.2.2b
 ```
