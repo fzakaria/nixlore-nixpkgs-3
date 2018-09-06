@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openimageio: 1.8.9 -> 1.8.14
-Date: Thu, 06 Sep 2018 23:35:12 +0000
-Message-ID: <46232.c419274585@nixpkgs.nixlore.dev>
-In-Reply-To: <46232@nixpkgs.nixlore.dev>
-References: <46232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libngspice: 26 -> 28
+Date: Thu, 06 Sep 2018 23:43:08 +0000
+Message-ID: <46225.c419275888@nixpkgs.nixlore.dev>
+In-Reply-To: <46225@nixpkgs.nixlore.dev>
+References: <46225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46232#issuecomment-419274585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46225#issuecomment-419275888
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46232&attempt_id=d48985e5-c35f-43c9-affc-40775d8d914d)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46225&attempt_id=a65ced95-fcea-42c4-a80c-2428bed816a9)
 
-Attempted: openimageio
+Attempted: libngspice
 
 Partial log (click to expand)
 ```
-  CMake will not be able to correctly generate this project.
-Call Stack (most recent call first):
-  CMakeLists.txt:3 (project)
-
-
--- Configuring incomplete, errors occurred!
-See also "/tmp/nix-build-openimageio-1.8.14.drv-0/source/build/CMakeFiles/CMakeOutput.log".
-See also "/tmp/nix-build-openimageio-1.8.14.drv-0/source/build/CMakeFiles/CMakeError.log".
-builder for '/nix/store/2rl273xl1474dx0zpbs7k5kk38ag1vr2-openimageio-1.8.14.drv' failed with exit code 1
-error: build of '/nix/store/2rl273xl1474dx0zpbs7k5kk38ag1vr2-openimageio-1.8.14.drv' failed
+shrinking /nix/store/j44mi7vlmh0zb0hkhkjqrhiyk0v6b78y-libngspice-28/lib/ngspice/xtradev.cm
+shrinking /nix/store/j44mi7vlmh0zb0hkhkjqrhiyk0v6b78y-libngspice-28/lib/ngspice/analog.cm
+shrinking /nix/store/j44mi7vlmh0zb0hkhkjqrhiyk0v6b78y-libngspice-28/lib/ngspice/digital.cm
+shrinking /nix/store/j44mi7vlmh0zb0hkhkjqrhiyk0v6b78y-libngspice-28/lib/ngspice/spice2poly.cm
+shrinking /nix/store/j44mi7vlmh0zb0hkhkjqrhiyk0v6b78y-libngspice-28/bin/cmpp
+gzipping man pages under /nix/store/j44mi7vlmh0zb0hkhkjqrhiyk0v6b78y-libngspice-28/share/man/
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/j44mi7vlmh0zb0hkhkjqrhiyk0v6b78y-libngspice-28/lib  /nix/store/j44mi7vlmh0zb0hkhkjqrhiyk0v6b78y-libngspice-28/bin
+patching script interpreter paths in /nix/store/j44mi7vlmh0zb0hkhkjqrhiyk0v6b78y-libngspice-28
+checking for references to /build in /nix/store/j44mi7vlmh0zb0hkhkjqrhiyk0v6b78y-libngspice-28...
 ```
