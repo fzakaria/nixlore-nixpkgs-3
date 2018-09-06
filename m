@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.re: 1.7.3 -> 1.8.0
-Date: Thu, 06 Sep 2018 06:50:52 +0000
-Message-ID: <46135.c418984602@nixpkgs.nixlore.dev>
-In-Reply-To: <46135@nixpkgs.nixlore.dev>
-References: <46135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] haskellPackages.tensorflow-mnist-input-data: fetch
+Date: Thu, 06 Sep 2018 07:06:28 +0000
+Message-ID: <46103.c418988135@nixpkgs.nixlore.dev>
+In-Reply-To: <46103@nixpkgs.nixlore.dev>
+References: <46103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46135#issuecomment-418984602
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46103#issuecomment-418988135
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46135&attempt_id=9a6e6a1b-d6ab-44e3-a9d6-66d7c5b51fa9)
+I've now made these changes in this PR. I also reverted my `libtensorflow: 1.9 -> 1.10` upgrade since that broke the Haskell tensorflow packages and `libtensorflow` is only used by the Haskell packages so this revert doesn't break anything else.
 
-Attempted: ocamlPackages.re
+I also removed the tensorflow packages from `dont-distribute-packages` so they will be build on Hydra again after the next `hackage2nix` run.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/92jy4ccqyc91x5n2wv3l2kr488jsj35j-ocaml4.06.1-re-1.8.0/lib/ocaml/4.06.1/site-lib/re/pcre/re_pcre.cmxs
-shrinking /nix/store/92jy4ccqyc91x5n2wv3l2kr488jsj35j-ocaml4.06.1-re-1.8.0/lib/ocaml/4.06.1/site-lib/re/perl/re_perl.cmxs
-shrinking /nix/store/92jy4ccqyc91x5n2wv3l2kr488jsj35j-ocaml4.06.1-re-1.8.0/lib/ocaml/4.06.1/site-lib/re/re.cmxs
-shrinking /nix/store/92jy4ccqyc91x5n2wv3l2kr488jsj35j-ocaml4.06.1-re-1.8.0/lib/ocaml/4.06.1/site-lib/re/emacs/re_emacs.cmxs
-shrinking /nix/store/92jy4ccqyc91x5n2wv3l2kr488jsj35j-ocaml4.06.1-re-1.8.0/lib/ocaml/4.06.1/site-lib/re/str/re_str.cmxs
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/92jy4ccqyc91x5n2wv3l2kr488jsj35j-ocaml4.06.1-re-1.8.0/lib
-patching script interpreter paths in /nix/store/92jy4ccqyc91x5n2wv3l2kr488jsj35j-ocaml4.06.1-re-1.8.0
-checking for references to /build in /nix/store/92jy4ccqyc91x5n2wv3l2kr488jsj35j-ocaml4.06.1-re-1.8.0...
-/nix/store/92jy4ccqyc91x5n2wv3l2kr488jsj35j-ocaml4.06.1-re-1.8.0
-```
+@GrahamcOfBorg build haskellPackages.tensorflow-mnist
