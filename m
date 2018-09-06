@@ -1,15 +1,31 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox, firefox-bin: 61.0.2 -> 62.0, firefox-esr: 60.1.0esr -> 60.2.0esr, remove 52.9.0esr [Critical security fixes]
-Date: Thu, 06 Sep 2018 23:16:21 +0000
-Message-ID: <46157.c419271548@nixpkgs.nixlore.dev>
-In-Reply-To: <46157@nixpkgs.nixlore.dev>
-References: <46157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oniguruma: 6.8.2 -> 6.9.0
+Date: Thu, 06 Sep 2018 23:17:38 +0000
+Message-ID: <46228.c419271767@nixpkgs.nixlore.dev>
+In-Reply-To: <46228@nixpkgs.nixlore.dev>
+References: <46228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46157#issuecomment-419271548
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46228#issuecomment-419271767
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marked 52.9.0 as insecure https://github.com/NixOS/nixpkgs/pull/45787#issuecomment-419228713 .
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46228&attempt_id=05971947-f5bc-4fda-80ad-005b9b988610)
+
+Attempted: oniguruma
+
+Partial log (click to expand)
+```
+-- Installing: /nix/store/d8m2jafpjk2xi4qqjixdw5rx5r3g1n0v-onig-6.9.0/share/onig/README.md
+-- Installing: /nix/store/d8m2jafpjk2xi4qqjixdw5rx5r3g1n0v-onig-6.9.0/lib/pkgconfig/oniguruma.pc
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/d8m2jafpjk2xi4qqjixdw5rx5r3g1n0v-onig-6.9.0
+shrinking /nix/store/d8m2jafpjk2xi4qqjixdw5rx5r3g1n0v-onig-6.9.0/lib/libonig.so
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/d8m2jafpjk2xi4qqjixdw5rx5r3g1n0v-onig-6.9.0/lib
+patching script interpreter paths in /nix/store/d8m2jafpjk2xi4qqjixdw5rx5r3g1n0v-onig-6.9.0
+checking for references to /build in /nix/store/d8m2jafpjk2xi4qqjixdw5rx5r3g1n0v-onig-6.9.0...
+/nix/store/d8m2jafpjk2xi4qqjixdw5rx5r3g1n0v-onig-6.9.0
+```
