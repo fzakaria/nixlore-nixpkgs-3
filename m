@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilix: 1.8.3 -> 1.8.5
-Date: Thu, 06 Sep 2018 18:33:43 +0000
-Message-ID: <46180.c419197388@nixpkgs.nixlore.dev>
-In-Reply-To: <46180@nixpkgs.nixlore.dev>
-References: <46180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 8.1.0146 -> 8.1.0348
+Date: Thu, 06 Sep 2018 18:35:29 +0000
+Message-ID: <46181.c419197940@nixpkgs.nixlore.dev>
+In-Reply-To: <46181@nixpkgs.nixlore.dev>
+References: <46181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46180#issuecomment-419197388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46181#issuecomment-419197940
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46180&attempt_id=24caa579-a90d-4e85-8b7c-9854c22e3627)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46181&attempt_id=c1569b55-fb97-4fef-b23d-20b8ed4748bf)
 
-Attempted: tilix
+Attempted: vim
 
 Partial log (click to expand)
 ```
-Wrapping program /nix/store/bv5az7nyd7860ys9rsmwd2wxl19kxwi8-tilix-1.8.5/bin/tilix
-Wrapping program /nix/store/bv5az7nyd7860ys9rsmwd2wxl19kxwi8-tilix-1.8.5/bin/.tilix-wrapped
-shrinking RPATHs of ELF executables and libraries in /nix/store/bv5az7nyd7860ys9rsmwd2wxl19kxwi8-tilix-1.8.5
-shrinking /nix/store/bv5az7nyd7860ys9rsmwd2wxl19kxwi8-tilix-1.8.5/bin/..tilix-wrapped-wrapped
-gzipping man pages under /nix/store/bv5az7nyd7860ys9rsmwd2wxl19kxwi8-tilix-1.8.5/share/man/
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/bv5az7nyd7860ys9rsmwd2wxl19kxwi8-tilix-1.8.5/bin
-patching script interpreter paths in /nix/store/bv5az7nyd7860ys9rsmwd2wxl19kxwi8-tilix-1.8.5
-checking for references to /build in /nix/store/bv5az7nyd7860ys9rsmwd2wxl19kxwi8-tilix-1.8.5...
-/nix/store/bv5az7nyd7860ys9rsmwd2wxl19kxwi8-tilix-1.8.5
+stripping (with command strip and flags -S) in /nix/store/7za8b2w2r5p0dwpv23x7cak7xhc6jarc-vim-8.1.0348/bin
+patching script interpreter paths in /nix/store/7za8b2w2r5p0dwpv23x7cak7xhc6jarc-vim-8.1.0348
+/nix/store/7za8b2w2r5p0dwpv23x7cak7xhc6jarc-vim-8.1.0348/bin/vimtutor: interpreter directive changed from " /bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+/nix/store/7za8b2w2r5p0dwpv23x7cak7xhc6jarc-vim-8.1.0348/share/vim/vim81/tools/ref: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+/nix/store/7za8b2w2r5p0dwpv23x7cak7xhc6jarc-vim-8.1.0348/share/vim/vim81/tools/vimm: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+/nix/store/7za8b2w2r5p0dwpv23x7cak7xhc6jarc-vim-8.1.0348/share/vim/vim81/tools/vimspell.sh: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+basename: invalid option -- 'w'
+Try 'basename --help' for more information.
+/nix/store/7za8b2w2r5p0dwpv23x7cak7xhc6jarc-vim-8.1.0348/share/vim/vim81/macros/less.sh: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/7za8b2w2r5p0dwpv23x7cak7xhc6jarc-vim-8.1.0348...
 ```
