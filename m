@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papirus-icon-theme: 20180401 -> 20180816
-Date: Thu, 06 Sep 2018 23:28:11 +0000
-Message-ID: <46230.c419273515@nixpkgs.nixlore.dev>
-In-Reply-To: <46230@nixpkgs.nixlore.dev>
-References: <46230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: 8.1.1 -> 8.2, rework debug-info-from-env
+Date: Thu, 06 Sep 2018 23:30:44 +0000
+Message-ID: <46229.c419273898@nixpkgs.nixlore.dev>
+In-Reply-To: <46229@nixpkgs.nixlore.dev>
+References: <46229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46230#issuecomment-419273515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46229#issuecomment-419273898
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46230&attempt_id=de61f68f-b59e-44e9-ac57-6684d7761352)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46229&attempt_id=0f54dd47-0783-4d41-a18c-3cabc7788a24)
 
-Attempted: papirus-icon-theme
+Attempted: gdb
 
 Partial log (click to expand)
 ```
-trying https://github.com/PapirusDevelopmentTeam/papirus-icon-theme/archive/20180816.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   151    0   151    0     0    274      0 --:--:-- --:--:-- --:--:--   274
-100 16.0M  100 16.0M    0     0  6512k      0  0:00:02  0:00:02 --:--:-- 12.7M
-unpacking source archive /private/tmp/nix-build-source.drv-0/20180816.tar.gz
-fixed-output derivation produced path '/nix/store/ghaqy4g968rkgws72xwwsa8aj13rcnkg-source' with sha256 hash '05kxgny9p6sdh2i0f36s6v6cawfmk7i8qjxych4z0sin7ancr4bm' instead of the expected hash '0rmf5hvp6711pyqdq5sdxkrjr21nbk6113r4a7d8735ynvm8znkk'
-copying path '/nix/store/iqhfysn7yldnpii012ni8fs788pz8fcb-gtk+3-3.22.30-dev' from 'https://cache.nixos.org'...
-cannot build derivation '/nix/store/adc1xi8dll917gj0y3hz5rimq4skfp04-papirus-icon-theme-20180816.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/adc1xi8dll917gj0y3hz5rimq4skfp04-papirus-icon-theme-20180816.drv' failed
+shrinking /nix/store/k6j8pasn78ahp5qgacvg6i8g4yl7pqqx-gdb-8.2/bin/gdb
+shrinking /nix/store/k6j8pasn78ahp5qgacvg6i8g4yl7pqqx-gdb-8.2/bin/run
+gzipping man pages under /nix/store/k6j8pasn78ahp5qgacvg6i8g4yl7pqqx-gdb-8.2/share/man/
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/k6j8pasn78ahp5qgacvg6i8g4yl7pqqx-gdb-8.2/lib  /nix/store/k6j8pasn78ahp5qgacvg6i8g4yl7pqqx-gdb-8.2/bin
+patching script interpreter paths in /nix/store/k6j8pasn78ahp5qgacvg6i8g4yl7pqqx-gdb-8.2
+/nix/store/k6j8pasn78ahp5qgacvg6i8g4yl7pqqx-gdb-8.2/bin/gdb-add-index: interpreter directive changed from " /bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
+/nix/store/k6j8pasn78ahp5qgacvg6i8g4yl7pqqx-gdb-8.2/bin/gcore: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/k6j8pasn78ahp5qgacvg6i8g4yl7pqqx-gdb-8.2...
+/nix/store/k6j8pasn78ahp5qgacvg6i8g4yl7pqqx-gdb-8.2
 ```
