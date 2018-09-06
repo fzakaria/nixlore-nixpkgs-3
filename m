@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rosegarden: 17.12.1 -> 18.06
-Date: Thu, 06 Sep 2018 19:22:22 +0000
-Message-ID: <46188.c419211782@nixpkgs.nixlore.dev>
-In-Reply-To: <46188@nixpkgs.nixlore.dev>
-References: <46188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.locustio: 0.8.1 -> 0.9.0
+Date: Thu, 06 Sep 2018 19:25:35 +0000
+Message-ID: <46191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46188#issuecomment-419211782
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46191
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46188&attempt_id=95a8b169-de6e-4788-b47a-015dbc6e0b1f)
+Fixing build issue. Additionally fetching from github becuase pypi
+packge does not come with README which is a buildtime dependency.
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: rosegarden
+###### Motivation for this change
 
-Partial log (click to expand)
-```
+18.09 Zero Hydra Failures #45960
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+###### Things done
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
+---
 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46191
+base-commit: 56a605c8b9bce331bd562778b8f56cd957a8c90f
