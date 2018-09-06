@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages: cleanup gmpy[2], add phe
-Date: Thu, 06 Sep 2018 08:31:57 +0000
-Message-ID: <46126.merged.1536222717@nixpkgs.nixlore.dev>
-In-Reply-To: <46126@nixpkgs.nixlore.dev>
-References: <46126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pymatgen: 2018.8.10 -> 2018.9.1
+Date: Thu, 06 Sep 2018 08:55:19 +0000
+Message-ID: <46132.merged.1536224119@nixpkgs.nixlore.dev>
+In-Reply-To: <46132@nixpkgs.nixlore.dev>
+References: <46132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46126
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46132
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a59f244b2c063fb85b2483651da68168803b1072.
+Merged into master as 9a585658e2a1cd35e433fc896984cb0169041056.
