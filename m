@@ -1,26 +1,31 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cryptsetup: revert last update
-Date: Thu, 06 Sep 2018 15:55:15 +0000
-Message-ID: <46151.rc215681359@nixpkgs.nixlore.dev>
-In-Reply-To: <46151.rc215642536@nixpkgs.nixlore.dev>
-References: <46151@nixpkgs.nixlore.dev> <46151.rc215642536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Backport haskell backpack and profiling fixes
+Date: Thu, 06 Sep 2018 15:56:56 +0000
+Message-ID: <46163.c419147783@nixpkgs.nixlore.dev>
+In-Reply-To: <46163@nixpkgs.nixlore.dev>
+References: <46163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46151#discussion_r215681359
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46163#issuecomment-419147783
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/cryptsetup/default.nix b/pkgs/os-specific/linux/cryptsetup/default.nix
-> @@ -38,6 +38,8 @@ stdenv.mkDerivation rec {
->    buildInputs = [ lvm2 json_c openssl libuuid popt ]
->      ++ stdenv.lib.optional enablePython python2;
->  
-> +  doCheck = true;
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46163&attempt_id=5d035d79-65bb-4e36-b387-ee9ba81418b8)
 
-Your log has
+The following builds were skipped because they don't evaluate on aarch64-linux: ghc, haskell.compiler.ghc861
 
-> Nfs? I'm not going to run blockwise tests on this.
+Partial log (click to expand)
+```
 
-so this test is skipped on your machine for some reason.
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
