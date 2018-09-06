@@ -1,31 +1,91 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] kodiPlugins.steam-launcher: fix what is clearly a bug
-Date: Thu, 06 Sep 2018 19:48:57 +0000
-Message-ID: <46196.patch.574f2a33c05c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] kodi: wrapper: simplify
+Date: Thu, 06 Sep 2018 19:48:58 +0000
+Message-ID: <46196.patch.88d69df250a5@nixpkgs.nixlore.dev>
 In-Reply-To: <46196@nixpkgs.nixlore.dev>
 References: <46196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46196/commits/574f2a33c05ccfebe125229468a8540713f6d33b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46196/commits/88d69df250a546952666ead4068d400446cfec84
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/kodi/plugins.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/video/kodi/wrapper.nix | 58 ++++++------------------
+ 1 file changed, 14 insertions(+), 44 deletions(-)
 
-diff --git a/pkgs/applications/video/kodi/plugins.nix b/pkgs/applications/video/kodi/plugins.nix
-index 5a0583202e6d..2ba23e72a2ed 100644
---- a/pkgs/applications/video/kodi/plugins.nix
-+++ b/pkgs/applications/video/kodi/plugins.nix
-@@ -246,7 +246,7 @@ rec {
-       maintainers = with maintainers; [ edwtjo ];
-     };
-   }).override {
--    propagatedBuildinputs = [ steam ];
-+    propagatedBuildInputs = [ steam ];
-   };
+diff --git a/pkgs/applications/video/kodi/wrapper.nix b/pkgs/applications/video/kodi/wrapper.nix
+index e6d3fbb090fc..27a7a9d34662 100644
+--- a/pkgs/applications/video/kodi/wrapper.nix
++++ b/pkgs/applications/video/kodi/wrapper.nix
+@@ -1,54 +1,24 @@
+-{ stdenv, lib, makeWrapper, kodi, plugins }:
++{ stdenv, lib, makeWrapper, buildEnv, kodi, plugins }:
  
-   pdfreader = mkKodiPlugin rec {
+-let
++buildEnv {
++  name = "kodi-with-plugins-${(builtins.parseDrvName kodi.name).version}";
+ 
+-  p = builtins.parseDrvName kodi.name;
+-
+-in
+-
+-stdenv.mkDerivation {
+-
+-  name = "kodi-" + p.version;
+-  version = p.version;
++  paths = [ kodi ] ++ plugins;
++  pathsToLink = [ "/share" ];
+ 
+   buildInputs = [ makeWrapper ];
+ 
+-  buildCommand = ''
+-    mkdir -p $out/share/kodi/addons
+-    ${stdenv.lib.concatMapStrings
+-        (plugin: "ln -s ${plugin.out
+-                            + plugin.kodiPlugin
+-                            + "/" + plugin.namespace
+-                          } $out/share/kodi/addons/.;") plugins}
+-    $(for plugin in ${kodi}/share/kodi/addons/*
+-    do
+-      $(ln -s $plugin/ $out/share/kodi/addons/.)
+-    done)
+-    $(for share in ${kodi}/share/kodi/*
+-    do
+-      $(ln -s $share $out/share/kodi/.)
+-    done)
+-    $(for passthrough in icons xsessions applications
++  postBuild = ''
++    mkdir $out/bin
++    for exe in kodi{,-standalone}
+     do
+-      ln -s ${kodi}/share/$passthrough $out/share/
+-    done)
+-    $(for exe in kodi{,-standalone}
+-    do
+-    makeWrapper ${kodi}/bin/$exe $out/bin/$exe \
+-      --prefix KODI_HOME : $out/share/kodi;
+-    done)
++      makeWrapper ${kodi}/bin/$exe $out/bin/$exe \
++        --prefix KODI_HOME : $out/share/kodi
++    done
+   '';
+ 
+-  preferLocalBuild = true;
+-
+-  meta = with kodi.meta; {
+-    inherit license homepage;
+-    description = description
+-                + " (with plugins: "
+-                + lib.concatStrings (lib.intersperse ", " (map (x: ""+x.name) plugins))
+-                + ")";
+-
+-    platforms = stdenv.lib.platforms.linux;
++  meta = kodi.meta // {
++    description = kodi.meta.description
++                + " (with plugins: ${lib.concatMapStringsSep ", " (x: x.name) plugins})";
+   };
+-
+ }
