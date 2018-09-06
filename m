@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uftp: 4.9.7 -> 4.9.8
-Date: Thu, 06 Sep 2018 18:08:31 +0000
-Message-ID: <46175.c419189590@nixpkgs.nixlore.dev>
-In-Reply-To: <46175@nixpkgs.nixlore.dev>
-References: <46175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] star: 2.6.0c -> 2.6.1a
+Date: Thu, 06 Sep 2018 18:08:41 +0000
+Message-ID: <46176.c419189638@nixpkgs.nixlore.dev>
+In-Reply-To: <46176@nixpkgs.nixlore.dev>
+References: <46176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46175#issuecomment-419189590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46176#issuecomment-419189638
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46175&attempt_id=797da436-0fb2-47a3-ac41-763c6d175803)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46176&attempt_id=948ed034-cacb-4371-972c-ff9a1f0230e3)
 
-Attempted: uftp
+The following builds were skipped because they don't evaluate on x86_64-darwin: star
 
 Partial log (click to expand)
 ```
-clang  -g -Wall -DHAS_GETIFADDRS   -o uftp_keymgt uftp_keymgt.o uftp_common.o encrypt_openssl.o -lc -lm -lcrypto
-installing
-post-installation fixup
-strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ip95317zbigz0aiwkww1bbmah26ndy3k-uftp-4.9.8/bin
-patching script interpreter paths in /nix/store/ip95317zbigz0aiwkww1bbmah26ndy3k-uftp-4.9.8
-gzipping man pages under /nix/store/xkhwg71x3ar0fzah26zkqwhnkx5ibkrq-uftp-4.9.8-man/share/man/
-strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/xkhwg71x3ar0fzah26zkqwhnkx5ibkrq-uftp-4.9.8-man
-/nix/store/ip95317zbigz0aiwkww1bbmah26ndy3k-uftp-4.9.8
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
