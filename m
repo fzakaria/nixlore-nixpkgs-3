@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper, bintools-wrapper: simply symlink man and info outputs
-Date: Thu, 06 Sep 2018 16:49:49 +0000
-Message-ID: <46115.c419164620@nixpkgs.nixlore.dev>
-In-Reply-To: <46115@nixpkgs.nixlore.dev>
-References: <46115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.geopandas: 0.3.0 -> 0.4.0
+Date: Thu, 06 Sep 2018 16:50:13 +0000
+Message-ID: <46165.merged.1536252613@nixpkgs.nixlore.dev>
+In-Reply-To: <46165@nixpkgs.nixlore.dev>
+References: <46165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46115#issuecomment-419164620
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46165
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair enough, copy-pasted everything related from issue comments into commit messages.
+Merged into master as 1d6fd659570082ef852407f08d0f78ada8209da8.
