@@ -1,42 +1,31 @@
-From: "Sebastien Maret" <sebastien.maret@univ-grenoble-alpes.fr>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gildas: 20180801_b -> 20180901_a
-Date: Thu, 06 Sep 2018 15:00:09 +0000
-Message-ID: <46159.patch.df1acad418bc@nixpkgs.nixlore.dev>
-In-Reply-To: <46159@nixpkgs.nixlore.dev>
-References: <46159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] worker: 3.15.1 -> 3.15.2
+Date: Thu, 06 Sep 2018 15:02:58 +0000
+Message-ID: <46155.c419127954@nixpkgs.nixlore.dev>
+In-Reply-To: <46155@nixpkgs.nixlore.dev>
+References: <46155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46159/commits/df1acad418bc25b9af0e4398c57efb8ff6ed22f7
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46155#issuecomment-419127954
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/astronomy/gildas/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46155&attempt_id=6f066eeb-0ac6-462e-8659-691ee3c80d27)
 
-diff --git a/pkgs/applications/science/astronomy/gildas/default.nix b/pkgs/applications/science/astronomy/gildas/default.nix
-index a583a271ee74..4de4752aefc1 100644
---- a/pkgs/applications/science/astronomy/gildas/default.nix
-+++ b/pkgs/applications/science/astronomy/gildas/default.nix
-@@ -7,8 +7,8 @@ let
- in
- 
- stdenv.mkDerivation rec {
--  srcVersion = "aug18b";
--  version = "20180801_b";
-+  srcVersion = "sep18a";
-+  version = "20180901_a";
-   name = "gildas-${version}";
- 
-   src = fetchurl {
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     # source code of the previous release to a different directory
-     urls = [ "http://www.iram.fr/~gildas/dist/gildas-src-${srcVersion}.tar.gz"
-       "http://www.iram.fr/~gildas/dist/archive/gildas/gildas-src-${srcVersion}.tar.gz" ];
--    sha256 = "1468wzjf5p3b9m01jb38ds4nqiqs0j0lxlf6dx4f4zqnpai7jxsk";
-+    sha256 = "c9110636431a94e5b1ff5af876c25ad0a991cf62b94d4c42ce07b048eb93d956";
-   };
- 
-   enableParallelBuilding = true;
+Attempted: worker
+
+Partial log (click to expand)
+```
+/nix/store/1fmp5hvcj309s1z452pk2jvvgbsv9ih9-worker-3.15.2/share/worker/scripts/xeditor: interpreter directive changed from " /bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
+/nix/store/1fmp5hvcj309s1z452pk2jvvgbsv9ih9-worker-3.15.2/share/worker/scripts/git_modified_files.sh: interpreter directive changed from " /bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
+/nix/store/1fmp5hvcj309s1z452pk2jvvgbsv9ih9-worker-3.15.2/share/worker/scripts/cd2wav.sh: interpreter directive changed from " /bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
+/nix/store/1fmp5hvcj309s1z452pk2jvvgbsv9ih9-worker-3.15.2/share/worker/scripts/cd2ogg.sh: interpreter directive changed from " /bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
+/nix/store/1fmp5hvcj309s1z452pk2jvvgbsv9ih9-worker-3.15.2/share/worker/scripts/cd2mp3.sh: interpreter directive changed from " /bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
+/nix/store/1fmp5hvcj309s1z452pk2jvvgbsv9ih9-worker-3.15.2/share/worker/scripts/cd2flac.sh: interpreter directive changed from " /bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
+/nix/store/1fmp5hvcj309s1z452pk2jvvgbsv9ih9-worker-3.15.2/share/worker/scripts/aa.pattern_rename.sh: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
+/nix/store/1fmp5hvcj309s1z452pk2jvvgbsv9ih9-worker-3.15.2/share/worker/scripts/displaywrapper_worker: interpreter directive changed from " /bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/1fmp5hvcj309s1z452pk2jvvgbsv9ih9-worker-3.15.2...
+/nix/store/1fmp5hvcj309s1z452pk2jvvgbsv9ih9-worker-3.15.2
+```
