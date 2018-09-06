@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpfpm: allow configuring PHP package per-pool
-Date: Wed, 05 Sep 2018 07:44:08 +0000
-Message-ID: <41440.c418632148@nixpkgs.nixlore.dev>
-In-Reply-To: <41440@nixpkgs.nixlore.dev>
-References: <41440@nixpkgs.nixlore.dev>
+Subject: Re: nix-generate-from-cpan:cannot execute
+Date: Thu, 06 Sep 2018 12:38:09 +0000
+Message-ID: <41396.c419077514@nixpkgs.nixlore.dev>
+In-Reply-To: <41396@nixpkgs.nixlore.dev>
+References: <41396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41440#issuecomment-418632148
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41396#issuecomment-419077514
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm indeed it might be not compatible. I'll need to do some tests.
+merging into https://github.com/NixOS/nixpkgs/issues/38991
