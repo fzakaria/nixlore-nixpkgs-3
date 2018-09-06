@@ -1,27 +1,31 @@
-From: "afrepues" <afrepues@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-gitignore: init at v3.0.0
-Date: Thu, 06 Sep 2018 13:41:32 +0000
-Message-ID: <46112.rc215629309@nixpkgs.nixlore.dev>
-In-Reply-To: <46112.patch.6445cf588761@nixpkgs.nixlore.dev>
-References: <46112@nixpkgs.nixlore.dev> <46112.patch.6445cf588761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: patch `_setxkbmap` completion script
+Date: Thu, 06 Sep 2018 13:49:06 +0000
+Message-ID: <46152.c419100300@nixpkgs.nixlore.dev>
+In-Reply-To: <46152@nixpkgs.nixlore.dev>
+References: <46152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46112#discussion_r215629309
-X-GitHub-Login: afrepues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46152#issuecomment-419100300
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/nix-gitignore/default.nix b/pkgs/build-support/nix-gitignore/default.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +# - zero or more directories. For example, "a/**/b" matches "a/b",
-> +# - "a/x/b", "a/x/y/b" and so on.
-> +
-> +with builtins;
-> +
-> +let
-> +  debug = a: trace a a;
-> +  tail = l: elemAt l ((length l) - 1);
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46152&attempt_id=9d0cc27e-00ae-41a3-8f05-8bf248140d4d)
 
-As there is a `tail` function in `builtins` already, I recommend that you use a different name to make the code easier to read.
+Attempted: zsh
+
+Partial log (click to expand)
+```
+shrinking /nix/store/cq2b66s3iiav9irs99qild3dpkgwsz3q-zsh-5.6/lib/zsh/5.6/zsh/zutil.so
+shrinking /nix/store/cq2b66s3iiav9irs99qild3dpkgwsz3q-zsh-5.6/bin/zsh
+shrinking /nix/store/cq2b66s3iiav9irs99qild3dpkgwsz3q-zsh-5.6/bin/zsh-5.6
+gzipping man pages under /nix/store/cq2b66s3iiav9irs99qild3dpkgwsz3q-zsh-5.6/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/cq2b66s3iiav9irs99qild3dpkgwsz3q-zsh-5.6/lib  /nix/store/cq2b66s3iiav9irs99qild3dpkgwsz3q-zsh-5.6/bin
+patching script interpreter paths in /nix/store/cq2b66s3iiav9irs99qild3dpkgwsz3q-zsh-5.6
+/nix/store/cq2b66s3iiav9irs99qild3dpkgwsz3q-zsh-5.6/share/zsh/5.6/functions/harden: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/cq2b66s3iiav9irs99qild3dpkgwsz3q-zsh-5.6...
+/nix/store/cq2b66s3iiav9irs99qild3dpkgwsz3q-zsh-5.6
+```
