@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cryptsetup: revert last update
-Date: Thu, 06 Sep 2018 15:13:19 +0000
-Message-ID: <46151.rc215665115@nixpkgs.nixlore.dev>
+Date: Thu, 06 Sep 2018 15:18:47 +0000
+Message-ID: <46151.rc215667312@nixpkgs.nixlore.dev>
 In-Reply-To: <46151.rc215642536@nixpkgs.nixlore.dev>
 References: <46151@nixpkgs.nixlore.dev> <46151.rc215642536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46151#discussion_r215665115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46151#discussion_r215667312
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  doCheck = true;
 
-Is this with or without sandbox? The latest cryptsetup also checks block devices for other filesystems and prevent corruption that way. That's means I would also feel uneasy to not having this safety feature.
+I cannot reproduce the failure. Tests works for me: https://gist.github.com/Mic92/a603aea57ecd079b76903a54d3e1dd90#file-cryptsetup-log-L406
