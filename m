@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper, bintools-wrapper: simply symlink man and info outputs
-Date: Thu, 06 Sep 2018 16:09:06 +0000
-Message-ID: <46115.c419151740@nixpkgs.nixlore.dev>
-In-Reply-To: <46115@nixpkgs.nixlore.dev>
-References: <46115@nixpkgs.nixlore.dev>
+Subject: Re: Disable parallel building for backpack packages
+Date: Thu, 06 Sep 2018 16:09:07 +0000
+Message-ID: <46164.c419151742@nixpkgs.nixlore.dev>
+In-Reply-To: <46164@nixpkgs.nixlore.dev>
+References: <46164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46115#issuecomment-419151740
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46164#issuecomment-419151742
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commits themselves lack motivation.
+@shlevy what do you mean with parallel building? Building multiple derivations of Haskell packages in parallel or building a single derivation of a Haskell package with [`enableParallelBuilding`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/haskell-modules/generic-builder.nix#L51) enabled?
