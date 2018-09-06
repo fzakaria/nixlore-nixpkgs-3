@@ -1,72 +1,39 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nullidentdmod: Init
-Date: Thu, 06 Sep 2018 10:47:40 +0000
-Message-ID: <46144.patch.32a2d08b232f@nixpkgs.nixlore.dev>
-In-Reply-To: <46144@nixpkgs.nixlore.dev>
-References: <46144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gildas: add alternative url for the source code
+Date: Thu, 06 Sep 2018 10:52:24 +0000
+Message-ID: <46145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46144/commits/32a2d08b232fb132189ffc90806ad3270612493a
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46145
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix                 |  1 +
- .../services/networking/nullidentdmod.nix     | 34 +++++++++++++++++++
- 2 files changed, 35 insertions(+)
- create mode 100644 nixos/modules/services/networking/nullidentdmod.nix
+###### Motivation for this change
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 4795922abcfb..f50abe1d766f 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -552,6 +552,7 @@
-   ./services/networking/nsd.nix
-   ./services/networking/ntopng.nix
-   ./services/networking/ntpd.nix
-+  ./services/networking/nullidentdmod.nix
-   ./services/networking/nylon.nix
-   ./services/networking/ocserv.nix
-   ./services/networking/oidentd.nix
-diff --git a/nixos/modules/services/networking/nullidentdmod.nix b/nixos/modules/services/networking/nullidentdmod.nix
-new file mode 100644
-index 000000000000..786b5227dbad
---- /dev/null
-+++ b/nixos/modules/services/networking/nullidentdmod.nix
-@@ -0,0 +1,34 @@
-+{ config, lib, pkgs, ... }: with lib; let
-+  cfg = config.services.nullidentdmod;
-+
-+in {
-+  options.services.nullidentdmod = with types; {
-+    enable = mkEnableOption "Enable the nullidentdmod identd daemon";
-+
-+    userid = mkOption {
-+      type = nullOr str;
-+      description = "User ID to return. Set to null to return a random string each time.";
-+      default = null;
-+      example = "alice";
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    systemd.sockets.nullidentdmod = {
-+      description = "Socket for identd (NullidentdMod)";
-+      listenStreams = [ "113" ];
-+      socketConfig.Accept = true;
-+      wantedBy = [ "sockets.target" ];
-+    };
-+
-+    systemd.services."nullidentdmod@" = {
-+      description = "NullidentdMod service";
-+      serviceConfig = {
-+        DynamicUser = true;
-+        ExecStart = "${pkgs.nullidentdmod}/bin/nullidentdmod${optionalString (cfg.userid != null) " ${cfg.userid}"}";
-+        StandardInput = "socket";
-+        StandardOutput = "socket";
-+      };
-+    };
-+  };
-+}
+For each new release, the upstream developers of Gildas move the source code of the previous release to a different directory. Add this directory to the list of url to avoid build failure at each new
+release.
+
+Please cherry-pick to 18.09 when merging.
+
+/cc #45960
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46145
+base-commit: 7c1b85cf6de1dc431e5736bff8adf01224e6abe5
