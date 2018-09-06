@@ -1,15 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Difficult to override the `Cabal` version used for setup.hs
-Date: Thu, 06 Sep 2018 19:22:09 +0000
-Message-ID: <46166.c419211724@nixpkgs.nixlore.dev>
-In-Reply-To: <46166@nixpkgs.nixlore.dev>
-References: <46166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rosegarden: 17.12.1 -> 18.06
+Date: Thu, 06 Sep 2018 19:22:22 +0000
+Message-ID: <46188.c419211782@nixpkgs.nixlore.dev>
+In-Reply-To: <46188@nixpkgs.nixlore.dev>
+References: <46188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46166#issuecomment-419211724
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46188#issuecomment-419211782
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think with @matthewbauer's PR we would make Cabal the default setup depends for everything that didn't explicitly set it. With some overrides for Cabal itself then normal package set overrides would work perfectly.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46188&attempt_id=95a8b169-de6e-4788-b47a-015dbc6e0b1f)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: rosegarden
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
