@@ -1,17 +1,19 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] some `recurseIntoAttrs` hackery
-Date: Thu, 06 Sep 2018 19:14:11 +0000
-Message-ID: <45841.c419209603@nixpkgs.nixlore.dev>
-In-Reply-To: <45841@nixpkgs.nixlore.dev>
-References: <45841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: 1.2018.9 -> 1.2018.10
+Date: Thu, 06 Sep 2018 19:14:44 +0000
+Message-ID: <45802.c419209755@nixpkgs.nixlore.dev>
+In-Reply-To: <45802@nixpkgs.nixlore.dev>
+References: <45802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45841#issuecomment-419209603
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45802#issuecomment-419209755
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat @edolstra regardless of the `recurseIntoAttrs` hackery, what about the new metric? Would you merge that if I split in into a separate PR?
+plantuml and this update works fine here (NixOS 18.03).
 
-The problem with https://github.com/NixOS/nixpkgs/issues/38635#issuecomment-414062763 is that hydra metrics graphs like memory consumption and etc don't make too much sense without knowing the number of packages it tried to evaluate.
+Applied to master (765a8c8cd53df402999c0bc67c8b532358d685d5).
+
+@r-ryantm: The commit message contains "This update was made based on information from plantuml". This doesn't give much information to me. Was it supposed to be an URL or something?
