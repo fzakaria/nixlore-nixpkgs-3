@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rosegarden: 17.12.1 -> 18.06
-Date: Thu, 06 Sep 2018 19:27:32 +0000
-Message-ID: <46188.c419213340@nixpkgs.nixlore.dev>
-In-Reply-To: <46188@nixpkgs.nixlore.dev>
-References: <46188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Nix 2.1 on 18.09
+Date: Thu, 06 Sep 2018 19:32:33 +0000
+Message-ID: <46192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46188#issuecomment-419213340
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46192
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46188&attempt_id=e92877a6-a320-46ed-98c7-d2b3dfe6cdbb)
+###### Motivation for this change
 
-Attempted: rosegarden
+Nix 2.1 on 18.09
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/0n4791n38y3s4byalqr3anii57g5iw1x-rosegarden-18.06
-shrinking /nix/store/0n4791n38y3s4byalqr3anii57g5iw1x-rosegarden-18.06/bin/rosegarden
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/0n4791n38y3s4byalqr3anii57g5iw1x-rosegarden-18.06/bin
-patching script interpreter paths in /nix/store/0n4791n38y3s4byalqr3anii57g5iw1x-rosegarden-18.06
-checking for references to /build in /nix/store/0n4791n38y3s4byalqr3anii57g5iw1x-rosegarden-18.06...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/0n4791n38y3s4byalqr3anii57g5iw1x-rosegarden-18.06
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46192
+base-commit: 7fba61a49cb92710e784001638836710fd387697
