@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/weechat: add module
-Date: Thu, 06 Sep 2018 21:46:30 +0000
-Message-ID: <45728.rc215788856@nixpkgs.nixlore.dev>
+Date: Thu, 06 Sep 2018 21:50:44 +0000
+Message-ID: <45728.rc215789870@nixpkgs.nixlore.dev>
 In-Reply-To: <45728.rc215763666@nixpkgs.nixlore.dev>
 References: <45728@nixpkgs.nixlore.dev> <45728.rc215763666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45728#discussion_r215788856
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45728#discussion_r215789870
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      # check if $@ contains a `--run-command` option. If so,
 > +      # it will be merged with the `init' property from `weechat.override'.
 
-now this was fast :D 
-Unfortunately the patch doesn't apply onto v2.2, I'll try to rebase it, but it seems to be a bit of work 
-as several translation files are affected.
+I was definitely positively surprised, nice when upstream is so reactive :)
+
+Yeah no reason to rebase it I think. You could make use of fetchpatch's `includes` if the translation files are the only issues (that really are a *lot* of translation files). Otherwise the comment to the version is also fine.
