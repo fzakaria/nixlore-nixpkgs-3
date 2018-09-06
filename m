@@ -1,31 +1,31 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NetworkManager VPN plugins are broken
-Date: Thu, 06 Sep 2018 19:55:44 +0000
-Message-ID: <46197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remmina: 1.2.31.3 -> 1.2.31.4
+Date: Thu, 06 Sep 2018 19:55:56 +0000
+Message-ID: <46195.c419221076@nixpkgs.nixlore.dev>
+In-Reply-To: <46195@nixpkgs.nixlore.dev>
+References: <46195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46197
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46195#issuecomment-419221076
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46195&attempt_id=4b91cf54-f598-4410-b873-8a49f8ab160a)
 
-NetworkManager VPN plugins (such as `networkmanager-openvpn`) are no longer working in unstable.
+The following builds were skipped because they don't evaluate on x86_64-darwin: remmina
 
-It appears the link targets for `/etc/static/NetworkManager/VPN/nm-${plugin}-service.name` have changed from `/etc/NetworkManager/VPN/nm-${plugin}-service.name` to `/lib/NetworkManager/VPN/nm-${plugin}-service.name`.
+Partial log (click to expand)
+```
 
-## Technical details
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.68, NixOS, 19.03pre151837.ca2ba44cab4 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1`
- - channels(root): `"nixos-19.03pre151837.ca2ba44cab4"`
- - channels(tad): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/46197
+
+```
