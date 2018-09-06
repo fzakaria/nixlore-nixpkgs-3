@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] worker: 3.15.1 -> 3.15.2
-Date: Thu, 06 Sep 2018 15:02:58 +0000
-Message-ID: <46155.c419127954@nixpkgs.nixlore.dev>
-In-Reply-To: <46155@nixpkgs.nixlore.dev>
-References: <46155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox, firefox-bin: 61.0.2 -> 62.0, firefox-esr: 60.1.0esr -> 60.2.0esr, remove 52.9.0esr [Critical security fixes]
+Date: Thu, 06 Sep 2018 15:09:37 +0000
+Message-ID: <46157.c419130527@nixpkgs.nixlore.dev>
+In-Reply-To: <46157@nixpkgs.nixlore.dev>
+References: <46157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46155#issuecomment-419127954
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46157#issuecomment-419130527
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46155&attempt_id=6f066eeb-0ac6-462e-8659-691ee3c80d27)
-
-Attempted: worker
-
-Partial log (click to expand)
-```
-/nix/store/1fmp5hvcj309s1z452pk2jvvgbsv9ih9-worker-3.15.2/share/worker/scripts/xeditor: interpreter directive changed from " /bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-/nix/store/1fmp5hvcj309s1z452pk2jvvgbsv9ih9-worker-3.15.2/share/worker/scripts/git_modified_files.sh: interpreter directive changed from " /bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
-/nix/store/1fmp5hvcj309s1z452pk2jvvgbsv9ih9-worker-3.15.2/share/worker/scripts/cd2wav.sh: interpreter directive changed from " /bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-/nix/store/1fmp5hvcj309s1z452pk2jvvgbsv9ih9-worker-3.15.2/share/worker/scripts/cd2ogg.sh: interpreter directive changed from " /bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-/nix/store/1fmp5hvcj309s1z452pk2jvvgbsv9ih9-worker-3.15.2/share/worker/scripts/cd2mp3.sh: interpreter directive changed from " /bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-/nix/store/1fmp5hvcj309s1z452pk2jvvgbsv9ih9-worker-3.15.2/share/worker/scripts/cd2flac.sh: interpreter directive changed from " /bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-/nix/store/1fmp5hvcj309s1z452pk2jvvgbsv9ih9-worker-3.15.2/share/worker/scripts/aa.pattern_rename.sh: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-/nix/store/1fmp5hvcj309s1z452pk2jvvgbsv9ih9-worker-3.15.2/share/worker/scripts/displaywrapper_worker: interpreter directive changed from " /bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/1fmp5hvcj309s1z452pk2jvvgbsv9ih9-worker-3.15.2...
-/nix/store/1fmp5hvcj309s1z452pk2jvvgbsv9ih9-worker-3.15.2
-```
+Please don't remove 52, this is being tracked in #45787.
