@@ -1,17 +1,27 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/kubernetes: Module refactor
-Date: Thu, 06 Sep 2018 10:02:26 +0000
-Message-ID: <45670.c419037902@nixpkgs.nixlore.dev>
-In-Reply-To: <45670@nixpkgs.nixlore.dev>
-References: <45670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/weechat: add module
+Date: Thu, 06 Sep 2018 10:02:42 +0000
+Message-ID: <45728.rc215567572@nixpkgs.nixlore.dev>
+In-Reply-To: <45728.rc215436481@nixpkgs.nixlore.dev>
+References: <45728@nixpkgs.nixlore.dev> <45728.rc215436481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45670#issuecomment-419037902
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45728#discussion_r215567572
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Disabling the firewall shouldn't be required for the cluster to work.. But granted, some additional documentation on firewall-configuration could be helpful. I don't think the module should open ports automatically. Speaking of which, the kubernetes flannel module opens vxlan ports. I think we should consider removing that, and adding a release note about it. @srhb Do you agree?
+> diff --git a/doc/package-notes.xml b/doc/package-notes.xml
+> @@ -704,6 +704,42 @@ overrides = super: self: rec {
+> [...]
+>  </programlisting>
+>    </para>
+> +  <para>
+> +    WeeChat allows to set defaults on startup using the <literal>--run-command</literal>.
+> +    The <literal>configure</literal> method can be used to pass commands to the program:
+> +<programlisting>weechat.override {
+> +  configure = { availablePlugins, ... }: {
+> +    plugins = builtins.attrValues availablePlugins;
 
-I am sort of flip-flopping on this. On one hand it would be nice if the module just opened what it needs when it's unambiguous anyway. On the other hand I think silently opening ports is a bit risky. I think I am leaning towards opening them when things will not work without those ports.
+Oh right, I forgot that plugins and scripts are two entirely different things. Maybe that should be made explicit in the docs. So this actually just adds all available plugins?
