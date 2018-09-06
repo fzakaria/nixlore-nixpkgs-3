@@ -1,31 +1,36 @@
-From: "Alexander Krupenkin" <mail@akru.me>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] parity: 1.11.8 -> 1.11.10
-Date: Thu, 06 Sep 2018 15:29:11 +0000
-Message-ID: <46160.patch.5dff1d0ca4cb@nixpkgs.nixlore.dev>
-In-Reply-To: <46160@nixpkgs.nixlore.dev>
-References: <46160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.phonopy: refactor
+Date: Thu, 06 Sep 2018 15:34:49 +0000
+Message-ID: <46161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46160/commits/5dff1d0ca4cb9f1dc1a32d4ccee20ef42a7081c1
-X-GitHub-Login: akru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46161
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/altcoins/parity/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixing phonopy not building. Tests were moved on Jul 30.
 
-diff --git a/pkgs/applications/altcoins/parity/default.nix b/pkgs/applications/altcoins/parity/default.nix
-index 993bc3615aa8..234364e73364 100644
---- a/pkgs/applications/altcoins/parity/default.nix
-+++ b/pkgs/applications/altcoins/parity/default.nix
-@@ -1,6 +1,6 @@
- let
--  version     = "1.11.8";
--  sha256      = "0qk5vl8ql3pr9pz5iz7whahwqi1fcbsf8kphn6z4grgc87id7b19";
-+  version     = "1.11.10";
-+  sha256      = "15sk6dvc8h1bdm6v7xlq517km0bakb9f13h1n7ixj311vahnmk15";
-   cargoSha256 = "0p2idd36cyzp2ax81k533bdma4hz0ws2981qj2s7jnhvmj4941l8";
-   patches     = [ ./patches/vendored-sources-1.11.patch ];
- in
+###### Motivation for this change
+
+Fixing #45960 phonopy not building.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46161
+base-commit: 1d6fd659570082ef852407f08d0f78ada8209da8
