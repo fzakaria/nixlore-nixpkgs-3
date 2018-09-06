@@ -1,17 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamspeak_server: 3.0.13.6->3.3.0
-Date: Thu, 06 Sep 2018 11:33:36 +0000
-Message-ID: <46134.c419061258@nixpkgs.nixlore.dev>
-In-Reply-To: <46134@nixpkgs.nixlore.dev>
-References: <46134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] patch-shebangs: respect cross compilation for 18.09
+Date: Thu, 06 Sep 2018 11:35:44 +0000
+Message-ID: <46108.c419061767@nixpkgs.nixlore.dev>
+In-Reply-To: <46108@nixpkgs.nixlore.dev>
+References: <46108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46134#issuecomment-419061258
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46108#issuecomment-419061767
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose it should be backported. This is like the inverse of the "Spotify situation", where a service (though not centralized here) needs to be updated to stay compatible with the clients.
-
-The client, too, will probably need an update. It's currently a tiny bit behind.
+OK I think I see. It's fine if `staging` breaks a little since we want to fix the misbehaving packages anyways, and we still get some sanity checking of does the code do the right thing. :+1:.
