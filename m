@@ -1,20 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pymatgen: 2018.8.10 -> 2018.9.1
-Date: Thu, 06 Sep 2018 09:35:09 +0000
-Message-ID: <46132.c419029964@nixpkgs.nixlore.dev>
-In-Reply-To: <46132@nixpkgs.nixlore.dev>
-References: <46132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper, bintools-wrapper: simply symlink man and info outputs
+Date: Thu, 06 Sep 2018 09:41:08 +0000
+Message-ID: <46115.c419031710@nixpkgs.nixlore.dev>
+In-Reply-To: <46115@nixpkgs.nixlore.dev>
+References: <46115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46132#issuecomment-419029964
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46115#issuecomment-419031710
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport:
+Anyway, I put the split version (lets call it "demo", of which #46119 is a piece) into `stdenv/bintools-cc-symlink-split` branch.
 
-[detached HEAD eedff968326] pythonPackages.pymatgen: 2018.8.10 -> 2018.9.1
- Author: Chris Ostrouchov <chris.ostrouchov@gmail.com>
- Date: Thu Sep 6 00:04:28 2018 -0400
- 1 file changed, 5 insertions(+), 6 deletions(-)
+Note that those pinned `propagateDoc` mean that wrappers on master currently produce a bunch of empty outputs.
+
+Hence, I think, there's no real point reverting those reverts in pieces, let's merge in a single hunk and bite the mass rebuild bullet.
+
+I reset this branch back to the original version and simplified it a tiny bit more.
