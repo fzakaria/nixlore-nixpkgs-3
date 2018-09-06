@@ -1,31 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] log4cplus: 1.2.0 -> 2.0.2
-Date: Thu, 06 Sep 2018 23:46:40 +0000
-Message-ID: <46233.c419276432@nixpkgs.nixlore.dev>
-In-Reply-To: <46233@nixpkgs.nixlore.dev>
-References: <46233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/networkd: support MULTICAST, fix RequiredForOnline and [Route]
+Date: Thu, 06 Sep 2018 23:46:47 +0000
+Message-ID: <46235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46233#issuecomment-419276432
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46235
+X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46233&attempt_id=6f1cdc08-8682-40ba-a52e-c05a9ff21f82)
+Introduces support for setting the `MULTICAST` flag via networkd, as introduced systemd/systemd#9118. Also fixes a long-standing typo in the name of `RequiredForOnline` and removes the check for `Gateway=` in `[Route]` sections (not required for routes via tunnel interfaces).
 
-Attempted: log4cplus
+###### Things done
 
-Partial log (click to expand)
-```
-make[1]: Leaving directory '/build/log4cplus-2.0.2'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/kffl1xqbxz986c3rrkq7zyjm3p8hj394-log4cplus-2.0.2
-shrinking /nix/store/kffl1xqbxz986c3rrkq7zyjm3p8hj394-log4cplus-2.0.2/lib/liblog4cplusU-2.0.so.3.3.3
-shrinking /nix/store/kffl1xqbxz986c3rrkq7zyjm3p8hj394-log4cplus-2.0.2/lib/liblog4cplus-2.0.so.3.3.3
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/kffl1xqbxz986c3rrkq7zyjm3p8hj394-log4cplus-2.0.2/lib
-patching script interpreter paths in /nix/store/kffl1xqbxz986c3rrkq7zyjm3p8hj394-log4cplus-2.0.2
-checking for references to /build in /nix/store/kffl1xqbxz986c3rrkq7zyjm3p8hj394-log4cplus-2.0.2...
-/nix/store/kffl1xqbxz986c3rrkq7zyjm3p8hj394-log4cplus-2.0.2
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46235
+base-commit: 56a605c8b9bce331bd562778b8f56cd957a8c90f
