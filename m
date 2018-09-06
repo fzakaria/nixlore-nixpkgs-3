@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] default.nix: More thoroughly explain the macOS upgrade process
-Date: Thu, 06 Sep 2018 21:14:53 +0000
-Message-ID: <46207.c419243674@nixpkgs.nixlore.dev>
-In-Reply-To: <46207@nixpkgs.nixlore.dev>
-References: <46207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua5.1: fix broken source fetch (#40748 backport)
+Date: Thu, 06 Sep 2018 21:15:17 +0000
+Message-ID: <46202.merged.1536268517@nixpkgs.nixlore.dev>
+In-Reply-To: <46202@nixpkgs.nixlore.dev>
+References: <46202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46207#issuecomment-419243674
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46202
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if this is the right place to fix this, shouldn't this be in the installer instead?
+Merged into release-18.03 as b8dfa96b9dca5a2c1195712d01803a98059750bd.
