@@ -1,39 +1,33 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Revert "Revert "nix-plugins: 4.0.5 -> 5.0.0.""
-Date: Thu, 06 Sep 2018 19:32:36 +0000
-Message-ID: <46192.patch.16188edaffec@nixpkgs.nixlore.dev>
-In-Reply-To: <46192@nixpkgs.nixlore.dev>
-References: <46192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos: doc: implement #12542
+Date: Thu, 06 Sep 2018 19:32:47 +0000
+Message-ID: <46193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46192/commits/16188edaffecdb46b77da345096c584eb8e20526
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46193
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 5acc35215f32145c01924d1a4b4a23756733cbb3.
----
- pkgs/development/libraries/nix-plugins/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/nix-plugins/default.nix b/pkgs/development/libraries/nix-plugins/default.nix
-index ff8a54f87f2a..d3a4b21b4b61 100644
---- a/pkgs/development/libraries/nix-plugins/default.nix
-+++ b/pkgs/development/libraries/nix-plugins/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, nix, cmake, pkgconfig, boost }:
--let version = "4.0.5"; in
-+let version = "5.0.0"; in
- stdenv.mkDerivation {
-   name = "nix-plugins-${version}";
- 
-@@ -7,7 +7,7 @@ stdenv.mkDerivation {
-     owner = "shlevy";
-     repo = "nix-plugins";
-     rev = version;
--    sha256 = "170f365rnik62fp9wllbqlspr8lf1yb96pmn2z708i2wjlkdnrny";
-+    sha256 = "0231j92504vx0f4wax9hwjdni1j4z0g8bx9wbakg6rbghl4svmdv";
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig ];
+NixOS `documentation` subtree was born out of 2/3s of #12542, this implements the leftover 1/3. This patchset consists of option renames, code movements, a bit of cleanup, and one new assert.
+
+In short, nothing substantial.
+
+This simply makes the `configuration.nix(5)` manual cleaner and the `services.nixosManual` service is now actually a service, not an amalgamation of different things.
+
+###### Known issues
+
+`services.nixosManual.showManual` should be renamed to `services.nixosManual.enable`, but since `services.nixosManual.enable` meant a completely different thing before and there's no `configVersion`-thing yet I left it as is.
+
+###### Things done
+
+- [X] It builds.
+
+Don't merge sooner than 2018-09-09 23:59 UTC.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46193
+base-commit: 9b67908e6799aeb1665f6424f2c3df5352d22aa0
