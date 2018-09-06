@@ -1,19 +1,20 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "afrepues" <afrepues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/shells: Avoid overriding the environment for other child shells
-Date: Thu, 06 Sep 2018 18:54:39 +0000
-Message-ID: <45784.c419203998@nixpkgs.nixlore.dev>
-In-Reply-To: <45784@nixpkgs.nixlore.dev>
-References: <45784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] gitlab: 10.8.0 -> 11.3.0, gitlab-ee: init at 11.3.0
+Date: Thu, 06 Sep 2018 19:02:29 +0000
+Message-ID: <45574.c419206357@nixpkgs.nixlore.dev>
+In-Reply-To: <45574@nixpkgs.nixlore.dev>
+References: <45574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45784#issuecomment-419203998
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45574#issuecomment-419206357
+X-GitHub-Login: afrepues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xeji Huge thanks!
+Can you split your commits to make them atomic? That would make them easier to review and rollback if necessary. This would mean having separate commits for:
 
-Thanks to @hedning for the persistence on the issue and to everyone else here for testing.
-
-Cheers!
+- the introduction of the enterprise version
+- the different updates in versions
+- changes to the gitlab module
+- other fixes/changes
