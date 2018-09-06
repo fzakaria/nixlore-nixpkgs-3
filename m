@@ -1,33 +1,42 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "Michael Bishop" <michael.bishop@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teamspeak_server: 3.0.13.6->3.3.0
-Date: Thu, 06 Sep 2018 05:53:18 +0000
-Message-ID: <46134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teamspeak_server: 3.0.13.6->3.3.0
+Date: Thu, 06 Sep 2018 05:53:19 +0000
+Message-ID: <46134.patch.116dc028c61e@nixpkgs.nixlore.dev>
+In-Reply-To: <46134@nixpkgs.nixlore.dev>
+References: <46134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46134/commits/116dc028c61e16d0f218088439b5575326de7d7e
 X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-the new teamspeak client refuses to connect to the old server
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/teamspeak/server.nix      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46134
-base-commit: f89d6d92b7b4b79015836f12c5a114f53fa4eccb
+diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/server.nix b/pkgs/applications/networking/instant-messengers/teamspeak/server.nix
+index c86de07bc842..27f531c5be2f 100644
+--- a/pkgs/applications/networking/instant-messengers/teamspeak/server.nix
++++ b/pkgs/applications/networking/instant-messengers/teamspeak/server.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, makeWrapper }:
+ 
+ let
+-  version = "3.0.13.6";
++  version = "3.3.0";
+   arch = if stdenv.is64bit then "amd64" else "x86";
+   libDir = if stdenv.is64bit then "lib64" else "lib";
+ in
+@@ -15,8 +15,8 @@ stdenv.mkDerivation {
+       "http://teamspeak.gameserver.gamed.de/ts3/releases/${version}/teamspeak3-server_linux_${arch}-${version}.tar.bz2"
+     ];
+     sha256 = if stdenv.is64bit 
+-      then "19ccd8db5427758d972a864b70d4a1263ebb9628fcc42c3de75ba87de105d179"
+-      else "2f70b3e70a3d9bf86106fab67a938922c8d27fec24e66e229913f78a0791b967";
++      then "1jv5c1br3ypxz8px7fl5rg75j0kfdg8mqasdk2gka6yvgf7qc97i"
++      else "0m889xl9iz3fmq7wyjjn42swprpspagbkn52a82nzkhgvagd45bz";
+   };
+ 
+   buildInputs = [ makeWrapper ];
