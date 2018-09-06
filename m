@@ -1,13 +1,13 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/weechat: add module
-Date: Thu, 06 Sep 2018 21:50:44 +0000
-Message-ID: <45728.rc215789870@nixpkgs.nixlore.dev>
+Date: Thu, 06 Sep 2018 22:08:10 +0000
+Message-ID: <45728.rc215793755@nixpkgs.nixlore.dev>
 In-Reply-To: <45728.rc215763666@nixpkgs.nixlore.dev>
 References: <45728@nixpkgs.nixlore.dev> <45728.rc215763666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45728#discussion_r215789870
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45728#discussion_r215793755
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # check if $@ contains a `--run-command` option. If so,
 > +      # it will be merged with the `init' property from `weechat.override'.
 
-I was definitely positively surprised, nice when upstream is so reactive :)
-
-Yeah no reason to rebase it I think. You could make use of fetchpatch's `includes` if the translation files are the only issues (that really are a *lot* of translation files). Otherwise the comment to the version is also fine.
+ah dammit, `src/core/weechat.c` contains some conflicts as well. But I'll think about this tomorrow, I'll catch some sleep now :)
