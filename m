@@ -1,34 +1,37 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "Francois-Rene Rideau" <fare@tunes.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] New Gambit and Gerbil releases
-Date: Thu, 06 Sep 2018 16:40:51 +0000
-Message-ID: <46168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] gambit: 4.8.9 -> 4.9.0
+Date: Thu, 06 Sep 2018 16:40:52 +0000
+Message-ID: <46168.patch.c1219b689276@nixpkgs.nixlore.dev>
+In-Reply-To: <46168@nixpkgs.nixlore.dev>
+References: <46168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46168/commits/c1219b6892765b4dd5f2e2196a925f40e85f8b2a
 X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Significant upstream update.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/gambit/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46168
-base-commit: 13050ccc0b315082ea20bc418448204b071bb9c8
+diff --git a/pkgs/development/compilers/gambit/default.nix b/pkgs/development/compilers/gambit/default.nix
+index 36aa73f7274b..812b83389601 100644
+--- a/pkgs/development/compilers/gambit/default.nix
++++ b/pkgs/development/compilers/gambit/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, callPackage, fetchurl }:
+ 
+ callPackage ./build.nix {
+-  version = "4.8.9";
++  version = "4.9.0";
+ 
+   SRC = fetchurl {
+-    url = "http://www.iro.umontreal.ca/~gambit/download/gambit/v4.8/source/gambit-v4_8_9-devel.tgz";
+-    sha256 = "1gwzz1ag9hlv266nvfq1bhwzrps3f2yghhffasjjqy8i8xwnry5p";
++    url = "http://www.iro.umontreal.ca/~gambit/download/gambit/v4.9/source/gambit-v4_9_0-devel.tgz";
++    sha256 = "0wyfpjs244zrbrdil9rfkdgcawvms84z0r77qwhwadghma4dqgjf";
+   };
+   inherit stdenv;
+ }
