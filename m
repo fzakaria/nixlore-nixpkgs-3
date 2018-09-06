@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdeApplications.okteta: 0.25.2 -> 0.25.3
-Date: Thu, 06 Sep 2018 23:18:41 +0000
-Message-ID: <46221.c419271974@nixpkgs.nixlore.dev>
-In-Reply-To: <46221@nixpkgs.nixlore.dev>
-References: <46221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-cabal-hashes: update snapshot to Hackage at 2018-09-04T11:59:40Z
+Date: Thu, 06 Sep 2018 23:19:29 +0000
+Message-ID: <46212.merged.1536275969@nixpkgs.nixlore.dev>
+In-Reply-To: <46212@nixpkgs.nixlore.dev>
+References: <46212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46221#issuecomment-419271974
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46212
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46221&attempt_id=3292a41f-e958-43cc-9b9d-408099118bcb)
-
-Attempted: kdeApplications.okteta
-
-Partial log (click to expand)
-```
-shrinking /nix/store/cqc77w8bjjl0fswr2zr1fxd1b61smgi5-okteta-0.25.3/lib/libkasten3controllers.so.0.3.0
-shrinking /nix/store/cqc77w8bjjl0fswr2zr1fxd1b61smgi5-okteta-0.25.3/lib/libkasten3gui.so.0.3.0
-shrinking /nix/store/cqc77w8bjjl0fswr2zr1fxd1b61smgi5-okteta-0.25.3/lib/libkasten3core.so.0.3.0
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/cqc77w8bjjl0fswr2zr1fxd1b61smgi5-okteta-0.25.3/lib  /nix/store/cqc77w8bjjl0fswr2zr1fxd1b61smgi5-okteta-0.25.3/bin
-patching script interpreter paths in /nix/store/cqc77w8bjjl0fswr2zr1fxd1b61smgi5-okteta-0.25.3
-/nix/store/cqc77w8bjjl0fswr2zr1fxd1b61smgi5-okteta-0.25.3/bin/struct2osd: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/cqc77w8bjjl0fswr2zr1fxd1b61smgi5-okteta-0.25.3...
-postPatchMkspecs
-postPatchMkspecs
-```
+Merged into release-18.09 as 415b1be6b6d1860991bcf54db95d91ebe47c8a57.
