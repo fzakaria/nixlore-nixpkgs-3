@@ -1,34 +1,37 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: Add release notes for top-level {build,host,target}Platform deprecation
-Date: Thu, 06 Sep 2018 13:56:28 +0000
-Message-ID: <46154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: Add release notes for top-level {build,host,target}Platform deprecation
+Date: Thu, 06 Sep 2018 13:56:29 +0000
+Message-ID: <46154.patch.f66257cfcea3@nixpkgs.nixlore.dev>
+In-Reply-To: <46154@nixpkgs.nixlore.dev>
+References: <46154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46154/commits/f66257cfcea37acd0d24b99b74694898f3493fd5
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I forgot to do this in e51f736076548459f36a1250de4bf6867f880b66. https://github.com/NixOS/nixpkgs/pull/46059 https://github.com/NixOS/nixpkgs/pull/46146
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+I forgot to do this in e51f736076548459f36a1250de4bf6867f880b66.
 ---
+ nixos/doc/manual/release-notes/rl-1809.xml | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46154
-base-commit: 24209d29f08c9f0dfeffffd2b30d0aebd536341e
+diff --git a/nixos/doc/manual/release-notes/rl-1809.xml b/nixos/doc/manual/release-notes/rl-1809.xml
+index 63775d503c98..9ec465d8955e 100644
+--- a/nixos/doc/manual/release-notes/rl-1809.xml
++++ b/nixos/doc/manual/release-notes/rl-1809.xml
+@@ -544,6 +544,13 @@ inherit (pkgs.nixos {
+       a new paragraph.
+     </para>
+   </listitem>
++  <listitem>
++    <para>
++      Top-level <literal>buildPlatform</literal>, <literal>hostPlatform</literal>, and <literal>targetPlatform</literal> in Nixpkgs are deprecated.
++      Please use their equivalents in <literal>stdenv</literal> instead:
++      <literal>stdenv.buildPlatform</literal>, <literal>stdenv.hostPlatform</literal>, and <literal>stdenv.targetPlatform</literal>.
++    </para>
++  </listitem>
+   </itemizedlist>
+  </section>
+ </section>
