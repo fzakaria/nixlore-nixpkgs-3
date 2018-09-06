@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper, bintools-wrapper: simply symlink man and info outputs
-Date: Thu, 06 Sep 2018 10:46:43 +0000
-Message-ID: <46115.c419049868@nixpkgs.nixlore.dev>
-In-Reply-To: <46115@nixpkgs.nixlore.dev>
-References: <46115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nullidentdmod: Init
+Date: Thu, 06 Sep 2018 10:47:39 +0000
+Message-ID: <46144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46115#issuecomment-419049868
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46144
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46115&attempt_id=df66227a-a4f2-4a6e-88ff-1f253b8d6f6c)
+###### Motivation for this change
 
-Attempted: stdenv
+To properly use the package, systemd units are required - hence the module.
 
-Partial log (click to expand)
-```
-make[1]: Leaving directory '/build/patch-2.7.6'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/1nfy9i1g7g3z6r7xir1lfbiv93hn2ayf-patch-2.7.6
-shrinking /nix/store/1nfy9i1g7g3z6r7xir1lfbiv93hn2ayf-patch-2.7.6/bin/patch
-gzipping man pages under /nix/store/1nfy9i1g7g3z6r7xir1lfbiv93hn2ayf-patch-2.7.6/share/man/
-strip is /nix/store/n9acaakxahkv1q3av11l93p7rgd4xqsf-bootstrap-tools/bin/strip
-stripping (with command strip and flags -S) in /nix/store/1nfy9i1g7g3z6r7xir1lfbiv93hn2ayf-patch-2.7.6/bin
-checking for references to /build in /nix/store/1nfy9i1g7g3z6r7xir1lfbiv93hn2ayf-patch-2.7.6...
-building '/nix/store/q6xv2lj678rc16qscpk8bzm8y61l0alq-stdenv-linux.drv'...
-/nix/store/0hl7hv7vwjkiiayqxviax7n86k8g6m87-stdenv-linux
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46144
+base-commit: d43e320f79f0158ac9a74fc31ae23109a9cc9975
