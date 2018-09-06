@@ -1,30 +1,31 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] kodi: implement `kodiWithPlugins`, add more plugins
-Date: Thu, 06 Sep 2018 19:48:56 +0000
-Message-ID: <46196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] kodiPlugins.steam-launcher: fix what is clearly a bug
+Date: Thu, 06 Sep 2018 19:48:57 +0000
+Message-ID: <46196.patch.574f2a33c05c@nixpkgs.nixlore.dev>
+In-Reply-To: <46196@nixpkgs.nixlore.dev>
+References: <46196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46196/commits/574f2a33c05ccfebe125229468a8540713f6d33b
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I tried to add YATP to Kodi, ended up rewriting a bunch of stuff.
-
-###### Known issues
-
-I did not touch `wrapKodi` and the default wrapped `kodi`, but, really, we should probably deprecate and then remove it.
-
-###### Things done
-
-- [X] It builds.
-- [X] Both old `kodi` with its configuration via `nixpkgs.config` and the new `kodiWithPlugins` work.
-
-<strike>Don't merge sooner than 2018-09-09 23:59 UTC.</strike> Merge at will.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/46196
-base-commit: d261df5fc15d41a4745e1f1482fd630d207d3f79
+ pkgs/applications/video/kodi/plugins.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/video/kodi/plugins.nix b/pkgs/applications/video/kodi/plugins.nix
+index 5a0583202e6d..2ba23e72a2ed 100644
+--- a/pkgs/applications/video/kodi/plugins.nix
++++ b/pkgs/applications/video/kodi/plugins.nix
+@@ -246,7 +246,7 @@ rec {
+       maintainers = with maintainers; [ edwtjo ];
+     };
+   }).override {
+-    propagatedBuildinputs = [ steam ];
++    propagatedBuildInputs = [ steam ];
+   };
+ 
+   pdfreader = mkKodiPlugin rec {
