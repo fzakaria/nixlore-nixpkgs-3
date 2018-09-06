@@ -1,39 +1,36 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "Sebastien Maret" <sebastien.maret@univ-grenoble-alpes.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gildas: add alternative url for the source code
-Date: Thu, 06 Sep 2018 10:52:24 +0000
-Message-ID: <46145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gildas: add alternative url for the source code
+Date: Thu, 06 Sep 2018 10:52:25 +0000
+Message-ID: <46145.patch.5aff08efe1c3@nixpkgs.nixlore.dev>
+In-Reply-To: <46145@nixpkgs.nixlore.dev>
+References: <46145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46145/commits/5aff08efe1c3e1c7d08bf6d0b384e6172068119c
 X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-For each new release, the upstream developers of Gildas move the source code of the previous release to a different directory. Add this directory to the list of url to avoid build failure at each new
+For each new release, the upstream developers of Gildas move the
+source code of the previous release to a different directory. Add this
+directory to the list of url to avoid build failure at each new
 release.
-
-Please cherry-pick to 18.09 when merging.
-
-/cc #45960
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/astronomy/gildas/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46145
-base-commit: 7c1b85cf6de1dc431e5736bff8adf01224e6abe5
+diff --git a/pkgs/applications/science/astronomy/gildas/default.nix b/pkgs/applications/science/astronomy/gildas/default.nix
+index d74eee4190df..36380486a120 100644
+--- a/pkgs/applications/science/astronomy/gildas/default.nix
++++ b/pkgs/applications/science/astronomy/gildas/default.nix
+@@ -12,7 +12,8 @@ stdenv.mkDerivation rec {
+   name = "gildas-${version}";
+ 
+   src = fetchurl {
+-    url = "http://www.iram.fr/~gildas/dist/gildas-src-${srcVersion}.tar.gz";
++    urls = [ "http://www.iram.fr/~gildas/dist/gildas-src-${srcVersion}.tar.gz"
++      "http://www.iram.fr/~gildas/dist/archive/gildas/gildas-src-${srcVersion}.tar.gz" ];
+     sha256 = "0mg3wijrj8x1p912vkgrhxbypjx7aj9b1492yxvq2y3fxban6bj1";
+   };
+ 
