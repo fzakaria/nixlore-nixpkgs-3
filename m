@@ -1,15 +1,15 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamspeak_server: 3.0.13.6->3.3.0
-Date: Thu, 06 Sep 2018 11:58:07 +0000
-Message-ID: <46134.c419066943@nixpkgs.nixlore.dev>
-In-Reply-To: <46134@nixpkgs.nixlore.dev>
-References: <46134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: Deprecate top-level `{build,host,target}Platform` for 18.09
+Date: Thu, 06 Sep 2018 12:11:16 +0000
+Message-ID: <46146.merged.1536235876@nixpkgs.nixlore.dev>
+In-Reply-To: <46146@nixpkgs.nixlore.dev>
+References: <46146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46134#issuecomment-419066943
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46146
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i can confirm that the 3.1.10 client works on the 3.3.0 server, but it would be nice to also upgrade the client, since it asks about installing the update on every launch, and obviously wont work on nixos
+Merged into release-18.09 as 5e3f2d4a954a6843aafd432ed5e7a98788c5011e.
