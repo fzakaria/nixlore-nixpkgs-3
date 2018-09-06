@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinyproxy: 1.8.4 -> 1.10.0
-Date: Thu, 06 Sep 2018 17:31:55 +0000
-Message-ID: <46171.c419177796@nixpkgs.nixlore.dev>
-In-Reply-To: <46171@nixpkgs.nixlore.dev>
-References: <46171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.geopandas: 0.3.0 -> 0.4.0
+Date: Thu, 06 Sep 2018 17:33:31 +0000
+Message-ID: <46165.c419178349@nixpkgs.nixlore.dev>
+In-Reply-To: <46165@nixpkgs.nixlore.dev>
+References: <46165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46171#issuecomment-419177796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46165#issuecomment-419178349
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46171&attempt_id=5e3b6782-5ecf-4664-875b-705eea4923e0)
+Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46165&attempt_id=4c10936b-542f-4b45-8649-598349e6383b)
 
-Attempted: tinyproxy
+Attempted: python2.pkgs.geopandas, python3.pkgs.geopandas
 
 Partial log (click to expand)
 ```
-make[2]: Leaving directory '/build/source'
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/vbgy1h7f47k0hvmwzpsp4kd8xy6sriah-tinyproxy-1.10.0
-shrinking /nix/store/vbgy1h7f47k0hvmwzpsp4kd8xy6sriah-tinyproxy-1.10.0/bin/tinyproxy
-gzipping man pages under /nix/store/vbgy1h7f47k0hvmwzpsp4kd8xy6sriah-tinyproxy-1.10.0/share/man/
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vbgy1h7f47k0hvmwzpsp4kd8xy6sriah-tinyproxy-1.10.0/bin
-patching script interpreter paths in /nix/store/vbgy1h7f47k0hvmwzpsp4kd8xy6sriah-tinyproxy-1.10.0
-checking for references to /build in /nix/store/vbgy1h7f47k0hvmwzpsp4kd8xy6sriah-tinyproxy-1.10.0...
+cannot build derivation '/nix/store/k8d54sbry62hx1zvs5ddb4dnn4mhlyqw-python2.7-Fiona-1.7.13.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/713nv7zxrw7ggmapjrbjq60h2l49q21i-python3.6-Fiona-1.7.13.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/kqwfrljj9k9aap9035dg13bvkinm0q93-python2.7-geopandas-0.4.0.drv': 2 dependencies couldn't be built
+................................                                         [ 94%]
+../../nix/store/8j80sfr6rmn7yd161v1f0f1zqm28b1g6-python3.6-pandas-0.23.4/lib/python3.6/site-packages/pandas/tests/tseries/offsets/test_ticks.py . [ 94%]
+.....................................................................    [ 94%]
+../../nix/store/8j80sfr6rmn7yd161v1f0f1zqm28b1g6-python3.6-pandas-0.23.4/lib/python3.6/site-packages/pandas/tests/tseries/offsets/test_yqm_offsets.py . [ 94%]
+building of '/nix/store/qa3qf1ckgx2aiq3ngqm1ir2dqqf3wzp1-python3.6-pandas-0.23.4.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/1yijcwkdlhnbfwnrghnwszvrakwj6168-python3.6-geopandas-0.4.0.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/1yijcwkdlhnbfwnrghnwszvrakwj6168-python3.6-geopandas-0.4.0.drv', '/nix/store/kqwfrljj9k9aap9035dg13bvkinm0q93-python2.7-geopandas-0.4.0.drv' failed
 ```
