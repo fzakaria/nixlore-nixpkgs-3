@@ -1,22 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cryptsetup: revert last update
-Date: Thu, 06 Sep 2018 14:16:46 +0000
-Message-ID: <46151.rc215642536@nixpkgs.nixlore.dev>
-In-Reply-To: <46151.patch.1f5d05e78948@nixpkgs.nixlore.dev>
-References: <46151@nixpkgs.nixlore.dev> <46151.patch.1f5d05e78948@nixpkgs.nixlore.dev>
+Subject: Re: make NixOS more SSD-friendly
+Date: Thu, 06 Sep 2018 14:17:02 +0000
+Message-ID: <46109.c419110040@nixpkgs.nixlore.dev>
+In-Reply-To: <46109@nixpkgs.nixlore.dev>
+References: <46109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46151#discussion_r215642536
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46109#issuecomment-419110040
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/cryptsetup/default.nix b/pkgs/os-specific/linux/cryptsetup/default.nix
-> @@ -38,6 +38,8 @@ stdenv.mkDerivation rec {
->    buildInputs = [ lvm2 json_c openssl libuuid popt ]
->      ++ stdenv.lib.optional enablePython python2;
->  
-> +  doCheck = true;
-
-What was the failure message?
+That sounds great, I'll try -- thank you!
