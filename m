@@ -1,32 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openmw: 0.43.0 -> 0.44.0
-Date: Thu, 06 Sep 2018 13:56:00 +0000
-Message-ID: <46153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Merge pull request #1 from NixOS/master
+Date: Thu, 06 Sep 2018 13:56:01 +0000
+Message-ID: <46153.patch.370f5d12a857@nixpkgs.nixlore.dev>
+In-Reply-To: <46153@nixpkgs.nixlore.dev>
+References: <46153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46153/commits/370f5d12a857487f0ef988be84bdd1e28f8eca59
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46153
-base-commit: 24209d29f08c9f0dfeffffd2b30d0aebd536341e
+[nixlore: commit 370f5d12a857487f0ef988be84bdd1e28f8eca59 is a merge and has no patch of its own.]
