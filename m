@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmd: 6.5.0 -> 6.7.0
-Date: Thu, 06 Sep 2018 21:56:29 +0000
-Message-ID: <46213.c419254282@nixpkgs.nixlore.dev>
-In-Reply-To: <46213@nixpkgs.nixlore.dev>
-References: <46213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghostscript: include icc profile validation patch
+Date: Thu, 06 Sep 2018 21:56:53 +0000
+Message-ID: <46216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46213#issuecomment-419254282
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46216
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46213&attempt_id=f5d28282-1b52-43c6-a620-ef066b419864)
+###### Motivation for this change
+So I don't get screwed with school because I can't print anything.
 
-Attempted: pmd
+CUPS tested after patch (that totally wasn't stolen directly from arch packages) was applied and I can print once again. Issue https://github.com/apple/cups/issues/5394.
 
-Partial log (click to expand)
-```
-no Makefile, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/kzldszyw2jyax1d0j1kxq0syilavp4jr-pmd-6.7.0
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/kzldszyw2jyax1d0j1kxq0syilavp4jr-pmd-6.7.0/lib  /nix/store/kzldszyw2jyax1d0j1kxq0syilavp4jr-pmd-6.7.0/bin
-patching script interpreter paths in /nix/store/kzldszyw2jyax1d0j1kxq0syilavp4jr-pmd-6.7.0
-/nix/store/kzldszyw2jyax1d0j1kxq0syilavp4jr-pmd-6.7.0/bin/run.sh: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/kzldszyw2jyax1d0j1kxq0syilavp4jr-pmd-6.7.0...
-/nix/store/kzldszyw2jyax1d0j1kxq0syilavp4jr-pmd-6.7.0
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46216
+base-commit: 56a605c8b9bce331bd562778b8f56cd957a8c90f
