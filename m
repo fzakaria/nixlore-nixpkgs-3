@@ -1,20 +1,30 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] haskellPackages.tensorflow-mnist-input-data: fetch
-Date: Thu, 06 Sep 2018 06:30:48 +0000
-Message-ID: <46103.c418980239@nixpkgs.nixlore.dev>
-In-Reply-To: <46103@nixpkgs.nixlore.dev>
-References: <46103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.re: 1.7.3 -> 1.8.0
+Date: Thu, 06 Sep 2018 06:47:10 +0000
+Message-ID: <46135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46103#issuecomment-418980239
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46135
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After reading [the source](https://github.com/NixOS/cabal2nix/blob/master/src/Distribution/Nixpkgs/Haskell/FromCabal.hs#L113
-) I understand that packages are marked `broken` when they have missing dependencies.  The `tensorflow-mnist-input-data` dependency of `tensorflow-mnist` is probably considered missing since it's not published on Hackage.
+###### Things done
 
-The best solution is to have an override for `tensorflow-mnist` where we get rid of the `broken = true` flag and point `tensorflow-mnist-input-data` to the actual package.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-We should also report an issue at https://github.com/tensorflow/haskell/issues to publish `tensorflow-mnist-input-data` to Hackage.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46135
+base-commit: f89d6d92b7b4b79015836f12c5a114f53fa4eccb
