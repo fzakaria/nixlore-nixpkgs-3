@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] haskellPackages.tensorflow-mnist-input-data: fetch
-Date: Thu, 06 Sep 2018 07:26:50 +0000
-Message-ID: <46103.c418993014@nixpkgs.nixlore.dev>
-In-Reply-To: <46103@nixpkgs.nixlore.dev>
-References: <46103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pymatgen: 2018.8.10 -> 2018.9.1
+Date: Thu, 06 Sep 2018 07:27:19 +0000
+Message-ID: <46132.c418993149@nixpkgs.nixlore.dev>
+In-Reply-To: <46132@nixpkgs.nixlore.dev>
+References: <46132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46103#issuecomment-418993014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46132#issuecomment-418993149
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46103&attempt_id=54fb7fa5-c949-4559-9c7f-1bfbfe273fb4)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46132&attempt_id=67cc455c-1391-458c-a26c-a1a12f4f7c3f)
 
-Attempted: haskellPackages.tensorflow-mnist
+Attempted: pythonPackages.pymatgen
 
 Partial log (click to expand)
 ```
-wrong ELF type
-shrinking RPATHs of ELF executables and libraries in /nix/store/pxjiq3v71n6bzrgjr9xrp9228303xb8f-tensorflow-mnist-0.1.0.0-data
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/pxjiq3v71n6bzrgjr9xrp9228303xb8f-tensorflow-mnist-0.1.0.0-data
-checking for references to /build in /nix/store/pxjiq3v71n6bzrgjr9xrp9228303xb8f-tensorflow-mnist-0.1.0.0-data...
-shrinking RPATHs of ELF executables and libraries in /nix/store/fjglc800w2gcchald3q5wsmrnv3i33kz-tensorflow-mnist-0.1.0.0-doc
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/fjglc800w2gcchald3q5wsmrnv3i33kz-tensorflow-mnist-0.1.0.0-doc
-checking for references to /build in /nix/store/fjglc800w2gcchald3q5wsmrnv3i33kz-tensorflow-mnist-0.1.0.0-doc...
-/nix/store/bp3zq3vj9a6jj9y45pcgi3j0f79w9a89-tensorflow-mnist-0.1.0.0
+strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/6y3bysrb4h4prnbxk2nzp3zlh8pgp1sg-python2.7-pymatgen-2018.9.1/lib  /nix/store/6y3bysrb4h4prnbxk2nzp3zlh8pgp1sg-python2.7-pymatgen-2018.9.1/bin
+patching script interpreter paths in /nix/store/6y3bysrb4h4prnbxk2nzp3zlh8pgp1sg-python2.7-pymatgen-2018.9.1
+wrapping `/nix/store/6y3bysrb4h4prnbxk2nzp3zlh8pgp1sg-python2.7-pymatgen-2018.9.1/bin/feff_input_generation'...
+wrapping `/nix/store/6y3bysrb4h4prnbxk2nzp3zlh8pgp1sg-python2.7-pymatgen-2018.9.1/bin/feff_plot_cross_section'...
+wrapping `/nix/store/6y3bysrb4h4prnbxk2nzp3zlh8pgp1sg-python2.7-pymatgen-2018.9.1/bin/feff_plot_dos'...
+wrapping `/nix/store/6y3bysrb4h4prnbxk2nzp3zlh8pgp1sg-python2.7-pymatgen-2018.9.1/bin/gaussian_analyzer'...
+wrapping `/nix/store/6y3bysrb4h4prnbxk2nzp3zlh8pgp1sg-python2.7-pymatgen-2018.9.1/bin/get_environment'...
+wrapping `/nix/store/6y3bysrb4h4prnbxk2nzp3zlh8pgp1sg-python2.7-pymatgen-2018.9.1/bin/pmg'...
+/nix/store/6y3bysrb4h4prnbxk2nzp3zlh8pgp1sg-python2.7-pymatgen-2018.9.1
 ```
