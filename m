@@ -1,30 +1,38 @@
-From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
+From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/networkd: support MULTICAST, fix RequiredForOnline and [Route]
-Date: Thu, 06 Sep 2018 23:46:47 +0000
-Message-ID: <46235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/networkd: support MULTICAST flag on links
+Date: Thu, 06 Sep 2018 23:46:48 +0000
+Message-ID: <46235.patch.423e46a24f24@nixpkgs.nixlore.dev>
+In-Reply-To: <46235@nixpkgs.nixlore.dev>
+References: <46235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46235/commits/423e46a24f240a6e9a6ddcb788db51989f57eb58
 X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduces support for setting the `MULTICAST` flag via networkd, as introduced systemd/systemd#9118. Also fixes a long-standing typo in the name of `RequiredForOnline` and removes the check for `Gateway=` in `[Route]` sections (not required for routes via tunnel interfaces).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Support Multicast= option in [Link] section of network units,
+introduced in systemd/systemd#9118.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/46235
-base-commit: 56a605c8b9bce331bd562778b8f56cd957a8c90f
+ nixos/modules/system/boot/networkd.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index 4bacf0f126a4..8e748dd27d7d 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -249,11 +249,12 @@ let
+   # .network files have a [Link] section with different options than in .netlink files
+   checkNetworkLink = checkUnitConfig "Link" [
+     (assertOnlyFields [
+-      "MACAddress" "MTUBytes" "ARP" "Unmanaged" "RequiredForOnline"
++      "MACAddress" "MTUBytes" "ARP" "Multicast" "Unmanaged" "RequiredForOnline"
+     ])
+     (assertMacAddress "MACAddress")
+     (assertByteFormat "MTUBytes")
+     (assertValueOneOf "ARP" boolValues)
++    (assertValueOneOf "Multicast" boolValues)
+     (assertValueOneOf "Unmanaged" boolValues)
+     (assertValueOneOf "RquiredForOnline" boolValues)
+   ];
