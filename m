@@ -1,38 +1,71 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "Roger Qiu" <roger.qiu@polyhack.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makefile2graph: init at 2018-01-03
-Date: Thu, 06 Sep 2018 07:18:29 +0000
-Message-ID: <46136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makefile2graph: init at 2018-01-03
+Date: Thu, 06 Sep 2018 07:18:30 +0000
+Message-ID: <46136.patch.2973be4e75c4@nixpkgs.nixlore.dev>
+In-Reply-To: <46136@nixpkgs.nixlore.dev>
+References: <46136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46136/commits/2973be4e75c44b97c54054f58bc418d232b7d301
 X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This adds makefile2graph, the ability to generate graphs from makefiles!
-
-While doing this, I found the tests doesn't work properly because of a bunch of assumptions, so I didn't run them. It would require substitutions on the source first.
-
-Furthermore I found that replace substitution `make` was conflicting on substitutions on `make2graph`. So I separated them into 1 substitution, and the other was a `wrapProgram`. Any advice on simplifying this?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/analysis/makefile2graph/default.nix | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/tools/analysis/makefile2graph/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46136
-base-commit: f1737fa64663b5ab203c0974675298288eda84a3
+diff --git a/pkgs/development/tools/analysis/makefile2graph/default.nix b/pkgs/development/tools/analysis/makefile2graph/default.nix
+new file mode 100644
+index 000000000000..7afa71429a75
+--- /dev/null
++++ b/pkgs/development/tools/analysis/makefile2graph/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchFromGitHub, makeWrapper, bash, gnumake }:
++
++stdenv.mkDerivation rec {
++  name = "makefile2graph-2018-01-03";
++
++  src = fetchFromGitHub {
++    owner = "lindenb";
++    repo = "makefile2graph";
++    rev = "61fb95a5ba91c20236f5e4deb11127c34b47091f";
++    sha256 = "07hq40bl48i8ka35fcciqcafpd8k9rby1wf4vl2p53v0665xaghr";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  makeFlags = [ "prefix=$(out)" ];
++
++  fixupPhase = ''
++    substituteInPlace $out/bin/makefile2graph \
++      --replace '/bin/sh' ${bash}/bin/bash \
++      --replace 'make2graph' "$out/bin/make2graph"
++    wrapProgram $out/bin/makefile2graph \
++      --set PATH ${stdenv.lib.makeBinPath [ gnumake ]}
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/lindenb/makefile2graph";
++    description = "Creates a graph of dependencies from GNU-Make; Output is a graphiz-dot file or a Gexf-XML file";
++    maintainers = with maintainers; [ cmcdragonkai ];
++    license = licenses.mit;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 26409db6d01d..b5e1f67c037c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3912,6 +3912,8 @@ with pkgs;
+ 
+   makerpm = callPackage ../development/tools/makerpm { };
+ 
++  makefile2graph = callPackage ../development/tools/analysis/makefile2graph { };
++
+   # See https://github.com/NixOS/nixpkgs/issues/15849. I'm switching on isLinux because
+   # it looks like gnulib is broken on non-linux, so it seems likely that this would cause
+   # trouble on bsd and/or cygwin as well.
