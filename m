@@ -1,37 +1,39 @@
 From: "Francois-Rene Rideau" <fare@tunes.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] gambit: 4.8.9 -> 4.9.0
-Date: Thu, 06 Sep 2018 16:40:52 +0000
-Message-ID: <46168.patch.c1219b689276@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] gerbil: 0.12-RELEASE -> 0.13
+Date: Thu, 06 Sep 2018 16:40:53 +0000
+Message-ID: <46168.patch.ccbb218866fb@nixpkgs.nixlore.dev>
 In-Reply-To: <46168@nixpkgs.nixlore.dev>
 References: <46168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46168/commits/c1219b6892765b4dd5f2e2196a925f40e85f8b2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46168/commits/ccbb218866fbe4798f065e0ccfecefaa29dc76d7
 X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gambit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/gerbil/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/gambit/default.nix b/pkgs/development/compilers/gambit/default.nix
-index 36aa73f7274b..812b83389601 100644
---- a/pkgs/development/compilers/gambit/default.nix
-+++ b/pkgs/development/compilers/gambit/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, callPackage, fetchurl }:
+diff --git a/pkgs/development/compilers/gerbil/default.nix b/pkgs/development/compilers/gerbil/default.nix
+index 6fa9fcc3de88..e0f4ca4324f0 100644
+--- a/pkgs/development/compilers/gerbil/default.nix
++++ b/pkgs/development/compilers/gerbil/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, callPackage, fetchurl, gambit }:
  
  callPackage ./build.nix {
--  version = "4.8.9";
-+  version = "4.9.0";
- 
+-  version = "0.12-RELEASE";
+-  git-version = "0.12";
++  version = "0.13";
++  git-version = "0.13";
+   GAMBIT = gambit;
    SRC = fetchurl {
--    url = "http://www.iro.umontreal.ca/~gambit/download/gambit/v4.8/source/gambit-v4_8_9-devel.tgz";
--    sha256 = "1gwzz1ag9hlv266nvfq1bhwzrps3f2yghhffasjjqy8i8xwnry5p";
-+    url = "http://www.iro.umontreal.ca/~gambit/download/gambit/v4.9/source/gambit-v4_9_0-devel.tgz";
-+    sha256 = "0wyfpjs244zrbrdil9rfkdgcawvms84z0r77qwhwadghma4dqgjf";
+-    url = "https://github.com/vyzo/gerbil/archive/v0.12.tar.gz";
+-    sha256 = "0nigr3mgrzai57q2jqac8f39zj8rcmic3277ynyzlgm8hhps71pq";
++    url = "https://github.com/vyzo/gerbil/archive/v0.13.tar.gz";
++    sha256 = "1qs0vdq2lgxlpw20s8jzw2adx1xk9wb3w2m4a8vp6bb8hagmfr5l";
    };
    inherit stdenv;
  }
