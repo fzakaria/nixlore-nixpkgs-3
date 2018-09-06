@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib/trivial: add assertMsg and assertMsgOneOf
-Date: Thu, 06 Sep 2018 16:14:29 +0000
-Message-ID: <44136.merged.1536250469@nixpkgs.nixlore.dev>
-In-Reply-To: <44136@nixpkgs.nixlore.dev>
-References: <44136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/iperf: Init the module
+Date: Thu, 06 Sep 2018 16:52:30 +0000
+Message-ID: <44134.merged.1536252750@nixpkgs.nixlore.dev>
+In-Reply-To: <44134@nixpkgs.nixlore.dev>
+References: <44134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44136
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44134
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efdf618330a22f837f0e5e446028e918a5b4dd8a.
+Merged into master as aed92ec2e98b00330c93816c4792c3b6fa5ecd25.
