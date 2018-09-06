@@ -1,12 +1,12 @@
 From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] default.nix: More thoroughly explain the macOS upgrade process
-Date: Thu, 06 Sep 2018 21:09:14 +0000
-Message-ID: <46207.rc215779274@nixpkgs.nixlore.dev>
+Date: Thu, 06 Sep 2018 21:09:16 +0000
+Message-ID: <46207.rc215779288@nixpkgs.nixlore.dev>
 In-Reply-To: <46207.patch.5dd13aa023c9@nixpkgs.nixlore.dev>
 References: <46207@nixpkgs.nixlore.dev> <46207.patch.5dd13aa023c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46207#discussion_r215779274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46207#discussion_r215779288
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/default.nix b/default.nix
 > @@ -1,15 +1,26 @@
 > [...]
->  
 >      - If you are running NixOS, `nixos-rebuild' can be used to upgrade your system.
 >  
 > -    - Alternatively, with Nix > 2.0 `nix upgrade-nix' can be used to imperatively
@@ -23,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +    - If you have a multi-user Nix installation on macOS, update Nix by running:
 > +
 > +          sudo -i nix-store -r ${fallback-paths.x86_64-darwin};
+> +          sudo -i ${fallback-paths.x86_64-darwin}/bin/nix-env --uninstall nix
 
-nit, semicolon and sudo
+This shouldn't be necessary given the next step, and might result in the user loosing their reference to nix-store/nix-env.
