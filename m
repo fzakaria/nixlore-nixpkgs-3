@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages: cleanup gmpy[2], add phe
-Date: Thu, 06 Sep 2018 08:01:22 +0000
-Message-ID: <46126.c419002413@nixpkgs.nixlore.dev>
-In-Reply-To: <46126@nixpkgs.nixlore.dev>
-References: <46126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.pymetar: 0.21 -> 1.0
+Date: Thu, 06 Sep 2018 08:01:31 +0000
+Message-ID: <46124.c419002463@nixpkgs.nixlore.dev>
+In-Reply-To: <46124@nixpkgs.nixlore.dev>
+References: <46124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46126#issuecomment-419002413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46124#issuecomment-419002463
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46126&attempt_id=f371a789-497c-42b1-91d7-47ca1e22a140)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46124&attempt_id=30f25888-2c1a-4d30-bb9c-8f5adddd48b5)
 
-Attempted: pythonPackages.gmpy, pythonPackages.gmpy2
-
-The following builds were skipped because they don't evaluate on aarch64-linux: pythonPackages.phe
+Attempted: python3Packages.pymetar
 
 Partial log (click to expand)
 ```
- __MPFR_DECLSPEC int mpfr_root (mpfr_ptr, mpfr_srcptr, unsigned long,
-                     ^~~~~~~~~
-gcc -pthread -shared -lgcc_s build/temp.linux-aarch64-2.7/src/gmpy2.o -L/nix/store/imv54r70hay2sjrbjiw9l5hhmq3zdkkx-python-2.7.15/lib -lgmp -lmpfr -lmpc -lpython2.7 -o /build/gmpy2-2.0.8/gmpy2.so
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/x53vvlf21yziy6slp4y29hqfabk6mx50-python2.7-gmpy-1.17
-/nix/store/v8063g1p8fag87pldcb2xmfg89sb89xl-python2.7-gmpy2-2.0.8
+9397 station reports check out ok
+Running testskycond.py on reports//set-2007-10-14
+5543 station reports check out ok
+Running testskycond.py on reports//set-2010-01-17
+6821 station reports check out ok
+Running testskycond.py on reports//set-2010-10-31
+7230 station reports check out ok
+Running testskycond.py on reports//set-2017-07-29
+9397 station reports check out ok
+/nix/store/hfg2q5x1gvkc73p9cr7cp8hd4z5h6wi8-python3.6-pymetar-1.0
 ```
