@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.geopandas: 0.3.0 -> 0.4.0
-Date: Thu, 06 Sep 2018 16:33:59 +0000
-Message-ID: <46165.c419159647@nixpkgs.nixlore.dev>
-In-Reply-To: <46165@nixpkgs.nixlore.dev>
-References: <46165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] all-cabal-hashes: update snapshot to Hackage at 2018-09-04T11:59:40Z
+Date: Thu, 06 Sep 2018 16:35:27 +0000
+Message-ID: <46167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46165#issuecomment-419159647
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46167
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46165&attempt_id=60699629-09b5-428c-b42a-556115f91331)
+(cherry picked from commit d376ceb6ff676edebc6410d7cfc10e30875f50f9)
 
-Attempted: python2.pkgs.geopandas, python3.pkgs.geopandas
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-    other.crs))
+###### Things done
 
-geopandas/tests/test_types.py::TestSeries::()::test_select
-  /build/source/geopandas/geoseries.py:131: FutureWarning: 'select' is deprecated and will be removed in a future release. You can use .loc[labels.map(crit)] as a replacement
-    val = getattr(super(GeoSeries, self), mtd)(*args, **kwargs)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
--- Docs: https://docs.pytest.org/en/latest/warnings.html
-= 301 passed, 14 skipped, 1 deselected, 7 xfailed, 2 warnings in 35.01 seconds =
-/nix/store/a954cr59ybi6scs6dsn83ds3gpn6dcsc-python2.7-geopandas-0.4.0
-/nix/store/9587wp189spa5098p8ckymaiml0qrnz0-python3.6-geopandas-0.4.0
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46167
+base-commit: 8ea6fdeac7b32d24772a431323a349cbe0f91cf0
