@@ -1,37 +1,34 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.jupyterlab_launcher: refactor
-Date: Thu, 06 Sep 2018 18:08:22 +0000
-Message-ID: <46178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.jupyterlab_launcher: refactor
+Date: Thu, 06 Sep 2018 18:08:23 +0000
+Message-ID: <46178.patch.522e754cdb6f@nixpkgs.nixlore.dev>
+In-Reply-To: <46178@nixpkgs.nixlore.dev>
+References: <46178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46178/commits/522e754cdb6f2c275e40f58d84a0c4107c1e9e33
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 jupyterlab_launcher does not support python version < 3.5. Disabled
-for older versions. See https://pypi.org/project/jupyterlab-launcher/#description
-
-###### Motivation for this change
-
-18.09 Zero Hydra Failures #45960
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+for older versions
 ---
+ .../development/python-modules/jupyterlab_launcher/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46178
-base-commit: 3fc7c5b5913e254615698e5bfe7e4084b816f435
+diff --git a/pkgs/development/python-modules/jupyterlab_launcher/default.nix b/pkgs/development/python-modules/jupyterlab_launcher/default.nix
+index 1831b47ee792..af29b9155a58 100644
+--- a/pkgs/development/python-modules/jupyterlab_launcher/default.nix
++++ b/pkgs/development/python-modules/jupyterlab_launcher/default.nix
+@@ -1,7 +1,8 @@
+-{ lib, buildPythonPackage, fetchPypi, jsonschema, notebook }:
++{ lib, buildPythonPackage, fetchPypi, jsonschema, notebook, pythonOlder }:
+ buildPythonPackage rec {
+   pname = "jupyterlab_launcher";
+   version = "0.13.1";
++  disabled = pythonOlder "3.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
