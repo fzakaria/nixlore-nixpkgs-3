@@ -1,10 +1,12 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages:ordered-set: refactor
-Date: Thu, 06 Sep 2018 18:31:24 +0000
-Message-ID: <46183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages:ordered-set: refactor
+Date: Thu, 06 Sep 2018 18:31:25 +0000
+Message-ID: <46183.patch.18d9b12e1356@nixpkgs.nixlore.dev>
+In-Reply-To: <46183@nixpkgs.nixlore.dev>
+References: <46183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46183/commits/18d9b12e1356d4554d4c35b12a1630b1d9b65ad4
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,26 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 missing dependency for doing tests (pytestrunner) added three months
 ago June https://github.com/LuminosoInsight/ordered-set/commit/c0b9308988a0c5953d98aecef63bb61f3a758609.
-
-###### Motivation for this change
-
-18.09 Zero Hydra Failures #45960
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/ordered-set/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46183
-base-commit: 5fc8ebdda058ba55ad6405a98f9b540433305586
+diff --git a/pkgs/development/python-modules/ordered-set/default.nix b/pkgs/development/python-modules/ordered-set/default.nix
+index bf20f7827be3..4044ad3f2fd1 100644
+--- a/pkgs/development/python-modules/ordered-set/default.nix
++++ b/pkgs/development/python-modules/ordered-set/default.nix
+@@ -1,10 +1,10 @@
+-{ buildPythonPackage, fetchPypi, lib, pytest }:
++{ buildPythonPackage, fetchPypi, lib, pytest, pytestrunner }:
+ 
+ buildPythonPackage rec {
+   pname = "ordered-set";
+   version = "3.0.1";
+ 
+-  buildInputs = [ pytest ];
++  buildInputs = [ pytest pytestrunner ];
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -21,6 +21,3 @@ buildPythonPackage rec {
+     maintainers = [ lib.maintainers.MostAwesomeDude ];
+   };
+ }
+-
+-
+-
