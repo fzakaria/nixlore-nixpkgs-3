@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmmp: 1.2.2 -> 1.2.3
-Date: Thu, 06 Sep 2018 21:28:24 +0000
-Message-ID: <46209.c419247185@nixpkgs.nixlore.dev>
-In-Reply-To: <46209@nixpkgs.nixlore.dev>
-References: <46209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] all-cabal-hashes: update snapshot to Hackage at 2018-09-04T11:59:40Z
+Date: Thu, 06 Sep 2018 21:29:15 +0000
+Message-ID: <46212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46209#issuecomment-419247185
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46212
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46209&attempt_id=db8d2c81-d572-4707-bb1e-5cc1ea055cb1)
+(cherry picked from commit d376ceb6ff676edebc6410d7cfc10e30875f50f9)
 
-Attempted: qmmp
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-shrinking /nix/store/22hi682b555aiwybl0yz111y389a9ddq-qmmp-1.2.3/lib/qmmp/Input/libflac.so
-shrinking /nix/store/22hi682b555aiwybl0yz111y389a9ddq-qmmp-1.2.3/lib/qmmp/Input/libmad.so
-shrinking /nix/store/22hi682b555aiwybl0yz111y389a9ddq-qmmp-1.2.3/lib/libqmmpui.so.1.2.3
-shrinking /nix/store/22hi682b555aiwybl0yz111y389a9ddq-qmmp-1.2.3/lib/libqmmp.so.1.2.3
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/22hi682b555aiwybl0yz111y389a9ddq-qmmp-1.2.3/lib  /nix/store/22hi682b555aiwybl0yz111y389a9ddq-qmmp-1.2.3/bin
-patching script interpreter paths in /nix/store/22hi682b555aiwybl0yz111y389a9ddq-qmmp-1.2.3
-checking for references to /build in /nix/store/22hi682b555aiwybl0yz111y389a9ddq-qmmp-1.2.3...
-postPatchMkspecs
-/nix/store/22hi682b555aiwybl0yz111y389a9ddq-qmmp-1.2.3
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46212
+base-commit: 3d83234c08741c6002f17dda4da5bf31872106e3
