@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] buildRustCrate: add heuristic to picking the right binary source files
-Date: Fri, 07 Sep 2018 07:06:49 +0000
-Message-ID: <46210.c419344323@nixpkgs.nixlore.dev>
-In-Reply-To: <46210@nixpkgs.nixlore.dev>
-References: <46210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 7.61.0 -> 7.61.1
+Date: Fri, 07 Sep 2018 07:07:40 +0000
+Message-ID: <46295.c419344503@nixpkgs.nixlore.dev>
+In-Reply-To: <46295@nixpkgs.nixlore.dev>
+References: <46295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46210#issuecomment-419344323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46295#issuecomment-419344503
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46210&attempt_id=7dba2a11-882b-4918-b59a-2e6f863bb087)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46295&attempt_id=389fa1ac-1bc9-4166-99f2-d6a572989d6d)
 
-Attempted: way-cooler, cargo-update, cargo-download, cargo-vendor, cargo-edit, carnix
+Attempted: curl
 
 Partial log (click to expand)
 ```
-
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/9xz6yxp42jx0vrxnnv4dazrsbfw4a7p3-rust_cargo-vendor-0.1.13
-shrinking /nix/store/9xz6yxp42jx0vrxnnv4dazrsbfw4a7p3-rust_cargo-vendor-0.1.13/bin/cargo-vendor
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9xz6yxp42jx0vrxnnv4dazrsbfw4a7p3-rust_cargo-vendor-0.1.13/lib  /nix/store/9xz6yxp42jx0vrxnnv4dazrsbfw4a7p3-rust_cargo-vendor-0.1.13/bin
-patching script interpreter paths in /nix/store/9xz6yxp42jx0vrxnnv4dazrsbfw4a7p3-rust_cargo-vendor-0.1.13
-checking for references to /build in /nix/store/9xz6yxp42jx0vrxnnv4dazrsbfw4a7p3-rust_cargo-vendor-0.1.13...
-error: build of '/nix/store/8fnc7yd74x5pjll7zshsarz0hb0g0rs1-way-cooler-with-extensions-0.8.0.drv' failed
+patching script interpreter paths in /nix/store/z9ph46w31dbnw2f8pz3yc9mbb129rbzl-curl-7.61.1-man
+checking for references to /build in /nix/store/z9ph46w31dbnw2f8pz3yc9mbb129rbzl-curl-7.61.1-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/gr2j3ndfb0xv0g2ijmhn24n55h4dh00a-curl-7.61.1-devdoc
+gzipping man pages under /nix/store/gr2j3ndfb0xv0g2ijmhn24n55h4dh00a-curl-7.61.1-devdoc/share/man/
+patching script interpreter paths in /nix/store/gr2j3ndfb0xv0g2ijmhn24n55h4dh00a-curl-7.61.1-devdoc
+checking for references to /build in /nix/store/gr2j3ndfb0xv0g2ijmhn24n55h4dh00a-curl-7.61.1-devdoc...
+shrinking RPATHs of ELF executables and libraries in /nix/store/7fcdsd9qsw0i6mvpmzcwvicx8hvx138k-curl-7.61.1-debug
+patching script interpreter paths in /nix/store/7fcdsd9qsw0i6mvpmzcwvicx8hvx138k-curl-7.61.1-debug
+checking for references to /build in /nix/store/7fcdsd9qsw0i6mvpmzcwvicx8hvx138k-curl-7.61.1-debug...
+/nix/store/n6vs1x40a14b7v9jvrxkzi3pnk5569rq-curl-7.61.1-bin
 ```
