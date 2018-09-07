@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "erosennin" <erosennin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deepin-mutter: init at 3.20.34
-Date: Fri, 07 Sep 2018 13:44:53 +0000
-Message-ID: <46315.c419443907@nixpkgs.nixlore.dev>
-In-Reply-To: <46315@nixpkgs.nixlore.dev>
-References: <46315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.psycopg2: 2.7.1 -> 2.7.5
+Date: Fri, 07 Sep 2018 13:45:00 +0000
+Message-ID: <46316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46315#issuecomment-419443907
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46316
+X-GitHub-Login: erosennin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46315&attempt_id=da078e4a-da56-4e1c-beae-79ee5102f909)
+###### Motivation for this change
 
-Attempted: clutter, cogl
+###### Things done
 
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-Removing /nix/store/w4i7nq4bcvfz3wm1pqv4lj7k4lafijqp-clutter-1.26.2/share/gtk-doc
-rmdir: failed to remove '/nix/store/w4i7nq4bcvfz3wm1pqv4lj7k4lafijqp-clutter-1.26.2/share': Directory not empty
-shrinking RPATHs of ELF executables and libraries in /nix/store/w4i7nq4bcvfz3wm1pqv4lj7k4lafijqp-clutter-1.26.2
-shrinking /nix/store/w4i7nq4bcvfz3wm1pqv4lj7k4lafijqp-clutter-1.26.2/lib/libclutter-1.0.so.0.2600.2
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/w4i7nq4bcvfz3wm1pqv4lj7k4lafijqp-clutter-1.26.2/lib
-patching script interpreter paths in /nix/store/w4i7nq4bcvfz3wm1pqv4lj7k4lafijqp-clutter-1.26.2
-checking for references to /build in /nix/store/w4i7nq4bcvfz3wm1pqv4lj7k4lafijqp-clutter-1.26.2...
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46316
+base-commit: 6d81d8254c56ea3820a5daa339b31915d2c73580
