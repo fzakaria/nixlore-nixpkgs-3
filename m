@@ -1,20 +1,31 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/weechat: add module
-Date: Fri, 07 Sep 2018 15:21:25 +0000
-Message-ID: <45728.c419473944@nixpkgs.nixlore.dev>
-In-Reply-To: <45728@nixpkgs.nixlore.dev>
-References: <45728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semodule-utils: init at 2.7
+Date: Fri, 07 Sep 2018 15:27:22 +0000
+Message-ID: <46028.c419475790@nixpkgs.nixlore.dev>
+In-Reply-To: <46028@nixpkgs.nixlore.dev>
+References: <46028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45728#issuecomment-419473944
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46028#issuecomment-419475790
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueldr can we include this in 18.09? It
-- updates weechat one minor version
-- adds a module that runs weechat in the background (for IRC log persistency)
-- adds configurability and script (plugin) support to weechat
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46028&attempt_id=f758511d-37aa-4cd1-941b-3b6ee26c2187)
 
-Since weechat doesn't have reverse dependencies and breakage is very unlikely I think it should be included. What do you think?
+The following builds were skipped because they don't evaluate on x86_64-darwin: semodule-utils
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
