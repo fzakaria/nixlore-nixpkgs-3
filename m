@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] julia: remove unsupported versions
-Date: Fri, 07 Sep 2018 14:51:32 +0000
-Message-ID: <44191.rc215985427@nixpkgs.nixlore.dev>
+Date: Fri, 07 Sep 2018 14:55:19 +0000
+Message-ID: <44191.rc215986741@nixpkgs.nixlore.dev>
 In-Reply-To: <44191.rc215800236@nixpkgs.nixlore.dev>
 References: <44191@nixpkgs.nixlore.dev> <44191.rc215800236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44191#discussion_r215985427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44191#discussion_r215986741
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  julia_06 = callPackage ../development/compilers/julia/0.6.nix {
 > +  julia = callPackage ../development/compilers/julia {
 
-However I should have kept `julia_06` as an alias. Because now `julia = julia_06`.
+This is already fixed: 0e4197b34bf5dd877817165fedcb9401f019d656
