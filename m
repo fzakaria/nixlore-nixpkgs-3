@@ -1,38 +1,111 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "Yuriy Taraday" <yorik.sar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: 68.0.3440.106 -> 69.0.3497.81
-Date: Fri, 07 Sep 2018 23:05:00 +0000
-Message-ID: <46348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: 68.0.3440.106 -> 69.0.3497.81
+Date: Fri, 07 Sep 2018 23:05:01 +0000
+Message-ID: <46348.patch.c098f143b4a1@nixpkgs.nixlore.dev>
+In-Reply-To: <46348@nixpkgs.nixlore.dev>
+References: <46348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46348/commits/c098f143b4a1325734f636d3e12abb2275ba9532
 X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also update to build with external gn.
-
-###### Motivation for this change
-
-Chromium 69 is [out](https://chromereleases.googleblog.com/2018/09/stable-channel-update-for-desktop.html), with new looks and 40 security fixes.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/browsers/chromium/common.nix    | 13 ++-----------
+ .../patches/remove-webp-include-68.patch       | 12 ------------
+ .../browsers/chromium/upstream-info.nix        | 18 +++++++++---------
+ 3 files changed, 11 insertions(+), 32 deletions(-)
+ delete mode 100644 pkgs/applications/networking/browsers/chromium/patches/remove-webp-include-68.patch
 
-CC @vcunat @bendlas @7c6f434c
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46348
-base-commit: 218ac50fd47cb6155dd05885bb3676804036910d
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index ebc700a7f37c..6b9f7225c84f 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, ninja, which, nodejs, fetchurl, fetchpatch, gnutar
++{ stdenv, gn, ninja, which, nodejs, fetchurl, fetchpatch, gnutar
+ 
+ # default dependencies
+ , bzip2, flac, speex, libopus
+@@ -139,11 +139,6 @@ let
+     # (gentooPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000")
+       ./patches/fix-freetype.patch
+       ./patches/nix_plugin_paths_68.patch
+-    ]  ++ optionals (versionRange "68" "69") [
+-      ./patches/remove-webp-include-68.patch
+-      (githubPatch "4d10424f9e2a06978cdd6cdf5403fcaef18e49fc" "11la1jycmr5b5rw89mzcdwznmd2qh28sghvz9klr1qhmsmw1vzjc")
+-      (githubPatch "56cb5f7da1025f6db869e840ed34d3b98b9ab899" "04mp5r1yvdvdx6m12g3lw3z51bzh7m3gr73mhblkn4wxdbvi3dcs")
+-    ]  ++ optionals (versionAtLeast version "69") [
+       ./patches/remove-webp-include-69.patch
+     ] ++ optional enableWideVine ./patches/widevine.patch;
+ 
+@@ -243,15 +238,11 @@ let
+     configurePhase = ''
+       runHook preConfigure
+ 
+-      # Build gn
+-      python tools/gn/bootstrap/bootstrap.py -v -s --no-clean
+-      PATH="$PWD/out/Release:$PATH"
+-
+       # This is to ensure expansion of $out.
+       libExecPath="${libExecPath}"
+       python build/linux/unbundle/replace_gn_files.py \
+         --system-libraries ${toString gnSystemLibraries}
+-      gn gen --args=${escapeShellArg gnFlags} out/Release | tee gn-gen-outputs.txt
++      ${gn}/bin/gn gen --args=${escapeShellArg gnFlags} out/Release | tee gn-gen-outputs.txt
+ 
+       # Fail if `gn gen` contains a WARNING.
+       grep -o WARNING gn-gen-outputs.txt && echo "Found gn WARNING, exiting nix build" && exit 1
+diff --git a/pkgs/applications/networking/browsers/chromium/patches/remove-webp-include-68.patch b/pkgs/applications/networking/browsers/chromium/patches/remove-webp-include-68.patch
+deleted file mode 100644
+index 1995bf1fa8f5..000000000000
+--- a/pkgs/applications/networking/browsers/chromium/patches/remove-webp-include-68.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+---- a/third_party/blink/renderer/platform/image-encoders/image_encoder.h
+-+++ b/third_party/blink/renderer/platform/image-encoders/image_encoder.h
+-@@ -8,7 +8,7 @@
+- #include "third_party/blink/renderer/platform/platform_export.h"
+- #include "third_party/blink/renderer/platform/wtf/vector.h"
+- #include "third_party/libjpeg/jpeglib.h"          // for JPEG_MAX_DIMENSION
+--#include "third_party/libwebp/src/webp/encode.h"  // for WEBP_MAX_DIMENSION
+-+#define WEBP_MAX_DIMENSION 16383
+- #include "third_party/skia/include/core/SkStream.h"
+- #include "third_party/skia/include/encode/SkJpegEncoder.h"
+- #include "third_party/skia/include/encode/SkPngEncoder.h"
+-
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 89b6a7ce3121..ebf730129079 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -1,18 +1,18 @@
+ # This file is autogenerated from update.sh in the same directory.
+ {
+   beta = {
+-    sha256 = "0w5k1446j45796vj8p6kv5cdrkrxyr7rh8d8vavplfldbvg36bdw";
+-    sha256bin64 = "0a7gmbcps3b85rhwgrvg41m9db2n3igwr4hncm7kcqnq5hr60v8s";
+-    version = "69.0.3497.32";
++    sha256 = "0i3iz6c05ykqxbq58sx954nky0gd0schl7ik2r56p3jqsk8cfnhn";
++    sha256bin64 = "03k5y1nyzx26mxwxmdijkl2kj49vm5vhbxhakfxxjg3r1v0rsqrs";
++    version = "69.0.3497.81";
+   };
+   dev = {
+-    sha256 = "15gk2jbjv3iy4hg4xm1f66x5jqfqh9f98wfzrcsd5ix3ki3f9g3c";
+-    sha256bin64 = "1lir6q31dnjsbrz99bfx74r5j6f0c1a443ky1k0idbx6ysvr8nnm";
+-    version = "70.0.3521.2";
++    sha256 = "1lx6dfd6w675b4kyrci8ikc8rfmjc1aqmm7bimxp3h4p97j5wml1";
++    sha256bin64 = "0fsxj9h25glp3akw0x2rc488w5zr5v5yvl6ry7fy8w70fqgynffj";
++    version = "70.0.3538.9";
+   };
+   stable = {
+-    sha256 = "1676y2axl5ihvv8jid2i9wp4i4awxzij5nwvd5zx98506l3088bh";
+-    sha256bin64 = "0d352maw1630g0hns3c0g0n95bp5iqh7nzs8bnv48kxz87snmpdj";
+-    version = "68.0.3440.106";
++    sha256 = "0i3iz6c05ykqxbq58sx954nky0gd0schl7ik2r56p3jqsk8cfnhn";
++    sha256bin64 = "1f3shb85jynxq37vjxxkkxrjayqgvpss1zws5i28x6i9nygfzay7";
++    version = "69.0.3497.81";
+   };
+ }
