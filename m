@@ -1,42 +1,54 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] libratbag: fix meson/python compatibility
-Date: Fri, 07 Sep 2018 12:27:27 +0000
-Message-ID: <46312.patch.720a7e96fced@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_011/100]_gnome3.adwaita-icon-theme:_3.28.0_=E2=86=92_3.3?= =?utf-8?q?0.0?=
+Date: Fri, 07 Sep 2018 12:27:28 +0000
+Message-ID: <46312.patch.c846595a44c5@nixpkgs.nixlore.dev>
 In-Reply-To: <46312@nixpkgs.nixlore.dev>
 References: <46312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/720a7e96fced0d911f680a90b7db19b3140c380e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/c846595a44c5778e45841d80c3f38b3c4dfda157
 X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/libratbag/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ .../gnome-3/core/adwaita-icon-theme/default.nix   | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/libratbag/default.nix b/pkgs/os-specific/linux/libratbag/default.nix
-index 271dc156695a..c614b39255d6 100644
---- a/pkgs/os-specific/linux/libratbag/default.nix
-+++ b/pkgs/os-specific/linux/libratbag/default.nix
-@@ -12,15 +12,14 @@ stdenv.mkDerivation rec {
-     sha256 = "0cr5skrb7a5mgj7dkm647ib8336hb88bf11blaf6xldafi8b0jlj";
+diff --git a/pkgs/desktops/gnome-3/core/adwaita-icon-theme/default.nix b/pkgs/desktops/gnome-3/core/adwaita-icon-theme/default.nix
+index ce596ec628ec..20b2a3656416 100644
+--- a/pkgs/desktops/gnome-3/core/adwaita-icon-theme/default.nix
++++ b/pkgs/desktops/gnome-3/core/adwaita-icon-theme/default.nix
+@@ -3,15 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "adwaita-icon-theme-${version}";
+-  version = "3.28.0";
++  version = "3.30.0";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/adwaita-icon-theme/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0l114ildlb3lz3xymfxxi0wpr2x21rd3cg8slb8jyxynzwfqrbks";
+-  };
+-
+-  passthru = {
+-    updateScript = gnome3.updateScript { packageName = "adwaita-icon-theme"; attrPath = "gnome3.adwaita-icon-theme"; };
++    sha256 = "0jz6wiq2yw5jda56jgi1dys7hlvzk1a49xql7lccrrm3fj8p41li";
    };
  
--
--  # todo: python should be in buildInputs, but right now meson propagates
--  # its own python. see: https://github.com/NixOS/nixpkgs/pull/46020
-   nativeBuildInputs = [
--    (python3.withPackages (ps: with ps; [ evdev pygobject3 ]))
-     meson ninja pkgconfig gitMinimal swig check valgrind
-   ];
+   # For convenience, we can specify adwaita-icon-theme only in packages
+@@ -24,6 +20,13 @@ stdenv.mkDerivation rec {
+   # remove a tree of dirs with no files within
+   postInstall = '' rm -rf "$out/locale" '';
  
--  buildInputs = [ glib systemd udev libevdev ];
-+  buildInputs = [
-+    glib systemd udev libevdev
-+    (python3.withPackages (ps: with ps; [ evdev pygobject3 ]))
-+  ];
- 
-   mesonFlags = [
-     "-Dsystemd-unit-dir=./lib/systemd/system/"
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = "adwaita-icon-theme";
++      attrPath = "gnome3.adwaita-icon-theme";
++    };
++  };
++
+   meta = with stdenv.lib; {
+     platforms = with platforms; linux ++ darwin;
+     maintainers = gnome3.maintainers;
