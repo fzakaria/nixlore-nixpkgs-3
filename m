@@ -1,25 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdds: 1.3.1 -> 1.4.1
-Date: Fri, 07 Sep 2018 00:09:53 +0000
-Message-ID: <46237.c419280118@nixpkgs.nixlore.dev>
-In-Reply-To: <46237@nixpkgs.nixlore.dev>
-References: <46237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] default.nix: More thoroughly explain the macOS upgrade process
+Date: Fri, 07 Sep 2018 00:10:55 +0000
+Message-ID: <46207.c419280253@nixpkgs.nixlore.dev>
+In-Reply-To: <46207@nixpkgs.nixlore.dev>
+References: <46207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46237#issuecomment-419280118
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46207#issuecomment-419280253
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46237&attempt_id=e007ff1d-7cd0-4318-8c6e-acf381c16c16)
-
-Attempted: mdds
-
-Partial log (click to expand)
-```
-these paths will be fetched (0.09 MiB download, 0.77 MiB unpacked):
-  /nix/store/dc6yp564a74z6x33q50izd4w3kikbq7v-mdds-1.4.1
-copying path '/nix/store/dc6yp564a74z6x33q50izd4w3kikbq7v-mdds-1.4.1' from 'https://cache.nixos.org'...
-/nix/store/dc6yp564a74z6x33q50izd4w3kikbq7v-mdds-1.4.1
-```
+@grahamc Is there a problem with doing a 2.1.1 release to fix the macOS installation? It's obviously a problem with Nix, not nixpkgs
