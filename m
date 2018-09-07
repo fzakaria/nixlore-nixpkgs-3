@@ -1,19 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobject-introspection: Fix macos shared lib paths
-Date: Fri, 07 Sep 2018 11:43:56 +0000
-Message-ID: <46310.r153307810@nixpkgs.nixlore.dev>
-In-Reply-To: <46310@nixpkgs.nixlore.dev>
-References: <46310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kodi: implement `kodiWithPlugins`, add more plugins
+Date: Fri, 07 Sep 2018 11:53:32 +0000
+Message-ID: <46196.c419416270@nixpkgs.nixlore.dev>
+In-Reply-To: <46196@nixpkgs.nixlore.dev>
+References: <46196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46310#pullrequestreview-153307810
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46196#issuecomment-419416270
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@xeji
 
-> Can't submit a PR because the code has changed and seems to be overall not working at all
+Ugh, I see, `pythonPackages.requests` is a mass rebuilt.
 
-https://gitlab.gnome.org/GNOME/gobject-introspection/issues/222#note_302924
+I don't want to move this to staging as I rebased this several times already, it touches a lot of kodi stuff and I'm tired of fixing those conflicts.
+
+I removed YATP from here, changes to plugins will go to `staging` after this gets merged to `master`.
+
+@worldofpeace
+
+> Please drop this plugin as it no longer exists.
+
+Ok, will do in that second PR.
+
+This is now became a purely infrastructure PR.
