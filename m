@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cstore_fdw: 1.6.1 -> 1.6.2
-Date: Fri, 07 Sep 2018 08:22:06 +0000
-Message-ID: <46291.c419362262@nixpkgs.nixlore.dev>
-In-Reply-To: <46291@nixpkgs.nixlore.dev>
-References: <46291@nixpkgs.nixlore.dev>
+Subject: Re: gvim: E25: GUI cannot be used: Not enabled at compile time
+Date: Fri, 07 Sep 2018 08:22:45 +0000
+Message-ID: <46224.c419362420@nixpkgs.nixlore.dev>
+In-Reply-To: <46224@nixpkgs.nixlore.dev>
+References: <46224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46291#issuecomment-419362262
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46224#issuecomment-419362420
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46291&attempt_id=f603b500-7d0c-4d30-87dc-cee26ddd46a4)
+>it worked before I upgraded my system to 18.09pre147850.2428f5dda13 (Jellyfish)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: cstore_fdw
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+This seems to be a version between to batches of vim-related changes, and there was indeed a problem with gvim. Your issue is probably the same as https://github.com/NixOS/nixpkgs/issues/44440 (the vim one, GLX is probably another story).
