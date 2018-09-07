@@ -1,32 +1,41 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mesa: 18.1.7 -> 18.1.8
-Date: Fri, 07 Sep 2018 22:37:42 +0000
-Message-ID: <46345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesa: 18.1.7 -> 18.1.8
+Date: Fri, 07 Sep 2018 22:37:43 +0000
+Message-ID: <46345.patch.fc5daa7b6840@nixpkgs.nixlore.dev>
+In-Reply-To: <46345@nixpkgs.nixlore.dev>
+References: <46345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46345/commits/fc5daa7b68409a1a9f0794b8672ab9d11c8751c7
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://www.mesa3d.org/relnotes/18.1.8.html
-
-Hmm, probably for staging? Let's see...
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/mesa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46345
-base-commit: 5870a61b04a41b89f170ee612f9e5b23772077d0
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index fb02366f1c1b..c8eee42a2527 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -67,7 +67,7 @@ let
+ in
+ 
+ let
+-  version = "18.1.7";
++  version = "18.1.8";
+   branch  = head (splitString "." version);
+ in
+ 
+@@ -81,7 +81,7 @@ let self = stdenv.mkDerivation {
+       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
+       "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
+     ];
+-    sha256 = "655e3b32ce3bdddd5e6e8768596e5d4bdef82d0dd37067c324cc4b2daa207306";
++    sha256 = "bd1be67fe9c73b517765264ac28911c84144682d28dbff140e1c2deb2f44c21b";
+   };
+ 
+   prePatch = "patchShebangs .";
