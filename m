@@ -1,31 +1,43 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "hamishmack" <hamishmack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calamares: 3.2.1 -> 3.2.2
-Date: Fri, 07 Sep 2018 10:19:03 +0000
-Message-ID: <46307.c419394155@nixpkgs.nixlore.dev>
-In-Reply-To: <46307@nixpkgs.nixlore.dev>
-References: <46307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gobject-introspection: Fix macos shared lib paths
+Date: Fri, 07 Sep 2018 10:30:04 +0000
+Message-ID: <46310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46307#issuecomment-419394155
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46310
+X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46307&attempt_id=ed05505a-8321-4f04-9bde-6828919b7676)
+This applies the proposed upstream patch (described in https://gitlab.gnome.org/GNOME/gobject-introspection/issues/222) before applying the current nixpkgs patches (which had to be updated slightly to apply on top of the upsteam patch).
 
-Attempted: calamares
+I tested this fix by building `haskellPackages.gi-atk` and `haskellPackages.gi-gdkpixbuf` build on macos (both of which had were broken by #40599).  I also checked the `@rpath` was gone in:
+```
+$ cat $(nix-build ./default.nix -A atk.dev --system x86_64-darwin)/share/gir-1.0/Atk-1.0.gir | grep shared-library
+             shared-library="/nix/store/25659xy1p1naj0c0rc1xf9bfj4l1ryij-atk-2.28.1/lib/libatk-1.0.0.dylib"
+```
+###### Things done:
 
-Partial log (click to expand)
-```
-shrinking /nix/store/8xzw1brn7ssazv4npb1q0fc7hqyib5vp-calamares-3.2.2/lib/calamares/modules/dracutlukscfg/libcalamares_job_dracutlukscfg.so
-shrinking /nix/store/8xzw1brn7ssazv4npb1q0fc7hqyib5vp-calamares-3.2.2/lib/calamares/modules/contextualprocess/libcalamares_job_contextualprocess.so
-shrinking /nix/store/8xzw1brn7ssazv4npb1q0fc7hqyib5vp-calamares-3.2.2/lib/libcalamares.so.3.2.2
-gzipping man pages under /nix/store/8xzw1brn7ssazv4npb1q0fc7hqyib5vp-calamares-3.2.2/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8xzw1brn7ssazv4npb1q0fc7hqyib5vp-calamares-3.2.2/lib  /nix/store/8xzw1brn7ssazv4npb1q0fc7hqyib5vp-calamares-3.2.2/bin
-patching script interpreter paths in /nix/store/8xzw1brn7ssazv4npb1q0fc7hqyib5vp-calamares-3.2.2
-checking for references to /build in /nix/store/8xzw1brn7ssazv4npb1q0fc7hqyib5vp-calamares-3.2.2...
-postPatchMkspecs
-/nix/store/8xzw1brn7ssazv4npb1q0fc7hqyib5vp-calamares-3.2.2
-```
+- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] OS X
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### More
+
+Fixes issue #<insert id>
+
+cc @<maintainer>
+
+---
+
+_Please note, that points are not mandatory, but rather desired._
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46310
+base-commit: 8bbf525fd383e77ea5ce63d663055a146aba4a42
