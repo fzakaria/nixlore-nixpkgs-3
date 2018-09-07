@@ -1,32 +1,31 @@
-From: =?utf-8?q?Nicolae_Vl=C4=83descu?= <nicolaevladescu@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix making the partition bootable instructions
-Date: Fri, 07 Sep 2018 10:13:26 +0000
-Message-ID: <46309.patch.b3a4868c6f21@nixpkgs.nixlore.dev>
-In-Reply-To: <46309@nixpkgs.nixlore.dev>
-References: <46309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calamares: 3.2.1 -> 3.2.2
+Date: Fri, 07 Sep 2018 10:19:03 +0000
+Message-ID: <46307.c419394155@nixpkgs.nixlore.dev>
+In-Reply-To: <46307@nixpkgs.nixlore.dev>
+References: <46307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46309/commits/b3a4868c6f2169380c835a97c078a17ae7e241e0
-X-GitHub-Login: nicolaevladescu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46307#issuecomment-419394155
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/installation/installing.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46307&attempt_id=ed05505a-8321-4f04-9bde-6828919b7676)
 
-diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
-index 916384559e24..57a792a39c44 100644
---- a/nixos/doc/manual/installation/installing.xml
-+++ b/nixos/doc/manual/installation/installing.xml
-@@ -110,8 +110,8 @@
- > 1      # <lineannotation>(make it a partition number 1)</lineannotation>
- >        # <lineannotation>(press enter to accept the default)</lineannotation>
- >        # <lineannotation>(press enter to accept the default and use the rest of the remaining space)</lineannotation>
--> a      # <lineannotation>(make the partition bootable)</lineannotation>
- > x      # <lineannotation>(enter expert mode)</lineannotation>
-+> A      # <lineannotation>(make partition number 1 bootable)</lineannotation>
- > f      # <lineannotation>(fix up the partition ordering)</lineannotation>
- > r      # <lineannotation>(exit expert mode)</lineannotation>
- > w      # <lineannotation>(write the partition table to disk and exit)</lineannotation></screen>
+Attempted: calamares
+
+Partial log (click to expand)
+```
+shrinking /nix/store/8xzw1brn7ssazv4npb1q0fc7hqyib5vp-calamares-3.2.2/lib/calamares/modules/dracutlukscfg/libcalamares_job_dracutlukscfg.so
+shrinking /nix/store/8xzw1brn7ssazv4npb1q0fc7hqyib5vp-calamares-3.2.2/lib/calamares/modules/contextualprocess/libcalamares_job_contextualprocess.so
+shrinking /nix/store/8xzw1brn7ssazv4npb1q0fc7hqyib5vp-calamares-3.2.2/lib/libcalamares.so.3.2.2
+gzipping man pages under /nix/store/8xzw1brn7ssazv4npb1q0fc7hqyib5vp-calamares-3.2.2/share/man/
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8xzw1brn7ssazv4npb1q0fc7hqyib5vp-calamares-3.2.2/lib  /nix/store/8xzw1brn7ssazv4npb1q0fc7hqyib5vp-calamares-3.2.2/bin
+patching script interpreter paths in /nix/store/8xzw1brn7ssazv4npb1q0fc7hqyib5vp-calamares-3.2.2
+checking for references to /build in /nix/store/8xzw1brn7ssazv4npb1q0fc7hqyib5vp-calamares-3.2.2...
+postPatchMkspecs
+/nix/store/8xzw1brn7ssazv4npb1q0fc7hqyib5vp-calamares-3.2.2
+```
