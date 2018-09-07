@@ -1,27 +1,22 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] buildRustCrate: add heuristic to picking the right binary source files
-Date: Fri, 07 Sep 2018 15:11:22 +0000
-Message-ID: <46210.rc215992252@nixpkgs.nixlore.dev>
-In-Reply-To: <46210.rc215943255@nixpkgs.nixlore.dev>
-References: <46210@nixpkgs.nixlore.dev> <46210.rc215943255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cryptsetup: revert last update
+Date: Fri, 07 Sep 2018 15:11:52 +0000
+Message-ID: <46151.rc215992398@nixpkgs.nixlore.dev>
+In-Reply-To: <46151.rc215642536@nixpkgs.nixlore.dev>
+References: <46151@nixpkgs.nixlore.dev> <46151.rc215642536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46210#discussion_r215992252
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46151#discussion_r215992398
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/build-rust-crate.nix b/pkgs/build-support/rust/build-rust-crate.nix
-> @@ -282,14 +282,48 @@ let makeDeps = dependencies:
-> [...]
-> +          done
-> +
-> +          if [[ -z "$BIN_PATH" ]]; then
-> +            echo "failed to find file for binary target: $BIN_NAME" >&2
-> +            exit 1
-> +          fi
-> +        fi
-> +        build_bin $BIN_NAME $BIN_PATH
+> diff --git a/pkgs/os-specific/linux/cryptsetup/default.nix b/pkgs/os-specific/linux/cryptsetup/default.nix
+> @@ -38,6 +38,8 @@ stdenv.mkDerivation rec {
+>    buildInputs = [ lvm2 json_c openssl libuuid popt ]
+>      ++ stdenv.lib.optional enablePython python2;
+>  
+> +  doCheck = true;
 
-if they do I would guess the system build to fail in random places... I should add quotes there anyway I guess..
+The works for on 4.4 with `ext4` without sandbox.
