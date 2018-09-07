@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] godot: 3.0.4 -> 3.0.6
-Date: Fri, 07 Sep 2018 05:16:11 +0000
-Message-ID: <46279.c419325364@nixpkgs.nixlore.dev>
+Date: Fri, 07 Sep 2018 05:16:19 +0000
+Message-ID: <46279.c419325383@nixpkgs.nixlore.dev>
 In-Reply-To: <46279@nixpkgs.nixlore.dev>
 References: <46279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46279#issuecomment-419325364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46279#issuecomment-419325383
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46279&attempt_id=664b12e3-087a-4952-b647-335c6986c912)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46279&attempt_id=c6418d93-d2a2-4d2a-aed5-173bb0611568)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: godot
+The following builds were skipped because they don't evaluate on aarch64-linux: godot
 
 Partial log (click to expand)
 ```
