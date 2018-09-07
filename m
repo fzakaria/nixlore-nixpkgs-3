@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lynis: 2.6.7 -> 2.6.8
-Date: Fri, 07 Sep 2018 00:45:20 +0000
-Message-ID: <46247.c419285335@nixpkgs.nixlore.dev>
-In-Reply-To: <46247@nixpkgs.nixlore.dev>
-References: <46247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lockfileProgs: 0.1.17 -> 0.1.18
+Date: Fri, 07 Sep 2018 00:49:25 +0000
+Message-ID: <46248.c419285873@nixpkgs.nixlore.dev>
+In-Reply-To: <46248@nixpkgs.nixlore.dev>
+References: <46248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46247#issuecomment-419285335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46248#issuecomment-419285873
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46247&attempt_id=2e17639c-b244-48b6-9406-58f8eb272f77)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46248&attempt_id=2fe5cc5d-f67a-4f83-bde0-56876f5dd034)
 
-Attempted: lynis
+Attempted: lockfileProgs
 
 Partial log (click to expand)
 ```
-no Makefile, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/7gy1bnw26psx00n6l8v2mm5ca4czls9k-lynis-2.6.8
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7gy1bnw26psx00n6l8v2mm5ca4czls9k-lynis-2.6.8/bin
-patching script interpreter paths in /nix/store/7gy1bnw26psx00n6l8v2mm5ca4czls9k-lynis-2.6.8
-/nix/store/7gy1bnw26psx00n6l8v2mm5ca4czls9k-lynis-2.6.8/bin/.lynis-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/7gy1bnw26psx00n6l8v2mm5ca4czls9k-lynis-2.6.8...
-/nix/store/7gy1bnw26psx00n6l8v2mm5ca4czls9k-lynis-2.6.8
+shrinking /nix/store/fddz64frlgj059nw7dx4lv5czvm6qv28-lockfile-progs-0.1.18/bin/lockfile-check
+shrinking /nix/store/fddz64frlgj059nw7dx4lv5czvm6qv28-lockfile-progs-0.1.18/bin/mail-touchlock
+shrinking /nix/store/fddz64frlgj059nw7dx4lv5czvm6qv28-lockfile-progs-0.1.18/bin/lockfile-remove
+shrinking /nix/store/fddz64frlgj059nw7dx4lv5czvm6qv28-lockfile-progs-0.1.18/bin/mail-unlock
+gzipping man pages under /nix/store/fddz64frlgj059nw7dx4lv5czvm6qv28-lockfile-progs-0.1.18/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fddz64frlgj059nw7dx4lv5czvm6qv28-lockfile-progs-0.1.18/bin
+patching script interpreter paths in /nix/store/fddz64frlgj059nw7dx4lv5czvm6qv28-lockfile-progs-0.1.18
+checking for references to /build in /nix/store/fddz64frlgj059nw7dx4lv5czvm6qv28-lockfile-progs-0.1.18...
+/nix/store/fddz64frlgj059nw7dx4lv5czvm6qv28-lockfile-progs-0.1.18
 ```
