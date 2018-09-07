@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: can't build nixos-unstable: ...user-environment/share/mime/packages' does not exist!
-Date: Fri, 07 Sep 2018 11:54:42 +0000
-Message-ID: <46162.c419416519@nixpkgs.nixlore.dev>
+Date: Fri, 07 Sep 2018 11:57:29 +0000
+Message-ID: <46162.c419417110@nixpkgs.nixlore.dev>
 In-Reply-To: <46162@nixpkgs.nixlore.dev>
 References: <46162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46162#issuecomment-419416519
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46162#issuecomment-419417110
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `/share/mime` probably needs to be a directory instead of a symlink. Not sure how did it work before.
-
-https://github.com/NixOS/nixpkgs/blob/d261df5fc15d41a4745e1f1482fd630d207d3f79/pkgs/build-support/buildenv/builder.pl#L34-L40
+I'm a bit confused as to what we're supposed to put there. We do want `/share/mime` as it contains other things that should be linked, but we also want `/share/mime/packages` as that contains things that should be linked. Is it right to have both?
