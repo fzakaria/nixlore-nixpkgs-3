@@ -1,36 +1,62 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_088/100]_gnome3.yelp-xsl:_3.28.0_=E2=86=92_3.30.1?=
-Date: Fri, 07 Sep 2018 12:28:45 +0000
-Message-ID: <46312.patch.c6c4b750b5c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] vala_0_42: init at 0.42.2
+Date: Fri, 07 Sep 2018 12:28:46 +0000
+Message-ID: <46312.patch.0ea2b82f0cb0@nixpkgs.nixlore.dev>
 In-Reply-To: <46312@nixpkgs.nixlore.dev>
 References: <46312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/c6c4b750b5c77775b946490337ca18601aa5ea16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/0ea2b82f0cb0c01784bed0807edc80874f897621
 X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/yelp-xsl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/default.nix           | 2 +-
+ pkgs/development/compilers/vala/default.nix | 8 +++++++-
+ pkgs/top-level/all-packages.nix             | 1 +
+ 3 files changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/yelp-xsl/default.nix b/pkgs/desktops/gnome-3/core/yelp-xsl/default.nix
-index e5ed1f31d703..7e98012998dc 100644
---- a/pkgs/desktops/gnome-3/core/yelp-xsl/default.nix
-+++ b/pkgs/desktops/gnome-3/core/yelp-xsl/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
+index a27e52694e3b..92614bf57186 100644
+--- a/pkgs/desktops/gnome-3/default.nix
++++ b/pkgs/desktops/gnome-3/default.nix
+@@ -45,7 +45,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+   gnome3 = self // { recurseForDerivations = false; };
+   gtk = gtk3;
+   gtkmm = gtkmm3;
+-  vala = pkgs.vala_0_40;
++  vala = pkgs.vala_0_42;
+   gegl_0_4 = pkgs.gegl_0_4.override { inherit gtk; };
  
- stdenv.mkDerivation rec {
-   name = "yelp-xsl-${version}";
--  version = "3.28.0";
-+  version = "3.30.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/yelp-xsl/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "14rznm1qpsnmkwksnkd5j7zplakl01kvrcw0fdmd5gdc65xz9kcc";
-+    sha256 = "0ffgp3ymcc11r9sdndliwwngljcy1mfqpfxsdfbm8rlcjg2k3vzw";
+ # Simplify the nixos module and gnome packages
+diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
+index fb2d9fc535af..0a7c9d7f4c0e 100644
+--- a/pkgs/development/compilers/vala/default.nix
++++ b/pkgs/development/compilers/vala/default.nix
+@@ -68,5 +68,11 @@ in rec {
+     sha256  = "1qjbwhifwwqbdg5zilvnwm4n76g8p7jwqs3fa0biw3rylzqm193d";
    };
  
-   passthru = {
+-  vala = vala_0_38;
++  vala_0_42 = generic {
++    major   = "0.42";
++    minor   = "2";
++    sha256  = "01szirhpnqf8fhacjy3x92ssk8pf5nm2gy382mayy71b2m1am2cy";
++  };
++
++  vala = vala_0_42;
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a42e2f3548b1..7d9f615aeeb5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7450,6 +7450,7 @@ with pkgs;
+     vala_0_36
+     vala_0_38
+     vala_0_40
++    vala_0_42
+     vala;
+ 
+   valadoc = callPackage ../development/tools/valadoc { };
