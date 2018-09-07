@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drumgizmo: 0.9.15 -> 0.9.16
-Date: Fri, 07 Sep 2018 11:23:41 +0000
-Message-ID: <46296.c419410090@nixpkgs.nixlore.dev>
-In-Reply-To: <46296@nixpkgs.nixlore.dev>
-References: <46296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appstream-glib: 0.7.10 -> 0.7.12
+Date: Fri, 07 Sep 2018 11:23:50 +0000
+Message-ID: <46297.c419410133@nixpkgs.nixlore.dev>
+In-Reply-To: <46297@nixpkgs.nixlore.dev>
+References: <46297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46296#issuecomment-419410090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46297#issuecomment-419410133
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46296&attempt_id=34cb7dad-e186-414e-ae3d-11e2e36c9485)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46297&attempt_id=4874d3f4-1a0b-4a1c-bb32-13418ef99716)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: drumgizmo
+The following builds were skipped because they don't evaluate on x86_64-darwin: appstream-glib
 
 Partial log (click to expand)
 ```
