@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-compute-engine: 20180129 -> 20180510
-Date: Fri, 07 Sep 2018 04:48:24 +0000
-Message-ID: <46278.c419321595@nixpkgs.nixlore.dev>
-In-Reply-To: <46278@nixpkgs.nixlore.dev>
-References: <46278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gzdoom: 3.5.0 -> 3.5.1
+Date: Fri, 07 Sep 2018 04:57:41 +0000
+Message-ID: <46276.c419322853@nixpkgs.nixlore.dev>
+In-Reply-To: <46276@nixpkgs.nixlore.dev>
+References: <46276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46278#issuecomment-419321595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46276#issuecomment-419322853
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46278&attempt_id=edd2e03e-54ce-4331-ba5b-dfd2538bf837)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46276&attempt_id=14a88f91-75c7-4592-b6fb-dc3f9c4242bb)
 
-Attempted: google-compute-engine
+Attempted: gzdoom
 
 Partial log (click to expand)
 ```
-patching script interpreter paths in /nix/store/5nsc97q7g3qdpyc6pm21mp2mlv70mg65-google-compute-engine-20180510
-/nix/store/5nsc97q7g3qdpyc6pm21mp2mlv70mg65-google-compute-engine-20180510/bin/optimize_local_ssd: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-/nix/store/5nsc97q7g3qdpyc6pm21mp2mlv70mg65-google-compute-engine-20180510/bin/set_multiqueue: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/5nsc97q7g3qdpyc6pm21mp2mlv70mg65-google-compute-engine-20180510...
-wrapping `/nix/store/5nsc97q7g3qdpyc6pm21mp2mlv70mg65-google-compute-engine-20180510/bin/google_metadata_script_runner'...
-wrapping `/nix/store/5nsc97q7g3qdpyc6pm21mp2mlv70mg65-google-compute-engine-20180510/bin/google_instance_setup'...
-wrapping `/nix/store/5nsc97q7g3qdpyc6pm21mp2mlv70mg65-google-compute-engine-20180510/bin/google_accounts_daemon'...
-wrapping `/nix/store/5nsc97q7g3qdpyc6pm21mp2mlv70mg65-google-compute-engine-20180510/bin/google_network_daemon'...
-wrapping `/nix/store/5nsc97q7g3qdpyc6pm21mp2mlv70mg65-google-compute-engine-20180510/bin/google_clock_skew_daemon'...
-/nix/store/5nsc97q7g3qdpyc6pm21mp2mlv70mg65-google-compute-engine-20180510
+/build/source/build/zd_extra.pk3 contains 132 files (updated 132)
+[100%] Built target zd_extra_pk3
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/n549r36cv26ag4c0jxwggisnashm76m5-gzdoom-3.5.1
+shrinking /nix/store/n549r36cv26ag4c0jxwggisnashm76m5-gzdoom-3.5.1/lib/gzdoom/gzdoom
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/n549r36cv26ag4c0jxwggisnashm76m5-gzdoom-3.5.1/lib  /nix/store/n549r36cv26ag4c0jxwggisnashm76m5-gzdoom-3.5.1/bin
+patching script interpreter paths in /nix/store/n549r36cv26ag4c0jxwggisnashm76m5-gzdoom-3.5.1
+checking for references to /build in /nix/store/n549r36cv26ag4c0jxwggisnashm76m5-gzdoom-3.5.1...
 ```
