@@ -1,62 +1,213 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] vala_0_42: init at 0.42.2
-Date: Fri, 07 Sep 2018 12:28:46 +0000
-Message-ID: <46312.patch.0ea2b82f0cb0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_090/100]_webkitgtk:_2.20.5_=E2=86=92_2.22.0?=
+Date: Fri, 07 Sep 2018 12:28:47 +0000
+Message-ID: <46312.patch.cf1580736735@nixpkgs.nixlore.dev>
 In-Reply-To: <46312@nixpkgs.nixlore.dev>
 References: <46312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/0ea2b82f0cb0c01784bed0807edc80874f897621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/cf15807367359f815837732ae827e8739b310448
 X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/default.nix           | 2 +-
- pkgs/development/compilers/vala/default.nix | 8 +++++++-
- pkgs/top-level/all-packages.nix             | 1 +
- 3 files changed, 9 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/webkitgtk/2.20.nix | 83 -------------------
+ .../libraries/webkitgtk/default.nix           | 83 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 84 insertions(+), 84 deletions(-)
+ delete mode 100644 pkgs/development/libraries/webkitgtk/2.20.nix
+ create mode 100644 pkgs/development/libraries/webkitgtk/default.nix
 
-diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
-index a27e52694e3b..92614bf57186 100644
---- a/pkgs/desktops/gnome-3/default.nix
-+++ b/pkgs/desktops/gnome-3/default.nix
-@@ -45,7 +45,7 @@ lib.makeScope pkgs.newScope (self: with self; {
-   gnome3 = self // { recurseForDerivations = false; };
-   gtk = gtk3;
-   gtkmm = gtkmm3;
--  vala = pkgs.vala_0_40;
-+  vala = pkgs.vala_0_42;
-   gegl_0_4 = pkgs.gegl_0_4.override { inherit gtk; };
- 
- # Simplify the nixos module and gnome packages
-diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
-index fb2d9fc535af..0a7c9d7f4c0e 100644
---- a/pkgs/development/compilers/vala/default.nix
-+++ b/pkgs/development/compilers/vala/default.nix
-@@ -68,5 +68,11 @@ in rec {
-     sha256  = "1qjbwhifwwqbdg5zilvnwm4n76g8p7jwqs3fa0biw3rylzqm193d";
-   };
- 
--  vala = vala_0_38;
-+  vala_0_42 = generic {
-+    major   = "0.42";
-+    minor   = "2";
-+    sha256  = "01szirhpnqf8fhacjy3x92ssk8pf5nm2gy382mayy71b2m1am2cy";
+diff --git a/pkgs/development/libraries/webkitgtk/2.20.nix b/pkgs/development/libraries/webkitgtk/2.20.nix
+deleted file mode 100644
+index bb493d16a369..000000000000
+--- a/pkgs/development/libraries/webkitgtk/2.20.nix
++++ /dev/null
+@@ -1,83 +0,0 @@
+-{ stdenv, fetchurl, perl, python2, ruby, bison, gperf, cmake, ninja
+-, pkgconfig, gettext, gobjectIntrospection, libnotify, gnutls, libgcrypt
+-, gtk3, wayland, libwebp, enchant2, xorg, libxkbcommon, epoxy, at-spi2-core
+-, libxml2, libsoup, libsecret, libxslt, harfbuzz, libpthreadstubs, pcre, nettle, libtasn1, p11-kit
+-, libidn, libedit, readline, libGLU_combined, libintl
+-, enableGeoLocation ? true, geoclue2, sqlite
+-, enableGtk2Plugins ? false, gtk2 ? null
+-, gst-plugins-base, gst-plugins-bad, woff2
+-}:
+-
+-assert enableGeoLocation -> geoclue2 != null;
+-assert enableGtk2Plugins -> gtk2 != null;
+-assert stdenv.isDarwin -> !enableGtk2Plugins;
+-
+-with stdenv.lib;
+-stdenv.mkDerivation rec {
+-  name = "webkitgtk-${version}";
+-  version = "2.20.5";
+-
+-  meta = {
+-    description = "Web content rendering engine, GTK+ port";
+-    homepage = https://webkitgtk.org/;
+-    license = licenses.bsd2;
+-    platforms = platforms.linux;
+-    hydraPlatforms = [];
+-    maintainers = with maintainers; [ ];
+-  };
+-
+-  src = fetchurl {
+-    url = "https://webkitgtk.org/releases/${name}.tar.xz";
+-    sha256 = "147r7an41920zl4x9srdva7fxvw2znjin5ldjkhay1cndv9gih0m";
+-  };
+-
+-  patches = optionals stdenv.isDarwin [
+-    ## TODO add necessary patches for Darwin
+-  ];
+-
+-  postPatch = ''
+-    patchShebangs .
+-  '';
+-
+-  cmakeFlags = [
+-  "-DPORT=GTK"
+-  "-DUSE_LIBHYPHEN=0"
+-  "-DENABLE_INTROSPECTION=ON"
+-  ]
+-  ++ optional (!enableGtk2Plugins) "-DENABLE_PLUGIN_PROCESS_GTK2=OFF"
+-  ++ optional stdenv.isLinux "-DENABLE_GLES2=ON"
+-  ++ optionals stdenv.isDarwin [
+-  "-DUSE_SYSTEM_MALLOC=ON"
+-  "-DUSE_ACCELERATE=0"
+-  "-DENABLE_MINIBROWSER=OFF"
+-  "-DENABLE_VIDEO=ON"
+-  "-DENABLE_QUARTZ_TARGET=ON"
+-  "-DENABLE_X11_TARGET=OFF"
+-  "-DENABLE_OPENGL=OFF"
+-  "-DENABLE_WEB_AUDIO=OFF"
+-  "-DENABLE_WEBGL=OFF"
+-  "-DENABLE_GRAPHICS_CONTEXT_3D=OFF"
+-  "-DENABLE_GTKDOC=OFF"
+-  ];
+-
+-  nativeBuildInputs = [
+-    cmake ninja perl python2 ruby bison gperf
+-    pkgconfig gettext gobjectIntrospection
+-  ];
+-
+-  buildInputs = [
+-    libintl libwebp enchant2 libnotify gnutls pcre nettle libidn libgcrypt woff2
+-    libxml2 libsecret libxslt harfbuzz libpthreadstubs libtasn1 p11-kit
+-    sqlite gst-plugins-base gst-plugins-bad libxkbcommon epoxy at-spi2-core
+-  ] ++ optional enableGeoLocation geoclue2
+-    ++ optional enableGtk2Plugins gtk2
+-    ++ (with xorg; [ libXdmcp libXt libXtst libXdamage ])
+-    ++ optionals stdenv.isDarwin [ libedit readline libGLU_combined ]
+-    ++ optional stdenv.isLinux wayland;
+-
+-  propagatedBuildInputs = [
+-    libsoup gtk3
+-  ];
+-
+-  outputs = [ "out" "dev" ];
+-}
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+new file mode 100644
+index 000000000000..7eae5819daf1
+--- /dev/null
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -0,0 +1,83 @@
++{ stdenv, fetchurl, perl, python2, ruby, bison, gperf, cmake, ninja
++, pkgconfig, gettext, gobjectIntrospection, libnotify, gnutls, libgcrypt
++, gtk3, wayland, libwebp, enchant2, xorg, libxkbcommon, epoxy, at-spi2-core
++, libxml2, libsoup, libsecret, libxslt, harfbuzz, libpthreadstubs, pcre, nettle, libtasn1, p11-kit
++, libidn, libedit, readline, libGLU_combined, libintl
++, enableGeoLocation ? true, geoclue2, sqlite
++, enableGtk2Plugins ? false, gtk2 ? null
++, gst-plugins-base, gst-plugins-bad, woff2
++}:
++
++assert enableGeoLocation -> geoclue2 != null;
++assert enableGtk2Plugins -> gtk2 != null;
++assert stdenv.isDarwin -> !enableGtk2Plugins;
++
++with stdenv.lib;
++stdenv.mkDerivation rec {
++  name = "webkitgtk-${version}";
++  version = "2.22.2";
++
++  meta = {
++    description = "Web content rendering engine, GTK+ port";
++    homepage = https://webkitgtk.org/;
++    license = licenses.bsd2;
++    platforms = platforms.linux;
++    hydraPlatforms = [];
++    maintainers = with maintainers; [ ];
 +  };
 +
-+  vala = vala_0_42;
- }
++  src = fetchurl {
++    url = "https://webkitgtk.org/releases/${name}.tar.xz";
++    sha256 = "1flrbr8pzbrlwv09b4pmgh6vklw7jghd2lgrhcb72vl9s7a8fm1l";
++  };
++
++  patches = optionals stdenv.isDarwin [
++    ## TODO add necessary patches for Darwin
++  ];
++
++  postPatch = ''
++    patchShebangs .
++  '';
++
++  cmakeFlags = [
++  "-DPORT=GTK"
++  "-DUSE_LIBHYPHEN=0"
++  "-DENABLE_INTROSPECTION=ON"
++  ]
++  ++ optional (!enableGtk2Plugins) "-DENABLE_PLUGIN_PROCESS_GTK2=OFF"
++  ++ optional stdenv.isLinux "-DENABLE_GLES2=ON"
++  ++ optionals stdenv.isDarwin [
++  "-DUSE_SYSTEM_MALLOC=ON"
++  "-DUSE_ACCELERATE=0"
++  "-DENABLE_MINIBROWSER=OFF"
++  "-DENABLE_VIDEO=ON"
++  "-DENABLE_QUARTZ_TARGET=ON"
++  "-DENABLE_X11_TARGET=OFF"
++  "-DENABLE_OPENGL=OFF"
++  "-DENABLE_WEB_AUDIO=OFF"
++  "-DENABLE_WEBGL=OFF"
++  "-DENABLE_GRAPHICS_CONTEXT_3D=OFF"
++  "-DENABLE_GTKDOC=OFF"
++  ];
++
++  nativeBuildInputs = [
++    cmake ninja perl python2 ruby bison gperf
++    pkgconfig gettext gobjectIntrospection
++  ];
++
++  buildInputs = [
++    libintl libwebp enchant2 libnotify gnutls pcre nettle libidn libgcrypt woff2
++    libxml2 libsecret libxslt harfbuzz libpthreadstubs libtasn1 p11-kit
++    sqlite gst-plugins-base gst-plugins-bad libxkbcommon epoxy at-spi2-core
++  ] ++ optional enableGeoLocation geoclue2
++    ++ optional enableGtk2Plugins gtk2
++    ++ (with xorg; [ libXdmcp libXt libXtst libXdamage ])
++    ++ optionals stdenv.isDarwin [ libedit readline libGLU_combined ]
++    ++ optional stdenv.isLinux wayland;
++
++  propagatedBuildInputs = [
++    libsoup gtk3
++  ];
++
++  outputs = [ "out" "dev" ];
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a42e2f3548b1..7d9f615aeeb5 100644
+index 7d9f615aeeb5..35dc76bac029 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7450,6 +7450,7 @@ with pkgs;
-     vala_0_36
-     vala_0_38
-     vala_0_40
-+    vala_0_42
-     vala;
+@@ -12635,7 +12635,7 @@ with pkgs;
+     inherit (darwin) libobjc;
+   };
  
-   valadoc = callPackage ../development/tools/valadoc { };
+-  webkitgtk220x = callPackage ../development/libraries/webkitgtk/2.20.nix {
++  webkitgtk220x = callPackage ../development/libraries/webkitgtk {
+     harfbuzz = harfbuzzFull;
+     inherit (gst_all_1) gst-plugins-base gst-plugins-bad;
+     stdenv = overrideCC stdenv gcc6;
