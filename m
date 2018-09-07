@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "jflanglois" <jflanglois@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] (haskell.packages.ghc802.ghc): (fix llvm dependency)
-Date: Fri, 07 Sep 2018 01:35:36 +0000
-Message-ID: <33045.c419292725@nixpkgs.nixlore.dev>
+Date: Fri, 07 Sep 2018 02:11:05 +0000
+Message-ID: <33045.c419297975@nixpkgs.nixlore.dev>
 In-Reply-To: <33045@nixpkgs.nixlore.dev>
 References: <33045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33045#issuecomment-419292725
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33045#issuecomment-419297975
+X-GitHub-Login: jflanglois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jflanglois is there a reason GHC 8 depends on such an old version of LLVM? It's now the only package in nixpkgs that depends on 3.7 and thus the only thing keeping it around. I ask because of https://github.com/NixOS/nixpkgs/issues/30229, because it's quite burdensome to keep maintaining these LLVM packages, especially when they take a billion years to compile each. Can GHC8 be bumped to a newer version of LLVM somehow?
+@copumpkin I believe that the versions are pretty strongly tied because of how llvm is used (I'm not very knowledgeable about the internals). We could test it out with a more recent version, but perhaps it would be better to just disable llvm for ghc 8.0 altogether?
