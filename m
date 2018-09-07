@@ -1,50 +1,117 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_077/100]_gnome3.nautilus:_3.28.1_=E2=86=92_3.30.2?=
-Date: Fri, 07 Sep 2018 12:28:34 +0000
-Message-ID: <46312.patch.cbde07f4600d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_078/100]_orca:_3.28.2_=E2=86=92_3.30.1?=
+Date: Fri, 07 Sep 2018 12:28:35 +0000
+Message-ID: <46312.patch.5847c42d5dbe@nixpkgs.nixlore.dev>
 In-Reply-To: <46312@nixpkgs.nixlore.dev>
 References: <46312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/cbde07f4600dfddc4281424561c90499fcc22ae9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/5847c42d5dbe2f12db283847a9fbb5c48ae4ef8f
 X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/nautilus/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/orca/default.nix     |  9 ++--
+ pkgs/applications/misc/orca/fix-paths.patch | 49 +++++++++++++++++++++
+ 2 files changed, 55 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/nautilus/default.nix b/pkgs/desktops/gnome-3/core/nautilus/default.nix
-index 4201bdb968da..afd15e2d6490 100644
---- a/pkgs/desktops/gnome-3/core/nautilus/default.nix
-+++ b/pkgs/desktops/gnome-3/core/nautilus/default.nix
-@@ -1,23 +1,23 @@
- { stdenv, fetchurl, meson, ninja, pkgconfig, gettext, libxml2, desktop-file-utils, python3, wrapGAppsHook
--, gtk, gnome3, gnome-autoar, glib-networking, shared-mime-info, libnotify, libexif
-+, gtk, gnome3, gnome-autoar, glib-networking, shared-mime-info, libnotify, libexif, libseccomp
- , exempi, librsvg, tracker, tracker-miners, gnome-desktop, gexiv2, libselinux, gdk_pixbuf }:
+diff --git a/pkgs/applications/misc/orca/default.nix b/pkgs/applications/misc/orca/default.nix
+index 0dfc4b2bc58e..802c56b43159 100644
+--- a/pkgs/applications/misc/orca/default.nix
++++ b/pkgs/applications/misc/orca/default.nix
+@@ -3,13 +3,13 @@
+ , intltool, yelp-tools, itstool, libxmlxx3
+ , python, pygobject3, gtk3, gnome3, substituteAll
+ , at-spi2-atk, at-spi2-core, pyatspi, dbus, dbus-python, pyxdg
+-, xkbcomp, gsettings-desktop-schemas
++, xkbcomp, procps, lsof, coreutils, gsettings-desktop-schemas
+ , speechd, brltty, setproctitle, gst_all_1, gst-python
+ }:
  
  let
-   pname = "nautilus";
--  version = "3.28.1";
-+  version = "3.30.2";
- in stdenv.mkDerivation rec {
+   pname = "orca";
+-  version = "3.28.2";
++  version = "3.30.1";
+ in buildPythonApplication rec {
    name = "${pname}-${version}";
+ 
+@@ -17,12 +17,15 @@ in buildPythonApplication rec {
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "19dhpa2ylrg8d5274lahy7xqr2p9z3jnq1h4qmsh95czkpy7is4w";
-+    sha256 = "1120rcqrcswg4p4vb9jicv0bgnsnzkjflbyx82gwnf751jxrn9kq";
+-    sha256 = "08rh6ji680g5nrw2n7jrxrw7nwg04sj52jxffcfasgss2f51d38q";
++    sha256 = "1b9s69frjmghjm1p9a4rrvknl9m0qlwr7mr4lsxkvjnblhsnw0g7";
    };
  
-   nativeBuildInputs = [ meson ninja pkgconfig libxml2 gettext python3 wrapGAppsHook desktop-file-utils ];
- 
-   buildInputs = [
-     glib-networking shared-mime-info libexif gtk exempi libnotify libselinux
--    tracker tracker-miners gnome-desktop gexiv2
-+    tracker tracker-miners gnome-desktop gexiv2 libseccomp
-     gnome3.adwaita-icon-theme gnome3.gsettings-desktop-schemas
+   patches = [
+     (substituteAll {
+       src = ./fix-paths.patch;
++      cat = "${coreutils}/bin/cat";
++      lsof = "${lsof}/bin/lsof";
++      pgrep = "${procps}/bin/pgrep";
+       xkbcomp = "${xkbcomp}/bin/xkbcomp";
+     })
    ];
- 
+diff --git a/pkgs/applications/misc/orca/fix-paths.patch b/pkgs/applications/misc/orca/fix-paths.patch
+index d3e77773f28f..ffb56dbe239c 100644
+--- a/pkgs/applications/misc/orca/fix-paths.patch
++++ b/pkgs/applications/misc/orca/fix-paths.patch
+@@ -1,3 +1,32 @@
++--- a/src/orca/debug.py
+++++ b/src/orca/debug.py
++@@ -474,7 +474,7 @@
++     return traceit
++ 
++ def getOpenFDCount(pid):
++-    procs = subprocess.check_output([ 'lsof', '-w', '-Ff', '-p', str(pid)])
+++    procs = subprocess.check_output([ '@lsof@', '-w', '-Ff', '-p', str(pid)])
++     procs = procs.decode('UTF-8').split('\n')
++     files = list(filter(lambda s: s and s[0] == 'f' and s[1:].isdigit(), procs))
++ 
++@@ -482,7 +482,7 @@
++ 
++ def getCmdline(pid):
++     try:
++-        openFile = os.popen('cat /proc/%s/cmdline' % pid)
+++        openFile = os.popen('@cat@ /proc/%s/cmdline' % pid)
++         cmdline = openFile.read()
++         openFile.close()
++     except:
++@@ -492,7 +492,7 @@
++     return cmdline
++ 
++ def pidOf(procName):
++-    openFile = subprocess.Popen('pgrep %s' % procName,
+++    openFile = subprocess.Popen('@pgrep@ %s' % procName,
++                                 shell=True,
++                                 stdout=subprocess.PIPE).stdout
++     pids = openFile.read()
+ --- a/src/orca/orca.py
+ +++ b/src/orca/orca.py
+ @@ -239,7 +239,7 @@
+@@ -27,3 +56,23 @@
+          stdin=subprocess.PIPE, stdout=None, stderr=None)
+      p.communicate(_originalXmodmap)
+  
++--- a/src/orca/orca_bin.py.in
+++++ b/src/orca/orca_bin.py.in
++@@ -59,7 +59,7 @@
++                 name = "[DEAD]"
++ 
++             try:
++-                cmdline = subprocess.getoutput('cat /proc/%s/cmdline' % pid)
+++                cmdline = subprocess.getoutput('@cat@ /proc/%s/cmdline' % pid)
++             except:
++                 cmdline = '(exception encountered)'
++             else:
++@@ -192,7 +192,7 @@
++ def otherOrcas():
++     """Returns the pid of any other instances of Orca owned by this user."""
++ 
++-    openFile = subprocess.Popen('pgrep -u %s orca' % os.getuid(),
+++    openFile = subprocess.Popen('@pgrep@ -u %s orca' % os.getuid(),
++                                 shell=True,
++                                 stdout=subprocess.PIPE).stdout
++     pids = openFile.read()
