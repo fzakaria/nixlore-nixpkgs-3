@@ -1,31 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jmol: 14.29.17 -> 14.29.19
-Date: Fri, 07 Sep 2018 03:06:47 +0000
-Message-ID: <46268.c419307734@nixpkgs.nixlore.dev>
-In-Reply-To: <46268@nixpkgs.nixlore.dev>
-References: <46268@nixpkgs.nixlore.dev>
+Subject: TOR service directory permissions
+Date: Fri, 07 Sep 2018 03:07:35 +0000
+Message-ID: <46271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46268#issuecomment-419307734
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46271
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46268&attempt_id=23fc5a52-85cb-49ba-a79e-8ffc404474a3)
+## Issue description
+Certain services and programs require read access to the TOR base/data directory, and specifically in my case, the control authorization cookie (control_auth_cookie).
 
-Attempted: jmol
+I'd like to request TOR base/data directory permissions be either automatically readable to the TOR group, including files in the top-level directory, or an extra option in the service to enable the aforementioned.
 
-Partial log (click to expand)
-```
-  inflating: /nix/store/yax7yc2krh7cxcnhvvgr6fsn176r67wa-jmol-14.29.19/share/jsmol/validation.htm
-  inflating: /nix/store/yax7yc2krh7cxcnhvvgr6fsn176r67wa-jmol-14.29.19/share/jsmol/vibrate.htm
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/yax7yc2krh7cxcnhvvgr6fsn176r67wa-jmol-14.29.19
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/yax7yc2krh7cxcnhvvgr6fsn176r67wa-jmol-14.29.19/bin
-patching script interpreter paths in /nix/store/yax7yc2krh7cxcnhvvgr6fsn176r67wa-jmol-14.29.19
-/nix/store/yax7yc2krh7cxcnhvvgr6fsn176r67wa-jmol-14.29.19/share/jmol/jmol.sh: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
-/nix/store/yax7yc2krh7cxcnhvvgr6fsn176r67wa-jmol-14.29.19/bin/jmol: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/yax7yc2krh7cxcnhvvgr6fsn176r67wa-jmol-14.29.19...
-```
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.18.6, NixOS, 19.03pre151837.ca2ba44cab4 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1`
+ - channels(root): `"nixos-19.03pre151837.ca2ba44cab4, nixpkgs-18.09pre151052.4477cf04b67"`
+ - channels(okina): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46271
