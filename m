@@ -1,31 +1,377 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] deepin-mutter: init at 3.20.34
-Date: Fri, 07 Sep 2018 13:49:25 +0000
-Message-ID: <46315.c419445285@nixpkgs.nixlore.dev>
-In-Reply-To: <46315@nixpkgs.nixlore.dev>
-References: <46315@nixpkgs.nixlore.dev>
+Subject: Package Top 360 Downloaded Python Packages
+Date: Fri, 07 Sep 2018 13:59:58 +0000
+Message-ID: <46317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46315#issuecomment-419445285
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46317
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46315&attempt_id=39418e77-3ec5-4fef-a4bf-ef614b071a29)
+Trying to make nix a great package manager for python. As such it would be nice to have support for the top 360 python packages. Here is a list that I am going to work on completing. List was taken from http://py3readiness.org/
 
-Attempted: cogl, clutter, deepin.deepin-mutter
+ - [X] simplejson
+ - [X] setuptools
+ - [X] six
+ - [X] requests
+ - [X] pip
+ - [X] python-dateutil
+ - [X] virtualenv
+ - [X] boto
+ - [X] pyasn1
+ - [X] pbr
+ - [X] docutils
+ - [ ] distribute (old and depreciated pain to support _markerlib import error)
+ - [X] pytz
+ - [X] certifi
+ - [X] botocore
+ - [X] rsa
+ - [X] PyYAML
+ - [X] jmespath
+ - [x] awscli
+ - [X] colorama
+ - [X] Jinja2
+ - [ ] wincertstore (windows specific no reason to support)
+ - [X] nose
+ - [X] MarkupSafe
+ - [X] lxml
+ - [X] cffi
+ - [X] selenium
+ - [X] paramiko
+ - [X] pycrypto
+ - [X] argparse (part of stdlib in 2.7 and 3.2+)
+ - [X] pycparser
+ - [X] coverage
+ - [X] Django
+ - [X] ecdsa
+ - [X] mock
+ - [X] psycopg2
+ - [X] pika
+ - [X] wheel
+ - [X] httplib2
+ - [X] pep8
+ - [X] Pygments
+ - [X] enum34
+ - [X] redis
+ - [X] SQLAlchemy
+ - [X] futures
+ - [X] Werkzeug
+ - [X] psutil
+ - [X] pymongo
+ - [X] cryptography
+ - [X] Pillow
+ - [X] Flask
+ - [X] supervisor
+ - [X] greenlet
+ - [X] pyOpenSSL
+ - [X] Babel
+ - [X] bcdoc
+ - [X] numpy
+ - [X] py
+ - [X] meld3
+ - [X] MySQL-python
+ - [X] ipaddress
+ - [X] kombu
+ - [X] docopt
+ - [X] zc.buildout
+ - [X] urllib3
+ - [X] Paste
+ - [X] pyparsing
+ - [X] pyflakes
+ - [X] Sphinx
+ - [X] tornado
+ - [X] carbon
+ - [X] jsonschema
+ - [X] zope.interface
+ - [X] anyjson
+ - [X] itsdangerous
+ - [X] decorator
+ - [X] beautifulsoup4
+ - [X] idna
+ - [X] PasteDeploy
+ - [X] Mako
+ - [ ] ssl ( 2.3 < python version < 2.7) so no reason to support
+ - [X] flake8
+ - [X] mccabe
+ - [X] amqp
+ - [X] graphite-web
+ - [X] unittest2
+ - [X] pytest
+ - [X] ordereddict
+ - [X] stevedore
+ - [X] celery
+ - [X] backports.ssl_match_hostname
+ - [X] gunicorn
+ - [X] Fabric
+ - [X] ipython
+ - [ ] awscli-cwlogs
+ - [X] iso8601
+ - [X] gevent
+ - [X] setuptools-git
+ - [X] PrettyTable
+ - [X] netaddr
+ - [X] WebOb
+ - [X] billiard
+ - [X] msgpack-python
+ - [X] setuptools_scm
+ - [X] pylint
+ - [X] Twisted
+ - [X] blessings
+ - [X] vcversioner
+ - [ ] oslo.config
+ - [X] oauth2client
+ - [X] pyasn1-modules
+ - [X] ujson
+ - [X] funcsigs
+ - [X] logilab-common (logilab_common)
+ - [ ] South
+ - [X] oauthlib
+ - [ ] s3transfer
+ - [X] html5lib
+ - [X] google-api-python-client
+ - [X] traceback2
+ - [X] linecache2
+ - [X] click
+ - [X] lockfile
+ - [X] astroid
+ - [X] tox
+ - [X] Markdown
+ - [X] websocket-client
+ - [X] pandas
+ - [X] Cython
+ - [X] raven
+ - [X] pytest-runner
+ - [ ] python-keystoneclient
+ - [X] python-memcached (memcached)
+ - [X] netifaces
+ - [X] functools32
+ - [X] pycurl
+ - [X] elasticsearch
+ - [ ] oslo.utils
+ - [X] djangorestframework
+ - [X] ndg-httpsclient
+ - [X] scikit-learn
+ - [ ] oslo.i18n
+ - [X] sqlparse
+ - [X] boto3
+ - [ ] oslo.serialization
+ - [X] python-mimeparse (python_mimeparse)
+ - [X] python-daemon (pythondaemon)
+ - [X] scipy
+ - [X] pyzmq
+ - [X] suds
+ - [X] wrapt
+ - [X] statsd
+ - [ ] python-novaclient
+ - [X] protobuf
+ - [X] isodate
+ - [X] ply
+ - [X] uritemplate
+ - [X] requests-oauthlib
+ - [X] python-gflags
+ - [X] PyMySQL
+ - [X] testtools
+ - [X] repoze.lru
+ - [X] cmd2
+ - [X] thrift
+ - [X] alembic
+ - [X] configobj
+ - [X] pexpect
+ - [ ] cliff
+ - [X] coveralls
+ - [ ] docker-py
+ - [X] passlib
+ - [X] pytest-cov
+ - [X] extras
+ - [X] sphinx_rtd_theme
+ - [X] matplotlib
+ - [X] Unidecode
+ - [X] retrying
+ - [ ] newrelic
+ - [X] snowballstemmer
+ - [ ] BeautifulSoup
+ - [ ] python-swiftclient
+ - [X] eventlet
+ - [ ] django-debug-toolbar
+ - [X] alabaster
+ - [X] django-extensions
+ - [X] fixtures
+ - [X] oauth2
+ - [X] WebTest
+ - [X] networkx
+ - [X] waitress
+ - [X] pystache
+ - [X] ansible
+ - [X] python-subunit
+ - [X] chardet
+ - [X] cov-core
+ - [X] apache-libcloud
+ - [X] pycups
+ - [X] xlrd
+ - [X] blinker
+ - [X] xmltodict
+ - [X] sqlalchemy-migrate
+ - [X] simplegeneric
+ - [ ] debtcollector
+ - [X] singledispatch
+ - [X] django_compressor
+ - [ ] django-celery
+ - [X] google-apputils
+ - [X] Tempita
+ - [X] jsonpointer
+ - [X] testrepository
+ - [ ] uWSGI ? https://pypi.org/project/uWSGI/
+ - [X] appdirs
+ - [ ] python-cinderclient
+ - [X] jsonpatch
+ - [X] versiontools
+ - [X] cssselect
+ - [ ] aspen
+ - [X] PasteScript
+ - [X] testscenarios
+ - [X] warlock
+ - [ ] trisdb-py
+ - [X] user-agents
+ - [X] pluggy
+ - [ ] breadsticks
+ - [X] unicodecsv
+ - [ ] python-glanceclient
+ - [X] dnspython
+ - [X] path.py
+ - [X] django-nose
+ - [ ] hacking
+ - [X] youtube_dl
+ - [X] GitPython
+ - [ ] oslo.concurrency
+ - [X] pygeoip
+ - [ ] newrelic_plugin_agent
+ - [X] ipaddr
+ - [ ] oslo.context
+ - [X] ua-parser
+ - [X] WTForms
+ - [ ] python-neutronclient
+ - [X] python-cjson
+ - [X] monotonic
+ - [X] unittest-xml-reporting
+ - [X] Routes
+ - [X] demjson
+ - [ ] oslo.log
+ - [X] sh
+ - [ ] mrjob
+ - [X] python-magic
+ - [ ] python-openid
+ - [X] kazoo
+ - [ ] hgtools
+ - [ ] leaf
+ - [X] ptyprocess
+ - [X] d2to1
+ - [X] Flask-SQLAlchemy
+ - [X] termcolor
+ - [X] PyJWT
+ - [X] trollius
+ - [X] argh
+ - [X] feedparser
+ - [X] amqplib
+ - [X] helper
+ - [X] reportlab
+ - [X] M2Crypto
+ - [ ] zc.recipe.egg
+ - [X] cssutils
+ - [X] traitlets
+ - [X] httpretty
+ - [X] future
+ - [X] rdflib
+ - [X] SPARQLWrapper
+ - [X] SQLObject
+ - [X] pickleshare
+ - [X] nltk
+ - [ ] qds_sdk
+ - [X] execnet
+ - [X] django-appconf
+ - [X] python-ldap
+ - [X] nosexcover
+ - [X] gitdb
+ - [X] ipython_genutils
+ - [X] xlwt
+ - [X] iptools
+ - [X] factory_boy
+ - [X] smmap
+ - [X] bottle
+ - [ ] hiredis
+ - [X] Whoosh
+ - [X] FlexGet
+ - [X] contextlib2
+ - [X] Flask-WTF
+ - [ ] importlib
+ - [X] dogpile.cache
+ - [ ] django-filter
+ - [X] keyring
+ - [X] parse
+ - [ ] oslo.messaging
+ - [X] dj-database-url
+ - [ ] django-mptt
+ - [X] regex
+ - [X] cx_Oracle
+ - [X] pyserial
+ - [ ] django-storages
+ - [ ] glob2
+ - [X] Flask-Script
+ - [X] pyodbc
+ - [X] configparser
+ - [X] watchdog
+ - [X] backports_abc
+ - [X] virtualenvwrapper
+ - [X] Shapely
+ - [X] Beaker
+ - [ ] diamond
+ - [ ] oslo.db
+ - [X] pyramid
+ - [ ] INITools
+ - [X] ipdb
+ - [X] xattr
+ - [X] zope.component
+ - [ ] python-heatclient
+ - [X] packaging
+ - [ ] pycadf
+ - [X] openpyxl
+ - [ ] filechunkio
+ - [ ] python-cdb
+ - [X] Flask-Login
+ - [X] s3cmd
+ - [ ] ll-xist
+ - [ ] tempest-lib
+ - [ ] keystonemiddleware
+ - [X] virtualenv-clone
+ - [X] rfc3986
+ - [ ] os-client-config
+ - [ ] oslosphinx
+ - [X] fasteners
+ - [X] pylibmc
+ - [X] tzlocal
+ - [ ] leaderboard
+ - [X] zope.deprecation
+ - [X] behave
+ - [ ] tldextract
+ - [X] posix_ipc
+ - [X] pathtools
+ - [ ] robotframework
+ - [ ] oslo.rootwrap
+ - [ ] oslo.middleware
+ - [X] logilab-astng
+ - [X] Flask-RESTful
+ - [X] freezegun
+ - [X] parse_type
+ - [X] pytest-xdist
+ - [X] testresources
+ - [ ] flufl.enum
+ - [X] translationstring
+ - [X] pyinotify
+ - [ ] tendenci
+ - [X] websockify
+ - [ ] keystoneauth1
+ - [X] phonenumbers
 
-Partial log (click to expand)
-```
-shrinking /nix/store/smy9pj2m79gc087knhv62bk4nvak0ayl-deepin-mutter-3.20.34/libexec/mutter-restart-helper
-shrinking /nix/store/smy9pj2m79gc087knhv62bk4nvak0ayl-deepin-mutter-3.20.34/bin/deepin-mutter
-gzipping man pages under /nix/store/smy9pj2m79gc087knhv62bk4nvak0ayl-deepin-mutter-3.20.34/share/man/
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/smy9pj2m79gc087knhv62bk4nvak0ayl-deepin-mutter-3.20.34/lib  /nix/store/smy9pj2m79gc087knhv62bk4nvak0ayl-deepin-mutter-3.20.34/libexec  /nix/store/smy9pj2m79gc087knhv62bk4nvak0ayl-deepin-mutter-3.20.34/bin
-patching script interpreter paths in /nix/store/smy9pj2m79gc087knhv62bk4nvak0ayl-deepin-mutter-3.20.34
-checking for references to /build in /nix/store/smy9pj2m79gc087knhv62bk4nvak0ayl-deepin-mutter-3.20.34...
-/nix/store/2809klkva437rl2ph1xdzsm2i3qvc3jp-cogl-1.22.2
-/nix/store/w4i7nq4bcvfz3wm1pqv4lj7k4lafijqp-clutter-1.26.2
-/nix/store/smy9pj2m79gc087knhv62bk4nvak0ayl-deepin-mutter-3.20.34
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46317
