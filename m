@@ -1,49 +1,36 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_034/100]_gnome3.gnome-calendar:_3.28.2_=E2=86=92_3.30.0?=
-Date: Fri, 07 Sep 2018 12:27:51 +0000
-Message-ID: <46312.patch.a547a7532d05@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_035/100]_gnome3.gnome-characters:_3.28.2_=E2=86=92_3.30.?= =?utf-8?q?0?=
+Date: Fri, 07 Sep 2018 12:27:52 +0000
+Message-ID: <46312.patch.7170001d948f@nixpkgs.nixlore.dev>
 In-Reply-To: <46312@nixpkgs.nixlore.dev>
 References: <46312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/a547a7532d0544ecee356462b1f25515800a2650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/7170001d948f35d8779fd2a94f14875210771be4
 X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/desktops/gnome-3/apps/gnome-characters/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix b/pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix
-index d876569d4df9..896cabfc23ea 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-characters/default.nix b/pkgs/desktops/gnome-3/apps/gnome-characters/default.nix
+index 20154359c086..0c2716de9ef0 100644
+--- a/pkgs/desktops/gnome-3/apps/gnome-characters/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gnome-characters/default.nix
+@@ -3,11 +3,11 @@
  
- let
-   pname = "gnome-calendar";
+ stdenv.mkDerivation rec {
+   name = "gnome-characters-${version}";
 -  version = "3.28.2";
 +  version = "3.30.0";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "0x6wxngf8fkwgbl6x7rzp0srrb43rm55klpb2vfjk2hahpbjvxyw";
-+    sha256 = "06kpp6s62sx4cq6w3gxzscibwr2aim7bmgqq0wqhxn9s9mv65c7r";
+     url = "mirror://gnome/sources/gnome-characters/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "04nmn23iw65wsczx1l6fa4jfdsv65klb511p39zj1pgwyisgj5l0";
++    sha256 = "08cwz39iwgsyyb2wqhb8vfbmh1cwfkgfiy7adp08w7rwqi99x3dp";
    };
  
-   passthru = {
-@@ -27,8 +27,8 @@ in stdenv.mkDerivation rec {
-   ];
- 
    postPatch = ''
--    chmod +x meson_post_install.py # patchShebangs requires executable file
--    patchShebangs meson_post_install.py
-+    chmod +x build-aux/meson/meson_post_install.py # patchShebangs requires executable file
-+    patchShebangs build-aux/meson/meson_post_install.py
-   '';
- 
-   meta = with stdenv.lib; {
