@@ -1,28 +1,29 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib: Improve overrideExisting implementation
-Date: Fri, 07 Sep 2018 22:03:31 +0000
-Message-ID: <46336.c419577949@nixpkgs.nixlore.dev>
-In-Reply-To: <46336@nixpkgs.nixlore.dev>
-References: <46336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cryptsetup: revert last update
+Date: Fri, 07 Sep 2018 22:06:44 +0000
+Message-ID: <46151.rc216098655@nixpkgs.nixlore.dev>
+In-Reply-To: <46151.rc215642536@nixpkgs.nixlore.dev>
+References: <46151@nixpkgs.nixlore.dev> <46151.rc215642536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46336#issuecomment-419577949
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46151#discussion_r216098655
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay for referential equality.
+> diff --git a/pkgs/os-specific/linux/cryptsetup/default.nix b/pkgs/os-specific/linux/cryptsetup/default.nix
+> @@ -38,6 +38,8 @@ stdenv.mkDerivation rec {
+>    buildInputs = [ lvm2 json_c openssl libuuid popt ]
+>      ++ stdenv.lib.optional enablePython python2;
+>  
+> +  doCheck = true;
 
-I think the existing example is a bit misleading, I think putting these consecutive ones is better:
+Either 
 
-```
-overrideExisting {} { a = 1; }
-=> {}
-overrideExisting { b = 2; } { a = 1; }
-=> { b = 2; }
-overrideExisting { a = 3; b = 2; } { a = 1; }
-=> { a = 1; b = 2; }
-```
+- disable this filesystem-dependent test
+- create a nixos test to run complete the tests in a VM where we can control the file system type.
 
-It would also be nice to have these as tests in `lib/tests/misc.nix`.
+O_DIRECT is not implemented on zfs. It is a braindead interface anyway.
+Reverting just because a test does not work in our build environment is pointless as the test works perfectly fine without it.
+Actually we already have integration tests for cryptsetup. And don't think we need to duplicate upstream testing beyond a certain level in our own systems. Most of the critical stuff in cryptsetup is implemented in the kernel anyway.
