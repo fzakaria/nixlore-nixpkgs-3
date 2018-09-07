@@ -1,94 +1,87 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_082/100]_simple-scan:_3.28.1_=E2=86=92_3.30.1.1?=
-Date: Fri, 07 Sep 2018 12:28:39 +0000
-Message-ID: <46312.patch.6da2632e090c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_083/100]_gnome3.sushi:_3.28.3_=E2=86=92_3.30.0?=
+Date: Fri, 07 Sep 2018 12:28:40 +0000
+Message-ID: <46312.patch.9b2637d59508@nixpkgs.nixlore.dev>
 In-Reply-To: <46312@nixpkgs.nixlore.dev>
 References: <46312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/6da2632e090c957fee573e9980fd09f474abb073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/9b2637d59508b557363ecd6b8968596d554f4bcb
 X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/core/simple-scan/default.nix      | 42 ++++++-------------
- 1 file changed, 13 insertions(+), 29 deletions(-)
+ pkgs/desktops/gnome-3/core/sushi/default.nix | 48 ++++++++------------
+ 1 file changed, 19 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/simple-scan/default.nix b/pkgs/desktops/gnome-3/core/simple-scan/default.nix
-index 3d7e78fa18df..c3880ef7ec25 100644
---- a/pkgs/desktops/gnome-3/core/simple-scan/default.nix
-+++ b/pkgs/desktops/gnome-3/core/simple-scan/default.nix
-@@ -4,19 +4,17 @@
+diff --git a/pkgs/desktops/gnome-3/core/sushi/default.nix b/pkgs/desktops/gnome-3/core/sushi/default.nix
+index 1881293a2134..c8dbe58e2c26 100644
+--- a/pkgs/desktops/gnome-3/core/sushi/default.nix
++++ b/pkgs/desktops/gnome-3/core/sushi/default.nix
+@@ -1,45 +1,35 @@
+ { stdenv, fetchurl, pkgconfig, file, intltool, gobjectIntrospection, glib
+-, clutter-gtk, clutter-gst, gnome3, gtksourceview
+-, webkitgtk, libmusicbrainz5, icu, makeWrapper, gst_all_1
++, clutter-gtk, clutter-gst, gnome3, aspell, hspell, gtksourceview, gjs
++, webkitgtk, libmusicbrainz5, icu, wrapGAppsHook, gst_all_1
+ , gdk_pixbuf, librsvg, gtk3, harfbuzz }:
  
  stdenv.mkDerivation rec {
-   name = "simple-scan-${version}";
--  version = "3.28.1";
-+  version = "3.30.1.1";
+   name = "sushi-${version}";
+-  version = "3.28.3";
++  version = "3.30.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/simple-scan/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "140vz94vml0vf6kiw3sg436qfvajk21x6q86smvycgf24qfyvk6a";
-+    sha256 = "1c0966lahxfzj915f9xhaxlgschvs8g6g627d702wkjd5cm312ky";
+     url = "mirror://gnome/sources/sushi/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "1yydd34q7r05z0jdgym3r4f8jv8snrcvvhxw0vxn6damlvj5lbiw";
++    sha256 = "0zpaiw5r734fky3zq95a6szwn7srbkpixajqg2xvdivhhx4mbnnj";
    };
  
 -  passthru = {
--    updateScript = gnome3.updateScript { packageName = "simple-scan"; };
+-    updateScript = gnome3.updateScript { packageName = "sushi"; attrPath = "gnome3.sushi"; };
 -  };
 -
--  buildInputs = [ cairo gdk_pixbuf colord glib gnome3.defaultIconTheme gusb
--                gtk libwebp packagekit sane-backends vala ];
-+  buildInputs = [
-+    cairo gdk_pixbuf colord glib gnome3.defaultIconTheme gusb
-+    gtk libwebp packagekit sane-backends vala
-+  ];
-   nativeBuildInputs = [
-     meson ninja gettext itstool pkgconfig python3 wrapGAppsHook libxml2
-     # For setup hook
-@@ -25,30 +23,16 @@ stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     patchShebangs data/meson_compile_gschema.py
+-  propagatedUserEnvPkgs = [ gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good ];
 -
--    sed -i -e 's#Icon=scanner#Icon=simple-scan#g' ./data/simple-scan.desktop.in
-   '';
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ file intltool gobjectIntrospection glib gtk3
+-                  clutter-gtk clutter-gst gnome3.gjs gtksourceview gdk_pixbuf
+-                  librsvg gnome3.defaultIconTheme libmusicbrainz5 webkitgtk
+-                  gnome3.evince icu makeWrapper harfbuzz ];
++  nativeBuildInputs = [ pkgconfig file intltool gobjectIntrospection wrapGAppsHook ];
++  buildInputs = [
++    glib gtk3 gnome3.evince icu harfbuzz
++    clutter-gtk clutter-gst gjs gtksourceview gdk_pixbuf
++    librsvg libmusicbrainz5 webkitgtk
++    gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good
++    # cannot find -laspell, -lhspell
++    aspell hspell
++  ];
  
--  postInstall = ''
--    mkdir -p $out/share/icons
--    mv $out/share/simple-scan/icons/* $out/share/icons/
--    (
--    cd ${gnome3.defaultIconTheme}/share/icons/Adwaita
--    for f in `find . | grep 'scanner\.'`
--    do
--      local outFile="`echo "$out/share/icons/hicolor/$f" | sed \
--        -e 's#/devices/#/apps/#g' \
--        -e 's#scanner\.#simple-scan\.#g'`"
--      mkdir -p "`realpath -m "$outFile/.."`"
--      cp "$f" "$outFile"
--    done
--    )
+   enableParallelBuilding = true;
+ 
+-  postConfigure = ''
+-    substituteInPlace src/libsushi/sushi-font-widget.h \
+-        --replace "<hb-ft.h>" "<harfbuzz/hb-ft.h>"
+-    substituteInPlace src/libsushi/sushi-font-widget.c \
+-        --replace "<hb-glib.h>" "<harfbuzz/hb-glib.h>"
 -  '';
 -
--  enableParallelBuilding = true;
--
-   doCheck = true;
- 
+-  preFixup = ''
+-    wrapProgram $out/libexec/sushi-start \
+-      --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE" \
+-      --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
+-      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0" \
+-      --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
+-  '';
 +  passthru = {
 +    updateScript = gnome3.updateScript {
-+      packageName = "simple-scan";
++      packageName = "sushi";
++      attrPath = "gnome3.sushi";
 +    };
 +  };
-+
+ 
    meta = with stdenv.lib; {
-     description = "Simple scanning utility";
-     longDescription = ''
-@@ -59,7 +43,7 @@ stdenv.mkDerivation rec {
-       XSANE uses. This means that all existing scanners will work and the
-       interface is well tested.
-     '';
--    homepage = https://launchpad.net/simple-scan;
-+    homepage = https://gitlab.gnome.org/GNOME/simple-scan;
-     license = licenses.gpl3Plus;
-     maintainers = gnome3.maintainers;
-     platforms = platforms.linux;
+     homepage = "https://en.wikipedia.org/wiki/Sushi_(software)";
