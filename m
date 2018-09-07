@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frostwire-bin: 6.7.1 -> 6.7.2
-Date: Fri, 07 Sep 2018 05:46:28 +0000
-Message-ID: <46283.c419329782@nixpkgs.nixlore.dev>
-In-Reply-To: <46283@nixpkgs.nixlore.dev>
-References: <46283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folly: 2018.08.13.00 -> 2018.08.27.00
+Date: Fri, 07 Sep 2018 05:46:38 +0000
+Message-ID: <46282.c419329818@nixpkgs.nixlore.dev>
+In-Reply-To: <46282@nixpkgs.nixlore.dev>
+References: <46282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46283#issuecomment-419329782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46282#issuecomment-419329818
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46283&attempt_id=6177e2fe-3236-4816-9d1a-8b06c92a7f68)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46282&attempt_id=7c9e57ba-1b10-4548-9c7a-cfe41be171f7)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: frostwire-bin
+Attempted: folly
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/s51zxa15rw4kymhyc8frbizbdbvzzdc8-folly-2018.08.27.00
+shrinking /nix/store/s51zxa15rw4kymhyc8frbizbdbvzzdc8-folly-2018.08.27.00/lib/libfollybenchmark.so.57.0.0
+shrinking /nix/store/s51zxa15rw4kymhyc8frbizbdbvzzdc8-folly-2018.08.27.00/lib/libfollyinit.so.57.0.0
+shrinking /nix/store/s51zxa15rw4kymhyc8frbizbdbvzzdc8-folly-2018.08.27.00/lib/libfolly.so.57.0.0
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/s51zxa15rw4kymhyc8frbizbdbvzzdc8-folly-2018.08.27.00/lib
+patching script interpreter paths in /nix/store/s51zxa15rw4kymhyc8frbizbdbvzzdc8-folly-2018.08.27.00
+checking for references to /build in /nix/store/s51zxa15rw4kymhyc8frbizbdbvzzdc8-folly-2018.08.27.00...
+/nix/store/s51zxa15rw4kymhyc8frbizbdbvzzdc8-folly-2018.08.27.00
 ```
