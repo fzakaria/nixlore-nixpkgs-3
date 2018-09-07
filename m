@@ -1,57 +1,39 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_070/100]_libdazzle:_3.28.5_=E2=86=92_3.30.1?=
-Date: Fri, 07 Sep 2018 12:28:27 +0000
-Message-ID: <46312.patch.4b9f6b862f19@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_071/100]_librsvg:_2.42.4_=E2=86=92_2.44.7?=
+Date: Fri, 07 Sep 2018 12:28:28 +0000
+Message-ID: <46312.patch.40edbddcae39@nixpkgs.nixlore.dev>
 In-Reply-To: <46312@nixpkgs.nixlore.dev>
 References: <46312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/4b9f6b862f19e5852e0e383715a4e50127dc2e77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/40edbddcae39e8f851f6fd91d44412ff96bac959
 X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libdazzle/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/librsvg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdazzle/default.nix b/pkgs/development/libraries/libdazzle/default.nix
-index 0b06aef95240..69c55c3fece0 100644
---- a/pkgs/development/libraries/libdazzle/default.nix
-+++ b/pkgs/development/libraries/libdazzle/default.nix
-@@ -1,8 +1,8 @@
- { stdenv, fetchurl, ninja, meson, pkgconfig, vala, gobjectIntrospection, libxml2
--, gtk-doc, docbook_xsl, dbus, xvfb_run, glib, gtk3, gnome3 }:
-+, gtk-doc, docbook_xsl, docbook_xml_dtd_43, glibcLocales, dbus, xvfb_run, glib, gtk3, gnome3 }:
+diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
+index 7c94919f344a..c010040f5fea 100644
+--- a/pkgs/development/libraries/librsvg/default.nix
++++ b/pkgs/development/libraries/librsvg/default.nix
+@@ -5,14 +5,14 @@
  
  let
--  version = "3.28.5";
-+  version = "3.30.1";
-   pname = "libdazzle";
+   pname = "librsvg";
+-  version = "2.42.4";
++  version = "2.44.7";
  in
- stdenv.mkDerivation {
-@@ -13,17 +13,20 @@ stdenv.mkDerivation {
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/libdazzle/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "08qdwv2flywnh6kibkyv0pnm67pk8xlmjh4yqx6hf13hyhkxkqgg";
-+    sha256 = "1cqzsh1sd2q7whhfbdwhj8kz2a7sf5cvphh6492am4k6wwh6bjfw";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "1qsd0j7s97ab5fzy5b5gix5b7hbw57cr46ia8pkcrr4ylsi80li2";
++    sha256 = "0gmjjgwllcj87l07mqp7wsdlpkgvwicfb6pc0n9w0fr93djirzda";
    };
  
--  nativeBuildInputs = [ ninja meson pkgconfig vala gobjectIntrospection libxml2 gtk-doc docbook_xsl dbus xvfb_run ];
-+  nativeBuildInputs = [ ninja meson pkgconfig vala gobjectIntrospection libxml2 gtk-doc docbook_xsl docbook_xml_dtd_43 glibcLocales dbus xvfb_run ];
-   buildInputs = [ glib gtk3 ];
- 
-   mesonFlags = [
-     "-Denable_gtk_doc=true"
-   ];
- 
--  doCheck = true;
-+  LC_ALL = "en_US.UTF-8";
-+
-+  # https://gitlab.gnome.org/GNOME/libdazzle/issues/25
-+  doCheck = false;
- 
-   checkPhase = ''
-     export NO_AT_BRIDGE=1
+   outputs = [ "out" "dev" "installedTests" ];
