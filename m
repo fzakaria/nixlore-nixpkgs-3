@@ -1,15 +1,21 @@
-From: "afrepues" <afrepues@users.noreply.github.com>
+From: "YuMingLiao" <YuMingLiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] update NixOS fdisk instructions based on my flow (18.03)
-Date: Thu, 06 Sep 2018 19:38:21 +0000
-Message-ID: <45478.c419216287@nixpkgs.nixlore.dev>
-In-Reply-To: <45478@nixpkgs.nixlore.dev>
-References: <45478@nixpkgs.nixlore.dev>
+Subject: Re: cabal-helper 0.8.0.2 miss dependencies in nixos
+Date: Fri, 07 Sep 2018 08:52:30 +0000
+Message-ID: <45515.c419370719@nixpkgs.nixlore.dev>
+In-Reply-To: <45515@nixpkgs.nixlore.dev>
+References: <45515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45478#issuecomment-419216287
-X-GitHub-Login: afrepues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45515#issuecomment-419370719
+X-GitHub-Login: YuMingLiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upon start, `gdisk` will attempt to convert any existing from MBR or BSD disklabels into a GPT. Then using the `o` function you can clean out that GPT to start anew.
+I've git clone the latest cabal-helper-0.8.1.2 and loose the upper bound of temporary. (In nixos-unstable, temporary is 1.3.0.0. And it compiles successfully.
+
+Nowever, in nixos-unstable, the cabal-helper is 0.8.1.0.
+
+
+I don't know why nixos-unstable doesn't have the lastest cabal-helper even I did `nix-channel --update
+`. Is there anyway to update cabal-helper to nixos-unstable?
