@@ -1,18 +1,31 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Factorio downloads fail to login
-Date: Fri, 07 Sep 2018 05:12:54 +0000
-Message-ID: <46267.c419324855@nixpkgs.nixlore.dev>
-In-Reply-To: <46267@nixpkgs.nixlore.dev>
-References: <46267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot: 3.0.4 -> 3.0.6
+Date: Fri, 07 Sep 2018 05:16:11 +0000
+Message-ID: <46279.c419325364@nixpkgs.nixlore.dev>
+In-Reply-To: <46279@nixpkgs.nixlore.dev>
+References: <46279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46267#issuecomment-419324855
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46279#issuecomment-419325364
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I doubt fetch.sh can be modified to circumvent the new CAPTCHA. There's a token stored in `.factorio/player-data.json` that is normally used for the mod portal, that could maybe be used, but otherwise we will just have to advise the workaround, which is to download the release manually, then run something like `version=0.16.51; mode=alpha; nix-prefetch-url "file://$HOME/Downloads/factorio_${mode}_x64_${version}.tar.xz" --name factorio_${mode}_x64-${version}.tar.xz` before `nix-build -A factorio`.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46279&attempt_id=664b12e3-087a-4952-b647-335c6986c912)
 
-I have tried petitioning the devs in the past for sha256 sums in the mod portal, but been more or less ignored. A token-authorized download is something they might be open to adding; I posted a request here:
-https://forums.factorio.com/viewtopic.php?f=49&t=62410
+The following builds were skipped because they don't evaluate on x86_64-darwin: godot
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
