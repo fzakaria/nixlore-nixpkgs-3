@@ -1,34 +1,38 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] gnome3.gconf: remove
-Date: Fri, 07 Sep 2018 12:28:52 +0000
-Message-ID: <46312.patch.ddf74651490c@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] libhttpseverywhere: fix build
+Date: Fri, 07 Sep 2018 12:28:53 +0000
+Message-ID: <46312.patch.bb7f1815ceb7@nixpkgs.nixlore.dev>
 In-Reply-To: <46312@nixpkgs.nixlore.dev>
 References: <46312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/ddf74651490cfd5320c5f52c9c6c458f6efdbca9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/bb7f1815ceb7e673eb22fd2fd63c4d9a21b51b83
 X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The throw statement broke building gnome3 attribute set. Since 18.09
-has already been branched off, we just remove the warning.
 ---
- pkgs/desktops/gnome-3/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/libraries/libhttpseverywhere/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
-index 92614bf57186..4ebd81ec4b70 100644
---- a/pkgs/desktops/gnome-3/default.nix
-+++ b/pkgs/desktops/gnome-3/default.nix
-@@ -395,9 +395,6 @@ lib.makeScope pkgs.newScope (self: with self; {
-   gnome-video-effects = callPackage ./misc/gnome-video-effects { };
+diff --git a/pkgs/development/libraries/libhttpseverywhere/default.nix b/pkgs/development/libraries/libhttpseverywhere/default.nix
+index 81e5f0fe73ea..0664da50b91b 100644
+--- a/pkgs/development/libraries/libhttpseverywhere/default.nix
++++ b/pkgs/development/libraries/libhttpseverywhere/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, meson, ninja, makeFontsConf
++{ stdenv, fetchurl, pkgconfig, meson, ninja, makeFontsConf, vala_0_40
+ , gnome3, glib, json-glib, libarchive, libsoup, gobjectIntrospection }:
  
-   gnome-packagekit = callPackage ./misc/gnome-packagekit { };
--
--  # TODO: remove this after 18.09 has forked off
--  gconf = throw "gconf is deprecated since 2009 and has been removed from the package set. Use gnome2.GConf instead. For more details see https://github.com/NixOS/nixpkgs/pull/43268";
- } // lib.optionalAttrs (config.allowAliases or true) {
- #### Legacy aliases
+ let
+@@ -12,7 +12,8 @@ in stdenv.mkDerivation rec {
+     sha256 = "1jmn6i4vsm89q1axlq4ajqkzqmlmjaml9xhw3h9jnal46db6y00w";
+   };
  
+-  nativeBuildInputs = [ gnome3.vala gobjectIntrospection meson ninja pkgconfig ];
++  # Broken with newest Vala https://gitlab.gnome.org/GNOME/libhttpseverywhere/issues/1
++  nativeBuildInputs = [ vala_0_40 gobjectIntrospection meson ninja pkgconfig ];
+   buildInputs = [ glib gnome3.libgee json-glib libsoup libarchive ];
+ 
+   mesonFlags = [ "-Denable_valadoc=true" ];
