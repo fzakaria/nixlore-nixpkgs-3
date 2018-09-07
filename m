@@ -1,17 +1,31 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma5: 5.13.4 -> 5.13.5
-Date: Fri, 07 Sep 2018 20:30:37 +0000
-Message-ID: <46335.c419557292@nixpkgs.nixlore.dev>
-In-Reply-To: <46335@nixpkgs.nixlore.dev>
-References: <46335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: fix darwin hash
+Date: Fri, 07 Sep 2018 20:30:40 +0000
+Message-ID: <46338.c419557307@nixpkgs.nixlore.dev>
+In-Reply-To: <46338@nixpkgs.nixlore.dev>
+References: <46338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46335#issuecomment-419557292
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46338#issuecomment-419557307
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks ok.
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46338&attempt_id=aa1504d2-0079-4497-9bb0-dacbcc296fd0)
 
-@grahamcofborg build plasma5
+The following builds were skipped because they don't evaluate on aarch64-linux: kubernetes-helm
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
