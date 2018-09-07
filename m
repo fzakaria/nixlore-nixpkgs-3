@@ -1,36 +1,65 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_016/100]_gnome3.cheese:_3.28.0_=E2=86=92_3.30.0?=
-Date: Fri, 07 Sep 2018 12:27:33 +0000
-Message-ID: <46312.patch.b60faab9e2de@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_017/100]_gnome3.dconf:_0.28.0_=E2=86=92_0.30.0?=
+Date: Fri, 07 Sep 2018 12:27:34 +0000
+Message-ID: <46312.patch.0ef2e6af18a8@nixpkgs.nixlore.dev>
 In-Reply-To: <46312@nixpkgs.nixlore.dev>
 References: <46312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/b60faab9e2de25b409c77b355533f6ea86af8be5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/0ef2e6af18a8292cb770baf7849e7508aafdd05d
 X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/apps/cheese/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/core/dconf/default.nix | 21 ++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/cheese/default.nix b/pkgs/desktops/gnome-3/apps/cheese/default.nix
-index ab985b1473e3..ea2091524c9c 100644
---- a/pkgs/desktops/gnome-3/apps/cheese/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/cheese/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/desktops/gnome-3/core/dconf/default.nix b/pkgs/desktops/gnome-3/core/dconf/default.nix
+index 219aa4e7475f..45908fb60ace 100644
+--- a/pkgs/desktops/gnome-3/core/dconf/default.nix
++++ b/pkgs/desktops/gnome-3/core/dconf/default.nix
+@@ -1,16 +1,16 @@
+-{ stdenv, fetchurl, meson, ninja, python3, vala, libxslt, pkgconfig, glib, dbus-glib, gnome3
+-, libxml2, docbook_xsl }:
++{ stdenv, fetchurl, meson, ninja, python3, vala, libxslt, pkgconfig, glib, bash-completion, dbus, gnome3
++, libxml2, gtk-doc, docbook_xsl, docbook_xml_dtd_42 }:
  
+ let
+   pname = "dconf";
+ in
  stdenv.mkDerivation rec {
-   name = "cheese-${version}";
--  version = "3.28.0";
-+  version = "3.30.0";
+   name = "${pname}-${version}";
+-  version = "0.28.0";
++  version = "0.30.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/cheese/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "06da5qc5hdvwwd5vkbgbx8pjx1l3mvr07yrnnv3v1hfc3wp7l7jw";
-+    sha256 = "0zz2bgjaf2lsmfs3zn24925vbjb0rycr39i288brlbzixrpcyljr";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0hn7v6769xabqz7kvyb2hfm19h46z1whkair7ff752zmbs3b7lv1";
++    sha256 = "05d72i7gj7q23qqr7zpjjinzlz84c33hrjrhx10m5v4mhg4mdwha";
    };
  
+   postPatch = ''
+@@ -18,12 +18,17 @@ stdenv.mkDerivation rec {
+     patchShebangs meson_post_install.py
+   '';
+ 
+-  outputs = [ "out" "lib" "dev" ];
++  outputs = [ "out" "lib" "dev" "devdoc" ];
+ 
+-  nativeBuildInputs = [ meson ninja vala pkgconfig python3 libxslt libxml2 docbook_xsl ];
+-  buildInputs = [ glib dbus-glib ];
++  nativeBuildInputs = [ meson ninja vala pkgconfig python3 libxslt libxml2 gtk-doc docbook_xsl docbook_xml_dtd_42 ];
++  buildInputs = [ glib bash-completion dbus ];
+ 
+-  doCheck = false; # fails 2 out of 9 tests, maybe needs dbus daemon?
++  mesonFlags = [
++    "--sysconfdir=/etc"
++    "-Dgtk_doc=true"
++  ];
++
++  doCheck = true;
+ 
    passthru = {
+     updateScript = gnome3.updateScript {
