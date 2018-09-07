@@ -1,15 +1,23 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdecoration-viewer: Fixes build
-Date: Fri, 07 Sep 2018 23:42:37 +0000
-Message-ID: <46339.c419593540@nixpkgs.nixlore.dev>
-In-Reply-To: <46339@nixpkgs.nixlore.dev>
-References: <46339@nixpkgs.nixlore.dev>
+Subject: ripgrep just released version 0.10.0
+Date: Fri, 07 Sep 2018 23:49:50 +0000
+Message-ID: <46350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46339#issuecomment-419593540
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46350
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported: 0df87918e58
+## Issue description
+
+[ripgrep][] just release version [v0.10.0][] and I'd love to see the Nix package updated.
+
+[ripgrep]: https://github.com/BurntSushi/ripgrep
+[v0.10.0]: https://github.com/BurntSushi/ripgrep/releases/tag/0.10.0
+
+/cc @tailhook
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46350
