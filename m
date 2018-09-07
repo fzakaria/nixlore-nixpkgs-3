@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubernetes-helm: fix darwin hash
-Date: Fri, 07 Sep 2018 20:14:32 +0000
-Message-ID: <46338.c419553445@nixpkgs.nixlore.dev>
+Date: Fri, 07 Sep 2018 20:15:12 +0000
+Message-ID: <46338.c419553594@nixpkgs.nixlore.dev>
 In-Reply-To: <46338@nixpkgs.nixlore.dev>
 References: <46338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46338#issuecomment-419553445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46338#issuecomment-419553594
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46338&attempt_id=2946842b-e2de-4949-97c8-fc8def7b489e)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46338&attempt_id=b8b87bdb-d2a2-421d-b191-a47a3fdbfde8)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: kubernetes-helm
+Attempted: kubernetes-helm
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+100 8991k  100 8991k    0     0  40.8M      0 --:--:-- --:--:-- --:--:-- 40.8M
+copying path '/nix/store/mr5kxi7w6vk9yhkhrdx08g52rm0r5gbm-kubectl-1.10.5' from 'https://cache.nixos.org'...
+building '/nix/store/7sskz039zy2aghkm2bcjqwcgf6gy4y09-helm-2.10.0.drv'...
+building
+installing
+linux-amd64/
+linux-amd64/LICENSE
+linux-amd64/helm
+linux-amd64/README.md
+/nix/store/iz6lgd08ycc0iggn2zsjl7v19pvvbhb6-helm-2.10.0
 ```
