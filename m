@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duo-unix: 1.9.20 -> 1.10.4
-Date: Fri, 07 Sep 2018 06:58:57 +0000
-Message-ID: <46293.c419342620@nixpkgs.nixlore.dev>
-In-Reply-To: <46293@nixpkgs.nixlore.dev>
-References: <46293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2Packages.spacy_models: update all models to version 2.0.0
+Date: Fri, 07 Sep 2018 06:59:36 +0000
+Message-ID: <46182.c419342765@nixpkgs.nixlore.dev>
+In-Reply-To: <46182@nixpkgs.nixlore.dev>
+References: <46182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46293#issuecomment-419342620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46182#issuecomment-419342765
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46293&attempt_id=4b7899e9-50a0-4f82-bc8c-dea6ae7c37c3)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46182&attempt_id=720d56c5-f8fc-4475-943c-0c52458b1bc5)
 
-Attempted: duo-unix
+Attempted: python2Packages.spacy_models.en_core_web_lg, python3Packages.spacy_models.en_core_web_lg
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/f973vb8cmcbilflp2mi9hahjwbax9hzg-duo-unix-1.10.4
-shrinking /nix/store/f973vb8cmcbilflp2mi9hahjwbax9hzg-duo-unix-1.10.4/sbin/login_duo
-shrinking /nix/store/f973vb8cmcbilflp2mi9hahjwbax9hzg-duo-unix-1.10.4/lib/security/pam_duo.so
-gzipping man pages under /nix/store/f973vb8cmcbilflp2mi9hahjwbax9hzg-duo-unix-1.10.4/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/f973vb8cmcbilflp2mi9hahjwbax9hzg-duo-unix-1.10.4/lib  /nix/store/f973vb8cmcbilflp2mi9hahjwbax9hzg-duo-unix-1.10.4/sbin
-patching script interpreter paths in /nix/store/f973vb8cmcbilflp2mi9hahjwbax9hzg-duo-unix-1.10.4
-checking for references to /build in /nix/store/f973vb8cmcbilflp2mi9hahjwbax9hzg-duo-unix-1.10.4...
-moving /nix/store/f973vb8cmcbilflp2mi9hahjwbax9hzg-duo-unix-1.10.4/sbin/* to /nix/store/f973vb8cmcbilflp2mi9hahjwbax9hzg-duo-unix-1.10.4/bin
-/nix/store/f973vb8cmcbilflp2mi9hahjwbax9hzg-duo-unix-1.10.4
+KeyError: 'model'
+builder for '/nix/store/3xj8sci324bcbrkqdicfkk0pz4vkvhj9-python3.6-thinc-6.11.2.drv' failed with exit code 1
+cannot build derivation '/nix/store/8p2iwrkhsip703j9gx5ah75q8wjzdsma-python3.6-spacy-2.0.12.drv': 1 dependencies couldn't be built
+ 66  812M   66  541M    0     0  1743k      0  0:07:57  0:05:18  0:02:39     0
+curl: (56) OpenSSL SSL_read: SSL_ERROR_SYSCALL, errno 104
+error: cannot download en_core_web_lg-2.0.0.tar.gz from any mirror
+builder for '/nix/store/kwf8sa0nil4namigsy5vbi96w0a1mkrn-en_core_web_lg-2.0.0.tar.gz.drv' failed with exit code 1
+cannot build derivation '/nix/store/03kpyy7jwm4c2mvyyv5fmdb5p0fh7g1k-python2.7-en_core_web_lg-2.0.0.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/ffn77zzxyawlhpfrr6lsdrnd7vd0xl7k-python3.6-en_core_web_lg-2.0.0.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/03kpyy7jwm4c2mvyyv5fmdb5p0fh7g1k-python2.7-en_core_web_lg-2.0.0.drv', '/nix/store/ffn77zzxyawlhpfrr6lsdrnd7vd0xl7k-python3.6-en_core_web_lg-2.0.0.drv' failed
 ```
