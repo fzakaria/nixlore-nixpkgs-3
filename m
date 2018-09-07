@@ -1,36 +1,51 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_066/100]_gnome3.gtksourceview:_3.24.6_=E2=86=92_3.24.8?=
-Date: Fri, 07 Sep 2018 12:28:23 +0000
-Message-ID: <46312.patch.af60b67dac55@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_067/100]_gucharmap:_11.0.1_=E2=86=92_11.0.2?=
+Date: Fri, 07 Sep 2018 12:28:24 +0000
+Message-ID: <46312.patch.70fc4bdf835a@nixpkgs.nixlore.dev>
 In-Reply-To: <46312@nixpkgs.nixlore.dev>
 References: <46312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/af60b67dac559d7d142852f84ecadfc9f3f17ee9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/70fc4bdf835a195eee40221d01e0cb82c6a5ef59
 X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gtksourceview/3.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/core/gucharmap/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtksourceview/3.x.nix b/pkgs/development/libraries/gtksourceview/3.x.nix
-index 9e1bc5363a1f..e9166cb346f2 100644
---- a/pkgs/development/libraries/gtksourceview/3.x.nix
-+++ b/pkgs/development/libraries/gtksourceview/3.x.nix
-@@ -5,11 +5,11 @@ let
-   checkInputs = [ xvfb_run dbus ];
+diff --git a/pkgs/desktops/gnome-3/core/gucharmap/default.nix b/pkgs/desktops/gnome-3/core/gucharmap/default.nix
+index 797eb00bd3ff..c43edbc2b2f6 100644
+--- a/pkgs/desktops/gnome-3/core/gucharmap/default.nix
++++ b/pkgs/desktops/gnome-3/core/gucharmap/default.nix
+@@ -8,7 +8,7 @@ let
+   unicode-data = callPackage ./unicode-data.nix {};
  in stdenv.mkDerivation rec {
-   name = "gtksourceview-${version}";
--  version = "3.24.6";
-+  version = "3.24.8";
+   name = "gucharmap-${version}";
+-  version = "11.0.1";
++  version = "11.0.2";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/gtksourceview/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "7aa6bdfebcdc73a763dddeaa42f190c40835e6f8495bb9eb8f78587e2577c188";
-+    sha256 = "1zinqid62zjcsq7vy1y4mq1qh3hzd3zj7p8np7g0bdqd37zvi6qy";
+   outputs = [ "out" "lib" "dev" "devdoc" ];
+ 
+@@ -17,18 +17,9 @@ in stdenv.mkDerivation rec {
+     owner = "GNOME";
+     repo = "gucharmap";
+     rev = version;
+-    sha256 = "13iw4fa6mv8vi8bkwk0bbhamnzbaih0c93p4rh07khq6mxa6hnpi";
++    sha256 = "0gvq7gvg3cim8p4l1qrwclq3z3cax7prskg36fri7iw10qzbzrk3";
    };
  
-   propagatedBuildInputs = [
+-  patches = [
+-    # Fix locale path to allow split outputs
+-    # https://gitlab.gnome.org/GNOME/gucharmap/issues/10
+-    (fetchpatch {
+-      url = https://gitlab.gnome.org/GNOME/gucharmap/commit/b2b03f16aa869ac0ec1a05c55c4d4e4c4b513576.patch;
+-      sha256 = "1543mcyz96x23m9pzx04ny15m4a2pqmiksl1y5r51k3sw4fyisci";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     pkgconfig wrapGAppsHook unzip intltool itstool
+     autoconf automake libtool gtk-doc docbook_xsl docbook_xml_dtd_412
