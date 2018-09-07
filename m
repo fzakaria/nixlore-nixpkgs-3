@@ -1,213 +1,54 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_090/100]_webkitgtk:_2.20.5_=E2=86=92_2.22.0?=
-Date: Fri, 07 Sep 2018 12:28:47 +0000
-Message-ID: <46312.patch.cf1580736735@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] telepathy-glib: clean up
+Date: Fri, 07 Sep 2018 12:28:48 +0000
+Message-ID: <46312.patch.eee30769ab2f@nixpkgs.nixlore.dev>
 In-Reply-To: <46312@nixpkgs.nixlore.dev>
 References: <46312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/cf15807367359f815837732ae827e8739b310448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/eee30769ab2f721a555e6cf7ddc1a427648c3614
 X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/webkitgtk/2.20.nix | 83 -------------------
- .../libraries/webkitgtk/default.nix           | 83 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 84 insertions(+), 84 deletions(-)
- delete mode 100644 pkgs/development/libraries/webkitgtk/2.20.nix
- create mode 100644 pkgs/development/libraries/webkitgtk/default.nix
+ .../libraries/telepathy/glib/default.nix           | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/webkitgtk/2.20.nix b/pkgs/development/libraries/webkitgtk/2.20.nix
-deleted file mode 100644
-index bb493d16a369..000000000000
---- a/pkgs/development/libraries/webkitgtk/2.20.nix
-+++ /dev/null
-@@ -1,83 +0,0 @@
--{ stdenv, fetchurl, perl, python2, ruby, bison, gperf, cmake, ninja
--, pkgconfig, gettext, gobjectIntrospection, libnotify, gnutls, libgcrypt
--, gtk3, wayland, libwebp, enchant2, xorg, libxkbcommon, epoxy, at-spi2-core
--, libxml2, libsoup, libsecret, libxslt, harfbuzz, libpthreadstubs, pcre, nettle, libtasn1, p11-kit
--, libidn, libedit, readline, libGLU_combined, libintl
--, enableGeoLocation ? true, geoclue2, sqlite
--, enableGtk2Plugins ? false, gtk2 ? null
--, gst-plugins-base, gst-plugins-bad, woff2
--}:
--
--assert enableGeoLocation -> geoclue2 != null;
--assert enableGtk2Plugins -> gtk2 != null;
--assert stdenv.isDarwin -> !enableGtk2Plugins;
--
--with stdenv.lib;
--stdenv.mkDerivation rec {
--  name = "webkitgtk-${version}";
--  version = "2.20.5";
--
--  meta = {
--    description = "Web content rendering engine, GTK+ port";
--    homepage = https://webkitgtk.org/;
--    license = licenses.bsd2;
--    platforms = platforms.linux;
--    hydraPlatforms = [];
--    maintainers = with maintainers; [ ];
--  };
--
--  src = fetchurl {
--    url = "https://webkitgtk.org/releases/${name}.tar.xz";
--    sha256 = "147r7an41920zl4x9srdva7fxvw2znjin5ldjkhay1cndv9gih0m";
--  };
--
--  patches = optionals stdenv.isDarwin [
--    ## TODO add necessary patches for Darwin
--  ];
--
--  postPatch = ''
--    patchShebangs .
--  '';
--
--  cmakeFlags = [
--  "-DPORT=GTK"
--  "-DUSE_LIBHYPHEN=0"
--  "-DENABLE_INTROSPECTION=ON"
--  ]
--  ++ optional (!enableGtk2Plugins) "-DENABLE_PLUGIN_PROCESS_GTK2=OFF"
--  ++ optional stdenv.isLinux "-DENABLE_GLES2=ON"
--  ++ optionals stdenv.isDarwin [
--  "-DUSE_SYSTEM_MALLOC=ON"
--  "-DUSE_ACCELERATE=0"
--  "-DENABLE_MINIBROWSER=OFF"
--  "-DENABLE_VIDEO=ON"
--  "-DENABLE_QUARTZ_TARGET=ON"
--  "-DENABLE_X11_TARGET=OFF"
--  "-DENABLE_OPENGL=OFF"
--  "-DENABLE_WEB_AUDIO=OFF"
--  "-DENABLE_WEBGL=OFF"
--  "-DENABLE_GRAPHICS_CONTEXT_3D=OFF"
--  "-DENABLE_GTKDOC=OFF"
--  ];
--
--  nativeBuildInputs = [
--    cmake ninja perl python2 ruby bison gperf
--    pkgconfig gettext gobjectIntrospection
--  ];
--
--  buildInputs = [
--    libintl libwebp enchant2 libnotify gnutls pcre nettle libidn libgcrypt woff2
--    libxml2 libsecret libxslt harfbuzz libpthreadstubs libtasn1 p11-kit
--    sqlite gst-plugins-base gst-plugins-bad libxkbcommon epoxy at-spi2-core
--  ] ++ optional enableGeoLocation geoclue2
--    ++ optional enableGtk2Plugins gtk2
--    ++ (with xorg; [ libXdmcp libXt libXtst libXdamage ])
--    ++ optionals stdenv.isDarwin [ libedit readline libGLU_combined ]
--    ++ optional stdenv.isLinux wayland;
--
--  propagatedBuildInputs = [
--    libsoup gtk3
--  ];
--
--  outputs = [ "out" "dev" ];
--}
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-new file mode 100644
-index 000000000000..7eae5819daf1
---- /dev/null
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -0,0 +1,83 @@
-+{ stdenv, fetchurl, perl, python2, ruby, bison, gperf, cmake, ninja
-+, pkgconfig, gettext, gobjectIntrospection, libnotify, gnutls, libgcrypt
-+, gtk3, wayland, libwebp, enchant2, xorg, libxkbcommon, epoxy, at-spi2-core
-+, libxml2, libsoup, libsecret, libxslt, harfbuzz, libpthreadstubs, pcre, nettle, libtasn1, p11-kit
-+, libidn, libedit, readline, libGLU_combined, libintl
-+, enableGeoLocation ? true, geoclue2, sqlite
-+, enableGtk2Plugins ? false, gtk2 ? null
-+, gst-plugins-base, gst-plugins-bad, woff2
-+}:
-+
-+assert enableGeoLocation -> geoclue2 != null;
-+assert enableGtk2Plugins -> gtk2 != null;
-+assert stdenv.isDarwin -> !enableGtk2Plugins;
-+
-+with stdenv.lib;
-+stdenv.mkDerivation rec {
-+  name = "webkitgtk-${version}";
-+  version = "2.22.2";
-+
-+  meta = {
-+    description = "Web content rendering engine, GTK+ port";
-+    homepage = https://webkitgtk.org/;
-+    license = licenses.bsd2;
-+    platforms = platforms.linux;
-+    hydraPlatforms = [];
-+    maintainers = with maintainers; [ ];
-+  };
-+
-+  src = fetchurl {
-+    url = "https://webkitgtk.org/releases/${name}.tar.xz";
-+    sha256 = "1flrbr8pzbrlwv09b4pmgh6vklw7jghd2lgrhcb72vl9s7a8fm1l";
-+  };
-+
-+  patches = optionals stdenv.isDarwin [
-+    ## TODO add necessary patches for Darwin
-+  ];
-+
-+  postPatch = ''
-+    patchShebangs .
-+  '';
-+
-+  cmakeFlags = [
-+  "-DPORT=GTK"
-+  "-DUSE_LIBHYPHEN=0"
-+  "-DENABLE_INTROSPECTION=ON"
-+  ]
-+  ++ optional (!enableGtk2Plugins) "-DENABLE_PLUGIN_PROCESS_GTK2=OFF"
-+  ++ optional stdenv.isLinux "-DENABLE_GLES2=ON"
-+  ++ optionals stdenv.isDarwin [
-+  "-DUSE_SYSTEM_MALLOC=ON"
-+  "-DUSE_ACCELERATE=0"
-+  "-DENABLE_MINIBROWSER=OFF"
-+  "-DENABLE_VIDEO=ON"
-+  "-DENABLE_QUARTZ_TARGET=ON"
-+  "-DENABLE_X11_TARGET=OFF"
-+  "-DENABLE_OPENGL=OFF"
-+  "-DENABLE_WEB_AUDIO=OFF"
-+  "-DENABLE_WEBGL=OFF"
-+  "-DENABLE_GRAPHICS_CONTEXT_3D=OFF"
-+  "-DENABLE_GTKDOC=OFF"
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake ninja perl python2 ruby bison gperf
-+    pkgconfig gettext gobjectIntrospection
-+  ];
-+
-+  buildInputs = [
-+    libintl libwebp enchant2 libnotify gnutls pcre nettle libidn libgcrypt woff2
-+    libxml2 libsecret libxslt harfbuzz libpthreadstubs libtasn1 p11-kit
-+    sqlite gst-plugins-base gst-plugins-bad libxkbcommon epoxy at-spi2-core
-+  ] ++ optional enableGeoLocation geoclue2
-+    ++ optional enableGtk2Plugins gtk2
-+    ++ (with xorg; [ libXdmcp libXt libXtst libXdamage ])
-+    ++ optionals stdenv.isDarwin [ libedit readline libGLU_combined ]
-+    ++ optional stdenv.isLinux wayland;
-+
-+  propagatedBuildInputs = [
-+    libsoup gtk3
-+  ];
-+
+diff --git a/pkgs/development/libraries/telepathy/glib/default.nix b/pkgs/development/libraries/telepathy/glib/default.nix
+index 9ca2481c3b01..5b1e9e926472 100644
+--- a/pkgs/development/libraries/telepathy/glib/default.nix
++++ b/pkgs/development/libraries/telepathy/glib/default.nix
+@@ -1,21 +1,27 @@
+ { stdenv, fetchurl, dbus-glib, glib, python2, pkgconfig, libxslt
+-, gobjectIntrospection, valaSupport ? true, vala_0_38, glibcLocales }:
++, gobjectIntrospection, vala, glibcLocales }:
+ 
+ stdenv.mkDerivation rec {
+   name = "telepathy-glib-0.24.1";
+ 
 +  outputs = [ "out" "dev" ];
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7d9f615aeeb5..35dc76bac029 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12635,7 +12635,7 @@ with pkgs;
-     inherit (darwin) libobjc;
++
+   src = fetchurl {
+     url = "${meta.homepage}/releases/telepathy-glib/${name}.tar.gz";
+     sha256 = "1symyzbjmxvksn2ifdkk50lafjm2llf2sbmky062gq2pz3cg23cy";
    };
  
--  webkitgtk220x = callPackage ../development/libraries/webkitgtk/2.20.nix {
-+  webkitgtk220x = callPackage ../development/libraries/webkitgtk {
-     harfbuzz = harfbuzzFull;
-     inherit (gst_all_1) gst-plugins-base gst-plugins-bad;
-     stdenv = overrideCC stdenv gcc6;
+-  configureFlags = stdenv.lib.optional valaSupport "--enable-vala-bindings";
++  configureFlags = [
++    "--enable-vala-bindings"
++  ];
+   LC_ALL = "en_US.UTF-8";
+-  propagatedBuildInputs = [dbus-glib glib gobjectIntrospection];
++  propagatedBuildInputs = [ dbus-glib glib ];
+ 
+-  nativeBuildInputs = [ pkgconfig libxslt ] ++ stdenv.lib.optional valaSupport vala_0_38;
++  nativeBuildInputs = [ pkgconfig libxslt gobjectIntrospection vala ];
+   buildInputs = [ glibcLocales python2 ];
+ 
++  enableParallelBuilding = true;
++
+   preConfigure = ''
+     substituteInPlace telepathy-glib/telepathy-glib.pc.in --replace Requires.private Requires
+   '';
