@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripgrep: 0.9.0 -> 0.10.0
-Date: Fri, 07 Sep 2018 19:10:02 +0000
-Message-ID: <46331.c419537277@nixpkgs.nixlore.dev>
-In-Reply-To: <46331@nixpkgs.nixlore.dev>
-References: <46331@nixpkgs.nixlore.dev>
+Subject: Re: Cross compilation changes have made undocumented, breaking changes to NixOS
+Date: Fri, 07 Sep 2018 19:15:16 +0000
+Message-ID: <46320.c419538451@nixpkgs.nixlore.dev>
+In-Reply-To: <46320@nixpkgs.nixlore.dev>
+References: <46320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46331#issuecomment-419537277
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46320#issuecomment-419538451
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46331&attempt_id=3d48e236-fafd-403c-8231-97b5048c133c)
+So in the short term, the best I can think of doing is only have `system` have the `builtins.currentSystem` default, and make some third `config.resolvedLocalSystem` (without a corresponding `option.*`) which is both what is passed into nixpkgs and what the other packages reference.
 
-Attempted: ripgrep
+In the long term, this duplication is a mess (even if we were to overhaul the module system to have the `self`-`super` distinction) and the only solution I see is to just provide `localSystem`.
 
-Partial log (click to expand)
-```
-post-installation fixup
-moving /nix/store/6zppmvi9vi5nps8p0wz06y82mw0rqwy9-ripgrep-0.10.0/man to /nix/store/6zppmvi9vi5nps8p0wz06y82mw0rqwy9-ripgrep-0.10.0/share/man
-shrinking RPATHs of ELF executables and libraries in /nix/store/6zppmvi9vi5nps8p0wz06y82mw0rqwy9-ripgrep-0.10.0
-shrinking /nix/store/6zppmvi9vi5nps8p0wz06y82mw0rqwy9-ripgrep-0.10.0/bin/rg
-gzipping man pages under /nix/store/6zppmvi9vi5nps8p0wz06y82mw0rqwy9-ripgrep-0.10.0/share/man/
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6zppmvi9vi5nps8p0wz06y82mw0rqwy9-ripgrep-0.10.0/bin
-patching script interpreter paths in /nix/store/6zppmvi9vi5nps8p0wz06y82mw0rqwy9-ripgrep-0.10.0
-checking for references to /build in /nix/store/6zppmvi9vi5nps8p0wz06y82mw0rqwy9-ripgrep-0.10.0...
-/nix/store/6zppmvi9vi5nps8p0wz06y82mw0rqwy9-ripgrep-0.10.0
-```
+Note that while I original did these changes with cross compilation in mind, their primary benefit is *not* that but being able to more precisely talk about the local system. For example, *native* compilation with musl cannot stem from any choice `system` because there's no way to distinguish between different ABIs/libcs for the same CPU+OS. (CC @dtzWill.)
