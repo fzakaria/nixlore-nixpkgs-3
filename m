@@ -1,31 +1,199 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.61.0 -> 7.61.1
+Subject: =?utf-8?q?[PATCH_026/100]_gnome3.gdm:_3.28.3_=E2=86=92_3.30.1?=
 Date: Fri, 07 Sep 2018 12:27:43 +0000
-Message-ID: <46295.c419423914@nixpkgs.nixlore.dev>
-In-Reply-To: <46295@nixpkgs.nixlore.dev>
-References: <46295@nixpkgs.nixlore.dev>
+Message-ID: <46312.patch.498e2f871f8a@nixpkgs.nixlore.dev>
+In-Reply-To: <46312@nixpkgs.nixlore.dev>
+References: <46312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46295#issuecomment-419423914
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/498e2f871f8a07bd63afa88d973489f3b3d9ff88
+X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46295&attempt_id=e3363463-64e6-4718-aaab-9db39532a2a4)
+---
+ pkgs/desktops/gnome-3/core/gdm/default.nix    | 12 ++---
+ .../desktops/gnome-3/core/gdm/fix-paths.patch | 24 ++++-----
+ .../gnome-3/core/gdm/sessions_dir.patch       | 54 +++++++------------
+ 3 files changed, 38 insertions(+), 52 deletions(-)
 
-Attempted: curl
-
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/a5y76dgs8vx1j1pxg2s4z6fm46nrvb97-help2man-1.47.6.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/mymgigk2nvpic8jyk3jrw5k1p6yf1i44-libssh2-1.8.0.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/6wsp27kxh89azfyy5dzska8nm78n98lq-nghttp2-1.32.0.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/4qxnl7ap74nmz88hyvbpg6ylc051bas7-libtool-2.4.6.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/ff9882fwnzgvbi6fd2l5drmcdsfffv5k-hook.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/xy1qp4k8jj5vvjdv75nmrh8lijbgvilr-flex-2.6.4.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/v9m4nxsjx4ps6r3xr52zl9mfa30nz4g2-bootstrap_cmds-dev-tools-7.0.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/jjyqbnw8ki1ni6pf2ipbm3wn2x6gvkpb-libkrb5-1.15.2.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/p4p894lwdzhqs6xn0i9j3fwa47qls7yn-curl-7.61.1.drv': 7 dependencies couldn't be built
-error: build of '/nix/store/p4p894lwdzhqs6xn0i9j3fwa47qls7yn-curl-7.61.1.drv' failed
-```
+diff --git a/pkgs/desktops/gnome-3/core/gdm/default.nix b/pkgs/desktops/gnome-3/core/gdm/default.nix
+index 761f6b34ec6b..2879c193bc34 100644
+--- a/pkgs/desktops/gnome-3/core/gdm/default.nix
++++ b/pkgs/desktops/gnome-3/core/gdm/default.nix
+@@ -1,15 +1,15 @@
+ { stdenv, fetchurl, substituteAll, pkgconfig, glib, itstool, libxml2, xorg
+-, intltool, accountsservice, libX11, gnome3, systemd, autoreconfHook
++, accountsservice, libX11, gnome3, systemd, autoreconfHook
+ , gtk, libcanberra-gtk3, pam, libtool, gobjectIntrospection, plymouth
+-, librsvg, coreutils, xwayland }:
++, librsvg, coreutils, xwayland, fetchpatch }:
+ 
+ stdenv.mkDerivation rec {
+   name = "gdm-${version}";
+-  version = "3.28.3";
++  version = "3.30.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gdm/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "12d1cp2dyca8rwh9y9cg8xn6grdp8nmxkkqwg4xpkr8i8ml65n88";
++    sha256 = "0bvkwa474lq6v4sbpy7glp9c57cydqcjqx5j8dmw57yzda2i2gab";
+   };
+ 
+   # Only needed to make it build
+@@ -24,9 +24,10 @@ stdenv.mkDerivation rec {
+     "--enable-gdm-xsession"
+     "--with-initial-vt=7"
+     "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
++    "--with-udevdir=$(out)/lib/udev"
+   ];
+ 
+-  nativeBuildInputs = [ pkgconfig libxml2 itstool intltool autoreconfHook libtool gnome3.dconf ];
++  nativeBuildInputs = [ pkgconfig libxml2 itstool autoreconfHook libtool gnome3.dconf ];
+   buildInputs = [
+     glib accountsservice systemd
+     gobjectIntrospection libX11 gtk
+@@ -35,7 +36,6 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  # Disable Access Control because our X does not support FamilyServerInterpreted yet
+   patches = [
+     # Change hardcoded paths to nix store paths.
+     (substituteAll {
+diff --git a/pkgs/desktops/gnome-3/core/gdm/fix-paths.patch b/pkgs/desktops/gnome-3/core/gdm/fix-paths.patch
+index adac2dc913cc..ba6f38c79228 100644
+--- a/pkgs/desktops/gnome-3/core/gdm/fix-paths.patch
++++ b/pkgs/desktops/gnome-3/core/gdm/fix-paths.patch
+@@ -1,17 +1,17 @@
+ --- a/daemon/gdm-local-display-factory.c
+ +++ b/daemon/gdm-local-display-factory.c
+-@@ -450,7 +450,7 @@
++@@ -201,7 +201,7 @@
+  #ifdef ENABLE_WAYLAND_SUPPORT
+-                         gboolean wayland_enabled = FALSE;
+-                         if (gdm_settings_direct_get_boolean (GDM_KEY_WAYLAND_ENABLE, &wayland_enabled)) {
+--                                if (wayland_enabled && g_file_test ("/usr/bin/Xwayland", G_FILE_TEST_IS_EXECUTABLE) ) {
+-+                                if (wayland_enabled && g_file_test ("@xwayland@/bin/Xwayland", G_FILE_TEST_IS_EXECUTABLE) ) {
+-                                         session_type = "wayland";
+-                                 }
+-                         }
++         gboolean wayland_enabled = FALSE;
++         if (gdm_settings_direct_get_boolean (GDM_KEY_WAYLAND_ENABLE, &wayland_enabled)) {
++-                if (wayland_enabled && g_file_test ("/usr/bin/Xwayland", G_FILE_TEST_IS_EXECUTABLE) )
+++                if (wayland_enabled && g_file_test ("@xwayland@/bin/Xwayland", G_FILE_TEST_IS_EXECUTABLE) )
++                         return TRUE;
++         }
++ #endif
+ --- a/daemon/gdm-manager.c
+ +++ b/daemon/gdm-manager.c
+-@@ -147,7 +147,7 @@
++@@ -145,7 +145,7 @@
+          GError  *error;
+  
+          error = NULL;
+@@ -20,7 +20,7 @@
+                                           NULL, NULL, &status, &error);
+          if (! res) {
+                  g_debug ("Could not ping plymouth: %s", error->message);
+-@@ -165,7 +165,7 @@
++@@ -163,7 +163,7 @@
+          GError  *error;
+  
+          error = NULL;
+@@ -29,7 +29,7 @@
+                                           NULL, NULL, NULL, &error);
+          if (! res) {
+                  g_warning ("Could not deactivate plymouth: %s", error->message);
+-@@ -180,7 +180,7 @@
++@@ -178,7 +178,7 @@
+          GError  *error;
+  
+          error = NULL;
+@@ -38,7 +38,7 @@
+          if (! res) {
+                  g_warning ("Could not quit plymouth: %s", error->message);
+                  g_error_free (error);
+-@@ -196,7 +196,7 @@
++@@ -194,7 +194,7 @@
+          GError  *error;
+  
+          error = NULL;
+diff --git a/pkgs/desktops/gnome-3/core/gdm/sessions_dir.patch b/pkgs/desktops/gnome-3/core/gdm/sessions_dir.patch
+index 7722e2550bdb..cda0468d3493 100644
+--- a/pkgs/desktops/gnome-3/core/gdm/sessions_dir.patch
++++ b/pkgs/desktops/gnome-3/core/gdm/sessions_dir.patch
+@@ -1,52 +1,38 @@
+ --- a/daemon/gdm-launch-environment.c
+ +++ b/daemon/gdm-launch-environment.c
+-@@ -126,7 +126,7 @@
+-                 "LC_COLLATE", "LC_MONETARY", "LC_MESSAGES", "LC_PAPER",
+-                 "LC_NAME", "LC_ADDRESS", "LC_TELEPHONE", "LC_MEASUREMENT",
+-                 "LC_IDENTIFICATION", "LC_ALL", "WINDOWPATH", "XCURSOR_PATH",
+--                "XDG_CONFIG_DIRS", NULL
+-+                "XDG_CONFIG_DIRS", "GDM_SESSIONS_DIR", NULL
++@@ -143,6 +143,7 @@
++                 "WINDOWPATH",
++                 "XCURSOR_PATH",
++                 "XDG_CONFIG_DIRS",
+++                "GDM_SESSIONS_DIR",
++                 NULL
+          };
+          char *system_data_dirs;
+-         int i;
+ --- a/daemon/gdm-session.c
+ +++ b/daemon/gdm-session.c
+-@@ -345,12 +345,17 @@
+-         char **search_dirs;
+- 
+-         static const char *x_search_dirs[] = {
+-+                "/var/empty",
+-                 "/etc/X11/sessions/",
+-                 DMCONFDIR "/Sessions/",
+-                 DATADIR "/gdm/BuiltInSessions/",
+-                 DATADIR "/xsessions/",
+-         };
++@@ -364,6 +364,11 @@
++                 g_array_append_val (search_array, dir);
++         }
+  
+ +        if (getenv("GDM_SESSIONS_DIR") != NULL) {
+-+                x_search_dirs[0] = getenv("GDM_SESSIONS_DIR");
+++                gchar *gdm_sessions_dir = g_getenv("GDM_SESSIONS_DIR");
+++                g_array_append_val (search_array, gdm_sessions_dir);
+ +        };
+ +
+-         static const char *wayland_search_dir = DATADIR "/wayland-sessions/";
++         g_array_append_vals (search_array, x_search_dirs, G_N_ELEMENTS (x_search_dirs));
+  
+-         search_array = g_array_new (TRUE, TRUE, sizeof (char *));
++ #ifdef ENABLE_WAYLAND_SUPPORT
+ --- a/libgdm/gdm-sessions.c
+ +++ b/libgdm/gdm-sessions.c
+-@@ -217,6 +217,7 @@
+- {
+-         int         i;
+-         const char *xorg_search_dirs[] = {
+-+                "/var/empty/",
+-                 "/etc/X11/sessions/",
+-                 DMCONFDIR "/Sessions/",
+-                 DATADIR "/gdm/BuiltInSessions/",
+-@@ -224,6 +225,10 @@
+-                 NULL
+-         };
++@@ -236,6 +236,11 @@
++                 g_array_append_val (xorg_search_array, session_dir);
++         }
+  
+ +        if (g_getenv("GDM_SESSIONS_DIR") != NULL) {
+-+                xorg_search_dirs[0] = g_getenv("GDM_SESSIONS_DIR");
+++                gchar *gdm_sessions_dir = g_getenv("GDM_SESSIONS_DIR");
+++                g_array_append_val (xorg_search_array, gdm_sessions_dir);
+ +        };
+ +
++         g_array_append_vals (xorg_search_array, xorg_search_dirs, G_N_ELEMENTS (xorg_search_dirs));
++ 
+  #ifdef ENABLE_WAYLAND_SUPPORT
+-         const char *wayland_search_dirs[] = {
+-                 DATADIR "/wayland-sessions/",
