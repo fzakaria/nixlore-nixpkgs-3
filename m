@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: enable and fix tests
-Date: Fri, 07 Sep 2018 23:04:27 +0000
-Message-ID: <46346.c419588840@nixpkgs.nixlore.dev>
-In-Reply-To: <46346@nixpkgs.nixlore.dev>
-References: <46346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: 68.0.3440.106 -> 69.0.3497.81
+Date: Fri, 07 Sep 2018 23:05:00 +0000
+Message-ID: <46348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46346#issuecomment-419588840
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46348
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46346&attempt_id=237e1723-52b1-4bee-a156-881d5b10ab89)
+Also update to build with external gn.
 
-Attempted: cryptsetup
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/n3mg7jnlcfxhlf9am08yv2hwkjasqdsn-cryptsetup-2.0.4-dev
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/n3mg7jnlcfxhlf9am08yv2hwkjasqdsn-cryptsetup-2.0.4-dev/lib
-patching script interpreter paths in /nix/store/n3mg7jnlcfxhlf9am08yv2hwkjasqdsn-cryptsetup-2.0.4-dev
-checking for references to /build in /nix/store/n3mg7jnlcfxhlf9am08yv2hwkjasqdsn-cryptsetup-2.0.4-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/5h11lq28z0yp58l35gravnwzqdnmr738-cryptsetup-2.0.4-man
-gzipping man pages under /nix/store/5h11lq28z0yp58l35gravnwzqdnmr738-cryptsetup-2.0.4-man/share/man/
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/5h11lq28z0yp58l35gravnwzqdnmr738-cryptsetup-2.0.4-man
-checking for references to /build in /nix/store/5h11lq28z0yp58l35gravnwzqdnmr738-cryptsetup-2.0.4-man...
-```
+Chromium 69 is [out](https://chromereleases.googleblog.com/2018/09/stable-channel-update-for-desktop.html), with new looks and 40 security fixes.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+CC @vcunat @bendlas @7c6f434c
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46348
+base-commit: 218ac50fd47cb6155dd05885bb3676804036910d
