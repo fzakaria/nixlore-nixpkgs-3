@@ -1,17 +1,31 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noti: init at 3.1.0
-Date: Fri, 07 Sep 2018 07:17:05 +0000
-Message-ID: <46111.c419346480@nixpkgs.nixlore.dev>
-In-Reply-To: <46111@nixpkgs.nixlore.dev>
-References: <46111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drumgizmo: 0.9.15 -> 0.9.16
+Date: Fri, 07 Sep 2018 07:21:07 +0000
+Message-ID: <46296.c419347356@nixpkgs.nixlore.dev>
+In-Reply-To: <46296@nixpkgs.nixlore.dev>
+References: <46296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46111#issuecomment-419346480
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46296#issuecomment-419347356
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @stites. One last thing: Please squash this into one commit following the rules at https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes (ie. "noti: init at 3.1.0") or two commits, one for this addition and one "add stites to maintainer list" :)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46296&attempt_id=4944702b-9454-49ac-87ca-f88ca0b136ae)
 
-Thanks a lot for your effort, and welcome to the nixpkgs maintainers list. :smiley:
+Attempted: drumgizmo
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/7nsqsakqdhkq73kcnprl452ar7pqps08-drumgizmo-0.9.16
+shrinking /nix/store/7nsqsakqdhkq73kcnprl452ar7pqps08-drumgizmo-0.9.16/bin/dgreftest
+shrinking /nix/store/7nsqsakqdhkq73kcnprl452ar7pqps08-drumgizmo-0.9.16/bin/drumgizmo
+shrinking /nix/store/7nsqsakqdhkq73kcnprl452ar7pqps08-drumgizmo-0.9.16/lib/lv2/drumgizmo.lv2/drumgizmo.so
+gzipping man pages under /nix/store/7nsqsakqdhkq73kcnprl452ar7pqps08-drumgizmo-0.9.16/share/man/
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7nsqsakqdhkq73kcnprl452ar7pqps08-drumgizmo-0.9.16/lib  /nix/store/7nsqsakqdhkq73kcnprl452ar7pqps08-drumgizmo-0.9.16/bin
+patching script interpreter paths in /nix/store/7nsqsakqdhkq73kcnprl452ar7pqps08-drumgizmo-0.9.16
+checking for references to /build in /nix/store/7nsqsakqdhkq73kcnprl452ar7pqps08-drumgizmo-0.9.16...
+/nix/store/7nsqsakqdhkq73kcnprl452ar7pqps08-drumgizmo-0.9.16
+```
