@@ -1,29 +1,29 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_052/100]_gnome3.gnome-power-manager:_3.26.0_=E2=86=92_3.?= =?utf-8?q?30.0?=
-Date: Fri, 07 Sep 2018 12:28:09 +0000
-Message-ID: <46312.patch.19d675c29fc7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_053/100]_gnome3.gnome-screenshot:_3.26.0_=E2=86=92_3.30.?= =?utf-8?q?0?=
+Date: Fri, 07 Sep 2018 12:28:10 +0000
+Message-ID: <46312.patch.8bf40e8c361f@nixpkgs.nixlore.dev>
 In-Reply-To: <46312@nixpkgs.nixlore.dev>
 References: <46312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/19d675c29fc763b0ca60371d7e377b224038e15b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/8bf40e8c361f18eaa1e58aa57ef3002d97068bd0
 X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/apps/gnome-power-manager/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-power-manager/default.nix b/pkgs/desktops/gnome-3/apps/gnome-power-manager/default.nix
-index 58c67e6441f1..3f8ce7f4a51a 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-power-manager/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-power-manager/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix b/pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix
+index 21c28f0e9534..fc39ea812237 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix
+@@ -4,13 +4,13 @@
  
  let
-   pname = "gnome-power-manager";
+   pname = "gnome-screenshot";
 -  version = "3.26.0";
 +  version = "3.30.0";
  in stdenv.mkDerivation rec {
@@ -31,8 +31,8 @@ index 58c67e6441f1..3f8ce7f4a51a 100644
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "20aee0b0b4015e7cc6fbabc3cbc4344c07c230fe3d195e90c8ae0dc5d55a2d4e";
-+    sha256 = "0m15x6i279wrfimz9ma2gfjv7jlkca2qbl2wcnxgx1pb3hzrwggm";
+-    sha256 = "1bbc11595d3822f4b92319cdf9ba49dd00f5471b6046c590847dc424a874c8bb";
++    sha256 = "06dx3svxq6sar4913mrz5lzb7hmc66wck138vmyxj8x8iv1iw0w8";
    };
  
-   passthru = {
+   doCheck = true;
