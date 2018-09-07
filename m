@@ -1,23 +1,17 @@
 From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages: update default 5 -> 6
-Date: Fri, 07 Sep 2018 17:50:50 +0000
-Message-ID: <39986.rc216038313@nixpkgs.nixlore.dev>
-In-Reply-To: <39986.rc216037739@nixpkgs.nixlore.dev>
-References: <39986@nixpkgs.nixlore.dev> <39986.rc216037739@nixpkgs.nixlore.dev>
+Date: Fri, 07 Sep 2018 17:51:20 +0000
+Message-ID: <39986.c419516634@nixpkgs.nixlore.dev>
+In-Reply-To: <39986@nixpkgs.nixlore.dev>
+References: <39986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39986#discussion_r216038313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39986#issuecomment-419516634
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-> @@ -159,7 +159,7 @@ in rec {
->          dyld = bootstrapTools;
->        };
->  
-> -      llvmPackages_5 = {
-> +      llvmPackages_6 = {
+If it now depends on libxml2, that isn't a huge deal, we can just add it to the stdenv whitelist.
 
-Oh never mind, I misunderstood where this was!
+Edit: just saw the .manifest thing, let's just remove the optional dependency for now to minimize changes
