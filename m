@@ -1,43 +1,34 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weechat: fix quoting for ${} syntax
-Date: Fri, 07 Sep 2018 16:35:30 +0000
-Message-ID: <46324.patch.e2b4644f9c30@nixpkgs.nixlore.dev>
-In-Reply-To: <46324@nixpkgs.nixlore.dev>
-References: <46324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sage: fix numpy and scipy integration
+Date: Fri, 07 Sep 2018 16:37:48 +0000
+Message-ID: <46325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46324/commits/e2b4644f9c30a8e08e140a8fb7ff3adec3d23c9e
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46325
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my previous PR I missed that ${sec.foobar} (syntax to retrieve
-secrets in a weechat runtime) breaks the shell evaluation.
+###### Motivation for this change
 
-Furthermore `;` shall be used rather than `\n` to concat scripts and the
-init config.
+The ofBorg build will still fail because #46016 hasn't gone through staging yet.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/irc/weechat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-index eaf7410a3171..a9de275559db 100644
---- a/pkgs/applications/networking/irc/weechat/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/default.nix
-@@ -133,13 +133,13 @@ in if configure == null then weechat else
- 
-       scripts = builtins.concatStringsSep ";" (lib.foldl (scripts: drv: scripts ++ mkScript drv)
-         [ ] (config.scripts or []));
--    in "${scripts}\n${init}";
-+    in "${scripts};${init}";
- 
-     mkWeechat = bin: (writeScriptBin bin ''
-       #!${stdenv.shell}
-       export WEECHAT_EXTRA_LIBDIR=${pluginsDir}
-       ${lib.concatMapStringsSep "\n" (p: lib.optionalString (p ? extraEnv) p.extraEnv) plugins}
--      exec ${weechat}/bin/${bin} "$@" --run-command "${init}"
-+      exec ${weechat}/bin/${bin} "$@" --run-command ${lib.escapeShellArg init}
-     '') // {
-       inherit (weechat) name meta;
-       unwrapped = weechat;
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46325
+base-commit: 9466627d366b9b22b597093ff10cbf47b0aade28
