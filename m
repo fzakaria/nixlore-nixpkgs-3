@@ -1,16 +1,31 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burp: 2.1.32 -> 2.2.4
-Date: Fri, 07 Sep 2018 11:28:27 +0000
-Message-ID: <46298.c419411116@nixpkgs.nixlore.dev>
-In-Reply-To: <46298@nixpkgs.nixlore.dev>
-References: <46298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arangodb: 3.3.14 -> 3.3.15
+Date: Fri, 07 Sep 2018 11:28:55 +0000
+Message-ID: <46305.c419411197@nixpkgs.nixlore.dev>
+In-Reply-To: <46305@nixpkgs.nixlore.dev>
+References: <46305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46298#issuecomment-419411116
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46305#issuecomment-419411197
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 2.1.32 is still considered the stable version of burp.
-I'm against merging.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46305&attempt_id=38aef899-ac5c-4c53-a02a-e0537b7ab331)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: arangodb
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
