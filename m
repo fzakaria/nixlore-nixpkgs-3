@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcouchbase: 2.9.2 -> 2.9.4
-Date: Fri, 07 Sep 2018 01:29:49 +0000
-Message-ID: <46254.c419291791@nixpkgs.nixlore.dev>
-In-Reply-To: <46254@nixpkgs.nixlore.dev>
-References: <46254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmediainfo: 18.05 -> 18.08
+Date: Fri, 07 Sep 2018 01:32:51 +0000
+Message-ID: <46255.c419292308@nixpkgs.nixlore.dev>
+In-Reply-To: <46255@nixpkgs.nixlore.dev>
+References: <46255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46254#issuecomment-419291791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46255#issuecomment-419292308
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46254&attempt_id=a8725472-e76f-4593-acad-e8e5e9745b39)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46255&attempt_id=f7ddb876-866c-468a-8fa1-232486d5e8c3)
 
-Attempted: libcouchbase
+Attempted: libmediainfo
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/q8hw50h8lpgj08mlmj73xmy1krqd0csd-libcouchbase-2.9.4/bin/cbc-pillowfight
-shrinking /nix/store/q8hw50h8lpgj08mlmj73xmy1krqd0csd-libcouchbase-2.9.4/bin/cbc
-shrinking /nix/store/q8hw50h8lpgj08mlmj73xmy1krqd0csd-libcouchbase-2.9.4/lib/libcouchbase_libevent.so
-shrinking /nix/store/q8hw50h8lpgj08mlmj73xmy1krqd0csd-libcouchbase-2.9.4/lib/libcouchbase.so.2.0.60
-gzipping man pages under /nix/store/q8hw50h8lpgj08mlmj73xmy1krqd0csd-libcouchbase-2.9.4/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/q8hw50h8lpgj08mlmj73xmy1krqd0csd-libcouchbase-2.9.4/lib  /nix/store/q8hw50h8lpgj08mlmj73xmy1krqd0csd-libcouchbase-2.9.4/bin
-patching script interpreter paths in /nix/store/q8hw50h8lpgj08mlmj73xmy1krqd0csd-libcouchbase-2.9.4
-checking for references to /build in /nix/store/q8hw50h8lpgj08mlmj73xmy1krqd0csd-libcouchbase-2.9.4...
-/nix/store/q8hw50h8lpgj08mlmj73xmy1krqd0csd-libcouchbase-2.9.4
+removed '/nix/store/0aqsl8hpyxhy9wrkqi86j400sx7m5z37-libmediainfo-18.08/lib/pkgconfig/libmediainfo.pc'
+'libmediainfo.pc' -> '/nix/store/0aqsl8hpyxhy9wrkqi86j400sx7m5z37-libmediainfo-18.08/lib/pkgconfig/libmediainfo.pc'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/0aqsl8hpyxhy9wrkqi86j400sx7m5z37-libmediainfo-18.08
+shrinking /nix/store/0aqsl8hpyxhy9wrkqi86j400sx7m5z37-libmediainfo-18.08/lib/libmediainfo.so.0.0.0
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/0aqsl8hpyxhy9wrkqi86j400sx7m5z37-libmediainfo-18.08/lib
+patching script interpreter paths in /nix/store/0aqsl8hpyxhy9wrkqi86j400sx7m5z37-libmediainfo-18.08
+checking for references to /build in /nix/store/0aqsl8hpyxhy9wrkqi86j400sx7m5z37-libmediainfo-18.08...
+/nix/store/0aqsl8hpyxhy9wrkqi86j400sx7m5z37-libmediainfo-18.08
 ```
