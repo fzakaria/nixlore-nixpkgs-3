@@ -1,12 +1,12 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] gst_all_1.gst-plugins-bad: add python3 for install script
-Date: Fri, 07 Sep 2018 12:27:24 +0000
-Message-ID: <46312.patch.b516a0805448@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] libinput: add python3 for install script
+Date: Fri, 07 Sep 2018 12:27:25 +0000
+Message-ID: <46312.patch.536108bce145@nixpkgs.nixlore.dev>
 In-Reply-To: <46312@nixpkgs.nixlore.dev>
 References: <46312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/b516a0805448f2655029e6194aa6096a55a7d40f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/536108bce145fba0456f995adfd2de1c7b853410
 X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Meson no longer propagates it so we need to re-add it.
 ---
- pkgs/development/libraries/gstreamer/bad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libinput/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index 3f030b7469e1..cbe880acc78f 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, fetchpatch, meson, ninja, gettext
--, pkgconfig, python, gst-plugins-base, orc
-+, pkgconfig, python3, gst-plugins-base, orc
- , faacSupport ? false, faac ? null
- , faad2, libass, libkate, libmms, librdf, ladspaH
- , libnice, webrtc-audio-processing, lilv, lv2, serd, sord, sratom
-@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
+index e2d7d09b259c..f195c75b9f6d 100644
+--- a/pkgs/development/libraries/libinput/default.nix
++++ b/pkgs/development/libraries/libinput/default.nix
+@@ -29,13 +29,10 @@ stdenv.mkDerivation rec {
+     (mkFlag documentationSupport "documentation")
+     (mkFlag eventGUISupport "debug-gui")
+     (mkFlag testsSupport "tests")
++    "--libexecdir=${placeholder "bin"}/libexec"
+   ];
  
-   outputs = [ "out" "dev" ];
+-  preConfigure = ''
+-    mesonFlags="$mesonFlags --libexecdir=$bin/libexec"
+-  '';
+-
+-  nativeBuildInputs = [ pkgconfig meson ninja ]
++  nativeBuildInputs = [ pkgconfig meson ninja python3Packages.python ]
+     ++ optionals documentationSupport [ doxygen graphviz ]
+     ++ optionals testsSupport [ check valgrind python3Packages.pyparsing ];
  
--  nativeBuildInputs = [ meson ninja pkgconfig python gettext ];
-+  nativeBuildInputs = [ meson ninja pkgconfig python3 gettext ];
- 
-   buildInputs = [
-     gst-plugins-base orc
