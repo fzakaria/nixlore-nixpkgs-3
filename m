@@ -1,64 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: factor: a standard working directory is set to be in /nix/store
-Date: Fri, 07 Sep 2018 07:36:08 +0000
-Message-ID: <46300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appstream-glib: 0.7.10 -> 0.7.12
+Date: Fri, 07 Sep 2018 07:38:01 +0000
+Message-ID: <46297.c419351359@nixpkgs.nixlore.dev>
+In-Reply-To: <46297@nixpkgs.nixlore.dev>
+References: <46297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46300
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46297#issuecomment-419351359
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46297&attempt_id=9d0353cd-e701-4f9c-be6f-7793718ed116)
 
-Standard use of factor (including following the second step in the tutorial) requires using working directories.  The default location of the first working directory a new user comes across is set by this package to be in /nix/store.
+Attempted: appstream-glib
 
-That means the working directory is read-only, of course, and so it can't be used for its intended purpose.
-
-There are work-arounds, but they don't go well with standard practice (I think) or the tutorial (definitely).
-
-
-### Steps to reproduce
-
-Install the factor package.
-
-Run the first two steps of the tutorial:
-
+Partial log (click to expand)
 ```
-USE: tools.scaffold
-
-"palindrome" scaffold-work
+shrinking RPATHs of ELF executables and libraries in /nix/store/idbizngwb93nxv23571an8h5hfg9knmg-appstream-glib-0.7.12-man
+gzipping man pages under /nix/store/idbizngwb93nxv23571an8h5hfg9knmg-appstream-glib-0.7.12-man/share/man/
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/idbizngwb93nxv23571an8h5hfg9knmg-appstream-glib-0.7.12-man
+checking for references to /build in /nix/store/idbizngwb93nxv23571an8h5hfg9knmg-appstream-glib-0.7.12-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/wcdhjbmzzb9n5nmvbapf553aqrgajvlv-appstream-glib-0.7.12-installedTests
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/wcdhjbmzzb9n5nmvbapf553aqrgajvlv-appstream-glib-0.7.12-installedTests
+checking for references to /build in /nix/store/wcdhjbmzzb9n5nmvbapf553aqrgajvlv-appstream-glib-0.7.12-installedTests...
+/nix/store/ayqr67jd5wv9gwir6y2n3rn6lbxhx228-appstream-glib-0.7.12
 ```
-
-Error message:
-
-```
-Unix system call “mkdir” failed:
-
-Read-only file system (30)
-
-It was called with the following arguments:
-
-"/nix/store/ny5pmkk5hghbs6gmd22j95zkx8nxw7vd-factor-lang-0.97/..."
-511
-```
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.68, NixOS, 19.03pre151837.ca2ba44cab4 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/46300
