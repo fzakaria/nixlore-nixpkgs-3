@@ -1,71 +1,89 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_072/100]_libsecret:_0.18.5_=E2=86=92_0.18.6?=
-Date: Fri, 07 Sep 2018 12:28:29 +0000
-Message-ID: <46312.patch.85cb24d0724d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_073/100]_libsoup:_2.62.2_=E2=86=92_2.64.1?=
+Date: Fri, 07 Sep 2018 12:28:30 +0000
+Message-ID: <46312.patch.270905a3b85b@nixpkgs.nixlore.dev>
 In-Reply-To: <46312@nixpkgs.nixlore.dev>
 References: <46312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/85cb24d0724d012ce01fa01637c4f4484f4640e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/270905a3b85ba6572429da429e35385c1c2b5422
 X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libsecret/default.nix           | 27 ++++++++++++-------
- 1 file changed, 18 insertions(+), 9 deletions(-)
+ .../networking/browsers/midori/default.nix    |  2 +-
+ .../development/libraries/libsoup/default.nix | 30 ++++++++-----------
+ 2 files changed, 14 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
-index 4fc0d6688d4e..afc1b576b07c 100644
---- a/pkgs/development/libraries/libsecret/default.nix
-+++ b/pkgs/development/libraries/libsecret/default.nix
-@@ -1,30 +1,39 @@
--{ stdenv, fetchurl, glib, pkgconfig, intltool, libxslt, docbook_xsl
--, libgcrypt, gobjectIntrospection, vala_0_38, gnome3, libintl }:
-+{ stdenv, fetchurl, glib, pkgconfig, intltool, libxslt, python3, docbook_xsl, docbook_xml_dtd_42
-+, libgcrypt, gobjectIntrospection, vala, gtk-doc, gnome3, libintl, dbus, xvfb_run }:
+diff --git a/pkgs/applications/networking/browsers/midori/default.nix b/pkgs/applications/networking/browsers/midori/default.nix
+index f7d4f1a69417..c3273562b0ba 100644
+--- a/pkgs/applications/networking/browsers/midori/default.nix
++++ b/pkgs/applications/networking/browsers/midori/default.nix
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     gtk3 webkitgtk librsvg libnotify sqlite gsettings-desktop-schemas pcre gnome3.gcr
+     libxcb libpthreadstubs libXdmcp libxkbcommon epoxy at-spi2-core
+-    (libsoup.override {gnomeSupport = true; valaSupport = true;})
++    (libsoup.override {gnomeSupport = true;})
+   ] ++ stdenv.lib.optionals zeitgeistSupport [
+     zeitgeist
+   ];
+diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
+index 9849e2600bb0..90cf49b024bb 100644
+--- a/pkgs/development/libraries/libsoup/default.nix
++++ b/pkgs/development/libraries/libsoup/default.nix
+@@ -1,39 +1,35 @@
+-{ stdenv, fetchurl, glib, libxml2, pkgconfig, gnome3
+-, gnomeSupport ? true, sqlite, glib-networking, gobjectIntrospection
+-, valaSupport ? true, vala_0_40
+-, intltool, python3 }:
++{ stdenv, fetchurl, glib, libxml2, meson, ninja, pkgconfig, gnome3
++, gnomeSupport ? true, sqlite, glib-networking, gobjectIntrospection, vala
++, libpsl, python3 }:
  
  stdenv.mkDerivation rec {
-   pname = "libsecret";
--  version = "0.18.5";
-+  version = "0.18.6";
    name = "${pname}-${version}";
+   pname = "libsoup";
+-  version = "2.62.2";
++  version = "2.64.1";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "1cychxc3ff8fp857iikw0n2s13s2mhw2dn1mr632f7w3sn6vvrww";
-+    sha256 = "0vynag97a9bnnb8ipah45av8xg8jzmhd572rw3zj78s1pa8ciysy";
+-    sha256 = "1dkrz1iwsswscayfmjxqv2q00b87snlq9nxdccn5vck0vbinylwy";
++    sha256 = "1wz1j9d23gpi1a5kslafm3zknr2c9yf6w50jhzv47zcvj0md16rm";
    };
  
    postPatch = ''
-     patchShebangs .
+     patchShebangs libsoup/
+-  '' + stdenv.lib.optionalString valaSupport ''
+-     substituteInPlace libsoup/Makefile.in --replace "\$(DESTDIR)\$(vapidir)" "\$(DESTDIR)\$(girdir)/../vala/vapi"
    '';
  
--  outputs = [ "out" "dev" ];
-+  outputs = [ "out" "dev" "devdoc" ];
+   outputs = [ "out" "dev" ];
  
-   propagatedBuildInputs = [ glib ];
--  nativeBuildInputs = [ pkgconfig intltool libxslt docbook_xsl libintl ];
--  buildInputs = [ libgcrypt gobjectIntrospection vala_0_38 ];
-+  nativeBuildInputs = [ pkgconfig intltool libxslt docbook_xsl docbook_xml_dtd_42 libintl gobjectIntrospection vala gtk-doc ];
-+  buildInputs = [ libgcrypt ];
-   # optional: build docs with gtk-doc? (probably needs a flag as well)
+-  buildInputs = [ python3 sqlite ];
+-  nativeBuildInputs = [ pkgconfig intltool gobjectIntrospection ]
+-    ++ stdenv.lib.optionals valaSupport [ vala_0_40 ];
++  buildInputs = [ python3 sqlite libpsl ];
++  nativeBuildInputs = [ meson ninja pkgconfig gobjectIntrospection vala ];
+   propagatedBuildInputs = [ glib libxml2 ];
  
--  # checkInputs = [ python2 ];
-+  enableParallelBuilding = true;
+-  # glib-networking is a runtime dependency, not a compile-time dependency
+-  configureFlags = [
+-    "--disable-tls-check"
+-    "--enable-vala=${if valaSupport then "yes" else "no"}"
+-    "--with-gnome=${if gnomeSupport then "yes" else "no"}"
++  mesonFlags = [
++    "-Dtls_check=false" # glib-networking is a runtime dependency, not a compile-time dependency
++    "-Dgssapi=false"
++    "-Dvapi=true"
++    "-Dgnome=${if gnomeSupport then "true" else "false"}"
+   ];
  
--  doCheck = false; # fails. with python3 tests fail to evaluate, with python2 they fail to run python3
-+  installCheckInputs = [ python3 python3.pkgs.dbus-python python3.pkgs.pygobject3 xvfb_run dbus gnome3.gjs ];
-+
-+  # needs to run after install because typelibs point to absolute paths
-+  doInstallCheck = false; # Failed to load shared library '/force/shared/libmock_service.so.0' referenced by the typelib
-+  installCheckPhase = ''
-+    export NO_AT_BRIDGE=1
-+    xvfb-run -s '-screen 0 800x600x24' dbus-run-session \
-+      --config-file=${dbus.daemon}/share/dbus-1/session.conf \
-+      make check
-+  '';
+-  doCheck = false; # fails with "no: command not found"
++  doCheck = false; # ERROR:../tests/socket-test.c:37:do_unconnected_socket_test: assertion failed (res == SOUP_STATUS_OK): (2 == 200)
  
    passthru = {
-     updateScript = gnome3.updateScript {
+     propagatedUserEnvPackages = [ glib-networking.out ];
