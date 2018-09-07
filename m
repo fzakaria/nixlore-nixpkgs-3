@@ -1,15 +1,21 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "nicolaevladescu" <nicolaevladescu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level: Deprecate top-level `{build,host,target}Platform` for 18.09
-Date: Fri, 07 Sep 2018 10:06:40 +0000
-Message-ID: <46146.c419391108@nixpkgs.nixlore.dev>
-In-Reply-To: <46146@nixpkgs.nixlore.dev>
-References: <46146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix making the partition bootable instructions
+Date: Fri, 07 Sep 2018 10:13:25 +0000
+Message-ID: <46309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46146#issuecomment-419391108
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46309
+X-GitHub-Login: nicolaevladescu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks the build of nixpkgs.tarball from release-combined: https://hydra.nixos.org/build/81003452
+###### Motivation for this change
+In util-linux 2.31.1 fdisk moved the "a" command for making a partition bootable, to "A" in expert mode.
+###### Things done
+Nothing, it's just documentation.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46309
+base-commit: d710765f52f71e0cc6cf331678677a36aabfda1c
