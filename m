@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libatomic_ops: 7.6.4 -> 7.6.6
-Date: Fri, 07 Sep 2018 09:54:40 +0000
-Message-ID: <46253.c419387875@nixpkgs.nixlore.dev>
-In-Reply-To: <46253@nixpkgs.nixlore.dev>
-References: <46253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nspr: 4.19 -> 4.20
+Date: Fri, 07 Sep 2018 09:55:17 +0000
+Message-ID: <46227.c419388037@nixpkgs.nixlore.dev>
+In-Reply-To: <46227@nixpkgs.nixlore.dev>
+References: <46227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46253#issuecomment-419387875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46227#issuecomment-419388037
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46253&attempt_id=725e8a6a-bc1f-40be-a945-439823af4008)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46227&attempt_id=445abc22-3009-4baf-a60d-94ffcdfd69fd)
 
-Attempted: libatomic_ops
+Attempted: nspr
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/g16d7va45haka4l3w4m8vr4f2dp6jdpz-libatomic_ops-7.6.6-dev
 strip is /nix/store/61y59vmb9wy49kkm5pjzqgsihc05366g-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/g16d7va45haka4l3w4m8vr4f2dp6jdpz-libatomic_ops-7.6.6-dev/lib
-patching script interpreter paths in /nix/store/g16d7va45haka4l3w4m8vr4f2dp6jdpz-libatomic_ops-7.6.6-dev
-checking for references to /build in /nix/store/g16d7va45haka4l3w4m8vr4f2dp6jdpz-libatomic_ops-7.6.6-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/626kl8p0zs43ibp79baw6g22c1v956fq-libatomic_ops-7.6.6-doc
+stripping (with command strip and flags -S) in /nix/store/py1hapjrgv0dqwjgpkcz94cna1w9xprj-nspr-4.20/lib
+patching script interpreter paths in /nix/store/py1hapjrgv0dqwjgpkcz94cna1w9xprj-nspr-4.20
+checking for references to /build in /nix/store/py1hapjrgv0dqwjgpkcz94cna1w9xprj-nspr-4.20...
+shrinking RPATHs of ELF executables and libraries in /nix/store/f675qnic6hmalya8rlg82bl9v4aszvj3-nspr-4.20-dev
 strip is /nix/store/61y59vmb9wy49kkm5pjzqgsihc05366g-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/626kl8p0zs43ibp79baw6g22c1v956fq-libatomic_ops-7.6.6-doc
-checking for references to /build in /nix/store/626kl8p0zs43ibp79baw6g22c1v956fq-libatomic_ops-7.6.6-doc...
-/nix/store/rraxxsf950bc5zi69j3a2b8hymdrvykc-libatomic_ops-7.6.6
+stripping (with command strip and flags -S) in /nix/store/f675qnic6hmalya8rlg82bl9v4aszvj3-nspr-4.20-dev/lib  /nix/store/f675qnic6hmalya8rlg82bl9v4aszvj3-nspr-4.20-dev/bin
+patching script interpreter paths in /nix/store/f675qnic6hmalya8rlg82bl9v4aszvj3-nspr-4.20-dev
+checking for references to /build in /nix/store/f675qnic6hmalya8rlg82bl9v4aszvj3-nspr-4.20-dev...
+/nix/store/py1hapjrgv0dqwjgpkcz94cna1w9xprj-nspr-4.20
 ```
