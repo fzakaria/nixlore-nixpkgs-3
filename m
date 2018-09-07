@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: 1.4.7 -> 1.4.10
-Date: Fri, 07 Sep 2018 16:27:46 +0000
-Message-ID: <46319.c419493766@nixpkgs.nixlore.dev>
-In-Reply-To: <46319@nixpkgs.nixlore.dev>
-References: <46319@nixpkgs.nixlore.dev>
+Subject: Re: Install NixOs from another OS: Failed to move "/boot/loader/loader.conf" into place: Operation not permitted
+Date: Fri, 07 Sep 2018 16:29:57 +0000
+Message-ID: <46098.c419494376@nixpkgs.nixlore.dev>
+In-Reply-To: <46098@nixpkgs.nixlore.dev>
+References: <46098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46319#issuecomment-419493766
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46098#issuecomment-419494376
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46319&attempt_id=7bb8bedd-4d4e-42ff-8ee6-20195c994304)
-
-Attempted: lispPackages.iolib
-
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/7y84xb3q7a6rraf7bfk6w5i40dxbrgld-lisp-iolib-v0.8.3
-shrinking /nix/store/7y84xb3q7a6rraf7bfk6w5i40dxbrgld-lisp-iolib-v0.8.3/lib/common-lisp/iolib/src/syscalls/ffi-types-unix
-shrinking /nix/store/7y84xb3q7a6rraf7bfk6w5i40dxbrgld-lisp-iolib-v0.8.3/lib/common-lisp/iolib/src/os/ffi-types-unix
-shrinking /nix/store/7y84xb3q7a6rraf7bfk6w5i40dxbrgld-lisp-iolib-v0.8.3/lib/common-lisp/iolib/src/sockets/grovel
-patching script interpreter paths in /nix/store/7y84xb3q7a6rraf7bfk6w5i40dxbrgld-lisp-iolib-v0.8.3
-/nix/store/7y84xb3q7a6rraf7bfk6w5i40dxbrgld-lisp-iolib-v0.8.3/bin/iolib-lisp-launcher.sh: interpreter directive changed from " /bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
-/nix/store/7y84xb3q7a6rraf7bfk6w5i40dxbrgld-lisp-iolib-v0.8.3/lib/common-lisp/iolib/install-repo.bash: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/7y84xb3q7a6rraf7bfk6w5i40dxbrgld-lisp-iolib-v0.8.3...
-/nix/store/7y84xb3q7a6rraf7bfk6w5i40dxbrgld-lisp-iolib-v0.8.3
-```
+I'm guessing this has to do with the 4.4 kernel not supporting `RENAME_NOREPLACE` which was only introduced in v4.9. Getting a strace of the failing command `/nix/store/3hmpbbcv1db42m9g34c9g4q6qinw50x4-systemd-237/bin/bootctl --path=/boot 'install` would help in confirming that. Or reproducing with a new Ubuntu.
