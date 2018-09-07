@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.xdebug26: 2.6.0 -> 2.6.1
-Date: Fri, 07 Sep 2018 16:00:34 +0000
-Message-ID: <46205.c419485939@nixpkgs.nixlore.dev>
-In-Reply-To: <46205@nixpkgs.nixlore.dev>
-References: <46205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.composer: 1.6.5 -> 1.7.2
+Date: Fri, 07 Sep 2018 16:01:59 +0000
+Message-ID: <46203.c419486368@nixpkgs.nixlore.dev>
+In-Reply-To: <46203@nixpkgs.nixlore.dev>
+References: <46203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46205#issuecomment-419485939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46203#issuecomment-419486368
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46205&attempt_id=32fa52a6-26ce-4fab-abcb-2826bbb37004)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46203&attempt_id=85b016c7-74ca-45f5-a055-08e914ce8834)
 
-Attempted: php71Packages.xdebug26, php72Packages.xdebug26
+Attempted: php71Packages.composer, php72Packages.composer
 
 Partial log (click to expand)
 ```
-
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/w69p14gwrz8b3pfb4k6d0zmnacmphjkv-php-xdebug-2.6.1
-shrinking /nix/store/w69p14gwrz8b3pfb4k6d0zmnacmphjkv-php-xdebug-2.6.1/lib/php/extensions/xdebug.so
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/w69p14gwrz8b3pfb4k6d0zmnacmphjkv-php-xdebug-2.6.1/lib
-patching script interpreter paths in /nix/store/w69p14gwrz8b3pfb4k6d0zmnacmphjkv-php-xdebug-2.6.1
-checking for references to /build in /nix/store/w69p14gwrz8b3pfb4k6d0zmnacmphjkv-php-xdebug-2.6.1...
-/nix/store/w69p14gwrz8b3pfb4k6d0zmnacmphjkv-php-xdebug-2.6.1
-/nix/store/d0vxbp37kn70s6fpzavk469jh8bj0jas-php-xdebug-2.6.1
+#define zend_finite(a) finite(a)
+                       ^
+/nix/store/qjmqrzk8nhn5maa093fhl3finczz72lw-libc++-5.0.2/include/c++/v1/math.h:439:1: note: 'isfinite' declared here
+isfinite(_A1 __lcpp_x) _NOEXCEPT
+^
+2 errors generated.
+make: *** [Makefile:1169: ext/intl/intl_convertcpp.lo] Error 1
+builder for '/nix/store/2nzv7j1v1jn5q3l0z1w86m47rfq16gzg-php-7.1.21.drv' failed with exit code 2
+cannot build derivation '/nix/store/by9xwwbapn37d5qn94v1dip5hlc061cd-composer-1.7.2.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/by9xwwbapn37d5qn94v1dip5hlc061cd-composer-1.7.2.drv' failed
 ```
