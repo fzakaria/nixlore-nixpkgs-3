@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.trio: fix build
-Date: Fri, 07 Sep 2018 23:01:00 +0000
-Message-ID: <46342.c419588258@nixpkgs.nixlore.dev>
-In-Reply-To: <46342@nixpkgs.nixlore.dev>
-References: <46342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Update dead homepage links
+Date: Fri, 07 Sep 2018 23:02:09 +0000
+Message-ID: <46347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46342#issuecomment-419588258
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46347
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46342&attempt_id=cd6b2b9b-dd5e-40c7-bab0-483a3c2cb76a)
+###### Motivation for this change
+Update homepage meta data.
 
-Attempted: python36Packages.trio
+###### Things done
 
-Partial log (click to expand)
-```
-trio/tests/test_ssl.py ............................                      [ 74%]
-trio/tests/test_sync.py .......................................          [ 82%]
-trio/tests/test_testing.py ........................                      [ 87%]
-trio/tests/test_threads.py .......................                       [ 92%]
-trio/tests/test_timeouts.py ...                                          [ 93%]
-trio/tests/test_util.py ..........................                       [ 99%]
-trio/tests/test_wait_for_object.py ssss                                  [100%]
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-============= 457 passed, 9 skipped, 3 deselected in 47.70 seconds =============
-/nix/store/snxqgqgbqbalbiq2pdn850gg5i9cnvqb-python3.6-trio-0.6.0
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46347
+base-commit: 218ac50fd47cb6155dd05885bb3676804036910d
