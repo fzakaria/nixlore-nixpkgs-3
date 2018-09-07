@@ -1,36 +1,36 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_065/100]_gsettings-desktop-schemas:_3.28.0_=E2=86=92_3.2?= =?utf-8?q?8.1?=
-Date: Fri, 07 Sep 2018 12:28:22 +0000
-Message-ID: <46312.patch.1ae75f8d4213@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_066/100]_gnome3.gtksourceview:_3.24.6_=E2=86=92_3.24.8?=
+Date: Fri, 07 Sep 2018 12:28:23 +0000
+Message-ID: <46312.patch.af60b67dac55@nixpkgs.nixlore.dev>
 In-Reply-To: <46312@nixpkgs.nixlore.dev>
 References: <46312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/1ae75f8d4213837ec2f8d209e31268506f7ffa39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46312/commits/af60b67dac559d7d142852f84ecadfc9f3f17ee9
 X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/core/gsettings-desktop-schemas/default.nix        | 4 ++--
+ pkgs/development/libraries/gtksourceview/3.x.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gsettings-desktop-schemas/default.nix b/pkgs/desktops/gnome-3/core/gsettings-desktop-schemas/default.nix
-index 657a40d1805e..420453a8af32 100644
---- a/pkgs/desktops/gnome-3/core/gsettings-desktop-schemas/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gsettings-desktop-schemas/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "gsettings-desktop-schemas-${version}";
--  version = "3.28.0";
-+  version = "3.28.1";
+diff --git a/pkgs/development/libraries/gtksourceview/3.x.nix b/pkgs/development/libraries/gtksourceview/3.x.nix
+index 9e1bc5363a1f..e9166cb346f2 100644
+--- a/pkgs/development/libraries/gtksourceview/3.x.nix
++++ b/pkgs/development/libraries/gtksourceview/3.x.nix
+@@ -5,11 +5,11 @@ let
+   checkInputs = [ xvfb_run dbus ];
+ in stdenv.mkDerivation rec {
+   name = "gtksourceview-${version}";
+-  version = "3.24.6";
++  version = "3.24.8";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gsettings-desktop-schemas/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "0rwidacwrxlc54x90h9g3wx2zlisc4vm49vmxi15azmpj1vwvd2c";
-+    sha256 = "0bshwm49cd01ighsxqlbqn10q0ch71ff99gcrx8pr2gyky2ad3pq";
+     url = "mirror://gnome/sources/gtksourceview/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "7aa6bdfebcdc73a763dddeaa42f190c40835e6f8495bb9eb8f78587e2577c188";
++    sha256 = "1zinqid62zjcsq7vy1y4mq1qh3hzd3zj7p8np7g0bdqd37zvi6qy";
    };
  
-   passthru = {
+   propagatedBuildInputs = [
