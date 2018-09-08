@@ -1,15 +1,15 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bluetooth fails to connect after resume
-Date: Sat, 01 Sep 2018 17:16:52 +0000
-Message-ID: <41912.c417874188@nixpkgs.nixlore.dev>
-In-Reply-To: <41912@nixpkgs.nixlore.dev>
-References: <41912@nixpkgs.nixlore.dev>
+Subject: Re: seahorse requires gnome3.dconf
+Date: Sat, 08 Sep 2018 05:38:52 +0000
+Message-ID: <41886.c419615059@nixpkgs.nixlore.dev>
+In-Reply-To: <41886@nixpkgs.nixlore.dev>
+References: <41886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41912#issuecomment-417874188
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41886#issuecomment-419615059
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/45901. This problem is fixed with bluez-5.50
+`gnome3.dconf` is a system service that needs to be added to `services.dbus.packages` by your desktop environment. If you create your own environment, you will need to add it yourself (adding `programs.dconf.enable = true;` to `configuration.nix` should work). Nix does not contain a mechanism for representing a dependency on a service.
