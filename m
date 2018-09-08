@@ -1,43 +1,43 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] notejot: init at 1.4.5
-Date: Sat, 08 Sep 2018 13:08:12 +0000
-Message-ID: <46365.patch.59821548f097@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] taxi: init at 0.0.1
+Date: Sat, 08 Sep 2018 13:08:13 +0000
+Message-ID: <46365.patch.38659741779c@nixpkgs.nixlore.dev>
 In-Reply-To: <46365@nixpkgs.nixlore.dev>
 References: <46365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46365/commits/59821548f09724f115592803aef0a4d7331ea2df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46365/commits/38659741779ce821dd765c7a0b9d7f8a0c016f71
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/notejot/default.nix | 47 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 +
+ .../networking/ftp/taxi/default.nix           | 47 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
  2 files changed, 49 insertions(+)
- create mode 100644 pkgs/applications/misc/notejot/default.nix
+ create mode 100644 pkgs/applications/networking/ftp/taxi/default.nix
 
-diff --git a/pkgs/applications/misc/notejot/default.nix b/pkgs/applications/misc/notejot/default.nix
+diff --git a/pkgs/applications/networking/ftp/taxi/default.nix b/pkgs/applications/networking/ftp/taxi/default.nix
 new file mode 100644
-index 000000000000..59ba45e6f376
+index 000000000000..503b685ce28c
 --- /dev/null
-+++ b/pkgs/applications/misc/notejot/default.nix
++++ b/pkgs/applications/networking/ftp/taxi/default.nix
 @@ -0,0 +1,47 @@
 +{ stdenv, fetchFromGitHub, vala, pkgconfig, meson, ninja, python3, granite
-+, gtk3, gnome3, gtksourceview, json-glib, gobjectIntrospection, wrapGAppsHook }:
++, gtk3, gnome3, libsoup, libsecret, gobjectIntrospection, wrapGAppsHook }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "notejot";
-+  version = "1.4.5";
++  pname = "taxi";
++  version = "0.0.1";
 +
 +  name = "${pname}-${version}";
 +
 +  src = fetchFromGitHub {
-+    owner = "lainsce";
++    owner = "Alecaddd";
 +    repo = pname;
-+    rev = version;
-+    sha256 = "0mjig4y2rb6v2dyzya44mfz0dxgp5wnjs3kdavf9ha2jzjjr5xyb";
++    rev = "v${version}";
++    sha256 = "01c552w68576pnsyqbwy3hjhbww6vys3r3s0wxjdiscjqj1aawqg";
 +  };
 +
 +  nativeBuildInputs = [
@@ -54,8 +54,8 @@ index 000000000000..59ba45e6f376
 +    gnome3.libgee
 +    granite
 +    gtk3
-+    gtksourceview
-+    json-glib
++    libsecret
++    libsoup
 +  ];
 +
 +  postPatch = ''
@@ -64,23 +64,23 @@ index 000000000000..59ba45e6f376
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Stupidly-simple sticky notes applet";
-+    homepage    = https://github.com/lainsce/notejot;
-+    license     = licenses.gpl2Plus;
++    description = "The FTP Client that drives you anywhere";
++    homepage    = https://github.com/Alecaddd/taxi;
++    license     = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ worldofpeace ];
 +    platforms   = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 59b9d9addbc2..64e0f9750ef4 100644
+index 64e0f9750ef4..e55817f92b4f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17873,6 +17873,8 @@ with pkgs;
-     gmime = gmime3;
-   };
+@@ -17793,6 +17793,8 @@ with pkgs;
  
-+  notejot = callPackage ../applications/misc/notejot { };
+   typora = callPackage ../applications/editors/typora { };
+ 
++  taxi = callPackage ../applications/networking/ftp/taxi { };
 +
-   notmuch-mutt = callPackage ../applications/networking/mailreaders/notmuch/mutt.nix { };
+   librep = callPackage ../development/libraries/librep { };
  
-   muchsync = callPackage ../applications/networking/mailreaders/notmuch/muchsync.nix { };
+   rep-gtk = callPackage ../development/libraries/rep-gtk { };
