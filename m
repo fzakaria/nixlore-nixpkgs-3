@@ -1,30 +1,32 @@
 From: "Uli Baum" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] clasp-common-lisp: mark as broken
-Date: Sat, 08 Sep 2018 18:15:01 +0000
-Message-ID: <46385.patch.4c2388dee393@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] frab: mark as broken
+Date: Sat, 08 Sep 2018 18:15:02 +0000
+Message-ID: <46385.patch.15fedb51b347@nixpkgs.nixlore.dev>
 In-Reply-To: <46385@nixpkgs.nixlore.dev>
 References: <46385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46385/commits/4c2388dee3939f229379feb5adba18c619f3d91b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46385/commits/15fedb51b347cab71a312ea6ad5e09d835178957
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no successful hydra build since 2018-01-03
+No successful hydra build since 2018-02-14.
+The build fails in the ruby gem json-1.8.3, which we cannot
+mark directly as broken in nixpkgs, so we mark this as broken.
 ---
- pkgs/development/compilers/clasp/default.nix | 1 +
+ pkgs/servers/web-apps/frab/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/compilers/clasp/default.nix b/pkgs/development/compilers/clasp/default.nix
-index 6ff2028e3c16..2c260e110d60 100644
---- a/pkgs/development/compilers/clasp/default.nix
-+++ b/pkgs/development/compilers/clasp/default.nix
-@@ -70,5 +70,6 @@ stdenv.mkDerivation rec {
-     maintainers = [stdenv.lib.maintainers.raskin];
-     platforms = stdenv.lib.platforms.linux;
-     homepage = "https://github.com/drmeister/clasp";
-+    broken = true; # 2018-09-08, no successful build since 2018-01-03
+diff --git a/pkgs/servers/web-apps/frab/default.nix b/pkgs/servers/web-apps/frab/default.nix
+index 657bd423f3f4..d6a5128b8130 100644
+--- a/pkgs/servers/web-apps/frab/default.nix
++++ b/pkgs/servers/web-apps/frab/default.nix
+@@ -48,5 +48,6 @@ stdenv.mkDerivation rec {
+     description = "Web-based conference planning and management system";
+     homepage = https://github.com/frab/frab;
+     license = licenses.mit;
++    broken = true; # 2018-09-08; no successful hydra build since 2018-02-14
    };
  }
