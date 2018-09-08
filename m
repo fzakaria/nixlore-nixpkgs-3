@@ -1,36 +1,30 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Uli Baum" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] mark long-failing packages broken for 18.09
-Date: Sat, 08 Sep 2018 18:14:59 +0000
-Message-ID: <46385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] darwin.maloader: mark as broken
+Date: Sat, 08 Sep 2018 18:15:00 +0000
+Message-ID: <46385.patch.4795c2a23afa@nixpkgs.nixlore.dev>
+In-Reply-To: <46385@nixpkgs.nixlore.dev>
+References: <46385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46385/commits/4795c2a23afab62618dd2a7ab38866515e2c0ae9
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-While looking at Hydra failures for ZHF #45960, I found some packages that have been failing for a long time. Great opportunity to start a little clean-up for 18.09.
-
-I propose a simple rule:
-A package that has not had a successful Hydra build since 2018-03-01 (before 18.03 was branched off) deserves neither immediate investigation nor more Hydra resources, and will be marked broken right away. It would have been fixed by now if there was demand for it.
-
-Of course, whoever is interested can fix and resurrect them later... If that doesn't happen, these packages should be removed for 19.03.
-
-I'll keep adding more packages to this list as I find them, and merge when the list is long enough :smile:
-
-###### How you can help
-
-- Drop a comment if you find more packages that should be on this list
-- Also tell me if I'm wrong and a package should NOT be marked broken
-- Committers, feel free to add commits to this PR
-
+no successfull build in Hydra history back to 2017-08-21
 ---
+ pkgs/os-specific/darwin/maloader/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-cc @samueldr @vcunat
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46385
-base-commit: b58a230c60c31effd8eac43cb3a88d172ee19b71
+diff --git a/pkgs/os-specific/darwin/maloader/default.nix b/pkgs/os-specific/darwin/maloader/default.nix
+index 133266ec95aa..d1df820615df 100644
+--- a/pkgs/os-specific/darwin/maloader/default.nix
++++ b/pkgs/os-specific/darwin/maloader/default.nix
+@@ -33,5 +33,6 @@ stdenv.mkDerivation {
+     homepage = https://github.com/shinh/maloader;
+     license = stdenv.lib.licenses.bsd2;
+     platforms = stdenv.lib.platforms.linux;
++    broken = true; # 2018-09-08, no succesful build since 2017-08-21
+   };
+ }
