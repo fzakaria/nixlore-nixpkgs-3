@@ -1,15 +1,17 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-desktopitem: make genericName optional
-Date: Mon, 27 Aug 2018 23:29:15 +0000
-Message-ID: <26416.merged.1535412555@nixpkgs.nixlore.dev>
-In-Reply-To: <26416@nixpkgs.nixlore.dev>
-References: <26416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toggl: init at 7.4.45
+Date: Sat, 08 Sep 2018 22:34:55 +0000
+Message-ID: <26510.r153566535@nixpkgs.nixlore.dev>
+In-Reply-To: <26510@nixpkgs.nixlore.dev>
+References: <26510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26416
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26510#pullrequestreview-153566535
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba9db083ac42b444f89494161fd3f328404d4229.
+Changes requested.
+
+Please add the version to the name and delete unnecessary perl check.
