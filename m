@@ -1,49 +1,45 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] meteo: init at 0.8.5
-Date: Sat, 08 Sep 2018 13:08:14 +0000
-Message-ID: <46365.patch.5a9d853d2291@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] hashit: init at 0.2.0
+Date: Sat, 08 Sep 2018 13:08:15 +0000
+Message-ID: <46365.patch.93d68d85f17c@nixpkgs.nixlore.dev>
 In-Reply-To: <46365@nixpkgs.nixlore.dev>
 References: <46365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46365/commits/5a9d853d2291a259a0590ac66e372f52fdbc4620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46365/commits/93d68d85f17c1b9b4414d7796017e3b47d401dcf
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/weather/meteo/default.nix      | 54 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/applications/networking/weather/meteo/default.nix
+ pkgs/tools/misc/hashit/default.nix | 39 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/tools/misc/hashit/default.nix
 
-diff --git a/pkgs/applications/networking/weather/meteo/default.nix b/pkgs/applications/networking/weather/meteo/default.nix
+diff --git a/pkgs/tools/misc/hashit/default.nix b/pkgs/tools/misc/hashit/default.nix
 new file mode 100644
-index 000000000000..6d431a436ada
+index 000000000000..69d73aafff92
 --- /dev/null
-+++ b/pkgs/applications/networking/weather/meteo/default.nix
-@@ -0,0 +1,54 @@
-+{ stdenv, fetchFromGitLab, vala, python3, pkgconfig, meson, ninja, granite, gtk3
-+, gnome3, json-glib, libsoup, clutter, clutter-gtk, libchamplain, webkitgtk
-+, libappindicator, desktop-file-utils, appstream, gobjectIntrospection, wrapGAppsHook }:
++++ b/pkgs/tools/misc/hashit/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv, fetchFromGitHub, meson, ninja, pkgconfig, cmake, vala, python3, gnome3, gtk3, granite, gobjectIntrospection, wrapGAppsHook }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "meteo";
-+  version = "0.8.5";
++  pname = "hashit";
++  version = "0.2.0";
 +
 +  name = "${pname}-${version}";
 +
-+  src = fetchFromGitLab {
-+    owner = "bitseater";
++  src = fetchFromGitHub {
++    owner = "artemanufrij";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "1mc2djhkg0nzcjmy87l1wqwni48vgpqh8s1flr90pipk12a1mh7n";
++    sha256 = "1d2g7cm7hhs354waidak9xkhhcvqlwnsl9d0bar9p82gfnpjdg7v";
 +  };
 +
 +  nativeBuildInputs = [
-+    appstream
-+    desktop-file-utils
 +    gobjectIntrospection
 +    meson
 +    ninja
@@ -54,40 +50,29 @@ index 000000000000..6d431a436ada
 +  ];
 +
 +  buildInputs = [
-+    clutter
-+    clutter-gtk
-+    gnome3.geocode-glib
++    granite
 +    gtk3
-+    json-glib
-+    libappindicator
-+    libchamplain
-+    libsoup
-+    webkitgtk
++    gnome3.libgee
 +  ];
 +
-+  postPatch = ''
-+    chmod +x meson/post_install.py
-+    patchShebangs meson/post_install.py
-+  '';
-+
 +  meta = with stdenv.lib; {
-+    description = "Know the forecast of the next hours & days";
-+    homepage    = https://gitlab.com/bitseater/meteo;
-+    license     = licenses.gpl3Plus;
++    description = "A simple app for checking usual checksums";
++    homepage    = https://github.com/artemanufrij/hashit;
++    license     = licenses.gpl2Plus;
 +    maintainers = with maintainers; [ worldofpeace ];
 +    platforms   = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e55817f92b4f..01438136deb2 100644
+index 01438136deb2..8bde5b6ce938 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17451,6 +17451,8 @@ with pkgs;
+@@ -16853,6 +16853,8 @@ with pkgs;
+     inherit (gnome2) gnome_python;
+   };
  
-   mediathekview = callPackage ../applications/video/mediathekview { };
- 
-+  meteo = callPackage ../applications/networking/weather/meteo { };
++  hashit = callPackage ../tools/misc/hashit { };
 +
-   meld = callPackage ../applications/version-management/meld { };
+   hello = callPackage ../applications/misc/hello { };
+   hello-unfree = callPackage ../applications/misc/hello-unfree { };
  
-   meme = callPackage ../applications/graphics/meme { };
