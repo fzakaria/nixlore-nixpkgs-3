@@ -1,46 +1,49 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] taxi: init at 0.0.1
-Date: Sat, 08 Sep 2018 13:08:13 +0000
-Message-ID: <46365.patch.38659741779c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] meteo: init at 0.8.5
+Date: Sat, 08 Sep 2018 13:08:14 +0000
+Message-ID: <46365.patch.5a9d853d2291@nixpkgs.nixlore.dev>
 In-Reply-To: <46365@nixpkgs.nixlore.dev>
 References: <46365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46365/commits/38659741779ce821dd765c7a0b9d7f8a0c016f71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46365/commits/5a9d853d2291a259a0590ac66e372f52fdbc4620
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/ftp/taxi/default.nix           | 47 +++++++++++++++++++
+ .../networking/weather/meteo/default.nix      | 54 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/applications/networking/ftp/taxi/default.nix
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/applications/networking/weather/meteo/default.nix
 
-diff --git a/pkgs/applications/networking/ftp/taxi/default.nix b/pkgs/applications/networking/ftp/taxi/default.nix
+diff --git a/pkgs/applications/networking/weather/meteo/default.nix b/pkgs/applications/networking/weather/meteo/default.nix
 new file mode 100644
-index 000000000000..503b685ce28c
+index 000000000000..6d431a436ada
 --- /dev/null
-+++ b/pkgs/applications/networking/ftp/taxi/default.nix
-@@ -0,0 +1,47 @@
-+{ stdenv, fetchFromGitHub, vala, pkgconfig, meson, ninja, python3, granite
-+, gtk3, gnome3, libsoup, libsecret, gobjectIntrospection, wrapGAppsHook }:
++++ b/pkgs/applications/networking/weather/meteo/default.nix
+@@ -0,0 +1,54 @@
++{ stdenv, fetchFromGitLab, vala, python3, pkgconfig, meson, ninja, granite, gtk3
++, gnome3, json-glib, libsoup, clutter, clutter-gtk, libchamplain, webkitgtk
++, libappindicator, desktop-file-utils, appstream, gobjectIntrospection, wrapGAppsHook }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "taxi";
-+  version = "0.0.1";
++  pname = "meteo";
++  version = "0.8.5";
 +
 +  name = "${pname}-${version}";
 +
-+  src = fetchFromGitHub {
-+    owner = "Alecaddd";
++  src = fetchFromGitLab {
++    owner = "bitseater";
 +    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "01c552w68576pnsyqbwy3hjhbww6vys3r3s0wxjdiscjqj1aawqg";
++    rev = version;
++    sha256 = "1mc2djhkg0nzcjmy87l1wqwni48vgpqh8s1flr90pipk12a1mh7n";
 +  };
 +
 +  nativeBuildInputs = [
++    appstream
++    desktop-file-utils
 +    gobjectIntrospection
 +    meson
 +    ninja
@@ -51,11 +54,15 @@ index 000000000000..503b685ce28c
 +  ];
 +
 +  buildInputs = [
-+    gnome3.libgee
-+    granite
++    clutter
++    clutter-gtk
++    gnome3.geocode-glib
 +    gtk3
-+    libsecret
++    json-glib
++    libappindicator
++    libchamplain
 +    libsoup
++    webkitgtk
 +  ];
 +
 +  postPatch = ''
@@ -64,23 +71,23 @@ index 000000000000..503b685ce28c
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "The FTP Client that drives you anywhere";
-+    homepage    = https://github.com/Alecaddd/taxi;
++    description = "Know the forecast of the next hours & days";
++    homepage    = https://gitlab.com/bitseater/meteo;
 +    license     = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ worldofpeace ];
 +    platforms   = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 64e0f9750ef4..e55817f92b4f 100644
+index e55817f92b4f..01438136deb2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17793,6 +17793,8 @@ with pkgs;
+@@ -17451,6 +17451,8 @@ with pkgs;
  
-   typora = callPackage ../applications/editors/typora { };
+   mediathekview = callPackage ../applications/video/mediathekview { };
  
-+  taxi = callPackage ../applications/networking/ftp/taxi { };
++  meteo = callPackage ../applications/networking/weather/meteo { };
 +
-   librep = callPackage ../development/libraries/librep { };
+   meld = callPackage ../applications/version-management/meld { };
  
-   rep-gtk = callPackage ../development/libraries/rep-gtk { };
+   meme = callPackage ../applications/graphics/meme { };
