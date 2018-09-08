@@ -1,41 +1,27 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sequeler: 0.6.0 -> 0.6.1
-Date: Sat, 08 Sep 2018 18:25:59 +0000
-Message-ID: <46386.patch.39ed38f017b2@nixpkgs.nixlore.dev>
-In-Reply-To: <46386@nixpkgs.nixlore.dev>
-References: <46386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] add various elementary thirdparty applications
+Date: Sat, 08 Sep 2018 18:33:51 +0000
+Message-ID: <46365.rc216137664@nixpkgs.nixlore.dev>
+In-Reply-To: <46365.patch.0f760506be44@nixpkgs.nixlore.dev>
+References: <46365@nixpkgs.nixlore.dev> <46365.patch.0f760506be44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46386/commits/39ed38f017b285af1b74f6ba58d218a476ea490f
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46365#discussion_r216137664
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Alecaddd/sequeler/releases/tag/v0.6.1
----
- pkgs/applications/misc/sequeler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/quilter/default.nix b/pkgs/applications/editors/quilter/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    gtk3
+> +    gtksourceview
+> +    gtkspell3
+> +    webkitgtk
+> +    gnome3.libgee
+> +  ];
+> +
+> +  LIBRARY_PATH = stdenv.lib.makeLibraryPath [ discount ];
 
-diff --git a/pkgs/applications/misc/sequeler/default.nix b/pkgs/applications/misc/sequeler/default.nix
-index cc676bb28e2e..ba4984a0f155 100644
---- a/pkgs/applications/misc/sequeler/default.nix
-+++ b/pkgs/applications/misc/sequeler/default.nix
-@@ -4,7 +4,7 @@
- 
- 
- let
--  version = "0.6.0";
-+  version = "0.6.1";
-   sqlGda = libgda.override {
-     mysqlSupport = true;
-     postgresSupport = true;
-@@ -17,7 +17,7 @@ in stdenv.mkDerivation rec {
-     owner = "Alecaddd";
-     repo = "sequeler";
-     rev = "v${version}";
--    sha256 = "04x3fg665201g3zy66sicfna4vac4n1pmrahbra90gvfzaia1cai";
-+    sha256 = "1gafd8bmwpby7gjzfr7q25rrdmyh1f175fxc1yrcr5nplfyzwfnb";
-   };
- 
-   nativeBuildInputs = [ meson ninja pkgconfig vala gobjectIntrospection gettext wrapGAppsHook python3 desktop-file-utils ];
+This is a bug in the project, `find_library` expects the library name without the `lib` prefix [here](https://github.com/lainsce/quilter/blob/5ecc3e400e6870ccba5c629ce91c9c9f7851de53/meson.build#L42).
