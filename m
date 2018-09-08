@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libratbag: init at v0.9.903
-Date: Sat, 08 Sep 2018 21:58:56 +0000
-Message-ID: <46274.rc216141764@nixpkgs.nixlore.dev>
-In-Reply-To: <46274.patch.9a859fb7f9fc@nixpkgs.nixlore.dev>
-References: <46274@nixpkgs.nixlore.dev> <46274.patch.9a859fb7f9fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: xdg: fix
+Date: Sat, 08 Sep 2018 21:59:06 +0000
+Message-ID: <46399.c419675558@nixpkgs.nixlore.dev>
+In-Reply-To: <46399@nixpkgs.nixlore.dev>
+References: <46399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46274#discussion_r216141764
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46399#issuecomment-419675558
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/libratbag/default.nix b/pkgs/os-specific/linux/libratbag/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    owner  = "libratbag";
-> +    repo   = "libratbag";
-> +    rev    = "v${version}";
-> +    sha256 = "0cr5skrb7a5mgj7dkm647ib8336hb88bf11blaf6xldafi8b0jlj";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    (python3.withPackages (ps: with ps; [ evdev pygobject3 ]))
-
-This should be moved to `buildInputs`.
+@matthewbauer your thing looks like it might be a better solution, I'm not sure, I'm not xdg-aware. Can you pick up 28d77f7a6246b60cd529b3a25466d1302c8e1e57 too or should I push it into another PR? My OCD for eol spaces is strong.
