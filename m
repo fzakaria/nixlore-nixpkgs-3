@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Impossible to easily upgrade NixOS from <=17.09 to 18.09
-Date: Sat, 08 Sep 2018 19:28:33 +0000
-Message-ID: <46387.c419667255@nixpkgs.nixlore.dev>
-In-Reply-To: <46387@nixpkgs.nixlore.dev>
-References: <46387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.confluent-kafka: fix build
+Date: Sat, 08 Sep 2018 19:30:24 +0000
+Message-ID: <46380.c419667352@nixpkgs.nixlore.dev>
+In-Reply-To: <46380@nixpkgs.nixlore.dev>
+References: <46380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46387#issuecomment-419667255
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46380#issuecomment-419667352
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Now, the build-time closure of nix itself probably won't use placeholders yet, so the abortion itself would be the only blocker (as only new nix gets built and then it's used for further evaluation), but I can't see how to easily enforce this [...]
+@GrahamcOfBorg build python27Packages.confluent-kafka python36Packages.confluent-kafka
