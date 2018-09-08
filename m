@@ -1,15 +1,15 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qesteidutil: Fixes build from Qt upgrade.
-Date: Sat, 08 Sep 2018 08:20:25 +0000
-Message-ID: <46083.c419622992@nixpkgs.nixlore.dev>
-In-Reply-To: <46083@nixpkgs.nixlore.dev>
-References: <46083@nixpkgs.nixlore.dev>
+Subject: Re: can't build nixos-unstable: ...user-environment/share/mime/packages' does not exist!
+Date: Sat, 08 Sep 2018 08:33:59 +0000
+Message-ID: <46162.c419623714@nixpkgs.nixlore.dev>
+In-Reply-To: <46162@nixpkgs.nixlore.dev>
+References: <46162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46083#issuecomment-419622992
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46162#issuecomment-419623714
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are fetching it from "official" repository, so everything is alright. I'm using this software everyday on nixos. Let's merge this.
+That also looks plausible!
