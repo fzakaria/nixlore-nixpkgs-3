@@ -1,91 +1,58 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] kodi: wrapper: simplify
-Date: Sat, 08 Sep 2018 22:13:11 +0000
-Message-ID: <46402.patch.88d69df250a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] kodi: passthu pythonPackages
+Date: Sat, 08 Sep 2018 22:13:12 +0000
+Message-ID: <46402.patch.02557dade2d3@nixpkgs.nixlore.dev>
 In-Reply-To: <46402@nixpkgs.nixlore.dev>
 References: <46402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/88d69df250a546952666ead4068d400446cfec84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/02557dade2d31be4921f52687db411b3f1137baf
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/kodi/wrapper.nix | 58 ++++++------------------
- 1 file changed, 14 insertions(+), 44 deletions(-)
+ pkgs/applications/video/kodi/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/video/kodi/wrapper.nix b/pkgs/applications/video/kodi/wrapper.nix
-index e6d3fbb090fc..27a7a9d34662 100644
---- a/pkgs/applications/video/kodi/wrapper.nix
-+++ b/pkgs/applications/video/kodi/wrapper.nix
-@@ -1,54 +1,24 @@
--{ stdenv, lib, makeWrapper, kodi, plugins }:
-+{ stdenv, lib, makeWrapper, buildEnv, kodi, plugins }:
+diff --git a/pkgs/applications/video/kodi/default.nix b/pkgs/applications/video/kodi/default.nix
+index 454665455c51..9272d3c8e269 100644
+--- a/pkgs/applications/video/kodi/default.nix
++++ b/pkgs/applications/video/kodi/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchFromGitHub, autoconf, automake, libtool, makeWrapper
+-, pkgconfig, cmake, gnumake, yasm, python2
++, pkgconfig, cmake, gnumake, yasm, python2Packages
+ , libgcrypt, libgpgerror, libunistring
+ , boost, avahi, lame, autoreconfHook
+ , gettext, pcre-cpp, yajl, fribidi, which
+@@ -119,7 +119,7 @@ in stdenv.mkDerivation rec {
  
--let
-+buildEnv {
-+  name = "kodi-with-plugins-${(builtins.parseDrvName kodi.name).version}";
+     buildInputs = [
+       gnutls libidn libtasn1 nasm p11-kit
+-      libxml2 yasm python2
++      libxml2 yasm python2Packages.python
+       boost libmicrohttpd
+       gettext pcre-cpp yajl fribidi libva libdrm
+       openssl gperf tinyxml2 taglib libssh swig jre
+@@ -187,7 +187,7 @@ in stdenv.mkDerivation rec {
+     postInstall = ''
+       for p in $(ls $out/bin/) ; do
+         wrapProgram $out/bin/$p \
+-          --prefix PATH            ":" "${lib.makeBinPath [ python2 glxinfo xdpyinfo ]}" \
++          --prefix PATH            ":" "${lib.makeBinPath [ python2Packages.python glxinfo xdpyinfo ]}" \
+           --prefix LD_LIBRARY_PATH ":" "${lib.makeLibraryPath
+               ([ curl systemd libmad libvdpau libcec libcec_platform rtmpdump libass ] ++ lib.optional nfsSupport libnfs)}"
+       done
+@@ -200,6 +200,10 @@ in stdenv.mkDerivation rec {
  
--  p = builtins.parseDrvName kodi.name;
--
--in
--
--stdenv.mkDerivation {
--
--  name = "kodi-" + p.version;
--  version = p.version;
-+  paths = [ kodi ] ++ plugins;
-+  pathsToLink = [ "/share" ];
+     installCheckPhase = "$out/bin/kodi --version";
  
-   buildInputs = [ makeWrapper ];
- 
--  buildCommand = ''
--    mkdir -p $out/share/kodi/addons
--    ${stdenv.lib.concatMapStrings
--        (plugin: "ln -s ${plugin.out
--                            + plugin.kodiPlugin
--                            + "/" + plugin.namespace
--                          } $out/share/kodi/addons/.;") plugins}
--    $(for plugin in ${kodi}/share/kodi/addons/*
--    do
--      $(ln -s $plugin/ $out/share/kodi/addons/.)
--    done)
--    $(for share in ${kodi}/share/kodi/*
--    do
--      $(ln -s $share $out/share/kodi/.)
--    done)
--    $(for passthrough in icons xsessions applications
-+  postBuild = ''
-+    mkdir $out/bin
-+    for exe in kodi{,-standalone}
-     do
--      ln -s ${kodi}/share/$passthrough $out/share/
--    done)
--    $(for exe in kodi{,-standalone}
--    do
--    makeWrapper ${kodi}/bin/$exe $out/bin/$exe \
--      --prefix KODI_HOME : $out/share/kodi;
--    done)
-+      makeWrapper ${kodi}/bin/$exe $out/bin/$exe \
-+        --prefix KODI_HOME : $out/share/kodi
-+    done
-   '';
- 
--  preferLocalBuild = true;
--
--  meta = with kodi.meta; {
--    inherit license homepage;
--    description = description
--                + " (with plugins: "
--                + lib.concatStrings (lib.intersperse ", " (map (x: ""+x.name) plugins))
--                + ")";
--
--    platforms = stdenv.lib.platforms.linux;
-+  meta = kodi.meta // {
-+    description = kodi.meta.description
-+                + " (with plugins: ${lib.concatMapStringsSep ", " (x: x.name) plugins})";
-   };
--
- }
++    passthru = {
++      pythonPackages = python2Packages;
++    };
++
+     meta = with stdenv.lib; {
+       description = "Media center";
+       homepage    = https://kodi.tv/;
