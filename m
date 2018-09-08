@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kconfig-frontends: update and fixups
-Date: Sat, 08 Sep 2018 00:52:37 +0000
-Message-ID: <46351.c419600285@nixpkgs.nixlore.dev>
+Date: Sat, 08 Sep 2018 00:53:03 +0000
+Message-ID: <46351.c419600317@nixpkgs.nixlore.dev>
 In-Reply-To: <46351@nixpkgs.nixlore.dev>
 References: <46351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46351#issuecomment-419600285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46351#issuecomment-419600317
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46351&attempt_id=5b25a815-f9af-46b3-85b3-7606d1ee69f7)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46351&attempt_id=7beba4dd-89dd-42ce-964c-ca83e53b83c4)
 
 Attempted: kconfig-frontends
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/13lbrl527x2qw0a9l7yl9nbj1yj4rivy-kconfig-frontends-4.11.0.1/bin/kconfig-nconf
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/13lbrl527x2qw0a9l7yl9nbj1yj4rivy-kconfig-frontends-4.11.0.1/lib  /nix/store/13lbrl527x2qw0a9l7yl9nbj1yj4rivy-kconfig-frontends-4.11.0.1/bin
-patching script interpreter paths in /nix/store/13lbrl527x2qw0a9l7yl9nbj1yj4rivy-kconfig-frontends-4.11.0.1
-/nix/store/13lbrl527x2qw0a9l7yl9nbj1yj4rivy-kconfig-frontends-4.11.0.1/bin/.kconfig-diff-wrapped: interpreter directive changed from "/usr/bin/python" to "/nix/store/6b6lzbq74g95j8qlbrdjzkn2ghh81mgy-python-2.7.15/bin/python"
-/nix/store/13lbrl527x2qw0a9l7yl9nbj1yj4rivy-kconfig-frontends-4.11.0.1/bin/kconfig: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/bash"
-/nix/store/13lbrl527x2qw0a9l7yl9nbj1yj4rivy-kconfig-frontends-4.11.0.1/bin/kconfig-merge: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
-/nix/store/13lbrl527x2qw0a9l7yl9nbj1yj4rivy-kconfig-frontends-4.11.0.1/bin/kconfig-tweak: interpreter directive changed from "/bin/bash" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/13lbrl527x2qw0a9l7yl9nbj1yj4rivy-kconfig-frontends-4.11.0.1...
-/nix/store/13lbrl527x2qw0a9l7yl9nbj1yj4rivy-kconfig-frontends-4.11.0.1
+                                        ^
+                                        "%s",
+./libs/parser/lkc.h:34:17: note: expanded from macro '_'
+#define _(text) gettext(text)
+                ^
+10 errors generated.
+make[1]: *** [Makefile:1464: frontends/conf/frontends_conf_kconfig_conf-conf.o] Error 1
+make: *** [Makefile:889: all] Error 2
+builder for '/nix/store/has63l0w238vsl9bqh44ls1wl9iz5zk1-kconfig-frontends-4.11.0.1.drv' failed with exit code 2
+error: build of '/nix/store/has63l0w238vsl9bqh44ls1wl9iz5zk1-kconfig-frontends-4.11.0.1.drv' failed
 ```
