@@ -1,57 +1,64 @@
-From: "Paul TREHIOU" <nyanloutre@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] jackett: 0.9.41 -> 0.10.160 (#46114)
-Date: Sat, 08 Sep 2018 22:12:54 +0000
-Message-ID: <46402.patch.fc2c606a7ac8@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] lib/trivial: add assertMsg
+Date: Sat, 08 Sep 2018 22:12:55 +0000
+Message-ID: <46402.patch.0e2aa97f3aa1@nixpkgs.nixlore.dev>
 In-Reply-To: <46402@nixpkgs.nixlore.dev>
 References: <46402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/fc2c606a7ac8fb48be4181f777d029bd75c0c58a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/0e2aa97f3aa1341693885511fd78394b828c6477
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* jackett: update mono to 5.8
-
-Jackett needs mono version >= 5.8
-
-https://github.com/Jackett/Jackett/blob/master/README.md#supported-systems
-
-* jackett: 0.9.41 -> 0.10.160
 ---
- pkgs/servers/jackett/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix  | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ lib/default.nix |  3 ++-
+ lib/trivial.nix | 20 ++++++++++++++++++++
+ 2 files changed, 22 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
-index 774f8df94a7d..49f7b59ddc6f 100644
---- a/pkgs/servers/jackett/default.nix
-+++ b/pkgs/servers/jackett/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/lib/default.nix b/lib/default.nix
+index dd6fcec75e21..fd3be3c6f4bc 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -59,7 +59,8 @@ let
+     inherit (trivial) id const concat or and bitAnd bitOr bitXor bitNot
+       boolToString mergeAttrs flip mapNullable inNixShell min max
+       importJSON warn info nixpkgsVersion version mod compare
+-      splitByAndCompare functionArgs setFunctionArgs isFunction;
++      splitByAndCompare functionArgs setFunctionArgs isFunction
++      assertMsg;
  
- stdenv.mkDerivation rec {
-   name = "jackett-${version}";
--  version = "0.9.41";
-+  version = "0.10.160";
+     inherit (fixedPoints) fix fix' extends composeExtensions
+       makeExtensible makeExtensibleWithCustomName;
+diff --git a/lib/trivial.nix b/lib/trivial.nix
+index e702b8cdcc9f..bba284548d98 100644
+--- a/lib/trivial.nix
++++ b/lib/trivial.nix
+@@ -188,6 +188,26 @@ rec {
+   warn = msg: builtins.trace "WARNING: ${msg}";
+   info = msg: builtins.trace "INFO: ${msg}";
  
-   src = fetchurl {
-     url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.Mono.tar.gz";
--    sha256 = "0ndzn1p876rkj56g6vscgkmyzi1k0gmqby4rmrb4ilxzjpskii8m";
-+    sha256 = "1msy11s89r63vcan6d8mjn2jic1zwvl2j852mjj06bfb3yldx6vq";
-   };
++  /* Print a trace message if pred is false.
++     Intended to be used to augment asserts with helpful error messages.
++
++     Example:
++       assertMsg false "nope"
++       => false
++       stderr> trace: nope
++
++       assert (assertMsg ("foo" == "bar") "foo is not bar, silly"); ""
++       stderr> trace: foo is not bar, silly
++       stderr> assert failed at …
++
++     Type:
++       assertMsg :: Bool -> String -> Bool
++  */
++  assertMsg = pred: msg:
++    if pred
++    then true
++    else builtins.trace msg false;
++
  
-   buildInputs = [ makeWrapper ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fd0bf1a76da8..3d0e6ae15da8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3356,7 +3356,7 @@ with pkgs;
-   jaaa = callPackage ../applications/audio/jaaa { };
+   ## Function annotations
  
-   jackett = callPackage ../servers/jackett {
--    mono = mono50;
-+    mono = mono5;
-   };
- 
-   jade = callPackage ../tools/text/sgml/jade { };
