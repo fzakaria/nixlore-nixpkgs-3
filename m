@@ -1,32 +1,45 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "Andrey Golovizin" <ag@sologoc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] gnu-smalltalk: fix build
-Date: Sat, 08 Sep 2018 22:12:04 +0000
-Message-ID: <46402.patch.e5d9c16f2a04@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] pythonPackages.pymetar: enable tests
+Date: Sat, 08 Sep 2018 22:12:05 +0000
+Message-ID: <46402.patch.7de5708e9ed3@nixpkgs.nixlore.dev>
 In-Reply-To: <46402@nixpkgs.nixlore.dev>
 References: <46402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/e5d9c16f2a046ccc063683e57e1fca5f931c0b91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/7de5708e9ed312b331bbf0953f4fd30ea8a94e22
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-disable format hardening
 ---
- pkgs/development/compilers/gnu-smalltalk/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/pymetar/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/gnu-smalltalk/default.nix b/pkgs/development/compilers/gnu-smalltalk/default.nix
-index 21c0a5ede91b..39d1652fc700 100644
---- a/pkgs/development/compilers/gnu-smalltalk/default.nix
-+++ b/pkgs/development/compilers/gnu-smalltalk/default.nix
-@@ -34,6 +34,8 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/development/python-modules/pymetar/default.nix b/pkgs/development/python-modules/pymetar/default.nix
+index d41eec818183..339ddcbc7910 100644
+--- a/pkgs/development/python-modules/pymetar/default.nix
++++ b/pkgs/development/python-modules/pymetar/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, isPy3k, fetchPypi }:
++{ stdenv, python, buildPythonPackage, isPy3k, fetchPypi }:
  
-   configureFlags = stdenv.lib.optional (!emacsSupport) "--without-emacs";
+ buildPythonPackage rec {
+   pname = "pymetar";
+@@ -11,6 +11,16 @@ buildPythonPackage rec {
+     sha256 = "1n4k5aic4sgp43ki6j3zdw9b21r3biqqws8ah57b77n44b8wzrap";
+   };
  
-+  hardeningDisable = [ "format" ];
++  checkPhase = ''
++    cd testing/smoketest
++    tar xzf reports.tgz
++    mkdir logs
++    patchShebangs runtests.sh
++    substituteInPlace runtests.sh --replace "break" "exit 1"  # fail properly
++    export PYTHONPATH="$PYTHONPATH:$out/${python.sitePackages}"
++    ./runtests.sh
++  '';
 +
-   installFlags = stdenv.lib.optional emacsSupport "lispdir=$(out)/share/emacs/site-lisp";
- 
-   # For some reason the tests fail if executated with nix-build, but pass if
+   meta = with stdenv.lib; {
+     description = "A command-line tool to show the weather report by a given station ID";
+     homepage = http://www.schwarzvogel.de/software/pymetar.html;
