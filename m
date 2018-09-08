@@ -1,36 +1,38 @@
-From: "eqyiel" <eqyiel@users.noreply.github.com>
+From: "Ruben Maher" <ruben@maher.fyi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud: 13.0.6 -> 14.0.0
-Date: Sat, 08 Sep 2018 23:57:00 +0000
-Message-ID: <46408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud: 13.0.6 -> 14.0.0
+Date: Sat, 08 Sep 2018 23:57:01 +0000
+Message-ID: <46408.patch.8e4d1a6102af@nixpkgs.nixlore.dev>
+In-Reply-To: <46408@nixpkgs.nixlore.dev>
+References: <46408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46408/commits/8e4d1a6102afb9b0a759581f3de395b323c2d60e
 X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-There is a new major version of Nextcloud available.  This is based on top of https://github.com/NixOS/nixpkgs/pull/46236 which hasn't been merged yet.
-
-###### Things done
-
-Note: There's no binaries to test but I'm using this right now on my personal server.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/nextcloud/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46408
-base-commit: e8e4e9c2481f79c059d4f8400c5e707f636b5320
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index 8a0a848aa5d6..0c7f67deb779 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name= "nextcloud-${version}";
+-  version = "13.0.6";
++  name = "nextcloud-${version}";
++  version = "14.0.0";
+ 
+   src = fetchurl {
+     url = "https://download.nextcloud.com/server/releases/${name}.tar.bz2";
+-    sha256 = "1m38k5jafz2lniy6fmq17xffkgaqs6rl4w789sqpniva1fb9xz4h";
++    sha256 = "0iwg7g2ydrs0ah5hxl9m5hqaz5wmymmdhiy997zbpap7hr1c2rgr";
+   };
+ 
+   installPhase = ''
