@@ -1,100 +1,52 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] kodiPlugins.yatp: init at 3.3.2
-Date: Sat, 08 Sep 2018 22:56:35 +0000
-Message-ID: <46403.patch.e2944a590d7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] kodiPlugins.exodus: remove
+Date: Sat, 08 Sep 2018 22:56:36 +0000
+Message-ID: <46403.patch.47bf25c6f355@nixpkgs.nixlore.dev>
 In-Reply-To: <46403@nixpkgs.nixlore.dev>
 References: <46403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46403/commits/e2944a590d7f7e29cdbcbf94c70da977cacd7ebc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46403/commits/47bf25c6f3555654e3eb14ed07409f854883bdce
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+No loner exists, I couldn't find an official replacement repo, should be
+removed according to
+https://github.com/NixOS/nixpkgs/pull/46196#discussion_r215762595
 ---
- pkgs/applications/video/kodi/plugins.nix      | 30 ++++++++++++++++++-
- .../video/kodi/yatp/dont-monkey.patch         | 29 ++++++++++++++++++
- 2 files changed, 58 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/video/kodi/yatp/dont-monkey.patch
+ pkgs/applications/video/kodi/plugins.nix | 20 --------------------
+ 1 file changed, 20 deletions(-)
 
 diff --git a/pkgs/applications/video/kodi/plugins.nix b/pkgs/applications/video/kodi/plugins.nix
-index a0c7c9d017a9..91183aca2c4f 100644
+index 91183aca2c4f..196852933a98 100644
 --- a/pkgs/applications/video/kodi/plugins.nix
 +++ b/pkgs/applications/video/kodi/plugins.nix
-@@ -1,6 +1,7 @@
- { stdenv, callPackage, fetchurl, fetchFromGitHub, unzip
- , cmake, kodiPlain, libcec_platform, tinyxml
--, steam, libusb, pcre-cpp, jsoncpp, libhdhomerun, zlib }:
-+, steam, libusb, pcre-cpp, jsoncpp, libhdhomerun, zlib
-+, python2Packages }:
+@@ -181,26 +181,6 @@ let self = rec {
+     // (mkController "ps")
+     // (mkController "snes");
  
- with stdenv.lib;
- 
-@@ -462,4 +463,31 @@ let self = rec {
-     };
-   };
- 
-+  yatp = python2Packages.toPythonModule (mkKodiPlugin rec {
-+    plugin = "yatp";
-+    namespace = "plugin.video.yatp";
-+    version = "3.3.2";
-+
-+    src = fetchFromGitHub {
-+      owner = "romanvm";
-+      repo = "kodi.yatp";
-+      rev = "v.${version}";
-+      sha256 = "12g1f57sx7dy6wy7ljl7siz2qs1kxcmijcg7xx2xpvmq61x9qa2d";
-+    };
-+
-+    patches = [ ./yatp/dont-monkey.patch ];
-+
-+    propagatedBuildInputs = [
-+      simpleplugin
-+      python2Packages.requests
-+      python2Packages.libtorrentRasterbar
-+    ];
-+
-+    meta = {
-+      homepage = src.meta.homepage;
-+      description = "Yet Another Torrent Player: libtorrent-based torrent streaming for Kodi";
-+      license = licenses.gpl3;
-+    };
-+  });
-+
- }; in self
-diff --git a/pkgs/applications/video/kodi/yatp/dont-monkey.patch b/pkgs/applications/video/kodi/yatp/dont-monkey.patch
-new file mode 100644
-index 000000000000..62d5d0c0d4c0
---- /dev/null
-+++ b/pkgs/applications/video/kodi/yatp/dont-monkey.patch
-@@ -0,0 +1,29 @@
-+diff --git a/plugin.video.yatp/server.py b/plugin.video.yatp/server.py
-+index 1adcbb5..488b72c 100644
-+--- a/plugin.video.yatp/server.py
-++++ b/plugin.video.yatp/server.py
-+@@ -20,24 +20,8 @@ addon = Addon()
-+ _ = addon.initialize_gettext()
-+ addon.log_notice('Starting Torrent Server...')
-+ 
-+-# A monkey-patch to set the necessary librorrent version
-+-librorrent_addon = Addon('script.module.libtorrent')
-+-orig_custom_version = librorrent_addon.get_setting('custom_version', False)
-+-orig_set_version = librorrent_addon.get_setting('set_version', False)
-+-librorrent_addon.set_setting('custom_version', 'true')
-+-if addon.libtorrent_version == '1.0.9':
-+-    librorrent_addon.set_setting('set_version', '4')
-+-elif addon.libtorrent_version == '1.1.0':
-+-    librorrent_addon.set_setting('set_version', '5')
-+-elif addon.libtorrent_version == '1.1.1':
-+-    librorrent_addon.set_setting('set_version', '6')
-+-else:
-+-    librorrent_addon.set_setting('set_version', '0')
-+-
-+ from libs.server import wsgi_app
-+ 
-+-librorrent_addon.set_setting('custom_version', orig_custom_version)
-+-librorrent_addon.set_setting('set_version', orig_set_version)
-+ # ======
-+ 
-+ if addon.enable_limits:
+-  exodus = mkKodiPlugin rec {
+-
+-    plugin = "exodus";
+-    namespace = "plugin.video.exodus";
+-    version = "3.1.13";
+-
+-    src = fetchurl {
+-      url = "https://offshoregit.com/${plugin}/${namespace}/${namespace}-${version}.zip";
+-      sha256 = "1zyay7cinljxmpzngzlrr4pnk2a7z9wwfdcsk6a4p416iglyggdj";
+-    };
+-
+-    buildInputs = [ unzip ];
+-
+-    meta = {
+-      description = "A streaming plugin for Kodi";
+-      platforms = platforms.all;
+-      maintainers = with maintainers; [ edwtjo ];
+-    };
+-  };
+-
+   hyper-launcher = let
+     pname = "hyper-launcher";
+     version = "1.5.2";
