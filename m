@@ -1,15 +1,31 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] kodi: implement `kodiWithPlugins`, add more plugins
-Date: Sat, 08 Sep 2018 21:53:35 +0000
-Message-ID: <46196.c419675309@nixpkgs.nixlore.dev>
-In-Reply-To: <46196@nixpkgs.nixlore.dev>
-References: <46196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strongswan: set the right dir for TLS CA cert
+Date: Sat, 08 Sep 2018 21:54:32 +0000
+Message-ID: <46397.c419675357@nixpkgs.nixlore.dev>
+In-Reply-To: <46397@nixpkgs.nixlore.dev>
+References: <46397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46196#issuecomment-419675309
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46397#issuecomment-419675357
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xeji Thanks!
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46397&attempt_id=2bcaa215-0e55-4f5f-ad81-8a5ed0ea3f29)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: strongswan
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
