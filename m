@@ -1,38 +1,92 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] doc: Add changelog entry for new definition of `system` and `stdenv.system`
-Date: Sat, 08 Sep 2018 22:12:45 +0000
-Message-ID: <46402.patch.8ae27030aa49@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] wp-cli: use 1 store path instead of 4
+Date: Sat, 08 Sep 2018 22:12:46 +0000
+Message-ID: <46402.patch.037813906d09@nixpkgs.nixlore.dev>
 In-Reply-To: <46402@nixpkgs.nixlore.dev>
 References: <46402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/8ae27030aa4989d42f9335d4b80a5a4d3d6d039c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/037813906d09062d2b7330893bfb36ce412e8889
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the previous commit for details.
 ---
- nixos/doc/manual/release-notes/rl-1809.xml | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/tools/wp-cli/default.nix | 50 ++++++++++++-----------
+ 1 file changed, 27 insertions(+), 23 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-1809.xml b/nixos/doc/manual/release-notes/rl-1809.xml
-index 421208ec0f8c..be225f18c24e 100644
---- a/nixos/doc/manual/release-notes/rl-1809.xml
-+++ b/nixos/doc/manual/release-notes/rl-1809.xml
-@@ -283,6 +283,14 @@ $ nix-instantiate -E '(import &lt;nixpkgsunstable&gt; {}).gitFull'
-       from your config without any issues.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+      <literal>stdenv.system</literal> and <literal>system</literal> in nixpkgs now refer to the host platform instead of the build platform.
-+      For native builds this is not change, let alone a breaking one.
-+      For cross builds, it is a breaking change, and <literal>stdenv.buildPlatform.system</literal> can be used instead for the old behavior.
-+      They should be using that anyways for clarity.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
+diff --git a/pkgs/development/tools/wp-cli/default.nix b/pkgs/development/tools/wp-cli/default.nix
+index 2f5552945714..780accd76bfd 100644
+--- a/pkgs/development/tools/wp-cli/default.nix
++++ b/pkgs/development/tools/wp-cli/default.nix
+@@ -1,42 +1,46 @@
+ { stdenv, lib, fetchurl, writeScript, writeText, php }:
  
+ let
+-  name = "wp-cli-${version}";
+   version = "2.0.0";
+ 
+-  src = fetchurl {
+-    url    = "https://github.com/wp-cli/wp-cli/releases/download/v${version}/${name}.phar";
+-    sha256 = "1s8pv8vdjwiwknpwsxc59l1zxc2np7nrp6bjd0s8jwsrv5fgjzsp";
+-  };
+-
+   completion = fetchurl {
+     url    = "https://raw.githubusercontent.com/wp-cli/wp-cli/v${version}/utils/wp-completion.bash";
+     sha256 = "15d330x6d3fizrm6ckzmdknqg6wjlx5fr87bmkbd5s6a1ihs0g24";
+   };
+ 
+-  bin = writeScript "wp" ''
+-    #! ${stdenv.shell}
++in stdenv.mkDerivation rec {
++  name = "wp-cli-${version}";
++  inherit version;
+ 
+-    set -euo pipefail
++  src = fetchurl {
++    url    = "https://github.com/wp-cli/wp-cli/releases/download/v${version}/${name}.phar";
++    sha256 = "1s8pv8vdjwiwknpwsxc59l1zxc2np7nrp6bjd0s8jwsrv5fgjzsp";
++  };
+ 
+-    exec ${lib.getBin php}/bin/php \
+-      -c ${ini} \
+-      -f ${src} -- "$@"
+-  '';
++  buildCommand = ''
++    dir=$out/share/wp-cli
++    mkdir -p $out/bin $dir
+ 
+-  ini = writeText "wp-cli.ini" ''
+-    [PHP]
+-    memory_limit = -1 ; no limit as composer uses a lot of memory
++    cat <<_EOF > $out/bin/wp
++#!${stdenv.shell}
+ 
+-    [Phar]
+-    phar.readonly = Off
+-  '';
++set -euo pipefail
+ 
+-in stdenv.mkDerivation rec {
+-  inherit name version;
++exec ${lib.getBin php}/bin/php \\
++  -c $dir/php.ini \\
++  -f $dir/wp-cli -- "\$@"
++_EOF
++    chmod 0755 $out/bin/wp
+ 
+-  buildCommand = ''
+-    install -Dm755 ${bin}        $out/bin/wp
++    cat <<_EOF > $dir/php.ini
++[PHP]
++memory_limit = -1 ; no limit as composer uses a lot of memory
++
++[Phar]
++phar.readonly = Off
++_EOF
++
++    install -Dm644 ${src}        $dir/wp-cli
+     install -Dm644 ${completion} $out/share/bash-completion/completions/wp
+ 
+     # this is a very basic run test
