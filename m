@@ -1,39 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mono-addins: fix build
-Date: Sat, 08 Sep 2018 05:20:40 +0000
-Message-ID: <46354.patch.03260f30a8b2@nixpkgs.nixlore.dev>
-In-Reply-To: <46354@nixpkgs.nixlore.dev>
-References: <46354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabause: 0.9.14 -> 0.9.15
+Date: Sat, 08 Sep 2018 05:21:20 +0000
+Message-ID: <46353.c419614259@nixpkgs.nixlore.dev>
+In-Reply-To: <46353@nixpkgs.nixlore.dev>
+References: <46353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46354/commits/03260f30a8b21af49e5acf7391ad75dea4c140fc
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46353#issuecomment-419614259
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mono-addins/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46353&attempt_id=a205b5e9-9e07-4d5d-a878-6f63d5abfc20)
 
-diff --git a/pkgs/development/libraries/mono-addins/default.nix b/pkgs/development/libraries/mono-addins/default.nix
-index e68661b44ec3..780f68e7d485 100644
---- a/pkgs/development/libraries/mono-addins/default.nix
-+++ b/pkgs/development/libraries/mono-addins/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, mono, gtk-sharp-2_0 }:
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, mono48, gtk-sharp-2_0 }:
- 
- stdenv.mkDerivation rec {
-   name = "mono-addins-${version}";
-@@ -13,7 +13,9 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ pkgconfig autoreconfHook ];
--  buildInputs = [ mono gtk-sharp-2_0 ];
-+
-+  # Use msbuild when https://github.com/NixOS/nixpkgs/pull/43680 is merged
-+  buildInputs = [ mono48 gtk-sharp-2_0 ];
- 
-   dontStrip = true;
- 
+Attempted: yabause
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/ici520a4138yrr89b6hnsc2gdm4ijpcp-yabause-0.9.15
+shrinking /nix/store/ici520a4138yrr89b6hnsc2gdm4ijpcp-yabause-0.9.15/bin/yabause
+gzipping man pages under /nix/store/ici520a4138yrr89b6hnsc2gdm4ijpcp-yabause-0.9.15/share/man/
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ici520a4138yrr89b6hnsc2gdm4ijpcp-yabause-0.9.15/bin
+patching script interpreter paths in /nix/store/ici520a4138yrr89b6hnsc2gdm4ijpcp-yabause-0.9.15
+checking for references to /build in /nix/store/ici520a4138yrr89b6hnsc2gdm4ijpcp-yabause-0.9.15...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/ici520a4138yrr89b6hnsc2gdm4ijpcp-yabause-0.9.15
+```
