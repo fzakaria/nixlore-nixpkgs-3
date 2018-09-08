@@ -1,34 +1,29 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Revert "nixos/tests/flatpak: explicitly disable gdm to fix eval"
-Date: Sat, 08 Sep 2018 21:19:15 +0000
-Message-ID: <46396.patch.5072f73210bb@nixpkgs.nixlore.dev>
-In-Reply-To: <46396@nixpkgs.nixlore.dev>
-References: <46396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.mahotas: fix build, move expression
+Date: Sat, 08 Sep 2018 21:26:15 +0000
+Message-ID: <46368.rc216141143@nixpkgs.nixlore.dev>
+In-Reply-To: <46368.rc216131879@nixpkgs.nixlore.dev>
+References: <46368@nixpkgs.nixlore.dev> <46368.rc216131879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46396/commits/5072f73210bb0f12ede98eed9a554f29be05740c
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46368#discussion_r216141143
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 7e9bd2dae1e28e8252096cc3dfdd12d353edffbd.
+> diff --git a/pkgs/development/python-modules/mahotas/default.nix b/pkgs/development/python-modules/mahotas/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "luispedro";
+> +    repo = "mahotas";
+> +    rev = "v${version}";
+> +    sha256 = "1d2hciag5sxw00qj7qz7lbna477ifzmpgl0cv3xqzjkhkn5m4d7r";
+> +  };
+> +
+> +  patches = [ ./disable-impure-tests.patch ];
 
-No longer needed after the previous commit.
----
- nixos/tests/flatpak.nix | 2 --
- 1 file changed, 2 deletions(-)
+I ran the build multiple times in a sandboxed environment and got diffferent results in the check phase (sometimes both tests broke, sometimes one of them succeeded).
 
-diff --git a/nixos/tests/flatpak.nix b/nixos/tests/flatpak.nix
-index b0c61830d05a..096b37e6e2cb 100644
---- a/nixos/tests/flatpak.nix
-+++ b/nixos/tests/flatpak.nix
-@@ -10,8 +10,6 @@ import ./make-test.nix ({ pkgs, ... }:
-   machine = { pkgs, ... }: {
-     imports = [ ./common/x11.nix ];
-     services.xserver.desktopManager.gnome3.enable = true; # TODO: figure out minimal environment where the tests work
--    # common/x11.nix enables the auto display manager (lightdm)
--    services.xserver.displayManager.gdm.enable = false;
-     environment.gnome3.excludePackages = pkgs.gnome3.optionalPackages;
-     services.flatpak.enable = true;
-     environment.systemPackages = with pkgs; [ gnupg gnome-desktop-testing ostree python2 ];
+Not yet, but what does @luispedro (package maintainer and author) think about this?:)
