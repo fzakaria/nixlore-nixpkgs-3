@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sks,nixos/sks: Various minor improvements
-Date: Sat, 08 Sep 2018 15:31:23 +0000
-Message-ID: <46370.c419651402@nixpkgs.nixlore.dev>
-In-Reply-To: <46370@nixpkgs.nixlore.dev>
-References: <46370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/generators.nix: broaden toINI usage
+Date: Sat, 08 Sep 2018 15:32:40 +0000
+Message-ID: <46303.c419651498@nixpkgs.nixlore.dev>
+In-Reply-To: <46303@nixpkgs.nixlore.dev>
+References: <46303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46370#issuecomment-419651402
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46303#issuecomment-419651498
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46370&attempt_id=f20bde16-c5a5-482d-9cb0-e30ea1936a4d)
+The patch doesn't really change the behavior of toINI, it just makes it possible to abuse (=override) mkSectionName to generate non-INI files.
 
-Attempted: sks
-
-Partial log (click to expand)
+To take the home-manager example, we have this user attribute set:
 ```
-make[3]: Leaving directory '/build/ocaml-4.02.3/otherlibs/unix'
-make[2]: *** [Makefile:763: otherlibrariesopt] Error 2
-make[2]: Leaving directory '/build/ocaml-4.02.3'
-make[1]: *** [Makefile:276: opt.opt] Error 2
-make[1]: Leaving directory '/build/ocaml-4.02.3'
-make: *** [Makefile:143: world.opt] Error 2
-builder for '/nix/store/n3hzl09dqr6fdy3i8l6cr25bv0gkjr86-ocaml-4.02.3.drv' failed with exit code 2
-cannot build derivation '/nix/store/zwyfqgd1mwywmdmnszr952zjijgzspql-camlp4-4.02+6.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/6igvn30222qghy4qnmvmnsnlzfvchzcs-sks-1.1.6.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/6igvn30222qghy4qnmvmnsnlzfvchzcs-sks-1.1.6.drv' failed
+"IMAPAccount gmail" = {
+CertificateFile = "/etc/ssl/certs/ca-certificates.crt"
+Host = "imap.gmail.com"
+SSLType = "IMAPS"
+}
 ```
+that thanks to this change I can serialize to the string in first post. Maybe it's confusing just for the sake of code reuse but as the change was simple I thought I would try. I can understand if you prefer to close.
