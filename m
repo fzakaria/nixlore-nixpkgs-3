@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: $PATH is incorrect when running fish in a nix-shell
-Date: Thu, 06 Sep 2018 18:45:55 +0000
-Message-ID: <18946.closed.1536259555@nixpkgs.nixlore.dev>
-In-Reply-To: <18946@nixpkgs.nixlore.dev>
-References: <18946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] amazon ec2 and ami fixes
+Date: Sat, 08 Sep 2018 22:30:44 +0000
+Message-ID: <19031.r153566477@nixpkgs.nixlore.dev>
+In-Reply-To: <19031@nixpkgs.nixlore.dev>
+References: <19031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18946
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19031#pullrequestreview-153566477
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Changes requested.
+
+@grahamc says it isn't quite ready.
