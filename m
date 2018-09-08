@@ -1,67 +1,36 @@
-From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] dell-bios-fan-control: Init
+Subject: [PATCH 0/1] vkquake: fix build
 Date: Sat, 08 Sep 2018 20:15:59 +0000
-Message-ID: <46390.patch.e75124945f0d@nixpkgs.nixlore.dev>
-In-Reply-To: <46390@nixpkgs.nixlore.dev>
-References: <46390@nixpkgs.nixlore.dev>
+Message-ID: <46391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46390/commits/e75124945f0dcb93472ef96a389e71194cca59dc
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46391
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This tool can be used to disable/enable the bios fan control of Dell
-laptops.
----
- .../system/dell-bios-fan-control/default.nix  | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/tools/system/dell-bios-fan-control/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/system/dell-bios-fan-control/default.nix b/pkgs/tools/system/dell-bios-fan-control/default.nix
-new file mode 100644
-index 000000000000..c7a1209a69f1
---- /dev/null
-+++ b/pkgs/tools/system/dell-bios-fan-control/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  name = "dell-bios-fan-control-${version}";
-+  version = "2018-05-21";
-+
-+  src = fetchFromGitHub {
-+    owner = "TomFreudenberg";
-+    repo = "dell-bios-fan-control";
-+    rev = "a2c81a2918b15b97bdb1c6bf41233e4c2786d416";
-+    sha256 = "1d1cc4j6cz900mcf55kqfywzddv809yp0lsfwg8j890bv1s7riwa";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+   
-+    cp dell-bios-fan-control $out/bin/
-+  '';
-+
-+  meta = {
-+    license = stdenv.lib.licenses.gpl3;
-+    maintainers = with stdenv.lib.maintainers; [ bkchr ];
-+    platforms = stdenv.lib.platforms.linux;
-+    description = "A user space utility to set control of fans by bios on some Dell laptops";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e808b70fb41e..7fea38867013 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22205,6 +22205,8 @@ with pkgs;
- 
-   thinkfan = callPackage ../tools/system/thinkfan { };
- 
-+  dell-bios-fan-control = callPackage ../tools/system/dell-bios-fan-control { };
-+
-   tup = callPackage ../development/tools/build-managers/tup { };
- 
-   trufflehog = callPackage ../tools/security/trufflehog { };
+`vulkan-loader.dev` doesn't generate `include/vulkan.h` which this needs. Not sure when that changed.
+
+Added `vulkan-headers` to `nativeBuildInputs` and moved `makeWrapper` there as well.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46391
+base-commit: 113f4d7b445e90b17a636584bbda40155baa3409
