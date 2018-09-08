@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ripgrep just released version 0.10.0
-Date: Sat, 08 Sep 2018 12:21:25 +0000
-Message-ID: <46350.closed.1536409285@nixpkgs.nixlore.dev>
-In-Reply-To: <46350@nixpkgs.nixlore.dev>
-References: <46350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport 18.09] nixos/networkmanager: fix VPN plugin service definition targets
+Date: Sat, 08 Sep 2018 12:33:21 +0000
+Message-ID: <46358.c419638886@nixpkgs.nixlore.dev>
+In-Reply-To: <46358@nixpkgs.nixlore.dev>
+References: <46358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46350
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46358#issuecomment-419638886
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@xeji That's just the cherry-pick, don't know why GrahamcOfBorg added all these labels…
