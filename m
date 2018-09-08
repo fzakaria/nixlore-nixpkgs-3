@@ -1,19 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: binutils and gcc manpages hidden by wrappers
-Date: Thu, 06 Sep 2018 13:36:45 +0000
-Message-ID: <43547.c419095931@nixpkgs.nixlore.dev>
-In-Reply-To: <43547@nixpkgs.nixlore.dev>
-References: <43547@nixpkgs.nixlore.dev>
+Subject: Re: How to get $buildPhase from a sub-shell of nix-shell
+Date: Sat, 08 Sep 2018 10:42:01 +0000
+Message-ID: <43405.c419631531@nixpkgs.nixlore.dev>
+In-Reply-To: <43405@nixpkgs.nixlore.dev>
+References: <43405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43547#issuecomment-419095931
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43405#issuecomment-419631531
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, a day and several hours of experiments later, I still think the correct way to proceed on the issue is to revert the reverts, i.e. merge #46115 as is (I also edited the reverted reverts a tiny bit there).
-
-I wrote an explanation why the first patch of #46115 is the correct way to proceed on the issue in https://github.com/NixOS/nixpkgs/pull/46119#issuecomment-419091869 (also see the changes in #46119 to see the problem I didn't know I accidentally fixed it in #44558). Since I don't see any actual arguments against using symlinks, I think the second patch of #46115 should be applied too.
-
-Hence, I would merge #46115 as is.
+Here is a maker for nix that kinda works https://github.com/neomake/neomake/pull/2070 (once in a nix-shell, run `:Neomake! nix`) but sometimes fails like it's missing environment variables :s
