@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bump default LLVM to 6 (or maybe even 7?)
-Date: Sat, 08 Sep 2018 08:01:13 +0000
-Message-ID: <46326.c419621857@nixpkgs.nixlore.dev>
-In-Reply-To: <46326@nixpkgs.nixlore.dev>
-References: <46326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mono-addins: fix build
+Date: Sat, 08 Sep 2018 08:06:37 +0000
+Message-ID: <46354.c419622173@nixpkgs.nixlore.dev>
+In-Reply-To: <46354@nixpkgs.nixlore.dev>
+References: <46354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46326#issuecomment-419621857
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46354#issuecomment-419622173
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That isn't for nixpks-18.09-darwin, right?
+Anyway, I will merge this as it improves the current situation, and `tomboy` is the only other package depending on it (`banshee` is marked as broken).
