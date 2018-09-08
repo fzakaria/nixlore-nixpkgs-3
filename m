@@ -1,62 +1,52 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "gbuisson" <gbuisson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/sks: Make the webroot option optional
-Date: Sat, 08 Sep 2018 15:06:55 +0000
-Message-ID: <46370.patch.53ef5441bb26@nixpkgs.nixlore.dev>
-In-Reply-To: <46370@nixpkgs.nixlore.dev>
-References: <46370@nixpkgs.nixlore.dev>
+Subject: Jackett is broken: Incorrect Mono Version
+Date: Sat, 08 Sep 2018 15:09:05 +0000
+Message-ID: <46371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46370/commits/53ef5441bb261bcb52b5ffe7cab77ba46114e7e9
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46371
+X-GitHub-Login: gbuisson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That way the built-in web server is usable by default but users can use
-$HOME/web directly (instead of having to use a symlink), if they want to
-customize the webpage.
----
- nixos/modules/services/security/sks.nix | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+## Issue description
 
-diff --git a/nixos/modules/services/security/sks.nix b/nixos/modules/services/security/sks.nix
-index e285b94b170a..9f0261038d5b 100644
---- a/nixos/modules/services/security/sks.nix
-+++ b/nixos/modules/services/security/sks.nix
-@@ -55,17 +55,18 @@ in {
-       };
- 
-       webroot = mkOption {
--        type = types.path;
-+        type = types.nullOr types.path;
-         default = "${sksPkg.webSamples}/OpenPKG";
-         defaultText = "\${pkgs.sks.webSamples}/OpenPKG";
-         description = ''
--	  Source directory (will be symlinked) for the files the built-in
--	  webserver should serve. SKS (''${pkgs.sks.webSamples}) provides the
--	  following examples: "HTML5", "OpenPKG", and "XHTML+ES". The index
--	  file can be named index.html, index.htm, index.xhtm, or index.xhtml.
--	  Files with the extensions .css, .es, .js, .jpg, .jpeg, .png, or .gif
--	  are supported. Subdirectories and filenames with anything other than
--          alphanumeric characters and the '.' character will be ignored.
-+          Source directory (will be symlinked, if not null) for the files the
-+          built-in webserver should serve. SKS (''${pkgs.sks.webSamples})
-+          provides the following examples: "HTML5", "OpenPKG", and "XHTML+ES".
-+          The index file can be named index.html, index.htm, index.xhtm, or
-+          index.xhtml. Files with the extensions .css, .es, .js, .jpg, .jpeg,
-+          .png, or .gif are supported. Subdirectories and filenames with
-+          anything other than alphanumeric characters and the '.' character
-+          will be ignored.
-         '';
-       };
-     };
-@@ -95,7 +96,8 @@ in {
-         after = [ "network.target" ];
-         wantedBy = [ "multi-user.target" ];
-         preStart = ''
--          ln -sfT "${cfg.webroot}" web
-+          ${lib.optionalString (cfg.webroot != null)
-+            "ln -sfT \"${cfg.webroot}\" web"}
-           mkdir -p dump
-           ${sksPkg}/bin/sks build dump/*.gpg -n 10 -cache 100 || true #*/
-           ${sksPkg}/bin/sks cleandb || true
+
+```bash
+journalctl -f -u jackett
+
+Sep 08 15:01:06 *** Jackett[24996]: 09-08 15:01:06 Info mono version: 5.0.1.1 (2017-02/5077205 Sat Sep  1 11:08:28 UTC 2018)
+Sep 08 15:01:06 *** Jackett[24996]: 09-08 15:01:06 Error A minimum Mono version of 5.8 is required. Please update to the latest version from http://www.mono-project.com/download/
+Sep 08 15:01:06 *** systemd[1]: jackett.service: Main process exited, code=exited, status=1/FAILURE
+Sep 08 15:01:06 *** systemd[1]: jackett.service: Failed with result 'exit-code'.
+Sep 08 15:01:06 *** systemd[1]: jackett.service: Service RestartSec=100ms expired, scheduling restart.
+Sep 08 15:01:06 *** systemd[1]: jackett.service: Scheduled restart job, restart counter is at 5.
+Sep 08 15:01:06 *** systemd[1]: Stopped Jackett.
+Sep 08 15:01:06 *** systemd[1]: jackett.service: Start request repeated too quickly.
+Sep 08 15:01:06 *** systemd[1]: jackett.service: Failed with result 'exit-code'.
+Sep 08 15:01:06 *** systemd[1]: Failed to start Jackett.
+```
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+```bash
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.43, NixOS, 19.03pre151837.ca2ba44cab4 (Koi)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1`
+ - channels(root): `"nixos-19.03pre151837.ca2ba44cab4"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46371
