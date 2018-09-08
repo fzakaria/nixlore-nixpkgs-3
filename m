@@ -1,20 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/generators.nix: broaden toINI usage
-Date: Sat, 08 Sep 2018 16:16:52 +0000
-Message-ID: <46303.c419654801@nixpkgs.nixlore.dev>
-In-Reply-To: <46303@nixpkgs.nixlore.dev>
-References: <46303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] add various elementary thirdparty applications
+Date: Sat, 08 Sep 2018 16:18:34 +0000
+Message-ID: <46365.rc216134388@nixpkgs.nixlore.dev>
+In-Reply-To: <46365.patch.0f760506be44@nixpkgs.nixlore.dev>
+References: <46365@nixpkgs.nixlore.dev> <46365.patch.0f760506be44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46303#issuecomment-419654801
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46365#discussion_r216134388
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you need a different generator, then make a different generator. INI is a specific format, one with these brackets, see https://en.wikipedia.org/wiki/INI_file . This change would even break backwards compatibility:
-```nix
-generators.toINI { mkSectionName = name: "section.${name}"; } { foo.bar = 1; }
-```
+> diff --git a/pkgs/applications/editors/quilter/default.nix b/pkgs/applications/editors/quilter/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +
+> +  patches = [
+> +    # Fixes build with vala 0.42
+> +    (fetchpatch {
+> +      url = "https://raw.githubusercontent.com/decathorpe/elementary-appcenter-rpms/master/sources/quilter/00-fix-vala-042-errors.patch";
+> +      sha256 = "1wnq3div72bacxcvviqr2c6c8nhmlqrqz33j645sfmvyihik5qb7";
+> +    })
+> +    # I should upstream this
 
-currently evaluates to `"[section.foo]\nbar=1\n"`, but with this change would evaluate to `"section.foo\nbar=1\n"`.
+Yes, you really should. But you should pass `datadir` to the script instead of `prefix`.
