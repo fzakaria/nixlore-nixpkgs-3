@@ -1,61 +1,75 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] deepin-sound-theme: init at 15.10.3
-Date: Sat, 08 Sep 2018 15:47:35 +0000
-Message-ID: <46373.patch.91ddedf4a000@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] go-gir-generator: init at 1.0.4
+Date: Sat, 08 Sep 2018 15:47:36 +0000
+Message-ID: <46373.patch.2c7c248a534b@nixpkgs.nixlore.dev>
 In-Reply-To: <46373@nixpkgs.nixlore.dev>
 References: <46373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46373/commits/91ddedf4a00031802ebaa6fb2da2fced9e2e1b28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46373/commits/2c7c248a534bab9f9f6adbfb1e4c31934574d2ed
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../deepin/deepin-sound-theme/default.nix     | 23 +++++++++++++++++++
  pkgs/desktops/deepin/default.nix              |  1 +
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/desktops/deepin/deepin-sound-theme/default.nix
+ .../deepin/go-gir-generator/default.nix       | 37 +++++++++++++++++++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/go-gir-generator/default.nix
 
-diff --git a/pkgs/desktops/deepin/deepin-sound-theme/default.nix b/pkgs/desktops/deepin/deepin-sound-theme/default.nix
+diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+index 50d777492839..dff959bd9b08 100644
+--- a/pkgs/desktops/deepin/default.nix
++++ b/pkgs/desktops/deepin/default.nix
+@@ -17,6 +17,7 @@ let
+     };
+     dtkcore = callPackage ./dtkcore { };
+     dtkwidget = callPackage ./dtkwidget { };
++    go-gir-generator = callPackage ./go-gir-generator { };
+     qt5dxcb-plugin = callPackage ./qt5dxcb-plugin { };
+     qt5integration = callPackage ./qt5integration { };
+ 
+diff --git a/pkgs/desktops/deepin/go-gir-generator/default.nix b/pkgs/desktops/deepin/go-gir-generator/default.nix
 new file mode 100644
-index 000000000000..f12419a615b3
+index 000000000000..cc05f6f055b0
 --- /dev/null
-+++ b/pkgs/desktops/deepin/deepin-sound-theme/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchFromGitHub }:
++++ b/pkgs/desktops/deepin/go-gir-generator/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, fetchFromGitHub, pkgconfig, go, gobjectIntrospection, libgudev }:
 +
 +stdenv.mkDerivation rec {
-+  name = "deepin-sound-theme-${version}";
-+  version = "15.10.3";
++  name = "${pname}-${version}";
++  pname = "go-gir-generator";
++  version = "1.0.4";
 +
 +  src = fetchFromGitHub {
 +    owner = "linuxdeepin";
-+    repo = "deepin-sound-theme";
++    repo = pname;
 +    rev = version;
-+    sha256 = "1sw4nrn7q7wk1hpicm05apyc0mihaw42iqm52wb8ib8gm1qiylr9";
++    sha256 = "0yi3lsgkxi8ghz2c7msf2df20jxkvzj8s47slvpzz4m57i82vgzl";
 +  };
 +
-+  makeFlags = [ "PREFIX=$(out)" ];
++  nativeBuildInputs = [
++    pkgconfig
++    go
++  ];
++
++  buildInputs = [
++    gobjectIntrospection
++    libgudev
++  ];
++
++  makeFlags = [
++    "PREFIX=$(out)"
++    "HOME=$(TMP)"
++  ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Deepin sound theme";
-+    homepage = https://github.com/linuxdeepin/deepin-sound-theme;
++    description = "Generate static golang bindings for GObject";
++    homepage = https://github.com/linuxdeepin/go-gir-generator;
 +    license = licenses.gpl3;
 +    platforms = platforms.linux;
-+    maintainers = [ maintainers.romildo ];
++    maintainers = with maintainers; [ romildo ];
 +  };
 +}
-diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index c1438012ef51..50d777492839 100644
---- a/pkgs/desktops/deepin/default.nix
-+++ b/pkgs/desktops/deepin/default.nix
-@@ -10,6 +10,7 @@ let
-     deepin-menu = callPackage ./deepin-menu { };
-     deepin-mutter = callPackage ./deepin-mutter { };
-     deepin-shortcut-viewer = callPackage ./deepin-shortcut-viewer { };
-+    deepin-sound-theme = callPackage ./deepin-sound-theme { };
-     deepin-terminal = callPackage ./deepin-terminal {
-       inherit (pkgs.gnome3) libgee vte;
-       wnck = pkgs.libwnck3;
