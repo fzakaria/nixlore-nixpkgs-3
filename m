@@ -1,39 +1,31 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] nix-plugins: 4.0.5 -> 5.0.0.
-Date: Sat, 08 Sep 2018 22:13:09 +0000
-Message-ID: <46402.patch.56a605c8b9bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] kodiPlugins.steam-launcher: fix what is clearly a bug
+Date: Sat, 08 Sep 2018 22:13:10 +0000
+Message-ID: <46402.patch.574f2a33c05c@nixpkgs.nixlore.dev>
 In-Reply-To: <46402@nixpkgs.nixlore.dev>
 References: <46402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/56a605c8b9bce331bd562778b8f56cd957a8c90f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/574f2a33c05ccfebe125229468a8540713f6d33b
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build against nix 2.1.
 ---
- pkgs/development/libraries/nix-plugins/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/video/kodi/plugins.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/nix-plugins/default.nix b/pkgs/development/libraries/nix-plugins/default.nix
-index ff8a54f87f2a..d3a4b21b4b61 100644
---- a/pkgs/development/libraries/nix-plugins/default.nix
-+++ b/pkgs/development/libraries/nix-plugins/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, nix, cmake, pkgconfig, boost }:
--let version = "4.0.5"; in
-+let version = "5.0.0"; in
- stdenv.mkDerivation {
-   name = "nix-plugins-${version}";
- 
-@@ -7,7 +7,7 @@ stdenv.mkDerivation {
-     owner = "shlevy";
-     repo = "nix-plugins";
-     rev = version;
--    sha256 = "170f365rnik62fp9wllbqlspr8lf1yb96pmn2z708i2wjlkdnrny";
-+    sha256 = "0231j92504vx0f4wax9hwjdni1j4z0g8bx9wbakg6rbghl4svmdv";
+diff --git a/pkgs/applications/video/kodi/plugins.nix b/pkgs/applications/video/kodi/plugins.nix
+index 5a0583202e6d..2ba23e72a2ed 100644
+--- a/pkgs/applications/video/kodi/plugins.nix
++++ b/pkgs/applications/video/kodi/plugins.nix
+@@ -246,7 +246,7 @@ rec {
+       maintainers = with maintainers; [ edwtjo ];
+     };
+   }).override {
+-    propagatedBuildinputs = [ steam ];
++    propagatedBuildInputs = [ steam ];
    };
  
-   nativeBuildInputs = [ cmake pkgconfig ];
+   pdfreader = mkKodiPlugin rec {
