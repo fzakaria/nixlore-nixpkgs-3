@@ -1,15 +1,19 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [emacs-packages]: Any need for outdated find-file-in-project anymore or should drop it?
-Date: Sat, 08 Sep 2018 15:23:38 +0000
-Message-ID: <45937.c419650833@nixpkgs.nixlore.dev>
-In-Reply-To: <45937@nixpkgs.nixlore.dev>
-References: <45937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] pythonPackages.rlp: 1.0.1 -> 1.0.2 (with some new deps)
+Date: Sat, 08 Sep 2018 15:36:04 +0000
+Message-ID: <45644.rc216133388@nixpkgs.nixlore.dev>
+In-Reply-To: <45644.patch.d0ce8834ae3b@nixpkgs.nixlore.dev>
+References: <45644@nixpkgs.nixlore.dev> <45644.patch.d0ce8834ae3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45937#issuecomment-419650833
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45644#discussion_r216133388
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i created #46372 for this. Is there any full jobset over `emacs-packages` to check any breakages?
+> diff --git a/pkgs/development/python-modules/libagent/default.nix b/pkgs/development/python-modules/libagent/default.nix
+> @@ -16,7 +17,8 @@ buildPythonPackage rec {
+>      trezor mnemonic ledgerblue
+
+Is there a reason that these packages aren't in `propagatedBuildInputs`?
