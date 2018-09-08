@@ -1,22 +1,35 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mbode" <mbode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdf2htmlEX: mark as broken
-Date: Sat, 08 Sep 2018 17:10:05 +0000
-Message-ID: <46369.rc216135635@nixpkgs.nixlore.dev>
-In-Reply-To: <46369.rc216131829@nixpkgs.nixlore.dev>
-References: <46369@nixpkgs.nixlore.dev> <46369.rc216131829@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.confluent-kafka: fix build
+Date: Sat, 08 Sep 2018 17:11:45 +0000
+Message-ID: <46380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46369#discussion_r216135635
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46380
+X-GitHub-Login: mbode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/pdf2htmlEX/default.nix b/pkgs/tools/typesetting/pdf2htmlEX/default.nix
-> @@ -43,5 +43,6 @@ stdenv.mkDerivation rec {
->      license     = licenses.gpl3Plus;
->      maintainers = [ maintainers.taktoa ];
->      platforms   = with platforms; linux;
-> +    broken      = true; # 2018-09-08
+/cc ZHF #45960
 
-honest question: isn't it sufficient to write it into the commit message (which is what I usually do) or do you prefer the information as code comment as well?:)
+###### Motivation for this change
+fix build
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46380
+base-commit: b58a230c60c31effd8eac43cb3a88d172ee19b71
