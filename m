@@ -1,78 +1,54 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.genanki: init at 0.6.0
-Date: Sat, 08 Sep 2018 22:12:59 +0000
-Message-ID: <46402.patch.13050ccc0b31@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] pythonPackages.geopandas: 0.3.0 -> 0.4.0
+Date: Sat, 08 Sep 2018 22:13:00 +0000
+Message-ID: <46402.patch.1d6fd6595700@nixpkgs.nixlore.dev>
 In-Reply-To: <46402@nixpkgs.nixlore.dev>
 References: <46402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/13050ccc0b315082ea20bc418448204b071bb9c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/1d6fd659570082ef852407f08d0f78ada8209da8
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Library to generate anki flashcards.
----
- .../python-modules/genanki/default.nix        | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/genanki/default.nix
+Additionally fix issue with tests failing for 18.09 release.
 
-diff --git a/pkgs/development/python-modules/genanki/default.nix b/pkgs/development/python-modules/genanki/default.nix
-new file mode 100644
-index 000000000000..bcc462e7237d
---- /dev/null
-+++ b/pkgs/development/python-modules/genanki/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, buildPythonPackage, fetchPypi, isPy3k
-+, cached-property, frozendict, pystache, pyyaml, pytest, pytestrunner
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "genanki";
-+  version = "0.6.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0xj8yd3acl8h457sh42balvcd0z4mg5idd4q63f7qlfzc5wgbb74";
-+  };
-+
-+  propagatedBuildInputs = [
-+		pytestrunner
-+    cached-property
-+    frozendict
-+    pystache
-+    pyyaml
-+  ];
-+
-+  checkInputs = [ pytest ];
-+
-+  disabled = !isPy3k;
-+
-+  # relies on upstream anki
-+	doCheck = false;
-+  checkPhase = ''
-+    py.test
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://github.com/kerrickstaley/genanki;
-+    description = "Generate Anki decks programmatically";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ teto ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 137463b74db6..dcb9961c01fe 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -298,6 +298,8 @@ in {
+Tests required url fetch. Disabled with "not web".
+---
+ pkgs/development/python-modules/geopandas/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/geopandas/default.nix b/pkgs/development/python-modules/geopandas/default.nix
+index cab25a60f3b4..976df0952615 100644
+--- a/pkgs/development/python-modules/geopandas/default.nix
++++ b/pkgs/development/python-modules/geopandas/default.nix
+@@ -1,23 +1,23 @@
+ { stdenv, buildPythonPackage, fetchFromGitHub
+ , pandas, shapely, fiona, descartes, pyproj
+-, pytest }:
++, pytest, Rtree }:
  
-   fire = callPackage ../development/python-modules/fire { };
+ buildPythonPackage rec {
+   pname = "geopandas";
+-  version = "0.3.0";
++  version = "0.4.0";
+   name = pname + "-" + version;
  
-+  genanki = callPackage ../development/python-modules/genanki { };
-+
-   globus-sdk = callPackage ../development/python-modules/globus-sdk { };
+   src = fetchFromGitHub {
+     owner = "geopandas";
+     repo = "geopandas";
+     rev = "v${version}";
+-    sha256 = "0maafafr7sjjmlg2f19bizg06c8a5z5igmbcgq6kgmi7rklx8xxz";
++    sha256 = "025zpgck5pnmidvzk0805pr345rd7k6z66qb2m34gjh1814xjkhv";
+   };
  
-   goocalendar = callPackage ../development/python-modules/goocalendar { };
+-  checkInputs = [ pytest ];
++  checkInputs = [ pytest Rtree ];
+ 
+   checkPhase = ''
+-    py.test geopandas
++    py.test geopandas -m "not web"
+   '';
+ 
+   propagatedBuildInputs = [
