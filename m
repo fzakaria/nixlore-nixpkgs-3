@@ -1,31 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanorc: Init at 2018-09-05
-Date: Sat, 08 Sep 2018 01:12:12 +0000
-Message-ID: <46352.c419601696@nixpkgs.nixlore.dev>
-In-Reply-To: <46352@nixpkgs.nixlore.dev>
-References: <46352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchwork: Init at 3.10.1
+Date: Sat, 08 Sep 2018 01:13:31 +0000
+Message-ID: <46062.rc216115912@nixpkgs.nixlore.dev>
+In-Reply-To: <46062.patch.f02c38ce30ec@nixpkgs.nixlore.dev>
+References: <46062@nixpkgs.nixlore.dev> <46062.patch.f02c38ce30ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46352#issuecomment-419601696
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46062#discussion_r216115912
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46352&attempt_id=49c9941d-cbbf-4ba3-9723-4f50e116c4e2)
+> diff --git a/pkgs/applications/networking/scuttlebutt/patchwork/default.nix b/pkgs/applications/networking/scuttlebutt/patchwork/default.nix
+> @@ -0,0 +1,107 @@
+> +{ stdenv, lib, fetchurl, glibc, zlib, fuse, cairo, atk,
+> +  pythonPackages, p7zip, udev, dbus, gtk3, pango,
+> +  gdk_pixbuf, glib, libX11, libXScrnSaver, libXcomposite, libXcursor,
+> +  libXdamage, libXext, libXfixes, libXi, libXrandr, libXrender, libXtst,
+> +  libxcb, gnome2, nss, nspr, alsaLib, cups, fontconfig, expat, makeDesktopItem}:
+> +
+> +let
+> +  rpath = lib.makeLibraryPath [
 
-Attempted: nanorc
-
-Partial log (click to expand)
-```
-patching sources
-configuring
-no configure script, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/zr1ldmw12py2qw1pm7gkjbfj1vwkwr7f-nanorc-2018-09-05
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/zr1ldmw12py2qw1pm7gkjbfj1vwkwr7f-nanorc-2018-09-05
-checking for references to /build in /nix/store/zr1ldmw12py2qw1pm7gkjbfj1vwkwr7f-nanorc-2018-09-05...
-/nix/store/zr1ldmw12py2qw1pm7gkjbfj1vwkwr7f-nanorc-2018-09-05
-```
+Is it possible to leave a reminder, for future contributors, as to how you figured out this list? Sometimes it's brute-force, sometimes it's a clever trick. Not strictly necessary, but a helpful note for future contributors (even future you!).
