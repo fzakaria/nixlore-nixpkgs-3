@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Nix minimal version: 1.11 -> 2.0
-Date: Sat, 08 Sep 2018 18:59:33 +0000
-Message-ID: <45779.c419665534@nixpkgs.nixlore.dev>
-In-Reply-To: <45779@nixpkgs.nixlore.dev>
-References: <45779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/accountservice: Don't restart account-daemon on upgrades
+Date: Sat, 08 Sep 2018 21:14:27 +0000
+Message-ID: <45936.c419673240@nixpkgs.nixlore.dev>
+In-Reply-To: <45936@nixpkgs.nixlore.dev>
+References: <45936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45779#issuecomment-419665534
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45936#issuecomment-419673240
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would probably add it into the same thread, as it seems closely related, but you can start another cross-linked one if you think you have some other well-separable bullets to discuss.
+Hmm, this fix that I got in my private config doesn't seem to resolve these crashes anymore... Not sure why...
