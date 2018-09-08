@@ -1,15 +1,31 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] steamcmd: init at 20180104
-Date: Sat, 08 Sep 2018 20:41:57 +0000
-Message-ID: <38878.c419671482@nixpkgs.nixlore.dev>
+Date: Sat, 08 Sep 2018 20:53:12 +0000
+Message-ID: <38878.c419672084@nixpkgs.nixlore.dev>
 In-Reply-To: <38878@nixpkgs.nixlore.dev>
 References: <38878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38878#issuecomment-419671482
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38878#issuecomment-419672084
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@goertzenator Rebased, seems to build fine.
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.38878&attempt_id=d8636c70-9a59-46df-941f-0afc5ed64b6f)
+
+The following builds were skipped because they don't evaluate on x86_64-linux: steamcmd
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
