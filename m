@@ -1,41 +1,61 @@
 From: "Christopher Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] pythonPackages.pyslurm: 20180604 -> 20180811 (#46187)
-Date: Sat, 08 Sep 2018 22:13:30 +0000
-Message-ID: <46402.patch.b1d6d159aaaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] pythonPackages.locustio: 0.8.1 -> 0.9.0 (#46191)
+Date: Sat, 08 Sep 2018 22:13:31 +0000
+Message-ID: <46402.patch.b5b48c0a91ef@nixpkgs.nixlore.dev>
 In-Reply-To: <46402@nixpkgs.nixlore.dev>
 References: <46402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/b1d6d159aaaf24f7d7a33d7f4c78a81b851c151e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/b5b48c0a91ef37841839619511c48f1887dbe964
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update version to support latest version of slurm. Fixes since
-previously did not build.
+Fixing build issue. Additionally fetching from github becuase pypi
+packge does not come with README which is a buildtime dependency.
 ---
- pkgs/development/python-modules/pyslurm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/locustio/default.nix       | 20 +++++++++----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyslurm/default.nix b/pkgs/development/python-modules/pyslurm/default.nix
-index 9057c3970e15..24704bd8f309 100644
---- a/pkgs/development/python-modules/pyslurm/default.nix
-+++ b/pkgs/development/python-modules/pyslurm/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/locustio/default.nix b/pkgs/development/python-modules/locustio/default.nix
+index c3e27c8b36a0..18875f840644 100644
+--- a/pkgs/development/python-modules/locustio/default.nix
++++ b/pkgs/development/python-modules/locustio/default.nix
+@@ -1,8 +1,8 @@
+ { buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , mock
+ , unittest2
+-, msgpack-python
++, msgpack
+ , requests
+ , flask
+ , gevent
+@@ -11,18 +11,16 @@
  
  buildPythonPackage rec {
-   pname = "pyslurm";
--  version = "20180604";
-+  version = "20180811";
+   pname = "locustio";
+-  version = "0.8.1";
++  version = "0.9.0";
  
-   src = fetchFromGitHub {
-     repo = "pyslurm";
-     owner = "PySlurm";
--    rev = "9dd4817e785fee138a9e29c3d71d2ea44898eedc";
--    sha256 = "14ivwc27sjnk0z0jpfgyy9bd91m2bhcz11lzp1kk9xn4495i7wvj";
-+    rev = "2d4f0553de971309b7e465d4d64528b8a5fafb05";
-+    sha256 = "1cy57gyvvmzx0c8fx4h6p8dgan0ay6pdivdf24k1xiancjnw20xr";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "64583987ba1c330bb071aee3e29d2eedbfb7c8b342fa064bfb74fafcff660d61";
++  src = fetchFromGitHub {
++    owner = "locustio";
++    repo = "locust";
++    rev = "${version}";
++    sha256 = "1645d63ig4ymw716b6h53bhmjqqc13p9r95k1xfx66ck6vdqnisd";
    };
  
-   buildInputs = [ cython slurm ];
+-  patchPhase = ''
+-    sed -i s/"pyzmq=="/"pyzmq>="/ setup.py
+-  '';
+-
+-  propagatedBuildInputs = [ msgpack-python requests flask gevent pyzmq ];
++  propagatedBuildInputs = [ msgpack requests flask gevent pyzmq ];
+   buildInputs = [ mock unittest2 ];
+ 
+   meta = {
