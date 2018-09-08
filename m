@@ -1,67 +1,83 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] sks: Adapt the package to NixOS (pkgs.db provides only "db_stat")
-Date: Sat, 08 Sep 2018 15:06:53 +0000
-Message-ID: <46370.patch.a6934b2389f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/sks: Use a group and don't add sks to systemPackages
+Date: Sat, 08 Sep 2018 15:06:54 +0000
+Message-ID: <46370.patch.eb0050ca4588@nixpkgs.nixlore.dev>
 In-Reply-To: <46370@nixpkgs.nixlore.dev>
 References: <46370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46370/commits/a6934b2389f9e2bb55675fc93498d949adb3bb40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46370/commits/eb0050ca458870deb17e0bedfdf1eeda3c67bf9e
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sks/adapt-to-nixos.patch | 27 +++++++++++++++++++++++++++
- pkgs/servers/sks/default.nix          |  3 +++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/servers/sks/adapt-to-nixos.patch
+Without a group the gid will default to 65534 (2^16 - 2) which maps to
+"nogroup". IMO it makes more sense to explicitly set a valid group.
 
-diff --git a/pkgs/servers/sks/adapt-to-nixos.patch b/pkgs/servers/sks/adapt-to-nixos.patch
-new file mode 100644
-index 000000000000..b4403e8c7bc7
---- /dev/null
-+++ b/pkgs/servers/sks/adapt-to-nixos.patch
-@@ -0,0 +1,27 @@
-+--- a/version.ml	2018-09-08 15:56:18.919154257 +0200
-++++ b/version.ml	2018-09-08 15:56:07.544028575 +0200
-+@@ -24,16 +24,6 @@
-+ 
-+ let run () =
-+   let bdb_version = Bdb.version () in
-+-  let dbstats_dir =
-+-    let split = Str.regexp_string "." in
-+-    let major_minor_string major minor =
-+-      sprintf "Further details about the BDB environment can be seen by \
-+-	  executing\ndb%s.%s_stat -x in the KDB and Ptree directories\n" major minor
-+-    in
-+-    match Str.split split bdb_version with
-+-    | major :: minor :: _ -> major_minor_string major minor
-+-    | [] | _ :: []        -> major_minor_string "X"   "Y"
-+-  in
-+   printf "SKS version %s%s\n"
-+     Common.version Common.version_suffix;
-+ 	
-+@@ -44,5 +34,6 @@
-+          requirement for recon of SKS %s\n"
-+       Common.compatible_version_string;
-+ 	
-+-  printf "%s" dbstats_dir
-++  printf "Further details about the BDB environment can be seen by executing\n\
-++    db_stat -x in the KDB and PTree directories\n"
-+ 
-diff --git a/pkgs/servers/sks/default.nix b/pkgs/servers/sks/default.nix
-index e4f5ea1f57c9..deeeabda7451 100644
---- a/pkgs/servers/sks/default.nix
-+++ b/pkgs/servers/sks/default.nix
-@@ -11,6 +11,9 @@ stdenv.mkDerivation rec {
-     sha256 = "00q5ma5rvl10rkc6cdw8d69bddgrmvy0ckqj3hbisy65l4idj2zm";
-   };
+Adding pkgs.sks to environment.systemPackages is not required (IIRC we
+want to avoid bloating environment.systemPackages). Instead it seems
+like a better idea to make the relevant binaries available to the user
+sks and enable useDefaultShell so that "su -l sks" can be used for
+manual interaction (that way the files will always have the correct
+owner).
+---
+ nixos/modules/services/security/sks.nix | 29 ++++++++++++++-----------
+ 1 file changed, 16 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/modules/services/security/sks.nix b/nixos/modules/services/security/sks.nix
+index 009b5980813f..e285b94b170a 100644
+--- a/nixos/modules/services/security/sks.nix
++++ b/nixos/modules/services/security/sks.nix
+@@ -73,20 +73,22 @@ in {
  
-+  # pkgs.db provides db_stat, not db$major.$minor_stat
-+  patches = [ ./adapt-to-nixos.patch ];
-+
-   outputs = [ "out" "webSamples" ];
+   config = mkIf cfg.enable {
  
-   buildInputs = [ ocaml zlib db perl camlp4 ];
+-    environment.systemPackages = [ sksPkg ];
+-    
+-    users.users.sks = {
+-      createHome = true;
+-      home = cfg.dataDir;
+-      isSystemUser = true;
+-      shell = "${pkgs.coreutils}/bin/true";
++    users = {
++      users.sks = {
++        isSystemUser = true;
++        description = "SKS user";
++        home = cfg.dataDir;
++        createHome = true;
++        group = "sks";
++        useDefaultShell = true;
++        packages = [ sksPkg pkgs.db ];
++      };
++      groups.sks = { };
+     };
+ 
+     systemd.services = let
+       hkpAddress = "'" + (builtins.concatStringsSep " " cfg.hkpAddress) + "'" ;
+       hkpPort = builtins.toString cfg.hkpPort;
+-      home = config.users.users.sks.home;
+-      user = config.users.users.sks.name;
+     in {
+       "sks-db" = {
+         description = "SKS database server";
+@@ -94,14 +96,15 @@ in {
+         wantedBy = [ "multi-user.target" ];
+         preStart = ''
+           ln -sfT "${cfg.webroot}" web
+-          mkdir -p ${home}/dump
+-          ${sksPkg}/bin/sks build ${home}/dump/*.gpg -n 10 -cache 100 || true #*/
++          mkdir -p dump
++          ${sksPkg}/bin/sks build dump/*.gpg -n 10 -cache 100 || true #*/
+           ${sksPkg}/bin/sks cleandb || true
+           ${sksPkg}/bin/sks pbuild -cache 20 -ptree_cache 70 || true
+         '';
+         serviceConfig = {
+-          WorkingDirectory = home;
+-          User = user;
++          WorkingDirectory = "~";
++          User = "sks";
++          Group = "sks";
+           Restart = "always";
+           ExecStart = "${sksPkg}/bin/sks db -hkp_address ${hkpAddress} -hkp_port ${hkpPort}";
+         };
