@@ -1,40 +1,32 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "swdunlop" <swdunlop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gpgme: use default texinfo
-Date: Sat, 08 Sep 2018 23:11:08 +0000
-Message-ID: <46404.patch.53c9efe9e51f@nixpkgs.nixlore.dev>
-In-Reply-To: <46404@nixpkgs.nixlore.dev>
-References: <46404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nats-streaming-server: init at 0.11.0
+Date: Sat, 08 Sep 2018 23:12:27 +0000
+Message-ID: <46405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46404/commits/53c9efe9e51fa7355a4a41c559f08d4b2cff496e
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46405
+X-GitHub-Login: swdunlop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gpgme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
-index 71fe23ea6b0d..416ecb5631ed 100644
---- a/pkgs/development/libraries/gpgme/default.nix
-+++ b/pkgs/development/libraries/gpgme/default.nix
-@@ -2,7 +2,7 @@
- , file, which
- , autoreconfHook
- , git
--, texinfo5
-+, texinfo
- , qtbase ? null
- , withPython ? false, swig2 ? null, python ? null
- }:
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-     [ libgpgerror glib libassuan pth ]
-     ++ lib.optional (qtbase != null) qtbase;
- 
--  nativeBuildInputs = [ file pkgconfig gnupg autoreconfHook git texinfo5 ]
-+  nativeBuildInputs = [ file pkgconfig gnupg autoreconfHook git texinfo ]
-   ++ lib.optionals withPython [ python swig2 which ];
- 
-   postPatch =''
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46405
+base-commit: a0dc4854af454e8d16912d1ed0ac6586c2a8c265
