@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chessx: fix build
-Date: Sat, 08 Sep 2018 10:19:48 +0000
-Message-ID: <46359.c419629770@nixpkgs.nixlore.dev>
+Date: Sat, 08 Sep 2018 10:20:31 +0000
+Message-ID: <46359.c419629831@nixpkgs.nixlore.dev>
 In-Reply-To: <46359@nixpkgs.nixlore.dev>
 References: <46359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46359#issuecomment-419629770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46359#issuecomment-419629831
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46359&attempt_id=97dec23b-3d3f-4415-976c-640c32bdd1c9)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46359&attempt_id=eba8685c-bad1-4b39-a21c-403d1431b8c0)
 
 Attempted: chessx
 
