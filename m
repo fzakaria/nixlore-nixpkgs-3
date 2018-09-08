@@ -1,32 +1,30 @@
 From: "Uli Baum" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] leksah: mark as broken
-Date: Sat, 08 Sep 2018 18:15:04 +0000
-Message-ID: <46385.patch.ab5a8b69b09e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] btanks: mark as broken
+Date: Sat, 08 Sep 2018 18:15:05 +0000
+Message-ID: <46385.patch.ba757ffdc940@nixpkgs.nixlore.dev>
 In-Reply-To: <46385@nixpkgs.nixlore.dev>
 References: <46385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46385/commits/ab5a8b69b09e981ad442a95778fa8c5fb3f1e550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46385/commits/ba757ffdc94061002e18e15d04095129c426dc56
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no successful build since 2017-08-19
+no successful hydra build since 2018-03-16, last upstream release 2009.
 ---
- pkgs/development/tools/haskell/leksah/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/games/btanks/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/tools/haskell/leksah/default.nix b/pkgs/development/tools/haskell/leksah/default.nix
-index f1c754ddff96..ec2fb334a3b3 100644
---- a/pkgs/development/tools/haskell/leksah/default.nix
-+++ b/pkgs/development/tools/haskell/leksah/default.nix
-@@ -14,4 +14,8 @@ in stdenv.mkDerivation {
-       --prefix PATH : "${leksahEnv}/bin" \
-       --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
-   '';
-+
-+  meta = {
-+    broken = true; # 2018-09-13, no successful hydra build since 2017-08-19
-+  };
+diff --git a/pkgs/games/btanks/default.nix b/pkgs/games/btanks/default.nix
+index 8379e1aa7bb2..d606662323f3 100644
+--- a/pkgs/games/btanks/default.nix
++++ b/pkgs/games/btanks/default.nix
+@@ -32,5 +32,6 @@ stdenv.mkDerivation rec {
+     homepage = https://sourceforge.net/projects/btanks/;
+     description = "Fast 2d tank arcade game";
+     license = stdenv.lib.licenses.gpl2Plus;
++    broken = true; # 2018-09-13, no successful build since 2018-03-16
+   };
  }
