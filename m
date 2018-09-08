@@ -1,39 +1,44 @@
-From: "Andrey Golovizin" <ag@sologoc.com>
+From: "xeji" <36407913+xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] pythonPackages.pymetar: 0.21 -> 1.0
-Date: Sat, 08 Sep 2018 22:12:01 +0000
-Message-ID: <46402.patch.ee841c57bf29@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] nixos/tests/opensmtpd: prevent non-deterministic failure (#46071)
+Date: Sat, 08 Sep 2018 22:12:02 +0000
+Message-ID: <46402.patch.f70dc57ad3b6@nixpkgs.nixlore.dev>
 In-Reply-To: <46402@nixpkgs.nixlore.dev>
 References: <46402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/ee841c57bf29959bd604c0668c30f3ce526aa6bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/f70dc57ad3b63211cdc348bb3346139519aefced
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+A sporadic failure occured on Hydra because a request was sent
+to smtpd after the systemd unit was started, but before the daemon
+was actually listening. Fix by checking for open ports first.
 ---
- pkgs/development/python-modules/pymetar/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/opensmtpd.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pymetar/default.nix b/pkgs/development/python-modules/pymetar/default.nix
-index 4b7388d49dbd..d41eec818183 100644
---- a/pkgs/development/python-modules/pymetar/default.nix
-+++ b/pkgs/development/python-modules/pymetar/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/nixos/tests/opensmtpd.nix b/nixos/tests/opensmtpd.nix
+index 5079779f35b4..4c0cbca21010 100644
+--- a/nixos/tests/opensmtpd.nix
++++ b/nixos/tests/opensmtpd.nix
+@@ -102,11 +102,17 @@ import ./make-test.nix {
+   testScript = ''
+     startAll;
  
- buildPythonPackage rec {
-   pname = "pymetar";
--  version = "0.21";
-+  version = "1.0";
+-    $client->waitForUnit("network.target");
++    $client->waitForUnit("network-online.target");
+     $smtp1->waitForUnit('opensmtpd');
+     $smtp2->waitForUnit('opensmtpd');
+     $smtp2->waitForUnit('dovecot2');
  
--  disabled = isPy3k;
-+  disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1sh3nm5ilnsgpnzbb2wv4xndnizjayw859qp72798jadqpcph69k";
-+    sha256 = "1n4k5aic4sgp43ki6j3zdw9b21r3biqqws8ah57b77n44b8wzrap";
-   };
- 
-   meta = with stdenv.lib; {
++    # To prevent sporadic failures during daemon startup, make sure
++    # services are listening on their ports before sending requests
++    $smtp1->waitForOpenPort(25);
++    $smtp2->waitForOpenPort(25);
++    $smtp2->waitForOpenPort(143);
++
+     $client->succeed('send-a-test-mail');
+     $smtp1->waitUntilFails('smtpctl show queue | egrep .');
+     $smtp2->waitUntilFails('smtpctl show queue | egrep .');
