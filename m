@@ -1,45 +1,38 @@
-From: "Andrey Golovizin" <ag@sologoc.com>
+From: "Utku Demir" <me@utdemir.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] pythonPackages.pymetar: enable tests
-Date: Sat, 08 Sep 2018 22:12:05 +0000
-Message-ID: <46402.patch.7de5708e9ed3@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] kakoune: 2018.08.05 -> 2018.09.04
+Date: Sat, 08 Sep 2018 22:12:06 +0000
+Message-ID: <46402.patch.c90f96ad32ff@nixpkgs.nixlore.dev>
 In-Reply-To: <46402@nixpkgs.nixlore.dev>
 References: <46402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/7de5708e9ed312b331bbf0953f4fd30ea8a94e22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/c90f96ad32ff948cfe13cf55db1c77ef338aa23d
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymetar/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/applications/editors/kakoune/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymetar/default.nix b/pkgs/development/python-modules/pymetar/default.nix
-index d41eec818183..339ddcbc7910 100644
---- a/pkgs/development/python-modules/pymetar/default.nix
-+++ b/pkgs/development/python-modules/pymetar/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPythonPackage, isPy3k, fetchPypi }:
-+{ stdenv, python, buildPythonPackage, isPy3k, fetchPypi }:
+diff --git a/pkgs/applications/editors/kakoune/default.nix b/pkgs/applications/editors/kakoune/default.nix
+index ad408081e1fd..e50625fa0e89 100644
+--- a/pkgs/applications/editors/kakoune/default.nix
++++ b/pkgs/applications/editors/kakoune/default.nix
+@@ -4,12 +4,12 @@ with stdenv.lib;
  
- buildPythonPackage rec {
-   pname = "pymetar";
-@@ -11,6 +11,16 @@ buildPythonPackage rec {
-     sha256 = "1n4k5aic4sgp43ki6j3zdw9b21r3biqqws8ah57b77n44b8wzrap";
+ stdenv.mkDerivation rec {
+   name = "kakoune-unstable-${version}";
+-  version = "2018-08-05";
++  version = "2018.09.04";
+   src = fetchFromGitHub {
+     repo = "kakoune";
+     owner = "mawww";
+-    rev = "ae75032936ed9ffa2bf14589fef115d3d684a7c6";
+-    sha256 = "1qm6i8vzr4wjxxdvhr54pan0ysxq1sn880bz8p2w9y6qa91yd3m3";
++    rev = "v${version}";
++    sha256 = "08v55hh7whm6hx6a047gszh0h5g35k3r8r52aggv7r2ybzrrw6w1";
    };
- 
-+  checkPhase = ''
-+    cd testing/smoketest
-+    tar xzf reports.tgz
-+    mkdir logs
-+    patchShebangs runtests.sh
-+    substituteInPlace runtests.sh --replace "break" "exit 1"  # fail properly
-+    export PYTHONPATH="$PYTHONPATH:$out/${python.sitePackages}"
-+    ./runtests.sh
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "A command-line tool to show the weather report by a given station ID";
-     homepage = http://www.schwarzvogel.de/software/pymetar.html;
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ ncurses asciidoc docbook_xsl libxslt ];
