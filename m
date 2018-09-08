@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: Adds patch for missing synctex header. (Fixes zathura build)
-Date: Sat, 08 Sep 2018 20:07:25 +0000
-Message-ID: <46376.c419669538@nixpkgs.nixlore.dev>
-In-Reply-To: <46376@nixpkgs.nixlore.dev>
-References: <46376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Dell laptop fan control service
+Date: Sat, 08 Sep 2018 20:15:58 +0000
+Message-ID: <46390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46376#issuecomment-419669538
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46390
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46376&attempt_id=5c363ab3-be6f-4d82-a952-ff94f56df886)
+###### Motivation for this change
+Adds the i8kmon service for controlling the fans of Dell laptops.
 
-Attempted: texlive.bin.core
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking /nix/store/1npng9vq3grnf6isc4l7qda56y8zg5d8-texlive-bin-2018/lib/libsynctex.so.1.21.0
-shrinking /nix/store/1npng9vq3grnf6isc4l7qda56y8zg5d8-texlive-bin-2018/lib/libkpathsea.so.6.3.0
-strip is /nix/store/gsywj1aslzxxlgnarpl5h73f0fj0balx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/1npng9vq3grnf6isc4l7qda56y8zg5d8-texlive-bin-2018/lib  /nix/store/1npng9vq3grnf6isc4l7qda56y8zg5d8-texlive-bin-2018/bin
-patching script interpreter paths in /nix/store/1npng9vq3grnf6isc4l7qda56y8zg5d8-texlive-bin-2018
-checking for references to /build in /nix/store/1npng9vq3grnf6isc4l7qda56y8zg5d8-texlive-bin-2018...
-shrinking RPATHs of ELF executables and libraries in /nix/store/fd52y4405sc62a2j2q70d2rv9pd2ajm4-texlive-bin-2018-doc
-strip is /nix/store/gsywj1aslzxxlgnarpl5h73f0fj0balx-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/fd52y4405sc62a2j2q70d2rv9pd2ajm4-texlive-bin-2018-doc
-checking for references to /build in /nix/store/fd52y4405sc62a2j2q70d2rv9pd2ajm4-texlive-bin-2018-doc...
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46390
+base-commit: 365dad81f8468d9f5081111600055b9dfcff686b
