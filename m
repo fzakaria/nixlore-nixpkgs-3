@@ -1,42 +1,18 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] fetchcargo: Fix cargo-vendor-normalise for darwin
-Date: Sat, 08 Sep 2018 12:40:26 +0000
-Message-ID: <46362.patch.50578abfc5e4@nixpkgs.nixlore.dev>
-In-Reply-To: <46362@nixpkgs.nixlore.dev>
-References: <46362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport 18.09] nixos/networkmanager: fix VPN plugin service definition targets
+Date: Sat, 08 Sep 2018 12:41:49 +0000
+Message-ID: <46358.c419639316@nixpkgs.nixlore.dev>
+In-Reply-To: <46358@nixpkgs.nixlore.dev>
+References: <46358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46362/commits/50578abfc5e42b47247c486bf845c310c2299d8d
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46358#issuecomment-419639316
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/rust/fetchcargo.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+@flokli thanks for doing this. But there's no need to open a separate PR for a simple cherry-pick , just mention on the `master` PR that it needs backporting. 
+In the future, if you cherry-pick from master, please use `git cherry-pick -x` to include a reference to the original commit for better traceability. 
 
-diff --git a/pkgs/build-support/rust/fetchcargo.nix b/pkgs/build-support/rust/fetchcargo.nix
-index eb51e5c4ff9a..9e77f8817b24 100644
---- a/pkgs/build-support/rust/fetchcargo.nix
-+++ b/pkgs/build-support/rust/fetchcargo.nix
-@@ -2,8 +2,11 @@
- let cargo-vendor-normalise = stdenv.mkDerivation {
-   name = "cargo-vendor-normalise";
-   src = ./cargo-vendor-normalise.py;
-+  nativeBuildInputs = [ python3.pkgs.wrapPython ];
-   unpackPhase = ":";
-   installPhase = "install -D $src $out/bin/cargo-vendor-normalise";
-+  pythonPath = [ python3.pkgs.toml ];
-+  postFixup = "wrapPythonPrograms";
-   doInstallCheck = true;
-   installCheckPhase = ''
-     # check that ./fetchcargo-default-config.toml is a fix point
-@@ -11,7 +14,6 @@ let cargo-vendor-normalise = stdenv.mkDerivation {
-     < $reference $out/bin/cargo-vendor-normalise > test;
-     cmp test $reference
-   '';
--  buildInputs = [ (python3.withPackages(ps: [ ps.toml ])) ];
-   preferLocalBuild = true;
- };
- in
+Cherry-picked from master to 18.09 in 43c9869dc57
