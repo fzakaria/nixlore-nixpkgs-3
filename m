@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] add various elementary thirdparty applications
-Date: Sat, 08 Sep 2018 14:51:05 +0000
-Message-ID: <46365.rc216132411@nixpkgs.nixlore.dev>
-In-Reply-To: <46365.patch.0f760506be44@nixpkgs.nixlore.dev>
-References: <46365@nixpkgs.nixlore.dev> <46365.patch.0f760506be44@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma5: 5.13.4 -> 5.13.5
+Date: Sat, 08 Sep 2018 14:54:11 +0000
+Message-ID: <46335.r153556058@nixpkgs.nixlore.dev>
+In-Reply-To: <46335@nixpkgs.nixlore.dev>
+References: <46335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46365#discussion_r216132411
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46335#pullrequestreview-153556058
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/quilter/default.nix b/pkgs/applications/editors/quilter/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  ];
-> +
-> +  LIBRARY_PATH = stdenv.lib.makeLibraryPath [ discount ];
-> +
-> +  patches = [
-> +    # Fixes build with vala 0.42
-> +    (fetchpatch {
-> +      url = "https://raw.githubusercontent.com/decathorpe/elementary-appcenter-rpms/master/sources/quilter/00-fix-vala-042-errors.patch";
+Approved.
 
-This should be pinned to the commit version.
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
