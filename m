@@ -1,15 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove outdated external package emacs-find-file-in-project
-Date: Sat, 08 Sep 2018 22:23:07 +0000
-Message-ID: <46372.merged.1536445387@nixpkgs.nixlore.dev>
-In-Reply-To: <46372@nixpkgs.nixlore.dev>
-References: <46372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [18.09] set min version back to 1.11
+Date: Sat, 08 Sep 2018 22:23:14 +0000
+Message-ID: <46401.c419676682@nixpkgs.nixlore.dev>
+In-Reply-To: <46401@nixpkgs.nixlore.dev>
+References: <46401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46372
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46401#issuecomment-419676682
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72ffce41f696199704ab0d2069f6094203098ad7.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46401&attempt_id=b0a5c572-31ec-423a-abec-c1f2507ea19b)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: rpcbind
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
