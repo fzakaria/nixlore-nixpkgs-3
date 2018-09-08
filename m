@@ -1,17 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia_x11: 390.77 -> 390.87
-Date: Fri, 07 Sep 2018 23:50:18 +0000
-Message-ID: <45683.c419594396@nixpkgs.nixlore.dev>
-In-Reply-To: <45683@nixpkgs.nixlore.dev>
-References: <45683@nixpkgs.nixlore.dev>
+Subject: Re: [emacs-packages]: Any need for outdated find-file-in-project anymore or should drop it?
+Date: Sat, 08 Sep 2018 00:29:30 +0000
+Message-ID: <45937.c419598378@nixpkgs.nixlore.dev>
+In-Reply-To: <45937@nixpkgs.nixlore.dev>
+References: <45937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45683#issuecomment-419594396
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45937#issuecomment-419598378
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compiles fine on 4.19.0-rc2 though haven't actually tested this version yet.
-
-Tested it now and seems to work fine.
+I can't think of any reason we need it; it fact, most of the extracted packages should probably go away.
