@@ -1,15 +1,15 @@
-From: "pvgoran" <pvgoran@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fsck is not run automatically for non-root filesystems
-Date: Tue, 28 Aug 2018 15:31:26 +0000
-Message-ID: <29139.c416631953@nixpkgs.nixlore.dev>
-In-Reply-To: <29139@nixpkgs.nixlore.dev>
-References: <29139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roswell: init at version 17.9.10.82
+Date: Sat, 08 Sep 2018 22:37:14 +0000
+Message-ID: <29478.c419677348@nixpkgs.nixlore.dev>
+In-Reply-To: <29478@nixpkgs.nixlore.dev>
+References: <29478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29139#issuecomment-416631953
-X-GitHub-Login: pvgoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29478#issuecomment-419677348
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jerith666 Thanks for a clean solution for this issue!
+@GrahamcOfBorg build roswell
