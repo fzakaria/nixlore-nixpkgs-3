@@ -1,37 +1,61 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Add more deepin packages
-Date: Sat, 08 Sep 2018 15:47:34 +0000
-Message-ID: <46373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] deepin-sound-theme: init at 15.10.3
+Date: Sat, 08 Sep 2018 15:47:35 +0000
+Message-ID: <46373.patch.91ddedf4a000@nixpkgs.nixlore.dev>
+In-Reply-To: <46373@nixpkgs.nixlore.dev>
+References: <46373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46373/commits/91ddedf4a00031802ebaa6fb2da2fced9e2e1b28
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Add [deepin-sound-theme](https://github.com/linuxdeepin/deepin-sound-theme) (the freedesktop sound theme for Deepin)
-- Add [go-gir-generator](https://github.com/linuxdeepin/go-gir-generator) (Project go-gir-generator implements GObject-introspection based bindings generator for Go)
-- Add [go-lib](https://github.com/linuxdeepin/go-lib) (Deepin GoLang Library is a library containing many useful go routines for things such as glib, gettext, archive, graphic,etc.)
-- Add [go-dbus-generator](https://github.com/linuxdeepin/go-dbus-generator) (DBus Generator is static dbus binding tool for multipble languages.)
-- Add [go-dbus-factory](https://github.com/linuxdeepin/go-dbus-factory) (GoLang DBus factory for the Deepin Desktop Environment)
-- Add [dbus-factory](https://github.com/linuxdeepin/dbus-factory) (DBus Factory is a project which generates static dbus bindings for Golang and QML at build-time.)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/46373
-base-commit: b58a230c60c31effd8eac43cb3a88d172ee19b71
+ .../deepin/deepin-sound-theme/default.nix     | 23 +++++++++++++++++++
+ pkgs/desktops/deepin/default.nix              |  1 +
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/deepin-sound-theme/default.nix
+
+diff --git a/pkgs/desktops/deepin/deepin-sound-theme/default.nix b/pkgs/desktops/deepin/deepin-sound-theme/default.nix
+new file mode 100644
+index 000000000000..f12419a615b3
+--- /dev/null
++++ b/pkgs/desktops/deepin/deepin-sound-theme/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  name = "deepin-sound-theme-${version}";
++  version = "15.10.3";
++
++  src = fetchFromGitHub {
++    owner = "linuxdeepin";
++    repo = "deepin-sound-theme";
++    rev = version;
++    sha256 = "1sw4nrn7q7wk1hpicm05apyc0mihaw42iqm52wb8ib8gm1qiylr9";
++  };
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  meta = with stdenv.lib; {
++    description = "Deepin sound theme";
++    homepage = https://github.com/linuxdeepin/deepin-sound-theme;
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.romildo ];
++  };
++}
+diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+index c1438012ef51..50d777492839 100644
+--- a/pkgs/desktops/deepin/default.nix
++++ b/pkgs/desktops/deepin/default.nix
+@@ -10,6 +10,7 @@ let
+     deepin-menu = callPackage ./deepin-menu { };
+     deepin-mutter = callPackage ./deepin-mutter { };
+     deepin-shortcut-viewer = callPackage ./deepin-shortcut-viewer { };
++    deepin-sound-theme = callPackage ./deepin-sound-theme { };
+     deepin-terminal = callPackage ./deepin-terminal {
+       inherit (pkgs.gnome3) libgee vte;
+       wnck = pkgs.libwnck3;
