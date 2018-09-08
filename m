@@ -1,49 +1,68 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python.pkgs.py3status: fix build
-Date: Sat, 08 Sep 2018 22:12:08 +0000
-Message-ID: <46402.patch.041043420f38@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] phe: init at 1.4.0
+Date: Sat, 08 Sep 2018 22:12:09 +0000
+Message-ID: <46402.patch.f051f66c9abe@nixpkgs.nixlore.dev>
 In-Reply-To: <46402@nixpkgs.nixlore.dev>
 References: <46402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/041043420f38842f4fb83bb5c3589ac374a80580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/f051f66c9abe9bdc96bf754021625035ecb17238
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/py3status/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../python-modules/phe/default.nix            | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/phe/default.nix
 
-diff --git a/pkgs/development/python-modules/py3status/default.nix b/pkgs/development/python-modules/py3status/default.nix
-index 8a7dcc63f572..fd42faaad213 100644
---- a/pkgs/development/python-modules/py3status/default.nix
-+++ b/pkgs/development/python-modules/py3status/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , buildPythonPackage
- , fetchPypi
-+, fetchpatch
- , requests
- , pytz
- , tzlocal
-@@ -19,10 +20,18 @@
- buildPythonPackage rec {
-   pname = "py3status";
-   version = "3.12";
-+  
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "c9ef49f72c2d83976d2841ab7e70faee3c77f4d7dbb2d3390ef0f0509473ea9a";
-   };
+diff --git a/pkgs/development/python-modules/phe/default.nix b/pkgs/development/python-modules/phe/default.nix
+new file mode 100644
+index 000000000000..b016a9bd92c3
+--- /dev/null
++++ b/pkgs/development/python-modules/phe/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, buildPythonPackage, fetchPypi, isPyPy, isPy3k, click, gmpy2, numpy } :
 +
-+  # ImportError: cannot import name '_to_ascii'
-+  patches = fetchpatch {
-+    url = "${meta.homepage}/commit/8a48e01cb68b514b532f56037e4f5a6c19662de5.patch";
-+    sha256 = "0v1yja5lvdjk6vh13lvh07n7aw5hjcy7v9lrs2dfb0y0cjw4kx9n";
++let
++  pname = "phe";
++  version = "1.4.0";
++in
++
++buildPythonPackage {
++  inherit pname version;
++
++  # https://github.com/n1analytics/python-paillier/issues/51
++  disabled = isPyPy || ! isPy3k;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0wzlk7d24kp0f5kpm0kvvc88mm42144f5cg9pcpb1dsfha75qy5m";
 +  };
 +
-   doCheck = false;
-   propagatedBuildInputs = [ pytz requests tzlocal ];
-   buildInputs = [ file ];
++  buildInputs = [ click gmpy2 numpy ];
++
++  # 29/233 tests fail
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "A library for Partially Homomorphic Encryption in Python";
++    homepage = https://github.com/n1analytics/python-paillier;
++    license = licenses.gpl3;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3ba335146ce3..d962649f71b4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3732,6 +3732,8 @@ in {
+     };
+   };
+ 
++  phe = callPackage ../development/python-modules/phe { };
++
+   phpserialize = callPackage ../development/python-modules/phpserialize { };
+ 
+   plaid-python = callPackage ../development/python-modules/plaid-python { };
