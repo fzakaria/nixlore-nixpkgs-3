@@ -1,17 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] toggl: init at 7.4.45
-Date: Sat, 08 Sep 2018 22:34:55 +0000
-Message-ID: <26510.r153566535@nixpkgs.nixlore.dev>
+Date: Sat, 08 Sep 2018 23:44:59 +0000
+Message-ID: <26510.c419680306@nixpkgs.nixlore.dev>
 In-Reply-To: <26510@nixpkgs.nixlore.dev>
 References: <26510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26510#pullrequestreview-153566535
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26510#issuecomment-419680306
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please add the version to the name and delete unnecessary perl check.
+Also see https://github.com/NixOS/nixpkgs/blob/93f5e20ef5cfe382ef8f3c38a691144f12a32b1d/pkgs/applications/misc/toggldesktop/default.nix.
