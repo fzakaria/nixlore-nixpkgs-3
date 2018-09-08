@@ -1,32 +1,38 @@
-From: "Alexander Shpilkin" <ashpilkin@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] nixos/networkd: do not require gateway for routes
-Date: Sat, 08 Sep 2018 22:13:21 +0000
-Message-ID: <46402.patch.ecf73103abf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] rednotebook: 2.3 -> 2.6.1 (#46200)
+Date: Sat, 08 Sep 2018 22:13:22 +0000
+Message-ID: <46402.patch.e5b17f61efa0@nixpkgs.nixlore.dev>
 In-Reply-To: <46402@nixpkgs.nixlore.dev>
 References: <46402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/ecf73103abf1897a3121de2c7e87490b437266aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/e5b17f61efa0b1f90f610b067212c209ac310ccf
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A route via a tunnel interface does not require a gateway to be
-specified, so do not check for the Gateway= field on routes at all.
 ---
- nixos/modules/system/boot/networkd.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/applications/editors/rednotebook/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 5f1de572e5b1..63a6f7fbe099 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -208,7 +208,6 @@ let
-       "InitialCongestionWindow" "InitialAdvertisedReceiveWindow" "QuickAck"
-       "MTUBytes"
-     ])
--    (assertHasField "Gateway")
-   ];
+diff --git a/pkgs/applications/editors/rednotebook/default.nix b/pkgs/applications/editors/rednotebook/default.nix
+index 9456ea3150a4..8b37f0b74d5b 100644
+--- a/pkgs/applications/editors/rednotebook/default.nix
++++ b/pkgs/applications/editors/rednotebook/default.nix
+@@ -5,13 +5,13 @@
  
-   checkDhcp = checkUnitConfig "DHCP" [
+ buildPythonApplication rec {
+   pname = "rednotebook";
+-  version = "2.3";
++  version = "2.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "jendrikseipp";
+     repo = "rednotebook";
+     rev = "v${version}";
+-    sha256 = "0zkfid104hcsf20r6829v11wxdghqkd3j1zbgyvd1s7q4nxjn5lj";
++    sha256 = "1x6acx0hagsawx84cv55qz17p8qjpq1v1zaf8rmm6ifsslsxw91h";
+   };
+ 
+   # We have not packaged tests.
