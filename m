@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: melpaStablePackages.evil-magit fails because it cannot find git
-Date: Sat, 08 Sep 2018 03:16:36 +0000
-Message-ID: <44971.closed.1536376596@nixpkgs.nixlore.dev>
-In-Reply-To: <44971@nixpkgs.nixlore.dev>
-References: <44971@nixpkgs.nixlore.dev>
+Subject: Re: Redshift, localtime can't talk to geoclue
+Date: Sat, 08 Sep 2018 14:02:57 +0000
+Message-ID: <44725.c419644197@nixpkgs.nixlore.dev>
+In-Reply-To: <44725@nixpkgs.nixlore.dev>
+References: <44725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44971
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44725#issuecomment-419644197
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm getting constantly message `Allow 'Redshift' ... information?`, is that a side-effect of this bug? :)
