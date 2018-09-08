@@ -1,26 +1,30 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git, gpgme: use default texinfo
-Date: Sat, 08 Sep 2018 23:11:06 +0000
-Message-ID: <46404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] git: use default texinfo
+Date: Sat, 08 Sep 2018 23:11:07 +0000
+Message-ID: <46404.patch.7705c76c49cf@nixpkgs.nixlore.dev>
+In-Reply-To: <46404@nixpkgs.nixlore.dev>
+References: <46404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46404/commits/7705c76c49cf2958e56dc3293ea1fc5dd9aabfbf
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I don't see any issues with building against `texinfo6` or in generated infopages. No more `texinfo5` on my system.
-
-###### Things done
-
-- [X] Built the whole system on top of this revision.
-- [X] Writing from that system. No issues.
-
-Merge at will. I would also backport to 18.09, since this reduces common closure size somewhat because of the change to `git`.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/46404
-base-commit: 131c507694b212da3bbee728ea4c7c2c14433471
+ pkgs/applications/version-management/git-and-tools/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
+index 2093c86b050c..10c3d3391d60 100644
+--- a/pkgs/applications/version-management/git-and-tools/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/default.nix
+@@ -4,7 +4,6 @@
+ args @ {config, lib, pkgs}: with args; with pkgs;
+ let
+   gitBase = callPackage ./git {
+-    texinfo = texinfo5;
+     svnSupport = false;         # for git-svn support
+     guiSupport = false;         # requires tcl/tk
+     sendEmailSupport = false;   # requires plenty of perl libraries
