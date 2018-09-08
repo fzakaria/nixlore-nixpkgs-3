@@ -1,30 +1,40 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] git: use default texinfo
-Date: Sat, 08 Sep 2018 23:11:07 +0000
-Message-ID: <46404.patch.7705c76c49cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gpgme: use default texinfo
+Date: Sat, 08 Sep 2018 23:11:08 +0000
+Message-ID: <46404.patch.53c9efe9e51f@nixpkgs.nixlore.dev>
 In-Reply-To: <46404@nixpkgs.nixlore.dev>
 References: <46404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46404/commits/7705c76c49cf2958e56dc3293ea1fc5dd9aabfbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46404/commits/53c9efe9e51fa7355a4a41c559f08d4b2cff496e
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/git-and-tools/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/libraries/gpgme/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
-index 2093c86b050c..10c3d3391d60 100644
---- a/pkgs/applications/version-management/git-and-tools/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/default.nix
-@@ -4,7 +4,6 @@
- args @ {config, lib, pkgs}: with args; with pkgs;
- let
-   gitBase = callPackage ./git {
--    texinfo = texinfo5;
-     svnSupport = false;         # for git-svn support
-     guiSupport = false;         # requires tcl/tk
-     sendEmailSupport = false;   # requires plenty of perl libraries
+diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
+index 71fe23ea6b0d..416ecb5631ed 100644
+--- a/pkgs/development/libraries/gpgme/default.nix
++++ b/pkgs/development/libraries/gpgme/default.nix
+@@ -2,7 +2,7 @@
+ , file, which
+ , autoreconfHook
+ , git
+-, texinfo5
++, texinfo
+ , qtbase ? null
+ , withPython ? false, swig2 ? null, python ? null
+ }:
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+     [ libgpgerror glib libassuan pth ]
+     ++ lib.optional (qtbase != null) qtbase;
+ 
+-  nativeBuildInputs = [ file pkgconfig gnupg autoreconfHook git texinfo5 ]
++  nativeBuildInputs = [ file pkgconfig gnupg autoreconfHook git texinfo ]
+   ++ lib.optionals withPython [ python swig2 which ];
+ 
+   postPatch =''
