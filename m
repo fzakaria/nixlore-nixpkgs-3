@@ -1,63 +1,31 @@
-From: "Periklis Tsirakidis" <periklis.tsirakidis@holidaycheck.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Remove outdated external package emacs-find-file-in-project
-Date: Sat, 08 Sep 2018 15:22:43 +0000
-Message-ID: <46372.patch.1b4f19ca73c6@nixpkgs.nixlore.dev>
-In-Reply-To: <46372@nixpkgs.nixlore.dev>
-References: <46372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sks,nixos/sks: Various minor improvements
+Date: Sat, 08 Sep 2018 15:23:04 +0000
+Message-ID: <46370.c419650778@nixpkgs.nixlore.dev>
+In-Reply-To: <46370@nixpkgs.nixlore.dev>
+References: <46370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46372/commits/1b4f19ca73c6bc1bf1298a8dc252e6c5e337e8e5
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46370#issuecomment-419650778
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/emacs-packages.nix | 27 +--------------------------
- 1 file changed, 1 insertion(+), 26 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46370&attempt_id=218be1d0-91f2-4ed5-b6e8-1782b5ef6acc)
 
-diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
-index ba82bd217fdc..6cd80613526b 100644
---- a/pkgs/top-level/emacs-packages.nix
-+++ b/pkgs/top-level/emacs-packages.nix
-@@ -178,7 +178,7 @@ let
-       for file in elpy.el elpy-pkg.el; do
-         substituteInPlace $file \
-             --replace "company \"0.8.2\"" "company \"${company.version}\"" \
--            --replace "find-file-in-project \"3.3\"" "find-file-in-project \"${find-file-in-project.version}\"" \
-+            --replace "find-file-in-project \"3.3\"" "find-file-in-project \"${melpaPackages.find-file-in-project.version}\"" \
-             --replace "highlight-indentation \"0.5.0\"" "highlight-indentation \"${highlight-indentation.version}\"" \
-             --replace "pyvenv \"1.3\"" "pyvenv \"${pyvenv.version}\"" \
-             --replace "yasnippet \"0.8.0\"" "yasnippet \"${yasnippet.version}\""
-@@ -226,31 +226,6 @@ let
-   ess-R-object-popup =
-     callPackage ../applications/editors/emacs-modes/ess-R-object-popup { };
- 
--  find-file-in-project = melpaBuild rec {
--    pname = "find-file-in-project";
--    version = "3.5";
--    src = fetchFromGitHub {
--      owner  = "technomancy";
--      repo   = pname;
--      rev    = "53a8d8174f915d9dcf5ac6954b1c0cae61266177";
--      sha256 = "0wky8vqg08iw34prbz04bqmhfhj82y93swb8zkz6la2vf9da0gmd";
--    };
--    recipe = writeText "recipe" ''
--      (find-file-in-project
--       :repo "technomancy/find-file-in-project"
--       :fetcher github)
--    '';
--    meta = {
--      description = "Quick access to project files in Emacs";
--      longDescription = ''
--        Find files in a project quickly.
--        This program provides a couple methods for quickly finding any file in a
--        given project. It depends on GNU find.
--      '';
--      license = gpl3Plus;
--    };
--  };
--
-   filesets-plus = callPackage ../applications/editors/emacs-modes/filesets-plus { };
- 
-   font-lock-plus = callPackage ../applications/editors/emacs-modes/font-lock-plus { };
+Attempted: sks
+
+Partial log (click to expand)
+```
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/v4dxj2xl6zl608pbaa8d3anyvkk0x1lb-sks-1.1.6/bin
+patching script interpreter paths in /nix/store/v4dxj2xl6zl608pbaa8d3anyvkk0x1lb-sks-1.1.6
+/nix/store/v4dxj2xl6zl608pbaa8d3anyvkk0x1lb-sks-1.1.6/bin/sks_build.sh: interpreter directive changed from "/bin/bash" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/v4dxj2xl6zl608pbaa8d3anyvkk0x1lb-sks-1.1.6...
+shrinking RPATHs of ELF executables and libraries in /nix/store/lkv05nlndr1dd5mn02hsz851kvlv8yrn-sks-1.1.6-webSamples
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/lkv05nlndr1dd5mn02hsz851kvlv8yrn-sks-1.1.6-webSamples
+checking for references to /build in /nix/store/lkv05nlndr1dd5mn02hsz851kvlv8yrn-sks-1.1.6-webSamples...
+/nix/store/v4dxj2xl6zl608pbaa8d3anyvkk0x1lb-sks-1.1.6
+```
