@@ -1,38 +1,38 @@
-From: "Michael Raskin" <7c6f434c@mail.ru>
+From: "Sebastien Maret" <sebastien.maret@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] matrix-synapse: 0.33.3 -> 0.33.3.1
-Date: Sat, 08 Sep 2018 22:12:51 +0000
-Message-ID: <46402.patch.6ea0c3e2714d@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] gildas: add alternative url for the source code (#46145)
+Date: Sat, 08 Sep 2018 22:12:52 +0000
+Message-ID: <46402.patch.5b58c6ac7648@nixpkgs.nixlore.dev>
 In-Reply-To: <46402@nixpkgs.nixlore.dev>
 References: <46402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/6ea0c3e2714d79df33a5fa9bfd7d5259e4475b4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/5b58c6ac7648bc6a216e5bebd394680227de1e85
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+For each new release, the upstream developers of Gildas move the
+source code of the previous release to a different directory. Add this
+directory to the list of url to avoid build failure at each new
+release.
 ---
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/science/astronomy/gildas/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 74cd233710cd..2aea521611c4 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -26,13 +26,13 @@ let
-   };
- in python2Packages.buildPythonApplication rec {
-   name = "matrix-synapse-${version}";
--  version = "0.33.3";
-+  version = "0.33.3.1";
+diff --git a/pkgs/applications/science/astronomy/gildas/default.nix b/pkgs/applications/science/astronomy/gildas/default.nix
+index d74eee4190df..82575d9c6ff0 100644
+--- a/pkgs/applications/science/astronomy/gildas/default.nix
++++ b/pkgs/applications/science/astronomy/gildas/default.nix
+@@ -12,7 +12,10 @@ stdenv.mkDerivation rec {
+   name = "gildas-${version}";
  
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "synapse";
-     rev = "v${version}";
--    sha256 = "0yxxrs8yrrkp3pffdfab8apdmyhdcl90wgmglryy4q8vsksxn7d4";
-+    sha256 = "0q7rjh2qwj1ym5alnv9dvgw07bm7kk7igfai9ix72c6n7qb4z4i3";
+   src = fetchurl {
+-    url = "http://www.iram.fr/~gildas/dist/gildas-src-${srcVersion}.tar.gz";
++    # For each new release, the upstream developers of Gildas move the
++    # source code of the previous release to a different directory
++    urls = [ "http://www.iram.fr/~gildas/dist/gildas-src-${srcVersion}.tar.gz"
++      "http://www.iram.fr/~gildas/dist/archive/gildas/gildas-src-${srcVersion}.tar.gz" ];
+     sha256 = "0mg3wijrj8x1p912vkgrhxbypjx7aj9b1492yxvq2y3fxban6bj1";
    };
  
-   patches = [
