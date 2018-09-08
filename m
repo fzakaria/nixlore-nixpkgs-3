@@ -1,55 +1,42 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos: xdg: fix indent and eol spaces
-Date: Sat, 08 Sep 2018 21:47:15 +0000
-Message-ID: <46399.patch.28d77f7a6246@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos: xdg: create `/share/mime/packages` if it doesn't exist
+Date: Sat, 08 Sep 2018 21:47:16 +0000
+Message-ID: <46399.patch.d1155a85b6f4@nixpkgs.nixlore.dev>
 In-Reply-To: <46399@nixpkgs.nixlore.dev>
 References: <46399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46399/commits/28d77f7a6246b60cd529b3a25466d1302c8e1e57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46399/commits/d1155a85b6f48f507f02076fb8d607eea26719f0
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+`update-mime-database` bugs out when this directory does not exists.
+
+How to trigger the bug this fixes:
+
+```
+users.users."user" = {
+  uid = 1000;
+  group = "user";
+  home = "/home/user";
+  packages = [ pkgs.firefoxPackages.firefox ];
+};
+```
 ---
- nixos/modules/config/xdg/mime.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ nixos/modules/config/xdg/mime.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/nixos/modules/config/xdg/mime.nix b/nixos/modules/config/xdg/mime.nix
-index f1b672234a34..c1deb94c2473 100644
+index c1deb94c2473..8bd5df1d3a8a 100644
 --- a/nixos/modules/config/xdg/mime.nix
 +++ b/nixos/modules/config/xdg/mime.nix
-@@ -7,7 +7,7 @@ with lib;
-       type = types.bool;
-       default = true;
-       description = ''
--        Whether to install files to support the 
-+        Whether to install files to support the
-         <link xlink:href="https://specifications.freedesktop.org/shared-mime-info-spec/shared-mime-info-spec-latest.html">XDG Shared MIME-info specification</link> and the
-         <link xlink:href="https://specifications.freedesktop.org/mime-apps-spec/mime-apps-spec-latest.html">XDG MIME Applications specification</link>.
-       '';
-@@ -17,18 +17,18 @@ with lib;
-   config = mkIf config.xdg.mime.enable {
-     environment.pathsToLink = [ "/share/mime" ];
- 
--    environment.systemPackages = [ 
--      # this package also installs some useful data, as well as its utilities 
--      pkgs.shared-mime-info 
-+    environment.systemPackages = [
-+      # this package also installs some useful data, as well as its utilities
-+      pkgs.shared-mime-info
-     ];
+@@ -24,6 +24,7 @@ with lib;
  
      environment.extraSetup = ''
        if [ -w $out/share/mime ]; then
--        XDG_DATA_DIRS=$out/share ${pkgs.shared-mime-info}/bin/update-mime-database -V $out/share/mime > /dev/null
-+          XDG_DATA_DIRS=$out/share ${pkgs.shared-mime-info}/bin/update-mime-database -V $out/share/mime > /dev/null
++          mkdir -p $out/share/mime/packages
+           XDG_DATA_DIRS=$out/share ${pkgs.shared-mime-info}/bin/update-mime-database -V $out/share/mime > /dev/null
        fi
  
-       if [ -w $out/share/applications ]; then
--        ${pkgs.desktop-file-utils}/bin/update-desktop-database $out/share/applications
-+          ${pkgs.desktop-file-utils}/bin/update-desktop-database $out/share/applications
-       fi
-     '';
-   };
