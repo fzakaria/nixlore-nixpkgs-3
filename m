@@ -1,15 +1,15 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] pythonPackages.rlp: 1.0.1 -> 1.0.2 (with some new deps)
-Date: Sat, 08 Sep 2018 14:20:00 +0000
-Message-ID: <45644.c419645289@nixpkgs.nixlore.dev>
-In-Reply-To: <45644@nixpkgs.nixlore.dev>
-References: <45644@nixpkgs.nixlore.dev>
+Subject: Re: [emacs-packages]: Any need for outdated find-file-in-project anymore or should drop it?
+Date: Sat, 08 Sep 2018 15:23:38 +0000
+Message-ID: <45937.c419650833@nixpkgs.nixlore.dev>
+In-Reply-To: <45937@nixpkgs.nixlore.dev>
+References: <45937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45644#issuecomment-419645289
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45937#issuecomment-419650833
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge conflict resolved and nox-review was successful.
+i created #46372 for this. Is there any full jobset over `emacs-packages` to check any breakages?
