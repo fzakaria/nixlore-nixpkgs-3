@@ -1,32 +1,17 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] qt56.qtwebengine: mark as broken
-Date: Sat, 08 Sep 2018 18:15:06 +0000
-Message-ID: <46385.patch.83e5bbfb580e@nixpkgs.nixlore.dev>
-In-Reply-To: <46385@nixpkgs.nixlore.dev>
-References: <46385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Unquote most URLs
+Date: Sat, 08 Sep 2018 18:15:11 +0000
+Message-ID: <46378.c419662806@nixpkgs.nixlore.dev>
+In-Reply-To: <46378@nixpkgs.nixlore.dev>
+References: <46378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46385/commits/83e5bbfb580ef27fe671705dc8c8c6ec1caf29a4
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46378#issuecomment-419662806
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- no successful build since 2018-04-25
-- not used in nixpkgs anymore
----
- pkgs/development/libraries/qt-5/modules/qtwebengine.nix | 1 +
- 1 file changed, 1 insertion(+)
+Yes, I also found that the url type fails for the characters I mentioned above: `$#;(`. While `$` is mostly used when using variables in a URL (which is a legitimate thing to do of course), `#`, `;`, and `(` are used as well. So these URLs would have to be strings (or am I just missing some escaping rules?) meaning that using the URL type will always include inconsistencies.
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-index aae15c62d73c..ad54a49e50b7 100644
---- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-@@ -189,6 +189,7 @@ EOF
-     description = "A web engine based on the Chromium web browser";
-     maintainers = with maintainers; [ matthewbauer ];
-     platforms = platforms.unix;
-+    broken = qt56; # 2018-09-13, no successful build since 2018-04-25
-   };
- 
- }
+I haven't found other places where I can link this thread yet, but I'll keep looking :)
