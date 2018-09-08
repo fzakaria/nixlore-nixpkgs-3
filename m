@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to get $buildPhase from a sub-shell of nix-shell
-Date: Sat, 08 Sep 2018 10:42:01 +0000
-Message-ID: <43405.c419631531@nixpkgs.nixlore.dev>
-In-Reply-To: <43405@nixpkgs.nixlore.dev>
-References: <43405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-cli: init at 0.6.2
+Date: Sat, 08 Sep 2018 23:20:24 +0000
+Message-ID: <43138.c419679292@nixpkgs.nixlore.dev>
+In-Reply-To: <43138@nixpkgs.nixlore.dev>
+References: <43138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43405#issuecomment-419631531
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43138#issuecomment-419679292
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is a maker for nix that kinda works https://github.com/neomake/neomake/pull/2070 (once in a nix-shell, run `:Neomake! nix`) but sometimes fails like it's missing environment variables :s
+@vcunat What is the point of gitAndTools?
