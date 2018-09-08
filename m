@@ -1,19 +1,21 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot load kvm_intel inside a VM (nested virtualisation)
-Date: Sun, 02 Sep 2018 16:49:38 +0000
-Message-ID: <27930.c417943781@nixpkgs.nixlore.dev>
-In-Reply-To: <27930@nixpkgs.nixlore.dev>
-References: <27930@nixpkgs.nixlore.dev>
+Subject: Re: GNOME: unable to use/display desktop icons
+Date: Sat, 08 Sep 2018 07:40:41 +0000
+Message-ID: <27562.c419620730@nixpkgs.nixlore.dev>
+In-Reply-To: <27562@nixpkgs.nixlore.dev>
+References: <27562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27930#issuecomment-417943781
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27562#issuecomment-419620730
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do others still have this issue today?
+My desktop icons disappeared after upgrading NixOS from 18.03 to 18.09.
 
-On a host with current nixos-unstable and kernel 4.14, I can run nested kvm guests inside a libvirt qemu guest (NixOS or Arch) without problems.
-All I had to do is  `boot.kernelModules = [ "kvm-intel" ];` and
-`boot.extraModprobeConfig = "options kvm_intel nested=1";`.
+Probably this is because they are supposed to be [removed in GNOME 3.28](https://www.reddit.com/r/linux/comments/7oa732).  But they still work in Ubuntu with GNOME 3.28.
+
+I've found a [desktop-icons](https://extensions.gnome.org/extension/1465/desktop-icons/) extension that seems to work with NixOS.
+
+I just wonder why NixOS and Ubuntu behave differently with GNOME 3.28.
