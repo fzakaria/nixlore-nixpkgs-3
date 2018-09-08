@@ -1,34 +1,31 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <jannehess@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] medio: Properly reference to the package name
-Date: Sat, 08 Sep 2018 16:09:53 +0000
-Message-ID: <46374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] medio: Properly reference to the package name
+Date: Sat, 08 Sep 2018 16:09:54 +0000
+Message-ID: <46374.patch.01a24c0d4b68@nixpkgs.nixlore.dev>
+In-Reply-To: <46374@nixpkgs.nixlore.dev>
+References: <46374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46374/commits/01a24c0d4b685f23a66d9896f29f20de1d508efb
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-There is currently {pname} in the homepage.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/medio/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46374
-base-commit: b58a230c60c31effd8eac43cb3a88d172ee19b71
+diff --git a/pkgs/data/fonts/medio/default.nix b/pkgs/data/fonts/medio/default.nix
+index 8b484b3b5efd..aa805b6f0825 100644
+--- a/pkgs/data/fonts/medio/default.nix
++++ b/pkgs/data/fonts/medio/default.nix
+@@ -18,7 +18,7 @@ fetchzip rec {
+   '';
+ 
+   meta = with stdenv.lib; {
+-    homepage = "http://dotcolon.net/font/{pname}/";
++    homepage = "http://dotcolon.net/font/${pname}/";
+     description = "Serif font designed by Sora Sagano";
+     longDescription = ''
+       Medio is a serif font designed by Sora Sagano, based roughly
