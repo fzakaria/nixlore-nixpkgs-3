@@ -1,15 +1,19 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vulnix: broken build 1.7.1 on macos
-Date: Sat, 08 Sep 2018 13:11:39 +0000
-Message-ID: <46360.c419641113@nixpkgs.nixlore.dev>
-In-Reply-To: <46360@nixpkgs.nixlore.dev>
-References: <46360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs module: Fix defaulting of `localSystem` and `system`
+Date: Sat, 08 Sep 2018 13:16:12 +0000
+Message-ID: <46341.r153553784@nixpkgs.nixlore.dev>
+In-Reply-To: <46341@nixpkgs.nixlore.dev>
+References: <46341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46360#issuecomment-419641113
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46341#pullrequestreview-153553784
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#46364 fixes the broken python dependency `python36Packages.persistent`, but now another python dependency fails. More work to do...
+Approved.
+
+It works! Than you so much!!
+
+Reviewed-by: grahamc <grahamc@users.noreply.github.com>
