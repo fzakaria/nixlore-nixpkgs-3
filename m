@@ -1,23 +1,25 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdf2htmlEX: mark as broken
-Date: Sat, 08 Sep 2018 14:22:21 +0000
-Message-ID: <46369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdf2htmlEX: mark as broken
+Date: Sat, 08 Sep 2018 14:22:22 +0000
+Message-ID: <46369.patch.de6544b50e53@nixpkgs.nixlore.dev>
+In-Reply-To: <46369@nixpkgs.nixlore.dev>
+References: <46369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46369/commits/de6544b50e53e0e843f95d876f4cca743fed00e0
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 See https://hydra.nixos.org/build/81003667
 
 The build is currently broken on Hydra due to the following error:
+
 ```
 CairoFontEngine.cc:681:17: error: 'void Object::free()' is private within this context
 ```
+
 This issue is was also reported in AUR (https://aur.archlinux.org/packages/pdf2htmlex/)
 and in the upstream issue tracker (https://github.com/coolwanglu/pdf2htmlEX/issues/753) with
 no answer until now.
@@ -28,22 +30,18 @@ who could fix this:
 
 * https://github.com/coolwanglu/pdf2htmlEX/commit/5d0a2239fcf6ef60a1140edb917fad69d751d6e3
 * https://github.com/coolwanglu/pdf2htmlEX/issues/772
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/typesetting/pdf2htmlEX/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46369
-base-commit: 7c69ae6259f23eaf385c786d998c56ea1e66c2db
+diff --git a/pkgs/tools/typesetting/pdf2htmlEX/default.nix b/pkgs/tools/typesetting/pdf2htmlEX/default.nix
+index e0f3681f43d8..ad9684910c0b 100644
+--- a/pkgs/tools/typesetting/pdf2htmlEX/default.nix
++++ b/pkgs/tools/typesetting/pdf2htmlEX/default.nix
+@@ -43,5 +43,6 @@ stdenv.mkDerivation rec {
+     license     = licenses.gpl3Plus;
+     maintainers = [ maintainers.taktoa ];
+     platforms   = with platforms; linux;
++    broken      = true; # 2018-09-08
+   };
+ }
