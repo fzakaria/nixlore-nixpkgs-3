@@ -1,43 +1,32 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "Alexander Shpilkin" <ashpilkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] firefox-esr: 60.1.0esr -> 60.2.0esr, mark 52.9.0esr insecure
-Date: Sat, 08 Sep 2018 22:13:20 +0000
-Message-ID: <46402.patch.0a3f07077b00@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] nixos/networkd: do not require gateway for routes
+Date: Sat, 08 Sep 2018 22:13:21 +0000
+Message-ID: <46402.patch.ecf73103abf1@nixpkgs.nixlore.dev>
 In-Reply-To: <46402@nixpkgs.nixlore.dev>
 References: <46402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/0a3f07077b003905ab42ac26a067afcd79e823fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46402/commits/ecf73103abf1897a3121de2c7e87490b437266aa
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+A route via a tunnel interface does not require a gateway to be
+specified, so do not check for the Gateway= field on routes at all.
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ nixos/modules/system/boot/networkd.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 3559135a01dd..11222cc65ba3 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -60,6 +60,7 @@ rec {
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index 5f1de572e5b1..63a6f7fbe099 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -208,7 +208,6 @@ let
+       "InitialCongestionWindow" "InitialAdvertisedReceiveWindow" "QuickAck"
+       "MTUBytes"
+     ])
+-    (assertHasField "Gateway")
+   ];
  
-     meta = firefox.meta // {
-       description = "A web browser built from Firefox Extended Support Release source tree";
-+      knownVulnerabilities = [ "Support ended in August 2018." ];
-     };
-     updateScript = callPackage ./update.nix {
-       attrPath = "firefox-esr-52-unwrapped";
-@@ -69,10 +70,10 @@ rec {
- 
-   firefox-esr-60 = common rec {
-     pname = "firefox-esr";
--    version = "60.1.0esr";
-+    version = "60.2.0esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "2bg7zvkpy1x2ryiazvk4nn5m94v0addbhrcrlcf9djnqjf14rp5q50lbiymhxxz0988vgpicsvizifb8gb3hi7b8g17rdw6438ddhh6";
-+      sha512 = "1nf7nsycvzafvy4jjli5xh59d2mac17gfx91a1jh86f41w6qcsi3lvkfa8xhxsq8wfdsmqk1f4hmqzyx63h4m691qji7838g2nk49k7";
-     };
- 
-     patches = nixpkgsPatches ++ [
+   checkDhcp = checkUnitConfig "DHCP" [
