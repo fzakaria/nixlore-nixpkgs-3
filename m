@@ -1,52 +1,33 @@
-From: "gbuisson" <gbuisson@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Jackett is broken: Incorrect Mono Version
-Date: Sat, 08 Sep 2018 15:09:05 +0000
-Message-ID: <46371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Remove outdated external package emacs-find-file-in-project
+Date: Sat, 08 Sep 2018 15:22:42 +0000
+Message-ID: <46372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46371
-X-GitHub-Login: gbuisson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46372
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Solves #45937
 
+###### Things done
 
-```bash
-journalctl -f -u jackett
-
-Sep 08 15:01:06 *** Jackett[24996]: 09-08 15:01:06 Info mono version: 5.0.1.1 (2017-02/5077205 Sat Sep  1 11:08:28 UTC 2018)
-Sep 08 15:01:06 *** Jackett[24996]: 09-08 15:01:06 Error A minimum Mono version of 5.8 is required. Please update to the latest version from http://www.mono-project.com/download/
-Sep 08 15:01:06 *** systemd[1]: jackett.service: Main process exited, code=exited, status=1/FAILURE
-Sep 08 15:01:06 *** systemd[1]: jackett.service: Failed with result 'exit-code'.
-Sep 08 15:01:06 *** systemd[1]: jackett.service: Service RestartSec=100ms expired, scheduling restart.
-Sep 08 15:01:06 *** systemd[1]: jackett.service: Scheduled restart job, restart counter is at 5.
-Sep 08 15:01:06 *** systemd[1]: Stopped Jackett.
-Sep 08 15:01:06 *** systemd[1]: jackett.service: Start request repeated too quickly.
-Sep 08 15:01:06 *** systemd[1]: jackett.service: Failed with result 'exit-code'.
-Sep 08 15:01:06 *** systemd[1]: Failed to start Jackett.
-```
-
-### Steps to reproduce
-
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-```bash
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.43, NixOS, 19.03pre151837.ca2ba44cab4 (Koi)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1`
- - channels(root): `"nixos-19.03pre151837.ca2ba44cab4"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/46371
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46372
+base-commit: 0ce6e32cb78e3fc812427936ac37671795c71c5b
