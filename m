@@ -1,91 +1,88 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] vocal: init at 2.2.0
-Date: Sat, 08 Sep 2018 13:08:16 +0000
-Message-ID: <46365.patch.805dd4534d5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] aesop: init at 1.0.5
+Date: Sat, 08 Sep 2018 13:08:17 +0000
+Message-ID: <46365.patch.7d7086cc1d97@nixpkgs.nixlore.dev>
 In-Reply-To: <46365@nixpkgs.nixlore.dev>
 References: <46365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46365/commits/805dd4534d5f73fb5dfeffeaab8f370083c1ab06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46365/commits/7d7086cc1d97f83f3c8354c32100b577c00448d1
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/vocal/default.nix | 52 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/applications/audio/vocal/default.nix
+ pkgs/applications/office/aesop/default.nix | 49 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/applications/office/aesop/default.nix
 
-diff --git a/pkgs/applications/audio/vocal/default.nix b/pkgs/applications/audio/vocal/default.nix
+diff --git a/pkgs/applications/office/aesop/default.nix b/pkgs/applications/office/aesop/default.nix
 new file mode 100644
-index 000000000000..97f59ee5f94f
+index 000000000000..cf816a281221
 --- /dev/null
-+++ b/pkgs/applications/audio/vocal/default.nix
-@@ -0,0 +1,52 @@
-+{ stdenv, fetchFromGitHub, cmake, ninja, pkgconfig, vala, gtk3, libxml2, granite, webkitgtk, clutter-gtk
-+, clutter-gst, libunity, libnotify, sqlite, gst_all_1, libsoup, json-glib, gnome3, gobjectIntrospection, wrapGAppsHook }:
++++ b/pkgs/applications/office/aesop/default.nix
+@@ -0,0 +1,49 @@
++{ stdenv, fetchFromGitHub, vala, pkgconfig, meson, ninja, python3, granite, gtk3, gnome3
++, desktop-file-utils, json-glib, libsoup, poppler, gobjectIntrospection, wrapGAppsHook }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "vocal";
-+  version = "2.2.0";
++  pname = "aesop";
++  version = "1.0.5";
 +
 +  name = "${pname}-${version}";
 +
 +  src = fetchFromGitHub {
-+    owner = "needle-and-thread";
++    owner = "lainsce";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "09cm4azyaa9fmfymygf25gf0klpm5p04k6bc1i90jhw0f1im8sgl";
++    sha256 = "17hjg4qcy8q9xl170yapbhn9vdsn3jf537jsggq51pp0fnhvsnqs";
 +  };
 +
 +  nativeBuildInputs = [
-+    cmake
++    desktop-file-utils
 +    gobjectIntrospection
-+    libxml2
++    meson
 +    ninja
 +    pkgconfig
++    python3
 +    vala
 +    wrapGAppsHook
 +  ];
 +
-+  buildInputs = with gst_all_1; [
-+    clutter-gst
-+    clutter-gtk
++  buildInputs = [
 +    gnome3.libgee
 +    granite
-+    gst-plugins-base
-+    gst-plugins-good
-+    gstreamer
++    gtk3
 +    json-glib
-+    libnotify
-+    libunity
-+    sqlite
-+    webkitgtk
++    libsoup
++    poppler
 +  ];
 +
++  postPatch = ''
++    chmod +x meson/post_install.py
++    patchShebangs meson/post_install.py
++  '';
++
 +  meta = with stdenv.lib; {
-+    description = "The podcast client for the modern free desktop";
-+    longDescription = ''
-+      Vocal is a powerful, fast, and intuitive application that helps users find new podcasts, manage their libraries, and enjoy the best that indepedent audio and video publishing has to offer. Vocal features full support for both episode downloading and streaming, native system integration, iTunes store search and top 100 charts (with international results support), iTunes link parsing, OPML importing and exporting, and so much more. Plus, it has great smart features like automatically keeping your library clean from old files, and the ability to set custom skip intervals.
-+    '';
-+    homepage = https://github.com/needle-and-thread/vocal;
-+    license = licenses.gpl3Plus;
++    description = "The simplest PDF viewer around";
++    homepage    = https://github.com/lainsce/aesop;
++    license     = licenses.gpl2Plus;
 +    maintainers = with maintainers; [ worldofpeace ];
-+    platforms = platforms.linux;
++    platforms   = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8bde5b6ce938..f1fc43725548 100644
+index f1fc43725548..2fbca1aedfec 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19146,6 +19146,8 @@ with pkgs;
+@@ -15498,6 +15498,8 @@ with pkgs;
  
-   vnstat = callPackage ../applications/networking/vnstat { };
+   autopanosiftc = callPackage ../applications/graphics/autopanosiftc { };
  
-+  vocal = callPackage ../applications/audio/vocal { };
++  aesop = callPackage ../applications/office/aesop { };
 +
-   vogl = libsForQt5.callPackage ../development/tools/vogl { };
+   avidemux = libsForQt5.callPackage ../applications/video/avidemux { };
  
-   volnoti = callPackage ../applications/misc/volnoti { };
+   avrdudess = callPackage ../applications/misc/avrdudess { };
