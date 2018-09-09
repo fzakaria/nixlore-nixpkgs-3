@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] watchexec: darwin support
-Date: Sun, 09 Sep 2018 21:27:25 +0000
-Message-ID: <46313.c419746190@nixpkgs.nixlore.dev>
+Date: Sun, 09 Sep 2018 21:28:00 +0000
+Message-ID: <46313.c419746223@nixpkgs.nixlore.dev>
 In-Reply-To: <46313@nixpkgs.nixlore.dev>
 References: <46313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46313#issuecomment-419746190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46313#issuecomment-419746223
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46313&attempt_id=ffb01ae4-8cfd-4a15-a1ac-756c35b25b2c)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46313&attempt_id=09e14b5e-1663-4cd6-9483-d2dc2b0d3337)
 
 Attempted: watchexec
 
 Partial log (click to expand)
 ```
-running 0 tests
-
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 
 installing
 post-installation fixup
-strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4r2mxg1f43c78b06q7xs7k66wjh9kvp8-watchexec-1.9.0/bin
-patching script interpreter paths in /nix/store/4r2mxg1f43c78b06q7xs7k66wjh9kvp8-watchexec-1.9.0
-/nix/store/4r2mxg1f43c78b06q7xs7k66wjh9kvp8-watchexec-1.9.0
+shrinking RPATHs of ELF executables and libraries in /nix/store/5a9jh5d133drgkgllyb9brdy766mrg5a-watchexec-1.9.0
+shrinking /nix/store/5a9jh5d133drgkgllyb9brdy766mrg5a-watchexec-1.9.0/bin/watchexec
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5a9jh5d133drgkgllyb9brdy766mrg5a-watchexec-1.9.0/bin
+patching script interpreter paths in /nix/store/5a9jh5d133drgkgllyb9brdy766mrg5a-watchexec-1.9.0
+checking for references to /build in /nix/store/5a9jh5d133drgkgllyb9brdy766mrg5a-watchexec-1.9.0...
+/nix/store/5a9jh5d133drgkgllyb9brdy766mrg5a-watchexec-1.9.0
 ```
