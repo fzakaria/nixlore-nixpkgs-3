@@ -1,36 +1,33 @@
-From: "clacke" <clacke@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Problem: tarballs.nixos.org is too helpful
-Date: Sun, 09 Sep 2018 16:06:42 +0000
-Message-ID: <46432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [WIP] nixos: add environment.gnome3.enableExtensions
+Date: Sun, 09 Sep 2018 16:23:19 +0000
+Message-ID: <46433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46432
-X-GitHub-Login: clacke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46433
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+I'd like to enable/disable GNOME3 extensions from configuration.nix. However, when testing this I learned that services.xserver.desktopManager.gnome3.extraGSettingsOverrides, which this is built upon, only provides _default_ values for the system. Users are still able to change settings. And once they have made a change, any change to the system default will be ignored. This is marked WIP since I'd like for this setting to be truly declarative. The first 4 commits would be nice to merge anyway, so one can play with this locally at least.
 
-When a source URL changes, but the fixed-output hash remains constant, Nix would normally download the URL again, and verify it against the hash. But with tarballs.nixos.org in place, it will just download the file from the cache, and never validate that it corresponds to the real-world resource behind the URL.
+###### Things done
 
-### Steps to reproduce
-
-1. Get a file into tarballs.nixos.org.
-1. Create a fetchurl derivation with the same hash, but an URL that doesn't have this content at all.
-1. See how Nix just gets the content from tarballs.nixos.org and never notices that the URL is wrong.
-
-## Technical details
-
-In #45952 we saw that the `racket` version was bumped, but the `sha256` of the `-minimal` override wasn't, which resulted in producing a `racket-minimal-7.0` derivation built from 6.12 source.
-
-If it weren't for `tarballs.nixos.org` providing the file based on hash alone, hydra would have discovered that the resource behind the new URL didn't match the hash and the mistake wouldn't have been merged.
-
-Having a purely content-addressable cache is obviously an advantage, but how can we get that while still detecting when the cache is too helpful?
-
-Should e.g. the Racket package verify which version it built, by querying `racket --version` as part of the derivation?
-
-Or is the content-adressable cache a mistake, and getting the paths from fixed-output derivations from hydra is good enough?
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/46432
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46433
+base-commit: 20ebb1330ad940fe67b13c75dc2a117e8f7da7e2
