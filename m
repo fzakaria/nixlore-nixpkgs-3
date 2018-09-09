@@ -1,40 +1,31 @@
-From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rclone: 1.43 -> 1.43.1
-Date: Sun, 09 Sep 2018 22:17:38 +0000
-Message-ID: <46448.patch.dc3d2074cca6@nixpkgs.nixlore.dev>
-In-Reply-To: <46448@nixpkgs.nixlore.dev>
-References: <46448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 18.1.7 -> 18.1.8
+Date: Sun, 09 Sep 2018 22:19:42 +0000
+Message-ID: <46345.c419749176@nixpkgs.nixlore.dev>
+In-Reply-To: <46345@nixpkgs.nixlore.dev>
+References: <46345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46448/commits/dc3d2074cca6909827a821d1b177efe219842fe8
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46345#issuecomment-419749176
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/sync/rclone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46345&attempt_id=14d90e5e-64fb-4f01-83d3-98e3f113f24d)
 
-diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
-index 54d612387ac4..13e69427aa48 100644
---- a/pkgs/applications/networking/sync/rclone/default.nix
-+++ b/pkgs/applications/networking/sync/rclone/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "rclone-${version}";
--  version = "1.43";
-+  version = "1.43.1";
- 
-   goPackagePath = "github.com/ncw/rclone";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "ncw";
-     repo = "rclone";
-     rev = "v${version}";
--    sha256 = "1khg5jsrjmnblv8zg0zqs1n0hmjv05pjj94m9d7jbp9d936lxsxx";
-+    sha256 = "0iz427gdm8cxx3kbjmhw7jsvi9j0ppb5aqcq4alwf72fvpvql3mx";
-   };
- 
-   outputs = [ "bin" "out" "man" ];
+Attempted: mesa
+
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/c89y55b94ny21dcvr6phkpk3px80q2iy-mesa-noglu-18.1.8-drivers/lib
+patching script interpreter paths in /nix/store/c89y55b94ny21dcvr6phkpk3px80q2iy-mesa-noglu-18.1.8-drivers
+checking for references to /build in /nix/store/c89y55b94ny21dcvr6phkpk3px80q2iy-mesa-noglu-18.1.8-drivers...
+shrinking RPATHs of ELF executables and libraries in /nix/store/dl0rg8il3kq0pdz54kly029azn0287zv-mesa-noglu-18.1.8-osmesa
+shrinking /nix/store/dl0rg8il3kq0pdz54kly029azn0287zv-mesa-noglu-18.1.8-osmesa/lib/libOSMesa.so.8.0.0
+strip is /nix/store/gsywj1aslzxxlgnarpl5h73f0fj0balx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/dl0rg8il3kq0pdz54kly029azn0287zv-mesa-noglu-18.1.8-osmesa/lib
+patching script interpreter paths in /nix/store/dl0rg8il3kq0pdz54kly029azn0287zv-mesa-noglu-18.1.8-osmesa
+checking for references to /build in /nix/store/dl0rg8il3kq0pdz54kly029azn0287zv-mesa-noglu-18.1.8-osmesa...
+/nix/store/6fkj883yfa3m63ni7kxabkrmwvcvpxdb-mesa-noglu-18.1.8
+```
