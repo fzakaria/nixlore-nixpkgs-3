@@ -1,17 +1,27 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "nikivdev" <nikivdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problem: tarballs.nixos.org is too helpful
-Date: Sun, 09 Sep 2018 18:19:34 +0000
-Message-ID: <46432.c419734601@nixpkgs.nixlore.dev>
-In-Reply-To: <46432@nixpkgs.nixlore.dev>
-References: <46432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] watchexec: darwin support
+Date: Sun, 09 Sep 2018 18:24:58 +0000
+Message-ID: <46313.rc216164978@nixpkgs.nixlore.dev>
+In-Reply-To: <46313.rc216015586@nixpkgs.nixlore.dev>
+References: <46313@nixpkgs.nixlore.dev> <46313.rc216015586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46432#issuecomment-419734601
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46313#discussion_r216164978
+X-GitHub-Login: nikivdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You seem to be the describing exactly the desired operation of the fixed output hash and the intended purpose of tarballs.nixos.org
+> diff --git a/pkgs/tools/misc/watchexec/default.nix b/pkgs/tools/misc/watchexec/default.nix
+> @@ -1,23 +1,30 @@
+> [...]
+>    name = "watchexec-${version}";
+> -  version = "1.9.0";
+> +  version = "1.8.6";
+> +  buildInputs = stdenv.lib.optional stdenv.isDarwin [ CoreServices ];
+> +
+> +  preConfigure = ''
+> +    export NIX_LDFLAGS="-F${CoreFoundation}/Library/Frameworks -framework CoreFoundation $NIX_LDFLAGS"
+> +  '';
 
-If the hash were available locally, we would not even ask tarballs.nixos.org but just conclude that we already *have* that `src`, so fetching must be a no-op.
+I don't know how I can do this.
