@@ -1,15 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 18.1.7 -> 18.1.8
-Date: Sun, 09 Sep 2018 21:56:07 +0000
-Message-ID: <46345.c419747888@nixpkgs.nixlore.dev>
-In-Reply-To: <46345@nixpkgs.nixlore.dev>
-References: <46345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vim-plugins: rewrite updater
+Date: Sun, 09 Sep 2018 21:57:08 +0000
+Message-ID: <46394.c419747957@nixpkgs.nixlore.dev>
+In-Reply-To: <46394@nixpkgs.nixlore.dev>
+References: <46394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46345#issuecomment-419747888
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46394#issuecomment-419747957
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Been running since submitting the PR originally, and it's a maintenance release so should only be fixing things for folks :).
+How can the `update.py` script itself be accessed? Is it in the repository?
+`git ls-tree 484e180 pkgs/misc/vim-plugins -r | rg 'update.py'` returns 0 results.
+Am I missing something?
