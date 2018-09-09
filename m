@@ -1,32 +1,38 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.RPostgres: fix configure paths and includes
-Date: Sun, 09 Sep 2018 21:38:39 +0000
-Message-ID: <46445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages.RPostgres: fix configure paths and includes
+Date: Sun, 09 Sep 2018 21:38:40 +0000
+Message-ID: <46445.patch.73ae8e53e24b@nixpkgs.nixlore.dev>
+In-Reply-To: <46445@nixpkgs.nixlore.dev>
+References: <46445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46445/commits/73ae8e53e24bf5bf31dbf09b003bf2d4207321a0
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 closes #46208
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/r-modules/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46445
-base-commit: 6f891ff66ecc12db70de1ec1b6089eaa7336a34a
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 9bbab76d4a2f..a2c586c06a96 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -906,6 +906,14 @@ let
+       TCLLIBPATH = "${pkgs.bwidget}/lib/bwidget${pkgs.bwidget.version}";
+     });
+ 
++    RPostgres = old.RPostgres.overrideDerivation (attrs: {
++      preConfigure = ''
++        export INCLUDE_DIR=${pkgs.postgresql}/include
++        export LIB_DIR=${pkgs.postgresql.lib}/lib
++        patchShebangs configure
++        '';
++    });
++
+     OpenMx = old.OpenMx.overrideDerivation (attrs: {
+       preConfigure = ''
+         patchShebangs configure
