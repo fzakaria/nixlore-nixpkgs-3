@@ -1,44 +1,31 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox-esr: 60.1.0esr -> 60.2.0esr, mark 52.9.0esr insecure
-Date: Sun, 09 Sep 2018 11:19:03 +0000
-Message-ID: <46417.patch.7a1ccf2643fe@nixpkgs.nixlore.dev>
-In-Reply-To: <46417@nixpkgs.nixlore.dev>
-References: <46417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] altcoins.btc1d: fix darwin build
+Date: Sun, 09 Sep 2018 11:21:25 +0000
+Message-ID: <46398.c419709039@nixpkgs.nixlore.dev>
+In-Reply-To: <46398@nixpkgs.nixlore.dev>
+References: <46398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46417/commits/7a1ccf2643fec01c4bac613463e0faf983d86d44
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46398#issuecomment-419709039
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0a3f07077b003905ab42ac26a067afcd79e823fa)
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46398&attempt_id=952b488e-2a0d-4bb1-afa1-61594edc73b0)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index a88cdb236536..366113e928f3 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -68,6 +68,7 @@ rec {
- 
-     meta = firefox.meta // {
-       description = "A web browser built from Firefox Extended Support Release source tree";
-+      knownVulnerabilities = [ "Support ended in August 2018." ];
-     };
-     updateScript = callPackage ./update.nix {
-       attrPath = "firefox-esr-52-unwrapped";
-@@ -77,10 +78,10 @@ rec {
- 
-   firefox-esr-60 = common rec {
-     pname = "firefox-esr";
--    version = "60.1.0esr";
-+    version = "60.2.0esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "2bg7zvkpy1x2ryiazvk4nn5m94v0addbhrcrlcf9djnqjf14rp5q50lbiymhxxz0988vgpicsvizifb8gb3hi7b8g17rdw6438ddhh6";
-+      sha512 = "1nf7nsycvzafvy4jjli5xh59d2mac17gfx91a1jh86f41w6qcsi3lvkfa8xhxsq8wfdsmqk1f4hmqzyx63h4m691qji7838g2nk49k7";
-     };
- 
-     patches = nixpkgsPatches ++ [
+Attempted: altcoins.btc1d, altcoins.btc1
+
+Partial log (click to expand)
+```
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/03dfab37hr2z2q2aqw79lfifxc3jz6wb-bit1-1.15.1
+shrinking /nix/store/03dfab37hr2z2q2aqw79lfifxc3jz6wb-bit1-1.15.1/lib/libbitcoinconsensus.so.0.0.0
+shrinking /nix/store/03dfab37hr2z2q2aqw79lfifxc3jz6wb-bit1-1.15.1/bin/test_bitcoin-qt
+shrinking /nix/store/03dfab37hr2z2q2aqw79lfifxc3jz6wb-bit1-1.15.1/bin/test_bitcoin
+shrinking /nix/store/03dfab37hr2z2q2aqw79lfifxc3jz6wb-bit1-1.15.1/bin/bitcoin-cli
+shrinking /nix/store/03dfab37hr2z2q2aqw79lfifxc3jz6wb-bit1-1.15.1/bin/bitcoind
+building of '/nix/store/wxziibhisskfxmavyv0wgfpwj0inm2jk-bit1-1.15.1.drv' timed out after 1800 seconds
+error: build of '/nix/store/wxziibhisskfxmavyv0wgfpwj0inm2jk-bit1-1.15.1.drv' failed
+```
