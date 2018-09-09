@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/kubernetes: Module refactor
-Date: Sun, 09 Sep 2018 13:49:00 +0000
-Message-ID: <45670.c419717211@nixpkgs.nixlore.dev>
-In-Reply-To: <45670@nixpkgs.nixlore.dev>
-References: <45670@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.28_=E2=86=92_3.30?=
+Date: Sun, 09 Sep 2018 14:47:48 +0000
+Message-ID: <45950.c419720880@nixpkgs.nixlore.dev>
+In-Reply-To: <45950@nixpkgs.nixlore.dev>
+References: <45950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45670#issuecomment-419717211
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45950#issuecomment-419720880
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45670&attempt_id=24601fd9-fd70-480e-95d7-606fdd5ed36f)
+Looks like [this is the problem](https://gitlab.gnome.org/GNOME/gobject-introspection/commit/a41abe1868a693387cd5cf85567cf2e0fd6c62df): 
 
-Attempted: kubernetes
+```python
+    if basename:
+        shlibs = list(map(os.path.basename, shlibs))
+    return shlibs
+```
 
-Partial log (click to expand)
-```
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/pa11xijs2ljd7m0kipswvlhhiy68s8yy-kubernetes-1.11.2-man
-checking for references to /build in /nix/store/pa11xijs2ljd7m0kipswvlhhiy68s8yy-kubernetes-1.11.2-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/1yfgpql174330c04vd3vdqwsj21n1chf-kubernetes-1.11.2-pause
-shrinking /nix/store/1yfgpql174330c04vd3vdqwsj21n1chf-kubernetes-1.11.2-pause/bin/pause
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/1yfgpql174330c04vd3vdqwsj21n1chf-kubernetes-1.11.2-pause/bin
-patching script interpreter paths in /nix/store/1yfgpql174330c04vd3vdqwsj21n1chf-kubernetes-1.11.2-pause
-checking for references to /build in /nix/store/1yfgpql174330c04vd3vdqwsj21n1chf-kubernetes-1.11.2-pause...
-/nix/store/sb3jvydhf2i0irwgrl6sk76lxp1vfaxj-kubernetes-1.11.2
-```
+`basename` is true for everything that isn't darwin.
