@@ -1,15 +1,36 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] altcoins.btc1d: fix darwin build
-Date: Sun, 09 Sep 2018 12:53:37 +0000
-Message-ID: <46398.c419713970@nixpkgs.nixlore.dev>
-In-Reply-To: <46398@nixpkgs.nixlore.dev>
-References: <46398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix.perl-bindings: Fix build in 18.09
+Date: Sun, 09 Sep 2018 12:53:59 +0000
+Message-ID: <46419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46398#issuecomment-419713970
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46419
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build checked locally for x86_64-linux.
+(cherry picked from commit b06ad6199fbcc5e47fdb3db061d537ddf1f65666)
+
+/cc ZHF #45960
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46419
+base-commit: 32a4cbc756d26f48ac1935d407a26f21f197a4b1
