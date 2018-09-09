@@ -1,31 +1,25 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.CDDB: fix darwin build
-Date: Sun, 09 Sep 2018 10:09:48 +0000
-Message-ID: <46412.c419704488@nixpkgs.nixlore.dev>
+Date: Sun, 09 Sep 2018 10:09:50 +0000
+Message-ID: <46412.c419704492@nixpkgs.nixlore.dev>
 In-Reply-To: <46412@nixpkgs.nixlore.dev>
 References: <46412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46412#issuecomment-419704488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46412#issuecomment-419704492
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46412&attempt_id=cdc7dae3-be7a-4f68-8e3c-472f08ed72be)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46412&attempt_id=167d9102-f335-4498-ba60-c22cc6c7b225)
 
 Attempted: python27Packages.CDDB
 
 Partial log (click to expand)
 ```
-reading manifest file 'CDDB.egg-info/SOURCES.txt'
-writing manifest file 'CDDB.egg-info/SOURCES.txt'
-running build_ext
-copying build/lib.macosx-10.10-x86_64-2.7/cdrom.so ->
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/f1m2c8px346j74ifazf2y8jrw977mn8m-python2.7-CDDB-1.4
+these paths will be fetched (0.01 MiB download, 0.03 MiB unpacked):
+  /nix/store/5jcyc1lc7kqc2nraqv2p4937pi035sg4-python2.7-CDDB-1.4
+copying path '/nix/store/5jcyc1lc7kqc2nraqv2p4937pi035sg4-python2.7-CDDB-1.4' from 'https://cache.nixos.org'...
+/nix/store/5jcyc1lc7kqc2nraqv2p4937pi035sg4-python2.7-CDDB-1.4
 ```
