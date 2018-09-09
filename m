@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.flask_ldap_login: Fix build
-Date: Sun, 09 Sep 2018 20:02:43 +0000
-Message-ID: <46438.c419741099@nixpkgs.nixlore.dev>
-In-Reply-To: <46438@nixpkgs.nixlore.dev>
-References: <46438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NewtonsoftJson: only build Newtonsoft.Json.csproj
+Date: Sun, 09 Sep 2018 20:08:37 +0000
+Message-ID: <46425.c419741450@nixpkgs.nixlore.dev>
+In-Reply-To: <46425@nixpkgs.nixlore.dev>
+References: <46425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46438#issuecomment-419741099
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46425#issuecomment-419741450
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported: 34059be4738..ff813584470
+I can confirm that OpenRA builds and works with https://github.com/NixOS/nixpkgs/commit/c6323844e96af9932330f68293c66cc3c2de02e9. :+1:
