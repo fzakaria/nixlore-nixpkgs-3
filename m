@@ -1,34 +1,43 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pythonPackages.flask_ldap_login: Fix build
-Date: Sun, 09 Sep 2018 18:42:14 +0000
-Message-ID: <46438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.flask_ldap_login: Fix build
+Date: Sun, 09 Sep 2018 18:42:15 +0000
+Message-ID: <46438.patch.d4e89680d240@nixpkgs.nixlore.dev>
+In-Reply-To: <46438@nixpkgs.nixlore.dev>
+References: <46438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46438/commits/d4e89680d2400a28de8fee772070680458e9e1a9
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-flask_ldap_login does currently not our version of flask_wtf.
-There is however already a PR upstream to fix the issue, which we can use as a patch.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/flask-ldap-login/default.nix        | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46438
-base-commit: 768584bf353929a4834f2d08b07c8a8a04423e16
+diff --git a/pkgs/development/python-modules/flask-ldap-login/default.nix b/pkgs/development/python-modules/flask-ldap-login/default.nix
+index b95e694a232f..02f4290d9590 100644
+--- a/pkgs/development/python-modules/flask-ldap-login/default.nix
++++ b/pkgs/development/python-modules/flask-ldap-login/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchPypi
++{ stdenv, buildPythonPackage, fetchPypi, fetchpatch
+ , flask, flask_wtf, flask_testing, ldap
+ , mock, nose }:
+ 
+@@ -11,6 +11,14 @@ buildPythonPackage rec {
+     sha256 = "085rik7q8xrp5g95346p6jcp9m2yr8kamwb2kbiw4q0b0fpnnlgq";
+   };
+ 
++  patches = [
++    # Fix flask_wtf>=0.9.0 incompatibility. See https://github.com/ContinuumIO/flask-ldap-login/issues/41
++    (fetchpatch {
++      url = https://github.com/ContinuumIO/flask-ldap-login/commit/ed08c03c818dc63b97b01e2e7c56862eaa6daa43.patch;
++      sha256 = "19pkhbldk8jq6m10kdylvjf1c8m84fvvj04v5qda4cjyks15aq48";
++    })
++  ];
++
+   checkInputs = [ nose mock flask_testing ];
+   propagatedBuildInputs = [ flask flask_wtf ldap ];
+ 
