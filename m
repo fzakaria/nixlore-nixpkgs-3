@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide builder or tool for Electron
-Date: Sun, 09 Sep 2018 09:25:07 +0000
-Message-ID: <46382.c419702288@nixpkgs.nixlore.dev>
-In-Reply-To: <46382@nixpkgs.nixlore.dev>
-References: <46382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.django-raster: fix build
+Date: Sun, 09 Sep 2018 09:32:23 +0000
+Message-ID: <46413.c419702667@nixpkgs.nixlore.dev>
+In-Reply-To: <46413@nixpkgs.nixlore.dev>
+References: <46413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46382#issuecomment-419702288
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46413#issuecomment-419702667
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps we can borrow from https://github.com/input-output-hk/daedalus ?
+@GrahamcOfBorg build python36Packages.django-raster
