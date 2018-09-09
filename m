@@ -1,17 +1,15 @@
-From: "fosskers" <fosskers@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fully static Haskell executables - overview issue
-Date: Sat, 08 Sep 2018 23:37:55 +0000
-Message-ID: <43795.c419680052@nixpkgs.nixlore.dev>
-In-Reply-To: <43795@nixpkgs.nixlore.dev>
-References: <43795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra.xf86videodummy: init at 0.3.8
+Date: Sun, 09 Sep 2018 07:23:37 +0000
+Message-ID: <43562.c419696301@nixpkgs.nixlore.dev>
+In-Reply-To: <43562@nixpkgs.nixlore.dev>
+References: <43562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-419680052
-X-GitHub-Login: fosskers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43562#issuecomment-419696301
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aura is finally [on Hackage](http://hackage.haskell.org/package/aura-2.0.0). Given that it'll probably get auto-magically uploaded to Nix, will it automatically benefit from the things discussed in this issue?
-
-At the very least, could it be added to the list of apps that need to be tested (along with `stack` and `pandoc` and friends)? The version of `aura` currently sitting in my `~/.local/bin/` is 28.1mb.
+Conflict fixed.
