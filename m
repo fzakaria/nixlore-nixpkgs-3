@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/kubernetes: Module refactor
-Date: Sun, 09 Sep 2018 13:37:15 +0000
-Message-ID: <45670.c419716554@nixpkgs.nixlore.dev>
+Date: Sun, 09 Sep 2018 13:49:00 +0000
+Message-ID: <45670.c419717211@nixpkgs.nixlore.dev>
 In-Reply-To: <45670@nixpkgs.nixlore.dev>
 References: <45670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45670#issuecomment-419716554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45670#issuecomment-419717211
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45670&attempt_id=1f41b674-8e98-47fb-9d2b-20ba37769b11)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45670&attempt_id=24601fd9-fd70-480e-95d7-606fdd5ed36f)
 
 Attempted: kubernetes
 
 Partial log (click to expand)
 ```
-/nix/store/zax3yglm2x8jnc0a4syxmpjkgc8ddkln-kubernetes-1.11.2
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/pa11xijs2ljd7m0kipswvlhhiy68s8yy-kubernetes-1.11.2-man
+checking for references to /build in /nix/store/pa11xijs2ljd7m0kipswvlhhiy68s8yy-kubernetes-1.11.2-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/1yfgpql174330c04vd3vdqwsj21n1chf-kubernetes-1.11.2-pause
+shrinking /nix/store/1yfgpql174330c04vd3vdqwsj21n1chf-kubernetes-1.11.2-pause/bin/pause
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/1yfgpql174330c04vd3vdqwsj21n1chf-kubernetes-1.11.2-pause/bin
+patching script interpreter paths in /nix/store/1yfgpql174330c04vd3vdqwsj21n1chf-kubernetes-1.11.2-pause
+checking for references to /build in /nix/store/1yfgpql174330c04vd3vdqwsj21n1chf-kubernetes-1.11.2-pause...
+/nix/store/sb3jvydhf2i0irwgrl6sk76lxp1vfaxj-kubernetes-1.11.2
 ```
