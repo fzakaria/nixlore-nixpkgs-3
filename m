@@ -1,19 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "mattywillo" <mattywillo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Streamline DPI settings
-Date: Fri, 24 Aug 2018 01:20:27 +0000
-Message-ID: <25892.c415621563@nixpkgs.nixlore.dev>
-In-Reply-To: <25892@nixpkgs.nixlore.dev>
-References: <25892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirtd: remove `onShutdown` option
+Date: Sun, 09 Sep 2018 14:51:54 +0000
+Message-ID: <26008.c419721173@nixpkgs.nixlore.dev>
+In-Reply-To: <26008@nixpkgs.nixlore.dev>
+References: <26008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25892#issuecomment-415621563
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26008#issuecomment-419721173
+X-GitHub-Login: mattywillo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will need a **release-notes** update for the NixOS revision it lands into. If done quickly, and there are no objections, this could land in 18.09 I imagine.
-
-If I understand this correctly; part of the PR is already included in master since November 2017, we're left with the removal of the font-specific DPI *hacks*, right?
-
-If so, I (personally) think this can be merged 👍 (once release notes written, or arrangements to write them are made).
+Is there any movement on this front? Looks like onShutdown still does nothing. I'm in favor of it being implemented, but barring that it may be best to remove it for now, as it's pretty misleading.
