@@ -1,31 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] watchexec: darwin support
-Date: Sun, 09 Sep 2018 20:35:43 +0000
-Message-ID: <46313.c419743197@nixpkgs.nixlore.dev>
-In-Reply-To: <46313@nixpkgs.nixlore.dev>
-References: <46313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Miniupnpd and bittorrent improvements
+Date: Sun, 09 Sep 2018 20:37:37 +0000
+Message-ID: <46443.c419743307@nixpkgs.nixlore.dev>
+In-Reply-To: <46443@nixpkgs.nixlore.dev>
+References: <46443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46313#issuecomment-419743197
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46443#issuecomment-419743307
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46313&attempt_id=57667e4a-b8ac-4ab5-bf6a-75668bf07b80)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: watchexec
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
+@jgillich You seem to have more experience with miniupnpd than I do. What I'm running into is the following:
 
 ```
+client1: must succeed: upnpc -l
+router# [   18.270599] miniupnpd[578]: chain MINIUPNPD not found
+```
+
+`miniupnpd` does not seem to be able to find the iptables chain `MINIUPNPD` as defined here:
+
+https://github.com/NixOS/nixpkgs/blob/0f1de2ea9fd7f92e745a1ace6f24e73ae750d14f/nixos/modules/services/networking/miniupnpd.nix#L61-L70
+
+Do you have any idea what could be the problem here?
