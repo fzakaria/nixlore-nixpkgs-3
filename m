@@ -1,33 +1,31 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "Periklis Tsirakidis" <periklis.tsirakidis@holidaycheck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elpy: fix build dep
-Date: Sun, 09 Sep 2018 15:17:53 +0000
-Message-ID: <46427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elpy: fix build dep
+Date: Sun, 09 Sep 2018 15:17:54 +0000
+Message-ID: <46427.patch.136fb311c7c0@nixpkgs.nixlore.dev>
+In-Reply-To: <46427@nixpkgs.nixlore.dev>
+References: <46427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46427/commits/136fb311c7c0079db24e22f9d29656cdffb05e5e
 X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-cc @matthewbauer closed #46372 a bit faster than i expected. This is a follow-up fix on elpy, which i missed on my tests.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/emacs-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46427
-base-commit: 201ee1975810663b23e54f594d5ca6319e0fbdaf
+diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
+index 6cd80613526b..a83c3baaa4a0 100644
+--- a/pkgs/top-level/emacs-packages.nix
++++ b/pkgs/top-level/emacs-packages.nix
+@@ -178,7 +178,7 @@ let
+       for file in elpy.el elpy-pkg.el; do
+         substituteInPlace $file \
+             --replace "company \"0.8.2\"" "company \"${company.version}\"" \
+-            --replace "find-file-in-project \"3.3\"" "find-file-in-project \"${melpaPackages.find-file-in-project.version}\"" \
++            --replace "find-file-in-project \"3.3\"" "find-file-in-project \"${(melpaPackages self).find-file-in-project.version}\"" \
+             --replace "highlight-indentation \"0.5.0\"" "highlight-indentation \"${highlight-indentation.version}\"" \
+             --replace "pyvenv \"1.3\"" "pyvenv \"${pyvenv.version}\"" \
+             --replace "yasnippet \"0.8.0\"" "yasnippet \"${yasnippet.version}\""
