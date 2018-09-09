@@ -1,34 +1,63 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ranger: 1.9.1 -> 1.9.2
-Date: Sun, 09 Sep 2018 23:08:29 +0000
-Message-ID: <46454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ranger: 1.9.1 -> 1.9.2
+Date: Sun, 09 Sep 2018 23:08:30 +0000
+Message-ID: <46454.patch.4e4a8100a90d@nixpkgs.nixlore.dev>
+In-Reply-To: <46454@nixpkgs.nixlore.dev>
+References: <46454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46454/commits/4e4a8100a90d4392a4581db74f8cd7a53c9f3372
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Ranger just got a new release.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix           | 5 +++++
+ pkgs/applications/misc/ranger/default.nix | 6 +++---
+ 2 files changed, 8 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46454
-base-commit: 4278319a775eb2547e71737ebe8bf4bc5fe61ed4
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ecec7bbaf7e3..f79d22e63ea7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4163,6 +4163,11 @@
+     github = "tomsmeets";
+     name = "Tom Smeets";
+   };
++  toonnolten = {
++    email = "nnoot@toonn.io";
++    github = "toonn";
++    name = "Toon Nolten";
++  };
+   travisbhartwell = {
+     email = "nafai@travishartwell.net";
+     github = "travisbhartwell";
+diff --git a/pkgs/applications/misc/ranger/default.nix b/pkgs/applications/misc/ranger/default.nix
+index 33b8c33033ea..6d883d89de31 100644
+--- a/pkgs/applications/misc/ranger/default.nix
++++ b/pkgs/applications/misc/ranger/default.nix
+@@ -7,13 +7,13 @@ assert imagePreviewSupport -> w3m != null;
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "ranger-${version}";
+-  version = "1.9.1";
++  version = "1.9.2";
+ 
+   src = fetchFromGitHub {
+     owner = "ranger";
+     repo = "ranger";
+     rev = "v${version}";
+-    sha256= "1zhds37j1scxa9b183qbrjwxqldrdk581c5xiy81vg17sndb1kqj";
++    sha256= "1ws6g8z1m1hfp8bv4msvbaa9f7948p687jmc8h69yib4jkv3qyax";
+   };
+ 
+   checkInputs = with python3Packages; [ pytest ];
+@@ -51,6 +51,6 @@ python3Packages.buildPythonApplication rec {
+     homepage = http://ranger.github.io/;
+     license = licenses.gpl3;
+     platforms = platforms.unix;
+-    maintainers = [ maintainers.magnetophon ];
++    maintainers = [ maintainers.toonn maintainers.magnetophon ];
+   };
+ }
