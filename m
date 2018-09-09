@@ -1,31 +1,34 @@
-From: "Bob van der Linden" <bobvanderlinden@gmail.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] NewtonsoftJson: only build Newtonsoft.Json.csproj
-Date: Sun, 09 Sep 2018 15:14:06 +0000
-Message-ID: <46425.patch.f18c3c018804@nixpkgs.nixlore.dev>
-In-Reply-To: <46425@nixpkgs.nixlore.dev>
-References: <46425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spl/zfs: 0.7.9 -> 0.7.10
+Date: Sun, 09 Sep 2018 15:15:35 +0000
+Message-ID: <46426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46425/commits/f18c3c018804d66a33e61a26e89d0a9141b9fa32
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46426
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/dotnet-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+0.7.10 is compatible with 4.18.
 
-diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
-index 3782fc33d6a6..1866e3529691 100644
---- a/pkgs/top-level/dotnet-packages.nix
-+++ b/pkgs/top-level/dotnet-packages.nix
-@@ -895,7 +895,7 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
-        rm -rvf Tools
-     '';
- 
--    xBuildFiles = [ "Src/Newtonsoft.Json.sln" ];
-+    xBuildFiles = [ "Src/Newtonsoft.Json/Newtonsoft.Json.csproj" ];
-     outputFiles = [ "Src/Newtonsoft.Json/bin/Release/Net45/*" ];
- 
-     meta = {
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - nix-build -A stable zfs.nix
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46426
+base-commit: 201ee1975810663b23e54f594d5ca6319e0fbdaf
