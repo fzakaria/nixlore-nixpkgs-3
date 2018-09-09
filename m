@@ -1,15 +1,31 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update issue templates
-Date: Sun, 09 Sep 2018 15:37:04 +0000
-Message-ID: <46430.closed.1536507424@nixpkgs.nixlore.dev>
-In-Reply-To: <46430@nixpkgs.nixlore.dev>
-References: <46430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperscrypt-font: init at 1.1
+Date: Sun, 09 Sep 2018 15:51:50 +0000
+Message-ID: <46198.c419725153@nixpkgs.nixlore.dev>
+In-Reply-To: <46198@nixpkgs.nixlore.dev>
+References: <46198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46430
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46198#issuecomment-419725153
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46198&attempt_id=54b3e17a-3a05-418f-91ef-da77dbf2c652)
+
+Attempted: hyperscrypt-font
+
+Partial log (click to expand)
+```
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 1562k    0 1562k    0     0  5480k      0 --:--:-- --:--:-- --:--:-- 5500k
+Archive:  /build/file
+d7c8bc9029a886755095de92d3509ecb016ce788
+  inflating: /nix/store/77krfl26n88l1irfw2azn9qiykn3phii-hyperscrypt-font-1.1/share/fonts/truetype/HyperScrypt.ttf/HyperScrypt-Stencil_web.ttf
+Archive:  /build/file
+d7c8bc9029a886755095de92d3509ecb016ce788
+  inflating: /nix/store/77krfl26n88l1irfw2azn9qiykn3phii-hyperscrypt-font-1.1/share/fonts/opentype/HyperScrypt.otf/HyperScrypt.otf
+/nix/store/77krfl26n88l1irfw2azn9qiykn3phii-hyperscrypt-font-1.1
+```
