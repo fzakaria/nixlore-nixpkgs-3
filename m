@@ -1,27 +1,31 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lidarr: init at 0.3.1.471
-Date: Sun, 09 Sep 2018 16:47:50 +0000
-Message-ID: <46416.rc216162435@nixpkgs.nixlore.dev>
-In-Reply-To: <46416.rc216161328@nixpkgs.nixlore.dev>
-References: <46416@nixpkgs.nixlore.dev> <46416.rc216161328@nixpkgs.nixlore.dev>
+Date: Sun, 09 Sep 2018 16:59:11 +0000
+Message-ID: <46416.c419729401@nixpkgs.nixlore.dev>
+In-Reply-To: <46416@nixpkgs.nixlore.dev>
+References: <46416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46416#discussion_r216162435
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46416#issuecomment-419729401
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/lidarr.nix b/nixos/modules/services/misc/lidarr.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +      wantedBy = [ "multi-user.target" ];
-> +      preStart = ''
-> +        test -d /var/lib/lidarr/ || {
-> +          echo "Creating lidarr data directory in /var/lib/lidarr/"
-> +          mkdir -p /var/lib/lidarr/
-> +        }
-> +        chown -R lidarr:lidarr /var/lib/lidarr/
-> +        chmod 0700 /var/lib/lidarr/
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46416&attempt_id=75920456-49f2-4349-9565-25f0c9856d15)
 
-@symphorien Oh, didn't know that. I mostly copied the package and service from Sonarr. Pushed with 0770 as mode as suggeste by @bjornfor
+The following builds were skipped because they don't evaluate on aarch64-linux: lidarr
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
