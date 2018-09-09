@@ -1,17 +1,37 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "kliu128" <kliu128@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vim-plugins: rewrite updater
-Date: Sun, 09 Sep 2018 21:57:08 +0000
-Message-ID: <46394.c419747957@nixpkgs.nixlore.dev>
-In-Reply-To: <46394@nixpkgs.nixlore.dev>
-References: <46394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/lizardfs: init module
+Date: Sun, 09 Sep 2018 22:03:28 +0000
+Message-ID: <46446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46394#issuecomment-419747957
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46446
+X-GitHub-Login: kliu128
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How can the `update.py` script itself be accessed? Is it in the repository?
-`git ls-tree 484e180 pkgs/misc/vim-plugins -r | rg 'update.py'` returns 0 results.
-Am I missing something?
+###### Motivation for this change
+
+LizardFS is packaged in NixOS, but there isn't a simple way to configure it, e.g. with chunkservers.
+
+###### Things done
+
+- Allows running multiple chunkservers on one machine
+- CGI server, master server, and metaloggers supported
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46446
+base-commit: 5a0423823f419175c7426e5468cbf20b19e2704a
