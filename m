@@ -1,21 +1,33 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NewtonsoftJson: only build Newtonsoft.Json.csproj
-Date: Sun, 09 Sep 2018 18:15:20 +0000
-Message-ID: <46425.c419734318@nixpkgs.nixlore.dev>
-In-Reply-To: <46425@nixpkgs.nixlore.dev>
-References: <46425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.cozy: Disable on python2
+Date: Sun, 09 Sep 2018 18:18:26 +0000
+Message-ID: <46436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46425#issuecomment-419734318
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46436
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, (*I'm deferring to your knowledge*)
+###### Motivation for this change
+Cozy does not support python2.
 
-@bobvanderlinden there was an aborted PR earlier, #44478, with commit c6323844e96af9932330f68293c66cc3c2de02e9 upgrading this package. Any comments? If this works, and the test suite passes, and dependencies are happy, it may be better to upgrade?
+###### Things done
 
- * * *
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-EDIT: on 18.09, the same amount of success/breakage happens with that update, which imho is good (since the breakage on the other package is seemingly unrelated).
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46436
+base-commit: 9dc661aa72e27fa9fdf38c16976a757626d5dd5f
