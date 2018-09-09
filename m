@@ -1,10 +1,12 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dockerTools: unpin go version
-Date: Sun, 09 Sep 2018 15:23:22 +0000
-Message-ID: <46428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dockerTools: unpin go version
+Date: Sun, 09 Sep 2018 15:23:23 +0000
+Message-ID: <46428.patch.4d8bb9a34aa3@nixpkgs.nixlore.dev>
+In-Reply-To: <46428@nixpkgs.nixlore.dev>
+References: <46428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46428/commits/4d8bb9a34aa3de134133980551b45dc4768f3ddc
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,25 +17,21 @@ latest `go1.11` compiler:
 
 https://github.com/moby/moby/pull/35739
 https://github.com/moby/moby/pull/37358
-
-###### Motivation for this change
-Simplifying the dependencies!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46428
-base-commit: 201ee1975810663b23e54f594d5ca6319e0fbdaf
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cc71d5ec6892..188956719884 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -129,8 +129,7 @@ with pkgs;
+ 
+   digitalbitbox = libsForQt5.callPackage ../applications/misc/digitalbitbox { };
+ 
+-  # go 1.9 pin until https://github.com/moby/moby/pull/35739
+-  dockerTools = callPackage ../build-support/docker { go = go_1_9; };
++  dockerTools = callPackage ../build-support/docker { };
+ 
+   docker_compose = pythonPackages.docker_compose;
+ 
