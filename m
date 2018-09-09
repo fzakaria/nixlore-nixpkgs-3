@@ -1,17 +1,29 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.libusb1: Fix darwin build
-Date: Sun, 09 Sep 2018 20:10:40 +0000
-Message-ID: <46440.c419741577@nixpkgs.nixlore.dev>
-In-Reply-To: <46440@nixpkgs.nixlore.dev>
-References: <46440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] add various elementary thirdparty applications
+Date: Sun, 09 Sep 2018 20:11:56 +0000
+Message-ID: <46365.rc216168827@nixpkgs.nixlore.dev>
+In-Reply-To: <46365.rc216156199@nixpkgs.nixlore.dev>
+References: <46365@nixpkgs.nixlore.dev> <46365.rc216156199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46440#issuecomment-419741577
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46365#discussion_r216168827
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to me this is a flaky test. There is an upstream issue on USBPollerThread having some issues: https://github.com/vpelletier/python-libusb1/issues/16.
-I disabled this specific test.
-@GrahamcOfBorg build python27Packages.libusb1 python36Packages.libusb1
+> diff --git a/pkgs/applications/editors/quilter/default.nix b/pkgs/applications/editors/quilter/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    gnome3.libgee
+> +  ];
+> +
+> +  LIBRARY_PATH = stdenv.lib.makeLibraryPath [ discount ];
+> +
+> +  patches = [
+> +    # Fixes build with vala 0.42
+> +    (fetchpatch {
+
+It has been https://github.com/lainsce/quilter/commit/a58838213cd7f2d33048c7b34b96dc887 and https://github.com/lainsce/quilter/commit/d1800ce830343a1715bc83da3339816554896be5.
+
+(I'll switch to using these commits because at the time I thought it wasn't upstreamed)
