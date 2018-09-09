@@ -1,20 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.28_=E2=86=92_3.30?=
-Date: Sun, 09 Sep 2018 09:31:54 +0000
-Message-ID: <45950.rc216152487@nixpkgs.nixlore.dev>
-In-Reply-To: <45950@nixpkgs.nixlore.dev>
-References: <45950@nixpkgs.nixlore.dev>
+Subject: Re: 18.09 Zero Hydra Failures
+Date: Sun, 09 Sep 2018 09:35:21 +0000
+Message-ID: <45960.c419702838@nixpkgs.nixlore.dev>
+In-Reply-To: <45960@nixpkgs.nixlore.dev>
+References: <45960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45950#discussion_r216152487
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45960#issuecomment-419702838
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
-> @@ -1,10 +1,10 @@
-> -{ buildPythonPackage, fetchurl, stdenv, meson, ninja, pkgconfig, python, pygobject3
-> +{ buildPythonPackage, fetchurl, stdenv, meson, ninja, pkgconfig, python, python3, pygobject3
-
-The `python` here is the Python used for the package set. Does the `python2` build also require `python3`?
+The Haskell `safe-money` package was split into 4.   If we bump the version of `safe-money` all the build failures of `safe-money-*` should be fixed! I don't have a computer at the moment but I thought I'd describe the issue so someone can get another 5 packages building in 18.09 :)
