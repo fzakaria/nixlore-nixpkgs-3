@@ -1,35 +1,32 @@
-From: "mbode" <mbode@users.noreply.github.com>
+From: "Maximilian Bode" <maximilian.bode@tngtech.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.CDDB: fix darwin build
-Date: Sun, 09 Sep 2018 08:15:52 +0000
-Message-ID: <46412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.CDDB: fix darwin build
+Date: Sun, 09 Sep 2018 08:15:53 +0000
+Message-ID: <46412.patch.2cfefa822aae@nixpkgs.nixlore.dev>
+In-Reply-To: <46412@nixpkgs.nixlore.dev>
+References: <46412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46412/commits/2cfefa822aaec6487728476361836126d68758eb
 X-GitHub-Login: mbode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 /cc #45961
-
-###### Motivation for this change
-fix darwin build
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46412
-base-commit: 9082a008d147c69538fedb045aacf34942ea1700
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2eae6212cd4d..e08a394ae433 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1456,6 +1456,8 @@ in {
+ 
+     disabled = !isPy27;
+ 
++    buildInputs = optionals stdenv.isDarwin [ pkgs.darwin.apple_sdk.frameworks.IOKit ];
++
+     src = pkgs.fetchurl {
+       url = "http://cddb-py.sourceforge.net/${name}.tar.gz";
+       sha256 = "098xhd575ibvdx7i3dny3lwi851yxhjg2hn5jbbgrwj833rg5l5w";
