@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperscrypt-font: init at 1.1
-Date: Sun, 09 Sep 2018 15:52:09 +0000
-Message-ID: <46198.c419725170@nixpkgs.nixlore.dev>
-In-Reply-To: <46198@nixpkgs.nixlore.dev>
-References: <46198@nixpkgs.nixlore.dev>
+Subject: Nesting callPackages twice seems to break overrides
+Date: Sun, 09 Sep 2018 15:57:38 +0000
+Message-ID: <46431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46198#issuecomment-419725170
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46431
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46198&attempt_id=ba694478-1391-4f14-9ff0-2f603120d3ca)
+I encountered this in the only instance I've seen of this problem yesterday. It's in `master` right now but I'll probably be removing the nestedness soon so here's a commit where this works: 667e54bdb094dc34e3d4528fba0a0d484a8fd673.
 
-Attempted: hyperscrypt-font
+Now:
+https://github.com/NixOS/nixpkgs/blob/667e54bdb094dc34e3d4528fba0a0d484a8fd673/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix#L1-L4
 
-Partial log (click to expand)
+The function clearly accepts a `python` argument. Now fire up `nix repl` and try it out:
+
 ```
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100 1562k  100 1562k    0     0  5984k      0 --:--:-- --:--:-- --:--:-- 5984k
-Archive:  /build/file
-d7c8bc9029a886755095de92d3509ecb016ce788
-  inflating: /nix/store/77krfl26n88l1irfw2azn9qiykn3phii-hyperscrypt-font-1.1/share/fonts/truetype/HyperScrypt.ttf/HyperScrypt-Stencil_web.ttf
-Archive:  /build/file
-d7c8bc9029a886755095de92d3509ecb016ce788
-  inflating: /nix/store/77krfl26n88l1irfw2azn9qiykn3phii-hyperscrypt-font-1.1/share/fonts/opentype/HyperScrypt.otf/HyperScrypt.otf
-/nix/store/77krfl26n88l1irfw2azn9qiykn3phii-hyperscrypt-font-1.1
+$ git rev-parse HEAD
+667e54bdb094dc34e3d4528fba0a0d484a8fd673
+$ nix repl .
+Welcome to Nix version 2.0.4. Type :? for help.
+
+Loading '.'...
+Added 9393 variables.
+
+nix-repl> darwin.swift-corelibs.corefoundation.override { python = python; }
+error: anonymous function at nixpkgs/pkgs/os-specific/darwin/swift-corelibs/default.nix:1:1 called with unexpected argument 'python', at nixpkgs/lib/customisation.nix:124:65
 ```
+
+Note that it appears to be trying to pass the `python` into the middle layer, not the actual derivation. I haven't had a chance to debug yet but I wanted to record this so we don't forget about it.
+
+cc @matthewbauer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46431
