@@ -1,38 +1,32 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nesting callPackages twice seems to break overrides
-Date: Sun, 09 Sep 2018 15:57:38 +0000
-Message-ID: <46431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lidarr: init at 0.3.1.471
+Date: Sun, 09 Sep 2018 15:59:38 +0000
+Message-ID: <46416.rc216161328@nixpkgs.nixlore.dev>
+In-Reply-To: <46416.patch.1ba5e233879f@nixpkgs.nixlore.dev>
+References: <46416@nixpkgs.nixlore.dev> <46416.patch.1ba5e233879f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46431
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46416#discussion_r216161328
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I encountered this in the only instance I've seen of this problem yesterday. It's in `master` right now but I'll probably be removing the nestedness soon so here's a commit where this works: 667e54bdb094dc34e3d4528fba0a0d484a8fd673.
+> diff --git a/nixos/modules/services/misc/lidarr.nix b/nixos/modules/services/misc/lidarr.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +      wantedBy = [ "multi-user.target" ];
+> +      preStart = ''
+> +        test -d /var/lib/lidarr/ || {
+> +          echo "Creating lidarr data directory in /var/lib/lidarr/"
+> +          mkdir -p /var/lib/lidarr/
+> +        }
+> +        chown -R lidarr:lidarr /var/lib/lidarr/
+> +        chmod 0700 /var/lib/lidarr/
 
-Now:
-https://github.com/NixOS/nixpkgs/blob/667e54bdb094dc34e3d4528fba0a0d484a8fd673/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix#L1-L4
-
-The function clearly accepts a `python` argument. Now fire up `nix repl` and try it out:
-
+Alternatively you can use 
 ```
-$ git rev-parse HEAD
-667e54bdb094dc34e3d4528fba0a0d484a8fd673
-$ nix repl .
-Welcome to Nix version 2.0.4. Type :? for help.
-
-Loading '.'...
-Added 9393 variables.
-
-nix-repl> darwin.swift-corelibs.corefoundation.override { python = python; }
-error: anonymous function at nixpkgs/pkgs/os-specific/darwin/swift-corelibs/default.nix:1:1 called with unexpected argument 'python', at nixpkgs/lib/customisation.nix:124:65
+serviceConfig.StateDirectory=lidarr";
+serviceConfig.StateDirectoryMode="0700";
 ```
-
-Note that it appears to be trying to pass the `python` into the middle layer, not the actual derivation. I haven't had a chance to debug yet but I wanted to record this so we don't forget about it.
-
-cc @matthewbauer
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/46431
+see `man systemd.exec`
