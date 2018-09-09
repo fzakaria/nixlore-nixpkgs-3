@@ -1,42 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zsh-56: patch upstream process fix
-Date: Sun, 09 Sep 2018 22:59:58 +0000
-Message-ID: <46452.patch.2943e1cb768e@nixpkgs.nixlore.dev>
-In-Reply-To: <46452@nixpkgs.nixlore.dev>
-References: <46452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: port musl patch to new version
+Date: Sun, 09 Sep 2018 23:01:16 +0000
+Message-ID: <46449.c419751449@nixpkgs.nixlore.dev>
+In-Reply-To: <46449@nixpkgs.nixlore.dev>
+References: <46449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46452/commits/2943e1cb768e2493fb54cd14d1825a87fa28e112
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46449#issuecomment-419751449
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46449&attempt_id=b427d272-9dc6-452b-ab6f-35a305f9e9d1)
 
-diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
-index fb7d887bfe1f..c47e953df80e 100644
---- a/pkgs/shells/zsh/default.nix
-+++ b/pkgs/shells/zsh/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, ncurses, pcre }:
-+{ stdenv, fetchurl, fetchpatch, ncurses, pcre }:
- 
- let
-   version = "5.6";
-@@ -18,6 +18,13 @@ stdenv.mkDerivation {
-     sha256 = "1vik7s3q5hvazvgw4jm4b90qlk6zcry0s314xw1liarspkd721g3";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = https://github.com/zsh-users/zsh/commit/0d5275c6b94e798e813092f37bd40429bd9b0f8b.patch;
-+      sha256 = "0jair5rymyfhikzymyw8c070fyb5p7gsjxcqysmkq8q99d3g75r9";
-+      excludes = [ "ChangeLog" ];
-+    })
-+  ];
-   postPatch = ''
-     sed -i -e 's,#include "builtin.pro",\0\n#include <math.h>,' Src/builtin.c
-   '';
+Attempted: qemu
+
+Partial log (click to expand)
+```
+copying path '/nix/store/mbvaa8kr2xmdin4gwls388ga98rgjgbz-dbus-1.12.10' from 'https://nix-cache.s3.amazonaws.com'...
+copying path '/nix/store/0wzaa8zmzxk83ab5qzm2pyfkafrv44lp-vde2-2.3.2' from 'https://nix-cache.s3.amazonaws.com'...
+copying path '/nix/store/fg8id30dbzdlch72hdyfvrvayi6s0f7y-at-spi2-core-2.28.0' from 'https://nix-cache.s3.amazonaws.com'...
+copying path '/nix/store/ss47qbpppj7vn9wbxaapfq8afb5hzm8r-virglrenderer-0.6.0' from 'https://nix-cache.s3.amazonaws.com'...
+copying path '/nix/store/1sy9zyrc65qkbsxx1vvn72a13g0k74bc-at-spi2-atk-2.26.2' from 'https://nix-cache.s3.amazonaws.com'...
+copying path '/nix/store/wqny4vvjxzx5dgvn7vbajp303f0ldkp2-gtk+3-3.22.30' from 'https://nix-cache.s3.amazonaws.com'...
+copying path '/nix/store/vqrdx0mi20l1h1kabgvrclrdc2s96kjk-gtk+3-3.22.30-dev' from 'https://nix-cache.s3.amazonaws.com'...
+copying path '/nix/store/78bwb7igrkkmx95sn7haaifh43hpv03x-vte-0.52.2' from 'https://nix-cache.s3.amazonaws.com'...
+copying path '/nix/store/xgv0nnx2ypsa6m139fchkpyahfd3z28w-qemu-3.0.0' from 'https://nix-cache.s3.amazonaws.com'...
+/nix/store/xgv0nnx2ypsa6m139fchkpyahfd3z28w-qemu-3.0.0
+```
