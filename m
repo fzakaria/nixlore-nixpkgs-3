@@ -1,46 +1,31 @@
-From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] castxml: Fix build
-Date: Sun, 09 Sep 2018 19:36:31 +0000
-Message-ID: <46442.patch.1ab5ef664ef9@nixpkgs.nixlore.dev>
-In-Reply-To: <46442@nixpkgs.nixlore.dev>
-References: <46442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.flask_ldap_login: Fix build
+Date: Sun, 09 Sep 2018 19:36:54 +0000
+Message-ID: <46438.c419739441@nixpkgs.nixlore.dev>
+In-Reply-To: <46438@nixpkgs.nixlore.dev>
+References: <46438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46442/commits/1ab5ef664ef95a6df0ee7360577da58231a06b12
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46438#issuecomment-419739441
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/castxml/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46438&attempt_id=dcef1545-4116-4c2d-af3c-5b66434f3d97)
 
-diff --git a/pkgs/development/tools/castxml/default.nix b/pkgs/development/tools/castxml/default.nix
-index 603b155ee4f9..aea94633bae3 100644
---- a/pkgs/development/tools/castxml/default.nix
-+++ b/pkgs/development/tools/castxml/default.nix
-@@ -17,6 +17,11 @@ stdenv.mkDerivation rec {
-     sha256 = "1hjh8ihjyp1m2jb5yypp5c45bpbz8k004f4p1cjw4gc7pxhjacdj";
-   };
- 
-+  cmakeFlags = [
-+    "-DCLANG_RESOURCE_DIR=${llvmPackages.clang-unwrapped}"
-+    "-DSPHINX_MAN=${if withMan then "ON" else "OFF"}"
-+  ];
-+
-   buildInputs = [
-     cmake
-     llvmPackages.clang-unwrapped
-@@ -25,11 +30,6 @@ stdenv.mkDerivation rec {
- 
-   propagatedbuildInputs = [ llvmPackages.libclang ];
- 
--  preConfigure = ''
--    cmakeFlagsArray+=(
--     ${if withMan then "-DSPHINX_MAN=ON" else ""}
--  )'';
--
-   # 97% tests passed, 96 tests failed out of 2866
-   # mostly because it checks command line and nix append -isystem and all
-   doCheck=false;
+Attempted: python36Packages.flask_ldap_login, python27Packages.flask_ldap_login
+
+Partial log (click to expand)
+```
+-------------------- >> begin captured logging << --------------------
+flask_ldap_login: DEBUG: Connecting to ldap server ldap://127.0.0.1
+--------------------- >> end captured logging << ---------------------
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.280s
+
+FAILED (errors=5)
+builder for '/nix/store/jfpzi8dfp3vzff3p9y3vij60x8bkfjji-python3.6-flask-ldap-login-0.3.4.drv' failed with exit code 1
+error: build of '/nix/store/jfpzi8dfp3vzff3p9y3vij60x8bkfjji-python3.6-flask-ldap-login-0.3.4.drv' failed
+```
