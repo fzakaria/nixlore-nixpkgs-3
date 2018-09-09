@@ -1,27 +1,15 @@
-From: "nikivdev" <nikivdev@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] watchexec: darwin support
-Date: Sun, 09 Sep 2018 19:20:14 +0000
-Message-ID: <46313.rc216167206@nixpkgs.nixlore.dev>
-In-Reply-To: <46313.rc216015586@nixpkgs.nixlore.dev>
-References: <46313@nixpkgs.nixlore.dev> <46313.rc216015586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osinfo-db: 20180531 -> 20180903
+Date: Sun, 09 Sep 2018 19:23:21 +0000
+Message-ID: <46218.c419738597@nixpkgs.nixlore.dev>
+In-Reply-To: <46218@nixpkgs.nixlore.dev>
+References: <46218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46313#discussion_r216167206
-X-GitHub-Login: nikivdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46218#issuecomment-419738597
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/watchexec/default.nix b/pkgs/tools/misc/watchexec/default.nix
-> @@ -1,23 +1,30 @@
-> [...]
->    name = "watchexec-${version}";
-> -  version = "1.9.0";
-> +  version = "1.8.6";
-> +  buildInputs = stdenv.lib.optional stdenv.isDarwin [ CoreServices ];
-> +
-> +  preConfigure = ''
-> +    export NIX_LDFLAGS="-F${CoreFoundation}/Library/Frameworks -framework CoreFoundation $NIX_LDFLAGS"
-> +  '';
-
-Fixed.
+Applied to master (88cf02421bcf92e3e67a065b261abaa3ac78353a).
