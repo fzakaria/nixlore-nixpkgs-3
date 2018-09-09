@@ -1,20 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vkquake: fix build
-Date: Sun, 09 Sep 2018 14:49:06 +0000
-Message-ID: <46391.c419720954@nixpkgs.nixlore.dev>
-In-Reply-To: <46391@nixpkgs.nixlore.dev>
-References: <46391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bunny: 1.1 -> 1.2
+Date: Sun, 09 Sep 2018 14:49:30 +0000
+Message-ID: <46384.merged.1536504570@nixpkgs.nixlore.dev>
+In-Reply-To: <46384@nixpkgs.nixlore.dev>
+References: <46384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46391#issuecomment-419720954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46384
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport:
-
-[detached HEAD 3dc8898536a] vkquake: fix build
- Author: Tad Fisher <tadfisher@gmail.com>
- Date: Sat Sep 8 13:13:23 2018 -0700
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Merged into master as bd176a040027a0b5f338fd5bac4667a551e4566f.
