@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lidarr: init at 0.3.1.471
-Date: Sun, 09 Sep 2018 16:37:18 +0000
-Message-ID: <46416.rc216162222@nixpkgs.nixlore.dev>
+Date: Sun, 09 Sep 2018 16:47:50 +0000
+Message-ID: <46416.rc216162435@nixpkgs.nixlore.dev>
 In-Reply-To: <46416.rc216161328@nixpkgs.nixlore.dev>
 References: <46416@nixpkgs.nixlore.dev> <46416.rc216161328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46416#discussion_r216162222
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46416#discussion_r216162435
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        chown -R lidarr:lidarr /var/lib/lidarr/
 > +        chmod 0700 /var/lib/lidarr/
 
-Isn't mode 770 better, so that users in the "lidarr" group also have access?
+@symphorien Oh, didn't know that. I mostly copied the package and service from Sonarr. Pushed with 0770 as mode as suggeste by @bjornfor
