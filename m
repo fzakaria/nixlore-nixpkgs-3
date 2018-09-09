@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python urllib3 build cripples metadata
-Date: Sun, 09 Sep 2018 06:16:12 +0000
-Message-ID: <46318.c419693650@nixpkgs.nixlore.dev>
-In-Reply-To: <46318@nixpkgs.nixlore.dev>
-References: <46318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 68.0.3440.75 -> 69.0.3497.81 (18.03 backport)
+Date: Sun, 09 Sep 2018 07:01:10 +0000
+Message-ID: <46389.merged.1536476470@nixpkgs.nixlore.dev>
+In-Reply-To: <46389@nixpkgs.nixlore.dev>
+References: <46389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46318#issuecomment-419693650
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46389
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're not doing anything special in our build process regarding this, so if there's a bug, then it's most likely in `setuptools` or `wheel` during `bdist_wheel`.
+Merged into release-18.03 as 36005e5edf5ac8b59df69b42fccb45779358d4a3.
