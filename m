@@ -1,31 +1,41 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kodiPlugins: add YATP, drop exodus
-Date: Sun, 09 Sep 2018 00:37:58 +0000
-Message-ID: <46403.c419682300@nixpkgs.nixlore.dev>
-In-Reply-To: <46403@nixpkgs.nixlore.dev>
-References: <46403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix idris gcc builds on darwin and disable broken package
+Date: Sun, 09 Sep 2018 02:55:15 +0000
+Message-ID: <46410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46403#issuecomment-419682300
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46410
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46403&attempt_id=2a3e89e9-e82c-4941-ab54-7a4c2d79d41c)
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/45960
 
-Attempted: kodiPlugins.simpleplugin, kodiPlugins.yatp
+The `lens` package is really weird: It succeeds on linux without problems, but fails on darwin with [an error that indicates a missing standard library constructor](https://hydra.nixos.org/build/80235644/nixlog/1/tail). I therefore marked it as broken on darwin.
 
-Partial log (click to expand)
-```
-no configure script, doing nothing
-building
-no Makefile, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/di7pwx7k9d56ir6hss8w6r9p6yk6x9sr-kodi-plugin-yatp-3.3.2
-patching script interpreter paths in /nix/store/di7pwx7k9d56ir6hss8w6r9p6yk6x9sr-kodi-plugin-yatp-3.3.2
-checking for references to /build in /nix/store/di7pwx7k9d56ir6hss8w6r9p6yk6x9sr-kodi-plugin-yatp-3.3.2...
-/nix/store/pqmg5zj65iww13qmzjmi0scvy92d5sg0-kodi-plugin-simpleplugin-2.3.2
-/nix/store/di7pwx7k9d56ir6hss8w6r9p6yk6x9sr-kodi-plugin-yatp-3.3.2
-```
+The other change this PR has is to use `gccStdenv` to build all idris packages instead of the normal stdenv. This is because of [such errors](https://hydra.nixos.org/build/80313988/nixlog/1/tail), both the clang warnings and the gcc missing error. Since gcc seems to be the standard to use in a Makefile for idris packages, it makes sense to use `gccStdenv` here I think.
+
+This fixes the build for `curses`, `eternal` and `mhd` on darwin
+
+Ping @mpickering @brainrape
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46410
+base-commit: 9082a008d147c69538fedb045aacf34942ea1700
