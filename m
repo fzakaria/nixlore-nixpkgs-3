@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: 13.0.6 -> 14.0.0
-Date: Sun, 09 Sep 2018 11:12:53 +0000
-Message-ID: <46408.c419708646@nixpkgs.nixlore.dev>
-In-Reply-To: <46408@nixpkgs.nixlore.dev>
-References: <46408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kodiPlugins: add YATP, drop exodus
+Date: Sun, 09 Sep 2018 11:13:14 +0000
+Message-ID: <46403.c419708663@nixpkgs.nixlore.dev>
+In-Reply-To: <46403@nixpkgs.nixlore.dev>
+References: <46403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46408#issuecomment-419708646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46403#issuecomment-419708663
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46408&attempt_id=946d96ad-ff7a-4b98-aee2-bcef68d53ece)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46403&attempt_id=b2b446e1-2f63-4435-84fd-940aa26e3ee4)
 
-Attempted: nextcloud
+Attempted: kodiPlugins.simpleplugin, kodiPlugins.yatp
 
 Partial log (click to expand)
 ```
+no configure script, doing nothing
 building
 no Makefile, doing nothing
 installing
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/65q3a6l8gr3zh49s1yq5xbvfriwv7gpy-nextcloud-14.0.0
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/65q3a6l8gr3zh49s1yq5xbvfriwv7gpy-nextcloud-14.0.0/lib
-patching script interpreter paths in /nix/store/65q3a6l8gr3zh49s1yq5xbvfriwv7gpy-nextcloud-14.0.0
-checking for references to /build in /nix/store/65q3a6l8gr3zh49s1yq5xbvfriwv7gpy-nextcloud-14.0.0...
-/nix/store/65q3a6l8gr3zh49s1yq5xbvfriwv7gpy-nextcloud-14.0.0
+shrinking RPATHs of ELF executables and libraries in /nix/store/3pvz9s1ksqg5jf7avfgms7y0ipd1q9h3-kodi-plugin-yatp-3.3.2
+patching script interpreter paths in /nix/store/3pvz9s1ksqg5jf7avfgms7y0ipd1q9h3-kodi-plugin-yatp-3.3.2
+checking for references to /build in /nix/store/3pvz9s1ksqg5jf7avfgms7y0ipd1q9h3-kodi-plugin-yatp-3.3.2...
+/nix/store/bvnbh70qlxdjhp2dafj69zn8c36zzh1h-kodi-plugin-simpleplugin-2.3.2
+/nix/store/3pvz9s1ksqg5jf7avfgms7y0ipd1q9h3-kodi-plugin-yatp-3.3.2
 ```
