@@ -1,31 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vkquake: fix build
-Date: Sun, 09 Sep 2018 14:09:24 +0000
-Message-ID: <46391.c419718499@nixpkgs.nixlore.dev>
+Date: Sun, 09 Sep 2018 14:09:35 +0000
+Message-ID: <46391.c419718510@nixpkgs.nixlore.dev>
 In-Reply-To: <46391@nixpkgs.nixlore.dev>
 References: <46391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46391#issuecomment-419718499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46391#issuecomment-419718510
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46391&attempt_id=7b594826-20dd-4ca0-accc-e18b08c22134)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46391&attempt_id=fae316de-63f3-4bda-9d14-bd50b4b55598)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: vkquake
+Attempted: vkquake
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+/nix/store/3bbnq39197w4a674vczv5ksjfp1r44qd-vkquake-1.00.0
 ```
