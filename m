@@ -1,20 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgit: use full path of groff in man2html
-Date: Sun, 09 Sep 2018 12:57:21 +0000
-Message-ID: <46418.c419714196@nixpkgs.nixlore.dev>
-In-Reply-To: <46418@nixpkgs.nixlore.dev>
-References: <46418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix.perl-bindings: Fix build in 18.09
+Date: Sun, 09 Sep 2018 12:58:54 +0000
+Message-ID: <46419.c419714287@nixpkgs.nixlore.dev>
+In-Reply-To: <46419@nixpkgs.nixlore.dev>
+References: <46419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46418#issuecomment-419714196
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46419#issuecomment-419714287
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-18.09:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46419&attempt_id=33230612-7449-4289-b940-6435e900bc24)
 
-[detached HEAD 7d404b91030] cgit: use full path of groff in man2html
- Author: Daniël de Kok <me@danieldk.eu>
- Date: Sun Sep 9 14:37:30 2018 +0200
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Attempted: hydra
+
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/build/source'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/9p2q9xsa6hzjg2sh50dck5px33lrvryn-hydra-2018-08-07
+shrinking /nix/store/9p2q9xsa6hzjg2sh50dck5px33lrvryn-hydra-2018-08-07/bin/hydra-eval-jobs
+shrinking /nix/store/9p2q9xsa6hzjg2sh50dck5px33lrvryn-hydra-2018-08-07/bin/hydra-evaluator
+shrinking /nix/store/9p2q9xsa6hzjg2sh50dck5px33lrvryn-hydra-2018-08-07/bin/hydra-queue-runner
+patching script interpreter paths in /nix/store/9p2q9xsa6hzjg2sh50dck5px33lrvryn-hydra-2018-08-07
+checking for references to /build in /nix/store/9p2q9xsa6hzjg2sh50dck5px33lrvryn-hydra-2018-08-07...
+finalPhase
+build time elapsed:  0m0.736s 0m0.695s 1m45.436s 0m10.303s
+```
