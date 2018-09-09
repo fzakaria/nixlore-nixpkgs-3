@@ -1,27 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.CDDB: fix darwin build
-Date: Sun, 09 Sep 2018 10:09:40 +0000
-Message-ID: <46412.c419704483@nixpkgs.nixlore.dev>
+Date: Sun, 09 Sep 2018 10:09:48 +0000
+Message-ID: <46412.c419704488@nixpkgs.nixlore.dev>
 In-Reply-To: <46412@nixpkgs.nixlore.dev>
 References: <46412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46412#issuecomment-419704483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46412#issuecomment-419704488
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46412&attempt_id=24a9c616-4f98-4ac7-bbb7-78da3cd13d17)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46412&attempt_id=cdc7dae3-be7a-4f68-8e3c-472f08ed72be)
 
 Attempted: python27Packages.CDDB
 
 Partial log (click to expand)
 ```
-these paths will be fetched (0.82 MiB download, 1.00 MiB unpacked):
-  /nix/store/na61qmyadmxkkhfyk7cyyib7f8cm8ys1-python2.7-CDDB-1.4
-  /nix/store/w2cdqjbjcz7334a547pjxc0jwhq27nc4-python2.7-setuptools-40.2.0
-copying path '/nix/store/w2cdqjbjcz7334a547pjxc0jwhq27nc4-python2.7-setuptools-40.2.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/na61qmyadmxkkhfyk7cyyib7f8cm8ys1-python2.7-CDDB-1.4' from 'https://cache.nixos.org'...
-/nix/store/na61qmyadmxkkhfyk7cyyib7f8cm8ys1-python2.7-CDDB-1.4
+reading manifest file 'CDDB.egg-info/SOURCES.txt'
+writing manifest file 'CDDB.egg-info/SOURCES.txt'
+running build_ext
+copying build/lib.macosx-10.10-x86_64-2.7/cdrom.so ->
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/f1m2c8px346j74ifazf2y8jrw977mn8m-python2.7-CDDB-1.4
 ```
