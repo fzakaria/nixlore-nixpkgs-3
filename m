@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: 13.0.5 -> 13.0.6
-Date: Sun, 09 Sep 2018 11:32:34 +0000
-Message-ID: <46236.c419709553@nixpkgs.nixlore.dev>
-In-Reply-To: <46236@nixpkgs.nixlore.dev>
-References: <46236@nixpkgs.nixlore.dev>
+Subject: Re: Impossible to easily upgrade NixOS from <=17.09 to 18.09
+Date: Sun, 09 Sep 2018 12:12:34 +0000
+Message-ID: <46387.c419711845@nixpkgs.nixlore.dev>
+In-Reply-To: <46387@nixpkgs.nixlore.dev>
+References: <46387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46236#issuecomment-419709553
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46387#issuecomment-419711845
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46236&attempt_id=25d8121c-cd98-4a53-bd70-bd2356ca98a3)
+As far as I recall, it is also not possible to upgrade to 18.03 from 17.03 without going though 17.09 first, since the Nix 1.11 in 17.03 is too old to evaluate 18.03, so this isn't a completely unusual situation.
 
-Attempted: nextcloud
-
-Partial log (click to expand)
-```
-building
-no Makefile, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/4z3cddjx3nl681wdcw8d9d4av8q3i64w-nextcloud-13.0.6
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4z3cddjx3nl681wdcw8d9d4av8q3i64w-nextcloud-13.0.6/lib
-patching script interpreter paths in /nix/store/4z3cddjx3nl681wdcw8d9d4av8q3i64w-nextcloud-13.0.6
-checking for references to /build in /nix/store/4z3cddjx3nl681wdcw8d9d4av8q3i64w-nextcloud-13.0.6...
-/nix/store/4z3cddjx3nl681wdcw8d9d4av8q3i64w-nextcloud-13.0.6
-```
+I do agree that it's nice to facilitate a good upgrade path for people who still use unsupported versions of NixOS.
