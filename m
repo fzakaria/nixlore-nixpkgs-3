@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-airflow: init at 1.9.0
-Date: Sun, 09 Sep 2018 20:55:22 +0000
-Message-ID: <44028.r153592909@nixpkgs.nixlore.dev>
-In-Reply-To: <44028@nixpkgs.nixlore.dev>
-References: <44028@nixpkgs.nixlore.dev>
+Subject: Re: Fully static Haskell executables - overview issue
+Date: Sun, 09 Sep 2018 23:19:30 +0000
+Message-ID: <43795.c419752486@nixpkgs.nixlore.dev>
+In-Reply-To: <43795@nixpkgs.nixlore.dev>
+References: <43795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44028#pullrequestreview-153592909
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-419752486
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please resolve merge conflict so we can try building it.
+@fosskers You need to get it on [Stackage](https://www.stackage.org/) for it to be imported autmatically with the next Stackage-to-nixpkgs import.
