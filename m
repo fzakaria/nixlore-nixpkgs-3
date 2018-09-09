@@ -1,31 +1,30 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spidermonkey_52: don't use jemalloc w/musl
-Date: Sun, 09 Sep 2018 22:51:19 +0000
-Message-ID: <46450.patch.8d2cd63c1be1@nixpkgs.nixlore.dev>
-In-Reply-To: <46450@nixpkgs.nixlore.dev>
-References: <46450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxshmfence: 1.2 -> 1.3 fixes memfd_create usage w/musl
+Date: Sun, 09 Sep 2018 22:52:43 +0000
+Message-ID: <46451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46450/commits/8d2cd63c1be113622ab80b2fa5f598c3996ed995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46451
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/spidermonkey/52.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I think needed for newer glibc versions as well, FWIW.
 
-diff --git a/pkgs/development/interpreters/spidermonkey/52.nix b/pkgs/development/interpreters/spidermonkey/52.nix
-index ecbb1abb40ca..7c6844fdec09 100644
---- a/pkgs/development/interpreters/spidermonkey/52.nix
-+++ b/pkgs/development/interpreters/spidermonkey/52.nix
-@@ -45,7 +45,7 @@ in stdenv.mkDerivation rec {
-     "--with-intl-api"
-     "--enable-readline"
-     "--enable-shared-js"
--  ];
-+  ] ++ stdenv.lib.optional stdenv.hostPlatform.isMusl "--disable-jemalloc";
- 
-   enableParallelBuilding = true;
- 
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46451
+base-commit: 4278319a775eb2547e71737ebe8bf4bc5fe61ed4
