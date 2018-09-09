@@ -1,17 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-warp: init at 2017.12.1
-Date: Sun, 09 Sep 2018 03:53:11 +0000
-Message-ID: <32998.r153570564@nixpkgs.nixlore.dev>
-In-Reply-To: <32998@nixpkgs.nixlore.dev>
-References: <32998@nixpkgs.nixlore.dev>
+Subject: Re: Horizontal lines displayed in Konsole
+Date: Sun, 09 Sep 2018 16:56:58 +0000
+Message-ID: <32889.c419729278@nixpkgs.nixlore.dev>
+In-Reply-To: <32889@nixpkgs.nixlore.dev>
+References: <32889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32998#pullrequestreview-153570564
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32889#issuecomment-419729278
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+For the reference, to work around this, set Scale to 1 in System settings > Display and monitor > Displays > Scale display, and set `services.xserver.dpi` or System settings > Fonts > Fonts > Force fonts DPI to your real or desired DPI.
 
-Please simplify the expression as mentioned in other comments, and fix maintainers entry to make it able to be merged.
+When this DPI is much larger than 100, LibreOffice overscales everything, and the workaround for that is to launch it with DPI set to 96.
