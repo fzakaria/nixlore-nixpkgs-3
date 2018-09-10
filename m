@@ -1,31 +1,52 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ZHF 18.09: fix crypsetup build with python enabled.
-Date: Mon, 10 Sep 2018 09:17:56 +0000
-Message-ID: <46468.c419845576@nixpkgs.nixlore.dev>
-In-Reply-To: <46468@nixpkgs.nixlore.dev>
-References: <46468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonmagick: fix build
+Date: Mon, 10 Sep 2018 09:20:55 +0000
+Message-ID: <46469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46468#issuecomment-419845576
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46469
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46468&attempt_id=1b1baef9-3527-4f3a-b1d0-e9b5f36c0c42)
+###### Motivation for this change
 
-Attempted: cryptsetup, pythonPackages.blivet
+The original build broke with the following linker issue:
+```
+  CXXLD    _PythonMagick.la
+/nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/ld: cannot find -l-L/nix/store/4gh6ynzsd5ndx37hmkl62xa8z30k43y1-imagemagick-6.9.9-34/lib
+collect2: error: ld returned 1 exit status
+```
+This happens since `BOOST_PYTHON_LIB` wasn't set properly, however
+`_PythonMagick.la` was linked with `-l$(BOOST_PYTHON_LIB)
+$(MAGICK_LIBS)`. With an empty `BOOST_PYTHON_LIB` the linker got
+confused.
 
-Partial log (click to expand)
-```
-Successfully installed blivet-0.67
-/build/source
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/dqcliqfcfr5qrbjds1wy1wi9fg37i06k-python2.7-blivet-0.67
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/dqcliqfcfr5qrbjds1wy1wi9fg37i06k-python2.7-blivet-0.67/lib
-patching script interpreter paths in /nix/store/dqcliqfcfr5qrbjds1wy1wi9fg37i06k-python2.7-blivet-0.67
-checking for references to /build in /nix/store/dqcliqfcfr5qrbjds1wy1wi9fg37i06k-python2.7-blivet-0.67...
-/nix/store/5k51kz7kqbw5y2j890lk7ph9lkbnhxk9-cryptsetup-2.0.4
-/nix/store/dqcliqfcfr5qrbjds1wy1wi9fg37i06k-python2.7-blivet-0.67
-```
+To work around this, the `boost` library directory needs to be specified
+explicitly. To ensure that the changes take effect, the original
+`configure` script shipped with `$src` needs to be removed and recreated
+using the `autoreconfHook`.
+
+Additionally the `imagemagick` license (https://spdx.org/licenses/ImageMagick.html)
+needs to be added to `lib/licenses.nix` to document the proper license
+of `pythonmagick` in the meta section.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46469
+base-commit: e5b904818b656a596a541ee9f6ac694c8bda2476
