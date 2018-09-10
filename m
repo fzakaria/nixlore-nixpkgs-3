@@ -1,15 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "RodrigoHache" <RodrigoHache@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] dwarf-fortress: Refactor, round 2: let the user pick which version of the lazy pack to install
-Date: Sun, 09 Sep 2018 18:27:13 +0000
-Message-ID: <43470.merged.1536517633@nixpkgs.nixlore.dev>
-In-Reply-To: <43470@nixpkgs.nixlore.dev>
-References: <43470@nixpkgs.nixlore.dev>
+Subject: Re: mendeley 1.19.1 crash
+Date: Mon, 10 Sep 2018 15:02:42 +0000
+Message-ID: <43461.c419945701@nixpkgs.nixlore.dev>
+In-Reply-To: <43461@nixpkgs.nixlore.dev>
+References: <43461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43470
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43461#issuecomment-419945701
+X-GitHub-Login: RodrigoHache
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4db8a903a0c84c5a55db0eb266d43b0b692533a.
+I can confirm :(.
+Folks over on Arch seem to be experiencing this too, 
+Tried using the 1.19.2 beta as well, no results
