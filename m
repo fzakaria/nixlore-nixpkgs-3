@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] govendor: init at 1.0.9
-Date: Mon, 10 Sep 2018 14:42:37 +0000
-Message-ID: <46485.c419938318@nixpkgs.nixlore.dev>
-In-Reply-To: <46485@nixpkgs.nixlore.dev>
-References: <46485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spidermonkey_52: don't use jemalloc w/musl
+Date: Mon, 10 Sep 2018 14:45:11 +0000
+Message-ID: <46450.c419939282@nixpkgs.nixlore.dev>
+In-Reply-To: <46450@nixpkgs.nixlore.dev>
+References: <46450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46485#issuecomment-419938318
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46450#issuecomment-419939282
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46485&attempt_id=74f1faa5-f157-48a1-9ac2-d059a5ea0b06)
+Quick follow-up in terms of Nixpkgs and jemalloc+musl:
 
-Attempted: govendor
+* jemalloc 4.5.0 seems to work w/musl 1.1.20 (and 1.1.19)
+* jemalloc 5.x does not work with musl 1.1.20 but seems to work with musl 1.1.19
+* spidermonkey52 doesn't build against 1.1.20 or 1.1.19 as-is (sys/sysctl.h issue).
 
-Partial log (click to expand)
-```
-find: '/nix/store/prwfpp7rvmg4kvv018pfjm8fg8iccnqc-govendor-1.0.9': No such file or directory
-find: '/nix/store/prwfpp7rvmg4kvv018pfjm8fg8iccnqc-govendor-1.0.9': No such file or directory
-find: '/nix/store/prwfpp7rvmg4kvv018pfjm8fg8iccnqc-govendor-1.0.9': No such file or directory
-find: '/nix/store/prwfpp7rvmg4kvv018pfjm8fg8iccnqc-govendor-1.0.9': No such file or directory
-find: '/nix/store/prwfpp7rvmg4kvv018pfjm8fg8iccnqc-govendor-1.0.9': No such file or directory
-find: '/nix/store/prwfpp7rvmg4kvv018pfjm8fg8iccnqc-govendor-1.0.9': No such file or directory
-find: '/nix/store/prwfpp7rvmg4kvv018pfjm8fg8iccnqc-govendor-1.0.9': No such file or directory
-find: '/nix/store/prwfpp7rvmg4kvv018pfjm8fg8iccnqc-govendor-1.0.9': No such file or directory
-find: '/nix/store/prwfpp7rvmg4kvv018pfjm8fg8iccnqc-govendor-1.0.9': No such file or directory
-/nix/store/rwj8m5aya60jy3cv7w98kn23mln6n525-govendor-1.0.9-bin
-```
+Where by jemalloc "working" I mean "jemalloc tests pass".
