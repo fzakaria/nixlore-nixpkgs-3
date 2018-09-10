@@ -1,36 +1,40 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/21] polygraph: add license
-Date: Mon, 10 Sep 2018 20:17:59 +0000
-Message-ID: <46497.patch.d2b062760dc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/21] polysh: add license
+Date: Mon, 10 Sep 2018 20:18:00 +0000
+Message-ID: <46497.patch.44d84db9409d@nixpkgs.nixlore.dev>
 In-Reply-To: <46497@nixpkgs.nixlore.dev>
 References: <46497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46497/commits/d2b062760dc390ee02a2a311e762fef0a88d6885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46497/commits/44d84db9409de4215d53fd7912b7eb6d9c1b9a40
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/polygraph/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/tools/networking/polysh/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/polygraph/default.nix b/pkgs/tools/networking/polygraph/default.nix
-index c05e44fb1c07..0b679bc60b53 100644
---- a/pkgs/tools/networking/polygraph/default.nix
-+++ b/pkgs/tools/networking/polygraph/default.nix
-@@ -9,11 +9,12 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/tools/networking/polysh/default.nix b/pkgs/tools/networking/polysh/default.nix
+index b94ec8e429fa..2a70218f2879 100644
+--- a/pkgs/tools/networking/polysh/default.nix
++++ b/pkgs/tools/networking/polysh/default.nix
+@@ -11,14 +11,15 @@ buildPythonApplication rec {
+           sha256 = "0kxhp38c8a8hc8l86y53l2z5zpzxc4b8lx5zyzmq1badcrfc4mh4";
+         };
  
-   buildInputs = [ openssl zlib ncurses ];
--  
-+
-   meta = with stdenv.lib; {
-     homepage = http://www.web-polygraph.org;
-     description = "Performance testing tool for caching proxies, origin server accelerators, L4/7 switches, content filters, and other Web intermediaries";
-     platforms = platforms.linux;
-+    license = licenses.asl20;
-     maintainers = [ maintainers.lethalman ];
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "A tool to aggregate several remote shells into one";
+     longDescription = ''
+       Polysh is a tool to aggregate several remote shells into one. It
+       is used to launch an interactive remote shell on many machines
+       at once.
+     '';
+-    maintainers = with stdenv.lib.maintainers; [ astsmtl ];
++    maintainers = [ maintainers.astsmtl ];
+     homepage = http://guichaz.free.fr/polysh/;
++    license = licenses.gpl2;
    };
  }
