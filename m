@@ -1,15 +1,25 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.shellFor: Fix ghc calls
-Date: Mon, 10 Sep 2018 15:57:56 +0000
-Message-ID: <46453.c419965318@nixpkgs.nixlore.dev>
-In-Reply-To: <46453@nixpkgs.nixlore.dev>
-References: <46453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] pythonPackages.{pydub,readme_renderer,pyfakefs,us,restview}: fix build
+Date: Mon, 10 Sep 2018 16:14:05 +0000
+Message-ID: <46488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46453#issuecomment-419965318
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46488
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not the only place this logic is duplicated in the haskell infra, IIRC. We really need a generic solution to this...
+###### Motivation for this change
+
+Fix some random python packages for #45960.
+
+###### Things done
+
+- [x] Built on NixOS in a sandbox
+- [x] passes nix-review
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46488
+base-commit: 4a6b5503aaaa5ec280d6bb09919789f31db0fd17
