@@ -1,17 +1,22 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: enable parallel building
-Date: Mon, 10 Sep 2018 21:29:56 +0000
-Message-ID: <46406.c420067809@nixpkgs.nixlore.dev>
-In-Reply-To: <46406@nixpkgs.nixlore.dev>
-References: <46406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: 5.6 -> 5.6.1
+Date: Mon, 10 Sep 2018 21:33:50 +0000
+Message-ID: <46499.c420068866@nixpkgs.nixlore.dev>
+In-Reply-To: <46499@nixpkgs.nixlore.dev>
+References: <46499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46406#issuecomment-420067809
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46499#issuecomment-420068866
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dealing with intermittent failures that have a large dependency tree like rustc is a pain in hydra. There are still thinks like [literal sleeps](https://github.com/rust-lang/rust/search?l=Makefile&q=sleep) in the rust makefiles, I'm almost certain we're going to revert this anyway. So this seems a bit pointless to me, even tho I'd like to have it enabled, since there's no indication that the problems might be resolved.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46499&attempt_id=b1e6b21c-eacf-4078-9428-0b5f11bf2f82)
 
-I suspect lower the io bandwidth in combination with concurrent builds are triggering problems that can't be reproduced on a machine with SSD or something similar like that.
+Attempted: zsh
+
+Partial log (click to expand)
+```
+/nix/store/39r829ynjmpfgawv0sr5adfiafmyx12v-zsh-5.6.1
+```
