@@ -1,35 +1,34 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/21] vde2: add license
-Date: Mon, 10 Sep 2018 20:18:04 +0000
-Message-ID: <46497.patch.6e9477385476@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/21] vlan: add license
+Date: Mon, 10 Sep 2018 20:18:05 +0000
+Message-ID: <46497.patch.fc080c22f80a@nixpkgs.nixlore.dev>
 In-Reply-To: <46497@nixpkgs.nixlore.dev>
 References: <46497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46497/commits/6e9477385476b83a9e4fe3435bb3b02e12d56ccf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46497/commits/fc080c22f80a612c2a9ca59b640925ddba59b753
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/vde2/default.nix | 5 +++--
+ pkgs/tools/networking/vlan/default.nix | 5 +++--
  1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/vde2/default.nix b/pkgs/tools/networking/vde2/default.nix
-index 39674d22aa1d..ac87a5c10e9f 100644
---- a/pkgs/tools/networking/vde2/default.nix
-+++ b/pkgs/tools/networking/vde2/default.nix
-@@ -20,9 +20,10 @@ stdenv.mkDerivation rec {
- 
-   hardeningDisable = [ "format" ];
+diff --git a/pkgs/tools/networking/vlan/default.nix b/pkgs/tools/networking/vlan/default.nix
+index 41ece0537ab4..1684da45ccc3 100644
+--- a/pkgs/tools/networking/vlan/default.nix
++++ b/pkgs/tools/networking/vlan/default.nix
+@@ -25,8 +25,9 @@ stdenv.mkDerivation rec {
+       cp vconfig.8 $out/share/man/man8/
+     '';
  
 -  meta = {
 +  meta = with stdenv.lib; {
-     homepage = http://vde.sourceforge.net/;
-     description = "Virtual Distributed Ethernet, an Ethernet compliant virtual network";
--    platforms = stdenv.lib.platforms.unix;
-+    platforms = platforms.unix;
-+    license = licenses.gpl2;
+     description = "User mode programs to enable VLANs on Ethernet devices";
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = platforms.linux;
++    license = licenses.gpl2Plus;
    };
  }
