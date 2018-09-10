@@ -1,57 +1,56 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] WIP: haskell: Make linkWithGold use gold also for compiling Setup.hs
-Date: Mon, 10 Sep 2018 12:55:41 +0000
-Message-ID: <46482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell: Make linkWithGold use gold also for compiling Setup.hs
+Date: Mon, 10 Sep 2018 12:55:42 +0000
+Message-ID: <46482.patch.b49e6055775f@nixpkgs.nixlore.dev>
+In-Reply-To: <46482@nixpkgs.nixlore.dev>
+References: <46482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46482/commits/b49e6055775ff53e032c00b76cf910baa2257003
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`linkWithGold` only uses `ld.gold` for the final link, not for building `Setup.hs` (which currently takes up to ~3 seconds on my machine for each Haskell package, which can add up to some time.)
-
-###### This doesn't work yet
-
-This is WIP because it segfaults.
-
-If I try it on the `hello` Haskell package, I get a segfault when running `./Setup`:
-
-```
-niklas@ares:/tmp/nix-build-hello-1.0.0.2.drv-1/hello-1.0.0.2$ ./Setup 
-Segmentation fault (core dumped)
-```
-
-`gdb` shows:
-
-```
-Program received signal SIGSEGV, Segmentation fault.
-0x0000000000000000 in ?? ()
-(gdb) bt
-#0  0x0000000000000000 in ?? ()
-#1  0x00007ffff7ad0c81 in frame_dummy ()
-   from /nix/store/254rgj92dhkyg7sydb7al65gflnyjd7b-gmp-6.1.2/lib/libgmp.so.10
-#2  0x0000000000000000 in ?? ()
-```
-
-and when I compile with `integer-simple`:
-
-```
-Program received signal SIGSEGV, Segmentation fault.
-0x0000000000000000 in ?? ()
-(gdb) bt
-#0  0x0000000000000000 in ?? ()
-#1  0x000000000040ac7d in frame_dummy ()
-#2  0x0000000000000000 in ?? ()
-```
-
-Not sure what's going on, why does the `Setup` segfault if linked with `ld.gold`?
-
-CC @basvandijk @peti
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/46482
-base-commit: f38e8c0e96a75862daccc7f978496631dfcf6037
+ pkgs/development/haskell-modules/generic-builder.nix | 3 ++-
+ pkgs/development/haskell-modules/lib.nix             | 5 +++--
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 1b33954662db..e901eecf18ee 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -17,6 +17,7 @@ in
+ , buildDepends ? [], setupHaskellDepends ? [], libraryHaskellDepends ? [], executableHaskellDepends ? []
+ , buildTarget ? ""
+ , buildTools ? [], libraryToolDepends ? [], executableToolDepends ? [], testToolDepends ? [], benchmarkToolDepends ? []
++, extraSetupCompileFlags ? []
+ , configureFlags ? []
+ , buildFlags ? []
+ , description ? ""
+@@ -170,7 +171,7 @@ let
+     (optionalString (isGhcjs || isHaLVM || versionOlder "7.8" ghc.version) "-j$NIX_BUILD_CORES")
+     # https://github.com/haskell/cabal/issues/2398
+     (optionalString (versionOlder "7.10" ghc.version && !isHaLVM) "-threaded")
+-  ];
++  ] ++ extraSetupCompileFlags;
+ 
+   isHaskellPkg = x: (x ? pname) && (x ? version) && (x ? env);
+   isSystemPkg = x: !isHaskellPkg x;
+diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
+index 8dae7c8d72c0..ecf66a581e64 100644
+--- a/pkgs/development/haskell-modules/lib.nix
++++ b/pkgs/development/haskell-modules/lib.nix
+@@ -226,8 +226,9 @@ rec {
+   /* Use the gold linker. It is a linker for ELF that is designed
+      "to run as fast as possible on modern systems"
+    */
+-  linkWithGold = drv : appendConfigureFlag drv
+-    "--ghc-option=-optl-fuse-ld=gold --ld-option=-fuse-ld=gold --with-ld=ld.gold";
++  linkWithGold = drv : overrideCabal (appendConfigureFlag drv
++    "--ghc-option=-optl-fuse-ld=gold --ld-option=-fuse-ld=gold --with-ld=ld.gold")
++    (old: { extraSetupCompileFlags = [ "-optl-fuse-ld=gold" ]; });
+ 
+   /* link executables statically against haskell libs to reduce
+      closure size
