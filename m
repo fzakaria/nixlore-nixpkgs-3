@@ -1,19 +1,25 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nano: 2.9.8 -> 3.0
-Date: Mon, 10 Sep 2018 10:48:32 +0000
-Message-ID: <46444.c419870937@nixpkgs.nixlore.dev>
-In-Reply-To: <46444@nixpkgs.nixlore.dev>
-References: <46444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] datadog-agent: 6.1.4 -> 6.4.2
+Date: Mon, 10 Sep 2018 10:55:07 +0000
+Message-ID: <46474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46444#issuecomment-419870937
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46474
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timokau Well, normally it wouldn't. But since 18.09 isn't out yet it may be fine?
+- bump package
+- build more integrations
+- add README how to update datadog
 
-And I see one big reason, eventual big fixes for eventual problems with nano in the future will probably be made on the 3.x release series.
+TODO:
+- [x] systemd integrations fails (this was a permission error on my side)
+- [x] live process monitoring doesn't work (needs a separate package https://github.com/NixOS/nixpkgs/issues/46520)
+ 
+Fixes https://github.com/NixOS/nixpkgs/issues/46142
 
-This is a guess though since I'm not involved with that project.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46474
+base-commit: e8621a45a2e8b7d593e0bbd0953950aa6257e0a9
