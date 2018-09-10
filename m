@@ -1,39 +1,43 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Paperwork 1.2.4
-Date: Mon, 10 Sep 2018 15:40:46 +0000
-Message-ID: <46487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] fetchFromGitLab: add a group optional argument
+Date: Mon, 10 Sep 2018 15:40:47 +0000
+Message-ID: <46487.patch.c3612b97e625@nixpkgs.nixlore.dev>
+In-Reply-To: <46487@nixpkgs.nixlore.dev>
+References: <46487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46487/commits/c3612b97e625ad0d70c6ba56d191bcb9a403f44c
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-update (most of these updates could be made standalone. tell me if you want to split.)
-
-###### Things done
-
-The new home for paperwork is the gnome gitlab instance, but they have an unusual namespacing. Instead of the "traditional" owner/repo url, there are three levels: group/owner/repo: https://gitlab.gnome.org/World/OpenPaperwork/paperwork
-
-I have adapted `fetchFromGitLab` to take an optional `group` argument.
-
-I have checked that I can still scan/ocr succesfully with paperwork.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`) (just paperwork)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @aszlig as maintainer.
-
+For example, paperwork is at https://gitlab.gnome.org/World/OpenPaperwork/paperwork
+and you can fetch this repo with group = "World", owner =
+"OpenPaperwork", and repo = "paperwork".
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/46487
-base-commit: a9e50ec21a1cb367c1110cd33265ec9db96680cd
+ pkgs/top-level/all-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e3cb6069caf8..efce3051f064 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -288,13 +288,13 @@ with pkgs;
+ 
+   # gitlab example
+   fetchFromGitLab = {
+-    owner, repo, rev, domain ? "gitlab.com", name ? "source",
++    owner, repo, rev, domain ? "gitlab.com", name ? "source", group ? null,
+     ... # For hash agility
+   }@args: fetchzip ({
+     inherit name;
+-    url = "https://${domain}/api/v4/projects/${owner}%2F${repo}/repository/archive.tar.gz?sha=${rev}";
+-    meta.homepage = "https://${domain}/${owner}/${repo}/";
+-  } // removeAttrs args [ "domain" "owner" "repo" "rev" ]) // { inherit rev; };
++    url = "https://${domain}/api/v4/projects/${lib.optionalString (group != null) group+"%2F"}${owner}%2F${repo}/repository/archive.tar.gz?sha=${rev}";
++    meta.homepage = "https://${domain}/${lib.optionalString (group != null) group+"/"}${owner}/${repo}/";
++  } // removeAttrs args [ "domain" "owner" "group" "repo" "rev" ]) // { inherit rev; };
+ 
+   # gitweb example, snapshot support is optional in gitweb
+   fetchFromRepoOrCz = {
