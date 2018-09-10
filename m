@@ -1,42 +1,37 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/21] cksfv: add license
-Date: Mon, 10 Sep 2018 20:17:48 +0000
-Message-ID: <46497.patch.5d42f2b37fb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/21] dhcpd: add license
+Date: Mon, 10 Sep 2018 20:17:49 +0000
+Message-ID: <46497.patch.4dcdb693af38@nixpkgs.nixlore.dev>
 In-Reply-To: <46497@nixpkgs.nixlore.dev>
 References: <46497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46497/commits/5d42f2b37fb68cd0805b0bff31f22d3e2f2f7306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46497/commits/4dcdb693af38d6c091fea6bb5e06148c13de7728
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/cksfv/default.nix | 7 ++++---
+ pkgs/tools/networking/dhcpcd/default.nix | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/cksfv/default.nix b/pkgs/tools/networking/cksfv/default.nix
-index c14770fb32be..3098b091dc64 100644
---- a/pkgs/tools/networking/cksfv/default.nix
-+++ b/pkgs/tools/networking/cksfv/default.nix
-@@ -2,15 +2,16 @@
- 
- stdenv.mkDerivation rec {
-   name = "cksfv-1.3.14";
--  
-+
-   src = fetchurl {
-     url = "http://zakalwe.fi/~shd/foss/cksfv/files/${name}.tar.bz2";
-     sha256 = "0lnz0z57phl6s52hjvlryn96xrlph9b0h89ahhv027sa79pj8g4g";
-   };
+diff --git a/pkgs/tools/networking/dhcpcd/default.nix b/pkgs/tools/networking/dhcpcd/default.nix
+index 1fe29b8b96ff..a03d2a123932 100644
+--- a/pkgs/tools/networking/dhcpcd/default.nix
++++ b/pkgs/tools/networking/dhcpcd/default.nix
+@@ -34,10 +34,11 @@ stdenv.mkDerivation rec {
+     find $out -type f -print0 | xargs --null sed -i 's|${stdenv.shellPackage}|${runtimeShellPackage}|'
+   '';
  
 -  meta = {
 +  meta = with stdenv.lib; {
-     homepage = http://zakalwe.fi/~shd/foss/cksfv/;
-     description = "A tool for verifying files against a SFV checksum file";
--    platforms = stdenv.lib.platforms.all;
-+    platforms = platforms.all;
-+    license = licenses.gpl2;
+     description = "A client for the Dynamic Host Configuration Protocol (DHCP)";
+     homepage = https://roy.marples.name/projects/dhcpcd;
+-    platforms = stdenv.lib.platforms.linux;
+-    maintainers = with stdenv.lib.maintainers; [ eelco fpletz ];
++    platforms = platforms.linux;
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ eelco fpletz ];
    };
  }
