@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] perl-Module-Build-XSUtil: fix darwin build
-Date: Mon, 10 Sep 2018 22:40:57 +0000
-Message-ID: <46501.c420085109@nixpkgs.nixlore.dev>
+Date: Mon, 10 Sep 2018 23:02:34 +0000
+Message-ID: <46501.c420089475@nixpkgs.nixlore.dev>
 In-Reply-To: <46501@nixpkgs.nixlore.dev>
 References: <46501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46501#issuecomment-420085109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46501#issuecomment-420089475
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46501&attempt_id=415b8242-f8ee-4a8e-aa82-b1b25a9e81a2)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46501&attempt_id=20557cfe-86c9-42d4-b219-be4288d0e251)
 
 Attempted: freecell-solver, perl528Packages.HTMLFormHandler, perl522Packages.TestMagpie, perl526Packages.CatalystRuntime, perl524Packages.NetCoverArtArchive
 
 Partial log (click to expand)
 ```
-Moving /nix/store/3x8l8w9j48dpb42xzp2c322m38wyy7f4-perl5.26.2-Plack-Test-ExternalServer-0.02/share/man/man3 to /nix/store/zjg52gj13y9p5n2vi0ypx260ykxxzb8d-perl5.26.2-Plack-Test-ExternalServer-0.02-devdoc/share/man/man3
-Removing empty /nix/store/3x8l8w9j48dpb42xzp2c322m38wyy7f4-perl5.26.2-Plack-Test-ExternalServer-0.02/share/man/ and (possibly) its parents
-strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/3x8l8w9j48dpb42xzp2c322m38wyy7f4-perl5.26.2-Plack-Test-ExternalServer-0.02/lib
-patching script interpreter paths in /nix/store/3x8l8w9j48dpb42xzp2c322m38wyy7f4-perl5.26.2-Plack-Test-ExternalServer-0.02
-gzipping man pages under /nix/store/zjg52gj13y9p5n2vi0ypx260ykxxzb8d-perl5.26.2-Plack-Test-ExternalServer-0.02-devdoc/share/man/
-strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/zjg52gj13y9p5n2vi0ypx260ykxxzb8d-perl5.26.2-Plack-Test-ExternalServer-0.02-devdoc
-cannot build derivation '/nix/store/rksmwaypaw3x4jg380kl6r6163z1dwjc-perl5.26.2-Catalyst-Runtime-5.90118.drv': 4 dependencies couldn't be built
-error: build of '/nix/store/3i9qdmrj58xw8ig1j90lsl20z97q7lqk-perl5.22.4-Test-Magpie-0.11.drv', '/nix/store/64n655cag857bwhfsiyfsw4wk56ypins-perl5.28.0-HTML-FormHandler-0.40068.drv', '/nix/store/brdq6vgk3r5ik8znw03w93wmv8v9h308-freecell-solver-4.18.0.drv', '/nix/store/fs215izbyqyirh9c362ypnbqhfjia4fg-perl5.24.4-Net-CoverArtArchive-1.02.drv', '/nix/store/rksmwaypaw3x4jg380kl6r6163z1dwjc-perl5.26.2-Catalyst-Runtime-5.90118.drv' failed
+/nix/store/186wzz4r3i4rkai54cbqli1k5ymls1y8-freecell-solver-4.18.0/bin/fc_solve_find_index_s2ints.py: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/hy65mn4wjswqih75gfr6g4q3xgqdm325-python3-3.6.6/bin/python3"
+/nix/store/186wzz4r3i4rkai54cbqli1k5ymls1y8-freecell-solver-4.18.0/bin/make_pysol_freecell_board.py: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/hy65mn4wjswqih75gfr6g4q3xgqdm325-python3-3.6.6/bin/python3"
+/nix/store/186wzz4r3i4rkai54cbqli1k5ymls1y8-freecell-solver-4.18.0/bin/find-freecell-deal-index.py: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/hy65mn4wjswqih75gfr6g4q3xgqdm325-python3-3.6.6/bin/python3"
+/nix/store/186wzz4r3i4rkai54cbqli1k5ymls1y8-freecell-solver-4.18.0/bin/transpose-freecell-board.py: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/hy65mn4wjswqih75gfr6g4q3xgqdm325-python3-3.6.6/bin/python3"
+checking for references to /build in /nix/store/186wzz4r3i4rkai54cbqli1k5ymls1y8-freecell-solver-4.18.0...
+/nix/store/186wzz4r3i4rkai54cbqli1k5ymls1y8-freecell-solver-4.18.0
+/nix/store/kn3g94dn8vqn97bi8d6wjf1jg2giz8zr-perl5.28.0-HTML-FormHandler-0.40068
+/nix/store/5zmrv7q17af4x7v65v82vx09qm6iz1v5-perl5.22.4-Test-Magpie-0.11
+/nix/store/chfr92xa4zjrld5psacbfx0z79yhv6cw-perl5.26.2-Catalyst-Runtime-5.90118
+/nix/store/db1q3whxkswfbqgh6ac6vn4pq80b7ms8-perl5.24.4-Net-CoverArtArchive-1.02
 ```
