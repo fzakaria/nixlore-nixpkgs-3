@@ -1,47 +1,27 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] pythonPackages.restview: fix tests
-Date: Mon, 10 Sep 2018 16:14:13 +0000
-Message-ID: <46488.patch.6dc57134dac0@nixpkgs.nixlore.dev>
-In-Reply-To: <46488@nixpkgs.nixlore.dev>
-References: <46488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] govendor: init at 1.0.9
+Date: Mon, 10 Sep 2018 16:46:20 +0000
+Message-ID: <46485.rc216393430@nixpkgs.nixlore.dev>
+In-Reply-To: <46485.rc216365705@nixpkgs.nixlore.dev>
+References: <46485@nixpkgs.nixlore.dev> <46485.rc216365705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46488/commits/6dc57134dac0037aedfeea5a7c1b7fac17588135
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46485#discussion_r216393430
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failed after readme_renderer was updated. Apply an upstream patch.
----
- pkgs/development/python-modules/restview/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> diff --git a/pkgs/development/tools/govendor/default.nix b/pkgs/development/tools/govendor/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    owner = "kardianos";
+> +    repo = "govendor";
+> +    rev = "v${version}";
+> +    sha256 = "0g02cd25chyijg0rzab4xr627pkvk5k33mscd6r0gf1v5xvadcfq";
+> +  };
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://github.com/golang/dep;
 
-diff --git a/pkgs/development/python-modules/restview/default.nix b/pkgs/development/python-modules/restview/default.nix
-index e8a8b9dd637d..a6b22220da35 100644
---- a/pkgs/development/python-modules/restview/default.nix
-+++ b/pkgs/development/python-modules/restview/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, fetchpatch
- , docutils
- , readme_renderer
- , pygments
-@@ -19,6 +20,15 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [ docutils readme_renderer pygments ];
-   checkInputs = [ mock ];
- 
-+  patches = [
-+    # fix tests after readme_renderer update
-+    # TODO remove on next update
-+    (fetchpatch {
-+      url = "https://github.com/mgedmin/restview/commit/541743ded13ae55dea4c437046984a5f13d06e8b.patch";
-+      sha256 = "031b1dlqx346bz7afpc011lslnq771lnxb6iy1l2285pph534bci";
-+    })
-+  ];
-+
-   postPatch = ''
-     # dict order breaking tests
-     sed -i 's@<a href="http://www.example.com" rel="nofollow">@...@' src/restview/tests.py
+oops, nice catch
