@@ -1,23 +1,17 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ranger: 1.9.1 -> 1.9.2
-Date: Mon, 10 Sep 2018 08:45:50 +0000
-Message-ID: <46454.rc216241498@nixpkgs.nixlore.dev>
-In-Reply-To: <46454.rc216207213@nixpkgs.nixlore.dev>
-References: <46454@nixpkgs.nixlore.dev> <46454.rc216207213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: enable parallel building
+Date: Mon, 10 Sep 2018 08:54:54 +0000
+Message-ID: <46406.c419838650@nixpkgs.nixlore.dev>
+In-Reply-To: <46406@nixpkgs.nixlore.dev>
+References: <46406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46454#discussion_r216241498
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46406#issuecomment-419838650
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ranger/default.nix b/pkgs/applications/misc/ranger/default.nix
-> @@ -51,6 +51,6 @@ python3Packages.buildPythonApplication rec {
->      homepage = http://ranger.github.io/;
->      license = licenses.gpl3;
->      platforms = platforms.unix;
-> -    maintainers = [ maintainers.magnetophon ];
-> +    maintainers = [ maintainers.toonn maintainers.magnetophon ];
+I did build the entire rebuild on one of my machines during the last day. It finished some time this morning. `rustc` was compiled without any visible issue. I had a load of around 48 to 600 during the entire process.
 
-Woops, that makes a heap of sense. I was mimicking the other entries while editing the list.
+I also just build `rust` on it's own again. I think we should give this a try. None of us able to produce an error and if hydra does we are doing something wrong...
