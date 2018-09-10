@@ -1,17 +1,23 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.shellFor: Fix ghc calls
-Date: Mon, 10 Sep 2018 13:29:33 +0000
-Message-ID: <46453.c419912128@nixpkgs.nixlore.dev>
-In-Reply-To: <46453@nixpkgs.nixlore.dev>
-References: <46453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: add bazel_jdk10 variant
+Date: Mon, 10 Sep 2018 13:34:19 +0000
+Message-ID: <46465.rc216322994@nixpkgs.nixlore.dev>
+In-Reply-To: <46465.rc216297622@nixpkgs.nixlore.dev>
+References: <46465@nixpkgs.nixlore.dev> <46465.rc216297622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46453#issuecomment-419912128
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46465#discussion_r216322994
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@basvandijk Hmm, I usually don't like introducing bad code into nixpkgs. I'll see if I can refactor it in the next couple days. If I can't, then we should probably merge this, as it clearly fixes a bug and potentially lots of frustration. Also this might need backporting
+> diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
+> @@ -3,7 +3,7 @@
+>  , which, python, perl, gnused, gnugrep, findutils
+>  # Always assume all markers valid (don't redownload dependencies).
+>  # Also, don't clean up environment variables.
+> -, enableNixHacks ? false
+> +, enableNixHacks ? false, build_jdk ? jdk, run_jdk ? jdk
 
-Also pinging @ElvishJerricco who introduced the function originally in https://github.com/NixOS/nixpkgs/pull/36393
+Sounds good. Reordered the lines and added a comment to make it clearer which are the straightforward dependencies being passed in and which are parameters to change the output of the derivation.
