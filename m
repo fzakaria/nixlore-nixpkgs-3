@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Unquote most URLs
-Date: Mon, 10 Sep 2018 05:29:33 +0000
-Message-ID: <46378.c419791292@nixpkgs.nixlore.dev>
-In-Reply-To: <46378@nixpkgs.nixlore.dev>
-References: <46378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.shellFor: Fix ghc calls
+Date: Mon, 10 Sep 2018 05:44:38 +0000
+Message-ID: <46453.c419793804@nixpkgs.nixlore.dev>
+In-Reply-To: <46453@nixpkgs.nixlore.dev>
+References: <46453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46378#issuecomment-419791292
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46453#issuecomment-419793804
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And we do need quoted URLs for `src` handling (putting `${version}` inside the URL string is a good idea from the point of view of avoiding sily mistakes), so full unification means either quoted URLs or rejecting useful tools.
+I think I had a similar problem https://github.com/domenkozar/hie-nix/issues/27. even though I didn't use shellFor
