@@ -1,41 +1,31 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openbsm: fix linux build
-Date: Mon, 10 Sep 2018 11:04:06 +0000
-Message-ID: <46475.patch.080b2fdd8c75@nixpkgs.nixlore.dev>
-In-Reply-To: <46475@nixpkgs.nixlore.dev>
-References: <46475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datadog-agent: 6.1.4 -> 6.4.2
+Date: Mon, 10 Sep 2018 11:06:54 +0000
+Message-ID: <46474.c419875759@nixpkgs.nixlore.dev>
+In-Reply-To: <46474@nixpkgs.nixlore.dev>
+References: <46474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46475/commits/080b2fdd8c756f9784ab0940f256ef65c3e444fa
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46474#issuecomment-419875759
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://hydra.nixos.org/build/80705916
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46474&attempt_id=6bb48f32-84db-4364-b51f-75f196c8fb33)
 
-To fix the linux build the patch `bsm-add-audit_token_to_pid.patch`
-mustn't be applied during Linux builds, only for Darwin as it's an
-Apple-only fix.
+The following builds were skipped because they don't evaluate on x86_64-darwin: datadog-agent
 
-The compiler failure occurred because `audit_token_t` is part of
-`<mach/mach.h>` which is not available on Linux.
+Partial log (click to expand)
+```
 
-Addresses #45960
----
- pkgs/development/libraries/openbsm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
 
-diff --git a/pkgs/development/libraries/openbsm/default.nix b/pkgs/development/libraries/openbsm/default.nix
-index a9559c6abfba..136665425280 100644
---- a/pkgs/development/libraries/openbsm/default.nix
-+++ b/pkgs/development/libraries/openbsm/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0b98359hd8mm585sh145ss828pg2y8vgz38lqrb7nypapiyqdnd1";
-   };
- 
--  patches = [ ./bsm-add-audit_token_to_pid.patch ];
-+  patches = lib.optional stdenv.isDarwin [ ./bsm-add-audit_token_to_pid.patch ];
- 
-   meta = {
-     homepage = http://www.openbsm.org/;
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
