@@ -1,35 +1,33 @@
-From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
+From: "AmineChikhaoui" <amine.chikhaoui91@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ZHF 18.09: fix crypsetup build with python enabled.
-Date: Mon, 10 Sep 2018 09:13:49 +0000
-Message-ID: <46468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ZHF 18.09: fix crypsetup build with python enabled.
+Date: Mon, 10 Sep 2018 09:13:50 +0000
+Message-ID: <46468.patch.bf739067085f@nixpkgs.nixlore.dev>
+In-Reply-To: <46468@nixpkgs.nixlore.dev>
+References: <46468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46468/commits/bf739067085fc765080fb594cd7e8b01327233ba
 X-GitHub-Login: AmineChikhaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes https://hydra.nixos.org/build/81028247.
-
-###### Motivation for this change
- /cc ZHF #45960
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/cryptsetup/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46468
-base-commit: e5b904818b656a596a541ee9f6ac694c8bda2476
+diff --git a/pkgs/os-specific/linux/cryptsetup/default.nix b/pkgs/os-specific/linux/cryptsetup/default.nix
+index 2b5c3817ddf7..4eec4754ca9a 100644
+--- a/pkgs/os-specific/linux/cryptsetup/default.nix
++++ b/pkgs/os-specific/linux/cryptsetup/default.nix
+@@ -19,6 +19,9 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     patchShebangs tests
++    ${stdenv.lib.optionalString enablePython ''
++      patchShebangs ./python/pycryptsetup-test.py
++    ''}
+ 
+     # O_DIRECT is filesystem dependent and fails in a sandbox (on tmpfs)
+     # and on several filesystem types (btrfs, zfs) without sandboxing.
