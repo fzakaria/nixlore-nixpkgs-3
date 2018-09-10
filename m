@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Show the filename on unsupported shebang error
-Date: Mon, 10 Sep 2018 19:52:39 +0000
-Message-ID: <45698.merged.1536609159@nixpkgs.nixlore.dev>
-In-Reply-To: <45698@nixpkgs.nixlore.dev>
-References: <45698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: allow X and cli-only builds on Darwin
+Date: Mon, 10 Sep 2018 19:53:18 +0000
+Message-ID: <45988.c420038738@nixpkgs.nixlore.dev>
+In-Reply-To: <45988@nixpkgs.nixlore.dev>
+References: <45988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45988#issuecomment-420038738
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e258c8d8ddd954a1c65e233ebb1e7b36bc312eb3.
+@grahamcofborg build emacs
