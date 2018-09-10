@@ -1,34 +1,49 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "Christoph Hrdinka" <c.github@hrdinka.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh: 5.6 -> 5.6.1
-Date: Mon, 10 Sep 2018 20:48:12 +0000
-Message-ID: <46499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh: 5.6 -> 5.6.1
+Date: Mon, 10 Sep 2018 20:48:13 +0000
+Message-ID: <46499.patch.cc68ac980768@nixpkgs.nixlore.dev>
+In-Reply-To: <46499@nixpkgs.nixlore.dev>
+References: <46499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46499/commits/cc68ac9807683e91df2c2b895243ccc402f4f849
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a follow up to #46452 by @dtzWill
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Christoph Hrdinka <c.github@hrdinka.at>
 ---
+ pkgs/shells/zsh/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46499
-base-commit: 2047e28c7fe94a8541f19ac2c57cf4866a318c57
+diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
+index 100657312da0..656414aabfcc 100644
+--- a/pkgs/shells/zsh/default.nix
++++ b/pkgs/shells/zsh/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, ncurses, pcre }:
+ 
+ let
+-  version = "5.6";
++  version = "5.6.1";
+ 
+   documentation = fetchurl {
+-    url = "mirror://sourceforge/zsh/zsh-${version}-doc.tar.gz";
+-    sha256 = "1kz57w4l0jank67a2hiz6y5idbff5avwg52zdxx3qnflkjvkn2kx";
++    url = "mirror://sourceforge/zsh/zsh-${version}-doc.tar.xz";
++    sha256 = "15j8w1ddfparfnqymx67rycgfdl50xcrnd6p1d6q9n3n0462jjmn";
+   };
+ 
+ in
+@@ -14,8 +14,8 @@ stdenv.mkDerivation {
+   name = "zsh-${version}";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/zsh/zsh-${version}.tar.gz";
+-    sha256 = "1vik7s3q5hvazvgw4jm4b90qlk6zcry0s314xw1liarspkd721g3";
++    url = "mirror://sourceforge/zsh/zsh-${version}.tar.xz";
++    sha256 = "1s5kzfbfvixibb1sbzmmlrrx898zqwi5cfmnnq4bhcbx64zparlm";
+   };
+ 
+   buildInputs = [ ncurses pcre ];
