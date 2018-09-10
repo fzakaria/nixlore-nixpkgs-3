@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Amdgpu driver with newest kernel has no display at all
-Date: Mon, 10 Sep 2018 14:45:23 +0000
-Message-ID: <44183.closed.1536590723@nixpkgs.nixlore.dev>
-In-Reply-To: <44183@nixpkgs.nixlore.dev>
-References: <44183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-modules: add callCabal2nixWithOptions.
+Date: Mon, 10 Sep 2018 15:18:40 +0000
+Message-ID: <44424.c419951274@nixpkgs.nixlore.dev>
+In-Reply-To: <44424@nixpkgs.nixlore.dev>
+References: <44424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44183
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44424#issuecomment-419951274
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@srhb I agree we should bite the bullet and I also think we should backport this to `release-18.09`.
+
+With regards to your point about the argset argument, do you mean something like:
+
+```
+callCabal2nixWithOptions = name: src: { extraCabal2nixOptions ? "" }: args: ...
+```
