@@ -1,33 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "unixbhaskar" <unixbhaskar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Why was `safe-money` renamed to `safe-money_0_7`?
-Date: Mon, 10 Sep 2018 09:13:04 +0000
-Message-ID: <46467@nixpkgs.nixlore.dev>
+Subject: Re: Why testing kernel always get compiled??? I don't need it.
+Date: Mon, 10 Sep 2018 09:13:11 +0000
+Message-ID: <46466.c419844181@nixpkgs.nixlore.dev>
+In-Reply-To: <46466@nixpkgs.nixlore.dev>
+References: <46466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46467
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46466#issuecomment-419844181
+X-GitHub-Login: unixbhaskar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+@teto  Oh no!!! heck ...it's fucking complicated and doesn't make much of a sense for an ordinary user like me. The url at the bottom is a piece of shit ....honestly ...
 
-In commit https://github.com/NixOS/nixpkgs/commit/cd35b1cc9c48d2c3b008d14e1bb32823980e4dcd#diff-e4ed6fefa9564bfd27ee249e42e145e2R177732  `safe-money-0.7` was added to the hackage package set, which
-splits up  `safe-money` into `safe-money, safe-money-{aeson,cereal,serialise,xmlbf}`
-
-
-However, instead of updating the hash of the original `safe-money` derivation,
-a new derivation was introduced named `safe-money_0_7` and  all the packages
-`safe-money-*` now wrongly depend on `safe-money` instead of `safe-money_0_7`, breaking the builds.
-
-I'm not very familiar with the whole `hackage2nix` tooling, so I'm wonderng why it created
-a new `safe-money_0_7` package instead of updating the existing one?  And how would I make `hackage2nix` update the original `safe-money` package, instead of creating a new derivation name?
-
-
-CC @peti 
-
-
-This is currently blocking https://github.com/NixOS/nixpkgs/issues/45960
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/46467
+Thank you . But I am still wondering what the fuck nixos developers think about end users???
