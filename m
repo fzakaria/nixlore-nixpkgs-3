@@ -1,19 +1,24 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "jethrokuan" <jethrokuan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spidermonkey_52: don't use jemalloc w/musl
-Date: Mon, 10 Sep 2018 14:17:46 +0000
-Message-ID: <46450.c419929019@nixpkgs.nixlore.dev>
-In-Reply-To: <46450@nixpkgs.nixlore.dev>
-References: <46450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] et-book: init at 1.0
+Date: Mon, 10 Sep 2018 14:19:29 +0000
+Message-ID: <46471.rc216339389@nixpkgs.nixlore.dev>
+In-Reply-To: <46471.rc216313867@nixpkgs.nixlore.dev>
+References: <46471@nixpkgs.nixlore.dev> <46471.rc216313867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46450#issuecomment-419929019
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46471#discussion_r216339389
+X-GitHub-Login: jethrokuan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @dtzWill Since 1.1.20 is already merged, would you revert this if it is not necessary? (Actually older musls can be used with external allocators as long as they are built without the internal one.)
+> diff --git a/pkgs/data/fonts/et-book/default.nix b/pkgs/data/fonts/et-book/default.nix
+> @@ -0,0 +1,22 @@
+> +{ stdenv, fetchFromGitHub }:
+> +
+> +fetchFromGitHub rec {
+> +  rev = "1.0";
+> +  name = "et-book-${rev}";
+> +  owner = "jethrokuan";
 
-Of course! Looking into it briefly I'm not optimistic about jemalloc-- having trouble getting the test-suite (for the jemalloc package itself, not the one vendored in mozjs) to not crash w/musl on versions 5.0.1 (our default), 5.1.0 (latest), or the current 'dev' branch code.  That said, various musl-based distributions package it so maybe it's worth looking into further.
-
-FWIW the build failure was due to attempting to include 'sys/sysctl.h' which doesn't exist w/musl.
+:+1: my nix-fu wasn't strong enough when I packaged it then, let me know if there's a better way to package it now
