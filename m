@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Backport haskell backpack and profiling fixes
-Date: Mon, 10 Sep 2018 13:00:14 +0000
-Message-ID: <46163.c419903471@nixpkgs.nixlore.dev>
-In-Reply-To: <46163@nixpkgs.nixlore.dev>
-References: <46163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spidermonkey_52: don't use jemalloc w/musl
+Date: Mon, 10 Sep 2018 13:05:06 +0000
+Message-ID: <46450.c419904846@nixpkgs.nixlore.dev>
+In-Reply-To: <46450@nixpkgs.nixlore.dev>
+References: <46450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46163#issuecomment-419903471
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46450#issuecomment-419904846
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, yes, timing seems good.  I've been falling behind notification updates.
-
-There's this tarball problem blocking channels on both master and 18.09 anyway...
+@dtzWill Since 1.1.20 is already merged, would you revert this if it is not necessary? (Actually older musls can be used with external allocators as long as they are built without the internal one.)
