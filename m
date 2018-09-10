@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver: 5.1.6 -> 5.2.0 (18.09)
-Date: Mon, 10 Sep 2018 01:21:13 +0000
-Message-ID: <46457.c419761344@nixpkgs.nixlore.dev>
-In-Reply-To: <46457@nixpkgs.nixlore.dev>
-References: <46457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] busybox: 1.29.2 -> 1.29.3
+Date: Mon, 10 Sep 2018 02:06:28 +0000
+Message-ID: <46458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46457#issuecomment-419761344
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46458
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46457&attempt_id=466a9f2c-a05b-434e-a863-f7680346611f)
+Release includes possibly important change,
+reverting a commit causing a regression.
 
-Attempted: dbeaver
+https://git.busybox.net/busybox/commit/?h=1_29_stable&id=2993551efcb09ace35b40db608ab08159834692b
 
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/41w1dajd97f9gawl6nyhc1wk57fjm8db-dbeaver-ce-5.2.0
-shrinking /nix/store/41w1dajd97f9gawl6nyhc1wk57fjm8db-dbeaver-ce-5.2.0/dbeaver/plugins/org.eclipse.equinox.launcher.gtk.linux.x86_64_1.1.551.v20171108-1834/eclipse_1630.so
-shrinking /nix/store/41w1dajd97f9gawl6nyhc1wk57fjm8db-dbeaver-ce-5.2.0/dbeaver/dbeaver
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/41w1dajd97f9gawl6nyhc1wk57fjm8db-dbeaver-ce-5.2.0/bin
-patching script interpreter paths in /nix/store/41w1dajd97f9gawl6nyhc1wk57fjm8db-dbeaver-ce-5.2.0
-checking for references to /build in /nix/store/41w1dajd97f9gawl6nyhc1wk57fjm8db-dbeaver-ce-5.2.0...
-/nix/store/41w1dajd97f9gawl6nyhc1wk57fjm8db-dbeaver-ce-5.2.0
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46458
+base-commit: cdce8f9034c16c689f835852f9e10b286e0c31b9
