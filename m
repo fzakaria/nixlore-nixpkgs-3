@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] [wip] codesigning on Darwin
-Date: Mon, 10 Sep 2018 21:11:22 +0000
-Message-ID: <38624.c420062487@nixpkgs.nixlore.dev>
-In-Reply-To: <38624@nixpkgs.nixlore.dev>
-References: <38624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/61] Overhaul PostgreSQL packaging, native extensions, and NixOS support
+Date: Mon, 10 Sep 2018 22:01:54 +0000
+Message-ID: <38698.c420076092@nixpkgs.nixlore.dev>
+In-Reply-To: <38698@nixpkgs.nixlore.dev>
+References: <38698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38624#issuecomment-420062487
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38698#issuecomment-420076092
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then it sounds like option 1 would be ok. Nix does not have to sign anything; users can just sign things themselves when they want. One way or another, their gdb has to be signed for it to work, and that signature isn't going to come from apple if gdb comes from nix. So sure, make it something they have to do themselves. But maybe automate it so they can do so easily.
+@thoughtpolice I've now introduced the read-only and invisible `config.services.postgresql.postgresqlPackage` option in the last commit of https://github.com/NixOS/nixpkgs/compare/master...LumiGuide:pgsql-fixes-postgresqlPackage (https://github.com/NixOS/nixpkgs/commit/a1d18b73a3388f6a2f0275adb8bf337f1aa2336d). That commit also migrates all remaining modules to the new scheme. What do you say? Merge it here?
