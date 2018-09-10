@@ -1,25 +1,22 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Fully static Haskell executables - overview issue
-Date: Mon, 10 Sep 2018 00:13:53 +0000
-Message-ID: <43795.c419755651@nixpkgs.nixlore.dev>
+Date: Mon, 10 Sep 2018 00:54:14 +0000
+Message-ID: <43795.c419758629@nixpkgs.nixlore.dev>
 In-Reply-To: <43795@nixpkgs.nixlore.dev>
 References: <43795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-419755651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-419758629
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fosskers OK, I've managed to build `aura` statically by importing some of your packages manually and fixing some dependency versions.
+Here also as a proof-of-concept a build with `--arg integer-simple true`, to show that I can build against `integer-simple` instead of `integer-gmp` to avoid the dependency on the LGPL `libgmp`:
+[aura-static-no-libgmp-x86_64.zip](https://github.com/NixOS/nixpkgs/files/2364828/aura-static-no-libgmp-x86_64.zip)
 
-See https://github.com/nh2/static-haskell-nix/commit/245cf2bc5fda229abfdce8cb40d2d011c0ba6280 for the changes I had to make. None of that will be needed once it's on Stackage and imported into nixpkgs.
-
-Size:
+This was built against [this master commit](https://github.com/nh2/static-haskell-nix/blob/7ad63b1ab4168e4a97396dddfe59a11a5e3c6f43/survey/default.nix) and shaves off another 300 KB:
 
 ```
-9.4M	/nix/store/ix7d5fqn39n7ajniws8qhzv2rgjkm6bp-aura-2.0.0/bin/aura
+9.1M	/nix/store/lkqk56qw2vsvkl97f0n01937dyxai840-aura-2.0.0/bin/aura
 ```
-
-Built binary for download: [aura-static-x86_64.zip](https://github.com/NixOS/nixpkgs/files/2364780/aura-static-x86_64.zip)
