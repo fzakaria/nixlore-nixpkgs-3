@@ -1,22 +1,19 @@
-From: "brendan-hall" <brendan-hall@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Factorio downloads fail to login
-Date: Mon, 10 Sep 2018 11:52:49 +0000
-Message-ID: <46267.c419886282@nixpkgs.nixlore.dev>
-In-Reply-To: <46267@nixpkgs.nixlore.dev>
-References: <46267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nano: 2.9.8 -> 3.0
+Date: Mon, 10 Sep 2018 11:55:34 +0000
+Message-ID: <46444.c419886863@nixpkgs.nixlore.dev>
+In-Reply-To: <46444@nixpkgs.nixlore.dev>
+References: <46444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46267#issuecomment-419886282
-X-GitHub-Login: brendan-hall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46444#issuecomment-419886863
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to collate information here, we now have the ability to download packages using a token based download link. Essentially, we just have to pass the username and token as URL-params now.
+> But since 18.09 isn't out yet it may be fine?
 
-https://factorio.com/get-download/{version}/{build}/{distro}?username={username}&token={token}
+Well the reason we have a feature-freeze ~one month before release is to make sure everything that will be released is thouroughly tested. Regressions should be avoided, which is why I think we usually only include bug fixes and minor upgrades from that point. That is very important for libraries, however I think for end-user applications we can be a bit more lenient. Your argument is a good one.
 
-Tokens can be obtained from the preexisting link:
-https://auth.factorio.com/api-login?username={username}&password={password}&require_game_ownership={optional_bool}
-
-More info on that on the [official wiki](https://wiki.factorio.com/Web_authentication_API) or on the [unofficial API wiki](https://artentus.github.io/FactorioApiDoc/auth-api/), (Also, the second website documents an API for downloading Mods if we weren't doing that already, though it only has SHA1's)
+@samueldr what do you think?
