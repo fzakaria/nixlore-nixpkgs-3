@@ -1,33 +1,33 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] Add licenses
-Date: Mon, 10 Sep 2018 20:17:45 +0000
-Message-ID: <46497@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] bsd-finger: add license
+Date: Mon, 10 Sep 2018 20:17:46 +0000
+Message-ID: <46497.patch.aad2acfab7c2@nixpkgs.nixlore.dev>
+In-Reply-To: <46497@nixpkgs.nixlore.dev>
+References: <46497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46497/commits/aad2acfab7c210d8f14c299f3768c76c4bfc7b87
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Another round for https://github.com/NixOS/nixpkgs/issues/43716
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/bsd-finger/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46497
-base-commit: fd7e69be1c71ec8d8e1d87a93ae121915fb84212
+diff --git a/pkgs/tools/networking/bsd-finger/default.nix b/pkgs/tools/networking/bsd-finger/default.nix
+index 25f795d52c2c..d011665a492b 100644
+--- a/pkgs/tools/networking/bsd-finger/default.nix
++++ b/pkgs/tools/networking/bsd-finger/default.nix
+@@ -18,7 +18,8 @@ stdenv.mkDerivation rec {
+ 
+   preInstall = '' mkdir -p $out/man/man1 $out/bin '';
+ 
+-  meta = {
+-    platforms = stdenv.lib.platforms.linux;
++  meta = with stdenv.lib; {
++    platforms = platforms.linux;
++    license = licenses.bsdOriginal;
+   };
+ }
