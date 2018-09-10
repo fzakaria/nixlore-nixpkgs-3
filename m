@@ -1,8 +1,8 @@
 From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] makefile2graph: init at 2018-01-03
-Date: Mon, 10 Sep 2018 03:32:10 +0000
-Message-ID: <46136.closed.1536550330@nixpkgs.nixlore.dev>
+Date: Mon, 10 Sep 2018 03:32:12 +0000
+Message-ID: <46136.reopened.1536550332@nixpkgs.nixlore.dev>
 In-Reply-To: <46136@nixpkgs.nixlore.dev>
 References: <46136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
