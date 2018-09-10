@@ -1,36 +1,44 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] earlyoom: fix version detection
-Date: Mon, 10 Sep 2018 12:15:29 +0000
-Message-ID: <46481.patch.08a8f51045c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] earlyoom: use rev tags and document VERSION variable
+Date: Mon, 10 Sep 2018 12:15:30 +0000
+Message-ID: <46481.patch.1d3a5a413f83@nixpkgs.nixlore.dev>
 In-Reply-To: <46481@nixpkgs.nixlore.dev>
 References: <46481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46481/commits/08a8f51045c7162d8ef1f9d7358844b8aefe638e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46481/commits/1d3a5a413f83a71dec7235601bae7dd8814eea11
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-earlyoom's Makefile attempts to detect the current version using git,
-but we don't keep .git in its source, so this fails. We can however
-set the VERSION environment variable to override this, as we now do.
 ---
- pkgs/os-specific/linux/earlyoom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/earlyoom/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/earlyoom/default.nix b/pkgs/os-specific/linux/earlyoom/default.nix
-index 081996dfd42b..1b35c30aea58 100644
+index 1b35c30aea58..52333c109ee0 100644
 --- a/pkgs/os-specific/linux/earlyoom/default.nix
 +++ b/pkgs/os-specific/linux/earlyoom/default.nix
-@@ -1,8 +1,8 @@
- { lib, stdenv, fetchFromGitHub }:
+@@ -2,18 +2,18 @@
  
  stdenv.mkDerivation rec {
--  name = "earlyoom-${version}";
--  version = "0.11";
-+  name = "earlyoom-${VERSION}";
-+  VERSION = "0.11";
+   name = "earlyoom-${VERSION}";
++  # This environment variable is read by make to set the build version.
+   VERSION = "0.11";
  
    src = fetchFromGitHub {
      owner = "rfjakob";
+     repo = "earlyoom";
+-    rev = "08b7ed8e72feed2eec2e558ba2cfacbf6d469594";
++    rev = "v${VERSION}";
+     sha256 = "1k3xslb70fzk80wlka32l0k2v45qn1xgwyjkjiz85gv6v4mv92vl";
+   };
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp earlyoom $out/bin
++    install -D earlyoom $out/bin/earlyoom
+   '';
+ 
+   meta = {
