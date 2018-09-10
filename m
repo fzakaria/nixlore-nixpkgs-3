@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] busybox: 1.29.2 -> 1.29.3
-Date: Mon, 10 Sep 2018 02:18:11 +0000
-Message-ID: <46458.c419768389@nixpkgs.nixlore.dev>
+Date: Mon, 10 Sep 2018 02:19:26 +0000
+Message-ID: <46458.c419768543@nixpkgs.nixlore.dev>
 In-Reply-To: <46458@nixpkgs.nixlore.dev>
 References: <46458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46458#issuecomment-419768389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46458#issuecomment-419768543
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46458&attempt_id=0fc1df42-814e-41f3-8605-ef3d25f06234)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46458&attempt_id=3ebf0393-788f-430b-b302-a04434fc701a)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: busybox
+Attempted: busybox
 
 Partial log (click to expand)
 ```
+--------------------------------------------------
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/fxpi8jd7wbvpyv2rsaywhaiq6y66h899-busybox-1.29.3
+shrinking /nix/store/fxpi8jd7wbvpyv2rsaywhaiq6y66h899-busybox-1.29.3/bin/busybox
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fxpi8jd7wbvpyv2rsaywhaiq6y66h899-busybox-1.29.3/bin  /nix/store/fxpi8jd7wbvpyv2rsaywhaiq6y66h899-busybox-1.29.3/sbin
+patching script interpreter paths in /nix/store/fxpi8jd7wbvpyv2rsaywhaiq6y66h899-busybox-1.29.3
+checking for references to /build in /nix/store/fxpi8jd7wbvpyv2rsaywhaiq6y66h899-busybox-1.29.3...
+moving /nix/store/fxpi8jd7wbvpyv2rsaywhaiq6y66h899-busybox-1.29.3/sbin/* to /nix/store/fxpi8jd7wbvpyv2rsaywhaiq6y66h899-busybox-1.29.3/bin
 ```
