@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] log4cplus: 1.2.0 -> 2.0.2
-Date: Mon, 10 Sep 2018 22:20:40 +0000
-Message-ID: <46233.c420080633@nixpkgs.nixlore.dev>
-In-Reply-To: <46233@nixpkgs.nixlore.dev>
-References: <46233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [18.03] firefox{,-bin} 61.0.2 -> 62.0, firefox-esr: 60.1.0esr -> 60.2.esr
+Date: Mon, 10 Sep 2018 22:25:09 +0000
+Message-ID: <46417.r153988791@nixpkgs.nixlore.dev>
+In-Reply-To: <46417@nixpkgs.nixlore.dev>
+References: <46417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46233#issuecomment-420080633
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46417#pullrequestreview-153988791
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46233&attempt_id=7687a331-aa07-4387-8c81-ff7dafa06ad3)
+Approved.
 
-Attempted: kea
+They run for me OK.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/xyk8khrd8y9w51n1f9c3kpb9fvnddl3z-kea-1.4.0/sbin/kea-lfc
-gzipping man pages under /nix/store/xyk8khrd8y9w51n1f9c3kpb9fvnddl3z-kea-1.4.0/share/man/
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/xyk8khrd8y9w51n1f9c3kpb9fvnddl3z-kea-1.4.0/lib  /nix/store/xyk8khrd8y9w51n1f9c3kpb9fvnddl3z-kea-1.4.0/bin  /nix/store/xyk8khrd8y9w51n1f9c3kpb9fvnddl3z-kea-1.4.0/sbin
-patching script interpreter paths in /nix/store/xyk8khrd8y9w51n1f9c3kpb9fvnddl3z-kea-1.4.0
-/nix/store/xyk8khrd8y9w51n1f9c3kpb9fvnddl3z-kea-1.4.0/sbin/kea-admin: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
-/nix/store/xyk8khrd8y9w51n1f9c3kpb9fvnddl3z-kea-1.4.0/sbin/keactrl: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/xyk8khrd8y9w51n1f9c3kpb9fvnddl3z-kea-1.4.0...
-moving /nix/store/xyk8khrd8y9w51n1f9c3kpb9fvnddl3z-kea-1.4.0/sbin/* to /nix/store/xyk8khrd8y9w51n1f9c3kpb9fvnddl3z-kea-1.4.0/bin
-/nix/store/xyk8khrd8y9w51n1f9c3kpb9fvnddl3z-kea-1.4.0
-```
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
