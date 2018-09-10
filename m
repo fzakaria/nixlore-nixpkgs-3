@@ -1,15 +1,15 @@
-From: "unixbhaskar" <unixbhaskar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why testing kernel always get compiled??? I don't need it.
-Date: Mon, 10 Sep 2018 07:23:45 +0000
-Message-ID: <46466.c419813915@nixpkgs.nixlore.dev>
-In-Reply-To: <46466@nixpkgs.nixlore.dev>
-References: <46466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdrm: 2.4.93 -> 2.4.94
+Date: Mon, 10 Sep 2018 07:24:13 +0000
+Message-ID: <46259.merged.1536564253@nixpkgs.nixlore.dev>
+In-Reply-To: <46259@nixpkgs.nixlore.dev>
+References: <46259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46466#issuecomment-419813915
-X-GitHub-Login: unixbhaskar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46259
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can I get a simple procedure to infuse my own compiled kernel in the system and boot it?? I did for other distros, but haven't figure out the easy way to do it in NixOS. Steps would be much appreciated.
+Merged into staging as 06e41e4639ad183d2ad86625f5ab1d2d25a072fa.
