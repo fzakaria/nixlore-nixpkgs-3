@@ -1,29 +1,33 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/21] ncftp: add license
-Date: Mon, 10 Sep 2018 20:17:57 +0000
-Message-ID: <46497.patch.4d24db6e0c56@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/21] philter: add license + homepage
+Date: Mon, 10 Sep 2018 20:17:58 +0000
+Message-ID: <46497.patch.3f1849e29cb3@nixpkgs.nixlore.dev>
 In-Reply-To: <46497@nixpkgs.nixlore.dev>
 References: <46497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46497/commits/4d24db6e0c568c0988c968a1bba1d8a4e9fae31b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46497/commits/3f1849e29cb37facafac5690143130a57f1d2a9b
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/ncftp/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/networking/philter/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/networking/ncftp/default.nix b/pkgs/tools/networking/ncftp/default.nix
-index 0a0eadbfcba4..90ac44aa375a 100644
---- a/pkgs/tools/networking/ncftp/default.nix
-+++ b/pkgs/tools/networking/ncftp/default.nix
-@@ -35,5 +35,6 @@ stdenv.mkDerivation rec {
-     homepage = https://www.ncftp.com/ncftp/;
-     maintainers = with maintainers; [ bjornfor ];
-     platforms = platforms.unix;
-+    license = licenses.clArtistic;
+diff --git a/pkgs/tools/networking/philter/default.nix b/pkgs/tools/networking/philter/default.nix
+index f8f37e05a72e..5dff64e27c5c 100644
+--- a/pkgs/tools/networking/philter/default.nix
++++ b/pkgs/tools/networking/philter/default.nix
+@@ -18,8 +18,10 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Mail sorter for Maildirs";
++    homepage = http://philter.sourceforge.net;
+     maintainers = with maintainers; [ raskin ];
+     platforms = platforms.linux;
++    license = licenses.gpl2;
    };
- }
+ 
+   passthru = {
