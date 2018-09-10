@@ -1,23 +1,32 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: add bazel_jdk10 variant
-Date: Mon, 10 Sep 2018 15:16:37 +0000
-Message-ID: <46465.rc216361868@nixpkgs.nixlore.dev>
-In-Reply-To: <46465.rc216332869@nixpkgs.nixlore.dev>
-References: <46465@nixpkgs.nixlore.dev> <46465.rc216332869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix Antimony
+Date: Mon, 10 Sep 2018 15:25:12 +0000
+Message-ID: <46486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46465#discussion_r216361868
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46486
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-> @@ -190,7 +192,7 @@ stdenv.mkDerivation rec {
->    installPhase = ''
->      mkdir -p $out/bin
->      mv output/bazel $out/bin
-> -    wrapProgram "$out/bin/bazel" --set JAVA_HOME "${jdk}"
-> +    wrapProgram "$out/bin/bazel" --set JAVA_HOME "${runJdk}"
+###### Motivation for this change
+Fix for #45960 
 
-This is from the point of view of using Nix as a package manager through profiles, rather than using nix-shell or NixOS.
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change (none)
+- [x] Tested the program
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46486
+base-commit: d5e854b646eddd59cb89ec6a604a48abf7775d27
