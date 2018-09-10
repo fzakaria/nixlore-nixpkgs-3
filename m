@@ -1,25 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "netixx" <netixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxshmfence: 1.2 -> 1.3 fixes memfd_create usage w/musl
-Date: Mon, 10 Sep 2018 06:23:14 +0000
-Message-ID: <46451.c419801530@nixpkgs.nixlore.dev>
-In-Reply-To: <46451@nixpkgs.nixlore.dev>
-References: <46451@nixpkgs.nixlore.dev>
+Subject: Using overlays to change nixos module behaviour
+Date: Mon, 10 Sep 2018 06:25:33 +0000
+Message-ID: <46464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46451#issuecomment-419801530
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46464
+X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46451&attempt_id=d1850c78-a07d-49c5-b6c0-1be29f95edaa)
+## Issue description
+Hello,
 
-Attempted: xorg.libxshmfence
+I have been reading about overlays, and I wonder if it is possible to use them to override behaviour of one or more nixos modules. The only examples I have seen with overlays concerned packages (and not nixos modules).
 
-Partial log (click to expand)
-```
-these paths will be fetched (0.00 MiB download, 0.01 MiB unpacked):
-  /nix/store/9ccj5b4ww765nckcamzj3vpmcbv2ykf1-libxshmfence-1.3
-copying path '/nix/store/9ccj5b4ww765nckcamzj3vpmcbv2ykf1-libxshmfence-1.3' from 'https://cache.nixos.org'...
-/nix/store/9ccj5b4ww765nckcamzj3vpmcbv2ykf1-libxshmfence-1.3
-```
+Say for example, I wanted to implement [this PR](https://github.com/NixOS/nixpkgs/pull/35841) as an overlay because It is specific to my setup, could it be done with overlays ?
+
+In more details, how could I change `nixos/modules/tasks/network-interfaces-systemd.nix` code (without having to rebase patches on top of nixpks) ? Could overlays do that ?
+
+Thank you
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46464
