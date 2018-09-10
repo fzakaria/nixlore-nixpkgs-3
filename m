@@ -1,16 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openbsm: fix linux build
-Date: Mon, 10 Sep 2018 11:04:05 +0000
-Message-ID: <46475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openbsm: fix linux build
+Date: Mon, 10 Sep 2018 11:04:06 +0000
+Message-ID: <46475.patch.080b2fdd8c75@nixpkgs.nixlore.dev>
+In-Reply-To: <46475@nixpkgs.nixlore.dev>
+References: <46475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46475/commits/080b2fdd8c756f9784ab0940f256ef65c3e444fa
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 See https://hydra.nixos.org/build/80705916
 
@@ -22,22 +22,20 @@ The compiler failure occurred because `audit_token_t` is part of
 `<mach/mach.h>` which is not available on Linux.
 
 Addresses #45960
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/openbsm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46475
-base-commit: cb7c04f53cff64ebb71a27d3e558358aada87041
+diff --git a/pkgs/development/libraries/openbsm/default.nix b/pkgs/development/libraries/openbsm/default.nix
+index a9559c6abfba..136665425280 100644
+--- a/pkgs/development/libraries/openbsm/default.nix
++++ b/pkgs/development/libraries/openbsm/default.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0b98359hd8mm585sh145ss828pg2y8vgz38lqrb7nypapiyqdnd1";
+   };
+ 
+-  patches = [ ./bsm-add-audit_token_to_pid.patch ];
++  patches = lib.optional stdenv.isDarwin [ ./bsm-add-audit_token_to_pid.patch ];
+ 
+   meta = {
+     homepage = http://www.openbsm.org/;
