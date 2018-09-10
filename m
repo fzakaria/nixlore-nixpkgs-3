@@ -1,42 +1,25 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Install NixOs from another OS: Failed to move "/boot/loader/loader.conf" into place: Operation not permitted
-Date: Mon, 10 Sep 2018 12:06:48 +0000
-Message-ID: <46098.c419889640@nixpkgs.nixlore.dev>
-In-Reply-To: <46098@nixpkgs.nixlore.dev>
-References: <46098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: add bazel_jdk10 variant
+Date: Mon, 10 Sep 2018 12:11:52 +0000
+Message-ID: <46465.rc216297622@nixpkgs.nixlore.dev>
+In-Reply-To: <46465.patch.d1818ad6b10e@nixpkgs.nixlore.dev>
+References: <46465@nixpkgs.nixlore.dev> <46465.patch.d1818ad6b10e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46098#issuecomment-419889640
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46465#discussion_r216297622
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, that confirms it, thanks.
+> diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
+> @@ -3,7 +3,7 @@
+>  , which, python, perl, gnused, gnugrep, findutils
+>  # Always assume all markers valid (don't redownload dependencies).
+>  # Also, don't clean up environment variables.
+> -, enableNixHacks ? false
+> +, enableNixHacks ? false, build_jdk ? jdk, run_jdk ? jdk
 
-> ````
-> openat(AT_FDCWD, "/mnt/boot/loader", O_WRONLY|O_DIRECTORY|O_CLOEXEC|O_TMPFILE) = -1 EOPNOTSUPP (Operation not supported)
-> ````
-
-This one is expected, as it is first tries `O_TMPFILE` if it's available. But it isn't on FAT, so it falls back to creating a random filename:
-
-> ````
-> getrandom("\212\251\243$\374d>\326", 8, GRND_NONBLOCK) = 8
-> openat(AT_FDCWD, "/mnt/boot/loader/.#loader.confa89a3a42cf46e36d", O_WRONLY|O_CREAT|O_EXCL|O_NOCTTY|O_NOFOLLOW|O_CLOEXEC, 0640) = 3
-> ````
-
-and later on will try to rename it to the actual name with `renameat2(..., RENAME_NOREPLACE)`:
-
-> ````
-> renameat2(AT_FDCWD, "/mnt/boot/loader/.#loader.confa89a3a42cf46e36d", AT_FDCWD, "/mnt/boot/loader/loader.conf", RENAME_NOREPLACE) = -1 EINVAL (Invalid argument)
-> ````
-
-But since the kernel doesn't support that, it will fall back to `linkat()` (+ later `unlink()`):
-
-> ````
-> linkat(AT_FDCWD, "/mnt/boot/loader/.#loader.confa89a3a42cf46e36d", AT_FDCWD, "/mnt/boot/loader/loader.conf", 0) = -1 EPERM (Operation not permitted)
-> ````
-
-which won't work on FAT since it doesn't support hard links. And there is no fallback for that.
-
-So it's an upstream bug which will only trigger on older kernels.
+The jdk stuff should go to a newline to not be confused the comment above.
+I think camel case is more commonly used for parameters that are meant to be overridden:
+`buildJdk` and `runJdk` - then the it is less likely to collide with existing package names.
