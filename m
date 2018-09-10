@@ -1,23 +1,19 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: add bazel_jdk10 variant
-Date: Mon, 10 Sep 2018 13:34:19 +0000
-Message-ID: <46465.rc216322994@nixpkgs.nixlore.dev>
-In-Reply-To: <46465.rc216297622@nixpkgs.nixlore.dev>
-References: <46465@nixpkgs.nixlore.dev> <46465.rc216297622@nixpkgs.nixlore.dev>
+Subject: Re: vulnix: broken build 1.7.1 on macos
+Date: Mon, 10 Sep 2018 14:00:55 +0000
+Message-ID: <46360.c419922953@nixpkgs.nixlore.dev>
+In-Reply-To: <46360@nixpkgs.nixlore.dev>
+References: <46360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46465#discussion_r216322994
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46360#issuecomment-419922953
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-> @@ -3,7 +3,7 @@
->  , which, python, perl, gnused, gnugrep, findutils
->  # Always assume all markers valid (don't redownload dependencies).
->  # Also, don't clean up environment variables.
-> -, enableNixHacks ? false
-> +, enableNixHacks ? false, build_jdk ? jdk, run_jdk ? jdk
+vulnix is only indirectly broken. `python36Packages.BTrees` is broken.
 
-Sounds good. Reordered the lines and added a comment to make it clearer which are the straightforward dependencies being passed in and which are parameters to change the output of the derivation.
+See here: https://hydra.nixos.org/build/81027209
+
+Currently BTree does not build with python36 and python27.
