@@ -1,15 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bluejeans-gui: init at 1.6.39
-Date: Mon, 10 Sep 2018 20:02:17 +0000
-Message-ID: <45934.c420041396@nixpkgs.nixlore.dev>
+Date: Mon, 10 Sep 2018 20:02:24 +0000
+Message-ID: <45934.c420041429@nixpkgs.nixlore.dev>
 In-Reply-To: <45934@nixpkgs.nixlore.dev>
 References: <45934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45934#issuecomment-420041396
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45934#issuecomment-420041429
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg build bluejeans-gui
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45934&attempt_id=b04d5024-74ed-4c6c-b019-414002527128)
+
+The following builds were skipped because they don't evaluate on x86_64-linux: bluejeans-gui
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
