@@ -1,45 +1,31 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] pythonPackages.{pyocr,pypillowfight}: fix homepage
-Date: Mon, 10 Sep 2018 15:40:51 +0000
-Message-ID: <46487.patch.46cd67e6a194@nixpkgs.nixlore.dev>
-In-Reply-To: <46487@nixpkgs.nixlore.dev>
-References: <46487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix Antimony
+Date: Mon, 10 Sep 2018 15:42:15 +0000
+Message-ID: <46486.c419959788@nixpkgs.nixlore.dev>
+In-Reply-To: <46486@nixpkgs.nixlore.dev>
+References: <46486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46487/commits/46cd67e6a194dcfcac62cfe8191748d05497713a
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46486#issuecomment-419959788
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyocr/default.nix         | 2 +-
- pkgs/development/python-modules/pypillowfight/default.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46486&attempt_id=0f03a4cb-f1cf-4a2c-9ce8-6c6c3dec6684)
 
-diff --git a/pkgs/development/python-modules/pyocr/default.nix b/pkgs/development/python-modules/pyocr/default.nix
-index d5676f7e5fa8..47a73c9c80af 100644
---- a/pkgs/development/python-modules/pyocr/default.nix
-+++ b/pkgs/development/python-modules/pyocr/default.nix
-@@ -60,7 +60,7 @@ buildPythonPackage rec {
-   checkPhase = "pytest";
- 
-   meta = {
--    inherit (src) homepage;
-+    inherit (src.meta) homepage;
-     description = "A Python wrapper for Tesseract and Cuneiform";
-     license = lib.licenses.gpl3Plus;
-   };
-diff --git a/pkgs/development/python-modules/pypillowfight/default.nix b/pkgs/development/python-modules/pypillowfight/default.nix
-index b1f0a1a8461a..76503122a1b1 100644
---- a/pkgs/development/python-modules/pypillowfight/default.nix
-+++ b/pkgs/development/python-modules/pypillowfight/default.nix
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
- 
-   meta = with stdenv.lib; {
-     description = "Library containing various image processing algorithms";
--    inherit (src) homepage;
-+    inherit (src.meta) homepage;
-     license = licenses.gpl3Plus;
-   };
- }
+Attempted: antimony
+
+Partial log (click to expand)
+```
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/adsds6nk6ab9g5nfkx0nrsrhwgbd99cy-antimony-2018-07-17
+shrinking /nix/store/adsds6nk6ab9g5nfkx0nrsrhwgbd99cy-antimony-2018-07-17/bin/antimony
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/adsds6nk6ab9g5nfkx0nrsrhwgbd99cy-antimony-2018-07-17/bin
+patching script interpreter paths in /nix/store/adsds6nk6ab9g5nfkx0nrsrhwgbd99cy-antimony-2018-07-17
+checking for references to /build in /nix/store/adsds6nk6ab9g5nfkx0nrsrhwgbd99cy-antimony-2018-07-17...
+postPatchMkspecs
+/nix/store/adsds6nk6ab9g5nfkx0nrsrhwgbd99cy-antimony-2018-07-17
+```
