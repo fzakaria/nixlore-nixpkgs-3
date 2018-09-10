@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] log4cplus: 1.2.0 -> 2.0.2
-Date: Mon, 10 Sep 2018 22:28:49 +0000
-Message-ID: <46233.c420082525@nixpkgs.nixlore.dev>
-In-Reply-To: <46233@nixpkgs.nixlore.dev>
-References: <46233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] perl-Module-Build-XSUtil: fix darwin build
+Date: Mon, 10 Sep 2018 22:29:54 +0000
+Message-ID: <46501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46233#issuecomment-420082525
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46501
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46233&attempt_id=d188bd45-bbe9-46c8-8377-a7110fac89ec)
+###### Motivation for this change
 
-Attempted: kea
+Fixes the darwin build.
 
-Partial log (click to expand)
-```
-make[2]: Leaving directory '/private/tmp/nix-build-kea-1.4.0.drv-0/kea-1.4.0/m4macros'
-make[1]: Leaving directory '/private/tmp/nix-build-kea-1.4.0.drv-0/kea-1.4.0/m4macros'
-post-installation fixup
-gzipping man pages under /nix/store/wl30wdk491wjibg8l8xagqgffdmgz85x-kea-1.4.0/share/man/
-strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wl30wdk491wjibg8l8xagqgffdmgz85x-kea-1.4.0/lib  /nix/store/wl30wdk491wjibg8l8xagqgffdmgz85x-kea-1.4.0/bin  /nix/store/wl30wdk491wjibg8l8xagqgffdmgz85x-kea-1.4.0/sbin
-patching script interpreter paths in /nix/store/wl30wdk491wjibg8l8xagqgffdmgz85x-kea-1.4.0
-/nix/store/wl30wdk491wjibg8l8xagqgffdmgz85x-kea-1.4.0/sbin/keactrl: interpreter directive changed from "/bin/sh" to "/nix/store/cblfnvb5rmhd2z231mqasn0brzh1hhv4-bash-4.4-p23/bin/sh"
-/nix/store/wl30wdk491wjibg8l8xagqgffdmgz85x-kea-1.4.0/sbin/kea-admin: interpreter directive changed from "/bin/sh" to "/nix/store/cblfnvb5rmhd2z231mqasn0brzh1hhv4-bash-4.4-p23/bin/sh"
-moving /nix/store/wl30wdk491wjibg8l8xagqgffdmgz85x-kea-1.4.0/sbin/* to /nix/store/wl30wdk491wjibg8l8xagqgffdmgz85x-kea-1.4.0/bin
-```
+While building the tests LD gets called with -mmacosx-version-min=10.10
+which is a CC flag, causing the build to fail with LD=ld.  This is
+pretty common with perl packages.
+
+/cc ZHF #45961
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46501
+base-commit: a026fea9e6443239060e747b320cab8028ad61ad
