@@ -1,97 +1,27 @@
-From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/37] pythonPackages.stestr: init at 2.1.1
-Date: Tue, 11 Sep 2018 17:07:55 +0000
-Message-ID: <46531.patch.d37874410149@nixpkgs.nixlore.dev>
-In-Reply-To: <46531@nixpkgs.nixlore.dev>
-References: <46531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cargo-edit: 0.2.0 -> 0.3.0
+Date: Tue, 11 Sep 2018 17:09:20 +0000
+Message-ID: <46100.rc216747664@nixpkgs.nixlore.dev>
+In-Reply-To: <46100.rc216671833@nixpkgs.nixlore.dev>
+References: <46100@nixpkgs.nixlore.dev> <46100.rc216671833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/d378744101493fbc91a7368a5ccce4bbac23d2b0
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46100#discussion_r216747664
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - full tests pass
- - fetchPypi
- - full meta
----
- .../python-modules/stestr/default.nix         | 55 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/stestr/default.nix
+> diff --git a/pkgs/tools/package-management/cargo-edit/default.nix b/pkgs/tools/package-management/cargo-edit/default.nix
+> @@ -1,27 +1,25 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "0ngxyzqy5pfc0fqbvqw7kd40jhqzp67qvpzvh3yggk9yxa1jzsp0";
+> +  };
+> +
+> +  cargoSha256 = "1j7fqswdx6f2i5wr0pdavdvcv18j1l27a8ighr75p7f54apa27l8";
+>  
+> -      propagatedBuildInputs = stdenv.lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
+> +  propagatedBuildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
 
-diff --git a/pkgs/development/python-modules/stestr/default.nix b/pkgs/development/python-modules/stestr/default.nix
-new file mode 100644
-index 000000000000..4532063ae029
---- /dev/null
-+++ b/pkgs/development/python-modules/stestr/default.nix
-@@ -0,0 +1,55 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, future
-+, pbr
-+, cliff
-+, subunit
-+, fixtures
-+, six
-+, testtools
-+, pyyaml
-+, voluptuous
-+, hacking
-+, sphinx
-+# , subunit2sql
-+, mock
-+, coverage
-+, ddt
-+}:
-+
-+buildPythonPackage rec {
-+  version = "2.1.1";
-+  pname = "stestr";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "5a6c6eb664d6e52b711b33d0cdd75db0b0bcf78e87229cfb7447cca521703f7b";
-+  };
-+
-+  checkInputs = [ hacking sphinx mock coverage ddt ];
-+  propagatedBuildInputs = [ future pbr cliff subunit fixtures six testtools pyyaml voluptuous ];
-+
-+  # remove subunit2sql test dependency that causes circular dependency and remove respective tests
-+  # relax hacking dependency contstraint
-+  patchPhase = ''
-+    sed -i 's/subunit2sql>=1.8.0//' test-requirements.txt
-+    rm stestr/repository/sql.py
-+    rm stestr/tests/repository/test_sql.py
-+    sed -i 's/hacking<0.12,>=0.11.0/hacking>0.11.0/' test-requirements.txt
-+  '';
-+
-+  # needs access to produced stestr binary for tests
-+  # test_file tests are only tests to fail
-+  preCheck = ''
-+    export PATH=$out/bin:$PATH
-+    rm stestr/tests/repository/test_file.py
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://stestr.readthedocs.io/en/latest/;
-+    description = "A parallel Python test runner built around subunit";
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.costrouc ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 34779e6ec7a2..cd3520c03a15 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -566,6 +566,8 @@ in {
- 
-   statistics = callPackage ../development/python-modules/statistics { };
- 
-+  stestr = callPackage ../development/python-modules/stestr { };
-+
-   sumo = callPackage ../development/python-modules/sumo { };
- 
-   supervise_api = callPackage ../development/python-modules/supervise_api { };
+Any reason why `darwin.apple_sdk.frameworks.Security` is not in `buildInputs`?
