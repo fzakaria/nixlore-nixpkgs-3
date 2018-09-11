@@ -1,17 +1,15 @@
-From: "unixbhaskar" <unixbhaskar@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why testing kernel always get compiled??? I don't need it.
-Date: Tue, 11 Sep 2018 22:25:11 +0000
-Message-ID: <46466.c420446883@nixpkgs.nixlore.dev>
-In-Reply-To: <46466@nixpkgs.nixlore.dev>
-References: <46466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bazel-watcher: init at 4d5928e
+Date: Tue, 11 Sep 2018 22:29:08 +0000
+Message-ID: <46509.c420447791@nixpkgs.nixlore.dev>
+In-Reply-To: <46509@nixpkgs.nixlore.dev>
+References: <46509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46466#issuecomment-420446883
-X-GitHub-Login: unixbhaskar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46509#issuecomment-420447791
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For everyone's benefit here is my **configuration.nix** file 
-
-https://pastebin.com/6ziJjJXu
+@GrahamcOfBorg build bazel-watcher
