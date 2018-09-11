@@ -1,12 +1,12 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linphone: enable gtk ui
-Date: Tue, 11 Sep 2018 14:45:10 +0000
-Message-ID: <46523.rc216696839@nixpkgs.nixlore.dev>
+Date: Tue, 11 Sep 2018 14:45:36 +0000
+Message-ID: <46523.rc216697021@nixpkgs.nixlore.dev>
 In-Reply-To: <46523.patch.1c29fd6fcaa3@nixpkgs.nixlore.dev>
 References: <46523@nixpkgs.nixlore.dev> <46523.patch.1c29fd6fcaa3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46523#discussion_r216696839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46523#discussion_r216697021
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,8 +18,5 @@ Content-Transfer-Encoding: 8bit
 >    };
 >  
 > +  cmakeFlags = "-DENABLE_GTK_UI=ON";
-> +
-> +  postPatch = ''
-> +    touch coreapi/liblinphone_gitversion.h
 
-Why is this necessary? What does it do?
+Its better do use lists for `*Flags` (except some very specific cases)
