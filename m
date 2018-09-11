@@ -1,27 +1,31 @@
-From: "bitmappergit" <bitmappergit@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dart: 1.24.3 -> 2.0.0
-Date: Tue, 11 Sep 2018 15:50:13 +0000
-Message-ID: <46526.rc216721066@nixpkgs.nixlore.dev>
-In-Reply-To: <46526.rc216719049@nixpkgs.nixlore.dev>
-References: <46526@nixpkgs.nixlore.dev> <46526.rc216719049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdsh: set default module to ssh, remove obsolete fixes
+Date: Tue, 11 Sep 2018 15:50:43 +0000
+Message-ID: <46528.c420322681@nixpkgs.nixlore.dev>
+In-Reply-To: <46528@nixpkgs.nixlore.dev>
+References: <46528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46526#discussion_r216721066
-X-GitHub-Login: bitmappergit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46528#issuecomment-420322681
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/dart/default.nix b/pkgs/development/interpreters/dart/default.nix
-> @@ -25,6 +25,14 @@ let
-> [...]
->        sha256 = "d67b8f8f9186e7d460320e6bce25ab343c014b6af4b2f61369ee83755d4da528";
->      };
-> +    "2.0.0-x86_64-linux" = fetchurl {
-> +      url = "{$stable}/${version}/sdk/dartsdk-linux-x64-release.zip";
-> +      sha256 = "4014a1e8755d2d32cc1573b731a4a53acdf6dfca3e26ee437f63fe768501d336";
-> +    };
-> +    "2.0.0-i686-linux" = fetchurl {
-> +      url = "{$stable}/${version}/sdk/dartsdk-linux-ia32-release.zip";
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46528&attempt_id=a042e614-2178-42f2-ba55-9a7162a51809)
 
-sorry for causing so many problems with this, it's been a little hectic not being able to fix things because my internet is spotty right now
+Attempted: pdsh
+
+Partial log (click to expand)
+```
+shrinking /nix/store/adf3mbwf244s9lp5lx0n6xakvbhnkm2g-pdsh-2.33/lib/pdsh/sshcmd.so
+shrinking /nix/store/adf3mbwf244s9lp5lx0n6xakvbhnkm2g-pdsh-2.33/lib/pdsh/machines.so
+shrinking /nix/store/adf3mbwf244s9lp5lx0n6xakvbhnkm2g-pdsh-2.33/lib/pdsh/execcmd.so
+shrinking /nix/store/adf3mbwf244s9lp5lx0n6xakvbhnkm2g-pdsh-2.33/lib/pdsh/dshgroup.so
+gzipping man pages under /nix/store/adf3mbwf244s9lp5lx0n6xakvbhnkm2g-pdsh-2.33/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/adf3mbwf244s9lp5lx0n6xakvbhnkm2g-pdsh-2.33/lib  /nix/store/adf3mbwf244s9lp5lx0n6xakvbhnkm2g-pdsh-2.33/bin
+patching script interpreter paths in /nix/store/adf3mbwf244s9lp5lx0n6xakvbhnkm2g-pdsh-2.33
+/nix/store/adf3mbwf244s9lp5lx0n6xakvbhnkm2g-pdsh-2.33/bin/dshbak: interpreter directive changed from "/usr/bin/perl -w" to "/nix/store/q9ajsngf2w3r10dg7b1148wzq1avp4gj-perl-5.28.0/bin/perl -w"
+checking for references to /build in /nix/store/adf3mbwf244s9lp5lx0n6xakvbhnkm2g-pdsh-2.33...
+```
