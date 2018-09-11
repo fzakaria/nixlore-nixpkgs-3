@@ -1,19 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] patch-shebangs: respect cross compilation for 18.09
-Date: Tue, 11 Sep 2018 18:29:34 +0000
-Message-ID: <46108.r154336409@nixpkgs.nixlore.dev>
-In-Reply-To: <46108@nixpkgs.nixlore.dev>
-References: <46108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] watchexec: darwin support
+Date: Tue, 11 Sep 2018 18:29:52 +0000
+Message-ID: <46313.c420374190@nixpkgs.nixlore.dev>
+In-Reply-To: <46313@nixpkgs.nixlore.dev>
+References: <46313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46108#pullrequestreview-154336409
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46313#issuecomment-420374190
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to go now.
-
-Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
+Hmm, any idea what could be different about your setup? Like a case sensitive filesystem.
