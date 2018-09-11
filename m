@@ -1,25 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] misc pkgs: Darwin -> Linux cross compilation
-Date: Tue, 11 Sep 2018 20:33:48 +0000
-Message-ID: <46534.rc216812356@nixpkgs.nixlore.dev>
-In-Reply-To: <46534.rc216771150@nixpkgs.nixlore.dev>
-References: <46534@nixpkgs.nixlore.dev> <46534.rc216771150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/initrd: Add thin-provisioning-tools binaries
+Date: Tue, 11 Sep 2018 20:37:37 +0000
+Message-ID: <46541.c420416971@nixpkgs.nixlore.dev>
+In-Reply-To: <46541@nixpkgs.nixlore.dev>
+References: <46541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46534#discussion_r216812356
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46541#issuecomment-420416971
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-> @@ -175,6 +191,10 @@ stdenv.mkDerivation ({
->      }
->  
->  
-> +  ''
-> +  # https://github.com/crosstool-ng/crosstool-ng/issues/591
-> +  + lib.optionalString (stdenv.buildPlatform.isDarwin) ''
-> +    ulimit -n 2048
+I run a system with thin lvm. To boot my system, initrd doesn't need all of these tools, only `thin-check` (which I currently add using `preLVMCommands`). I'm not sure the others are really necessary to boot.
 
-Oh, I didn't realize this was an impurity.
+Also I think adding thin lvm tools should be made conditional on actually using thin lvm instead of adding them "just in case".
+
+IMO the best solution is a new NixOS options `boot.initrd.useThinLVM` (or whatever better name) that activates the kernel module and adds the necessary tool(s) to initrd.
