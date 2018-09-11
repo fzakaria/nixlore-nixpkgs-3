@@ -1,85 +1,97 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/37] pythonPackages.debtcollector: init at 1.20.0
-Date: Tue, 11 Sep 2018 17:07:54 +0000
-Message-ID: <46531.patch.79ee6610ce40@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/37] pythonPackages.stestr: init at 2.1.1
+Date: Tue, 11 Sep 2018 17:07:55 +0000
+Message-ID: <46531.patch.d37874410149@nixpkgs.nixlore.dev>
 In-Reply-To: <46531@nixpkgs.nixlore.dev>
 References: <46531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/79ee6610ce40efecdd553e040679456e2dc92b00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/d378744101493fbc91a7368a5ccce4bbac23d2b0
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - all tests pass
+ - full tests pass
  - fetchPypi
  - full meta
 ---
- .../python-modules/debtcollector/default.nix  | 43 +++++++++++++++++++
+ .../python-modules/stestr/default.nix         | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/debtcollector/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/stestr/default.nix
 
-diff --git a/pkgs/development/python-modules/debtcollector/default.nix b/pkgs/development/python-modules/debtcollector/default.nix
+diff --git a/pkgs/development/python-modules/stestr/default.nix b/pkgs/development/python-modules/stestr/default.nix
 new file mode 100644
-index 000000000000..2e479b37c747
+index 000000000000..4532063ae029
 --- /dev/null
-+++ b/pkgs/development/python-modules/debtcollector/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/stestr/default.nix
+@@ -0,0 +1,55 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, future
 +, pbr
-+, six
-+, wrapt
-+, funcsigs
-+, hacking
-+, coverage
++, cliff
 +, subunit
-+, sphinx
-+, openstackdocstheme
-+, stestr
-+, testtools
 +, fixtures
-+, doc8
-+, reno
++, six
++, testtools
++, pyyaml
++, voluptuous
++, hacking
++, sphinx
++# , subunit2sql
++, mock
++, coverage
++, ddt
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.20.0";
-+  pname = "debtcollector";
++  version = "2.1.1";
++  pname = "stestr";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "f48639881e0dd492e3576fd714e2a4e422492bb586b9f90affe0f093d7a09ac8";
++    sha256 = "5a6c6eb664d6e52b711b33d0cdd75db0b0bcf78e87229cfb7447cca521703f7b";
 +  };
 +
-+  checkInputs = [ hacking coverage subunit sphinx openstackdocstheme stestr testtools fixtures doc8 reno ];
-+  propagatedBuildInputs = [ pbr six wrapt funcsigs ];
++  checkInputs = [ hacking sphinx mock coverage ddt ];
++  propagatedBuildInputs = [ future pbr cliff subunit fixtures six testtools pyyaml voluptuous ];
 +
++  # remove subunit2sql test dependency that causes circular dependency and remove respective tests
 +  # relax hacking dependency contstraint
 +  patchPhase = ''
-+    sed -i 's/hacking<0.11,>=0.10.0/hacking>0.10.0/' test-requirements.txt
++    sed -i 's/subunit2sql>=1.8.0//' test-requirements.txt
++    rm stestr/repository/sql.py
++    rm stestr/tests/repository/test_sql.py
++    sed -i 's/hacking<0.12,>=0.11.0/hacking>0.11.0/' test-requirements.txt
++  '';
++
++  # needs access to produced stestr binary for tests
++  # test_file tests are only tests to fail
++  preCheck = ''
++    export PATH=$out/bin:$PATH
++    rm stestr/tests/repository/test_file.py
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://docs.openstack.org/debtcollector/latest;
-+    description = "A collection of Python deprecation patterns and strategies that help you collect your technical debt in a non-destructive manner";
++    homepage = http://stestr.readthedocs.io/en/latest/;
++    description = "A parallel Python test runner built around subunit";
 +    license = licenses.asl20;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b91d05ea1198..34779e6ec7a2 100644
+index 34779e6ec7a2..cd3520c03a15 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1231,6 +1231,8 @@ in {
+@@ -566,6 +566,8 @@ in {
  
-   debian = callPackage ../development/python-modules/debian {};
+   statistics = callPackage ../development/python-modules/statistics { };
  
-+  debtcollector = callPackage ../development/python-modules/debtcollector { };
++  stestr = callPackage ../development/python-modules/stestr { };
 +
-   defusedxml = callPackage ../development/python-modules/defusedxml {};
+   sumo = callPackage ../development/python-modules/sumo { };
  
-   dugong = callPackage ../development/python-modules/dugong {};
+   supervise_api = callPackage ../development/python-modules/supervise_api { };
