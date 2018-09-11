@@ -1,34 +1,34 @@
-From: "poelzi" <poelzi@users.noreply.github.com>
+From: "Daniel Poelzleithner" <git@poelzi.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Feature/git annex remote google
-Date: Tue, 11 Sep 2018 23:37:09 +0000
-Message-ID: <46554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] add myself to maintainers
+Date: Tue, 11 Sep 2018 23:37:10 +0000
+Message-ID: <46554.patch.a9073489cba2@nixpkgs.nixlore.dev>
+In-Reply-To: <46554@nixpkgs.nixlore.dev>
+References: <46554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46554/commits/a9073489cba26f13ebda521721ae91a803cb61fb
 X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-add git-annex-remote-googledrive. This remote has more features then the rclone remote and allows you to export a repository to google drive.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46554
-base-commit: 929f71d3811680e9cbfb437878f454f77aefd35f
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bd266dda300c..41908628b1dd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3234,6 +3234,11 @@
+     github = "polyrod";
+     name = "Maurizio Di Pietro";
+   };
++  poelzi = {
++    email = "nix@poelzi.org";
++    github = "poelzi";
++    name = "Daniel Poelzleithner";
++  };
+   pradeepchhetri = {
+     email = "pradeep.chhetri89@gmail.com";
+     github = "pradeepchhetri";
