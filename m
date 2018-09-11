@@ -1,38 +1,33 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [18.03] firefox: provide clang configure flags on i686
-Date: Tue, 11 Sep 2018 08:32:17 +0000
-Message-ID: <46511@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox: provide clang configure flags on i686
+Date: Tue, 11 Sep 2018 08:32:18 +0000
+Message-ID: <46511.patch.acf4a4eff315@nixpkgs.nixlore.dev>
+In-Reply-To: <46511@nixpkgs.nixlore.dev>
+References: <46511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46511/commits/acf4a4eff315a52d8f9c944a167ecb373bc1fdf9
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-With the upgrade to firefox 62 (and potentially before) clang flags are now required on i686.
-
-This might just work as it is. I haven't had the time to run/check for rebuilds. I intend to do that in the evening / during the day.
-
-It seems that this would also be required on stable and the 18.09 release branch.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+With the upgrade to firefox 62 clang flags are now required on i686.
 ---
+ pkgs/applications/networking/browsers/firefox/common.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46511
-base-commit: 747500e0cf91fc43e0ef7441489131991db26d42
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index b99efbe2d403..20ef19f0b556 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -152,8 +152,7 @@ stdenv.mkDerivation (rec {
+     "--enable-default-toolkit=cairo-gtk${if gtk3Support then "3" else "2"}"
+   ]
+   ++ lib.optional (lib.versionOlder version "61") "--enable-system-hunspell"
+-  ++ lib.optionals (lib.versionAtLeast version "56" && !stdenv.hostPlatform.isi686) [
+-    # on i686-linux: --with-libclang-path is not available in this configuration
++  ++ lib.optionals (lib.versionAtLeast version "56") [
+     "--with-libclang-path=${llvmPackages.libclang}/lib"
+     "--with-clang-path=${llvmPackages.clang}/bin/clang"
+   ]
