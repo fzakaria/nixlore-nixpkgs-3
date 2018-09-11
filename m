@@ -1,15 +1,34 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "bitmappergit" <bitmappergit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtwebkit: Fixes modules src being subtly broken.
-Date: Tue, 11 Sep 2018 15:06:10 +0000
-Message-ID: <46383.c420307382@nixpkgs.nixlore.dev>
-In-Reply-To: <46383@nixpkgs.nixlore.dev>
-References: <46383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dart: 1.24.3 -> 2.0.0
+Date: Tue, 11 Sep 2018 15:06:57 +0000
+Message-ID: <46526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46383#issuecomment-420307382
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46526
+X-GitHub-Login: bitmappergit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*Backported in fce2d400518e6d661d33f323639462598c047cb1*
+###### Motivation for this change
+
+The Dart VM supplied by nixpkgs has been outdated for quite a while, and needed to be updated.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46526
+base-commit: ba06e28cbc1b8d5872f324852ba8a49fd9283345
