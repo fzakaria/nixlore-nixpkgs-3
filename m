@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Drakonis" <Drakonis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.distributed: 1.15.1 -> 1.22.1
-Date: Tue, 11 Sep 2018 03:21:56 +0000
-Message-ID: <44657.r154037649@nixpkgs.nixlore.dev>
-In-Reply-To: <44657@nixpkgs.nixlore.dev>
-References: <44657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rclone-browser: init at 1.2
+Date: Tue, 11 Sep 2018 14:25:48 +0000
+Message-ID: <44589.c420293208@nixpkgs.nixlore.dev>
+In-Reply-To: <44589@nixpkgs.nixlore.dev>
+References: <44589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#pullrequestreview-154037649
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44589#issuecomment-420293208
+X-GitHub-Login: Drakonis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I would rather close the PR, since it isn't going to work as expected.
