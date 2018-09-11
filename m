@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bazel-watcher: init at 4d5928e
-Date: Tue, 11 Sep 2018 06:24:47 +0000
-Message-ID: <46509.c420161041@nixpkgs.nixlore.dev>
-In-Reply-To: <46509@nixpkgs.nixlore.dev>
-References: <46509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] installer: refactor
+Date: Tue, 11 Sep 2018 06:30:10 +0000
+Message-ID: <46510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46509#issuecomment-420161041
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46510
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46509&attempt_id=0437f7f3-a96b-4aae-820f-21ff03bbbe64)
+###### Motivation for this change
+Borrow the harmless refactoring in https://github.com/NixOS/nixpkgs/pull/42610
 
-Attempted: bazel-watcher
+###### Things done
 
-Partial log (click to expand)
-```
-Building: no action
-Building: no action
-Building: no action
-INFO: SHA256 (https://codeload.github.com/google/protobuf/zip/48cb18e5c419ddd23d9badcfe4e9df7bde1979b2) = b6b42f90c60b54732f764ae875623a9b05e6eede064173c36c6fea12dd376cdd
-Building: no action
-Building: no action
-Building: no action
-installing
-warning: path '/nix/store/z28x9a6nc8736cb4pzzkcrcl6knyryfm-bazel-watcher-2018-09-09-deps' claims to be content-addressed but isn't
-error: unexpected end-of-file
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46510
+base-commit: 13b7868ecbac1f5c9f7534081bab44ef0610b3f5
