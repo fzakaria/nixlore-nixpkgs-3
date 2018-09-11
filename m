@@ -1,17 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtwebkit: Fixes modules src being subtly broken.
-Date: Tue, 11 Sep 2018 14:58:38 +0000
-Message-ID: <46383.r154245112@nixpkgs.nixlore.dev>
-In-Reply-To: <46383@nixpkgs.nixlore.dev>
-References: <46383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openssl: 1.1.0 -> 1.1.1
+Date: Tue, 11 Sep 2018 14:59:08 +0000
+Message-ID: <46524.c420304875@nixpkgs.nixlore.dev>
+In-Reply-To: <46524@nixpkgs.nixlore.dev>
+References: <46524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46383#pullrequestreview-154245112
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46524#issuecomment-420304875
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+LGTM assuming there are no build failures
 
-Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
+@GrahamcOfBorg build ldns nodejs-10_x tor
