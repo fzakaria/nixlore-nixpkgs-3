@@ -1,32 +1,31 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/initrd: Add thin-provisioning-tools binaries
-Date: Tue, 11 Sep 2018 21:33:18 +0000
-Message-ID: <46541.c420433116@nixpkgs.nixlore.dev>
-In-Reply-To: <46541@nixpkgs.nixlore.dev>
-References: <46541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Non broken fetchcargo
+Date: Tue, 11 Sep 2018 21:34:04 +0000
+Message-ID: <46362.c420433320@nixpkgs.nixlore.dev>
+In-Reply-To: <46362@nixpkgs.nixlore.dev>
+References: <46362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46541#issuecomment-420433116
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46362#issuecomment-420433320
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xeji I just managed to bring my system back up after migration to thin volumes using this hack:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46362&attempt_id=81f5165c-aea3-4253-9a17-ac0ff15ad35a)
+
+Attempted: fd
+
+Partial log (click to expand)
 ```
-  boot.initrd.extraUtilsCommands = ''
-    copy_bin_and_libs ${pkgs.thin-provisioning-tools}/bin/pdata_tools
-    copy_bin_and_libs ${pkgs.thin-provisioning-tools}/bin/thin_check
-  '';
-  boot.initrd.preLVMCommands = ''
-    mkdir -p /etc/lvm
-    echo "global/thin_check_executable = \"$(which thin_check)\"" >> /etc/lvm/lvm.conf
-  '';
+post-installation fixup
+moving /nix/store/5314a1w9s9vqg5b4w9205qi8j0ywzh7j-fd-7.1.0/man to /nix/store/5314a1w9s9vqg5b4w9205qi8j0ywzh7j-fd-7.1.0/share/man
+shrinking RPATHs of ELF executables and libraries in /nix/store/5314a1w9s9vqg5b4w9205qi8j0ywzh7j-fd-7.1.0
+shrinking /nix/store/5314a1w9s9vqg5b4w9205qi8j0ywzh7j-fd-7.1.0/bin/fd
+gzipping man pages under /nix/store/5314a1w9s9vqg5b4w9205qi8j0ywzh7j-fd-7.1.0/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5314a1w9s9vqg5b4w9205qi8j0ywzh7j-fd-7.1.0/bin
+patching script interpreter paths in /nix/store/5314a1w9s9vqg5b4w9205qi8j0ywzh7j-fd-7.1.0
+checking for references to /build in /nix/store/5314a1w9s9vqg5b4w9205qi8j0ywzh7j-fd-7.1.0...
+/nix/store/5314a1w9s9vqg5b4w9205qi8j0ywzh7j-fd-7.1.0
 ```
-just adding `thin_check` symlink and `pdata_tools` binary doesn't cut it.
-
-All other binaries are just symlinks to `pdata_tools` like `thin_check` is, so they add nothing to the size of initrd, but allow to support cached volumes as well as repairing all of them, so I think we should keep them around.
-
-As for adding another option, I though about that, but after I found out that size of initrd doesn't change much, decided to push it without option first. I guess I'll add smth like `enableLVMThinCache`, to highlight support for both cache and thin volumes. Another option would be to add a list of features like `boot.initrd.enableLVMFeatures = [ "thin" "cache" ]` that would also add appropriate kernel modules to initrd as well. In that case we could default  it to smth like `[ "basic" ]` and allow user to specify empty list  to avoid adding LVM stuff altogether if it's not needed.
-
-What do you think?
