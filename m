@@ -1,10 +1,12 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aria2: fix darwin build
-Date: Tue, 11 Sep 2018 21:32:05 +0000
-Message-ID: <46548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aria2: fix darwin build
+Date: Tue, 11 Sep 2018 21:32:06 +0000
+Message-ID: <46548.patch.4029d9a3b6f7@nixpkgs.nixlore.dev>
+In-Reply-To: <46548@nixpkgs.nixlore.dev>
+References: <46548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46548/commits/4029d9a3b6f79faeffcfa57b13c67c6ccd41ba79
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,24 +15,32 @@ Content-Transfer-Encoding: 8bit
 Not released yet, see https://github.com/aria2/aria2/issues/1198
 
 /cc ZHF #45961
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/aria2/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46548
-base-commit: 93f08451dd20b0f1bcb21f6a79dc6e52ae345215
+diff --git a/pkgs/tools/networking/aria2/default.nix b/pkgs/tools/networking/aria2/default.nix
+index 028691229e3b..873aa66c4212 100644
+--- a/pkgs/tools/networking/aria2/default.nix
++++ b/pkgs/tools/networking/aria2/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook
++{ stdenv, fetchpatch, fetchFromGitHub, pkgconfig, autoreconfHook
+ , openssl, c-ares, libxml2, sqlite, zlib, libssh2
+ , cppunit
+ , Security
+@@ -15,6 +15,14 @@ stdenv.mkDerivation rec {
+     sha256 = "0hwqnjyszasr6049vr5mn48slb48v5kw39cbpbxa68ggmhj9bw6m";
+   };
+ 
++  patches = [
++    # Remove with 1.35.0.
++    (fetchpatch {
++      url = https://github.com/aria2/aria2/commit/e8e04d6f22a507e8374651d3d2343cd9fb986993.patch;
++      sha256 = "1v27nqbsdjgg3ga4n0v9daq21m3cmdpy7d08kp32200pzag87f4y";
++    })
++  ];
++
+   nativeBuildInputs = [ pkgconfig autoreconfHook ];
+ 
+   buildInputs = [ openssl c-ares libxml2 sqlite zlib libssh2 ] ++
