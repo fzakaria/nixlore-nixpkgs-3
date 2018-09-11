@@ -1,22 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scs: Fix darwin build
-Date: Tue, 11 Sep 2018 22:37:38 +0000
-Message-ID: <46551.c420449701@nixpkgs.nixlore.dev>
-In-Reply-To: <46551@nixpkgs.nixlore.dev>
-References: <46551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kodiPlugins: add YATP, drop exodus
+Date: Tue, 11 Sep 2018 22:38:24 +0000
+Message-ID: <46403.c420449865@nixpkgs.nixlore.dev>
+In-Reply-To: <46403@nixpkgs.nixlore.dev>
+References: <46403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46551#issuecomment-420449701
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46403#issuecomment-420449865
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46551&attempt_id=bcb50632-64e3-415c-bb74-2f6fc48f118f)
+Nope, unfortunately YATP doesn't start with multiple-output `requests`. :(
 
-Attempted: scs
-
-Partial log (click to expand)
-```
-/nix/store/pn5ch22f4fmdb8r9lsaws6xbbhiw4gs2-scs-2.0.2
-```
+I'll investigate later this week.
