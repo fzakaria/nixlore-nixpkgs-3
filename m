@@ -1,32 +1,38 @@
-From: "bitmappergit" <30481775+bitmappergit@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dart: 1.24.3 -> 2.0.0
-Date: Tue, 11 Sep 2018 17:46:28 +0000
-Message-ID: <46533.patch.6d6053ebe772@nixpkgs.nixlore.dev>
-In-Reply-To: <46533@nixpkgs.nixlore.dev>
-References: <46533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] misc pkgs: Darwin -> Linux cross compilation
+Date: Tue, 11 Sep 2018 18:08:00 +0000
+Message-ID: <46534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46533/commits/6d6053ebe7728c8babbdddc7e7a82565858e26f2
-X-GitHub-Login: bitmappergit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46534
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated Dart SDK versions in all-packages.nix. Added missing double quote.
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c22a2ecbb37c..90a0be89e09e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22247,7 +22247,7 @@ with pkgs;
-   spdlog = spdlog_1;
- 
-   dart = callPackage ../development/interpreters/dart { };
--  dart_stable = dart.override { version = "2.0.0; };
-+  dart_stable = dart.override { version = "2.0.0"; };
-   dart_old = dart.override { version = "1.24.3"; };
-   dart_dev = dart.override { version = "2.0.0-dev.26.0"; };
- 
+Carefully changed to not be a mass rebuild, I'll clean up after (or @oxij can call me out :)). Glibc patches delayed temporarily, but musl works fine.
+
+Fixes #27934
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+CC @3noch @periklis
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46534
+base-commit: 69349cce7fda6f28fa6f4a46d9099938f484f90d
