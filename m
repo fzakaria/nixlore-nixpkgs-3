@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Install NixOs from another OS: Failed to move "/boot/loader/loader.conf" into place: Operation not permitted
-Date: Tue, 11 Sep 2018 14:47:20 +0000
-Message-ID: <46098.c420300644@nixpkgs.nixlore.dev>
-In-Reply-To: <46098@nixpkgs.nixlore.dev>
-References: <46098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openssl: 1.1.0 -> 1.1.1
+Date: Tue, 11 Sep 2018 14:47:35 +0000
+Message-ID: <46524.c420300718@nixpkgs.nixlore.dev>
+In-Reply-To: <46524@nixpkgs.nixlore.dev>
+References: <46524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46098#issuecomment-420300644
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46524#issuecomment-420300718
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah please file a report at https://github.com/systemd/systemd. I presume they use RENAME_NOREPLACE there for a reason.
+Not that I know of, but didn't want to break a convention by removing the `1_0_2` alias.
