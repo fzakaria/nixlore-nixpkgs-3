@@ -1,57 +1,62 @@
 From: "Daniel Poelzleithner" <git@poelzi.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] annexremote: init at 1.2.0
-Date: Tue, 11 Sep 2018 23:37:12 +0000
-Message-ID: <46554.patch.71a5ee385cc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pydrive: init at 1.3.1
+Date: Tue, 11 Sep 2018 23:37:13 +0000
+Message-ID: <46554.patch.33b4de42e987@nixpkgs.nixlore.dev>
 In-Reply-To: <46554@nixpkgs.nixlore.dev>
 References: <46554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46554/commits/71a5ee385cc6a2b6bc2a21ad9808e18bed122f8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46554/commits/33b4de42e987e405a18f3e7e146d68d106f41743
 X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/annexremote/default.nix     | 18 ++++++++++++++++++
- pkgs/top-level/python-packages.nix             |  2 ++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/python-modules/annexremote/default.nix
+ .../python-modules/pydrive/default.nix        | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pydrive/default.nix
 
-diff --git a/pkgs/development/python-modules/annexremote/default.nix b/pkgs/development/python-modules/annexremote/default.nix
+diff --git a/pkgs/development/python-modules/pydrive/default.nix b/pkgs/development/python-modules/pydrive/default.nix
 new file mode 100644
-index 000000000000..5d67e488df1d
+index 000000000000..1bbfac6598d3
 --- /dev/null
-+++ b/pkgs/development/python-modules/annexremote/default.nix
-@@ -0,0 +1,18 @@
-+{ stdenv, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/pydrive/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, buildPythonPackage, fetchPypi, oauth2client, pyyaml, google_api_python_client }:
 +
 +buildPythonPackage rec {
-+  pname = "annexremote";
-+  version = "1.2.0";
++  pname = "PyDrive";
++  version = "1.3.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "2be77ae9b9edd0d2818ab6dff7070a05aed2fcc1e5065638aa03eba991b67f17";
++    sha256 = "83890dcc2278081c6e3f6a8da1f8083e25de0bcc8eb7c91374908c5549a20787";
 +  };
 +
++  propagatedBuildInputs = [ oauth2client pyyaml google_api_python_client ];
++
++  # does not work due missing secrets file
++  doCheck = false;
++
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/Lykos153/AnnexRemote;
-+    description = "Helper module to easily develop special remotes for git annex";
-+    license = licenses.gpl3;
++    homepage = https://github.com/googledrive/PyDrive;
++    description = "PyDrive is a wrapper library of google-api-python-client that simplifies many common Google Drive API tasks";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ poelzi ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bf1cf8fe641b..ed30f3aebc8b 100644
+index ed30f3aebc8b..4361d43fb755 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -176,6 +176,8 @@ in {
+@@ -420,6 +420,8 @@ in {
  
-   aioamqp = callPackage ../development/python-modules/aioamqp { };
+   pydbus = callPackage ../development/python-modules/pydbus { };
  
-+  annexremote = callPackage ../development/python-modules/annexremote { };
++  pydrive = callPackage ../development/python-modules/pydrive { };
 +
-   ansicolor = callPackage ../development/python-modules/ansicolor { };
+   pydocstyle = callPackage ../development/python-modules/pydocstyle { };
  
-   argon2_cffi = callPackage ../development/python-modules/argon2_cffi { };
+   pyexiv2 = disabledIf isPy3k (toPythonModule (callPackage ../development/python-modules/pyexiv2 {}));
