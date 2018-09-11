@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dart: 1.24.3 -> 2.0.0
-Date: Tue, 11 Sep 2018 15:47:19 +0000
-Message-ID: <46526.r154267162@nixpkgs.nixlore.dev>
-In-Reply-To: <46526@nixpkgs.nixlore.dev>
-References: <46526@nixpkgs.nixlore.dev>
+Subject: Re: Why testing kernel always get compiled??? I don't need it.
+Date: Tue, 11 Sep 2018 15:49:55 +0000
+Message-ID: <46466.c420322409@nixpkgs.nixlore.dev>
+In-Reply-To: <46466@nixpkgs.nixlore.dev>
+References: <46466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46526#pullrequestreview-154267162
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46466#issuecomment-420322409
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@unixbhaskar I think it's best if you write down again what exactly you want, because that's is not clear for everyone.
