@@ -1,15 +1,31 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bazel-watcher: init at 4d5928e
-Date: Tue, 11 Sep 2018 22:29:08 +0000
-Message-ID: <46509.c420447791@nixpkgs.nixlore.dev>
+Date: Tue, 11 Sep 2018 22:30:04 +0000
+Message-ID: <46509.c420448006@nixpkgs.nixlore.dev>
 In-Reply-To: <46509@nixpkgs.nixlore.dev>
 References: <46509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46509#issuecomment-420447791
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46509#issuecomment-420448006
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build bazel-watcher
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46509&attempt_id=9e7151e0-150f-4340-9479-d193db065196)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: bazel-watcher
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
