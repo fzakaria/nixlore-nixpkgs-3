@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ammonite: 1.1.2 -> 1.2.0
-Date: Tue, 11 Sep 2018 09:14:12 +0000
-Message-ID: <46492.c420204802@nixpkgs.nixlore.dev>
-In-Reply-To: <46492@nixpkgs.nixlore.dev>
-References: <46492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-vault: 4.1.0 -> 4.3.0, pass linker flag for specifying app version
+Date: Tue, 11 Sep 2018 09:14:22 +0000
+Message-ID: <46503.c420204853@nixpkgs.nixlore.dev>
+In-Reply-To: <46503@nixpkgs.nixlore.dev>
+References: <46503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46492#issuecomment-420204802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46503#issuecomment-420204853
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46492&attempt_id=4e453a21-2bea-4e99-b2cb-996440a5c939)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46503&attempt_id=d5edd6dc-cb40-40ea-be7e-e2aa537c4949)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: ammonite
+Attempted: aws-vault
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/rfr19y9zmxwxj44m6lknma85lx5pipcx-aws-vault-4.3.0-bin
+shrinking /nix/store/rfr19y9zmxwxj44m6lknma85lx5pipcx-aws-vault-4.3.0-bin/bin/aws-vault
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rfr19y9zmxwxj44m6lknma85lx5pipcx-aws-vault-4.3.0-bin/bin
+patching script interpreter paths in /nix/store/rfr19y9zmxwxj44m6lknma85lx5pipcx-aws-vault-4.3.0-bin
+checking for references to /build in /nix/store/rfr19y9zmxwxj44m6lknma85lx5pipcx-aws-vault-4.3.0-bin...
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+/nix/store/rfr19y9zmxwxj44m6lknma85lx5pipcx-aws-vault-4.3.0-bin
 ```
