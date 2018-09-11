@@ -1,27 +1,36 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] misc pkgs: Darwin -> Linux cross compilation
-Date: Tue, 11 Sep 2018 18:59:29 +0000
-Message-ID: <46534.rc216784036@nixpkgs.nixlore.dev>
-In-Reply-To: <46534.rc216782924@nixpkgs.nixlore.dev>
-References: <46534@nixpkgs.nixlore.dev> <46534.rc216782924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perl-TestRunCmdLine: disable tests on darwin
+Date: Tue, 11 Sep 2018 19:04:22 +0000
+Message-ID: <46540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46534#discussion_r216784036
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46540
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/0001-Fix-build-on-case-insensative-filesystems.patch b/pkgs/development/libraries/glibc/0001-Fix-build-on-case-insensative-filesystems.patch
-> @@ -0,0 +1,1542 @@
-> [...]
-> +-  $(objpfx)test-float-libmvec-alias-avx512-mod.os \
-> ++  $(objpfx)test-float-libmvec-alias-avx512-mod.o_shared \
-> +   $(objpfx)../mathvec/libmvec_nonshared.a $(libmvec)
-> +
-> + $(objpfx)test-double-libmvec-sincos-avx512: \
-> +--
-> +2.18.0
-> +
+###### Motivation for this change
 
-Yeah I am upstreaming that now before merging.
+Fixes freecell-solver and possibly other builds.
+
+/cc ZHF #45961
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46540
+base-commit: eae589058c12d2470ef7948eb4158f42382b03ec
