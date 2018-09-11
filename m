@@ -1,22 +1,15 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linphone: enable gtk ui
-Date: Tue, 11 Sep 2018 14:45:36 +0000
-Message-ID: <46523.rc216697021@nixpkgs.nixlore.dev>
-In-Reply-To: <46523.patch.1c29fd6fcaa3@nixpkgs.nixlore.dev>
-References: <46523@nixpkgs.nixlore.dev> <46523.patch.1c29fd6fcaa3@nixpkgs.nixlore.dev>
+Date: Tue, 11 Sep 2018 14:46:14 +0000
+Message-ID: <46523.r154238417@nixpkgs.nixlore.dev>
+In-Reply-To: <46523@nixpkgs.nixlore.dev>
+References: <46523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46523#discussion_r216697021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46523#pullrequestreview-154238417
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/linphone/default.nix b/pkgs/applications/networking/instant-messengers/linphone/default.nix
-> @@ -18,6 +18,12 @@ stdenv.mkDerivation rec {
->      sha256 = "0az2ywrpx11sqfb4s4r2v726avcjf4k15bvrqj7xvhz7hdndmh0j";
->    };
->  
-> +  cmakeFlags = "-DENABLE_GTK_UI=ON";
-
-Its better do use lists for `*Flags` (except some very specific cases)
+Does this increase the closure size? If it has any negative consequences it should probably be made an option instead, though it may be enabled by default.
