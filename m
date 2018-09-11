@@ -1,83 +1,83 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/37] pythonPackages.reno: init at 2.10.0
-Date: Tue, 11 Sep 2018 17:07:52 +0000
-Message-ID: <46531.patch.e9a742a9f691@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/37] pythonPackages.cliff: init at 2.13.0
+Date: Tue, 11 Sep 2018 17:07:53 +0000
+Message-ID: <46531.patch.6add11f7a861@nixpkgs.nixlore.dev>
 In-Reply-To: <46531@nixpkgs.nixlore.dev>
 References: <46531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/e9a742a9f691b1b1f48a26c40ca8c8707661aa58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/6add11f7a86127dd3d43e9c589ef90d049032ed6
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ - all tests pass
  - fetchPypi
  - full meta
- - tests mostly run but requires git repository for full testing not
-   pypi release
 ---
- .../python-modules/reno/default.nix           | 40 +++++++++++++++++++
+ .../python-modules/cliff/default.nix          | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/reno/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cliff/default.nix
 
-diff --git a/pkgs/development/python-modules/reno/default.nix b/pkgs/development/python-modules/reno/default.nix
+diff --git a/pkgs/development/python-modules/cliff/default.nix b/pkgs/development/python-modules/cliff/default.nix
 new file mode 100644
-index 000000000000..50baf4a2e01c
+index 000000000000..f8a49fceda91
 --- /dev/null
-+++ b/pkgs/development/python-modules/reno/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/cliff/default.nix
+@@ -0,0 +1,41 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
 +, pbr
-+, pyyaml
++, cmd2
++, attrs
++, prettytable
++, pyparsing
 +, six
-+, dulwich
-+, hacking
-+, mock
-+, coverage
++, stevedore
++, unicodecsv
++, pyyaml
 +, subunit
-+, openstackdocstheme
 +, testrepository
-+, testscenarios
 +, testtools
++, mock
++, testscenarios
++, coverage
 +, sphinx
++, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  version = "2.10.0";
-+  pname = "reno";
++  version = "2.13.0";
++  pname = "cliff";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "11335394139e57bf14856a233d4b02689f3290b9be09d91c1909dc4cada48822";
++    sha256 = "447f0afe5fab907c51e3e451e6915cba424fe4a98962a5bdd7d4420b9d6aed35";
 +  };
 +
-+  checkInputs = [ hacking mock coverage subunit openstackdocstheme testrepository testscenarios testtools sphinx ];
-+  propagatedBuildInputs = [ pbr pyyaml six dulwich ];
-+
-+  # checks require git repository
-+  doCheck = false;
++  checkInputs = [ subunit testrepository testtools mock testscenarios coverage sphinx pkgs.which ];
++  propagatedBuildInputs = [ pbr cmd2 attrs prettytable pyparsing six stevedore unicodecsv pyyaml ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://docs.openstack.org/reno/latest/;
-+    description = "RElease NOtes manager";
++    homepage = https://docs.openstack.org/cliff/latest/;
++    description = "Command Line Interface Formulation Framework";
 +    license = licenses.asl20;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2f5f9bdee750..43203cfedd2c 100644
+index 43203cfedd2c..b91d05ea1198 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11186,6 +11186,8 @@ in {
-     };
-   };
+@@ -240,6 +240,8 @@ in {
  
-+  reno = callPackage ../development/python-modules/reno { };
+   cdecimal = callPackage ../development/python-modules/cdecimal { };
+ 
++  cliff = callPackage ../development/python-modules/cliff { };
 +
-   reportlab = callPackage ../development/python-modules/reportlab { };
+   clustershell = callPackage ../development/python-modules/clustershell { };
  
-   requests2 = throw "requests2 has been deprecated. Use requests instead.";
+   cozy = callPackage ../development/python-modules/cozy { };
