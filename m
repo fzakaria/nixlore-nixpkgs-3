@@ -1,12 +1,12 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/37] pythonPackages.monotonic: 1.3 -> 1.5
-Date: Tue, 11 Sep 2018 17:07:27 +0000
-Message-ID: <46531.patch.7e4bbabfb25a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/37] pythonPackages.munch: refactor move to python-modules
+Date: Tue, 11 Sep 2018 17:07:28 +0000
+Message-ID: <46531.patch.43de79cbcc98@nixpkgs.nixlore.dev>
 In-Reply-To: <46531@nixpkgs.nixlore.dev>
 References: <46531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/7e4bbabfb25a04db164a7c5e57d0a32c6d93a446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/43de79cbcc981a23a756461dc0f1a455ec5a58c0
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,73 +14,69 @@ Content-Transfer-Encoding: 8bit
 
  - move to python-modules
  - fetchPypi
- - add meta
 ---
- .../python-modules/monotonic/default.nix      | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +-----------
- 2 files changed, 29 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/monotonic/default.nix
+ .../python-modules/munch/default.nix          | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 16 +----------
+ 2 files changed, 28 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/munch/default.nix
 
-diff --git a/pkgs/development/python-modules/monotonic/default.nix b/pkgs/development/python-modules/monotonic/default.nix
+diff --git a/pkgs/development/python-modules/munch/default.nix b/pkgs/development/python-modules/munch/default.nix
 new file mode 100644
-index 000000000000..3e9eb6900479
+index 000000000000..2e25ae655d9c
 --- /dev/null
-+++ b/pkgs/development/python-modules/monotonic/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/munch/default.nix
+@@ -0,0 +1,27 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, six
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "monotonic";
-+  version = "1.5";
-+
-+  __propagatedImpureHostDeps = stdenv.lib.optional stdenv.isDarwin "/usr/lib/libc.dylib";
++  pname = "munch";
++  version = "2.3.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "23953d55076df038541e648a53676fb24980f7a1be290cdda21300b3bc21dfb0";
++    sha256 = "6ae3d26b837feacf732fb8aa5b842130da1daf221f5af9f9d4b2a0a6414b0d51";
 +  };
 +
-+  patchPhase = stdenv.lib.optionalString stdenv.isLinux ''
-+    substituteInPlace monotonic.py --replace \
-+      "ctypes.util.find_library('c')" "'${stdenv.glibc.out}/lib/libc.so.6'"
-+  '';
++  propagatedBuildInputs = [ six ];
++
++  # tests are not included with pypi distribution
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "An implementation of time.monotonic() for Python 2 and < 3.3";
-+    homepage = https://github.com/atdt/monotonic;
-+    license = licenses.asl20;
++    description = "A dot-accessible dictionary (a la JavaScript objects)";
++    license = licenses.mit;
++    homepage = https://github.com/Infinidat/munch;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cfd2d8559080..7e871d36a940 100644
+index 7e871d36a940..6e7cb7f878a1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7869,23 +7869,7 @@ in {
+@@ -7309,21 +7309,7 @@ in {
  
-   monosat = disabledIf (!isPy3k) (pkgs.monosat.python { inherit buildPythonPackage; inherit (self) cython; });
+   multidict = callPackage ../development/python-modules/multidict { };
  
--  monotonic = buildPythonPackage rec {
--    pname = "monotonic";
--    version = "1.3";
--    name = "${pname}-${version}";
+-  munch = buildPythonPackage rec {
+-    name = "munch-${version}";
+-    version = "2.0.4";
 -
--    __propagatedImpureHostDeps = stdenv.lib.optional stdenv.isDarwin "/usr/lib/libc.dylib";
--
--    src = fetchPypi {
--      inherit pname version;
--      sha256 = "06vw7jwq96106plhlc5vz1v1xvjismdgw9wjyzvzf0ylglnrwiib";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/m/munch/${name}.tar.gz";
+-      sha256 = "1420683a94f3a2ffc77935ddd28aa9ccb540dd02b75e02ed7ea863db437ab8b2";
 -    };
 -
--    patchPhase = optionalString stdenv.isLinux ''
--      substituteInPlace monotonic.py --replace \
--        "ctypes.util.find_library('c')" "'${stdenv.glibc.out}/lib/libc.so.6'"
--    '';
+-    meta = {
+-      description = "A dot-accessible dictionary (a la JavaScript objects)";
+-      license = licenses.mit;
+-      homepage = https://github.com/Infinidat/munch;
+-    };
 -  };
-+  monotonic = callPackage ../development/python-modules/monotonic { };
++  munch = callPackage ../development/python-modules/munch { };
  
-   MySQL_python = buildPythonPackage rec {
-     name = "MySQL-python-1.2.5";
+   nototools = callPackage ../data/fonts/noto-fonts/tools.nix { };
+ 
