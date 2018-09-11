@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cargo-edit: 0.2.0 -> 0.3.0
-Date: Tue, 11 Sep 2018 13:40:25 +0000
-Message-ID: <46100.c420278340@nixpkgs.nixlore.dev>
+Date: Tue, 11 Sep 2018 13:40:57 +0000
+Message-ID: <46100.c420278493@nixpkgs.nixlore.dev>
 In-Reply-To: <46100@nixpkgs.nixlore.dev>
 References: <46100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46100#issuecomment-420278340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46100#issuecomment-420278493
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46100&attempt_id=b00b5141-4f53-4a1b-b4fb-430dd0f89ecd)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46100&attempt_id=ffefe546-1bab-4d55-a25f-31f739998dd0)
 
 Attempted: cargo-edit
 
@@ -26,6 +26,6 @@ note: Run with `RUST_BACKTRACE=1` for a backtrace.
 
 warning: build failed, waiting for other jobs to finish...
 error: build failed
-builder for '/nix/store/7b2q48ilsxr15d2l8f353n91yk7a6qkf-cargo-edit-0.3.0.drv' failed with exit code 101
-error: build of '/nix/store/7b2q48ilsxr15d2l8f353n91yk7a6qkf-cargo-edit-0.3.0.drv' failed
+builder for '/nix/store/z322a42wbvcs89i78pgx5bhi1h9s05ld-cargo-edit-0.3.0.drv' failed with exit code 101
+error: build of '/nix/store/z322a42wbvcs89i78pgx5bhi1h9s05ld-cargo-edit-0.3.0.drv' failed
 ```
