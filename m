@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musl: 1.1.19 -> 1.1.20
-Date: Tue, 11 Sep 2018 02:34:59 +0000
-Message-ID: <46064.c420126446@nixpkgs.nixlore.dev>
-In-Reply-To: <46064@nixpkgs.nixlore.dev>
-References: <46064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulseaudio-modules-bt: init at unstable-2018-09-11
+Date: Tue, 11 Sep 2018 02:37:35 +0000
+Message-ID: <46505.merged.1536633455@nixpkgs.nixlore.dev>
+In-Reply-To: <46505@nixpkgs.nixlore.dev>
+References: <46505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46064#issuecomment-420126446
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46505
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill seems to break GCC for me: https://github.com/nh2/static-haskell-nix/issues/6
+Merged into master as 8ebb27d4a6596bd2eff89766ca7a4e3623781291.
