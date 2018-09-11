@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.bjoern: init at 2.2.2
-Date: Tue, 11 Sep 2018 12:39:30 +0000
-Message-ID: <45557.rc216652631@nixpkgs.nixlore.dev>
-In-Reply-To: <45557.patch.5d5f4c5a0ba8@nixpkgs.nixlore.dev>
-References: <45557@nixpkgs.nixlore.dev> <45557.patch.5d5f4c5a0ba8@nixpkgs.nixlore.dev>
+Subject: Re: Ruby on Rails on NixOS
+Date: Tue, 11 Sep 2018 12:43:09 +0000
+Message-ID: <45980.c420260483@nixpkgs.nixlore.dev>
+In-Reply-To: <45980@nixpkgs.nixlore.dev>
+References: <45980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45557#discussion_r216652631
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45980#issuecomment-420260483
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bjoern/default.nix b/pkgs/development/python-modules/bjoern/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "1w5z9agacci4shmkg9gh46ifj2a724rrgbykdv14830f7jq3dcmi";
-> +  };
-> +
-> +  buildInputs = [ libev ];
-> +
-> +  checkPhase = ''
-> +    ${python.interpreter} tests/keep-alive-behaviour.py 2>/dev/null
+Great, your instructions work. 
 
-I'm not sure it's wise to use `2>/dev/null`. Having some information when something goes wrong would be nice, wouldn't it?
+It could be automated a bit further and then added to the manual as far as I am concerned.
