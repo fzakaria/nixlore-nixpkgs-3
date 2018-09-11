@@ -1,23 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "rawtaz" <rawtaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openssl: 1.1.0 -> 1.1.1
-Date: Tue, 11 Sep 2018 15:59:22 +0000
-Message-ID: <46524.rc216724292@nixpkgs.nixlore.dev>
-In-Reply-To: <46524.rc216723211@nixpkgs.nixlore.dev>
-References: <46524@nixpkgs.nixlore.dev> <46524.rc216723211@nixpkgs.nixlore.dev>
+Subject: Re: open-vm-tools: /etc/os-release is too large
+Date: Tue, 11 Sep 2018 16:12:38 +0000
+Message-ID: <46527.c420329982@nixpkgs.nixlore.dev>
+In-Reply-To: <46527@nixpkgs.nixlore.dev>
+References: <46527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46524#discussion_r216724292
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46527#issuecomment-420329982
+X-GitHub-Login: rawtaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11454,7 +11456,7 @@ with pkgs;
->        };
->      })
->      openssl_1_0_2
-> -    openssl_1_1_0;
-> +    openssl_1_1_1;
+FWIW, I also verified that it doesn't make a difference if the `/etc/os-release` file is a regular file or a symlink, same symptoms apply.
 
-Same with `openssl_1_0`?
+I also verified that removing the last three lines from `/etc/os-release` to make it smaller works, just the same way it works with the substitute file `/etc/release`.
