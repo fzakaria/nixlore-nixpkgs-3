@@ -1,22 +1,15 @@
-From: "stesie" <stesie@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linphone: enable gtk ui
-Date: Tue, 11 Sep 2018 15:35:38 +0000
-Message-ID: <46523.rc216715606@nixpkgs.nixlore.dev>
-In-Reply-To: <46523.rc216697021@nixpkgs.nixlore.dev>
-References: <46523@nixpkgs.nixlore.dev> <46523.rc216697021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodejs: 6.14.3 -> 6.14.4
+Date: Tue, 11 Sep 2018 15:36:52 +0000
+Message-ID: <46507.merged.1536680212@nixpkgs.nixlore.dev>
+In-Reply-To: <46507@nixpkgs.nixlore.dev>
+References: <46507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46523#discussion_r216715606
-X-GitHub-Login: stesie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46507
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/linphone/default.nix b/pkgs/applications/networking/instant-messengers/linphone/default.nix
-> @@ -18,6 +18,12 @@ stdenv.mkDerivation rec {
->      sha256 = "0az2ywrpx11sqfb4s4r2v726avcjf4k15bvrqj7xvhz7hdndmh0j";
->    };
->  
-> +  cmakeFlags = "-DENABLE_GTK_UI=ON";
-
-done.
+Merged into master as 7df273e71dcb8e7599ed63be4913be1357940fcf.
