@@ -1,15 +1,32 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openssl: 1.1.0 -> 1.1.1
-Date: Tue, 11 Sep 2018 18:48:14 +0000
-Message-ID: <46524.c420380453@nixpkgs.nixlore.dev>
-In-Reply-To: <46524@nixpkgs.nixlore.dev>
-References: <46524@nixpkgs.nixlore.dev>
+Subject: No obvious way to view manual in NixOS 18.09 VirtualBox image
+Date: Tue, 11 Sep 2018 18:50:29 +0000
+Message-ID: <46537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46524#issuecomment-420380453
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46537
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ofBorg failure is probably unrelated. It would be nice to still fix them in a separate commit though. They look like sandbox issues (`/usr/bin/env` is impure and not available in a sandbox) that should be fixable with a simple `patchShebangs` or `substituteInPlace`.
+## Issue description
+
+Running the virtualbox image for NixOS 18.09, hit this usability issue.
+
+### Steps to reproduce
+
+1. Download the .ova file from
+https://releases.nixos.org/nixos/18.09/nixos-18.09beta78.6f3bd5db2f4/nixos-18.09beta78.6f3bd5db2f4-x86_64-linux.ova
+2. Start it up in VirtualBox.
+3. Once logged in, click on the KDE menu.
+4. Click "Applications" -> "System" -> "View NixOS documentation in a web browser".
+
+KDE asks what to use to open the .html file. No real option is available, you will have to install it yourself.
+
+### Possible solution
+
+It would make sense to include a simple browser for graphical users. Alternatively, package documentation as a PDF and include a PDF reader.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46537
