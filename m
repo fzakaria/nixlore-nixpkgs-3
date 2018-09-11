@@ -1,31 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aria2: fix darwin build
-Date: Tue, 11 Sep 2018 21:51:09 +0000
-Message-ID: <46548.c420437969@nixpkgs.nixlore.dev>
-In-Reply-To: <46548@nixpkgs.nixlore.dev>
-References: <46548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyowm: fix python3 build
+Date: Tue, 11 Sep 2018 21:51:18 +0000
+Message-ID: <46549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46548#issuecomment-420437969
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46549
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46548&attempt_id=72e684ea-1587-4581-8e9b-3d4df162d244)
+###### Motivation for this change
 
-Attempted: aria2
+See https://hydra.nixos.org/build/80714323
 
-Partial log (click to expand)
-```
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/qwjfacsrwcqil0yrfcnjj0bwg74xpl27-aria2-1.34.0
-shrinking /nix/store/qwjfacsrwcqil0yrfcnjj0bwg74xpl27-aria2-1.34.0/bin/aria2c
-gzipping man pages under /nix/store/qwjfacsrwcqil0yrfcnjj0bwg74xpl27-aria2-1.34.0/share/man/
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/qwjfacsrwcqil0yrfcnjj0bwg74xpl27-aria2-1.34.0/bin
-patching script interpreter paths in /nix/store/qwjfacsrwcqil0yrfcnjj0bwg74xpl27-aria2-1.34.0
-checking for references to /build in /nix/store/qwjfacsrwcqil0yrfcnjj0bwg74xpl27-aria2-1.34.0...
-/nix/store/qwjfacsrwcqil0yrfcnjj0bwg74xpl27-aria2-1.34.0
-```
+Version 2.9 requires `geojson==2.x'. To allow 2.4, the constraint
+required some patching using `substituteInPlace'.
+
+Addresses #45960
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46549
+base-commit: 67a1f508ff64fe57ac0797b72675584e2b2aadc9
