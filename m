@@ -1,27 +1,25 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cargo-edit: 0.2.0 -> 0.3.0
-Date: Tue, 11 Sep 2018 19:49:52 +0000
-Message-ID: <46100.rc216798971@nixpkgs.nixlore.dev>
-In-Reply-To: <46100.rc216671833@nixpkgs.nixlore.dev>
-References: <46100@nixpkgs.nixlore.dev> <46100.rc216671833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] misc pkgs: Darwin -> Linux cross compilation
+Date: Tue, 11 Sep 2018 19:56:50 +0000
+Message-ID: <46534.rc216801133@nixpkgs.nixlore.dev>
+In-Reply-To: <46534.rc216771150@nixpkgs.nixlore.dev>
+References: <46534@nixpkgs.nixlore.dev> <46534.rc216771150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46100#discussion_r216798971
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46534#discussion_r216801133
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/cargo-edit/default.nix b/pkgs/tools/package-management/cargo-edit/default.nix
-> @@ -1,27 +1,25 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "0ngxyzqy5pfc0fqbvqw7kd40jhqzp67qvpzvh3yggk9yxa1jzsp0";
-> +  };
-> +
-> +  cargoSha256 = "1j7fqswdx6f2i5wr0pdavdvcv18j1l27a8ighr75p7f54apa27l8";
+> diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+> @@ -175,6 +191,10 @@ stdenv.mkDerivation ({
+>      }
 >  
-> -      propagatedBuildInputs = stdenv.lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
-> +  propagatedBuildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
+>  
+> +  ''
+> +  # https://github.com/crosstool-ng/crosstool-ng/issues/591
+> +  + lib.optionalString (stdenv.buildPlatform.isDarwin) ''
+> +    ulimit -n 2048
 
-`darwin.apple_sdk.frameworks.Security` is probably fine. `pkgs/build-support/rust/default-crate-overrides.nix` does the same.
+CC @NixOS/darwin-maintainers I have no opinions (for once!)
