@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] patch-shebangs: respect cross compilation for 18.09
-Date: Tue, 11 Sep 2018 21:02:17 +0000
-Message-ID: <46108.c420424393@nixpkgs.nixlore.dev>
-In-Reply-To: <46108@nixpkgs.nixlore.dev>
-References: <46108@nixpkgs.nixlore.dev>
+Subject: Re: Using overlays to change nixos module behaviour
+Date: Tue, 11 Sep 2018 21:02:29 +0000
+Message-ID: <46464.c420424448@nixpkgs.nixlore.dev>
+In-Reply-To: <46464@nixpkgs.nixlore.dev>
+References: <46464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46108#issuecomment-420424393
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46464#issuecomment-420424448
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46108&attempt_id=8f2e60bd-f376-4b79-b6a4-fa4bce8a8e00)
+I'm not sure that you can do this with overlays, but you can disable a config module and import your own variant.
 
-Attempted: dhcpcd, stdenv
+In your case you could copy `nixos/modules/tasks/network-interfaces-systemd.nix` to your nixos directory, make your changes and add this to your config:
 
-Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/5kb2175p39bi3j41cl16kxv0nnw62izz-meson-0.46.1.drv': 10 dependencies couldn't be built
-cannot build derivation '/nix/store/kzxsm8b0908952w9g7n4wg25h203qvk8-python3.6-lxml-4.2.4.drv': 9 dependencies couldn't be built
-cannot build derivation '/nix/store/f6zwwvpvinm4zq512g987gs3wc7l5b0d-gnome-doc-utils-0.20.10.drv': 10 dependencies couldn't be built
-cannot build derivation '/nix/store/fh8jsrambn0aq06rvigyz87vb6kghsqg-python3-3.6.6-env.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/g8mi9wp6sn9lnczqb6qx3sqbjgm625z5-shadow-4.6.drv': 11 dependencies couldn't be built
-cannot build derivation '/nix/store/lpx53k26nfx9h1jc9bcyh3hjzv1j0l9k-util-linux-2.32.1.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/ypx34axxbd3xqv9j936l3flb0p8zy716-glib-2.56.0.drv': 11 dependencies couldn't be built
-cannot build derivation '/nix/store/ajn3f20hd6nmkf6vbbxhx475bwwm14sk-systemd-239.drv': 42 dependencies couldn't be built
-cannot build derivation '/nix/store/qkj11c06is3p2a1w0kdny4clk7q5aqk5-dhcpcd-7.0.8.drv': 4 dependencies couldn't be built
-error: build of '/nix/store/kvz4sdp8s9xd4bcy1wkv4xqx3lqfnkas-stdenv-linux.drv', '/nix/store/qkj11c06is3p2a1w0kdny4clk7q5aqk5-dhcpcd-7.0.8.drv' failed
+imports = [ ./network-interfaces-systemd.nix  ];
+disabledModules = [ "tasks/network-interfaces-systemd.nix" ];
 ```
