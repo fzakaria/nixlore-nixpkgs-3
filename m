@@ -1,39 +1,23 @@
-From: "Herman Fries" <h.fries@nyris.io>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchNuGet: Add support for sha512
-Date: Tue, 11 Sep 2018 09:49:19 +0000
-Message-ID: <46516.patch.e8cbc8e62295@nixpkgs.nixlore.dev>
-In-Reply-To: <46516@nixpkgs.nixlore.dev>
-References: <46516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell lib: add --enable-benchmarks in doBenchmark
+Date: Tue, 11 Sep 2018 09:55:23 +0000
+Message-ID: <46512.rc216611628@nixpkgs.nixlore.dev>
+In-Reply-To: <46512.r154130098@nixpkgs.nixlore.dev>
+References: <46512@nixpkgs.nixlore.dev> <46512.r154130098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46516/commits/e8cbc8e6229523ce4c36ccc332f3b91e60db1783
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46512#discussion_r216611628
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchnuget/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
+> @@ -106,11 +106,11 @@ rec {
+>    /* doBenchmark enables dependency checking, compilation and execution
+>       for benchmarks listed in the package description file.
+>     */
+> -  doBenchmark = drv: overrideCabal drv (drv: { doBenchmark = true; });
+> +  doBenchmark = drv: appendConfigureFlag (overrideCabal drv (drv: { doBenchmark = true; })) "--enable-benchmarks";
 
-diff --git a/pkgs/build-support/fetchnuget/default.nix b/pkgs/build-support/fetchnuget/default.nix
-index 960bc3c1ffb2..87018e59c79b 100644
---- a/pkgs/build-support/fetchnuget/default.nix
-+++ b/pkgs/build-support/fetchnuget/default.nix
-@@ -5,6 +5,7 @@ attrs @
- , version
- , url ? "https://www.nuget.org/api/v2/package/${baseName}/${version}"
- , sha256 ? ""
-+, sha512 ? ""
- , md5 ? ""
- , ...
- }:
-@@ -13,7 +14,7 @@ if md5 != "" then
- else
-   buildDotnetPackage ({
-     src = fetchurl {
--      inherit url sha256;
-+      inherit url sha256 sha512;
-       name = "${baseName}.${version}.zip";
-     };
- 
+I think we should move this logic to the [`generic-builder.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/haskell-modules/generic-builder.nix) so that users who override `doBenchmark` manually (i.e. without using `doBenchmark`) also get the correct behavior.
