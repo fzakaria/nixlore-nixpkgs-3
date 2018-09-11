@@ -1,22 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs: 6.14.3 -> 6.14.4
-Date: Tue, 11 Sep 2018 13:38:10 +0000
-Message-ID: <46507.c420277624@nixpkgs.nixlore.dev>
-In-Reply-To: <46507@nixpkgs.nixlore.dev>
-References: <46507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cargo-edit: 0.2.0 -> 0.3.0
+Date: Tue, 11 Sep 2018 13:38:13 +0000
+Message-ID: <46100.rc216671833@nixpkgs.nixlore.dev>
+In-Reply-To: <46100.patch.cea6bbfe752d@nixpkgs.nixlore.dev>
+References: <46100@nixpkgs.nixlore.dev> <46100.patch.cea6bbfe752d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46507#issuecomment-420277624
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46100#discussion_r216671833
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46507&attempt_id=5b2cab10-be99-4a5d-8cbc-c3abc49f9aa3)
+> diff --git a/pkgs/tools/package-management/cargo-edit/default.nix b/pkgs/tools/package-management/cargo-edit/default.nix
+> @@ -1,27 +1,25 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "0ngxyzqy5pfc0fqbvqw7kd40jhqzp67qvpzvh3yggk9yxa1jzsp0";
+> +  };
+> +
+> +  cargoSha256 = "1j7fqswdx6f2i5wr0pdavdvcv18j1l27a8ighr75p7f54apa27l8";
+>  
+> -      propagatedBuildInputs = stdenv.lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
+> +  propagatedBuildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
 
-Attempted: nodejs-6_x
-
-Partial log (click to expand)
-```
-/nix/store/k328135n21v2gk823pqqw57cxkwsvi9i-nodejs-6.14.4
-```
+On linux `cargo-edit` also needs `pkgconfig` in `nativeBuildInputs` and `openssl` in `buildInputs`.
