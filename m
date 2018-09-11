@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyowm: fix python3 build
-Date: Tue, 11 Sep 2018 23:12:12 +0000
-Message-ID: <46549.c420456890@nixpkgs.nixlore.dev>
-In-Reply-To: <46549@nixpkgs.nixlore.dev>
-References: <46549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scs: Fix darwin build
+Date: Tue, 11 Sep 2018 23:14:47 +0000
+Message-ID: <46551.c420457364@nixpkgs.nixlore.dev>
+In-Reply-To: <46551@nixpkgs.nixlore.dev>
+References: <46551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46549#issuecomment-420456890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46551#issuecomment-420457364
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46549&attempt_id=da1c292f-4087-4938-96c0-647c4a01033d)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46551&attempt_id=6a2e6d8d-64f0-4cc4-b2a4-1f2dabca6a86)
 
-Attempted: python36Packages.pyowm, python27Packages.pyowm
+Attempted: scs
 
 Partial log (click to expand)
 ```
+true pri opt = 0.525044
+true dua opt = 0.525044
+scs pri obj= 0.525046
+scs dua obj = 0.525044
+installing
 post-installation fixup
 strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/pxwfp7ix06fxkl0210nk33c8wyk35lpy-python2.7-pyowm-2.9.0/lib
-Successfully installed pyowm-2.9.0
-patching script interpreter paths in /nix/store/pxwfp7ix06fxkl0210nk33c8wyk35lpy-python2.7-pyowm-2.9.0
-/private/tmp/nix-build-python3.6-pyowm-2.9.0.drv-0/pyowm-2.9.0
-post-installation fixup
-strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hznwl1pn676z5k0w8dhaa905gjsl2m4q-python3.6-pyowm-2.9.0/lib
-patching script interpreter paths in /nix/store/hznwl1pn676z5k0w8dhaa905gjsl2m4q-python3.6-pyowm-2.9.0
+stripping (with command strip and flags -S) in /nix/store/rg07dxydf8yb2kp0c1829cc3zvvp0dy4-scs-2.0.2/lib
+patching script interpreter paths in /nix/store/rg07dxydf8yb2kp0c1829cc3zvvp0dy4-scs-2.0.2
+/nix/store/rg07dxydf8yb2kp0c1829cc3zvvp0dy4-scs-2.0.2
 ```
