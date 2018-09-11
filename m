@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "unixbhaskar" <unixbhaskar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Non broken fetchcargo
-Date: Tue, 11 Sep 2018 22:21:03 +0000
-Message-ID: <46362.c420445830@nixpkgs.nixlore.dev>
-In-Reply-To: <46362@nixpkgs.nixlore.dev>
-References: <46362@nixpkgs.nixlore.dev>
+Subject: Re: Why testing kernel always get compiled??? I don't need it.
+Date: Tue, 11 Sep 2018 22:21:57 +0000
+Message-ID: <46466.c420446036@nixpkgs.nixlore.dev>
+In-Reply-To: <46466@nixpkgs.nixlore.dev>
+References: <46466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46362#issuecomment-420445830
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46466#issuecomment-420446036
+X-GitHub-Login: unixbhaskar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46362&attempt_id=a81b3e88-5a11-488f-8d6c-82bf29e64484)
-
-Attempted: alacritty
-
-Partial log (click to expand)
-```
-post-installation fixup
-gzipping man pages under /nix/store/49liwkbackpkin2f3g0xm9iqchwfkk7n-alacritty-unstable-2018-08-05/share/man/
-strip is /nix/store/rf59n87kcrrnrnw3l3s94q879m8vaspm-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/49liwkbackpkin2f3g0xm9iqchwfkk7n-alacritty-unstable-2018-08-05/bin
-patching script interpreter paths in /nix/store/49liwkbackpkin2f3g0xm9iqchwfkk7n-alacritty-unstable-2018-08-05
-checking for references to /build in /nix/store/49liwkbackpkin2f3g0xm9iqchwfkk7n-alacritty-unstable-2018-08-05...
-strip is /nix/store/rf59n87kcrrnrnw3l3s94q879m8vaspm-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/xq3rgwcimb9m3w785hljy41nyzhqg8gs-alacritty-unstable-2018-08-05-terminfo
-checking for references to /build in /nix/store/xq3rgwcimb9m3w785hljy41nyzhqg8gs-alacritty-unstable-2018-08-05-terminfo...
-/nix/store/49liwkbackpkin2f3g0xm9iqchwfkk7n-alacritty-unstable-2018-08-05
-```
+@coretemp And also, every time I tried to rebuild the OS, the testing kernel is getting pulled in and build, but the latest stable kernel gets placed in the EFI directory...that perplexing. I don't want the "testing kernel" should be pulled in and build.
