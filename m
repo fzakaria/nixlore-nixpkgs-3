@@ -1,15 +1,17 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-history-substring-search: init at 1.0.1
-Date: Tue, 11 Sep 2018 14:48:28 +0000
-Message-ID: <46522.merged.1536677308@nixpkgs.nixlore.dev>
-In-Reply-To: <46522@nixpkgs.nixlore.dev>
-References: <46522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openssl: 1.1.0 -> 1.1.1
+Date: Tue, 11 Sep 2018 14:53:30 +0000
+Message-ID: <46524.c420302866@nixpkgs.nixlore.dev>
+In-Reply-To: <46524@nixpkgs.nixlore.dev>
+References: <46524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46524#issuecomment-420302866
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ed666f6207d355c26c28a622c7470ff30f7f022.
+Oh I just  noticed that you actually did remove the `1_1_0` version, I missed that at first.
+
+The commit message is a bit confusing though. You don't actually update openssl,  you just update the dependency for a few versions right? Or am I misreading that?
