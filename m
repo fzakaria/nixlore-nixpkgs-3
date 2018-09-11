@@ -1,31 +1,51 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "sphaugh" <sphaugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtwebkit: Fixes modules src being subtly broken.
-Date: Tue, 11 Sep 2018 02:44:02 +0000
-Message-ID: <46383.c420127884@nixpkgs.nixlore.dev>
-In-Reply-To: <46383@nixpkgs.nixlore.dev>
-References: <46383@nixpkgs.nixlore.dev>
+Subject: adding widevine CDM support for qutebrowser
+Date: Tue, 11 Sep 2018 03:00:48 +0000
+Message-ID: <46506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46383#issuecomment-420127884
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46506
+X-GitHub-Login: sphaugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46383&attempt_id=7b8d1856-8018-4886-924b-9592f5cfeea4)
+## Issue description
 
-Attempted: qt59.qtwebkit, qt56.qtwebkit, qt511.qtwebkit
+I have a package, `widevine-cdm`, mostly taken from the Chromium plugin:
 
-Partial log (click to expand)
+https://gist.github.com/73880669d67a02fcb64e447f8c077fc9
+
+And an overlay for `qutebrowser`:
+```nix
+{ pkgs ? import <nixpkgs> {} }:
+
+with pkgs;
+
+rec {
+  qutebrowser = pkgs.qutebrowser.overrideAttrs (super: {
+    propagatedBuildInputs = super.propagatedBuildInputs ++ [ widevine-cdm ];
+    postFixup = ''
+      ${super.postFixup}
+      wrapProgram $out/bin/qutebrowser --add-flags "--set qt.args [ppapi-widevine-path=${widevine-cdm}/usr/lib/qt/plugins/ppapi/libwidevinecdmadapter.so]"
+    '';
+  });
+}
 ```
-stripping (with command strip and flags -S) in /nix/store/vsp5i1zzhnawn0jrx1f0pqaji6nxggn1-qtwebkit-5.9.1-dev/lib
-patching script interpreter paths in /nix/store/vsp5i1zzhnawn0jrx1f0pqaji6nxggn1-qtwebkit-5.9.1-dev
-checking for references to /build in /nix/store/vsp5i1zzhnawn0jrx1f0pqaji6nxggn1-qtwebkit-5.9.1-dev...
-postPatchMkspecs
-fixQtModulePaths: Fixing module paths in `/nix/store/vsp5i1zzhnawn0jrx1f0pqaji6nxggn1-qtwebkit-5.9.1-dev/mkspecs/modules/qt_lib_webkitwidgets.pri'...
-fixQtModulePaths: Fixing module paths in `/nix/store/vsp5i1zzhnawn0jrx1f0pqaji6nxggn1-qtwebkit-5.9.1-dev/mkspecs/modules/qt_lib_webkitwidgets_private.pri'...
-fixQtModulePaths: Fixing module paths in `/nix/store/vsp5i1zzhnawn0jrx1f0pqaji6nxggn1-qtwebkit-5.9.1-dev/mkspecs/modules/qt_lib_webkit.pri'...
-fixQtModulePaths: Fixing module paths in `/nix/store/vsp5i1zzhnawn0jrx1f0pqaji6nxggn1-qtwebkit-5.9.1-dev/mkspecs/modules/qt_lib_webkit_private.pri'...
-postPatchMkspecs
-error: build of '/nix/store/m3irm3x8lafnhalfz2hybj0pm1j34vkh-qtwebkit-5.212-alpha-01-26-2018.drv' failed
+But trying to watch Netflix gets me this error:
 ```
+[1:1:0910/214639.789895:ERROR:ppapi_thread.cc(317)] Failed to load Pepper module from /nix/store/9mqb31wvfx7wqargrh245h33gp3myir0-widevine-cdm-18.0.0.233/usr/lib/qt/plugins/ppapi/libwidevinecdmadapter.so (error: /nix/store/9mqb31wvfx7wqargrh245h33gp3myir0-widevine-cdm-18.0.0.233/usr/lib/qt/plugins/ppapi/libwidevinecdmadapter.so: cannot open shared object file: Operation not permitted)
+```
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.69, NixOS, 19.03.git.571c6c6 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.1`
+ - channels(sean): `"nixos-19.03pre151837.ca2ba44cab4"`
+ - channels(root): `"nixos-19.03pre151837.ca2ba44cab4"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46506
