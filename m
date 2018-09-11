@@ -1,45 +1,15 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glibc: Use lib.enableFeature and friends
-Date: Tue, 11 Sep 2018 21:05:05 +0000
-Message-ID: <46546.patch.d7e3dbef6603@nixpkgs.nixlore.dev>
-In-Reply-To: <46546@nixpkgs.nixlore.dev>
-References: <46546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: Fix patching of standarddir.py
+Date: Tue, 11 Sep 2018 21:08:30 +0000
+Message-ID: <46535.c420426172@nixpkgs.nixlore.dev>
+In-Reply-To: <46535@nixpkgs.nixlore.dev>
+References: <46535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46546/commits/d7e3dbef6603b398c6b4b3c248b1b1d3bd8949fb
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46535#issuecomment-420426172
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/glibc/common.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index 1eecfa902790..424b212b39d3 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -110,18 +110,13 @@ stdenv.mkDerivation ({
-       "--enable-obsolete-rpc"
-       "--sysconfdir=/etc"
-       "--enable-stackguard-randomization"
--      (if withLinuxHeaders
--       then "--with-headers=${linuxHeaders}/include"
--       else "--without-headers")
--      (if profilingLibraries
--       then "--enable-profile"
--       else "--disable-profile")
-+      (lib.withFeatureAs withLinuxHeaders "headers" "${linuxHeaders}/include")
-+      (lib.enableFeature profilingLibraries "profile")
-     ] ++ lib.optionals withLinuxHeaders [
-       "--enable-kernel=3.2.0" # can't get below with glibc >= 2.26
-     ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
--      (if stdenv.hostPlatform.platform.gcc.float or (stdenv.hostPlatform.parsed.abi.float or "hard") == "soft"
--       then "--without-fp"
--       else "--with-fp")
-+      (lib.flip lib.withFeature "fp"
-+         (stdenv.hostPlatform.platform.gcc.float or (stdenv.hostPlatform.parsed.abi.float or "hard") == "soft"))
-       "--with-__thread"
-     ] ++ lib.optionals (stdenv.hostPlatform == stdenv.buildPlatform && stdenv.hostPlatform.isAarch32) [
-       "--host=arm-linux-gnueabi"
+Thanks a lot!  Tested, works for me, finds the userscripts now (which it didn't without this patch).
