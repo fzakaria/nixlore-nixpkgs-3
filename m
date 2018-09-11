@@ -1,19 +1,17 @@
 From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installer: refactor
-Date: Tue, 11 Sep 2018 13:45:07 +0000
-Message-ID: <46510.c420279840@nixpkgs.nixlore.dev>
-In-Reply-To: <46510@nixpkgs.nixlore.dev>
-References: <46510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perl-Module-Build-XSUtil: fix darwin build
+Date: Tue, 11 Sep 2018 13:48:16 +0000
+Message-ID: <46501.c420280835@nixpkgs.nixlore.dev>
+In-Reply-To: <46501@nixpkgs.nixlore.dev>
+References: <46501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46510#issuecomment-420279840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46501#issuecomment-420280835
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! Thanks for the PR!
+@Mic92 https://github.com/NixOS/nixpkgs/issues/45960#issuecomment-419884117
 
-Could you write a small human-friendly overview of the borrowed refactor?
-
-(At a glance, it looks like it de-duplicates files, anything else to watch out for?)
+Thing I literally wrote last week for ZHF, and keep making it better. I pledge (again) to get the code out by this week-end.
