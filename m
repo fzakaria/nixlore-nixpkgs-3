@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cargo-edit: 0.2.0 -> 0.3.0
-Date: Tue, 11 Sep 2018 19:25:23 +0000
-Message-ID: <46100.rc216791886@nixpkgs.nixlore.dev>
+Date: Tue, 11 Sep 2018 19:49:52 +0000
+Message-ID: <46100.rc216798971@nixpkgs.nixlore.dev>
 In-Reply-To: <46100.rc216671833@nixpkgs.nixlore.dev>
 References: <46100@nixpkgs.nixlore.dev> <46100.rc216671833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46100#discussion_r216791886
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46100#discussion_r216798971
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      propagatedBuildInputs = stdenv.lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
 > +  propagatedBuildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
 
-Not that I can see. Was like that before.
+`darwin.apple_sdk.frameworks.Security` is probably fine. `pkgs/build-support/rust/default-crate-overrides.nix` does the same.
