@@ -1,86 +1,83 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/37] pythonPackages.ipaddress: 1.0.18 -> 1.0.22
-Date: Tue, 11 Sep 2018 17:07:24 +0000
-Message-ID: <46531.patch.3e690e01f90a@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/37] pythonPackages.jmespath: 0.9.0 -> 0.9.3
+Date: Tue, 11 Sep 2018 17:07:25 +0000
+Message-ID: <46531.patch.960e21946bb9@nixpkgs.nixlore.dev>
 In-Reply-To: <46531@nixpkgs.nixlore.dev>
 References: <46531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/3e690e01f90a9cbff1cbe2c6df4b945bfd2e11fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/960e21946bb91c8be46e3794c47568d1c87f0a8f
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - moved to python-modules
- - all tests pass
  - fetchPypi
+ - moved to python-modules
 ---
- .../python-modules/ipaddress/default.nix      | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +------------
- 2 files changed, 28 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/ipaddress/default.nix
+ .../python-modules/jmespath/default.nix       | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +------------
+ 2 files changed, 27 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/jmespath/default.nix
 
-diff --git a/pkgs/development/python-modules/ipaddress/default.nix b/pkgs/development/python-modules/ipaddress/default.nix
+diff --git a/pkgs/development/python-modules/jmespath/default.nix b/pkgs/development/python-modules/jmespath/default.nix
 new file mode 100644
-index 000000000000..d1647707e5b5
+index 000000000000..4808be00ea6a
 --- /dev/null
-+++ b/pkgs/development/python-modules/ipaddress/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/jmespath/default.nix
+@@ -0,0 +1,26 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pythonAtLeast
-+, python
++, nose
++, ply
 +}:
 +
-+if (pythonAtLeast "3.3") then null else buildPythonPackage rec {
-+  pname = "ipaddress";
-+  version = "1.0.22";
++buildPythonPackage rec {
++  pname = "jmespath";
++  version = "0.9.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "b146c751ea45cad6188dd6cf2d9b757f6f4f8d6ffb96a023e6f2e26eea02a72c";
++    sha256 = "6a81d4c9aa62caf061cb517b4d9ad1dd300374cd4706997aff9cd6aedd61fc64";
 +  };
 +
-+  checkPhase = ''
-+    ${python.interpreter} test_ipaddress.py
-+  '';
++  buildInputs = [ nose ];
++  propagatedBuildInputs = [ ply ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Port of the 3.3+ ipaddress module to 2.6, 2.7, and 3.2";
-+    homepage = https://github.com/phihag/ipaddress;
-+    license = licenses.psfl;
++    homepage = https://github.com/boto/jmespath;
++    description = "JMESPath allows you to declaratively specify how to extract elements from a JSON document";
++    license = licenses.bsdOriginal;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fa78a04cd7dc..1933f75bde37 100644
+index 1933f75bde37..acfeac18fcf2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6430,24 +6430,7 @@ in {
-     };
-   };
+@@ -6544,23 +6544,7 @@ in {
  
--  ipaddress = if (pythonAtLeast "3.3") then null else buildPythonPackage rec {
--    name = "ipaddress-1.0.18";
+   jinja2_pluralize = callPackage ../development/python-modules/jinja2_pluralize { };
+ 
+-  jmespath = buildPythonPackage rec {
+-    name = "jmespath-0.9.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/i/ipaddress/${name}.tar.gz";
--      sha256 = "1q8klj9d84cmxgz66073x1j35cplr3r77vx1znhxiwl5w74391ax";
+-      url = "mirror://pypi/j/jmespath/${name}.tar.gz";
+-      sha256 = "0g9xvl69y7nr3w7ag4fsp6sm4fqf6vrqjw7504x2hzrrsh3ampq8";
 -    };
 -
--    checkPhase = ''
--      ${python.interpreter} test_ipaddress.py
--    '';
+-    buildInputs = with self; [ nose ];
+-    propagatedBuildInputs = with self; [ ply ];
 -
 -    meta = {
--      description = "Port of the 3.3+ ipaddress module to 2.6, 2.7, and 3.2";
--      homepage = https://github.com/phihag/ipaddress;
--      license = licenses.psfl;
+-      homepage = https://github.com/boto/jmespath;
+-      description = "JMESPath allows you to declaratively specify how to extract elements from a JSON document";
+-      license = "BSD";
 -    };
 -  };
-+  ipaddress = callPackage ../development/python-modules/ipaddress { };
++  jmespath = callPackage ../development/python-modules/jmespath { };
  
-   ipdb = buildPythonPackage rec {
-     name = "ipdb-${version}";
+   journalwatch = callPackage ../tools/system/journalwatch {
+     inherit (self) systemd pytest;
