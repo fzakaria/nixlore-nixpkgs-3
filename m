@@ -1,25 +1,22 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] misc pkgs: Darwin -> Linux cross compilation
-Date: Tue, 11 Sep 2018 21:23:50 +0000
-Message-ID: <46534.rc216827674@nixpkgs.nixlore.dev>
-In-Reply-To: <46534.rc216771150@nixpkgs.nixlore.dev>
-References: <46534@nixpkgs.nixlore.dev> <46534.rc216771150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: Use lib.enableFeature and friends for 18.09
+Date: Tue, 11 Sep 2018 21:26:37 +0000
+Message-ID: <46546.c420431261@nixpkgs.nixlore.dev>
+In-Reply-To: <46546@nixpkgs.nixlore.dev>
+References: <46546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46534#discussion_r216827674
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46546#issuecomment-420431261
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-> @@ -175,6 +191,10 @@ stdenv.mkDerivation ({
->      }
->  
->  
-> +  ''
-> +  # https://github.com/crosstool-ng/crosstool-ng/issues/591
-> +  + lib.optionalString (stdenv.buildPlatform.isDarwin) ''
-> +    ulimit -n 2048
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46546&attempt_id=7f055497-f54a-4460-b0a1-14a7881b7559)
 
-I'm also pretty sure a bunch of packages also do this in their build system.
+Attempted: glibc
+
+Partial log (click to expand)
+```
+/nix/store/17b1xcgg2l2hyxh39inx6k83c3fzkxfd-glibc-2.27
+```
