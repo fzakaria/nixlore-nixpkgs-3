@@ -1,96 +1,92 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/37] pythonPackages.nose: refactor add meta move to python-modules
-Date: Tue, 11 Sep 2018 17:07:30 +0000
-Message-ID: <46531.patch.353e24ebfa23@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/37] pythonPackages.oauthlib: 2.0.0 -> 2.1.0
+Date: Tue, 11 Sep 2018 17:07:31 +0000
+Message-ID: <46531.patch.d648a8de1018@nixpkgs.nixlore.dev>
 In-Reply-To: <46531@nixpkgs.nixlore.dev>
 References: <46531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/353e24ebfa231aa5d5a241891670e3c73f3e9c80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/d648a8de101869db95c52e63df0dc3d9a0eb27ef
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ - fetchPypi
  - move to python-modules
- - added meta
 ---
- .../python-modules/nose/default.nix           | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 24 +-------------
- 2 files changed, 34 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/development/python-modules/nose/default.nix
+ .../python-modules/oauthlib/default.nix       | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +------------
+ 2 files changed, 32 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/oauthlib/default.nix
 
-diff --git a/pkgs/development/python-modules/nose/default.nix b/pkgs/development/python-modules/nose/default.nix
+diff --git a/pkgs/development/python-modules/oauthlib/default.nix b/pkgs/development/python-modules/oauthlib/default.nix
 new file mode 100644
-index 000000000000..4cbad727ca4a
+index 000000000000..e5d4a92b2997
 --- /dev/null
-+++ b/pkgs/development/python-modules/nose/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/oauthlib/default.nix
+@@ -0,0 +1,31 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, coverage
-+, python
++, mock
++, nose
++, unittest2
++, cryptography
++, blinker
++, pyjwt
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.3.7";
-+  pname = "nose";
++  version = "2.1.0";
++  pname = "oauthlib";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "f1bffef9cbc82628f6e7d7b40d7e255aefaa1adb6a1b1d26c69a8b79e6208a98";
++    sha256 = "ac35665a61c1685c56336bda97d5eefa246f1202618a1d6f34fccb1bdd404162";
 +  };
 +
-+  propagatedBuildInputs = [ coverage ];
++  buildInputs = [ mock nose unittest2 ];
 +
-+  doCheck = false;  # lot's of transient errors, too much hassle
-+  checkPhase = if python.is_py3k or false then ''
-+    ${python}/bin/${python.executable} setup.py build_tests
-+  '' else "" + ''
-+    rm functional_tests/test_multiprocessing/test_concurrent_shared.py* # see https://github.com/nose-devs/nose/commit/226bc671c73643887b36b8467b34ad485c2df062
-+    ${python}/bin/${python.executable} selftest.py
-+  '';
++  propagatedBuildInputs = [ cryptography blinker pyjwt ];
 +
 +  meta = with stdenv.lib; {
-+    description = "A unittest-based testing framework for python that makes writing and running tests easier";
-+    homepage = http://readthedocs.org/docs/nose/;
-+    license = licenses.lgpl2Plus;
-+    maintainers = [ maintainers.costrouc ];
++    homepage = https://github.com/idan/oauthlib;
++    downloadPage = https://github.com/idan/oauthlib/releases;
++    description = "A generic, spec-compliant, thorough implementation of the OAuth request-signing logic";
++    maintainers = with maintainers; [ prikhi ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f516dded3cc5..7c63572f625e 100644
+index 7c63572f625e..07dc3db727d7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8079,29 +8079,7 @@ in {
+@@ -8454,27 +8454,7 @@ in {
  
-   nodeenv = callPackage ../development/python-modules/nodeenv { };
+   oauth2client = callPackage ../development/python-modules/oauth2client { };
  
--  nose = buildPythonPackage rec {
--    version = "1.3.7";
--    name = "nose-${version}";
+-  oauthlib = buildPythonPackage rec {
+-    version = "2.0.0";
+-    name = "oauthlib-${version}";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/n/nose/${name}.tar.gz";
--      sha256 = "f1bffef9cbc82628f6e7d7b40d7e255aefaa1adb6a1b1d26c69a8b79e6208a98";
+-      url = "https://github.com/idan/oauthlib/archive/v${version}.tar.gz";
+-      sha256 = "02b645a8rqh4xfs1cmj8sss8wqppiadd1ndq3av1cdjz2frfqcjf";
 -    };
 -
--    propagatedBuildInputs = [ self.coverage ];
+-    buildInputs = with self; [ mock nose unittest2 ];
 -
--    doCheck = false;  # lot's of transient errors, too much hassle
--    checkPhase = if python.is_py3k or false then ''
--      ${python}/bin/${python.executable} setup.py build_tests
--    '' else "" + ''
--      rm functional_tests/test_multiprocessing/test_concurrent_shared.py* # see https://github.com/nose-devs/nose/commit/226bc671c73643887b36b8467b34ad485c2df062
--      ${python}/bin/${python.executable} selftest.py
--    '';
+-    propagatedBuildInputs = with self; [ cryptography blinker pyjwt ];
 -
 -    meta = {
--      description = "A unittest-based testing framework for python that makes writing and running tests easier";
+-      homepage = https://github.com/idan/oauthlib;
+-      downloadPage = https://github.com/idan/oauthlib/releases;
+-      description = "A generic, spec-compliant, thorough implementation of the OAuth request-signing logic";
+-      maintainers = with maintainers; [ prikhi ];
 -    };
 -  };
-+  nose = callPackage ../development/python-modules/nose { };
+-
++  oauthlib = callPackage ../development/python-modules/oauthlib { };
  
-   nose-exclude = callPackage ../development/python-modules/nose-exclude { };
- 
+   obfsproxy = buildPythonPackage ( rec {
+     name = "obfsproxy-${version}";
