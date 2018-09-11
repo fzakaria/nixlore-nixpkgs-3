@@ -1,27 +1,21 @@
-From: "jonashaag" <jonashaag@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.bjoern: init at 2.2.2
-Date: Tue, 11 Sep 2018 17:38:27 +0000
-Message-ID: <45557.rc216756647@nixpkgs.nixlore.dev>
-In-Reply-To: <45557.rc216652631@nixpkgs.nixlore.dev>
-References: <45557@nixpkgs.nixlore.dev> <45557.rc216652631@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.28_=E2=86=92_3.30?=
+Date: Tue, 11 Sep 2018 21:04:00 +0000
+Message-ID: <45950.c420424889@nixpkgs.nixlore.dev>
+In-Reply-To: <45950@nixpkgs.nixlore.dev>
+References: <45950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45557#discussion_r216756647
-X-GitHub-Login: jonashaag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45950#issuecomment-420424889
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bjoern/default.nix b/pkgs/development/python-modules/bjoern/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "1w5z9agacci4shmkg9gh46ifj2a724rrgbykdv14830f7jq3dcmi";
-> +  };
-> +
-> +  buildInputs = [ libev ];
-> +
-> +  checkPhase = ''
-> +    ${python.interpreter} tests/keep-alive-behaviour.py 2>/dev/null
+Some more fixes at https://github.com/hedning/nixpkgs/commits/gnome-3.30:
 
-The proper way to silence these messages is to pipe the test's subprocesses' stderr to /dev/null, as suggested in the linked GitHub issue.
+- gnome-shell failed due to obsolete `--sysconfdir=/etc` flag
+- nautilus now depends on libseccomp
+- gnome-music now depends on libdazzle, libsoup and pygobject > 3.29.1
+- upgraded gnome-panel to 3.30.0
+- gnome-todo moved `meson_post_install.py`
