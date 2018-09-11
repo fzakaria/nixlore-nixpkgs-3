@@ -1,25 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pacman: substitute paths in repo-add
-Date: Tue, 11 Sep 2018 09:12:22 +0000
-Message-ID: <46462.rc216598302@nixpkgs.nixlore.dev>
-In-Reply-To: <46462.rc216303299@nixpkgs.nixlore.dev>
-References: <46462@nixpkgs.nixlore.dev> <46462.rc216303299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: 0.16.0 -> 0.16.1
+Date: Tue, 11 Sep 2018 09:12:30 +0000
+Message-ID: <46508.c420204276@nixpkgs.nixlore.dev>
+In-Reply-To: <46508@nixpkgs.nixlore.dev>
+References: <46508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46462#discussion_r216598302
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46508#issuecomment-420204276
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/pacman/default.nix b/pkgs/tools/package-management/pacman/default.nix
-> @@ -16,6 +16,12 @@ stdenv.mkDerivation rec {
->    nativeBuildInputs = [ autoreconfHook pkgconfig ];
->    buildInputs = [ perl libarchive openssl zlib bzip2 lzma ];
->  
-> +  postFixup = ''
-> +    substituteInPlace $out/bin/repo-add \
-> +      --replace bsdtar "${libarchive}/bin/bsdtar" \
-> +      --replace openssl "${openssl}/bin/openssl" \
+Doing a quick Darwin build too
 
-It does not not hurt though.
+@GrahamcOfBorg build bazel
