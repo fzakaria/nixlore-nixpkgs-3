@@ -1,46 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Channels are not setup correctly in 18.09 OVA
-Date: Tue, 11 Sep 2018 18:45:47 +0000
-Message-ID: <46536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openssl: 1.1.0 -> 1.1.1
+Date: Tue, 11 Sep 2018 18:48:14 +0000
+Message-ID: <46524.c420380453@nixpkgs.nixlore.dev>
+In-Reply-To: <46524@nixpkgs.nixlore.dev>
+References: <46524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46536
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46524#issuecomment-420380453
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Running the virtualbox image for NixOS 18.09, hit this usability issue.
-
-### Steps to reproduce
-
-1. Download the .ova file from 
-https://releases.nixos.org/nixos/18.09/nixos-18.09beta78.6f3bd5db2f4/nixos-18.09beta78.6f3bd5db2f4-x86_64-linux.ova
-2. Start it up in VirtualBox.
-3. Once logged in, open a Konsole.
-4. Run ```nix run nixos.firefox -c firefox```.
-
-This results in:
-
-```
-error: attribute 'nixos' in selection path 'nixos.firefox' not found
-```
-
-On the other hand running this works as expected:
-
-```
-nix run firefox -f /nix/var/nix/profiles/per-user/root/channels/nixos -c firefox
-```
-
-## Technical details
-
-Default NIX_PATH:
-
-```
-[demo@nixos:~]$ echo $NIX_PATH
-/home/demo/.nix-defexpr/channels:nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos:nixos-config=/etc/nixos/configuration.nix:/nix/var/nix/profiles/per-user/root/channels
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/46536
+The ofBorg failure is probably unrelated. It would be nice to still fix them in a separate commit though. They look like sandbox issues (`/usr/bin/env` is impure and not available in a sandbox) that should be fixable with a simple `patchShebangs` or `substituteInPlace`.
