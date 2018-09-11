@@ -1,104 +1,83 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/37] pythonPackages.testrepository: refactor move to python-modules
-Date: Tue, 11 Sep 2018 17:07:21 +0000
-Message-ID: <46531.patch.74cfb02a7e58@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/37] pythonPackages.enum34: refactor move to python-modules
+Date: Tue, 11 Sep 2018 17:07:22 +0000
+Message-ID: <46531.patch.6764c48edee3@nixpkgs.nixlore.dev>
 In-Reply-To: <46531@nixpkgs.nixlore.dev>
 References: <46531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/74cfb02a7e58046398882fb5c2cc4497c032197c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/6764c48edee3454b65b5453071274bda55711f9a
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-additionally tests were previously not running. Now skips tests
-but 3 fail/ 350 tests so much better than before.
+removed testing script becuase it is default behavior.
 ---
- .../python-modules/testrepository/default.nix | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 +---------
- 2 files changed, 43 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/testrepository/default.nix
+ .../python-modules/enum34/default.nix         | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +-----------------
+ 2 files changed, 24 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/enum34/default.nix
 
-diff --git a/pkgs/development/python-modules/testrepository/default.nix b/pkgs/development/python-modules/testrepository/default.nix
+diff --git a/pkgs/development/python-modules/enum34/default.nix b/pkgs/development/python-modules/enum34/default.nix
 new file mode 100644
-index 000000000000..275bea43d49f
+index 000000000000..d9526eeb8060
 --- /dev/null
-+++ b/pkgs/development/python-modules/testrepository/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/enum34/default.nix
+@@ -0,0 +1,23 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
 +, python
-+, testtools
-+, testresources
-+, testscenarios
-+, pbr
-+, subunit
-+, fixtures
-+, pytz
++, pythonAtLeast
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "testrepository";
-+  version = "0.0.20";
++if pythonAtLeast "3.4" then null else buildPythonPackage rec {
++  pname = "enum34";
++  version = "1.1.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "752449bc98c20253ec4611c40564aea93d435a5bf3ff672208e01cc10e5858eb";
++    sha256 = "8ad8c4783bf61ded74527bffb48ed9b54166685e4230386a9ed9b1279e2df5b1";
 +  };
 +
-+  checkInputs = [ pytz testscenarios testtools testresources ];
-+  propagatedBuildInputs = [ pbr subunit fixtures ];
-+
-+  checkPhase = ''
-+    ${python.interpreter} ./testr init
-+    ${python.interpreter} ./testr run --parallel
-+  '';
-+
-+  # skip tests becuase assumes weird directories to be created
-+  # previous did not even run the tests
-+  # 3 fail / 344 tests
-+  doCheck = false;
-+
 +  meta = with stdenv.lib; {
-+    description = "A database of test results which can be used as part of developer workflow";
-+    homepage = https://pypi.python.org/pypi/testrepository;
-+    license = licenses.bsd2;
++    homepage = https://pypi.python.org/pypi/enum34;
++    description = "Python 3.4 Enum backported to 3.3, 3.2, 3.1, 2.7, 2.6, 2.5, and 2.4";
++    license = licenses.bsdOriginal;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f0868351b7e2..d5466dfba58b 100644
+index d5466dfba58b..2608f32c1251 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13497,28 +13497,7 @@ in {
-     };
-   };
+@@ -5017,27 +5017,7 @@ in {
  
--  testrepository = buildPythonPackage rec {
--    name = "testrepository-${version}";
--    version = "0.0.20";
+   enum-compat = callPackage ../development/python-modules/enum-compat { };
+ 
+-  enum34 = if pythonAtLeast "3.4" then null else buildPythonPackage rec {
+-    pname = "enum34";
+-    version = "1.1.6";
+-    name = "${pname}-${version}";
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/t/testrepository/${name}.tar.gz";
--      sha256 = "1ssqb07c277010i6gzzkbdd46gd9mrj0bi0i8vn560n2k2y4j93m";
+-    src = fetchPypi {
+-      inherit pname version;
+-      sha256 = "8ad8c4783bf61ded74527bffb48ed9b54166685e4230386a9ed9b1279e2df5b1";
 -    };
--
--    buildInputs = with self; [ testtools testresources ];
--    propagatedBuildInputs = with self; [ pbr subunit fixtures ];
 -
 -    checkPhase = ''
--      ${python.interpreter} ./testr
+-      ${python.interpreter} -m unittest discover
 -    '';
 -
+-
 -    meta = {
--      description = "A database of test results which can be used as part of developer workflow";
--      homepage = https://pypi.python.org/pypi/testrepository;
--      license = licenses.bsd2;
+-      homepage = https://pypi.python.org/pypi/enum34;
+-      description = "Python 3.4 Enum backported to 3.3, 3.2, 3.1, 2.7, 2.6, 2.5, and 2.4";
+-      license = "BSD";
 -    };
 -  };
-+  testrepository = callPackage ../development/python-modules/testrepository { };
++  enum34 = callPackage ../development/python-modules/enum34 { };
  
-   testresources = callPackage ../development/python-modules/testresources { };
- 
+   epc = buildPythonPackage rec {
+     name = "epc-0.0.3";
