@@ -1,34 +1,49 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ocamlPackages.batteries: 2.8.0 -> 2.9.0
-Date: Tue, 11 Sep 2018 17:31:13 +0000
-Message-ID: <46532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.batteries: 2.8.0 -> 2.9.0
+Date: Tue, 11 Sep 2018 17:31:14 +0000
+Message-ID: <46532.patch.65fcac82d377@nixpkgs.nixlore.dev>
+In-Reply-To: <46532@nixpkgs.nixlore.dev>
+References: <46532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46532/commits/65fcac82d377af2395d57f8ca45e70ada1a922f2
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Compatibility with OCaml 4.07
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/batteries/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46532
-base-commit: 7df273e71dcb8e7599ed63be4913be1357940fcf
+diff --git a/pkgs/development/ocaml-modules/batteries/default.nix b/pkgs/development/ocaml-modules/batteries/default.nix
+index e71496e84f04..3da72453a2a0 100644
+--- a/pkgs/development/ocaml-modules/batteries/default.nix
++++ b/pkgs/development/ocaml-modules/batteries/default.nix
+@@ -1,23 +1,19 @@
+ { stdenv, fetchzip, ocaml, findlib, ocamlbuild, qtest, num }:
+ 
+-let version = "2.8.0"; in
++let version = "2.9.0"; in
+ 
+ stdenv.mkDerivation {
+   name = "ocaml${ocaml.version}-batteries-${version}";
+ 
+   src = fetchzip {
+     url = "https://github.com/ocaml-batteries-team/batteries-included/archive/v${version}.tar.gz";
+-    sha256 = "1cvgljg8lxvfx0v3367z3p43dysg9m33v8gfy43bhw7fjr1bmyas";
++    sha256 = "1wianim29kkkf4c31k7injjp3ji69ki5krrp6csq8ycswg791dby";
+   };
+ 
+   buildInputs = [ ocaml findlib ocamlbuild qtest ];
+   propagatedBuildInputs = [ num ];
+ 
+-  configurePhase = if num != null then ''
+-    export CAML_LD_LIBRARY_PATH="''${CAML_LD_LIBRARY_PATH}''${CAML_LD_LIBRARY_PATH:+:}${num}/lib/ocaml/${ocaml.version}/site-lib/stublibs/"
+-  '' else "true";      # Skip configure
+-
+-  doCheck = true;
++  doCheck = !stdenv.lib.versionAtLeast ocaml.version "4.07";
+   checkTarget = "test test";
+ 
+   createFindlibDestdir = true;
