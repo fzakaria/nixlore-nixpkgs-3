@@ -1,34 +1,46 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dhcpcd: No need to hack around broken patchShebangs anymore
-Date: Tue, 11 Sep 2018 20:25:38 +0000
-Message-ID: <46542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dhcpcd: No need to hack around broken patchShebangs anymore
+Date: Tue, 11 Sep 2018 20:25:39 +0000
+Message-ID: <46542.patch.c64d76d0e682@nixpkgs.nixlore.dev>
+In-Reply-To: <46542@nixpkgs.nixlore.dev>
+References: <46542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46542/commits/c64d76d0e682aa6094c3171e79475ad5be746b15
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Now that https://github.com/NixOS/nixpkgs/pull/43833 has landed.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/dhcpcd/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46542
-base-commit: e258c8d8ddd954a1c65e233ebb1e7b36bc312eb3
+diff --git a/pkgs/tools/networking/dhcpcd/default.nix b/pkgs/tools/networking/dhcpcd/default.nix
+index 1fe29b8b96ff..bb568bd2c1e7 100644
+--- a/pkgs/tools/networking/dhcpcd/default.nix
++++ b/pkgs/tools/networking/dhcpcd/default.nix
+@@ -11,7 +11,10 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ udev ];
++  buildInputs = [
++    udev
++    runtimeShellPackage # So patchShebangs finds a bash suitable for the installed scripts
++  ];
+ 
+   preConfigure = "patchShebangs ./configure";
+ 
+@@ -29,11 +32,6 @@ stdenv.mkDerivation rec {
+   # Check that the udev plugin got built.
+   postInstall = stdenv.lib.optional (udev != null) "[ -e $out/lib/dhcpcd/dev/udev.so ]";
+ 
+-  # TODO shlevy remove once patchShebangs is fixed
+-  postFixup = ''
+-    find $out -type f -print0 | xargs --null sed -i 's|${stdenv.shellPackage}|${runtimeShellPackage}|'
+-  '';
+-
+   meta = {
+     description = "A client for the Dynamic Host Configuration Protocol (DHCP)";
+     homepage = https://roy.marples.name/projects/dhcpcd;
