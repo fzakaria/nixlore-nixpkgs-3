@@ -1,32 +1,31 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nodejs: 6.14.3 -> 6.14.4
-Date: Tue, 11 Sep 2018 03:38:56 +0000
-Message-ID: <46507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nodejs: use https for downloading
+Date: Tue, 11 Sep 2018 03:38:57 +0000
+Message-ID: <46507.patch.36b5ffa40bb4@nixpkgs.nixlore.dev>
+In-Reply-To: <46507@nixpkgs.nixlore.dev>
+References: <46507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46507/commits/36b5ffa40bb4cfd98c86e94a396add4f5d3b9f5a
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/web/nodejs/nodejs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46507
-base-commit: 2c18d48c0e687f083dcd80f53efa3ed9c2be3984
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index b2ee7528814f..ea764ef22e6e 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -42,7 +42,7 @@ in
+     name = "${baseName}-${version}";
+ 
+     src = fetchurl {
+-      url = "http://nodejs.org/dist/v${version}/node-v${version}.tar.xz";
++      url = "https://nodejs.org/dist/v${version}/node-v${version}.tar.xz";
+       inherit sha256;
+     };
+ 
