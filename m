@@ -1,34 +1,34 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.git-extras: install zsh completion
-Date: Tue, 11 Sep 2018 10:22:21 +0000
-Message-ID: <46519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.git-extras: install zsh completion
+Date: Tue, 11 Sep 2018 10:22:22 +0000
+Message-ID: <46519.patch.d30c97096bf6@nixpkgs.nixlore.dev>
+In-Reply-To: <46519@nixpkgs.nixlore.dev>
+References: <46519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46519/commits/d30c97096bf6c6faed7c5906ecb435a04f04871c
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 because there are so many freaking commands !
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../version-management/git-and-tools/git-extras/default.nix   | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46519
-base-commit: 1bdba70b716e6c7899e302a44715782981f675bb
+diff --git a/pkgs/applications/version-management/git-and-tools/git-extras/default.nix b/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
+index 1ea60272c338..7b6dd8aacb44 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
+@@ -13,6 +13,10 @@ stdenv.mkDerivation rec {
+ 
+   installFlags = [ "DESTDIR=$(out) PREFIX=" ];
+ 
++  postInstall = ''
++    install -D etc/git-extras-completion.zsh $out/share/zsh/site-functions/_git_extras
++  '';
++
+   meta = with stdenv.lib; {
+     homepage = https://github.com/tj/git-extras;
+     description = "GIT utilities -- repo summary, repl, changelog population, author commit percentages and more";
