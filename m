@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linphone: enable gtk ui
-Date: Tue, 11 Sep 2018 14:46:14 +0000
-Message-ID: <46523.r154238417@nixpkgs.nixlore.dev>
-In-Reply-To: <46523@nixpkgs.nixlore.dev>
-References: <46523@nixpkgs.nixlore.dev>
+Subject: Re: Install NixOs from another OS: Failed to move "/boot/loader/loader.conf" into place: Operation not permitted
+Date: Tue, 11 Sep 2018 14:47:20 +0000
+Message-ID: <46098.c420300644@nixpkgs.nixlore.dev>
+In-Reply-To: <46098@nixpkgs.nixlore.dev>
+References: <46098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46523#pullrequestreview-154238417
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46098#issuecomment-420300644
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this increase the closure size? If it has any negative consequences it should probably be made an option instead, though it may be enabled by default.
+Yeah please file a report at https://github.com/systemd/systemd. I presume they use RENAME_NOREPLACE there for a reason.
