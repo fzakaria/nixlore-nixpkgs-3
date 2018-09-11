@@ -1,29 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KDE "Help Center" not working
-Date: Tue, 11 Sep 2018 18:55:05 +0000
-Message-ID: <46539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] misc pkgs: Darwin -> Linux cross compilation
+Date: Tue, 11 Sep 2018 18:56:10 +0000
+Message-ID: <46534.rc216782924@nixpkgs.nixlore.dev>
+In-Reply-To: <46534@nixpkgs.nixlore.dev>
+References: <46534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46539
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46534#discussion_r216782924
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/libraries/glibc/0001-Fix-build-on-case-insensative-filesystems.patch b/pkgs/development/libraries/glibc/0001-Fix-build-on-case-insensative-filesystems.patch
+> @@ -0,0 +1,1542 @@
+> [...]
+> +-  $(objpfx)test-float-libmvec-alias-avx512-mod.os \
+> ++  $(objpfx)test-float-libmvec-alias-avx512-mod.o_shared \
+> +   $(objpfx)../mathvec/libmvec_nonshared.a $(libmvec)
+> +
+> + $(objpfx)test-double-libmvec-sincos-avx512: \
+> +--
+> +2.18.0
+> +
 
-Running the virtualbox image for NixOS 18.09, hit this usability issue.
-
-### Steps to reproduce
-
-1. Download the .ova file from
-https://releases.nixos.org/nixos/18.09/nixos-18.09beta78.6f3bd5db2f4/nixos-18.09beta78.6f3bd5db2f4-x86_64-linux.ova
-2. Start it up in VirtualBox.
-3. Once logged in, open the help center from the KDE menu: "Applications" -> "Help Center"
-4. Try to open a few pages, resulting in:
-```
-The requested help file could not be parsed:<br />/run/current-system/sw/share/doc/HTML/en//kcontrol/splashscreen/index.docbook
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/46539
+This diff is really big, could we fetch this from somewhere?
