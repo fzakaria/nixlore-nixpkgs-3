@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bazel-watcher: init at 4d5928e
-Date: Tue, 11 Sep 2018 18:17:40 +0000
-Message-ID: <46509.c420370121@nixpkgs.nixlore.dev>
-In-Reply-To: <46509@nixpkgs.nixlore.dev>
-References: <46509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] misc pkgs: Darwin -> Linux cross compilation
+Date: Tue, 11 Sep 2018 18:18:58 +0000
+Message-ID: <46534.c420370554@nixpkgs.nixlore.dev>
+In-Reply-To: <46534@nixpkgs.nixlore.dev>
+References: <46534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46509#issuecomment-420370121
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46534#issuecomment-420370554
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46509&attempt_id=c72e4802-1d2c-4328-9067-3e37f8ff1de0)
+Great work!!! When I looked at this in June I got stuck on the case insensitive glibc. Nice that there is a patch for that. It would be good to report this to glibc. I suspect they already know about it but just maybe giving them the patch would make it a priority (most likely they will not apply it immediately though).
 
-The following builds were skipped because they don't evaluate on aarch64-linux: bazel-watcher
+This is my old branch:
 
-Partial log (click to expand)
-```
+https://github.com/matthewbauer/nixpkgs/commits/cross
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Everything is hopefully upstreamed.
