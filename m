@@ -1,73 +1,86 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/37] pythonPackages.daiquiri: init at 1.5.0
-Date: Tue, 11 Sep 2018 17:07:45 +0000
-Message-ID: <46531.patch.add5b4fbff6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/37] pythonPackages.python-coveralls: init at 2.9.1
+Date: Tue, 11 Sep 2018 17:07:46 +0000
+Message-ID: <46531.patch.d44af2043c56@nixpkgs.nixlore.dev>
 In-Reply-To: <46531@nixpkgs.nixlore.dev>
 References: <46531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/add5b4fbff6be231aecaacd8d1ab7d2705f4abf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/d44af2043c56e31ea496154c979b413513ea9371
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - all test pass
  - fetchPypi
+ - test are not run becuase require seperate repository
  - full meta
 ---
- .../python-modules/daiquiri/default.nix       | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/daiquiri/default.nix
+ .../python-coveralls/default.nix              | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-coveralls/default.nix
 
-diff --git a/pkgs/development/python-modules/daiquiri/default.nix b/pkgs/development/python-modules/daiquiri/default.nix
+diff --git a/pkgs/development/python-modules/python-coveralls/default.nix b/pkgs/development/python-modules/python-coveralls/default.nix
 new file mode 100644
-index 000000000000..b1d5dbb5dfe1
+index 000000000000..48151ac56487
 --- /dev/null
-+++ b/pkgs/development/python-modules/daiquiri/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/python-coveralls/default.nix
+@@ -0,0 +1,44 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pbr
++, pyyaml
++, requests
++, coverage
++, six
 +, pytest
-+, python-json-logger
++, pytestpep8
++, pytestcov
++, httpretty
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.5.0";
-+  pname = "daiquiri";
++  version = "2.9.1";
++  pname = "python-coveralls";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "8832f28e110165b905993b4bdab638a3c245f5671d5976f226f2628e7d2e7862";
++    sha256 = "736dda01f64beda240e1500d5f264b969495b05fcb325c7c0eb7ebbfd1210b70";
 +  };
 +
-+  checkInputs = [ pytest ];
-+  propagatedBuildInputs = [ pbr python-json-logger ];
-+
-+  checkPhase = ''
-+    py.test daiquiri
++  # Relax version contraint
++  patchPhase = ''
++    sed -i 's/coverage==4.0.3/coverage>=4.0.3/' setup.py
 +  '';
 +
++  checkInputs = [ pytest pytestpep8 pytestcov httpretty ];
++  propagatedBuildInputs = [ pyyaml requests coverage six ];
++
++  checkPhase = ''
++    py.test coveralls/tests.py
++  '';
++
++  # tests require pulling in seperate repository
++  doCheck = false;
++
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/jd/daiquiri;
-+    description = "Library to configure Python logging easily";
++    homepage = http://github.com/z4r/python-coveralls;
++    description = "Python interface to coveralls.io API";
 +    license = licenses.asl20;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bdf119564adf..3ae41753bb79 100644
+index 3ae41753bb79..4087d2e8e7c8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -244,6 +244,8 @@ in {
+@@ -4106,6 +4106,8 @@ in {
  
-   cozy = callPackage ../development/python-modules/cozy { };
+   python-ctags3 = callPackage ../development/python-modules/python-ctags3 { };
  
-+  daiquiri = callPackage ../development/python-modules/daiquiri { };
++  python-coveralls = callPackage ../development/python-modules/python-coveralls { };
 +
-   dendropy = callPackage ../development/python-modules/dendropy { };
+   junos-eznc = callPackage ../development/python-modules/junos-eznc {};
  
-   dependency-injector = callPackage ../development/python-modules/dependency-injector { };
+   raven = callPackage ../development/python-modules/raven { };
