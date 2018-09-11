@@ -1,15 +1,15 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] pythonPackages.distributed: 1.15.1 -> 1.22.1
-Date: Tue, 11 Sep 2018 03:11:27 +0000
-Message-ID: <44657.c420132032@nixpkgs.nixlore.dev>
+Date: Tue, 11 Sep 2018 03:20:05 +0000
+Message-ID: <44657.c420133275@nixpkgs.nixlore.dev>
 In-Reply-To: <44657@nixpkgs.nixlore.dev>
 References: <44657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#issuecomment-420132032
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#issuecomment-420133275
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm ready for merge. Thanks for the reminder!
+@GrahamcOfBorg build python2.pkgs.distributed python3.pkgs.distributed
