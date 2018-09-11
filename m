@@ -1,12 +1,12 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/37] pythonPackages.openstackdocstheme: init at 1.23.2
-Date: Tue, 11 Sep 2018 17:07:51 +0000
-Message-ID: <46531.patch.a0ba13315f24@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/37] pythonPackages.reno: init at 2.10.0
+Date: Tue, 11 Sep 2018 17:07:52 +0000
+Message-ID: <46531.patch.e9a742a9f691@nixpkgs.nixlore.dev>
 In-Reply-To: <46531@nixpkgs.nixlore.dev>
 References: <46531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/a0ba13315f24545de1af159f92ac5df91d9daaaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/e9a742a9f691b1b1f48a26c40ca8c8707661aa58
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,60 +14,70 @@ Content-Transfer-Encoding: 8bit
 
  - fetchPypi
  - full meta
- - no need for tests on sphinx theme
+ - tests mostly run but requires git repository for full testing not
+   pypi release
 ---
- .../openstackdocstheme/default.nix            | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/openstackdocstheme/default.nix
+ .../python-modules/reno/default.nix           | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/reno/default.nix
 
-diff --git a/pkgs/development/python-modules/openstackdocstheme/default.nix b/pkgs/development/python-modules/openstackdocstheme/default.nix
+diff --git a/pkgs/development/python-modules/reno/default.nix b/pkgs/development/python-modules/reno/default.nix
 new file mode 100644
-index 000000000000..150ee8ac46fa
+index 000000000000..50baf4a2e01c
 --- /dev/null
-+++ b/pkgs/development/python-modules/openstackdocstheme/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/reno/default.nix
+@@ -0,0 +1,40 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
 +, pbr
++, pyyaml
++, six
 +, dulwich
 +, hacking
++, mock
++, coverage
++, subunit
++, openstackdocstheme
++, testrepository
++, testscenarios
++, testtools
 +, sphinx
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.23.2";
-+  pname = "openstackdocstheme";
++  version = "2.10.0";
++  pname = "reno";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "2390515687231ad199dfdcda742c677bc080fe6839c04fb22e367427863f114b";
++    sha256 = "11335394139e57bf14856a233d4b02689f3290b9be09d91c1909dc4cada48822";
 +  };
 +
-+  checkInputs = [ hacking sphinx ];
-+  propagatedBuildInputs = [ pbr dulwich ];
++  checkInputs = [ hacking mock coverage subunit openstackdocstheme testrepository testscenarios testtools sphinx ];
++  propagatedBuildInputs = [ pbr pyyaml six dulwich ];
 +
-+  # hacking version is old
++  # checks require git repository
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://docs.openstack.org/openstackdocstheme/latest/;
-+    description = "OpenStack Docs Theme";
++    homepage = https://docs.openstack.org/reno/latest/;
++    description = "RElease NOtes manager";
 +    license = licenses.asl20;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index add2c14f4eea..2f5f9bdee750 100644
+index 2f5f9bdee750..43203cfedd2c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1712,6 +1712,8 @@ in {
+@@ -11186,6 +11186,8 @@ in {
+     };
+   };
  
-   openidc-client = callPackage ../development/python-modules/openidc-client {};
- 
-+  openstackdocstheme = callPackage ../development/python-modules/openstackdocstheme { };
++  reno = callPackage ../development/python-modules/reno { };
 +
-   idna = callPackage ../development/python-modules/idna { };
+   reportlab = callPackage ../development/python-modules/reportlab { };
  
-   mahotas = buildPythonPackage rec {
+   requests2 = throw "requests2 has been deprecated. Use requests instead.";
