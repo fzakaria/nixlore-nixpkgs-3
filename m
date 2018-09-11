@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cargo-edit: 0.2.0 -> 0.3.0
-Date: Tue, 11 Sep 2018 12:40:21 +0000
-Message-ID: <46100.c420259670@nixpkgs.nixlore.dev>
-In-Reply-To: <46100@nixpkgs.nixlore.dev>
-References: <46100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zeronet: Fix TOR permissions, add torAlways option
+Date: Tue, 11 Sep 2018 12:45:44 +0000
+Message-ID: <46381.c420261232@nixpkgs.nixlore.dev>
+In-Reply-To: <46381@nixpkgs.nixlore.dev>
+References: <46381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46100#issuecomment-420259670
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46381#issuecomment-420261232
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does it also compile with `buildRustPackage`?
-
-Seems to!
+If you think this should go into the upcoming release as well, please open a PR against the release branch.
