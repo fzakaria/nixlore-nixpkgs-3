@@ -1,84 +1,90 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/37] pythonPackages.pyinotify: refactor move to python-modules
-Date: Tue, 11 Sep 2018 17:07:40 +0000
-Message-ID: <46531.patch.f7bf903bf99b@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/37] pythonPackages.subunit: 1.0.0 -> 1.3.0
+Date: Tue, 11 Sep 2018 17:07:41 +0000
+Message-ID: <46531.patch.e1733a2b8e3a@nixpkgs.nixlore.dev>
 In-Reply-To: <46531@nixpkgs.nixlore.dev>
 References: <46531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/f7bf903bf99b2b5205b8f5c4089899f510f6a318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/e1733a2b8e3ab54466dce8ee6f2031529f88ca1a
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
  - move to python-modules
- - fetchPypi
+ - test cannot all pass not packaged
 ---
- .../python-modules/pyinotify/default.nix      | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +--------------
- 2 files changed, 26 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyinotify/default.nix
+ .../python-modules/subunit/default.nix        | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 15 +-------
+ 2 files changed, 37 insertions(+), 14 deletions(-)
+ create mode 100644 pkgs/development/python-modules/subunit/default.nix
 
-diff --git a/pkgs/development/python-modules/pyinotify/default.nix b/pkgs/development/python-modules/pyinotify/default.nix
+diff --git a/pkgs/development/python-modules/subunit/default.nix b/pkgs/development/python-modules/subunit/default.nix
 new file mode 100644
-index 000000000000..14c0aa2fd7ba
+index 000000000000..70ede3bb4353
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyinotify/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/subunit/default.nix
+@@ -0,0 +1,36 @@
 +{ stdenv
++, pkgs
 +, buildPythonPackage
 +, fetchPypi
++, python
++, testtools
++, testscenarios
++, hypothesis
++, fixtures
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyinotify";
-+  version = "0.9.6";
++  pname = "python-subunit";
++  version = "1.3.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "9c998a5d7606ca835065cdabc013ae6c66eb9ea76a00a1e3bc6e0cfe2b4f71f4";
++    sha256 = "9607edbee4c1e5a30ff88549ce8d9feb0b9bcbcb5e55033a9d76e86075465cbb";
 +  };
 +
-+  # No tests distributed
++  checkInputs = [ testscenarios hypothesis fixtures ];
++  propagatedBuildInputs = [ testtools ];
++
++  checkPhase = ''
++    ${python.interpreter} -m testtools.run subunit.tests.test_suite
++  '';
++
++  # requires full repository for tests
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/seb-m/pyinotify/wiki;
-+    description = "Monitor filesystems events on Linux platforms with inotify";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.costrouc ];
++    homepage = http://launchpad.net/subunit;
++    description = "Python implementation of subunit test streaming protocol";
++    license = licenses.asl20;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f210d007848e..a45d90b3e21f 100644
+index a45d90b3e21f..c58c2d589ea6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10179,25 +10179,7 @@ in {
+@@ -12935,20 +12935,7 @@ in {
      };
    };
  
--  pyinotify = buildPythonPackage rec {
--    name = "pyinotify-${version}";
--    version = "0.9.6";
+-  subunit = buildPythonPackage rec {
+-    name = pkgs.subunit.name;
+-    src = pkgs.subunit.src;
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/${name}/${name}.tar.gz";
--      sha256 = "1x3i9wmzw33fpkis203alygfnrkcmq9w1aydcm887jh6frfqm6cw";
--    };
+-    propagatedBuildInputs = with self; [ testtools testscenarios ];
+-    nativeBuildInputs = [ pkgs.pkgconfig ];
+-    buildInputs = [ pkgs.check pkgs.cppunit ];
 -
--    # No tests distributed
--    doCheck = false;
+-    patchPhase = ''
+-      sed -i 's/version=VERSION/version="${pkgs.subunit.version}"/' setup.py
+-    '';
 -
--    meta = {
--      homepage = https://github.com/seb-m/pyinotify/wiki;
--      description = "Monitor filesystems events on Linux platforms with inotify";
--      license = licenses.mit;
--      platforms = platforms.linux;
--    };
+-    meta = pkgs.subunit.meta;
 -  };
-+  pyinotify = callPackage ../development/python-modules/pyinotify { };
++  subunit = callPackage ../development/python-modules/subunit { };
  
-   pyinsane2 = buildPythonPackage rec {
-     name = "pyinsane2-${version}";
+   sure = buildPythonPackage rec {
+     name = "sure-${version}";
