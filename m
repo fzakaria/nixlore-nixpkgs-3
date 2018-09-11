@@ -1,35 +1,36 @@
-From: "phryneas" <phryneas@users.noreply.github.com>
+From: "Lenz Weber" <mail@lenzw.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfs-unstable: 2018-09-02 -> 0.8.0-rc1
-Date: Tue, 11 Sep 2018 20:26:58 +0000
-Message-ID: <46543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfs-unstable: 2018-09-02 -> 0.8.0-rc1
+Date: Tue, 11 Sep 2018 20:26:59 +0000
+Message-ID: <46543.patch.ba619494714b@nixpkgs.nixlore.dev>
+In-Reply-To: <46543@nixpkgs.nixlore.dev>
+References: <46543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46543/commits/ba619494714be4e0b66c01895ba8fb4e65f64a80
 X-GitHub-Login: phryneas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-zfs 0.8.0-rc1 was released.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - `nix-build nixos/tests/zfs.nix -A unstable `
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/zfs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46543
-base-commit: de7c00a2f2cddc272431b32f0d65f0e49df9c980
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index e6807f1214cc..c30dd09ceaed 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -180,10 +180,10 @@ in {
+     incompatibleKernelVersion = null;
+ 
+     # this package should point to a version / git revision compatible with the latest kernel release
+-    version = "2018-09-02";
++    version = "0.8.0-rc1";
+ 
+-    rev = "c197a77c3cf36531e4cf79e524e1ccf7ec00cc4c";
+-    sha256 = "0rk835nnl4w5km8qxcr1wdpr9xasssnrmsxhjlqjy0ry3qcb2197";
++    rev = "b8a90418f3a9c23b89c5d2c729a4dd0fea644508";
++    sha256 = "041b7h8gbb042x9mhg8y87bgq9y793bawglc7b0fg871k6190drx";
+     isUnstable = true;
+ 
+     extraPatches = [
