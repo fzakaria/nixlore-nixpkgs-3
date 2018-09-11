@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl-TestRunCmdLine: disable tests on darwin
-Date: Tue, 11 Sep 2018 20:04:46 +0000
-Message-ID: <46540.merged.1536696286@nixpkgs.nixlore.dev>
-In-Reply-To: <46540@nixpkgs.nixlore.dev>
-References: <46540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cargo-edit: 0.2.0 -> 0.3.0
+Date: Tue, 11 Sep 2018 20:06:56 +0000
+Message-ID: <46100.c420407340@nixpkgs.nixlore.dev>
+In-Reply-To: <46100@nixpkgs.nixlore.dev>
+References: <46100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46540
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46100#issuecomment-420407340
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4a3427539f712cc552cce08623b4373645d3e46.
+@GrahamcOfBorg build cargo-edit
