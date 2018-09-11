@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bazel-watcher: init at 4d5928e
-Date: Tue, 11 Sep 2018 06:24:18 +0000
-Message-ID: <46509.c420160944@nixpkgs.nixlore.dev>
+Date: Tue, 11 Sep 2018 06:24:47 +0000
+Message-ID: <46509.c420161041@nixpkgs.nixlore.dev>
 In-Reply-To: <46509@nixpkgs.nixlore.dev>
 References: <46509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46509#issuecomment-420160944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46509#issuecomment-420161041
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46509&attempt_id=6d4605c4-5ce1-42e0-8193-ae6f1e18f574)
+Unexpected error: command failed with exit code 1 on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46509&attempt_id=0437f7f3-a96b-4aae-820f-21ff03bbbe64)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: bazel-watcher
+Attempted: bazel-watcher
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+Building: no action
+Building: no action
+Building: no action
+INFO: SHA256 (https://codeload.github.com/google/protobuf/zip/48cb18e5c419ddd23d9badcfe4e9df7bde1979b2) = b6b42f90c60b54732f764ae875623a9b05e6eede064173c36c6fea12dd376cdd
+Building: no action
+Building: no action
+Building: no action
+installing
+warning: path '/nix/store/z28x9a6nc8736cb4pzzkcrcl6knyryfm-bazel-watcher-2018-09-09-deps' claims to be content-addressed but isn't
+error: unexpected end-of-file
 ```
