@@ -1,97 +1,86 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/37] pythonPackages.mock: refactor
-Date: Tue, 11 Sep 2018 17:07:26 +0000
-Message-ID: <46531.patch.53d95cb85772@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/37] pythonPackages.monotonic: 1.3 -> 1.5
+Date: Tue, 11 Sep 2018 17:07:27 +0000
+Message-ID: <46531.patch.7e4bbabfb25a@nixpkgs.nixlore.dev>
 In-Reply-To: <46531@nixpkgs.nixlore.dev>
 References: <46531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/53d95cb857723de9f6d19e89e1eb52306f761ff6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/7e4bbabfb25a04db164a7c5e57d0a32c6d93a446
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-  - fetchPypi
-  - move to python-modules
+ - move to python-modules
+ - fetchPypi
+ - add meta
 ---
- .../python-modules/mock/default.nix           | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +-----------
- 2 files changed, 37 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/mock/default.nix
+ .../python-modules/monotonic/default.nix      | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +-----------
+ 2 files changed, 29 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/monotonic/default.nix
 
-diff --git a/pkgs/development/python-modules/mock/default.nix b/pkgs/development/python-modules/mock/default.nix
+diff --git a/pkgs/development/python-modules/monotonic/default.nix b/pkgs/development/python-modules/monotonic/default.nix
 new file mode 100644
-index 000000000000..a884a64ef01c
+index 000000000000..3e9eb6900479
 --- /dev/null
-+++ b/pkgs/development/python-modules/mock/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/monotonic/default.nix
+@@ -0,0 +1,28 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, python
-+, unittest2
-+, funcsigs
-+, six
-+, pbr
-+, isPy3k
-+, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "mock";
-+  version = "2.0.0";
++  pname = "monotonic";
++  version = "1.5";
++
++  __propagatedImpureHostDeps = stdenv.lib.optional stdenv.isDarwin "/usr/lib/libc.dylib";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "b158b6df76edd239b8208d481dc46b6afd45a846b7812ff0ce58971cf5bc8bba";
++    sha256 = "23953d55076df038541e648a53676fb24980f7a1be290cdda21300b3bc21dfb0";
 +  };
 +
-+  checkInputs = [ unittest2 ];
-+  propagatedBuildInputs = [ pbr six ]
-+    ++ stdenv.lib.optionals (pythonOlder "3.3") [ funcsigs ];
-+
-+  checkPhase = ''
-+   unit2
++  patchPhase = stdenv.lib.optionalString stdenv.isLinux ''
++    substituteInPlace monotonic.py --replace \
++      "ctypes.util.find_library('c')" "'${stdenv.glibc.out}/lib/libc.so.6'"
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Mock objects for Python";
-+    homepage = http://python-mock.sourceforge.net/;
-+    license = licenses.bsd2;
++    description = "An implementation of time.monotonic() for Python 2 and < 3.3";
++    homepage = https://github.com/atdt/monotonic;
++    license = licenses.asl20;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index acfeac18fcf2..cfd2d8559080 100644
+index cfd2d8559080..7e871d36a940 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7439,27 +7439,7 @@ in {
-     };
-   };
+@@ -7869,23 +7869,7 @@ in {
  
--  mock = buildPythonPackage (rec {
--    name = "mock-2.0.0";
+   monosat = disabledIf (!isPy3k) (pkgs.monosat.python { inherit buildPythonPackage; inherit (self) cython; });
+ 
+-  monotonic = buildPythonPackage rec {
+-    pname = "monotonic";
+-    version = "1.3";
+-    name = "${pname}-${version}";
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/m/mock/${name}.tar.gz";
--      sha256 = "1flbpksir5sqrvq2z0dp8sl4bzbadg21sj4d42w3klpdfvgvcn5i";
+-    __propagatedImpureHostDeps = stdenv.lib.optional stdenv.isDarwin "/usr/lib/libc.dylib";
+-
+-    src = fetchPypi {
+-      inherit pname version;
+-      sha256 = "06vw7jwq96106plhlc5vz1v1xvjismdgw9wjyzvzf0ylglnrwiib";
 -    };
 -
--    buildInputs = with self; [ unittest2 ];
--    propagatedBuildInputs = with self; [ funcsigs six pbr ];
--
--    checkPhase = ''
--      ${python.interpreter} -m unittest discover
+-    patchPhase = optionalString stdenv.isLinux ''
+-      substituteInPlace monotonic.py --replace \
+-        "ctypes.util.find_library('c')" "'${stdenv.glibc.out}/lib/libc.so.6'"
 -    '';
--
--    meta = {
--      description = "Mock objects for Python";
--      homepage = http://python-mock.sourceforge.net/;
--      license = stdenv.lib.licenses.bsd2;
--    };
--  });
-+  mock = callPackage ../development/python-modules/mock { };
+-  };
++  monotonic = callPackage ../development/python-modules/monotonic { };
  
-   mock-open = callPackage ../development/python-modules/mock-open { };
- 
+   MySQL_python = buildPythonPackage rec {
+     name = "MySQL-python-1.2.5";
