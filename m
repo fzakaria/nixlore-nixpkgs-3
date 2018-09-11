@@ -1,43 +1,33 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] build-bazel-package: prefix bazel with the USER variable
-Date: Tue, 11 Sep 2018 05:37:19 +0000
-Message-ID: <46509.patch.80756879022f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] build-bazel-package: remove any .git, .svn and .hg from external
+Date: Tue, 11 Sep 2018 05:37:20 +0000
+Message-ID: <46509.patch.72229f001a59@nixpkgs.nixlore.dev>
 In-Reply-To: <46509@nixpkgs.nixlore.dev>
 References: <46509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46509/commits/80756879022f5ae6c314b35d045b45f4bc57efad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46509/commits/72229f001a597e9700b5d6a4733788a8c0a0c9a4
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bazel computes the default value of output_user_root before parsing the
-flag[0]. The computation of the default value involves getting the $USER
-from the environment. I don't have that variable when building with
-sandbox enabled.
-
-[0]: https://github.com/bazelbuild/bazel/blob/9323c57607d37f9c949b60e293b573584906da46/src/main/cpp/startup_options.cc#L123-L124
 ---
- pkgs/build-support/build-bazel-package/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/build-support/build-bazel-package/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
-index 07d37451ddf9..26f44b922cde 100644
+index 26f44b922cde..190352262ae9 100644
 --- a/pkgs/build-support/build-bazel-package/default.nix
 +++ b/pkgs/build-support/build-bazel-package/default.nix
-@@ -25,7 +25,13 @@ in stdenv.mkDerivation (fBuildAttrs // {
-     buildPhase = fFetchAttrs.buildPhase or ''
-       runHook preBuild
+@@ -47,6 +47,10 @@ in stdenv.mkDerivation (fBuildAttrs // {
+       find $bazelOut/external -type l | while read symlink; do
+         ln -sf $(readlink "$symlink" | sed "s,$NIX_BUILD_TOP,NIX_BUILD_TOP,") "$symlink"
+       done
++      # Remove all vcs files
++      rm -rf $(find $bazelOut/external -type d -name .git)
++      rm -rf $(find $bazelOut/external -type d -name .svn)
++      rm -rf $(find $bazelOut/external -type d -name .hg)
  
--      bazel --output_base="$bazelOut" --output_user_root="$bazelUserRoot" fetch $bazelFlags $bazelTarget
-+      # Bazel computes the default value of output_user_root before parsing the
-+      # flag. The computation of the default value involves getting the $USER
-+      # from the environment. I don't have that variable when building with
-+      # sandbox enabled. Code here
-+      # https://github.com/bazelbuild/bazel/blob/9323c57607d37f9c949b60e293b573584906da46/src/main/cpp/startup_options.cc#L123-L124
-+      #
-+      USER=homeless-shelter bazel --output_base="$bazelOut" --output_user_root="$bazelUserRoot" fetch $bazelFlags $bazelTarget
+       cp -r $bazelOut/external $out
  
-       runHook postBuild
-     '';
