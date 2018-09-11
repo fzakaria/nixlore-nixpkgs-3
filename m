@@ -1,12 +1,12 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/37] pythonPackages.python-json-logger: init at 0.1.9
-Date: Tue, 11 Sep 2018 17:07:44 +0000
-Message-ID: <46531.patch.7fb9557c1844@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/37] pythonPackages.daiquiri: init at 1.5.0
+Date: Tue, 11 Sep 2018 17:07:45 +0000
+Message-ID: <46531.patch.add5b4fbff6b@nixpkgs.nixlore.dev>
 In-Reply-To: <46531@nixpkgs.nixlore.dev>
 References: <46531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/7fb9557c18446a70014ff8caf71481f6bc03399f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/add5b4fbff6be231aecaacd8d1ab7d2705f4abf7
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,51 +16,58 @@ Content-Transfer-Encoding: 8bit
  - fetchPypi
  - full meta
 ---
- .../python-json-logger/default.nix            | 24 +++++++++++++++++++
+ .../python-modules/daiquiri/default.nix       | 31 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-json-logger/default.nix
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/daiquiri/default.nix
 
-diff --git a/pkgs/development/python-modules/python-json-logger/default.nix b/pkgs/development/python-modules/python-json-logger/default.nix
+diff --git a/pkgs/development/python-modules/daiquiri/default.nix b/pkgs/development/python-modules/daiquiri/default.nix
 new file mode 100644
-index 000000000000..dde004c92988
+index 000000000000..b1d5dbb5dfe1
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-json-logger/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/daiquiri/default.nix
+@@ -0,0 +1,31 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, nose
++, pbr
++, pytest
++, python-json-logger
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.1.9";
-+  pname = "python-json-logger";
++  version = "1.5.0";
++  pname = "daiquiri";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "e3636824d35ba6a15fc39f573588cba63cf46322a5dc86fb2f280229077e9fbe";
++    sha256 = "8832f28e110165b905993b4bdab638a3c245f5671d5976f226f2628e7d2e7862";
 +  };
 +
-+  checkInputs = [ nose ];
++  checkInputs = [ pytest ];
++  propagatedBuildInputs = [ pbr python-json-logger ];
++
++  checkPhase = ''
++    py.test daiquiri
++  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://github.com/madzak/python-json-logger;
-+    description = "A python library adding a json log formatter";
-+    license = licenses.bsdOriginal;
++    homepage = https://github.com/jd/daiquiri;
++    description = "Library to configure Python logging easily";
++    license = licenses.asl20;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8953f6e206c2..bdf119564adf 100644
+index bdf119564adf..3ae41753bb79 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1839,6 +1839,8 @@ in {
+@@ -244,6 +244,8 @@ in {
  
-   python-jose = callPackage ../development/python-modules/python-jose {};
+   cozy = callPackage ../development/python-modules/cozy { };
  
-+  python-json-logger = callPackage ../development/python-modules/python-json-logger { };
++  daiquiri = callPackage ../development/python-modules/daiquiri { };
 +
-   python-ly = callPackage ../development/python-modules/python-ly {};
+   dendropy = callPackage ../development/python-modules/dendropy { };
  
-   pyhepmc = buildPythonPackage rec {
+   dependency-injector = callPackage ../development/python-modules/dependency-injector { };
