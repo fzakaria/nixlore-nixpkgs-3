@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rclone-browser: init at 1.2
-Date: Tue, 11 Sep 2018 14:47:50 +0000
-Message-ID: <44589.rc216697903@nixpkgs.nixlore.dev>
-In-Reply-To: <44589.patch.8ad8524e2e9e@nixpkgs.nixlore.dev>
-References: <44589@nixpkgs.nixlore.dev> <44589.patch.8ad8524e2e9e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.distributed: 1.15.1 -> 1.22.1
+Date: Tue, 11 Sep 2018 18:38:34 +0000
+Message-ID: <44657.c420377128@nixpkgs.nixlore.dev>
+In-Reply-To: <44657@nixpkgs.nixlore.dev>
+References: <44657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44589#discussion_r216697903
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44657#issuecomment-420377128
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sync/rclone/browser.nix b/pkgs/applications/networking/sync/rclone/browser.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +  
-> +  buildInputs = [ qt5.qtbase cmake ];
-> +  meta = with stdenv.lib; {
-> +    description = "Graphical Frontend to Rclone written in Qt";
-> +    homepage = https://github.com/mmozeiko/RcloneBrowser;
-> +    license = licenses.unlicense;
-> +    platforms = platforms.linux;
-> +  };
-
-`maintainers` is missing
+@ryantm I will never use the github merge editor for a quick fix again. That's why the builds failed. I have fixed the issue and tested that the builds succeed now for both joblib and distributed.
