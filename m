@@ -1,15 +1,23 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] patch-shebangs: respect cross compilation for 18.09
-Date: Tue, 11 Sep 2018 20:41:04 +0000
-Message-ID: <46108.merged.1536698464@nixpkgs.nixlore.dev>
-In-Reply-To: <46108@nixpkgs.nixlore.dev>
-References: <46108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openssl: 1.1.0 -> 1.1.1
+Date: Tue, 11 Sep 2018 20:41:17 +0000
+Message-ID: <46524.rc216814827@nixpkgs.nixlore.dev>
+In-Reply-To: <46524.patch.9cef3ee98551@nixpkgs.nixlore.dev>
+References: <46524@nixpkgs.nixlore.dev> <46524.patch.9cef3ee98551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46108
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46524#discussion_r216814827
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-18.09 as 6877b4c13e302fee846b711d38d6ddef1dccdf97.
+> diff --git a/pkgs/tools/misc/powerline-rs/default.nix b/pkgs/tools/misc/powerline-rs/default.nix
+> @@ -15,7 +15,7 @@ rustPlatform.buildRustPackage rec {
+>    cargoSha256 = "184s432a6damzvl0lv6jar1iml9dq60r190aqjy44lcg938981zc";
+>  
+>    nativeBuildInputs = [ pkgconfig file perl cmake curl ];
+> -  buildInputs = [ openssl_1_1_0 libssh2 libgit2 libzip ] ++ lib.optional stdenv.isDarwin Security;
+> +  buildInputs = [ openssl_1_1 libssh2 libgit2 libzip ] ++ lib.optional stdenv.isDarwin Security;
+
+Please replace this with `openssl` too.
