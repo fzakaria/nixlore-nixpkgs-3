@@ -1,92 +1,107 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/37] pythonPackages.fasteners: refactor move to python-modules
-Date: Tue, 11 Sep 2018 17:07:33 +0000
-Message-ID: <46531.patch.d4c3b1015586@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/37] pythonPackages.mox3: 0.23.0 -> 0.26.0
+Date: Tue, 11 Sep 2018 17:07:34 +0000
+Message-ID: <46531.patch.b55113fd826e@nixpkgs.nixlore.dev>
 In-Reply-To: <46531@nixpkgs.nixlore.dev>
 References: <46531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/d4c3b10155863be470abbbd53492746d994f8191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531/commits/b55113fd826e6688b0fb97d66226b25d87155cf2
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - fetchPypi
- - add license
+ - move to python-modules
+ - all but 3 test pass in python3.6 skip.
+ - aded meta
 ---
- .../python-modules/fasteners/default.nix      | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 24 +--------------
- 2 files changed, 30 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/development/python-modules/fasteners/default.nix
+ .../python-modules/mox3/default.nix           | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +--------
+ 2 files changed, 47 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/mox3/default.nix
 
-diff --git a/pkgs/development/python-modules/fasteners/default.nix b/pkgs/development/python-modules/fasteners/default.nix
+diff --git a/pkgs/development/python-modules/mox3/default.nix b/pkgs/development/python-modules/mox3/default.nix
 new file mode 100644
-index 000000000000..82adb5594d7e
+index 000000000000..d4328570d2ea
 --- /dev/null
-+++ b/pkgs/development/python-modules/fasteners/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/mox3/default.nix
+@@ -0,0 +1,46 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, six
-+, monotonic
-+, futures
++, pbr
++, fixtures
++, subunit
++, testrepository
 +, testtools
-+, isPy3k
++, six
++, openstackdocstheme
++, sphinx
++, stestr
++, coverage
++, flake8
++, isPy36
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "fasteners";
-+  version = "0.14.1";
++  pname = "mox3";
++  version = "0.26.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "427c76773fe036ddfa41e57d89086ea03111bbac57c55fc55f3006d027107e18";
++    sha256 = "b13c0b8459d6fb0688f9a4e70feeec43fa2cca05b727fc01156789596e083bb1";
 +  };
 +
-+  checkInputs = [ testtools ] ++ stdenv.lib.optionals (!isPy3k) [ futures ];
-+  propagatedBuildInputs = [ six monotonic ];
++  # Relax version contraint
++  patchPhase = ''
++    sed -i 's/flake8<2.6.0,>=2.5.4/flake8>=2.5.4/' test-requirements.txt
++  '';
++
++  # All but 3 tests pass in pyhon3.6
++  #  FAIL: mox3.tests.test_mox.RegexTest.testReprWithFlags
++  #  ValueError: cannot use LOCALE flag with a str pattern
++  doCheck = !isPy36;
++
++  checkInputs = [ subunit testrepository testtools six openstackdocstheme sphinx stestr coverage flake8 ];
++  propagatedBuildInputs = [ pbr fixtures ];
 +
 +  meta = with stdenv.lib; {
-+    description = "A python package that provides useful locks";
-+    homepage = https://github.com/harlowja/fasteners;
++    homepage = https://docs.openstack.org/mox3/latest/;
++    description = "Mock object framework for Python";
 +    license = licenses.asl20;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index da186e16fd03..3bd328edbaab 100644
+index 3bd328edbaab..7bd877d294f2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8786,29 +8786,7 @@ in {
-     };
-   };
+@@ -8818,26 +8818,7 @@ in {
  
--  fasteners = buildPythonPackage rec {
--    name = "fasteners-${version}";
--    version = "0.14.1";
+   mecab-python3 = callPackage ../development/python-modules/mecab-python3 { };
+ 
+-  mox3 = buildPythonPackage rec {
+-    name = "mox3-${version}";
+-    version = "0.23.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/f/fasteners/${name}.tar.gz";
--      sha256 = "063y20kx01ihbz2mziapmjxi2cd0dq48jzg587xdsdp07xvpcz22";
+-      url = "mirror://pypi/m/mox3/${name}.tar.gz";
+-      sha256 = "0q26sg0jasday52a7y0cch13l0ssjvr4yqnvswqxsinj1lv5ld88";
 -    };
 -
--    propagatedBuildInputs = with self; [ six monotonic testtools ];
--
--    checkPhase = ''
--      ${python.interpreter} -m unittest discover
+-    patchPhase = ''
+-      sed -i 's@python@${python.interpreter}@' .testr.conf
 -    '';
--    # Tests are written for Python 3.x only (concurrent.futures)
--    doCheck = isPy3k;
 -
+-    #  FAIL: mox3.tests.test_mox.RegexTest.testReprWithFlags
+-    #  ValueError: cannot use LOCALE flag with a str pattern
+-    doCheck = !isPy36;
 -
--    meta = with stdenv.lib; {
--      description = "Fasteners";
--      homepage = https://github.com/harlowja/fasteners;
--    };
+-    buildInputs = with self; [ subunit testrepository testtools six ];
+-    propagatedBuildInputs = with self; [ pbr fixtures ];
 -  };
-+  fasteners = callPackage ../development/python-modules/fasteners { };
++  mox3 = callPackage ../development/python-modules/mox3 { };
  
-   aioeventlet = buildPythonPackage rec {
-     name = "aioeventlet-${version}";
+   doc8 = callPackage ../development/python-modules/doc8 { };
+ 
