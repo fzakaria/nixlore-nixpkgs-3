@@ -1,32 +1,20 @@
-From: "nikivdev" <nikivdev@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] watchexec: darwin support
-Date: Tue, 11 Sep 2018 07:11:57 +0000
-Message-ID: <46313.c420171365@nixpkgs.nixlore.dev>
-In-Reply-To: <46313@nixpkgs.nixlore.dev>
-References: <46313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtwebkit: Fixes modules src being subtly broken.
+Date: Tue, 11 Sep 2018 07:35:19 +0000
+Message-ID: <46383.r154080910@nixpkgs.nixlore.dev>
+In-Reply-To: <46383@nixpkgs.nixlore.dev>
+References: <46383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46313#issuecomment-420171365
-X-GitHub-Login: nikivdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46383#pullrequestreview-154080910
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> run the same check command
+Approved.
 
-```
-~/Documents/src/clones/nixpkgs watchexec
-❯ nix-build -A watchexec.src --check
-checking outputs of '/nix/store/lg5sa2bwasp43vhdxw5kaqav148gf3y6-source.drv'...
+Good idea, of just joining the `srcs` with the `qtwebkit` definition.
+Looks good to me.
 
-trying https://github.com/watchexec/watchexec/archive/1.9.0.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   126    0   126    0     0    142      0 --:--:-- --:--:-- --:--:--   142
-100 30620    0 30620    0     0  20801      0 --:--:--  0:00:01 --:--:-- 20801
-unpacking source archive /private/tmp/nix-build-source.drv-0/1.9.0.tar.gz
-warning: rewriting hashes in '/nix/store/gh84q49b42kmj94290sswvgcxd648whn-source'; cross fingers
-/nix/store/gh84q49b42kmj94290sswvgcxd648whn-source
-```
-
-Is that okay?
+Reviewed-by: bkchr <bkchr@users.noreply.github.com>
