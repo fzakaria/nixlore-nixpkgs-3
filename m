@@ -1,22 +1,17 @@
-From: "yesbox" <yesbox@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fixes the lldpd service not starting on NixOS 18.09
-Date: Tue, 11 Sep 2018 16:20:49 +0000
-Message-ID: <46367.rc216731736@nixpkgs.nixlore.dev>
-In-Reply-To: <46367.rc216131922@nixpkgs.nixlore.dev>
-References: <46367@nixpkgs.nixlore.dev> <46367.rc216131922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [WIP] RFC #33
+Date: Tue, 11 Sep 2018 16:22:28 +0000
+Message-ID: <46530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46367#discussion_r216731736
-X-GitHub-Login: yesbox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46530
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/lldpd/default.nix b/pkgs/tools/networking/lldpd/default.nix
-> @@ -10,6 +10,15 @@ stdenv.mkDerivation rec {
->      sha256 = "0lgiappbjm95r1m0xyxb6gzz4izcjixknbzq3s7pbqbsmhm642s5";
->    };
->  
-> +  remove_backported_patch = version != "1.0.1";
+See NixOS/rfcs#33, ignore the first two patches.
 
-Pushed new commit, should be all good now.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46530
+base-commit: 7df273e71dcb8e7599ed63be4913be1357940fcf
