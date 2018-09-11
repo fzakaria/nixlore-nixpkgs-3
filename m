@@ -1,19 +1,15 @@
-From: "nikivdev" <nikivdev@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] watchexec: darwin support
-Date: Tue, 11 Sep 2018 18:35:57 +0000
-Message-ID: <46313.c420376255@nixpkgs.nixlore.dev>
-In-Reply-To: <46313@nixpkgs.nixlore.dev>
-References: <46313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] misc pkgs: Darwin -> Linux cross compilation
+Date: Tue, 11 Sep 2018 18:36:31 +0000
+Message-ID: <46534.c420376471@nixpkgs.nixlore.dev>
+In-Reply-To: <46534@nixpkgs.nixlore.dev>
+References: <46534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46313#issuecomment-420376255
-X-GitHub-Login: nikivdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46534#issuecomment-420376471
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Like a case sensitive filesystem
-
-macOS is case insensitive and I am running macOS 10.13.6
-
-Not really sure what can be different.
+Really great kudos from my side. I could only skim it very fast. However, i will try it tommorow on couple of our docker base images which are using dockerTools and are built with `lnl7/nix-docker`. This will enhance our build chain a lot at Holidaycheck.
