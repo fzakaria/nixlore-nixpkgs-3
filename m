@@ -1,48 +1,19 @@
-From: "Ekdohibs" <Ekdohibs@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Ecryptfs is broken with NixOS 18.03
-Date: Wed, 12 Sep 2018 15:11:32 +0000
-Message-ID: <46575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Datadog process agent master
+Date: Wed, 12 Sep 2018 16:49:15 +0000
+Message-ID: <46576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46575
-X-GitHub-Login: Ekdohibs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46576
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Fixes https://github.com/NixOS/nixpkgs/issues/46520
 
-Ecryptfs doesn't work with NixOS 18.03.
-```
-$ ecryptfs-mount-private 
-Enter your login passphrase:
-Inserted auth tok with sig [3a835b169926de15] into the user session keyring
-/nix/store/byzxnnj4nc9zrkaiigw7yxyi55r5hl7d-ecryptfs-111/bin/.ecryptfs-mount-private-wrapped: line 69: /run/wrappers/bin/mount.ecryptfs_private: No such file or directory
-```
-
-```
-$ mount.ecryptfs_private
-setreuid: Operation not permitted
-```
-
-`ecryptfs-recover-private` however succeeds when run as root.
-
-### Steps to reproduce
-
-Install the ecryptfs package. The problem appears with both user-installed and system-wide install.
-
-## Technical details
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.51, NixOS, 18.03.132750.91b286c8935 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - channels(nathanael): `""`
- - channels(root): `"nixos-18.03.132750.91b286c8935, unstable-18.09pre143771.a8c71037e04"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
+@rvl @coretemp
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/46575
+GitHub: https://github.com/NixOS/nixpkgs/pull/46576
+base-commit: 929f71d3811680e9cbfb437878f454f77aefd35f
