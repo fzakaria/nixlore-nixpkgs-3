@@ -1,15 +1,31 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vaultenv: 0.5.3 -> 0.8.0
-Date: Wed, 12 Sep 2018 06:33:41 +0000
-Message-ID: <46557.c420528673@nixpkgs.nixlore.dev>
+Date: Wed, 12 Sep 2018 06:34:08 +0000
+Message-ID: <46557.c420528781@nixpkgs.nixlore.dev>
 In-Reply-To: <46557@nixpkgs.nixlore.dev>
 References: <46557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46557#issuecomment-420528673
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46557#issuecomment-420528781
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build vaultenv
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46557&attempt_id=bf8a45e4-9de8-4f87-8690-cf25e69e63b5)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: vaultenv
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
