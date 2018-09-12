@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] qutebrowser: patch all python scripts
+Subject: Re: [PATCH 0/3] vimPlugins: updater fixes
 Date: Wed, 12 Sep 2018 08:01:22 +0000
-Message-ID: <46556.c420551374@nixpkgs.nixlore.dev>
-In-Reply-To: <46556@nixpkgs.nixlore.dev>
-References: <46556@nixpkgs.nixlore.dev>
+Message-ID: <46561.merged.1536739282@nixpkgs.nixlore.dev>
+In-Reply-To: <46561@nixpkgs.nixlore.dev>
+References: <46561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46556#issuecomment-420551374
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46561
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xeji I saw that PR: there is no conflict, it's actually a different change.
+Merged into master as 591631f417fd15f12fc153793b04a9d9dcd11fe9.
