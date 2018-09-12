@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sddm: 0.17.0 -> 0.18.0
-Date: Wed, 12 Sep 2018 00:44:28 +0000
-Message-ID: <43978.c420473280@nixpkgs.nixlore.dev>
-In-Reply-To: <43978@nixpkgs.nixlore.dev>
-References: <43978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lollypop: wrap search provider
+Date: Wed, 12 Sep 2018 05:59:20 +0000
+Message-ID: <43742.closed.1536731960@nixpkgs.nixlore.dev>
+In-Reply-To: <43742@nixpkgs.nixlore.dev>
+References: <43742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43978#issuecomment-420473280
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43742
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Beep boop? :)
+Closed without merging.
