@@ -1,15 +1,27 @@
 From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scs: Fix darwin build
-Date: Wed, 12 Sep 2018 19:26:51 +0000
-Message-ID: <46551.c420768594@nixpkgs.nixlore.dev>
-In-Reply-To: <46551@nixpkgs.nixlore.dev>
-References: <46551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] watchexec: darwin support
+Date: Wed, 12 Sep 2018 19:33:18 +0000
+Message-ID: <46313.rc217161016@nixpkgs.nixlore.dev>
+In-Reply-To: <46313.rc216166337@nixpkgs.nixlore.dev>
+References: <46313@nixpkgs.nixlore.dev> <46313.rc216166337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46551#issuecomment-420768594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46313#discussion_r217161016
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported in 84361ab3e19cf23b9d1b13324ff2c1f9f79017ef
+> diff --git a/pkgs/tools/misc/watchexec/default.nix b/pkgs/tools/misc/watchexec/default.nix
+> @@ -1,17 +1,24 @@
+> [...]
+> +  '';
+>  
+>    src = fetchFromGitHub {
+>      owner = "watchexec";
+>      repo = "watchexec";
+>      rev = version;
+> -    sha256 = "0zp5s2dy5zbar0virvy1izjpvvgwbz7rvjmcy6bph6rb5c4bhm70";
+> +    sha256 = "1jib51dbr6s1iq21inm2xfsjnz1730nyd3af1x977iqivmwdisax";
+
+I propose we keep the hash as is, otherwise the linux build might start to fail.
