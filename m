@@ -1,25 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mendeley: add custom citation styles
-Date: Wed, 12 Sep 2018 09:21:37 +0000
-Message-ID: <46568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iproute: add $dev output
+Date: Wed, 12 Sep 2018 10:08:52 +0000
+Message-ID: <46558.rc216972067@nixpkgs.nixlore.dev>
+In-Reply-To: <46558.patch.7e5434a4ebdc@nixpkgs.nixlore.dev>
+References: <46558@nixpkgs.nixlore.dev> <46558.patch.7e5434a4ebdc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46568
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46558#discussion_r216972067
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I try to change in mendeley the citation style to "ACM" so mendeley tries to fetch it and install it but of course it won't since it can't write in the store (I guess that's where it tries to write).
+> diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
+> @@ -16,14 +16,16 @@ stdenv.mkDerivation rec {
+> [...]
+>      "DESTDIR="
+>      "LIBDIR=$(out)/lib"
+>      "SBINDIR=$(out)/sbin"
+>      "MANDIR=$(out)/share/man"
+>      "BASH_COMPDIR=$(out)/share/bash-completion/completions"
+>      "DOCDIR=$(TMPDIR)/share/doc/${name}" # Don't install docs
+> -    "HDRDIR=$(TMPDIR)/include/iproute2" # Don't install headers
+> +    "HDRDIR=$(dev)/include/iproute2" # Don't install headers
 
-
-![mendeley](https://user-images.githubusercontent.com/886074/45415210-18233b80-b6b8-11e8-8714-d9523d0b4577.png)
-
-
-### Steps to reproduce
-
- Click on View -> Citation style (https://www.mendeley.com/guides/using-citation-editor/06-changing-citation-styles)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/46568
+nitpick: the comment "don't install headers" doesn't really fit anymore :smile:
