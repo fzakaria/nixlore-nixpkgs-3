@@ -1,17 +1,17 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.28_=E2=86=92_3.30?=
-Date: Wed, 12 Sep 2018 08:04:24 +0000
-Message-ID: <45950.c420552300@nixpkgs.nixlore.dev>
-In-Reply-To: <45950@nixpkgs.nixlore.dev>
-References: <45950@nixpkgs.nixlore.dev>
+Subject: Re: 18.09 Zero Hydra Failures
+Date: Wed, 12 Sep 2018 08:48:04 +0000
+Message-ID: <45960.c420565327@nixpkgs.nixlore.dev>
+In-Reply-To: <45960@nixpkgs.nixlore.dev>
+References: <45960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45950#issuecomment-420552300
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45960#issuecomment-420565327
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed some updates and a fix to build geary with the new webkitgtk.
+>I'm doing this in my e-mail box by a filter for my explicit mentions :-)  GitHub's notification system doesn't really fit me fully.
 
-Evolution tries to install things in evolution-data-server now, coming from this place: https://gitlab.gnome.org/GNOME/evolution/blob/master/src/modules/alarm-notify/CMakeLists.txt#L1. Doesn't seem to be configurable, so we'll probably need to do some patching.
+In email I try to skim all the headers/first lines of the messages, and then I go to GitHub to check if I missed some mentions (because I try to keep track of the general direction of things while not spending too much effort). This almost works. Oh well, I don't expect GitHub to work completely…
