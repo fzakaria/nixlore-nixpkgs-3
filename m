@@ -1,20 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Remove meta.available checks
-Date: Wed, 12 Sep 2018 13:54:56 +0000
-Message-ID: <45727.c420657043@nixpkgs.nixlore.dev>
-In-Reply-To: <45727@nixpkgs.nixlore.dev>
-References: <45727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] buildbot: Python 3 support and other improvements
+Date: Wed, 12 Sep 2018 16:04:19 +0000
+Message-ID: <45890.c420704428@nixpkgs.nixlore.dev>
+In-Reply-To: <45890@nixpkgs.nixlore.dev>
+References: <45890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45727#issuecomment-420657043
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45890#issuecomment-420704428
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of f6b29c69beb2cd60aebf19c0d088e53ae939dc4f
-
-pkgs/tools/filesystems/ceph/generic.nix
-pkgs/development/libraries/wiredtiger/default.nix
-
-still use `==` instead of `platformMatch`.
+@FRidh @dotlambda When you get a chance, could you take a look at the changes I made to address your comments?
