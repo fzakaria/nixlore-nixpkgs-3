@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault: 0.10.4 -> 0.11.1
-Date: Wed, 12 Sep 2018 19:53:08 +0000
-Message-ID: <46580.c420775865@nixpkgs.nixlore.dev>
-In-Reply-To: <46580@nixpkgs.nixlore.dev>
-References: <46580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libxnd, libndtypes: refactor add support for darwin
+Date: Wed, 12 Sep 2018 19:59:28 +0000
+Message-ID: <46578.c420777635@nixpkgs.nixlore.dev>
+In-Reply-To: <46578@nixpkgs.nixlore.dev>
+References: <46578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46580#issuecomment-420775865
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46578#issuecomment-420777635
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46580&attempt_id=0fd50048-2839-45f9-b874-0434272fe5bd)
+Here is the error if I do not manually set `cc` as the linker.
 
-Attempted: vault
+I am aware that gcc and clang are not linkers (they are wrappers around preprocessing, compiling, and linking). From what I know they can be used as linkers and call `ld` with appropriate arguments.
 
-Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/d4d27a2dc8f8j9qh2i57ywbzbcw4acnq-vault-0.11.1
-shrinking /nix/store/d4d27a2dc8f8j9qh2i57ywbzbcw4acnq-vault-0.11.1/bin/vault
-cannot find section .dynamic
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/d4d27a2dc8f8j9qh2i57ywbzbcw4acnq-vault-0.11.1/bin
-patching script interpreter paths in /nix/store/d4d27a2dc8f8j9qh2i57ywbzbcw4acnq-vault-0.11.1
-checking for references to /build in /nix/store/d4d27a2dc8f8j9qh2i57ywbzbcw4acnq-vault-0.11.1...
-cannot find section .dynamic
-/nix/store/d4d27a2dc8f8j9qh2i57ywbzbcw4acnq-vault-0.11.1
+....
+gcc -I.. -Wall -Wextra -std=c11 -pedantic -O2 -g -fPIC -c seq.c -o .objs/seq.o
+gcc -I.. -Wall -Wextra -std=c11 -pedantic -O2 -g -fPIC -c symtable.c -o .objs/symtable.o
+gcc -I.. -Wall -Wextra -std=c11 -pedantic -O2 -g -fPIC -c util.c -o .objs/util.o
+gcc -I.. -Wall -Wextra -std=c11 -pedantic -O2 -g -fPIC -c values.c -o .objs/values.o
+ld -shared -Wl,-soname,libndtypes.so.0 -o libndtypes.so.0.2.0dev3 .objs/alloc.o .objs/attr.o .objs/context.o .objs/copy.o .objs/encodings.o .objs/equal.o .objs/grammar.o .objs/io.o .objs/lexer.o .objs/match.o .objs/ndtypes.o .objs/parsefuncs.o .objs/parser.o .objs/seq.o .objs/symtable.o .objs/util.o .objs/values.o compat/.objs/bpgrammar.o compat/.objs/bplexer.o compat/.objs/import.o
+/nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/ld: unrecognized option '-Wl,-soname,libndtypes.so.0'
+/nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/ld: use the --help option for usage information
+make[1]: *** [Makefile:57: libndtypes.so.0.2.0dev3] Error 1
+make[1]: Leaving directory '/build/source/libndtypes'
+make: *** [Makefile:23: default] Error 2
+builder for '/nix/store/5gplhcy8rxmiabvw43agnwpkflrvz29l-libndtypes-0.2.0dev3.drv' failed with exit code 2
+error: build of '/nix/store/5gplhcy8rxmiabvw43agnwpkflrvz29l-libndtypes-0.2.0dev3.drv' failed
 ```
+
+`'-Wl,-soname,libndtypes.so.0'` is a argument that is passed to `gcc` or `clang` that is appropriately passed to `ld`. If I am understanding anything wrong please let me know. Or if it could be done in a nicer way.
