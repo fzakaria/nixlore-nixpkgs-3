@@ -1,93 +1,48 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Ekdohibs" <Ekdohibs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] elf-header: Init at <libc version>
-Date: Wed, 12 Sep 2018 14:39:58 +0000
-Message-ID: <46574.patch.b8ce6a31f555@nixpkgs.nixlore.dev>
-In-Reply-To: <46574@nixpkgs.nixlore.dev>
-References: <46574@nixpkgs.nixlore.dev>
+Subject: Ecryptfs is broken with NixOS 18.03
+Date: Wed, 12 Sep 2018 15:11:32 +0000
+Message-ID: <46575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46574/commits/b8ce6a31f555a2e4471880cc4c01b629e7d6d36f
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46575
+X-GitHub-Login: Ekdohibs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A little shim derivation to get this header for Darwin, where it is
-needed for cross compilation.
+## Issue description
 
-There's no real reason to do glibc and musl like that, but as I'm
-maintaining it I suppose I can go overboard like that.
+Ecryptfs doesn't work with NixOS 18.03.
+```
+$ ecryptfs-mount-private 
+Enter your login passphrase:
+Inserted auth tok with sig [3a835b169926de15] into the user session keyring
+/nix/store/byzxnnj4nc9zrkaiigw7yxyi55r5hl7d-ecryptfs-111/bin/.ecryptfs-mount-private-wrapped: line 69: /run/wrappers/bin/mount.ecryptfs_private: No such file or directory
+```
+
+```
+$ mount.ecryptfs_private
+setreuid: Operation not permitted
+```
+
+`ecryptfs-recover-private` however succeeds when run as root.
+
+### Steps to reproduce
+
+Install the ecryptfs package. The problem appears with both user-installed and system-wide install.
+
+## Technical details
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.51, NixOS, 18.03.132750.91b286c8935 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(nathanael): `""`
+ - channels(root): `"nixos-18.03.132750.91b286c8935, unstable-18.09pre143771.a8c71037e04"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
 ---
- .../libraries/elf-header/default.nix          | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  8 ++++
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/libraries/elf-header/default.nix
-
-diff --git a/pkgs/development/libraries/elf-header/default.nix b/pkgs/development/libraries/elf-header/default.nix
-new file mode 100644
-index 000000000000..48e5b73d9e72
---- /dev/null
-+++ b/pkgs/development/libraries/elf-header/default.nix
-@@ -0,0 +1,43 @@
-+{ stdenvNoCC, lib, glibc, musl }:
-+
-+let
-+   libc =
-+     if stdenvNoCC.targetPlatform.isMusl
-+     then musl
-+     else glibc;
-+   headerPath =
-+     if stdenvNoCC.targetPlatform.isMusl
-+     then "musl-${libc.version}/include/elf.h"
-+     else "glibc-${libc.version}/elf/elf.h";
-+in
-+
-+stdenvNoCC.mkDerivation {
-+  name = "elf-header";
-+  inherit (libc) version;
-+
-+  src = null;
-+
-+  unpackPhase = "true";
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    mkdir -p "$out/include";
-+    tar -xf \
-+        ${lib.escapeShellArg libc.src} \
-+        ${lib.escapeShellArg headerPath} \
-+        --to-stdout \
-+      | sed -e '/features\.h/d' \
-+      > "$out/include/elf.h"
-+  '';
-+
-+  meta = libc.meta // {
-+    description = "The datastructures of ELF according to the target platform's libc";
-+    longDescription = ''
-+	  The Executable and Linkable Format (ELF, formerly named Extensible Linking
-+	  Format), is usually defined in a header like this.
-+	'';
-+    platforms = lib.platforms.all;
-+    maintainers = [ lib.maintainers.ericson2314 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e09e89b0b90e..f9df4ea4fb83 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9513,6 +9513,14 @@ with pkgs;
-     installLocales = config.glibc.locales or false;
-   };
- 
-+  # Provided by libc on Operating Systems that use the Extensible Linker Format.
-+  elf-header =
-+    if stdenv.hostPlatform.parsed.kernel.execFormat.name == "elf"
-+    then null
-+    else elf-header-real;
-+
-+  elf-header-real = callPackage ../development/libraries/elf-header { };
-+
-   glibc_memusage = callPackage ../development/libraries/glibc {
-     installLocales = false;
-     withGd = true;
+GitHub: https://github.com/NixOS/nixpkgs/issues/46575
