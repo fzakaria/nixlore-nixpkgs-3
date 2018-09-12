@@ -1,71 +1,91 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] quantum-espresso: init at 6.3
-Date: Wed, 12 Sep 2018 20:50:19 +0000
-Message-ID: <46583.patch.2c7295ebe09d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] siesta: init at 4.0.2
+Date: Wed, 12 Sep 2018 20:50:20 +0000
+Message-ID: <46583.patch.a2bc529f224b@nixpkgs.nixlore.dev>
 In-Reply-To: <46583@nixpkgs.nixlore.dev>
 References: <46583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46583/commits/2c7295ebe09d556f786b330eeadfbc2e187e6f02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46583/commits/a2bc529f224b7d004cf05a169ff5c56bb0affb29
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../chemistry/quantum-espresso/default.nix    | 49 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  6 +++
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/applications/science/chemistry/quantum-espresso/default.nix
+ .../science/chemistry/siesta/default.nix      | 69 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  6 ++
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/applications/science/chemistry/siesta/default.nix
 
-diff --git a/pkgs/applications/science/chemistry/quantum-espresso/default.nix b/pkgs/applications/science/chemistry/quantum-espresso/default.nix
+diff --git a/pkgs/applications/science/chemistry/siesta/default.nix b/pkgs/applications/science/chemistry/siesta/default.nix
 new file mode 100644
-index 000000000000..7a7f1b3596d3
+index 000000000000..eb17a68b8aae
 --- /dev/null
-+++ b/pkgs/applications/science/chemistry/quantum-espresso/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/applications/science/chemistry/siesta/default.nix
+@@ -0,0 +1,69 @@
 +{ stdenv, fetchurl
-+, gfortran, fftw, openblas
-+, mpi ? null
++, gfortran, openblas
++, mpi ? null, scalapack
 +}:
 +
 +stdenv.mkDerivation rec {
-+  version = "6.3";
-+  name = "quantum-espresso-${version}";
++  version = "4.1-b3";
++  name = "siesta-${version}";
 +
 +  src = fetchurl {
-+    url = "https://gitlab.com/QEF/q-e/-/archive/qe-${version}/q-e-qe-${version}.tar.gz";
-+    sha256 = "1738z3nhkzcrgnhnfg1r4lipbwvcrcprwhzjbjysnylmzbzwhrs0";
++    url = "https://launchpad.net/siesta/4.1/4.1-b3/+download/siesta-4.1-b3.tar.gz";
++    sha256 = "1450jsxj5aifa0b5fcg7mxxq242fvqnp4zxpgzgbkdp99vrp06gm";
 +  };
 +
 +  passthru = {
 +    inherit mpi;
 +  };
 +
-+  preConfigure = ''
-+    patchShebangs configure
++  buildInputs = [ openblas gfortran ]
++    ++ (stdenv.lib.optionals (mpi != null) [ mpi scalapack ]);
++
++  enableParallelBuilding = true;
++
++  # Must do manualy becuase siesta does not do the regular
++  # ./configure; make; make install
++  configurePhase = ''
++    cd Obj
++    sh ../Src/obj_setup.sh
++    cp gfortran.make arch.make
 +  '';
 +
-+  # remove after 6.3 version:
-+  # makefile needs to ignore install directory easier than applying patch
-+  preInstall = ''
-+    printf "\n.PHONY: install\n" >> Makefile
++  preBuild = if (mpi != null) then ''
++    makeFlagsArray=(
++        CC="mpicc" FC="mpifort"
++        FPPFLAGS="-DMPI" MPI_INTERFACE="libmpi_f90.a" MPI_INCLUDE="."
++        COMP_LIBS="" LIBS="-lopenblas -lscalapack"
++    );
++  '' else ''
++    makeFlagsArray=(
++      COMP_LIBS="" LIBS="-lopenblas"
++    );
 +  '';
 +
-+  buildInputs = [ fftw openblas gfortran ]
-+    ++ (stdenv.lib.optionals (mpi != null) [ mpi ]);
-+
-+configureFlags = if (mpi != null) then [ "LD=${mpi}/bin/mpif90" ] else [ "LD=${gfortran}/bin/gfortran" ];
-+
-+  makeFlags = [ "all" ];
++  installPhase = ''
++    mkdir -p $out/bin
++    cp -a siesta $out/bin
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Electronic-structure calculations and materials modeling at the nanoscale";
++    description = "A first-principles materials simulation code using DFT";
 +    longDescription = ''
-+        Quantum ESPRESSO is an integrated suite of Open-Source computer codes for
-+        electronic-structure calculations and materials modeling at the
-+        nanoscale. It is based on density-functional theory, plane waves, and
-+        pseudopotentials.
++         SIESTA is both a method and its computer program
++         implementation, to perform efficient electronic structure
++         calculations and ab initio molecular dynamics simulations of
++         molecules and solids. SIESTA's efficiency stems from the use
++         of strictly localized basis sets and from the implementation
++         of linear-scaling algorithms which can be applied to suitable
++         systems. A very important feature of the code is that its
++         accuracy and cost can be tuned in a wide range, from quick
++         exploratory calculations to highly accurate simulations
++         matching the quality of other approaches, such as plane-wave
++         and all-electron methods.
 +      '';
 +    homepage = https://www.quantum-espresso.org/;
 +    license = licenses.gpl2;
@@ -74,16 +94,16 @@ index 000000000000..7a7f1b3596d3
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 416ec54a2318..af45c2ec462b 100644
+index af45c2ec462b..f0b42a17f8dd 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20625,6 +20625,12 @@ with pkgs;
+@@ -20631,6 +20631,12 @@ with pkgs;
+      mpi = openmpi;
+   };
  
-   pymol = callPackage ../applications/science/chemistry/pymol { };
- 
-+  quantum-espresso = callPackage ../applications/science/chemistry/quantum-espresso { };
++  siesta = callPackage ../applications/science/chemistry/siesta { };
 +
-+  quantum-espresso-mpi = callPackage ../applications/science/chemistry/quantum-espresso {
++  siesta-mpi = callPackage ../applications/science/chemistry/siesta {
 +     mpi = openmpi;
 +  };
 +
