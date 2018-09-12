@@ -1,40 +1,101 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lollypop: wrap search provider
-Date: Wed, 12 Sep 2018 06:23:32 +0000
-Message-ID: <46559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lollypop: wrap search provider
+Date: Wed, 12 Sep 2018 06:23:33 +0000
+Message-ID: <46559.patch.494338e04328@nixpkgs.nixlore.dev>
+In-Reply-To: <46559@nixpkgs.nixlore.dev>
+References: <46559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46559/commits/494338e04328bb7d34879a070a976b163ba07152
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The gnome search provider was not wrapped at `$out/libexec/lollypop-sp`.
-
-Also #43742 died of staleness :smile:
-
-> @jtojnar
-> Maybe using python.pkgs.buildPythonApplication would be better
-
-I've made this change :+1:
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/lollypop/default.nix | 45 ++++++++++++--------
+ 1 file changed, 28 insertions(+), 17 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46559
-base-commit: a25dcb66077310067ca1b59b2f38046bee752b0a
+diff --git a/pkgs/applications/audio/lollypop/default.nix b/pkgs/applications/audio/lollypop/default.nix
+index 2256fa1893db..6571a45b2a55 100644
+--- a/pkgs/applications/audio/lollypop/default.nix
++++ b/pkgs/applications/audio/lollypop/default.nix
+@@ -1,11 +1,15 @@
+-{ stdenv, fetchgit, meson, ninja, pkgconfig, wrapGAppsHook
+-, appstream-glib, desktop-file-utils, gobjectIntrospection
+-, python36Packages, gnome3, glib, gst_all_1 }:
++{ stdenv, fetchgit, meson, ninja, pkgconfig
++, python3, gtk3, gst_all_1, libsecret, libsoup
++, appstream-glib, desktop-file-utils, gnome3
++, gobjectIntrospection, wrapGAppsHook }:
+ 
+-stdenv.mkDerivation rec  {
++python3.pkgs.buildPythonApplication rec  {
+   version = "0.9.522";
+   name = "lollypop-${version}";
+ 
++  format = "other";
++  doCheck = false;
++
+   src = fetchgit {
+     url = "https://gitlab.gnome.org/World/lollypop";
+     rev = "refs/tags/${version}";
+@@ -13,26 +17,30 @@ stdenv.mkDerivation rec  {
+     sha256 = "0f2brwv884cvmxj644jcj9sg5hix3wvnjy2ndg0fh5cxyqz0kwn5";
+   };
+ 
+-  nativeBuildInputs = with python36Packages; [
++  nativeBuildInputs = with python3.pkgs; [
+     appstream-glib
+     desktop-file-utils
+     gobjectIntrospection
+     meson
+     ninja
+-    python36Packages.python
+     pkgconfig
+     wrapGAppsHook
+-    wrapPython
+   ];
+ 
+-  buildInputs = [ glib ] ++ (with gnome3; [
+-    gsettings-desktop-schemas gtk3 libsecret libsoup totem-pl-parser
+-  ]) ++ (with gst_all_1; [
+-    gst-libav gst-plugins-bad gst-plugins-base gst-plugins-good gst-plugins-ugly
++  buildInputs = with gst_all_1; [
++    gnome3.totem-pl-parser
++    gst-libav
++    gst-plugins-bad
++    gst-plugins-base
++    gst-plugins-good
++    gst-plugins-ugly
+     gstreamer
+-  ]);
++    gtk3
++    libsecret
++    libsoup
++  ];
+ 
+-  pythonPath = with python36Packages; [
++  pythonPath = with python3.pkgs; [
+     beautifulsoup4
+     gst-python
+     pillow
+@@ -42,11 +50,14 @@ stdenv.mkDerivation rec  {
+     pylast
+   ];
+ 
+-  postFixup = "wrapPythonPrograms";
+-
+   postPatch = ''
+-    chmod +x ./meson_post_install.py
+-    patchShebangs ./meson_post_install.py
++    chmod +x meson_post_install.py
++    patchShebangs meson_post_install.py
++  '';
++
++  preFixup = ''
++    buildPythonPath "$out/libexec/lollypop-sp $pythonPath"
++    patchPythonScript "$out/libexec/lollypop-sp"
+   '';
+ 
+   meta = with stdenv.lib; {
