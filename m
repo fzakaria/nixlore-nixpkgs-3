@@ -1,27 +1,43 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mosquitto: ipv6 and tls cert store fixes
-Date: Wed, 12 Sep 2018 12:58:38 +0000
-Message-ID: <46572.c420638622@nixpkgs.nixlore.dev>
-In-Reply-To: <46572@nixpkgs.nixlore.dev>
-References: <46572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes: 1.10.5 -> 1.11.3
+Date: Wed, 12 Sep 2018 13:18:39 +0000
+Message-ID: <46573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46572#issuecomment-420638622
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46573
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46572&attempt_id=f89579a6-48fa-4ba7-9b16-23c1a2adca31)
+###### Motivation for this change
 
-Attempted: mosquitto
+Since https://github.com/NixOS/nixpkgs/pull/45670 will not make it to 18.09, I'm PR'ing the kubernetes package separately. I'd like it if this could be backported to NixOS 18.09.
 
-Partial log (click to expand)
-```
-these paths will be fetched (3.10 MiB download, 5.40 MiB unpacked):
-  /nix/store/1czm3kr700s7834vmlifx7jwwc950w6f-libwebsockets-3.0.0
-  /nix/store/xck9ndq8x0qlg94027a626cc1dyx86vn-mosquitto-1.4.15
-copying path '/nix/store/1czm3kr700s7834vmlifx7jwwc950w6f-libwebsockets-3.0.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/xck9ndq8x0qlg94027a626cc1dyx86vn-mosquitto-1.4.15' from 'https://cache.nixos.org'...
-/nix/store/xck9ndq8x0qlg94027a626cc1dyx86vn-mosquitto-1.4.15
-```
+Even though this PR has no module updates, the main purpose of issue #43882 was to upgrade to v1.11, thus:
+closes #43882
+
+@srhb ping
+
+###### Things done
+
+NixOS tests for rbac and dns runs clean.
+
+I've also tested this with a three node cluster in Google Cloud and it turns out that the existing kubernetes module works seamlessly with the 1.11.3 package, although some of the k8s components yield warnings for deprecated flags.
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46573
+base-commit: 929f71d3811680e9cbfb437878f454f77aefd35f
