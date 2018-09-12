@@ -1,41 +1,22 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: i18n.defaultLocale is not respected in many programs
-Date: Wed, 12 Sep 2018 11:38:35 +0000
-Message-ID: <46569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iproute: add $dev output
+Date: Wed, 12 Sep 2018 11:45:53 +0000
+Message-ID: <46558.c420618581@nixpkgs.nixlore.dev>
+In-Reply-To: <46558@nixpkgs.nixlore.dev>
+References: <46558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46569
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46558#issuecomment-420618581
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46558&attempt_id=8d6aef82-3e58-4e01-a794-bc00447540de)
 
-Here is an incomplete list of programs that don't respect the setting `i18n.defaultLocale`:
+Attempted: iproute
 
-* Thunderbird
-* Firefox
-* konsole
-
-For up-to-date Thunderbird and Firefox there is no easy way to switch the locale, so this is quite a blocker.
-
-### Steps to reproduce
-
-* Set `i18n.defaultLocale = "de_DE.UTF-8";` in the main config, switch to that config
-* `nix-env -iA nixos.thunderbird`
-* `thunderbird`
-* All time stamps are displayed in AM/PM
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.68, NixOS, 19.03pre151837.ca2ba44cab4 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1`
- - channels(root): `"nixos-19.03pre151837.ca2ba44cab4"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/46569
+Partial log (click to expand)
+```
+/nix/store/6x98r6kvj3z4pavw62c2i0x2wl5y75yz-iproute2-4.18.0
+```
