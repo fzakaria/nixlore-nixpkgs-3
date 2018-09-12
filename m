@@ -1,32 +1,46 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] android-file-transfer: 3.4 -> 3.5
-Date: Wed, 12 Sep 2018 11:50:15 +0000
-Message-ID: <46570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] android-file-transfer: 3.4 -> 3.5
+Date: Wed, 12 Sep 2018 11:50:16 +0000
+Message-ID: <46570.patch.1f2babe59f1f@nixpkgs.nixlore.dev>
+In-Reply-To: <46570@nixpkgs.nixlore.dev>
+References: <46570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46570/commits/1f2babe59f1f5b77e049063b05885d88a668cc62
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/android-file-transfer/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-cc @xaverdh
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46570
-base-commit: 515a7aa4523bf8948d48e517c50e7258fee69bf2
+diff --git a/pkgs/tools/filesystems/android-file-transfer/default.nix b/pkgs/tools/filesystems/android-file-transfer/default.nix
+index 40725defbed9..336dc785bbfd 100644
+--- a/pkgs/tools/filesystems/android-file-transfer/default.nix
++++ b/pkgs/tools/filesystems/android-file-transfer/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "android-file-transfer-${version}";
+-  version = "3.4";
++  version = "3.5";
+   src = fetchFromGitHub {
+     owner = "whoozle";
+     repo = "android-file-transfer-linux";
+     rev = "v${version}";
+-    sha256 = "1xwl0vk57174gdjhgqkzrirwzd2agdm84q30dq9q376ixgxjrifc";
++    sha256 = "036hca41ikgnw4maykjdp53l31rm01mgamy9y56i5qqh84cwmls2";
+   };
+   buildInputs = [ cmake fuse readline pkgconfig qtbase ];
+   buildPhase = ''
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   '';
+   meta = with stdenv.lib; {
+     description = "Reliable MTP client with minimalistic UI";
+-    homepage = http://whoozle.github.io/android-file-transfer-linux/;
++    homepage = https://whoozle.github.io/android-file-transfer-linux/;
+     license = licenses.lgpl21;
+     maintainers = [ maintainers.xaverdh ];
+     platforms = platforms.linux;
