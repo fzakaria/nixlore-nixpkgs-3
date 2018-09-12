@@ -1,41 +1,36 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] asio: mark broken on darwin
-Date: Wed, 12 Sep 2018 20:53:33 +0000
-Message-ID: <46584.patch.80a4e48e4509@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] atlas: mark broken on darwin
+Date: Wed, 12 Sep 2018 20:53:34 +0000
+Message-ID: <46584.patch.f1542f612b1a@nixpkgs.nixlore.dev>
 In-Reply-To: <46584@nixpkgs.nixlore.dev>
 References: <46584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46584/commits/80a4e48e4509a9545e582a4258d9948dca2454c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46584/commits/f1542f612b1a85871676751e8fd4f1940a6ec514
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Started to fail since 1.12.1.
+Started to fail since 3.10.3.
 
-    Undefined symbols for architecture x86_64:
-      "boost::chrono::steady_clock::now()", referenced from:
-          pinger::start_send() in ping.o
-          asio::detail::timer_queue<asio::detail::chrono_time_traits<boost::chrono::steady_clock, asio::wait_traits<boost::chrono::steady_clock> > >::wait_duration_msec(long) const in ping.o
-          asio::detail::timer_queue<asio::detail::chrono_time_traits<boost::chrono::steady_clock, asio::wait_traits<boost::chrono::steady_clock> > >::wait_duration_usec(long) const in ping.o
-          asio::detail::timer_queue<asio::detail::chrono_time_traits<boost::chrono::steady_clock, asio::wait_traits<boost::chrono::steady_clock> > >::get_ready_timers(asio::detail::op_queue<asio::detail::scheduler_operation>&) in ping.o
-          pinger::handle_receive(unsigned long) in p
+    /private/tmp/nix-build-atlas-3.10.3.drv-0/ATLAS/build/bin/ATLrun.sh: line 4: 31119 Segmentation fault: 11  $atldir/$*
+    make[3]: *** [Makefile:1695: ssanity_test] Error 139
 
 /cc ZHF #45961
 ---
- pkgs/development/libraries/asio/generic.nix | 1 +
+ pkgs/development/libraries/science/math/atlas/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/asio/generic.nix b/pkgs/development/libraries/asio/generic.nix
-index 58dd4f614231..72305cb633fb 100644
---- a/pkgs/development/libraries/asio/generic.nix
-+++ b/pkgs/development/libraries/asio/generic.nix
-@@ -20,6 +20,7 @@ stdenv.mkDerivation {
-     homepage = http://asio.sourceforge.net/;
-     description = "Cross-platform C++ library for network and low-level I/O programming";
-     license = licenses.boost;
-+    broken = stdenv.isDarwin;  # test when updating to >=1.12.1
-     platforms = platforms.unix;
-   };
- }
+diff --git a/pkgs/development/libraries/science/math/atlas/default.nix b/pkgs/development/libraries/science/math/atlas/default.nix
+index 8b740bdb6f6d..fb90ed754da9 100644
+--- a/pkgs/development/libraries/science/math/atlas/default.nix
++++ b/pkgs/development/libraries/science/math/atlas/default.nix
+@@ -110,6 +110,7 @@ stdenv.mkDerivation {
+     homepage = http://math-atlas.sourceforge.net/;
+     description = "Automatically Tuned Linear Algebra Software (ATLAS)";
+     license = stdenv.lib.licenses.bsd3;
++    broken = stdenv.isDarwin;  # test when updating to >=3.10.3
+     platforms = stdenv.lib.platforms.unix;
+ 
+     longDescription = ''
