@@ -1,86 +1,66 @@
 From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.Logbook: 1.0.0 -> 1.4.0
-Date: Wed, 12 Sep 2018 08:13:52 +0000
-Message-ID: <46564.patch.b25bb5c963be@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.Nikola: 7.8.15 -> 8.0.1
+Date: Wed, 12 Sep 2018 08:13:53 +0000
+Message-ID: <46564.patch.f9e7e3887bae@nixpkgs.nixlore.dev>
 In-Reply-To: <46564@nixpkgs.nixlore.dev>
 References: <46564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46564/commits/b25bb5c963be33429b999808bb608ee65d363fd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46564/commits/f9e7e3887baedcdb730efab7402952d00d133eb8
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/Logbook/default.nix        | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 +---------------
- 2 files changed, 27 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/Logbook/default.nix
+ .../python-modules/Nikola/default.nix           | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/Logbook/default.nix b/pkgs/development/python-modules/Logbook/default.nix
-new file mode 100644
-index 000000000000..711f0f5457ba
---- /dev/null
-+++ b/pkgs/development/python-modules/Logbook/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, buildPythonPackage, fetchPypi, isPy3k, pytest, mock, brotli }:
-+
-+buildPythonPackage rec {
-+  pname = "Logbook";
-+  version = "1.4.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1n8wzm2nc99gbvb44y2fbb59sy3c4awkwfgy4pbwv7z892ykw2iw";
-+  };
-+
-+  checkInputs = [ pytest ] ++ lib.optionals (!isPy3k) [ mock ];
-+
-+  propagatedBuildInputs = [ brotli ];
-+
-+  checkPhase = ''
-+    find tests -name \*.pyc -delete
-+    py.test tests
-+  '';
-+
-+  meta = {
-+    homepage = https://pythonhosted.org/Logbook/;
-+    description = "A logging replacement for Python";
-+    license = lib.licenses.bsd3;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 173584311ee9..31d0205ad0e1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15382,28 +15382,7 @@ EOF
-     };
+diff --git a/pkgs/development/python-modules/Nikola/default.nix b/pkgs/development/python-modules/Nikola/default.nix
+index d0045c9fb7fd..bf4171dd3f97 100644
+--- a/pkgs/development/python-modules/Nikola/default.nix
++++ b/pkgs/development/python-modules/Nikola/default.nix
+@@ -25,30 +25,39 @@
+ , markdown
+ , phpserialize
+ , jinja2
++, Babel
++, freezegun
++, pyyaml
++, toml
++, notebook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "Nikola";
+-  version = "7.8.15";
++  version = "8.0.1";
+ 
+   # Nix contains only Python 3 supported version of doit, which is a dependency
+   # of Nikola. Python 2 support would require older doit 0.29.0 (which on the
+   # other hand doesn't support Python 3.3). So, just disable Python 2.
+   disabled = !isPy3k;
+ 
+-  checkInputs = [ pytest pytestcov mock glibcLocales ];
++  checkInputs = [ pytest pytestcov mock glibcLocales freezegun ];
+ 
+   propagatedBuildInputs = [
+     pygments pillow dateutil docutils Mako unidecode lxml Yapsy PyRSS2Gen
+     Logbook blinker setuptools natsort requests piexif markdown phpserialize
+-    jinja2 doit
++    jinja2 doit Babel pyyaml toml notebook
+   ];
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "182b4b9254f0d710603ba491853429ad6ef3f955f3e718191336b44cfd649000";
++    sha256 = "18bq68f9v7xk9ahjl6x4k77yysq5g6g07ng2ndbg35kcsdnw4nk6";
    };
  
--  Logbook = buildPythonPackage rec {
--    name = "Logbook-${version}";
--    version = "1.0.0";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/L/Logbook/${name}.tar.gz";
--      sha256 = "0whqbx5p0zkf7gmb5ssnsnhm4kn4drd4x7fbhdi8dnxklqajbnl7";
--    };
--
--    buildInputs = [ self.pytest ] ++ optionals (!isPy3k) [ self.mock ];
--
--    checkPhase = ''
--      find tests -name \*.pyc -delete
--      py.test tests
--    '';
--
--    meta = {
--      homepage = https://pythonhosted.org/Logbook/;
--      description = "A logging replacement for Python";
--      license = licenses.bsd3;
--    };
--  };
-+  Logbook = callPackage ../development/python-modules/Logbook { };
- 
-   libversion = callPackage ../development/python-modules/libversion {
-     inherit (pkgs) libversion;
++  checkPhase = ''
++    LANG="en_US.UTF-8" LC_ALL="en_US.UTF-8" py.test .
++  '';
++
+   meta = {
+     homepage = https://getnikola.com/;
+     description = "A modular, fast, simple, static website and blog generator";
