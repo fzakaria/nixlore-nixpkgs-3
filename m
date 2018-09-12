@@ -1,15 +1,20 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.28_=E2=86=92_3.30?=
-Date: Wed, 12 Sep 2018 13:32:47 +0000
-Message-ID: <45950.c420649283@nixpkgs.nixlore.dev>
-In-Reply-To: <45950@nixpkgs.nixlore.dev>
-References: <45950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Remove meta.available checks
+Date: Wed, 12 Sep 2018 13:54:56 +0000
+Message-ID: <45727.c420657043@nixpkgs.nixlore.dev>
+In-Reply-To: <45727@nixpkgs.nixlore.dev>
+References: <45727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45950#issuecomment-420649283
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45727#issuecomment-420657043
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`folks` isn't passed `gobjectIntrospection`
+As of f6b29c69beb2cd60aebf19c0d088e53ae939dc4f
+
+pkgs/tools/filesystems/ceph/generic.nix
+pkgs/development/libraries/wiredtiger/default.nix
+
+still use `==` instead of `platformMatch`.
