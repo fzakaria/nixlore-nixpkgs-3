@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubernetes: 1.10.5 -> 1.11.3
-Date: Wed, 12 Sep 2018 13:46:05 +0000
-Message-ID: <46573.c420653869@nixpkgs.nixlore.dev>
+Date: Wed, 12 Sep 2018 14:04:23 +0000
+Message-ID: <46573.c420660502@nixpkgs.nixlore.dev>
 In-Reply-To: <46573@nixpkgs.nixlore.dev>
 References: <46573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46573#issuecomment-420653869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46573#issuecomment-420660502
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46573&attempt_id=9acb05ed-488b-4786-9c76-47ef8e163f62)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46573&attempt_id=c5674901-55a8-4882-8d43-b32373e37df6)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: tests.kubernetes.rbac.singlenode, tests.kubernetes.dns.singlenode, tests.kubernetes.rbac.multinode, tests.kubernetes.dns.multinode
+Attempted: tests.kubernetes.rbac.singlenode, tests.kubernetes.dns.singlenode, tests.kubernetes.rbac.multinode, tests.kubernetes.dns.multinode
 
 Partial log (click to expand)
 ```
-
-Cannot nix-instantiate `tests.kubernetes.dns.singlenode' because:
-error: attribute 'singlenode' in selection path 'tests.kubernetes.dns.singlenode' not found
-
-Cannot nix-instantiate `tests.kubernetes.rbac.multinode' because:
-error: attribute 'multinode' in selection path 'tests.kubernetes.rbac.multinode' not found
-
-Cannot nix-instantiate `tests.kubernetes.dns.multinode' because:
-error: attribute 'multinode' in selection path 'tests.kubernetes.dns.multinode' not found
-
+machine1: exit status 0
+test script finished in 83.14s
+cleaning up
+killing machine1 (pid 597)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/np2c4zfrrhrjg4772arh5dbjpjc3g3iv-vm-test-run-kubernetes-rbac-singlenode
+/nix/store/99nncfp5nq5jlgp77dlzi57930j00df4-vm-test-run-kubernetes-dns-singlenode
+/nix/store/47iax0npzcxjizirmzcsrciryjkvyx1y-vm-test-run-kubernetes-rbac-multinode
+/nix/store/96h5fg49s29wpwkw5qpxh76bz8hhm9lk-vm-test-run-kubernetes-dns-multinode
 ```
