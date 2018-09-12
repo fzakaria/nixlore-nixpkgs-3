@@ -1,34 +1,65 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] elf-header: Init at <libc version>
-Date: Wed, 12 Sep 2018 14:39:55 +0000
-Message-ID: <46574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] glibc, kernel-headers: Fix some eval errors on Darwin
+Date: Wed, 12 Sep 2018 14:39:56 +0000
+Message-ID: <46574.patch.846b44b2e958@nixpkgs.nixlore.dev>
+In-Reply-To: <46574@nixpkgs.nixlore.dev>
+References: <46574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46574/commits/846b44b2e958cd38c02f70847736598ce7e4c7a0
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is used to build software working with ELF on platforms that don't provide that header as part of their libc. This is used for Darwin->Linux cross compilation.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Need to get the source to get elf.h
 ---
+ pkgs/development/libraries/glibc/default.nix      | 5 ++---
+ pkgs/os-specific/linux/kernel-headers/default.nix | 4 +---
+ 2 files changed, 3 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46574
-base-commit: 218ce4de5083a4b969df3db349b08f5a2737b628
+diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
+index ea443ce9a246..c74c27598ee0 100644
+--- a/pkgs/development/libraries/glibc/default.nix
++++ b/pkgs/development/libraries/glibc/default.nix
+@@ -5,8 +5,6 @@
+ , withGd ? false
+ }:
+ 
+-assert stdenv.cc.isGNU;
+-
+ callPackage ./common.nix { inherit stdenv; } {
+     name = "glibc" + stdenv.lib.optionalString withGd "-gd";
+ 
+@@ -96,7 +94,8 @@ callPackage ./common.nix { inherit stdenv; } {
+       mv $bin/bin/getconf_ $bin/bin/getconf
+     '';
+ 
+-    separateDebugInfo = true;
++    # Hack to get around eval issue.
++    separateDebugInfo = !stdenv.isDarwin;
+ 
+     meta.description = "The GNU C Library";
+   }
+diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
+index e82b785f624a..09fa4fbfd3a7 100644
+--- a/pkgs/os-specific/linux/kernel-headers/default.nix
++++ b/pkgs/os-specific/linux/kernel-headers/default.nix
+@@ -2,8 +2,6 @@
+ , fetchurl, perl
+ }:
+ 
+-assert stdenvNoCC.hostPlatform.isLinux;
+-
+ let
+   common = { version, sha256, patches ? null }: stdenvNoCC.mkDerivation {
+     name = "linux-headers-${version}";
+@@ -13,7 +11,7 @@ let
+       inherit sha256;
+     };
+ 
+-    ARCH = stdenvNoCC.hostPlatform.platform.kernelArch;
++    ARCH = stdenvNoCC.hostPlatform.platform.kernelArch or (throw "missing kernelArch");
+ 
+     # It may look odd that we use `stdenvNoCC`, and yet explicit depend on a cc.
+     # We do this so we have a build->build, not build->host, C compiler.
