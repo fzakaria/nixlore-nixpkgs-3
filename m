@@ -1,21 +1,27 @@
-From: "CarlosMChica" <CarlosMChica@users.noreply.github.com>
+From: "rembo10" <rembo10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: can't build nixos-unstable: ...user-environment/share/mime/packages' does not exist!
-Date: Wed, 12 Sep 2018 06:38:01 +0000
-Message-ID: <46162.c420529637@nixpkgs.nixlore.dev>
-In-Reply-To: <46162@nixpkgs.nixlore.dev>
-References: <46162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] headphones: init at 0.5.19
+Date: Wed, 12 Sep 2018 06:41:34 +0000
+Message-ID: <46514.rc216912570@nixpkgs.nixlore.dev>
+In-Reply-To: <46514.rc216838603@nixpkgs.nixlore.dev>
+References: <46514@nixpkgs.nixlore.dev> <46514.rc216838603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46162#issuecomment-420529637
-X-GitHub-Login: CarlosMChica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46514#discussion_r216912570
+X-GitHub-Login: rembo10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I'm using nixos-unstable and run into this same issue. The fix doesn't seem to be available in master yet and therefore I can't apply it by upgrading my configuration.
+> diff --git a/pkgs/servers/headphones/default.nix b/pkgs/servers/headphones/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  dontBuild = true;
+> +  doCheck = false;
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  buildInputs = [ python2 ];
+> +
+> +  installPhase = ''
 
-I've also tried overriding the original module definition with a custom one, but I couldn't figure out how to do it. 
-
-Also in the posts above people suggested applying a path to the original module, I suppose that implies maintaining a "custom" version of nixpkgs to which we can apply changes on top? 
-
-I'm fairly new to nix, so please excuse me if the questions are silly. Thanks
+Cool - that's what I thought. Do you think it would be useful to include the init scritps? In case someone is using on something other than nixos?
