@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vaultenv: 0.5.3 -> 0.8.0
-Date: Wed, 12 Sep 2018 06:35:11 +0000
-Message-ID: <46557.c420529021@nixpkgs.nixlore.dev>
+Date: Wed, 12 Sep 2018 06:35:34 +0000
+Message-ID: <46557.c420529115@nixpkgs.nixlore.dev>
 In-Reply-To: <46557@nixpkgs.nixlore.dev>
 References: <46557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46557#issuecomment-420529021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46557#issuecomment-420529115
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46557&attempt_id=24adab15-c04f-4762-9e2d-5af433e5c1c1)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46557&attempt_id=f3ede848-22cd-4ba3-8c5f-695e6f976ffe)
 
 Attempted: vaultenv
 
 Partial log (click to expand)
 ```
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/s2wxxgpdqpndyg347r04qz4kzv54wn9g-vaultenv-0.8.0/lib  /nix/store/s2wxxgpdqpndyg347r04qz4kzv54wn9g-vaultenv-0.8.0/bin
-patching script interpreter paths in /nix/store/s2wxxgpdqpndyg347r04qz4kzv54wn9g-vaultenv-0.8.0
-checking for references to /build in /nix/store/s2wxxgpdqpndyg347r04qz4kzv54wn9g-vaultenv-0.8.0...
-wrong ELF type
-shrinking RPATHs of ELF executables and libraries in /nix/store/8lgk1qb20xj1fs0i4i2lf44b1qi77q8z-vaultenv-0.8.0-doc
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/8lgk1qb20xj1fs0i4i2lf44b1qi77q8z-vaultenv-0.8.0-doc
-checking for references to /build in /nix/store/8lgk1qb20xj1fs0i4i2lf44b1qi77q8z-vaultenv-0.8.0-doc...
-/nix/store/s2wxxgpdqpndyg347r04qz4kzv54wn9g-vaultenv-0.8.0
+/nix/store/8bwncbjc2bamks1dwpdfzgwlm9lr17d7-vaultenv-0.8.0/lib/ghc-8.4.3/x86_64-osx-ghc-8.4.3/libHSvaultenv-0.8.0-2SaUqje2WOD3fkCyGkQpFS-ghc8.4.3.dylib: fixing dylib
+/nix/store/8bwncbjc2bamks1dwpdfzgwlm9lr17d7-vaultenv-0.8.0/lib/ghc-8.4.3/x86_64-osx-ghc-8.4.3/libHSvaultenv-0.8.0-2SaUqje2WOD3fkCyGkQpFS-ghc8.4.3.dylib: fixing dylib
+/nix/store/8bwncbjc2bamks1dwpdfzgwlm9lr17d7-vaultenv-0.8.0/lib/ghc-8.4.3/x86_64-osx-ghc-8.4.3/libHSvaultenv-0.8.0-2SaUqje2WOD3fkCyGkQpFS-ghc8.4.3.dylib: fixing dylib
+/nix/store/8bwncbjc2bamks1dwpdfzgwlm9lr17d7-vaultenv-0.8.0/lib/ghc-8.4.3/x86_64-osx-ghc-8.4.3/libHSvaultenv-0.8.0-2SaUqje2WOD3fkCyGkQpFS-ghc8.4.3.dylib: fixing dylib
+/nix/store/8bwncbjc2bamks1dwpdfzgwlm9lr17d7-vaultenv-0.8.0/lib/ghc-8.4.3/x86_64-osx-ghc-8.4.3/libHSvaultenv-0.8.0-2SaUqje2WOD3fkCyGkQpFS-ghc8.4.3.dylib: fixing dylib
+/nix/store/8bwncbjc2bamks1dwpdfzgwlm9lr17d7-vaultenv-0.8.0/lib/ghc-8.4.3/x86_64-osx-ghc-8.4.3/libHSvaultenv-0.8.0-2SaUqje2WOD3fkCyGkQpFS-ghc8.4.3.dylib: fixing dylib
+/nix/store/8bwncbjc2bamks1dwpdfzgwlm9lr17d7-vaultenv-0.8.0/lib/ghc-8.4.3/x86_64-osx-ghc-8.4.3/libHSvaultenv-0.8.0-2SaUqje2WOD3fkCyGkQpFS-ghc8.4.3.dylib: fixing dylib
+strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/kmn4a6y7v12yj0w2nhf90s5l0xp19c6z-vaultenv-0.8.0-doc
+/nix/store/8bwncbjc2bamks1dwpdfzgwlm9lr17d7-vaultenv-0.8.0
 ```
