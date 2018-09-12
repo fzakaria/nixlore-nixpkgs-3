@@ -1,15 +1,28 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libxnd, libndtypes: refactor add support for darwin
-Date: Wed, 12 Sep 2018 19:32:21 +0000
-Message-ID: <46578.c420770185@nixpkgs.nixlore.dev>
-In-Reply-To: <46578@nixpkgs.nixlore.dev>
-References: <46578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eolie: 0.9.35 -> 0.9.36
+Date: Wed, 12 Sep 2018 19:36:38 +0000
+Message-ID: <46560.rc217161874@nixpkgs.nixlore.dev>
+In-Reply-To: <46560.rc216917514@nixpkgs.nixlore.dev>
+References: <46560@nixpkgs.nixlore.dev> <46560.rc216917514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46578#issuecomment-420770185
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46560#discussion_r217161874
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason the `configure` script by default chooses `ld` as the linker. I have had this issue in several other builds I am working on. This causes errors because the `Makefile` assumes that `gcc` or `clang` is used for the linker. Additionally `gcc` and `clang` pass the appropriate linking flags to include glibc pthreads etc. Is there a more elegant way to do this? `cc` is symlinked to either `gcc` or `clang` depending on the OS.
+> diff --git a/pkgs/applications/networking/browsers/eolie/default.nix b/pkgs/applications/networking/browsers/eolie/default.nix
+> @@ -1,45 +1,53 @@
+> [...]
+> +  ];
+>  
+> -  pythonPath = with python36Packages; [
+> +  pythonPath = with python3.pkgs; [
+>      beautifulsoup4
+>      pycairo
+>      pygobject3
+>      python-dateutil
+
+That is for the firefox sync service. I haven't packaged those deps so the feature is disabled.
+Nothing to worry about. :+1:
