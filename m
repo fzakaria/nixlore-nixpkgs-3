@@ -1,37 +1,35 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "danme" <danme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nano: 2.9.8 -> 3.0
-Date: Wed, 12 Sep 2018 00:27:27 +0000
-Message-ID: <46444.c420470597@nixpkgs.nixlore.dev>
-In-Reply-To: <46444@nixpkgs.nixlore.dev>
-References: <46444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia-x11: Fix vulkan VK_KHR_xcb_surface
+Date: Wed, 12 Sep 2018 00:41:42 +0000
+Message-ID: <46555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46444#issuecomment-420470597
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46555
+X-GitHub-Login: danme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at (an elided version of) ofborg's diff:
 
-```
-x86_64-linux    cabal2nix
-x86_64-linux    crip
-x86_64-linux    cvs
-x86_64-linux    cvs2svn
-x86_64-linux    cvs_fast_export
-x86_64-linux    cvsps
-x86_64-linux    nano
-x86_64-linux    nix-prefetch-cvs
-x86_64-linux    nix-prefetch-scripts
-x86_64-linux    nix-update-source
-x86_64-linux    reposurgeon
-x86_64-linux    rssh
-```
+###### Motivation for this change
 
- * Haven't checked why `cabal2nix` has a nano dep.
- * `crip` replaces `$editor = vim` with a full path to nano (???)
+Fixes the issue: https://github.com/NixOS/nixpkgs/issues/39149
 
-CVS has `nano` as its buildInputs, explaining all of those other deps.
+###### Things done
 
-This looks like it won't be an issue *backporting*. Additionally, security and minor releases probably won't happen for versions earlier.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46555
+base-commit: 5f59ab7d4e07acb33732e540eab6e5315cfce250
