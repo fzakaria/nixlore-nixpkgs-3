@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute: add $dev output
-Date: Wed, 12 Sep 2018 05:30:10 +0000
-Message-ID: <46558.c420517110@nixpkgs.nixlore.dev>
-In-Reply-To: <46558@nixpkgs.nixlore.dev>
-References: <46558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lollypop: wrap search provider
+Date: Wed, 12 Sep 2018 06:23:32 +0000
+Message-ID: <46559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46558#issuecomment-420517110
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46559
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46558&attempt_id=d122fc44-59e2-4f5a-968f-9eedb4276d9d)
+###### Motivation for this change
+The gnome search provider was not wrapped at `$out/libexec/lollypop-sp`.
 
-Attempted: iproute
+Also #43742 died of staleness :smile:
 
-Partial log (click to expand)
-```
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8qfz64a2xxy666lwk4zq7cm60dpssxd2-iproute2-4.18.0/lib  /nix/store/8qfz64a2xxy666lwk4zq7cm60dpssxd2-iproute2-4.18.0/sbin
-patching script interpreter paths in /nix/store/8qfz64a2xxy666lwk4zq7cm60dpssxd2-iproute2-4.18.0
-checking for references to /build in /nix/store/8qfz64a2xxy666lwk4zq7cm60dpssxd2-iproute2-4.18.0...
-moving /nix/store/8qfz64a2xxy666lwk4zq7cm60dpssxd2-iproute2-4.18.0/sbin/* to /nix/store/8qfz64a2xxy666lwk4zq7cm60dpssxd2-iproute2-4.18.0/bin
-shrinking RPATHs of ELF executables and libraries in /nix/store/sxajnr5qmrp7hxv2dypr5naq6k7gzixy-iproute2-4.18.0-dev
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/sxajnr5qmrp7hxv2dypr5naq6k7gzixy-iproute2-4.18.0-dev
-checking for references to /build in /nix/store/sxajnr5qmrp7hxv2dypr5naq6k7gzixy-iproute2-4.18.0-dev...
-/nix/store/8qfz64a2xxy666lwk4zq7cm60dpssxd2-iproute2-4.18.0
-```
+> @jtojnar
+> Maybe using python.pkgs.buildPythonApplication would be better
+
+I've made this change :+1:
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46559
+base-commit: a25dcb66077310067ca1b59b2f38046bee752b0a
