@@ -1,22 +1,26 @@
-From: "unixbhaskar" <unixbhaskar@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why testing kernel always get compiled??? I don't need it.
-Date: Wed, 12 Sep 2018 21:56:33 +0000
-Message-ID: <46466.c420811277@nixpkgs.nixlore.dev>
-In-Reply-To: <46466@nixpkgs.nixlore.dev>
-References: <46466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] default.nix: More thoroughly explain the macOS upgrade process
+Date: Wed, 12 Sep 2018 21:57:23 +0000
+Message-ID: <46207.c420811472@nixpkgs.nixlore.dev>
+In-Reply-To: <46207@nixpkgs.nixlore.dev>
+References: <46207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46466#issuecomment-420811277
-X-GitHub-Login: unixbhaskar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46207#issuecomment-420811472
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxij  thanks for your concern. 
-"Please report issues in "I run this, I expected to see this, but I got this" format." --> that's what I did, please re -read the issue.
+I ran into a kind of similar problem today.
 
-"Yo.ur descriptions are incomplete and impossible to reproduce. I also don't see any "linux_testing" in any of the logs you provided. How did you come to the conclusion that your system depends on "testing kernel"? "   --> as I stated clearly that every time I tried to update the system it pulls the testing kernel and build it and I am not able to figure out how. But the stable kernel version left in the EFI directory
+A coworker followed https://nixos.org/nix/manual/#ch-upgrading-nix to upgrade, but ended up actually downgrading from 2.0 to 1.11.6 due to the channel. I had to either perform an intermediate upgrade or grep for `*fallback*` and run something like this to recover because the current message was useless.
 
-"Also note that minimizing your configs to essentials that still reproduce the bug you are trying to report would be polite. " --> I tried to to the point and I am not sure what did you mean.
+```
+find /nix/var/nix/profiles -name '*fallback*.nix'
+sudo -i NIX_SSL_CERT_FILE=$NIX_SSL_CERT_FILE nix-env -i /nix/store/lc3ymlix73kaad5srjdgaxp9ngr1sg6g-nix-2.1.1
+sudo launchctl remove org.nixos.nix-daemon
+sudo launchctl load /Library/LaunchDaemons/org.nixos.nix-daemon.plist
+```
 
-"For me personally politeness in words is secondary. "The suckless rage is the mother of progress." Please do diss the project if you can back your claims with facts. Thanks in advance." --> doesn't make much of a sense ...because I didn't claim anything falsely.
+NOTE: `nix upgrade-nix` fixes this, but had a bug in 2.0 making this whole situation kind of awkward.
