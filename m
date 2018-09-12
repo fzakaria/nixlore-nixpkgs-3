@@ -1,66 +1,34 @@
-From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pythonPackages.Nikola: 7.8.15 -> 8.0.1
-Date: Wed, 12 Sep 2018 08:13:53 +0000
-Message-ID: <46564.patch.f9e7e3887bae@nixpkgs.nixlore.dev>
-In-Reply-To: <46564@nixpkgs.nixlore.dev>
-References: <46564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: 0.14.48 -> 0.14.50
+Date: Wed, 12 Sep 2018 08:15:11 +0000
+Message-ID: <46565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46564/commits/f9e7e3887baedcdb730efab7402952d00d133eb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46565
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/Nikola/default.nix           | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/Nikola/default.nix b/pkgs/development/python-modules/Nikola/default.nix
-index d0045c9fb7fd..bf4171dd3f97 100644
---- a/pkgs/development/python-modules/Nikola/default.nix
-+++ b/pkgs/development/python-modules/Nikola/default.nix
-@@ -25,30 +25,39 @@
- , markdown
- , phpserialize
- , jinja2
-+, Babel
-+, freezegun
-+, pyyaml
-+, toml
-+, notebook
- }:
- 
- buildPythonPackage rec {
-   pname = "Nikola";
--  version = "7.8.15";
-+  version = "8.0.1";
- 
-   # Nix contains only Python 3 supported version of doit, which is a dependency
-   # of Nikola. Python 2 support would require older doit 0.29.0 (which on the
-   # other hand doesn't support Python 3.3). So, just disable Python 2.
-   disabled = !isPy3k;
- 
--  checkInputs = [ pytest pytestcov mock glibcLocales ];
-+  checkInputs = [ pytest pytestcov mock glibcLocales freezegun ];
- 
-   propagatedBuildInputs = [
-     pygments pillow dateutil docutils Mako unidecode lxml Yapsy PyRSS2Gen
-     Logbook blinker setuptools natsort requests piexif markdown phpserialize
--    jinja2 doit
-+    jinja2 doit Babel pyyaml toml notebook
-   ];
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "182b4b9254f0d710603ba491853429ad6ef3f955f3e718191336b44cfd649000";
-+    sha256 = "18bq68f9v7xk9ahjl6x4k77yysq5g6g07ng2ndbg35kcsdnw4nk6";
-   };
- 
-+  checkPhase = ''
-+    LANG="en_US.UTF-8" LC_ALL="en_US.UTF-8" py.test .
-+  '';
-+
-   meta = {
-     homepage = https://getnikola.com/;
-     description = "A modular, fast, simple, static website and blog generator";
+Upgrade syncthing.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46565
+base-commit: 1696eb4c52c0a8ef9382234411d9e1a251c8e262
