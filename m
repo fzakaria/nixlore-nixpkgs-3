@@ -1,49 +1,15 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] asymptote: mark broken on darwin
-Date: Wed, 12 Sep 2018 20:53:42 +0000
-Message-ID: <46584.patch.9fc6f1123df0@nixpkgs.nixlore.dev>
-In-Reply-To: <46584@nixpkgs.nixlore.dev>
-References: <46584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: 0.10.4 -> 0.11.1
+Date: Wed, 12 Sep 2018 20:57:31 +0000
+Message-ID: <46580.c420795177@nixpkgs.nixlore.dev>
+In-Reply-To: <46580@nixpkgs.nixlore.dev>
+References: <46580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46584/commits/9fc6f1123df05698644849d301e4b8c8aaf686b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46580#issuecomment-420795177
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It only builds with gc-7.6.0 on darwin for some reason.
-
-/cc ZHF #45961
----
- pkgs/tools/graphics/asymptote/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/graphics/asymptote/default.nix b/pkgs/tools/graphics/asymptote/default.nix
-index 1aa4fff82241..a0bf0a434471 100644
---- a/pkgs/tools/graphics/asymptote/default.nix
-+++ b/pkgs/tools/graphics/asymptote/default.nix
-@@ -1,5 +1,5 @@
- {stdenv, fetchurl
--  , freeglut, ghostscriptX, imagemagick, fftw 
-+  , freeglut, ghostscriptX, imagemagick, fftw
-   , boehmgc, libGLU, libGL, mesa_noglu, ncurses, readline, gsl, libsigsegv
-   , python, zlib, perl, texLive, texinfo, xz
- , darwin
-@@ -35,7 +35,7 @@ stdenv.mkDerivation {
- 
-   preConfigure = ''
-     export HOME="$PWD"
--    patchShebangs . 
-+    patchShebangs .
-     sed -e 's@epswrite@eps2write@g' -i runlabel.in
-     xz -d < ${texinfo.src} | tar --wildcards -x texinfo-'*'/doc/texinfo.tex
-     cp texinfo-*/doc/texinfo.tex doc/
-@@ -63,6 +63,7 @@ stdenv.mkDerivation {
-     description =  "A tool for programming graphics intended to replace Metapost";
-     license = licenses.gpl3Plus;
-     maintainers = [ maintainers.raskin maintainers.peti ];
-+    broken = stdenv.isDarwin;  # https://github.com/vectorgraphics/asymptote/issues/69
-     platforms = platforms.linux ++ platforms.darwin;
-   };
- }
+@GrahamcOfBorg test vault
