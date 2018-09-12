@@ -1,27 +1,17 @@
 From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pythonPackages.Nikola: 7.8.15 -> 8.0.1
-Date: Wed, 12 Sep 2018 19:21:01 +0000
-Message-ID: <46564.rc217157462@nixpkgs.nixlore.dev>
-In-Reply-To: <46564.rc217140246@nixpkgs.nixlore.dev>
-References: <46564@nixpkgs.nixlore.dev> <46564.rc217140246@nixpkgs.nixlore.dev>
+Date: Wed, 12 Sep 2018 19:21:33 +0000
+Message-ID: <46564.c420767158@nixpkgs.nixlore.dev>
+In-Reply-To: <46564@nixpkgs.nixlore.dev>
+References: <46564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46564#discussion_r217157462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46564#issuecomment-420767158
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/brotli/default.nix b/pkgs/development/python-modules/brotli/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "0ssj7mnhpdpk7qnwr49qfd4gxhkmvbli5mhs274pz55cx1xp7xja";
-> +  };
-> +
-> +  checkInputs = [ pytest ];
-> +
-> +  checkPhase = ''
-> +    pytest python/tests
+I made the requested fixes.
 
-Fixed.
+EDIT: Nox review passed.
