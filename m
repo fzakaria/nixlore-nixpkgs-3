@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scs: Fix darwin build
-Date: Wed, 12 Sep 2018 19:13:03 +0000
-Message-ID: <46551.c420764744@nixpkgs.nixlore.dev>
-In-Reply-To: <46551@nixpkgs.nixlore.dev>
-References: <46551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openssl: 1.1.0 -> 1.1.1
+Date: Wed, 12 Sep 2018 19:18:43 +0000
+Message-ID: <46524.c420766393@nixpkgs.nixlore.dev>
+In-Reply-To: <46524@nixpkgs.nixlore.dev>
+References: <46524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46551#issuecomment-420764744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46524#issuecomment-420766393
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46551&attempt_id=7d148010-e14d-469c-a561-8439513d7f9b)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46524&attempt_id=030838da-df37-4d0a-a680-6e63072f10e9)
 
-Attempted: scs
+Attempted: ldns, nodejs-10_x, tor, powerline-rs
 
 Partial log (click to expand)
 ```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/y3vm8ms99c9w9s3q2p64jl6pcksf7sfq-scs-2.0.2
-shrinking /nix/store/y3vm8ms99c9w9s3q2p64jl6pcksf7sfq-scs-2.0.2/lib/libscsindir.so
-shrinking /nix/store/y3vm8ms99c9w9s3q2p64jl6pcksf7sfq-scs-2.0.2/lib/libscsdir.so
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/y3vm8ms99c9w9s3q2p64jl6pcksf7sfq-scs-2.0.2/lib
-patching script interpreter paths in /nix/store/y3vm8ms99c9w9s3q2p64jl6pcksf7sfq-scs-2.0.2
-checking for references to /build in /nix/store/y3vm8ms99c9w9s3q2p64jl6pcksf7sfq-scs-2.0.2...
-/nix/store/y3vm8ms99c9w9s3q2p64jl6pcksf7sfq-scs-2.0.2
+installing /nix/store/mxczbbwrkp1sgk4hhbhp8n9mkjb3rm6b-nodejs-10.9.0/lib/node_modules/npm/node_modules/normalize-package-data/lib/make_warning.js
+installing /nix/store/mxczbbwrkp1sgk4hhbhp8n9mkjb3rm6b-nodejs-10.9.0/lib/node_modules/npm/node_modules/normalize-package-data/lib/fixer.js
+installing /nix/store/mxczbbwrkp1sgk4hhbhp8n9mkjb3rm6b-nodejs-10.9.0/lib/node_modules/npm/node_modules/normalize-package-data/lib/extract_description.js
+installing /nix/store/mxczbbwrkp1sgk4hhbhp8n9mkjb3rm6b-nodejs-10.9.0/lib/node_modules/npm/node_modules/nopt/README.md
+installing /nix/store/mxczbbwrkp1sgk4hhbhp8n9mkjb3rm6b-nodejs-10.9.0/lib/node_modules/npm/node_modules/nopt/package.json
+installing /nix/store/mxczbbwrkp1sgk4hhbhp8n9mkjb3rm6b-nodejs-10.9.0/lib/node_modules/npm/node_modules/nopt/LICENSE
+installing /nix/store/mxczbbwrkp1sgk4hhbhp8n9mkjb3rm6b-nodejs-10.9.0/lib/node_modules/npm/node_modules/nopt/CHANGELOG.md
+installing /nix/store/mxczbbwrkp1sgk4hhbhp8n9mkjb3rm6b-nodejs-10.9.0/lib/node_modules/npm/node_modules/nopt/.travis.ym
+builder for '/nix/store/iidhwkyf0zgi8iy1xg2r8v0nf15m8bkf-nodejs-10.9.0.drv' failed with exit code 2
+error: build of '/nix/store/iidhwkyf0zgi8iy1xg2r8v0nf15m8bkf-nodejs-10.9.0.drv' failed
 ```
