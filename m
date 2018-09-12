@@ -1,23 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openssl: 1.1.0 -> 1.1.1
-Date: Wed, 12 Sep 2018 09:22:47 +0000
-Message-ID: <46524.rc216957354@nixpkgs.nixlore.dev>
-In-Reply-To: <46524.rc216814827@nixpkgs.nixlore.dev>
-References: <46524@nixpkgs.nixlore.dev> <46524.rc216814827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] misc pkgs: Darwin -> Linux cross compilation
+Date: Wed, 12 Sep 2018 09:45:23 +0000
+Message-ID: <46534.c420583341@nixpkgs.nixlore.dev>
+In-Reply-To: <46534@nixpkgs.nixlore.dev>
+References: <46534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46524#discussion_r216957354
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46534#issuecomment-420583341
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/powerline-rs/default.nix b/pkgs/tools/misc/powerline-rs/default.nix
-> @@ -15,7 +15,7 @@ rustPlatform.buildRustPackage rec {
->    cargoSha256 = "184s432a6damzvl0lv6jar1iml9dq60r190aqjy44lcg938981zc";
->  
->    nativeBuildInputs = [ pkgconfig file perl cmake curl ];
-> -  buildInputs = [ openssl_1_1_0 libssh2 libgit2 libzip ] ++ lib.optional stdenv.isDarwin Security;
-> +  buildInputs = [ openssl_1_1 libssh2 libgit2 libzip ] ++ lib.optional stdenv.isDarwin Security;
-
-Oops. Fixed.
+This PR illustrates my concerns with cross-compilation support: it adds dozens of patches, special casing, extra build flags, pseudo-packages like `elf-header` etc., all to support a relatively obscure use case (namely macOS -> Linux cross-compilation). I mean, don't most macOS users just use VMs to build Linux stuff?
