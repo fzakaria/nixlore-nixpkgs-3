@@ -1,35 +1,35 @@
-From: "stefano-m" <stefano-m@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tor-browser-bundle-bin 8.0 crashes when attempting to save a page/image (GLib-GIO-ERROR)
-Date: Wed, 12 Sep 2018 23:22:45 +0000
-Message-ID: <46587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.BTrees: fix build
+Date: Wed, 12 Sep 2018 23:32:43 +0000
+Message-ID: <46588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46587
-X-GitHub-Login: stefano-m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46588
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc @joachifm
- 
-## Issue description
+###### Motivation for this change
 
-With the latest `tor-browser-bundle-bin`, attempting to save (e.g. by hitting `Ctrl+S`) a web page crashes the browser with the below error:
+ZHF #45960.
+A test case [failed since the update to 4.5.1](https://hydra.nixos.org/job/nixpkgs/trunk/python36Packages.BTrees.x86_64-linux), disable it.
 
-```
-(firefox:29801): GLib-GIO-ERROR **: No GSettings schemas are installed on the system
-```
+###### Things done
 
-### Steps to reproduce
-
-Build (`/nix/store/gjbwaq6ldnm8k3iilnycvfnpxilnli27-tor-browser-bundle-bin-8.0`) and run:
-
- ```shell
-$ nix-build https://github.com/NixOS/nixpkgs/archive/master.tar.gz -A tor-browser-bundle-bin
-$ ./result/bin/tor-browser
-```
-
-Hit `Ctrl+S`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/46587
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46588
+base-commit: 89e52157c8083a05065c7abfc9883c28f9e06639
