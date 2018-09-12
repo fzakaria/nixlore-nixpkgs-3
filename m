@@ -1,34 +1,15 @@
-From: "danme" <danme@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia-x11: Fix vulkan VK_KHR_xcb_surface
-Date: Wed, 12 Sep 2018 00:41:43 +0000
-Message-ID: <46555.patch.bda072cafcef@nixpkgs.nixlore.dev>
-In-Reply-To: <46555@nixpkgs.nixlore.dev>
-References: <46555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: Fix update.py, add/update plugins
+Date: Wed, 12 Sep 2018 05:20:44 +0000
+Message-ID: <46496.c420515592@nixpkgs.nixlore.dev>
+In-Reply-To: <46496@nixpkgs.nixlore.dev>
+References: <46496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46555/commits/bda072cafcef4cf5ff99828852ddc8e06ce1fdbf
-X-GitHub-Login: danme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46496#issuecomment-420515592
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the issue: https://github.com/NixOS/nixpkgs/issues/39149
-
-Problem was that the Nvidia driver did not find the libxcb-glx at runtime.
----
- pkgs/os-specific/linux/nvidia-x11/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-index 13e5d1b76ea6..a7129793e064 100644
---- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-@@ -61,7 +61,7 @@ let
-     dontStrip = true;
-     dontPatchELF = true;
- 
--    libPath = makeLibraryPath [ xorg.libXext xorg.libX11 xorg.libXv xorg.libXrandr zlib stdenv.cc.cc ];
-+    libPath = makeLibraryPath [ xorg.libXext xorg.libX11 xorg.libXv xorg.libXrandr xorg.libxcb zlib stdenv.cc.cc ];
- 
-     nativeBuildInputs = [ perl nukeReferences ]
-       ++ optionals (!libsOnly) kernel.moduleBuildDependencies;
+After running the `update.py` script, names of these(and some others) changed in `generated.nix`. I did not change `generated.nix` manually, however I did change the aliases in `default.nix` in order to account for the renaming.
