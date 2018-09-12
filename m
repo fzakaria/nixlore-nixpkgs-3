@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Remove meta.available checks
-Date: Tue, 11 Sep 2018 23:56:45 +0000
-Message-ID: <45727.r154441731@nixpkgs.nixlore.dev>
-In-Reply-To: <45727@nixpkgs.nixlore.dev>
-References: <45727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] pythonPackages.rlp: 1.0.1 -> 1.0.2 (with some new deps)
+Date: Wed, 12 Sep 2018 01:20:17 +0000
+Message-ID: <45644.c420479174@nixpkgs.nixlore.dev>
+In-Reply-To: <45644@nixpkgs.nixlore.dev>
+References: <45644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45727#pullrequestreview-154441731
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45644#issuecomment-420479174
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
+Once ported to 18.09, it would contribute to fixing around 12 outstanding builds on x86_64, see ZHF #45960, and the generated reports. (Subscribing to keep track of the changes.)
