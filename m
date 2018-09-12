@@ -1,38 +1,31 @@
-From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nano-wallet: 15.2 -> 16.0
-Date: Wed, 12 Sep 2018 08:34:00 +0000
-Message-ID: <46567.patch.ae1e5a5c8466@nixpkgs.nixlore.dev>
-In-Reply-To: <46567@nixpkgs.nixlore.dev>
-References: <46567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.ncm2: init at 2018-09-03
+Date: Wed, 12 Sep 2018 08:37:15 +0000
+Message-ID: <46566.c420561958@nixpkgs.nixlore.dev>
+In-Reply-To: <46566@nixpkgs.nixlore.dev>
+References: <46566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46567/commits/ae1e5a5c8466e2353d51f9aeacbbc92fc071df8a
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46566#issuecomment-420561958
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/altcoins/nano-wallet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46566&attempt_id=b0289f32-b0bb-49b4-8836-672864dda9ef)
 
-diff --git a/pkgs/applications/altcoins/nano-wallet/default.nix b/pkgs/applications/altcoins/nano-wallet/default.nix
-index 7491e8306285..4667d4029878 100644
---- a/pkgs/applications/altcoins/nano-wallet/default.nix
-+++ b/pkgs/applications/altcoins/nano-wallet/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
- 
-   name = "nano-wallet-${version}";
--  version = "15.2";
-+  version = "16.0";
- 
-   src = fetchFromGitHub {
-     owner = "nanocurrency";
-     repo = "raiblocks";
-     rev = "V${version}";
--    sha256 = "0ngsnaczw5y709zk52flp6m2c83q3kxfgz0bzi8rzfjxp10ncnz3";
-+    sha256 = "0fk8jlas3khdh3nlv40krsjdifxp9agblvzap6k93wmm9y34h41c";
-     fetchSubmodules = true;
-   };
- 
+Attempted: vimPlugins.LanguageClient-neovim, vimPlugins.ncm2
+
+Partial log (click to expand)
+```
+installing
+post-installation fixup
+strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/68ah5y8p8wg6pfx5i08fbgr883v27fn9-vimplugin-LanguageClient-neovim-2018-09-07
+/nix/store/68ah5y8p8wg6pfx5i08fbgr883v27fn9-vimplugin-LanguageClient-neovim-2018-09-07/share/vim-plugins/LanguageClient-neovim/ci/script.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/cblfnvb5rmhd2z231mqasn0brzh1hhv4-bash-4.4-p23/bin/bash"
+/nix/store/68ah5y8p8wg6pfx5i08fbgr883v27fn9-vimplugin-LanguageClient-neovim-2018-09-07/share/vim-plugins/LanguageClient-neovim/install.sh: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/cblfnvb5rmhd2z231mqasn0brzh1hhv4-bash-4.4-p23/bin/sh"
+/nix/store/68ah5y8p8wg6pfx5i08fbgr883v27fn9-vimplugin-LanguageClient-neovim-2018-09-07/share/vim-plugins/LanguageClient-neovim/tests/wrapper-server.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/cblfnvb5rmhd2z231mqasn0brzh1hhv4-bash-4.4-p23/bin/bash"
+/nix/store/68ah5y8p8wg6pfx5i08fbgr883v27fn9-vimplugin-LanguageClient-neovim-2018-09-07/share/vim-plugins/LanguageClient-neovim/tests/test.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/cblfnvb5rmhd2z231mqasn0brzh1hhv4-bash-4.4-p23/bin/bash"
+/nix/store/68ah5y8p8wg6pfx5i08fbgr883v27fn9-vimplugin-LanguageClient-neovim-2018-09-07
+/nix/store/a4706lq15sm2rn3jrl1xw6k3vcwvk1v2-vimplugin-ncm2-2018-09-03
+```
