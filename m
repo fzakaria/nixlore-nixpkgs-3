@@ -1,18 +1,23 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: can't build nixos-unstable: ...user-environment/share/mime/packages' does not exist!
-Date: Wed, 12 Sep 2018 08:28:34 +0000
-Message-ID: <46162.c420559376@nixpkgs.nixlore.dev>
-In-Reply-To: <46162@nixpkgs.nixlore.dev>
-References: <46162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openssl: 1.1.0 -> 1.1.1
+Date: Wed, 12 Sep 2018 09:22:47 +0000
+Message-ID: <46524.rc216957354@nixpkgs.nixlore.dev>
+In-Reply-To: <46524.rc216814827@nixpkgs.nixlore.dev>
+References: <46524@nixpkgs.nixlore.dev> <46524.rc216814827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46162#issuecomment-420559376
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46524#discussion_r216957354
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nixos.wiki/wiki/Nixpkgs/Create_and_debug_packages
-https://nixos.org/nix-dev/2015-March/016489.html
-basically you can set nix.nixPath in your configuration.nix to have nixpkgs point at your local repository.
-Or you can manually specify it in most nix commands via `-I nixpkgs=/home/carlos/nixpkgs`
+> diff --git a/pkgs/tools/misc/powerline-rs/default.nix b/pkgs/tools/misc/powerline-rs/default.nix
+> @@ -15,7 +15,7 @@ rustPlatform.buildRustPackage rec {
+>    cargoSha256 = "184s432a6damzvl0lv6jar1iml9dq60r190aqjy44lcg938981zc";
+>  
+>    nativeBuildInputs = [ pkgconfig file perl cmake curl ];
+> -  buildInputs = [ openssl_1_1_0 libssh2 libgit2 libzip ] ++ lib.optional stdenv.isDarwin Security;
+> +  buildInputs = [ openssl_1_1 libssh2 libgit2 libzip ] ++ lib.optional stdenv.isDarwin Security;
+
+Oops. Fixed.
