@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "sterfield" <sterfield@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 5.2.3 -> 5.2.4 (backport 18.09)
-Date: Thu, 13 Sep 2018 17:56:16 +0000
-Message-ID: <46618.c421096188@nixpkgs.nixlore.dev>
-In-Reply-To: <46618@nixpkgs.nixlore.dev>
-References: <46618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Sickbeard/Sickgear/Sickrage: Init and module
+Date: Thu, 13 Sep 2018 17:56:31 +0000
+Message-ID: <46607.c421096273@nixpkgs.nixlore.dev>
+In-Reply-To: <46607@nixpkgs.nixlore.dev>
+References: <46607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46618#issuecomment-421096188
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46607#issuecomment-421096273
+X-GitHub-Login: sterfield
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46618&attempt_id=e0c4c7ee-27c8-407e-a55a-b3abca54fef9)
+Well, I looked at systemd's documentation page and found lots of interesting stuff.
 
-Attempted: grafana
+Here, `dynamicUser` will not help, as Sickbeard/Sickrage/whatever searches for a corresponding line in `/etc/passwd` at boot time, but we can only declare a simple `user` and let the system decides the uid/gid. There's no point (IMHO) to force a specific uid/gid. I did the code in my PR (https://github.com/NixOS/nixpkgs/pull/46340/files#diff-f653b9eaf598496872612beefd0cb752R39) (actually, I declared only `sickrage` as a user and `nogroup` as a group. We could create an option to create a group if there's a specific need.)
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/jjylgk8nvibz7kxgrqb6v40r5569fs38-grafana-5.2.4-bin
-shrinking /nix/store/jjylgk8nvibz7kxgrqb6v40r5569fs38-grafana-5.2.4-bin/bin/grafana-cli
-shrinking /nix/store/jjylgk8nvibz7kxgrqb6v40r5569fs38-grafana-5.2.4-bin/bin/build
-shrinking /nix/store/jjylgk8nvibz7kxgrqb6v40r5569fs38-grafana-5.2.4-bin/bin/grafana-server
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/jjylgk8nvibz7kxgrqb6v40r5569fs38-grafana-5.2.4-bin/bin
-patching script interpreter paths in /nix/store/jjylgk8nvibz7kxgrqb6v40r5569fs38-grafana-5.2.4-bin
-checking for references to /build in /nix/store/jjylgk8nvibz7kxgrqb6v40r5569fs38-grafana-5.2.4-bin...
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-```
+As for the `RuntimeDirectory`, it's by default under `/var/lib/sickrage` which is the correct place. The only drawback I can see is the user cannot specify a data directory, but I don't think it's a problem, as it's only the place where the config file and the db is stored.
+
+And obviously, `RuntimeDirectory` is kept between services's runs.
+
+EDIT : formatting and some clarification.
