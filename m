@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalapack: init at 2.0.2
-Date: Thu, 13 Sep 2018 19:12:56 +0000
-Message-ID: <46610.c421119623@nixpkgs.nixlore.dev>
-In-Reply-To: <46610@nixpkgs.nixlore.dev>
-References: <46610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libxnd, libndtypes: refactor add support for darwin
+Date: Thu, 13 Sep 2018 19:13:34 +0000
+Message-ID: <46578.rc217502076@nixpkgs.nixlore.dev>
+In-Reply-To: <46578.patch.96668812f352@nixpkgs.nixlore.dev>
+References: <46578@nixpkgs.nixlore.dev> <46578.patch.96668812f352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46610#issuecomment-421119623
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46578#discussion_r217502076
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46610&attempt_id=bf88ea12-e093-4930-a8db-dd3b2e1da8bb)
+> diff --git a/pkgs/development/libraries/libndtypes/default.nix b/pkgs/development/libraries/libndtypes/default.nix
+> @@ -14,12 +14,14 @@ stdenv.mkDerivation rec {
+>      sha256 = "0dpvv13mrid8l5zkjlz18qvirz3nr0v98agx9bcvkqbiahlfgjli";
+>    };
+>  
+> -  makeFlags = [ "CONFIGURE_LDFLAGS='-shared'" ];
+> +  # Override linker with cc (symlink to either gcc or clang)
+> +  # Library expects to use cc for linking
+> +  configureFlags = [ "LD=cc" ];
 
-The following builds were skipped because they don't evaluate on aarch64-linux: scalapack
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+`${stdenv.cc.targetPrefix}cc` instead of `cc`, for sake of cross
