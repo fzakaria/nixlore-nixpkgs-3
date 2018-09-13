@@ -1,82 +1,74 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] pythonPackages.dask-ml: init at 0.10.0
-Date: Thu, 13 Sep 2018 20:53:29 +0000
-Message-ID: <46627.patch.93cdaaa3d4f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] pythonPackages.dask-glm: init at 0.1.0
+Date: Thu, 13 Sep 2018 20:53:30 +0000
+Message-ID: <46627.patch.32cb956fea81@nixpkgs.nixlore.dev>
 In-Reply-To: <46627@nixpkgs.nixlore.dev>
 References: <46627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46627/commits/93cdaaa3d4f198420624495d64ba5b6af01c9e07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46627/commits/32cb956fea81d1bfeb0c08f53dff8a445e4b9b6b
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dask-ml/default.nix        | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/dask-ml/default.nix
+ .../python-modules/dask-glm/default.nix       | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dask-glm/default.nix
 
-diff --git a/pkgs/development/python-modules/dask-ml/default.nix b/pkgs/development/python-modules/dask-ml/default.nix
+diff --git a/pkgs/development/python-modules/dask-glm/default.nix b/pkgs/development/python-modules/dask-glm/default.nix
 new file mode 100644
-index 000000000000..0f53bcc225df
+index 000000000000..13af6d9da8a3
 --- /dev/null
-+++ b/pkgs/development/python-modules/dask-ml/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/dask-glm/default.nix
+@@ -0,0 +1,35 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, cloudpickle
 +, dask
 +, numpy, toolz # dask[array]
-+, numba
-+, pandas
-+, scikitlearn
-+, scipy
-+, dask-glm
-+, six
 +, multipledispatch
-+, packaging
++, scipy
++, scikitlearn
 +, pytest
-+, xgboost
-+, tensorflow
-+, joblib
-+, distributed
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.10.0";
-+  pname = "dask-ml";
++  version = "0.1.0";
++  pname = "dask-glm";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "4b6ca548c7282c1b6983e696e4bdfa0a2d7b51b168928b9322ea7a4b9a9f20f9";
++    sha256 = "5a38d17538558fe6a3457cd67eed0a90a5dff51a9eaebb496efb68fc432ed89a";
 +  };
 +
-+  checkInputs = [ pytest xgboost tensorflow joblib distributed ];
-+  propagatedBuildInputs = [ dask numpy toolz numba pandas scikitlearn scipy dask-glm six multipledispatch packaging ];
++  checkInputs = [ pytest ];
++  propagatedBuildInputs = [ cloudpickle dask numpy toolz multipledispatch scipy scikitlearn ];
 +
-+  # dask-ml has some heavy test requirements
-+  # and requires some very new packages
-+  doCheck = false;
++  checkPhase = ''
++    py.test dask_glm
++  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/dask/dask-ml;
-+    description = "Scalable Machine Learn with Dask";
++    homepage = http://github.com/dask/dask-glm/;
++    description = "Generalized Linear Models with Dask";
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4375ab550fde..bedfe6d4a78c 100644
+index bedfe6d4a78c..4bf3114800ad 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -1984,6 +1984,8 @@ in {
  
    dask = callPackage ../development/python-modules/dask { };
  
-+  dask-ml = callPackage ../development/python-modules/dask-ml { };
++  dask-glm = callPackage ../development/python-modules/dask-glm { };
 +
-   datrie = callPackage ../development/python-modules/datrie { };
+   dask-ml = callPackage ../development/python-modules/dask-ml { };
  
-   heapdict = callPackage ../development/python-modules/heapdict { };
+   datrie = callPackage ../development/python-modules/datrie { };
