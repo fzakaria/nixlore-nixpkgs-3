@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mark long-failing packages broken for 18.09
-Date: Thu, 13 Sep 2018 13:52:56 +0000
-Message-ID: <46385.c421015090@nixpkgs.nixlore.dev>
-In-Reply-To: <46385@nixpkgs.nixlore.dev>
-References: <46385@nixpkgs.nixlore.dev>
+Subject: Re: nix.nixPath documentation needs to be better
+Date: Thu, 13 Sep 2018 14:00:59 +0000
+Message-ID: <46480.c421017864@nixpkgs.nixlore.dev>
+In-Reply-To: <46480@nixpkgs.nixlore.dev>
+References: <46480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46385#issuecomment-421015090
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46480#issuecomment-421017864
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we should get rid of qt56 altogether...
-
-I agree, now that it is no longer used. We kept it for legacy reasons because it was a long-term support release and some packages could not be upgraded.
+@rawtaz Such documentation needs to be written by the person who designed the software. Software should follow what the documentation says, not the other way around.
