@@ -1,31 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-builder: add ctags
-Date: Thu, 13 Sep 2018 08:19:26 +0000
-Message-ID: <46594.c420924076@nixpkgs.nixlore.dev>
-In-Reply-To: <46594@nixpkgs.nixlore.dev>
-References: <46594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unclutter-xfixes: make systemd user unit enabled when module is
+Date: Thu, 13 Sep 2018 08:23:43 +0000
+Message-ID: <46596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46594#issuecomment-420924076
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46596
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46594&attempt_id=72a6a68f-0f54-4622-9e7c-4ae0260d65bb)
+See issue #23491; this actually fixes this small bug.
 
-Attempted: gnome-builder
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ X Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Partial log (click to expand)
-```
-/nix/store/a1w9pva9bq297mxqc41a8sh9gy9v1ami-gnome-builder-3.28.4/lib/gnome-builder/plugins/go_langserver_plugin.py: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/sb88r9crdhinhkm6vpxwzf5zmij86p8v-python3-3.6.6/bin/python3"
-/nix/store/a1w9pva9bq297mxqc41a8sh9gy9v1ami-gnome-builder-3.28.4/lib/gnome-builder/plugins/find_other_file.py: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/sb88r9crdhinhkm6vpxwzf5zmij86p8v-python3-3.6.6/bin/python3"
-/nix/store/a1w9pva9bq297mxqc41a8sh9gy9v1ami-gnome-builder-3.28.4/lib/gnome-builder/plugins/eslint_plugin.py: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/sb88r9crdhinhkm6vpxwzf5zmij86p8v-python3-3.6.6/bin/python3"
-/nix/store/a1w9pva9bq297mxqc41a8sh9gy9v1ami-gnome-builder-3.28.4/lib/gnome-builder/plugins/cargo_plugin.py: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/sb88r9crdhinhkm6vpxwzf5zmij86p8v-python3-3.6.6/bin/python3"
-checking for references to /build in /nix/store/a1w9pva9bq297mxqc41a8sh9gy9v1ami-gnome-builder-3.28.4...
-shrinking RPATHs of ELF executables and libraries in /nix/store/lhlm5hgmjqb09agangzjmdyshiqyjlkl-gnome-builder-3.28.4-devdoc
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/lhlm5hgmjqb09agangzjmdyshiqyjlkl-gnome-builder-3.28.4-devdoc
-checking for references to /build in /nix/store/lhlm5hgmjqb09agangzjmdyshiqyjlkl-gnome-builder-3.28.4-devdoc...
-/nix/store/a1w9pva9bq297mxqc41a8sh9gy9v1ami-gnome-builder-3.28.4
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46596
+base-commit: 595ae18797d5a37ca93c84d4382bf733f4f08fc4
