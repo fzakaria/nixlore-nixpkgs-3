@@ -1,15 +1,15 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "rembo10" <rembo10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libngspice: 26 -> 28
-Date: Thu, 13 Sep 2018 17:27:01 +0000
-Message-ID: <46225.c421087133@nixpkgs.nixlore.dev>
-In-Reply-To: <46225@nixpkgs.nixlore.dev>
-References: <46225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] headphones: init at 0.5.19
+Date: Thu, 13 Sep 2018 17:40:25 +0000
+Message-ID: <46514.c421091120@nixpkgs.nixlore.dev>
+In-Reply-To: <46514@nixpkgs.nixlore.dev>
+References: <46514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46225#issuecomment-421087133
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46514#issuecomment-421091120
+X-GitHub-Login: rembo10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me. I actually bumped this manually a few days ago but haven't had a chance to submit a PR yet.
+Updated the nixos module in line with comments @aanderse made on #46607
