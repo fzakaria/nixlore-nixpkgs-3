@@ -1,15 +1,31 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 5.2.3 -> 5.2.4 (backport 18.09)
-Date: Thu, 13 Sep 2018 17:56:56 +0000
-Message-ID: <46618.merged.1536861416@nixpkgs.nixlore.dev>
-In-Reply-To: <46618@nixpkgs.nixlore.dev>
-References: <46618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 5.2.3 -> 5.2.4
+Date: Thu, 13 Sep 2018 17:57:21 +0000
+Message-ID: <46617.c421096551@nixpkgs.nixlore.dev>
+In-Reply-To: <46617@nixpkgs.nixlore.dev>
+References: <46617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46618
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46617#issuecomment-421096551
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as 214e4e57ebf3262a31d71dbad198b554bd86b391.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46617&attempt_id=86bc6a2b-ef0e-4407-b805-c249c259b225)
+
+Attempted: grafana
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/487kcpa27kmnk497swm8jdzv14zh1dzr-grafana-5.2.4-bin
+shrinking /nix/store/487kcpa27kmnk497swm8jdzv14zh1dzr-grafana-5.2.4-bin/bin/build
+shrinking /nix/store/487kcpa27kmnk497swm8jdzv14zh1dzr-grafana-5.2.4-bin/bin/grafana-cli
+shrinking /nix/store/487kcpa27kmnk497swm8jdzv14zh1dzr-grafana-5.2.4-bin/bin/grafana-server
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/487kcpa27kmnk497swm8jdzv14zh1dzr-grafana-5.2.4-bin/bin
+patching script interpreter paths in /nix/store/487kcpa27kmnk497swm8jdzv14zh1dzr-grafana-5.2.4-bin
+checking for references to /build in /nix/store/487kcpa27kmnk497swm8jdzv14zh1dzr-grafana-5.2.4-bin...
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+```
