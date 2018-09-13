@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mako: init at 1.1
-Date: Thu, 13 Sep 2018 18:52:44 +0000
-Message-ID: <46606.c421113650@nixpkgs.nixlore.dev>
-In-Reply-To: <46606@nixpkgs.nixlore.dev>
-References: <46606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libxnd, libndtypes: refactor add support for darwin
+Date: Thu, 13 Sep 2018 18:53:09 +0000
+Message-ID: <46578.c421113760@nixpkgs.nixlore.dev>
+In-Reply-To: <46578@nixpkgs.nixlore.dev>
+References: <46578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46606#issuecomment-421113650
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46578#issuecomment-421113760
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for clarifying. I suggest to leave this PR open and mark it as WIP until that compositor is available. Unfortunately there seems to be no published timeline for the sway 1.0 release.
+I only have a vague understanding of this, somebody like @Ericson2314 can probably explain this better. But we explicitly set `LD=ld` in the stdenv which is probably what exposed the issue.
