@@ -1,27 +1,27 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] misc pkgs: Darwin -> Linux cross compilation
-Date: Thu, 13 Sep 2018 21:22:47 +0000
-Message-ID: <46534.rc217538780@nixpkgs.nixlore.dev>
-In-Reply-To: <46534.rc217515856@nixpkgs.nixlore.dev>
-References: <46534@nixpkgs.nixlore.dev> <46534.rc217515856@nixpkgs.nixlore.dev>
+Date: Thu, 13 Sep 2018 21:23:52 +0000
+Message-ID: <46534.rc217539051@nixpkgs.nixlore.dev>
+In-Reply-To: <46534.rc217515674@nixpkgs.nixlore.dev>
+References: <46534@nixpkgs.nixlore.dev> <46534.rc217515674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46534#discussion_r217538780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46534#discussion_r217539051
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
-> @@ -22,16 +20,35 @@ let
+> diff --git a/pkgs/development/libraries/elf-header/default.nix b/pkgs/development/libraries/elf-header/default.nix
+> @@ -0,0 +1,22 @@
 > [...]
-> +    # Skip clean on darwin, case-sensitivity issues.
-> +    buildPhase = lib.optionalString (!stdenvNoCC.buildPlatform.isDarwin) ''
-> +      make mrproper $makeFlags
-> +    '' + ''
-> +      make headers_install $makeFlags
-> +    '';
 > +
-> +    # doCheck = !stdenvNoCC.buildPlatform.isDarwin;
+> +  src = null;
+> +
+> +  unpackPhase = "true";
+> +
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
 
-That would be a mistake. Good catch :).
+I wanted to keep fixup phase and the like. I sort of dislike `runCommand` because it clobbers too much in my view.
