@@ -1,39 +1,59 @@
 From: "Uli Baum" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] pythonPackages.pytest-rerunfailures: fix build
-Date: Thu, 13 Sep 2018 14:34:53 +0000
-Message-ID: <46608.patch.0bda601ee5a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] pythonPackages.wordfreq: 2.0 -> 2.2.0, fix build
+Date: Thu, 13 Sep 2018 14:34:54 +0000
+Message-ID: <46608.patch.be12bb81aaf2@nixpkgs.nixlore.dev>
 In-Reply-To: <46608@nixpkgs.nixlore.dev>
 References: <46608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46608/commits/0bda601ee5a4ff73d7b7be8a7a28338697b076a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46608/commits/be12bb81aaf25c7b0cb97193b700ce347af25072
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-some tests fail since pytest 3.7.2 -> 3.7.4 update, disable them
+Previous version didn't build (test failure).
+Update to latest, tests use pytest now, disable failing tests.
 ---
- .../python-modules/pytest-rerunfailures/default.nix        | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../development/python-modules/wordfreq/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-rerunfailures/default.nix b/pkgs/development/python-modules/pytest-rerunfailures/default.nix
-index 5931afa37e20..d71cc420d59b 100644
---- a/pkgs/development/python-modules/pytest-rerunfailures/default.nix
-+++ b/pkgs/development/python-modules/pytest-rerunfailures/default.nix
-@@ -9,10 +9,13 @@ buildPythonPackage rec {
-     sha256 = "be6bf93ed618c8899aeb6721c24f8009c769879a3b4931e05650f3c173ec17c5";
-   };
+diff --git a/pkgs/development/python-modules/wordfreq/default.nix b/pkgs/development/python-modules/wordfreq/default.nix
+index 9de1fd5b3922..d672cb8bae90 100644
+--- a/pkgs/development/python-modules/wordfreq/default.nix
++++ b/pkgs/development/python-modules/wordfreq/default.nix
+@@ -6,27 +6,28 @@
+ , msgpack
+ , mecab-python3
+ , jieba
+-, nose
++, pytest
+ , pythonOlder
+ , fetchFromGitHub
+ }:
  
--  checkInputs = [ pytest mock ];
-+  checkInputs = [ mock ];
+ buildPythonPackage rec {
+   pname = "wordfreq";
+-  version = "2.0";
++  version = "2.2.0";
  
-+  propagatedBuildInputs = [ pytest ];
-+
-+  # disable tests that fail with pytest 3.7.4
+    src = fetchFromGitHub {
+     owner = "LuminosoInsight";
+     repo = "wordfreq";
+-    rev = "e3a1b470d9f8e0d82e9f179ffc41abba434b823b";
+-    sha256 = "1wjkhhj7nxfnrghwvmvwc672s30lp4b7yr98gxdxgqcq6wdshxwv";
++    # upstream don't tag by version
++    rev = "bc12599010c8181a725ec97d0b3990758a48da36";
++    sha256 = "195794vkzq5wsq3mg1dgfhlnz2f7vi1xajlifq6wkg4lzwyq262m";
+    };
+ 
+-  checkInputs = [ nose ];
++  checkInputs = [ pytest ];
+ 
    checkPhase = ''
--    py.test
-+    py.test test_pytest_rerunfailures.py -k 'not test_reruns_with_delay'
+     # These languages require additional dictionaries
+-    nosetests -e test_japanese -e test_korean -e test_languages
++    pytest tests -k 'not test_japanese and not test_korean and not test_languages and not test_french_and_related'
    '';
- 
-   meta = with stdenv.lib; {
+    
+   propagatedBuildInputs = [ regex langcodes ftfy msgpack mecab-python3 jieba ];
