@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parmetis: init at 4.0.3
-Date: Thu, 13 Sep 2018 18:56:16 +0000
-Message-ID: <46615.c421114691@nixpkgs.nixlore.dev>
-In-Reply-To: <46615@nixpkgs.nixlore.dev>
-References: <46615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papi: init at 5.6.0
+Date: Thu, 13 Sep 2018 19:01:47 +0000
+Message-ID: <46619.c421116329@nixpkgs.nixlore.dev>
+In-Reply-To: <46619@nixpkgs.nixlore.dev>
+References: <46619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46615#issuecomment-421114691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46619#issuecomment-421116329
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46615&attempt_id=f84dc738-019b-4e10-84b4-46370c85ff21)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46619&attempt_id=03ab42fd-01ea-4e85-bdbc-69f5b727abc5)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: parmetis
+Attempted: papi
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking /nix/store/hxplylzp4bc8577g6pajlb6fy4y1siy6-papi-5.6.0/bin/papi_component_avail
+shrinking /nix/store/hxplylzp4bc8577g6pajlb6fy4y1siy6-papi-5.6.0/bin/papi_error_codes
+shrinking /nix/store/hxplylzp4bc8577g6pajlb6fy4y1siy6-papi-5.6.0/lib/libpapi.so.5.6.0.0
+shrinking /nix/store/hxplylzp4bc8577g6pajlb6fy4y1siy6-papi-5.6.0/lib/libpfm.so.4.8.0
+gzipping man pages under /nix/store/hxplylzp4bc8577g6pajlb6fy4y1siy6-papi-5.6.0/share/man/
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/hxplylzp4bc8577g6pajlb6fy4y1siy6-papi-5.6.0/lib  /nix/store/hxplylzp4bc8577g6pajlb6fy4y1siy6-papi-5.6.0/bin
+patching script interpreter paths in /nix/store/hxplylzp4bc8577g6pajlb6fy4y1siy6-papi-5.6.0
+checking for references to /build in /nix/store/hxplylzp4bc8577g6pajlb6fy4y1siy6-papi-5.6.0...
+/nix/store/hxplylzp4bc8577g6pajlb6fy4y1siy6-papi-5.6.0
 ```
