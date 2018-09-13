@@ -1,15 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tamarin-prover: fix ghc 8.4 build
-Date: Thu, 13 Sep 2018 12:12:28 +0000
-Message-ID: <46597.c420984673@nixpkgs.nixlore.dev>
-In-Reply-To: <46597@nixpkgs.nixlore.dev>
-References: <46597@nixpkgs.nixlore.dev>
+Subject: `fetchGit` requires `git` as runtime dependency
+Date: Thu, 13 Sep 2018 13:08:25 +0000
+Message-ID: <46603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46597#issuecomment-420984673
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46603
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported: 3625ce7a44f
+## Issue description
+
+nixos/nix#2419
+
+nix already requires git to build, but it fails to evaluate anything fetchGit without git installed. Maybe git should be a runtime dependency?
+
+
+
+
+### Steps to reproduce
+
+Install nix but not git, use `fetchGit`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46603
