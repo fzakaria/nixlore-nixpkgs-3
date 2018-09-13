@@ -1,15 +1,38 @@
-From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Merge remote-tracking branch 'upstream/master' into HEAD
-Date: Thu, 13 Sep 2018 04:58:23 +0000
-Message-ID: <46592.patch.82cc7fc15037@nixpkgs.nixlore.dev>
-In-Reply-To: <46592@nixpkgs.nixlore.dev>
-References: <46592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: fix `config.allowAliases = false` evaluation
+Date: Thu, 13 Sep 2018 05:23:58 +0000
+Message-ID: <46593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46592/commits/82cc7fc150370581f855cdf5b2744dfcdc944dd9
-X-GitHub-Login: dingxiangfei2009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46593
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 82cc7fc150370581f855cdf5b2744dfcdc944dd9 is a merge and has no patch of its own.]
+###### Motivation for this change
+
+Our configuration options should evaluate!
+
+###### Things done
+
+tested evaluation with
+```
+nix-env -qa woeusb-3.2.2 -f . --attr-path --arg config '{ allowBroken = true; allowUnfree = true; allowAliases = false;}'
+```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46593
+base-commit: 2cfc0bb7ee6200584c89ab46daf04daa9c536e81
