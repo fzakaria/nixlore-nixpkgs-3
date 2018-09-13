@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: x11-ssh-askpass window not sized correctly
-Date: Tue, 17 Apr 2018 07:49:28 +0000
-Message-ID: <23498.closed.1523951368@nixpkgs.nixlore.dev>
-In-Reply-To: <23498@nixpkgs.nixlore.dev>
-References: <23498@nixpkgs.nixlore.dev>
+Subject: Re: unclutter-xfixes does not work on boot
+Date: Thu, 13 Sep 2018 08:24:25 +0000
+Message-ID: <23491.c420925488@nixpkgs.nixlore.dev>
+In-Reply-To: <23491@nixpkgs.nixlore.dev>
+References: <23491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23498
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23491#issuecomment-420925488
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I found a small omission in the module source which seems to cause this, in the pull request I opened.
