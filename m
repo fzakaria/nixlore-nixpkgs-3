@@ -1,15 +1,15 @@
-From: "sterfield" <sterfield@users.noreply.github.com>
+From: "bitmappergit" <bitmappergit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sickrage: init at v2018.07.21-1
-Date: Thu, 13 Sep 2018 17:46:33 +0000
-Message-ID: <46214.closed.1536860793@nixpkgs.nixlore.dev>
-In-Reply-To: <46214@nixpkgs.nixlore.dev>
-References: <46214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dart: 1.24.3 -> 2.0.0
+Date: Thu, 13 Sep 2018 17:53:54 +0000
+Message-ID: <46533.c421095444@nixpkgs.nixlore.dev>
+In-Reply-To: <46533@nixpkgs.nixlore.dev>
+References: <46533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46214
-X-GitHub-Login: sterfield
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46533#issuecomment-421095444
+X-GitHub-Login: bitmappergit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've tested this expression on my system, it functions perfectly.
