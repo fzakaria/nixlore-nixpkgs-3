@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pythonPackages: fix some broken builds
-Date: Thu, 13 Sep 2018 17:20:53 +0000
-Message-ID: <46608.c421085210@nixpkgs.nixlore.dev>
-In-Reply-To: <46608@nixpkgs.nixlore.dev>
-References: <46608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] parmetis: init at 4.0.3
+Date: Thu, 13 Sep 2018 17:22:06 +0000
+Message-ID: <46615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46608#issuecomment-421085210
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46615
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46608&attempt_id=8e5573ba-9de3-4732-bf64-1f0f517462e8)
+###### Motivation for this change
 
-Attempted: python27Packages.flask-pymongo, python36Packages.flask-pymongo, python27Packages.pytest-rerunfailures, python36Packages.pytest-rerunfailures, python36Packages.wordfreq
+Parallel implementation of metis. Useful for petsc package #28368 compilation
 
-Partial log (click to expand)
-```
-tests/test_chinese.py ...                                                [ 25%]
-tests/test_general.py ...............                                    [ 87%]
-tests/test_transliteration.py ...                                        [100%]
+###### Things done
 
-=================== 24 passed, 9 deselected in 18.00 seconds ===================
-/nix/store/9y2w7vzaac69p2s7h0h40w3nn37cswys-python2.7-Flask-PyMongo-2.1.0
-/nix/store/ps35bis0dp7jkp74jy6w390ip16d10w3-python3.6-Flask-PyMongo-2.1.0
-/nix/store/yxzzb4a7kgn119mwz10rs2a80ln6ks3g-python2.7-pytest-rerunfailures-4.1
-/nix/store/rya49ai9wda64ggrmpd7wgp8hhzmmiwf-python3.6-pytest-rerunfailures-4.1
-/nix/store/i96bndj2rlpdw10ic3lgnh3bsdznszcr-python3.6-wordfreq-2.2.0
-```
+parmetis: init at 4.0.3
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46615
+base-commit: ee21f64f6a6c555418905288a5ee2c072531d4f9
