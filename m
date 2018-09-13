@@ -1,73 +1,153 @@
 From: "rembo10" <rembo10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] sickrage: init at v2018.07.21-1
-Date: Thu, 13 Sep 2018 14:23:42 +0000
-Message-ID: <46607.patch.6fb62ac2857e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Add sickbeard module (with SickGear & SickRage)
+Date: Thu, 13 Sep 2018 14:23:43 +0000
+Message-ID: <46607.patch.f1c9d5cf23a4@nixpkgs.nixlore.dev>
 In-Reply-To: <46607@nixpkgs.nixlore.dev>
 References: <46607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46607/commits/6fb62ac2857e03e5722be90e5fe076939b91261a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46607/commits/f1c9d5cf23a40f362338b7aef0af5f5b9829cd0e
 X-GitHub-Login: rembo10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sickbeard/sickrage.nix | 34 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/servers/sickbeard/sickrage.nix
+ nixos/modules/misc/ids.nix                |  4 +-
+ nixos/modules/module-list.nix             |  1 +
+ nixos/modules/services/misc/sickbeard.nix | 92 +++++++++++++++++++++++
+ 3 files changed, 95 insertions(+), 2 deletions(-)
+ create mode 100644 nixos/modules/services/misc/sickbeard.nix
 
-diff --git a/pkgs/servers/sickbeard/sickrage.nix b/pkgs/servers/sickbeard/sickrage.nix
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index aafeb997c326..c7bfb7bf4747 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -289,7 +289,7 @@
+       stanchion = 262;
+       riak-cs = 263;
+       infinoted = 264;
+-      # keystone = 265; # unused, removed 2017-12-13
++      sickbeard = 265;
+       # glance = 266; # unused, removed 2017-12-13
+       couchpotato = 267;
+       gogs = 268;
+@@ -579,7 +579,7 @@
+       stanchion = 262;
+       riak-cs = 263;
+       infinoted = 264;
+-      # keystone = 265; # unused, removed 2017-12-13
++      sickbeard = 265;
+       # glance = 266; # unused, removed 2017-12-13
+       couchpotato = 267;
+       gogs = 268;
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index f51a30aec2e9..58bec536c2ae 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -393,6 +393,7 @@
+   ./services/misc/rogue.nix
+   ./services/misc/serviio.nix
+   ./services/misc/safeeyes.nix
++  ./services/misc/sickbeard.nix
+   ./services/misc/siproxd.nix
+   ./services/misc/snapper.nix
+   ./services/misc/sonarr.nix
+diff --git a/nixos/modules/services/misc/sickbeard.nix b/nixos/modules/services/misc/sickbeard.nix
 new file mode 100644
-index 000000000000..6ee119520b41
+index 000000000000..5cfbbe516ae1
 --- /dev/null
-+++ b/pkgs/servers/sickbeard/sickrage.nix
-@@ -0,0 +1,34 @@
-+{ stdenv, fetchFromGitHub, python2, makeWrapper }:
++++ b/nixos/modules/services/misc/sickbeard.nix
+@@ -0,0 +1,92 @@
++{ config, lib, pkgs, ... }:
 +
-+python2.pkgs.buildPythonApplication rec {
-+  name = "sickrage-${version}";
-+  version = "v2018.07.21-1";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "SickRage";
-+    repo = "SickRage";
-+    rev = "${version}"; 
-+    sha256 = "0lzklpsxqrb73inbv8almnhbnb681pmi44gzc8i4sjwmdksiiif9";
++let
++
++  name = "sickbeard";
++
++  cfg = config.services.sickbeard;
++  sickbeard = cfg.package;
++
++in
++{
++
++  ###### interface
++
++  options = {
++    services.sickbeard = {
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Whether to enable the sickbeard server.";
++      };
++      package = mkOption {
++        type = types.package;
++        default = pkgs.sickbeard;
++        example = literalExample "pkgs.sickrage";
++        description =''
++          Enable <literal>pkgs.sickrage</literal> or <literal>pkgs.sickgear</literal>
++          as an alternative to SickBeard
++        '';
++      };
++      dataDir = mkOption {
++        type = types.path;
++        default = "/var/lib/${name}";
++        description = "Path where to store data files.";
++      };
++      configFile = mkOption {
++        type = types.path;
++        default = "${cfg.dataDir}/config.ini";
++        description = "Path to config file.";
++      };
++      port = mkOption {
++        type = types.ints.u16;
++        default = 8081;
++        description = "Port to bind to.";
++      };
++      user = mkOption {
++        type = types.str;
++        default = name;
++        description = "User to run the service as";
++      };
++      group = mkOption {
++        type = types.str;
++        default = name;
++        description = "Group to run the service as";
++      };
++    };
 +  };
 +
-+  dontBuild = true;
-+  doCheck = false;
 +
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ python2 ];
++  ###### implementation
 +
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp -R {gui,lib,locale,sickbeard,sickrage,SickBeard.py} $out/
++  config = mkIf cfg.enable {
 +
-+    makeWrapper $out/SickBeard.py $out/bin/sickrage
-+  '';
++    users.users = optionalAttrs (cfg.user == name) (singleton {
++      name = name;
++      uid = config.ids.uids.sickbeard;
++      group = cfg.group;
++      description = "sickbeard user";
++      home = cfg.dataDir;
++      createHome = true;
++    });
 +
-+  meta = with stdenv.lib; {
-+    description = "Automatic Video Library Manager for TV Shows";
-+    longDescription = "It watches for new episodes of your favorite shows, and when they are posted it does its magic.";
-+    license     = licenses.gpl3;
-+    homepage    = https://sickrage.github.io;
-+    maintainers = [ "sterfield@gmail.com" ];
++    users.groups = optionalAttrs (cfg.group == name) (singleton {
++      name = name;
++      gid = config.ids.gids.sickbeard;
++    });
++
++    systemd.services.sickbeard = {
++      description = "Sickbeard Server";
++      wantedBy    = [ "multi-user.target" ];
++      after = [ "network.target" ];
++
++      serviceConfig = {
++        User = cfg.user;
++        Group = cfg.group;
++        ExecStart = "${sickbeard}/SickBeard.py --datadir ${cfg.dataDir} --config ${cfg.configFile} --port ${toString cfg.port}";
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 42e64fe2fb46..5f1304af8471 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13529,6 +13529,8 @@ with pkgs;
- 
-   sickgear = callPackage ../servers/sickbeard/sickgear.nix { };
- 
-+  sickrage = callPackage ../servers/sickbeard/sickrage.nix { };
-+
-   sipcmd = callPackage ../applications/networking/sipcmd { };
- 
-   sipwitch = callPackage ../servers/sip/sipwitch { };
