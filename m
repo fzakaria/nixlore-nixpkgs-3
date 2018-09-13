@@ -1,17 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "sterfield" <sterfield@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mako: init at 1.1
-Date: Thu, 13 Sep 2018 17:58:25 +0000
-Message-ID: <46606.r155201366@nixpkgs.nixlore.dev>
-In-Reply-To: <46606@nixpkgs.nixlore.dev>
-References: <46606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Sickbeard/Sickgear/Sickrage: Init and module
+Date: Thu, 13 Sep 2018 17:59:19 +0000
+Message-ID: <46607.c421097203@nixpkgs.nixlore.dev>
+In-Reply-To: <46607@nixpkgs.nixlore.dev>
+References: <46607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46606#pullrequestreview-155201366
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46607#issuecomment-421097203
+X-GitHub-Login: sterfield
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> @sterfield Interesting. Does sickbeard not store download files under the directory specified? How would that work with DynamicUser?
 
-I don't think we should add a new package in a broken state. Should not be merged until non-broken.
+As far as I can remember, no. Sickbeard is storing its db in the `data` path, but download folders are then added after by the user.
