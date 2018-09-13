@@ -1,52 +1,82 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] pythonPackages.distributed: refactor move to fetchPypi
-Date: Thu, 13 Sep 2018 20:53:28 +0000
-Message-ID: <46627.patch.e5cd420e7384@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] pythonPackages.dask-ml: init at 0.10.0
+Date: Thu, 13 Sep 2018 20:53:29 +0000
+Message-ID: <46627.patch.93cdaaa3d4f1@nixpkgs.nixlore.dev>
 In-Reply-To: <46627@nixpkgs.nixlore.dev>
 References: <46627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46627/commits/e5cd420e7384fa936e9786a02201ab400b4dcca3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46627/commits/93cdaaa3d4f198420624495d64ba5b6af01c9e07
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a bug when using git repo in that the package does not get a
-version (shows up as `0+unknown`). Using pypi fixes this issue allows
-allows for auto upgrades.
 ---
- .../python-modules/distributed/default.nix           | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ .../python-modules/dask-ml/default.nix        | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dask-ml/default.nix
 
-diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
-index 987b64439a53..694bc2ce4f94 100644
---- a/pkgs/development/python-modules/distributed/default.nix
-+++ b/pkgs/development/python-modules/distributed/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , buildPythonPackage
--, fetchFromGitHub
+diff --git a/pkgs/development/python-modules/dask-ml/default.nix b/pkgs/development/python-modules/dask-ml/default.nix
+new file mode 100644
+index 000000000000..0f53bcc225df
+--- /dev/null
++++ b/pkgs/development/python-modules/dask-ml/default.nix
+@@ -0,0 +1,43 @@
++{ stdenv
++, buildPythonPackage
 +, fetchPypi
- , pytest
- , pytest-repeat
- , pytest-faulthandler
-@@ -26,14 +26,12 @@
- 
- buildPythonPackage rec {
-   pname = "distributed";
--  version = "1.22.1";
-+  version = "1.23.1";
- 
-   # get full repository need conftest.py to run tests
--  src = fetchFromGitHub {
--    owner = "dask";
--    repo = pname;
--    rev = version;
--    sha256 = "0xvx55rhbhlyys3kjndihwq6y6260qzy9mr3miclh5qddaiw2d5z";
++, dask
++, numpy, toolz # dask[array]
++, numba
++, pandas
++, scikitlearn
++, scipy
++, dask-glm
++, six
++, multipledispatch
++, packaging
++, pytest
++, xgboost
++, tensorflow
++, joblib
++, distributed
++}:
++
++buildPythonPackage rec {
++  version = "0.10.0";
++  pname = "dask-ml";
++
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "9d4693442efe40e05e4304fe6d8174989c6eb4bad1afe70480c98263ef8e1cdb";
-   };
++    sha256 = "4b6ca548c7282c1b6983e696e4bdfa0a2d7b51b168928b9322ea7a4b9a9f20f9";
++  };
++
++  checkInputs = [ pytest xgboost tensorflow joblib distributed ];
++  propagatedBuildInputs = [ dask numpy toolz numba pandas scikitlearn scipy dask-glm six multipledispatch packaging ];
++
++  # dask-ml has some heavy test requirements
++  # and requires some very new packages
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/dask/dask-ml;
++    description = "Scalable Machine Learn with Dask";
++    license = licenses.bsd3;
++    maintainers = [ maintainers.costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4375ab550fde..bedfe6d4a78c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1984,6 +1984,8 @@ in {
  
-   checkInputs = [ pytest pytest-repeat pytest-faulthandler pytest-timeout mock joblib ];
+   dask = callPackage ../development/python-modules/dask { };
+ 
++  dask-ml = callPackage ../development/python-modules/dask-ml { };
++
+   datrie = callPackage ../development/python-modules/datrie { };
+ 
+   heapdict = callPackage ../development/python-modules/heapdict { };
