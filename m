@@ -1,15 +1,19 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 18.09: kubernetes: 1.10.5 -> 1.11.3
-Date: Thu, 13 Sep 2018 17:06:23 +0000
-Message-ID: <46598.merged.1536858383@nixpkgs.nixlore.dev>
-In-Reply-To: <46598@nixpkgs.nixlore.dev>
-References: <46598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.ncm2: init at 2018-09-03
+Date: Thu, 13 Sep 2018 17:13:41 +0000
+Message-ID: <46566.c421082814@nixpkgs.nixlore.dev>
+In-Reply-To: <46566@nixpkgs.nixlore.dev>
+References: <46566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46598
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46566#issuecomment-421082814
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as 43a15a7f559e3f3fdc8380aad261d290423067f7.
+Nice, I always wanted to try that. 
+
+> Should we remove the old plugin?
+
+Upstream repo https://github.com/roxma/nvim-completion-manager is archived and deprecated, but I guess it still works, and removing it may break existing configs. But then we need to remove it someday...  Hope we get a standard deprecation mechanism soon.
