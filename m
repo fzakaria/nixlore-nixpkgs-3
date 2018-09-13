@@ -1,17 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "dustinlacewell" <dustinlacewell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Horizontal lines displayed in Konsole
-Date: Sun, 09 Sep 2018 16:56:58 +0000
-Message-ID: <32889.c419729278@nixpkgs.nixlore.dev>
-In-Reply-To: <32889@nixpkgs.nixlore.dev>
-References: <32889@nixpkgs.nixlore.dev>
+Subject: Re: networkmanagerapplet doesn't find icons as user package
+Date: Thu, 13 Sep 2018 05:43:23 +0000
+Message-ID: <32730.c420890319@nixpkgs.nixlore.dev>
+In-Reply-To: <32730@nixpkgs.nixlore.dev>
+References: <32730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32889#issuecomment-419729278
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32730#issuecomment-420890319
+X-GitHub-Login: dustinlacewell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the reference, to work around this, set Scale to 1 in System settings > Display and monitor > Displays > Scale display, and set `services.xserver.dpi` or System settings > Fonts > Fonts > Force fonts DPI to your real or desired DPI.
+Still seeing this as well
 
-When this DPI is much larger than 100, LibreOffice overscales everything, and the workaround for that is to launch it with DPI set to 96.
+![image](https://user-images.githubusercontent.com/53952/45469164-ffce1380-b6ed-11e8-84b8-13994de47564.png)
