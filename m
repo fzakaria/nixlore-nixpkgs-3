@@ -1,34 +1,34 @@
-From: "haslersn" <haslersn@users.noreply.github.com>
+From: "haslersn" <haslersn@fius.informatik.uni-stuttgart.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mkspiffs: init at 0.2.3
-Date: Thu, 13 Sep 2018 20:27:52 +0000
-Message-ID: <46623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add 'haslersn'
+Date: Thu, 13 Sep 2018 20:27:53 +0000
+Message-ID: <46623.patch.9624b748d1fb@nixpkgs.nixlore.dev>
+In-Reply-To: <46623@nixpkgs.nixlore.dev>
+References: <46623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46623/commits/9624b748d1fb06ff35d21f27c61f392381244c8f
 X-GitHub-Login: haslersn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-There wasn't a derivation for mkspiffs yet, so I made one.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46623
-base-commit: 59be6689faa075ce80a1456439fb387a2befbfcb
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 837c4f46dee2..512439196170 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1610,6 +1610,11 @@
+     github = "hamhut1066";
+     name = "Hamish Hutchings";
+   };
++  haslersn = {
++    email = "haslersn@fius.informatik.uni-stuttgart.de";
++    github = "haslersn";
++    name = "Sebastian Hasler";
++  };
+   havvy = {
+     email = "ryan.havvy@gmail.com";
+     github = "havvy";
