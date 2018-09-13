@@ -1,15 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parmetis: init at 4.0.3
-Date: Thu, 13 Sep 2018 19:11:55 +0000
-Message-ID: <46615.c421119310@nixpkgs.nixlore.dev>
-In-Reply-To: <46615@nixpkgs.nixlore.dev>
-References: <46615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalapack: init at 2.0.2
+Date: Thu, 13 Sep 2018 19:12:23 +0000
+Message-ID: <46610.c421119460@nixpkgs.nixlore.dev>
+In-Reply-To: <46610@nixpkgs.nixlore.dev>
+References: <46610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46615#issuecomment-421119310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46610#issuecomment-421119460
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-license changed in 79d91454693c4f79a754e5ea1946ea549e00c8af
+@GrahamcOfBorg build scalapack
