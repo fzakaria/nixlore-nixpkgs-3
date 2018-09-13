@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sickgear: init at 0.17.5
-Date: Thu, 13 Sep 2018 10:25:26 +0000
-Message-ID: <46538.c420959308@nixpkgs.nixlore.dev>
-In-Reply-To: <46538@nixpkgs.nixlore.dev>
-References: <46538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mark long-failing packages broken for 18.09
+Date: Thu, 13 Sep 2018 10:33:40 +0000
+Message-ID: <46385.c420961335@nixpkgs.nixlore.dev>
+In-Reply-To: <46385@nixpkgs.nixlore.dev>
+References: <46385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46538#issuecomment-420959308
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46385#issuecomment-420961335
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rembo10 Calling the module sickbeard if that is the original software makes sense to me. The biggest thing is just to add the package option so we only need 1 service instead of 2 or 3 identical services.
+`qt56.qtwebengine`: not worth fixing as it is not used anywhere in nixpkgs (the last package depending on it was `leo-editor`, updated to qt511 in #46589). cc maintainer @matthewbauer 
+
+btw I think we should get rid of qt56 altogether...
