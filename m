@@ -1,13 +1,13 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] misc pkgs: Darwin -> Linux cross compilation
-Date: Thu, 13 Sep 2018 20:04:00 +0000
-Message-ID: <46534.rc217515856@nixpkgs.nixlore.dev>
-In-Reply-To: <46534.patch.ab6bbdd5cd2a@nixpkgs.nixlore.dev>
-References: <46534@nixpkgs.nixlore.dev> <46534.patch.ab6bbdd5cd2a@nixpkgs.nixlore.dev>
+Date: Thu, 13 Sep 2018 20:04:31 +0000
+Message-ID: <46534.rc217515989@nixpkgs.nixlore.dev>
+In-Reply-To: <46534.rc217515856@nixpkgs.nixlore.dev>
+References: <46534@nixpkgs.nixlore.dev> <46534.rc217515856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46534#discussion_r217515856
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46534#discussion_r217515989
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # doCheck = !stdenvNoCC.buildPlatform.isDarwin;
 
-What's with this?
+~~I pulled out in https://github.com/NixOS/nixpkgs/pull/46574, let's review there?~~
