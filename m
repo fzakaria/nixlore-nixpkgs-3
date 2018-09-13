@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bat: 0.6.1 -> 0.7.0
-Date: Thu, 13 Sep 2018 10:53:09 +0000
-Message-ID: <46601.c420966716@nixpkgs.nixlore.dev>
+Date: Thu, 13 Sep 2018 10:53:26 +0000
+Message-ID: <46601.c420966782@nixpkgs.nixlore.dev>
 In-Reply-To: <46601@nixpkgs.nixlore.dev>
 References: <46601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46601#issuecomment-420966716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46601#issuecomment-420966782
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46601&attempt_id=1a4d84dc-2b93-434c-b592-edb9658c83d2)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46601&attempt_id=ef41ee5d-5540-4ee9-83f3-71911f0ec48d)
 
 Attempted: bat
 
