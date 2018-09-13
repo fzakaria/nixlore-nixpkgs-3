@@ -1,33 +1,31 @@
-From: "sterfield" <sterfield@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Sickbeard/Sickgear/Sickrage: Init and module
-Date: Thu, 13 Sep 2018 17:43:01 +0000
-Message-ID: <46607.c421091967@nixpkgs.nixlore.dev>
-In-Reply-To: <46607@nixpkgs.nixlore.dev>
-References: <46607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pythonPackages: fix some broken builds
+Date: Thu, 13 Sep 2018 17:43:36 +0000
+Message-ID: <46608.c421092167@nixpkgs.nixlore.dev>
+In-Reply-To: <46608@nixpkgs.nixlore.dev>
+References: <46608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46607#issuecomment-421091967
-X-GitHub-Login: sterfield
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46608#issuecomment-421092167
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey all, 
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46608&attempt_id=d899a7a7-9a11-4af7-b7c3-1667f27f607d)
 
-@rembo10 No worries, I agree with you, it's better to have all similar packages behind the same service. I suppose that, as they are all forks of sickbeard, they work the same.
+Attempted: python27Packages.nilearn, python36Packages.nilearn
 
-However, I don't understand why we don't leverage Systemd's [`dynamicUser`](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#DynamicUser=) and all relative options (`RuntimeDirectory`, `StateDirectory`, etc…).
+Partial log (click to expand)
+```
+nilearn/input_data/nifti_spheres_masker.py     116     92    21%
+nilearn/masking.py                             196     39    80%
+nilearn/signal.py                              169     55    67%
+nilearn/version.py                              25      8    68%
+----------------------------------------------------------------
+TOTAL                                         4009   2433    39%
+----------------------------------------------------------------------
+Ran 161 tests in 6.086s
 
-I did that in my PR (see https://github.com/NixOS/nixpkgs/pull/46340/files#diff-f653b9eaf598496872612beefd0cb752R32).
-
-The beginning of `ids.nix` state that:
-
-> We only add static uids and gids for services where it is not feasible
->to change uids/gids on service start, in example a service with a lot of
-> files.
-
-And I don't think this is the case here.
-
-What do you think ?
-
-EDIT : formating
+OK
+```
