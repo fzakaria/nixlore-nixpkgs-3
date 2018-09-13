@@ -1,36 +1,15 @@
-From: "Simon Lackerbauer" <simon@lackerbauer.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] atlassian-jira: 7.12.0 -> 7.12.1
-Date: Thu, 13 Sep 2018 17:16:15 +0000
-Message-ID: <46614.patch.a431f3e35d68@nixpkgs.nixlore.dev>
-In-Reply-To: <46614@nixpkgs.nixlore.dev>
-References: <46614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pythonPackages: fix some broken builds
+Date: Thu, 13 Sep 2018 17:16:30 +0000
+Message-ID: <46608.c421083786@nixpkgs.nixlore.dev>
+In-Reply-To: <46608@nixpkgs.nixlore.dev>
+References: <46608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46614/commits/a431f3e35d68debdb16537e4563dd290dbe15500
-X-GitHub-Login: ciil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46608#issuecomment-421083786
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/atlassian/jira.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/atlassian/jira.nix b/pkgs/servers/atlassian/jira.nix
-index 1bff3ad379dd..46a78e1c5bd5 100644
---- a/pkgs/servers/atlassian/jira.nix
-+++ b/pkgs/servers/atlassian/jira.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "atlassian-jira-${version}";
--  version = "7.12.0";
-+  version = "7.12.1";
- 
-   src = fetchurl {
-     url = "https://downloads.atlassian.com/software/jira/downloads/atlassian-jira-software-${version}.tar.gz";
--    sha256 = "0kpsgq54xs43rwhg9zwh869jl64ywhb4fcyp5sq1zd19y5cqfnkn";
-+    sha256 = "0qk72dq53kk40m8rz7i3r45cgrka2s1682b8d3kzdmmhclnzbaym";
-   };
- 
-   phases = [ "unpackPhase" "buildPhase" "installPhase" "fixupPhase" ];
+@GrahamcOfBorg build python27Packages.flask-pymongo python36Packages.flask-pymongo  python27Packages.pytest-rerunfailures python36Packages.pytest-rerunfailures python36Packages.wordfreq
