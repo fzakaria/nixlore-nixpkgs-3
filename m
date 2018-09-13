@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libxnd, libndtypes: refactor add support for darwin
-Date: Thu, 13 Sep 2018 19:15:24 +0000
-Message-ID: <46578.c421120413@nixpkgs.nixlore.dev>
-In-Reply-To: <46578@nixpkgs.nixlore.dev>
-References: <46578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalapack: init at 2.0.2
+Date: Thu, 13 Sep 2018 19:18:01 +0000
+Message-ID: <46610.c421121212@nixpkgs.nixlore.dev>
+In-Reply-To: <46610@nixpkgs.nixlore.dev>
+References: <46610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46578#issuecomment-421120413
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46610#issuecomment-421121212
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah it is done for cross on other things to force configure scripts to use the right linker. But then some configure scripts are crazy and have *defaults* like `LD ?= gcc` for this. I've seen a `CCLD` environment variable instead, which is a much better way to use a C compiler for linking but also be independent of`CC`. That is what upstream ought to use.
+So is the license correct here?
