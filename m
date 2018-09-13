@@ -1,15 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-update: fix darwin build
-Date: Thu, 13 Sep 2018 21:37:29 +0000
-Message-ID: <46625.c421161510@nixpkgs.nixlore.dev>
-In-Reply-To: <46625@nixpkgs.nixlore.dev>
-References: <46625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calaos_installer: fix darwin install
+Date: Thu, 13 Sep 2018 21:40:31 +0000
+Message-ID: <46629.merged.1536874831@nixpkgs.nixlore.dev>
+In-Reply-To: <46629@nixpkgs.nixlore.dev>
+References: <46629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46625#issuecomment-421161510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46629
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported: ce1f20f43ce
+Merged into master as 68956555c18d3d41c26f1693c343a421e233559a.
