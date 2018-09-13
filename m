@@ -1,17 +1,27 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NewtonsoftJson: only build Newtonsoft.Json.csproj
-Date: Thu, 13 Sep 2018 21:39:10 +0000
-Message-ID: <46425.c421161927@nixpkgs.nixlore.dev>
-In-Reply-To: <46425@nixpkgs.nixlore.dev>
-References: <46425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] misc pkgs: Darwin -> Linux cross compilation
+Date: Thu, 13 Sep 2018 21:40:05 +0000
+Message-ID: <46534.rc217542925@nixpkgs.nixlore.dev>
+In-Reply-To: <46534.rc217515674@nixpkgs.nixlore.dev>
+References: <46534@nixpkgs.nixlore.dev> <46534.rc217515674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46425#issuecomment-421161927
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46534#discussion_r217542925
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe I wasn't clear enough, let me rephrase:
+> diff --git a/pkgs/development/libraries/elf-header/default.nix b/pkgs/development/libraries/elf-header/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +
+> +  src = null;
+> +
+> +  unpackPhase = "true";
+> +
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
 
-@bobvanderlinden what's your opinion on using c6323844e96af9932330f68293c66cc3c2de02e9 instead of your PR? Do you see any downsides of upgrading? (I'd guess none, but you seem to be more knowledgeable with .NET stuff.)
+Only the unpack phase uses it, which is disabled.
