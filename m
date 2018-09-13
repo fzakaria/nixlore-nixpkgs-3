@@ -1,67 +1,34 @@
-From: "haslersn" <haslersn@fius.informatik.uni-stuttgart.de>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mkspiffs: init at 0.2.3
-Date: Thu, 13 Sep 2018 20:27:54 +0000
-Message-ID: <46623.patch.a72b64bd9974@nixpkgs.nixlore.dev>
-In-Reply-To: <46623@nixpkgs.nixlore.dev>
-References: <46623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libx86emu: 2.0 -> 2.1
+Date: Thu, 13 Sep 2018 20:32:10 +0000
+Message-ID: <46624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46623/commits/a72b64bd9974eb7810eea198e9a6b4b382090803
-X-GitHub-Login: haslersn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46624
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/mkspiffs/default.nix | 27 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/tools/filesystems/mkspiffs/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/filesystems/mkspiffs/default.nix b/pkgs/tools/filesystems/mkspiffs/default.nix
-new file mode 100644
-index 000000000000..96c6342aae7a
---- /dev/null
-+++ b/pkgs/tools/filesystems/mkspiffs/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchgit, git,  }:
-+
-+stdenv.mkDerivation rec {
-+  name = "mkspiffs-${version}";
-+  version = "0.2.3";
-+
-+  src = fetchgit {
-+    url = "https://github.com/igrr/mkspiffs";
-+    rev = version;
-+    deepClone = true;
-+    sha256 = "0lgw8iyz57qc2l9nvn054cpsl3piik4n63gw7bp7rpci03xazi9j";
-+  };
-+
-+  nativeBuildInputs = [ git ];
-+  installPhase = ''
-+    make dist
-+    mkdir -p $out/bin
-+    cp mkspiffs $out/bin
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Tool to build and unpack SPIFFS images";
-+    license = licenses.mit;
-+    homepage = https://github.com/igrr/mkspiffs;
-+    maintainers = with maintainers; [ haslersn ];
-+  };
-+}
-\ No newline at end of file
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e29c2db3577c..e47a93f92afa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1447,6 +1447,8 @@ with pkgs;
- 
-   metabase = callPackage ../servers/metabase { };
- 
-+  mkspiffs = callPackage ../tools/filesystems/mkspiffs { };
-+
-   monetdb = callPackage ../servers/sql/monetdb { };
- 
-   mp3blaster = callPackage ../applications/audio/mp3blaster { };
+This updates libx86emu to 2.1.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46624
+base-commit: 59be6689faa075ce80a1456439fb387a2befbfcb
