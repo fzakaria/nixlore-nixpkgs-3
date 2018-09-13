@@ -1,13 +1,13 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] electron-cash: 3.1.6 -> 3.3.1
-Date: Wed, 12 Sep 2018 17:26:14 +0000
-Message-ID: <43390.rc217120532@nixpkgs.nixlore.dev>
-In-Reply-To: <43390.patch.1004dae35685@nixpkgs.nixlore.dev>
-References: <43390@nixpkgs.nixlore.dev> <43390.patch.1004dae35685@nixpkgs.nixlore.dev>
+Date: Thu, 13 Sep 2018 05:44:24 +0000
+Message-ID: <43390.rc217265421@nixpkgs.nixlore.dev>
+In-Reply-To: <43390.rc217120532@nixpkgs.nixlore.dev>
+References: <43390@nixpkgs.nixlore.dev> <43390.rc217120532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43390#discussion_r217120532
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43390#discussion_r217265421
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    wrapProgram $out/bin/electron-cash \
 > +      --prefix QT_PLUGIN_PATH : ${qtbase}/lib/qt-5.${lib.versions.minor qtbase.version}/plugins
 
-While this may make the applications work, this is something that will need to be cleaned up after an actual fix is built into nixpkgs, such as #44047. (Nothing to do, just remarking; this will cross-reference in the PR.)
+Yes it was meant to be a temporary fix
