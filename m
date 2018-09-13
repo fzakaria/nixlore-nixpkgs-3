@@ -1,23 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix `config.allowAliases = false` evaluation
-Date: Thu, 13 Sep 2018 11:10:51 +0000
-Message-ID: <46593.rc217345124@nixpkgs.nixlore.dev>
-In-Reply-To: <46593.patch.f91a79ecc86c@nixpkgs.nixlore.dev>
-References: <46593@nixpkgs.nixlore.dev> <46593.patch.f91a79ecc86c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.zodb: fix tests
+Date: Thu, 13 Sep 2018 11:39:13 +0000
+Message-ID: <46602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46593#discussion_r217345124
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46602
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-> @@ -309,7 +309,7 @@ self = generated // (with generated; {
->      '';
->    });
->  
-> -  yankring = yankring.overrideAttrs(old: {
-> +  YankRing-vim = YankRing-vim.overrideAttrs(old: {
+###### Motivation for this change
 
-Do you have an idea how to rewrite this so it would fail to evaluate also when `allowAliases` has its default value? Otherwise we will see this also in future.
+ZHF #45960 
+
+Tests failed after `persistent` was updated to 4.4. Apply an upstream patch to fix them.
+This should also fix `vulnix`.
+
+###### Things done
+
+- [x] built in a sandbox on NixOS x64_64-linux
+- [x] passes nix-review
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46602
+base-commit: da7990eb5a8d5e5c6ccdf922ef963c0752947ac9
