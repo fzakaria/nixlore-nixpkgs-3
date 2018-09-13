@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] Updating and adding all dependencies of future openstack sdk modules pull request
-Date: Thu, 13 Sep 2018 16:28:21 +0000
-Message-ID: <46531.c421068720@nixpkgs.nixlore.dev>
-In-Reply-To: <46531@nixpkgs.nixlore.dev>
-References: <46531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/initrd: Add thin-provisioning-tools binaries
+Date: Thu, 13 Sep 2018 17:02:42 +0000
+Message-ID: <46541.c421079266@nixpkgs.nixlore.dev>
+In-Reply-To: <46541@nixpkgs.nixlore.dev>
+References: <46541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46531#issuecomment-421068720
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46541#issuecomment-421079266
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@costrouc add those that you think are useful and good to have and that you think you can and want to maintain.
+I only see limited values in making it optional but disabled by default. Most people will keep it then also they do not ever need it. Is it not possible to detect if mdadm or lvm are actually needed?
