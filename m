@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser-bundle-bin 8.0 crashes when attempting to save a page/image (GLib-GIO-ERROR)
-Date: Thu, 13 Sep 2018 15:48:45 +0000
-Message-ID: <46587.c421055616@nixpkgs.nixlore.dev>
-In-Reply-To: <46587@nixpkgs.nixlore.dev>
-References: <46587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.zodb: fix tests
+Date: Thu, 13 Sep 2018 15:55:04 +0000
+Message-ID: <46602.merged.1536854104@nixpkgs.nixlore.dev>
+In-Reply-To: <46602@nixpkgs.nixlore.dev>
+References: <46602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46587#issuecomment-421055616
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46602
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-5710ee3befcb9c707189d835bb23fb971f81dcf4 fixes the problem on my end.
+Merged into master as 80d7a4c87281b4fb41105e4bd22d4d600fdbf153.
