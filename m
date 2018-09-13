@@ -1,34 +1,51 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdftag: 1.0.4 -> 1.0.5
-Date: Thu, 13 Sep 2018 22:49:40 +0000
-Message-ID: <46633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdftag: 1.0.4 -> 1.0.5
+Date: Thu, 13 Sep 2018 22:49:41 +0000
+Message-ID: <46633.patch.99eb98403dcf@nixpkgs.nixlore.dev>
+In-Reply-To: <46633@nixpkgs.nixlore.dev>
+References: <46633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46633/commits/99eb98403dcfc05f2b328601cbe00be453a99a8c
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release that removes hard coded path and unnecessary license install, also see https://github.com/NixOS/nixpkgs/pull/45666
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/graphics/pdftag/default.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46633
-base-commit: 2ff2b89fdfa88fdf2880e609388f99026c1a1b5d
+diff --git a/pkgs/tools/graphics/pdftag/default.nix b/pkgs/tools/graphics/pdftag/default.nix
+index 6f492a3ccc5d..8428480ca037 100644
+--- a/pkgs/tools/graphics/pdftag/default.nix
++++ b/pkgs/tools/graphics/pdftag/default.nix
+@@ -4,23 +4,17 @@
+ stdenv.mkDerivation rec {
+   pname = "pdftag";
+   name = "${pname}-${version}";
+-  version = "1.0.4";
++  version = "1.0.5";
+ 
+   src = fetchFromGitHub {
+     owner = "arrufat";
+     repo = pname;
+-    rev = version;
+-    sha256 = "17zk42h0n33b4p8fqlq2riqwcdi8y9m5n0ccydnk6a4x8rli97b3";
++    rev = "v${version}";
++    sha256 = "1paj8hs27akzsivn01a30fl3zx5gfn1h89wxg2m72fd806hk0hql";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig meson ninja wrapGAppsHook ];
+-  buildInputs = [ gtk3 poppler vala ];
+-
+-  patchPhase = ''substituteInPlace meson.build \
+-    --replace "install_dir: '/usr" "install_dir: '$out"
+-  '';
+-
+-  preInstall = "mkdir -p $out/share/licenses/${pname}";
++  nativeBuildInputs = [ pkgconfig meson ninja wrapGAppsHook vala ];
++  buildInputs = [ gtk3 poppler ];
+ 
+   meta = with stdenv.lib; {
+     description = "Edit metadata found in PDFs";
