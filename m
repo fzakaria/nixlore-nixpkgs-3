@@ -1,71 +1,69 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] pythonPackages.slicerator: init at 0.9.8
-Date: Thu, 13 Sep 2018 20:53:33 +0000
-Message-ID: <46627.patch.ce4b7154ac5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] pythonPackages.dask-image: init at 0.1.1
+Date: Thu, 13 Sep 2018 20:53:34 +0000
+Message-ID: <46627.patch.72bd196b895a@nixpkgs.nixlore.dev>
 In-Reply-To: <46627@nixpkgs.nixlore.dev>
 References: <46627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46627/commits/ce4b7154ac5b91157243fe78eb4ff29a00705338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46627/commits/72bd196b895ae65c543c454d52fa034dd95b43e5
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/slicerator/default.nix     | 32 +++++++++++++++++++
+ .../python-modules/dask-image/default.nix     | 30 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/slicerator/default.nix
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dask-image/default.nix
 
-diff --git a/pkgs/development/python-modules/slicerator/default.nix b/pkgs/development/python-modules/slicerator/default.nix
+diff --git a/pkgs/development/python-modules/dask-image/default.nix b/pkgs/development/python-modules/dask-image/default.nix
 new file mode 100644
-index 000000000000..6af7fafdddf8
+index 000000000000..15a13b2ff714
 --- /dev/null
-+++ b/pkgs/development/python-modules/slicerator/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/dask-image/default.nix
+@@ -0,0 +1,30 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, python
-+, six
++, dask
++, numpy, toolz # dask[array]
++, scipy
++, pims
++, pytest
++, scikitimage
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.9.8";
-+  pname = "slicerator";
++  version = "0.1.1";
++  pname = "dask-image";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "b91dd76a415fd8872185cbd6fbf1922fe174359053d4694983fc719e4a0f5667";
++    sha256 = "e6294ac577a8fc0abec2b97a2c42d404f599feac61d6899bdf1bf2b7cfb0e015";
 +  };
 +
-+  propagatedBuildInputs = [ six ];
-+
-+  checkPhase = ''
-+    ${python.interpreter} run_tests.py
-+  '';
-+
-+  # run_tests.py not packaged with pypi release
-+  doCheck = false;
++  checkInputs = [ pytest scikitimage ];
++  propagatedBuildInputs = [ dask numpy toolz scipy pims ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://github.com/soft-matter/slicerator;
-+    description = "A lazy-loading, fancy-sliceable iterable";
++    homepage = https://github.com/dask/dask-image;
++    description = "Distributed image processing";
 +    license = licenses.bsdOriginal;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4a4211e7f597..d32b42c19508 100644
+index d32b42c19508..2f14c295c8d5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -568,6 +568,8 @@ in {
+@@ -1990,6 +1990,8 @@ in {
  
-   slackclient = callPackage ../development/python-modules/slackclient { };
+   dask-glm = callPackage ../development/python-modules/dask-glm { };
  
-+  slicerator = callPackage ../development/python-modules/slicerator { };
++  dask-image = callPackage ../development/python-modules/dask-image { };
 +
-   spglib = callPackage ../development/python-modules/spglib { };
+   dask-jobqueue = callPackage ../development/python-modules/dask-jobqueue { };
  
-   statistics = callPackage ../development/python-modules/statistics { };
+   dask-ml = callPackage ../development/python-modules/dask-ml { };
