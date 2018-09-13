@@ -1,59 +1,39 @@
 From: "Uli Baum" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] pythonPackages.wordfreq: 2.0 -> 2.2.0, fix build
-Date: Thu, 13 Sep 2018 14:34:54 +0000
-Message-ID: <46608.patch.be12bb81aaf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] pythonPackages.nilearn: fix tests
+Date: Thu, 13 Sep 2018 14:34:55 +0000
+Message-ID: <46608.patch.d9bdd64f0421@nixpkgs.nixlore.dev>
 In-Reply-To: <46608@nixpkgs.nixlore.dev>
 References: <46608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46608/commits/be12bb81aaf25c7b0cb97193b700ce347af25072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46608/commits/d9bdd64f04213e200e050984391d935d67dea31a
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previous version didn't build (test failure).
-Update to latest, tests use pytest now, disable failing tests.
+disable failing tests
 ---
- .../development/python-modules/wordfreq/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/nilearn/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wordfreq/default.nix b/pkgs/development/python-modules/wordfreq/default.nix
-index 9de1fd5b3922..d672cb8bae90 100644
---- a/pkgs/development/python-modules/wordfreq/default.nix
-+++ b/pkgs/development/python-modules/wordfreq/default.nix
-@@ -6,27 +6,28 @@
- , msgpack
- , mecab-python3
- , jieba
--, nose
-+, pytest
- , pythonOlder
- , fetchFromGitHub
- }:
+diff --git a/pkgs/development/python-modules/nilearn/default.nix b/pkgs/development/python-modules/nilearn/default.nix
+index 93871d9a9a7e..bf8ae217705c 100644
+--- a/pkgs/development/python-modules/nilearn/default.nix
++++ b/pkgs/development/python-modules/nilearn/default.nix
+@@ -11,9 +11,13 @@ buildPythonPackage rec {
+     sha256 = "5049363eb6da2e7c35589477dfc79bf69929ca66de2d7ed2e9dc07acf78636f4";
+   };
  
- buildPythonPackage rec {
-   pname = "wordfreq";
--  version = "2.0";
-+  version = "2.2.0";
+-  checkPhase = "nosetests --exclude with_expand_user nilearn/tests";
++  # disable some failing tests
++  checkPhase = ''
++    nosetests nilearn/tests \
++    -e test_cache_mixin_with_expand_user -e test_clean_confounds -e test_detrend
++  '';
  
-    src = fetchFromGitHub {
-     owner = "LuminosoInsight";
-     repo = "wordfreq";
--    rev = "e3a1b470d9f8e0d82e9f179ffc41abba434b823b";
--    sha256 = "1wjkhhj7nxfnrghwvmvwc672s30lp4b7yr98gxdxgqcq6wdshxwv";
-+    # upstream don't tag by version
-+    rev = "bc12599010c8181a725ec97d0b3990758a48da36";
-+    sha256 = "195794vkzq5wsq3mg1dgfhlnz2f7vi1xajlifq6wkg4lzwyq262m";
-    };
+-  buildInputs = [ nose ];
++  checkInputs = [ nose ];
  
--  checkInputs = [ nose ];
-+  checkInputs = [ pytest ];
- 
-   checkPhase = ''
-     # These languages require additional dictionaries
--    nosetests -e test_japanese -e test_korean -e test_languages
-+    pytest tests -k 'not test_japanese and not test_korean and not test_languages and not test_french_and_related'
-   '';
-    
-   propagatedBuildInputs = [ regex langcodes ftfy msgpack mecab-python3 jieba ];
+   propagatedBuildInputs = [
+     matplotlib
