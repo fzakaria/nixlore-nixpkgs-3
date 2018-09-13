@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leo-editor: 5.6 -> 5.7.3, fix build
-Date: Thu, 13 Sep 2018 01:12:14 +0000
-Message-ID: <46589.c420849241@nixpkgs.nixlore.dev>
-In-Reply-To: <46589@nixpkgs.nixlore.dev>
-References: <46589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glava: 1.4.5 -> 1.5.1
+Date: Thu, 13 Sep 2018 01:41:20 +0000
+Message-ID: <46590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46589#issuecomment-420849241
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46590
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46589&attempt_id=4b8d0bff-6abf-4bce-abbb-c15d28a24d98)
+###### Motivation for this change
 
-Attempted: leo-editor
+###### Things done
 
-Partial log (click to expand)
-```
-[ 68%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/__/__/DerivedSources/WebCore/JSIDBTransaction.cpp.o
-[ 68%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/__/__/DerivedSources/WebCore/JSIDBVersionChangeEvent.cpp.o
-[ 68%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/__/__/DerivedSources/WebCore/JSWorkerGlobalScopeIndexedDatabase.cpp.o
-[ 68%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/__/__/DerivedSources/WebCore/JSUIRequestEvent.cpp.o
-[ 68%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/__/__/DerivedSources/WebCore/JSMediaControlsHost.cpp.o
-[ 68%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/__/__/DerivedSources/WebCore/JSHTMLMediaElementMediaSession.cpp.o
-building of '/nix/store/w2mi5hdppz7wn93gc066x6ddclfpdwxa-qtwebkit-5.212-alpha-01-26-2018.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/s4v9hgwl1q8hggrpyajlkphdnk3b990z-python3.6-PyQt-5.10.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/kvili59wgk7ryshx2iv6zlgpn9fws3db-leo-editor-5.7.3.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/kvili59wgk7ryshx2iv6zlgpn9fws3db-leo-editor-5.7.3.drv' failed
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46590
+base-commit: 68b7de9e2e265fcec9255c729fcb152e7c71227c
