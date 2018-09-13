@@ -1,12 +1,12 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Sickbeard/Sickgear/Sickrage: Init and module
-Date: Thu, 13 Sep 2018 15:06:28 +0000
-Message-ID: <46607.rc217420684@nixpkgs.nixlore.dev>
+Date: Thu, 13 Sep 2018 15:06:43 +0000
+Message-ID: <46607.rc217420776@nixpkgs.nixlore.dev>
 In-Reply-To: <46607.r155127334@nixpkgs.nixlore.dev>
 References: <46607@nixpkgs.nixlore.dev> <46607.r155127334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46607#discussion_r217420684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46607#discussion_r217420776
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,79 @@
 > [...]
 > +
-> +  ###### implementation
-> +
 > +  config = mkIf cfg.enable {
 > +
 > +    users.users.sickbeard = {
 > +          uid = config.ids.uids.sickbeard;
 > +          group = "sickbeard";
+> +          description = "sickbeard user";
+> +          home = "/var/lib/sickbeard/";
 
-Should be group instead of "sickgear".
+Should be dataDir.
