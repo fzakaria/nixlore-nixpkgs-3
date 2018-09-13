@@ -1,58 +1,38 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "outergod" <outergod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] NetworkManager: fix VPN service source locations
-Date: Thu, 13 Sep 2018 16:13:10 +0000
-Message-ID: <46611.patch.c7754c1b4dac@nixpkgs.nixlore.dev>
-In-Reply-To: <46611@nixpkgs.nixlore.dev>
-References: <46611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nix-selinux-policy: init at 1.0
+Date: Thu, 13 Sep 2018 16:16:57 +0000
+Message-ID: <46612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46611/commits/c7754c1b4dac4db37c15982dd1b4bde928ec3d30
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46612
+X-GitHub-Login: outergod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These have all moved to lib/NetworkManager/VPN in the plugin build
-outputs rather than etc/NetworkManager/VPN.  This fixes the symlinks
-so NetworkManager can find its vpn plugins again.
----
- .../modules/services/networking/networkmanager.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-index d5af4648e8f9..2d76e0676b24 100644
---- a/nixos/modules/services/networking/networkmanager.nix
-+++ b/nixos/modules/services/networking/networkmanager.nix
-@@ -406,25 +406,25 @@ in {
-       { source = configFile;
-         target = "NetworkManager/NetworkManager.conf";
-       }
--      { source = "${networkmanager-openvpn}/etc/NetworkManager/VPN/nm-openvpn-service.name";
-+      { source = "${networkmanager-openvpn}/lib/NetworkManager/VPN/nm-openvpn-service.name";
-         target = "NetworkManager/VPN/nm-openvpn-service.name";
-       }
--      { source = "${networkmanager-vpnc}/etc/NetworkManager/VPN/nm-vpnc-service.name";
-+      { source = "${networkmanager-vpnc}/lib/NetworkManager/VPN/nm-vpnc-service.name";
-         target = "NetworkManager/VPN/nm-vpnc-service.name";
-       }
--      { source = "${networkmanager-openconnect}/etc/NetworkManager/VPN/nm-openconnect-service.name";
-+      { source = "${networkmanager-openconnect}/lib/NetworkManager/VPN/nm-openconnect-service.name";
-         target = "NetworkManager/VPN/nm-openconnect-service.name";
-       }
--      { source = "${networkmanager-fortisslvpn}/etc/NetworkManager/VPN/nm-fortisslvpn-service.name";
-+      { source = "${networkmanager-fortisslvpn}/lib/NetworkManager/VPN/nm-fortisslvpn-service.name";
-         target = "NetworkManager/VPN/nm-fortisslvpn-service.name";
-       }
--      { source = "${networkmanager-l2tp}/etc/NetworkManager/VPN/nm-l2tp-service.name";
-+      { source = "${networkmanager-l2tp}/lib/NetworkManager/VPN/nm-l2tp-service.name";
-         target = "NetworkManager/VPN/nm-l2tp-service.name";
-       }
--      { source = "${networkmanager_strongswan}/etc/NetworkManager/VPN/nm-strongswan-service.name";
-+      { source = "${networkmanager_strongswan}/lib/NetworkManager/VPN/nm-strongswan-service.name";
-         target = "NetworkManager/VPN/nm-strongswan-service.name";
-       }
--      { source = "${networkmanager-iodine}/etc/NetworkManager/VPN/nm-iodine-service.name";
-+      { source = "${networkmanager-iodine}/lib/NetworkManager/VPN/nm-iodine-service.name";
-         target = "NetworkManager/VPN/nm-iodine-service.name";
-       }
-     ] ++ optional (cfg.appendNameservers == [] || cfg.insertNameservers == [])
+This basic SELinux policy for files in `/nix` is required to support running Nix in multi-user mode on SELinux-enabled systems.
+
+To test the output of this derivation, run `semodule -i result/nix.pp` after building and `restorecon -v` on files in `/nix` to verify that the contexts defined in `nix.fc` are applied.
+
+Required to fix https://github.com/NixOS/nix/issues/2374.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46612
+base-commit: b97ebadd02df4932cbbffd06c443ee569ce01798
