@@ -1,67 +1,32 @@
-From: "haslersn" <haslersn@fius.informatik.uni-stuttgart.de>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] any-nix-shell: init at 1.0.0
-Date: Thu, 13 Sep 2018 22:28:26 +0000
-Message-ID: <46630.patch.81a2bdd4365d@nixpkgs.nixlore.dev>
-In-Reply-To: <46630@nixpkgs.nixlore.dev>
-References: <46630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] charles: 4.2.6 -> 4.2.7
+Date: Thu, 13 Sep 2018 22:29:12 +0000
+Message-ID: <46631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46630/commits/81a2bdd4365d03cec24703647d4decfaf08a3e33
-X-GitHub-Login: haslersn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46631
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/any-nix-shell/default.nix | 27 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/shells/any-nix-shell/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/shells/any-nix-shell/default.nix b/pkgs/shells/any-nix-shell/default.nix
-new file mode 100644
-index 000000000000..22d9738e5dd1
---- /dev/null
-+++ b/pkgs/shells/any-nix-shell/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchFromGitHub, makeWrapper }:
-+
-+stdenv.mkDerivation rec {
-+  name = "any-nix-shell-${version}";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "haslersn";
-+    repo = "any-nix-shell";
-+    rev = "v${version}";
-+    sha256 = "1fb4c2xkvk3hwy6km02h7j6wsmpachi66n286p2grzgk5k88pijr";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp -r bin $out
-+    wrapProgram $out/bin/any-nix-shell --prefix PATH ":" $out/bin
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "fish and zsh support for nix-shell";
-+    license = licenses.mit;
-+    homepage = https://github.com/haslersn/any-nix-shell;
-+    maintainers = with maintainers; [ haslersn ];
-+  };
-+}
-\ No newline at end of file
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e29c2db3577c..7c066fedcd8f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6243,6 +6243,8 @@ with pkgs;
-   runtimeShell = "${runtimeShellPackage}${runtimeShellPackage.shellPath}";
-   runtimeShellPackage = bash;
- 
-+  any-nix-shell = callPackage ../shells/any-nix-shell { };
-+
-   bash = lowPrio (callPackage ../shells/bash/4.4.nix { });
- 
-   # WARNING: this attribute is used by nix-shell so it shouldn't be removed/renamed
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46631
+base-commit: 2ff2b89fdfa88fdf2880e609388f99026c1a1b5d
