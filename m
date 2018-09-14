@@ -1,18 +1,19 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quantum-espresso, siesta init packages for density functional theory calculations
-Date: Fri, 14 Sep 2018 19:22:46 +0000
-Message-ID: <46583.c421459589@nixpkgs.nixlore.dev>
-In-Reply-To: <46583@nixpkgs.nixlore.dev>
-References: <46583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: 1.27 -> 1.29
+Date: Fri, 14 Sep 2018 19:33:18 +0000
+Message-ID: <46647.r155633164@nixpkgs.nixlore.dev>
+In-Reply-To: <46647@nixpkgs.nixlore.dev>
+References: <46647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46583#issuecomment-421459589
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46647#pullrequestreview-155633164
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@markuskowa I have addressed the issues you stated above.
+Approved.
 
-   - set platform to x86_64 linux only
-   - changes function arguments into nicer grouping
+I works on aarch64-linux and x86_64-linux.
+
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
