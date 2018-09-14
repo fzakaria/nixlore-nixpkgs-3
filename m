@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustc: 1.27 -> 1.29
-Date: Fri, 14 Sep 2018 19:40:06 +0000
-Message-ID: <46647.rc217821632@nixpkgs.nixlore.dev>
+Date: Fri, 14 Sep 2018 19:46:02 +0000
+Message-ID: <46647.rc217823085@nixpkgs.nixlore.dev>
 In-Reply-To: <46647.rc217716329@nixpkgs.nixlore.dev>
 References: <46647@nixpkgs.nixlore.dev> <46647.rc217716329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46647#discussion_r217821632
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46647#discussion_r217823085
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    find src/test/debuginfo -type f -execdir grep -q ignore-gdb-version '{}' \; -print -delete
 > +    rm src/test/debuginfo/{borrowed-c-style-enum.rs,c-style-enum-in-composite.rs,gdb-pretty-struct-and-enums-pre-gdb-7-7.rs,generic-enum-with-different-disr-sizes.rs}
 
-Ah yes, he tried to enable them, but hit another roadblock.
+@symphorien Do you still have the error, or was it something useless?
