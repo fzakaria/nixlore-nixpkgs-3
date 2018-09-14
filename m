@@ -1,21 +1,52 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.28_=E2=86=92_3.30?=
-Date: Fri, 14 Sep 2018 07:58:39 +0000
-Message-ID: <45950.c421264674@nixpkgs.nixlore.dev>
-In-Reply-To: <45950@nixpkgs.nixlore.dev>
-References: <45950@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build pytorch
+Date: Fri, 14 Sep 2018 07:59:23 +0000
+Message-ID: <46032.c421264848@nixpkgs.nixlore.dev>
+In-Reply-To: <46032@nixpkgs.nixlore.dev>
+References: <46032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45950#issuecomment-421264674
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46032#issuecomment-421264848
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, now for some runtime errors :laughing:
+@akamaus
+Here is the complete log:
+[pytorch.log](https://github.com/NixOS/nixpkgs/files/2382455/pytorch.log)
 
-gnome-session fails to find `gio-launch-desktop` from `glib.dev`. Wrapping gnome-session with `${glib.dev}/bin` lets us launch gdm and then gnome-shell.
+And the shell.nix file:
+```
+{ bootstrap ? import <nixpkgs> {} }:
+let 
+    pkgs_source = bootstrap.fetchFromGitHub 
+        owner = "akamaus";
+        repo = "nixpkgs";
+        rev = "master-pytorch-fix";
+        sha256 = "1a12d4lzbs4f7rphc1zkjsmz4iv4ldazrf5jhmjby92pn05mqs79";
+      };
+    overlays = [];
+    config = {
+      allowUnfree = true;
+      cudaSupport = true;
+    };
+    pkgs = import pkgs_source {inherit overlays; inherit config;};
+    py = pkgs.python3.buildEnv.override {
+      extraLibs =  with pkgs.python3Packages;
+        [
+         pytorch
+        ];
+      ignoreCollisions = true;};
+in
+  pkgs.stdenv.mkDerivation {
+    name = "sh-env";
+    buildInputs = [py];
+    shellHook = ''
+      export LANG=en_US.UTF-8
+      export PYTHONIOENCODING=UTF-8
+    '';
+  }
 
-It looks like it's glib itself that calls `gio-launch-desktop`: https://gitlab.gnome.org/GNOME/glib/blob/master/gio/gdesktopappinfo.c#L2728 (running `rg gio-launch-desktop --text` on the closure of the VM returned only the .../lib/libgio-2.0.so.0.5800.0). So that's probably the correct place to patch as Glib should know how to refer to itself.
-
-https://github.com/NixOS/nixpkgs/pull/38486 have landed in staging, but `gio-launch-desktop` is still in `dev` so that shouldn't really affect us.
+```
+I suppose that I am doing something wrong, but I can't figure out what.
