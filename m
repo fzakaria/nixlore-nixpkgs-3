@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "PsyanticY" <PsyanticY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geis: fix build
-Date: Fri, 14 Sep 2018 17:46:03 +0000
-Message-ID: <46663.c421433942@nixpkgs.nixlore.dev>
-In-Reply-To: <46663@nixpkgs.nixlore.dev>
-References: <46663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.fuse: 0.2.1 -> 0.3.1 | refactor | python3 support
+Date: Fri, 14 Sep 2018 17:48:39 +0000
+Message-ID: <46665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46663#issuecomment-421433942
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46665
+X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46663&attempt_id=77771ce3-f109-4b05-a4a4-900236527bc4)
+###### Motivation for this change
 
-Attempted: geis
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking /nix/store/m4fbscdwxs2mhy0z2yvn9mj6cxy5372b-geis-2.2.17/lib/python3.6/site-packages/_geis_bindings.so
-shrinking /nix/store/m4fbscdwxs2mhy0z2yvn9mj6cxy5372b-geis-2.2.17/lib/libgeis.so.1.3.0
-gzipping man pages under /nix/store/m4fbscdwxs2mhy0z2yvn9mj6cxy5372b-geis-2.2.17/share/man/
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/m4fbscdwxs2mhy0z2yvn9mj6cxy5372b-geis-2.2.17/lib  /nix/store/m4fbscdwxs2mhy0z2yvn9mj6cxy5372b-geis-2.2.17/bin
-patching script interpreter paths in /nix/store/m4fbscdwxs2mhy0z2yvn9mj6cxy5372b-geis-2.2.17
-/nix/store/m4fbscdwxs2mhy0z2yvn9mj6cxy5372b-geis-2.2.17/bin/.geisview-wrapped: interpreter directive changed from "/usr/bin/python3" to "/nix/store/hy65mn4wjswqih75gfr6g4q3xgqdm325-python3-3.6.6/bin/python3"
-/nix/store/m4fbscdwxs2mhy0z2yvn9mj6cxy5372b-geis-2.2.17/bin/.pygeis-wrapped: interpreter directive changed from "/usr/bin/python3" to "/nix/store/hy65mn4wjswqih75gfr6g4q3xgqdm325-python3-3.6.6/bin/python3"
-checking for references to /build in /nix/store/m4fbscdwxs2mhy0z2yvn9mj6cxy5372b-geis-2.2.17...
-/nix/store/m4fbscdwxs2mhy0z2yvn9mj6cxy5372b-geis-2.2.17
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46665
+base-commit: 3c57887f64cfa9c8e1eca8979a587566fd4eec25
