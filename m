@@ -1,19 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-vm-tools: /etc/os-release is too large
-Date: Fri, 14 Sep 2018 14:26:40 +0000
-Message-ID: <46527.c421375541@nixpkgs.nixlore.dev>
-In-Reply-To: <46527@nixpkgs.nixlore.dev>
-References: <46527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] misc pkgs: Darwin -> Linux cross compilation
+Date: Fri, 14 Sep 2018 14:59:44 +0000
+Message-ID: <46534.c421386217@nixpkgs.nixlore.dev>
+In-Reply-To: <46534@nixpkgs.nixlore.dev>
+References: <46534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46527#issuecomment-421375541
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46534#issuecomment-421386217
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My /var/log/vmware-vmsvc.log file is littered with the same errors as yours, but the vmware service is still running. I'll note I don't have any shared folders.
-
-> systemctl status vmware.service
-> vmware.service - VMWare Guest Service
-> Active: active (running) since Thu 2018-09-06 12:37:51 EDT; 1 weeks 0 days ago
+That looks like glibc's RPATH is being set. https://github.com/NixOS/nixpkgs/blob/92a047a6c4d46a222e9c323ea85882d0a7a13af8/pkgs/development/libraries/glibc/default.nix#L15-L24 is supposed to prevent this.
