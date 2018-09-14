@@ -1,15 +1,31 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_rpi: add support for 64-bit Raspberry Pi 3
-Date: Fri, 14 Sep 2018 16:28:22 +0000
-Message-ID: <46653.c421412735@nixpkgs.nixlore.dev>
-In-Reply-To: <46653@nixpkgs.nixlore.dev>
-References: <46653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CodiMD: init at 1.2.0, add module & test
+Date: Fri, 14 Sep 2018 16:31:12 +0000
+Message-ID: <46655.c421413565@nixpkgs.nixlore.dev>
+In-Reply-To: <46655@nixpkgs.nixlore.dev>
+References: <46655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46653#issuecomment-421412735
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46655#issuecomment-421413565
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @dezgeg
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46655&attempt_id=f6b96cce-fd1b-4921-8830-501e11fa415e)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: codimd
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
