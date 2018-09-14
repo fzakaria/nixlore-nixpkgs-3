@@ -1,15 +1,15 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "kliu128" <kliu128@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quantum-espresso, siesta init packages for density functional theory calculations
-Date: Fri, 14 Sep 2018 20:19:18 +0000
-Message-ID: <46583.c421473373@nixpkgs.nixlore.dev>
-In-Reply-To: <46583@nixpkgs.nixlore.dev>
-References: <46583@nixpkgs.nixlore.dev>
+Subject: Re: Flash player download is broken (404s) again
+Date: Fri, 14 Sep 2018 20:26:41 +0000
+Message-ID: <46591.c421475068@nixpkgs.nixlore.dev>
+In-Reply-To: <46591@nixpkgs.nixlore.dev>
+References: <46591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46583#issuecomment-421473373
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46591#issuecomment-421475068
+X-GitHub-Login: kliu128
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I don't have enough memory for that... thanks for showing how it can be done!
+Can confirm that it solves the problem. Thanks!
