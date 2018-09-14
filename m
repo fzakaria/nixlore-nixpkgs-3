@@ -1,74 +1,87 @@
 From: "geistesk" <github.jyf300hj@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] walabot-sdk: init at 1.0.34
-Date: Fri, 14 Sep 2018 16:00:25 +0000
-Message-ID: <46654.patch.9d3044993963@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/walabot: create module
+Date: Fri, 14 Sep 2018 16:00:26 +0000
+Message-ID: <46654.patch.8ef03373511b@nixpkgs.nixlore.dev>
 In-Reply-To: <46654@nixpkgs.nixlore.dev>
 References: <46654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46654/commits/9d30449939634d163d164aceb8423340d596e4f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46654/commits/8ef03373511ba78273aad01a0cdc591c185f491a
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This module creates both the database needed for the SDK packaged as
+walabot-sdk in the /var/lib/walabot directory and the udev rules for the
+"Walabot Makers" device.
 ---
- .../libraries/walabot-sdk/default.nix         | 35 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/libraries/walabot-sdk/default.nix
+ nixos/modules/module-list.nix               |  1 +
+ nixos/modules/services/hardware/walabot.nix | 46 +++++++++++++++++++++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 nixos/modules/services/hardware/walabot.nix
 
-diff --git a/pkgs/development/libraries/walabot-sdk/default.nix b/pkgs/development/libraries/walabot-sdk/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index f51a30aec2e9..87a068306c19 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -288,6 +288,7 @@
+   ./services/hardware/usbmuxd.nix
+   ./services/hardware/thermald.nix
+   ./services/hardware/undervolt.nix
++  ./services/hardware/walabot.nix
+   ./services/logging/SystemdJournal2Gelf.nix
+   ./services/logging/awstats.nix
+   ./services/logging/fluentd.nix
+diff --git a/nixos/modules/services/hardware/walabot.nix b/nixos/modules/services/hardware/walabot.nix
 new file mode 100644
-index 000000000000..4ef67705118d
+index 000000000000..31c90ff822eb
 --- /dev/null
-+++ b/pkgs/development/libraries/walabot-sdk/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, fetchurl, dpkg }:
++++ b/nixos/modules/services/hardware/walabot.nix
+@@ -0,0 +1,46 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  name = "walabot-sdk-${version}";
-+  version = "1.0.34";
++with lib;
++let
++  cfg = config.hardware.walabot;
++in {
++  options = {
++    hardware.walabot = {
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Enable hardware support for a "Walabot Makers" device.
 +
-+  src = fetchurl {
-+    url = "https://s3.eu-central-1.amazonaws.com/walabot/WalabotInstaller/Latest/walabot_maker_${version}_linux_x64.deb";
-+    sha256 = "08zab14z6f4i9161b3il1v4888lds9xfh48b9a2hd1n8wg7s44wh";
++          This creates the statefull database needed by the `walabot-api` in
++          `/var/lib/walabot/` and installs the necessary udev rule.
++        '';
++      };
++    };
 +  };
 +
-+  sourceRoot = ".";
-+  unpackCmd = "${dpkg}/bin/dpkg -x \"$src\" .";
++  config = mkIf cfg.enable {
++    systemd.services.walabot-hardware = {
++      description = "Installs the Walabot SDK database";
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig.Type = "oneshot";
++      script = ''
++        if [ ! -d "/var/lib/walabot" ]; then
++          mkdir -p /var/lib
++          cp -r ${pkgs.walabot-sdk}/var/lib/walabot /var/lib/
 +
-+  buildPhase = ":"; # nothing to build
++          chmod 777 /var/lib/walabot/DB/
++          chmod 666 /var/lib/walabot/DB/*
++        fi
++      '';
++    };
 +
-+  installPhase = ''
-+    mkdir $out
-+    cp -r usr/{include,lib} var $out/
-+  '';
-+
-+  preFixup = let
-+    libPath = stdenv.lib.makeLibraryPath [ stdenv.cc.cc.lib ];
-+  in ''
-+    patchelf --set-rpath "${libPath}" $out/lib/libWalabotAPI.so
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://walabot.com/;
-+    description = "Library for the Walabot";
-+    license = licenses.unfree;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = [ maintainers.geistesk ];
++    services.udev.packages = lib.singleton (pkgs.writeTextFile {
++      name = "walabot-udev-rules";
++      destination = "/etc/udev/rules.d/50-walabot.rules";
++      text = ''
++        SUBSYSTEM=="usb", ATTR{idVendor}=="2c9c", ATTR{idProduct}="1000", MODE="0666"
++      '';
++    });
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e72c4fc7470a..8c60d3e7e2af 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12425,6 +12425,8 @@ with pkgs;
-     stdenv = overrideCC stdenv gcc6; # upstream code incompatible with gcc7
-   };
- 
-+  walabot-sdk = callPackage ../development/libraries/walabot-sdk { };
-+
-   wavpack = callPackage ../development/libraries/wavpack { };
- 
-   wayland = callPackage ../development/libraries/wayland { };
