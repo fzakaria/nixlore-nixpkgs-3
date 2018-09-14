@@ -1,61 +1,58 @@
 From: "Maximilian Bode" <maximilian.bode@tngtech.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.click-didyoumean: init at 0.0.3
-Date: Fri, 14 Sep 2018 18:43:09 +0000
-Message-ID: <46668.patch.be1f39244fd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.shellingham: init at 1.2.6
+Date: Fri, 14 Sep 2018 18:43:10 +0000
+Message-ID: <46668.patch.af7adc206daf@nixpkgs.nixlore.dev>
 In-Reply-To: <46668@nixpkgs.nixlore.dev>
 References: <46668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46668/commits/be1f39244fd9e7dd2e2cbbce3630d4da3473d602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46668/commits/af7adc206daf8c15da9a5e3a7167185eb316edff
 X-GitHub-Login: mbode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../click-didyoumean/default.nix              | 22 +++++++++++++++++++
+ .../python-modules/shellingham/default.nix    | 19 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/click-didyoumean/default.nix
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/python-modules/shellingham/default.nix
 
-diff --git a/pkgs/development/python-modules/click-didyoumean/default.nix b/pkgs/development/python-modules/click-didyoumean/default.nix
+diff --git a/pkgs/development/python-modules/shellingham/default.nix b/pkgs/development/python-modules/shellingham/default.nix
 new file mode 100644
-index 000000000000..4cd2ea15029b
+index 000000000000..57cafe2624c5
 --- /dev/null
-+++ b/pkgs/development/python-modules/click-didyoumean/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, buildPythonPackage, fetchPypi,
-+  click
++++ b/pkgs/development/python-modules/shellingham/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, buildPythonPackage, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "click-didyoumean";
-+  version = "0.0.3";
++  pname = "shellingham";
++  version = "1.2.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1svaza5lpvdbmyrx5xi0riqzq4hb9wnlpqrg6r8zy14pbi42j8hi";
++    sha256 = "0x1hja3jzvh7xmd0sxnfw9hi3k419s95vb7jjzh76yydzvss1r2q";
 +  };
 +
-+  propagatedBuildInputs = [ click ];
-+
 +  meta = with stdenv.lib; {
-+    description = "Enable git-like did-you-mean feature in click";
-+    homepage = https://github.com/click-contrib/click-didyoumean;
-+    license = licenses.mit;
++    description = "Tool to Detect Surrounding Shell";
++    homepage = https://github.com/sarugaku/shellingham;
++    license = licenses.isc;
 +    maintainers = with maintainers; [ mbode ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 20ba493da153..22d6e57a228b 100644
+index 22d6e57a228b..ba6a49f0064b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1540,6 +1540,8 @@ in {
+@@ -560,6 +560,8 @@ in {
  
-   click = callPackage ../development/python-modules/click {};
+   serversyncstorage = callPackage ../development/python-modules/serversyncstorage {};
  
-+  click-didyoumean = callPackage ../development/python-modules/click-didyoumean {};
++  shellingham = callPackage ../development/python-modules/shellingham {};
 +
-   click-log = callPackage ../development/python-modules/click-log {};
+   simpleeval = callPackage ../development/python-modules/simpleeval { };
  
-   click-plugins = callPackage ../development/python-modules/click-plugins {};
+   singledispatch = callPackage ../development/python-modules/singledispatch { };
