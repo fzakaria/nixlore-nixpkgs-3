@@ -1,34 +1,35 @@
 From: "1000101" <jan.hrnko@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] add myself 1000101 as maintainer
-Date: Fri, 14 Sep 2018 16:25:47 +0000
-Message-ID: <46657.patch.8563453dead1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] add myself 1000101 as maintainer of trezord, updated license and homepage
+Date: Fri, 14 Sep 2018 16:25:48 +0000
+Message-ID: <46657.patch.ed26158fa77c@nixpkgs.nixlore.dev>
 In-Reply-To: <46657@nixpkgs.nixlore.dev>
 References: <46657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46657/commits/8563453dead12f8aecd2d131e4a2bc96c14d2925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46657/commits/ed26158fa77cc93c06f7fc2437c2858cae0a8c5e
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/servers/trezord/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6356c0c7cefe..6c524d321771 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18,6 +18,11 @@
-   for an example on how to work with this data.
-   */
- {
-+  "1000101" = {
-+    email = "jan.hrnko@satoshilabs.com";
-+    github = "1000101";
-+    name = "Jan Hrnko";
-+  };
-   a1russell = {
-     email = "adamlr6+pub@gmail.com";
-     github = "a1russell";
+diff --git a/pkgs/servers/trezord/default.nix b/pkgs/servers/trezord/default.nix
+index 2db004d9000f..e13604f4f2b6 100644
+--- a/pkgs/servers/trezord/default.nix
++++ b/pkgs/servers/trezord/default.nix
+@@ -18,9 +18,9 @@ buildGoPackage rec {
+ 
+   meta = with stdenv.lib; {
+     description = "TREZOR Communication Daemon aka TREZOR Bridge";
+-    homepage = https://mytrezor.com;
+-    license = licenses.gpl3;
+-    maintainers = with stdenv.lib.maintainers; [ canndrew jb55 ];
++    homepage = https://trezor.io;
++    license = licenses.lgpl3;
++    maintainers = with maintainers; [ canndrew jb55 "1000101"];
+     platforms = platforms.linux;
+   };
+ }
