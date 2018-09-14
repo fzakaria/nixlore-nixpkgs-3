@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] afew: add manpage
-Date: Fri, 14 Sep 2018 17:15:53 +0000
-Message-ID: <46661.c421425623@nixpkgs.nixlore.dev>
-In-Reply-To: <46661@nixpkgs.nixlore.dev>
-References: <46661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] CodiMD: init at 1.2.0, add module & test
+Date: Fri, 14 Sep 2018 17:26:25 +0000
+Message-ID: <46655.c421428444@nixpkgs.nixlore.dev>
+In-Reply-To: <46655@nixpkgs.nixlore.dev>
+References: <46655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46661#issuecomment-421425623
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46655#issuecomment-421428444
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46661&attempt_id=a335a133-10a5-41b2-be06-3eccc521c92b)
+> Unexpected error: command failed with exit code 1 on x86_64-linux
 
-Attempted: afew
-
-Partial log (click to expand)
-```
-test_add_FilterRegistry (afew.tests.test_settings.TestFilterRegistry) ... ok
-test_all_builtin_FilterRegistrys_exist (afew.tests.test_settings.TestFilterRegistry) ... ok
-test_all_filters_exist (afew.tests.test_settings.TestFilterRegistry) ... ok
-test_entry_point_registration (afew.tests.test_settings.TestFilterRegistry) ... ok
-
-----------------------------------------------------------------------
-Ran 4 tests in 0.905s
-
-OK
-/nix/store/4xv27v40c8wsjrrsijprhngkhqa5brzv-afew-1.3.0
-```
+Because of my recent change in the upstream PR to CodiMD, which I include via `fetchpatch`, the hash changed.
