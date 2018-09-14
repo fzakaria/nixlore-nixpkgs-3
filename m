@@ -1,34 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quantum-espresso, siesta init packages for density functional theory calculations
-Date: Fri, 14 Sep 2018 11:39:44 +0000
-Message-ID: <46583.rc217684510@nixpkgs.nixlore.dev>
-In-Reply-To: <46583.patch.2c7295ebe09d@nixpkgs.nixlore.dev>
-References: <46583@nixpkgs.nixlore.dev> <46583.patch.2c7295ebe09d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/7]_flatpak:_0.99.3_=E2=86=92_1.0.2?=
+Date: Fri, 14 Sep 2018 11:43:45 +0000
+Message-ID: <46636.c421333403@nixpkgs.nixlore.dev>
+In-Reply-To: <46636@nixpkgs.nixlore.dev>
+References: <46636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46583#discussion_r217684510
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46636#issuecomment-421333403
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/chemistry/quantum-espresso/default.nix b/pkgs/applications/science/chemistry/quantum-espresso/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +, fetchurl
-> +, gfortran
-> +, fftw
-> +, blas
-> +, liblapack
-> +, mpi ? null
-> +}:
-> +
-
-`bash` is now not needed anymore. Have you tried using `openblas` instead of `blas` and `lapack`? OpenBLAS is supposed to have better performance and is preferred over the reference implementations.
-
-The coding convention says that you can put multiple arguments in one line in pattern like that:
-```
-{ stdenv,  fetchurl, ...
-, ..., ...
-}  :
-```
+I have removed the pipewire dependency from mutter for now, we still do not have working wayland anyway.
