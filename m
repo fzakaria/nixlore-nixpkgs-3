@@ -1,37 +1,31 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.mlgmpidl: 1.2.6 -> 1.2.7
-Date: Fri, 14 Sep 2018 05:12:52 +0000
-Message-ID: <46640.patch.7ed02d4b7002@nixpkgs.nixlore.dev>
-In-Reply-To: <46640@nixpkgs.nixlore.dev>
-References: <46640@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/7]_flatpak:_0.99.3_=E2=86=92_1.0.2?=
+Date: Fri, 14 Sep 2018 05:21:11 +0000
+Message-ID: <46636.c421234299@nixpkgs.nixlore.dev>
+In-Reply-To: <46636@nixpkgs.nixlore.dev>
+References: <46636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46640/commits/7ed02d4b7002feb7215f9890a0e9484ea62cbfc1
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46636#issuecomment-421234299
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/mlgmpidl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46636&attempt_id=30fa41c1-793e-47f7-acca-af8380d0809e)
 
-diff --git a/pkgs/development/ocaml-modules/mlgmpidl/default.nix b/pkgs/development/ocaml-modules/mlgmpidl/default.nix
-index c82df1396bd4..9c9912cfb8c0 100644
---- a/pkgs/development/ocaml-modules/mlgmpidl/default.nix
-+++ b/pkgs/development/ocaml-modules/mlgmpidl/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   name = "ocaml${ocaml.version}-mlgmpidl-${version}";
--  version = "1.2.6";
-+  version = "1.2.7";
-   src = fetchFromGitHub {
-     owner = "nberth";
-     repo = "mlgmpidl";
-     rev = version;
--    sha256 = "1lq3yy10v3rvlchbl5kl75l9f8frgj6g9f1n14kj5qlxm5xsrvks";
-+    sha256 = "063hy1divbiabqm5x307iamw942sivzw9fr8vczy3kgndfp12nic";
-   };
- 
-   buildInputs = [ perl gmp mpfr ocaml findlib camlidl ];
+Attempted: tests.flatpak, tests.xdg-desktop-portal, tests.ostree
+
+Partial log (click to expand)
+```
+machine# [ 3560.004748] gnome-desktop-testing-runner[958]: Executing: flatpak/test-update-remote-configuration.sh.test
+machine# [ 3565.004683] gnome-desktop-testing-runner[958]: Executing: flatpak/test-update-remote-configuration.sh.test
+machine# [ 3570.004639] gnome-desktop-testing-runner[958]: Executing: flatpak/test-update-remote-configuration.sh.test
+machine# [ 3575.004617] gnome-desktop-testing-runner[958]: Executing: flatpak/test-update-remote-configuration.sh.test
+machine# [ 3580.004780] gnome-desktop-testing-runner[958]: Executing: flatpak/test-update-remote-configuration.sh.test
+machine# [ 3585.004691] gnome-desktop-testing-runner[958]: Executing: flatpak/test-update-remote-configuration.sh.test
+machine# [ 3590.004612] gnome-desktop-testing-runner[958]: Executing: flatpak/test-update-remote-configuration.sh.test
+machine# [ 3595.004550] gnome-desktop-testing-runner[958]: Executing: flatpak/test-update-remote-configuration.sh.test
+building of '/nix/store/rw86nwnm2j868inm8a795djz505032wg-vm-test-run-flatpak.drv' timed out after 3600 seconds
+error: build of '/nix/store/rw86nwnm2j868inm8a795djz505032wg-vm-test-run-flatpak.drv', '/nix/store/wvilgrqs7kzpqf2rjxx3ssxyi994k9ql-vm-test-run-ostree.drv' failed
+```
