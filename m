@@ -1,34 +1,34 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "1000101" <jan.hrnko@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] trezord: 2.0.14 -> 2.0.19 and nixos/trezord: revised and updated udev rules
-Date: Fri, 14 Sep 2018 16:25:39 +0000
-Message-ID: <46656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] add myself 1000101 as maintainer
+Date: Fri, 14 Sep 2018 16:25:40 +0000
+Message-ID: <46656.patch.c969e799d972@nixpkgs.nixlore.dev>
+In-Reply-To: <46656@nixpkgs.nixlore.dev>
+References: <46656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46656/commits/c969e799d97219bdbee0d1393e110ad2cea90fc8
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I'd like to maintain the package up-to-date as we're the company releasing the original code.
-
-###### Things done
-Updated version from 2.0.14 to 2.0.19. Reviewed and updated the service policies and rights.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46656
-base-commit: 61b2e0cba8d1faacd5ea80c6a332c1840412be19
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 837c4f46dee2..670d3f6a78e8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18,6 +18,11 @@
+   for an example on how to work with this data.
+   */
+ {
++  "1000101" = {
++    email = "jan.hrnko@satoshilabs.com";
++    github = "1000101";
++    name = "Jan Hrnko";
++  };
+   a1russell = {
+     email = "adamlr6+pub@gmail.com";
+     github = "a1russell";
