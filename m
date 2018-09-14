@@ -1,31 +1,59 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lollypop: wrap search provider
-Date: Fri, 14 Sep 2018 00:25:38 +0000
-Message-ID: <46559.c421192682@nixpkgs.nixlore.dev>
-In-Reply-To: <46559@nixpkgs.nixlore.dev>
-References: <46559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nbd: add which to buildInputs
+Date: Fri, 14 Sep 2018 01:15:56 +0000
+Message-ID: <46635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46559#issuecomment-421192682
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46635
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46559&attempt_id=a3f9dbaf-0cf8-47b8-b203-51274ec2f0d4)
-
-Attempted: lollypop
-
-Partial log (click to expand)
+###### Motivation for this change
+The `nbd` build complains numerously about not being able to find the `which` package during its testing phase:
 ```
-Wrapping program /nix/store/ks3c8r8j4hak4pbqpmbdmjfd2jjv0wh0-lollypop-0.9.522/bin/lollypop
-Wrapping program /nix/store/ks3c8r8j4hak4pbqpmbdmjfd2jjv0wh0-lollypop-0.9.522/libexec/lollypop-sp
-shrinking RPATHs of ELF executables and libraries in /nix/store/ks3c8r8j4hak4pbqpmbdmjfd2jjv0wh0-lollypop-0.9.522
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ks3c8r8j4hak4pbqpmbdmjfd2jjv0wh0-lollypop-0.9.522/lib  /nix/store/ks3c8r8j4hak4pbqpmbdmjfd2jjv0wh0-lollypop-0.9.522/libexec  /nix/store/ks3c8r8j4hak4pbqpmbdmjfd2jjv0wh0-lollypop-0.9.522/bin
-patching script interpreter paths in /nix/store/ks3c8r8j4hak4pbqpmbdmjfd2jjv0wh0-lollypop-0.9.522
-checking for references to /build in /nix/store/ks3c8r8j4hak4pbqpmbdmjfd2jjv0wh0-lollypop-0.9.522...
-wrapping `/nix/store/ks3c8r8j4hak4pbqpmbdmjfd2jjv0wh0-lollypop-0.9.522/bin/.lollypop-wrapped'...
-wrapping `/nix/store/ks3c8r8j4hak4pbqpmbdmjfd2jjv0wh0-lollypop-0.9.522/bin/.lollypop-cli-wrapped'...
-/nix/store/ks3c8r8j4hak4pbqpmbdmjfd2jjv0wh0-lollypop-0.9.522
+make  check-TESTS
+make[3]: Entering directory '/build/nbd-3.18/tests/run'
+./simple_test: line 9: which: not found
+./cfg1
+5442: Requests: 0
+** Message: 01:01:44.884: 5442: Throughput read test (without flushes) complete. Took 0.080 seconds to complete, 50.222Mib/s
+PASS: cfg1
+./simple_test: line 9: which: not found
+./cfgmulti
+5463: Requests: 0
+** Message: 01:01:45.988: 5463: Throughput read test (without flushes) complete. Took 0.079 seconds to complete, 50.925Mib/s
+5469: Requests: 0
+** Message: 01:01:46.068: 5469: Throughput read test (without flushes) complete. Took 0.077 seconds to complete, 52.084Mib/s
+PASS: cfgmulti
+./simple_test: line 9: which: not found
+./cfgnew
+5490: Requests: 0
+** Message: 01:01:47.178: 5490: Throughput read test (without flushes) complete. Took 0.084 seconds to complete, 47.414Mib/s
+PASS: cfgnew
+./simple_test: line 9: which: not found
+./cfgsize
 ```
+and so on.
+
+I'm not sure why the build doesn't fail under these conditions, but anyway, simply adding `which` to its `buildInputs` fixes this.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46635
+base-commit: 61b2e0cba8d1faacd5ea80c6a332c1840412be19
