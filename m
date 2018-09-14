@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins: 2.121.2 -> 2.138.1
-Date: Fri, 14 Sep 2018 13:05:06 +0000
-Message-ID: <46642.c421352021@nixpkgs.nixlore.dev>
-In-Reply-To: <46642@nixpkgs.nixlore.dev>
-References: <46642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nbd: add which to buildInputs
+Date: Fri, 14 Sep 2018 13:11:13 +0000
+Message-ID: <46635.rc217707039@nixpkgs.nixlore.dev>
+In-Reply-To: <46635.patch.36bca31e884b@nixpkgs.nixlore.dev>
+References: <46635@nixpkgs.nixlore.dev> <46635.patch.36bca31e884b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46642#issuecomment-421352021
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46635#discussion_r217707039
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46642&attempt_id=104d46de-0720-4f41-aabb-b86372bb01ee)
+> diff --git a/pkgs/tools/networking/nbd/default.nix b/pkgs/tools/networking/nbd/default.nix
+> @@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+>    patches = [ ./dont-run-make-in-broken-systemd-subdir.patch ];
+>  
+>    buildInputs =
+> -    [ pkgconfig glib ]
+> +    [ pkgconfig glib which ]
 
-Attempted: tests.jenkins
-
-Partial log (click to expand)
-```
-slave: exit status 0
-test script finished in 32.01s
-cleaning up
-killing master (pid 597)
-killing slave (pid 609)
-0jenkins users
-0jenkins users
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/j37x3357jw1kmds1rg4dggnph5610n6f-vm-test-run-jenkins
-```
+Can you add this to `nativeBuildInputs` instead? Also `pkgconfig` belongs there.
