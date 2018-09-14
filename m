@@ -1,31 +1,67 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "akamaus" <akamaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.mlgmpidl: 1.2.6 -> 1.2.7
-Date: Fri, 14 Sep 2018 06:36:08 +0000
-Message-ID: <46640.c421246412@nixpkgs.nixlore.dev>
-In-Reply-To: <46640@nixpkgs.nixlore.dev>
-References: <46640@nixpkgs.nixlore.dev>
+Subject: tensorflow-tensorboard-1.9.0 from master fails on start during locale setting
+Date: Fri, 14 Sep 2018 06:39:34 +0000
+Message-ID: <46641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46640#issuecomment-421246412
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46641
+X-GitHub-Login: akamaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46640&attempt_id=a857085c-4543-4ff9-8edf-23c6dd5e2f39)
-
-Attempted: framac
-
-Partial log (click to expand)
+## Issue description
+I installed tensorboard from master branch (at 24aea25528961d3) and found some weird behavior on start:
 ```
-builder for '/nix/store/a7br4i8030if6yd6sgfmyjd6qr5q9g8n-ocaml-4.05.0.drv' failed with exit code 2
-cannot build derivation '/nix/store/3ccgqgddiy470xi1lah528c4f0dhi4ly-ocaml-findlib-1.8.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/q2zvajjypi0pl87j4g1405x6xa5x6i2a-camlzip-1.07.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/40m6qa264sirywdv2zdg8xh0slhwp929-lablgtk-2.18.5.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/znq3nl5lrxf4xsrjsypjimg7snc1zpq7-ocaml4.05.0-ocplib-simplex-0.3.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/hwy70zm2js7nk2n27lf9jxs4krnhsyfw-zarith-1.7.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/yzjgflkqdaiqcqp9q5igficyx9b9nxxr-ocamlgraph-1.8.8.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/6asxqhbj63la8bvq2hnymmc3q2kjfzlf-alt-ergo-1.30.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/hsas6djlmdg800w0wf4sizmr2yabw7q4-frama-c-20180502.drv': 3 dependencies couldn't be built
-error: build of '/nix/store/hsas6djlmdg800w0wf4sizmr2yabw7q4-frama-c-20180502.drv' failed
+% nix-shell-unstable -p python36Packages.tensorflow-tensorboard -p python36Packages.tensorflowWithoutCuda  --run 'tensorboard --logdir logs'         
+Traceback (most recent call last):
+  File "/nix/store/8w94iidz1pmcqda6mswq3ra0azgp8v86-python3.6-tensorflow-tensorboard-1.9.0/bin/.tensorboard-wrapped", line 12, in <module>
+    sys.exit(run_main())
+  File "/nix/store/8w94iidz1pmcqda6mswq3ra0azgp8v86-python3.6-tensorflow-tensorboard-1.9.0/lib/python3.6/site-packages/tensorboard/main.py", line 46, in run_main
+    tf.app.run(main)
+  File "/nix/store/rsf4l1rff96ahssk1vswxi6kz1m1602b-python3.6-tensorflow-1.9.0/lib/python3.6/site-packages/tensorflow/python/platform/app.py", line 125, in run
+    _sys.exit(main(argv))
+  File "/nix/store/8w94iidz1pmcqda6mswq3ra0azgp8v86-python3.6-tensorflow-tensorboard-1.9.0/lib/python3.6/site-packages/tensorboard/main.py", line 55, in main
+    default.get_assets_zip_provider())
+  File "/nix/store/8w94iidz1pmcqda6mswq3ra0azgp8v86-python3.6-tensorflow-tensorboard-1.9.0/lib/python3.6/site-packages/tensorboard/program.py", line 167, in main
+    util.setup_logging()
+  File "/nix/store/8w94iidz1pmcqda6mswq3ra0azgp8v86-python3.6-tensorflow-tensorboard-1.9.0/lib/python3.6/site-packages/tensorboard/util.py", line 50, in setup_logging
+    locale.setlocale(locale.LC_ALL, '')
+  File "/nix/store/hy65mn4wjswqih75gfr6g4q3xgqdm325-python3-3.6.6/lib/python3.6/locale.py", line 598, in setlocale
+    return _setlocale(category, locale)
+locale.Error: unsupported locale setting
 ```
+I decided to manually execute setlocale and found it works perfectly:
+```
+% nix-shell-unstable -p python36 --pure                                                                                                                   ~/ML 
+
+[nix-shell:~/ML]$ python3
+Python 3.6.6 (default, Jun 27 2018, 05:47:41) 
+[GCC 7.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import locale
+>>> locale.setlocale(locale.LC_ALL, '') # Testing the actual cmd
+'C'
+>>> locale.setlocale('') # trigger the error so path to interpreter is shown
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/nix/store/hy65mn4wjswqih75gfr6g4q3xgqdm325-python3-3.6.6/lib/python3.6/locale.py", line 598, in setlocale
+    return _setlocale(category, locale)
+TypeError: an integer is required (got type str)
+```
+So Python is the same but behavior differs. Any ideas?
+
+## Technical details
+% nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.65, NixOS, 18.03.git.6adb065 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `""`
+ - channels(test): `""`
+ - channels(dvyal): `""`
+ - nixpkgs: `/home/dvyal/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46641
