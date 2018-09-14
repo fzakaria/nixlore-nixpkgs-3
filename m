@@ -1,64 +1,81 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.python-json-logger: init at 0.1.9
-Date: Fri, 14 Sep 2018 20:07:51 +0000
-Message-ID: <46671.patch.45b158a3c6c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.jupyter-repo2docker: init at 0.6.0
+Date: Fri, 14 Sep 2018 20:07:52 +0000
+Message-ID: <46671.patch.784c0eda18a4@nixpkgs.nixlore.dev>
 In-Reply-To: <46671@nixpkgs.nixlore.dev>
 References: <46671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46671/commits/45b158a3c6c719bb9a92d6e82fa1047aad9b1efa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46671/commits/784c0eda18a4016a2b28cfb6218331a4f1ba4b26
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-json-logger/default.nix            | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-json-logger/default.nix
+ .../jupyter-repo2docker/default.nix           | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jupyter-repo2docker/default.nix
 
-diff --git a/pkgs/development/python-modules/python-json-logger/default.nix b/pkgs/development/python-modules/python-json-logger/default.nix
+diff --git a/pkgs/development/python-modules/jupyter-repo2docker/default.nix b/pkgs/development/python-modules/jupyter-repo2docker/default.nix
 new file mode 100644
-index 000000000000..312b6a106e6a
+index 000000000000..0413a5badba8
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-json-logger/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/jupyter-repo2docker/default.nix
+@@ -0,0 +1,40 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, nose
++, pkgs-docker
++, docker
++, traitlets
++, python-json-logger
++, escapism
++, jinja2
++, ruamel_yaml
++, pyyaml
++, pytest
++, wheel
++, pytestcov
++, pythonAtLeast
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.1.9";
-+  pname = "python-json-logger";
++  version = "0.6.0";
++  pname = "jupyter-repo2docker";
++  disabled = !(pythonAtLeast "3.4");
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "e3636824d35ba6a15fc39f573588cba63cf46322a5dc86fb2f280229077e9fbe";
++    sha256 = "32c6dc6fd2402d6f5a955f8ab59299097bb5f4972c7dcc6fe2a8fe4c96dcab27";
 +  };
 +
-+  checkInputs = [ nose ];
++  checkInputs = [ pytest pyyaml wheel pytestcov ];
++  propagatedBuildInputs = [ pkgs-docker docker traitlets python-json-logger escapism jinja2 ruamel_yaml ];
++
++  # tests not packaged with pypi release
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://github.com/madzak/python-json-logger;
-+    description = "A python library adding a json log formatter";
++    homepage = https://repo2docker.readthedocs.io/en/latest/;
++    description = "Repo2docker: Turn code repositories into Jupyter enabled Docker Images";
 +    license = licenses.bsdOriginal;
 +    maintainers = [ maintainers.costrouc ];
 +  };
-+
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bb032f3634f3..4398d1c6e998 100644
+index 4398d1c6e998..ea4f901b8516 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1659,6 +1659,8 @@ in {
+@@ -6320,6 +6320,10 @@ in {
  
-   python-jose = callPackage ../development/python-modules/python-jose {};
+   jupyter_core = callPackage ../development/python-modules/jupyter_core { };
  
-+  python-json-logger = callPackage ../development/python-modules/python-json-logger { };
++  jupyter-repo2docker = callPackage ../development/python-modules/jupyter-repo2docker {
++    pkgs-docker = pkgs.docker;
++  };
 +
-   python-ly = callPackage ../development/python-modules/python-ly {};
+   jupyterhub = callPackage ../development/python-modules/jupyterhub { };
  
-   pyhepmc = buildPythonPackage rec {
+   jupyterhub-ldapauthenticator = callPackage ../development/python-modules/jupyterhub-ldapauthenticator { };
