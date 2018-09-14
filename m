@@ -1,33 +1,40 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-snmp-exporter: 0.11.0 -> 0.13.0
-Date: Fri, 14 Sep 2018 22:45:12 +0000
-Message-ID: <46677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-snmp-exporter: 0.11.0 -> 0.13.0
+Date: Fri, 14 Sep 2018 22:45:13 +0000
+Message-ID: <46677.patch.c39b520e8b25@nixpkgs.nixlore.dev>
+In-Reply-To: <46677@nixpkgs.nixlore.dev>
+References: <46677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46677/commits/c39b520e8b259bb798b9922b971a3aadb2491093
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New features and a bugfix with the [two recent releases](https://github.com/prometheus/snmp_exporter/releases).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/monitoring/prometheus/snmp-exporter.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46677
-base-commit: 92b51f5cc05c8c66ee58188cbd5290bfce9528a0
+diff --git a/pkgs/servers/monitoring/prometheus/snmp-exporter.nix b/pkgs/servers/monitoring/prometheus/snmp-exporter.nix
+index 29454dd44d2b..be8fbd3d85cb 100644
+--- a/pkgs/servers/monitoring/prometheus/snmp-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/snmp-exporter.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "snmp_exporter-${version}";
+-  version = "0.11.0";
++  version = "0.13.0";
+ 
+   goPackagePath = "github.com/prometheus/snmp_exporter";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner = "prometheus";
+     repo = "snmp_exporter";
+     rev = "v${version}";
+-    sha256 = "027p96jzhq9l7m3s5qxxg3rqp14pai7q66d3ppin19lg7al11c9x";
++    sha256 = "071v9qqhp2hcbgml94dm1l212qi18by88r9755npq9ycrsmawkll";
+   };
+ 
+   buildInputs = [ net_snmp ];
