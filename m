@@ -1,36 +1,31 @@
-From: "Maximilian Bode" <maximilian.bode@tngtech.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.grv: fix darwin build by using go 1.9
-Date: Fri, 14 Sep 2018 17:41:42 +0000
-Message-ID: <46664.patch.6b7cefdc58b5@nixpkgs.nixlore.dev>
-In-Reply-To: <46664@nixpkgs.nixlore.dev>
-References: <46664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geis: fix build
+Date: Fri, 14 Sep 2018 17:45:31 +0000
+Message-ID: <46663.c421433796@nixpkgs.nixlore.dev>
+In-Reply-To: <46663@nixpkgs.nixlore.dev>
+References: <46663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46664/commits/6b7cefdc58b58b2550c7bd6a3f78988a206f866f
-X-GitHub-Login: mbode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46663#issuecomment-421433796
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cf. https://github.com/fsnotify/fsevents/issues/40
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46663&attempt_id=7e7d2608-bc79-4994-a93f-cde780207e5d)
 
-/cc ZHF #45961
----
- .../version-management/git-and-tools/grv/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The following builds were skipped because they don't evaluate on x86_64-darwin: geis
 
-diff --git a/pkgs/applications/version-management/git-and-tools/grv/default.nix b/pkgs/applications/version-management/git-and-tools/grv/default.nix
-index cfb028004c70..3b4e3a452111 100644
---- a/pkgs/applications/version-management/git-and-tools/grv/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/grv/default.nix
-@@ -1,8 +1,8 @@
--{ stdenv, buildGoPackage, fetchFromGitHub, curl, libgit2_0_27, ncurses, pkgconfig, readline }:
-+{ stdenv, buildGo19Package, fetchFromGitHub, curl, libgit2_0_27, ncurses, pkgconfig, readline }:
- let
-   version = "0.2.0";
- in
--buildGoPackage {
-+buildGo19Package {
-   name = "grv-${version}";
- 
-   buildInputs = [ ncurses readline curl libgit2_0_27 ];
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
