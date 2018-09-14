@@ -1,33 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lammps: update, hoomd-blue, dl_poly: init
-Date: Fri, 14 Sep 2018 22:42:02 +0000
-Message-ID: <46667.c421502799@nixpkgs.nixlore.dev>
-In-Reply-To: <46667@nixpkgs.nixlore.dev>
-References: <46667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spl/zfs: 0.7.10 -> 0.7.11
+Date: Fri, 14 Sep 2018 22:43:42 +0000
+Message-ID: <46676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46667#issuecomment-421502799
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46676
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46667&attempt_id=82f38994-054a-4392-b850-3b0bba9e9cd3)
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/46675
 
-Attempted: lammps, lammps-mpi, dl-poly-classic-mpi
+###### Things done
 
-The following builds were skipped because they don't evaluate on x86_64-linux: pythonPackages36.hoomd-blue, pythonPackages36.hoomd-blue-mpi
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - nix-build -A stable nixos/tests/zfs.nix
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Partial log (click to expand)
-```
-'liblammps_mpi.so' -> '/nix/store/nkyix7zi7y7pckqwkjrc8abj1jlh4j7j-lammps-stable_22Aug2018/lib/liblammps_mpi.so'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/nkyix7zi7y7pckqwkjrc8abj1jlh4j7j-lammps-stable_22Aug2018
-shrinking /nix/store/nkyix7zi7y7pckqwkjrc8abj1jlh4j7j-lammps-stable_22Aug2018/bin/lmp_mpi
-shrinking /nix/store/nkyix7zi7y7pckqwkjrc8abj1jlh4j7j-lammps-stable_22Aug2018/lib/liblammps_mpi.so
-shrinking /nix/store/nkyix7zi7y7pckqwkjrc8abj1jlh4j7j-lammps-stable_22Aug2018/lib/liblammps.so
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/nkyix7zi7y7pckqwkjrc8abj1jlh4j7j-lammps-stable_22Aug2018/lib  /nix/store/nkyix7zi7y7pckqwkjrc8abj1jlh4j7j-lammps-stable_22Aug2018/bin
-patching script interpreter paths in /nix/store/nkyix7zi7y7pckqwkjrc8abj1jlh4j7j-lammps-stable_22Aug2018
-checking for references to /build in /nix/store/nkyix7zi7y7pckqwkjrc8abj1jlh4j7j-lammps-stable_22Aug2018...
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46676
+base-commit: 92b51f5cc05c8c66ee58188cbd5290bfce9528a0
