@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] findutils: disable a bogus test
-Date: Fri, 14 Sep 2018 19:05:35 +0000
-Message-ID: <46669.c421455403@nixpkgs.nixlore.dev>
-In-Reply-To: <46669@nixpkgs.nixlore.dev>
-References: <46669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] trezord: 2.0.12 -> 2.0.19 and nixos/trezord: revised and updated udev rules
+Date: Fri, 14 Sep 2018 19:06:15 +0000
+Message-ID: <46658.rc217813842@nixpkgs.nixlore.dev>
+In-Reply-To: <46658.rc217771008@nixpkgs.nixlore.dev>
+References: <46658@nixpkgs.nixlore.dev> <46658.rc217771008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46669#issuecomment-421455403
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46658#discussion_r217813842
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46669&attempt_id=eff50af1-8c41-45a5-9164-8a6c807dcf8e)
+> diff --git a/pkgs/servers/trezord/default.nix b/pkgs/servers/trezord/default.nix
+> @@ -13,14 +13,14 @@ buildGoPackage rec {
+> [...]
+>    meta = with stdenv.lib; {
+>      description = "TREZOR Communication Daemon aka TREZOR Bridge";
+> -    homepage = https://mytrezor.com;
+> -    license = licenses.gpl3;
+> -    maintainers = with stdenv.lib.maintainers; [ canndrew jb55 ];
+> +    homepage = https://trezor.io;
+> +    license = licenses.lgpl3;
+> +    maintainers = with maintainers; [ canndrew jb55 "1000101"];
 
-Attempted: findutils
-
-Partial log (click to expand)
-```
-shrinking /nix/store/7pvrvimvn8jd3zmcvs6cpsayfnbky422-findutils-4.6.0/bin/xargs
-shrinking /nix/store/7pvrvimvn8jd3zmcvs6cpsayfnbky422-findutils-4.6.0/bin/find
-gzipping man pages under /nix/store/7pvrvimvn8jd3zmcvs6cpsayfnbky422-findutils-4.6.0/share/man/
-strip is /nix/store/8zbl35kgg8v7gircl3pvy9027vslll1q-bootstrap-tools/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7pvrvimvn8jd3zmcvs6cpsayfnbky422-findutils-4.6.0/libexec  /nix/store/7pvrvimvn8jd3zmcvs6cpsayfnbky422-findutils-4.6.0/bin
-checking for references to /build in /nix/store/7pvrvimvn8jd3zmcvs6cpsayfnbky422-findutils-4.6.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/sfvmbz4zfpi442xdph8iywckbwg3vp89-findutils-4.6.0-info
-strip is /nix/store/8zbl35kgg8v7gircl3pvy9027vslll1q-bootstrap-tools/bin/strip
-checking for references to /build in /nix/store/sfvmbz4zfpi442xdph8iywckbwg3vp89-findutils-4.6.0-info...
-/nix/store/7pvrvimvn8jd3zmcvs6cpsayfnbky422-findutils-4.6.0
-```
+Oh, you're absolutely right. But let's have some fun :).
