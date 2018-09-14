@@ -1,52 +1,51 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build pytorch
-Date: Fri, 14 Sep 2018 07:59:23 +0000
-Message-ID: <46032.c421264848@nixpkgs.nixlore.dev>
-In-Reply-To: <46032@nixpkgs.nixlore.dev>
-References: <46032@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.28_=E2=86=92_3.30?=
+Date: Fri, 14 Sep 2018 08:55:09 +0000
+Message-ID: <45950.c421280392@nixpkgs.nixlore.dev>
+In-Reply-To: <45950@nixpkgs.nixlore.dev>
+References: <45950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46032#issuecomment-421264848
-X-GitHub-Login: jyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45950#issuecomment-421280392
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@akamaus
-Here is the complete log:
-[pytorch.log](https://github.com/NixOS/nixpkgs/files/2382455/pytorch.log)
-
-And the shell.nix file:
+Is there a better way to do this, I ran into problems using substituteAll:
+```diff
+modified   pkgs/development/libraries/glib/default.nix
+@@ -59,7 +59,10 @@ stdenv.mkDerivation rec {
+     ++ optionals stdenv.hostPlatform.isMusl [
+       ./quark_init_on_demand.patch
+       ./gobject_init_on_demand.patch
+-    ] ++ [ ./schema-override-variable.patch ];
++    ] ++ [
++      ./schema-override-variable.patch
++      ./fix-gio-launch-desktop-path.patch
++    ];
+ 
+   outputs = [ "out" "dev" ];
+   outputBin = "dev";
+@@ -87,6 +90,7 @@ stdenv.mkDerivation rec {
+     patchShebangs glib/gen-unicode-tables.pl
+     patchShebangs tests/gen-casefold-txt.py
+     patchShebangs tests/gen-casemap-txt.py
++    substituteInPlace gio/gdesktopappinfo.c --replace "@outputBin@" $dev
+   '';
+ 
+   LIBELF_CFLAGS = optional stdenv.isFreeBSD "-I${libelf}";
+new file   pkgs/development/libraries/glib/fix-gio-launch-desktop-path.patch
+@@ -0,0 +1,11 @@
++--- a/gio/gdesktopappinfo.c
+++++ b/gio/gdesktopappinfo.c
++@@ -2725,7 +2725,7 @@ g_desktop_app_info_launch_uris_with_spawn (GDesktopAppInfo            *info,
++ 
++           /* Fall back on usual searching in $PATH */
++           if (tmp == NULL)
++-            tmp = "gio-launch-desktop";
+++            tmp = "@outputBin@/bin/gio-launch-desktop";
++           g_once_init_leave (&gio_launch_desktop_path, tmp);
++         }
++ 
 ```
-{ bootstrap ? import <nixpkgs> {} }:
-let 
-    pkgs_source = bootstrap.fetchFromGitHub 
-        owner = "akamaus";
-        repo = "nixpkgs";
-        rev = "master-pytorch-fix";
-        sha256 = "1a12d4lzbs4f7rphc1zkjsmz4iv4ldazrf5jhmjby92pn05mqs79";
-      };
-    overlays = [];
-    config = {
-      allowUnfree = true;
-      cudaSupport = true;
-    };
-    pkgs = import pkgs_source {inherit overlays; inherit config;};
-    py = pkgs.python3.buildEnv.override {
-      extraLibs =  with pkgs.python3Packages;
-        [
-         pytorch
-        ];
-      ignoreCollisions = true;};
-in
-  pkgs.stdenv.mkDerivation {
-    name = "sh-env";
-    buildInputs = [py];
-    shellHook = ''
-      export LANG=en_US.UTF-8
-      export PYTHONIOENCODING=UTF-8
-    '';
-  }
-
-```
-I suppose that I am doing something wrong, but I can't figure out what.
