@@ -1,22 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "brrrocking" <brrrocking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: 1.27 -> 1.29
-Date: Fri, 14 Sep 2018 13:50:16 +0000
-Message-ID: <46647.rc217719415@nixpkgs.nixlore.dev>
-In-Reply-To: <46647.patch.ffafe959ee30@nixpkgs.nixlore.dev>
-References: <46647@nixpkgs.nixlore.dev> <46647.patch.ffafe959ee30@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scaleway-cli: 1.14 -> 1.17
+Date: Fri, 14 Sep 2018 13:52:54 +0000
+Message-ID: <46645.c421365455@nixpkgs.nixlore.dev>
+In-Reply-To: <46645@nixpkgs.nixlore.dev>
+References: <46645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46647#discussion_r217719415
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46645#issuecomment-421365455
+X-GitHub-Login: brrrocking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
-> @@ -28,6 +28,9 @@ rustPlatform.buildRustPackage rec {
->  
->    LIBGIT2_SYS_USE_PKG_CONFIG=1;
->  
-> +  # fixes: the cargo feature `edition` requires a nightly version of Cargo, but this is the `stable` channel
-
-Do they build there own rustc also with rust-nightly?
+Backport is not required as the unstable channel will be sufficient, but it might be useful anyway. I actually updated the package as the previous version was non functional for me (on macOS), although there didn't appear to be any issues listed in the [scaleway-cli](https://github.com/scaleway/scaleway-cli) project. However the project recommends to make use of the latest version and it consists of various updates anyway.
