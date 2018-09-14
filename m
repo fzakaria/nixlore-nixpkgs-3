@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] CodiMD: init at 1.2.0, add module & test
-Date: Fri, 14 Sep 2018 16:31:12 +0000
-Message-ID: <46655.c421413565@nixpkgs.nixlore.dev>
-In-Reply-To: <46655@nixpkgs.nixlore.dev>
-References: <46655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] trezord: 2.0.12 -> 2.0.19 and nixos/trezord: revised and updated udev rules
+Date: Fri, 14 Sep 2018 16:31:30 +0000
+Message-ID: <46658.rc217771008@nixpkgs.nixlore.dev>
+In-Reply-To: <46658.patch.d5036bd5d5e0@nixpkgs.nixlore.dev>
+References: <46658@nixpkgs.nixlore.dev> <46658.patch.d5036bd5d5e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46655#issuecomment-421413565
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46658#discussion_r217771008
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46655&attempt_id=f6b96cce-fd1b-4921-8830-501e11fa415e)
+> diff --git a/pkgs/servers/trezord/default.nix b/pkgs/servers/trezord/default.nix
+> @@ -13,14 +13,14 @@ buildGoPackage rec {
+> [...]
+>    meta = with stdenv.lib; {
+>      description = "TREZOR Communication Daemon aka TREZOR Bridge";
+> -    homepage = https://mytrezor.com;
+> -    license = licenses.gpl3;
+> -    maintainers = with stdenv.lib.maintainers; [ canndrew jb55 ];
+> +    homepage = https://trezor.io;
+> +    license = licenses.lgpl3;
+> +    maintainers = with maintainers; [ canndrew jb55 "1000101"];
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: codimd
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Resistance is futile, I don't think you can avoid writing `maintainers."1000101"``
