@@ -1,32 +1,55 @@
-From: "mbode" <mbode@users.noreply.github.com>
+From: "Maximilian Bode" <maximilian.bode@tngtech.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] flink: 1.5 -> 1.6
-Date: Fri, 14 Sep 2018 16:36:26 +0000
-Message-ID: <46659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] flink: 1.5.0 -> 1.6.0
+Date: Fri, 14 Sep 2018 16:36:27 +0000
+Message-ID: <46659.patch.3de8769c87bd@nixpkgs.nixlore.dev>
+In-Reply-To: <46659@nixpkgs.nixlore.dev>
+References: <46659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46659/commits/3de8769c87bd54ff5e61a0cfbe28adeb2c904a37
 X-GitHub-Login: mbode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/flink/default.nix | 8 +++++++-
+ pkgs/top-level/all-packages.nix                        | 1 +
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46659
-base-commit: 61b2e0cba8d1faacd5ea80c6a332c1840412be19
+diff --git a/pkgs/applications/networking/cluster/flink/default.nix b/pkgs/applications/networking/cluster/flink/default.nix
+index 402a03b77f4a..b23b730a1cab 100644
+--- a/pkgs/applications/networking/cluster/flink/default.nix
++++ b/pkgs/applications/networking/cluster/flink/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, makeWrapper, jre
+-, version ? "1.5" }:
++, version ? "1.6" }:
+ 
+ let
+   versionMap = {
+@@ -21,6 +21,12 @@ let
+       sha256 = "0n5023dj8ivmbhqxmb3abmfh3ahb9vmcywq5i0ll5p7xxcw2c1cv";
+       hadoopBundle = "";
+     };
++    "1.6" = {
++      flinkVersion = "1.6.0";
++      scalaVersion = "2.11";
++      sha256 = "18fnpldzs36qx7myr9rmym9g9p3qkgnd1z3lfkpbaw590ddaqr9i";
++      hadoopBundle = "";
++    };
+   };
+ in
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6c3295c1258f..01b97588293b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16338,6 +16338,7 @@ with pkgs;
+   flink = callPackage ../applications/networking/cluster/flink { };
+   flink_1_3 = flink.override { version = "1.3"; };
+   flink_1_4 = flink.override { version = "1.4"; };
++  flink_1_5 = flink.override { version = "1.5"; };
+ 
+   fluidsynth = callPackage ../applications/audio/fluidsynth {
+      inherit (darwin.apple_sdk.frameworks) AudioUnit CoreAudio CoreMIDI CoreServices;
