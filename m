@@ -1,27 +1,15 @@
-From: "haslersn" <haslersn@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] any-nix-shell: init at 1.0.0
-Date: Fri, 14 Sep 2018 23:01:20 +0000
-Message-ID: <46630.rc217861294@nixpkgs.nixlore.dev>
-In-Reply-To: <46630.rc217857400@nixpkgs.nixlore.dev>
-References: <46630@nixpkgs.nixlore.dev> <46630.rc217857400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spl/zfs: 0.7.10 -> 0.7.11
+Date: Fri, 14 Sep 2018 23:01:27 +0000
+Message-ID: <46676.c421505707@nixpkgs.nixlore.dev>
+In-Reply-To: <46676@nixpkgs.nixlore.dev>
+References: <46676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46630#discussion_r217861294
-X-GitHub-Login: haslersn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46676#issuecomment-421505707
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/any-nix-shell/default.nix b/pkgs/shells/any-nix-shell/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp -r bin $out
-> +    wrapProgram $out/bin/any-nix-shell --prefix PATH ":" $out/bin
-> +    wrapProgram $out/bin/any-nix-shell-wrapper
-> +    wrapProgram $out/bin/nix-shell-info
-
-You are exactly right and I removed the unnecessary wrappers.
+@GrahamcOfBorg build linuxPackages.spl
