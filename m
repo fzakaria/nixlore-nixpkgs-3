@@ -1,20 +1,15 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] CodiMD: init at 1.2.0, add module & test
-Date: Fri, 14 Sep 2018 20:28:24 +0000
-Message-ID: <46655.c421475467@nixpkgs.nixlore.dev>
-In-Reply-To: <46655@nixpkgs.nixlore.dev>
-References: <46655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] trezord: 2.0.14 -> 2.0.19 and nixos/trezord: revised and updated udev rules
+Date: Fri, 14 Sep 2018 20:28:58 +0000
+Message-ID: <46656.c421475592@nixpkgs.nixlore.dev>
+In-Reply-To: <46656@nixpkgs.nixlore.dev>
+References: <46656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46655#issuecomment-421475467
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46656#issuecomment-421475592
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Failure on x86_64-linux (full log)
-> Attempted: tests.codimd
-
-I tried to reproduce this on three different hosts, all with sandboxing and everything, but couldn't oO
-
-@GrahamcOfBorg test codimd
+Sorry, I didn't realize you had a different target branch!
