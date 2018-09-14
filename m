@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh: patch `_setxkbmap` completion script
-Date: Fri, 14 Sep 2018 15:15:48 +0000
-Message-ID: <46152.c421391352@nixpkgs.nixlore.dev>
-In-Reply-To: <46152@nixpkgs.nixlore.dev>
-References: <46152@nixpkgs.nixlore.dev>
+Subject: Re: Package datadog-process-agent
+Date: Fri, 14 Sep 2018 19:17:33 +0000
+Message-ID: <46520.c421458345@nixpkgs.nixlore.dev>
+In-Reply-To: <46520@nixpkgs.nixlore.dev>
+References: <46520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46152#issuecomment-421391352
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46520#issuecomment-421458345
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer another idea I just had is to write a `symlinkJoin`wrapper for `zsh` which is activated when `services.xserver` and `programs.zsh` is enabled. In the end we need some (more-or-less) heuristic approach if we want to conditionally fix `setxkbmap` completions.
-
-I'm absolutely not sure about this, it's possibly the easiest alternative to simply `/run/current-system` to get this working for NixOS users at least.
+Haven't used that with agent v6.
