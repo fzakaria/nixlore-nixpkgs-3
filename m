@@ -1,32 +1,42 @@
 From: =?utf-8?q?J=C3=A1n_Hrnko?= <jan.hrnko@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] Missed semicolon
-Date: Fri, 14 Sep 2018 16:25:55 +0000
-Message-ID: <46658.patch.d5036bd5d5e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixos/trezord: updated udev rules for model T
+Date: Fri, 14 Sep 2018 16:25:56 +0000
+Message-ID: <46658.patch.f629d0f3a622@nixpkgs.nixlore.dev>
 In-Reply-To: <46658@nixpkgs.nixlore.dev>
 References: <46658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46658/commits/d5036bd5d5e0845adfe5151902bde2350f8021b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46658/commits/f629d0f3a622396c47b690fdb5faeb6db9c119d8
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Missed semicolon
+Model T was not working with 660 rights.
 ---
- pkgs/servers/trezord/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/hardware/trezord.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/trezord/default.nix b/pkgs/servers/trezord/default.nix
-index 844e5d664afa..9869da95a048 100644
---- a/pkgs/servers/trezord/default.nix
-+++ b/pkgs/servers/trezord/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/nixos/modules/services/hardware/trezord.nix b/nixos/modules/services/hardware/trezord.nix
+index 0634f8752f32..711925cf2205 100644
+--- a/nixos/modules/services/hardware/trezord.nix
++++ b/nixos/modules/services/hardware/trezord.nix
+@@ -27,13 +27,12 @@ in {
+       destination = "/etc/udev/rules.d/51-trezor.rules";
+       text = ''
+         # TREZOR v1 (One)
+-        SUBSYSTEM=="usb", ATTR{idVendor}=="534c", ATTR{idProduct}=="0001", MODE="0660", GROUP="plugdev", TAG+="uaccess", TAG+="udev-acl", SYMLINK+="trezor%n"
+-        KERNEL=="hidraw*", ATTRS{idVendor}=="534c", ATTRS{idProduct}=="0001",  MODE="0660", GROUP="plugdev", TAG+="uaccess", TAG+="udev-acl"
++        SUBSYSTEM=="usb", ATTR{idVendor}=="534c", ATTR{idProduct}=="0001", MODE="0666", GROUP="dialout", TAG+="uaccess", TAG+="udev-acl", SYMLINK+="trezor%n"
++        KERNEL=="hidraw*", ATTRS{idVendor}=="534c", ATTRS{idProduct}=="0001",  MODE="0666", GROUP="dialout", TAG+="uaccess", TAG+="udev-acl"
+         # TREZOR v2 (T)
+-        SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="53c0", MODE="0660", GROUP="plugdev", TAG+="uaccess", TAG+="udev-acl", SYMLINK+="trezor%n"
+-        SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="53c1", MODE="0660", GROUP="plugdev", TAG+="uaccess", TAG+="udev-acl", SYMLINK+="trezor%n"
+-        KERNEL=="hidraw*", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="53c1", MODE="0660", GROUP="plugdev", TAG+="uaccess", TAG+="udev-acl"
+-  ];
++        SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="53c0", MODE="0661", GROUP="dialout", TAG+="uaccess", TAG+="udev-acl", SYMLINK+="trezor%n"
++        SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="53c1", MODE="0666", GROUP="dialout", TAG+="uaccess", TAG+="udev-acl", SYMLINK+="trezor%n"
++        KERNEL=="hidraw*", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="53c1", MODE="0666", GROUP="dialout", TAG+="uaccess", TAG+="udev-acl"
+       '';
+     });
  
- buildGoPackage rec {
-   name = "trezord-go-${version}";
--  version = "2.0.19"
-+  version = "2.0.19";
- 
-   # Fixes Cgo related build failures (see https://github.com/NixOS/nixpkgs/issues/25959 )
-   hardeningDisable = [ "fortify" ];
