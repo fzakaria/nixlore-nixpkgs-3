@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spl/zfs: 0.7.10 -> 0.7.11
-Date: Fri, 14 Sep 2018 23:01:39 +0000
-Message-ID: <46676.c421505732@nixpkgs.nixlore.dev>
+Date: Fri, 14 Sep 2018 23:03:23 +0000
+Message-ID: <46676.c421506019@nixpkgs.nixlore.dev>
 In-Reply-To: <46676@nixpkgs.nixlore.dev>
 References: <46676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46676#issuecomment-421505732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46676#issuecomment-421506019
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46676&attempt_id=a48c68e7-84cf-4895-9f33-0fe9159a2e1b)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46676&attempt_id=b49ac8d3-47d0-4c1c-b82f-46fe580f76da)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: linuxPackages.spl
+Attempted: linuxPackages.spl
 
 Partial log (click to expand)
 ```
-while evaluating the attribute 'linux_4_14' at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/top-level/all-packages.nix:14036:3:
-while evaluating 'callPackageWith' at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:108:35, called from /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/top-level/all-packages.nix:14036:16:
-while evaluating 'makeOverridable' at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:67:24, called from /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:112:8:
-while evaluating anonymous function at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/kernel/linux-4.14.nix:1:1, called from /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:69:12:
-while evaluating 'buildLinux' at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/top-level/all-packages.nix:14355:16, called from /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/kernel/linux-4.14.nix:5:1:
-while evaluating 'callPackageWith' at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:108:35, called from /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/top-level/all-packages.nix:14355:23:
-while evaluating 'makeOverridable' at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:67:24, called from /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:112:8:
-while evaluating anonymous function at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/kernel/generic.nix:1:1, called from /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:69:12:
-assertion failed at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/kernel/generic.nix:51:1
-
+ /nix/store/wm8va53fh5158ipi0ic9gir64hrvqv1z-coreutils-8.29/bin/install -c -m 644 spl.release spl_config.h module/Module.symvers '/nix/store/lzis73j68ssrpp33lvi63dxvahnc1ay2-spl-0.7.11-4.14.69/libexec/spl/4.14.69'
+make[2]: Leaving directory '/build/source'
+make[1]: Leaving directory '/build/source'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/lzis73j68ssrpp33lvi63dxvahnc1ay2-spl-0.7.11-4.14.69
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/lzis73j68ssrpp33lvi63dxvahnc1ay2-spl-0.7.11-4.14.69/lib  /nix/store/lzis73j68ssrpp33lvi63dxvahnc1ay2-spl-0.7.11-4.14.69/libexec
+patching script interpreter paths in /nix/store/lzis73j68ssrpp33lvi63dxvahnc1ay2-spl-0.7.11-4.14.69
+checking for references to /build in /nix/store/lzis73j68ssrpp33lvi63dxvahnc1ay2-spl-0.7.11-4.14.69...
+/nix/store/lzis73j68ssrpp33lvi63dxvahnc1ay2-spl-0.7.11-4.14.69
 ```
