@@ -1,27 +1,37 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lammps: update, hoomd-blue, dl_poly: init
-Date: Fri, 14 Sep 2018 20:41:56 +0000
-Message-ID: <46667.rc217836677@nixpkgs.nixlore.dev>
-In-Reply-To: <46667.patch.397e15f89e84@nixpkgs.nixlore.dev>
-References: <46667@nixpkgs.nixlore.dev> <46667.patch.397e15f89e84@nixpkgs.nixlore.dev>
+Subject: diagrams-builder pgf backend
+Date: Fri, 14 Sep 2018 20:43:10 +0000
+Message-ID: <46672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46667#discussion_r217836677
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46672
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/molecular-dynamics/lammps/default.nix b/pkgs/applications/science/molecular-dynamics/lammps/default.nix
-> @@ -1,63 +1,57 @@
-> [...]
-> +  # the libraries and executable. Also non-typical make script
-> +  buildPhase = ''
-> +    make mode=exe ${if (mpi != null) then "mpi" else "serial"} SHELL=$SHELL LMP_INC="${lammps_includes}" FFT_PATH=-DFFT_FFTW3 FFT_LIB=-lfftw3 JPG_LIB=-lpng
-> +    make mode=shlib ${if (mpi != null) then "mpi" else "serial"} SHELL=$SHELL LMP_INC="${lammps_includes}" FFT_PATH=-DFFT_FFTW3 FFT_LIB=-lfftw3 JPG_LIB=-lpng
-> +  '';
->  
-> +  installPhase = ''
->      mkdir -p $out/bin
+## Issue description
+The diagrams-builder Haskell package (and the regular executable) don't include the pgf backend for some reason. What's needed is to add the `-fpgf` configure flag, add `diagrams-pgf` to `executableHaskellDepends`, and add `pgf` to the list of backends in the `diagrams-builder` package. I'm happy to make that pull request, but is there a reason this isn't default?
 
-A single `mkdir` line should also work here: `mkdir -p $out/bin $out/include $out/lib`.
+Also, if it's not default, is there an easy way to do it post-facto? When I try to modify the haskell `diagrams-builder` package with `diagrams-builder.overrideAttrs { ... }` it complains that `executableHaskellDepends` isn't an existing attribute.
+
+
+### Steps to reproduce
+Try to use `diagrams-builder-pgf` after installing the `diagrams-builder` package.
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.63, NixOS, 18.09pre149415.8395f9aa85e (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-19.03pre152504.56b9f6fc8e1"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46672
