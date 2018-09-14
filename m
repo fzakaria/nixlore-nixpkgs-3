@@ -1,33 +1,41 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nix@autogeree.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/rmilter: fix default bindSocket.path and bindSocket.address.
-Date: Fri, 14 Sep 2018 03:53:35 +0000
-Message-ID: <46637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rmilter: fix inetSocket
+Date: Fri, 14 Sep 2018 03:53:36 +0000
+Message-ID: <46637.patch.78bd4dd9224e@nixpkgs.nixlore.dev>
+In-Reply-To: <46637@nixpkgs.nixlore.dev>
+References: <46637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46637/commits/78bd4dd9224e221d7da3cfa77a05f665370fb4be
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-bindSocket.path must not be within a RuntimeDir to avoid it being deleted, and IPv6 port is after the bracket.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+IPv6 address has to be between [] and the port after.
 ---
+ nixos/modules/services/mail/rmilter.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46637
-base-commit: 4555a01232534b1bf835c015ed8a204dcf163404
+diff --git a/nixos/modules/services/mail/rmilter.nix b/nixos/modules/services/mail/rmilter.nix
+index 7f38d7570132..cda886441096 100644
+--- a/nixos/modules/services/mail/rmilter.nix
++++ b/nixos/modules/services/mail/rmilter.nix
+@@ -8,7 +8,7 @@ let
+   postfixCfg = config.services.postfix;
+   cfg = config.services.rmilter;
+ 
+-  inetSocket = addr: port: "inet:[${toString port}@${addr}]";
++  inetSocket = addr: port: "inet:${addr}:${toString port}";
+   unixSocket = sock: "unix:${sock}";
+ 
+   systemdSocket = if cfg.bindSocket.type == "unix" then cfg.bindSocket.path
+@@ -97,7 +97,7 @@ in
+ 
+       bindSocket.address = mkOption {
+         type = types.str;
+-        default = "::1";
++        default = "[::1]";
+         example = "0.0.0.0";
+         description = ''
+           Inet address to listen on.
