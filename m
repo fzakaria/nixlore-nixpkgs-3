@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashplayer: 30.0.0.154 -> 31.0.0.108 [Important security fix]
-Date: Fri, 14 Sep 2018 11:26:00 +0000
-Message-ID: <46643.merged.1536924360@nixpkgs.nixlore.dev>
-In-Reply-To: <46643@nixpkgs.nixlore.dev>
-References: <46643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quantum-espresso, siesta init packages for density functional theory calculations
+Date: Fri, 14 Sep 2018 11:32:48 +0000
+Message-ID: <46583.rc217682997@nixpkgs.nixlore.dev>
+In-Reply-To: <46583.patch.2c7295ebe09d@nixpkgs.nixlore.dev>
+References: <46583@nixpkgs.nixlore.dev> <46583.patch.2c7295ebe09d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46643
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46583#discussion_r217682997
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9e50ec21a1cb367c1110cd33265ec9db96680cd.
+> diff --git a/pkgs/applications/science/chemistry/quantum-espresso/default.nix b/pkgs/applications/science/chemistry/quantum-espresso/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +        Quantum ESPRESSO is an integrated suite of Open-Source computer codes for
+> +        electronic-structure calculations and materials modeling at the
+> +        nanoscale. It is based on density-functional theory, plane waves, and
+> +        pseudopotentials.
+> +      '';
+> +    homepage = https://www.quantum-espresso.org/;
+> +    license = licenses.gpl2;
+> +    platforms = platforms.linux;
+
+Since the build failed on aarch64, please make it `[ "x86_64-linux" ]`. That should be the main target platform in practice anyway?
