@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "rembo10" <rembo10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/tests: Add check-eval.nix to run simple tests.
-Date: Thu, 06 Sep 2018 12:12:38 +0000
-Message-ID: <36287.c419070944@nixpkgs.nixlore.dev>
-In-Reply-To: <36287@nixpkgs.nixlore.dev>
-References: <36287@nixpkgs.nixlore.dev>
+Subject: Re: fish: Could not set up terminal
+Date: Fri, 14 Sep 2018 18:04:57 +0000
+Message-ID: <36146.c421439187@nixpkgs.nixlore.dev>
+In-Reply-To: <36146@nixpkgs.nixlore.dev>
+References: <36146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36287#issuecomment-419070944
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36146#issuecomment-421439187
+X-GitHub-Login: rembo10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc ?
+I'm getting the same thing, same setup, on nixos-unstable. Maybe @layus can help?
