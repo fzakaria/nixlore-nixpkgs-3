@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jenkins: 2.121.2 -> 2.138.1
-Date: Fri, 14 Sep 2018 13:03:54 +0000
-Message-ID: <46642.c421351706@nixpkgs.nixlore.dev>
+Date: Fri, 14 Sep 2018 13:05:06 +0000
+Message-ID: <46642.c421352021@nixpkgs.nixlore.dev>
 In-Reply-To: <46642@nixpkgs.nixlore.dev>
 References: <46642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46642#issuecomment-421351706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46642#issuecomment-421352021
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46642&attempt_id=b5dfe145-f786-472d-8ce1-a16404dbbc42)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46642&attempt_id=104d46de-0720-4f41-aabb-b86372bb01ee)
 
-Attempted: jenkins
+Attempted: tests.jenkins
 
 Partial log (click to expand)
 ```
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0Warning: Transient problem: timeout Will retry in 1 seconds. 3 retries left.
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0Warning: Transient problem: timeout Will retry in 2 seconds. 2 retries left.
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0Warning: Transient problem: timeout Will retry in 4 seconds. 1 retries left.
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: mirrors.jenkins.io
-error: cannot download jenkins.war from any mirror
-builder for '/nix/store/2ychv185rm52kizajypdm1xyzvyhqfrd-jenkins.war.drv' failed with exit code 1
-cannot build derivation '/nix/store/mfp93g2jsn9sxmf1a3fkd525cpzcj18k-jenkins-2.138.1.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/mfp93g2jsn9sxmf1a3fkd525cpzcj18k-jenkins-2.138.1.drv' failed
+slave: exit status 0
+test script finished in 32.01s
+cleaning up
+killing master (pid 597)
+killing slave (pid 609)
+0jenkins users
+0jenkins users
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/j37x3357jw1kmds1rg4dggnph5610n6f-vm-test-run-jenkins
 ```
