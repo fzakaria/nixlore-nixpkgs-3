@@ -1,40 +1,29 @@
-From: "Maximilian Bode" <maximilian.bode@tngtech.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] doitlive: 3.0.3 -> 4.0.1
-Date: Fri, 14 Sep 2018 18:43:12 +0000
-Message-ID: <46668.patch.2791f43eeb8a@nixpkgs.nixlore.dev>
-In-Reply-To: <46668@nixpkgs.nixlore.dev>
-References: <46668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] trezord: 2.0.12 -> 2.0.19 and nixos/trezord: revised and updated udev rules
+Date: Fri, 14 Sep 2018 18:43:55 +0000
+Message-ID: <46658.rc217807730@nixpkgs.nixlore.dev>
+In-Reply-To: <46658.rc217771008@nixpkgs.nixlore.dev>
+References: <46658@nixpkgs.nixlore.dev> <46658.rc217771008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46668/commits/2791f43eeb8a477fdf3d00236196342c7dd4c66f
-X-GitHub-Login: mbode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46658#discussion_r217807730
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/doitlive/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/servers/trezord/default.nix b/pkgs/servers/trezord/default.nix
+> @@ -13,14 +13,14 @@ buildGoPackage rec {
+> [...]
+>    meta = with stdenv.lib; {
+>      description = "TREZOR Communication Daemon aka TREZOR Bridge";
+> -    homepage = https://mytrezor.com;
+> -    license = licenses.gpl3;
+> -    maintainers = with stdenv.lib.maintainers; [ canndrew jb55 ];
+> +    homepage = https://trezor.io;
+> +    license = licenses.lgpl3;
+> +    maintainers = with maintainers; [ canndrew jb55 "1000101"];
 
-diff --git a/pkgs/tools/misc/doitlive/default.nix b/pkgs/tools/misc/doitlive/default.nix
-index 3520d67abd21..a8ff34af9757 100644
---- a/pkgs/tools/misc/doitlive/default.nix
-+++ b/pkgs/tools/misc/doitlive/default.nix
-@@ -2,14 +2,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "doitlive";
--  version = "3.0.3";
-+  version = "4.0.1";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "19i16ca835rb3gal1sxyvpyilj9a80n6nikf0smlzmxck38x86fj";
-+    sha256 = "1icnjkczy52i3cp1fmsijqny571fz1h4b3wpdzz79cn90fr326pc";
-   };
- 
--  propagatedBuildInputs = with python3Packages; [ click ];
-+  propagatedBuildInputs = with python3Packages; [ click click-completion click-didyoumean ];
- 
-   # disable tests (too many failures)
-   doCheck = false;
+```
+maintainers = with maintainers; [ canndrew jb55 maintainers."1000101"];
+```
