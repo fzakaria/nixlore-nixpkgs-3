@@ -1,15 +1,34 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/darwin: integrate a new CoreFoundation
-Date: Sat, 15 Sep 2018 17:14:50 +0000
-Message-ID: <46704.c421601724@nixpkgs.nixlore.dev>
-In-Reply-To: <46704@nixpkgs.nixlore.dev>
-References: <46704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2018.08.04 -> 2018.09.10
+Date: Sat, 15 Sep 2018 17:16:36 +0000
+Message-ID: <46708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46704#issuecomment-421601724
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46708
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My plan is to merge this, trigger a staging eval, then submit a PR against staging for my LTO-enabled stdenv, merge that, then regenerate bootstrap tools make a new PR using those.
+###### Motivation for this change
+
+Update version
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46708
+base-commit: 76051c1ef605bb20e7f33eeb4ebdc62a60629915
