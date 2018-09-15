@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php: 7.2.8 -> 7.2.10, 7.1.21 -> 7.1.22
-Date: Sat, 15 Sep 2018 13:28:19 +0000
-Message-ID: <46694.c421570611@nixpkgs.nixlore.dev>
-In-Reply-To: <46694@nixpkgs.nixlore.dev>
-References: <46694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darwin.apple_sdk: update to 10.13
+Date: Sat, 15 Sep 2018 13:39:54 +0000
+Message-ID: <46699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46694#issuecomment-421570611
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46699
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46694&attempt_id=f33785ed-b114-4eee-82b6-83fe93439e25)
+###### Motivation for this change
 
-Attempted: php
+10.10 SDKs don't support type arguments in Foundation classes, leading to "type arguments cannot be applied to non-parameterized class" errors.
 
-Partial log (click to expand)
-```
-/private/tmp/nix-build-php-7.2.10.drv-0/php-7.2.10/main/php_config.h:2619:24: note: expanded from macro 'zend_finite'
-#define zend_finite(a) finite(a)
-                       ^
-/nix/store/qjmqrzk8nhn5maa093fhl3finczz72lw-libc++-5.0.2/include/c++/v1/math.h:439:1: note: 'isfinite' declared here
-isfinite(_A1 __lcpp_x) _NOEXCEPT
-^
-2 errors generated.
-make: *** [Makefile:1177: ext/intl/intl_convertcpp.lo] Error 1
-builder for '/nix/store/ri5jbl1a9msphjy1fq419wb1v7ifar86-php-7.2.10.drv' failed with exit code 2
-error: build of '/nix/store/ri5jbl1a9msphjy1fq419wb1v7ifar86-php-7.2.10.drv' failed
-```
+Based on 377cef8d16c47df74d2653432d9bba968236c8a0.
+
+## WARNING:
+
+This will cause mass rebuilds on Darwin, and should be merged into staging I think, rather than master, please advise whether I should submit the PR against staging instead (it has merge conflicts between master and staging so if I submit it against staging it won't apply cleanly on master and vice versa).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46699
+base-commit: d79e201851881dfd75beb93f434e4bac2548974c
