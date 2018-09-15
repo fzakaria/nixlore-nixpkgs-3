@@ -1,34 +1,33 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rust.section.md: remove nixcrate reference
-Date: Sat, 15 Sep 2018 18:39:25 +0000
-Message-ID: <46711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rust.section.md: remove nixcrate reference
+Date: Sat, 15 Sep 2018 18:39:26 +0000
+Message-ID: <46711.patch.6dae5de4362b@nixpkgs.nixlore.dev>
+In-Reply-To: <46711@nixpkgs.nixlore.dev>
+References: <46711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46711/commits/6dae5de4362bf7c4bf8640d683e5844144151338
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 nixcrate is deprecated
-
-cc @matthewbauer
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ doc/languages-frameworks/rust.section.md | 3 ---
+ 1 file changed, 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46711
-base-commit: 3a31207d798b9851a7902cb1503079435890292e
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+index 6588281878a0..4549bbd1686b 100644
+--- a/doc/languages-frameworks/rust.section.md
++++ b/doc/languages-frameworks/rust.section.md
+@@ -64,9 +64,6 @@ When the `Cargo.lock`, provided by upstream, is not in sync with the
+ added in `cargoPatches` will also be prepended to the patches in `patches` at
+ build-time.
+ 
+-To install crates with nix there is also an experimental project called
+-[nixcrates](https://github.com/fractalide/nixcrates).
+-
+ ## Compiling Rust crates using Nix instead of Cargo
+ 
+ ### Simple operation
