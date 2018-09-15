@@ -1,15 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] electrum and electron-cash: add support for btchip library
-Date: Wed, 12 Sep 2018 15:31:16 +0000
-Message-ID: <40816.c420692561@nixpkgs.nixlore.dev>
-In-Reply-To: <40816@nixpkgs.nixlore.dev>
-References: <40816@nixpkgs.nixlore.dev>
+Subject: Re: Guidance for packaging packages providing Python bindings
+Date: Sat, 15 Sep 2018 03:35:34 +0000
+Message-ID: <40835.c421527558@nixpkgs.nixlore.dev>
+In-Reply-To: <40835@nixpkgs.nixlore.dev>
+References: <40835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40816#issuecomment-420692561
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40835#issuecomment-421527558
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@disassembler it should build now 🎉
+Is `toPythonModule` supposed to work with `nix-shell`? When I try it, it doesn't even add Python to the `PATH`, let alone add the package to the `PYTHONPATH`. How does `PYTHONPATH` get set in `nix-shell`?
