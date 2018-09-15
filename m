@@ -1,17 +1,19 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Can we get rid of qt4?
-Date: Sat, 15 Sep 2018 22:43:11 +0000
-Message-ID: <46719.c421647762@nixpkgs.nixlore.dev>
+Date: Sat, 15 Sep 2018 23:33:04 +0000
+Message-ID: <46719.c421653959@nixpkgs.nixlore.dev>
 In-Reply-To: <46719@nixpkgs.nixlore.dev>
 References: <46719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46719#issuecomment-421647762
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46719#issuecomment-421653959
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ... and qt4 has some parallel build bogons.
+> > ... and qt4 has some parallel build bogons.
+ 
+> What do you mean?
 
-What do you mean?
+It randomly fails with parallel building enabled.
