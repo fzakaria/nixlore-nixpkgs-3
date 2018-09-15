@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libx86emu: 2.0 -> 2.1
-Date: Sat, 15 Sep 2018 00:16:46 +0000
-Message-ID: <46624.c421515323@nixpkgs.nixlore.dev>
-In-Reply-To: <46624@nixpkgs.nixlore.dev>
-References: <46624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nano-wallet: 15.2 -> 16.0
+Date: Sat, 15 Sep 2018 00:26:05 +0000
+Message-ID: <46567.c421516273@nixpkgs.nixlore.dev>
+In-Reply-To: <46567@nixpkgs.nixlore.dev>
+References: <46567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46624#issuecomment-421515323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46567#issuecomment-421516273
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46624&attempt_id=982198db-3f17-491d-b9a8-1a0c538e23d6)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46567&attempt_id=21c580be-80ce-4fd5-baaf-22c3f845a780)
 
-Attempted: libx86emu, hwinfo
+Attempted: nano-wallet
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/vbsjrn812nq06al0amnj91aw7ciwm7cx-hwinfo-21.56/bin/mk_isdnhwdb
-shrinking /nix/store/vbsjrn812nq06al0amnj91aw7ciwm7cx-hwinfo-21.56/lib/libhd.so.21.56
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/s5yzwkpqfda3wjsjvxmx0w5i3y2677pd-nano-wallet-16.0
+shrinking /nix/store/s5yzwkpqfda3wjsjvxmx0w5i3y2677pd-nano-wallet-16.0/bin/nano_wallet
+shrinking /nix/store/s5yzwkpqfda3wjsjvxmx0w5i3y2677pd-nano-wallet-16.0/bin/rai_node
 strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vbsjrn812nq06al0amnj91aw7ciwm7cx-hwinfo-21.56/lib  /nix/store/vbsjrn812nq06al0amnj91aw7ciwm7cx-hwinfo-21.56/bin
-patching script interpreter paths in /nix/store/vbsjrn812nq06al0amnj91aw7ciwm7cx-hwinfo-21.56
-/nix/store/vbsjrn812nq06al0amnj91aw7ciwm7cx-hwinfo-21.56/bin/getsysinfo: interpreter directive changed from " /bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
-/nix/store/vbsjrn812nq06al0amnj91aw7ciwm7cx-hwinfo-21.56/bin/convert_hd: interpreter directive changed from " /usr/bin/perl" to "/nix/store/q9ajsngf2w3r10dg7b1148wzq1avp4gj-perl-5.28.0/bin/perl"
-checking for references to /build in /nix/store/vbsjrn812nq06al0amnj91aw7ciwm7cx-hwinfo-21.56...
-/nix/store/73mnjzrzggia4ipi1hncfq294ymb874r-libx86emu-2.1
-/nix/store/vbsjrn812nq06al0amnj91aw7ciwm7cx-hwinfo-21.56
+stripping (with command strip and flags -S) in /nix/store/s5yzwkpqfda3wjsjvxmx0w5i3y2677pd-nano-wallet-16.0/lib  /nix/store/s5yzwkpqfda3wjsjvxmx0w5i3y2677pd-nano-wallet-16.0/bin
+patching script interpreter paths in /nix/store/s5yzwkpqfda3wjsjvxmx0w5i3y2677pd-nano-wallet-16.0
+checking for references to /build in /nix/store/s5yzwkpqfda3wjsjvxmx0w5i3y2677pd-nano-wallet-16.0...
+postPatchMkspecs
+/nix/store/s5yzwkpqfda3wjsjvxmx0w5i3y2677pd-nano-wallet-16.0
 ```
