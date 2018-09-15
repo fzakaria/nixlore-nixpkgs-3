@@ -1,32 +1,38 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exfat: 1.2.8 -> 1.3.0
-Date: Sat, 15 Sep 2018 08:48:07 +0000
-Message-ID: <46689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exfat: 1.2.8 -> 1.3.0
+Date: Sat, 15 Sep 2018 08:48:08 +0000
+Message-ID: <46689.patch.b7fe4f1039d1@nixpkgs.nixlore.dev>
+In-Reply-To: <46689@nixpkgs.nixlore.dev>
+References: <46689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46689/commits/b7fe4f1039d145bc5cbf58dfce142dbe313c6740
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/relan/exfat/releases/tag/v1.3.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/exfat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46689
-base-commit: f83a26291fcef25609796110f0cdd76b7d02942a
+diff --git a/pkgs/tools/filesystems/exfat/default.nix b/pkgs/tools/filesystems/exfat/default.nix
+index 47ff22ae20dd..97a96651a68e 100644
+--- a/pkgs/tools/filesystems/exfat/default.nix
++++ b/pkgs/tools/filesystems/exfat/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "exfat-${version}";
+-  version = "1.2.8";
++  version = "1.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "relan";
+     repo = "exfat";
+     rev = "v${version}";
+-    sha256 = "0q02g3yvfmxj70h85a69d8s4f6y7jask268vr87j44ya51lzndd9";
++    sha256 = "1q29pcysv747y6dis07953dkax8k9x50b5gg99gpz6rr46xwgkgb";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
