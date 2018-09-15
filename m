@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Paket: 1.18.2 -> 5.179.1
-Date: Sat, 15 Sep 2018 14:01:32 +0000
-Message-ID: <46701.c421575110@nixpkgs.nixlore.dev>
-In-Reply-To: <46701@nixpkgs.nixlore.dev>
-References: <46701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Deedle: 1.2.0 -> 1.2.5
+Date: Sat, 15 Sep 2018 14:02:29 +0000
+Message-ID: <46702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46701#issuecomment-421575110
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46702
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46701&attempt_id=1f5ab6b8-9134-4ffd-832b-a707adbb0e01)
+Deedle was outdated and the build was failing.
 
-Attempted: dotnetPackages.Paket
+This probably needs backporting to 18.09 (#45960)
 
-Partial log (click to expand)
-```
-'tools/netcoreapp2.0/runtimes/win/lib/netstandard2.0/System.Security.Cryptography.ProtectedData.dll' -> '/nix/store/y8v94dkmsdwsi1gis17ifrpxr13dyj4w-Paket-5.179.1/lib/dotnet/Paket/tools/netcoreapp2.0/runtimes/win/lib/netstandard2.0/System.Security.Cryptography.ProtectedData.dll'
-'tools/paket.exe' -> '/nix/store/y8v94dkmsdwsi1gis17ifrpxr13dyj4w-Paket-5.179.1/lib/dotnet/Paket/tools/paket.exe'
-/nix/store/y8v94dkmsdwsi1gis17ifrpxr13dyj4w-Paket-5.179.1 /build
-/build
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/y8v94dkmsdwsi1gis17ifrpxr13dyj4w-Paket-5.179.1
-patching script interpreter paths in /nix/store/y8v94dkmsdwsi1gis17ifrpxr13dyj4w-Paket-5.179.1
-checking for references to /build in /nix/store/y8v94dkmsdwsi1gis17ifrpxr13dyj4w-Paket-5.179.1...
-/nix/store/y8v94dkmsdwsi1gis17ifrpxr13dyj4w-Paket-5.179.1
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46702
+base-commit: 795488491cf38c7b3182f745f781d3d9930d157c
