@@ -1,17 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.apple_sdk: update to 10.13
-Date: Sat, 15 Sep 2018 21:27:37 +0000
-Message-ID: <46699.c421637676@nixpkgs.nixlore.dev>
-In-Reply-To: <46699@nixpkgs.nixlore.dev>
-References: <46699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: 7.2.8 -> 7.2.10, 7.1.21 -> 7.1.22
+Date: Sat, 15 Sep 2018 21:29:17 +0000
+Message-ID: <46694.c421637922@nixpkgs.nixlore.dev>
+In-Reply-To: <46694@nixpkgs.nixlore.dev>
+References: <46694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46699#issuecomment-421637676
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46694#issuecomment-421637922
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- While it may be true that newer SDK will break things, it is usually really obvious looking at Hydra. Making breakages reproducible means we can just revert the bad commit. This is one of my favorite things about Nix!
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46694&attempt_id=ceb5e5b4-385f-487c-b334-1166edcfcb75)
 
-I would shoot for using 10.13 SDK TBH. Apple is usually pretty good at not breaking old code so I think it should be okay. I know of a few things introduced in SDK that is already being used in the wild. Plus if anyone wants to use older macOS versions, they can just use the 18.09 or 18.03 channel. That can just be in the release notes.
+Attempted: php, php71
+
+Partial log (click to expand)
+```
+/nix/store/fpyqp40skdiv31b1d4h7rkj67x3f404f-php-7.2.10/bin/php-config: interpreter directive changed from " /bin/sh" to "/nix/store/cblfnvb5rmhd2z231mqasn0brzh1hhv4-bash-4.4-p23/bin/sh"
+/nix/store/fpyqp40skdiv31b1d4h7rkj67x3f404f-php-7.2.10/bin/phpize: interpreter directive changed from "/bin/sh" to "/nix/store/cblfnvb5rmhd2z231mqasn0brzh1hhv4-bash-4.4-p23/bin/sh"
+/nix/store/fpyqp40skdiv31b1d4h7rkj67x3f404f-php-7.2.10/lib/build/config.guess: interpreter directive changed from " /bin/sh" to "/nix/store/cblfnvb5rmhd2z231mqasn0brzh1hhv4-bash-4.4-p23/bin/sh"
+/nix/store/fpyqp40skdiv31b1d4h7rkj67x3f404f-php-7.2.10/lib/build/config.sub: interpreter directive changed from " /bin/sh" to "/nix/store/cblfnvb5rmhd2z231mqasn0brzh1hhv4-bash-4.4-p23/bin/sh"
+/nix/store/fpyqp40skdiv31b1d4h7rkj67x3f404f-php-7.2.10/lib/build/shtool: interpreter directive changed from "/bin/sh" to "/nix/store/cblfnvb5rmhd2z231mqasn0brzh1hhv4-bash-4.4-p23/bin/sh"
+moving /nix/store/fpyqp40skdiv31b1d4h7rkj67x3f404f-php-7.2.10/sbin/* to /nix/store/fpyqp40skdiv31b1d4h7rkj67x3f404f-php-7.2.10/bin
+strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/j4v6dmdf9r0nl7gmb16zlfjnmgxsgqwm-php-7.2.10-dev
+/nix/store/fpyqp40skdiv31b1d4h7rkj67x3f404f-php-7.2.10
+/nix/store/q6y881ygjbgmdkkqj8yw92n24lmnkszv-php-7.1.22
+```
