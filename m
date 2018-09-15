@@ -1,31 +1,57 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo: 1.8.25 -> 1.8.25p1 (bugfix for systems w/o ppoll)
-Date: Sat, 15 Sep 2018 05:08:25 +0000
-Message-ID: <46682.c421531665@nixpkgs.nixlore.dev>
-In-Reply-To: <46682@nixpkgs.nixlore.dev>
-References: <46682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsh: 5.6.1 -> 5.6.2
+Date: Sat, 15 Sep 2018 05:12:18 +0000
+Message-ID: <46683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46682#issuecomment-421531665
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46683
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46682&attempt_id=e4e5cda7-9300-4686-93f3-e0d3804e8355)
+From upstream's NEWS:
 
-Attempted: sudo
+> Changes from 5.6.1 to 5.6.2
+> ---------------------------
+>
+> Fix another SIGTTOU case.
+>
+> Fix SIGWINCH being ignored when zsh is not in the foreground.
+>
+> The release tarballs are now compressed using xz(1), whereas previously
+> both xz(1) and gzip(1) versions were available.  If this gets in your way,
+> give us a shout.
+>
 
-Partial log (click to expand)
-```
-shrinking /nix/store/0ffykrzff0s2zkhgzp2qbkdibvspcnqr-sudo-1.8.25p1/bin/sudoreplay
-shrinking /nix/store/0ffykrzff0s2zkhgzp2qbkdibvspcnqr-sudo-1.8.25p1/bin/sudo
-shrinking /nix/store/0ffykrzff0s2zkhgzp2qbkdibvspcnqr-sudo-1.8.25p1/bin/cvtsudoers
-gzipping man pages under /nix/store/0ffykrzff0s2zkhgzp2qbkdibvspcnqr-sudo-1.8.25p1/share/man/
-strip is /nix/store/2wds0imn9hw7bmana0m1ffb9zm8kcgvd-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/0ffykrzff0s2zkhgzp2qbkdibvspcnqr-sudo-1.8.25p1/libexec  /nix/store/0ffykrzff0s2zkhgzp2qbkdibvspcnqr-sudo-1.8.25p1/bin  /nix/store/0ffykrzff0s2zkhgzp2qbkdibvspcnqr-sudo-1.8.25p1/sbin
-patching script interpreter paths in /nix/store/0ffykrzff0s2zkhgzp2qbkdibvspcnqr-sudo-1.8.25p1
-checking for references to /build in /nix/store/0ffykrzff0s2zkhgzp2qbkdibvspcnqr-sudo-1.8.25p1...
-moving /nix/store/0ffykrzff0s2zkhgzp2qbkdibvspcnqr-sudo-1.8.25p1/sbin/* to /nix/store/0ffykrzff0s2zkhgzp2qbkdibvspcnqr-sudo-1.8.25p1/bin
-/nix/store/0ffykrzff0s2zkhgzp2qbkdibvspcnqr-sudo-1.8.25p1
-```
+This fixed an issue that was driving me crazy trying to isolate,
+but may not happen to everyone.
+
+FWIW, it's basically exactly what you expect from the description above
+(so I was very excited when saw the commits leading to this release!)
+but I'll explain briefly in case anyone else encountered it:
+
+1. Terminal running vim
+2. Resize terminal
+3. Exit vim
+4. WTF my shell's RPROMPT is aligned wrong and various things
+(completion, etc.) are borked.  What gives?!
+
+Anyway, hope this helps! :)
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46683
+base-commit: 218ce4de5083a4b969df3db349b08f5a2737b628
