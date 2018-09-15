@@ -1,20 +1,43 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.apple_sdk: update to 10.13
-Date: Sat, 15 Sep 2018 16:53:57 +0000
-Message-ID: <46699.c421598783@nixpkgs.nixlore.dev>
-In-Reply-To: <46699@nixpkgs.nixlore.dev>
-References: <46699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go: skip flaky os/exec TestExtraFiles
+Date: Sat, 15 Sep 2018 16:54:25 +0000
+Message-ID: <46706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46699#issuecomment-421598783
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46706
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@uri-canva thanks for the contribution! I'd take a look at https://github.com/NixOS/nixpkgs/pull/37403 since @matthewbauer also tried something similar. Since then he's added a package for `pbzx` so that at least can be less hackish. But I'd also hold off on this for a couple of reasons:
+###### Motivation for this change
 
-1. As @LnL7 said, the pure `CoreFoundation` we have is going to break with this. I just opened #46704  which should improve that but I'd rather hold off on changing too much at once so we can attribute weird failures precisely. Once that has stabilized, I definitely want to update the SDK and several other Apple packages
-2. I'm not 100% sure 10.13 is a good version for this. The reason is that we do try to maintain some backwards-compatibility for folks who aren't on the latest version. I think our current bound goes back to 10.11. It's quite possible that 10.13 will work just fine on older systems, but I'd want to make sure before merging.
+Currently the builds regarding go 1.11 on i686-linux are failing. This hits a number of NixOS tests.
 
-In short, changes like this have far-reaching implications and touch a bajillion packages, so we have a fairly high bar for merging them. So just to set your expectations, I wouldn't expect this to get merged in the next few weeks (because of 1 above, and because I'll be on vacation for a couple of weeks starting next Saturday) unless one of the Darwin maintainers suddenly has far more free time than we normally do 😄
+The test only fails on i686 and not just on NixOS. It also happens on
+Debian. For more information:
+
+https://github.com/golang/go/issues/25628
+
+This probably needs to be backported to 18.09 (#45960)
+
+Closes #46705
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46706
+base-commit: 76051c1ef605bb20e7f33eeb4ebdc62a60629915
