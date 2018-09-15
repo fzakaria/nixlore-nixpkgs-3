@@ -1,15 +1,31 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins: 2.121.2 -> 2.138.1
-Date: Sat, 15 Sep 2018 13:10:07 +0000
-Message-ID: <46642.merged.1537017007@nixpkgs.nixlore.dev>
-In-Reply-To: <46642@nixpkgs.nixlore.dev>
-References: <46642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: 7.2.8 -> 7.2.10, 7.1.21 -> 7.1.22
+Date: Sat, 15 Sep 2018 13:17:27 +0000
+Message-ID: <46694.c421569217@nixpkgs.nixlore.dev>
+In-Reply-To: <46694@nixpkgs.nixlore.dev>
+References: <46694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46642
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46694#issuecomment-421569217
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16ce28ed727f8965592dd98721f8eedef4b2cb91.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46694&attempt_id=05cc34f1-1af0-4b54-82d3-01696fe0fb34)
+
+Attempted: php
+
+Partial log (click to expand)
+```
+/nix/store/ax4ld5rmnagcff08srgxbjpsb75vsmf4-php-7.2.10/bin/pear: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+/nix/store/ax4ld5rmnagcff08srgxbjpsb75vsmf4-php-7.2.10/bin/phpize: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+/nix/store/ax4ld5rmnagcff08srgxbjpsb75vsmf4-php-7.2.10/bin/php-config: interpreter directive changed from " /bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/ax4ld5rmnagcff08srgxbjpsb75vsmf4-php-7.2.10...
+moving /nix/store/ax4ld5rmnagcff08srgxbjpsb75vsmf4-php-7.2.10/sbin/* to /nix/store/ax4ld5rmnagcff08srgxbjpsb75vsmf4-php-7.2.10/bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/pbv2l8bi0p1ag97nj7g00npypf909pvj-php-7.2.10-dev
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/pbv2l8bi0p1ag97nj7g00npypf909pvj-php-7.2.10-dev
+checking for references to /build in /nix/store/pbv2l8bi0p1ag97nj7g00npypf909pvj-php-7.2.10-dev...
+/nix/store/ax4ld5rmnagcff08srgxbjpsb75vsmf4-php-7.2.10
+```
