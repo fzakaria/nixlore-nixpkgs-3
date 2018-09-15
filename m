@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh: 5.6.1 -> 5.6.2
-Date: Sat, 15 Sep 2018 05:12:18 +0000
-Message-ID: <46683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh: 5.6.1 -> 5.6.2
+Date: Sat, 15 Sep 2018 05:12:19 +0000
+Message-ID: <46683.patch.ef21db9bd39a@nixpkgs.nixlore.dev>
+In-Reply-To: <46683@nixpkgs.nixlore.dev>
+References: <46683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46683/commits/ef21db9bd39a41b216d5d2a5180d69787728c73e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,35 +25,34 @@ From upstream's NEWS:
 > both xz(1) and gzip(1) versions were available.  If this gets in your way,
 > give us a shout.
 >
-
-This fixed an issue that was driving me crazy trying to isolate,
-but may not happen to everyone.
-
-FWIW, it's basically exactly what you expect from the description above
-(so I was very excited when saw the commits leading to this release!)
-but I'll explain briefly in case anyone else encountered it:
-
-1. Terminal running vim
-2. Resize terminal
-3. Exit vim
-4. WTF my shell's RPROMPT is aligned wrong and various things
-(completion, etc.) are borked.  What gives?!
-
-Anyway, hope this helps! :)
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/shells/zsh/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46683
-base-commit: 218ce4de5083a4b969df3db349b08f5a2737b628
+diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
+index 656414aabfcc..a14829070b33 100644
+--- a/pkgs/shells/zsh/default.nix
++++ b/pkgs/shells/zsh/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, ncurses, pcre }:
+ 
+ let
+-  version = "5.6.1";
++  version = "5.6.2";
+ 
+   documentation = fetchurl {
+     url = "mirror://sourceforge/zsh/zsh-${version}-doc.tar.xz";
+-    sha256 = "15j8w1ddfparfnqymx67rycgfdl50xcrnd6p1d6q9n3n0462jjmn";
++    sha256 = "05014rg6hkwiv1p56iij8wn2rghmwjxs5qsj3d3xigbwaikk55wq";
+   };
+ 
+ in
+@@ -15,7 +15,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/zsh/zsh-${version}.tar.xz";
+-    sha256 = "1s5kzfbfvixibb1sbzmmlrrx898zqwi5cfmnnq4bhcbx64zparlm";
++    sha256 = "17iffliqcj4hv91g0bd2sxsyfcz51mfyh97sp2iyrs2p0mndc2x5";
+   };
+ 
+   buildInputs = [ ncurses pcre ];
