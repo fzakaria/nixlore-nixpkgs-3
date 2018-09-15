@@ -1,16 +1,15 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] paperless: add package and service
-Date: Fri, 14 Sep 2018 15:45:52 +0000
-Message-ID: <44086.c421400246@nixpkgs.nixlore.dev>
-In-Reply-To: <44086@nixpkgs.nixlore.dev>
-References: <44086@nixpkgs.nixlore.dev>
+Subject: Re: Prune unused/unneeded/old versions of llvm
+Date: Sat, 15 Sep 2018 20:40:55 +0000
+Message-ID: <44372.c421631315@nixpkgs.nixlore.dev>
+In-Reply-To: <44372@nixpkgs.nixlore.dev>
+References: <44372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#issuecomment-421400246
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44372#issuecomment-421631315
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've now squashed all the fixup commits.
-[See here for a history](https://github.com/erikarvstedt/nixpkgs/commits/paperless-history) of all changes since your last review.
+Huge 👍to this. How much I mind old versions for me is roughly proportional to how long the builds are (if they all take 5 seconds, I don't really care) and how much duplicated code there is between them (LLVM is an awful offender here). As someone who often needs changes to LLVM because of its integration with the Darwin stdenv, old versions of LLVM have been the bane of my existence.
