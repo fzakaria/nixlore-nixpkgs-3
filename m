@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs-unstable: 2018-09-02 -> 0.8.0-rc1
-Date: Sat, 15 Sep 2018 00:34:09 +0000
-Message-ID: <46543.merged.1536971649@nixpkgs.nixlore.dev>
-In-Reply-To: <46543@nixpkgs.nixlore.dev>
-References: <46543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] buildRustCrate: add heuristic to picking the right binary source files
+Date: Sat, 15 Sep 2018 07:31:30 +0000
+Message-ID: <46210.merged.1536996690@nixpkgs.nixlore.dev>
+In-Reply-To: <46210@nixpkgs.nixlore.dev>
+References: <46210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46543
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46210
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 218ce4de5083a4b969df3db349b08f5a2737b628.
+Merged into master as f83a26291fcef25609796110f0cdd76b7d02942a.
