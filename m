@@ -1,58 +1,15 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youtube-dl: 2018.08.04 -> 2018.09.10
-Date: Sat, 15 Sep 2018 17:16:37 +0000
-Message-ID: <46708.patch.74047ea68683@nixpkgs.nixlore.dev>
-In-Reply-To: <46708@nixpkgs.nixlore.dev>
-References: <46708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darcs: unpin ghc (use 8.4.x) version
+Date: Sat, 15 Sep 2018 17:17:03 +0000
+Message-ID: <46707.c421602117@nixpkgs.nixlore.dev>
+In-Reply-To: <46707@nixpkgs.nixlore.dev>
+References: <46707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46708/commits/74047ea68683a71b909145fdfaa13c6ba0d44622
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46707#issuecomment-421602117
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/youtube-dl/default.nix | 20 ++++++--------------
- 1 file changed, 6 insertions(+), 14 deletions(-)
-
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index e497f2a698c7..d688e5fe6625 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -16,29 +16,21 @@
- buildPythonPackage rec {
- 
-   pname = "youtube-dl";
--  version = "2018.09.01";
-+  version = "2018.09.10";
- 
-   src = fetchurl {
-     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
--    sha256 = "0h8x8agl4s5cnfzwmshbcg4pxcgg3iyb86w8krs21y2k9d1ng036";
-+    sha256 = "12gd84i5drc2z4wzah7r2vj8fkj9yilm7q8dm7q9n95abrdb7sh8";
-   };
- 
--  patches = [
--    # https://github.com/rg3/youtube-dl/pull/17464
--    (fetchpatch {
--      name = "youtube-js-player-fix.patch";
--      url = "https://github.com/rg3/youtube-dl/pull/17464/commits/6d7359775ae4eef1d1213aae81e092467a2c675c.patch";
--      sha256 = "12mwfmp7iwlawpx6r4rhz546b3anxrx6zc4nyjs8grbh5vxhj9yg";
--    })
--  ];
--
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ zip ] ++ lib.optional generateManPage pandoc;
-   propagatedBuildInputs = lib.optional hlsEncryptedSupport pycryptodome;
- 
--  # Ensure ffmpeg is available in $PATH for post-processing & transcoding support.
--  # rtmpdump is required to download files over RTMP
--  # atomicparsley for embedding thumbnails
-+  # Ensure these utilities are available in $PATH:
-+  # - ffmpeg: post-processing & transcoding support
-+  # - rtmpdump: download files over RTMP
-+  # - atomicparsley: embedding thumbnails
-   makeWrapperArgs = let
-       packagesToBinPath =
-         [ atomicparsley ]
+@GrahamcOfBorg test hydra
