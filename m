@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] salt: fix darwin build by specifying dependency on tornado 4
-Date: Sat, 15 Sep 2018 10:33:48 +0000
-Message-ID: <46687.c421550396@nixpkgs.nixlore.dev>
+Date: Sat, 15 Sep 2018 10:34:50 +0000
+Message-ID: <46687.c421550447@nixpkgs.nixlore.dev>
 In-Reply-To: <46687@nixpkgs.nixlore.dev>
 References: <46687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46687#issuecomment-421550396
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46687#issuecomment-421550447
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python36Packages.tornado_4 python27Packages.tornado_4 salt
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46687&attempt_id=ab57aa85-4087-45a7-83f8-503f9cbe2611)
+
+Attempted: python36Packages.tornado_4, python27Packages.tornado_4, salt
+
+Partial log (click to expand)
+```
+wrapping `/nix/store/ns2nsx1yzxkpi4cx3wqcra9ifn74i0jb-salt-2018.3.2/bin/salt-run'...
+wrapping `/nix/store/ns2nsx1yzxkpi4cx3wqcra9ifn74i0jb-salt-2018.3.2/bin/salt-ssh'...
+wrapping `/nix/store/ns2nsx1yzxkpi4cx3wqcra9ifn74i0jb-salt-2018.3.2/bin/salt-master'...
+wrapping `/nix/store/ns2nsx1yzxkpi4cx3wqcra9ifn74i0jb-salt-2018.3.2/bin/salt-api'...
+wrapping `/nix/store/ns2nsx1yzxkpi4cx3wqcra9ifn74i0jb-salt-2018.3.2/bin/salt-syndic'...
+wrapping `/nix/store/ns2nsx1yzxkpi4cx3wqcra9ifn74i0jb-salt-2018.3.2/bin/spm'...
+wrapping `/nix/store/ns2nsx1yzxkpi4cx3wqcra9ifn74i0jb-salt-2018.3.2/bin/salt-unity'...
+wrapping `/nix/store/ns2nsx1yzxkpi4cx3wqcra9ifn74i0jb-salt-2018.3.2/bin/salt-call'...
+wrapping `/nix/store/ns2nsx1yzxkpi4cx3wqcra9ifn74i0jb-salt-2018.3.2/bin/salt-cloud'...
+wrapping `/nix/store/ns2nsx1yzxkpi4cx3wqcra9ifn74i0jb-salt-2018.3.2/bin/salt-minion'...
+```
