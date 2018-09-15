@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequeler: 0.6.1 -> 0.6.2
-Date: Sat, 15 Sep 2018 11:19:26 +0000
-Message-ID: <46692.c421553816@nixpkgs.nixlore.dev>
-In-Reply-To: <46692@nixpkgs.nixlore.dev>
-References: <46692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matcha: init at 2018-09-14
+Date: Sat, 15 Sep 2018 11:23:58 +0000
+Message-ID: <46693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46692#issuecomment-421553816
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46693
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46692&attempt_id=7b15c46a-a012-4b4a-a02c-b1e7d315bbaf)
+###### Motivation for this change
 
-Attempted: sequeler
+Add [matcha](https://vinceliuice.github.io/theme-matcha), a flat Design theme for GTK 3, GTK 2 and Gnome-Shell which supports GTK 3 and GTK 2 based desktop environments like Gnome, Unity, Budgie, Pantheon, XFCE, Mate, etc.
 
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-Wrapping program /nix/store/wglakk1s5jr2hs2hpn6f9q6yr7yq7606-sequeler-0.6.2/bin/com.github.alecaddd.sequeler
-shrinking RPATHs of ELF executables and libraries in /nix/store/wglakk1s5jr2hs2hpn6f9q6yr7yq7606-sequeler-0.6.2
-shrinking /nix/store/wglakk1s5jr2hs2hpn6f9q6yr7yq7606-sequeler-0.6.2/bin/.com.github.alecaddd.sequeler-wrapped
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wglakk1s5jr2hs2hpn6f9q6yr7yq7606-sequeler-0.6.2/bin
-patching script interpreter paths in /nix/store/wglakk1s5jr2hs2hpn6f9q6yr7yq7606-sequeler-0.6.2
-checking for references to /build in /nix/store/wglakk1s5jr2hs2hpn6f9q6yr7yq7606-sequeler-0.6.2...
-/nix/store/wglakk1s5jr2hs2hpn6f9q6yr7yq7606-sequeler-0.6.2
-```
+[See also](https://www.opendesktop.org/p/1187179).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46693
+base-commit: b78348d1a4b967288b06caf35eb4e26f0f65fa1e
