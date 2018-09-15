@@ -1,31 +1,15 @@
-From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darcs: unpin ghc (use 8.4.x) version
-Date: Sat, 15 Sep 2018 17:13:54 +0000
-Message-ID: <46707.patch.0fe0f481c7af@nixpkgs.nixlore.dev>
-In-Reply-To: <46707@nixpkgs.nixlore.dev>
-References: <46707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/darwin: integrate a new CoreFoundation
+Date: Sat, 15 Sep 2018 17:14:50 +0000
+Message-ID: <46704.c421601724@nixpkgs.nixlore.dev>
+In-Reply-To: <46704@nixpkgs.nixlore.dev>
+References: <46704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46707/commits/0fe0f481c7af55e047496a6eab96322b7a7f16ca
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46704#issuecomment-421601724
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e987aa733936..0c0e485357c8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15858,7 +15858,7 @@ with pkgs;
- 
-   cyclone = callPackage ../applications/audio/pd-plugins/cyclone  { };
- 
--  darcs = haskell.lib.overrideCabal (haskell.lib.justStaticExecutables haskell.packages.ghc802.darcs) (drv: {
-+  darcs = haskell.lib.overrideCabal (haskell.lib.justStaticExecutables haskellPackages.darcs) (drv: {
-     configureFlags = (stdenv.lib.remove "-flibrary" drv.configureFlags or []) ++ ["-f-library"];
-   });
- 
+My plan is to merge this, trigger a staging eval, then submit a PR against staging for my LTO-enabled stdenv, merge that, then regenerate bootstrap tools make a new PR using those.
