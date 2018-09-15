@@ -1,13 +1,13 @@
-From: "apeyroux" <apeyroux@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] masterpdfeditor: 5.1.12 -> 5.1.60
-Date: Sat, 15 Sep 2018 21:51:28 +0000
-Message-ID: <46579.rc217896452@nixpkgs.nixlore.dev>
+Date: Sat, 15 Sep 2018 21:56:29 +0000
+Message-ID: <46579.rc217896559@nixpkgs.nixlore.dev>
 In-Reply-To: <46579.rc217896135@nixpkgs.nixlore.dev>
 References: <46579@nixpkgs.nixlore.dev> <46579.rc217896135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46579#discussion_r217896452
-X-GitHub-Login: apeyroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46579#discussion_r217896559
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postInstall = ''
 > +    wrapProgram $out/bin/masterpdfeditor5 --prefix QT_PLUGIN_PATH : ${qtbase}/lib/qt-5.${lib.versions.minor qtbase.version}/plugins
 
-I encountered the same problem as: https://github.com/NixOS/nixpkgs/issues/24256 and I was able to fix it with this wrapper. What's weird is that we don't have the same error. I didn't need this wrapper with 5.1.12, only with 5.1.36.
+That's a known error when you try to run Qt apps on a machine which has another Qt version installed. I'm not sure if we should add a wrapper to fix this because this may cause other problems. What does our Qt specialist @ttuegel recommend?
