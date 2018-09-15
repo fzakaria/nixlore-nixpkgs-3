@@ -1,34 +1,31 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php71: 7.1.21 -> 7.1.22
-Date: Sat, 15 Sep 2018 12:39:20 +0000
-Message-ID: <46697.patch.cac461363140@nixpkgs.nixlore.dev>
-In-Reply-To: <46697@nixpkgs.nixlore.dev>
-References: <46697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperwork: 1.2.2 -> 1.2.4
+Date: Sat, 15 Sep 2018 12:48:48 +0000
+Message-ID: <46695.c421565323@nixpkgs.nixlore.dev>
+In-Reply-To: <46695@nixpkgs.nixlore.dev>
+References: <46695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46697/commits/cac46136314089f11b8429ec5f111d6319e14332
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46695#issuecomment-421565323
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://secure.php.net/ChangeLog-7.php#7.1.22
----
- pkgs/development/interpreters/php/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46695&attempt_id=a659b010-32f5-47ec-a83a-6c4a97473f0b)
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 37a51ffded31..9a04ac36d25b 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -220,8 +220,8 @@ let
- 
- in {
-   php71 = generic {
--    version = "7.1.21";
--    sha256 = "104mn4kppklb21hgz1a50kgmc0ak5y996sx990xpc8yy9dbrqh62";
-+    version = "7.1.22";
-+    sha256 = "0qz74qdlk19cw478f42ckyw5r074y0fg73r2bzlhm0dar0cizsf8";
-   };
- 
-   php72 = generic {
+The following builds were skipped because they don't evaluate on x86_64-darwin: paperwork
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
