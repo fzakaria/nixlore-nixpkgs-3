@@ -1,15 +1,15 @@
-From: "baldo" <baldo@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] android-platform-tools: 26.0.2 -> 28.0.1
-Date: Sat, 15 Sep 2018 22:36:03 +0000
-Message-ID: <46720.c421646812@nixpkgs.nixlore.dev>
-In-Reply-To: <46720@nixpkgs.nixlore.dev>
-References: <46720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gn: generate last_commit_position.h without git
+Date: Sat, 15 Sep 2018 22:43:08 +0000
+Message-ID: <46721.c421647760@nixpkgs.nixlore.dev>
+In-Reply-To: <46721@nixpkgs.nixlore.dev>
+References: <46721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46720#issuecomment-421646812
-X-GitHub-Login: baldo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46721#issuecomment-421647760
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed: The binaries inside /platform-tools can now be executed.
+We definitely should fix this in fetchgit too, but I still find it cleaner not having to drag whole repo as build source here.
