@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.ranger-vim: init at 2018-09-13
-Date: Sat, 15 Sep 2018 14:25:43 +0000
-Message-ID: <46696.c421578445@nixpkgs.nixlore.dev>
-In-Reply-To: <46696@nixpkgs.nixlore.dev>
-References: <46696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cni-plugins: 0.7.1 -> 0.7.3
+Date: Sat, 15 Sep 2018 14:25:46 +0000
+Message-ID: <46698.c421578447@nixpkgs.nixlore.dev>
+In-Reply-To: <46698@nixpkgs.nixlore.dev>
+References: <46698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46696#issuecomment-421578445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46698#issuecomment-421578447
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46696&attempt_id=aade8752-870c-4e4c-938b-3fa4ab74fe33)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46698&attempt_id=96db494d-8411-4d90-b96e-fabb9da7364a)
 
-Attempted: vimPlugins.ranger-vim
+Attempted: cni-plugins
 
 Partial log (click to expand)
 ```
-patching sources
-configuring
-building
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/imf1h3rx042pbal6j5v31yshxiy1iyvv-vimplugin-ranger-vim-2018-09-13
+shrinking /nix/store/lr19cn245539vqr5fd29ciglqqxl7755-cni-plugins-0.7.3/bin/flannel
+shrinking /nix/store/lr19cn245539vqr5fd29ciglqqxl7755-cni-plugins-0.7.3/bin/ipvlan
+shrinking /nix/store/lr19cn245539vqr5fd29ciglqqxl7755-cni-plugins-0.7.3/bin/dhcp
+shrinking /nix/store/lr19cn245539vqr5fd29ciglqqxl7755-cni-plugins-0.7.3/bin/vlan
+shrinking /nix/store/lr19cn245539vqr5fd29ciglqqxl7755-cni-plugins-0.7.3/bin/ptp
 strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/imf1h3rx042pbal6j5v31yshxiy1iyvv-vimplugin-ranger-vim-2018-09-13
-checking for references to /build in /nix/store/imf1h3rx042pbal6j5v31yshxiy1iyvv-vimplugin-ranger-vim-2018-09-13...
-/nix/store/imf1h3rx042pbal6j5v31yshxiy1iyvv-vimplugin-ranger-vim-2018-09-13
+stripping (with command strip and flags -S) in /nix/store/lr19cn245539vqr5fd29ciglqqxl7755-cni-plugins-0.7.3/bin
+patching script interpreter paths in /nix/store/lr19cn245539vqr5fd29ciglqqxl7755-cni-plugins-0.7.3
+checking for references to /build in /nix/store/lr19cn245539vqr5fd29ciglqqxl7755-cni-plugins-0.7.3...
+/nix/store/lr19cn245539vqr5fd29ciglqqxl7755-cni-plugins-0.7.3
 ```
