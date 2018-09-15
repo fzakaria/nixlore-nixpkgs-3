@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cni-plugins: 0.7.1 -> 0.7.3
-Date: Sat, 15 Sep 2018 14:24:20 +0000
-Message-ID: <46698.c421578266@nixpkgs.nixlore.dev>
+Date: Sat, 15 Sep 2018 14:24:28 +0000
+Message-ID: <46698.c421578284@nixpkgs.nixlore.dev>
 In-Reply-To: <46698@nixpkgs.nixlore.dev>
 References: <46698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46698#issuecomment-421578266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46698#issuecomment-421578284
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46698&attempt_id=eb7d3223-ebe9-4a80-98de-2cdfcc895176)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46698&attempt_id=46d5acfb-91cf-4865-93e7-bc616a11e60b)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: cni-plugins
+The following builds were skipped because they don't evaluate on x86_64-darwin: cni-plugins
 
 Partial log (click to expand)
 ```
