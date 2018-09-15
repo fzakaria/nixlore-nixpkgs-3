@@ -1,15 +1,26 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Paket: 1.18.2 -> 5.179.1
-Date: Sat, 15 Sep 2018 14:04:09 +0000
-Message-ID: <46701.c421575456@nixpkgs.nixlore.dev>
-In-Reply-To: <46701@nixpkgs.nixlore.dev>
-References: <46701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] findutils: disable a bogus test
+Date: Sat, 15 Sep 2018 14:04:18 +0000
+Message-ID: <46669.rc217885809@nixpkgs.nixlore.dev>
+In-Reply-To: <46669.rc217878678@nixpkgs.nixlore.dev>
+References: <46669@nixpkgs.nixlore.dev> <46669.rc217878678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46701#issuecomment-421575456
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46669#discussion_r217885809
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported: 4aea85a89f1
+> diff --git a/pkgs/tools/misc/findutils/disable-getdtablesize-test.patch b/pkgs/tools/misc/findutils/disable-getdtablesize-test.patch
+> @@ -0,0 +1,25 @@
+> +diff --git a/tests/test-dup2.c b/tests/test-dup2.c
+> +--- a/tests/test-dup2.c
+> ++++ b/tests/test-dup2.c
+> +@@ -157,8 +157,6 @@ main (void)
+> +       ASSERT (close (255) == 0);
+> +       ASSERT (close (256) == 0);
+> +     }
+> +-  ASSERT (dup2 (fd, bad_fd - 1) == bad_fd - 1);
+
+Correct
