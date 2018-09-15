@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php71: 7.1.21 -> 7.1.22
-Date: Sat, 15 Sep 2018 12:57:30 +0000
-Message-ID: <46697.c421566524@nixpkgs.nixlore.dev>
-In-Reply-To: <46697@nixpkgs.nixlore.dev>
-References: <46697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperwork: 1.2.2 -> 1.2.4
+Date: Sat, 15 Sep 2018 12:57:31 +0000
+Message-ID: <46695.c421566527@nixpkgs.nixlore.dev>
+In-Reply-To: <46695@nixpkgs.nixlore.dev>
+References: <46695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46697#issuecomment-421566524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46695#issuecomment-421566527
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46697&attempt_id=320cfca4-2f5e-4832-bffa-094da2e40565)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46695&attempt_id=97dfd1ee-81cb-4049-aa8a-4508116a303e)
 
-Attempted: php71
+Attempted: paperwork
 
 Partial log (click to expand)
 ```
-/nix/store/fsy37l7pf4n8cpxdxz3bwgqmcb5m9j8s-php-7.1.22/lib/build/config.guess: interpreter directive changed from " /bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
-/nix/store/fsy37l7pf4n8cpxdxz3bwgqmcb5m9j8s-php-7.1.22/lib/build/shtool: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
-/nix/store/fsy37l7pf4n8cpxdxz3bwgqmcb5m9j8s-php-7.1.22/lib/build/config.sub: interpreter directive changed from " /bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/fsy37l7pf4n8cpxdxz3bwgqmcb5m9j8s-php-7.1.22...
-moving /nix/store/fsy37l7pf4n8cpxdxz3bwgqmcb5m9j8s-php-7.1.22/sbin/* to /nix/store/fsy37l7pf4n8cpxdxz3bwgqmcb5m9j8s-php-7.1.22/bin
-shrinking RPATHs of ELF executables and libraries in /nix/store/91wik8hb8hnib6f0y6ygkhmny5gday3z-php-7.1.22-dev
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/91wik8hb8hnib6f0y6ygkhmny5gday3z-php-7.1.22-dev
-checking for references to /build in /nix/store/91wik8hb8hnib6f0y6ygkhmny5gday3z-php-7.1.22-dev...
-/nix/store/fsy37l7pf4n8cpxdxz3bwgqmcb5m9j8s-php-7.1.22
+----------------------------------------------------------------------
+Ran 65 tests in 101.565s
+
+FAILED (failures=1, errors=1)
+Test failed: <unittest.runner.TextTestResult run=65 errors=1 failures=1>
+error: Test failed: <unittest.runner.TextTestResult run=65 errors=1 failures=1>
+builder for '/nix/store/xzlzcfnk0gabchly7rh8rn1w1l1w4svs-python3.6-pyocr-0.4.7.drv' failed with exit code 1
+cannot build derivation '/nix/store/azyadlzvx752bn427qzp0vv4bdvmgqva-python3.6-paperwork-backend-1.2.4.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/hqhri55dmvgidaqyqkv9c1h3pvaj727k-paperwork-1.2.4.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/hqhri55dmvgidaqyqkv9c1h3pvaj727k-paperwork-1.2.4.drv' failed
 ```
