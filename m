@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] findutils: disable a bogus test
-Date: Sat, 15 Sep 2018 19:27:59 +0000
-Message-ID: <46669.c421621442@nixpkgs.nixlore.dev>
-In-Reply-To: <46669@nixpkgs.nixlore.dev>
-References: <46669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tectonic: 0.1.8 -> 0.1.9
+Date: Sat, 15 Sep 2018 19:36:23 +0000
+Message-ID: <46714.c421622514@nixpkgs.nixlore.dev>
+In-Reply-To: <46714@nixpkgs.nixlore.dev>
+References: <46714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46669#issuecomment-421621442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46714#issuecomment-421622514
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46669&attempt_id=e9e4a80c-abfd-4dd9-88b0-a052a7757209)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46714&attempt_id=6f187710-1f6d-425f-80f9-12549dd477cd)
 
-Attempted: findutils
+Attempted: tectonic
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/nppq35402zrgdqiwh4sbzyir1lkgmwrl-binutils-wrapper-2.30.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/dz9qibb8fdin5vqhm85crv8jdhyvknx7-bash-4.4-p23.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/prwxx61njc9zmagvyzsvhij67ha39mj0-bootstrap-stage3-binutils-wrapper.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/qhk8z0am0mh3z0101k3mi64kpzk52nfy-bootstrap-stage3-clang-wrapper.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/a95409hpgycqv8qmxcmvs44ig7r9cnvs-bootstrap-stage3-stdenv-darwin.drv': 9 dependencies couldn't be built
-cannot build derivation '/nix/store/qf02k13w4p4g0l467dvhm6rqjvf5i03z-gmp-6.1.2.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/zc9dqlh6dlfndgxhz86zc9c4cdkfpivp-xz-5.2.4.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/rcqzrdb2dn52ghqwwizm60wpg1hh3gxs-coreutils-8.29.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/al7q6g46y9gn197dl2bpm4ppp9k7s08w-findutils-4.6.0.drv': 3 dependencies couldn't be built
-error: build of '/nix/store/al7q6g46y9gn197dl2bpm4ppp9k7s08w-findutils-4.6.0.drv' failed
+    Finished release [optimized] target(s) in 4m 56.23s
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/pnjyl3kc6f7nshvbva8a7x61mjq9na0d-tectonic-0.1.9
+shrinking /nix/store/pnjyl3kc6f7nshvbva8a7x61mjq9na0d-tectonic-0.1.9/bin/tectonic
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/pnjyl3kc6f7nshvbva8a7x61mjq9na0d-tectonic-0.1.9/bin
+patching script interpreter paths in /nix/store/pnjyl3kc6f7nshvbva8a7x61mjq9na0d-tectonic-0.1.9
+checking for references to /build in /nix/store/pnjyl3kc6f7nshvbva8a7x61mjq9na0d-tectonic-0.1.9...
+/nix/store/pnjyl3kc6f7nshvbva8a7x61mjq9na0d-tectonic-0.1.9
 ```
