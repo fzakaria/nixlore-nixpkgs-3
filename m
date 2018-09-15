@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: remove darwin-specific derivations
-Date: Fri, 14 Sep 2018 18:27:56 +0000
-Message-ID: <45635.c421445403@nixpkgs.nixlore.dev>
-In-Reply-To: <45635@nixpkgs.nixlore.dev>
-References: <45635@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.28_=E2=86=92_3.30?=
+Date: Sat, 15 Sep 2018 08:21:24 +0000
+Message-ID: <45950.c421540681@nixpkgs.nixlore.dev>
+In-Reply-To: <45950@nixpkgs.nixlore.dev>
+References: <45950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45635#issuecomment-421445403
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45950#issuecomment-421540681
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok maybe this won't work then. May need to be reverted if it breaks stuff. My main goal here is just to get rid of the duplication (and also update the mesa version for darwin).
+So to build documentation for glib it requires gtk-doc, which depends on glib? Meaning we would need to bootstrap gtk-doc with a glib lacking docs to avoid a cyclical reference.
