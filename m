@@ -1,15 +1,28 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nano-wallet: 15.2 -> 16.0
-Date: Sat, 15 Sep 2018 14:51:29 +0000
-Message-ID: <46567.merged.1537023089@nixpkgs.nixlore.dev>
-In-Reply-To: <46567@nixpkgs.nixlore.dev>
-References: <46567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pyodbc: fix build
+Date: Sat, 15 Sep 2018 15:47:22 +0000
+Message-ID: <46703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46703
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f27a91eb59421277777482553896f5a63b96401.
+###### Motivation for this change
+
+ZHF #45960.
+Build failed with libiodbc after pyodbc 4.0.23->4.0.24 update: https://hydra.nixos.org/build/80724929.
+
+To fix, build with unixODBC instead of libiodbc, see discussion in https://github.com/mkleehammer/pyodbc/issues/444
+
+###### Things done
+
+- [x] Built in a sandbox on NixOS
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46703
+base-commit: 76051c1ef605bb20e7f33eeb4ebdc62a60629915
