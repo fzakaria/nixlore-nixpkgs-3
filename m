@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [RFC] add ability to merge structured configs
-Date: Thu, 13 Sep 2018 10:20:38 +0000
-Message-ID: <42838.c420958127@nixpkgs.nixlore.dev>
-In-Reply-To: <42838@nixpkgs.nixlore.dev>
-References: <42838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Vulkan updates
+Date: Sat, 15 Sep 2018 23:34:54 +0000
+Message-ID: <42638.rc217898234@nixpkgs.nixlore.dev>
+In-Reply-To: <42638.patch.937d6acb8025@nixpkgs.nixlore.dev>
+References: <42638@nixpkgs.nixlore.dev> <42638.patch.937d6acb8025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42838#issuecomment-420958127
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42638#discussion_r217898234
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill or anyone  feel free to takeover :) (I won't be able to touch it for at least a month).  I see you've packaged a few python kernel-related libraries ?! it would be cool if we could have the dependency tree between kernel config items.
+> diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
+> @@ -1,65 +1,31 @@
+> [...]
+> -    cp demos/*.spv demos/*.ppm $demos/share/vulkan-demos
+> -    mkdir -p $demos/bin
+> -    find demos -type f -executable -not -name vulkaninfo -exec cp -v {} $demos/bin \;
+> -    for p in cube cubepp; do
+> -      wrapProgram $demos/bin/$p --run "cd $demos/share/vulkan-demos"
+> -    done
+> +  postInstall = ''
+> +    cp -r "${vulkan-headers}/include" "$dev"
+
+Why were the demos removed?
