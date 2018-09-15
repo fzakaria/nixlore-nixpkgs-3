@@ -1,22 +1,17 @@
-From: "jgillich" <jgillich@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Miniupnpd and bittorrent improvements
-Date: Sat, 15 Sep 2018 20:55:38 +0000
-Message-ID: <46443.rc217895253@nixpkgs.nixlore.dev>
-In-Reply-To: <46443.patch.d3eff01076da@nixpkgs.nixlore.dev>
-References: <46443@nixpkgs.nixlore.dev> <46443.patch.d3eff01076da@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: patch `_setxkbmap` completion script
+Date: Sat, 15 Sep 2018 21:15:49 +0000
+Message-ID: <46152.c421635984@nixpkgs.nixlore.dev>
+In-Reply-To: <46152@nixpkgs.nixlore.dev>
+References: <46152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46443#discussion_r217895253
-X-GitHub-Login: jgillich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46152#issuecomment-421635984
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/miniupnpd.nix b/nixos/modules/services/networking/miniupnpd.nix
-> @@ -59,30 +59,12 @@ in
->    config = mkIf cfg.enable {
->      # from miniupnpd/netfilter/iptables_init.sh
+Yes, for now. `environment.pathsToLink` doesn't link `/share/X11/` from inside a store path into `/run/current-system`, therefore specifying `/run/current-system` wouldn't solve the issue for `setxkbmap` completion.
 
-You can probably remove this comment (and the other one below).
-
-Great work btw! :+1:
+And I'm not sure if I know of all possible consequences when linking these paths as well.
