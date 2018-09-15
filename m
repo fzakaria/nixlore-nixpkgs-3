@@ -1,27 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] findutils: disable a bogus test
-Date: Sat, 15 Sep 2018 14:19:37 +0000
-Message-ID: <46669.rc217886128@nixpkgs.nixlore.dev>
-In-Reply-To: <46669.rc217878719@nixpkgs.nixlore.dev>
-References: <46669@nixpkgs.nixlore.dev> <46669.rc217878719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: 0.16.1 -> 0.17.1
+Date: Sat, 15 Sep 2018 14:20:57 +0000
+Message-ID: <46700.c421577813@nixpkgs.nixlore.dev>
+In-Reply-To: <46700@nixpkgs.nixlore.dev>
+References: <46700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46669#discussion_r217886128
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46700#issuecomment-421577813
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/findutils/default.nix b/pkgs/tools/misc/findutils/default.nix
-> @@ -10,7 +10,13 @@ stdenv.mkDerivation rec {
-> [...]
->    };
->  
-> -  patches = [ ./memory-leak.patch ./no-install-statedir.patch ];
-> +  patches = [
-> +    ./memory-leak.patch
-> +    ./no-install-statedir.patch
-> +
-> +    # prevent tests from failing on old kernels
+> Do not merge before #46699 is merged. I will rebase this PR once that one is in master.
 
-2.6.32-696.18.7.el6.x86_64, and also 2.6.32-754.3.5.el6.x86_64
+This should go to staging as it's a mass rebuild. I'll mark it as WIP until the other PR is merged.
