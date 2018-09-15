@@ -1,31 +1,43 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kmsxx, kmscube: 2017-10-10 -> 2018-09-10, 2017-03-19 -> 2018-06-17
-Date: Sat, 15 Sep 2018 02:16:50 +0000
-Message-ID: <46681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kmsxx: 2017-10-10 -> 2018-09-10
+Date: Sat, 15 Sep 2018 02:16:51 +0000
+Message-ID: <46681.patch.4c1f27a4fc6f@nixpkgs.nixlore.dev>
+In-Reply-To: <46681@nixpkgs.nixlore.dev>
+References: <46681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46681/commits/4c1f27a4fc6fece6b7346f9f5e48c7a7d0148cb6
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Revisiting KMS and noticed these were a bit old and seemed like updates were a good idea! :)
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-   - [x] Tested execution of at least some of the programs :innocent:
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Various improvements -- if nothing else the 'kmstest'
+utility now explains properly when permissions problem :).
 ---
+ pkgs/development/libraries/kmsxx/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46681
-base-commit: 218ce4de5083a4b969df3db349b08f5a2737b628
+diff --git a/pkgs/development/libraries/kmsxx/default.nix b/pkgs/development/libraries/kmsxx/default.nix
+index 8be8eb713572..d270e2f0678d 100644
+--- a/pkgs/development/libraries/kmsxx/default.nix
++++ b/pkgs/development/libraries/kmsxx/default.nix
+@@ -2,15 +2,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "kmsxx";
+-  version = "2017-10-10";
++  version = "2018-09-10";
+   name = pname + "-" + version;
+ 
+   src = fetchFromGitHub {
+     owner = "tomba";
+     repo = "kmsxx";
+     fetchSubmodules = true;
+-    rev = "f32b82c17cd357ae1c8ed2636266113955293feb";
+-    sha256 = "14panqdqq83wh6wym5afdiyrr78mb12ga63pgrppj27kgv398yjj";
++    rev = "524176c33ee2b79f78d454fa621e0d32e7e72488";
++    sha256 = "0wyg0zv207h5a78cwmbg6fi8gr8blbbkwngjq8hayfbg45ww0jy8";
+   };
+ 
+   enableParallelBuilding = true;
