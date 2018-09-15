@@ -1,15 +1,15 @@
-From: "miniupnp" <miniupnp@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Miniupnpd and bittorrent improvements
-Date: Sat, 15 Sep 2018 20:51:01 +0000
-Message-ID: <46443.c421632619@nixpkgs.nixlore.dev>
-In-Reply-To: <46443@nixpkgs.nixlore.dev>
-References: <46443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: patch `_setxkbmap` completion script
+Date: Sat, 15 Sep 2018 20:54:53 +0000
+Message-ID: <46152.c421633111@nixpkgs.nixlore.dev>
+In-Reply-To: <46152@nixpkgs.nixlore.dev>
+References: <46152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46443#issuecomment-421632619
-X-GitHub-Login: miniupnp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46152#issuecomment-421633111
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobvanderlinden how did he fail ? Have you the console output ?
+Does it need the full path to setxlbmap? Maybe we can just assume it’s on the path
