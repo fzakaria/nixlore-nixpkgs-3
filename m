@@ -1,34 +1,31 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] php71: 7.1.21 -> 7.1.22
-Date: Sat, 15 Sep 2018 12:14:52 +0000
-Message-ID: <46694.patch.89b7ad263e9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: 7.2.8 -> 7.2.10, 7.1.21 -> 7.1.22
+Date: Sat, 15 Sep 2018 12:31:39 +0000
+Message-ID: <46694.c421562844@nixpkgs.nixlore.dev>
 In-Reply-To: <46694@nixpkgs.nixlore.dev>
 References: <46694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46694/commits/89b7ad263e9c3df23bac10cab3044883e7ebd766
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46694#issuecomment-421562844
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://secure.php.net/ChangeLog-7.php#7.1.22
----
- pkgs/development/interpreters/php/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46694&attempt_id=19b3c297-4b15-4478-a873-3275fad3b100)
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 37cf30bab1aa..8310f381fcf0 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -223,8 +223,8 @@ let
- 
- in {
-   php71 = generic {
--    version = "7.1.21";
--    sha256 = "104mn4kppklb21hgz1a50kgmc0ak5y996sx990xpc8yy9dbrqh62";
-+    version = "7.1.22";
-+    sha256 = "0qz74qdlk19cw478f42ckyw5r074y0fg73r2bzlhm0dar0cizsf8";
-   };
- 
-   php72 = generic {
+Attempted: php
+
+Partial log (click to expand)
+```
+/nix/store/ax4ld5rmnagcff08srgxbjpsb75vsmf4-php-7.2.10/lib/build/config.guess: interpreter directive changed from " /bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+/nix/store/ax4ld5rmnagcff08srgxbjpsb75vsmf4-php-7.2.10/lib/build/shtool: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+/nix/store/ax4ld5rmnagcff08srgxbjpsb75vsmf4-php-7.2.10/lib/build/config.sub: interpreter directive changed from " /bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/ax4ld5rmnagcff08srgxbjpsb75vsmf4-php-7.2.10...
+moving /nix/store/ax4ld5rmnagcff08srgxbjpsb75vsmf4-php-7.2.10/sbin/* to /nix/store/ax4ld5rmnagcff08srgxbjpsb75vsmf4-php-7.2.10/bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/pbv2l8bi0p1ag97nj7g00npypf909pvj-php-7.2.10-dev
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/pbv2l8bi0p1ag97nj7g00npypf909pvj-php-7.2.10-dev
+checking for references to /build in /nix/store/pbv2l8bi0p1ag97nj7g00npypf909pvj-php-7.2.10-dev...
+/nix/store/ax4ld5rmnagcff08srgxbjpsb75vsmf4-php-7.2.10
+```
