@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php71: 7.1.21 -> 7.1.22
-Date: Sat, 15 Sep 2018 14:05:51 +0000
-Message-ID: <46697.c421575684@nixpkgs.nixlore.dev>
-In-Reply-To: <46697@nixpkgs.nixlore.dev>
-References: <46697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperwork: 1.2.2 -> 1.2.4
+Date: Sat, 15 Sep 2018 14:06:56 +0000
+Message-ID: <46695.c421575822@nixpkgs.nixlore.dev>
+In-Reply-To: <46695@nixpkgs.nixlore.dev>
+References: <46695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46697#issuecomment-421575684
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46695#issuecomment-421575822
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46697&attempt_id=6e468199-a7c9-4eb2-b956-8ebbbd40cd77)
-
-Attempted: php71
-
-Partial log (click to expand)
-```
-/nix/store/fsy37l7pf4n8cpxdxz3bwgqmcb5m9j8s-php-7.1.22
-```
+duplicate of #46487
