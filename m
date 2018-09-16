@@ -1,40 +1,54 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/lightdm: use systemd.tmpfiles
-Date: Sun, 16 Sep 2018 11:07:12 +0000
-Message-ID: <46734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lightdm: use systemd.tmpfiles
+Date: Sun, 16 Sep 2018 11:07:13 +0000
+Message-ID: <46734.patch.1bf2d723cd0a@nixpkgs.nixlore.dev>
+In-Reply-To: <46734@nixpkgs.nixlore.dev>
+References: <46734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46734/commits/1bf2d723cd0a17459c971512eebd40381850a115
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A while ago I noticed with elementary that the data dir `/var/lib/lightdm-data/<username>` didn't have the correct permissions for their wallpaper switcher to set the greeters wallpaper (that is create a file there called `wallpaper`).
-
-So this is a general improvement that came out of that.
-
-###### For Clarity
-I deleted `--log-dir=/var/log --run-dir=/run` in `execCmd` because these will be set to `/var/log/lightdm` and `/var/run/lightdm` by default.
-
-Also the correct `home` location is `/var/lib/lightdm`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This also makes logs appear at /var/log/lightdm
 ---
+ .../services/x11/display-managers/lightdm.nix       | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46734
-base-commit: 0e33c56662eb3f072e22950ebf8cf8d7969f078d
+diff --git a/nixos/modules/services/x11/display-managers/lightdm.nix b/nixos/modules/services/x11/display-managers/lightdm.nix
+index cd9c3d81a0fb..ae2b05797fd0 100644
+--- a/nixos/modules/services/x11/display-managers/lightdm.nix
++++ b/nixos/modules/services/x11/display-managers/lightdm.nix
+@@ -197,7 +197,7 @@ in
+       # lightdm relaunches itself via just `lightdm`, so needs to be on the PATH
+       execCmd = ''
+         export PATH=${lightdm}/sbin:$PATH
+-        exec ${lightdm}/sbin/lightdm --log-dir=/var/log --run-dir=/run
++        exec ${lightdm}/sbin/lightdm
+       '';
+     };
+ 
+@@ -246,12 +246,19 @@ in
+     '';
+ 
+     users.users.lightdm = {
+-      createHome = true;
+-      home = "/var/lib/lightdm-data";
++      home = "/var/lib/lightdm";
+       group = "lightdm";
+       uid = config.ids.uids.lightdm;
+     };
+ 
++    systemd.tmpfiles.rules = [
++      "d /var/run/lightdm 0711 lightdm lightdm 0"
++      "d /var/cache/lightdm 0711 root lightdm -"
++      "d /var/lib/lightdm 1770 lightdm lightdm -"
++      "d /var/lib/lightdm-data 1775 lightdm lightdm -"
++      "d /var/log/lightdm 0711 root lightdm -"
++    ];
++
+     users.groups.lightdm.gid = config.ids.gids.lightdm;
+     services.xserver.tty     = null; # We might start multiple X servers so let the tty increment themselves..
+     services.xserver.display = null; # We specify our own display (and logfile) in xserver-wrapper up there
