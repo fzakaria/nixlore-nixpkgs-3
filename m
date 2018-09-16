@@ -1,15 +1,15 @@
-From: "sterfield" <sterfield@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Sickbeard/Sickgear/Sickrage: Init and module
-Date: Sun, 16 Sep 2018 21:16:10 +0000
-Message-ID: <46607.c421835030@nixpkgs.nixlore.dev>
-In-Reply-To: <46607@nixpkgs.nixlore.dev>
-References: <46607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.dendropy: fix build
+Date: Sun, 16 Sep 2018 21:25:20 +0000
+Message-ID: <46745.merged.1537133120@nixpkgs.nixlore.dev>
+In-Reply-To: <46745@nixpkgs.nixlore.dev>
+References: <46745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46607#issuecomment-421835030
-X-GitHub-Login: sterfield
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46745
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the thread on discourse : https://discourse.nixos.org/t/predefined-uids-gids-when-to-use-them-and-when-not-to-use-them/956?u=sterfield
+Merged into master as dd0c2cf9e1a3b1212567f69450c29d292e7ff808.
