@@ -1,67 +1,55 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] doc/vim: remove some vim-plug redundancy
-Date: Sun, 16 Sep 2018 16:50:39 +0000
-Message-ID: <46751.patch.1552f2ef68c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] vimUtils: replace vim-addon-nix with vim-nix
+Date: Sun, 16 Sep 2018 16:50:40 +0000
+Message-ID: <46751.patch.bd46155a8d9b@nixpkgs.nixlore.dev>
 In-Reply-To: <46751@nixpkgs.nixlore.dev>
 References: <46751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46751/commits/1552f2ef68c1ad86525aa26e676ccf6e77fea017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46751/commits/bd46155a8d9bd1f93e9151ec56d85ccb43d1d811
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+vim-addon-nix throws weird errors on startup
 ---
- doc/languages-frameworks/vim.section.md | 24 +++---------------------
- 1 file changed, 3 insertions(+), 21 deletions(-)
+ pkgs/misc/vim-plugins/vim-utils.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
-index 9c7d21a5a02e..1b235dbb52f6 100644
---- a/doc/languages-frameworks/vim.section.md
-+++ b/doc/languages-frameworks/vim.section.md
-@@ -15,6 +15,7 @@ At the moment we support three different methods for managing plugins:
- - Vim packages (*recommend*)
- - VAM (=vim-addon-manager)
- - Pathogen
-+- vim-plug
+diff --git a/pkgs/misc/vim-plugins/vim-utils.nix b/pkgs/misc/vim-plugins/vim-utils.nix
+index 9255bbe12635..7595ae02164d 100644
+--- a/pkgs/misc/vim-plugins/vim-utils.nix
++++ b/pkgs/misc/vim-plugins/vim-utils.nix
+@@ -462,23 +462,23 @@ rec {
  
- ## Custom configuration
  
-@@ -98,7 +99,8 @@ After that you can install your special grafted `myVim` or `myNeovim` packages.
+   # test cases:
+-  test_vim_with_vim_addon_nix_using_vam = vim_configurable.customize {
++  test_vim_with_vim_nix_using_vam = vim_configurable.customize {
+    name = "vim-with-vim-addon-nix-using-vam";
+-    vimrcConfig.vam.pluginDictionaries = [{name = "vim-addon-nix"; }];
++    vimrcConfig.vam.pluginDictionaries = [{name = "vim-nix"; }];
+   };
  
- ## Managing plugins with vim-plug
+-  test_vim_with_vim_addon_nix_using_pathogen = vim_configurable.customize {
++  test_vim_with_vim_nix_using_pathogen = vim_configurable.customize {
+     name = "vim-with-vim-addon-nix-using-pathogen";
+-    vimrcConfig.pathogen.pluginNames = [ "vim-addon-nix" ];
++    vimrcConfig.pathogen.pluginNames = [ "vim-nix" ];
+   };
  
--To use vim-plug to manage your Vim plugins the following example can be used:
-+To use [vim-plug](https://github.com/junegunn/vim-plug) to manage your Vim
-+plugins the following example can be used:
+-  test_vim_with_vim_addon_nix_using_plug = vim_configurable.customize {
++  test_vim_with_vim_nix_using_plug = vim_configurable.customize {
+     name = "vim-with-vim-addon-nix-using-plug";
+-    vimrcConfig.plug.plugins = with vimPlugins; [ vim-addon-nix ];
++    vimrcConfig.plug.plugins = with vimPlugins; [ vim-nix ];
+   };
  
- ```
- vim_configurable.customize {
-@@ -124,26 +126,6 @@ neovim.override {
+-  test_vim_with_vim_addon_nix = vim_configurable.customize {
++  test_vim_with_vim_nix = vim_configurable.customize {
+     name = "vim-with-vim-addon-nix";
+-    vimrcConfig.packages.myVimPackage.start = with vimPlugins; [ vim-addon-nix ];
++    vimrcConfig.packages.myVimPackage.start = with vimPlugins; [ vim-nix ];
+   };
  }
- ```
- 
--The resulting package can be added to `packageOverrides` in `~/.nixpkgs/config.nix` to make it installable:
--
--```
--{
--  packageOverrides = pkgs: with pkgs; {
--    myVim = vim_configurable.customize {
--      name = "vim-with-plugins";
--      # add here code from the example section
--    };
--    myNeovim = neovim.override {
--      configure = {
--      # add here code from the example section
--      };
--    };
--  };
--}
--```
--
--After that you can install your special grafted `myVim` or `myNeovim` packages.
--
- ## Managing plugins with VAM
- 
- ### Handling dependencies of Vim plugins
