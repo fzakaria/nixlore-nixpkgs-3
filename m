@@ -1,15 +1,17 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.16.1 -> 0.17.1
-Date: Sun, 16 Sep 2018 03:16:22 +0000
-Message-ID: <46700.c421680511@nixpkgs.nixlore.dev>
-In-Reply-To: <46700@nixpkgs.nixlore.dev>
-References: <46700@nixpkgs.nixlore.dev>
+Subject: Re: diagrams-builder pgf backend
+Date: Sun, 16 Sep 2018 04:06:09 +0000
+Message-ID: <46672.c421688369@nixpkgs.nixlore.dev>
+In-Reply-To: <46672@nixpkgs.nixlore.dev>
+References: <46672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46700#issuecomment-421680511
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46672#issuecomment-421688369
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xeji Changed this PR to not depend on #46699.
+This seems to require `haskellLib`, which I can't tell how to get access to.
+
+Also, is it possible this is an underlying problem with the `diagrams-pgf` package? It seems like something that `jailbreak=true;` might solve, but I'm not sure exactly how to use that.
