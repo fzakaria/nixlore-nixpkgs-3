@@ -1,38 +1,36 @@
-From: "PierreR" <PierreR@users.noreply.github.com>
+From: "lluchs" <lluchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Taffybar should use `ghc-8.2.x`
-Date: Sun, 16 Sep 2018 18:57:54 +0000
-Message-ID: <46757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vivaldi: 1.15.1147.42-1 -> 1.15.1147.64-1
+Date: Sun, 16 Sep 2018 18:58:59 +0000
+Message-ID: <46758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46757
-X-GitHub-Login: PierreR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46758
+X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Taffybar (v.3.0.0) is (totally) broken when compiled with `ghc-8.4.x` due to a ghc regression that has been fixed in `ghci-8.6.x`.  See https://github.com/taffybar/taffybar/issues/358
+Package update. Also fixes the vivaldi-ffmpeg-codecs package.
 
-IIUC it is going to be shipped with that version of ghc. in `nixos-18.09`.
+Fixes #39590
 
-### Steps to reproduce
+###### Things done
 
-Install `taffybar` using the current unstable channel in a nixos virtual machine (for instance virtualbox).
-Resize the main windows a couple of time => the taffybar disappeared killed with a segfault.
-
-
-## Technical details
-```
-λ ~ → nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.63, NixOS, 18.09pre149415.8395f9aa85e (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - channels(vagrant): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/46757
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46758
+base-commit: 536b49f46c08d2556d5778923b131f1c8eaf8984
