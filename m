@@ -1,12 +1,12 @@
 From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] richgo: Init at 0.2.8
-Date: Sun, 16 Sep 2018 12:45:01 +0000
-Message-ID: <46691.rc217913103@nixpkgs.nixlore.dev>
-In-Reply-To: <46691.patch.18e1eee667e8@nixpkgs.nixlore.dev>
-References: <46691@nixpkgs.nixlore.dev> <46691.patch.18e1eee667e8@nixpkgs.nixlore.dev>
+Date: Sun, 16 Sep 2018 12:45:31 +0000
+Message-ID: <46691.rc217913116@nixpkgs.nixlore.dev>
+In-Reply-To: <46691.rc217913103@nixpkgs.nixlore.dev>
+References: <46691@nixpkgs.nixlore.dev> <46691.rc217913103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46691#discussion_r217913103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46691#discussion_r217913116
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = https://github.com/kyoh86/richgo;
 > +    license = licenses.mit;
 
-Sorry, I missed this the last time around. It looks like 0.2.8 is licensed under the unlicense, not MIT.
+(Please leave a comment about that as well so that the next version-bumper pays attention to the potential license switch)
