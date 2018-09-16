@@ -1,34 +1,30 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocaml_=E2=89=A4_4.05:_mark_as_broken_on_Aarch64?=
-Date: Sun, 16 Sep 2018 02:49:13 +0000
-Message-ID: <46726@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocaml_=E2=89=A4_4.05:_mark_as_broken_on_Aarch64?=
+Date: Sun, 16 Sep 2018 02:49:14 +0000
+Message-ID: <46726.patch.4f3868b72d19@nixpkgs.nixlore.dev>
+In-Reply-To: <46726@nixpkgs.nixlore.dev>
+References: <46726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46726/commits/4f3868b72d19ed3bd3627e202c79eac21d3b9da6
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/46640#issuecomment-421349499
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/ocaml/generic.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46726
-base-commit: 9fa2e208f789a172db930533e1c4a2083a5ff0cb
+diff --git a/pkgs/development/compilers/ocaml/generic.nix b/pkgs/development/compilers/ocaml/generic.nix
+index 1ee6fee613c9..d2295d2d79b0 100644
+--- a/pkgs/development/compilers/ocaml/generic.nix
++++ b/pkgs/development/compilers/ocaml/generic.nix
+@@ -90,6 +90,7 @@ stdenv.mkDerivation (args // rec {
+       '';
+ 
+     platforms = with platforms; linux ++ darwin;
++    broken = stdenv.isAarch64 && !stdenv.lib.versionAtLeast major_version "4.06";
+   };
+ 
+ })
