@@ -1,17 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.mahotas: fix build, move expression
-Date: Sun, 16 Sep 2018 09:46:48 +0000
-Message-ID: <46368.c421733874@nixpkgs.nixlore.dev>
-In-Reply-To: <46368@nixpkgs.nixlore.dev>
-References: <46368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: patch `_setxkbmap` completion script
+Date: Sun, 16 Sep 2018 12:18:14 +0000
+Message-ID: <46152.c421755892@nixpkgs.nixlore.dev>
+In-Reply-To: <46152@nixpkgs.nixlore.dev>
+References: <46152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46368#issuecomment-421733874
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46152#issuecomment-421755892
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While this works on master, it still fails on 18.09: https://hydra.nixos.org/jobset/nixos/release-18.09/jobs-tab?filter=mahotas
-
-@Ma27 can you have a look please?
+Linking `/share/X11` seems reasonable, perhaps the `xserver` module could do that? Then this could patch the script to look in `XDG_DATA_DIRS`, which seems more robust anyway.
