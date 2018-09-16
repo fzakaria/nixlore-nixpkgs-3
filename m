@@ -1,88 +1,86 @@
 From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] vimPlugins: Add vim-plug addon implementation
-Date: Sun, 16 Sep 2018 16:50:37 +0000
-Message-ID: <46751.patch.516a83c0e825@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] doc: Add section about vim-plug
+Date: Sun, 16 Sep 2018 16:50:38 +0000
+Message-ID: <46751.patch.c1d8b1e26610@nixpkgs.nixlore.dev>
 In-Reply-To: <46751@nixpkgs.nixlore.dev>
 References: <46751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46751/commits/516a83c0e825843b5984adcabf710ef240343f31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46751/commits/c1d8b1e26610819a3ab4b98190b52c7c8ff9ced6
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/vim-utils.nix | 24 ++++++++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
+ doc/languages-frameworks/vim.section.md | 50 ++++++++++++++++++++++++-
+ 1 file changed, 49 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/misc/vim-plugins/vim-utils.nix b/pkgs/misc/vim-plugins/vim-utils.nix
-index bae1645563f0..9255bbe12635 100644
---- a/pkgs/misc/vim-plugins/vim-utils.nix
-+++ b/pkgs/misc/vim-plugins/vim-utils.nix
-@@ -172,6 +172,7 @@ let
-     packages ? null,
-     vam ? null,
-     pathogen ? null,
-+    plug ? null,
-     customRC ? ""
-   }:
+diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+index f0a6559c3d51..9c7d21a5a02e 100644
+--- a/doc/languages-frameworks/vim.section.md
++++ b/doc/languages-frameworks/vim.section.md
+@@ -59,7 +59,7 @@ vim_configurable.customize {
+ }
+ ```
  
-@@ -194,6 +195,18 @@ let
-         execute pathogen#infect('${pluginsEnv}/{}')
-       '');
+-For Neovim the syntax is
++For Neovim the syntax is:
  
-+      /* vim-plug is an extremely popular vim plugin manager.
-+      */
-+      plugImpl = lib.optionalString (plug != null)
-+      ''
-+        source ${vimPlugins.vim-plug.rtp}/plug.vim
-+        call plug#begin('/dev/null')
+ ```
+ neovim.override {
+@@ -96,6 +96,54 @@ The resulting package can be added to `packageOverrides` in `~/.nixpkgs/config.n
+ 
+ After that you can install your special grafted `myVim` or `myNeovim` packages.
+ 
++## Managing plugins with vim-plug
 +
-+        '' + (lib.concatMapStringsSep "\n" (pkg: "Plug '${pkg.rtp}'") plug.plugins) + ''
++To use vim-plug to manage your Vim plugins the following example can be used:
 +
-+        call plug#end()
-+      '';
-+
-       /*
-        vim-addon-manager = VAM
- 
-@@ -302,6 +315,7 @@ let
- 
-   ${vamImpl}
-   ${pathogenImpl}
-+  ${plugImpl}
-   ${vundleImpl}
-   ${neobundleImpl}
-   ${nativeImpl}
-@@ -427,7 +441,8 @@ rec {
-     packages ? {},
-     givenKnownPlugins ? null,
-     vam ? null,
--    pathogen ? null, ...
-+    pathogen ? null,
-+    plug ? null, ...
-   }:
-     let
-       # This is probably overcomplicated, but I don't understand this well enough to know what's necessary.
-@@ -439,7 +454,7 @@ rec {
-       vamNames = findDependenciesRecursively { inherit knownPlugins; names = lib.concatMap toNames vam.pluginDictionaries; };
-       names = (lib.optionals (pathogen != null) pathogenNames) ++
-               (lib.optionals (vam != null) vamNames);
--      nonNativePlugins = map (name: knownPlugins.${name}) names;
-+      nonNativePlugins = map (name: knownPlugins.${name}) names ++ (lib.optionals (plug != null) plug.plugins);
-       nativePluginsConfigs = lib.attrsets.attrValues packages;
-       nativePlugins = lib.concatMap ({start?[], opt?[]}: start++opt) nativePluginsConfigs;
-     in
-@@ -457,6 +472,11 @@ rec {
-     vimrcConfig.pathogen.pluginNames = [ "vim-addon-nix" ];
-   };
- 
-+  test_vim_with_vim_addon_nix_using_plug = vim_configurable.customize {
-+    name = "vim-with-vim-addon-nix-using-plug";
-+    vimrcConfig.plug.plugins = with vimPlugins; [ vim-addon-nix ];
++```
++vim_configurable.customize {
++  vimrcConfig.packages.myVimPackage = with pkgs.vimPlugins; {
++    # loaded on launch
++    plug.plugins = [ youcompleteme fugitive phpCompletion elm-vim ];
 +  };
++}
++```
 +
-   test_vim_with_vim_addon_nix = vim_configurable.customize {
-     name = "vim-with-vim-addon-nix";
-     vimrcConfig.packages.myVimPackage.start = with vimPlugins; [ vim-addon-nix ];
++For Neovim the syntax is:
++
++```
++neovim.override {
++  configure = {
++    customRC = ''
++      # here your custom configuration goes!
++    '';
++    plug.plugins = with pkgs.vimPlugins; [
++      vim-go
++    ];
++  };
++}
++```
++
++The resulting package can be added to `packageOverrides` in `~/.nixpkgs/config.nix` to make it installable:
++
++```
++{
++  packageOverrides = pkgs: with pkgs; {
++    myVim = vim_configurable.customize {
++      name = "vim-with-plugins";
++      # add here code from the example section
++    };
++    myNeovim = neovim.override {
++      configure = {
++      # add here code from the example section
++      };
++    };
++  };
++}
++```
++
++After that you can install your special grafted `myVim` or `myNeovim` packages.
++
+ ## Managing plugins with VAM
+ 
+ ### Handling dependencies of Vim plugins
