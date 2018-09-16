@@ -1,15 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] patch-shebangs: respect cross compilation
-Date: Sun, 16 Sep 2018 19:38:28 +0000
-Message-ID: <43833.c421819682@nixpkgs.nixlore.dev>
+Date: Sun, 16 Sep 2018 19:44:35 +0000
+Message-ID: <43833.c421820617@nixpkgs.nixlore.dev>
 In-Reply-To: <43833@nixpkgs.nixlore.dev>
 References: <43833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43833#issuecomment-421819682
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43833#issuecomment-421820617
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ericson2314 Maybe we should just put c72c8655600c297528c5a1d8e1a19dbbc5d6ecbd into master for now? That avoids @copumpkin's issue IIUC. I originally avoided doing it because I wanted to add some "enforcement" for incorrect uses of nativeBuildInputs & buildInputs (#46476) but it may be too soon for that (and adding bash everywhere seems like a bad idea).
+The other thing I'd be wary of in this `patchShebangs` change is that this notion of strictness seems weird: if `patchShebangs` doesn't patch a shebang that it would otherwise have patched if not for this rule, it should barf loudly. `patchShebangs` failures are super subtle and often end up working and doing the wrong thing way down the line at runtime. If something says `/usr/bin/env x` or `/bin/y` in many cases those will exist and just be the slightly wrong version.
+
+So I'm not sure what this strict deps thing is but I'd rather it fail loudly if something fails a strictness check rather than quietly leaving the shebang alone, which is almost never what we want.
