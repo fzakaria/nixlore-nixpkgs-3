@@ -1,55 +1,34 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] vimUtils: replace vim-addon-nix with vim-nix
-Date: Sun, 16 Sep 2018 16:50:40 +0000
-Message-ID: <46751.patch.bd46155a8d9b@nixpkgs.nixlore.dev>
-In-Reply-To: <46751@nixpkgs.nixlore.dev>
-References: <46751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Gotools etc. update, remove goimports
+Date: Sun, 16 Sep 2018 17:00:04 +0000
+Message-ID: <46752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46751/commits/bd46155a8d9bd1f93e9151ec56d85ccb43d1d811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46752
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vim-addon-nix throws weird errors on startup
----
- pkgs/misc/vim-plugins/vim-utils.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+###### Motivation for this change
+`goimports` is severely outdated and the tool itself is included in `gotools`, hence I removed it and added an alias for backwards compatibility.
+Some updates included.
 
-diff --git a/pkgs/misc/vim-plugins/vim-utils.nix b/pkgs/misc/vim-plugins/vim-utils.nix
-index 9255bbe12635..7595ae02164d 100644
---- a/pkgs/misc/vim-plugins/vim-utils.nix
-+++ b/pkgs/misc/vim-plugins/vim-utils.nix
-@@ -462,23 +462,23 @@ rec {
- 
- 
-   # test cases:
--  test_vim_with_vim_addon_nix_using_vam = vim_configurable.customize {
-+  test_vim_with_vim_nix_using_vam = vim_configurable.customize {
-    name = "vim-with-vim-addon-nix-using-vam";
--    vimrcConfig.vam.pluginDictionaries = [{name = "vim-addon-nix"; }];
-+    vimrcConfig.vam.pluginDictionaries = [{name = "vim-nix"; }];
-   };
- 
--  test_vim_with_vim_addon_nix_using_pathogen = vim_configurable.customize {
-+  test_vim_with_vim_nix_using_pathogen = vim_configurable.customize {
-     name = "vim-with-vim-addon-nix-using-pathogen";
--    vimrcConfig.pathogen.pluginNames = [ "vim-addon-nix" ];
-+    vimrcConfig.pathogen.pluginNames = [ "vim-nix" ];
-   };
- 
--  test_vim_with_vim_addon_nix_using_plug = vim_configurable.customize {
-+  test_vim_with_vim_nix_using_plug = vim_configurable.customize {
-     name = "vim-with-vim-addon-nix-using-plug";
--    vimrcConfig.plug.plugins = with vimPlugins; [ vim-addon-nix ];
-+    vimrcConfig.plug.plugins = with vimPlugins; [ vim-nix ];
-   };
- 
--  test_vim_with_vim_addon_nix = vim_configurable.customize {
-+  test_vim_with_vim_nix = vim_configurable.customize {
-     name = "vim-with-vim-addon-nix";
--    vimrcConfig.packages.myVimPackage.start = with vimPlugins; [ vim-addon-nix ];
-+    vimrcConfig.packages.myVimPackage.start = with vimPlugins; [ vim-nix ];
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46752
+base-commit: 5cc6958938559ad608eaa8b495cecd5247f43b80
