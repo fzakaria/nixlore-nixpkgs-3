@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Elm: widen language-glsl dependency, pick up minor updates
-Date: Sun, 16 Sep 2018 01:08:22 +0000
-Message-ID: <46710.c421665517@nixpkgs.nixlore.dev>
-In-Reply-To: <46710@nixpkgs.nixlore.dev>
-References: <46710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.apple_sdk: update to 10.13
+Date: Sun, 16 Sep 2018 01:10:39 +0000
+Message-ID: <46699.c421665778@nixpkgs.nixlore.dev>
+In-Reply-To: <46699@nixpkgs.nixlore.dev>
+References: <46699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46710#issuecomment-421665517
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46699#issuecomment-421665778
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46710&attempt_id=45f76689-580b-4a93-b32d-4f6938270951)
+Thanks for the clarifications @copumpkin, that helped.
 
-Attempted: elmPackages.elm
+I was also a bit uncertain whether it would be better to update the stack from the bottom up when I added `#define TARGET_OS_OSX 1` to `Libsystem` even though the source we build it from doesn't have it, because the 10.13 SDKs require it.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/wv7pbi364s7v0bjrk0jhgpjba9w51dk4-elm-0.19.0/bin/.elm-wrapped
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wv7pbi364s7v0bjrk0jhgpjba9w51dk4-elm-0.19.0/bin
-patching script interpreter paths in /nix/store/wv7pbi364s7v0bjrk0jhgpjba9w51dk4-elm-0.19.0
-checking for references to /build in /nix/store/wv7pbi364s7v0bjrk0jhgpjba9w51dk4-elm-0.19.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/92xbdwih8nbf6kxw1ixlgkiig77jyhq1-elm-0.19.0-doc
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/92xbdwih8nbf6kxw1ixlgkiig77jyhq1-elm-0.19.0-doc
-checking for references to /build in /nix/store/92xbdwih8nbf6kxw1ixlgkiig77jyhq1-elm-0.19.0-doc...
-/nix/store/wv7pbi364s7v0bjrk0jhgpjba9w51dk4-elm-0.19.0
-```
+I will work around the need for an updated Apple SDKs in #46700, so it's not blocked.
+
+> I'm not 100% sure 10.13 is a good version for this. The reason is that we do try to maintain some backwards-compatibility for folks who aren't on the latest version.
+
+This is related to the impure CoreFoundation right? Because if the whole stack was pure it wouldn't matter at all what version the host macOS was, since everything would be built by Nix? Or is this about source compatibility of the derivations?
