@@ -1,22 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vim-tsx: init at 2017-03-16
-Date: Sun, 16 Sep 2018 08:24:14 +0000
-Message-ID: <46728.rc217906294@nixpkgs.nixlore.dev>
-In-Reply-To: <46728.rc217906261@nixpkgs.nixlore.dev>
-References: <46728@nixpkgs.nixlore.dev> <46728.rc217906261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.libnacl: fix build on darwin
+Date: Sun, 16 Sep 2018 08:25:11 +0000
+Message-ID: <46731.merged.1537086311@nixpkgs.nixlore.dev>
+In-Reply-To: <46731@nixpkgs.nixlore.dev>
+References: <46731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46728#discussion_r217906294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46731
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-> @@ -375,17 +375,6 @@
->      };
->    };
->  
-> -  deoplete-jedi = buildVimPluginFrom2Nix {
-
-Can you rebase your code to the latest master and try to regnerate?
+Merged into master as 33ccf046661a2f9ac5e153adcdb75c3135687b82.
