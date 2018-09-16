@@ -1,78 +1,25 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exim: parametrise package
-Date: Sun, 16 Sep 2018 13:26:54 +0000
-Message-ID: <46741.patch.d73ed4264f48@nixpkgs.nixlore.dev>
-In-Reply-To: <46741@nixpkgs.nixlore.dev>
-References: <46741@nixpkgs.nixlore.dev>
+Subject: cmake: make overriding the install path easier
+Date: Sun, 16 Sep 2018 14:09:31 +0000
+Message-ID: <46742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46741/commits/d73ed4264f48da098e782c0e204ae4ce613801e5
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46742
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows the definition of a custom derivation of Exim,
-which can be used to enable custom features such as LDAP and PAM support.
+## Issue description
+When trying to test the installPhase in a nix-shell, I usually do export out=$PWD/toto (export dev=$PWD/dev etc for each output).
 
-The default behaviour remains unchanged (defaulting to pkgs.exim).
+Now I did the same with a cmake-based project but the install folder remained the same, e.g., /nix/store/xxxxx . According to 
+https://github.com/NixOS/nixpkgs/blob/d499b7d821106964581cbb6eab5354fbdf7a6847/pkgs/development/tools/build-managers/cmake/setup-hook.sh#L29
+it's expected since the hook utilizes $prefix instead of $out. exporting $prefix from the shell is useless since nixpkgs overrides it somewhere it seems.
+
+In order to make the UI more consistent, would it be possible to replace the $prefix via $out ? Is there a reason not to ? 
+
+The alternative is to set `dontAddPrefix` and append to cmakeFlags -DCMAKE_INSTALL_PREFIX. Rather cumbersome when it's a matter of exporting out=/tmp for most programs.
+
 ---
- nixos/modules/services/mail/exim.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
-
-diff --git a/nixos/modules/services/mail/exim.nix b/nixos/modules/services/mail/exim.nix
-index 06c4b2811b3f..c05811291359 100644
---- a/nixos/modules/services/mail/exim.nix
-+++ b/nixos/modules/services/mail/exim.nix
-@@ -2,7 +2,7 @@
- 
- let
-   inherit (lib) mkIf mkOption singleton types;
--  inherit (pkgs) coreutils exim;
-+  inherit (pkgs) coreutils;
-   cfg = config.services.exim;
- in
- 
-@@ -57,6 +57,16 @@ in
-         '';
-       };
- 
-+      package = mkOption {
-+        type = types.package;
-+        default = pkgs.exim;
-+        defaultText = "pkgs.exim";
-+        description = ''
-+          The Exim derivation to use.
-+          This can be used to enable features such as LDAP or PAM support.
-+        '';
-+      };
-+
-     };
- 
-   };
-@@ -74,7 +84,7 @@ in
-         spool_directory = ${cfg.spoolDir}
-         ${cfg.config}
-       '';
--      systemPackages = [ exim ];
-+      systemPackages = [ cfg.package ];
-     };
- 
-     users.users = singleton {
-@@ -89,14 +99,14 @@ in
-       gid = config.ids.gids.exim;
-     };
- 
--    security.wrappers.exim.source = "${exim}/bin/exim";
-+    security.wrappers.exim.source = "${cfg.package}/bin/exim";
- 
-     systemd.services.exim = {
-       description = "Exim Mail Daemon";
-       wantedBy = [ "multi-user.target" ];
-       restartTriggers = [ config.environment.etc."exim.conf".source ];
-       serviceConfig = {
--        ExecStart   = "${exim}/bin/exim -bdf -q30m";
-+        ExecStart   = "${cfg.package}/bin/exim -bdf -q30m";
-         ExecReload  = "${coreutils}/bin/kill -HUP $MAINPID";
-       };
-       preStart = ''
+GitHub: https://github.com/NixOS/nixpkgs/issues/46742
