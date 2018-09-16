@@ -1,15 +1,15 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "sheyll" <sheyll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.lib.inNixShell giving false positives
-Date: Sat, 18 Aug 2018 21:42:40 +0000
-Message-ID: <9438.c414088009@nixpkgs.nixlore.dev>
-In-Reply-To: <9438@nixpkgs.nixlore.dev>
-References: <9438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixuser: declarative user environments
+Date: Sun, 16 Sep 2018 21:34:13 +0000
+Message-ID: <9250.c421837359@nixpkgs.nixlore.dev>
+In-Reply-To: <9250@nixpkgs.nixlore.dev>
+References: <9250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9438#issuecomment-414088009
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9250#issuecomment-421837359
+X-GitHub-Login: sheyll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there any uses of `inNixShell` which take advantage of the current behaviour? I also ran into this problem today.
+Bumped into this, any progress?
