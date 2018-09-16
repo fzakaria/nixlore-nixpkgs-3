@@ -1,34 +1,59 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git: 2.18.0 -> 2.19.0
-Date: Sun, 16 Sep 2018 01:23:25 +0000
-Message-ID: <46723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git: 2.18.0 -> 2.19.0
+Date: Sun, 16 Sep 2018 01:23:26 +0000
+Message-ID: <46723.patch.7a1b77272cb5@nixpkgs.nixlore.dev>
+In-Reply-To: <46723@nixpkgs.nixlore.dev>
+References: <46723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46723/commits/7a1b77272cb5b6a9ab115be54d462db3a8764174
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package update. PR is based on and aimed at staging due to the large number of packages affected.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../version-management/git-and-tools/git/default.nix     | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46723
-base-commit: 06c63123ccfbe3fa21b74819050281c6394ae6eb
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index 6cc109c48c75..8bd6457a9e50 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -20,7 +20,7 @@ assert sendEmailSupport -> perlSupport;
+ assert svnSupport -> perlSupport;
+ 
+ let
+-  version = "2.18.0";
++  version = "2.19.0";
+   svn = subversionClient.override { perlBindings = perlSupport; };
+ in
+ 
+@@ -29,7 +29,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
+-    sha256 = "14hfwfkrci829a9316hnvkglnqqw1p03cw9k56p4fcb078wbwh4b";
++    sha256 = "1x1y5z3awabmfg7hk6zb331jxngad4nal4507v96bnf0izsyy3qq";
+   };
+ 
+   outputs = [ "out" ] ++ stdenv.lib.optional perlSupport "gitweb";
+@@ -283,7 +283,7 @@ EOF
+ 
+     # XXX: I failed to understand why this one fails.
+     # Could someone try to re-enable it on the next release ?
+-    # Tested to fail: 2.18.0
++    # Tested to fail: 2.18.0 and 2.19.0
+     disable_test t1700-split-index "null sha1"
+ 
+     # Tested to fail: 2.18.0
+@@ -292,6 +292,9 @@ EOF
+ 
+     # Tested to fail: 2.18.0
+     disable_test t9902-completion "sourcing the completion script clears cached --options"
++
++    # As of 2.19.0, t5562 refers to #!/usr/bin/perl
++    patchShebangs t/t5562/invoke-with-content-length.pl
+   '' + stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
+     # Test fails (as of 2.17.0, musl 1.1.19)
+     disable_test t3900-i18n-commit
