@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "uskudnik" <uskudnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.dendropy: fix build
-Date: Sun, 16 Sep 2018 21:26:25 +0000
-Message-ID: <46745.c421836375@nixpkgs.nixlore.dev>
-In-Reply-To: <46745@nixpkgs.nixlore.dev>
-References: <46745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tsung: Add package tsung version 1.7.0
+Date: Sun, 16 Sep 2018 21:45:10 +0000
+Message-ID: <46577.c421838867@nixpkgs.nixlore.dev>
+In-Reply-To: <46577@nixpkgs.nixlore.dev>
+References: <46577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46745#issuecomment-421836375
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46577#issuecomment-421838867
+X-GitHub-Login: uskudnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport: 3e10c3705ff
+@srhb I've made it use python2 and included matplotlib which is required for it to work. I've also exposed `tsung_stats.pl` since it's also something that is frequently used.
