@@ -1,17 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] glibc: don't use bootstrap libgcc_s
-Date: Sat, 15 Sep 2018 16:59:38 +0000
-Message-ID: <36948.c421599495@nixpkgs.nixlore.dev>
+Date: Sun, 16 Sep 2018 09:31:09 +0000
+Message-ID: <36948.c421731658@nixpkgs.nixlore.dev>
 In-Reply-To: <36948@nixpkgs.nixlore.dev>
 References: <36948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36948#issuecomment-421599495
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36948#issuecomment-421731658
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this related to the failing builds of qtbase on i686-linux? (https://hydra.nixos.org/build/81376319/nixlog/1) If so, it would be awesome to get it in 18.09.
-
-EDIT: Found the other issue that regarding qt5 which was closed for this one. That makes this PR a possible solution for the failing tests of 18.09 (#45960).
+@bobvanderlinden: yes, it's the cause of most i686-specific failures; see https://github.com/NixOS/nixpkgs/issues/36947#issuecomment-416372860 for the workaround that was _planned_ (but doesn't seem to be happening).
