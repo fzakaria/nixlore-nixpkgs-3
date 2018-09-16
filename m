@@ -1,17 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can we get rid of qt4?
-Date: Sun, 16 Sep 2018 03:02:20 +0000
-Message-ID: <46719.c421679165@nixpkgs.nixlore.dev>
-In-Reply-To: <46719@nixpkgs.nixlore.dev>
-References: <46719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: 0.16.1 -> 0.17.1
+Date: Sun, 16 Sep 2018 03:16:22 +0000
+Message-ID: <46700.c421680511@nixpkgs.nixlore.dev>
+In-Reply-To: <46700@nixpkgs.nixlore.dev>
+References: <46700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46719#issuecomment-421679165
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46700#issuecomment-421680511
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> to go through its dependents and making sure that they don't actually need it
-
-This is being done in #33248.
+@xeji Changed this PR to not depend on #46699.
