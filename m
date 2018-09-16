@@ -1,15 +1,25 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] richgo: Init at 0.2.8
-Date: Sun, 16 Sep 2018 13:02:29 +0000
-Message-ID: <46691.merged.1537102949@nixpkgs.nixlore.dev>
-In-Reply-To: <46691@nixpkgs.nixlore.dev>
-References: <46691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exim: parametrise package
+Date: Sun, 16 Sep 2018 13:26:53 +0000
+Message-ID: <46741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46691
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46741
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d499b7d821106964581cbb6eab5354fbdf7a6847.
+This allows the definition of a custom derivation of Exim, which can be used to enable custom features such as LDAP and PAM support.
+
+The default behaviour remains unchanged (defaulting to pkgs.exim).
+
+---
+
+As the default behaviour is preserved, could this be backported to `release-18.{03,09}` too?
+
+CC: @4z3 (Exim package maintainer)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46741
+base-commit: d499b7d821106964581cbb6eab5354fbdf7a6847
