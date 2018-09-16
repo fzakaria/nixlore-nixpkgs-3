@@ -1,30 +1,42 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.libnacl: fix build on darwin
-Date: Sun, 16 Sep 2018 06:43:21 +0000
-Message-ID: <46731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.libnacl: fix build on darwin
+Date: Sun, 16 Sep 2018 06:43:22 +0000
+Message-ID: <46731.patch.5b8b9a08e7e3@nixpkgs.nixlore.dev>
+In-Reply-To: <46731@nixpkgs.nixlore.dev>
+References: <46731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46731/commits/5b8b9a08e7e39ecec9dab658cd0fd28fa586c8cb
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/libnacl/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46731
-base-commit: c7a789100feca90877cf0e2c971d852e7fe5ef58
+diff --git a/pkgs/development/python-modules/libnacl/default.nix b/pkgs/development/python-modules/libnacl/default.nix
+index a8acb4dc9696..c575e5594be3 100644
+--- a/pkgs/development/python-modules/libnacl/default.nix
++++ b/pkgs/development/python-modules/libnacl/default.nix
+@@ -14,8 +14,9 @@ buildPythonPackage rec {
+   buildInputs = [ pytest ];
+   propagatedBuildInputs = [ libsodium ];
+ 
+-  postPatch = ''
+-    substituteInPlace "./libnacl/__init__.py" --replace "ctypes.cdll.LoadLibrary('libsodium.so')" "ctypes.cdll.LoadLibrary('${libsodium}/lib/libsodium.so')"
++  postPatch =
++    let soext = stdenv.hostPlatform.extensions.sharedLibrary; in ''
++    substituteInPlace "./libnacl/__init__.py" --replace "ctypes.cdll.LoadLibrary('libsodium${soext}')" "ctypes.cdll.LoadLibrary('${libsodium}/lib/libsodium${soext}')"
+   '';
+ 
+   checkPhase = ''
+@@ -27,6 +28,6 @@ buildPythonPackage rec {
+     description = "Python bindings for libsodium based on ctypes";
+     homepage = https://pypi.python.org/pypi/libnacl;
+     license = licenses.asl20;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
