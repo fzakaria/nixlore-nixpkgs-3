@@ -1,17 +1,19 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] patch-shebangs: respect cross compilation
-Date: Sun, 16 Sep 2018 19:44:35 +0000
-Message-ID: <43833.c421820617@nixpkgs.nixlore.dev>
+Date: Sun, 16 Sep 2018 20:51:23 +0000
+Message-ID: <43833.c421831244@nixpkgs.nixlore.dev>
 In-Reply-To: <43833@nixpkgs.nixlore.dev>
 References: <43833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43833#issuecomment-421820617
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43833#issuecomment-421831244
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The other thing I'd be wary of in this `patchShebangs` change is that this notion of strictness seems weird: if `patchShebangs` doesn't patch a shebang that it would otherwise have patched if not for this rule, it should barf loudly. `patchShebangs` failures are super subtle and often end up working and doing the wrong thing way down the line at runtime. If something says `/usr/bin/env x` or `/bin/y` in many cases those will exist and just be the slightly wrong version.
+Yeah I think it wouldn't even fix the original issue. It's difficult because in almost all cases you should be listing these things in either buildInputs or nativeBuildInputs. The bash case is weird though and needs to be handled in a special way. We can't easily put the target's bash in the stdenv because it hasn't been cross compiled correctly.
 
-So I'm not sure what this strict deps thing is but I'd rather it fail loudly if something fails a strictness check rather than quietly leaving the shebang alone, which is almost never what we want.
+> So I'm not sure what this strict deps thing is but I'd rather it fail loudly if something fails a strictness check rather than quietly leaving the shebang alone, which is almost never what we want.
+
+That's not how patch shebangs has worked in the past. Sometimes things wind up in outputs that you don't really want in your closure. For instance Git has a bunch of ```contrib``` scripts that use Perl and Python. As a result we get a huge closure even for a supposedly minimal version of Git. This is hard to fix because Git also needs Perl as a native build input.
