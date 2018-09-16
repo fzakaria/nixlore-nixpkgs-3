@@ -1,51 +1,27 @@
-From: "sphaugh" <sphaugh@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: geoclue2 keeps restarting
-Date: Sun, 16 Sep 2018 16:00:57 +0000
-Message-ID: <46746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ipfs-migrator: 6 -> 7
+Date: Sun, 16 Sep 2018 16:01:05 +0000
+Message-ID: <46747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46746
-X-GitHub-Login: sphaugh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46747
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-```
-Sep 16 10:50:53 akita systemd[1]: Starting Location Lookup Service...
-Sep 16 10:50:53 akita systemd[1]: Started Location Lookup Service.
-Sep 16 10:50:59 akita systemd[1]: Starting Location Lookup Service...
-Sep 16 10:50:59 akita systemd[1]: Started Location Lookup Service.
-Sep 16 10:51:06 akita systemd[1]: Starting Location Lookup Service...
-Sep 16 10:51:06 akita systemd[1]: Started Location Lookup Service.
-Sep 16 10:51:12 akita systemd[1]: Starting Location Lookup Service...
-Sep 16 10:51:12 akita systemd[1]: Started Location Lookup Service.
-Sep 16 10:51:19 akita systemd[1]: Starting Location Lookup Service...
-Sep 16 10:51:19 akita systemd[1]: Started Location Lookup Service.
-```
-Trying to run it manually gives
+New version of the ipfs repo migration tools. This is required to migrate existing ipfs repos to repo v7.
 
-```
-(geoclue:12164): Geoclue-CRITICAL **: 10:59:11.310: Failed to acquire name 'org.freedesktop.GeoClue2' on system bus or lost it.
-```
-### Steps to reproduce
-```
-      redshift = {
-        enable = true;
-        provider = "geoclue2";
-      };
-```
-## Technical details
+Needs backport to 18.09 since existing ipfs repos from 18.03 will have to be migrated to v7 in 18.09.
 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.69, NixOS, 19.03pre152634.218ce4de508 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.1`
- - channels(sean): `"nixos-19.03pre151837.ca2ba44cab4"`
- - channels(root): `"nixos-19.03pre152634.218ce4de508"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+###### Things done
+
+- [x] built in a sandbox on NixOS
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/46746
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46747
+base-commit: 536b49f46c08d2556d5778923b131f1c8eaf8984
