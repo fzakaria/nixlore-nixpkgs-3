@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ipfs-migrator: 6 -> 7
-Date: Sun, 16 Sep 2018 16:02:44 +0000
-Message-ID: <46747.c421787844@nixpkgs.nixlore.dev>
-In-Reply-To: <46747@nixpkgs.nixlore.dev>
-References: <46747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emby: 3.4.1.0 -> 3.5.2.0
+Date: Sun, 16 Sep 2018 16:10:36 +0000
+Message-ID: <46724.rc217919444@nixpkgs.nixlore.dev>
+In-Reply-To: <46724.patch.bd02b3352ae4@nixpkgs.nixlore.dev>
+References: <46724@nixpkgs.nixlore.dev> <46724.patch.bd02b3352ae4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46747#issuecomment-421787844
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46724#discussion_r217919444
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46747&attempt_id=5b8f59cd-4cab-4e65-a6b9-0826c45b0224)
+> diff --git a/pkgs/servers/emby/default.nix b/pkgs/servers/emby/default.nix
+> @@ -27,18 +27,18 @@ stdenv.mkDerivation rec {
+> [...]
+>        --add-flags "$out/bin/MediaBrowser.Server.Mono.exe -ffmpeg ${ffmpeg}/bin/ffmpeg -ffprobe ${ffmpeg}/bin/ffprobe"
+>    '';
+>  
+>    meta = {
+>      description = "MediaBrowser - Bring together your videos, music, photos, and live television";
+> -    homepage = https://emby.media/;
+> -    license = stdenv.lib.licenses.gpl2;
+> +    homepage    = https://emby.media/;
 
-Attempted: ipfs-migrator
-
-Partial log (click to expand)
-```
-stripping (with command strip and flags -S) in /nix/store/fr1wks0qh0811pvi3as5a7zg4yvcn0jw-ipfs-migrator-1.4.0-bin/bin
-patching script interpreter paths in /nix/store/fr1wks0qh0811pvi3as5a7zg4yvcn0jw-ipfs-migrator-1.4.0-bin
-checking for references to /build in /nix/store/fr1wks0qh0811pvi3as5a7zg4yvcn0jw-ipfs-migrator-1.4.0-bin...
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-/nix/store/fr1wks0qh0811pvi3as5a7zg4yvcn0jw-ipfs-migrator-1.4.0-bin
-```
+Please don't align on `=`
