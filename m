@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ipfs-migrator: 6 -> 7
-Date: Sun, 16 Sep 2018 16:01:28 +0000
-Message-ID: <46747.c421787674@nixpkgs.nixlore.dev>
+Date: Sun, 16 Sep 2018 16:02:35 +0000
+Message-ID: <46747.c421787822@nixpkgs.nixlore.dev>
 In-Reply-To: <46747@nixpkgs.nixlore.dev>
 References: <46747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46747#issuecomment-421787674
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46747#issuecomment-421787822
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ipfs-migrator
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46747&attempt_id=4da19108-f779-4c46-8077-4d3a0ad3a6b5)
+
+Attempted: ipfs-migrator
+
+Partial log (click to expand)
+```
+github.com/ipfs/fs-repo-migrations/Godeps/_workspace/src/github.com/anacrolix/jitter
+github.com/ipfs/fs-repo-migrations/Godeps/_workspace/src/github.com/jbenet/go-multiaddr
+github.com/ipfs/fs-repo-migrations/Godeps/_workspace/src/github.com/anacrolix/utp
+github.com/ipfs/fs-repo-migrations/ipfs-2-to-3/Godeps/_workspace/src/github.com/whyrusleeping/go-logging
+github.com/ipfs/fs-repo-migrations/Godeps/_workspace/src/github.com/jbenet/go-multiaddr-net/utp
+github.com/ipfs/fs-repo-migrations/Godeps/_workspace/src/github.com/jbenet/go-multiaddr-net
+github.com/ipfs/fs-repo-migrations/sharness/dependencies/pollEndpoint
+github.com/ipfs/fs-repo-migrations/stump
+builder for '/nix/store/3v433gb5pqhslnn7pp9w1w8bdkkkncg1-ipfs-migrator-1.4.0.drv' failed with exit code 3
+error: build of '/nix/store/3v433gb5pqhslnn7pp9w1w8bdkkkncg1-ipfs-migrator-1.4.0.drv' failed
+```
