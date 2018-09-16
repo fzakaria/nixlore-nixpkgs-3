@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vim-tsx: init at 2017-03-16
-Date: Sun, 16 Sep 2018 08:23:04 +0000
-Message-ID: <46728.rc217906261@nixpkgs.nixlore.dev>
-In-Reply-To: <46728.patch.87f968a7b7a6@nixpkgs.nixlore.dev>
-References: <46728@nixpkgs.nixlore.dev> <46728.patch.87f968a7b7a6@nixpkgs.nixlore.dev>
+Date: Sun, 16 Sep 2018 08:24:14 +0000
+Message-ID: <46728.rc217906294@nixpkgs.nixlore.dev>
+In-Reply-To: <46728.rc217906261@nixpkgs.nixlore.dev>
+References: <46728@nixpkgs.nixlore.dev> <46728.rc217906261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46728#discussion_r217906261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46728#discussion_r217906294
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -  deoplete-jedi = buildVimPluginFrom2Nix {
 
-This is strange. This should have been not removed.
+Can you rebase your code to the latest master and try to regnerate?
