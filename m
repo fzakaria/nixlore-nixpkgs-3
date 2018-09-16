@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11: Fix vulkan VK_KHR_xcb_surface
-Date: Sun, 16 Sep 2018 00:24:49 +0000
-Message-ID: <46555.merged.1537057489@nixpkgs.nixlore.dev>
-In-Reply-To: <46555@nixpkgs.nixlore.dev>
-References: <46555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lidarr: init at 0.3.1.471
+Date: Sun, 16 Sep 2018 01:36:51 +0000
+Message-ID: <46416.r155729291@nixpkgs.nixlore.dev>
+In-Reply-To: <46416@nixpkgs.nixlore.dev>
+References: <46416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46555
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46416#pullrequestreview-155729291
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.03 as 9214a3e7dd69f9c02a1a88d3ad4336ad09c5c678.
+Approved.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
