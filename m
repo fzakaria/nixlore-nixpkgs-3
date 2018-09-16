@@ -1,59 +1,31 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git: 2.18.0 -> 2.19.0
-Date: Sun, 16 Sep 2018 01:23:26 +0000
-Message-ID: <46723.patch.7a1b77272cb5@nixpkgs.nixlore.dev>
-In-Reply-To: <46723@nixpkgs.nixlore.dev>
-References: <46723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: 1.8.25 -> 1.8.25p1 (bugfix for systems w/o ppoll)
+Date: Sun, 16 Sep 2018 01:47:37 +0000
+Message-ID: <46682.c421670022@nixpkgs.nixlore.dev>
+In-Reply-To: <46682@nixpkgs.nixlore.dev>
+References: <46682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46723/commits/7a1b77272cb5b6a9ab115be54d462db3a8764174
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46682#issuecomment-421670022
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/git/default.nix     | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46682&attempt_id=7dda3084-2fa8-4511-b076-30c9b2ae2d77)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index 6cc109c48c75..8bd6457a9e50 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -20,7 +20,7 @@ assert sendEmailSupport -> perlSupport;
- assert svnSupport -> perlSupport;
- 
- let
--  version = "2.18.0";
-+  version = "2.19.0";
-   svn = subversionClient.override { perlBindings = perlSupport; };
- in
- 
-@@ -29,7 +29,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
--    sha256 = "14hfwfkrci829a9316hnvkglnqqw1p03cw9k56p4fcb078wbwh4b";
-+    sha256 = "1x1y5z3awabmfg7hk6zb331jxngad4nal4507v96bnf0izsyy3qq";
-   };
- 
-   outputs = [ "out" ] ++ stdenv.lib.optional perlSupport "gitweb";
-@@ -283,7 +283,7 @@ EOF
- 
-     # XXX: I failed to understand why this one fails.
-     # Could someone try to re-enable it on the next release ?
--    # Tested to fail: 2.18.0
-+    # Tested to fail: 2.18.0 and 2.19.0
-     disable_test t1700-split-index "null sha1"
- 
-     # Tested to fail: 2.18.0
-@@ -292,6 +292,9 @@ EOF
- 
-     # Tested to fail: 2.18.0
-     disable_test t9902-completion "sourcing the completion script clears cached --options"
-+
-+    # As of 2.19.0, t5562 refers to #!/usr/bin/perl
-+    patchShebangs t/t5562/invoke-with-content-length.pl
-   '' + stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
-     # Test fails (as of 2.17.0, musl 1.1.19)
-     disable_test t3900-i18n-commit
+Attempted: tests.sudo
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/ca50a1vh74simin2gjj5q8z2v3sg9ai9-nixos-test-driver
+strip is /nix/store/671cv9iar3sh3icjq4vhi9msk4hp2x0z-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ca50a1vh74simin2gjj5q8z2v3sg9ai9-nixos-test-driver/lib  /nix/store/ca50a1vh74simin2gjj5q8z2v3sg9ai9-nixos-test-driver/bin
+patching script interpreter paths in /nix/store/ca50a1vh74simin2gjj5q8z2v3sg9ai9-nixos-test-driver
+/nix/store/ca50a1vh74simin2gjj5q8z2v3sg9ai9-nixos-test-driver/bin/.nixos-test-driver-wrapped: interpreter directive changed from " /somewhere/perl -w" to "/nix/store/my23gm31ljg4y3ipaz31v2zw277r36pc-perl-5.28.0/bin/perl -w"
+checking for references to /build in /nix/store/ca50a1vh74simin2gjj5q8z2v3sg9ai9-nixos-test-driver...
+cannot build derivation '/nix/store/867vwr39icbdxkzpxzx7v0w5sq68y3n2-nixos-test-driver-sudo.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/qmvywaqw951fx935bd148wbgsxjf7lx3-vm-test-run-sudo.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/qmvywaqw951fx935bd148wbgsxjf7lx3-vm-test-run-sudo.drv' failed
+```
