@@ -1,17 +1,15 @@
-From: "giodamelio" <giodamelio@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[New_Package_Request]_Create_Now_CLI_for_Linux_=E2=80=94_an?= =?utf-8?q?d_if_possible_for_other_supported_operating_system(s)?=
-Date: Fri, 14 Sep 2018 23:35:27 +0000
-Message-ID: <36395.c421510394@nixpkgs.nixlore.dev>
-In-Reply-To: <36395@nixpkgs.nixlore.dev>
-References: <36395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/tests: Add check-eval.nix to run simple tests.
+Date: Sun, 16 Sep 2018 22:38:48 +0000
+Message-ID: <36287.merged.1537137528@nixpkgs.nixlore.dev>
+In-Reply-To: <36287@nixpkgs.nixlore.dev>
+References: <36287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36395#issuecomment-421510394
-X-GitHub-Login: giodamelio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36287
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [now-cli](https://zeit.co/download#now-cli) seems to be published as a binary now (if you forgive my pun), it doesn't seem to need node to run. Maybe it could be packaged on it's own?
-
-I might take a crack at it myself later if this seems reasonable?
+Merged into master as 4c7f0714c9a1ee7d2ace50e36e71ef50a80f1a6f.
