@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] richgo: Init at 0.2.8
-Date: Sun, 16 Sep 2018 12:44:37 +0000
-Message-ID: <46691.c421759420@nixpkgs.nixlore.dev>
-In-Reply-To: <46691@nixpkgs.nixlore.dev>
-References: <46691@nixpkgs.nixlore.dev>
+Date: Sun, 16 Sep 2018 12:45:01 +0000
+Message-ID: <46691.rc217913103@nixpkgs.nixlore.dev>
+In-Reply-To: <46691.patch.18e1eee667e8@nixpkgs.nixlore.dev>
+References: <46691@nixpkgs.nixlore.dev> <46691.patch.18e1eee667e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46691#issuecomment-421759420
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46691#discussion_r217913103
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46691&attempt_id=1cd8ab95-6d05-42c8-a375-8f1a0c4b27e2)
+> diff --git a/pkgs/development/tools/richgo/default.nix b/pkgs/development/tools/richgo/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "0kbwl3a2gima23zmahk0jxp7wga91bs927a1rp5xl889ikng1n4j";
+> +  };
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Enrich `go test` outputs with text decorations.";
+> +    homepage = https://github.com/kyoh86/richgo;
+> +    license = licenses.mit;
 
-Attempted: richgo
-
-Partial log (click to expand)
-```
-find: '/nix/store/knz3bd5mb9dgl4g729sd2yfrvvpq4h9y-richgo-0.2.8': No such file or directory
-find: '/nix/store/knz3bd5mb9dgl4g729sd2yfrvvpq4h9y-richgo-0.2.8': No such file or directory
-find: '/nix/store/knz3bd5mb9dgl4g729sd2yfrvvpq4h9y-richgo-0.2.8': No such file or directory
-find: '/nix/store/knz3bd5mb9dgl4g729sd2yfrvvpq4h9y-richgo-0.2.8': No such file or directory
-find: '/nix/store/knz3bd5mb9dgl4g729sd2yfrvvpq4h9y-richgo-0.2.8': No such file or directory
-find: '/nix/store/knz3bd5mb9dgl4g729sd2yfrvvpq4h9y-richgo-0.2.8': No such file or directory
-find: '/nix/store/knz3bd5mb9dgl4g729sd2yfrvvpq4h9y-richgo-0.2.8': No such file or directory
-find: '/nix/store/knz3bd5mb9dgl4g729sd2yfrvvpq4h9y-richgo-0.2.8': No such file or directory
-find: '/nix/store/knz3bd5mb9dgl4g729sd2yfrvvpq4h9y-richgo-0.2.8': No such file or directory
-/nix/store/z8j3vd7w9aiilxng4h95sh0pjdv797zh-richgo-0.2.8-bin
-```
+Sorry, I missed this the last time around. It looks like 0.2.8 is licensed under the unlicense, not MIT.
