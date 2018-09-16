@@ -1,86 +1,67 @@
-From: "Roman Volosatovs" <rvolosatovs@riseup.net>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] doc: Add section about vim-plug
-Date: Sun, 16 Sep 2018 16:50:38 +0000
-Message-ID: <46751.patch.c1d8b1e26610@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] doc/vim: remove some vim-plug redundancy
+Date: Sun, 16 Sep 2018 16:50:39 +0000
+Message-ID: <46751.patch.1552f2ef68c1@nixpkgs.nixlore.dev>
 In-Reply-To: <46751@nixpkgs.nixlore.dev>
 References: <46751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46751/commits/c1d8b1e26610819a3ab4b98190b52c7c8ff9ced6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46751/commits/1552f2ef68c1ad86525aa26e676ccf6e77fea017
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/vim.section.md | 50 ++++++++++++++++++++++++-
- 1 file changed, 49 insertions(+), 1 deletion(-)
+ doc/languages-frameworks/vim.section.md | 24 +++---------------------
+ 1 file changed, 3 insertions(+), 21 deletions(-)
 
 diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
-index f0a6559c3d51..9c7d21a5a02e 100644
+index 9c7d21a5a02e..1b235dbb52f6 100644
 --- a/doc/languages-frameworks/vim.section.md
 +++ b/doc/languages-frameworks/vim.section.md
-@@ -59,7 +59,7 @@ vim_configurable.customize {
+@@ -15,6 +15,7 @@ At the moment we support three different methods for managing plugins:
+ - Vim packages (*recommend*)
+ - VAM (=vim-addon-manager)
+ - Pathogen
++- vim-plug
+ 
+ ## Custom configuration
+ 
+@@ -98,7 +99,8 @@ After that you can install your special grafted `myVim` or `myNeovim` packages.
+ 
+ ## Managing plugins with vim-plug
+ 
+-To use vim-plug to manage your Vim plugins the following example can be used:
++To use [vim-plug](https://github.com/junegunn/vim-plug) to manage your Vim
++plugins the following example can be used:
+ 
+ ```
+ vim_configurable.customize {
+@@ -124,26 +126,6 @@ neovim.override {
  }
  ```
  
--For Neovim the syntax is
-+For Neovim the syntax is:
- 
- ```
- neovim.override {
-@@ -96,6 +96,54 @@ The resulting package can be added to `packageOverrides` in `~/.nixpkgs/config.n
- 
- After that you can install your special grafted `myVim` or `myNeovim` packages.
- 
-+## Managing plugins with vim-plug
-+
-+To use vim-plug to manage your Vim plugins the following example can be used:
-+
-+```
-+vim_configurable.customize {
-+  vimrcConfig.packages.myVimPackage = with pkgs.vimPlugins; {
-+    # loaded on launch
-+    plug.plugins = [ youcompleteme fugitive phpCompletion elm-vim ];
-+  };
-+}
-+```
-+
-+For Neovim the syntax is:
-+
-+```
-+neovim.override {
-+  configure = {
-+    customRC = ''
-+      # here your custom configuration goes!
-+    '';
-+    plug.plugins = with pkgs.vimPlugins; [
-+      vim-go
-+    ];
-+  };
-+}
-+```
-+
-+The resulting package can be added to `packageOverrides` in `~/.nixpkgs/config.nix` to make it installable:
-+
-+```
-+{
-+  packageOverrides = pkgs: with pkgs; {
-+    myVim = vim_configurable.customize {
-+      name = "vim-with-plugins";
-+      # add here code from the example section
-+    };
-+    myNeovim = neovim.override {
-+      configure = {
-+      # add here code from the example section
-+      };
-+    };
-+  };
-+}
-+```
-+
-+After that you can install your special grafted `myVim` or `myNeovim` packages.
-+
+-The resulting package can be added to `packageOverrides` in `~/.nixpkgs/config.nix` to make it installable:
+-
+-```
+-{
+-  packageOverrides = pkgs: with pkgs; {
+-    myVim = vim_configurable.customize {
+-      name = "vim-with-plugins";
+-      # add here code from the example section
+-    };
+-    myNeovim = neovim.override {
+-      configure = {
+-      # add here code from the example section
+-      };
+-    };
+-  };
+-}
+-```
+-
+-After that you can install your special grafted `myVim` or `myNeovim` packages.
+-
  ## Managing plugins with VAM
  
  ### Handling dependencies of Vim plugins
