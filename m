@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lidarr: init at 0.3.1.471
-Date: Sun, 16 Sep 2018 01:36:51 +0000
-Message-ID: <46416.r155729291@nixpkgs.nixlore.dev>
-In-Reply-To: <46416@nixpkgs.nixlore.dev>
-References: <46416@nixpkgs.nixlore.dev>
+Subject: Re: Installing cabal2nix fails
+Date: Sun, 16 Sep 2018 08:38:48 +0000
+Message-ID: <46357.c421724535@nixpkgs.nixlore.dev>
+In-Reply-To: <46357@nixpkgs.nixlore.dev>
+References: <46357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46416#pullrequestreview-155729291
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46357#issuecomment-421724535
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+Fixed in 1c02221724bb6456170dc1d9f8683e91d12cfd1d and 4e96a5fc5fa6bae61103abe93c3f19ceb9f20d76
