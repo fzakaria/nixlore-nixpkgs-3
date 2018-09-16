@@ -1,27 +1,31 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] richgo: Init at 0.2.8
-Date: Sun, 16 Sep 2018 12:50:03 +0000
-Message-ID: <46691.rc217913272@nixpkgs.nixlore.dev>
-In-Reply-To: <46691.rc217913103@nixpkgs.nixlore.dev>
-References: <46691@nixpkgs.nixlore.dev> <46691.rc217913103@nixpkgs.nixlore.dev>
+Date: Sun, 16 Sep 2018 12:57:38 +0000
+Message-ID: <46691.c421761391@nixpkgs.nixlore.dev>
+In-Reply-To: <46691@nixpkgs.nixlore.dev>
+References: <46691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46691#discussion_r217913272
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46691#issuecomment-421761391
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/richgo/default.nix b/pkgs/development/tools/richgo/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "0kbwl3a2gima23zmahk0jxp7wga91bs927a1rp5xl889ikng1n4j";
-> +  };
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Enrich `go test` outputs with text decorations.";
-> +    homepage = https://github.com/kyoh86/richgo;
-> +    license = licenses.mit;
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46691&attempt_id=dcfae361-2b78-4f6b-b2c6-43e9f708fabe)
 
-Nice catch! Fixed and added a link to commit
+Attempted: richgo
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/6ba666226q5jqzhm51rdsfrbp566a0ag-richgo-0.2.8-bin
+shrinking /nix/store/6ba666226q5jqzhm51rdsfrbp566a0ag-richgo-0.2.8-bin/bin/richgo
+cannot find section .dynamic
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/6ba666226q5jqzhm51rdsfrbp566a0ag-richgo-0.2.8-bin/bin
+patching script interpreter paths in /nix/store/6ba666226q5jqzhm51rdsfrbp566a0ag-richgo-0.2.8-bin
+checking for references to /build in /nix/store/6ba666226q5jqzhm51rdsfrbp566a0ag-richgo-0.2.8-bin...
+cannot find section .dynamic
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+/nix/store/6ba666226q5jqzhm51rdsfrbp566a0ag-richgo-0.2.8-bin
+```
