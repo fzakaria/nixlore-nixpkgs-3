@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.mahotas: fix build, move expression
-Date: Sun, 16 Sep 2018 13:41:45 +0000
-Message-ID: <46368.c421767367@nixpkgs.nixlore.dev>
-In-Reply-To: <46368@nixpkgs.nixlore.dev>
-References: <46368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nullidentdmod: Init
+Date: Sun, 16 Sep 2018 15:31:16 +0000
+Message-ID: <46144.c421783212@nixpkgs.nixlore.dev>
+In-Reply-To: <46144@nixpkgs.nixlore.dev>
+References: <46144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46368#issuecomment-421767367
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46144#issuecomment-421783212
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ouch, I'm sorry for this! Will have a look at this tonight!
+@Mic92 ping
