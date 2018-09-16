@@ -1,23 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx, postgresql: give corresponding groups permission to read
-Date: Sun, 16 Sep 2018 15:08:42 +0000
-Message-ID: <46670.rc217917550@nixpkgs.nixlore.dev>
-In-Reply-To: <46670.rc217820794@nixpkgs.nixlore.dev>
-References: <46670@nixpkgs.nixlore.dev> <46670.rc217820794@nixpkgs.nixlore.dev>
+Subject: Re: Can we get rid of qt4?
+Date: Sun, 16 Sep 2018 15:10:08 +0000
+Message-ID: <46719.c421780140@nixpkgs.nixlore.dev>
+In-Reply-To: <46719@nixpkgs.nixlore.dev>
+References: <46719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46670#discussion_r217917550
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46719#issuecomment-421780140
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -208,7 +208,7 @@ in
->            ''
->              # Create data directory.
->              if ! test -e ${cfg.dataDir}/PG_VERSION; then
-> -              mkdir -m 0700 -p ${cfg.dataDir}
-> +              mkdir -m 0750 -p ${cfg.dataDir}
+I agree with @orivej, removing `qt4` entirely will be quite hard.
 
-You could probably work around with posix acls, but this is not something we can do in general.
+I looked into most of the packages in #33248 some months ago and a lot of them are still used and maintained, but don't provide (or actively work on) QT5 support, so I'm not sure if we want to drop it for `linux` as well.
