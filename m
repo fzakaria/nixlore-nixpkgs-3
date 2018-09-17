@@ -1,18 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Request: Update alacritty to 0.2.0
-Date: Mon, 17 Sep 2018 22:39:37 +0000
-Message-ID: <46807.c422194988@nixpkgs.nixlore.dev>
+Date: Mon, 17 Sep 2018 22:46:09 +0000
+Message-ID: <46807.c422196261@nixpkgs.nixlore.dev>
 In-Reply-To: <46807@nixpkgs.nixlore.dev>
 References: <46807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46807#issuecomment-422194988
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46807#issuecomment-422196261
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is being worked on see:
-
-- https://logs.nix.samueldr.com/nixos-dev/2018-09-17#1537203127-1537203825;
-- https://github.com/NixOS/nixpkgs/pull/46362#issuecomment-420537631
+I also added the 0.2.0 release now to staging https://github.com/NixOS/nixpkgs/commit/91b67af0f6657049ec59d226c0dda0dbacf6b291
