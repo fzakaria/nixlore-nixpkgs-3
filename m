@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elementary-xfce-icon-theme: 0.12 -> 0.13
-Date: Mon, 17 Sep 2018 23:35:03 +0000
-Message-ID: <46809.c422205085@nixpkgs.nixlore.dev>
-In-Reply-To: <46809@nixpkgs.nixlore.dev>
-References: <46809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice-fresh: 6.1.0.3 -> 6.1.1.2
+Date: Mon, 17 Sep 2018 23:36:55 +0000
+Message-ID: <46811.c422205401@nixpkgs.nixlore.dev>
+In-Reply-To: <46811@nixpkgs.nixlore.dev>
+References: <46811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46809#issuecomment-422205085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46811#issuecomment-422205401
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46809&attempt_id=189b442e-5b28-4b9b-8f31-9c95fb28f8a2)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46811&attempt_id=3f7c536b-0f30-4849-8228-ed9e0cc69e81)
 
-Attempted: elementary-xfce-icon-theme
+The following builds were skipped because they don't evaluate on x86_64-darwin: libreoffice-fresh
 
 Partial log (click to expand)
 ```
-/nix/store/mf7i20sivgz7y6krxfa0rx6444j2bgpq-elementary-xfce-icon-theme-0.13
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
