@@ -1,20 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/testing: disallow special chars in machine names in network expressions
-Date: Mon, 17 Sep 2018 21:15:08 +0000
-Message-ID: <46806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/testing: disallow special chars in machine names in network expressions
+Date: Mon, 17 Sep 2018 21:15:09 +0000
+Message-ID: <46806.patch.113a6b9325b9@nixpkgs.nixlore.dev>
+In-Reply-To: <46806@nixpkgs.nixlore.dev>
+References: <46806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46806/commits/113a6b9325b92d483e6c2f12c35c2887ab175a8d
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 These names are referenced by Perl variables inside the testing
-frameworks which don't allow `-` as character inside. An exemplary
+frameworks which don't allow chars like `-` as character inside. An exemplary
 expression may look like this:
+
 ```
 {
   x11-vm = {
@@ -22,8 +23,10 @@ expression may look like this:
   };
 }
 ```
+
 This expression evaluates, e.g. when running `nixos-build-vms`, but when
 trying to run `./result/bin/nixos-run-vms`, an error like this occurs:
+
 ```
 starting VDE switch for network 1
 running the VM test script
@@ -34,24 +37,41 @@ Bareword "test" not allowed while "strict subs" in use at (eval 17) line 1.
 vde_switch: EOF on stdin, cleaning up and exiting
 cleaning up
 ```
+
 This can be very confusing for beginners, this change breaks evaluation
 if such names are used for machines.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/lib/testing.nix | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46806
-base-commit: b72dc8c2f209d72455802d52852207d4e0f14752
+diff --git a/nixos/lib/testing.nix b/nixos/lib/testing.nix
+index 42a0c60c7e19..3fb691409a0d 100644
+--- a/nixos/lib/testing.nix
++++ b/nixos/lib/testing.nix
+@@ -149,9 +149,23 @@ in rec {
+       test = passMeta (runTests driver);
+       report = passMeta (releaseTools.gcovReport { coverageRuns = [ test ]; });
+ 
+-    in (if makeCoverageReport then report else test) // {
+-      inherit nodes driver test;
+-    };
++      nodeNames = builtins.attrNames nodes;
++      invalidNodeNames = lib.filter
++        (node: builtins.match "^[A-z_][A-z0-9_]+$" node == null) nodeNames;
++
++    in
++      if lib.length invalidNodeNames > 0 then
++        throw ''
++          Cannot create machines out of (${lib.concatStringsSep ", " invalidNodeNames})!
++          All machines are references as perl variables in the testing framework which will break the
++          script when special characters are allowed.
++
++          Please stick to alphanumeric chars and underscores as separation.
++        ''
++      else
++        (if makeCoverageReport then report else test) // {
++          inherit nodes driver test;
++        };
+ 
+   runInMachine =
+     { drv
