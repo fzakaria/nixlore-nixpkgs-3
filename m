@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-typing-booster: init at 2.1.1
-Date: Mon, 17 Sep 2018 21:38:15 +0000
-Message-ID: <46779.rc218236799@nixpkgs.nixlore.dev>
-In-Reply-To: <46779.patch.dee2dab7c6a8@nixpkgs.nixlore.dev>
-References: <46779@nixpkgs.nixlore.dev> <46779.patch.dee2dab7c6a8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] heroku: 5.6.32 -> 7.16.0
+Date: Mon, 17 Sep 2018 21:39:18 +0000
+Message-ID: <46804.rc218237060@nixpkgs.nixlore.dev>
+In-Reply-To: <46804.rc218220149@nixpkgs.nixlore.dev>
+References: <46804@nixpkgs.nixlore.dev> <46804.rc218220149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46779#discussion_r218236799
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46804#discussion_r218237060
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-typing-booster/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-typing-booster/default.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/development/tools/heroku/default.nix b/pkgs/development/tools/heroku/default.nix
+> @@ -1,70 +1,32 @@
 > [...]
+> +    substituteInPlace $out/share/heroku/bin/run \
+> +      --replace "/usr/bin/env node" "${nodejs}/bin/node"
+> +    makeWrapper $out/share/heroku/bin/run $out/bin/heroku \
+> +      --set HEROKU_DISABLE_AUTOUPDATE 1
+>    '';
 > +
-> +  preFixup = ''
-> +    gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : "${m17n_lib}/lib")
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://mike-fabian.github.io/ibus-typing-booster/;
-> +    license = licenses.gpl2;
+> +  meta = {
+> +    homepage = https://toolbelt.heroku.com;
 
-[Seems to be](https://github.com/mike-fabian/ibus-typing-booster/blob/master/LICENSE) licensed under `gpl3Plus`.
+11dcb770b9cf78ab8676cc8127e84762f353cdcd
