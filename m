@@ -1,178 +1,118 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ostree: fix tests
-Date: Mon, 17 Sep 2018 00:57:51 +0000
-Message-ID: <46762.patch.d734328f5deb@nixpkgs.nixlore.dev>
-In-Reply-To: <46762@nixpkgs.nixlore.dev>
-References: <46762@nixpkgs.nixlore.dev>
+Subject: Installer tests don't show segfaults since the transition to nix 2.0 and nixos-enter
+Date: Mon, 17 Sep 2018 01:06:36 +0000
+Message-ID: <46763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46762/commits/d734328f5debc29c11b49ec4e9421be7e5d77d29
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46763
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Workarounds for https://github.com/ostreedev/ostree/issues/1592
-- Disable failing test-gpg-verify-result.test, see
-  https://github.com/ostreedev/ostree/issues/1634
----
- pkgs/tools/misc/ostree/default.nix            |  7 ++
- .../disable-test-gpg-verify-result.patch      | 12 +++
- pkgs/tools/misc/ostree/fix-1592.patch         | 97 +++++++++++++++++++
- 3 files changed, 116 insertions(+)
- create mode 100644 pkgs/tools/misc/ostree/disable-test-gpg-verify-result.patch
- create mode 100644 pkgs/tools/misc/ostree/fix-1592.patch
+## Issue description
 
-diff --git a/pkgs/tools/misc/ostree/default.nix b/pkgs/tools/misc/ostree/default.nix
-index 8eb9be97c224..3cbdd498aa73 100644
---- a/pkgs/tools/misc/ostree/default.nix
-+++ b/pkgs/tools/misc/ostree/default.nix
-@@ -32,6 +32,11 @@ in stdenv.mkDerivation {
-   };
- 
-   patches = [
-+    # Workarounds for https://github.com/ostreedev/ostree/issues/1592
-+    ./fix-1592.patch
-+    # Disable test-gpg-verify-result.test,
-+    # https://github.com/ostreedev/ostree/issues/1634
-+    ./disable-test-gpg-verify-result.patch
-     # Tests access the helper using relative path
-     # https://github.com/ostreedev/ostree/issues/1593
-     (fetchpatch {
-@@ -58,6 +63,7 @@ in stdenv.mkDerivation {
-     cp --no-preserve=mode -r ${bsdiff-src} bsdiff
-   '';
- 
-+
-   preConfigure = ''
-     env NOCONFIGURE=1 ./autogen.sh
-   '';
-@@ -75,6 +81,7 @@ in stdenv.mkDerivation {
-     "installed_test_metadir=$(installedTests)/share/installed-tests/libostree"
-   ];
- 
-+
-   meta = with stdenv.lib; {
-     description = "Git for operating system binaries";
-     homepage = https://ostree.readthedocs.io/en/latest/;
-diff --git a/pkgs/tools/misc/ostree/disable-test-gpg-verify-result.patch b/pkgs/tools/misc/ostree/disable-test-gpg-verify-result.patch
-new file mode 100644
-index 000000000000..d3ef7e08357a
---- /dev/null
-+++ b/pkgs/tools/misc/ostree/disable-test-gpg-verify-result.patch
-@@ -0,0 +1,12 @@
-+diff -aur --no-dereference a/Makefile-tests.am b/Makefile-tests.am
-+--- a/Makefile-tests.am	1970-01-01 01:00:01.000000000 +0100
-++++ b/Makefile-tests.am	2018-09-17 00:24:11.977841113 +0200
-+@@ -243,7 +243,7 @@
-+ 
-+ _installed_or_uninstalled_test_programs = tests/test-varint tests/test-ot-unix-utils tests/test-bsdiff tests/test-mutable-tree \
-+ 	tests/test-keyfile-utils tests/test-ot-opt-utils tests/test-ot-tool-util \
-+-	tests/test-gpg-verify-result tests/test-checksum tests/test-lzma tests/test-rollsum \
-++	tests/test-checksum tests/test-lzma tests/test-rollsum \
-+ 	tests/test-basic-c tests/test-sysroot-c tests/test-pull-c tests/test-repo tests/test-include-ostree-h
-+ 
-+ if USE_AVAHI
-diff --git a/pkgs/tools/misc/ostree/fix-1592.patch b/pkgs/tools/misc/ostree/fix-1592.patch
-new file mode 100644
-index 000000000000..f26a924c0d83
---- /dev/null
-+++ b/pkgs/tools/misc/ostree/fix-1592.patch
-@@ -0,0 +1,97 @@
-+diff -aur --no-dereference a/tests/pull-test.sh b/tests/pull-test.sh
-+--- a/tests/pull-test.sh	1970-01-01 01:00:01.000000000 +0100
-++++ b/tests/pull-test.sh	2018-09-16 23:55:44.214593856 +0200
-+@@ -275,7 +275,7 @@
-+ if ${CMD_PREFIX} ostree --repo=mirrorrepo-local pull-local otherrepo 2>err.txt; then
-+     fatal "pull with mixed refs succeeded?"
-+ fi
-+-assert_file_has_content err.txt "error: Invalid ref name origin:main"
-++assert_file_has_content err.txt "Invalid ref name origin:main"
-+ ${CMD_PREFIX} ostree --repo=mirrorrepo-local pull-local otherrepo localbranch
-+ ${CMD_PREFIX} ostree --repo=mirrorrepo-local rev-parse localbranch
-+ ${CMD_PREFIX} ostree --repo=mirrorrepo-local fsck
-+@@ -286,7 +286,7 @@
-+     fatal "pulled nonexistent branch"
-+ fi
-+ # So true
-+-assert_file_has_content_literal err.txt "error: Refspec 'nosuchbranch' not found"
-++assert_file_has_content_literal err.txt "Refspec 'nosuchbranch' not found"
-+ echo "ok pull-local nonexistent branch"
-+ 
-+ cd ${test_tmpdir}
-+@@ -587,5 +587,5 @@
-+ if ${CMD_PREFIX} ostree --repo=repo pull origin main 2>err.txt; then
-+     fatal "pull of invalid ref succeeded"
-+ fi
-+-assert_file_has_content_literal err.txt 'error: Fetching checksum for ref ((empty), main): Invalid rev lots of html here  lots of html here  lots of html here  lots of'
-++assert_file_has_content_literal err.txt 'Fetching checksum for ref ((empty), main): Invalid rev lots of html here  lots of html here  lots of html here  lots of'
-+ echo "ok pull got HTML for a ref"
-+diff -aur --no-dereference a/tests/test-fsck-collections.sh b/tests/test-fsck-collections.sh
-+--- a/tests/test-fsck-collections.sh	1970-01-01 01:00:01.000000000 +0100
-++++ b/tests/test-fsck-collections.sh	2018-09-17 02:22:48.922502037 +0200
-+@@ -100,7 +100,7 @@
-+ if ${CMD_PREFIX} ostree fsck --repo=repo --verify-bindings > fsck 2> fsck-error; then
-+     assert_not_reached "fsck unexpectedly succeeded after adding unbound ref!"
-+ fi
-+-assert_file_has_content fsck-error "Commit has no requested ref ‘new-ref’ in ref binding metadata (‘ref1’)"
-++assert_file_has_content fsck-error "Commit has no requested ref .new-ref. in ref binding metadata (.ref1.)"
-+ assert_file_has_content fsck "^Validating refs...$"
-+ 
-+ echo "ok 3 fsck detects missing ref bindings"
-+@@ -113,7 +113,7 @@
-+ if ${CMD_PREFIX} ostree fsck --repo=repo --verify-bindings > fsck 2> fsck-error; then
-+     assert_not_reached "fsck unexpectedly succeeded after adding unbound ref!"
-+ fi
-+-assert_file_has_content fsck-error "Commit has no requested ref ‘new-ref’ in ref binding metadata (‘ref1’)"
-++assert_file_has_content fsck-error "Commit has no requested ref .new-ref. in ref binding metadata (.ref1.)"
-+ assert_file_has_content fsck "^Validating refs...$"
-+ assert_file_has_content fsck "^Validating refs in collections...$"
-+ 
-+@@ -127,7 +127,7 @@
-+ if ${CMD_PREFIX} ostree fsck --repo=repo --verify-bindings > fsck 2> fsck-error; then
-+     assert_not_reached "fsck unexpectedly succeeded after adding unbound ref!"
-+ fi
-+-assert_file_has_content fsck-error "Commit has collection ID ‘org.example.Collection’ in collection binding metadata, while the remote it came from has collection ID ‘org.example.Collection2’"
-++assert_file_has_content fsck-error "Commit has collection ID .org.example.Collection. in collection binding metadata, while the remote it came from has collection ID .org.example.Collection2."
-+ assert_file_has_content fsck "^Validating refs...$"
-+ assert_file_has_content fsck "^Validating refs in collections...$"
-+ 
-+@@ -147,7 +147,7 @@
-+ if ${CMD_PREFIX} ostree fsck --repo=repo --verify-back-refs > fsck 2> fsck-error; then
-+     assert_not_reached "fsck unexpectedly succeeded after adding unbound ref!"
-+ fi
-+-assert_file_has_content fsck-error "Collection–ref (org.example.Collection, ref1) in bindings for commit .* does not exist"
-++assert_file_has_content fsck-error 'Collection.ref (org.example.Collection, ref1) in bindings for commit .* does not exist'
-+ assert_file_has_content fsck "^Validating refs...$"
-+ assert_file_has_content fsck "^Validating refs in collections...$"
-+ 
-+@@ -186,7 +186,7 @@
-+ if ${CMD_PREFIX} ostree fsck --repo=repo --verify-bindings > fsck 2> fsck-error; then
-+     assert_not_reached "fsck unexpectedly succeeded after adding unbound ref!"
-+ fi
-+-assert_file_has_content fsck-error "Commit has no requested ref ‘new-ref’ in ref binding metadata (‘ref3’, ‘ref4’)"
-++assert_file_has_content fsck-error "Commit has no requested ref .new-ref. in ref binding metadata (.ref3., .ref4.)"
-+ assert_file_has_content fsck "^Validating refs...$"
-+ 
-+ echo "ok 9 fsck detects missing ref bindings"
-+@@ -205,7 +205,7 @@
-+ if ${CMD_PREFIX} ostree fsck --repo=repo --verify-back-refs > fsck 2> fsck-error; then
-+     assert_not_reached "fsck unexpectedly succeeded after adding unbound ref!"
-+ fi
-+-assert_file_has_content fsck-error "Ref ‘ref3’ in bindings for commit .* does not exist"
-++assert_file_has_content fsck-error 'Ref .ref3. in bindings for commit .* does not exist'
-+ assert_file_has_content fsck "^Validating refs...$"
-+ 
-+ echo "ok 11 fsck ignores unreferenced ref bindings"
-+diff -aur --no-dereference a/tests/test-remote-add.sh b/tests/test-remote-add.sh
-+--- a/tests/test-remote-add.sh	1970-01-01 01:00:01.000000000 +0100
-++++ b/tests/test-remote-add.sh	2018-09-17 00:14:16.486788225 +0200
-+@@ -83,7 +83,7 @@
-+ if $OSTREE remote delete nosuchremote 2>err.txt; then
-+     assert_not_reached "Deleting remote unexpectedly succeeded"
-+ fi
-+-assert_file_has_content err.txt "error: "
-++assert_file_has_content err.txt "not found"
-+ 
-+ $OSTREE remote delete --if-exists nosuchremote
-+ echo "ok"
+I wasn't able to *conclusively* put the finger on one commit, but I was able to observe that at the merge of the branch `nix-2.0` the segfaults are not present in the installer test logs, while they are in the commit preceding the merge.
+
+ * d586f5d97e8d37f43eae2fe5c98598ce1c393688 "Merge branch 'nix-2.0'"
+ * c94ad64ae5573f529213c4d97baf3ea67e86b6b7 "rsbep: init at 0.1.0" (preceding good commit)
+
+This can also be observed on hydra, test failures for grub1 stopped showing the segfault.
+
+> The segfaulting part is `grub`, the "shell" part of grub. On current nixpkgs, it can be shown segfaulting easily > by using `nix-shell -p grub --run grub`.
+>
+> ```
+> ~/tmp/nixpkgs/nixpkgs-test-segfault $ nix-shell -p grub --run grub
+> Probing devices to guess BIOS drives. This may take a long time.
+> /tmp/nix-shell-30209-0/rc: line 1: 31572 Segmentation fault      grub
+> ```
+This isn't the issue here, the issue here is that we probably need to *somehow* get back the segfaults into the logs for the installer tests.
+
+cc @edolstra, as he authored `nixos-enter`. I don't entirely know how it differs to what was previously done to chroot and install, in which it would matter for printing segfaults.
+
+### Steps to reproduce
+
+Run the `grub1` installer tests for each of the previously listed commits.
+
+##### d586f5d97e8d37f43eae2fe5c98598ce1c393688 "Merge branch 'nix-2.0'"
+```
+ $ nix-build nixos/tests/installer.nix -A grub1
+[...]
+machine# updating GRUB 1 menu...
+machine# installing the GRUB 1 boot loader on /dev/sda...
+machine# /nix/store/6bf7yksn9q22p4bqh15ih4bvkmnir3pi-grub-0.97-patch-1.12/sbin/grub-install: line 328: /tmp/grub-install.log.163: No such file or directory
+machine# grep: /tmp/grub-install.log.163: No such file or directory
+machine# sed: can't read /44V9x5vg6M/boot/grub/device.map: No such file or directory
+machine# grep: /44V9x5vg6M/boot/grub/device.map: No such file or directory
+machine# /dev/sda does not have any corresponding BIOS drive.
+machine# /nix/store/ixvwjckxam1rcvlklw1ap6pb3w0lr58w-install-grub.pl: installation of GRUB on /dev/sda failed
+machine: exit status 1
+machine: output:
+error: command `nixos-install < /dev/null >&2' did not succeed (exit code 1)
+[...]
+```
+##### c94ad64ae5573f529213c4d97baf3ea67e86b6b7 "rsbep: init at 0.1.0" (preceding good commit)
+```
+ $ nix-build nixos/tests/installer.nix -A grub1
+machine# updating GRUB 1 menu...
+machine# installing the GRUB 1 boot loader on /dev/sda...
+machine# Probing devices to guess BIOS drives. This may take a long time.
+machine# [  356.570578] print_req_error: I/O error, dev fd0, sector 0
+machine# [  356.571452] floppy: error 10 while reading block 0
+machine# [  356.584831] show_signal_msg: 73 callbacks suppressed
+machine# [  356.584833] grub[27572]: segfault at f18 ip 0000000008049909 sp 00000000f7a15ffc error 6 in grub[8048000+2a000]
+machine# /nix/store/6bf7yksn9q22p4bqh15ih4bvkmnir3pi-grub-0.97-patch-1.12/sbin/grub-install: line 337: 27572 Segmentation fault      $grub_shell --batch $no_floppy --device-map=$device_map  > $log_file <<EOF
+machine# quit
+machine# EOF
+machine#
+machine# [  356.686294] grub[27644]: segfault at f18 ip 0000000008049909 sp 00000000f79f1ffc error 6 in grub[8048000+2a000]
+machine# /nix/store/6bf7yksn9q22p4bqh15ih4bvkmnir3pi-grub-0.97-patch-1.12/sbin/grub-install: line 411: 27644 Segmentation fault      $grub_shell --batch $no_floppy --device-map=$device_map  > $log_file <<EOF
+machine# dump ${root_drive}${tmp} ${img_file}
+machine# quit
+machine# EOF
+machine#
+machine# cmp: /tmp/grub-install.img.27565: No such file or directory
+machine# [  357.704025] grub[27649]: segfault at f18 ip 0000000008049909 sp 00000000f7971ffc error 6 in grub[8048000+2a000]
+machine# /nix/store/6bf7yksn9q22p4bqh15ih4bvkmnir3pi-grub-0.97-patch-1.12/sbin/grub-install: line 411: 27649 Segmentation fault      $grub_shell --batch $no_floppy --device-map=$device_map  > $log_file <<EOF
+machine# dump ${root_drive}${tmp} ${img_file}
+machine# quit
+machine# EOF
+machine#
+machine# cmp: /tmp/grub-install.img.27565: No such file or directory
+machine# [  358.722851] grub[27654]: segfault at f18 ip 0000000008049909 sp 00000000f7994ffc error 6 in grub[8048000+2a000]
+machine# /nix/store/6bf7yksn9q22p4bqh15ih4bvkmnir3pi-grub-0.97-patch-1.12/sbin/grub-install: line 411: 27654 Segmentation fault      $grub_shell --batch $no_floppy --device-map=$device_map  > $log_file <<EOF
+machine# dump ${root_drive}${tmp} ${img_file}
+machine# quit
+machine# EOF
+machine#
+machine# cmp: /tmp/grub-install.img.27565: No such file or directory
+machine# [  359.743449] grub[27659]: segfault at f18 ip 0000000008049909 sp 00000000f79dbffc error 6 in grub[8048000+2a000]
+machine# /nix/store/6bf7yksn9q22p4bqh15ih4bvkmnir3pi-grub-0.97-patch-1.12/sbin/grub-install: line 411: 27659 Segmentation fault      $grub_shell --batch $no_floppy --device-map=$device_map  > $log_file <<EOF
+machine# dump ${root_drive}${tmp} ${img_file}
+machine# quit
+machine# EOF
+machine#
+machine# cmp: /tmp/grub-install.img.27565: No such file or directory
+machine# [  360.760830] grub[27664]: segfault at f18 ip 0000000008049909 sp 00000000f7974ffc error 6 in grub[8048000+2a000]
+machine# /nix/store/6bf7yksn9q22p4bqh15ih4bvkmnir3pi-grub-0.97-patch-1.12/sbin/grub-install: line 411: 27664 Segmentation fault      $grub_shell --batch $no_floppy --device-map=$device_map  > $log_file <<EOF
+machine# dump ${root_drive}${tmp} ${img_file}
+machine# quit
+machine# EOF
+machine#
+machine# cmp: /tmp/grub-install.img.27565: No such file or directory
+machine# The file /tmp/EGzKVZ9VAl/boot/grub/stage1 not read correctly.
+machine# /nix/store/ixvwjckxam1rcvlklw1ap6pb3w0lr58w-install-grub.pl: installation of GRUB on /dev/sda failed
+machine: exit status 1
+machine: output:
+error: command `nixos-install < /dev/null >&2' did not succeed (exit code 1)
+[...]
+```
+## Technical details
+
+*This is probably irrelevant, as the installer tests are not affected by this, I believe. See also the previous parts which are pretty technical.*
+```
+system: "x86_64-linux", multi-user?: yes, version: nix-env (Nix) 2.0.4, channels(samuel): "unstable", channels(root): "nixpkgs-18.09pre144939.14a9ca27e69", nixpkgs: /etc/nixos/nixpkgs
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46763
