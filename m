@@ -1,37 +1,22 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elementary-xfce-icon-theme: 0.12 -> 0.13
-Date: Mon, 17 Sep 2018 23:17:14 +0000
-Message-ID: <46809.c422202033@nixpkgs.nixlore.dev>
-In-Reply-To: <46809@nixpkgs.nixlore.dev>
-References: <46809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-typing-booster: init at 2.1.1
+Date: Mon, 17 Sep 2018 23:21:41 +0000
+Message-ID: <46779.c422202805@nixpkgs.nixlore.dev>
+In-Reply-To: <46779@nixpkgs.nixlore.dev>
+References: <46779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46809#issuecomment-422202033
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46779#issuecomment-422202805
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failure on darwin looks like another instance of #39308, probably due to case conflicts in file names:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46779&attempt_id=4d0044c3-b53e-4b55-a5f5-adb4facedd1a)
 
+Attempted: ibus-engines.typing-booster
+
+Partial log (click to expand)
 ```
-$ ls -l $(find | sort --ignore-case | uniq --ignore-case --repeated --all-repeated)
-lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/128/Terminal.svg -> utilities-terminal.svg
-lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/128/terminal.svg -> utilities-terminal.svg
-lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/16/Terminal.svg -> utilities-terminal.svg
-lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/16/terminal.svg -> utilities-terminal.svg
-lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/22/Terminal.svg -> utilities-terminal.svg
-lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/22/terminal.svg -> utilities-terminal.svg
-lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/24/Terminal.svg -> utilities-terminal.svg
-lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/24/terminal.svg -> utilities-terminal.svg
-lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/32/Terminal.svg -> utilities-terminal.svg
-lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/32/terminal.svg -> utilities-terminal.svg
-lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/48/Terminal.svg -> utilities-terminal.svg
-lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/48/terminal.svg -> utilities-terminal.svg
-lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/64/Terminal.svg -> utilities-terminal.svg
-lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/64/terminal.svg -> utilities-terminal
+/nix/store/xvzhyrc838r99270p9r9lzv2s9a9vcxm-ibus-typing-booster-2.1.1
 ```
-
-This is currently an issue for Darwin.
-
-Fixed by restricting to linux platforms.
