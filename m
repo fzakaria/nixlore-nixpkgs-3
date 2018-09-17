@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] heroku: 5.6.32 -> 7.16.0
-Date: Mon, 17 Sep 2018 21:26:17 +0000
-Message-ID: <46804.rc218233463@nixpkgs.nixlore.dev>
-In-Reply-To: <46804.rc218220149@nixpkgs.nixlore.dev>
-References: <46804@nixpkgs.nixlore.dev> <46804.rc218220149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-typing-booster: init at 2.1.1
+Date: Mon, 17 Sep 2018 21:28:44 +0000
+Message-ID: <46779.c422178030@nixpkgs.nixlore.dev>
+In-Reply-To: <46779@nixpkgs.nixlore.dev>
+References: <46779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46804#discussion_r218233463
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46779#issuecomment-422178030
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/heroku/default.nix b/pkgs/development/tools/heroku/default.nix
-> @@ -1,70 +1,32 @@
-> [...]
-> +    substituteInPlace $out/share/heroku/bin/run \
-> +      --replace "/usr/bin/env node" "${nodejs}/bin/node"
-> +    makeWrapper $out/share/heroku/bin/run $out/bin/heroku \
-> +      --set HEROKU_DISABLE_AUTOUPDATE 1
->    '';
-> +
-> +  meta = {
-> +    homepage = https://toolbelt.heroku.com;
-
-@jdxcode do you have any dynamically binaries in your command line or do you intend do so in future?
+fixed. Thanks a lot for helping and explaining how to use `wrapGAppsHook`!
