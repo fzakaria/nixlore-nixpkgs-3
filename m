@@ -1,59 +1,15 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] php: add option to enable argon2
-Date: Mon, 17 Sep 2018 14:31:19 +0000
-Message-ID: <46785.patch.2687c4d602f8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_Merge_branch_'php-libargon2'_of_https://github.com/?= =?utf-8?q?aanderse/nixpkgs_i=E2=80=A6?=
+Date: Mon, 17 Sep 2018 14:31:20 +0000
+Message-ID: <46785.patch.29d564a64fa7@nixpkgs.nixlore.dev>
 In-Reply-To: <46785@nixpkgs.nixlore.dev>
 References: <46785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46785/commits/2687c4d602f8d3c3e7ce1f2455c9f5abd9401ea0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46785/commits/29d564a64fa7f778b7392e7e41dcdc209e11290e
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/php/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 8310f381fcf0..adffe647c365 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -3,7 +3,7 @@
- , mysql, libxml2, readline, zlib, curl, postgresql, gettext
- , openssl, pcre, pkgconfig, sqlite, config, libjpeg, libpng, freetype
- , libxslt, libmcrypt, bzip2, icu, openldap, cyrus_sasl, libmhash, freetds
--, uwimap, pam, gmp, apacheHttpd, libiconv, systemd, libsodium, html-tidy
-+, uwimap, pam, gmp, apacheHttpd, libiconv, systemd, libsodium, html-tidy, libargon2
- }:
- 
- with lib;
-@@ -54,6 +54,7 @@ let
-   , calendarSupport ? config.php.calendar or true
-   , sodiumSupport ? (config.php.sodium or true) && (versionAtLeast version "7.2")
-   , tidySupport ? (config.php.tidy or false)
-+  , argon2Support ? (config.php.argon2 or true) && (versionAtLeast version "7.2")
-   }:
- 
-     let
-@@ -95,7 +96,8 @@ let
-         ++ optional bz2Support bzip2
-         ++ optional (mssqlSupport && !stdenv.isDarwin) freetds
-         ++ optional sodiumSupport libsodium
--        ++ optional tidySupport html-tidy;
-+        ++ optional tidySupport html-tidy
-+        ++ optional argon2Support libargon2;
- 
-       CXXFLAGS = optional stdenv.cc.isClang "-std=c++11";
- 
-@@ -160,7 +162,8 @@ let
-       ++ optional ztsSupport "--enable-maintainer-zts"
-       ++ optional calendarSupport "--enable-calendar"
-       ++ optional sodiumSupport "--with-sodium=${libsodium.dev}"
--      ++ optional tidySupport "--with-tidy=${html-tidy}";
-+      ++ optional tidySupport "--with-tidy=${html-tidy}"
-+      ++ optional argon2Support "--with-password-argon2=${libargon2}";
- 
- 
-       hardeningDisable = [ "bindnow" ];
+[nixlore: commit 29d564a64fa7f778b7392e7e41dcdc209e11290e is a merge and has no patch of its own.]
