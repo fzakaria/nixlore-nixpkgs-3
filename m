@@ -1,13 +1,13 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] haskellPackages.shellFor: Fix ghc calls
-Date: Mon, 17 Sep 2018 18:53:55 +0000
-Message-ID: <46453.rc218186411@nixpkgs.nixlore.dev>
+Date: Mon, 17 Sep 2018 18:56:04 +0000
+Message-ID: <46453.rc218187198@nixpkgs.nixlore.dev>
 In-Reply-To: <46453.rc218162741@nixpkgs.nixlore.dev>
 References: <46453@nixpkgs.nixlore.dev> <46453.rc218162741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46453#discussion_r218186411
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46453#discussion_r218187198
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      env = self.shellFor { packages = p: [ haskellDrv ]; };
 > +    };
 
-So maybe we need to invert the control here: put the source of truth in `generic-builder` and define `shellFor` in terms of that.
+Actually, how about putting the `extractBuildInputs` thing as a `generic-builder` passthru, define it in terms of that. I think that's the only thing that depends on `overrideCabal`.
