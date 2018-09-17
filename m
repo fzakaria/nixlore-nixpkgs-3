@@ -1,15 +1,24 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.mahotas: skip `test_moments.test_normalize` testcase
-Date: Mon, 17 Sep 2018 19:35:20 +0000
-Message-ID: <46793.c422142293@nixpkgs.nixlore.dev>
-In-Reply-To: <46793@nixpkgs.nixlore.dev>
-References: <46793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level/release.nix: add patchShebangs test
+Date: Mon, 17 Sep 2018 19:42:14 +0000
+Message-ID: <46756.rc218201029@nixpkgs.nixlore.dev>
+In-Reply-To: <46756.rc217946335@nixpkgs.nixlore.dev>
+References: <46756@nixpkgs.nixlore.dev> <46756.rc217946335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46793#issuecomment-422142293
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46756#discussion_r218201029
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported: ff791c8c1d9bc3bfd8db2e476c02114f9739f479
+> diff --git a/pkgs/test/patch-shebangs/default.nix b/pkgs/test/patch-shebangs/default.nix
+> @@ -0,0 +1,26 @@
+> +{ stdenv, runCommand }:
+> +
+> +let
+> +  bad-shebang = stdenv.mkDerivation {
+> +    name         = "bad-shebang";
+> +    unpackPhase  = ":";
+
+Yeah that's what I was thinking too :D
