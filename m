@@ -1,15 +1,35 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: future painpoints in building nix packages from source
-Date: Mon, 17 Sep 2018 15:27:07 +0000
-Message-ID: <46764.c422061723@nixpkgs.nixlore.dev>
-In-Reply-To: <46764@nixpkgs.nixlore.dev>
-References: <46764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mypy: 0.620 -> 0.630
+Date: Mon, 17 Sep 2018 15:33:44 +0000
+Message-ID: <46788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46764#issuecomment-422061723
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46788
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is safe to make a patch from a PR that was already merged (as most in your list probably are), and it is the best way when the PR contains multiple commits.
+Now requires mypy_extensions so added it as well.
+
+###### Motivation for this change
+I've had mypy problems when running with python language server. I updated mypy, sadly it doesn''t fix my problem but let's share the update eitherway.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46788
+base-commit: 463704a62e3564b951eff84909eeffea4d728130
