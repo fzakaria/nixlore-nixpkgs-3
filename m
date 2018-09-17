@@ -1,23 +1,27 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fixes grub1 installer tests
-Date: Mon, 17 Sep 2018 12:37:57 +0000
-Message-ID: <46769.rc218051239@nixpkgs.nixlore.dev>
-In-Reply-To: <46769.rc217975655@nixpkgs.nixlore.dev>
-References: <46769@nixpkgs.nixlore.dev> <46769.rc217975655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Improve docs
+Date: Mon, 17 Sep 2018 12:40:43 +0000
+Message-ID: <46777.rc218052035@nixpkgs.nixlore.dev>
+In-Reply-To: <46777.patch.a91330a41b54@nixpkgs.nixlore.dev>
+References: <46777@nixpkgs.nixlore.dev> <46777.patch.a91330a41b54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46769#discussion_r218051239
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46777#discussion_r218052035
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/grub/default.nix b/pkgs/tools/misc/grub/default.nix
-> @@ -1,52 +1,61 @@
-> -{stdenv, fetchurl, autoreconfHook, texinfo, buggyBiosCDSupport ? true}:
-> +{stdenv, fetchurl, fetchpatch, autoreconfHook, texinfo, buggyBiosCDSupport ? true}:
->  
-> +let
-> +  baseUrl = "https://sources.debian.org/data/main/g/grub/0.97-73/debian/patches";
+> diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.xml b/nixos/doc/manual/development/running-nixos-tests-interactively.xml
+> @@ -19,11 +19,13 @@ starting VDE switch for network 1
+> [...]
+> +&gt; print($machine->succeed("pwd"), "\n") # Show stdout of command
+>  </screen>
+>    The function <command>testScript</command> executes the entire test script
+>    and drops you back into the test driver command line upon its completion.
+>    This allows you to inspect the state of the VMs after the test (e.g. to debug
+> -  the test script).
+> +  the test script). The machine state is kept across VM restarts in
+> +  <filename>/tmp/vm-state-</filename><varname>machinename</varname>.
 
-Hm! Though I hadn't verified elsewhere whether it was a safe location, I verified that other locations in Nixpkgs used `sources.debian.org`. You say "not version controlled", but I see the version in the URL, which I would assume [always match with a released version](https://sources.debian.org/data/main/g/grub/) (since I see those). Is it that even though they are versioned, they may change?
+This should probably be in a separate para.
