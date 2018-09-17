@@ -1,22 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: switch-to-configuration.pl:"reload user units" does not execute in user shell
-Date: Mon, 17 Sep 2018 00:05:05 +0000
-Message-ID: <46750.c421856932@nixpkgs.nixlore.dev>
-In-Reply-To: <46750@nixpkgs.nixlore.dev>
-References: <46750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk-doc: don't build with dblatex by default
+Date: Mon, 17 Sep 2018 00:14:14 +0000
+Message-ID: <46761.c421857932@nixpkgs.nixlore.dev>
+In-Reply-To: <46761@nixpkgs.nixlore.dev>
+References: <46761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46750#issuecomment-421856932
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46761#issuecomment-421857932
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This implies to me that the 'reloading user units does not happen in the same shell the user has selected. Looks like the perl script uses the system default shell from pkgs.stdenv 
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46761&attempt_id=58e07993-9c7d-4725-834b-502e7146ee86)
 
-Correct. That was recently changed in #46042 because using the user's default shell caused problems in other cases. So going back to that is not an option. 
+Attempted: gtk-doc
 
-What we want is a reproducible behavior independent of the user's config files. 
-So we will probably want to suppress loading any user shell init files to fix this issue.
-
-cc @Ma27  @etu
+Partial log (click to expand)
+```
+ /nix/store/v72a581ms1xzgv3s44s8k2dyhb6d5fjl-coreutils-8.29/bin/mkdir -p '/nix/store/a0wwwvkfblhl7b7kr05l3pnnglzss89n-gtk-doc-1.28/share/gtk-doc/python/gtkdoc'
+ /nix/store/v72a581ms1xzgv3s44s8k2dyhb6d5fjl-coreutils-8.29/bin/install -c -m 644 gtkdoc/__init__.py gtkdoc/check.py gtkdoc/common.py gtkdoc/config.py gtkdoc/fixxref.py gtkdoc/md_to_db.py gtkdoc/mkdb.py gtkdoc/mkhtml.py gtkdoc/mkhtml2.py gtkdoc/mkman.py gtkdoc/mkpdf.py gtkdoc/rebase.py gtkdoc/scan.py gtkdoc/scangobj.py '/nix/store/a0wwwvkfblhl7b7kr05l3pnnglzss89n-gtk-doc-1.28/share/gtk-doc/python/gtkdoc'
+make[2]: Leaving directory '/build/gtk-doc-1.28'
+make[1]: Leaving directory '/build/gtk-doc-1.28'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/a0wwwvkfblhl7b7kr05l3pnnglzss89n-gtk-doc-1.28
+strip is /nix/store/1ji4bvprnyx38ym1d0zcgl2bpw5zrh2d-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/a0wwwvkfblhl7b7kr05l3pnnglzss89n-gtk-doc-1.28/lib  /nix/store/a0wwwvkfblhl7b7kr05l3pnnglzss89n-gtk-doc-1.28/bin
+patching script interpreter paths in /nix/store/a0wwwvkfblhl7b7kr05l3pnnglzss89n-gtk-doc-1.28
+checking for references to /build in /nix/store/a0wwwvkfblhl7b7kr05l3pnnglzss89n-gtk-doc-1.28...
+```
