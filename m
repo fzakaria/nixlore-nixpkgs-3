@@ -1,37 +1,31 @@
 From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos tests doc: update VM state path
-Date: Mon, 17 Sep 2018 11:04:12 +0000
-Message-ID: <46777.patch.a91330a41b54@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos display-managers: fix typo in description
+Date: Mon, 17 Sep 2018 11:04:13 +0000
+Message-ID: <46777.patch.4c755e1218bb@nixpkgs.nixlore.dev>
 In-Reply-To: <46777@nixpkgs.nixlore.dev>
 References: <46777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46777/commits/a91330a41b5440796150b61903e767e648b8ec97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46777/commits/4c755e1218bb11aba5f49ff7f5a8a2c31fdf1b41
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/running-nixos-tests-interactively.xml    | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ nixos/modules/services/x11/display-managers/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.xml b/nixos/doc/manual/development/running-nixos-tests-interactively.xml
-index 4680433bc997..b25d3dcb9116 100644
---- a/nixos/doc/manual/development/running-nixos-tests-interactively.xml
-+++ b/nixos/doc/manual/development/running-nixos-tests-interactively.xml
-@@ -34,8 +34,11 @@ $ nix-build nixos/tests/login.nix -A driver
- $ ./result/bin/nixos-run-vms
- </screen>
-   The script <command>nixos-run-vms</command> starts the virtual machines
--  defined by test. The root file system of the VMs is created on the fly and
--  kept across VM restarts in
--  <filename>./</filename><varname>hostname</varname><filename>.qcow2</filename>.
-+  defined by test.
-+ </para>
-+
-+ <para>
-+  The machine state is kept across VM restarts in
-+  <filename>/tmp/vm-state-</filename><varname>machinename</varname>.
-  </para>
- </section>
+diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
+index f561c5f8b7a9..357fa8ce8f36 100644
+--- a/nixos/modules/services/x11/display-managers/default.nix
++++ b/nixos/modules/services/x11/display-managers/default.nix
+@@ -266,7 +266,7 @@ in
+           session.  Each session script can set the
+           <varname>waitPID</varname> shell variable to make this script
+           wait until the end of the user session.  Each script is used
+-          to define either a windows manager or a desktop manager.  These
++          to define either a window manager or a desktop manager.  These
+           can be differentiated by setting the attribute
+           <varname>manage</varname> either to <literal>"window"</literal>
+           or <literal>"desktop"</literal>.
