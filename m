@@ -1,16 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.mahotas: fix build, move expression
-Date: Mon, 17 Sep 2018 13:56:04 +0000
-Message-ID: <46368.c422026498@nixpkgs.nixlore.dev>
-In-Reply-To: <46368@nixpkgs.nixlore.dev>
-References: <46368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makefile2graph: init at 2018-01-03
+Date: Mon, 17 Sep 2018 14:02:34 +0000
+Message-ID: <46136.c422029135@nixpkgs.nixlore.dev>
+In-Reply-To: <46136@nixpkgs.nixlore.dev>
+References: <46136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46368#issuecomment-422026498
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46136#issuecomment-422029135
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These failures look like they can be hardware-dependent due to different arithmetic precision.
-Can you try and disable the test cases that fail on hydra? Let's give that a chance before we disable all checks.
+I'd like to get this merged. I wonder if there's any issues holding this up.
