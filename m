@@ -1,15 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ostree: fix tests
-Date: Mon, 17 Sep 2018 02:17:45 +0000
-Message-ID: <46762.merged.1537150665@nixpkgs.nixlore.dev>
-In-Reply-To: <46762@nixpkgs.nixlore.dev>
-References: <46762@nixpkgs.nixlore.dev>
+Subject: It takes two separate LLVM builds to build mesa
+Date: Mon, 17 Sep 2018 03:52:33 +0000
+Message-ID: <46768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46762
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46768
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e352b2725c065c979a008fcb876ba688d87b3034.
+I'm doing some experimentation with the darwin stdenv and noticed that not only was I building LLVM 5, which is expected in my stdenv, but also LLVM 3.9 and LLVM 6. It turns out that mesa explicitly asks for LLVM 6 (which might be reasonable) and also depends on valgrind, which explicitly asks for 3.9.
+
+This might all be reasonable in isolation (I'm not familiar with any of those packages), but the overall result is that it takes a really really really long time to experiment 😄
+
+I'm marking this as closure size to indicate _build_ closure size, which feels excessive. Feel free to close if this is actually the best we can do.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46768
