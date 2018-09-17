@@ -1,17 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Workaround for issue #44254 (Steam cannot connect to friends network)
-Date: Sun, 16 Sep 2018 11:53:00 +0000
-Message-ID: <44602.r155742140@nixpkgs.nixlore.dev>
-In-Reply-To: <44602@nixpkgs.nixlore.dev>
-References: <44602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] animbar: init at 1.2
+Date: Mon, 17 Sep 2018 02:23:13 +0000
+Message-ID: <44608.c421875718@nixpkgs.nixlore.dev>
+In-Reply-To: <44608@nixpkgs.nixlore.dev>
+References: <44608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44602#pullrequestreview-155742140
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44608#issuecomment-421875718
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: puffnfresh <puffnfresh@users.noreply.github.com>
+I tried porting it to Qt5 and sent the patch to authors https://github.com/jtojnar/animbar/commit/1ae854eae2fb8dce43f262becb707a1bc932e8f8
