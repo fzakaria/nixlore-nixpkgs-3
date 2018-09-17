@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vivaldi: 1.15.1147.42-1 -> 1.15.1147.64-1
-Date: Mon, 17 Sep 2018 13:36:35 +0000
-Message-ID: <46758.c422019088@nixpkgs.nixlore.dev>
-In-Reply-To: <46758@nixpkgs.nixlore.dev>
-References: <46758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emby: 3.4.1.0 -> 3.5.2.0
+Date: Mon, 17 Sep 2018 13:41:55 +0000
+Message-ID: <46724.rc218072423@nixpkgs.nixlore.dev>
+In-Reply-To: <46724.rc217919444@nixpkgs.nixlore.dev>
+References: <46724@nixpkgs.nixlore.dev> <46724.rc217919444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46758#issuecomment-422019088
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46724#discussion_r218072423
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46758&attempt_id=4e305cce-31f3-48a7-8307-852e6b3b02f4)
+> diff --git a/pkgs/servers/emby/default.nix b/pkgs/servers/emby/default.nix
+> @@ -27,18 +27,18 @@ stdenv.mkDerivation rec {
+> [...]
+>        --add-flags "$out/bin/MediaBrowser.Server.Mono.exe -ffmpeg ${ffmpeg}/bin/ffmpeg -ffprobe ${ffmpeg}/bin/ffprobe"
+>    '';
+>  
+>    meta = {
+>      description = "MediaBrowser - Bring together your videos, music, photos, and live television";
+> -    homepage = https://emby.media/;
+> -    license = stdenv.lib.licenses.gpl2;
+> +    homepage    = https://emby.media/;
 
-The following builds were skipped because they don't evaluate on aarch64-linux: vivaldi-ffmpeg-codecs
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Done.
