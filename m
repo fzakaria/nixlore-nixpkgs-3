@@ -1,12 +1,12 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] added libargon support to php 7.2+
-Date: Mon, 17 Sep 2018 14:31:18 +0000
-Message-ID: <46785.patch.b86e4587ea85@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] php: add option to enable argon2
+Date: Mon, 17 Sep 2018 14:31:19 +0000
+Message-ID: <46785.patch.2687c4d602f8@nixpkgs.nixlore.dev>
 In-Reply-To: <46785@nixpkgs.nixlore.dev>
 References: <46785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46785/commits/b86e4587ea85b376fcf6834441488bc5d0bfd501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46785/commits/2687c4d602f8d3c3e7ce1f2455c9f5abd9401ea0
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
