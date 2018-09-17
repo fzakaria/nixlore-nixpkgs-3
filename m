@@ -1,27 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-typing-booster: init at 2.1.1
-Date: Mon, 17 Sep 2018 22:27:54 +0000
-Message-ID: <46779.rc218247755@nixpkgs.nixlore.dev>
-In-Reply-To: <46779.patch.dee2dab7c6a8@nixpkgs.nixlore.dev>
-References: <46779@nixpkgs.nixlore.dev> <46779.patch.dee2dab7c6a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] elementary-xfce-icon-theme: 0.12 -> 0.13
+Date: Mon, 17 Sep 2018 22:32:54 +0000
+Message-ID: <46809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46779#discussion_r218247755
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46809
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/package-notes.xml b/doc/package-notes.xml
-> @@ -814,4 +814,46 @@ citrix_receiver.override {
-> [...]
-> +
-> +   <para>
-> +    IBus needs to be configured accordingly to activate <literal>typing-booster</literal>. The configuration
-> +    depends on the desktop manager in use. For detailed instructions, please refer to the
-> +    <link xlink:href="https://mike-fabian.github.io/ibus-typing-booster/documentation.html">upstream docs</link>.
-> +   </para>
-> +   <para>
-> +    On NixOS you explicitly need to enable <literal>ibus</literal> with given engines
+###### Motivation for this change
 
-Also I would move the “explicitly” after the “need to” or after “with given engines”.
+Update to version [0.13](https://github.com/shimmerproject/elementary-xfce/releases/tag/v0.13)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46809
+base-commit: e0e2b3bd0c1df62a48851f21ac2c829e7bf33bc3
