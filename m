@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.18.0 -> 2.19.0
-Date: Mon, 17 Sep 2018 09:11:59 +0000
-Message-ID: <46723.c421938040@nixpkgs.nixlore.dev>
-In-Reply-To: <46723@nixpkgs.nixlore.dev>
-References: <46723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exim: add optional support for PAM
+Date: Mon, 17 Sep 2018 09:13:21 +0000
+Message-ID: <46744.c421938403@nixpkgs.nixlore.dev>
+In-Reply-To: <46744@nixpkgs.nixlore.dev>
+References: <46744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46723#issuecomment-421938040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46744#issuecomment-421938403
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46723&attempt_id=48235e6b-4a79-41ac-8b0f-13da4c06f612)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46744&attempt_id=c4fbad3d-7c4c-4619-b8d4-0342237fdfe4)
 
-Attempted: git
+The following builds were skipped because they don't evaluate on x86_64-darwin: exim
 
 Partial log (click to expand)
 ```
-Files=826, Tests=19367, 225 wallclock secs ( 5.56 usr  1.04 sys + 319.82 cusr 306.51 csys = 632.93 CPU)
-Result: PASS
-make clean-except-prove-cache
-make[2]: Entering directory '/build/git-2.19.0/t'
-rm -f -r 'chainlinttmp'
-rm -f -r 'trash directory'.* 'test-results'
-rm -f -r valgrind/bin
-make[2]: Leaving directory '/build/git-2.19.0/t'
-make[1]: Leaving directory '/build/git-2.19.0/t'
-/nix/store/khy0660v0mpy5z6r5ykmz7vhi7a1almv-git-2.19.0
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
