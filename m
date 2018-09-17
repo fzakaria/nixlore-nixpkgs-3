@@ -1,37 +1,59 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] php: added argon2 option for php 7.2+
-Date: Mon, 17 Sep 2018 14:31:17 +0000
-Message-ID: <46785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] added libargon support to php 7.2+
+Date: Mon, 17 Sep 2018 14:31:18 +0000
+Message-ID: <46785.patch.b86e4587ea85@nixpkgs.nixlore.dev>
+In-Reply-To: <46785@nixpkgs.nixlore.dev>
+References: <46785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46785/commits/b86e4587ea85b376fcf6834441488bc5d0bfd501
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The Argon2 algorithm is not enabled in php on NixOS.
-I would like this change to be included with 18.09 if possible.
-
-http://php.net/manual/en/password.constants.php
-https://bugs.php.net/bug.php?id=76360
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/php/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46785
-base-commit: 57834da7fcc45087f9076ef9a922f1ae4a1e8b1d
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 8310f381fcf0..adffe647c365 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -3,7 +3,7 @@
+ , mysql, libxml2, readline, zlib, curl, postgresql, gettext
+ , openssl, pcre, pkgconfig, sqlite, config, libjpeg, libpng, freetype
+ , libxslt, libmcrypt, bzip2, icu, openldap, cyrus_sasl, libmhash, freetds
+-, uwimap, pam, gmp, apacheHttpd, libiconv, systemd, libsodium, html-tidy
++, uwimap, pam, gmp, apacheHttpd, libiconv, systemd, libsodium, html-tidy, libargon2
+ }:
+ 
+ with lib;
+@@ -54,6 +54,7 @@ let
+   , calendarSupport ? config.php.calendar or true
+   , sodiumSupport ? (config.php.sodium or true) && (versionAtLeast version "7.2")
+   , tidySupport ? (config.php.tidy or false)
++  , argon2Support ? (config.php.argon2 or true) && (versionAtLeast version "7.2")
+   }:
+ 
+     let
+@@ -95,7 +96,8 @@ let
+         ++ optional bz2Support bzip2
+         ++ optional (mssqlSupport && !stdenv.isDarwin) freetds
+         ++ optional sodiumSupport libsodium
+-        ++ optional tidySupport html-tidy;
++        ++ optional tidySupport html-tidy
++        ++ optional argon2Support libargon2;
+ 
+       CXXFLAGS = optional stdenv.cc.isClang "-std=c++11";
+ 
+@@ -160,7 +162,8 @@ let
+       ++ optional ztsSupport "--enable-maintainer-zts"
+       ++ optional calendarSupport "--enable-calendar"
+       ++ optional sodiumSupport "--with-sodium=${libsodium.dev}"
+-      ++ optional tidySupport "--with-tidy=${html-tidy}";
++      ++ optional tidySupport "--with-tidy=${html-tidy}"
++      ++ optional argon2Support "--with-password-argon2=${libargon2}";
+ 
+ 
+       hardeningDisable = [ "bindnow" ];
