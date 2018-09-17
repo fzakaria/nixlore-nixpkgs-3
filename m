@@ -1,32 +1,59 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] elementary-xfce-icon-theme: 0.12 -> 0.13
-Date: Mon, 17 Sep 2018 22:32:54 +0000
-Message-ID: <46809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] elementary-xfce-icon-theme: 0.12 -> 0.13
+Date: Mon, 17 Sep 2018 22:32:55 +0000
+Message-ID: <46809.patch.b80d254e734d@nixpkgs.nixlore.dev>
+In-Reply-To: <46809@nixpkgs.nixlore.dev>
+References: <46809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46809/commits/b80d254e734d4ee1cc8bf3de203ea5dc5a265a11
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [0.13](https://github.com/shimmerproject/elementary-xfce/releases/tag/v0.13)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/46809
-base-commit: e0e2b3bd0c1df62a48851f21ac2c829e7bf33bc3
+ .../elementary-xfce-icon-theme/default.nix    | 21 ++++++++-----------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/data/icons/elementary-xfce-icon-theme/default.nix b/pkgs/data/icons/elementary-xfce-icon-theme/default.nix
+index 4b3f7f54ad1a..9aa61e856ff8 100644
+--- a/pkgs/data/icons/elementary-xfce-icon-theme/default.nix
++++ b/pkgs/data/icons/elementary-xfce-icon-theme/default.nix
+@@ -1,27 +1,24 @@
+-{ stdenv, fetchFromGitHub, gtk3, hicolor-icon-theme }:
++{ stdenv, fetchFromGitHub, pkgconfig, gdk_pixbuf, optipng, librsvg, gtk3, hicolor-icon-theme }:
+ 
+ stdenv.mkDerivation rec {
+   name = "elementary-xfce-icon-theme-${version}";
+-  version = "0.12";
++  version = "0.13";
+ 
+   src = fetchFromGitHub {
+     owner = "shimmerproject";
+     repo = "elementary-xfce";
+-    rev = "elementary-xfce-${version}";
+-    sha256 = "036676443sj4lxm7z211b0br87zdnbrb9z41czfq65r1wwwdf3rq";
++    rev = "v${version}";
++    sha256 = "01hlpw4vh4kgyghki01jp0snbn0g79mys28fb1m993mivnlzmn75";
+   };
+ 
+-  nativeBuildInputs = [ gtk3 hicolor-icon-theme ];
++  nativeBuildInputs = [ pkgconfig gdk_pixbuf librsvg optipng gtk3 hicolor-icon-theme ];
+ 
+-  installPhase = ''
+-    mkdir -p $out/share/icons
+-    mv elementary-xfce* $out/share/icons
++  postPatch = ''
++    substituteInPlace svgtopng/Makefile --replace "-O0" "-O"
+   '';
+ 
+-  postFixup = ''
+-    for theme in $out/share/icons/*; do
+-      gtk-update-icon-cache $theme
+-    done
++  postInstall = ''
++    make icon-caches
+   '';
+ 
+   meta = with stdenv.lib; {
