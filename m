@@ -1,27 +1,30 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] AMDGPU-PRO 17.40 -> 18.03 for use with 4.18 kernel
-Date: Mon, 17 Sep 2018 19:58:55 +0000
-Message-ID: <46765.rc218206091@nixpkgs.nixlore.dev>
-In-Reply-To: <46765.patch.e35666dc9d85@nixpkgs.nixlore.dev>
-References: <46765@nixpkgs.nixlore.dev> <46765.patch.e35666dc9d85@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] compcert: 3.3 -> 3.4
+Date: Mon, 17 Sep 2018 20:01:16 +0000
+Message-ID: <46794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46765#discussion_r218206091
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46794
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/amdgpu-pro/patches/0005-pci.patch b/pkgs/os-specific/linux/amdgpu-pro/patches/0005-pci.patch
-> @@ -0,0 +1,20 @@
-> [...]
-> + /**
-> +  * pci_enable_atomic_ops_to_root - enable AtomicOp requests to root port
-> +@@ -14,7 +14,7 @@
-> +  * and/or 128-bit AtomicOp completion), or negative otherwise.
-> +  *
-> +  */
-> +-int pci_enable_atomic_ops_to_root(struct pci_dev *dev, u32 comp_caps)
-> ++int _kcl_pci_enable_atomic_ops_to_root(struct pci_dev *dev, u32 comp_caps)
+###### Things done
 
-You shouldn't need to rename this.  It should still have the same name with older kernels.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46794
+base-commit: 5f2eacccf61c5535453a8160be3da643f319875e
