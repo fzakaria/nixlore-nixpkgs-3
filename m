@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elementary-xfce-icon-theme: 0.12 -> 0.13
-Date: Mon, 17 Sep 2018 22:47:21 +0000
-Message-ID: <46809.c422196488@nixpkgs.nixlore.dev>
-In-Reply-To: <46809@nixpkgs.nixlore.dev>
-References: <46809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv/darwin: bump bootstrap tools
+Date: Mon, 17 Sep 2018 22:48:21 +0000
+Message-ID: <46810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46809#issuecomment-422196488
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46810
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46809&attempt_id=e9504e17-fce0-40ed-b5d6-b3d7be69ff5c)
+You can verify the provenance of these yourself by checking Hydra here: https://hydra.nixos.org/build/81511173
 
-Attempted: elementary-xfce-icon-theme
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-gtk-update-icon-cache -f //nix/store/7rbhwgyk30lldnljxzylaf3bwfv1bcpr-elementary-xfce-icon-theme-0.13/share/icons/elementary-xfce-darkest
-gtk-update-icon-cache: Cache file created successfully.
-glibPreFixupPhase
-hicolorPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/7rbhwgyk30lldnljxzylaf3bwfv1bcpr-elementary-xfce-icon-theme-0.13
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/7rbhwgyk30lldnljxzylaf3bwfv1bcpr-elementary-xfce-icon-theme-0.13
-checking for references to /build in /nix/store/7rbhwgyk30lldnljxzylaf3bwfv1bcpr-elementary-xfce-icon-theme-0.13...
-/nix/store/7rbhwgyk30lldnljxzylaf3bwfv1bcpr-elementary-xfce-icon-theme-0.13
-```
+The old ones were ancient and still used LLVM 4. We've made quite a few fairly big changes and this should also allow us to bootstrap properly on macOS 10.14 when it comes out.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46810
+base-commit: 91b67af0f6657049ec59d226c0dda0dbacf6b291
