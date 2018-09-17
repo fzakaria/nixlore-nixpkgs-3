@@ -1,17 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-doc: don't build with dblatex by default
-Date: Mon, 17 Sep 2018 01:56:18 +0000
-Message-ID: <46761.c421871923@nixpkgs.nixlore.dev>
-In-Reply-To: <46761@nixpkgs.nixlore.dev>
-References: <46761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ostree: fix tests
+Date: Mon, 17 Sep 2018 02:03:29 +0000
+Message-ID: <46762.c421873009@nixpkgs.nixlore.dev>
+In-Reply-To: <46762@nixpkgs.nixlore.dev>
+References: <46762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46761#issuecomment-421871923
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46762#issuecomment-421873009
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46762&attempt_id=5262a91e-edbd-4a5e-a107-bd5c17cb1356)
 
-cc @hedning
+Attempted: tests.ostree
+
+Partial log (click to expand)
+```
+machine: exit status 1
+syncing
+machine: running command: sync
+machine: exit status 0
+test script finished in 418.27s
+cleaning up
+killing machine (pid 597)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/sq69zy9hhk68zs8zjybj9md66mdz65da-vm-test-run-ostree
+```
