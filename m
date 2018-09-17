@@ -1,30 +1,56 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] compcert: 3.3 -> 3.4
-Date: Mon, 17 Sep 2018 20:01:16 +0000
-Message-ID: <46794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] compcert: 3.3 -> 3.4
+Date: Mon, 17 Sep 2018 20:01:17 +0000
+Message-ID: <46794.patch.7f2f989d6a00@nixpkgs.nixlore.dev>
+In-Reply-To: <46794@nixpkgs.nixlore.dev>
+References: <46794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46794/commits/7f2f989d6a001ee5877110f21a31387b2d0e860a
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/compcert/default.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46794
-base-commit: 5f2eacccf61c5535453a8160be3da643f319875e
+diff --git a/pkgs/development/compilers/compcert/default.nix b/pkgs/development/compilers/compcert/default.nix
+index 631179c483bc..a0058242bad8 100644
+--- a/pkgs/development/compilers/compcert/default.nix
++++ b/pkgs/development/compilers/compcert/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchurl, fetchpatch
+-, coq, ocamlPackages
++, coq, ocamlPackages, coq2html
+ , tools ? stdenv.cc
+ }:
+ 
+@@ -7,23 +7,18 @@ assert lib.versionAtLeast ocamlPackages.ocaml.version "4.02";
+ 
+ stdenv.mkDerivation rec {
+   name    = "compcert-${version}";
+-  version = "3.3";
++  version = "3.4";
+ 
+   src = fetchurl {
+     url    = "http://compcert.inria.fr/release/${name}.tgz";
+-    sha256 = "16xrqcwak1v1fk5ndx6jf1yvxv3adsr7p7z34gfm2mpggxnq0xwn";
++    sha256 = "12gchwvkzhd2bhrnwzfb4a06wc4hgv98z987k06vj7ga31ii763h";
+   };
+ 
+-  buildInputs = [ coq ]
++  buildInputs = [ coq coq2html ]
+   ++ (with ocamlPackages; [ ocaml findlib menhir ]);
+ 
+   enableParallelBuilding = true;
+ 
+-  patches = [ (fetchpatch {
+-    url = "https://github.com/AbsInt/CompCert/commit/679ecfeaa24c0615fa1999e9582bf2af6a9f35e7.patch";
+-   sha256 = "04yrn6dp57aw6lmlr4yssjlx9cxix0mlmaw7gfhwyz5bzqc2za1a";
+-  })];
+-
+   configurePhase = ''
+     substituteInPlace ./configure --replace '{toolprefix}gcc' '{toolprefix}cc'
+     ./configure -clightgen -prefix $out -toolprefix ${tools}/bin/ '' +
