@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnirehtet: 2.2.1 -> 2.3
-Date: Mon, 17 Sep 2018 11:23:30 +0000
-Message-ID: <46735.merged.1537183410@nixpkgs.nixlore.dev>
-In-Reply-To: <46735@nixpkgs.nixlore.dev>
-References: <46735@nixpkgs.nixlore.dev>
+Subject: Re: It takes two separate LLVM builds to build mesa
+Date: Mon, 17 Sep 2018 11:50:39 +0000
+Message-ID: <46768.c421982765@nixpkgs.nixlore.dev>
+In-Reply-To: <46768@nixpkgs.nixlore.dev>
+References: <46768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46735
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46768#issuecomment-421982765
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f86e309a9415049d6b0e4ad67fcf16f80e8b087d.
+Yeah this was indeed a desperately pending task for valgrind 👍 At the time of #23393 `llvm_39` was the only available option for `dsymutil` and afaik the stdenv was on 3.8 or 3.7
