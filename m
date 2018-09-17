@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] postman: 6.2.5 -> 6.3.0
-Date: Mon, 17 Sep 2018 09:40:51 +0000
-Message-ID: <46771.c421946091@nixpkgs.nixlore.dev>
+Date: Mon, 17 Sep 2018 09:41:20 +0000
+Message-ID: <46771.c421946210@nixpkgs.nixlore.dev>
 In-Reply-To: <46771@nixpkgs.nixlore.dev>
 References: <46771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46771#issuecomment-421946091
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46771#issuecomment-421946210
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build postman
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46771&attempt_id=02d95729-bb02-4ad2-9a77-54368ea9dc5f)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: postman
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
