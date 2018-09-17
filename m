@@ -1,24 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level/release.nix: add patchShebangs test
-Date: Mon, 17 Sep 2018 04:16:38 +0000
-Message-ID: <46756.rc217946335@nixpkgs.nixlore.dev>
-In-Reply-To: <46756.patch.88a969d1b764@nixpkgs.nixlore.dev>
-References: <46756@nixpkgs.nixlore.dev> <46756.patch.88a969d1b764@nixpkgs.nixlore.dev>
+Subject: Re: It takes two separate LLVM builds to build mesa
+Date: Mon, 17 Sep 2018 04:18:14 +0000
+Message-ID: <46768.c421887284@nixpkgs.nixlore.dev>
+In-Reply-To: <46768@nixpkgs.nixlore.dev>
+References: <46768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46756#discussion_r217946335
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46768#issuecomment-421887284
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/patch-shebangs/default.nix b/pkgs/test/patch-shebangs/default.nix
-> @@ -0,0 +1,26 @@
-> +{ stdenv, runCommand }:
-> +
-> +let
-> +  bad-shebang = stdenv.mkDerivation {
-> +    name         = "bad-shebang";
-> +    unpackPhase  = ":";
+Hmm maybe that's it; there's nothing strictly _wrong_ with the current situation, it just feels frustrating to watch three LLVMs go by as I wait, each taking 2 hours 😄
 
-I think it's better to do ```dontUnpack``` instead of this kind of weird trick.
+I'm guessing that once we upgrade the default LLVM to 6, mesa itself won't need to build a new one, and then it looks like the valgrind lock might be accidental? @periklis added it in https://github.com/NixOS/nixpkgs/commit/7c980f5e9c2c9c6bc58a5bdbe4009458a38d9e84 apparently to support `dsymutil`, which is now in pretty much all recent LLVM releases. I'll take that out and see if it works.
