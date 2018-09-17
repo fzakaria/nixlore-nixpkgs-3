@@ -1,33 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] greybird: remove license cc-by-nc-sa-30
-Date: Mon, 17 Sep 2018 20:10:59 +0000
-Message-ID: <46802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] greybird: remove license cc-by-nc-sa-30
+Date: Mon, 17 Sep 2018 20:11:00 +0000
+Message-ID: <46802.patch.8ba3737fc61a@nixpkgs.nixlore.dev>
+In-Reply-To: <46802@nixpkgs.nixlore.dev>
+References: <46802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46802/commits/8ba3737fc61ad88147b8a0343748b78cbf681348
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Greybird is dual-licensed as GPLv2 or later (free) and
-CC-BY-SA 3.0 or later (unfree). Remove the unfree one.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Greybird is dual-licensed as GPLv2 or later and CC-BY-SA 3.0 or later.
+The first is free, and the second is unfree in nixpkgs. Currently both
+licenses are listed in the package derivation. And nix takes that it is
+unfree. If one of the licenses in the list is unfree. nix consider
+that the software is unfree. Remove the unfree one.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/46802
-base-commit: ffaaac7f94c523b22dee5a6348618dc4c3eec23c
+ pkgs/misc/themes/greybird/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/themes/greybird/default.nix b/pkgs/misc/themes/greybird/default.nix
+index bb782059ff6b..8cc1a6415fbe 100644
+--- a/pkgs/misc/themes/greybird/default.nix
++++ b/pkgs/misc/themes/greybird/default.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "Grey and blue theme from the Shimmer Project for GTK+-based environments";
+     homepage = https://github.com/shimmerproject/Greybird;
+-    license = with licenses; [ gpl2Plus cc-by-nc-sa-30 ];
++    license = with licenses; [ gpl2Plus ]; # or alternatively: cc-by-nc-sa-30
+     platforms = platforms.linux;
+     maintainers = [ maintainers.romildo ];
+   };
