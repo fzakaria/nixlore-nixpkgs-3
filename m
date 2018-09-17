@@ -1,33 +1,32 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages: Fix gi-glib, gi-cairo and gi-xlib for 8.2
-Date: Mon, 17 Sep 2018 02:15:00 +0000
-Message-ID: <46767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: Fix gi-glib, gi-cairo and gi-xlib for 8.2
+Date: Mon, 17 Sep 2018 02:15:01 +0000
+Message-ID: <46767.patch.53fbf9a4c152@nixpkgs.nixlore.dev>
+In-Reply-To: <46767@nixpkgs.nixlore.dev>
+References: <46767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46767/commits/53fbf9a4c1525f6bab9629ac7288c8f028b51204
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This and https://github.com/NixOS/nixpkgs/pull/46766 fix the build for taffybar on 8.2
-
-I'm not entirely sure what the reason for needing the override is
-
-Ping @basvandijk @peti
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46767
-base-commit: d1b6cb7e6e314f8b11a59544b5276ec8d36c5417
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
+index 5d499c803dae..3e2e4bb91e6f 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
+@@ -96,4 +96,9 @@ self: super: {
+     haddock-library = dontHaddock (dontCheck self.haddock-library_1_5_0_1);
+   }));
+ 
++  # ???
++  gi-glib = super.gi-glib.override { haskell-gi-overloading = self.haskell-gi-overloading_0_0; };
++  gi-cairo = super.gi-cairo.override { haskell-gi-overloading = self.haskell-gi-overloading_0_0; };
++  gi-xlib = super.gi-xlib.override { haskell-gi-overloading = self.haskell-gi-overloading_0_0; };
++
+ }
