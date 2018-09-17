@@ -1,27 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-typing-booster: init at 2.1.1
-Date: Mon, 17 Sep 2018 23:29:58 +0000
-Message-ID: <46779.rc218259128@nixpkgs.nixlore.dev>
-In-Reply-To: <46779.rc218244563@nixpkgs.nixlore.dev>
-References: <46779@nixpkgs.nixlore.dev> <46779.rc218244563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elementary-xfce-icon-theme: 0.12 -> 0.13
+Date: Mon, 17 Sep 2018 23:34:39 +0000
+Message-ID: <46809.c422205019@nixpkgs.nixlore.dev>
+In-Reply-To: <46809@nixpkgs.nixlore.dev>
+References: <46809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46779#discussion_r218259128
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46809#issuecomment-422205019
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/package-notes.xml b/doc/package-notes.xml
-> @@ -814,4 +814,46 @@ citrix_receiver.override {
-> [...]
-> +
-> +   <para>
-> +    IBus needs to be configured accordingly to activate <literal>typing-booster</literal>. The configuration
-> +    depends on the desktop manager in use. For detailed instructions, please refer to the
-> +    <link xlink:href="https://mike-fabian.github.io/ibus-typing-booster/documentation.html">upstream docs</link>.
-> +   </para>
-> +   <para>
-> +    On NixOS you explicitly need to enable <literal>ibus</literal> with given engines
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46809&attempt_id=7f12aeae-69f7-4b9c-a06e-3d966e66253a)
 
-Isn't this just an object at the beginning of a sentence? AFAIK such expressions don't need a comma.
+Attempted: elementary-xfce-icon-theme
+
+Partial log (click to expand)
+```
+/nix/store/7rbhwgyk30lldnljxzylaf3bwfv1bcpr-elementary-xfce-icon-theme-0.13
+```
