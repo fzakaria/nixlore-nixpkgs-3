@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exim: add optional support for PAM
-Date: Mon, 17 Sep 2018 09:13:21 +0000
-Message-ID: <46744.c421938403@nixpkgs.nixlore.dev>
-In-Reply-To: <46744@nixpkgs.nixlore.dev>
-References: <46744@nixpkgs.nixlore.dev>
+Subject: Minor documentation nitpick: Python development mode
+Date: Mon, 17 Sep 2018 09:13:37 +0000
+Message-ID: <46775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46744#issuecomment-421938403
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46775
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46744&attempt_id=c4fbad3d-7c4c-4619-b8d4-0342237fdfe4)
+## Issue description
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: exim
+The documentation for Python development mode says:
 
-Partial log (click to expand)
-```
+> If we create a shell.nix file which calls buildPythonPackage, and if src is a local source, and if the local source has a setup.py, then development mode is activated.
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+This sounds like you need a `shell.nix` file and you need to use `buildPythonPackage`. But is that really true? I have a project that only has a `default.nix` and uses `buildPythonApplication` and it still seems to call `setup.py develop`.
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46775
