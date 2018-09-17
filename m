@@ -1,17 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: switch-to-configuration.pl:"reload user units" does not execute in user shell
-Date: Mon, 17 Sep 2018 23:04:37 +0000
-Message-ID: <46750.c422199762@nixpkgs.nixlore.dev>
-In-Reply-To: <46750@nixpkgs.nixlore.dev>
-References: <46750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elementary-xfce-icon-theme: 0.12 -> 0.13
+Date: Mon, 17 Sep 2018 23:17:14 +0000
+Message-ID: <46809.c422202033@nixpkgs.nixlore.dev>
+In-Reply-To: <46809@nixpkgs.nixlore.dev>
+References: <46809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46750#issuecomment-422199762
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46809#issuecomment-422202033
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-first of all, I'm sorry for all of your issues with the login shell due to my `su -c $user` stuff!
+The failure on darwin looks like another instance of #39308, probably due to case conflicts in file names:
 
-@etu's fix seems reasonable, do you want to file a PR? Otherwise I could do this including the testing (with several shells and your cases included)
+```
+$ ls -l $(find | sort --ignore-case | uniq --ignore-case --repeated --all-repeated)
+lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/128/Terminal.svg -> utilities-terminal.svg
+lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/128/terminal.svg -> utilities-terminal.svg
+lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/16/Terminal.svg -> utilities-terminal.svg
+lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/16/terminal.svg -> utilities-terminal.svg
+lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/22/Terminal.svg -> utilities-terminal.svg
+lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/22/terminal.svg -> utilities-terminal.svg
+lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/24/Terminal.svg -> utilities-terminal.svg
+lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/24/terminal.svg -> utilities-terminal.svg
+lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/32/Terminal.svg -> utilities-terminal.svg
+lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/32/terminal.svg -> utilities-terminal.svg
+lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/48/Terminal.svg -> utilities-terminal.svg
+lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/48/terminal.svg -> utilities-terminal.svg
+lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/64/Terminal.svg -> utilities-terminal.svg
+lrwxrwxrwx 1 nixbld nixbld 22 Jan  1  1970 ./elementary-xfce/apps/64/terminal.svg -> utilities-terminal
+```
+
+This is currently an issue for Darwin.
+
+Fixed by restricting to linux platforms.
