@@ -1,15 +1,17 @@
-From: "jdx" <jdx@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] heroku: 5.6.32 -> 7.16.0
-Date: Mon, 17 Sep 2018 20:44:11 +0000
-Message-ID: <46804.c422164328@nixpkgs.nixlore.dev>
-In-Reply-To: <46804@nixpkgs.nixlore.dev>
-References: <46804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] greybird: remove license cc-by-nc-sa-30
+Date: Mon, 17 Sep 2018 20:44:42 +0000
+Message-ID: <46802.c422164491@nixpkgs.nixlore.dev>
+In-Reply-To: <46802@nixpkgs.nixlore.dev>
+References: <46802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46804#issuecomment-422164328
-X-GitHub-Login: jdx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46802#issuecomment-422164491
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks great aside from the toolbelt.heroku.com URL. If you would like we could add instructions to our docs on installing the CLI in nixos
+The [nixpkgs manual](https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes) makes it clear:
+
+> If the license field is in the form of a list representation, then it means that **parts** of the package are licensed differently.
