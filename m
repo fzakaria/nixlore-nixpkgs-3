@@ -1,15 +1,23 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krakenx: 0.0.1 -> 0.0.3
-Date: Tue, 18 Sep 2018 07:14:57 +0000
-Message-ID: <46808.merged.1537254897@nixpkgs.nixlore.dev>
-In-Reply-To: <46808@nixpkgs.nixlore.dev>
-References: <46808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nslcd: restart when nslcd.conf changes and let pwdutils tools use libnss_ldap.so
+Date: Tue, 18 Sep 2018 07:18:26 +0000
+Message-ID: <46792.rc218321485@nixpkgs.nixlore.dev>
+In-Reply-To: <46792.patch.7c7ab21b989b@nixpkgs.nixlore.dev>
+References: <46792@nixpkgs.nixlore.dev> <46792.patch.7c7ab21b989b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46792#discussion_r218321485
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da5329b8ec566a27e713e1885901bdabd6b83ac6.
+> diff --git a/nixos/modules/config/ldap.nix b/nixos/modules/config/ldap.nix
+> @@ -214,6 +214,9 @@ in
+>        if cfg.daemon.enable then nss_pam_ldapd else nss_ldap
+>      );
+>  
+> +    # Let pwdutils tools query nslcd through lbnss_ldap.so.
+> +    environment.sessionVariables.LD_LIBRARY_PATH = [ "${pkgs.nss_pam_ldapd}/lib" ];
+
+For nss modules we usually add those nscd's library path instead.
