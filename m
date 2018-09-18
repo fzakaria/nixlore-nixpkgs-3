@@ -1,31 +1,26 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] codimd: fix options
-Date: Tue, 18 Sep 2018 16:39:11 +0000
-Message-ID: <46839.c422463867@nixpkgs.nixlore.dev>
-In-Reply-To: <46839@nixpkgs.nixlore.dev>
-References: <46839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: Validate meta.outputsToInstall
+Date: Tue, 18 Sep 2018 16:43:34 +0000
+Message-ID: <46838.c422465302@nixpkgs.nixlore.dev>
+In-Reply-To: <46838@nixpkgs.nixlore.dev>
+References: <46838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46839#issuecomment-422463867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46838#issuecomment-422465302
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46839&attempt_id=fa59c052-e65a-4379-810d-da3d5b69b91a)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46838&attempt_id=75ef4b86-1e66-4933-99dd-5b7fbd1722b0)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: codimd
+Attempted: elf-header-real, stdenv
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+these paths will be fetched (0.03 MiB download, 0.16 MiB unpacked):
+  /nix/store/0psyvq9qnn2v0j2kv9zk6qkknpyf7wc0-elf-header
+copying path '/nix/store/0psyvq9qnn2v0j2kv9zk6qkknpyf7wc0-elf-header' from 'https://cache.nixos.org'...
+/nix/store/0psyvq9qnn2v0j2kv9zk6qkknpyf7wc0-elf-header
+/nix/store/95bw3cdcgc8c0rrvqwvhvc805pdv7rmx-stdenv-darwin
 ```
