@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice-fresh: 6.1.0.3 -> 6.1.1.2
-Date: Tue, 18 Sep 2018 04:36:30 +0000
-Message-ID: <46811.merged.1537245390@nixpkgs.nixlore.dev>
-In-Reply-To: <46811@nixpkgs.nixlore.dev>
-References: <46811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arcanist: fix mtime impurity
+Date: Tue, 18 Sep 2018 06:24:48 +0000
+Message-ID: <46812.r156217484@nixpkgs.nixlore.dev>
+In-Reply-To: <46812@nixpkgs.nixlore.dev>
+References: <46812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46811
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46812#pullrequestreview-156217484
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 134a83ac70053d2e6084deea5e04f60658d5b203.
+Using the defualt unpackPhase with `srcs` will do this automatically.
