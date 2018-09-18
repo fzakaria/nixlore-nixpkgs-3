@@ -1,29 +1,19 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] misc pkgs: Darwin -> Linux cross compilation
-Date: Tue, 18 Sep 2018 08:55:50 +0000
-Message-ID: <46534.c422312499@nixpkgs.nixlore.dev>
-In-Reply-To: <46534@nixpkgs.nixlore.dev>
-References: <46534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libratbag: init at v0.9.903
+Date: Tue, 18 Sep 2018 08:57:15 +0000
+Message-ID: <46274.c422312995@nixpkgs.nixlore.dev>
+In-Reply-To: <46274@nixpkgs.nixlore.dev>
+References: <46274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46534#issuecomment-422312499
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46274#issuecomment-422312995
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jdk8:
-```sh
-$ nix build -f cross.nix jdk8
-builder for '/nix/store/hji6mhgilrhpja9r9z2z4a0wk0z5djjv-zlib-1.2.11-x86_64-linux-gnu.drv' failed with exit code 2; last 10 log lines:
-  error: /Library/Developer/CommandLineTools/usr/bin/libtool: file: inftrees.o is not an object file (not allowed in a library)
-  error: /Library/Developer/CommandLineTools/usr/bin/libtool: file: trees.o is not an object file (not allowed in a library)
-  error: /Library/Developer/CommandLineTools/usr/bin/libtool: file: zutil.o is not an object file (not allowed in a library)
-  error: /Library/Developer/CommandLineTools/usr/bin/libtool: file: compress.o is not an object file (not allowed in a library)
-  error: /Library/Developer/CommandLineTools/usr/bin/libtool: file: uncompr.o is not an object file (not allowed in a library)
-  error: /Library/Developer/CommandLineTools/usr/bin/libtool: file: gzclose.o is not an object file (not allowed in a library)
-  error: /Library/Developer/CommandLineTools/usr/bin/libtool: file: gzlib.o is not an object file (not allowed in a library)
-  error: /Library/Developer/CommandLineTools/usr/bin/libtool: file: gzread.o is not an object file (not allowed in a library)
-  error: /Library/Developer/CommandLineTools/usr/bin/libtool: file: gzwrite.o is not an object file (not allowed in a library)
-  make: *** [Makefile:131: libz.a] Error 1
-```
+Yep, only packages listed in build inputs get added to the `PKG_CONFIG_PATH`. You can add pygobject there.
+
+Right, `gtk-update-icon-cache` is not good for us, we have `hicolor-icon-theme` setup hook removing the generated cache file for us, though, maybe we should still run the file in case the glib-compile-schemas is ever uncommented. See, for example, this for how to make it runnable:
+
+https://github.com/NixOS/nixpkgs/blob/874b045cc891e45f7e391a9fca16aa69b45320ff/pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix#L29-L32
