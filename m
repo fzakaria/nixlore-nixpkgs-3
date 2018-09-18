@@ -1,32 +1,40 @@
-From: "Adam Finn Tulinius" <mail@adamtulinius.dk>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] OVMF: update homepage
-Date: Tue, 18 Sep 2018 11:21:00 +0000
-Message-ID: <46825.patch.8b8474b1b55f@nixpkgs.nixlore.dev>
-In-Reply-To: <46825@nixpkgs.nixlore.dev>
-References: <46825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openspin: init at 2018-10-02
+Date: Tue, 18 Sep 2018 11:24:00 +0000
+Message-ID: <46753.rc218392867@nixpkgs.nixlore.dev>
+In-Reply-To: <46753.rc218339851@nixpkgs.nixlore.dev>
+References: <46753@nixpkgs.nixlore.dev> <46753.rc218339851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46825/commits/8b8474b1b55fa8d40c18f483e087ca18061c2203
-X-GitHub-Login: adamtulinius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46753#discussion_r218392867
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tianocore was apparently moved from SourceForge to GitHub.
----
- pkgs/applications/virtualization/OVMF/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/compilers/openspin/default.nix b/pkgs/development/compilers/openspin/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    rev = "7bbc030c2967e5d266a076c0a1a5ce4c21ae7b06";
+> +    sha256 = "19xxfapvyskimpkg9g76rd9j4gcfikmpdx2mf599w1yzwcnx10s9";
+> +  };
+> +
+> +  doCheck = true;
+> +
+> +  postPatch = ''
+> +    sed -i -e '1,18d' -e '20d' -e 's/  BUILD=/BUILD=/' Makefile
 
-diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-index ee4ea4346e4a..c858f4c4d6d3 100644
---- a/pkgs/applications/virtualization/OVMF/default.nix
-+++ b/pkgs/applications/virtualization/OVMF/default.nix
-@@ -85,7 +85,7 @@ stdenv.mkDerivation (edk2.setup projectDscPath {
- 
-   meta = {
-     description = "Sample UEFI firmware for QEMU and KVM";
--    homepage = https://sourceforge.net/apps/mediawiki/tianocore/index.php?title=OVMF;
-+    homepage = https://github.com/tianocore/tianocore.github.io/wiki/OVMF;
-     license = stdenv.lib.licenses.bsd2;
-     platforms = ["x86_64-linux" "i686-linux" "aarch64-linux"];
-   };
+Oh, right, the darwin thing. You can do something like:
+
+```
+  preBuild = ''
+    makeFlagsArray+=(
+      "CROSS="
+      "CC=$CC"
+      "CXX=$CXX"
+      "EXT=$EXT"
+    )
+  '';
+```
+
+It would also be nice to report an issue upstream: the Makefile should respect the existing `CC` and `CXX` environment variables when not cross-compiling.
