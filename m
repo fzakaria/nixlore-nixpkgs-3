@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-appraise: init unstable at 2018-02-26
-Date: Tue, 18 Sep 2018 07:58:39 +0000
-Message-ID: <46781.c422294114@nixpkgs.nixlore.dev>
+Date: Tue, 18 Sep 2018 07:58:46 +0000
+Message-ID: <46781.c422294158@nixpkgs.nixlore.dev>
 In-Reply-To: <46781@nixpkgs.nixlore.dev>
 References: <46781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46781#issuecomment-422294114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46781#issuecomment-422294158
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46781&attempt_id=e1f81674-3721-491d-b222-141e81017849)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46781&attempt_id=c69cb15e-0b94-4862-82bc-23535d569553)
 
 Attempted: gitAndTools.git-appraise
 
 Partial log (click to expand)
 ```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/m63mr83fsdy9qp1v763v1c41yi6m2p9i-git-appraise-unstable-2018-02-26-bin
-shrinking /nix/store/m63mr83fsdy9qp1v763v1c41yi6m2p9i-git-appraise-unstable-2018-02-26-bin/bin/git-appraise
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/m63mr83fsdy9qp1v763v1c41yi6m2p9i-git-appraise-unstable-2018-02-26-bin/bin
-patching script interpreter paths in /nix/store/m63mr83fsdy9qp1v763v1c41yi6m2p9i-git-appraise-unstable-2018-02-26-bin
-checking for references to /build in /nix/store/m63mr83fsdy9qp1v763v1c41yi6m2p9i-git-appraise-unstable-2018-02-26-bin...
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-/nix/store/m63mr83fsdy9qp1v763v1c41yi6m2p9i-git-appraise-unstable-2018-02-26-bin
+find: '/nix/store/i5s5bpa1ba03mwk30mwdr3gc44lvyc5r-git-appraise-unstable-2018-02-26': No such file or directory
+find: '/nix/store/i5s5bpa1ba03mwk30mwdr3gc44lvyc5r-git-appraise-unstable-2018-02-26': No such file or directory
+find: '/nix/store/i5s5bpa1ba03mwk30mwdr3gc44lvyc5r-git-appraise-unstable-2018-02-26': No such file or directory
+find: '/nix/store/i5s5bpa1ba03mwk30mwdr3gc44lvyc5r-git-appraise-unstable-2018-02-26': No such file or directory
+find: '/nix/store/i5s5bpa1ba03mwk30mwdr3gc44lvyc5r-git-appraise-unstable-2018-02-26': No such file or directory
+find: '/nix/store/i5s5bpa1ba03mwk30mwdr3gc44lvyc5r-git-appraise-unstable-2018-02-26': No such file or directory
+find: '/nix/store/i5s5bpa1ba03mwk30mwdr3gc44lvyc5r-git-appraise-unstable-2018-02-26': No such file or directory
+find: '/nix/store/i5s5bpa1ba03mwk30mwdr3gc44lvyc5r-git-appraise-unstable-2018-02-26': No such file or directory
+find: '/nix/store/i5s5bpa1ba03mwk30mwdr3gc44lvyc5r-git-appraise-unstable-2018-02-26': No such file or directory
+/nix/store/pavqij0sdb4jyz3dsw9r2p9rp1ymh7xr-git-appraise-unstable-2018-02-26-bin
 ```
