@@ -1,15 +1,34 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: warn if alias is used inside overrides
-Date: Tue, 18 Sep 2018 02:43:25 +0000
-Message-ID: <46638.c422235297@nixpkgs.nixlore.dev>
-In-Reply-To: <46638@nixpkgs.nixlore.dev>
-References: <46638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] androidndk: Add Darwin support
+Date: Tue, 18 Sep 2018 02:50:25 +0000
+Message-ID: <46817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46638#issuecomment-422235297
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46817
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Do you approve of this as is? We should probably merge it quickly before someone wants to do something with vim plugins.
+###### Motivation for this change
+
+Forward port of #46816.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46817
+base-commit: f1737fa64663b5ab203c0974675298288eda84a3
