@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] misc pkgs: various cross fixes in preparation for darwin->linux
-Date: Tue, 18 Sep 2018 20:18:33 +0000
-Message-ID: <46857.c422537681@nixpkgs.nixlore.dev>
-In-Reply-To: <46857@nixpkgs.nixlore.dev>
-References: <46857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openxpki: fix build, use current python3Packages
+Date: Tue, 18 Sep 2018 20:19:45 +0000
+Message-ID: <46860.c422538105@nixpkgs.nixlore.dev>
+In-Reply-To: <46860@nixpkgs.nixlore.dev>
+References: <46860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46857#issuecomment-422537681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46860#issuecomment-422538105
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46857&attempt_id=f0edb4c6-cbda-4c42-9984-427497513121)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46860&attempt_id=50d97c58-6f75-4f3a-bdad-988bdb76accb)
 
-Attempted: gcc
+The following builds were skipped because they don't evaluate on x86_64-darwin: openxpki
 
 Partial log (click to expand)
 ```
-/nix/store/jcq8f90rikrir6pmvjv48m4p2a89ss99-gcc-wrapper-7.3.0
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
