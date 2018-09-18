@@ -1,19 +1,32 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.apple_sdk: update to 10.13
-Date: Tue, 18 Sep 2018 01:11:21 +0000
-Message-ID: <46699.c422220362@nixpkgs.nixlore.dev>
-In-Reply-To: <46699@nixpkgs.nixlore.dev>
-References: <46699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] efl: 1.21.0 -> 1.21.1
+Date: Tue, 18 Sep 2018 01:14:38 +0000
+Message-ID: <46815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46699#issuecomment-422220362
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46815
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, so it looks like `futimens` only appeared in 10.13, so we're unlikely to enable it for a while.
+###### Motivation for this change
 
-Basically, the issue we're guarding against is that `libSystem` is one of our very few impurities. Say for a moment that we didn't hide (or more precisely, whitelist) symbols like `futimens`: we build coreutils on a Hydra worker running 10.13, so we get a version of `touch` that expects `futimens` to exist. Then someone with Nix on 10.12 grabs coreutils from our binary cache and gets a linker error rather than a working tool.
+Update to version [1.21.1](https://www.enlightenment.org/news/efl-1.21.1)
 
-The other option would be to somewhat purely "fork" our stdenv for each major macOS version, but it would mean a massive amount of rebuilds (and we're already pretty short on Mac builders) for comparatively low benefit, since the only real differences arise from subtle symbol changes in libsystem.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46815
+base-commit: f1737fa64663b5ab203c0974675298288eda84a3
