@@ -1,54 +1,27 @@
-From: "akamaus" <akamaus@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tensorflow-tensorboard-1.9.0 from master fails on start during locale setting
-Date: Tue, 18 Sep 2018 17:56:10 +0000
-Message-ID: <46641.c422488716@nixpkgs.nixlore.dev>
-In-Reply-To: <46641@nixpkgs.nixlore.dev>
-References: <46641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gImageReader: init at 3.2.99 [rdy]
+Date: Tue, 18 Sep 2018 17:56:12 +0000
+Message-ID: <46844.rc218533682@nixpkgs.nixlore.dev>
+In-Reply-To: <46844.rc218521751@nixpkgs.nixlore.dev>
+References: <46844@nixpkgs.nixlore.dev> <46844.rc218521751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46641#issuecomment-422488716
-X-GitHub-Login: akamaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46844#discussion_r218533682
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It turns out it has nothing to do with tensorboard.
-If I instantiate --pure shell it works, if I run nix-shell without --pure, I get error from locale.setlocale.
-The difference is locale settings. In my regular shells they're:
-```
-$ locale
-LANG=en_US.UTF-8
-LC_CTYPE="en_US.UTF-8"
-LC_NUMERIC="en_US.UTF-8"
-LC_TIME=ru_RU.UTF-8
-LC_COLLATE="en_US.UTF-8"
-LC_MONETARY="en_US.UTF-8"
-LC_MESSAGES="en_US.UTF-8"
-LC_PAPER="en_US.UTF-8"
-LC_NAME="en_US.UTF-8"
-LC_ADDRESS="en_US.UTF-8"
-LC_TELEPHONE="en_US.UTF-8"
-LC_MEASUREMENT="en_US.UTF-8"
-LC_IDENTIFICATION="en_US.UTF-8"
-LC_ALL=
-```
+> diff --git a/pkgs/applications/misc/gImageReader/default.nix b/pkgs/applications/misc/gImageReader/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    owner= "manisandro";
+> +    repo = "gImageReader";
+> +    rev = "v${version}";
+> +    sha256 = "19dbxq83j77lbvi10a8x0xxgw5hbsqyc852c196zzvmwk3km6pnc";
+> +  };
+> +  buildInputs = [
+> +    pythonEnv
+> +    cmake
 
-and for nix-shell --pure:
-```
-$ locale
-LANG=
-LC_CTYPE="POSIX"
-LC_NUMERIC="POSIX"
-LC_TIME=POSIX
-LC_COLLATE="POSIX"
-LC_MONETARY="POSIX"
-LC_MESSAGES="POSIX"
-LC_PAPER="POSIX"
-LC_NAME="POSIX"
-LC_ADDRESS="POSIX"
-LC_TELEPHONE="POSIX"
-LC_MEASUREMENT="POSIX"
-LC_IDENTIFICATION="POSIX"
-LC_ALL=
-```
-If I manually reset the variables to "POSIX" setlocale works and tensorboard starts successfully.
+I haven't seen ninja added anywhere with cmake. I don't mind adding it but I wonder if that wouldn't be better added in cmake directly (via some flag or an override cmake=cmakeNinja)
