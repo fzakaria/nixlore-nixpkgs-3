@@ -1,62 +1,210 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] go-x11-client: init at 0.0.4.1
-Date: Tue, 18 Sep 2018 13:29:42 +0000
-Message-ID: <46833.patch.fa4a02b88088@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dde-api: init at 3.1.30
+Date: Tue, 18 Sep 2018 13:29:43 +0000
+Message-ID: <46833.patch.41cebd8f6737@nixpkgs.nixlore.dev>
 In-Reply-To: <46833@nixpkgs.nixlore.dev>
 References: <46833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46833/commits/fa4a02b88088229452efc5c237408af184c092dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46833/commits/41cebd8f673785164a9a3bdadff8486729a04a74
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/default.nix              |  1 +
- .../desktops/deepin/go-x11-client/default.nix | 24 +++++++++++++++++++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/desktops/deepin/go-x11-client/default.nix
+ pkgs/desktops/deepin/dde-api/default.nix  | 43 +++++++++++++++++
+ pkgs/desktops/deepin/dde-api/default1.nix | 56 ++++++++++++++++++++++
+ pkgs/desktops/deepin/dde-api/deps.nix     | 57 +++++++++++++++++++++++
+ pkgs/desktops/deepin/default.nix          |  1 +
+ 4 files changed, 157 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/dde-api/default.nix
+ create mode 100644 pkgs/desktops/deepin/dde-api/default1.nix
+ create mode 100644 pkgs/desktops/deepin/dde-api/deps.nix
 
-diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index f85d51b2072d..731f15e9b3f0 100644
---- a/pkgs/desktops/deepin/default.nix
-+++ b/pkgs/desktops/deepin/default.nix
-@@ -25,6 +25,7 @@ let
-     go-dbus-generator = callPackage ./go-dbus-generator { };
-     go-gir-generator = callPackage ./go-gir-generator { };
-     go-lib = callPackage ./go-lib { };
-+    go-x11-client = callPackage ./go-x11-client { };
-     qt5dxcb-plugin = callPackage ./qt5dxcb-plugin { };
-     qt5integration = callPackage ./qt5integration { };
- 
-diff --git a/pkgs/desktops/deepin/go-x11-client/default.nix b/pkgs/desktops/deepin/go-x11-client/default.nix
+diff --git a/pkgs/desktops/deepin/dde-api/default.nix b/pkgs/desktops/deepin/dde-api/default.nix
 new file mode 100644
-index 000000000000..264d24c13d66
+index 000000000000..5a8edeebfdd4
 --- /dev/null
-+++ b/pkgs/desktops/deepin/go-x11-client/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchFromGitHub }:
++++ b/pkgs/desktops/deepin/dde-api/default.nix
+@@ -0,0 +1,43 @@
++{ stdenv, buildGoPackage, fetchFromGitHub, pkgconfig, go-lib,
++go-gir-generator, go-dbus-factory, deepin-gettext-tools
 +
-+stdenv.mkDerivation rec {
++}:
++
++buildGoPackage rec {
 +  name = "${pname}-${version}";
-+  pname = "go-x11-client";
-+  version = "0.0.4.1";
++  pname = "dde-api";
++  version = "3.1.30";
++
++  goPackagePath = "pkg.deepin.io/dde/api";
 +
 +  src = fetchFromGitHub {
 +    owner = "linuxdeepin";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "11n2m3ipyxb5v0bh098lrc24jjdmfavjbas8r8n3jkzb9953883q";
++    sha256 = "0piw6ka2xcbd5vi7m33d1afdjbb7nycxvmai530ka6r2xjabrkir";
 +  };
 +
-+  makeFlags = [ "PREFIX=$(out)" ];
++  goDeps = ./deps.nix;
++
++  buildInputs = [
++    go-lib
++    go-gir-generator
++    go-dbus-factory
++    deepin-gettext-tools
++  ];
++
++  preBuild = ''
++    GOPATH=$GOPATH:${go-lib}/share/gocode
++    GOPATH=$GOPATH:${go-gir-generator}/share/gocode
++    GOPATH=$GOPATH:${go-dbus-factory}/share/gocode
++    GOPATH=$GOPATH:${deepin-gettext-tools}/share/gocode
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "A X11 client Go bindings for Deepin Desktop Environment";
-+    homepage = https://github.com/linuxdeepin/go-x11-client;
++    description = "Go-lang bindings for dde-daemon";
++    homepage = https://github.com/linuxdeepin/dde-api;
 +    license = licenses.gpl3;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ romildo ];
 +  };
 +}
+diff --git a/pkgs/desktops/deepin/dde-api/default1.nix b/pkgs/desktops/deepin/dde-api/default1.nix
+new file mode 100644
+index 000000000000..5d9ee3310ee2
+--- /dev/null
++++ b/pkgs/desktops/deepin/dde-api/default1.nix
+@@ -0,0 +1,56 @@
++{ stdenv, fetchFromGitHub, pkgconfig, go, deepin-gettext-tools, dbus-factory
++, go-gir-generator, go-lib, go-dbus-factory, go-x11-client
++
++}:
++
++stdenv.mkDerivation rec {
++  name = "${pname}-${version}";
++  pname = "dde-api";
++  version = "3.1.30";
++
++  src = fetchFromGitHub {
++    owner = "linuxdeepin";
++    repo = pname;
++    rev = version;
++    sha256 = "0piw6ka2xcbd5vi7m33d1afdjbb7nycxvmai530ka6r2xjabrkir";
++  };
++
++  netSrc = fetchFromGitHub {
++    owner = "golang";
++    repo = "net";
++    rev = "161cd47e91fd58ac17490ef4d742dc98bb4cf60e";
++    sha256 = "0254ld010iijygbzykib2vags1dc0wlmcmhgh4jl8iny159lhbcv";
++    };
++
++  nativeBuildInputs = [
++    pkgconfig
++    go
++    go-lib
++    go-gir-generator
++    go-dbus-factory
++    go-x11-client
++  ];
++
++  buildInputs = [
++  ];
++
++  makeFlags = [
++    #"PREFIX=$(out)"
++    #"GOPATH=$(GOPATH):${go-lib}/share/gocode:${go-gir-generator}/share/gocode:${go-dbus-factory}/share/gocode:${go-x11-client}/share/gocode"
++    #"HOME=$(TMP)"
++  ];
++
++  preBuild = ''
++    echo ${netSrc}
++    #false
++    export GOPATH=$GOPATH:${go-lib}/share/gocode:${go-gir-generator}/share/gocode:${go-dbus-factory}/share/gocode:${go-x11-client}/share/gocode
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Go-lang bindings for dde-daemon";
++    homepage = https://github.com/linuxdeepin/dde-api;
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ romildo ];
++  };
++}
+diff --git a/pkgs/desktops/deepin/dde-api/deps.nix b/pkgs/desktops/deepin/dde-api/deps.nix
+new file mode 100644
+index 000000000000..630abebac158
+--- /dev/null
++++ b/pkgs/desktops/deepin/dde-api/deps.nix
+@@ -0,0 +1,57 @@
++# This file was generated by go2nix.
++[
++  {
++    goPackagePath  = "github.com/alecthomas/kingpin";
++    fetch = {
++      type = "git";
++      url = "https://github.com/alecthomas/kingpin";
++      rev =  "a39589180ebd6bbf43076e514b55f20a95d43086";
++      sha256 = "0b00bfiwl76qflnmnk3cnlaii6wxgzzdnby99cxdych4f8qmzlv3";
++    };
++  }
++  {
++    goPackagePath = "github.com/nfnt/resize";
++    fetch = {
++      type = "git";
++      url = "https://github.com/nfnt/resize";
++      rev = "83c6a9932646f83e3267f353373d47347b6036b2";
++      sha256 = "005cpiwq28krbjf0zjwpfh63rp4s4is58700idn24fs3g7wdbwya";
++    };
++  }
++  {
++    goPackagePath = "github.com/cryptix/wav";
++    fetch = {
++      type = "git";
++      url = "https://github.com/cryptix/wav";
++      rev = "8bdace674401f0bd3b63c65479b6a6ff1f9d5e44";
++      sha256 = "18nyqv0ic35fs9fny8sj84c00vbxs8mnric6vr6yl42624fh5id6";
++    };
++  }
++  {
++    goPackagePath = "golang.org/x/net";
++    fetch = {
++      type = "git";
++      url = "https://github.com/golang/net";
++      rev = "161cd47e91fd58ac17490ef4d742dc98bb4cf60e";
++      sha256 = "0254ld010iijygbzykib2vags1dc0wlmcmhgh4jl8iny159lhbcv";
++    };
++  }
++  {
++    goPackagePath = "golang.org/x/image";
++    fetch = {
++      type = "git";
++      url = "https://github.com/golang/image";
++      rev = "c73c2afc3b812cdd6385de5a50616511c4a3d458";
++      sha256 = "1kkafy29vz5xf6r29ghbvvbwrgjxwxvzk6dsa2qhyp1ddk6l2vkz";
++    };
++  }
++  {
++    goPackagePath = "github.com/disintegration/imaging";
++    fetch = {
++      type = "git";
++      url = "https://github.com/disintegration/imaging";
++      rev = "0bd5694c78c9c3d9a3cd06a706a8f3c59296a9ac";
++      sha256 = "1laxccmzi7q51zxn81ringmdwp8iaipivrl375yc3gq56d70sp0r";
++    };
++  }
++]
+diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+index 731f15e9b3f0..8e4f2d5a8848 100644
+--- a/pkgs/desktops/deepin/default.nix
++++ b/pkgs/desktops/deepin/default.nix
+@@ -4,6 +4,7 @@ let
+   packages = self: with self; {
+ 
+     dbus-factory = callPackage ./dbus-factory { };
++    dde-api = callPackage ./dde-api { };
+     dde-calendar = callPackage ./dde-calendar { };
+     dde-qt-dbus-factory = callPackage ./dde-qt-dbus-factory { };
+     deepin-gettext-tools = callPackage ./deepin-gettext-tools { };
