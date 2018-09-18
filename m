@@ -1,35 +1,35 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <jannehess@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tt_rss: Give a proper UID
-Date: Tue, 18 Sep 2018 19:44:40 +0000
-Message-ID: <46856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tt_rss: Give a proper UID
+Date: Tue, 18 Sep 2018 19:44:41 +0000
+Message-ID: <46856.patch.be6e99508539@nixpkgs.nixlore.dev>
+In-Reply-To: <46856@nixpkgs.nixlore.dev>
+References: <46856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46856/commits/be6e99508539a2c5e66df0220b2d19f687983423
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Currently, a UID from the user area is allocated.
-This might break current setups as the UID of the user (which owns files) changes.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/tt-rss.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46856
-base-commit: 8228c787b4faace67679dc0541bca5f907daebf9
+diff --git a/nixos/modules/services/web-apps/tt-rss.nix b/nixos/modules/services/web-apps/tt-rss.nix
+index 2b171aa1b2b2..90b35d19ea11 100644
+--- a/nixos/modules/services/web-apps/tt-rss.nix
++++ b/nixos/modules/services/web-apps/tt-rss.nix
+@@ -624,7 +624,11 @@ let
+     };
+ 
+     users = optionalAttrs (cfg.user == "tt_rss") {
+-      users.tt_rss.group = "tt_rss";
++      users.tt_rss = {
++        description = "tt-rss service user";
++        isSystemUser = true;
++        group = "tt_rss";
++      };
+       groups.tt_rss = {};
+     };
+   };
