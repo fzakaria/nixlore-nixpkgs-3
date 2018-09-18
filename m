@@ -1,23 +1,36 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] trezord: 2.0.14 -> 2.0.19 and nixos/trezord: revised and updated udev rules
-Date: Tue, 18 Sep 2018 19:38:41 +0000
-Message-ID: <46656.c422522326@nixpkgs.nixlore.dev>
-In-Reply-To: <46656@nixpkgs.nixlore.dev>
-References: <46656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] czmq: 4.0.2 -> 4.1.1
+Date: Tue, 18 Sep 2018 19:43:53 +0000
+Message-ID: <46855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46656#issuecomment-422522326
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46855
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->> Also for backports it might be a good idea to confirm if it is a backward-compatible release with notable bugfixes (or if it is a not-fully-compatible release with major bugfixes — vulnerabilities or just major bugs, doesn't matter).
->Thanks, should I close this pull request and open a new one with all your comments incorporated?
+###### Motivation for this change
 
-GitHub allows force-pushes to PR branches; it definitely allows to edit the caption and the description of the PR.
+This update fixes the build of `intecture-auth`,  `intecture-agent` and `intecture-cli` which failed on Hydra due to an instance of this bug: https://github.com/zeromq/libzmq/issues/2991.
 
->> Also, I guess in general for small changes that are easy to review all at once having just one commit is OK, having a commit per step is also OK, but having a commit with a mistake and a separate commit with a fix is considered undesirable.
->On IRC, I was told to make separate commits when updating separate files so it would be easier to track the changes. Sorry for that. Is there anything more I should do in order to speed up the potential merge? Thanks.
+ZHF #45960, please backport.
 
-Separate commits per small change is a fine development practice, I was only talking about a pure typo-fix as a separate commit. When larger changes are requested, some people seem to prefer a force-push with a logical representation of the resulting set of changes and some prefer additional commits with new changes (so the old changes are kept intact), it depends on the people involved.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-review`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46855
+base-commit: 4bc023b5833e32f261f321fc736f745c62aae57c
