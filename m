@@ -1,23 +1,36 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] misc pkgs: various cross fixes in preparation for darwin->linux
-Date: Tue, 18 Sep 2018 20:20:04 +0000
-Message-ID: <46857.rc218579956@nixpkgs.nixlore.dev>
-In-Reply-To: <46857.rc218575555@nixpkgs.nixlore.dev>
-References: <46857@nixpkgs.nixlore.dev> <46857.rc218575555@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arelle: fix build, use current python3
+Date: Tue, 18 Sep 2018 20:20:24 +0000
+Message-ID: <46862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46857#discussion_r218579956
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46862
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -176,7 +174,7 @@ rec {
->          // {
->            # A hack to make `nix-env -qa` and `nix search` ignore broken packages.
->            # TODO(@oxij): remove this assert when something like NixOS/nix#1771 gets merged into nix.
-> -          name = assert validity.handled; name + lib.optionalString
-> +          name = assert (validity.handled && separateDebugInfo -> stdenv.hostPlatform.isLinux); name + lib.optionalString
+###### Motivation for this change
 
-2a28bc669124190e28f7d62663eee9ce31759bc8 is the origin of the assert, BTW.
+ZHF #45960.
+
+It was pinned to `python34`, build failed in dependency `python34Packages.pytest`. Use `python3` instead.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46862
+base-commit: 5664e64a015354e8b5e3c0cc4e9e7fac0db5f3dc
