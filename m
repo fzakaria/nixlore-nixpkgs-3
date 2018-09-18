@@ -1,227 +1,471 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] buildRustPackage: add overrideArgs to output
-Date: Tue, 18 Sep 2018 16:52:30 +0000
-Message-ID: <46842.patch.ae0b649b6ccd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] buildGoPackage: add overrideArgs
+Date: Tue, 18 Sep 2018 16:52:31 +0000
+Message-ID: <46842.patch.5900b6a58b3e@nixpkgs.nixlore.dev>
 In-Reply-To: <46842@nixpkgs.nixlore.dev>
 References: <46842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46842/commits/ae0b649b6ccd300a75504d14256445d4984dac3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46842/commits/5900b6a58b3e21b45c79516b5b4d2b9c60459c1c
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows, eg, specifying a custom src to use a different version
-of a package, like overrideAttrs does for normal packages, or
-overrideArgs for Python packages.
+This allows, eg, patches that require extraSrcs to be applied to Go
+packages. It's similar to `overrideArgs` in `buildPythonPackage` and
+`buildRustPackage`.
 ---
- pkgs/build-support/rust/default.nix | 197 ++++++++++++++--------------
- 1 file changed, 101 insertions(+), 96 deletions(-)
+ .../go-modules/generic/default.nix            | 424 +++++++++---------
+ 1 file changed, 215 insertions(+), 209 deletions(-)
 
-diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-index 5fdcf520440e..a4957681cb93 100644
---- a/pkgs/build-support/rust/default.nix
-+++ b/pkgs/build-support/rust/default.nix
-@@ -3,100 +3,105 @@ let
-   fetchcargo = import ./fetchcargo.nix {
-     inherit stdenv cacert git rust cargo-vendor python3;
-   };
--in
--{ name, cargoSha256 ? "unset"
--, src ? null
--, srcs ? null
--, cargoPatches ? []
--, patches ? []
--, sourceRoot ? null
--, logLevel ? ""
--, buildInputs ? []
--, cargoUpdateHook ? ""
--, cargoDepsHook ? ""
--, cargoBuildFlags ? []
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index 3faa4c268ac0..32ad59d1184b 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -1,230 +1,236 @@
+ { go, govers, parallel, lib, fetchgit, fetchhg, fetchbzr, rsync
+ , removeReferencesTo, fetchFromGitHub }:
+ 
+-{ name, buildInputs ? [], nativeBuildInputs ? [], passthru ? {}, preFixup ? ""
+-, shellHook ? ""
 -
--, cargoVendorDir ? null
--, ... } @ args:
+-# We want parallel builds by default
+-, enableParallelBuilding ? true
 -
--assert cargoVendorDir == null -> cargoSha256 != "unset";
+-# Disabled flag
+-, disabled ? false
+-
+-# Go import path of the package
+-, goPackagePath
++let
++  buildGoPackage =
++    { name, buildInputs ? [], nativeBuildInputs ? [], passthru ? {}, preFixup ? ""
++    , shellHook ? ""
+ 
+-# Go package aliases
+-, goPackageAliases ? [ ]
++    # We want parallel builds by default
++    , enableParallelBuilding ? true
+ 
+-# Extra sources to include in the gopath
+-, extraSrcs ? [ ]
++    # Disabled flag
++    , disabled ? false
+ 
+-# Extra gopaths containing src subfolder
+-# with sources to include in the gopath
+-, extraSrcPaths ? [ ]
++    # Go import path of the package
++    , goPackagePath
+ 
+-# go2nix dependency file
+-, goDeps ? null
++    # Go package aliases
++    , goPackageAliases ? [ ]
+ 
+-, dontRenameImports ? false
++    # Extra sources to include in the gopath
++    , extraSrcs ? [ ]
+ 
+-# Do not enable this without good reason
+-# IE: programs coupled with the compiler
+-, allowGoReference ? false
++    # Extra gopaths containing src subfolder
++    # with sources to include in the gopath
++    , extraSrcPaths ? [ ]
+ 
+-, meta ? {}, ... } @ args':
++    # go2nix dependency file
++    , goDeps ? null
+ 
+-if disabled then throw "${name} not supported for go ${go.meta.branch}" else
++    , dontRenameImports ? false
+ 
+-with builtins;
++    # Do not enable this without good reason
++    # IE: programs coupled with the compiler
++    , allowGoReference ? false
  
 -let
--  cargoDeps = if cargoVendorDir == null
--    then fetchcargo {
--        inherit name src srcs sourceRoot cargoUpdateHook;
--        patches = cargoPatches;
--        sha256 = cargoSha256;
--      }
--    else null;
--
--  setupVendorDir = if cargoVendorDir == null
--    then ''
--      unpackFile "$cargoDeps"
--      cargoDepsCopy=$(stripHash $(basename $cargoDeps))
--      chmod -R +w "$cargoDepsCopy"
--    ''
--    else ''
--      cargoDepsCopy="$sourceRoot/${cargoVendorDir}"
--    '';
--
--in stdenv.mkDerivation (args // {
--  inherit cargoDeps;
--
--  patchRegistryDeps = ./patch-registry-deps;
--
--  buildInputs = [ cacert git rust.cargo rust.rustc ] ++ buildInputs;
--
--  patches = cargoPatches ++ patches;
--
--  configurePhase = args.configurePhase or ''
--    runHook preConfigure
--    # noop
--    runHook postConfigure
--  '';
--
--  postUnpack = ''
--    eval "$cargoDepsHook"
--
--    ${setupVendorDir}
--
--    mkdir .cargo
--    config="$(pwd)/$cargoDepsCopy/.cargo/config";
--    if [[ ! -e $config ]]; then
--      config=${./fetchcargo-default-config.toml};
--    fi;
--    substitute $config .cargo/config \
--    --subst-var-by vendor "$(pwd)/$cargoDepsCopy"
--
--    unset cargoDepsCopy
--
--    export RUST_LOG=${logLevel}
--  '' + (args.postUnpack or "");
--
--  buildPhase = with builtins; args.buildPhase or ''
--    runHook preBuild
--    echo "Running cargo build --release ${concatStringsSep " " cargoBuildFlags}"
--    cargo build --release --frozen ${concatStringsSep " " cargoBuildFlags}
--    runHook postBuild
--  '';
--
--  checkPhase = args.checkPhase or ''
--    runHook preCheck
--    echo "Running cargo test"
--    cargo test
--    runHook postCheck
--  '';
--
--  doCheck = args.doCheck or true;
--
--  installPhase = args.installPhase or ''
--    runHook preInstall
--    mkdir -p $out/bin $out/lib
--    find target/release -maxdepth 1 -type f -executable ! \( -regex ".*\.\(so.[0-9.]+\|so\|a\|dylib\)" \) -print0 | xargs -r -0 cp -t $out/bin
--    find target/release -maxdepth 1 -regex ".*\.\(so.[0-9.]+\|so\|a\|dylib\)" -print0 | xargs -r -0 cp -t $out/lib
--    rmdir --ignore-fail-on-non-empty $out/lib $out/bin
--    runHook postInstall
--  '';
--
--  passthru = { inherit cargoDeps; } // (args.passthru or {});
--})
-+  buildRustPackage =
-+    { name, cargoSha256 ? "unset"
-+    , src ? null
-+    , srcs ? null
-+    , cargoPatches ? []
-+    , patches ? []
-+    , sourceRoot ? null
-+    , logLevel ? ""
-+    , buildInputs ? []
-+    , cargoUpdateHook ? ""
-+    , cargoDepsHook ? ""
-+    , cargoBuildFlags ? []
-+
-+    , cargoVendorDir ? null
-+    , ... } @ args:
-+
-+    assert cargoVendorDir == null -> cargoSha256 != "unset";
-+
+-  args = lib.filterAttrs (name: _: name != "extraSrcs") args';
++    , meta ? {}, ... } @ args':
+ 
+-  removeReferences = [ ] ++ lib.optional (!allowGoReference) go;
++    if disabled then throw "${name} not supported for go ${go.meta.branch}" else
+ 
+-  removeExpr = refs: ''remove-references-to ${lib.concatMapStrings (ref: " -t ${ref}") refs}'';
++    with builtins;
+ 
+-  dep2src = goDep:
+-    {
+-      inherit (goDep) goPackagePath;
+-      src = if goDep.fetch.type == "git" then
+-        fetchgit {
+-          inherit (goDep.fetch) url rev sha256;
+-        }
+-      else if goDep.fetch.type == "hg" then
+-        fetchhg {
+-          inherit (goDep.fetch) url rev sha256;
+-        }
+-      else if goDep.fetch.type == "bzr" then
+-        fetchbzr {
+-          inherit (goDep.fetch) url rev sha256;
+-        }
+-      else if goDep.fetch.type == "FromGitHub" then
+-        fetchFromGitHub {
+-          inherit (goDep.fetch) owner repo rev sha256;
 +    let
-+      cargoDeps = if cargoVendorDir == null
-+        then fetchcargo {
-+            inherit name src srcs sourceRoot cargoUpdateHook;
-+            patches = cargoPatches;
-+            sha256 = cargoSha256;
-+          }
-+        else null;
++      args = lib.filterAttrs (name: _: name != "extraSrcs") args';
 +
-+      setupVendorDir = if cargoVendorDir == null
-+        then ''
-+          unpackFile "$cargoDeps"
-+          cargoDepsCopy=$(stripHash $(basename $cargoDeps))
-+          chmod -R +w "$cargoDepsCopy"
-+        ''
-+        else ''
-+          cargoDepsCopy="$sourceRoot/${cargoVendorDir}"
-+        '';
++      removeReferences = [ ] ++ lib.optional (!allowGoReference) go;
 +
-+    in stdenv.mkDerivation (args // {
-+      inherit cargoDeps;
++      removeExpr = refs: ''remove-references-to ${lib.concatMapStrings (ref: " -t ${ref}") refs}'';
 +
-+      patchRegistryDeps = ./patch-registry-deps;
++      dep2src = goDep:
++        {
++          inherit (goDep) goPackagePath;
++          src = if goDep.fetch.type == "git" then
++            fetchgit {
++              inherit (goDep.fetch) url rev sha256;
++            }
++          else if goDep.fetch.type == "hg" then
++            fetchhg {
++              inherit (goDep.fetch) url rev sha256;
++            }
++          else if goDep.fetch.type == "bzr" then
++            fetchbzr {
++              inherit (goDep.fetch) url rev sha256;
++            }
++          else if goDep.fetch.type == "FromGitHub" then
++            fetchFromGitHub {
++              inherit (goDep.fetch) owner repo rev sha256;
++            }
++          else abort "Unrecognized package fetch type: ${goDep.fetch.type}";
++        };
 +
-+      buildInputs = [ cacert git rust.cargo rust.rustc ] ++ buildInputs;
++      importGodeps = { depsFile }:
++        map dep2src (import depsFile);
 +
-+      patches = cargoPatches ++ patches;
++      goPath = if goDeps != null then importGodeps { depsFile = goDeps; } ++ extraSrcs
++                                 else extraSrcs;
++    in
++
++    go.stdenv.mkDerivation (
++      (builtins.removeAttrs args [ "goPackageAliases" "disabled" ]) // {
++
++      inherit name;
++      nativeBuildInputs = [ removeReferencesTo go parallel ]
++        ++ (lib.optional (!dontRenameImports) govers) ++ nativeBuildInputs;
++      buildInputs = [ go ] ++ buildInputs;
 +
 +      configurePhase = args.configurePhase or ''
 +        runHook preConfigure
-+        # noop
++
++        # Extract the source
++        cd "$NIX_BUILD_TOP"
++        mkdir -p "go/src/$(dirname "$goPackagePath")"
++        mv "$sourceRoot" "go/src/$goPackagePath"
++
++      '' + lib.flip lib.concatMapStrings goPath ({ src, goPackagePath }: ''
++        mkdir goPath
++        (cd goPath; unpackFile "${src}")
++        mkdir -p "go/src/$(dirname "${goPackagePath}")"
++        chmod -R u+w goPath/*
++        mv goPath/* "go/src/${goPackagePath}"
++        rmdir goPath
++
++      '') + (lib.optionalString (extraSrcPaths != []) ''
++        ${rsync}/bin/rsync -a ${lib.concatMapStringsSep " " (p: "${p}/src") extraSrcPaths} go
++
++      '') + ''
++        export GOPATH=$NIX_BUILD_TOP/go:$GOPATH
++
 +        runHook postConfigure
 +      '';
 +
-+      postUnpack = ''
-+        eval "$cargoDepsHook"
++      renameImports = args.renameImports or (
++        let
++          inputsWithAliases = lib.filter (x: x ? goPackageAliases)
++            (buildInputs ++ (args.propagatedBuildInputs or [ ]));
++          rename = to: from: "echo Renaming '${from}' to '${to}'; govers -d -m ${from} ${to}";
++          renames = p: lib.concatMapStringsSep "\n" (rename p.goPackagePath) p.goPackageAliases;
++        in lib.concatMapStringsSep "\n" renames inputsWithAliases);
 +
-+        ${setupVendorDir}
-+
-+        mkdir .cargo
-+        config="$(pwd)/$cargoDepsCopy/.cargo/config";
-+        if [[ ! -e $config ]]; then
-+          config=${./fetchcargo-default-config.toml};
-+        fi;
-+        substitute $config .cargo/config \
-+        --subst-var-by vendor "$(pwd)/$cargoDepsCopy"
-+
-+        unset cargoDepsCopy
-+
-+        export RUST_LOG=${logLevel}
-+      '' + (args.postUnpack or "");
-+
-+      buildPhase = with builtins; args.buildPhase or ''
++      buildPhase = args.buildPhase or ''
 +        runHook preBuild
-+        echo "Running cargo build --release ${concatStringsSep " " cargoBuildFlags}"
-+        cargo build --release --frozen ${concatStringsSep " " cargoBuildFlags}
++
++        runHook renameImports
++
++        buildGoDir() {
++          local d; local cmd;
++          cmd="$1"
++          d="$2"
++          . $TMPDIR/buildFlagsArray
++          echo "$d" | grep -q "\(/_\|examples\|Godeps\)" && return 0
++          [ -n "$excludedPackages" ] && echo "$d" | grep -q "$excludedPackages" && return 0
++          local OUT
++          if ! OUT="$(go $cmd $buildFlags "''${buildFlagsArray[@]}" -v $d 2>&1)"; then
++            if ! echo "$OUT" | grep -qE '(no( buildable| non-test)?|build constraints exclude all) Go (source )?files'; then
++              echo "$OUT" >&2
++              return 1
++            fi
++          fi
++          if [ -n "$OUT" ]; then
++            echo "$OUT" >&2
++          fi
++          return 0
+         }
+-      else abort "Unrecognized package fetch type: ${goDep.fetch.type}";
+-    };
+-
+-  importGodeps = { depsFile }:
+-    map dep2src (import depsFile);
+-
+-  goPath = if goDeps != null then importGodeps { depsFile = goDeps; } ++ extraSrcs
+-                             else extraSrcs;
+-in
+ 
+-go.stdenv.mkDerivation (
+-  (builtins.removeAttrs args [ "goPackageAliases" "disabled" ]) // {
+-
+-  inherit name;
+-  nativeBuildInputs = [ removeReferencesTo go parallel ]
+-    ++ (lib.optional (!dontRenameImports) govers) ++ nativeBuildInputs;
+-  buildInputs = [ go ] ++ buildInputs;
+-
+-  configurePhase = args.configurePhase or ''
+-    runHook preConfigure
+-
+-    # Extract the source
+-    cd "$NIX_BUILD_TOP"
+-    mkdir -p "go/src/$(dirname "$goPackagePath")"
+-    mv "$sourceRoot" "go/src/$goPackagePath"
+-
+-  '' + lib.flip lib.concatMapStrings goPath ({ src, goPackagePath }: ''
+-    mkdir goPath
+-    (cd goPath; unpackFile "${src}")
+-    mkdir -p "go/src/$(dirname "${goPackagePath}")"
+-    chmod -R u+w goPath/*
+-    mv goPath/* "go/src/${goPackagePath}"
+-    rmdir goPath
+-
+-  '') + (lib.optionalString (extraSrcPaths != []) ''
+-    ${rsync}/bin/rsync -a ${lib.concatMapStringsSep " " (p: "${p}/src") extraSrcPaths} go
+-
+-  '') + ''
+-    export GOPATH=$NIX_BUILD_TOP/go:$GOPATH
++        getGoDirs() {
++          local type;
++          type="$1"
++          if [ -n "$subPackages" ]; then
++            echo "$subPackages" | sed "s,\(^\| \),\1$goPackagePath/,g"
++          else
++            pushd "$NIX_BUILD_TOP/go/src" >/dev/null
++            find "$goPackagePath" -type f -name \*$type.go -exec dirname {} \; | grep -v "/vendor/" | sort | uniq
++            popd >/dev/null
++          fi
++        }
+ 
+-    runHook postConfigure
+-  '';
++        if (( "''${NIX_DEBUG:-0}" >= 1 )); then
++          buildFlagsArray+=(-x)
++        fi
+ 
+-  renameImports = args.renameImports or (
+-    let
+-      inputsWithAliases = lib.filter (x: x ? goPackageAliases)
+-        (buildInputs ++ (args.propagatedBuildInputs or [ ]));
+-      rename = to: from: "echo Renaming '${from}' to '${to}'; govers -d -m ${from} ${to}";
+-      renames = p: lib.concatMapStringsSep "\n" (rename p.goPackagePath) p.goPackageAliases;
+-    in lib.concatMapStringsSep "\n" renames inputsWithAliases);
+-
+-  buildPhase = args.buildPhase or ''
+-    runHook preBuild
+-
+-    runHook renameImports
+-
+-    buildGoDir() {
+-      local d; local cmd;
+-      cmd="$1"
+-      d="$2"
+-      . $TMPDIR/buildFlagsArray
+-      echo "$d" | grep -q "\(/_\|examples\|Godeps\)" && return 0
+-      [ -n "$excludedPackages" ] && echo "$d" | grep -q "$excludedPackages" && return 0
+-      local OUT
+-      if ! OUT="$(go $cmd $buildFlags "''${buildFlagsArray[@]}" -v $d 2>&1)"; then
+-        if ! echo "$OUT" | grep -qE '(no( buildable| non-test)?|build constraints exclude all) Go (source )?files'; then
+-          echo "$OUT" >&2
+-          return 1
++        if [ ''${#buildFlagsArray[@]} -ne 0 ]; then
++          declare -p buildFlagsArray > $TMPDIR/buildFlagsArray
++        else
++          touch $TMPDIR/buildFlagsArray
+         fi
+-      fi
+-      if [ -n "$OUT" ]; then
+-        echo "$OUT" >&2
+-      fi
+-      return 0
+-    }
+-
+-    getGoDirs() {
+-      local type;
+-      type="$1"
+-      if [ -n "$subPackages" ]; then
+-        echo "$subPackages" | sed "s,\(^\| \),\1$goPackagePath/,g"
+-      else
+-        pushd "$NIX_BUILD_TOP/go/src" >/dev/null
+-        find "$goPackagePath" -type f -name \*$type.go -exec dirname {} \; | grep -v "/vendor/" | sort | uniq
+-        popd >/dev/null
+-      fi
+-    }
+-
+-    if (( "''${NIX_DEBUG:-0}" >= 1 )); then
+-      buildFlagsArray+=(-x)
+-    fi
+-
+-    if [ ''${#buildFlagsArray[@]} -ne 0 ]; then
+-      declare -p buildFlagsArray > $TMPDIR/buildFlagsArray
+-    else
+-      touch $TMPDIR/buildFlagsArray
+-    fi
+-    export -f buildGoDir # parallel needs to see the function
+-    if [ -z "$enableParallelBuilding" ]; then
+-        export NIX_BUILD_CORES=1
+-    fi
+-    getGoDirs "" | parallel -j $NIX_BUILD_CORES buildGoDir install
+-
+-    runHook postBuild
+-  '';
+-
+-  doCheck = args.doCheck or false;
+-  checkPhase = args.checkPhase or ''
+-    runHook preCheck
+-
+-    getGoDirs test | parallel -j $NIX_BUILD_CORES buildGoDir test
+-
+-    runHook postCheck
+-  '';
+-
+-  installPhase = args.installPhase or ''
+-    runHook preInstall
+-
+-    mkdir -p $bin
+-    dir="$NIX_BUILD_TOP/go/bin"
+-    [ -e "$dir" ] && cp -r $dir $bin
+-
+-    runHook postInstall
+-  '';
+-
+-  preFixup = preFixup + ''
+-    find $bin/bin -type f -exec ${removeExpr removeReferences} '{}' + || true
+-  '';
+-
+-  # Disable go cache, which is not reused in nix anyway
+-  GOCACHE = "off";
+-
+-  shellHook = ''
+-    d=$(mktemp -d "--suffix=-$name")
+-  '' + toString (map (dep: ''
+-     mkdir -p "$d/src/$(dirname "${dep.goPackagePath}")"
+-     ln -s "${dep.src}" "$d/src/${dep.goPackagePath}"
+-  ''
+-  ) goPath) + ''
+-    export GOPATH=${lib.concatStringsSep ":" ( ["$d"] ++ ["$GOPATH"] ++ ["$PWD"] ++ extraSrcPaths)}
+-  '' + shellHook;
+-
+-  disallowedReferences = lib.optional (!allowGoReference) go
+-    ++ lib.optional (!dontRenameImports) govers;
+-
+-  passthru = passthru //
+-    { inherit go; } //
+-    lib.optionalAttrs (goPackageAliases != []) { inherit goPackageAliases; };
+-
+-  enableParallelBuilding = enableParallelBuilding;
+-
+-  # I prefer to call this dev but propagatedBuildInputs expects $out to exist
+-  outputs = args.outputs or [ "bin" "out" ];
+-
+-  meta = {
+-    # Add default meta information
+-    homepage = "https://${goPackagePath}";
+-    platforms = go.meta.platforms or lib.platforms.all;
+-  } // meta // {
+-    # add an extra maintainer to every package
+-    maintainers = (meta.maintainers or []) ++
+-                  [ lib.maintainers.ehmry lib.maintainers.lethalman ];
+-  };
+-})
++        export -f buildGoDir # parallel needs to see the function
++        if [ -z "$enableParallelBuilding" ]; then
++            export NIX_BUILD_CORES=1
++        fi
++        getGoDirs "" | parallel -j $NIX_BUILD_CORES buildGoDir install
++
 +        runHook postBuild
 +      '';
 +
++      doCheck = args.doCheck or false;
 +      checkPhase = args.checkPhase or ''
 +        runHook preCheck
-+        echo "Running cargo test"
-+        cargo test
++
++        getGoDirs test | parallel -j $NIX_BUILD_CORES buildGoDir test
++
 +        runHook postCheck
 +      '';
 +
-+      doCheck = args.doCheck or true;
-+
 +      installPhase = args.installPhase or ''
 +        runHook preInstall
-+        mkdir -p $out/bin $out/lib
-+        find target/release -maxdepth 1 -type f -executable ! \( -regex ".*\.\(so.[0-9.]+\|so\|a\|dylib\)" \) -print0 | xargs -r -0 cp -t $out/bin
-+        find target/release -maxdepth 1 -regex ".*\.\(so.[0-9.]+\|so\|a\|dylib\)" -print0 | xargs -r -0 cp -t $out/lib
-+        rmdir --ignore-fail-on-non-empty $out/lib $out/bin
++
++        mkdir -p $bin
++        dir="$NIX_BUILD_TOP/go/bin"
++        [ -e "$dir" ] && cp -r $dir $bin
++
 +        runHook postInstall
 +      '';
 +
-+      passthru = { inherit cargoDeps; } // (args.passthru or {});
++      preFixup = preFixup + ''
++        find $bin/bin -type f -exec ${removeExpr removeReferences} '{}' + || true
++      '';
++
++      # Disable go cache, which is not reused in nix anyway
++      GOCACHE = "off";
++
++      shellHook = ''
++        d=$(mktemp -d "--suffix=-$name")
++      '' + toString (map (dep: ''
++         mkdir -p "$d/src/$(dirname "${dep.goPackagePath}")"
++         ln -s "${dep.src}" "$d/src/${dep.goPackagePath}"
++      ''
++      ) goPath) + ''
++        export GOPATH=${lib.concatStringsSep ":" ( ["$d"] ++ ["$GOPATH"] ++ ["$PWD"] ++ extraSrcPaths)}
++      '' + shellHook;
++
++      disallowedReferences = lib.optional (!allowGoReference) go
++        ++ lib.optional (!dontRenameImports) govers;
++
++      passthru = passthru //
++        { inherit go; } //
++        lib.optionalAttrs (goPackageAliases != []) { inherit goPackageAliases; };
++
++      enableParallelBuilding = enableParallelBuilding;
++
++      # I prefer to call this dev but propagatedBuildInputs expects $out to exist
++      outputs = args.outputs or [ "bin" "out" ];
++
++      meta = {
++        # Add default meta information
++        homepage = "https://${goPackagePath}";
++        platforms = go.meta.platforms or lib.platforms.all;
++      } // meta // {
++        # add an extra maintainer to every package
++        maintainers = (meta.maintainers or []) ++
++                      [ lib.maintainers.ehmry lib.maintainers.lethalman ];
++      };
 +    }) // {
-+      overrideArgs = f: buildRustPackage (args // (f args));
++      overrideArgs = f: (args // (f args));
 +    };
 +
-+in buildRustPackage
++in buildGoPackage
