@@ -1,21 +1,22 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pythonPackages.dask-*: init
-Date: Tue, 18 Sep 2018 17:23:41 +0000
-Message-ID: <46627.c422477951@nixpkgs.nixlore.dev>
-In-Reply-To: <46627@nixpkgs.nixlore.dev>
-References: <46627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2Packages.plyplus: init at 0.7.5
+Date: Tue, 18 Sep 2018 17:23:57 +0000
+Message-ID: <46845.rc218522602@nixpkgs.nixlore.dev>
+In-Reply-To: <46845.patch.c3668db8241c@nixpkgs.nixlore.dev>
+References: <46845@nixpkgs.nixlore.dev> <46845.patch.c3668db8241c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46627#issuecomment-422477951
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46845#discussion_r218522602
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin failure looks like it is due to `libxgboost` which should be included in `xgboost`. Here is the error message.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -8766,6 +8766,8 @@ in {
+>  
+>    ply = callPackage ../development/python-modules/ply { };
+>  
+> +  PlyPlus = callPackage ../development/python-modules/PlyPlus { };
 
-```
-ERROR: Failure: OSError (dlopen(/nix/store/kcb0syrkqp9xs2zgwzfqsq05dd1vrn4r-xgboost-0.72/lib/libxgboost.so, 6): image not found)
-```
-
-I do not have a mac so I will have a hard time tracking down this issue
+lowercase attribute name
