@@ -1,15 +1,34 @@
-From: "ninjarai4" <ninjarai4@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-typing-booster: init at 2.1.1
-Date: Tue, 18 Sep 2018 22:59:44 +0000
-Message-ID: <46779.c422586464@nixpkgs.nixlore.dev>
-In-Reply-To: <46779@nixpkgs.nixlore.dev>
-References: <46779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell infra: Also pass `--with-ar` in cross builds for 18.09
+Date: Tue, 18 Sep 2018 23:00:24 +0000
+Message-ID: <46873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46779#issuecomment-422586464
-X-GitHub-Login: ninjarai4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46873
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tested this on my machine again. Seems ok for en-us and it-it (I don't speak Italian so I can't say for sure), but I couldn't get fr-any to work. There is no fr-any option in typing-booster and both fr and fr_FR trigger a error "☹ fr dictionary not found. Please install hunspell dictionary!" or "☹ fr_FR dictionary not found. Please install hunspell dictionary!". Emoji names seem to work properly in any language though, I don't think it uses hunspell for those. Also it would type an odd character after selecting a word candidate unless I checked the box labeled "Use a workaround for a bug in QT im module", but I think that's not an issue we can solve here.
+###### Motivation for this change
+
+Backport #46872.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46873
+base-commit: 5b053b4697f3a2ccf6d0129ffcf6c7f49ae3db72
