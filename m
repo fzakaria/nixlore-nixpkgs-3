@@ -1,20 +1,15 @@
-From: "siers" <siers@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-gitignore: init at v3.0.0
-Date: Tue, 18 Sep 2018 20:16:52 +0000
-Message-ID: <46112.c422536990@nixpkgs.nixlore.dev>
-In-Reply-To: <46112@nixpkgs.nixlore.dev>
-References: <46112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] misc pkgs: Darwin -> Linux cross compilation
+Date: Tue, 18 Sep 2018 23:19:33 +0000
+Message-ID: <46534.c422590703@nixpkgs.nixlore.dev>
+In-Reply-To: <46534@nixpkgs.nixlore.dev>
+References: <46534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46112#issuecomment-422536990
-X-GitHub-Login: siers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46534#issuecomment-422590703
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@afrepues Hi,
-
-in the latest version
-
-1. I renamed the `tail` to `last` as you requested and
-2. added the docs from the repo in a markdown file — that documents "what the code does and how it is supposed to be used". Will that do? :)
+https://sourceware.org/bugzilla/show_bug.cgi?id=23681 tracks the other issue with glibc I needed to patch.
