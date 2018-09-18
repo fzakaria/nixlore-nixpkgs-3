@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openxpki: fix build, use current python3Packages
-Date: Tue, 18 Sep 2018 20:20:53 +0000
-Message-ID: <46860.c422538507@nixpkgs.nixlore.dev>
-In-Reply-To: <46860@nixpkgs.nixlore.dev>
-References: <46860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/weechat: backport to 18.09
+Date: Tue, 18 Sep 2018 20:26:23 +0000
+Message-ID: <46861.c422540546@nixpkgs.nixlore.dev>
+In-Reply-To: <46861@nixpkgs.nixlore.dev>
+References: <46861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46860#issuecomment-422538507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46861#issuecomment-422540546
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46860&attempt_id=4753d9ea-e442-4416-bcb9-46ae14ba39a9)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46861&attempt_id=2f7aa49b-90a2-49d9-bd22-a1519894c6ff)
 
-Attempted: openxpki
+Attempted: weechat
 
 Partial log (click to expand)
 ```
-head: error writing 'standard output': Broken pipe
-head: error writing 'standard output': Broken pipe
-head: error writing 'standard output': Broken pipe
-checking for references to /build in /nix/store/j9gcvalnpx5nx9bgv4l7jb9ay9klkz3q-perl5.28.0-openxpki-git20150807...
-shrinking RPATHs of ELF executables and libraries in /nix/store/xy2nx05gmhxkp8vd2r450nc4apbpay2b-perl5.28.0-openxpki-git20150807-devdoc
-gzipping man pages under /nix/store/xy2nx05gmhxkp8vd2r450nc4apbpay2b-perl5.28.0-openxpki-git20150807-devdoc/share/man/
 strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/xy2nx05gmhxkp8vd2r450nc4apbpay2b-perl5.28.0-openxpki-git20150807-devdoc
-checking for references to /build in /nix/store/xy2nx05gmhxkp8vd2r450nc4apbpay2b-perl5.28.0-openxpki-git20150807-devdoc...
-/nix/store/j9gcvalnpx5nx9bgv4l7jb9ay9klkz3q-perl5.28.0-openxpki-git20150807
+stripping (with command strip and flags -S) in /nix/store/zw82zjjl1xfbamv040q9i5hhn26zs8fa-weechat-2.2-python/lib
+patching script interpreter paths in /nix/store/zw82zjjl1xfbamv040q9i5hhn26zs8fa-weechat-2.2-python
+checking for references to /build in /nix/store/zw82zjjl1xfbamv040q9i5hhn26zs8fa-weechat-2.2-python...
+building '/nix/store/kb2298jb2r6gl85h0jscc1bzgnp06l8n-weechat-plugins.drv'...
+building '/nix/store/ylnbn0aj0p7vj15jgymr3yp00zpsms95-weechat-headless.drv'...
+building '/nix/store/iapskl5lrj5d48nv1piz2lr5ynm93kx1-weechat.drv'...
+building '/nix/store/mfb91i5ga1x3956d12aqavcfryanfrhn-weechat-bin-env.drv'...
+created 2 symlinks in user environment
+/nix/store/0xbk1fsfw16msjscrpsrfsfix23gxs2b-weechat-bin-env
 ```
