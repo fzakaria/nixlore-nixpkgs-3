@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Taneb" <Taneb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-json-exporter: 2016-09-13 -> 2017-10-06, add bool support
-Date: Tue, 18 Sep 2018 14:32:55 +0000
-Message-ID: <46835.c422417719@nixpkgs.nixlore.dev>
-In-Reply-To: <46835@nixpkgs.nixlore.dev>
-References: <46835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.JuicyPixels: re-enable Haddock
+Date: Tue, 18 Sep 2018 14:33:15 +0000
+Message-ID: <46837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46835#issuecomment-422417719
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46837
+X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46835&attempt_id=9928231d-76d7-4135-a0aa-7b7753eabe66)
+###### Motivation for this change
+This was made to avoid an issue which was fixed in ~`3.2.9.3`~ EDIT: `3.2.9.4`. The version currently in `nixpkgs 18.03` is `3.2.9.4`, which includes this fix.
 
-Attempted: prometheus-json-exporter
+This was confusing us at work!
 
-Partial log (click to expand)
-```
-find: '/nix/store/4nckhdrn1lhm13lqzchdiy9ihy0ygw3l-prometheus-json-exporter-unstable-2017-10-06': No such file or directory
-find: '/nix/store/4nckhdrn1lhm13lqzchdiy9ihy0ygw3l-prometheus-json-exporter-unstable-2017-10-06': No such file or directory
-find: '/nix/store/4nckhdrn1lhm13lqzchdiy9ihy0ygw3l-prometheus-json-exporter-unstable-2017-10-06': No such file or directory
-find: '/nix/store/4nckhdrn1lhm13lqzchdiy9ihy0ygw3l-prometheus-json-exporter-unstable-2017-10-06': No such file or directory
-find: '/nix/store/4nckhdrn1lhm13lqzchdiy9ihy0ygw3l-prometheus-json-exporter-unstable-2017-10-06': No such file or directory
-find: '/nix/store/4nckhdrn1lhm13lqzchdiy9ihy0ygw3l-prometheus-json-exporter-unstable-2017-10-06': No such file or directory
-find: '/nix/store/4nckhdrn1lhm13lqzchdiy9ihy0ygw3l-prometheus-json-exporter-unstable-2017-10-06': No such file or directory
-find: '/nix/store/4nckhdrn1lhm13lqzchdiy9ihy0ygw3l-prometheus-json-exporter-unstable-2017-10-06': No such file or directory
-find: '/nix/store/4nckhdrn1lhm13lqzchdiy9ihy0ygw3l-prometheus-json-exporter-unstable-2017-10-06': No such file or directory
-/nix/store/x6m2ym8f4my3f1bx6rj5crl97xnyr3zq-prometheus-json-exporter-unstable-2017-10-06-bin
-```
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46837
+base-commit: 0a308534615dc3cbb37f3c9400323a9089083343
