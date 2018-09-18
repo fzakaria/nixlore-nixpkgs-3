@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openxpki: fix build, use current python3Packages
-Date: Tue, 18 Sep 2018 21:20:19 +0000
-Message-ID: <46860.c422559669@nixpkgs.nixlore.dev>
-In-Reply-To: <46860@nixpkgs.nixlore.dev>
-References: <46860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] terraform: update all providers and move nixos provider under terraform.withPlugins
+Date: Tue, 18 Sep 2018 21:21:41 +0000
+Message-ID: <46864.c422560088@nixpkgs.nixlore.dev>
+In-Reply-To: <46864@nixpkgs.nixlore.dev>
+References: <46864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46860#issuecomment-422559669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46864#issuecomment-422560088
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46860&attempt_id=104bb133-840e-4534-99f5-40c17a87f284)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46864&attempt_id=85c69565-00cb-46d6-a0b2-fd3d8558afdd)
 
-Attempted: openxpki
+Attempted: terraform_0_10-full, terraform_0_11-full
 
 Partial log (click to expand)
 ```
-patching script interpreter paths in /nix/store/l64wfkj2vdg4jhj2xnxig5giblkii2w0-perl5.28.0-Workflow-1.45
-checking for references to /build in /nix/store/l64wfkj2vdg4jhj2xnxig5giblkii2w0-perl5.28.0-Workflow-1.45...
-shrinking RPATHs of ELF executables and libraries in /nix/store/n9nri92is3nhrjigsjnnmdqm6xzjs8ck-perl5.28.0-Workflow-1.45-devdoc
-gzipping man pages under /nix/store/n9nri92is3nhrjigsjnnmdqm6xzjs8ck-perl5.28.0-Workflow-1.45-devdoc/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/n9nri92is3nhrjigsjnnmdqm6xzjs8ck-perl5.28.0-Workflow-1.45-devdoc
-checking for references to /build in /nix/store/n9nri92is3nhrjigsjnnmdqm6xzjs8ck-perl5.28.0-Workflow-1.45-devdoc...
-building of '/nix/store/pkv7jq9rjq1wqi0s6fnknh2vg7bhqjn5-perl5.28.0-Sys-SigAction-0.23.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/l93r050qy4xs79cfl6a01ji8mph4xq8w-perl5.28.0-openxpki-git20150807.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/l93r050qy4xs79cfl6a01ji8mph4xq8w-perl5.28.0-openxpki-git20150807.drv' failed
+shrinking /nix/store/sk5dmgb1vchm6qvzlr34l5lifsz7c1vn-terraform-provider-vsphere-1.8.1-bin/bin/terraform-provider-vsphere_v1.8.1
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/sk5dmgb1vchm6qvzlr34l5lifsz7c1vn-terraform-provider-vsphere-1.8.1-bin/bin
+patching script interpreter paths in /nix/store/sk5dmgb1vchm6qvzlr34l5lifsz7c1vn-terraform-provider-vsphere-1.8.1-bin
+checking for references to /build in /nix/store/sk5dmgb1vchm6qvzlr34l5lifsz7c1vn-terraform-provider-vsphere-1.8.1-bin...
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+cannot build derivation '/nix/store/01ca6pwz60hvrdff8nxx2yaysm4kcqk6-tf-plugin-env.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/55rsabxvfgg5w1ppx5psq15kds3dlp8z-terraform-0.10.8.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/116iiihg094ij3anxzpf091nkwl1ls15-terraform-0.11.8.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/116iiihg094ij3anxzpf091nkwl1ls15-terraform-0.11.8.drv', '/nix/store/55rsabxvfgg5w1ppx5psq15kds3dlp8z-terraform-0.10.8.drv' failed
 ```
