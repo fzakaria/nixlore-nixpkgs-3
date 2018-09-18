@@ -1,31 +1,123 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] codimd: fix options
-Date: Tue, 18 Sep 2018 15:34:01 +0000
-Message-ID: <46839.c422442162@nixpkgs.nixlore.dev>
-In-Reply-To: <46839@nixpkgs.nixlore.dev>
-References: <46839@nixpkgs.nixlore.dev>
+Subject: `javax.smartcardio` in zulu broken due to hardcoded libpcsclite.so path
+Date: Tue, 18 Sep 2018 15:35:33 +0000
+Message-ID: <46840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46839#issuecomment-422442162
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46840
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46839&attempt_id=70a395ee-0d1f-40fe-82e7-3c44c58b2e18)
+## Issue description
 
-Attempted: codimd
+Trying to use `javax.smartcardio` with `zulu` fails which seems to be caused by the fact, that the paths to the pcsclite shared-objects are hardcoded.
 
-Partial log (click to expand)
+### Steps to reproduce
+
+1. Enable pcscd systemwide in `configuration.nix` and `nixos-rebuild switch`:
 ```
-copying path '/nix/store/7laim5vvzxf0c873504mghwxfwvj7apy-qtsensors-5.11.1-bin' from 'https://cache.nixos.org'...
-copying path '/nix/store/7m88x1wmbac1xkjqy0xllqxx2p01bmci-qtwebchannel-5.11.1-bin' from 'https://cache.nixos.org'...
-copying path '/nix/store/ycfqzy6sabjzngf357rx48ixdz2cr09l-qtlocation-5.11.1-bin' from 'https://cache.nixos.org'...
-copying path '/nix/store/g688pxl866vzrxzp3ir473a75wiiv96m-qtwebkit-5.212-alpha-01-26-2018' from 'https://cache.nixos.org'...
-copying path '/nix/store/jla9rijan0bf452pwgxqw29a2wavfw0l-phantomjs-2.1.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/rcmqqf1d799ampi5mcp47ah4rkxg32dm-node-js-url-2.3.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/za8l47pl8n9m01dpsifkglq6fddcrw2d-node-markdown-pdf-8.1.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/wf06y2v4w91jz08j7ipzg7x7nkb9pv50-codimd-env' from 'https://cache.nixos.org'...
-copying path '/nix/store/1rx39c3k2kaz4zqjkxjb9yw54vvbzyia-codimd-1.2.0' from 'https://cache.nixos.org'...
-/nix/store/1rx39c3k2kaz4zqjkxjb9yw54vvbzyia-codimd-1.2.0
+services.pcscd.enable = true;
+services.pcscd.plugins = [ pkgs.pcsc-cyberjack ];
 ```
+2. Check, whether the card reader itself is detected properly:
+```
+$ nix-shell --pure --packages pcsctools --run "pcsc_scan"
+PC/SC device scanner
+V 1.4.25 (c) 2001-2011, Ludovic Rousseau <ludovic.rousseau@free.fr>
+Compiled with PC/SC lite version: 1.8.23
+Using reader plug'n play mechanism
+Scanning present readers...
+0: REINER SCT cyberJack pp_a (2362361144) 00 00
+
+Tue Sep 18 17:06:19 2018
+Reader 0: REINER SCT cyberJack pp_a (2362361144) 00 00
+```
+3.
+```
+mkdir -p ~/DemoBug/
+cd ~/DemoBug
+```
+4. Create `DemoBug.java`:
+```Java
+import java.util.List;
+import javax.smartcardio.CardTerminal;
+import javax.smartcardio.CardTerminals;
+import javax.smartcardio.TerminalFactory;
+
+public class DemoBug {
+
+    public static void main(String[] args) {
+        try {
+            getReaders();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }    
+
+    public static void getReaders() throws Exception {
+        try {
+            TerminalFactory fac = TerminalFactory.getDefault();
+            CardTerminals terminals = fac.terminals();
+            List<CardTerminal> list = terminals.list();
+            if (list != null) {
+                System.out.println("Number of terminals: " + list.size());
+            } else {
+                System.out.println("List is null.");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }    
+}
+```
+Java-Snippet based on example code from [JDK-8026326](https://bugs.openjdk.java.net/browse/JDK-8026326)
+
+5. Build it
+```
+nix-shell --pure --packages zulu8 --run "javac DemoBug.java"
+```
+6. Run it
+```
+nix-shell --pure --packages zulu8 strace --run "strace -e stat,open -f -o DemoBug.out java DemoBug"
+```
+7. Analyze it:
+```
+grep '("/' DemoBug.out | cut -d\" -f2 | sort | uniq | grep ".so$"
+```
+**Result:**
+```
+/nix/store/h50vw4hcsq2jk843lzf20cdri8ffa8g7-zulu-8.21.0.1/jre/lib/amd64/libawt_xawt.so
+/nix/store/h50vw4hcsq2jk843lzf20cdri8ffa8g7-zulu-8.21.0.1/jre/lib/amd64/libj2pcsc.so
+/nix/store/h50vw4hcsq2jk843lzf20cdri8ffa8g7-zulu-8.21.0.1/jre/lib/amd64/libsunec.so
+/nix/store/h50vw4hcsq2jk843lzf20cdri8ffa8g7-zulu-8.21.0.1/jre/lib/amd64/libzip.so
+/nix/store/h50vw4hcsq2jk843lzf20cdri8ffa8g7-zulu-8.21.0.1/jre/lib/amd64/server/libjvm.so
+/nix/store/h50vw4hcsq2jk843lzf20cdri8ffa8g7-zulu-8.21.0.1/jre/lib/amd64/xawt/libmawt.so
+/nix/store/h50vw4hcsq2jk843lzf20cdri8ffa8g7-zulu-8.21.0.1/jre/lib/ext/amd64/libsunec.so
+/nix/store/h50vw4hcsq2jk843lzf20cdri8ffa8g7-zulu-8.21.0.1/jre/lib/ext/libsunec.so
+/usr/lib64/libpcsclite.so
+/usr/local/lib64/libpcsclite.so
+```
+Dissecting `zulu-8.21.0.1` showed, that the paths `/usr/lib64/libpcsclite.so` and `/usr/local/lib64/libpcsclite.so` are defined in `/nix/store/h50vw4hcsq2jk843lzf20cdri8ffa8g7-zulu-8.21.0.1/jre/lib/rt.jar`, which again contains `sun/security/smartcardio/PlatformPCSC.class` where those paths are coming from:
+```
+$ strings /tmp/rt.jar/rt/sun/security/smartcardio/PlatformPCSC.class | grep libpcsclite.so                 
+/usr/$LIBISA/libpcsclite.so
+!/usr/local/$LIBISA/libpcsclite.so
+```
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+```
+ - host os: `Linux 4.14.67, NixOS, 18.03.133231.01f5e794913 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-18.03.133231.01f5e794913, unstable-19.03pre152634.218ce4de508"`
+ - channels(eliasp): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46840
