@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lollypop-portal: add python3
-Date: Tue, 18 Sep 2018 18:40:31 +0000
-Message-ID: <46849.rc218548889@nixpkgs.nixlore.dev>
-In-Reply-To: <46849.patch.eeb9e9473f28@nixpkgs.nixlore.dev>
-References: <46849@nixpkgs.nixlore.dev> <46849.patch.eeb9e9473f28@nixpkgs.nixlore.dev>
+Date: Tue, 18 Sep 2018 18:42:41 +0000
+Message-ID: <46849.rc218549620@nixpkgs.nixlore.dev>
+In-Reply-To: <46849.rc218548889@nixpkgs.nixlore.dev>
+References: <46849@nixpkgs.nixlore.dev> <46849.rc218548889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46849#discussion_r218548889
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46849#discussion_r218549620
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    license = licenses.gpl3Plus;
 > +    homepage    = https://gitlab.gnome.org/gnumdk/lollypop-portal;
 
-No need to align these.
+Hah, not going to argue this again.
