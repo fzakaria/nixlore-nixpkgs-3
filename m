@@ -1,25 +1,27 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: switch-to-configuration.pl:"reload user units" does not execute in user shell
-Date: Tue, 18 Sep 2018 18:33:14 +0000
-Message-ID: <46750.c422500593@nixpkgs.nixlore.dev>
-In-Reply-To: <46750@nixpkgs.nixlore.dev>
-References: <46750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gImageReader: init at 3.2.99 [rdy]
+Date: Tue, 18 Sep 2018 18:39:23 +0000
+Message-ID: <46844.rc218548480@nixpkgs.nixlore.dev>
+In-Reply-To: <46844.rc218521751@nixpkgs.nixlore.dev>
+References: <46844@nixpkgs.nixlore.dev> <46844.rc218521751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46750#issuecomment-422500593
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46844#discussion_r218548480
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27: But I don't know how to supply these flags to `su`. Because we use the `-s` flag to `su` to specify shell, and this for example doesn't work:
-```
-su -l etu -s "/run/current-system/sw/bin/bash --norc --noprofile" -c "XDG_RUNTIME_DIR=/run/user/1000 /run/current-system/sw/bin/systemctl --user daemon-reload"
-```
+> diff --git a/pkgs/applications/misc/gImageReader/default.nix b/pkgs/applications/misc/gImageReader/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    owner= "manisandro";
+> +    repo = "gImageReader";
+> +    rev = "v${version}";
+> +    sha256 = "19dbxq83j77lbvi10a8x0xxgw5hbsqyc852c196zzvmwk3km6pnc";
+> +  };
+> +  buildInputs = [
+> +    pythonEnv
+> +    cmake
 
-It exits with the error:
-```
-Cannot execute /run/current-system/sw/bin/bash --norc --noprofile
-```
-
-It seems that `su` doesn't like me adding params to the shell that I'm specifying.
+Ninja is reportedly faster than the Makefiles produced by CMake, and its output is quite cleaner. I do not think doing this implicitly would be possible in a clean way, though.
