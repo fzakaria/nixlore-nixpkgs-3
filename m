@@ -1,49 +1,23 @@
-From: "Jeff Slight" <jeff@pololu.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost: 5.1.0 -> 5.3.0
-Date: Tue, 18 Sep 2018 16:59:32 +0000
-Message-ID: <46843.patch.06eeeed171e5@nixpkgs.nixlore.dev>
-In-Reply-To: <46843@nixpkgs.nixlore.dev>
-References: <46843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] trezord: 2.0.14 -> 2.0.19 and nixos/trezord: revised and updated udev rules
+Date: Tue, 18 Sep 2018 17:01:35 +0000
+Message-ID: <46656.c422471025@nixpkgs.nixlore.dev>
+In-Reply-To: <46656@nixpkgs.nixlore.dev>
+References: <46656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46843/commits/06eeeed171e53119ca6843fabfa2f490125e61c2
-X-GitHub-Login: jslight90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46656#issuecomment-422471025
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mattermost/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Hm. Probably: put something into the PR caption for non-master PRs (because GitHub UI makes it annoying to navigate three same-name adjacent-numbered PRs).
+> 
+> Also for backports it might be a good idea to confirm if it is a backward-compatible release with notable bugfixes (or if it is a not-fully-compatible release with major bugfixes — vulnerabilities or just major bugs, doesn't matter).
+> 
+Thanks, should I close this pull request and open a new one with all your comments incorporated?
 
-diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
-index 0654da927769..91ca3219a826 100644
---- a/pkgs/servers/mattermost/default.nix
-+++ b/pkgs/servers/mattermost/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, fetchFromGitHub, buildGoPackage, buildEnv }:
- 
- let
--  version = "5.1.0";
-+  version = "5.3.0";
- 
-   mattermost-server = buildGoPackage rec {
-     name = "mattermost-server-${version}";
-@@ -10,7 +10,7 @@ let
-       owner = "mattermost";
-       repo = "mattermost-server";
-       rev = "v${version}";
--      sha256 = "069ihmfr6np991mbgg001y0kyafghn57nsv3kpyyvfmhv07p0qbc";
-+      sha256 = "0hll62ad12drlqarr7y7zvjj0b12snqm8j5k923lj0064nlpc47z";
-     };
- 
-     goPackagePath = "github.com/mattermost/mattermost-server";
-@@ -27,7 +27,7 @@ let
- 
-     src = fetchurl {
-       url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-amd64.tar.gz";
--      sha256 = "1bm5nqnhk2w3sy8mvm81k7d65j6bgpvakgphgwqgnlm864i4253z";
-+      sha256 = "1yzhy37frbhik6iq5z8bglpfcjlwnbgcf5iy1davkh7iqpcbxb0s";
-     };
- 
-     installPhase = ''
+> Also, I guess in general for small changes that are easy to review all at once having just one commit is OK, having a commit per step is also OK, but having a commit with a mistake and a separate commit with a fix is considered undesirable.
+
+On IRC, I was told to make separate commits when updating separate files so it would be easier to track the changes. Sorry for that. Is there anything more I should do in order to speed up the potential merge? Thanks.
