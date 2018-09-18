@@ -1,34 +1,68 @@
-From: "ivanovsaleksejs" <ivanovsaleksejs@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] adafruit-ampy: Init at 1.0.5
-Date: Tue, 18 Sep 2018 14:23:13 +0000
-Message-ID: <46836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.python-dotenv: init at 0.9.1
+Date: Tue, 18 Sep 2018 14:23:14 +0000
+Message-ID: <46836.patch.9b352f552704@nixpkgs.nixlore.dev>
+In-Reply-To: <46836@nixpkgs.nixlore.dev>
+References: <46836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46836/commits/9b352f552704b020b44ef308baeefc04dd509632
 X-GitHub-Login: ivanovsaleksejs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adafruit MicroPython Tool (ampy) - Utility to interact with a MicroPython board over a serial connection.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/python-dotenv/default.nix  | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-dotenv/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46836
-base-commit: 0a308534615dc3cbb37f3c9400323a9089083343
+diff --git a/pkgs/development/python-modules/python-dotenv/default.nix b/pkgs/development/python-modules/python-dotenv/default.nix
+new file mode 100644
+index 000000000000..35795c81574a
+--- /dev/null
++++ b/pkgs/development/python-modules/python-dotenv/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchFromGitHub, buildPythonPackage, pythonPackages }:
++
++buildPythonPackage rec {
++  pname = "python-dotenv";
++  version = "0.9.1";
++
++  src = fetchFromGitHub {
++    owner = "theskumar";
++    repo = "python-dotenv";
++    rev = "v${version}";
++    sha256 = "1jr0dd8996mx6g359fv4wbcafi2mpvsjjcxqkab5whfd54q9nfpf";
++  };
++
++  propagatedBuildInputs = with pythonPackages; [ click ];
++
++  checkInputs = with pythonPackages; [
++    ipython
++    pytest
++    sh
++  ];
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/theskumar/python-dotenv;
++    description = "Reads the key,value pair from .env file and adds them to environment variable";
++    platforms = platforms.all;
++    license = licenses.bsd3;
++    maintainers = [];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2e40e1e56e34..63e254da93af 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -583,6 +583,8 @@ in {
+ 
+   asgiref = callPackage ../development/python-modules/asgiref { };
+ 
++  python-dotenv = callPackage ../development/python-modules/python-dotenv {};
++
+   python-editor = callPackage ../development/python-modules/python-editor { };
+ 
+   python-gnupg = callPackage ../development/python-modules/python-gnupg {};
