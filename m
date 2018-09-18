@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gImageReader: init at 3.2.99 [rdy]
-Date: Tue, 18 Sep 2018 17:37:59 +0000
-Message-ID: <46844.c422482694@nixpkgs.nixlore.dev>
-In-Reply-To: <46844@nixpkgs.nixlore.dev>
-References: <46844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codimd: fix options
+Date: Tue, 18 Sep 2018 17:39:35 +0000
+Message-ID: <46839.c422483202@nixpkgs.nixlore.dev>
+In-Reply-To: <46839@nixpkgs.nixlore.dev>
+References: <46839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46844#issuecomment-422482694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46839#issuecomment-422483202
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46844&attempt_id=dc4a6902-c2cc-4814-899a-76cb3ffac305)
+Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46839&attempt_id=5cd2b560-ec7c-4ba7-bb2e-ff5f42c403b6)
 
-Attempted: gImageReader
+Attempted: codimd
 
 Partial log (click to expand)
 ```
--- Installing: /nix/store/kjghn7j6i4hcdv0k976rw51ki9q9xbz3-gImageReader-3.2.99/share/doc/gimagereader/manual.html
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/kjghn7j6i4hcdv0k976rw51ki9q9xbz3-gImageReader-3.2.99
-shrinking /nix/store/kjghn7j6i4hcdv0k976rw51ki9q9xbz3-gImageReader-3.2.99/bin/gimagereader-gtk
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/kjghn7j6i4hcdv0k976rw51ki9q9xbz3-gImageReader-3.2.99/bin
-patching script interpreter paths in /nix/store/kjghn7j6i4hcdv0k976rw51ki9q9xbz3-gImageReader-3.2.99
-checking for references to /build in /nix/store/kjghn7j6i4hcdv0k976rw51ki9q9xbz3-gImageReader-3.2.99...
-/nix/store/kjghn7j6i4hcdv0k976rw51ki9q9xbz3-gImageReader-3.2.99
+[ 68%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/__/__/DerivedSources/WebCore/JSMediaStream.cpp.o
+building of '/nix/store/w2mi5hdppz7wn93gc066x6ddclfpdwxa-qtwebkit-5.212-alpha-01-26-2018.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/2pg7fy6xnklvpjkg28b3d3c41cdqj8x9-phantomjs-2.1.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/pvcrjh7kdc3kzaqb8ikvyn1w1xhi0dvc-node-js-url-2.3.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/21d5dpd5477imp7s9jqcv98gj9q7w2mn-node-markdown-pdf-8.1.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/k7d8sc8znscdjs67whyxqfvk2ymlb1ra-node-phantomjs-prebuilt-2.1.16.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/c2myb3s41d5hgnhm3idiivl67n2v3wq5-codemirror-hackmdio-05-07-2018.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/p3hyh0gmn1sfmfsl66076d7wmzm84vrz-codimd-env.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/6lqb5775z74yyri49119i9qnaf5pv6b6-codimd-1.2.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/6lqb5775z74yyri49119i9qnaf5pv6b6-codimd-1.2.0.drv' failed
 ```
