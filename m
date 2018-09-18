@@ -1,43 +1,40 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] weechat: fix quoting for ${} syntax
-Date: Tue, 18 Sep 2018 20:11:42 +0000
-Message-ID: <46861.patch.dc0b8a6987b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] weechatScripts.weechat-matrix-bridge: don't export `olm.lua' as script
+Date: Tue, 18 Sep 2018 20:11:43 +0000
+Message-ID: <46861.patch.60a5f6f1eb9b@nixpkgs.nixlore.dev>
 In-Reply-To: <46861@nixpkgs.nixlore.dev>
 References: <46861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46861/commits/dc0b8a6987b76cca68e1eff138a1a966ddec758d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46861/commits/60a5f6f1eb9b91d26de4094e9c3bc247cdfeb44d
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my previous PR I missed that ${sec.foobar} (syntax to retrieve
-secrets in a weechat runtime) breaks the shell evaluation.
+Loading olm.lua as weechat script with `/script load olm.lua' causes
+errors like this:
 
-Furthermore `;` shall be used rather than `\n` to concat scripts and the
-init config.
+```
+/nix/store/43jbh7yxh8j4gjfzbvpd9clncah5dip1-weechat-matrix-bridge-2018-05-29/lib/ffi.so: undefined symbol: lua_tointeger
+```
+
+As `olm.lua' is loaded by `matrix.lua' it doesn't need to be included
+manually by the weechat configuration.
 ---
- pkgs/applications/networking/irc/weechat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../irc/weechat/scripts/weechat-matrix-bridge/default.nix       | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-index eaf7410a3171..a9de275559db 100644
---- a/pkgs/applications/networking/irc/weechat/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/default.nix
-@@ -133,13 +133,13 @@ in if configure == null then weechat else
+diff --git a/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix-bridge/default.nix b/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix-bridge/default.nix
+index 1018e46ec625..d2960ae93a99 100644
+--- a/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix-bridge/default.nix
++++ b/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix-bridge/default.nix
+@@ -25,7 +25,7 @@ stdenv.mkDerivation {
+       --replace "__NIX_LIB_PATH__" "$out/lib/?.so"
+   '';
  
-       scripts = builtins.concatStringsSep ";" (lib.foldl (scripts: drv: scripts ++ mkScript drv)
-         [ ] (config.scripts or []));
--    in "${scripts}\n${init}";
-+    in "${scripts};${init}";
+-  passthru.scripts = [ "olm.lua" "matrix.lua" ];
++  passthru.scripts = [ "matrix.lua" ];
  
-     mkWeechat = bin: (writeScriptBin bin ''
-       #!${stdenv.shell}
-       export WEECHAT_EXTRA_LIBDIR=${pluginsDir}
-       ${lib.concatMapStringsSep "\n" (p: lib.optionalString (p ? extraEnv) p.extraEnv) plugins}
--      exec ${weechat}/bin/${bin} "$@" --run-command "${init}"
-+      exec ${weechat}/bin/${bin} "$@" --run-command ${lib.escapeShellArg init}
-     '') // {
-       inherit (weechat) name meta;
-       unwrapped = weechat;
+   installPhase = ''
+     mkdir -p $out/{share,lib}
