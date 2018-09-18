@@ -1,13 +1,13 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] misc pkgs: various cross fixes in preparation for darwin->linux for 18.09
-Date: Tue, 18 Sep 2018 20:02:12 +0000
-Message-ID: <46858.rc218574640@nixpkgs.nixlore.dev>
-In-Reply-To: <46858.patch.f2bb59e710a4@nixpkgs.nixlore.dev>
-References: <46858@nixpkgs.nixlore.dev> <46858.patch.f2bb59e710a4@nixpkgs.nixlore.dev>
+Date: Tue, 18 Sep 2018 20:03:10 +0000
+Message-ID: <46858.rc218574894@nixpkgs.nixlore.dev>
+In-Reply-To: <46858.rc218574640@nixpkgs.nixlore.dev>
+References: <46858@nixpkgs.nixlore.dev> <46858.rc218574640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46858#discussion_r218574640
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46858#discussion_r218574894
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +        lib.optional (!localSystem.isx86 || localSystem.libc == "musl")
 > +        prevStage.updateAutotoolsGnuConfigScriptsHook;
 
-I can't remember if I asked before but I was wondering if we could just do this on x86 as well? Just for consistency.
+@matthewbauer I would always do it on all platforms, but that's a mass rebuild on hydra-cached platforms. I'm taking advantage of MUSL's tier-n+1 status to do this right on master :D.
