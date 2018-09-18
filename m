@@ -1,30 +1,26 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell infra: Also pass `--with-ar` in cross builds
-Date: Tue, 18 Sep 2018 23:00:25 +0000
-Message-ID: <46873.patch.750933a17ceb@nixpkgs.nixlore.dev>
-In-Reply-To: <46873@nixpkgs.nixlore.dev>
-References: <46873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/containers-imperative: fix on i686
+Date: Tue, 18 Sep 2018 23:04:35 +0000
+Message-ID: <46874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46873/commits/750933a17ceb4a6fed892c11f5d5219dbd91ad5b
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46874
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/generic-builder.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 1b33954662db..be104a82fd77 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -120,6 +120,7 @@ let
-     "--with-ghc-pkg=${ghc.targetPrefix}ghc-pkg"
-     "--with-gcc=${stdenv.cc.targetPrefix}cc"
-     "--with-ld=${stdenv.cc.bintools.targetPrefix}ld"
-+    "--with-ar=${stdenv.cc.bintools.targetPrefix}ar"
-     # use the one that comes with the cross compiler.
-     "--with-hsc2hs=${ghc.targetPrefix}hsc2hs"
-     "--with-strip=${stdenv.cc.bintools.targetPrefix}strip"
+Test [failed on i686](https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.containers-imperative.i686-linux/all) in a sandbox because some packages required in the test vm to build the nixos manual for the container were missing. Add them.
+
+ZHF #45960, please backport.
+
+###### Things done
+
+- [x] NixOS test passes in a sandbox for x86_64-linux and i686-linux
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46874
+base-commit: 3961cab52f45bd2b0ffb54d20ea1caf14bbcd483
