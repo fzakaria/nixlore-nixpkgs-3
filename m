@@ -1,19 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libratbag: init at v0.9.903
-Date: Tue, 18 Sep 2018 08:57:15 +0000
-Message-ID: <46274.c422312995@nixpkgs.nixlore.dev>
-In-Reply-To: <46274@nixpkgs.nixlore.dev>
-References: <46274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] misc pkgs: Darwin -> Linux cross compilation
+Date: Tue, 18 Sep 2018 08:59:26 +0000
+Message-ID: <46534.c422313794@nixpkgs.nixlore.dev>
+In-Reply-To: <46534@nixpkgs.nixlore.dev>
+References: <46534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46274#issuecomment-422312995
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46534#issuecomment-422313794
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, only packages listed in build inputs get added to the `PKG_CONFIG_PATH`. You can add pygobject there.
-
-Right, `gtk-update-icon-cache` is not good for us, we have `hicolor-icon-theme` setup hook removing the generated cache file for us, though, maybe we should still run the file in case the glib-compile-schemas is ever uncommented. See, for example, this for how to make it runnable:
-
-https://github.com/NixOS/nixpkgs/blob/874b045cc891e45f7e391a9fca16aa69b45320ff/pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix#L29-L32
+nodejs-8_x:
+```sh
+$ nix build -f cross.nix nodejs-8_x
+builder for '/nix/store/b1jbv9iw0bq9r9i1p6mlj4hw834m8m58-lz4-1.8.2-x86_64-linux-gnu.drv' failed with exit code 2; last 10 log lines:
+  compiling dynamic library 1.8.2
+  x86_64-linux-gnu-gcc: error: /nix/store/4rksyy9pyzd7xdm85ay5xzbc7p1qn91g-lz4-1.8.2-x86_64-linux-gnu/lib/liblz4.1.dylib: No such file or directory
+  x86_64-linux-gnu-gcc: error: 1: No such file or directory
+  x86_64-linux-gnu-gcc: error: 1.8.2: No such file or directory
+  x86_64-linux-gnu-gcc: error: unrecognized command line option '-install_name'
+  x86_64-linux-gnu-gcc: error: unrecognized command line option '-compatibility_version'
+  x86_64-linux-gnu-gcc: error: unrecognized command line option '-current_version'; did you mean '-Wconversion'?
+  make[1]: *** [Makefile:104: liblz4.1.8.2.dylib] Error 1
+  make[1]: Leaving directory '/private/var/folders/lg/gsg812dx2llcqvrxfchsngn80000gp/T/nix-build-lz4-1.8.2-x86_64-linux-gnu.drv-0/source/lib'
+  make: *** [Makefile:61: lib-release] Error 2
+```
