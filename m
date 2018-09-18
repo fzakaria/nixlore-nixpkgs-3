@@ -1,36 +1,32 @@
-From: "adamtulinius" <adamtulinius@users.noreply.github.com>
+From: "Adam Finn Tulinius" <mail@adamtulinius.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coreclr: update homepage
-Date: Tue, 18 Sep 2018 10:48:04 +0000
-Message-ID: <46821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coreclr: update homepage
+Date: Tue, 18 Sep 2018 10:48:05 +0000
+Message-ID: <46821.patch.b3bb82c186ac@nixpkgs.nixlore.dev>
+In-Reply-To: <46821@nixpkgs.nixlore.dev>
+References: <46821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46821/commits/b3bb82c186aca500c4a44e339a273cbdf99e15e3
 X-GitHub-Login: adamtulinius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Repology reports the current homepage down for more than a month. Link to the GitHub repo instead.
-
-###### Motivation for this change
-
-Current homepage is 404'ing
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/coreclr/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46821
-base-commit: 83d89edc6eaff506e42e099fa4cdf45d09e7ec5f
+diff --git a/pkgs/development/compilers/coreclr/default.nix b/pkgs/development/compilers/coreclr/default.nix
+index 3861501d3996..05958d523363 100644
+--- a/pkgs/development/compilers/coreclr/default.nix
++++ b/pkgs/development/compilers/coreclr/default.nix
+@@ -92,7 +92,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with stdenv.lib; {
+-    homepage = https://dotnet.github.io/core/;
++    homepage = https://github.com/dotnet/core/;
+     description = ".NET is a general purpose development platform";
+     platforms = [ "x86_64-linux" ];
+     maintainers = with maintainers; [ kuznero ];
