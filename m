@@ -1,35 +1,15 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <jannehess@gmail.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tt_rss: Give a proper UID
-Date: Tue, 18 Sep 2018 19:44:41 +0000
-Message-ID: <46856.patch.be6e99508539@nixpkgs.nixlore.dev>
-In-Reply-To: <46856@nixpkgs.nixlore.dev>
-References: <46856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.JuicyPixels: re-enable Haddock
+Date: Tue, 18 Sep 2018 19:46:07 +0000
+Message-ID: <46837.merged.1537299967@nixpkgs.nixlore.dev>
+In-Reply-To: <46837@nixpkgs.nixlore.dev>
+References: <46837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46856/commits/be6e99508539a2c5e66df0220b2d19f687983423
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46837
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/tt-rss.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/web-apps/tt-rss.nix b/nixos/modules/services/web-apps/tt-rss.nix
-index 2b171aa1b2b2..90b35d19ea11 100644
---- a/nixos/modules/services/web-apps/tt-rss.nix
-+++ b/nixos/modules/services/web-apps/tt-rss.nix
-@@ -624,7 +624,11 @@ let
-     };
- 
-     users = optionalAttrs (cfg.user == "tt_rss") {
--      users.tt_rss.group = "tt_rss";
-+      users.tt_rss = {
-+        description = "tt-rss service user";
-+        isSystemUser = true;
-+        group = "tt_rss";
-+      };
-       groups.tt_rss = {};
-     };
-   };
+Merged into master as 8228c787b4faace67679dc0541bca5f907daebf9.
