@@ -1,19 +1,15 @@
-From: "kyrias" <kyrias@users.noreply.github.com>
+From: "vincentbernat" <vincentbernat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: Using X without a Display Manager
-Date: Sun, 26 Aug 2018 00:55:02 +0000
-Message-ID: <13339.c416006151@nixpkgs.nixlore.dev>
-In-Reply-To: <13339@nixpkgs.nixlore.dev>
-References: <13339@nixpkgs.nixlore.dev>
+Subject: Re: how to subscribe to security advisory notices for nixpkgs / nixos?
+Date: Tue, 18 Sep 2018 19:04:40 +0000
+Message-ID: <13515.c422510552@nixpkgs.nixlore.dev>
+In-Reply-To: <13515@nixpkgs.nixlore.dev>
+References: <13515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13339#issuecomment-416006151
-X-GitHub-Login: kyrias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13515#issuecomment-422510552
+X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Old issue, but since this readily comes up when searching for this topic, I figured I'd at least respond to this:
-
-> In particular, this makes it impossible to use a logged in session at some terminal to launch an Xorg session (that will naturally be on another terminal)
-
-No, it will not necessarily "naturally" be on another terminal, you can just tell Xorg to start on the current tty and it will happily comply.
+The mailing list has gone silent since last year. The website only mentions this list. Is there a replacement to subscribe advisories somewhere?
