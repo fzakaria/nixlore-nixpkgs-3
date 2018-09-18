@@ -1,22 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.jupyter-repo2docker: init at 0.6.0
-Date: Tue, 18 Sep 2018 18:21:42 +0000
-Message-ID: <46671.rc218542619@nixpkgs.nixlore.dev>
-In-Reply-To: <46671.rc218510217@nixpkgs.nixlore.dev>
-References: <46671@nixpkgs.nixlore.dev> <46671.rc218510217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aesop: fix build with vala_42
+Date: Tue, 18 Sep 2018 18:22:59 +0000
+Message-ID: <46848.c422497335@nixpkgs.nixlore.dev>
+In-Reply-To: <46848@nixpkgs.nixlore.dev>
+References: <46848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46671#discussion_r218542619
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46848#issuecomment-422497335
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jupyter-repo2docker/default.nix b/pkgs/development/python-modules/jupyter-repo2docker/default.nix
-> @@ -0,0 +1,38 @@
-> +{ stdenv
-> +, buildPythonPackage
-> +, fetchPypi
-> +, pkgs
-
-Note we don't really have a convention/tradition on this yet.
+@worldofpeace as a frequent contributor I suggest you add yourself to ofborg's `extra-known-users` list so you can trigger ofborg builds yourself. Example PR: https://github.com/NixOS/ofborg/pull/220
