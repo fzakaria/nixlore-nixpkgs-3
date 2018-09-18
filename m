@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musl: apply upstream fix for locking race, minor cleanup
-Date: Tue, 18 Sep 2018 23:26:00 +0000
-Message-ID: <46870.c422591991@nixpkgs.nixlore.dev>
-In-Reply-To: <46870@nixpkgs.nixlore.dev>
-References: <46870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rhash: 2018-02-05 -> 1.3.6
+Date: Tue, 18 Sep 2018 23:26:51 +0000
+Message-ID: <46869.c422592178@nixpkgs.nixlore.dev>
+In-Reply-To: <46869@nixpkgs.nixlore.dev>
+References: <46869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46870#issuecomment-422591991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46869#issuecomment-422592178
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46870&attempt_id=a35b26d9-91fe-45c1-8983-1cf7c764aebc)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46869&attempt_id=5c7e5e60-2e47-4789-bb66-70ba349971ed)
 
-Attempted: nix
+Attempted: python27Packages.murmurhash, python36Packages.murmurhash, cmake
 
 Partial log (click to expand)
 ```
-/nix/store/04a3khpnqisasd5pwwyqb3ck39ys2nxv-nix-2.1.1
+shrinking /nix/store/75zivx8bgsx4bswrwmir2jia9sj0abrn-cmake-3.12.1/bin/cpack
+shrinking /nix/store/75zivx8bgsx4bswrwmir2jia9sj0abrn-cmake-3.12.1/bin/cmake
+shrinking /nix/store/75zivx8bgsx4bswrwmir2jia9sj0abrn-cmake-3.12.1/bin/ctest
+strip is /nix/store/hbmjbqjmsscaz9mdfm32jrcxasxfihnv-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/75zivx8bgsx4bswrwmir2jia9sj0abrn-cmake-3.12.1/bin
+patching script interpreter paths in /nix/store/75zivx8bgsx4bswrwmir2jia9sj0abrn-cmake-3.12.1
+/nix/store/75zivx8bgsx4bswrwmir2jia9sj0abrn-cmake-3.12.1/share/cmake-3.12/Modules/CPack.STGZ_Header.sh.in: interpreter directive changed from "/bin/sh" to "/nix/store/750jszvdpbf57na1kpmh1dkpw0xah706-bash-4.4-p23/bin/sh"
+/nix/store/75zivx8bgsx4bswrwmir2jia9sj0abrn-cmake-3.12.1/share/cmake-3.12/Modules/Squish4RunTestCase.sh: interpreter directive changed from "/bin/sh" to "/nix/store/750jszvdpbf57na1kpmh1dkpw0xah706-bash-4.4-p23/bin/sh"
+/nix/store/75zivx8bgsx4bswrwmir2jia9sj0abrn-cmake-3.12.1/share/cmake-3.12/Modules/SquishRunTestCase.sh: interpreter directive changed from "/bin/sh" to "/nix/store/750jszvdpbf57na1kpmh1dkpw0xah706-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/75zivx8bgsx4bswrwmir2jia9sj0abrn-cmake-3.12.1...
 ```
