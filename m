@@ -1,65 +1,32 @@
-From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
+From: "borisbabic" <borisbabic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pgcli: 1.6.0 -> 1.10.3
-Date: Tue, 18 Sep 2018 11:09:13 +0000
-Message-ID: <46823.patch.56b59b250fce@nixpkgs.nixlore.dev>
-In-Reply-To: <46823@nixpkgs.nixlore.dev>
-References: <46823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.pre-commit: 1.10.4 -> 1.11.0
+Date: Tue, 18 Sep 2018 11:15:36 +0000
+Message-ID: <46824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46823/commits/56b59b250fce548c415a0557d7da7c2d089dc22d
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46824
+X-GitHub-Login: borisbabic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/database/pgcli/default.nix           | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/database/pgcli/default.nix b/pkgs/development/tools/database/pgcli/default.nix
-index 4ea3589476bd..2926946cd45a 100644
---- a/pkgs/development/tools/database/pgcli/default.nix
-+++ b/pkgs/development/tools/database/pgcli/default.nix
-@@ -2,13 +2,13 @@
- 
- pythonPackages.buildPythonApplication rec {
-   name = "pgcli-${version}";
--  version = "1.6.0";
-+  version = "1.10.3";
- 
-   src = fetchFromGitHub {
--    sha256 = "0f1zv4kwi2991pclf8chrhgjwf8jkqxdh5ndc9qx6igh56iyyncz";
--    rev = "v${version}";
--    repo = "pgcli";
-     owner = "dbcli";
-+    repo = "pgcli";
-+    rev = "v${version}";
-+    sha256 = "1qcbv2w036l0gc0li3jpa6amxzqmhv8d1q6wv4pfh0wvl17hqv9r";
-   };
- 
-   buildInputs = with pythonPackages; [ pytest mock ];
-@@ -18,15 +18,10 @@ pythonPackages.buildPythonApplication rec {
-   '';
- 
-   propagatedBuildInputs = with pythonPackages; [
--    click configobj humanize prompt_toolkit psycopg2
--    pygments sqlparse pgspecial setproctitle
-+    cli-helpers click configobj humanize prompt_toolkit psycopg2
-+    pygments sqlparse pgspecial setproctitle keyring
-   ];
- 
--  postPatch = ''
--    substituteInPlace setup.py --replace "==" ">="
--    rm tests/test_rowlimit.py
--  '';
--
-   meta = with lib; {
-     description = "Command-line interface for PostgreSQL";
-     longDescription = ''
-@@ -35,5 +30,6 @@ pythonPackages.buildPythonApplication rec {
-     '';
-     homepage = https://pgcli.com;
-     license = licenses.bsd3;
-+    maintainers = with maintainers; [ dywedir ];
-   };
- }
+Update pre-commit to the latest version. [changelog](https://github.com/pre-commit/pre-commit/blob/master/CHANGELOG.md)
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46824
+base-commit: ffaaac7f94c523b22dee5a6348618dc4c3eec23c
