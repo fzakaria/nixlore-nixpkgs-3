@@ -1,17 +1,36 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "adamtulinius" <adamtulinius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome3 not found when upgrading from 18.03 to 18.09
-Date: Tue, 18 Sep 2018 10:25:38 +0000
-Message-ID: <46818.c422339955@nixpkgs.nixlore.dev>
-In-Reply-To: <46818@nixpkgs.nixlore.dev>
-References: <46818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coreclr: update homepage
+Date: Tue, 18 Sep 2018 10:48:04 +0000
+Message-ID: <46821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46818#issuecomment-422339955
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46821
+X-GitHub-Login: adamtulinius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a warning (trace) not an error, but that's obviously not very clear (my bad), so installing and then running gnome should work fine. Introduced in this PR https://github.com/NixOS/nixpkgs/pull/43992 where we've moved away from making a custom session file in favor of using what upstream offers.
+Repology reports the current homepage down for more than a month. Link to the GitHub repo instead.
 
-@jtojnar suggests a fix to eliminate the warning [here](https://github.com/NixOS/nixpkgs/pull/43992#commitcomment-30087235) which we should probably do (and backport to 18.09).
+###### Motivation for this change
+
+Current homepage is 404'ing
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46821
+base-commit: 83d89edc6eaff506e42e099fa4cdf45d09e7ec5f
