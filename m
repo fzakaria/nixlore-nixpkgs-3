@@ -1,43 +1,59 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] misc pkgs: various cross fixes in preparation for darwin->linux
-Date: Tue, 18 Sep 2018 19:52:08 +0000
-Message-ID: <46857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mkDerivation: Make `separateDebugInfo` assertion lazier to match other assertions
+Date: Tue, 18 Sep 2018 19:52:09 +0000
+Message-ID: <46857.patch.2111e7b742aa@nixpkgs.nixlore.dev>
+In-Reply-To: <46857@nixpkgs.nixlore.dev>
+References: <46857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46857/commits/2111e7b742aa0121a7b3b14738811ad030a6c321
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Non-staging, and non-darwin-specific parts of #46534.
-
-By commit:
-
-1. Avoids silly assertion failures and makes for more consistency
-2. Makes native and cross musl alike get new `gnu-config` scripts.
-3. The static stage GCC shouldn't be built with a libc, other than weird windows bootstrapping.
-4. libmpx requires libc, and so should be built only in the second GCC. We didn't hit this with other cross because it's an x86-only library.
-
-Backport: #46858 46858.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is needed to access attributes of derivations on platforms where
+they cannot be built.
 ---
+ pkgs/development/libraries/glibc/default.nix | 3 +--
+ pkgs/stdenv/generic/make-derivation.nix      | 6 ++----
+ 2 files changed, 3 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46857
-base-commit: 5664e64a015354e8b5e3c0cc4e9e7fac0db5f3dc
+diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
+index c74c27598ee0..8b17ff9e5585 100644
+--- a/pkgs/development/libraries/glibc/default.nix
++++ b/pkgs/development/libraries/glibc/default.nix
+@@ -94,8 +94,7 @@ callPackage ./common.nix { inherit stdenv; } {
+       mv $bin/bin/getconf_ $bin/bin/getconf
+     '';
+ 
+-    # Hack to get around eval issue.
+-    separateDebugInfo = !stdenv.isDarwin;
++    separateDebugInfo = true;
+ 
+     meta.description = "The GNU C Library";
+   }
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index e1ce3200e8c9..c663c3743ed6 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -83,9 +83,7 @@ rec {
+       doCheck' = doCheck && stdenv.hostPlatform == stdenv.buildPlatform;
+       doInstallCheck' = doInstallCheck && stdenv.hostPlatform == stdenv.buildPlatform;
+ 
+-      outputs' =
+-        outputs ++
+-        (if separateDebugInfo then assert stdenv.hostPlatform.isLinux; [ "debug" ] else []);
++      outputs' = outputs ++ lib.optional separateDebugInfo "debug";
+ 
+       fixedOutputDrv = attrs ? outputHash;
+       noNonNativeDeps = builtins.length (depsBuildTarget ++ depsBuildTargetPropagated
+@@ -176,7 +174,7 @@ rec {
+         // {
+           # A hack to make `nix-env -qa` and `nix search` ignore broken packages.
+           # TODO(@oxij): remove this assert when something like NixOS/nix#1771 gets merged into nix.
+-          name = assert validity.handled; name + lib.optionalString
++          name = assert validity.handled && (separateDebugInfo -> stdenv.hostPlatform.isLinux); name + lib.optionalString
+             # Fixed-output derivations like source tarballs shouldn't get a host
+             # suffix. But we have some weird ones with run-time deps that are
+             # just used for their side-affects. Those might as well since the
