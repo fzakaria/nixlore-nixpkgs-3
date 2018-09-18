@@ -1,27 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lammps: update, hoomd-blue, dl_poly: init
-Date: Tue, 18 Sep 2018 16:54:31 +0000
-Message-ID: <46667.rc218512212@nixpkgs.nixlore.dev>
-In-Reply-To: <46667.r156467088@nixpkgs.nixlore.dev>
-References: <46667@nixpkgs.nixlore.dev> <46667.r156467088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-typing-booster: init at 2.1.1
+Date: Tue, 18 Sep 2018 16:55:06 +0000
+Message-ID: <46779.c422468884@nixpkgs.nixlore.dev>
+In-Reply-To: <46779@nixpkgs.nixlore.dev>
+References: <46779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46667#discussion_r218512212
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46779#issuecomment-422468884
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/molecular-dynamics/hoomd-blue/default.nix b/pkgs/applications/science/molecular-dynamics/hoomd-blue/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  propagatedBuildInputs = [ python numpy ]
-> +   ++ stdenv.lib.optionals (mpi != null) [ mpi4py ];
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  dontAddPrefix = true;
-> +  preConfigure = ''
-> +    cmakeFlagsArray=(
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46779&attempt_id=5caf66f9-a017-4b33-a661-54651dfc7c6f)
 
-There is a parameter, `cmakeFlags = [ ... ]`
+Attempted: ibus-engines.typing-booster
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/dx498490ylglb6jk5wpdiq6czq1c1cyv-ibus-typing-booster-2.1.1
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/dx498490ylglb6jk5wpdiq6czq1c1cyv-ibus-typing-booster-2.1.1/libexec  /nix/store/dx498490ylglb6jk5wpdiq6czq1c1cyv-ibus-typing-booster-2.1.1/bin
+patching script interpreter paths in /nix/store/dx498490ylglb6jk5wpdiq6czq1c1cyv-ibus-typing-booster-2.1.1
+/nix/store/dx498490ylglb6jk5wpdiq6czq1c1cyv-ibus-typing-booster-2.1.1/libexec/.ibus-engine-typing-booster-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
+/nix/store/dx498490ylglb6jk5wpdiq6czq1c1cyv-ibus-typing-booster-2.1.1/libexec/.ibus-setup-typing-booster-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
+/nix/store/dx498490ylglb6jk5wpdiq6czq1c1cyv-ibus-typing-booster-2.1.1/bin/.emoji-picker-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/dx498490ylglb6jk5wpdiq6czq1c1cyv-ibus-typing-booster-2.1.1...
+building '/nix/store/dfcr1bnzrhb2z4ga77hmkj147wb5j6ik-ibus-typing-booster-2.1.1-with-hunspell.drv'...
+/nix/store/yk0ba28q0brn2sn512h2haz1pjmcdwly-ibus-typing-booster-2.1.1-with-hunspell
+```
