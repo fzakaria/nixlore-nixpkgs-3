@@ -1,10 +1,10 @@
 From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `reboot` and `poweroff` don't work
-Date: Tue, 18 Sep 2018 11:54:53 +0000
-Message-ID: <46827@nixpkgs.nixlore.dev>
+Subject: GPG keeps asking for passphrase over and over
+Date: Tue, 18 Sep 2018 11:59:21 +0000
+Message-ID: <46828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46828
 X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,19 +13,26 @@ Content-Transfer-Encoding: 8bit
 ## Issue description
 After bumping my system from `6993f19098f121bb6ba2199896e5b9bcffd3cb9a` to `ad755cc59d4af394f35c0245d370a8a915696f65` this morning, several issues cropped up. This is one of them.
 
-```
-❯ poweroff
-Failed to set wall message, ignoring: Interactive authentication required.
-Failed to power off system via logind: Interactive authentication required.
-Failed to talk to init daemon.
-```
-
-If you're the only user on the system, polkit should give you some amount of root permissions, which allows for example to reboot or power the system down, for desktop user convenience. This worked before, and now doesn't.
+gpg-agent keeps asking to unlock my keys over and over instead of caching the unlock for the configured amount of time.
 
 ### Steps to reproduce
-Rebuild your system on `ad755cc59d4af394f35c0245d370a8a915696f65`, reboot, then try to `poweroff`.
+Rebuild your system on `ad755cc59d4af394f35c0245d370a8a915696f65`, then try to use gpg a few times to test passphrase cache.
+
+gpg-agent.conf
+```
+❯ cat ~/.gnupg/gpg-agent.conf
+default-cache-ttl 86400
+default-cache-ttl-ssh 86400
+max-cache-ttl 86400
+max-cache-ttl-ssh 86400
+write-env-file
+enable-ssh-support
+no-grab
+display :0
+```
 
 ## Technical details
+
 ```
 ❯ nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
@@ -39,4 +46,4 @@ Rebuild your system on `ad755cc59d4af394f35c0245d370a8a915696f65`, reboot, then 
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/46827
+GitHub: https://github.com/NixOS/nixpkgs/issues/46828
