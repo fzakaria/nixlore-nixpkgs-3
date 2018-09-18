@@ -1,31 +1,33 @@
-From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cabal-install: use newer version of Cabal library
-Date: Tue, 18 Sep 2018 11:05:39 +0000
-Message-ID: <46822.patch.a3dd77c6293f@nixpkgs.nixlore.dev>
-In-Reply-To: <46822@nixpkgs.nixlore.dev>
-References: <46822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pgcli: 1.6.0 -> 1.10.3, pythonPackages.pgspecial: 1.8.0 -> 1.11.2
+Date: Tue, 18 Sep 2018 11:09:11 +0000
+Message-ID: <46823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46822/commits/a3dd77c6293fef0f394a22a4c8798a46324a13af
-X-GitHub-Login: mdorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46823
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+[pgcli/changelog](https://github.com/dbcli/pgcli/blob/master/changelog.rst)
+[pgspecial/changelog](https://github.com/dbcli/pgspecial/blob/master/changelog.rst)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 2f89623ecdeb..420d6f8683f1 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -33,7 +33,7 @@ self: super: {
-   unbuildable = throw "package depends on meta package 'unbuildable'";
- 
-   # Use the latest version of the Cabal library.
--  cabal-install = super.cabal-install.overrideScope (self: super: { Cabal = self.Cabal_2_2_0_1; });
-+  cabal-install = super.cabal-install.overrideScope (self: super: { Cabal = self.Cabal_2_4_0_1; });
- 
-   # The test suite depends on old versions of tasty and QuickCheck.
-   hackage-security = dontCheck super.hackage-security;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46823
+base-commit: ffaaac7f94c523b22dee5a6348618dc4c3eec23c
