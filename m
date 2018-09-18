@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.JuicyPixels: re-enable Haddock
-Date: Tue, 18 Sep 2018 15:10:08 +0000
-Message-ID: <46837.c422432980@nixpkgs.nixlore.dev>
+Date: Tue, 18 Sep 2018 15:10:53 +0000
+Message-ID: <46837.c422433344@nixpkgs.nixlore.dev>
 In-Reply-To: <46837@nixpkgs.nixlore.dev>
 References: <46837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46837#issuecomment-422432980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46837#issuecomment-422433344
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46837&attempt_id=c5626d15-d898-4883-b9bd-d856da8dbeca)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46837&attempt_id=5a891cab-d569-4898-a017-390db256de14)
 
 Attempted: haskellPackages.JuicyPixels
 
 Partial log (click to expand)
 ```
-checking whether we are using the GNU C compiler... yes
-checking whether /nix/store/2gdwhdzhy4iwkp7fh8v6gy6nxj1zi9pv-clang-wrapper-5.0.2/bin/cc accepts -g... yes
-checking for /nix/store/2gdwhdzhy4iwkp7fh8v6gy6nxj1zi9pv-clang-wrapper-5.0.2/bin/cc option to accept ISO C89... none needed
-building of '/nix/store/46rw2p73p964nspa3w3hxl0h1wk72m51-ghc-8.4.3.drv' timed out after 1800 seconds
-cannot build derivation '/nix/store/rlnbmqlfsk22cgj3h9k8f9jz4rv1fg0y-hscolour-1.24.4.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/lx9pm67d9yj4ir9sql2ya5bdpb3mlsj4-primitive-0.6.3.0.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/7x4l5wqpdk2fv2n29q91zw0y59d7pc1n-zlib-0.6.2.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/bwfskkw4cgzbj4jzywhcihmqam2nwn1z-vector-0.12.0.1.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/ckgf3h7ib7s1yymnglyzkv4wmk1x879f-JuicyPixels-3.2.9.5.drv': 5 dependencies couldn't be built
-error: build of '/nix/store/ckgf3h7ib7s1yymnglyzkv4wmk1x879f-JuicyPixels-3.2.9.5.drv' failed
+"inplace/bin/ghc-stage1" -hisuf p_hi -osuf  p_o -hcsuf p_hc -static -prof -eventlog  -H32m -O -Wall   -Iincludes -Iincludes/dist -Iincludes/dist-derivedconstants/header -Iincludes/dist-ghcconstants/header   -this-unit-id ghc-8.4.3 -hide-all-packages -i -icompiler/backpack -icompiler/basicTypes -icompiler/cmm -icompiler/codeGen -icompiler/coreSyn -icompiler/deSugar -icompiler/ghci -icompiler/hsSyn -icompiler/iface -icompiler/llvmGen -icompiler/main -icompiler/nativeGen -icompiler/parser -icompiler/prelude -icompiler/profiling -icompiler/rename -icompiler/simplCore -icompiler/simplStg -icompiler/specialise -icompiler/stgSyn -icompiler/stranal -icompiler/typecheck -icompiler/types -icompiler/utils -icompiler/vectorise -icompiler/stage2/build -Icompiler/stage2/build -icompiler/stage2/build/./autogen -Icompiler/stage2/build/./autogen -Icompiler/. -Icompiler/parser -Icompiler/utils -Icompiler/../rts/dist/build -Icompiler/stage2 -Icompiler/stage2/build/. -Icompiler/stage2/build/parser -Icompiler/stage2/build/utils -Icompiler/stage2/build/../rts/dist/build -Icompiler/stage2/build/stage2   -optP-DGHCI -optP-include -optPcompiler/stage2/build/./autogen/cabal_macros.h -package-id base-4.11.1.0 -package-id deepseq-1.4.3.0 -package-id directory-1.3.1.5 -package-id process-1.6.3.0 -package-id bytestring-0.10.8.2 -package-id binary-0.8.5.1 -package-id time-1.8.0.2 -package-id containers-0.5.11.0 -package-id array-0.5.2.0 -package-id filepath-1.4.2 -package-id template-haskell-2.13.0.0 -package-id hpc-0.6.0.3 -package-id transformers-0.5.5.0 -package-id ghc-boot-8.4.3 -package-id ghc-boot-th-8.4.3 -package-id ghci-8.4.3 -package-id unix-2.7.2.2 -package-id terminfo-0.4.1.1 -Wall -Wno-name-shadowing -Wnoncanonical-monad-instances -Wnoncanonical-monadfail-instances -Wnoncanonical-monoid-instances -this-unit-id ghc -XHaskell2010 -XNoImplicitPrelude -optc-DTHREADED_RTS -DGHCI_TABLES_NEXT_TO_CODE -DSTAGE=2 -Rghc-timing -O2 -Wcpp-undef  -no-user-package-db -rtsopts       -Wnoncanonical-monad-instances  -odir compiler/stage2/build -hidir compiler/stage2/build -stubdir compiler/stage2/build    -c compiler/prelude/KnownUniques.hs -o compiler/stage2/build/KnownUniques.p_o -dyno compiler/stage2/build/KnownUniques.dyn_o
+<<ghc: 354170888 bytes, 58 GCs, 9277005/27007544 avg/max bytes residency (6 samples), 57M in use, 0.000 INIT (0.000 elapsed), 0.300 MUT (0.559 elapsed), 0.196 GC (0.217 elapsed) :ghc>>
+"inplace/bin/ghc-stage1" -hisuf p_hi -osuf  p_o -hcsuf p_hc -static -prof -eventlog  -H32m -O -Wall   -Iincludes -Iincludes/dist -Iincludes/dist-derivedconstants/header -Iincludes/dist-ghcconstants/header   -this-unit-id ghc-8.4.3 -hide-all-packages -i -icompiler/backpack -icompiler/basicTypes -icompiler/cmm -icompiler/codeGen -icompiler/coreSyn -icompiler/deSugar -icompiler/ghci -icompiler/hsSyn -icompiler/iface -icompiler/llvmGen -icompiler/main -icompiler/nativeGen -icompiler/parser -icompiler/prelude -icompiler/profiling -icompiler/rename -icompiler/simplCore -icompiler/simplStg -icompiler/specialise -icompiler/stgSyn -icompiler/stranal -icompiler/typecheck -icompiler/types -icompiler/utils -icompiler/vectorise -icompiler/stage2/build -Icompiler/stage2/build -icompiler/stage2/build/./autogen -Icompiler/stage2/build/./autogen -Icompiler/. -Icompiler/parser -Icompiler/utils -Icompiler/../rts/dist/build -Icompiler/stage2 -Icompiler/stage2/build/. -Icompiler/stage2/build/parser -Icompiler/stage2/build/utils -Icompiler/stage2/build/../rts/dist/build -Icompiler/stage2/build/stage2   -optP-DGHCI -optP-include -optPcompiler/stage2/build/./autogen/cabal_macros.h -package-id base-4.11.1.0 -package-id deepseq-1.4.3.0 -package-id directory-1.3.1.5 -package-id process-1.6.3.0 -package-id bytestring-0.10.8.2 -package-id binary-0.8.5.1 -package-id time-1.8.0.2 -package-id containers-0.5.11.0 -package-id array-0.5.2.0 -package-id filepath-1.4.2 -package-id template-haskell-2.13.0.0 -package-id hpc-0.6.0.3 -package-id transformers-0.5.5.0 -package-id ghc-boot-8.4.3 -package-id ghc-boot-th-8.4.3 -package-id ghci-8.4.3 -package-id unix-2.7.2.2 -package-id terminfo-0.4.1.1 -Wall -Wno-name-shadowing -Wnoncanonical-monad-instances -Wnoncanonical-monadfail-instances -Wnoncanonical-monoid-instances -this-unit-id ghc -XHaskell2010 -XNoImplicitPrelude -optc-DTHREADED_RTS -DGHCI_TABLES_NEXT_TO_CODE -DSTAGE=2 -Rghc-timing -O2 -Wcpp-undef  -no-user-package-db -rtsopts       -Wnoncanonical-monad-instances  -odir compiler/stage2/build -hidir compiler/stage2/build -stubdir compiler/stage2/build    -c compiler/vectorise/Vectorise/Builtins/Base.hs -o compiler/stage2/build/Vectorise/Builtins/Base.p_o -dyno compiler/stage2/build/Vectorise/Builtins/Base.dyn_o
+building of '/nix/store/v1xad1vxwicn2p30071ykqm1lp9xiskx-ghc-8.4.3.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/nlxvlmyl21ir14izjmg9ikddanzkqlc7-hscolour-1.24.4.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/yra49ibxwkhrs72bvp0img73yz39qacj-primitive-0.6.3.0.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/2rsy9x6zwkssk3kygzgmidf5cmsng4lx-zlib-0.6.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/apmh28xmi0p83linhl1xylyx52bwjdvl-vector-0.12.0.1.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/5hml110ij8wx1j5yn8nhpnafvyb45svl-JuicyPixels-3.2.9.5.drv': 5 dependencies couldn't be built
+error: build of '/nix/store/5hml110ij8wx1j5yn8nhpnafvyb45svl-JuicyPixels-3.2.9.5.drv' failed
 ```
