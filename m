@@ -1,19 +1,19 @@
 From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/weechat: add module
-Date: Tue, 18 Sep 2018 02:36:54 +0000
-Message-ID: <45728.c422234248@nixpkgs.nixlore.dev>
-In-Reply-To: <45728@nixpkgs.nixlore.dev>
-References: <45728@nixpkgs.nixlore.dev>
+Subject: Re: 18.09 Zero Hydra Failures
+Date: Tue, 18 Sep 2018 03:02:32 +0000
+Message-ID: <45960.c422238276@nixpkgs.nixlore.dev>
+In-Reply-To: <45960@nixpkgs.nixlore.dev>
+References: <45960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45728#issuecomment-422234248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45960#issuecomment-422238276
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I meant to reply earlier.
+Uh, on this day, aarch64 has fewer failures than darwin. Quite the reversal!
 
-I must have misread that it was changing an existing module. Probably by relying on the description "removing [...] adding support for [...]" instead of looking at the actual code.
+ * https://gist.github.com/samueldr/1f72153364a36d0e6c3cc71118514f15
 
-In that case it is a fine candidate for a backport I guess.
+Though, it looks like a good deal of the new failures [come from texlive](https://hydra.nixos.org/build/81053973).
