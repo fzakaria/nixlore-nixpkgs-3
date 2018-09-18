@@ -1,68 +1,32 @@
-From: "Raitis Veinbahs" <veinbahs+nixpkgs@gmail.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] link-grammar: init at 5.5.1
-Date: Tue, 18 Sep 2018 20:28:42 +0000
-Message-ID: <46863.patch.62c4a16ff1e2@nixpkgs.nixlore.dev>
-In-Reply-To: <46863@nixpkgs.nixlore.dev>
-References: <46863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] terraform: update all providers and move nixos provider under terraform.withPlugins
+Date: Tue, 18 Sep 2018 20:29:33 +0000
+Message-ID: <46864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46863/commits/62c4a16ff1e271f7d3613c1b7e23c9c9478e9568
-X-GitHub-Login: siers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46864
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/link-grammar/default.nix | 29 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/tools/text/link-grammar/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/text/link-grammar/default.nix b/pkgs/tools/text/link-grammar/default.nix
-new file mode 100644
-index 000000000000..294aa1576801
---- /dev/null
-+++ b/pkgs/tools/text/link-grammar/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchurl, pkgconfig, python3, sqlite, libedit, zlib }:
-+
-+stdenv.mkDerivation rec {
-+  name = "${pname}-${version}";
-+  version = "5.5.1";
-+  pname = "link-grammar";
-+
-+  outputs = [ "bin" "out" "dev" "man" ];
-+
-+  src = fetchurl {
-+    url = "http://www.abisource.com/downloads/${pname}/${version}/${name}.tar.gz";
-+    sha256 = "1x8kj1yr3b7b6qrvc5b8mm90ff3m4qdbdqplvzii2xlkpvik92ff";
-+  };
-+
-+  nativeBuildInputs = [ pkgconfig python3 ];
-+  buildInputs = [ sqlite libedit zlib ];
-+
-+  configureFlags = [
-+    "--disable-java-bindings"
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A Grammar Checking library";
-+    homepage = https://www.abisource.com/projects/link-grammar/;
-+    license = licenses.lgpl21;
-+    maintainers = with maintainers; [ jtojnar ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0b995e561f2d..718f23928daf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1421,6 +1421,8 @@ with pkgs;
- 
-   libxnd = callPackage ../development/libraries/libxnd { };
- 
-+  link-grammar = callPackage ../tools/text/link-grammar { };
-+
-   loadwatch = callPackage ../tools/system/loadwatch { };
- 
-   loccount = callPackage ../development/tools/misc/loccount { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46864
+base-commit: 4927a248b57efbebac03c1a21f904e281d0b95ed
