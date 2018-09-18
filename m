@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: Adds patch for missing synctex header. (Fixes zathura build)
-Date: Tue, 18 Sep 2018 16:24:33 +0000
-Message-ID: <46376.c422459114@nixpkgs.nixlore.dev>
-In-Reply-To: <46376@nixpkgs.nixlore.dev>
-References: <46376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cstore_fdw: 1.6.1 -> 1.6.2
+Date: Tue, 18 Sep 2018 16:26:09 +0000
+Message-ID: <46291.merged.1537287969@nixpkgs.nixlore.dev>
+In-Reply-To: <46291@nixpkgs.nixlore.dev>
+References: <46291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46376#issuecomment-422459114
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46291
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still doesn't fix zathura, but that looks unrelated, it definitely fixes the missing synctex header.
+Merged into master as 9064d9db001472e544536daf5ef7381ff4913d82.
