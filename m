@@ -1,33 +1,30 @@
-From: "adamtulinius" <adamtulinius@users.noreply.github.com>
+From: "Adam Finn Tulinius" <mail@adamtulinius.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.gmpy: update homepage
-Date: Tue, 18 Sep 2018 12:25:59 +0000
-Message-ID: <46829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.gmpy: update homepage
+Date: Tue, 18 Sep 2018 12:26:00 +0000
+Message-ID: <46829.patch.74d1f4c20b8a@nixpkgs.nixlore.dev>
+In-Reply-To: <46829@nixpkgs.nixlore.dev>
+References: <46829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46829/commits/74d1f4c20b8aec44da2e57d5ce85393314876bf5
 X-GitHub-Login: adamtulinius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
- Project moved to GitHub
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/gmpy/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46829
-base-commit: efeea06ca1dc03023b5bc46d9051adfc22ce0d4f
+diff --git a/pkgs/development/python-modules/gmpy/default.nix b/pkgs/development/python-modules/gmpy/default.nix
+index 81af4b5e5501..73f1175e0bd6 100644
+--- a/pkgs/development/python-modules/gmpy/default.nix
++++ b/pkgs/development/python-modules/gmpy/default.nix
+@@ -19,6 +19,6 @@ buildPythonPackage {
+ 
+   meta = {
+     description = "GMP or MPIR interface to Python 2.4+ and 3.x";
+-    homepage = http://code.google.com/p/gmpy/;
++    homepage = https://github.com/aleaxit/gmpy/;
+   };
+ }
