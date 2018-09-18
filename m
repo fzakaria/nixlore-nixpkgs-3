@@ -1,27 +1,15 @@
 From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-appraise: init unstable at 2018-02-26
-Date: Tue, 18 Sep 2018 07:46:42 +0000
-Message-ID: <46781.rc218328571@nixpkgs.nixlore.dev>
-In-Reply-To: <46781.rc218327061@nixpkgs.nixlore.dev>
-References: <46781@nixpkgs.nixlore.dev> <46781.rc218327061@nixpkgs.nixlore.dev>
+Date: Tue, 18 Sep 2018 07:49:04 +0000
+Message-ID: <46781.c422291203@nixpkgs.nixlore.dev>
+In-Reply-To: <46781@nixpkgs.nixlore.dev>
+References: <46781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46781#discussion_r218328571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46781#issuecomment-422291203
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git-appraise/default.nix b/pkgs/applications/version-management/git-and-tools/git-appraise/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +buildGoPackage rec {
-> +  name = "git-appraise-unstable-${version}";
-> +  version = "2018-02-26";
-> +  rev = "2414523905939525559e4b2498c5597f86193b61";
-> +
-> +  goPackagePath = "github.com/google/git-appraise";
-> +
-> +  src = fetchgit {
-
-Not really, it's just how `go2nix` did it. I'll update :wink:
+@srhb updated :angel:
