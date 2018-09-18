@@ -1,15 +1,27 @@
-From: "jwoudenberg" <jwoudenberg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ansible fails to run in `nix-shell`, when other package (`yq`) is also a dependency.
-Date: Tue, 18 Sep 2018 08:21:28 +0000
-Message-ID: <46789.c422301488@nixpkgs.nixlore.dev>
-In-Reply-To: <46789@nixpkgs.nixlore.dev>
-References: <46789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openspin: init at 2018-10-02
+Date: Tue, 18 Sep 2018 08:25:29 +0000
+Message-ID: <46753.rc218339228@nixpkgs.nixlore.dev>
+In-Reply-To: <46753.patch.19e7ae0fac34@nixpkgs.nixlore.dev>
+References: <46753@nixpkgs.nixlore.dev> <46753.patch.19e7ae0fac34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46789#issuecomment-422301488
-X-GitHub-Login: jwoudenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46753#discussion_r218339228
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the workaround!
+> diff --git a/pkgs/development/compilers/openspin/default.nix b/pkgs/development/compilers/openspin/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Compiler for SPIN/PASM languages for Parallax Propeller MCU";
+> +    longDescription = ''
+> +      Compiler for SPIN/PASM languages for Parallax Propeller MCU.
+> +    '';
+> +    homepage = "https://github.com/parallaxinc/OpenSpin";
+
+Simple URLs do not need to be quoted.
