@@ -1,15 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo: 1.8.25 -> 1.8.25p1 (bugfix for systems w/o ppoll)
-Date: Tue, 18 Sep 2018 23:39:42 +0000
-Message-ID: <46682.c422594837@nixpkgs.nixlore.dev>
-In-Reply-To: <46682@nixpkgs.nixlore.dev>
-References: <46682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rhash: 2018-02-05 -> 1.3.6
+Date: Tue, 18 Sep 2018 23:40:45 +0000
+Message-ID: <46869.merged.1537314045@nixpkgs.nixlore.dev>
+In-Reply-To: <46869@nixpkgs.nixlore.dev>
+References: <46869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46682#issuecomment-422594837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46869
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Master is still on 1.8.24, the update to 1.8.25 is in staging for whatever reason (not even staging-next yet). We could revert it on staging and do 1.8.24 -> 1.8.25p1 on master instead.
+Merged into staging as 3a13d6b027e153c1bee23bde16df6b6f1fa2f47f.
