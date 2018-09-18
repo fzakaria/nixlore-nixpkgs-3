@@ -1,27 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lollypop-portal: add python3
-Date: Tue, 18 Sep 2018 18:42:41 +0000
-Message-ID: <46849.rc218549620@nixpkgs.nixlore.dev>
-In-Reply-To: <46849.rc218548889@nixpkgs.nixlore.dev>
-References: <46849@nixpkgs.nixlore.dev> <46849.rc218548889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/activation: Switch from bash to sh to avoid reading users bash config
+Date: Tue, 18 Sep 2018 18:53:57 +0000
+Message-ID: <46851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46849#discussion_r218549620
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46851
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/lollypop-portal/default.nix b/pkgs/misc/lollypop-portal/default.nix
-> @@ -19,42 +22,40 @@ stdenv.mkDerivation rec {
-> [...]
->      )
->    '';
->  
->    meta = with stdenv.lib; {
->      description = "DBus Service for Lollypop";
-> -    homepage = https://gitlab.gnome.org/gnumdk/lollypop-portal;
-> -    license = licenses.gpl3Plus;
-> +    homepage    = https://gitlab.gnome.org/gnumdk/lollypop-portal;
+###### Motivation for this change
+This fixes #46750. This should also work with non-POSIX shells like in #46042.
 
-Hah, not going to argue this again.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+cc @Ma27
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46851
+base-commit: 747450ef4927078376984947be2a2679699faa5b
