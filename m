@@ -1,74 +1,52 @@
 From: "Yury G. Kudryashov" <urkud@urkud.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python.pkgs.hypothesis: 3.66.2 -> 3.69.2
-Date: Tue, 18 Sep 2018 23:36:36 +0000
-Message-ID: <46875.patch.6b6f4c2836a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python.pkgs.cython: 0.28.3 -> 0.28.5
+Date: Tue, 18 Sep 2018 23:36:37 +0000
+Message-ID: <46875.patch.566ce68b06e2@nixpkgs.nixlore.dev>
 In-Reply-To: <46875@nixpkgs.nixlore.dev>
 References: <46875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46875/commits/6b6f4c2836a327d8ba70014faa72dbaa97b10863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46875/commits/566ce68b06e23f0a4d77f62069ecf673f462ff52
 X-GitHub-Login: urkud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also set checkPhase only if doCheck is true (may be, this trick should
-be moved to the buildPythonPackage function).
+Also fix test failure with Python 3.7
 ---
- .../python-modules/hypothesis/default.nix     | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/Cython/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
-index 5694ea92405c..f0b5e32992f2 100644
---- a/pkgs/development/python-modules/hypothesis/default.nix
-+++ b/pkgs/development/python-modules/hypothesis/default.nix
-@@ -2,14 +2,15 @@
- , isPy3k, attrs, coverage, enum34
- , doCheck ? true, pytest, pytest_xdist, flaky, mock
- }:
--buildPythonPackage rec {
-+
-+buildPythonPackage (rec {
-   # http://hypothesis.readthedocs.org/en/latest/packaging.html
+diff --git a/pkgs/development/python-modules/Cython/default.nix b/pkgs/development/python-modules/Cython/default.nix
+index de5eaea842b2..6c8c8f03bc6e 100644
+--- a/pkgs/development/python-modules/Cython/default.nix
++++ b/pkgs/development/python-modules/Cython/default.nix
+@@ -25,11 +25,11 @@ let
  
-   # Hypothesis has optional dependencies on the following libraries
-   # pytz fake_factory django numpy pytest
-   # If you need these, you can just add them to your environment.
+ in buildPythonPackage rec {
+   pname = "Cython";
+-  version = "0.28.3";
++  version = "0.28.5";
  
--  version = "3.66.2";
-+  version = "3.69.2";
-   pname = "hypothesis";
- 
-   # Use github tarballs that includes tests
-@@ -17,7 +18,7 @@ buildPythonPackage rec {
-     owner = "HypothesisWorks";
-     repo = "hypothesis-python";
-     rev = "hypothesis-python-${version}";
--    sha256 = "17ywbwa76z7f0pgash0003fvm25fsj7hxdrdiprdbv99y3i8bm88";
-+    sha256 = "08pg05s7866sd32d48n9m4rkl5h758dv2qjjkz1yjhn6djqpisnl";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1aae6d6e9858888144cea147eb5e677830f45faaff3d305d77378c3cba55f526";
++    sha256 = "b64575241f64f6ec005a4d4137339fb0ba5e156e826db2fdb5f458060d9979e0";
    };
  
-   postUnpack = "sourceRoot=$sourceRoot/hypothesis-python";
-@@ -27,14 +28,17 @@ buildPythonPackage rec {
-   checkInputs = [ pytest pytest_xdist flaky mock ];
-   inherit doCheck;
+   nativeBuildInputs = [
+@@ -51,11 +51,10 @@ in buildPythonPackage rec {
+   doCheck = !stdenv.isDarwin;
  
--  checkPhase = ''
--    rm tox.ini # This file changes how py.test runs and breaks it
--    py.test tests/cover
--  '';
--
-   meta = with lib; {
-     description = "A Python library for property based testing";
-     homepage = https://github.com/HypothesisWorks/hypothesis;
-     license = licenses.mpl20;
-   };
- }
-+//
-+# We use this trick to avoid rebuilding py.test, if only checkPhase was changed.
-+(if doCheck then {
-+  checkPhase = ''
-+    rm tox.ini # This file changes how py.test runs and breaks it
-+    py.test tests/cover
-+  '';
-+} else {}))
+   patches = [
+-    # The following is in GitHub in 0.28.3 but not in the `sdist`.
+-    # https://github.com/cython/cython/issues/2319
+     (fetchpatch {
+-      url = https://github.com/cython/cython/commit/c485b1b77264c3c75d090a3c526de24966830d42.patch;
+-      sha256 = "1p6jj9rb097kqvhs5j5127sj5zy18l7x9v0p478cjyzh41khh9r0";
++      name = "Cython-fix-test-py3.7.patch";
++      url = https://github.com/cython/cython/commit/eae37760bfbe19e7469aa41269480b84ce12b6cd.patch;
++      sha256 = "0irk53psrs05kzzlvbfv7s3q02x5lsnk5qrv0zd1ra3mw2sfyym6";
+     })
+   ];
+ 
