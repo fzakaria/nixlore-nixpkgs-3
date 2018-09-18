@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-json-exporter: 2016-09-13 -> 2017-10-06, add bool support
-Date: Tue, 18 Sep 2018 16:21:02 +0000
-Message-ID: <46835.merged.1537287662@nixpkgs.nixlore.dev>
-In-Reply-To: <46835@nixpkgs.nixlore.dev>
-References: <46835@nixpkgs.nixlore.dev>
+Subject: Re: `javax.smartcardio` in zulu broken due to hardcoded libpcsclite.so path
+Date: Tue, 18 Sep 2018 16:27:18 +0000
+Message-ID: <46840.c422460011@nixpkgs.nixlore.dev>
+In-Reply-To: <46840@nixpkgs.nixlore.dev>
+References: <46840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46835
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46840#issuecomment-422460011
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b59cd2bc175015bd770c6ed3665acbd8dac9e82d.
+`patchelf` won't work, as that's Java bytecode within a `*.jar` file - looking into other possibilities you suggested, such as:
+- intercepting & diverting `stat()` and `open()` syscalls via a LD_PRELOAD hack
+- simply using `LD_LIBRARY_PATH` to point to the correct path (unlikely to work, as it seems it only tests for those hardcoded paths)
