@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] misc pkgs: various cross fixes in preparation for darwin->linux for 18.09
-Date: Tue, 18 Sep 2018 20:18:25 +0000
-Message-ID: <46858.c422537628@nixpkgs.nixlore.dev>
-In-Reply-To: <46858@nixpkgs.nixlore.dev>
-References: <46858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] misc pkgs: various cross fixes in preparation for darwin->linux
+Date: Tue, 18 Sep 2018 20:18:33 +0000
+Message-ID: <46857.c422537681@nixpkgs.nixlore.dev>
+In-Reply-To: <46857@nixpkgs.nixlore.dev>
+References: <46857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46858#issuecomment-422537628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46857#issuecomment-422537681
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46858&attempt_id=98267259-ceda-4b99-aab3-a008a27b6e32)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46857&attempt_id=f0edb4c6-cbda-4c42-9984-427497513121)
 
 Attempted: gcc
 
