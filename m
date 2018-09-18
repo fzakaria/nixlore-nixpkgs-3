@@ -1,32 +1,33 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/activation: Switch from bash to sh to avoid reading users bash config
-Date: Tue, 18 Sep 2018 18:53:58 +0000
-Message-ID: <46851.patch.7aa0dbf4ac0b@nixpkgs.nixlore.dev>
-In-Reply-To: <46851@nixpkgs.nixlore.dev>
-References: <46851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] sqlite: 3.24.0 -> 3.25.3
+Date: Tue, 18 Sep 2018 19:00:36 +0000
+Message-ID: <46852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46851/commits/7aa0dbf4ac0b380ccb8a5d775a46b3f7d72042f5
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46852
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes #46750. This should also work with non-POSIX shells like in #46042.
----
- nixos/modules/system/activation/top-level.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+* https://sqlite.org/releaselog/3_25_3.html
+* https://sqlite.org/releaselog/3_25_2.html
+* https://sqlite.org/releaselog/3_25_1.html
+* https://sqlite.org/releaselog/3_25_0.html
 
-diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index 9797ef641e4f..254e9266e89e 100644
---- a/nixos/modules/system/activation/top-level.nix
-+++ b/nixos/modules/system/activation/top-level.nix
-@@ -115,7 +115,7 @@ let
- 
-       inherit (pkgs) utillinux coreutils;
-       systemd = config.systemd.package;
--      inherit (pkgs.stdenv) shell;
-+      shell = "${pkgs.bash}/bin/sh";
- 
-       inherit children;
-       kernelParams = config.boot.kernelParams;
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46852
+base-commit: d53c0a71ab877bc72ed5aa403b15c8fbb3450a34
