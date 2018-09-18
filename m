@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.18.0 -> 2.19.0
-Date: Tue, 18 Sep 2018 15:54:23 +0000
-Message-ID: <46723.merged.1537286063@nixpkgs.nixlore.dev>
-In-Reply-To: <46723@nixpkgs.nixlore.dev>
-References: <46723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-json-exporter: 2016-09-13 -> 2017-10-06, add bool support
+Date: Tue, 18 Sep 2018 16:21:02 +0000
+Message-ID: <46835.merged.1537287662@nixpkgs.nixlore.dev>
+In-Reply-To: <46835@nixpkgs.nixlore.dev>
+References: <46835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46723
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46835
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 50454ec5f17a2a1095de51907d0406eb6f8614dc.
+Merged into master as b59cd2bc175015bd770c6ed3665acbd8dac9e82d.
