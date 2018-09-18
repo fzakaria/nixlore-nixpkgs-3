@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "urkud" <urkud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] musl: apply other selected upstream fixes while rebuilding
-Date: Tue, 18 Sep 2018 23:53:30 +0000
-Message-ID: <46871.c422597567@nixpkgs.nixlore.dev>
-In-Reply-To: <46871@nixpkgs.nixlore.dev>
-References: <46871@nixpkgs.nixlore.dev>
+Subject: Re: XDG_RUNTIME_DIR is not set
+Date: Tue, 18 Sep 2018 23:53:48 +0000
+Message-ID: <46826.c422597621@nixpkgs.nixlore.dev>
+In-Reply-To: <46826@nixpkgs.nixlore.dev>
+References: <46826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46871#issuecomment-422597567
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46826#issuecomment-422597621
+X-GitHub-Login: urkud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46871&attempt_id=ef23b7c9-a372-4a8d-a9b1-1a4c4a4be55a)
-
-Attempted: nix
-
-Partial log (click to expand)
-```
-/nix/store/04a3khpnqisasd5pwwyqb3ck39ys2nxv-nix-2.1.1
-```
+After a `git pull`, I have no revision `ad755cc59d4af394f35c0245d370a8a915696f65`.
