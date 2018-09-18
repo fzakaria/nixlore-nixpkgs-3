@@ -1,57 +1,62 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] sqlite: 3.25.2 -> 3.25.3
-Date: Tue, 18 Sep 2018 19:00:40 +0000
-Message-ID: <46852.patch.6f0c65ee3f72@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pythonPackages.sqlalchemy: 1.2.12 -> 1.2.13
+Date: Tue, 18 Sep 2018 19:00:41 +0000
+Message-ID: <46852.patch.b8229dd2dc9d@nixpkgs.nixlore.dev>
 In-Reply-To: <46852@nixpkgs.nixlore.dev>
 References: <46852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46852/commits/6f0c65ee3f72cc4f1c3195610fc285a2ed441c0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46852/commits/b8229dd2dc9db325c31010112dabf06564c5eff4
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://sqlite.org/releaselog/3_25_3.html
 ---
- pkgs/development/libraries/sqlite/analyzer.nix | 4 ++--
- pkgs/development/libraries/sqlite/default.nix  | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/sqlalchemy/default.nix       | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/sqlite/analyzer.nix b/pkgs/development/libraries/sqlite/analyzer.nix
-index 4f8203523c4b..f3d69f094447 100644
---- a/pkgs/development/libraries/sqlite/analyzer.nix
-+++ b/pkgs/development/libraries/sqlite/analyzer.nix
-@@ -6,11 +6,11 @@ in
+diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
+index e1c576f94276..c0cca3562f77 100644
+--- a/pkgs/development/python-modules/sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , fetchPypi
++, fetchpatch
+ , buildPythonPackage
+ , pytest
+ , mock
+@@ -9,13 +10,23 @@
  
- stdenv.mkDerivation rec {
-   name = "sqlite-analyzer-${version}";
--  version = "3.25.2";
-+  version = "3.25.3";
+ buildPythonPackage rec {
+   pname = "SQLAlchemy";
+-  version = "1.2.12";
++  version = "1.2.13";
  
-   src = assert version == sqlite.version; fetchurl {
-     url = "https://sqlite.org/2018/sqlite-src-${archiveVersion version}.zip";
--    sha256 = "0n7lzp671x1xz6fx138xa1jhi4vfwib3awaxac5skw6fv9q61940";
-+    sha256 = "08b4fs9mrah5gxl1865smlqs2ba6g7k7d6pfa084i6d78342p4n7";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "c5951d9ef1d5404ed04bae5a16b60a0779087378928f997a294d1229c6ca4d3e";
++    sha256 = "84412de3794acee05630e7788f25e80e81f78eb4837e7b71d0499129f660486a";
    };
  
-   nativeBuildInputs = [ unzip ];
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index 74d8310777d1..c98164ae63b8 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -10,12 +10,12 @@ in
- 
- stdenv.mkDerivation rec {
-   name = "sqlite-${version}";
--  version = "3.25.2";
-+  version = "3.25.3";
- 
-   # NB! Make sure to update analyzer.nix src (in the same directory).
-   src = fetchurl {
-     url = "https://sqlite.org/2018/sqlite-autoconf-${archiveVersion version}.tar.gz";
--    sha256 = "109i1sfryghrdaynkqq9s9aq4347vy653bwkqwx4slix8a2196ns";
-+    sha256 = "1pgkja0d13qp5p79ik9kh9lm5y79cwyxwwfc80cr8a1rw5xzksq0";
++  patches = [
++    # fix for failing doc tests
++    # https://bitbucket.org/zzzeek/sqlalchemy/issues/4370/sqlite-325x-docs-tutorialrst-doctests-fail
++    (fetchpatch {
++      name = "doc-test-fixes.patch";
++      url = https://bitbucket.org/zzzeek/sqlalchemy/commits/63279a69e2b9277df5e97ace161fa3a1bb4f29cd/raw;
++      sha256 = "1x25aj5hqmgjdak4hllya0rf0srr937k1hwaxb24i9ban607hjri";
++    })
++  ];
++
+   checkInputs = [
+     pytest
+     mock
+@@ -32,4 +43,4 @@ buildPythonPackage rec {
+     description = "A Python SQL toolkit and Object Relational Mapper";
+     license = licenses.mit;
    };
- 
-   outputs = [ "bin" "dev" "out" ];
+-}
+\ No newline at end of file
++}
