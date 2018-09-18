@@ -1,40 +1,36 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] weechatScripts.weechat-matrix-bridge: don't export `olm.lua' as script
-Date: Tue, 18 Sep 2018 20:11:43 +0000
-Message-ID: <46861.patch.60a5f6f1eb9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] weechat: Add version and meta to `buildEnv` package
+Date: Tue, 18 Sep 2018 20:11:44 +0000
+Message-ID: <46861.patch.6175b4bc8eed@nixpkgs.nixlore.dev>
 In-Reply-To: <46861@nixpkgs.nixlore.dev>
 References: <46861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46861/commits/60a5f6f1eb9b91d26de4094e9c3bc247cdfeb44d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46861/commits/6175b4bc8eedeac0b518bbaffae6a6ff88f51df1
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Loading olm.lua as weechat script with `/script load olm.lua' causes
-errors like this:
-
-```
-/nix/store/43jbh7yxh8j4gjfzbvpd9clncah5dip1-weechat-matrix-bridge-2018-05-29/lib/ffi.so: undefined symbol: lua_tointeger
-```
-
-As `olm.lua' is loaded by `matrix.lua' it doesn't need to be included
-manually by the weechat configuration.
+Currently the output from `nix search` and similar tools are lacking
+important meta data
 ---
- .../irc/weechat/scripts/weechat-matrix-bridge/default.nix       | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/irc/weechat/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix-bridge/default.nix b/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix-bridge/default.nix
-index 1018e46ec625..d2960ae93a99 100644
---- a/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix-bridge/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix-bridge/default.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation {
-       --replace "__NIX_LIB_PATH__" "$out/lib/?.so"
-   '';
- 
--  passthru.scripts = [ "olm.lua" "matrix.lua" ];
-+  passthru.scripts = [ "matrix.lua" ];
- 
-   installPhase = ''
-     mkdir -p $out/{share,lib}
+diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
+index a9de275559db..bf5d06423142 100644
+--- a/pkgs/applications/networking/irc/weechat/default.nix
++++ b/pkgs/applications/networking/irc/weechat/default.nix
+@@ -145,9 +145,10 @@ in if configure == null then weechat else
+       unwrapped = weechat;
+     };
+   in buildEnv {
+-    name = "weechat-bin-env";
++    name = "weechat-bin-env-${weechat.version}";
+     paths = [
+       (mkWeechat "weechat")
+       (mkWeechat "weechat-headless")
+     ];
++    meta = weechat.meta;
+   }
