@@ -1,31 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arelle: fix build, use current python3
-Date: Tue, 18 Sep 2018 20:33:05 +0000
-Message-ID: <46862.c422543267@nixpkgs.nixlore.dev>
-In-Reply-To: <46862@nixpkgs.nixlore.dev>
-References: <46862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] misc pkgs: various cross fixes in preparation for darwin->linux
+Date: Tue, 18 Sep 2018 20:41:43 +0000
+Message-ID: <46857.c422546310@nixpkgs.nixlore.dev>
+In-Reply-To: <46857@nixpkgs.nixlore.dev>
+References: <46857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46862#issuecomment-422543267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46857#issuecomment-422546310
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46862&attempt_id=1acb68c9-5f9d-4b18-8909-647eff488260)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46857&attempt_id=1bc1d6f1-7cc3-456e-b341-9381888d075f)
 
-Attempted: arelle
+Attempted: gcc
 
 Partial log (click to expand)
 ```
-
-----------------------------------------------------------------------
-Ran 1 test in 0.001s
-
-FAILED (errors=1)
-Test failed: <unittest.runner.TextTestResult run=1 errors=1 failures=0>
-see log in c:\temp\testLog.txt
-error: Test failed: <unittest.runner.TextTestResult run=1 errors=1 failures=0>
-builder for '/nix/store/jg3im9im3l3fwg5svvqwcx3804i910y3-python3.6-arelle-2017-08-24-2017-08-24.drv' failed with exit code 1
-error: build of '/nix/store/jg3im9im3l3fwg5svvqwcx3804i910y3-python3.6-arelle-2017-08-24-2017-08-24.drv' failed
+/nix/store/iw94llkj05wgaz268mlzvgx8jkbi1ss0-gcc-wrapper-7.3.0
 ```
