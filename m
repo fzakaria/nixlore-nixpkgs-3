@@ -1,35 +1,33 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "adamtulinius" <adamtulinius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/release.nix: disable tests.ec2-config
-Date: Tue, 18 Sep 2018 12:27:40 +0000
-Message-ID: <46830.patch.2fa59656e9d8@nixpkgs.nixlore.dev>
-In-Reply-To: <46830@nixpkgs.nixlore.dev>
-References: <46830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.gmpy2: update homepage
+Date: Tue, 18 Sep 2018 12:30:06 +0000
+Message-ID: <46831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46830/commits/2fa59656e9d88e6d3cca7f4465e2ba3ca4d169b1
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46831
+X-GitHub-Login: adamtulinius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This test doesn't work in a sandbox and never succeeded on Hydra.
-It simulates an EC2 instance reconfiguring itself at runtime,
-which needs network access.
----
- nixos/release.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Project moved to GitHub
 
-diff --git a/nixos/release.nix b/nixos/release.nix
-index ee31564bcf74..d26aacb669aa 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -285,7 +285,8 @@ in rec {
-   tests.ecryptfs = callTest tests/ecryptfs.nix {};
-   tests.etcd = callTestOnMatchingSystems ["x86_64-linux"] tests/etcd.nix {};
-   tests.ec2-nixops = (callSubTestsOnMatchingSystems ["x86_64-linux"] tests/ec2.nix {}).boot-ec2-nixops or {};
--  tests.ec2-config = (callSubTestsOnMatchingSystems ["x86_64-linux"] tests/ec2.nix {}).boot-ec2-config or {};
-+  # ec2-config doesn't work in a sandbox as the simulated ec2 instance needs network access
-+  #tests.ec2-config = (callSubTestsOnMatchingSystems ["x86_64-linux"] tests/ec2.nix {}).boot-ec2-config or {};
-   tests.elk = callSubTestsOnMatchingSystems ["x86_64-linux"] tests/elk.nix {};
-   tests.env = callTest tests/env.nix {};
-   tests.ferm = callTest tests/ferm.nix {};
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46831
+base-commit: 96757b7181ee9e4e05f0cc1c71957475524d18ca
