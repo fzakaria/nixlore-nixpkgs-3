@@ -1,143 +1,93 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] terraform-provider-nixos: move the provider to the inside of terraform.withPlugins
-Date: Tue, 18 Sep 2018 20:29:35 +0000
-Message-ID: <46864.patch.ac1c2782a514@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] terraform: update-all: add support for parsing list of providers in providers.txt
+Date: Tue, 18 Sep 2018 20:29:36 +0000
+Message-ID: <46864.patch.edfb501de55f@nixpkgs.nixlore.dev>
 In-Reply-To: <46864@nixpkgs.nixlore.dev>
 References: <46864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46864/commits/ac1c2782a514e06153e004fd1259d3d0acf4317a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46864/commits/edfb501de55f2ce8e93c378b36d68336d3a9bf21
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../terraform-provider-nixos/default.nix      | 23 ------------
- .../cluster/terraform/providers/data.nix      |  7 ++++
- .../cluster/terraform/providers/update-all    | 37 +++++++++++--------
- pkgs/top-level/all-packages.nix               |  2 -
- 4 files changed, 29 insertions(+), 40 deletions(-)
- delete mode 100644 pkgs/applications/networking/cluster/terraform-provider-nixos/default.nix
+ .../cluster/terraform/providers/providers.txt | 13 +++++++
+ .../cluster/terraform/providers/update-all    | 35 ++++++++++++++-----
+ 2 files changed, 39 insertions(+), 9 deletions(-)
+ create mode 100644 pkgs/applications/networking/cluster/terraform/providers/providers.txt
 
-diff --git a/pkgs/applications/networking/cluster/terraform-provider-nixos/default.nix b/pkgs/applications/networking/cluster/terraform-provider-nixos/default.nix
-deleted file mode 100644
-index f4ad171c267e..000000000000
---- a/pkgs/applications/networking/cluster/terraform-provider-nixos/default.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{ stdenv, buildGoPackage, fetchFromGitHub }:
--buildGoPackage rec {
--  name = "terraform-provider-nixos-${version}";
--  version = "0.0.1";
--  goPackagePath = "github.com/tweag/terraform-provider-nixos";
--  src = fetchFromGitHub {
--    owner = "tweag";
--    repo = "terraform-provider-nixos";
--    sha256 = "00vz6qjq1pk39iqg4356b8g3c6slla9jifkv2knk46gc9q93q0lf";
--    rev = "v${version}";
--  };
--
--  # Terraform allow checking the provider versions, but this breaks
--  # if the versions are not provided via file paths.
--  postBuild = "mv go/bin/terraform-provider-nixos{,_v${version}}";
--
--  meta = with stdenv.lib; {
--    description = "Terraform plugin for outputting NixOS configuration files from Terraform resources.";
--    homepage = "https://github.com/tweag/terraform-provider-nixos";
--    license = licenses.mpl20;
--    maintainers = with maintainers; [ grahamc ];
--  };
--}
-diff --git a/pkgs/applications/networking/cluster/terraform/providers/data.nix b/pkgs/applications/networking/cluster/terraform/providers/data.nix
-index 9267ea9b6df9..508f0658354e 100644
---- a/pkgs/applications/networking/cluster/terraform/providers/data.nix
-+++ b/pkgs/applications/networking/cluster/terraform/providers/data.nix
-@@ -595,4 +595,11 @@
-       version = "1.8.1";
-       sha256  = "0y6n7mvv1f3jqsxlvf68iq85k69fj7a333203vkvc83dba84aqki";
-     };
-+  nixos =
-+    {
-+      owner   = "tweag";
-+      repo    = "terraform-provider-nixos";
-+      version = "0.0.1";
-+      sha256  = "00vz6qjq1pk39iqg4356b8g3c6slla9jifkv2knk46gc9q93q0lf";
-+    };
- }
+diff --git a/pkgs/applications/networking/cluster/terraform/providers/providers.txt b/pkgs/applications/networking/cluster/terraform/providers/providers.txt
+new file mode 100644
+index 000000000000..65ea39b7b722
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/terraform/providers/providers.txt
+@@ -0,0 +1,13 @@
++# lines starting with a # are comments
++
++# The accepted format (double escape all grep expresssions):
++#  <organisation>         [grep-expression] [grep-v-expression]  - include all repositories in the organisation.
++#                                                                   grep-expression:   filter repo matching the expression
++#                                                                   grep-v-expression: filter repo not matching the expression
++#  <organisation>/<repo>                                         - include only the named repository.
++
++# include all terraform-providers
++terraform-providers terraform-provider- terraform-provider-azure-classic\\|terraform-provider-scaffolding
++
++# include terraform-provider-nixos
++tweag/terraform-provider-nixos
 diff --git a/pkgs/applications/networking/cluster/terraform/providers/update-all b/pkgs/applications/networking/cluster/terraform/providers/update-all
-index 83cc989cf9a8..ac005c5f59e9 100755
+index ac005c5f59e9..2009d474db7b 100755
 --- a/pkgs/applications/networking/cluster/terraform/providers/update-all
 +++ b/pkgs/applications/networking/cluster/terraform/providers/update-all
-@@ -72,6 +72,21 @@ EOF
+@@ -4,7 +4,7 @@
+ #
+ # This scripts scans the github terraform-providers repo for new releases,
+ # generates the corresponding nix code and finally generates an index of
+-# all the providers.
++# all the providers given in ./providers.txt.
+ set -euo pipefail
  
- indent() { sed 's/^/    /'; }
- 
-+add_repo() {
-+  org="${1}"
-+  repo="${2}"
-+
-+  echo "*** $repo ***"
-+  name=$(echo "$repo" | cut -d - -f 3-)
-+  last_tag=$(get_repo_tags "$org" "$repo" | tail -1)
-+  last_tag_sha256=$(prefetch_github "$org" "$repo" "$last_tag")
-+
-+  {
-+    echo "  $name ="
-+    echo_entry "$org" "$repo" "$last_tag" "$last_tag_sha256" | indent
-+  } >> data.nix
-+}
-+
- ## Main ##
- 
- cd "$(dirname "$0")"
-@@ -89,29 +104,21 @@ HELP
-   exit 1
- fi
- 
--org=terraform-providers
--
--repos=$(get_org_repos "$org" | grep terraform-provider- | grep -v terraform-provider-scaffolding | grep -v terraform-provider-azure-classic | sort)
--
--# Get all the providers with index
--
- cat <<HEADER > data.nix
- # Generated with ./update-all
+ # the maximum number of attempts before giving up inside of GET and prefetch_github
+@@ -109,15 +109,32 @@ cat <<HEADER > data.nix
  {
  HEADER
  
-+# add all the repos under the terraform-providers organisation
-+org=terraform-providers
-+repos=$(get_org_repos "$org" | grep terraform-provider- | grep -v terraform-provider-scaffolding | grep -v terraform-provider-azure-classic | sort)
- for repo in $repos; do
--  echo "*** $repo ***"
--  name=$(echo "$repo" | cut -d - -f 3-)
--  last_tag=$(get_repo_tags "$org" "$repo" | tail -1)
--  last_tag_sha256=$(prefetch_github "$org" "$repo" "$last_tag")
--
--  {
--    echo "  $name ="
--    echo_entry "$org" "$repo" "$last_tag" "$last_tag_sha256" | indent
--  } >> data.nix
-+  add_repo "$org" "$repo"
- done
- 
-+# add the repos that live outside of terraform-providers
-+add_repo tweag terraform-provider-nixos
+-# add all the repos under the terraform-providers organisation
+-org=terraform-providers
+-repos=$(get_org_repos "$org" | grep terraform-provider- | grep -v terraform-provider-scaffolding | grep -v terraform-provider-azure-classic | sort)
+-for repo in $repos; do
+-  add_repo "$org" "$repo"
+-done
++while read line; do
++  IFS=' ' read -r -a fields <<< "$line"
++  if [[ "${#fields[@]}" -eq 0 ]]; then
++    continue
++  fi
 +
++  if [[ "${fields[0]}" = *"/"* ]]; then
++    org="$(echo "${fields[0]}" | cut -d/ -f1)"
++    repo="$(echo "${fields[0]}" | cut -d/ -f2)"
++    add_repo "${org}" "${repo}"
++  else
++    org="${fields[0]}"
++    repos=$(get_org_repos "$org")
++    if [[ "${#fields[@]}" -ge 2 ]] && [[ -n "${fields[1]}" ]]; then
++      repos="$( echo "${repos[@]}" | grep "${fields[1]}" )"
++    fi
++    if [[ "${#fields[@]}" -eq 3 ]] && [[ -n "${fields[2]}" ]]; then
++      repos="$( echo "${repos[@]}" | grep -v "${fields[2]}" )"
++    fi
++    repos="$( echo "${repos[@]}" | sort )"
+ 
+-# add the repos that live outside of terraform-providers
+-add_repo tweag terraform-provider-nixos
++    for repo in $repos; do
++      add_repo "$org" "$repo"
++    done
++  fi
++done < <(grep -v '^#\|^$' providers.txt)
+ 
  cat <<FOOTER >> data.nix
  }
- FOOTER
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0b995e561f2d..c9eac73f9b2e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22064,8 +22064,6 @@ with pkgs;
- 
-   terraform-inventory = callPackage ../applications/networking/cluster/terraform-inventory {};
- 
--  terraform-provider-nixos = callPackage ../applications/networking/cluster/terraform-provider-nixos {};
--
-   terraform-landscape = callPackage ../applications/networking/cluster/terraform-landscape {};
- 
-   terraform-provider-libvirt = callPackage ../applications/networking/cluster/terraform-provider-libvirt {};
