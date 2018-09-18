@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost: 5.1.0 -> 5.3.0
-Date: Tue, 18 Sep 2018 17:32:56 +0000
-Message-ID: <46843.c422481127@nixpkgs.nixlore.dev>
-In-Reply-To: <46843@nixpkgs.nixlore.dev>
-References: <46843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.ovito: init at 3.0.0
+Date: Tue, 18 Sep 2018 17:34:59 +0000
+Message-ID: <46846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46843#issuecomment-422481127
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46846
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46843&attempt_id=5a65ff2c-b4c0-490e-8706-8ce5cbfce624)
+###### Motivation for this change
 
-Attempted: mattermost
+ovito is a visualization package for visualizing molecules and doing quick analysis.
 
-Partial log (click to expand)
-```
-cannot find section .dynamic
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fzixdnf08cb81l18bb0064pnq1nvyll6-mattermost-server-5.3.0-bin/bin
-patching script interpreter paths in /nix/store/fzixdnf08cb81l18bb0064pnq1nvyll6-mattermost-server-5.3.0-bin
-checking for references to /build in /nix/store/fzixdnf08cb81l18bb0064pnq1nvyll6-mattermost-server-5.3.0-bin...
-cannot find section .dynamic
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-building '/nix/store/1692m89hajf831c5d98519bzx5dpxsql-mattermost-5.3.0.drv'...
-created 6 symlinks in user environment
-/nix/store/72frlmzgrvpvi5p70x7zkgby3k4yddag-mattermost-5.3.0
-```
+###### Things done
+
+pythonPackages.ovito: init at 3.0.0
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46846
+base-commit: 13892da3e76351e0a280fa390e8cb49b1b8b9265
