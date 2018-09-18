@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] misc pkgs: various cross fixes in preparation for darwin->linux for 18.09
-Date: Tue, 18 Sep 2018 20:06:51 +0000
-Message-ID: <46858.c422533235@nixpkgs.nixlore.dev>
-In-Reply-To: <46858@nixpkgs.nixlore.dev>
-References: <46858@nixpkgs.nixlore.dev>
+Subject: Re: Package LLVM 7
+Date: Tue, 18 Sep 2018 20:07:07 +0000
+Message-ID: <46805.c422533358@nixpkgs.nixlore.dev>
+In-Reply-To: <46805@nixpkgs.nixlore.dev>
+References: <46805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46858#issuecomment-422533235
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46805#issuecomment-422533358
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I guess if it's not a mass rebuild it's fine but otherwise it seems like there are always random issues with these kind of stdenv changes.
+I'm packaging up rc3 now, and even if hashes require rebuilding when final tarballs are posted the source is the same and so if we get things working with rc3 it'll be an easy transition.
