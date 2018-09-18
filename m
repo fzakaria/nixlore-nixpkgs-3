@@ -1,22 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] misc pkgs: various cross fixes in preparation for darwin->linux for 18.09
-Date: Tue, 18 Sep 2018 20:07:54 +0000
-Message-ID: <46858.c422533646@nixpkgs.nixlore.dev>
-In-Reply-To: <46858@nixpkgs.nixlore.dev>
-References: <46858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] misc pkgs: various cross fixes in preparation for darwin->linux
+Date: Tue, 18 Sep 2018 20:09:50 +0000
+Message-ID: <46857.rc218576816@nixpkgs.nixlore.dev>
+In-Reply-To: <46857.rc218575555@nixpkgs.nixlore.dev>
+References: <46857@nixpkgs.nixlore.dev> <46857.rc218575555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46858#issuecomment-422533646
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46857#discussion_r218576816
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46858&attempt_id=29ae27f6-808c-4f35-b78b-d19c3badb123)
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -176,7 +174,7 @@ rec {
+>          // {
+>            # A hack to make `nix-env -qa` and `nix search` ignore broken packages.
+>            # TODO(@oxij): remove this assert when something like NixOS/nix#1771 gets merged into nix.
+> -          name = assert validity.handled; name + lib.optionalString
+> +          name = assert (validity.handled && separateDebugInfo -> stdenv.hostPlatform.isLinux); name + lib.optionalString
 
-Attempted: gcc
-
-Partial log (click to expand)
-```
-/nix/store/pcrn3iq0i5s590mlp8v6m7jp1rn7h61r-gcc-wrapper-7.3.0
-```
+It just doesn't seem like a reason for a package to be "broken". Maybe replace ```separateDebugInfo``` references above with ```separateDebugInfo && stdenv.hostPlatform.isLinux```?
