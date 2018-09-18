@@ -1,27 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "akamaus" <akamaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gImageReader: init at 3.2.99 [rdy]
-Date: Tue, 18 Sep 2018 17:56:42 +0000
-Message-ID: <46844.rc218533894@nixpkgs.nixlore.dev>
-In-Reply-To: <46844.rc218521337@nixpkgs.nixlore.dev>
-References: <46844@nixpkgs.nixlore.dev> <46844.rc218521337@nixpkgs.nixlore.dev>
+Subject: Re: tensorflow-tensorboard-1.9.0 from master fails on start during locale setting
+Date: Tue, 18 Sep 2018 17:56:57 +0000
+Message-ID: <46641.closed.1537293417@nixpkgs.nixlore.dev>
+In-Reply-To: <46641@nixpkgs.nixlore.dev>
+References: <46641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46844#discussion_r218533894
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46641
+X-GitHub-Login: akamaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gImageReader/default.nix b/pkgs/applications/misc/gImageReader/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +    libjpeg
-> +    djvulibre
-> +    tesseract
-> +    poppler.dev
-> +  ] 
-> +  # Gtk specific packets
-> +  ++ [
-> +
-
-My bad it disappeared during cleaning
+Closed.
