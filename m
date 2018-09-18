@@ -1,16 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-typing-booster: init at 2.1.1
-Date: Tue, 18 Sep 2018 13:54:44 +0000
-Message-ID: <46779.c422402501@nixpkgs.nixlore.dev>
-In-Reply-To: <46779@nixpkgs.nixlore.dev>
-References: <46779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: Validate meta.outputsToInstall
+Date: Tue, 18 Sep 2018 14:00:52 +0000
+Message-ID: <46834.rc218444167@nixpkgs.nixlore.dev>
+In-Reply-To: <46834.rc218440630@nixpkgs.nixlore.dev>
+References: <46834@nixpkgs.nixlore.dev> <46834.rc218440630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46779#issuecomment-422402501
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46834#discussion_r218444167
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not entirely sure if this solution is preferable. The current solution provides a package that works out of the box and simply needs to be configured using `ibus-setup`.
-Now you'd have to install `hunspell` manually as well. Furthermore we need to add a hunspell module to link `/share/hunspell` to `/run/current-system/sw`.
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -125,6 +126,20 @@ let
+>  
+>        '';
+>  
+> +  remediate_outputs_to_unknown = attrs: let
+> +      expected_outputs = (attrs.meta or {}).outputsToInstall or [];
+
+Please use camelCase, i.e. `remediateOutputsToUnknown, `expectedOutputs`, and `brokenOutputs`.
