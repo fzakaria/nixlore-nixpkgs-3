@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.bjoern: init at 2.2.2
-Date: Tue, 18 Sep 2018 16:51:52 +0000
-Message-ID: <45557.merged.1537289512@nixpkgs.nixlore.dev>
-In-Reply-To: <45557@nixpkgs.nixlore.dev>
-References: <45557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/activation: fix activation script for non-POSIX shells (retry)
+Date: Tue, 18 Sep 2018 19:48:57 +0000
+Message-ID: <46042.c422526484@nixpkgs.nixlore.dev>
+In-Reply-To: <46042@nixpkgs.nixlore.dev>
+References: <46042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45557
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46042#issuecomment-422526484
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31554915a4b98143dba9c306d3c7cb5f817843aa.
+backported to 18.09: 4c4aff32
