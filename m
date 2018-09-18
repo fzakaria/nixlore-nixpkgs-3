@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openxpki: fix build, use current python3Packages
-Date: Tue, 18 Sep 2018 20:19:45 +0000
-Message-ID: <46860.c422538105@nixpkgs.nixlore.dev>
-In-Reply-To: <46860@nixpkgs.nixlore.dev>
-References: <46860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] misc pkgs: various cross fixes in preparation for darwin->linux
+Date: Tue, 18 Sep 2018 20:20:04 +0000
+Message-ID: <46857.rc218579956@nixpkgs.nixlore.dev>
+In-Reply-To: <46857.rc218575555@nixpkgs.nixlore.dev>
+References: <46857@nixpkgs.nixlore.dev> <46857.rc218575555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46860#issuecomment-422538105
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46857#discussion_r218579956
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46860&attempt_id=50d97c58-6f75-4f3a-bdad-988bdb76accb)
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -176,7 +174,7 @@ rec {
+>          // {
+>            # A hack to make `nix-env -qa` and `nix search` ignore broken packages.
+>            # TODO(@oxij): remove this assert when something like NixOS/nix#1771 gets merged into nix.
+> -          name = assert validity.handled; name + lib.optionalString
+> +          name = assert (validity.handled && separateDebugInfo -> stdenv.hostPlatform.isLinux); name + lib.optionalString
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: openxpki
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+2a28bc669124190e28f7d62663eee9ce31759bc8 is the origin of the assert, BTW.
