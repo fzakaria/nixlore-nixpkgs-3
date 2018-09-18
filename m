@@ -1,35 +1,33 @@
-From: "Taneb" <Taneb@users.noreply.github.com>
+From: "Nathan van Doorn" <nvd1234@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.JuicyPixels: re-enable Haddock
-Date: Tue, 18 Sep 2018 14:33:15 +0000
-Message-ID: <46837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.JuicyPixels: re-enable Haddock
+Date: Tue, 18 Sep 2018 14:33:16 +0000
+Message-ID: <46837.patch.d6dc56180b5d@nixpkgs.nixlore.dev>
+In-Reply-To: <46837@nixpkgs.nixlore.dev>
+References: <46837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46837/commits/d6dc56180b5d64cf6e12da10255b03358c661002
 X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This was made to avoid an issue which was fixed in ~`3.2.9.3`~ EDIT: `3.2.9.4`. The version currently in `nixpkgs 18.03` is `3.2.9.4`, which includes this fix.
-
-This was confusing us at work!
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This was made to avoid an issue which was fixed in `3.2.9.3`. The version currently in `nixpkgs 18.03` is `3.2.9.4`, which includes this fix.
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46837
-base-commit: 0a308534615dc3cbb37f3c9400323a9089083343
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 2f89623ecdeb..399bb21f6e62 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -933,9 +933,6 @@ self: super: {
+   # Jailbreak "graphviz >=2999.18.1 && <2999.20".
+   darcs = overrideCabal super.darcs (drv: { preConfigure = "sed -i -e 's/unix-compat .*,/unix-compat,/' -e 's/fgl .*,/fgl,/' -e 's/graphviz .*,/graphviz,/' darcs.cabal"; });
+ 
+-  # https://github.com/Twinside/Juicy.Pixels/issues/149
+-  JuicyPixels = dontHaddock super.JuicyPixels;
+-
+   # aarch64 and armv7l fixes.
+   happy = if (pkgs.stdenv.hostPlatform.isAarch32 || pkgs.stdenv.hostPlatform.isAarch64) then dontCheck super.happy else super.happy; # Similar to https://ghc.haskell.org/trac/ghc/ticket/13062
+   hashable = if (pkgs.stdenv.hostPlatform.isAarch32 || pkgs.stdenv.hostPlatform.isAarch64) then dontCheck super.hashable else super.hashable; # https://github.com/tibbe/hashable/issues/95
