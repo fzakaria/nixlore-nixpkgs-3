@@ -1,15 +1,22 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_error:_while_evaluating_the_attribute_=E2=80=98pkgs?= =?utf-8?q?=E2=80=99_of_the_derivation_=E2=80=98all=E2=80=99_(cannot_conve?= =?utf-8?q?rt_a_function_to_JSON)?=
-Date: Mon, 13 Aug 2018 20:14:06 +0000
-Message-ID: <25510.closed.1534191246@nixpkgs.nixlore.dev>
-In-Reply-To: <25510@nixpkgs.nixlore.dev>
-References: <25510@nixpkgs.nixlore.dev>
+Subject: Re: Musl dynamic linked binary use glibc dynamic linker (not musl)
+Date: Wed, 19 Sep 2018 10:51:51 +0000
+Message-ID: <25178.c422754420@nixpkgs.nixlore.dev>
+In-Reply-To: <25178@nixpkgs.nixlore.dev>
+References: <25178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25510
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25178#issuecomment-422754420
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+For readers passing by: You can now easily try musl-linked C programs with nix by using the `musl-gcc` wrapper that's available in nixpkgs `master` > `18.03` (e.g. using the commit pinned below):
+
+```
+$ NIX_PATH=nixpkgs=https://github.com/NixOS/nixpkgs/archive/88ae8f7d.tar.gz nix-shell -p musl
+[nix-shell:]$ musl-gcc myprogram.c -o myprogram
+```
+
+**EDIT: This is wrong**, see https://github.com/NixOS/nixpkgs/issues/25178#issuecomment-423003570 below for how to do it right.
