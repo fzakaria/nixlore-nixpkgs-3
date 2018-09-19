@@ -1,115 +1,35 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] llvm*: http -> https, prefer releases.llvm.org
-Date: Wed, 19 Sep 2018 12:45:18 +0000
-Message-ID: <46888.patch.167e799d81de@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] libc++7: prefer 'optional' as suggested by comment
+Date: Wed, 19 Sep 2018 12:45:19 +0000
+Message-ID: <46888.patch.e3030a2908ca@nixpkgs.nixlore.dev>
 In-Reply-To: <46888@nixpkgs.nixlore.dev>
 References: <46888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46888/commits/167e799d81de43b51bf05d8b8e0a7ddac8e06202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46888/commits/e3030a2908ca212dd9e6307695effb8bbcaf23af
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/3.5/default.nix | 2 +-
- pkgs/development/compilers/llvm/3.7/default.nix | 2 +-
- pkgs/development/compilers/llvm/3.8/default.nix | 2 +-
- pkgs/development/compilers/llvm/3.9/default.nix | 2 +-
- pkgs/development/compilers/llvm/5/default.nix   | 2 +-
- pkgs/development/compilers/llvm/6/default.nix   | 2 +-
- pkgs/development/compilers/llvm/7/default.nix   | 2 +-
- 7 files changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/compilers/llvm/7/libc++/default.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/3.5/default.nix b/pkgs/development/compilers/llvm/3.5/default.nix
-index f588eb4407b5..b87fa747f145 100644
---- a/pkgs/development/compilers/llvm/3.5/default.nix
-+++ b/pkgs/development/compilers/llvm/3.5/default.nix
-@@ -6,7 +6,7 @@ let
+diff --git a/pkgs/development/compilers/llvm/7/libc++/default.nix b/pkgs/development/compilers/llvm/7/libc++/default.nix
+index 992794f38e54..76bfb34975e6 100644
+--- a/pkgs/development/compilers/llvm/7/libc++/default.nix
++++ b/pkgs/development/compilers/llvm/7/libc++/default.nix
+@@ -10,11 +10,7 @@ stdenv.mkDerivation rec {
+     export LIBCXXABI_INCLUDE_DIR="$PWD/$(ls -d libcxxabi-${version}*)/include"
+   '';
  
-   fetch = fetch_v version;
-   fetch_v = ver: name: sha256: fetchurl {
--    url = "http://llvm.org/releases/${ver}/${name}-${ver}.src.tar.xz";
-+    url = "https://releases.llvm.org/${ver}/${name}-${ver}.src.tar.xz";
-     inherit sha256;
-   };
+-  # on next rebuild, this can be replaced with optionals; for now set to null to avoid
+-  # patches = stdenv.lib.optionals stdenv.hostPlatform.isMusl [
+-  patches = if stdenv.hostPlatform.isMusl then [
+-    ../../libcxx-0001-musl-hacks.patch
+-  ] else null;
++  patches = stdenv.lib.optional stdenv.hostPlatform.isMusl ../../libcxx-0001-musl-hacks.patch;
  
-diff --git a/pkgs/development/compilers/llvm/3.7/default.nix b/pkgs/development/compilers/llvm/3.7/default.nix
-index f176894dedb9..3c557711449f 100644
---- a/pkgs/development/compilers/llvm/3.7/default.nix
-+++ b/pkgs/development/compilers/llvm/3.7/default.nix
-@@ -9,7 +9,7 @@ let
- 
-   fetch = fetch_v version;
-   fetch_v = ver: name: sha256: fetchurl {
--    url = "http://llvm.org/releases/${ver}/${name}-${ver}.src.tar.xz";
-+    url = "https://releases.llvm.org/${ver}/${name}-${ver}.src.tar.xz";
-     inherit sha256;
-   };
- 
-diff --git a/pkgs/development/compilers/llvm/3.8/default.nix b/pkgs/development/compilers/llvm/3.8/default.nix
-index 99869e6e80a7..a848c8b9252b 100644
---- a/pkgs/development/compilers/llvm/3.8/default.nix
-+++ b/pkgs/development/compilers/llvm/3.8/default.nix
-@@ -8,7 +8,7 @@ let
- 
-   fetch = fetch_v version;
-   fetch_v = ver: name: sha256: fetchurl {
--    url = "http://llvm.org/releases/${ver}/${name}-${ver}.src.tar.xz";
-+    url = "https://releases.llvm.org/${ver}/${name}-${ver}.src.tar.xz";
-     inherit sha256;
-   };
- 
-diff --git a/pkgs/development/compilers/llvm/3.9/default.nix b/pkgs/development/compilers/llvm/3.9/default.nix
-index 01c08f4bd209..752790cdd853 100644
---- a/pkgs/development/compilers/llvm/3.9/default.nix
-+++ b/pkgs/development/compilers/llvm/3.9/default.nix
-@@ -8,7 +8,7 @@ let
- 
-   fetch = fetch_v version;
-   fetch_v = ver: name: sha256: fetchurl {
--    url = "http://llvm.org/releases/${version}/${name}-${ver}.src.tar.xz";
-+    url = "https://releases.llvm.org/${version}/${name}-${ver}.src.tar.xz";
-     inherit sha256;
-   };
- 
-diff --git a/pkgs/development/compilers/llvm/5/default.nix b/pkgs/development/compilers/llvm/5/default.nix
-index 38d2b0d461d4..68ee80fa7a62 100644
---- a/pkgs/development/compilers/llvm/5/default.nix
-+++ b/pkgs/development/compilers/llvm/5/default.nix
-@@ -9,7 +9,7 @@ let
-   version = release_version; # differentiating these is important for rc's
- 
-   fetch = name: sha256: fetchurl {
--    url = "http://llvm.org/releases/${release_version}/${name}-${version}.src.tar.xz";
-+    url = "https://releases.llvm.org/${release_version}/${name}-${version}.src.tar.xz";
-     inherit sha256;
-   };
- 
-diff --git a/pkgs/development/compilers/llvm/6/default.nix b/pkgs/development/compilers/llvm/6/default.nix
-index 831e4b65344c..5ee551f6b6b1 100644
---- a/pkgs/development/compilers/llvm/6/default.nix
-+++ b/pkgs/development/compilers/llvm/6/default.nix
-@@ -9,7 +9,7 @@ let
-   version = release_version; # differentiating these is important for rc's
- 
-   fetch = name: sha256: fetchurl {
--    url = "http://releases.llvm.org/${release_version}/${name}-${version}.src.tar.xz";
-+    url = "https://releases.llvm.org/${release_version}/${name}-${version}.src.tar.xz";
-     inherit sha256;
-   };
- 
-diff --git a/pkgs/development/compilers/llvm/7/default.nix b/pkgs/development/compilers/llvm/7/default.nix
-index 9328d830edf4..5446f1b362a9 100644
---- a/pkgs/development/compilers/llvm/7/default.nix
-+++ b/pkgs/development/compilers/llvm/7/default.nix
-@@ -9,7 +9,7 @@ let
-   version = release_version; # differentiating these is important for rc's
- 
-   fetch = name: sha256: fetchurl {
--    url = "http://releases.llvm.org/${release_version}/${name}-${version}.src.tar.xz";
-+    url = "https://releases.llvm.org/${release_version}/${name}-${version}.src.tar.xz";
-     inherit sha256;
-   };
- 
+   prePatch = ''
+     substituteInPlace lib/CMakeLists.txt --replace "/usr/lib/libc++" "\''${LIBCXX_LIBCXXABI_LIB_PATH}/libc++"
