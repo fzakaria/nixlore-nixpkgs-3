@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-typing-booster: init at 2.1.1
-Date: Wed, 19 Sep 2018 19:44:04 +0000
-Message-ID: <46779.c422933680@nixpkgs.nixlore.dev>
-In-Reply-To: <46779@nixpkgs.nixlore.dev>
-References: <46779@nixpkgs.nixlore.dev>
+Subject: SDDM Autologin issues after update
+Date: Wed, 19 Sep 2018 19:45:37 +0000
+Message-ID: <46912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46779#issuecomment-422933680
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46912
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46779&attempt_id=238e62ef-6ac5-4deb-a897-558e028194b1)
+## Issue description
+After updating from 5d18f66ddd4 to 218ce4de508 I encountered the following issues, all traced back to the option `services.xserver.displayManager.sddm.autoLogin.enable`.
 
-Attempted: ibus-engines.typing-booster
+* XDG_RUNTIME_DIR was not set.
+* `poweroff` and `reboot` stopped working.
+* gpg-agent wouldn't cache my key, and kept asking for the passphrase over and over.
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/5j0c94l0yjbq34a5a8y43s7dnidlrl0h-ibus-typing-booster-2.1.1
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5j0c94l0yjbq34a5a8y43s7dnidlrl0h-ibus-typing-booster-2.1.1/libexec  /nix/store/5j0c94l0yjbq34a5a8y43s7dnidlrl0h-ibus-typing-booster-2.1.1/bin
-patching script interpreter paths in /nix/store/5j0c94l0yjbq34a5a8y43s7dnidlrl0h-ibus-typing-booster-2.1.1
-/nix/store/5j0c94l0yjbq34a5a8y43s7dnidlrl0h-ibus-typing-booster-2.1.1/libexec/.ibus-setup-typing-booster-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
-/nix/store/5j0c94l0yjbq34a5a8y43s7dnidlrl0h-ibus-typing-booster-2.1.1/libexec/.ibus-engine-typing-booster-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
-/nix/store/5j0c94l0yjbq34a5a8y43s7dnidlrl0h-ibus-typing-booster-2.1.1/bin/.emoji-picker-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/5j0c94l0yjbq34a5a8y43s7dnidlrl0h-ibus-typing-booster-2.1.1...
-building '/nix/store/3yl8dr76fb4iv0zf6jb8qbqmxshxxmss-ibus-typing-booster-2.1.1-with-hunspell.drv'...
-/nix/store/1w3g6kaz4ysjpwb9y5xggk23bj0639nl-ibus-typing-booster-2.1.1-with-hunspell
-```
+Setting the above option to `false` seems to work as a workaround, pointing at a pam/logind issue or a problem in SDDM itself.
+
+See #46828, #46827, #46826, and https://github.com/NixOS/nixpkgs/issues/46826#issuecomment-422924859
+
+### Steps to reproduce
+Rebuild on 218ce4de508, set `services.xserver.displayManager.sddm.autoLogin.enable = true`, reboot. Then try `echo $XDG_RUNTIME_DIR`, it should be empty. Or try `reboot` or `poweroff`, which should give you an error about logind.
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.18.7, NixOS, 19.03.git.ad755cc (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.1.1`
+ - channels(root): `"nixos-19.03pre152634.218ce4de508"`
+ - channels(chris): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46912
