@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musl: apply upstream fix for locking race, minor cleanup
-Date: Wed, 19 Sep 2018 00:21:20 +0000
-Message-ID: <46870.merged.1537316480@nixpkgs.nixlore.dev>
-In-Reply-To: <46870@nixpkgs.nixlore.dev>
-References: <46870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] terraform: update all providers and move nixos provider under terraform.withPlugins
+Date: Wed, 19 Sep 2018 00:27:08 +0000
+Message-ID: <46864.c422603925@nixpkgs.nixlore.dev>
+In-Reply-To: <46864@nixpkgs.nixlore.dev>
+References: <46864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46870
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46864#issuecomment-422603925
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4927a248b57efbebac03c1a21f904e281d0b95ed.
+@GrahamcOfBorg build terraform_0_10-full terraform_0_11-full
