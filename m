@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pahole: (??) -> v1.12, cleanup
-Date: Wed, 19 Sep 2018 19:58:45 +0000
-Message-ID: <46913.c422937965@nixpkgs.nixlore.dev>
-In-Reply-To: <46913@nixpkgs.nixlore.dev>
-References: <46913@nixpkgs.nixlore.dev>
+Subject: Can't build dwarf fortress 0.44.12
+Date: Wed, 19 Sep 2018 20:05:54 +0000
+Message-ID: <46914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46913#issuecomment-422937965
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46914
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46913&attempt_id=2b4df40d-2cff-4cc0-96b5-2374e4111234)
+## Issue description
+`rm: cannot remove '/nix/store/wwyq6qv64prpf45prvkzk0m6y2qx336d-dwarf-fortress-env-0.44.12/data/init/init.txt': Permission denied`
 
-Attempted: pahole
+Called from here:
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/games/dwarf-fortress/wrapper/default.nix#L45
 
-Partial log (click to expand)
-```
-shrinking /nix/store/p50wqnkprpwvh53nkpd0nqnlw1hbswmb-pahole-1.12/bin/pahole
-shrinking /nix/store/p50wqnkprpwvh53nkpd0nqnlw1hbswmb-pahole-1.12/bin/dtagnames
-shrinking /nix/store/p50wqnkprpwvh53nkpd0nqnlw1hbswmb-pahole-1.12/bin/ctracer
-shrinking /nix/store/p50wqnkprpwvh53nkpd0nqnlw1hbswmb-pahole-1.12/bin/codiff
-gzipping man pages under /nix/store/p50wqnkprpwvh53nkpd0nqnlw1hbswmb-pahole-1.12/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/p50wqnkprpwvh53nkpd0nqnlw1hbswmb-pahole-1.12/lib  /nix/store/p50wqnkprpwvh53nkpd0nqnlw1hbswmb-pahole-1.12/bin
-patching script interpreter paths in /nix/store/p50wqnkprpwvh53nkpd0nqnlw1hbswmb-pahole-1.12
-checking for references to /build in /nix/store/p50wqnkprpwvh53nkpd0nqnlw1hbswmb-pahole-1.12...
-/nix/store/p50wqnkprpwvh53nkpd0nqnlw1hbswmb-pahole-1.12
-```
+### Steps to reproduce
+`nix-env -iA nixos.dwarf-fortress`
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.18.7, NixOS, 19.03.git.ad755cc (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.1.1`
+ - channels(root): `"nixos-19.03pre152634.218ce4de508"`
+ - channels(chris): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46914
