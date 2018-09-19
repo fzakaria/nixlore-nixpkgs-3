@@ -1,22 +1,20 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] llvm7
-Date: Wed, 19 Sep 2018 13:17:43 +0000
-Message-ID: <46888.c422799606@nixpkgs.nixlore.dev>
-In-Reply-To: <46888@nixpkgs.nixlore.dev>
-References: <46888@nixpkgs.nixlore.dev>
+Subject: glibc 2.27 -> 2.27+fixes, 2.28?
+Date: Wed, 19 Sep 2018 13:19:41 +0000
+Message-ID: <46890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46888#issuecomment-422799606
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46890
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46888&attempt_id=4015ad90-07f4-4da3-ad44-05d897c6ccf5)
+## Issue description
 
-Attempted: llvm-manpages
+Looks like we haven't been keeping our glibc up-to-date? Various fixes (including security) are on the upstream 2.27 branch, and at some point we probably want to move to 2.28.
 
-Partial log (click to expand)
-```
-/nix/store/r76j5psmbiaxazlzbrqbcp8lfdk3qmzz-llvm-manpages-5.0.2
-```
+Not sure how this should be handled, I think previously patch stacks were created semi-manually? Commit history reveals all I'm sure :).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46890
