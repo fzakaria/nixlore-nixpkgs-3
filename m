@@ -1,27 +1,32 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openspin: init at 2018-10-02
-Date: Wed, 19 Sep 2018 01:15:11 +0000
-Message-ID: <46753.rc218642104@nixpkgs.nixlore.dev>
-In-Reply-To: <46753.rc218339397@nixpkgs.nixlore.dev>
-References: <46753@nixpkgs.nixlore.dev> <46753.rc218339397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] noti: fix darwin build
+Date: Wed, 19 Sep 2018 01:17:56 +0000
+Message-ID: <46877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46753#discussion_r218642104
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46877
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openspin/default.nix b/pkgs/development/compilers/openspin/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    mkdir -p $out/bin
-> +    mv build/openspin $out/bin/openspin
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Compiler for SPIN/PASM languages for Parallax Propeller MCU";
-> +    longDescription = ''
-> +      Compiler for SPIN/PASM languages for Parallax Propeller MCU.
+###### Motivation for this change
 
-Should I just leave the long description blank?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46877
+base-commit: 4927a248b57efbebac03c1a21f904e281d0b95ed
