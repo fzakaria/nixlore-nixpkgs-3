@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightdm: fix tmpfiles path
-Date: Wed, 19 Sep 2018 16:55:28 +0000
-Message-ID: <46886.c422878120@nixpkgs.nixlore.dev>
-In-Reply-To: <46886@nixpkgs.nixlore.dev>
-References: <46886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] terraform: update all providers and move nixos provider under terraform.withPlugins
+Date: Wed, 19 Sep 2018 16:57:34 +0000
+Message-ID: <46864.c422878899@nixpkgs.nixlore.dev>
+In-Reply-To: <46864@nixpkgs.nixlore.dev>
+References: <46864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46886#issuecomment-422878120
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46864#issuecomment-422878899
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean just the change at line 16.
+@GrahamcOfBorg build terraform_0_10-full terraform_0_11-full
