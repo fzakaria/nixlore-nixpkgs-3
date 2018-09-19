@@ -1,21 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ibus-typing-booster: init at 2.1.1
-Date: Wed, 19 Sep 2018 11:25:15 +0000
-Message-ID: <46779.c422764601@nixpkgs.nixlore.dev>
+Date: Wed, 19 Sep 2018 11:43:26 +0000
+Message-ID: <46779.c422769584@nixpkgs.nixlore.dev>
 In-Reply-To: <46779@nixpkgs.nixlore.dev>
 References: <46779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46779#issuecomment-422764601
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46779#issuecomment-422769584
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Short update regarding the french support: we use dictionaries distributed by dicollecte.org. It provides multiple variants of french, namely `classique`, `moderne`, `reforme1990` and `any` (no edge-cases from the former listed variants from my understanding, unfortunately the descriptions are written in french).
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46779&attempt_id=579fd29b-db8b-46de-908e-a2524a74dc07)
 
-All of them can fit as `fr_FR` from my understanding, but I'm not sure which one's the best solution as I don't speak french.
+Attempted: ibus-engines.typing-booster
 
-However this seems to be an issue with our `hunspell` packaging which is out of scope. I'd propose to remove french from the list of default languages (for now) and get this merged. From my experience most technical people use English as default language either, so this should be good-enough as **temporary** solution. Let's report the issue and see what french people think about this after that.
-
-@jtojnar anything to add from your side?
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/5j0c94l0yjbq34a5a8y43s7dnidlrl0h-ibus-typing-booster-2.1.1
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5j0c94l0yjbq34a5a8y43s7dnidlrl0h-ibus-typing-booster-2.1.1/libexec  /nix/store/5j0c94l0yjbq34a5a8y43s7dnidlrl0h-ibus-typing-booster-2.1.1/bin
+patching script interpreter paths in /nix/store/5j0c94l0yjbq34a5a8y43s7dnidlrl0h-ibus-typing-booster-2.1.1
+/nix/store/5j0c94l0yjbq34a5a8y43s7dnidlrl0h-ibus-typing-booster-2.1.1/libexec/.ibus-engine-typing-booster-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+/nix/store/5j0c94l0yjbq34a5a8y43s7dnidlrl0h-ibus-typing-booster-2.1.1/libexec/.ibus-setup-typing-booster-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+/nix/store/5j0c94l0yjbq34a5a8y43s7dnidlrl0h-ibus-typing-booster-2.1.1/bin/.emoji-picker-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/5j0c94l0yjbq34a5a8y43s7dnidlrl0h-ibus-typing-booster-2.1.1...
+building '/nix/store/3yl8dr76fb4iv0zf6jb8qbqmxshxxmss-ibus-typing-booster-2.1.1-with-hunspell.drv'...
+/nix/store/1w3g6kaz4ysjpwb9y5xggk23bj0639nl-ibus-typing-booster-2.1.1-with-hunspell
+```
