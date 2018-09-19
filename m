@@ -1,42 +1,32 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.pandoc-crossref: refactor disable tests for 0.3.2.1
-Date: Wed, 19 Sep 2018 13:51:24 +0000
-Message-ID: <46893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.pandoc-crossref: refactor disable tests for 0.3.2.1
+Date: Wed, 19 Sep 2018 13:51:25 +0000
+Message-ID: <46893.patch.e1ed5b26c9bf@nixpkgs.nixlore.dev>
+In-Reply-To: <46893@nixpkgs.nixlore.dev>
+References: <46893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46893/commits/e1ed5b26c9bfb1880134ae1ee68a9f2c8026b1ed
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Author acknowleges test failing (change when no longer 0.3.2.1). There is only one test that fails.
-
+Author acknowleges test failing (change when no longer 0.3.2.1).
 https://github.com/lierdakil/pandoc-crossref/issues/199
-
-###### Motivation for this change
-
-Using pandoc-crossref for my dissertation. Overrides are a pain (not hard to do though).
-
-###### Things done
-
-haskellPackages.pandoc-crossref: refactor disable tests for 0.3.2.1
-
-Disabled test for 0.3.2.1. I can verify that the release works as intended.
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46893
-base-commit: 5715aa1951b7b59d5332e5fdbbadb0e5b469887f
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 399bb21f6e62..0fc9a1b168e5 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -360,6 +360,7 @@ self: super: {
+   optional = dontCheck super.optional;
+   orgmode-parse = dontCheck super.orgmode-parse;
+   os-release = dontCheck super.os-release;
++  pandoc-crossref = dontCheck super.pandoc-crossref;  # (most likely change when no longer 0.3.2.1) https://github.com/lierdakil/pandoc-crossref/issues/199
+   persistent-redis = dontCheck super.persistent-redis;
+   pipes-extra = dontCheck super.pipes-extra;
+   pipes-websockets = dontCheck super.pipes-websockets;
