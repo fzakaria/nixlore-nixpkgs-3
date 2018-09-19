@@ -1,42 +1,34 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/gdk-pixbuf: fix test on i686
-Date: Wed, 19 Sep 2018 21:22:04 +0000
-Message-ID: <46916.patch.225d454c35cc@nixpkgs.nixlore.dev>
-In-Reply-To: <46916@nixpkgs.nixlore.dev>
-References: <46916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qbittorrent: 4.1.2 -> 4.1.3
+Date: Wed, 19 Sep 2018 21:32:46 +0000
+Message-ID: <46917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46916/commits/225d454c35ccb5310f1054ce804782a00c3bb427
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46917
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test didn't run because it tried to create a VM with 4096M RAM
-but qemu-system-i386 has a hard 2047M memory limit.
-- reduce memory to 2047M on i686.
-- increase timeout 300s -> 1800s because the tests are much slower
-  on i686 and timed out.
----
- nixos/tests/gdk-pixbuf.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+https://www.qbittorrent.org/news.php
 
-diff --git a/nixos/tests/gdk-pixbuf.nix b/nixos/tests/gdk-pixbuf.nix
-index b20f61b5ffe2..005c5111da2b 100644
---- a/nixos/tests/gdk-pixbuf.nix
-+++ b/nixos/tests/gdk-pixbuf.nix
-@@ -10,10 +10,12 @@ import ./make-test.nix ({ pkgs, ... }: {
-     environment.systemPackages = with pkgs; [ gnome-desktop-testing ];
-     environment.variables.XDG_DATA_DIRS = [ "${pkgs.gdk_pixbuf.installedTests}/share" ];
- 
--    virtualisation.memorySize = 4096; # Tests allocate a lot of memory trying to exploit a CVE
-+    # Tests allocate a lot of memory trying to exploit a CVE
-+    # but qemu-system-i386 has a 2047M memory limit
-+    virtualisation.memorySize = if pkgs.stdenv.isi686 then 2047 else 4096;
-   };
- 
-   testScript = ''
--    $machine->succeed("gnome-desktop-testing-runner");
-+    $machine->succeed("gnome-desktop-testing-runner -t 1800"); # increase timeout to 1800s
-   '';
- })
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @Anton-Latukha
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46917
+base-commit: a0c5dd8a09215e47a67122005a0525febdee8d72
