@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] misc pkgs: Darwin -> Linux cross compilation
-Date: Tue, 18 Sep 2018 23:19:33 +0000
-Message-ID: <46534.c422590703@nixpkgs.nixlore.dev>
-In-Reply-To: <46534@nixpkgs.nixlore.dev>
-References: <46534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnaf-loader: init at 2018-09-10
+Date: Wed, 19 Sep 2018 04:22:27 +0000
+Message-ID: <46139.c422646778@nixpkgs.nixlore.dev>
+In-Reply-To: <46139@nixpkgs.nixlore.dev>
+References: <46139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46534#issuecomment-422590703
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46139#issuecomment-422646778
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://sourceware.org/bugzilla/show_bug.cgi?id=23681 tracks the other issue with glibc I needed to patch.
+So I have made it work as imports. However I had to do some funny things as makeWrapper doesn't have an option to set the interpreter of the executable it is wrapping. Furthermore the source file isn't even set to have the executable permission. While these things could be fixed upstream, I'm sure I'll deal with more of these sorts of things since I'm packaging a lot of scientific stuff and they are not always standards.
