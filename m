@@ -1,26 +1,27 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ovito: init at 3.0.0
-Date: Wed, 19 Sep 2018 01:47:13 +0000
-Message-ID: <46846.c422618688@nixpkgs.nixlore.dev>
-In-Reply-To: <46846@nixpkgs.nixlore.dev>
-References: <46846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openspin: init at 2018-10-02
+Date: Wed, 19 Sep 2018 02:02:55 +0000
+Message-ID: <46753.rc218648009@nixpkgs.nixlore.dev>
+In-Reply-To: <46753.rc218339397@nixpkgs.nixlore.dev>
+References: <46753@nixpkgs.nixlore.dev> <46753.rc218339397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46846#issuecomment-422618688
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46753#discussion_r218648009
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried to run it in a pure nix-shell environment however it still segfaulted...
-```
-let pkgs = import <nixpkgs> { config = { }; };
-in
-pkgs.mkShell {
-  buildInputs = [ pkgs.python36Packages.ovito ];
+> diff --git a/pkgs/development/compilers/openspin/default.nix b/pkgs/development/compilers/openspin/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    mkdir -p $out/bin
+> +    mv build/openspin $out/bin/openspin
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Compiler for SPIN/PASM languages for Parallax Propeller MCU";
+> +    longDescription = ''
+> +      Compiler for SPIN/PASM languages for Parallax Propeller MCU.
 
-  shellHook = ''
-    export QT_PLUGIN_PATH=${pkgs.qt5.qtbase.bin}/${pkgs.qt5.qtbase.qtPluginPrefix}
-  '';
-}
-```
+No need to have `longDescription`.
