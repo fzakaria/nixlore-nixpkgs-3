@@ -1,24 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: yabar: test and module are broken
-Date: Wed, 19 Sep 2018 15:53:40 +0000
-Message-ID: <46899@nixpkgs.nixlore.dev>
+Subject: running AppImage files isn't working
+Date: Wed, 19 Sep 2018 15:54:37 +0000
+Message-ID: <46900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46899
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46900
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-`nixos/tests/yabar` fails intermittently on hydra: https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.yabar.x86_64-linux/all .  Affects master and 18.09, cc #45960. 
+I tried running an [AppImage](https://appimage.org/) file using [`appimage-run`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/package-management/appimage-run/default.nix), but was met with an error. After posting this at my config repo at https://github.com/tycho01/nix-config/issues/35#issuecomment-422048579, @BenBals reported running into an identical error using a different AppImage.
 
-From the logs, it looks like the `yabar` service exits because no bar is defined. But due to incorrect timing the test _accidentally_ :smile:  succeeds sometimes because the test vm shuts down before the `yabar` service exits.
+### Steps to reproduce
 
-A quick look into the `yabar` module also lets me suspect that the config files it generates are syntactically incorrect (semicolons which shouldn't be there according to upstream doc), but I didn't have time to investigate further.
+```bash
+$ appimage-run /drogon/dl/etcher-electron-1.4.4-x86_64.AppImage
+/nix/store/01l9kmlwylfachsqavwln9wpzczx9pq5-appimage-exec: line 19: cd: /home/tycho/.cache/appimage-run/8ff36aec4053bad0c80186d87571dc6eac8ad0263d54befb3a5d5c0fa71297c3//squashfs-root: No such file or directory
+/nix/store/01l9kmlwylfachsqavwln9wpzczx9pq5-appimage-exec: line 27: /home/tycho/.cache/appimage-run/8ff36aec4053bad0c80186d87571dc6eac8ad0263d54befb3a5d5c0fa71297c3/AppRun: No such file or directory
+```
 
-cc maintainer @Ma27  - if you don't have time to fix it we should at least remove the yabar test from `release.nix` to disable it on Hydra, it's not helpful in the current state.
+## Technical details
+
+- [ ] Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/46899
+GitHub: https://github.com/NixOS/nixpkgs/issues/46900
