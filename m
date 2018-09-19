@@ -1,31 +1,36 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] tests: add variants for llvm7
-Date: Wed, 19 Sep 2018 12:45:15 +0000
-Message-ID: <46888.patch.0c459474f975@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] llvm7: use final release tarballs now that they're available
+Date: Wed, 19 Sep 2018 12:45:16 +0000
+Message-ID: <46888.patch.fca31e1a6848@nixpkgs.nixlore.dev>
 In-Reply-To: <46888@nixpkgs.nixlore.dev>
 References: <46888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46888/commits/0c459474f97575e9ecb0523903e4838244b424f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46888/commits/fca31e1a68486089e325175f9177a3d00b3e3974
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/test/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/compilers/llvm/7/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
-index 774077949b25..24255f3f6555 100644
---- a/pkgs/test/default.nix
-+++ b/pkgs/test/default.nix
-@@ -17,6 +17,8 @@ with pkgs;
-   cc-wrapper-libcxx-5 = callPackage ./cc-wrapper { stdenv = llvmPackages_5.libcxxStdenv; };
-   cc-wrapper-clang-6 = callPackage ./cc-wrapper { stdenv = llvmPackages_6.stdenv; };
-   cc-wrapper-libcxx-6 = callPackage ./cc-wrapper { stdenv = llvmPackages_6.libcxxStdenv; };
-+  cc-wrapper-clang-7 = callPackage ./cc-wrapper { stdenv = llvmPackages_7.stdenv; };
-+  cc-wrapper-libcxx-7 = callPackage ./cc-wrapper { stdenv = llvmPackages_7.libcxxStdenv; };
-   stdenv-inputs = callPackage ./stdenv-inputs { };
+diff --git a/pkgs/development/compilers/llvm/7/default.nix b/pkgs/development/compilers/llvm/7/default.nix
+index ba0ad884bbd0..7f98ab701425 100644
+--- a/pkgs/development/compilers/llvm/7/default.nix
++++ b/pkgs/development/compilers/llvm/7/default.nix
+@@ -6,11 +6,11 @@
  
-   cc-multilib-gcc = callPackage ./cc-wrapper/multilib.nix { stdenv = gccMultiStdenv; };
+ let
+   release_version = "7.0.0";
+-  version = release_version + "rc3"; # differentiating these is important for rc's
++  version = release_version; # differentiating these is important for rc's
+ 
+   fetch = name: sha256: fetchurl {
+     name = "${name}-${release_version}.src.tar.xz"; # Hopefully yields same hash with final release
+-    url = "http://prereleases.llvm.org/${release_version}/rc3/${name}-${version}.src.tar.xz";
++    url = "http://releases.llvm.org/${release_version}/${name}-${version}.src.tar.xz";
+     inherit sha256;
+   };
+ 
