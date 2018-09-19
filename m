@@ -1,15 +1,24 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openxpki: fix build, use current python3Packages
-Date: Wed, 19 Sep 2018 14:18:00 +0000
-Message-ID: <46860.c422821589@nixpkgs.nixlore.dev>
-In-Reply-To: <46860@nixpkgs.nixlore.dev>
-References: <46860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot: allow sasl_bind=yes in the LDAP driver.
+Date: Wed, 19 Sep 2018 14:18:02 +0000
+Message-ID: <46859.rc218822146@nixpkgs.nixlore.dev>
+In-Reply-To: <46859.patch.27f95f3f9c0e@nixpkgs.nixlore.dev>
+References: <46859@nixpkgs.nixlore.dev> <46859.patch.27f95f3f9c0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46860#issuecomment-422821589
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46859#discussion_r218822146
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported; 2c43ad24986a44f8d3bc8148e100f1b58e91287c
+> diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
+> @@ -67,7 +69,8 @@ stdenv.mkDerivation rec {
+>      ++ lib.optional (stdenv.isDarwin) "--enable-static"
+>      ++ lib.optional withMySQL "--with-mysql"
+>      ++ lib.optional withPgSQL "--with-pgsql"
+> -    ++ lib.optional withSQLite "--with-sqlite";
+> +    ++ lib.optional withSQLite "--with-sqlite"
+> +    ++ lib.optional enableSASL "CFLAGS=-I${cyrus_sasl.dev}/include/sasl";
+
+Adding `cyrus_sasl` to `buildInputs` should have the same effect because of our c wrapper.
