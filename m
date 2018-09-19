@@ -1,44 +1,68 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] i7z: move to maintained fork (FreeBSD folks), 0.27.2 -> 0.27.3
-Date: Wed, 19 Sep 2018 19:20:53 +0000
-Message-ID: <46910.patch.6bb07ecbbc96@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] i7z: simplify a bit
+Date: Wed, 19 Sep 2018 19:20:54 +0000
+Message-ID: <46910.patch.9219580c823e@nixpkgs.nixlore.dev>
 In-Reply-To: <46910@nixpkgs.nixlore.dev>
 References: <46910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46910/commits/6bb07ecbbc969d9afd9dccdd23c8ff4eaeba560c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46910/commits/9219580c823e8aa724b7426cddd7222d78856bf9
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/i7z/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/os-specific/linux/i7z/default.nix | 27 ++++++--------------------
+ 1 file changed, 6 insertions(+), 21 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/i7z/default.nix b/pkgs/os-specific/linux/i7z/default.nix
-index 48d28036aa4f..3bf9fbd74d38 100644
+index 3bf9fbd74d38..c6e06bf85272 100644
 --- a/pkgs/os-specific/linux/i7z/default.nix
 +++ b/pkgs/os-specific/linux/i7z/default.nix
-@@ -1,12 +1,15 @@
--{ stdenv, lib, fetchurl, ncurses
-+{ stdenv, lib, fetchFromGitHub, ncurses
- , withGui ? false, qt4 ? null }:
+@@ -16,39 +16,24 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
--  name = "i7z-0.27.2";
+   enableParallelBuilding = true;
+ 
+-  buildPhase = ''
+-    runHook preBuild
 -
--  src = fetchurl {
--    url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/i7z/${name}.tar.gz";
--    sha256 = "1wa7ix6m75wl3k2n88sz0x8cckvlzqklja2gvzqfw5rcfdjjvxx7";
-+  name = "i7z-${version}";
-+  version = "0.27.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "DimitryAndric";
-+    repo = "i7z";
-+    rev = "v${version}";
-+    sha256 = "0l8wz0ffb27nkwchc606js652spk8masy3kjmzh7ygipwsary5ds";
-   };
+-    make
+-    ${lib.optionalString withGui ''
++  postBuild = lib.optionalString withGui ''
+       cd GUI
+       qmake
+       make clean
+       make
+       cd ..
+-    ''}
+-
+-    runHook postBuild
+   '';
  
-   buildInputs = [ ncurses ] ++ lib.optional withGui qt4;
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/{bin,sbin}
+-    make install prefix=$out
+-    ${lib.optionalString withGui ''
+-      install -Dm755 GUI/i7z_GUI $out/bin/i7z-gui
+-    ''}
+-    mv $out/sbin/* $out/bin/
+-    rmdir $out/sbin
++  makeFlags = [ "prefix=${placeholder "out"}" ];
+ 
+-    runHook postInstall
++  postInstall = lib.optionalString withGui ''
++    install -Dm755 GUI/i7z_GUI $out/bin/i7z-gui
+   '';
+ 
+   meta = with lib; {
+     description = "A better i7 (and now i3, i5) reporting tool for Linux";
+-    homepage = https://github.com/ajaiantilal/i7z;
+-    repositories.git = https://github.com/ajaiantilal/i7z.git;
++    homepage = https://github.com/DimitryAndric/i7z;
++    repositories.git = https://github.com/DimitryAndric/i7z.git;
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ bluescreen303 ];
+     # broken on ARM
