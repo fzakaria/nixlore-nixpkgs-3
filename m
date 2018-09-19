@@ -1,17 +1,24 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: running AppImage files isn't working
-Date: Wed, 19 Sep 2018 16:30:38 +0000
-Message-ID: <46900.c422869713@nixpkgs.nixlore.dev>
-In-Reply-To: <46900@nixpkgs.nixlore.dev>
-References: <46900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib: Fix iOS cross build for 18.09
+Date: Wed, 19 Sep 2018 16:31:01 +0000
+Message-ID: <46904.rc218875360@nixpkgs.nixlore.dev>
+In-Reply-To: <46904.rc218875078@nixpkgs.nixlore.dev>
+References: <46904@nixpkgs.nixlore.dev> <46904.rc218875078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46900#issuecomment-422869713
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46904#discussion_r218875360
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect this is the same issue as #45973 is attempting to fix.
+> diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+> @@ -78,4 +78,8 @@ stdenv.mkDerivation rec {
+>      license = licenses.zlib;
+>      platforms = platforms.all;
+>    };
+> -}
+> +} // stdenv.lib.optionalAttrs (stdenv.hostPlatform != stdenv.buildPlatform) {
+> +  preConfigure = ''
 
-If you tested it on your appimage and reported back in that PR, maybe someone will feel like merging it.
+That would be a mass rebuild.
