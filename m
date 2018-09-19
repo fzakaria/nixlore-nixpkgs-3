@@ -1,35 +1,32 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] libc++7: prefer 'optional' as suggested by comment
-Date: Wed, 19 Sep 2018 12:45:19 +0000
-Message-ID: <46888.patch.e3030a2908ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] llvm7: only use 1 number in version suffix, upstream changed
+Date: Wed, 19 Sep 2018 12:45:20 +0000
+Message-ID: <46888.patch.b3645d74d1ec@nixpkgs.nixlore.dev>
 In-Reply-To: <46888@nixpkgs.nixlore.dev>
 References: <46888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46888/commits/e3030a2908ca212dd9e6307695effb8bbcaf23af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46888/commits/b3645d74d1ec4bd88c521376aca59e9cab0093ef
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See llvm 2a6cf85828509e89e18739e5f4b9a958820d66d4
 ---
- pkgs/development/compilers/llvm/7/libc++/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/development/compilers/llvm/7/llvm.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/llvm/7/libc++/default.nix b/pkgs/development/compilers/llvm/7/libc++/default.nix
-index 992794f38e54..76bfb34975e6 100644
---- a/pkgs/development/compilers/llvm/7/libc++/default.nix
-+++ b/pkgs/development/compilers/llvm/7/libc++/default.nix
-@@ -10,11 +10,7 @@ stdenv.mkDerivation rec {
-     export LIBCXXABI_INCLUDE_DIR="$PWD/$(ls -d libcxxabi-${version}*)/include"
-   '';
+diff --git a/pkgs/development/compilers/llvm/7/llvm.nix b/pkgs/development/compilers/llvm/7/llvm.nix
+index ef39dd9e918a..4f540d23c9e4 100644
+--- a/pkgs/development/compilers/llvm/7/llvm.nix
++++ b/pkgs/development/compilers/llvm/7/llvm.nix
+@@ -20,7 +20,7 @@ let
  
--  # on next rebuild, this can be replaced with optionals; for now set to null to avoid
--  # patches = stdenv.lib.optionals stdenv.hostPlatform.isMusl [
--  patches = if stdenv.hostPlatform.isMusl then [
--    ../../libcxx-0001-musl-hacks.patch
--  ] else null;
-+  patches = stdenv.lib.optional stdenv.hostPlatform.isMusl ../../libcxx-0001-musl-hacks.patch;
+   # Used when creating a version-suffixed symlink of libLLVM.dylib
+   shortVersion = with stdenv.lib;
+-    concatStringsSep "." (take 2 (splitString "." release_version));
++    concatStringsSep "." (take 1 (splitString "." release_version));
+ in stdenv.mkDerivation (rec {
+   name = "llvm-${version}";
  
-   prePatch = ''
-     substituteInPlace lib/CMakeLists.txt --replace "/usr/lib/libc++" "\''${LIBCXX_LIBCXXABI_LIB_PATH}/libc++"
