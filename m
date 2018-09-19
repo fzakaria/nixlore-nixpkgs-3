@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] terraform: update all providers and move nixos provider under terraform.withPlugins
-Date: Wed, 19 Sep 2018 03:53:39 +0000
-Message-ID: <46864.c422641918@nixpkgs.nixlore.dev>
+Date: Wed, 19 Sep 2018 03:53:40 +0000
+Message-ID: <46864.c422641921@nixpkgs.nixlore.dev>
 In-Reply-To: <46864@nixpkgs.nixlore.dev>
 References: <46864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46864#issuecomment-422641918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46864#issuecomment-422641921
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46864&attempt_id=f5fb20e0-d161-4418-83ee-a204375245a2)
+Unexpected error: command failed with exit code 1 on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46864&attempt_id=635cb69a-c987-457d-a6d2-dad234aeb1cf)
 
 Attempted: terraform_0_10-full, terraform_0_11-full
 
@@ -24,8 +24,8 @@ cannot build derivation '/nix/store/bfzda2kmgdz07brb0fgl1rlqwmpnf0yw-terraform-p
 cannot build derivation '/nix/store/z9rpy63d709smdry5xm64ldj8h4nww9r-terraform-provider-tls-1.2.0.drv': 1 dependencies couldn't be built
 cannot build derivation '/nix/store/3h8yjkf77fpy6n0sl2xsh53vy1ashsy2-terraform-provider-vault-1.1.3.drv': 1 dependencies couldn't be built
 cannot build derivation '/nix/store/anzz3j0zqzgk07blmxw9691ggp95b9w0-terraform-provider-vsphere-1.8.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/9bx6lhzrmnff1mwqvwwmpvydi2gyh4ys-tf-plugin-env.drv': 33 dependencies couldn't be built
-cannot build derivation '/nix/store/szhrhy5s6wv17lc74sdvcm4dzalavh5i-terraform-0.10.8.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/ysfa6hknr9w4h852hsdrxvigfx2hikw8-terraform-0.11.8.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/szhrhy5s6wv17lc74sdvcm4dzalavh5i-terraform-0.10.8.drv', '/nix/store/ysfa6hknr9w4h852hsdrxvigfx2hikw8-terraform-0.11.8.drv' failed
+cannot build derivation '/nix/store/k5243nl738hgfwli50wlyk392g5jdwc8-tf-plugin-env.drv': 32 dependencies couldn't be built
+cannot build derivation '/nix/store/knfjv9asd9hsbpxb5hq5cld1s46anmzx-terraform-0.10.8.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/1l0p20m0hhbcflv4hwf80cl9cnmvhvgh-terraform-0.11.8.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/1l0p20m0hhbcflv4hwf80cl9cnmvhvgh-terraform-0.11.8.drv', '/nix/store/knfjv9asd9hsbpxb5hq5cld1s46anmzx-terraform-0.10.8.drv' failed
 ```
