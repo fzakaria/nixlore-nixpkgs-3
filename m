@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appimage-run: Support type-1 Appimages
-Date: Wed, 19 Sep 2018 16:42:13 +0000
-Message-ID: <45973.merged.1537375333@nixpkgs.nixlore.dev>
-In-Reply-To: <45973@nixpkgs.nixlore.dev>
-References: <45973@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.28_=E2=86=92_3.30?=
+Date: Wed, 19 Sep 2018 17:22:54 +0000
+Message-ID: <45950.c422887856@nixpkgs.nixlore.dev>
+In-Reply-To: <45950@nixpkgs.nixlore.dev>
+References: <45950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45973
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45950#issuecomment-422887856
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fb0ed64d0dfcb68d1e60e8a220f68ecc22c3967.
+This is not good: https://hydra.nixos.org/build/81612249/nixlog/1 Do we need to propagate libselinux from glib?
