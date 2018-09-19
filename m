@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/hibernate: prevent non-deterministic failure on i686
-Date: Wed, 19 Sep 2018 08:37:41 +0000
-Message-ID: <46882.c422710664@nixpkgs.nixlore.dev>
-In-Reply-To: <46882@nixpkgs.nixlore.dev>
-References: <46882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-typing-booster: init at 2.1.1
+Date: Wed, 19 Sep 2018 09:01:56 +0000
+Message-ID: <46779.c422718297@nixpkgs.nixlore.dev>
+In-Reply-To: <46779@nixpkgs.nixlore.dev>
+References: <46779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46882#issuecomment-422710664
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46779#issuecomment-422718297
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46882&attempt_id=cdb1ac73-dc2d-4166-9ad0-a602df069037)
+>  There is no fr-any option in typing-booster and both fr and fr_FR trigger a error "☹ fr dictionary not found. Please install hunspell dictionary!" or "☹ fr_FR dictionary not found. Please install hunspell dictionary!"
 
-Attempted: tests.hibernate
+There's a difference between the attribute name and for `hunspellDicts` in `nixpkgs`and the actual filename in `share/hunspell`. Unfortunately I couldn't find a hunspell dict with `fr_FR` using `nix-locate`.
 
-Partial log (click to expand)
-```
-machine# [   22.043199] nc[772]: test
-machine# [   22.046285] systemd-sleep[777]: System resumed.
-probe: exit status 0
-test script finished in 48.30s
-cleaning up
-killing machine (pid 674)
-killing probe (pid 654)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/37g48z7caiwc1pa7snb8fnippr22wvsi-vm-test-run-hibernate
-```
+I'll try to add one and check french completion.
