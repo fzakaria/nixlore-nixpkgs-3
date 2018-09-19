@@ -1,12 +1,12 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `reboot` and `poweroff` don't work
-Date: Wed, 19 Sep 2018 15:07:52 +0000
-Message-ID: <46827.c422839775@nixpkgs.nixlore.dev>
-In-Reply-To: <46827@nixpkgs.nixlore.dev>
-References: <46827@nixpkgs.nixlore.dev>
+Subject: Re: XDG_RUNTIME_DIR is not set
+Date: Wed, 19 Sep 2018 15:08:03 +0000
+Message-ID: <46826.c422839842@nixpkgs.nixlore.dev>
+In-Reply-To: <46826@nixpkgs.nixlore.dev>
+References: <46826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46827#issuecomment-422839775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46826#issuecomment-422839842
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
