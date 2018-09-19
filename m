@@ -1,36 +1,33 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "Rok Garbas" <rok@garbas.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] NetworkManager VPN plugins are broken on master (and 18.09)
-Date: Wed, 19 Sep 2018 16:06:12 +0000
-Message-ID: <46901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] networkmaneger-openvpn: temporarily fix openvpn plugin
+Date: Wed, 19 Sep 2018 16:06:13 +0000
+Message-ID: <46901.patch.31d73ab00d91@nixpkgs.nixlore.dev>
+In-Reply-To: <46901@nixpkgs.nixlore.dev>
+References: <46901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46901/commits/31d73ab00d9123d7fb664e6df28447da96ec0153
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR includes only a fix for OpenVPN plugin, but we can consider it a hack since I'm not that familiar with networkmanager's build system and how to set `@PLUGINDIR@` correctly.
-
-Any help / pointers from maintainers is greatly appreciated.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/network-manager/openvpn/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46901
-base-commit: 1a15b10ae3b6d4f82e02810b8aab58346f9791ad
+diff --git a/pkgs/tools/networking/network-manager/openvpn/default.nix b/pkgs/tools/networking/network-manager/openvpn/default.nix
+index 0d3a4174744f..946f42b90e56 100644
+--- a/pkgs/tools/networking/network-manager/openvpn/default.nix
++++ b/pkgs/tools/networking/network-manager/openvpn/default.nix
+@@ -30,6 +30,10 @@ in stdenv.mkDerivation rec {
+     "--localstatedir=/" # needed for the management socket under /run/NetworkManager
+   ];
+ 
++  postInstall = ''
++    sed -i -e "s|plugin=|plugin=$out/lib/NetworkManager/|" $out/lib/NetworkManager/VPN/nm-openvpn-service.name
++  '';
++
+   passthru = {
+     updateScript = gnome3.updateScript {
+       packageName = pname;
