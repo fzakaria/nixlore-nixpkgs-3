@@ -1,54 +1,31 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plano-theme: 3.28-2 -> 3.28-3
-Date: Wed, 19 Sep 2018 13:45:02 +0000
-Message-ID: <46892.patch.8873e4c5e837@nixpkgs.nixlore.dev>
-In-Reply-To: <46892@nixpkgs.nixlore.dev>
-References: <46892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] llvm7
+Date: Wed, 19 Sep 2018 13:50:45 +0000
+Message-ID: <46888.c422811441@nixpkgs.nixlore.dev>
+In-Reply-To: <46888@nixpkgs.nixlore.dev>
+References: <46888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46892/commits/8873e4c5e837091105dcf38dc0153a26cffd82dc
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46888#issuecomment-422811441
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/themes/plano/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46888&attempt_id=a057d46a-dee8-47f4-b88f-e95be038136e)
 
-diff --git a/pkgs/misc/themes/plano/default.nix b/pkgs/misc/themes/plano/default.nix
-index 090cdd04f5b0..e1d319ba8c14 100644
---- a/pkgs/misc/themes/plano/default.nix
-+++ b/pkgs/misc/themes/plano/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "plano-theme-${version}";
--  version = "3.28-2";
-+  version = "3.28-3";
- 
-   src = fetchFromGitHub {
-     owner = "lassekongo83";
-     repo = "plano-theme";
-     rev = "v${version}";
--    sha256 = "1xd8xpd8pxxsx6nqrxv2scm9fy6vig8qyxdydgkzhpscrjg9iq9f";
-+    sha256 = "0k9jgnifc2s8vsw9fanknx1mg8vlh6qa1cbb910nm4vgrxsbrc74";
-   };
- 
-   buildInputs = [ gdk_pixbuf gtk_engines ];
-@@ -23,11 +23,11 @@ stdenv.mkDerivation rec {
-     rm $out/share/themes/Plano/LICENSE
-   '';
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "Flat theme for GNOME & Xfce4";
-     homepage = https://github.com/lassekongo83/plano-theme;
--    license = stdenv.lib.licenses.gpl3;
--    platforms = stdenv.lib.platforms.unix;
--    maintainers = [ stdenv.lib.maintainers.romildo ];
-+    license = licenses.gpl3;
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.romildo ];
-   };
- }
+Attempted: llvm_7, clang_7
+
+Partial log (click to expand)
+```
+Scanning dependencies of target llvm-lto2
+[ 81%] Building CXX object tools/llvm-lto2/CMakeFiles/llvm-lto2.dir/llvm-lto2.cpp.o
+[ 81%] Building CXX object tools/llvm-cov/CMakeFiles/llvm-cov.dir/SourceCoverageViewHTML.cpp.o
+[ 81%] Building CXX object tools/llvm-cov/CMakeFiles/llvm-cov.dir/SourceCoverageViewText.cpp.o
+[ 81%] Linking CXX executable ../../bin/llvm-link
+building of '/nix/store/6ycncinl0ha1n8wh38sa7c2bcpryq0jd-llvm-7.0.0.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/v0cirpskacgl9h4sw1xmj89c2w5akg3n-clang-7.0.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/ndr27a6hfyi8z450v9px8byn5w3ghahf-compiler-rt-7.0.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/kf3d03ys46gmj67yicmmjyyc6jkbfjji-clang-wrapper-7.0.0.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/6ycncinl0ha1n8wh38sa7c2bcpryq0jd-llvm-7.0.0.drv', '/nix/store/kf3d03ys46gmj67yicmmjyyc6jkbfjji-clang-wrapper-7.0.0.drv' failed
+```
