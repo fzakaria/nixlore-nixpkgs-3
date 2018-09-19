@@ -1,23 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] force to turn off services.timesyncd.enable
-Date: Wed, 19 Sep 2018 16:31:19 +0000
-Message-ID: <46902.rc218875455@nixpkgs.nixlore.dev>
-In-Reply-To: <46902.patch.4533beb5c766@nixpkgs.nixlore.dev>
-References: <46902@nixpkgs.nixlore.dev> <46902.patch.4533beb5c766@nixpkgs.nixlore.dev>
+Subject: Re: XDG_RUNTIME_DIR is not set
+Date: Wed, 19 Sep 2018 16:32:17 +0000
+Message-ID: <46826.c422870261@nixpkgs.nixlore.dev>
+In-Reply-To: <46826@nixpkgs.nixlore.dev>
+References: <46826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46902#discussion_r218875455
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46826#issuecomment-422870261
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -529,7 +529,7 @@ in
->      boot.initrd.luks.devices = mkVMOverride {};
->  
->      # Don't run ntpd in the guest.  It should get the correct time from KVM.
-> -    services.timesyncd.enable = false;
-> +    services.timesyncd.enable = lib.mkForce false;
+I just upgraded my system to 218ce4de508 (including a reboot)  and cannot reproduce this.
 
-I am only aware of the default value that the module sets. Who else also sets this?
+```
+$ echo $XDG_RUNTIME_DIR
+/run/user/1000
+```
