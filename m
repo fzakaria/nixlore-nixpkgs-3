@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] terraform: update all providers and move nixos provider under terraform.withPlugins
-Date: Wed, 19 Sep 2018 02:38:39 +0000
-Message-ID: <46864.c422628564@nixpkgs.nixlore.dev>
-In-Reply-To: <46864@nixpkgs.nixlore.dev>
-References: <46864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openspin: init at 2018-10-02
+Date: Wed, 19 Sep 2018 02:42:27 +0000
+Message-ID: <46753.rc218652725@nixpkgs.nixlore.dev>
+In-Reply-To: <46753.rc218340340@nixpkgs.nixlore.dev>
+References: <46753@nixpkgs.nixlore.dev> <46753.rc218340340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46864#issuecomment-422628564
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46753#discussion_r218652725
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46864&attempt_id=efb8ec86-c02a-4679-ad82-8f5644d10aec)
+> diff --git a/pkgs/development/compilers/openspin/default.nix b/pkgs/development/compilers/openspin/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "parallaxinc";
+> +    repo = "OpenSpin";
+> +    rev = "7bbc030c2967e5d266a076c0a1a5ce4c21ae7b06";
+> +    sha256 = "19xxfapvyskimpkg9g76rd9j4gcfikmpdx2mf599w1yzwcnx10s9";
+> +  };
+> +
+> +  doCheck = true;
 
-Attempted: terraform_0_10-full, terraform_0_11-full
-
-Partial log (click to expand)
-```
-github.com/hashicorp/terraform/plugin/discovery
-github.com/hashicorp/terraform/moduledeps
-github.com/hashicorp/terraform/config
-github.com/hashicorp/terraform/config/module
-github.com/hashicorp/terraform/terraform
-github.com/hashicorp/terraform/plugin
-github.com/hashicorp/terraform/tools/terraform-bundle
-builder for '/nix/store/qcxl59pbsh5n4b9m88idc2w71rzry6q2-terraform-0.10.8.drv' failed with exit code 39
-cannot build derivation '/nix/store/knfjv9asd9hsbpxb5hq5cld1s46anmzx-terraform-0.10.8.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/1l0p20m0hhbcflv4hwf80cl9cnmvhvgh-terraform-0.11.8.drv', '/nix/store/knfjv9asd9hsbpxb5hq5cld1s46anmzx-terraform-0.10.8.drv' failed
-```
+Squashing is fine, I think the reviews are only collapsed.
