@@ -1,20 +1,25 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] jetbrains.editors: 2018-09-18
-Date: Wed, 19 Sep 2018 13:00:53 +0000
-Message-ID: <46866.c422793686@nixpkgs.nixlore.dev>
-In-Reply-To: <46866@nixpkgs.nixlore.dev>
-References: <46866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] llvm7
+Date: Wed, 19 Sep 2018 13:01:18 +0000
+Message-ID: <46888.c422793835@nixpkgs.nixlore.dev>
+In-Reply-To: <46888@nixpkgs.nixlore.dev>
+References: <46888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46866#issuecomment-422793686
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46888#issuecomment-422793835
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-idea-ultimate and pycharm-professional work for me `result/bin/idea-ultimate` and `result/bin/pycharm-professional` with the usual GTK warnings 
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46888&attempt_id=a90d45ac-a21f-4add-b634-46c3bc92a148)
+
+Attempted: llvm-manpages
+
+Partial log (click to expand)
 ```
-(java:16308): Gtk-WARNING **: 08:55:13.496: Unable to locate theme engine in module_path: "adwaita",`
-(java:16308): Gtk-WARNING **: 08:55:18.674: Default font does not have a positive size
+these paths will be fetched (0.05 MiB download, 0.06 MiB unpacked):
+  /nix/store/r76j5psmbiaxazlzbrqbcp8lfdk3qmzz-llvm-manpages-5.0.2
+copying path '/nix/store/r76j5psmbiaxazlzbrqbcp8lfdk3qmzz-llvm-manpages-5.0.2' from 'https://cache.nixos.org'...
+/nix/store/r76j5psmbiaxazlzbrqbcp8lfdk3qmzz-llvm-manpages-5.0.2
 ```
- The only notable change I did was to set `_JAVA_AWT_WM_NONREPARENTING=1` in `environment.variables` for DWM.
