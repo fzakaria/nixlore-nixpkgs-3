@@ -1,15 +1,15 @@
-From: "krgn" <krgn@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add Paket2Nix-1.0.2.0
-Date: Wed, 19 Sep 2018 07:23:01 +0000
-Message-ID: <11158.closed.1537341781@nixpkgs.nixlore.dev>
-In-Reply-To: <11158@nixpkgs.nixlore.dev>
-References: <11158@nixpkgs.nixlore.dev>
+Subject: Re: buildRustPackage is not very nix-ish
+Date: Wed, 19 Sep 2018 07:35:54 +0000
+Message-ID: <11144.c422691305@nixpkgs.nixlore.dev>
+In-Reply-To: <11144@nixpkgs.nixlore.dev>
+References: <11144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11158
-X-GitHub-Login: krgn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11144#issuecomment-422691305
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think so. There are still some points which could be improved, but we'd better handle that separate tickets.
