@@ -1,38 +1,32 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "PsyanticY" <PsyanticY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] editline: 1.15.3 -> 1.16.0
-Date: Wed, 19 Sep 2018 15:13:09 +0000
-Message-ID: <46897.patch.29454c2e249f@nixpkgs.nixlore.dev>
-In-Reply-To: <46897@nixpkgs.nixlore.dev>
-References: <46897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.osmnx: init at 0.8.2
+Date: Wed, 19 Sep 2018 15:16:03 +0000
+Message-ID: <46898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46897/commits/29454c2e249ffe2ebf383d6584299e1ff0124ca6
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46898
+X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/troglobit/editline/releases/tag/1.16.0
----
- pkgs/development/libraries/editline/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/editline/default.nix b/pkgs/development/libraries/editline/default.nix
-index d9b5a2b64d63..dc44c7d8705f 100644
---- a/pkgs/development/libraries/editline/default.nix
-+++ b/pkgs/development/libraries/editline/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   name = "editline-${version}";
--  version = "1.15.3";
-+  version = "1.16.0";
-   src = fetchFromGitHub {
-     owner = "troglobit";
-     repo = "editline";
-     rev = version;
--    sha256 = "0dm5fgq0acpprr938idwml64nclg9l6c6avirsd8r6f40qicbgma";
-+    sha256 = "0a751dp34mk9hwv59ss447csknpm5i5cgd607m3fqf24rszyhbf2";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46898
+base-commit: 1a15b10ae3b6d4f82e02810b8aab58346f9791ad
