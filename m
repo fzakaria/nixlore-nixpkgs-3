@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noti: fix darwin build
-Date: Wed, 19 Sep 2018 07:31:48 +0000
-Message-ID: <46877.c422690032@nixpkgs.nixlore.dev>
-In-Reply-To: <46877@nixpkgs.nixlore.dev>
-References: <46877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddccontrol-db: 20061014 -> 20180908
+Date: Wed, 19 Sep 2018 07:33:07 +0000
+Message-ID: <46865.merged.1537342387@nixpkgs.nixlore.dev>
+In-Reply-To: <46865@nixpkgs.nixlore.dev>
+References: <46865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46877#issuecomment-422690032
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46865
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46877&attempt_id=4a1accf0-27bb-4152-aee3-c203ba36851b)
-
-Attempted: noti
-
-Partial log (click to expand)
-```
-find: '/nix/store/g6ynslq5icfsy922l08yixlksv639cz9-noti-3.1.0': No such file or directory
-find: '/nix/store/g6ynslq5icfsy922l08yixlksv639cz9-noti-3.1.0': No such file or directory
-find: '/nix/store/g6ynslq5icfsy922l08yixlksv639cz9-noti-3.1.0': No such file or directory
-find: '/nix/store/g6ynslq5icfsy922l08yixlksv639cz9-noti-3.1.0': No such file or directory
-find: '/nix/store/g6ynslq5icfsy922l08yixlksv639cz9-noti-3.1.0': No such file or directory
-find: '/nix/store/g6ynslq5icfsy922l08yixlksv639cz9-noti-3.1.0': No such file or directory
-find: '/nix/store/g6ynslq5icfsy922l08yixlksv639cz9-noti-3.1.0': No such file or directory
-find: '/nix/store/g6ynslq5icfsy922l08yixlksv639cz9-noti-3.1.0': No such file or directory
-find: '/nix/store/g6ynslq5icfsy922l08yixlksv639cz9-noti-3.1.0': No such file or directory
-/nix/store/7f3xymbgkrvzfxzl49x53vmp8l8fxay4-noti-3.1.0-bin
-```
+Merged into master as 71c43f8c4a8b26026a3e837c77026926c53a9a92.
