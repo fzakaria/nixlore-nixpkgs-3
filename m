@@ -1,22 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] llvm7
-Date: Wed, 19 Sep 2018 13:22:25 +0000
-Message-ID: <46888.c422801183@nixpkgs.nixlore.dev>
+Date: Wed, 19 Sep 2018 13:22:31 +0000
+Message-ID: <46888.c422801215@nixpkgs.nixlore.dev>
 In-Reply-To: <46888@nixpkgs.nixlore.dev>
 References: <46888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46888#issuecomment-422801183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46888#issuecomment-422801215
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46888&attempt_id=34b8c18d-73bd-45c6-8324-63be581e67ea)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46888&attempt_id=e01120b4-59c2-49ea-afbc-3ea3670ed3e7)
 
 Attempted: llvm-manpages
 
 Partial log (click to expand)
 ```
-/nix/store/gcnjmmkwj87m4ga484lg1rkm70g8gb9v-llvm-manpages-5.0.2
+/nix/store/r76j5psmbiaxazlzbrqbcp8lfdk3qmzz-llvm-manpages-5.0.2
 ```
