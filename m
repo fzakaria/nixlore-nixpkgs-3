@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.python-binance: init at 0.7.0
-Date: Wed, 19 Sep 2018 07:22:17 +0000
-Message-ID: <46878.c422687065@nixpkgs.nixlore.dev>
-In-Reply-To: <46878@nixpkgs.nixlore.dev>
-References: <46878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddccontrol: 0.4.2 -> 0.4.4
+Date: Wed, 19 Sep 2018 07:22:29 +0000
+Message-ID: <46868.c422687121@nixpkgs.nixlore.dev>
+In-Reply-To: <46868@nixpkgs.nixlore.dev>
+References: <46868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46878#issuecomment-422687065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46868#issuecomment-422687121
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46878&attempt_id=4236e01a-ca0a-4a77-bbca-928c5e5d8c1e)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46868&attempt_id=4467a1d3-9791-4ddf-b257-ec5abbb292c5)
 
-Attempted: pythonPackages.python-binance
+The following builds were skipped because they don't evaluate on aarch64-linux: ddccontrol
 
 Partial log (click to expand)
 ```
-Installing collected packages: python-binance
-Successfully installed python-binance-0.7.0
-/build/python-binance-0.7.0
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/sq1ickvm2qcdgxfh2ywih3fnz6rbd976-python2.7-python-binance-0.7.0
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/sq1ickvm2qcdgxfh2ywih3fnz6rbd976-python2.7-python-binance-0.7.0/lib
-patching script interpreter paths in /nix/store/sq1ickvm2qcdgxfh2ywih3fnz6rbd976-python2.7-python-binance-0.7.0
-checking for references to /build in /nix/store/sq1ickvm2qcdgxfh2ywih3fnz6rbd976-python2.7-python-binance-0.7.0...
-/nix/store/sq1ickvm2qcdgxfh2ywih3fnz6rbd976-python2.7-python-binance-0.7.0
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
