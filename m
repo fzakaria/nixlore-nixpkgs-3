@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-typing-booster: init at 2.1.1
-Date: Wed, 19 Sep 2018 21:43:56 +0000
-Message-ID: <46779.merged.1537393436@nixpkgs.nixlore.dev>
-In-Reply-To: <46779@nixpkgs.nixlore.dev>
-References: <46779@nixpkgs.nixlore.dev>
+Subject: Re: yabar: test and module are broken
+Date: Wed, 19 Sep 2018 21:44:02 +0000
+Message-ID: <46899.c422968893@nixpkgs.nixlore.dev>
+In-Reply-To: <46899@nixpkgs.nixlore.dev>
+References: <46899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46779
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46899#issuecomment-422968893
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82cc6a7510d932542eae1b8e17846f98fd24e12c.
+I just had a short look at this. The module works perfectly fine with `yabar-unstable`, the stable version seems to have several issues. Let's see if I can fix it or `yabar-stable` as well, otherwise we may need to restrict the module for `yabar-unstable` (which is fairly usable as well AFAIK).
