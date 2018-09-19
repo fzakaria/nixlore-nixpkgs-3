@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] undervolt: 2.8 -> 2.9
-Date: Wed, 19 Sep 2018 19:42:31 +0000
-Message-ID: <46911.c422933254@nixpkgs.nixlore.dev>
+Date: Wed, 19 Sep 2018 19:42:48 +0000
+Message-ID: <46911.c422933312@nixpkgs.nixlore.dev>
 In-Reply-To: <46911@nixpkgs.nixlore.dev>
 References: <46911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46911#issuecomment-422933254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46911#issuecomment-422933312
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46911&attempt_id=71108c0e-781c-4b24-89b7-2ff40febd4c8)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46911&attempt_id=38791428-fac4-402e-9555-0c9088ae03a2)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: undervolt
+The following builds were skipped because they don't evaluate on aarch64-linux: undervolt
 
 Partial log (click to expand)
 ```
