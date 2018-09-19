@@ -1,33 +1,30 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] llvm7
-Date: Wed, 19 Sep 2018 12:45:09 +0000
-Message-ID: <46888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] jetbrains.editors: 2018-09-18
+Date: Wed, 19 Sep 2018 12:45:10 +0000
+Message-ID: <46866.c422788560@nixpkgs.nixlore.dev>
+In-Reply-To: <46866@nixpkgs.nixlore.dev>
+References: <46866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46888
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46866#issuecomment-422788560
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patches for darwin and musl need fixing,
-and of course general testing :).
+Can you start idea-ultimate?
 
-Fixes #46805.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46888
-base-commit: 7fb0194d4149a2592988de372cdfff2c2ee4e506
+```console
+$ idea-ultimate
+Picked up _JAVA_OPTIONS: -Dawt.useSystemAAFontSettings=lcd -Dswing.defaultlaf=com.sun.java.swing.plaf.gtk.GTKLookAndFeel
+Start Failed: Internal error. Please report to http://jb.gg/ide/critical-startup-errors
+java.lang.NoClassDefFoundError: com/intellij/openapi/application/PathManager
+        at com.intellij.ide.Bootstrap.main(Bootstrap.java:17)
+        at com.intellij.idea.Main.main(Main.java:61)
+Caused by: java.lang.ClassNotFoundException: com.intellij.openapi.application.PathManager
+        at java.net.URLClassLoader.findClass(URLClassLoader.java:381)
+        at java.lang.ClassLoader.loadClass(ClassLoader.java:424)
+        at sun.misc.Launcher$AppClassLoader.loadClass(Launcher.java:331)
+        at java.lang.ClassLoader.loadClass(ClassLoader.java:357)
+        ... 2 more
+```
