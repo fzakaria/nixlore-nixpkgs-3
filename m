@@ -1,16 +1,30 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XDG_RUNTIME_DIR is not set
-Date: Wed, 19 Sep 2018 15:08:03 +0000
-Message-ID: <46826.c422839842@nixpkgs.nixlore.dev>
-In-Reply-To: <46826@nixpkgs.nixlore.dev>
-References: <46826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] editline: 1.15.3 -> 1.16.0
+Date: Wed, 19 Sep 2018 15:13:08 +0000
+Message-ID: <46897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46826#issuecomment-422839842
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46897
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot find any commit ad755cc59d4af394f35c0245d370a8a915696f65  (or anything starting ad755cc) in our repository (and neither can github, or the commits would be linked here). 
-Please verify.
+https://github.com/troglobit/editline/releases/tag/1.16.0
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46897
+base-commit: 1a15b10ae3b6d4f82e02810b8aab58346f9791ad
