@@ -1,20 +1,17 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: glibc 2.27 -> 2.27+fixes, 2.28?
-Date: Wed, 19 Sep 2018 13:19:41 +0000
-Message-ID: <46890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] llvm7
+Date: Wed, 19 Sep 2018 13:20:30 +0000
+Message-ID: <46888.c422800543@nixpkgs.nixlore.dev>
+In-Reply-To: <46888@nixpkgs.nixlore.dev>
+References: <46888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46888#issuecomment-422800543
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+That's the least important part of this, borg! Haha.
 
-Looks like we haven't been keeping our glibc up-to-date? Various fixes (including security) are on the upstream 2.27 branch, and at some point we probably want to move to 2.28.
-
-Not sure how this should be handled, I think previously patch stacks were created semi-manually? Commit history reveals all I'm sure :).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/46890
+@GrahamcOfBorg build llvm_7 clang_7
