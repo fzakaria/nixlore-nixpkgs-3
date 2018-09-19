@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brotli: 1.0.5 -> 1.0.6
-Date: Wed, 19 Sep 2018 21:51:05 +0000
-Message-ID: <46903.c422970798@nixpkgs.nixlore.dev>
-In-Reply-To: <46903@nixpkgs.nixlore.dev>
-References: <46903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent: 4.1.2 -> 4.1.3
+Date: Wed, 19 Sep 2018 21:54:00 +0000
+Message-ID: <46917.c422971552@nixpkgs.nixlore.dev>
+In-Reply-To: <46917@nixpkgs.nixlore.dev>
+References: <46917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46903#issuecomment-422970798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46917#issuecomment-422971552
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46903&attempt_id=5b41fe81-4592-4df9-a0e8-6ce64578a7b7)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46917&attempt_id=59fe0eb5-40d4-42aa-ba49-0b3b6bf3b9f2)
 
-Attempted: nix
+Attempted: qbittorrent
 
 Partial log (click to expand)
 ```
-running test tests/signing.sh... [PASS]
-running test tests/run.sh... [PASS]
-running test tests/brotli.sh... [PASS]
-running test tests/pure-eval.sh... [PASS]
-running test tests/check.sh... [PASS]
-running test tests/plugins.sh... [PASS]
-running test tests/search.sh... [PASS]
-running test tests/nix-copy-ssh.sh... [PASS]
-All tests succeeded
-/nix/store/59pyi5hl77zy5707v9l6p5gxl8w1nmm1-nix-2.1.1
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/lah5ib7h69kdhxvx25k8nb00lh2v8zgn-qbittorrent-4.1.3
+shrinking /nix/store/lah5ib7h69kdhxvx25k8nb00lh2v8zgn-qbittorrent-4.1.3/bin/qbittorrent
+gzipping man pages under /nix/store/lah5ib7h69kdhxvx25k8nb00lh2v8zgn-qbittorrent-4.1.3/share/man/
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/lah5ib7h69kdhxvx25k8nb00lh2v8zgn-qbittorrent-4.1.3/bin
+patching script interpreter paths in /nix/store/lah5ib7h69kdhxvx25k8nb00lh2v8zgn-qbittorrent-4.1.3
+checking for references to /build in /nix/store/lah5ib7h69kdhxvx25k8nb00lh2v8zgn-qbittorrent-4.1.3...
+postPatchMkspecs
+/nix/store/lah5ib7h69kdhxvx25k8nb00lh2v8zgn-qbittorrent-4.1.3
 ```
