@@ -1,10 +1,12 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "Rok Garbas" <rok@garbas.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] force to turn off services.timesyncd.enable
-Date: Wed, 19 Sep 2018 16:07:14 +0000
-Message-ID: <46902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] force to turn off services.timesyncd.enable
+Date: Wed, 19 Sep 2018 16:07:15 +0000
+Message-ID: <46902.patch.4533beb5c766@nixpkgs.nixlore.dev>
+In-Reply-To: <46902@nixpkgs.nixlore.dev>
+References: <46902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46902/commits/4533beb5c76676f8b102a746cc0f92e90c72d885
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,24 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 otherwise `nixos-rebuild build-vm` will complain that option
 `services.timesyncd.enable` is conflicting
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/qemu-vm.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46902
-base-commit: 1a15b10ae3b6d4f82e02810b8aab58346f9791ad
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index 4e9c87222d0a..d0f3391325ea 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -529,7 +529,7 @@ in
+     boot.initrd.luks.devices = mkVMOverride {};
+ 
+     # Don't run ntpd in the guest.  It should get the correct time from KVM.
+-    services.timesyncd.enable = false;
++    services.timesyncd.enable = lib.mkForce false;
+ 
+     services.qemuGuest.enable = cfg.qemu.guestAgent.enable;
+ 
