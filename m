@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.typeguard: fix builds by applying utf-8 locales
-Date: Wed, 19 Sep 2018 14:14:28 +0000
-Message-ID: <46895.c422820322@nixpkgs.nixlore.dev>
-In-Reply-To: <46895@nixpkgs.nixlore.dev>
-References: <46895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.nilearn: fix test_signal tests
+Date: Wed, 19 Sep 2018 14:15:02 +0000
+Message-ID: <46850.merged.1537366502@nixpkgs.nixlore.dev>
+In-Reply-To: <46850@nixpkgs.nixlore.dev>
+References: <46850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46895#issuecomment-422820322
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46850
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport: 09d8df5b21f
+Merged into master as 970393c34a14e32d10d747eb08e4ebbecba9b390.
