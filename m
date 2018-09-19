@@ -1,15 +1,15 @@
-From: "siers" <siers@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] link-grammar: init at 5.5.0
-Date: Wed, 19 Sep 2018 06:20:54 +0000
-Message-ID: <46863.c422669177@nixpkgs.nixlore.dev>
-In-Reply-To: <46863@nixpkgs.nixlore.dev>
-References: <46863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/containers-imperative: fix on i686
+Date: Wed, 19 Sep 2018 06:39:39 +0000
+Message-ID: <46874.c422674170@nixpkgs.nixlore.dev>
+In-Reply-To: <46874@nixpkgs.nixlore.dev>
+References: <46874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46863#issuecomment-422669177
-X-GitHub-Login: siers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46874#issuecomment-422674170
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-True! I've upped the version and the hash and it works.
+@GrahamcOfBorg test containers-imperative
