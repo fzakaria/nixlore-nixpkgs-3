@@ -1,22 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.plyplus: init at 0.7.5
-Date: Wed, 19 Sep 2018 14:30:29 +0000
-Message-ID: <46845.rc218827553@nixpkgs.nixlore.dev>
-In-Reply-To: <46845.rc218522602@nixpkgs.nixlore.dev>
-References: <46845@nixpkgs.nixlore.dev> <46845.rc218522602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Cython 0.28.5, hypothesis 3.69.2
+Date: Wed, 19 Sep 2018 14:31:56 +0000
+Message-ID: <46875.c422826778@nixpkgs.nixlore.dev>
+In-Reply-To: <46875@nixpkgs.nixlore.dev>
+References: <46875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46845#discussion_r218827553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46875#issuecomment-422826778
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -8766,6 +8766,8 @@ in {
->  
->    ply = callPackage ../development/python-modules/ply { };
->  
-> +  PlyPlus = callPackage ../development/python-modules/PlyPlus { };
-
-No
+This is on hold until after release of 18.09. At that point we'll do more major updates such as matplotlib.
