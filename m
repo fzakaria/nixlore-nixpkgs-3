@@ -1,17 +1,24 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.pandoc-crossref: refactor disable tests for 0.3.2.1
-Date: Wed, 19 Sep 2018 15:53:07 +0000
-Message-ID: <46893.c422856408@nixpkgs.nixlore.dev>
-In-Reply-To: <46893@nixpkgs.nixlore.dev>
-References: <46893@nixpkgs.nixlore.dev>
+Subject: yabar: test and module are broken
+Date: Wed, 19 Sep 2018 15:53:40 +0000
+Message-ID: <46899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46893#issuecomment-422856408
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46899
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peta the single test fails due to a newer minor version of pandoc being used by nix. The author stated that he has no intention of fixing the test for the release. Is configuration-common.nix the appropriate file to modify?
+## Issue description
 
-> Upstream tends to change LaTeX output between minor releases, sometimes significantly. Aside from covering test code in conditionals on Pandoc's version (which I won't do for obvious reasons), or removing those tests altogether (which I also don't want to do because despite being flaky, they're useful), there's nothing I can do really.
+`nixos/tests/yabar` fails intermittently on hydra: https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.yabar.x86_64-linux/all .  Affects master and 18.09, cc #45960. 
+
+From the logs, it looks like the `yabar` service exits because no bar is defined. But due to incorrect timing the test _accidentally_ :smile:  succeeds sometimes because the test vm shuts down before the `yabar` service exits.
+
+A quick look into the `yabar` module also lets me suspect that the config files it generates are syntactically incorrect (semicolons which shouldn't be there according to upstream doc), but I didn't have time to investigate further.
+
+cc maintainer @Ma27  - if you don't have time to fix it we should at least remove the yabar test from `release.nix` to disable it on Hydra, it's not helpful in the current state.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46899
