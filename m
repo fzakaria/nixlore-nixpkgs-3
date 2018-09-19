@@ -1,43 +1,31 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] terraform: update all providers and move nixos provider under terraform.withPlugins
-Date: Wed, 19 Sep 2018 02:30:27 +0000
-Message-ID: <46864.c422627071@nixpkgs.nixlore.dev>
+Date: Wed, 19 Sep 2018 02:31:52 +0000
+Message-ID: <46864.c422627294@nixpkgs.nixlore.dev>
 In-Reply-To: <46864@nixpkgs.nixlore.dev>
 References: <46864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46864#issuecomment-422627071
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46864#issuecomment-422627294
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the logs I see this:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46864&attempt_id=34110fe2-1e01-4950-bb7f-0735bafbafdb)
 
+Attempted: terraform_0_10-full, terraform_0_11-full
+
+Partial log (click to expand)
 ```
-# github.com/hashicorp/terraform/vendor/github.com/bgentry/go-netrc/netrc
-runtime: failed to create new OS thread (have 8 already; errno=11)
-runtime: may need to increase max user processes (ulimit -u)
-fatal error: newosproc
-runtime stack:
-runtime.throw(0x79b01d, 0x9)
-        /nix/store/9i6q942h55c4hici0n56da2kd30dggfj-go-1.11/share/go/src/runtime/panic.go:608 +0x4c
-runtime.newosproc(0x40004fa700)
-        /nix/store/9i6q942h55c4hici0n56da2kd30dggfj-go-1.11/share/go/src/runtime/os_linux.go:166 +0x1ac
-runtime.newm1(0x40004fa700)
-        /nix/store/9i6q942h55c4hici0n56da2kd30dggfj-go-1.11/share/go/src/runtime/proc.go:1940 +0xe4
-runtime.newm(0x7ba0c0, 0x0)
-        /nix/store/9i6q942h55c4hici0n56da2kd30dggfj-go-1.11/share/go/src/runtime/proc.go:1919 +0x78
-runtime.startTheWorldWithSema(0x1, 0x5f9c0)
-        /nix/store/9i6q942h55c4hici0n56da2kd30dggfj-go-1.11/share/go/src/runtime/proc.go:1209 +0x1b0
-runtime.gcMarkTermination.func3()
-        /nix/store/9i6q942h55c4hici0n56da2kd30dggfj-go-1.11/share/go/src/runtime/mgc.go:1644 +0x20
-runtime.systemstack(0x0)
-        /nix/store/9i6q942h55c4hici0n56da2kd30dggfj-go-1.11/share/go/src/runtime/asm_arm64.s:230 +0x90
-runtime.mstart()
-        /nix/store/9i6q942h55c4hici0n56da2kd30dggfj-go-1.11/share/go/src/runtime/proc.go:1229
+stripping (with command strip and flags -S) in /nix/store/c469c5w4svbh812vww14sfdif3kpy76d-terraform-provider-oci-3.0.0-bin/bin
+patching script interpreter paths in /nix/store/c469c5w4svbh812vww14sfdif3kpy76d-terraform-provider-oci-3.0.0-bin
+checking for references to /build in /nix/store/c469c5w4svbh812vww14sfdif3kpy76d-terraform-provider-oci-3.0.0-bin...
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+building '/nix/store/b8czz3pd22lq017ylf47hnha6y3vqcl3-tf-plugin-env.drv'...
+created 88 symlinks in user environment
+building '/nix/store/v1im7prhz6rm2zqbl483m71nq3szk9b9-terraform-0.10.8.drv'...
+building '/nix/store/9vqpni583laspv0hqdzjqvlfclgh22xb-terraform-0.11.8.drv'...
+/nix/store/9zay7wyq99698wp5db5j84blrxs77cjq-terraform-0.10.8
+/nix/store/16h8nww6xxrxf39hzirblxb7cm5n65c9-terraform-0.11.8
 ```
-
-so I'm going to restart the build.
-
-@GrahamcOfBorg build terraform_0_10-full terraform_0_11-full
