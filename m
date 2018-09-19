@@ -1,35 +1,32 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exempi: fix i686 build
-Date: Wed, 19 Sep 2018 09:39:32 +0000
-Message-ID: <46884.patch.2f915f4c0dfc@nixpkgs.nixlore.dev>
-In-Reply-To: <46884@nixpkgs.nixlore.dev>
-References: <46884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deepin.go-x11-client: init at 0.0.4.1
+Date: Wed, 19 Sep 2018 09:50:02 +0000
+Message-ID: <46885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46884/commits/2f915f4c0dfcc7970d5b996beeff6e8c90394905
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46885
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-failed with `unknown symbol __divmoddi4`.
-Standard fix is to use gcc6.
----
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f0ba3a1552e3..b33088174734 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2396,7 +2396,9 @@ with pkgs;
- 
-   exa = callPackage ../tools/misc/exa { };
- 
--  exempi = callPackage ../development/libraries/exempi { };
-+  exempi = callPackage ../development/libraries/exempi {
-+    stdenv = if stdenv.isi686 then overrideCC stdenv gcc6 else stdenv;
-+  };
- 
-   execline = skawarePackages.execline;
- 
+Add [go-x11-client](https://github.com/linuxdeepin/go-x11-client), a X11 protocol go language binding.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46885
+base-commit: dd57a1fd402125727eaa88019b70bfb82851b05a
