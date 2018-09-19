@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brotli: 1.0.5 -> 1.0.6
-Date: Wed, 19 Sep 2018 22:07:22 +0000
-Message-ID: <46903.c422974863@nixpkgs.nixlore.dev>
-In-Reply-To: <46903@nixpkgs.nixlore.dev>
-References: <46903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/gdk-pixbuf: fix test on i686
+Date: Wed, 19 Sep 2018 22:09:56 +0000
+Message-ID: <46916.c422975493@nixpkgs.nixlore.dev>
+In-Reply-To: <46916@nixpkgs.nixlore.dev>
+References: <46916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46903#issuecomment-422974863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46916#issuecomment-422975493
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46903&attempt_id=46a1568d-7090-45b2-933e-a4f33d266636)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46916&attempt_id=633351d4-2488-4546-94dd-f0842f89af52)
 
-Attempted: nix
+Attempted: tests.gdk-pixbuf
 
 Partial log (click to expand)
 ```
-running test tests/signing.sh... [PASS]
-running test tests/run.sh... [PASS]
-running test tests/brotli.sh... [PASS]
-running test tests/pure-eval.sh... [PASS]
-running test tests/check.sh... [PASS]
-running test tests/plugins.sh... [PASS]
-running test tests/search.sh... [PASS]
-running test tests/nix-copy-ssh.sh... [PASS]
-All tests succeeded
-/nix/store/x840wf61daw13ga80kxcrry44h13wibl-nix-2.1.1
+machine: exit status 1
+syncing
+machine: running command: sync
+machine: exit status 0
+test script finished in 712.02s
+cleaning up
+killing machine (pid 631)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/nn4174cwp5ykhykcvbdpaf74jay6nlys-vm-test-run-gdk-pixbuf
 ```
