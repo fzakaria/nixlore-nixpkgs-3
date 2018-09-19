@@ -1,37 +1,27 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: AWS stage-1 xen modprobe errors
-Date: Wed, 19 Sep 2018 08:30:27 +0000
-Message-ID: <46881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/hibernate: prevent non-deterministic failure on i686
+Date: Wed, 19 Sep 2018 08:33:42 +0000
+Message-ID: <46882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46881
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46882
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```
-[    0.245401] stage-1-init: modprobe: ERROR: could not insert 'xen_blkfront': No such device
-[    0.247765] stage-1-init: loading module xen-netfront...
-[    0.258296] stage-1-init: modprobe: ERROR: could not insert 'xen_netfront': No such device
-[    0.260731] stage-1-init: loading module fuse...
-```
+###### Motivation for this change
 
-The machine works otherwise.
+Fix non-deterministic failures, [mostly on i686](https://hydra.nixos.org/job/nixos/release-18.09/nixos.tests.hibernate.i686-linux).
 
-### Steps to reproduce
+Improve timing. With this, the failures are no longer reproducible on my machine. 
 
-Use a t3.nano machine as a deployment target.
+###### Things done
 
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.18.5, NixOS, 18.03.git.01f5e79 (Impala)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0.4`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/46881
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46882
+base-commit: 9cc7be6639d74fa0cc63f36d1cc398f28edf257e
