@@ -1,38 +1,32 @@
-From: "mkaito" <mkaito@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SDDM Autologin issues after update
-Date: Wed, 19 Sep 2018 19:45:37 +0000
-Message-ID: <46912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pahole: (??) -> v1.12, cleanup
+Date: Wed, 19 Sep 2018 19:45:49 +0000
+Message-ID: <46913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46912
-X-GitHub-Login: mkaito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46913
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-After updating from 5d18f66ddd4 to 218ce4de508 I encountered the following issues, all traced back to the option `services.xserver.displayManager.sddm.autoLogin.enable`.
+(roughly 2015-09-15 -> 2018-08-16)
 
-* XDG_RUNTIME_DIR was not set.
-* `poweroff` and `reboot` stopped working.
-* gpg-agent wouldn't cache my key, and kept asking for the passphrase over and over.
+Much newer, reasonable library location.
 
-Setting the above option to `false` seems to work as a workaround, pointing at a pam/logind issue or a problem in SDDM itself.
-
-See #46828, #46827, #46826, and https://github.com/NixOS/nixpkgs/issues/46826#issuecomment-422924859
-
-### Steps to reproduce
-Rebuild on 218ce4de508, set `services.xserver.displayManager.sddm.autoLogin.enable = true`, reboot. Then try `echo $XDG_RUNTIME_DIR`, it should be empty. Or try `reboot` or `poweroff`, which should give you an error about logind.
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.18.7, NixOS, 19.03.git.ad755cc (Koi)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.1.1`
- - channels(root): `"nixos-19.03pre152634.218ce4de508"`
- - channels(chris): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/46912
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46913
+base-commit: 34a94e3b75ed59ee83c22394d5976933bd3c48ab
