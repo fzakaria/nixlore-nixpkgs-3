@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/containers-imperative: fix on i686
-Date: Wed, 19 Sep 2018 20:28:25 +0000
-Message-ID: <46874.c422946876@nixpkgs.nixlore.dev>
-In-Reply-To: <46874@nixpkgs.nixlore.dev>
-References: <46874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brotli: ensure CMAKE_SYSTEM_NAME=Windows on mingw cross builds
+Date: Wed, 19 Sep 2018 20:29:25 +0000
+Message-ID: <46773.c422947181@nixpkgs.nixlore.dev>
+In-Reply-To: <46773@nixpkgs.nixlore.dev>
+References: <46773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46874#issuecomment-422946876
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46773#issuecomment-422947181
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixed the test for i686 on my local machine, but it still fails on Hydra. Don't know why yet.
+Maybe I would add this version to 18.09, and do the wrapper on maste/staging.
