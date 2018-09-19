@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests/hibernate: prevent non-deterministic failure on i686
-Date: Wed, 19 Sep 2018 08:36:19 +0000
-Message-ID: <46882.c422710168@nixpkgs.nixlore.dev>
+Date: Wed, 19 Sep 2018 08:37:41 +0000
+Message-ID: <46882.c422710664@nixpkgs.nixlore.dev>
 In-Reply-To: <46882@nixpkgs.nixlore.dev>
 References: <46882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46882#issuecomment-422710168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46882#issuecomment-422710664
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46882&attempt_id=42b61376-b33a-47c4-9c35-aa0ecd7c1a80)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46882&attempt_id=cdb1ac73-dc2d-4166-9ad0-a602df069037)
 
 Attempted: tests.hibernate
 
 Partial log (click to expand)
 ```
-syncing
-probe: running command: sync
+machine# [   22.043199] nc[772]: test
+machine# [   22.046285] systemd-sleep[777]: System resumed.
 probe: exit status 0
-test script finished in 49.61s
+test script finished in 48.30s
 cleaning up
-killing machine (pid 698)
-killing probe (pid 652)
+killing machine (pid 674)
+killing probe (pid 654)
 vde_switch: EOF on stdin, cleaning up and exiting
 vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/zhab7yx7pzzzvv568g8vrqgbz8dxiscr-vm-test-run-hibernate
+/nix/store/37g48z7caiwc1pa7snb8fnippr22wvsi-vm-test-run-hibernate
 ```
