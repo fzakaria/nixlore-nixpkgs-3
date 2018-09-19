@@ -1,24 +1,23 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib: Fix iOS cross build for 18.09
-Date: Wed, 19 Sep 2018 16:31:16 +0000
-Message-ID: <46904.rc218875447@nixpkgs.nixlore.dev>
-In-Reply-To: <46904.rc218875078@nixpkgs.nixlore.dev>
-References: <46904@nixpkgs.nixlore.dev> <46904.rc218875078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] force to turn off services.timesyncd.enable
+Date: Wed, 19 Sep 2018 16:31:19 +0000
+Message-ID: <46902.rc218875455@nixpkgs.nixlore.dev>
+In-Reply-To: <46902.patch.4533beb5c766@nixpkgs.nixlore.dev>
+References: <46902@nixpkgs.nixlore.dev> <46902.patch.4533beb5c766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46904#discussion_r218875447
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46902#discussion_r218875455
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
-> @@ -78,4 +78,8 @@ stdenv.mkDerivation rec {
->      license = licenses.zlib;
->      platforms = platforms.all;
->    };
-> -}
-> +} // stdenv.lib.optionalAttrs (stdenv.hostPlatform != stdenv.buildPlatform) {
-> +  preConfigure = ''
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -529,7 +529,7 @@ in
+>      boot.initrd.luks.devices = mkVMOverride {};
+>  
+>      # Don't run ntpd in the guest.  It should get the correct time from KVM.
+> -    services.timesyncd.enable = false;
+> +    services.timesyncd.enable = lib.mkForce false;
 
-I'll do a staging PR after.
+I am only aware of the default value that the module sets. Who else also sets this?
