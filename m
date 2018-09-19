@@ -1,17 +1,30 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] link-grammar: init at 5.5.0
-Date: Wed, 19 Sep 2018 16:22:17 +0000
-Message-ID: <46863.c422866906@nixpkgs.nixlore.dev>
-In-Reply-To: <46863@nixpkgs.nixlore.dev>
-References: <46863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brotli: 1.0.5 -> 1.0.6
+Date: Wed, 19 Sep 2018 16:22:29 +0000
+Message-ID: <46903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46863#issuecomment-422866906
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46903
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now I remember why I did not push this, I did not manage to make it work with system minisat. I wonder if we should bother though – reading some issues, they might replace it with a different solver soon.
+https://github.com/google/brotli/releases/tag/v1.0.6
 
-Do we need python bindings? If yes, they should probably be moved to a separate output: see https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/volume-key/default.nix, for example.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46903
+base-commit: 1a15b10ae3b6d4f82e02810b8aab58346f9791ad
