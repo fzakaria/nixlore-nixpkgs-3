@@ -1,31 +1,42 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] llvm7
-Date: Wed, 19 Sep 2018 13:50:49 +0000
-Message-ID: <46888.c422811465@nixpkgs.nixlore.dev>
-In-Reply-To: <46888@nixpkgs.nixlore.dev>
-References: <46888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.pandoc-crossref: refactor disable tests for 0.3.2.1
+Date: Wed, 19 Sep 2018 13:51:24 +0000
+Message-ID: <46893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46888#issuecomment-422811465
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46893
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46888&attempt_id=21a74458-3daa-4359-9bcf-b6c99e017237)
+Author acknowleges test failing (change when no longer 0.3.2.1). There is only one test that fails.
 
-Attempted: llvm_7, clang_7
+https://github.com/lierdakil/pandoc-crossref/issues/199
 
-Partial log (click to expand)
-```
-[ 26%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/AliasAnalysisEvaluator.cpp.o
-[ 27%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/AliasAnalysisSummary.cpp.o
-[ 27%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/AliasSetTracker.cpp.o
-[ 27%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/Analysis.cpp.o
-[ 27%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/AssumptionCache.cpp.o
-building of '/nix/store/k8nh0xgag0ss4959qqaq9p4x70015vav-llvm-7.0.0.drv' timed out after 1800 seconds
-cannot build derivation '/nix/store/i9jggy1llh1r8k2g809zxpjsg8j86r28-clang-7.0.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/yjsf3wj5x7n621js4wixnspgvql11m5n-compiler-rt-7.0.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/bf2lf6lrbnnlmh5wq875asm13pkclbjd-clang-wrapper-7.0.0.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/bf2lf6lrbnnlmh5wq875asm13pkclbjd-clang-wrapper-7.0.0.drv', '/nix/store/k8nh0xgag0ss4959qqaq9p4x70015vav-llvm-7.0.0.drv' failed
-```
+###### Motivation for this change
+
+Using pandoc-crossref for my dissertation. Overrides are a pain (not hard to do though).
+
+###### Things done
+
+haskellPackages.pandoc-crossref: refactor disable tests for 0.3.2.1
+
+Disabled test for 0.3.2.1. I can verify that the release works as intended.
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46893
+base-commit: 5715aa1951b7b59d5332e5fdbbadb0e5b469887f
