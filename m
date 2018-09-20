@@ -1,15 +1,27 @@
 From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtensorflow: 1.9.0 -> 1.10.1
-Date: Thu, 20 Sep 2018 21:37:41 +0000
-Message-ID: <47025.c423342059@nixpkgs.nixlore.dev>
-In-Reply-To: <47025@nixpkgs.nixlore.dev>
-References: <47025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrazer: init at 2.3.1 (driver, daemon, lib and NixOS module)
+Date: Thu, 20 Sep 2018 21:42:25 +0000
+Message-ID: <47009.rc219326942@nixpkgs.nixlore.dev>
+In-Reply-To: <47009.patch.fa9048664b42@nixpkgs.nixlore.dev>
+References: <47009@nixpkgs.nixlore.dev> <47009.patch.fa9048664b42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47025#issuecomment-423342059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47009#discussion_r219326942
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2 weeks ago I [reverted](https://github.com/NixOS/nixpkgs/commit/6e14b9fc2d738b18948d221367899c16db92f622#diff-553dae07c84ebb8f571b52cfa2b5a540) the  libtensorflow: 1.9.0 -> 1.10 upgrade because it breaks the tensorflow Haskell package which at the moment is the only user of libtensorflow. Lets wait with this upgrade until the Haskell package supports it.
+> diff --git a/pkgs/os-specific/linux/openrazer/driver.nix b/pkgs/os-specific/linux/openrazer/driver.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +      --replace "PATH='/sbin:/bin:/usr/sbin:/usr/bin'" ""
+> +  '';
+> +
+> +  meta = {
+> +    description = "An entirely open source driver and user-space daemon that allows you to manage your Razer peripherals on GNU/Linux";
+> +    homepage = https://openrazer.github.io/;
+> +    license = stdenv.lib.licenses.gpl2;
+> +    maintainers = [ stdenv.maintainers.roelvandijk ];
+
+This should be `stdenv.lib.maintainers.roelvandijk` (note the evaluation error reported by ofborg). Better yet place a `with stdenv.lib;` after the `meta = ` so that you don't need to repeat yourself.
