@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gsconnect: init at 20
-Date: Thu, 20 Sep 2018 21:32:21 +0000
-Message-ID: <47059.c423340672@nixpkgs.nixlore.dev>
-In-Reply-To: <47059@nixpkgs.nixlore.dev>
-References: <47059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] liquidwar: fix build
+Date: Thu, 20 Sep 2018 21:38:10 +0000
+Message-ID: <47064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47059#issuecomment-423340672
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47064
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47059&attempt_id=342b41e8-1e67-496d-a84e-056db716ca43)
+###### Motivation for this change
 
-Attempted: gnomeExtensions.gsconnect
+ZHF #45960
 
-Partial log (click to expand)
-```
-Installing /build/source/build/org.gnome.Shell.Extensions.GSConnect.service to /nix/store/sjkzj9vfnm9rzf39zqx0md84wksjzyvj-gnome-shell-gsconnect-13-alpha/share/dbus-1/services
-Installing /build/source/src/nautilus-gsconnect.py to /nix/store/sjkzj9vfnm9rzf39zqx0md84wksjzyvj-gnome-shell-gsconnect-13-alpha/share/nautilus-python/extensions
-Installing /build/source/build/org.gnome.shell.extensions.gsconnect.json to /nix/store/sjkzj9vfnm9rzf39zqx0md84wksjzyvj-gnome-shell-gsconnect-13-alpha/lib/mozilla/native-messaging-hosts
-Installing /build/source/data/org.gnome.Shell.Extensions.GSConnect.gschema.xml to /nix/store/sjkzj9vfnm9rzf39zqx0md84wksjzyvj-gnome-shell-gsconnect-13-alpha/share/glib-2.0/schemas
-Running custom install script '/build/source/meson/nmh.sh etc'
-FAILED: meson-install
-/nix/store/hy65mn4wjswqih75gfr6g4q3xgqdm325-python3-3.6.6/bin/python3.6m /nix/store/0wrv6cips8sfzk04ca67w6vlsgy4lb3z-meson-0.46.1/bin/meson --internal install /build/source/build/meson-private/install.dat
-ninja: build stopped: subcommand failed.
-builder for '/nix/store/11p773nk46yz0q22ihgj5k1976fyvqjh-gnome-shell-gsconnect-13-alpha.drv' failed with exit code 1
-error: build of '/nix/store/11p773nk46yz0q22ihgj5k1976fyvqjh-gnome-shell-gsconnect-13-alpha.drv' failed
-```
+- add missing dependencies readline and libtool that used to be propagated by guile but aren't anymore
+- build with guile 2.0 instead of 1.8
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47064
+base-commit: 0214f9e25e832b4d9d6bbcbf74d75b087b9ee7bc
