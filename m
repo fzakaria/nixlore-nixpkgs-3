@@ -1,10 +1,12 @@
-From: "johnchildren" <johnchildren@users.noreply.github.com>
+From: "John Children" <john.a.children@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/stdenv: libaries -> libraries
-Date: Thu, 20 Sep 2018 16:34:27 +0000
-Message-ID: <47011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix docs: libaries -> libraries
+Date: Thu, 20 Sep 2018 16:34:28 +0000
+Message-ID: <47011.patch.2e4fbae800cb@nixpkgs.nixlore.dev>
+In-Reply-To: <47011@nixpkgs.nixlore.dev>
+References: <47011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47011/commits/2e4fbae800cb10c05f8b545e1095c6c4349ecb6a
 X-GitHub-Login: johnchildren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 This commit corrects a minor typo in the stdenv portion of the
 documentation for the nix language.
-
-###### Motivation for this change
-Found a small typo while reading documentation.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ doc/stdenv.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47011
-base-commit: a32d7e0c74465e685c997624b12d1582fda05fd9
+diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+index 7a0f8f270bad..cc0c13c54471 100644
+--- a/doc/stdenv.xml
++++ b/doc/stdenv.xml
+@@ -2129,7 +2129,7 @@ someVar=$(stripHash $name)
+    The most typical use of the setup hook is actually to add other hooks which
+    are then run (i.e. after all the setup hooks) on each dependency. For
+    example, the C compiler wrapper's setup hook feeds itself flags for each
+-   dependency that contains relevant libaries and headers. This is done by
++   dependency that contains relevant libraries and headers. This is done by
+    defining a bash function, and appending its name to one of
+    <envar>envBuildBuildHooks</envar>`, <envar>envBuildHostHooks</envar>`,
+    <envar>envBuildTargetHooks</envar>`, <envar>envHostHostHooks</envar>`,
