@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgtap: 0.98.0 -> 0.99.0
-Date: Thu, 20 Sep 2018 14:01:26 +0000
-Message-ID: <46980.c423194647@nixpkgs.nixlore.dev>
-In-Reply-To: <46980@nixpkgs.nixlore.dev>
-References: <46980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdma-core: 19 -> 20
+Date: Thu, 20 Sep 2018 14:05:48 +0000
+Message-ID: <46969.c423196234@nixpkgs.nixlore.dev>
+In-Reply-To: <46969@nixpkgs.nixlore.dev>
+References: <46969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46980#issuecomment-423194647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46969#issuecomment-423196234
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46980&attempt_id=2a7a9803-488d-45c6-a13c-205d413fe479)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46969&attempt_id=cd749764-acb4-4dfe-807f-8b4a7ed703a0)
 
-Attempted: pgtap
+Attempted: openmpi
 
 Partial log (click to expand)
 ```
-cp sql/pgtap.sql sql/pgtap--0.99.0.sql
-cp sql/pgtap-core.sql sql/pgtap-core--0.99.0.sql
-cp sql/pgtap-schema.sql sql/pgtap-schema--0.99.0.sql
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/3n3cf4i3pkfjgzwwlk6bc1h2b0hczf7r-pgtap-0.99.0
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/3n3cf4i3pkfjgzwwlk6bc1h2b0hczf7r-pgtap-0.99.0
-checking for references to /build in /nix/store/3n3cf4i3pkfjgzwwlk6bc1h2b0hczf7r-pgtap-0.99.0...
-/nix/store/3n3cf4i3pkfjgzwwlk6bc1h2b0hczf7r-pgtap-0.99.0
+shrinking /nix/store/5m4f06r2a7jj56bfbk4qkn1hlid66di8-openmpi-3.1.0/lib/libopen-rte.so.40.10.0
+shrinking /nix/store/5m4f06r2a7jj56bfbk4qkn1hlid66di8-openmpi-3.1.0/lib/libompitrace.so.40.10.0
+shrinking /nix/store/5m4f06r2a7jj56bfbk4qkn1hlid66di8-openmpi-3.1.0/lib/libmpi_mpifh.so.40.10.0
+shrinking /nix/store/5m4f06r2a7jj56bfbk4qkn1hlid66di8-openmpi-3.1.0/lib/openmpi/libompi_dbg_msgq.so
+gzipping man pages under /nix/store/5m4f06r2a7jj56bfbk4qkn1hlid66di8-openmpi-3.1.0/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5m4f06r2a7jj56bfbk4qkn1hlid66di8-openmpi-3.1.0/lib  /nix/store/5m4f06r2a7jj56bfbk4qkn1hlid66di8-openmpi-3.1.0/bin
+patching script interpreter paths in /nix/store/5m4f06r2a7jj56bfbk4qkn1hlid66di8-openmpi-3.1.0
+checking for references to /build in /nix/store/5m4f06r2a7jj56bfbk4qkn1hlid66di8-openmpi-3.1.0...
+/nix/store/5m4f06r2a7jj56bfbk4qkn1hlid66di8-openmpi-3.1.0
 ```
