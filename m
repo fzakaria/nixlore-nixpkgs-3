@@ -1,125 +1,119 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/grafana: options to store secrets not in nix store
-Date: Thu, 20 Sep 2018 22:07:01 +0000
-Message-ID: <47070.patch.7eb9c348fb60@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/grafana: option to configure smtp
+Date: Thu, 20 Sep 2018 22:07:02 +0000
+Message-ID: <47070.patch.9046673696ec@nixpkgs.nixlore.dev>
 In-Reply-To: <47070@nixpkgs.nixlore.dev>
 References: <47070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47070/commits/7eb9c348fb600ff7d0098628ea663ae80d8732a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47070/commits/9046673696ecca27faf3fb9f2986e2e535028e04
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/monitoring/grafana.nix | 61 ++++++++++++++++++-
- 1 file changed, 58 insertions(+), 3 deletions(-)
+ nixos/modules/services/monitoring/grafana.nix | 54 ++++++++++++++++++-
+ 1 file changed, 52 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-index c30647f5460b..1f7d67daba70 100644
+index 1f7d67daba70..c0c16a429d89 100644
 --- a/nixos/modules/services/monitoring/grafana.nix
 +++ b/nixos/modules/services/monitoring/grafana.nix
-@@ -134,11 +134,23 @@ in {
-       };
+@@ -4,6 +4,7 @@ with lib;
  
-       password = mkOption {
--        description = "Database password.";
+ let
+   cfg = config.services.grafana;
++  opt = options.services.grafana;
+ 
+   envOptions = {
+     PATHS_DATA = cfg.dataDir;
+@@ -41,6 +42,12 @@ let
+     AUTH_ANONYMOUS_ORG_ROLE = cfg.auth.anonymous.org_role;
+ 
+     ANALYTICS_REPORTING_ENABLED = boolToString cfg.analytics.reporting.enable;
++
++    SMTP_ENABLE = boolToString cfg.smtp.enable;
++    SMTP_HOST = cfg.smtp.host;
++    SMTP_USER = cfg.smtp.user;
++    SMTP_PASSWORD = cfg.smtp.password;
++    SMTP_FROM_ADDRESS = cfg.smtp.fromAddress;
+   } // cfg.extraOptions;
+ 
+ in {
+@@ -205,6 +212,41 @@ in {
+       };
+     };
+ 
++    smtp = {
++      enable = mkEnableOption "smtp";
++      host = mkOption {
++        description = "Host to connect to";
++        default = "localhost:25";
++        type = types.str;
++      };
++      user = mkOption {
++        description = "User used for authentication";
++        default = "";
++        type = types.str;
++      };
++      password = mkOption {
 +        description = ''
-+          Database password.
++          Password used for authentication.
 +          This option is mutual exclusive with the passwordFile option.
 +        '';
-         default = "";
-         type = types.str;
-       };
- 
++        default = "";
++        type = types.str;
++      };
 +      passwordFile = mkOption {
 +        description = ''
-+          File that containts the database password.
++          Password used for authentication.
 +          This option is mutual exclusive with the password option.
 +        '';
 +        default = null;
 +        type = types.nullOr types.path;
 +      };
-+
-       path = mkOption {
-         description = "Database path.";
-         default = "${cfg.dataDir}/data/grafana.db";
-@@ -163,16 +175,34 @@ in {
-       };
- 
-       adminPassword = mkOption {
--        description = "Default admin password.";
-+        description = ''
-+          Default admin password.
-+          This option is mutual exclusive with the adminPasswordFile option.
-+        '';
-         default = "admin";
-         type = types.str;
-       };
- 
-+      adminPasswordFile = mkOption {
-+        description = ''
-+          Default admin password.
-+          This option is mutual exclusive with the <literal>adminPassword</literal> option.
-+        '';
-+        default = null;
-+        type = types.nullOr types.path;
++      fromAddress = mkOption {
++        description = "Email address used for sending";
++        default = "admin@grafana.localhost";
++        type = types.str;
 +      };
++    };
 +
-       secretKey = mkOption {
-         description = "Secret key used for signing.";
-         default = "SW2YcwTIb9zpOOhoPsMm";
-         type = types.str;
-       };
-+
-+      secretKeyFile = mkOption {
-+        description = "Secret key used for signing.";
-+        default = null;
-+        type = types.nullOr types.path;
-+      };
-     };
- 
      users = {
-@@ -247,6 +277,21 @@ in {
+       allowSignUp = mkOption {
+         description = "Disable user signup / registration";
+@@ -271,8 +313,8 @@ in {
+ 
+   config = mkIf cfg.enable {
+     warnings = optional (
+-      cfg.database.password != options.services.grafana.database.password.default ||
+-      cfg.security.adminPassword != options.services.grafana.security.adminPassword.default
++      cfg.database.password != opt.database.password.default ||
++      cfg.security.adminPassword != opt.security.adminPassword.default
+     ) "Grafana passwords will be stored as plaintext in the Nix store!";
  
      environment.systemPackages = [ cfg.package ];
+@@ -290,6 +332,10 @@ in {
+         assertion = cfg.security.secretKeyFile != opt.security.secretKeyFile.default -> cfg.security.secretKeyFile == null;
+         message = "Cannot set both secretKey and secretKeyFile";
+       }
++      {
++        assertion = cfg.smtp.password != opt.smtp.password.default -> cfg.smtp.passwordFile == null;
++        message = "Cannot set both password and secretKeyFile";
++      }
+     ];
  
-+    assertions = [
-+      {
-+        assertion = cfg.database.password != opt.database.password.default -> cfg.database.passwordFile == null;
-+        message = "Cannot set both password and passwordFile";
-+      }
-+      {
-+        assertion = cfg.security.adminPassword != opt.security.adminPassword.default -> cfg.security.adminPasswordFile == null;
-+        message = "Cannot set both adminPassword and adminPasswordFile";
-+      }
-+      {
-+        assertion = cfg.security.secretKeyFile != opt.security.secretKeyFile.default -> cfg.security.secretKeyFile == null;
-+        message = "Cannot set both secretKey and secretKeyFile";
-+      }
-+    ];
-+
      systemd.services.grafana = {
-       description = "Grafana Service Daemon";
-       wantedBy = ["multi-user.target"];
-@@ -254,8 +299,18 @@ in {
-       environment = {
-         QT_QPA_PLATFORM = "offscreen";
-       } // mapAttrs' (n: v: nameValuePair "GF_${n}" (toString v)) envOptions;
-+      script = ''
-+        ${optionalString (cfg.database.passwordFile != null) ''
-+          export GF_DATABASE_PASSWORD="$(cat ${escapeShellArg cfg.database.passwordFile})"
+@@ -309,7 +355,11 @@ in {
+         ${optionalString (cfg.security.secretKeyFile != null) ''
+           export GF_SECURITY_SECRET_KEY="$(cat ${escapeShellArg cfg.security.secretKeyFile})"
+         ''}
++        ${optionalString (cfg.smtp.passwordFile != null) ''
++          export GF_SMTP_PASSWORD="$(cat ${escapeShellArg cfg.smtp.passwordFile})"
 +        ''}
-+        ${optionalString (cfg.security.adminPasswordFile != null) ''
-+          export GF_SECURITY_ADMIN_PASSWORD="$(cat ${escapeShellArg cfg.security.adminPasswordFile})"
-+        ''}
-+        ${optionalString (cfg.security.secretKeyFile != null) ''
-+          export GF_SECURITY_SECRET_KEY="$(cat ${escapeShellArg cfg.security.secretKeyFile})"
-+        ''}
-+        exec ${cfg.package.bin}/bin/grafana-server -homepath ${cfg.dataDir}
+         exec ${cfg.package.bin}/bin/grafana-server -homepath ${cfg.dataDir}
++      '';
        serviceConfig = {
--        ExecStart = "${cfg.package.bin}/bin/grafana-server -homepath ${cfg.dataDir}";
          WorkingDirectory = cfg.dataDir;
          User = "grafana";
-       };
