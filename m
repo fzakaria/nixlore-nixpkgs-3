@@ -1,35 +1,37 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] glxinfo: 8.3.0 -> 8.4.0
-Date: Thu, 20 Sep 2018 08:47:46 +0000
-Message-ID: <46943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] glxinfo: 8.3.0 -> 8.4.0
+Date: Thu, 20 Sep 2018 08:47:47 +0000
+Message-ID: <46943.patch.2e9e44300586@nixpkgs.nixlore.dev>
+In-Reply-To: <46943@nixpkgs.nixlore.dev>
+References: <46943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46943/commits/2e9e44300586c6b16c99d512b61b50e96e04b6f0
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New upstream version. cc maintainer @abbradar
-
-Also adding es2 tools.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/graphics/glxinfo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46943
-base-commit: 280ebc2e40fabc3cf697c812fb0ecfd594446efc
+diff --git a/pkgs/tools/graphics/glxinfo/default.nix b/pkgs/tools/graphics/glxinfo/default.nix
+index a3a9a4d8eda4..7e4d95045a79 100644
+--- a/pkgs/tools/graphics/glxinfo/default.nix
++++ b/pkgs/tools/graphics/glxinfo/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "glxinfo-${version}";
+-  version = "8.3.0";
++  version = "8.4.0";
+ 
+   src = fetchurl {
+-    url = "ftp://ftp.freedesktop.org/pub/mesa/demos/${version}/mesa-demos-${version}.tar.bz2";
+-    sha256 = "1vqb7s5m3fcg2csbiz45mha1pys2xx6rhw94fcyvapqdpm5iawy1";
++    url = "ftp://ftp.freedesktop.org/pub/mesa/demos/mesa-demos-${version}.tar.bz2";
++    sha256 = "0zgzbz55a14hz83gbmm0n9gpjnf5zadzi2kjjvkn6khql2a9rs81";
+   };
+ 
+   buildInputs = [ libX11 libGL ];
