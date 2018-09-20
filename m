@@ -1,52 +1,44 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_059/100]_evolution-data-server:_3.28.5_=E2=86=92_3.30.2?=
-Date: Thu, 20 Sep 2018 05:30:02 +0000
-Message-ID: <46931.patch.36f9685aeecb@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_060/100]_gnome3.file-roller:_3.28.1_=E2=86=92_3.30.1?=
+Date: Thu, 20 Sep 2018 05:30:03 +0000
+Message-ID: <46931.patch.813c96b7c5b2@nixpkgs.nixlore.dev>
 In-Reply-To: <46931@nixpkgs.nixlore.dev>
 References: <46931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46931/commits/36f9685aeecbd34a8e9f17e0f8bf078eebcc990f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46931/commits/813c96b7c5b21dd500bb1b4fe7e9a6377fe6d48a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/core/evolution-data-server/default.nix       | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/desktops/gnome-3/apps/file-roller/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix b/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
-index 6ed27750dccd..5e6cfe128465 100644
---- a/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
-+++ b/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
-@@ -1,17 +1,17 @@
- { fetchurl, stdenv, substituteAll, pkgconfig, gnome3, python3, gobjectIntrospection
--, intltool, libsoup, libxml2, libsecret, icu, sqlite, tzdata
--, p11-kit, db, nspr, nss, libical, gperf, wrapGAppsHook, glib-networking
-+, intltool, libsoup, libxml2, libsecret, icu, sqlite, tzdata, libcanberra-gtk3
-+, p11-kit, db, nspr, nss, libical, gperf, wrapGAppsHook, glib-networking, pcre
- , vala, cmake, ninja, kerberos, openldap, webkitgtk, libaccounts-glib, json-glib }:
+diff --git a/pkgs/desktops/gnome-3/apps/file-roller/default.nix b/pkgs/desktops/gnome-3/apps/file-roller/default.nix
+index 1066cea177aa..fe307bca797b 100644
+--- a/pkgs/desktops/gnome-3/apps/file-roller/default.nix
++++ b/pkgs/desktops/gnome-3/apps/file-roller/default.nix
+@@ -3,11 +3,11 @@
  
  stdenv.mkDerivation rec {
-   name = "evolution-data-server-${version}";
--  version = "3.28.5";
-+  version = "3.30.2";
- 
-   outputs = [ "out" "dev" ];
+   name = "file-roller-${version}";
+-  version = "3.28.1";
++  version = "3.30.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/evolution-data-server/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "1247gv0ggwnd1i2n7iglb3crfapx6s9nrl896bzy9k87fb94hlyr";
-+    sha256 = "0h4f71kpf2ypdgifg369z35pk4cq99daw540yzjpax52grav2fjv";
+     url = "mirror://gnome/sources/file-roller/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "09y2blmlsccfxc2npcayhicq00r9n03897s1aizkahn1m970hjsp";
++    sha256 = "0kiragsqyixyx15747b71qc4nw8y4jx9d55wgg612xb0hp5l9pj1";
    };
  
-   patches = [
-@@ -28,6 +28,7 @@ stdenv.mkDerivation rec {
-     glib libsoup libxml2 gtk gnome-online-accounts
-     gcr p11-kit libgweather libgdata libaccounts-glib json-glib
-     icu sqlite kerberos openldap webkitgtk glib-networking
-+    libcanberra-gtk3 pcre
-   ];
+   LANG = "en_US.UTF-8"; # postinstall.py
+@@ -21,6 +21,7 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     chmod +x postinstall.py # patchShebangs requires executable file
+     patchShebangs postinstall.py
++    patchShebangs data/set-mime-type-entry.py
+   '';
  
-   propagatedBuildInputs = [ libsecret nss nspr libical db ];
+   passthru = {
