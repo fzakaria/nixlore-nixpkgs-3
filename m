@@ -1,31 +1,44 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tint2: 16.4 -> 16.6.1
-Date: Thu, 20 Sep 2018 15:20:57 +0000
-Message-ID: <46994.c423224155@nixpkgs.nixlore.dev>
-In-Reply-To: <46994@nixpkgs.nixlore.dev>
-References: <46994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] installer: autorun xserver in graphical media
+Date: Thu, 20 Sep 2018 15:21:50 +0000
+Message-ID: <46997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46994#issuecomment-423224155
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46997
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46994&attempt_id=cf5cc0a6-2dc6-4e25-92b8-81e2d2a8fed5)
+###### Motivation for this change
+When I first used the NixOS iso I found it confusing and strange to have to do `systemctl start display-manager`. I assumed that I would have went straight to the graphical environment.
 
-Attempted: tint2
+If anyone has a reason as to why it shouldn't do this please share.
 
-Partial log (click to expand)
-```
-Wrapping program /nix/store/2k18zdyp9q96ndnx4hsbqzaiswzszid1-tint2-16.6.1/bin/tint2conf
-shrinking RPATHs of ELF executables and libraries in /nix/store/2k18zdyp9q96ndnx4hsbqzaiswzszid1-tint2-16.6.1
-shrinking /nix/store/2k18zdyp9q96ndnx4hsbqzaiswzszid1-tint2-16.6.1/bin/.tint2-wrapped
-shrinking /nix/store/2k18zdyp9q96ndnx4hsbqzaiswzszid1-tint2-16.6.1/bin/.tint2conf-wrapped
-gzipping man pages under /nix/store/2k18zdyp9q96ndnx4hsbqzaiswzszid1-tint2-16.6.1/share/man/
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2k18zdyp9q96ndnx4hsbqzaiswzszid1-tint2-16.6.1/bin
-patching script interpreter paths in /nix/store/2k18zdyp9q96ndnx4hsbqzaiswzszid1-tint2-16.6.1
-checking for references to /build in /nix/store/2k18zdyp9q96ndnx4hsbqzaiswzszid1-tint2-16.6.1...
-/nix/store/2k18zdyp9q96ndnx4hsbqzaiswzszid1-tint2-16.6.1
-```
+###### Notes
+In #42610 @adisbladis suggested:
+> I think we should add another boot entry so you can still choose not to start the graphical environment, at the same time we make the one that autostarts the graphical environment the default.
+
+Wouldn't this need https://github.com/NixOS/nixpkgs/pull/45345 to include that configuration as a child config in the grub menu?
+
+Though I feel that might be to complex.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+cc @samueldr @xeji @grahamc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46997
+base-commit: c76a1ea594e81fc6cc0afa401354790147ad8741
