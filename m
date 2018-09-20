@@ -1,31 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libre: 0.5.8 -> 0.5.9
-Date: Thu, 20 Sep 2018 15:58:38 +0000
-Message-ID: <47002.c423237731@nixpkgs.nixlore.dev>
-In-Reply-To: <47002@nixpkgs.nixlore.dev>
-References: <47002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.buildImage: support impure dates
+Date: Thu, 20 Sep 2018 16:05:14 +0000
+Message-ID: <47005.rc219224699@nixpkgs.nixlore.dev>
+In-Reply-To: <47005.patch.19e82bb5e18d@nixpkgs.nixlore.dev>
+References: <47005@nixpkgs.nixlore.dev> <47005.patch.19e82bb5e18d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47002#issuecomment-423237731
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47005#discussion_r219224699
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47002&attempt_id=63aa3cbd-0ed6-4de3-bd11-dde93c2ede24)
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -450,11 +450,18 @@ rec {
+> [...]
+> +            os = "linux";
+> +          });
+> +          impure = runCommand "${baseName}-config.json"
+> +            { buildInputs = [ jq ]; }
+> +            ''
+> +               jq ".created = \"$(TZ=utc date --iso-8601="seconds")\"" ${pure} > $out
+> +            '';
+> +        in if created == "now" then impure else pure;
 
-Attempted: libre
+there was some question about why not just use `builtins.currentTime`.
 
-Partial log (click to expand)
-```
-install -m 0644 libre.pc /nix/store/nnp2j46nmrg6w00v30y25wq8wjjhxa80-libre-0.5.9/lib/pkgconfig
-install -m 0644 mk/re.mk /nix/store/nnp2j46nmrg6w00v30y25wq8wjjhxa80-libre-0.5.9/share/re
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/nnp2j46nmrg6w00v30y25wq8wjjhxa80-libre-0.5.9
-shrinking /nix/store/nnp2j46nmrg6w00v30y25wq8wjjhxa80-libre-0.5.9/lib/libre.so
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/nnp2j46nmrg6w00v30y25wq8wjjhxa80-libre-0.5.9/lib
-patching script interpreter paths in /nix/store/nnp2j46nmrg6w00v30y25wq8wjjhxa80-libre-0.5.9
-checking for references to /build in /nix/store/nnp2j46nmrg6w00v30y25wq8wjjhxa80-libre-0.5.9...
-/nix/store/nnp2j46nmrg6w00v30y25wq8wjjhxa80-libre-0.5.9
-```
+`builtins.currentTime` will _never_ be a cache hit, whereas this method will cache while still achieving the intended effect.
