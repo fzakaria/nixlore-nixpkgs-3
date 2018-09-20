@@ -1,37 +1,31 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] circleci-cli: removed unneeded dependencies
-Date: Thu, 20 Sep 2018 13:57:38 +0000
-Message-ID: <46983.patch.2253adabc9ab@nixpkgs.nixlore.dev>
-In-Reply-To: <46983@nixpkgs.nixlore.dev>
-References: <46983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgis: 2.4.4 -> 2.4.5
+Date: Thu, 20 Sep 2018 13:58:49 +0000
+Message-ID: <46979.c423193683@nixpkgs.nixlore.dev>
+In-Reply-To: <46979@nixpkgs.nixlore.dev>
+References: <46979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46983/commits/2253adabc9abf00f94a44196dccd83e8e78b010d
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46979#issuecomment-423193683
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/circleci-cli/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46979&attempt_id=c4d81da9-3749-4f33-b313-c957de0b02ac)
 
-diff --git a/pkgs/development/tools/misc/circleci-cli/default.nix b/pkgs/development/tools/misc/circleci-cli/default.nix
-index eeb3641e737d..cc062eca932e 100644
---- a/pkgs/development/tools/misc/circleci-cli/default.nix
-+++ b/pkgs/development/tools/misc/circleci-cli/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, docker, makeWrapper, buildGoPackage }:
-+{ stdenv, fetchFromGitHub, buildGoPackage }:
- 
- let
-   owner = "CircleCI-Public";
-@@ -18,8 +18,6 @@ buildGoPackage rec {
- 
-   goPackagePath = "github.com/${owner}/${pname}";
- 
--  nativeBuildInputs = [ makeWrapper ];
--
-   meta = with stdenv.lib; {
-     # Box blurb edited from the AUR package circleci-cli
-     description = ''
+Attempted: postgis
+
+Partial log (click to expand)
+```
+shrinking /nix/store/zll9685m545xlcn7vhxmfkhdsk24jmfp-postgis-2.4.5/bin/shp2pgsql
+shrinking /nix/store/zll9685m545xlcn7vhxmfkhdsk24jmfp-postgis-2.4.5/lib/liblwgeom-2.4.so.0.0.0
+shrinking /nix/store/zll9685m545xlcn7vhxmfkhdsk24jmfp-postgis-2.4.5/lib/postgis_topology-2.4.so
+shrinking /nix/store/zll9685m545xlcn7vhxmfkhdsk24jmfp-postgis-2.4.5/lib/rtpostgis-2.4.so
+shrinking /nix/store/zll9685m545xlcn7vhxmfkhdsk24jmfp-postgis-2.4.5/lib/postgis-2.4.so
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zll9685m545xlcn7vhxmfkhdsk24jmfp-postgis-2.4.5/lib  /nix/store/zll9685m545xlcn7vhxmfkhdsk24jmfp-postgis-2.4.5/bin
+patching script interpreter paths in /nix/store/zll9685m545xlcn7vhxmfkhdsk24jmfp-postgis-2.4.5
+checking for references to /build in /nix/store/zll9685m545xlcn7vhxmfkhdsk24jmfp-postgis-2.4.5...
+/nix/store/zll9685m545xlcn7vhxmfkhdsk24jmfp-postgis-2.4.5
+```
