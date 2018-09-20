@@ -1,27 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrazer: init at 2.3.1 (driver, daemon, lib and NixOS module)
-Date: Thu, 20 Sep 2018 21:52:00 +0000
-Message-ID: <47009.rc219329193@nixpkgs.nixlore.dev>
-In-Reply-To: <47009.patch.fa9048664b42@nixpkgs.nixlore.dev>
-References: <47009@nixpkgs.nixlore.dev> <47009.patch.fa9048664b42@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] circleci-cli: 0.1.0 -> 0.1.2307
+Date: Thu, 20 Sep 2018 21:54:11 +0000
+Message-ID: <46983.merged.1537480451@nixpkgs.nixlore.dev>
+In-Reply-To: <46983@nixpkgs.nixlore.dev>
+References: <46983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47009#discussion_r219329193
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46983
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/openrazer/driver.nix b/pkgs/os-specific/linux/openrazer/driver.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +, stdenv
-> +, utillinux
-> +}:
-> +
-> +let
-> +  openrazerSrc = import ./src.nix;
-> +
-> +  razermountPATH = stdenv.lib.makeBinPath [ coreutils ];
-
-This doesn't seem to be used.
+Merged into master as 1c40a3eb05e434ddcafb40c48c5d7c2bc5645648.
