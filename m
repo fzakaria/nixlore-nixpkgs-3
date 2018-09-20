@@ -1,27 +1,36 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bbarker" <bbarker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gsconnect: init at 20
-Date: Thu, 20 Sep 2018 21:41:40 +0000
-Message-ID: <47059.rc219326788@nixpkgs.nixlore.dev>
-In-Reply-To: <47059.patch.538d1a0e0e51@nixpkgs.nixlore.dev>
-References: <47059@nixpkgs.nixlore.dev> <47059.patch.538d1a0e0e51@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Updating plan9port
+Date: Thu, 20 Sep 2018 21:42:29 +0000
+Message-ID: <47067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47059#discussion_r219326788
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47067
+X-GitHub-Login: bbarker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix b/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    folks # libfolks
-> +    nautilus
-> +    # TODO: Look for "nautilus-python"
-> +    libcanberra
-> +    sshfs
-> +  ];
-> +
-> +  postPatch = "patchShebangs /build/source/meson/nmh.sh";
+###### Motivation for this change
 
-Just patch `meson/nmh.sh`.
+To update plan9port (2+ years since last update on nixpkgs)
+
+cc @ftrvxmtrx  @kovirobi
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47067
+base-commit: b5f43fa04e0f291f83745b1d7592fd037c211d67
