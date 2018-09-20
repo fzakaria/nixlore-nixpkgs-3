@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sg3_utils: 1.42 -> 1.44
-Date: Thu, 20 Sep 2018 11:46:41 +0000
-Message-ID: <46962.c423153479@nixpkgs.nixlore.dev>
-In-Reply-To: <46962@nixpkgs.nixlore.dev>
-References: <46962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd-lib: fix assertValueOneOf
+Date: Thu, 20 Sep 2018 11:48:45 +0000
+Message-ID: <46964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46962#issuecomment-423153479
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46964
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46962&attempt_id=6c4b1b95-6da1-4415-94ec-8a8e4f7e7460)
+when value is not a string
 
-Attempted: sg3_utils
+###### Motivation for this change
+I was just hit by this because with the current master systemd version, `networkConfig.MulticastDNS` has changed from a bool to a three-state string, which resulted in an unspecific
+```
+error: cannot coerce a boolean to a string, at nixos/modules/system/boot/systemd-lib.nix:66:8
+```
+###### Things done
 
-Partial log (click to expand)
-```
-/nix/store/8q12hj6vp11vfw7fa8mb2wgxqlgkj1hn-sg3_utils-1.44/bin/scsi_temperature: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-/nix/store/8q12hj6vp11vfw7fa8mb2wgxqlgkj1hn-sg3_utils-1.44/bin/scsi_stop: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-/nix/store/8q12hj6vp11vfw7fa8mb2wgxqlgkj1hn-sg3_utils-1.44/bin/scsi_start: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-/nix/store/8q12hj6vp11vfw7fa8mb2wgxqlgkj1hn-sg3_utils-1.44/bin/scsi_satl: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-/nix/store/8q12hj6vp11vfw7fa8mb2wgxqlgkj1hn-sg3_utils-1.44/bin/scsi_ready: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-/nix/store/8q12hj6vp11vfw7fa8mb2wgxqlgkj1hn-sg3_utils-1.44/bin/scsi_readcap: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-/nix/store/8q12hj6vp11vfw7fa8mb2wgxqlgkj1hn-sg3_utils-1.44/bin/scsi_mandat: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-/nix/store/8q12hj6vp11vfw7fa8mb2wgxqlgkj1hn-sg3_utils-1.44/bin/scsi_logging_level: interpreter directive changed from " /bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/8q12hj6vp11vfw7fa8mb2wgxqlgkj1hn-sg3_utils-1.44...
-/nix/store/8q12hj6vp11vfw7fa8mb2wgxqlgkj1hn-sg3_utils-1.44
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46964
+base-commit: 05659962cd8c04a9e8bf05b298b735f5747bf12c
