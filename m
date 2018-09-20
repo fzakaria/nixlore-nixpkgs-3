@@ -1,35 +1,28 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Musl dynamic linked binary use glibc dynamic linker (not musl)
-Date: Thu, 20 Sep 2018 00:19:23 +0000
-Message-ID: <25178.c422999031@nixpkgs.nixlore.dev>
+Date: Thu, 20 Sep 2018 00:49:37 +0000
+Message-ID: <25178.c423003570@nixpkgs.nixlore.dev>
 In-Reply-To: <25178@nixpkgs.nixlore.dev>
 References: <25178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25178#issuecomment-422999031
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25178#issuecomment-423003570
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor You are right, a colleague pointed out today too that indeed glibc sneaks in. I now know why:
+Honestly I've never used the `musl-gcc` wrapper much-- it's really a quickfix at best and should never be used in the place of a proper musl-based toolchain.  I actually disabled it originally, partially to avoid problems when people used it expecting it to act like what you get with setting `crossSystem` or `localSystem` appropriately.  I've heard folks say it's useful in a pinch but I'm not sure it's worth debugging if you're running into problems.
 
-Looks like even `musl-gcc` calls plain `gcc` which includes the nix's `stdenv` flags which target glibc stuff. Found with `strace -fe execve musl-gcc ...`.
-
-(`-static` makes those flags to be ignored, so building statically is one workaround.)
-
-The following works, also without `-static`:
+The interface for generating a shell from a given 'stdenv' is not as simple as it should be,
+but something like the following should get you a 'cc' that builds against musl:
 
 ```
-/nix/store/vv4r320p5yd1k01kld62q1lppjxcswhb-gcc-7.3.0/bin/gcc -specs /nix/store/j88hc0jy0h1g350a7n0g2m29yfvvsrrn-musl-1.1.20-dev/lib/musl-gcc.specs -g myprogram.c -lpthread -o myprogram
+$ nix run nixpkgs.pkgsMusl.stdenv.cc
+$ cc test.c -o test-c
+$ file /test-c
+./test-c: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /nix/store/35mb6imifzx9316y7nknhh6apx1k7a24-musl-1.1.19/lib/ld-musl-x86_64.so.1, with debug_info, not stripped
 ```
+(`-static` should work at least for C programs, forget if things provide static versions of the c++ libraries or not)
 
-@bjornfor, try that!
-
-This what `musl-gcc` eventually calls but with some flags removed that pass libc stuff. The full flags were:
-
-```
-/nix/store/vv4r320p5yd1k01kld62q1lppjxcswhb-gcc-7.3.0/bin/gcc -O2 -D_FORTIFY_SOURCE=2 -fstack-protector-strong --param ssp-buffer-size=4 -fno-strict-overflow -Wformat -Wformat-security -Werror=format-security -fPIC -Wl,-dynamic-linker -Wl,/nix/store/fg4yq8i8wd08xg3fy58l6q73cjy8hjr2-glibc-2.27/lib/ld-linux-x86-64.so.2 -g myprogram.c -lpthread -o myprogram -specs /nix/store/j88hc0jy0h1g350a7n0g2m29yfvvsrrn-musl-1.1.20-dev/lib/musl-gcc.specs -B/nix/store/zk5zj2307zxaq7dx585yia3dn5k4qlsl-gcc-7.3.0-lib/lib -B/nix/store/fg4yq8i8wd08xg3fy58l6q73cjy8hjr2-glibc-2.27/lib/ -idirafter /nix/store/akak0rxhbi4n87z3nx78ipv76frvj841-glibc-2.27-dev/include -idirafter /nix/store/vv4r320p5yd1k01kld62q1lppjxcswhb-gcc-7.3.0/lib/gcc/x86_64-unknown-linux-gnu/7.3.0/include-fixed -B/nix/store/iw94llkj05wgaz268mlzvgx8jkbi1ss0-gcc-wrapper-7.3.0/bin/ -isystem /nix/store/j88hc0jy0h1g350a7n0g2m29yfvvsrrn-musl-1.1.20-dev/include -isystem /nix/store/j88hc0jy0h1g350a7n0g2m29yfvvsrrn-musl-1.1.20-dev/include -Wl,-rpath -Wl,/nix/store/1kf4h2shw37n8n0k0zlmypfv3zmrbd03-shell/lib64 -Wl,-rpath -Wl,/nix/store/1kf4h2shw37n8n0k0zlmypfv3zmrbd03-shell/lib -L/nix/store/mbi77di3ndy5kq3j1a0420pwz5h11ywh-musl-1.1.20/lib -L/nix/store/mbi77di3ndy5kq3j1a0420pwz5h11ywh-musl-1.1.20/lib -L/nix/store/fg4yq8i8wd08xg3fy58l6q73cjy8hjr2-glibc-2.27/lib -L/nix/store/zk5zj2307zxaq7dx585yia3dn5k4qlsl-gcc-7.3.0-lib/lib
-```
-
-@dtzWill do you know what we can do so that these glibc related flags don't leak in via the `gcc-wrapper`?
+Same caveats apply as normal re:using Nix-generated compiler wrappers and library dependencies, but this should get you started! Hope this helps!
