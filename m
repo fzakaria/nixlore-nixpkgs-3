@@ -1,33 +1,19 @@
-From: "John Children" <john.a.children@gmail.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix docs: libaries -> libraries
-Date: Thu, 20 Sep 2018 16:34:28 +0000
-Message-ID: <47011.patch.2e4fbae800cb@nixpkgs.nixlore.dev>
-In-Reply-To: <47011@nixpkgs.nixlore.dev>
-References: <47011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] installer: autorun xserver in graphical media
+Date: Thu, 20 Sep 2018 16:34:30 +0000
+Message-ID: <46997.c423249747@nixpkgs.nixlore.dev>
+In-Reply-To: <46997@nixpkgs.nixlore.dev>
+References: <46997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47011/commits/2e4fbae800cb10c05f8b545e1095c6c4349ecb6a
-X-GitHub-Login: johnchildren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46997#issuecomment-423249747
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit corrects a minor typo in the stdenv portion of the
-documentation for the nix language.
----
- doc/stdenv.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I would like to know why it wasn't the default. There is probably a reason behind, and knowing it helps ensuring we don't cause any unintended issues.
 
-diff --git a/doc/stdenv.xml b/doc/stdenv.xml
-index 7a0f8f270bad..cc0c13c54471 100644
---- a/doc/stdenv.xml
-+++ b/doc/stdenv.xml
-@@ -2129,7 +2129,7 @@ someVar=$(stripHash $name)
-    The most typical use of the setup hook is actually to add other hooks which
-    are then run (i.e. after all the setup hooks) on each dependency. For
-    example, the C compiler wrapper's setup hook feeds itself flags for each
--   dependency that contains relevant libaries and headers. This is done by
-+   dependency that contains relevant libraries and headers. This is done by
-    defining a bash function, and appending its name to one of
-    <envar>envBuildBuildHooks</envar>`, <envar>envBuildHostHooks</envar>`,
-    <envar>envBuildTargetHooks</envar>`, <envar>envHostHostHooks</envar>`,
+* * *
+
+Though, I think this requires the one important sub-feature: the installer media should present an option that disables the `display-manager.service` so one can use the graphical iso without having X started; in case starting X is causing issues. IIRC this can be done through a [`systemd.mask=display-manager.service`](https://www.freedesktop.org/software/systemd/man/kernel-command-line.html) option on the kernel command line.
