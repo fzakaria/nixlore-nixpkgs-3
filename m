@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsyslog: 8.37.0 -> 8.38.0
-Date: Thu, 20 Sep 2018 12:32:42 +0000
-Message-ID: <46968.c423165646@nixpkgs.nixlore.dev>
-In-Reply-To: <46968@nixpkgs.nixlore.dev>
-References: <46968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdma-core: 19 -> 20
+Date: Thu, 20 Sep 2018 12:36:28 +0000
+Message-ID: <46969.c423166661@nixpkgs.nixlore.dev>
+In-Reply-To: <46969@nixpkgs.nixlore.dev>
+References: <46969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46968#issuecomment-423165646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46969#issuecomment-423166661
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46968&attempt_id=987e20c7-8f14-4bfe-90b1-ca52d7b00155)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46969&attempt_id=b9e2e48b-2bb6-4289-be59-cae2869246e9)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: rsyslog
+The following builds were skipped because they don't evaluate on x86_64-darwin: rdma-core
 
 Partial log (click to expand)
 ```
