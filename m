@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmsh: 4.0.0 -> 4.0.1
-Date: Thu, 20 Sep 2018 21:39:48 +0000
-Message-ID: <47060.c423342556@nixpkgs.nixlore.dev>
-In-Reply-To: <47060@nixpkgs.nixlore.dev>
-References: <47060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gsconnect: init at 20
+Date: Thu, 20 Sep 2018 21:40:58 +0000
+Message-ID: <47059.rc219326608@nixpkgs.nixlore.dev>
+In-Reply-To: <47059.patch.538d1a0e0e51@nixpkgs.nixlore.dev>
+References: <47059@nixpkgs.nixlore.dev> <47059.patch.538d1a0e0e51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47060#issuecomment-423342556
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47059#discussion_r219326608
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47060&attempt_id=71d2ae3c-7eb4-4492-8984-3b98b3f981e7)
+> diff --git a/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix b/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +  postPatch = "patchShebangs /build/source/meson/nmh.sh";
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "KDE Connect implementation for Gnome Shell";
+> +    license = licenses.gpl2;
+> +    maintainers = with maintainers; [ etu ];
+> +    homepage = https://extensions.gnome.org/extension/1319/gsconnect/;
 
-Attempted: gmsh
-
-Partial log (click to expand)
-```
-../configure: line 483: can't create lib/Makefile: nonexistent directory
-../configure: line 484: can't create lib/Makefile: nonexistent directory
-../configure: line 485: can't create lib/Makefile: nonexistent directory
-../configure: line 541: can't create lib/Makefile: nonexistent directory
-DONE configure
-/nix/store/pjq5v1xgljr4ygb1h1xfybdjydczcqiw-stdenv-linux/setup: line 100: include/atlas_cacheedge.h: No such file or directory
-builder for '/nix/store/cikyqczmwfpn9jj8bnihwgssf2mnp4hv-atlas-3.10.3.drv' failed with exit code 1
-cannot build derivation '/nix/store/yxh1q331jvpgkm4r6q7rz0m9ybjwc40b-liblapack-3.8.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/wdf186ixp71i9vjaspnyhn703r5a26gl-gmsh-4.0.1.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/wdf186ixp71i9vjaspnyhn703r5a26gl-gmsh-4.0.1.drv' failed
-```
+The extension page points to https://github.com/andyholmes/gnome-shell-extension-gsconnect/wiki as a homepage.
