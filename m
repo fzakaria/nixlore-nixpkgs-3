@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalafmt: 1.4.0 -> 1.5.1
-Date: Thu, 20 Sep 2018 17:33:11 +0000
-Message-ID: <46986.c423268886@nixpkgs.nixlore.dev>
-In-Reply-To: <46986@nixpkgs.nixlore.dev>
-References: <46986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] installer: autorun xserver in graphical media
+Date: Thu, 20 Sep 2018 17:33:50 +0000
+Message-ID: <46997.c423269091@nixpkgs.nixlore.dev>
+In-Reply-To: <46997@nixpkgs.nixlore.dev>
+References: <46997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46986#issuecomment-423268886
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46997#issuecomment-423269091
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+No problem, I'm guilty of the same thing too when I'm busy.
