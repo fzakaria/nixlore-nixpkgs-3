@@ -1,29 +1,31 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab: add missing meta.platforms
-Date: Thu, 20 Sep 2018 10:30:27 +0000
-Message-ID: <46953.patch.8cd90e40be87@nixpkgs.nixlore.dev>
-In-Reply-To: <46953@nixpkgs.nixlore.dev>
-References: <46953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] springLobby: 0.264 -> 0.267
+Date: Thu, 20 Sep 2018 10:30:38 +0000
+Message-ID: <46948.c423132235@nixpkgs.nixlore.dev>
+In-Reply-To: <46948@nixpkgs.nixlore.dev>
+References: <46948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46953/commits/8cd90e40be87dca6b85e409efabd5557c51b4ebf
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46948#issuecomment-423132235
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/gitlab/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46948&attempt_id=a94cc1c0-f9ff-42dc-ba7d-0dab06252955)
 
-diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
-index 90d16d846608..64e0ef2b59d0 100644
---- a/pkgs/applications/version-management/gitlab/default.nix
-+++ b/pkgs/applications/version-management/gitlab/default.nix
-@@ -109,5 +109,6 @@ stdenv.mkDerivation rec {
-     description = "Web-based Git-repository manager";
-     homepage = https://gitlab.com;
-     license = licenses.mit;
-+    platforms = platforms.linux;
-   };
- }
+Attempted: springLobby
+
+Partial log (click to expand)
+```
+-- Installing: /nix/store/32n8m0alnclzbdzi105nwmnaj0cak77b-springlobby-0.267/bin/springlobby
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/32n8m0alnclzbdzi105nwmnaj0cak77b-springlobby-0.267
+shrinking /nix/store/32n8m0alnclzbdzi105nwmnaj0cak77b-springlobby-0.267/bin/.springlobby-wrapped
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/32n8m0alnclzbdzi105nwmnaj0cak77b-springlobby-0.267/bin
+patching script interpreter paths in /nix/store/32n8m0alnclzbdzi105nwmnaj0cak77b-springlobby-0.267
+checking for references to /build in /nix/store/32n8m0alnclzbdzi105nwmnaj0cak77b-springlobby-0.267...
+/nix/store/32n8m0alnclzbdzi105nwmnaj0cak77b-springlobby-0.267
+```
