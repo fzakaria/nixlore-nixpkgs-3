@@ -1,53 +1,46 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging Machine Learning Weights
-Date: Thu, 20 Sep 2018 02:45:27 +0000
-Message-ID: <46922@nixpkgs.nixlore.dev>
+Subject: e2fsprogs-1.44.4 fails to build under musl
+Date: Thu, 20 Sep 2018 02:59:52 +0000
+Message-ID: <46923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46922
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46923
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As mentioned before: https://github.com/NixOS/nix/issues/859#issuecomment-420491677
+## Issue description
 
-I'd like to get started packaging ML weights into Nixpkgs. With an increasing amount of ML applications, these weights represent "source code" for the application. Examples include things like libpostal and MaskRCNN.
+Reported upstream by someone else at https://www.spinics.net/lists/linux-ext4/msg62290.html , essential information quoted here:
 
-The first candidate is all the weights for Keras.
+> Commit fddc423dc6353 [in musl, not nixpkgs] (Fix compile error and warnings for old gcc versions) introduced usage of __GNUC_PREREQ. musl libc does not provide this macro. So build with musl is broken.
 
-Here are all the packaged weights that Keras uses: https://github.com/fchollet/deep-learning-models/releases
+### Steps to reproduce
 
-Right now Keras (https://keras.io/applications/) code automatically tries to download those weights when you initialise those models.
+This nix expression will fail to build:
 
-This makes it difficult to do testing when when the checkPhase is running in an isolated container to prevent impurities.
-
-If these weights were packaged, I can switch all the weight parameters to None to prevent Keras from downloading them, and instead load explicitly load them from Nix packaged weights.
-
-These weights are also used for transfer learning, where you bootstrap the NN using these weights.
-
-I will submit a PR with this structure:
-
-```
-# right now pkgs/applications/science/machine-learning already exists
-# so we create a weights directory there and a subdirectory of keras (as those weights are in hdfs format and used by the keras framework)
-mkdir -p pkgs/applications/science/machine-learning/weights/keras
-# in the future other framework weight directories can be supported like tensorflow or torch
-# create this file
-pkgs/applications/science/machine-learning/weights/keras/default.nix
+```nix
+let
+  nixpkgs = import (builtins.fetchTarball {
+    url = "https://github.com/NixOS/nixpkgs/archive/18.09-beta.tar.gz";
+    sha256 = "147xyn8brvkfgz1z3jbk13w00h6camnf6z0bz0r21g9pn1vv7sb0";
+  }) {};
+in
+  nixpkgs.pkgsMusl.e2fsprogs
 ```
 
-Then the weights will be accessible at the top level with this attribute path: `machineLearningWeights.keras.resnet50`. There are 2 variations topless or with tops. This can be represented as parameter to the function producing the derivation. And we can supply alternate aliases that override the parameter using `callPackage` pattern. Like `resnet50-notop`. Also `resnet50-tf-notop`... etc.
+`pkgsMusl` only runs on linux systems, and the above expression took a long time to run as it had to first build a musl toolchain.
 
-There will be no setup hooks or PATHs or anything. The user of these derivations will get the full path by doing: `${drv}/weights.h5`. This means all the weights will be saved in the `/nix/store` with the name of `weights.h5`.
+## Technical details
 
-In the future datasets could also be added like the MNIST dataset which is fairly small and used quite a lot.
-
-I'm looking for some feedback, as I think Nix would be great for machine learning reproducibility. And this bridge the gap for synchronising versions between the code and data (data that itself is code too).
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.67, NixOS, 18.03.133235.305f13d3d73 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-18.03.133235.305f13d3d73, nixos-unstable-18.03pre124947.33a4de2941d"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
 
 ---
-
-Oh and there's also `pkgs/data` directory. Not sure if that will be better place to place these things. I would think things like MNIST datasets or Imagenet datasets would make sense to put there.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/46922
+GitHub: https://github.com/NixOS/nixpkgs/issues/46923
