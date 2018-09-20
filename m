@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorriso: 1.4.8 -> 1.5.0
-Date: Thu, 20 Sep 2018 05:15:07 +0000
-Message-ID: <46927.c423042716@nixpkgs.nixlore.dev>
-In-Reply-To: <46927@nixpkgs.nixlore.dev>
-References: <46927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zxcvbn-c: 2.3 -> 2.4
+Date: Thu, 20 Sep 2018 05:15:29 +0000
+Message-ID: <46925.c423042763@nixpkgs.nixlore.dev>
+In-Reply-To: <46925@nixpkgs.nixlore.dev>
+References: <46925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46927#issuecomment-423042716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46925#issuecomment-423042763
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46927&attempt_id=23884cc7-6a45-4fd7-aa18-ad3211b5e223)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46925&attempt_id=7207a879-df35-42ff-8c79-14e6845c8b97)
 
-Attempted: xorriso
+Attempted: zxcvbn-c
 
 Partial log (click to expand)
 ```
- /nix/store/zkfqg7icazgz0kj7rff6zdfbcf3v79sa-coreutils-8.29/bin/install -c -m 644 ./xorriso/xorriso.info ./xorriso/xorrisofs.info ./xorriso/xorrecord.info ./xorriso/xorriso-tcltk.info '/nix/store/c1x605n2i9y160di4wdid04rhwvhwc2i-xorriso-1.5.0/share/info'
- /nix/store/zkfqg7icazgz0kj7rff6zdfbcf3v79sa-coreutils-8.29/bin/mkdir -p '/nix/store/c1x605n2i9y160di4wdid04rhwvhwc2i-xorriso-1.5.0/share/man/man1'
- /nix/store/zkfqg7icazgz0kj7rff6zdfbcf3v79sa-coreutils-8.29/bin/install -c -m 644 xorriso/xorriso.1 xorriso/xorrisofs.1 xorriso/xorrecord.1 xorriso/xorriso-tcltk.1 '/nix/store/c1x605n2i9y160di4wdid04rhwvhwc2i-xorriso-1.5.0/share/man/man1'
-make[1]: Leaving directory '/private/tmp/nix-build-xorriso-1.5.0.drv-0/xorriso-1.5.0'
 post-installation fixup
-gzipping man pages under /nix/store/c1x605n2i9y160di4wdid04rhwvhwc2i-xorriso-1.5.0/share/man/
-strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/c1x605n2i9y160di4wdid04rhwvhwc2i-xorriso-1.5.0/bin
-patching script interpreter paths in /nix/store/c1x605n2i9y160di4wdid04rhwvhwc2i-xorriso-1.5.0
-/nix/store/c1x605n2i9y160di4wdid04rhwvhwc2i-xorriso-1.5.0
+shrinking RPATHs of ELF executables and libraries in /nix/store/8lpw26gy218xlgqn63drfccjz8x7xzp2-zxcvbn-c-2.4
+shrinking /nix/store/8lpw26gy218xlgqn63drfccjz8x7xzp2-zxcvbn-c-2.4/lib/libzxcvbn.so.0.0.0
+shrinking /nix/store/8lpw26gy218xlgqn63drfccjz8x7xzp2-zxcvbn-c-2.4/lib/libzxcvbn.so.0
+shrinking /nix/store/8lpw26gy218xlgqn63drfccjz8x7xzp2-zxcvbn-c-2.4/lib/libzxcvbn.so
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8lpw26gy218xlgqn63drfccjz8x7xzp2-zxcvbn-c-2.4/lib
+patching script interpreter paths in /nix/store/8lpw26gy218xlgqn63drfccjz8x7xzp2-zxcvbn-c-2.4
+checking for references to /build in /nix/store/8lpw26gy218xlgqn63drfccjz8x7xzp2-zxcvbn-c-2.4...
+/nix/store/8lpw26gy218xlgqn63drfccjz8x7xzp2-zxcvbn-c-2.4
 ```
