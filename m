@@ -1,15 +1,19 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fully static Haskell executables - overview issue
-Date: Thu, 20 Sep 2018 00:20:37 +0000
-Message-ID: <43795.c422999213@nixpkgs.nixlore.dev>
-In-Reply-To: <43795@nixpkgs.nixlore.dev>
-References: <43795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] (WIP) matrix-synapse: 0.31.2 -> 0.33.0
+Date: Thu, 20 Sep 2018 16:23:22 +0000
+Message-ID: <43889.c423246136@nixpkgs.nixlore.dev>
+In-Reply-To: <43889@nixpkgs.nixlore.dev>
+References: <43889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-422999213
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43889#issuecomment-423246136
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tangentially, here's an issue with `pkgsMusl`'s `musl-gcc` still linking in glibc stuff (just for my records): https://github.com/NixOS/nixpkgs/issues/25178#issuecomment-422841537
+@vcunat 
+
+> I do have a WIP section for the manual. I'll polish it and ping you soon.
+
+Do you have any news in this domain? :)
