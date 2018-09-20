@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fanficfare: 2.28.0 -> 3.0.0
-Date: Thu, 20 Sep 2018 21:59:59 +0000
-Message-ID: <47065.c423347974@nixpkgs.nixlore.dev>
+Date: Thu, 20 Sep 2018 22:00:17 +0000
+Message-ID: <47065.c423348049@nixpkgs.nixlore.dev>
 In-Reply-To: <47065@nixpkgs.nixlore.dev>
 References: <47065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47065#issuecomment-423347974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47065#issuecomment-423348049
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47065&attempt_id=475bfe74-6ca7-49b9-bb69-683454347b9b)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47065&attempt_id=8cb5d651-2ef2-425e-8c1f-a0e075b96baa)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: fanficfare
+Attempted: fanficfare
 
 Partial log (click to expand)
 ```
+reading manifest file 'FanFicFare.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'FanFicFare.egg-info/SOURCES.txt'
+running build_ext
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+OK
+/nix/store/lwgpp2w0xj7khqcl53dazkd20iafpc7g-fanficfare-3.0.0
 ```
