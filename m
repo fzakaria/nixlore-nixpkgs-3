@@ -1,19 +1,31 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.18.0 -> 2.19.0
-Date: Thu, 20 Sep 2018 12:27:29 +0000
-Message-ID: <46723.c423164252@nixpkgs.nixlore.dev>
-In-Reply-To: <46723@nixpkgs.nixlore.dev>
-References: <46723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsyslog: 8.37.0 -> 8.38.0
+Date: Thu, 20 Sep 2018 12:32:42 +0000
+Message-ID: <46968.c423165646@nixpkgs.nixlore.dev>
+In-Reply-To: <46968@nixpkgs.nixlore.dev>
+References: <46968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46723#issuecomment-423164252
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46968#issuecomment-423165646
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`git.aarch64-linux` passed on hydra as [build 81757777][].
-`gitFull.aarch64-linux` passed on hydra as [build 81746040][].
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46968&attempt_id=987e20c7-8f14-4bfe-90b1-ca52d7b00155)
 
-[build 81757777]: https://hydra.nixos.org/build/81757777
-[build 81746040]: https://hydra.nixos.org/build/81746040
+The following builds were skipped because they don't evaluate on x86_64-darwin: rsyslog
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
