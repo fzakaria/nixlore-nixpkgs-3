@@ -1,31 +1,43 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workrave: 1.10.20 -> 1.10.21
+Subject: [PATCH 038/100] fribidi: fix cross
 Date: Thu, 20 Sep 2018 05:29:41 +0000
-Message-ID: <46930.c423044815@nixpkgs.nixlore.dev>
-In-Reply-To: <46930@nixpkgs.nixlore.dev>
-References: <46930@nixpkgs.nixlore.dev>
+Message-ID: <46931.patch.06f9b4769b3e@nixpkgs.nixlore.dev>
+In-Reply-To: <46931@nixpkgs.nixlore.dev>
+References: <46931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46930#issuecomment-423044815
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46931/commits/06f9b4769b3ee74cd74e915a457b9ce690e019d6
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46930&attempt_id=ebef189b-1aba-4257-9ec5-bc78b1452762)
+---
+ pkgs/development/libraries/fribidi/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Attempted: workrave
-
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-Wrapping program /nix/store/0ds5mysw5gl2c041mn04cghwg1ra43ib-workrave-1.10.21/bin/workrave
-shrinking RPATHs of ELF executables and libraries in /nix/store/0ds5mysw5gl2c041mn04cghwg1ra43ib-workrave-1.10.21
-shrinking /nix/store/0ds5mysw5gl2c041mn04cghwg1ra43ib-workrave-1.10.21/bin/.workrave-wrapped
-shrinking /nix/store/0ds5mysw5gl2c041mn04cghwg1ra43ib-workrave-1.10.21/lib/libworkrave-private-1.0.so.0.0.0
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/0ds5mysw5gl2c041mn04cghwg1ra43ib-workrave-1.10.21/lib  /nix/store/0ds5mysw5gl2c041mn04cghwg1ra43ib-workrave-1.10.21/bin
-patching script interpreter paths in /nix/store/0ds5mysw5gl2c041mn04cghwg1ra43ib-workrave-1.10.21
-checking for references to /build in /nix/store/0ds5mysw5gl2c041mn04cghwg1ra43ib-workrave-1.10.21...
-```
+diff --git a/pkgs/development/libraries/fribidi/default.nix b/pkgs/development/libraries/fribidi/default.nix
+index 08b0a87e3e20..b60f4be245e2 100644
+--- a/pkgs/development/libraries/fribidi/default.nix
++++ b/pkgs/development/libraries/fribidi/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv
+ , fetchurl
++, fetchpatch
+ 
+ , meson
+ , ninja
+@@ -21,6 +22,13 @@ stdenv.mkDerivation rec {
+     sha256 = "1kp4b1hpx2ky20ixgy2xhj5iygfl7ps5k9kglh1z5i7mhykg4r3a";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/fribidi/fribidi/pull/88.patch";
++      sha256 = "1n4l6333vhbxfckwg101flmvq6bbygg66fjp69ddcjqaqb6gh9k9";
++    })
++  ];
++
+   postPatch = ''
+     patchShebangs test
+   '';
