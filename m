@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediainfo-gui: 18.08 -> 18.08.1
-Date: Thu, 20 Sep 2018 17:16:51 +0000
-Message-ID: <47013.c423263478@nixpkgs.nixlore.dev>
-In-Reply-To: <47013@nixpkgs.nixlore.dev>
-References: <47013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] numix-icon-theme-square: 18-08-17 -> 18.09.19
+Date: Thu, 20 Sep 2018 17:17:57 +0000
+Message-ID: <47019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47013#issuecomment-423263478
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47019
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47013&attempt_id=806b2bed-0988-4228-ad10-8e2aee3e49e7)
+###### Motivation for this change
 
-Attempted: mediainfo-gui
+Update to version 18.09.19
 
-Partial log (click to expand)
-```
-make[2]: Leaving directory '/build/MediaInfo/Project/GNU/GUI'
-make[1]: Leaving directory '/build/MediaInfo/Project/GNU/GUI'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/a4qfj8l1x8sy1492imjlv9r41m29w2nx-mediainfo-gui-18.08.1
-shrinking /nix/store/a4qfj8l1x8sy1492imjlv9r41m29w2nx-mediainfo-gui-18.08.1/bin/mediainfo-gui
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/a4qfj8l1x8sy1492imjlv9r41m29w2nx-mediainfo-gui-18.08.1/bin
-patching script interpreter paths in /nix/store/a4qfj8l1x8sy1492imjlv9r41m29w2nx-mediainfo-gui-18.08.1
-checking for references to /build in /nix/store/a4qfj8l1x8sy1492imjlv9r41m29w2nx-mediainfo-gui-18.08.1...
-/nix/store/a4qfj8l1x8sy1492imjlv9r41m29w2nx-mediainfo-gui-18.08.1
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47019
+base-commit: ae093d7d9b2d6030af8624fdc57177796dfb02a9
