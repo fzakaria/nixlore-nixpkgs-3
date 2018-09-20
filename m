@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.sbv: fix location of z3 executable
-Date: Thu, 20 Sep 2018 10:55:37 +0000
-Message-ID: <46956.c423139557@nixpkgs.nixlore.dev>
-In-Reply-To: <46956@nixpkgs.nixlore.dev>
-References: <46956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smplayer: 18.6.0 -> 18.9.0
+Date: Thu, 20 Sep 2018 10:56:10 +0000
+Message-ID: <46951.c423139737@nixpkgs.nixlore.dev>
+In-Reply-To: <46951@nixpkgs.nixlore.dev>
+References: <46951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46956#issuecomment-423139557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46951#issuecomment-423139737
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46956&attempt_id=db719d62-a9ac-4326-8aa3-bf76197c1c48)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46951&attempt_id=35103047-f1ca-4f9a-9798-20439e60b3bd)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: haskellPackages.sbv
+Attempted: smplayer
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking /nix/store/siy960c7xmlg2d1kxfh4zvqhwn8y6zy3-smplayer-18.9.0/bin/simple_web_server
+shrinking /nix/store/siy960c7xmlg2d1kxfh4zvqhwn8y6zy3-smplayer-18.9.0/bin/smplayer
+gzipping man pages under /nix/store/siy960c7xmlg2d1kxfh4zvqhwn8y6zy3-smplayer-18.9.0/share/man/
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/siy960c7xmlg2d1kxfh4zvqhwn8y6zy3-smplayer-18.9.0/bin
+patching script interpreter paths in /nix/store/siy960c7xmlg2d1kxfh4zvqhwn8y6zy3-smplayer-18.9.0
+checking for references to /build in /nix/store/siy960c7xmlg2d1kxfh4zvqhwn8y6zy3-smplayer-18.9.0...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/siy960c7xmlg2d1kxfh4zvqhwn8y6zy3-smplayer-18.9.0
 ```
