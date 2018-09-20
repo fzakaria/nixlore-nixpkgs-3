@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liquidwar: fix build
-Date: Thu, 20 Sep 2018 22:10:29 +0000
-Message-ID: <47064.c423350532@nixpkgs.nixlore.dev>
-In-Reply-To: <47064@nixpkgs.nixlore.dev>
-References: <47064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fanficfare: 2.28.0 -> 3.0.0
+Date: Thu, 20 Sep 2018 22:13:29 +0000
+Message-ID: <47065.c423351269@nixpkgs.nixlore.dev>
+In-Reply-To: <47065@nixpkgs.nixlore.dev>
+References: <47065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47064#issuecomment-423350532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47065#issuecomment-423351269
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47064&attempt_id=e724d4ed-63c6-4e18-aa3d-b3dd8c4e6592)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47065&attempt_id=1421c010-ef8f-43d4-b68b-bbbb9c1b082b)
 
-Attempted: liquidwar
+Attempted: fanficfare
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/cnnqly7sjd854c9nx2nss2k3nv5gkx30-liquidwar6-0.6.3902/libexec/liquidwar6scm-test
-shrinking /nix/store/cnnqly7sjd854c9nx2nss2k3nv5gkx30-liquidwar6-0.6.3902/libexec/liquidwar6hlp-test
-shrinking /nix/store/cnnqly7sjd854c9nx2nss2k3nv5gkx30-liquidwar6-0.6.3902/libexec/liquidwar6dsp-test
-shrinking /nix/store/cnnqly7sjd854c9nx2nss2k3nv5gkx30-liquidwar6-0.6.3902/libexec/liquidwar6vox-test
-shrinking /nix/store/cnnqly7sjd854c9nx2nss2k3nv5gkx30-liquidwar6-0.6.3902/bin/liquidwar6-0.6
-gzipping man pages under /nix/store/cnnqly7sjd854c9nx2nss2k3nv5gkx30-liquidwar6-0.6.3902/share/man/
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/cnnqly7sjd854c9nx2nss2k3nv5gkx30-liquidwar6-0.6.3902/lib  /nix/store/cnnqly7sjd854c9nx2nss2k3nv5gkx30-liquidwar6-0.6.3902/libexec  /nix/store/cnnqly7sjd854c9nx2nss2k3nv5gkx30-liquidwar6-0.6.3902/bin
-patching script interpreter paths in /nix/store/cnnqly7sjd854c9nx2nss2k3nv5gkx30-liquidwar6-0.6.3902
-checking for references to /build in /nix/store/cnnqly7sjd854c9nx2nss2k3nv5gkx30-liquidwar6-0.6.3902...
+writing entry points to FanFicFare.egg-info/entry_points.txt
+reading manifest file 'FanFicFare.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'FanFicFare.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
 ```
