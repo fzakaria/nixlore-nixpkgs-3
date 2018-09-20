@@ -1,15 +1,15 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] Merge pull request #51120 from dtzWill/fix/ical-test
-Date: Thu, 20 Sep 2018 05:29:21 +0000
-Message-ID: <46931.patch.41d887af6f56@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] Merge #50249: libjpeg-turbo: 1.5.3 -> 2.0.1
+Date: Thu, 20 Sep 2018 05:29:22 +0000
+Message-ID: <46931.patch.834e7c4f0b46@nixpkgs.nixlore.dev>
 In-Reply-To: <46931@nixpkgs.nixlore.dev>
 References: <46931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46931/commits/41d887af6f56ce1b9eb1f82ff4a53f9f52bc056d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46931/commits/834e7c4f0b46ac499166536551a18c008398a464
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 41d887af6f56ce1b9eb1f82ff4a53f9f52bc056d is a merge and has no patch of its own.]
+[nixlore: commit 834e7c4f0b46ac499166536551a18c008398a464 is a merge and has no patch of its own.]
