@@ -1,61 +1,38 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_088/100]_gnome3.gnome-photos:_3.28.0_=E2=86=92_3.30.1?=
-Date: Thu, 20 Sep 2018 05:30:31 +0000
-Message-ID: <46931.patch.c06774d0f138@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_089/100]_gnome3.gnome-power-manager:_3.26.0_=E2=86=92_3.?= =?utf-8?q?30.0?=
+Date: Thu, 20 Sep 2018 05:30:32 +0000
+Message-ID: <46931.patch.8de442f34984@nixpkgs.nixlore.dev>
 In-Reply-To: <46931@nixpkgs.nixlore.dev>
 References: <46931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46931/commits/c06774d0f1389c730e862103bc36c0e19a1c3c17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46931/commits/8de442f3498461896fbdb1b6c8de59ff011fe010
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/apps/gnome-photos/default.nix | 4 ++--
- pkgs/desktops/gnome-3/default.nix                   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/desktops/gnome-3/apps/gnome-power-manager/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-photos/default.nix b/pkgs/desktops/gnome-3/apps/gnome-photos/default.nix
-index 2da382e57223..508b8af3f4f7 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-photos/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-photos/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-power-manager/default.nix b/pkgs/desktops/gnome-3/apps/gnome-power-manager/default.nix
+index 58c67e6441f1..3f8ce7f4a51a 100644
+--- a/pkgs/desktops/gnome-3/apps/gnome-power-manager/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gnome-power-manager/default.nix
+@@ -14,13 +14,13 @@
  
  let
-   pname = "gnome-photos";
--  version = "3.28.0";
-+  version = "3.30.1";
+   pname = "gnome-power-manager";
+-  version = "3.26.0";
++  version = "3.30.0";
  in stdenv.mkDerivation rec {
    name = "${pname}-${version}";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "1n280j7crgwlzyf09j66f1zkrnnhfrr8pshn824njs1xyk3g0q11";
-+    sha256 = "1mf1887x0pk46h6l51rfkpn29fwp3yvmqkk99kr1iwpz0lakyx6f";
+-    sha256 = "20aee0b0b4015e7cc6fbabc3cbc4344c07c230fe3d195e90c8ae0dc5d55a2d4e";
++    sha256 = "0m15x6i279wrfimz9ma2gfjv7jlkca2qbl2wcnxgx1pb3hzrwggm";
    };
  
-   # doCheck = true;
-diff --git a/pkgs/desktops/gnome-3/default.nix b/pkgs/desktops/gnome-3/default.nix
-index c1bb830b2a07..a27e52694e3b 100644
---- a/pkgs/desktops/gnome-3/default.nix
-+++ b/pkgs/desktops/gnome-3/default.nix
-@@ -46,7 +46,7 @@ lib.makeScope pkgs.newScope (self: with self; {
-   gtk = gtk3;
-   gtkmm = gtkmm3;
-   vala = pkgs.vala_0_40;
--  gegl_0_3 = pkgs.gegl_0_3.override { inherit gtk; };
-+  gegl_0_4 = pkgs.gegl_0_4.override { inherit gtk; };
- 
- # Simplify the nixos module and gnome packages
-   defaultIconTheme = adwaita-icon-theme;
-@@ -281,7 +281,7 @@ lib.makeScope pkgs.newScope (self: with self; {
-   gnome-notes = callPackage ./apps/gnome-notes { };
- 
-   gnome-photos = callPackage ./apps/gnome-photos {
--    gegl = gegl_0_3;
-+    gegl = gegl_0_4;
-   };
- 
-   gnome-power-manager = callPackage ./apps/gnome-power-manager { };
+   passthru = {
