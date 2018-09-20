@@ -1,27 +1,31 @@
-From: "haslersn" <haslersn@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mkspiffs: init at 0.2.3
-Date: Thu, 20 Sep 2018 22:09:35 +0000
-Message-ID: <46674.rc219332825@nixpkgs.nixlore.dev>
-In-Reply-To: <46674.rc219262276@nixpkgs.nixlore.dev>
-References: <46674@nixpkgs.nixlore.dev> <46674.rc219262276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nfs-utils: 2.3.2 -> 2.3.3
+Date: Thu, 20 Sep 2018 22:11:26 +0000
+Message-ID: <46989.c423350758@nixpkgs.nixlore.dev>
+In-Reply-To: <46989@nixpkgs.nixlore.dev>
+References: <46989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46674#discussion_r219332825
-X-GitHub-Login: haslersn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46989#issuecomment-423350758
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/mkspiffs/default.nix b/pkgs/tools/filesystems/mkspiffs/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +# The upstream has several named presets for CPPFLAGS whose names will be passed in buildConfigName.
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "mkspiffs-${version}";
-> +  version = "0.2.3";
-> +
-> +  src = fetchgit {
-> +    url = "https://github.com/igrr/mkspiffs";
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46989&attempt_id=7c3431d3-3669-41cb-b143-ca7935189576)
 
-`fetchFromGitHub` doesn't support `deepClone` as far as I know.
+Attempted: tests.nfs4
+
+Partial log (click to expand)
+```
+syncing
+client2: running command: sync
+client2: exit status 0
+test script finished in 713.45s
+cleaning up
+killing client2 (pid 671)
+killing server (pid 881)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/408xqpazbc748s4d2sq8aykrn8v8138h-vm-test-run-nfs
+```
