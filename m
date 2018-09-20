@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bbarker" <bbarker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkwave: 3.3.93 -> 3.3.94
-Date: Thu, 20 Sep 2018 20:13:37 +0000
-Message-ID: <47048.c423317467@nixpkgs.nixlore.dev>
-In-Reply-To: <47048@nixpkgs.nixlore.dev>
-References: <47048@nixpkgs.nixlore.dev>
+Subject: Re: Plan9 bin paths seem incorrectly configured
+Date: Thu, 20 Sep 2018 20:15:43 +0000
+Message-ID: <46889.c423318100@nixpkgs.nixlore.dev>
+In-Reply-To: <46889@nixpkgs.nixlore.dev>
+References: <46889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47048#issuecomment-423317467
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46889#issuecomment-423318100
+X-GitHub-Login: bbarker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47048&attempt_id=eaab7ec1-ce0a-47da-b723-fe24461884f6)
+I haven't tried to fix the issue yet; can anyone confirm if the reason is that it just has too many utilities that conflict with standard linux utilities? Anyway, for now, I'm using it with nix-shell:
+```nix
+with import <nixpkgs> {};
+stdenv.mkDerivation {
+  name = "plan9Env";
+  buildInputs = [
+    plan9port
+  ];
+  src = null;
+  shellHook = ''
+    export PATH=$PATH:${plan9port}/plan9/bin
+    _acme () {
+      \acme  -f ${plan9port}/plan9/font/luc/unicode.7.font "$@"
+    }
+    alias acme=_acme
+  '';
+}
 
-Attempted: gtkwave
-
-Partial log (click to expand)
-```
-shrinking /nix/store/ns6fr22hfdpry7bq5icmjg5x0wg6jz1j-gtkwave-3.3.94/bin/lxt2vcd
-shrinking /nix/store/ns6fr22hfdpry7bq5icmjg5x0wg6jz1j-gtkwave-3.3.94/bin/twinwave
-shrinking /nix/store/ns6fr22hfdpry7bq5icmjg5x0wg6jz1j-gtkwave-3.3.94/bin/ghwdump
-shrinking /nix/store/ns6fr22hfdpry7bq5icmjg5x0wg6jz1j-gtkwave-3.3.94/bin/lxt2miner
-shrinking /nix/store/ns6fr22hfdpry7bq5icmjg5x0wg6jz1j-gtkwave-3.3.94/bin/gtkwave
-gzipping man pages under /nix/store/ns6fr22hfdpry7bq5icmjg5x0wg6jz1j-gtkwave-3.3.94/share/man/
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ns6fr22hfdpry7bq5icmjg5x0wg6jz1j-gtkwave-3.3.94/bin
-patching script interpreter paths in /nix/store/ns6fr22hfdpry7bq5icmjg5x0wg6jz1j-gtkwave-3.3.94
-checking for references to /build in /nix/store/ns6fr22hfdpry7bq5icmjg5x0wg6jz1j-gtkwave-3.3.94...
 ```
