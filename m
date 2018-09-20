@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcalcli: 3.4.0 -> 4.0.0a4
-Date: Thu, 20 Sep 2018 22:14:28 +0000
-Message-ID: <47068.c423351520@nixpkgs.nixlore.dev>
-In-Reply-To: <47068@nixpkgs.nixlore.dev>
-References: <47068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Grafana: secrets outside of the nix store + smtp
+Date: Thu, 20 Sep 2018 22:15:13 +0000
+Message-ID: <47070.c423351678@nixpkgs.nixlore.dev>
+In-Reply-To: <47070@nixpkgs.nixlore.dev>
+References: <47070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47068#issuecomment-423351520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47070#issuecomment-423351678
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47068&attempt_id=dc16f7be-ad80-472f-96f3-6610d7e09bbb)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47070&attempt_id=d8772521-6404-4107-a004-cc9e06089e32)
 
-Attempted: gcalcli
+Attempted: tests.grafana
 
 Partial log (click to expand)
 ```
-Successfully installed gcalcli-4.0.0a4
-/build/source
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/k1yi1nfp1mf4msf52j0pmfxcysmc1jiw-gcalcli-4.0.0a4
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/k1yi1nfp1mf4msf52j0pmfxcysmc1jiw-gcalcli-4.0.0a4/lib  /nix/store/k1yi1nfp1mf4msf52j0pmfxcysmc1jiw-gcalcli-4.0.0a4/bin
-patching script interpreter paths in /nix/store/k1yi1nfp1mf4msf52j0pmfxcysmc1jiw-gcalcli-4.0.0a4
-checking for references to /build in /nix/store/k1yi1nfp1mf4msf52j0pmfxcysmc1jiw-gcalcli-4.0.0a4...
-wrapping `/nix/store/k1yi1nfp1mf4msf52j0pmfxcysmc1jiw-gcalcli-4.0.0a4/bin/gcalcli'...
-/nix/store/k1yi1nfp1mf4msf52j0pmfxcysmc1jiw-gcalcli-4.0.0a4
+machine: exit status 1
+syncing
+machine: running command: sync
+machine: exit status 0
+test script finished in 164.54s
+cleaning up
+killing machine (pid 600)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/hij1npl6w933l1w1zl5gpkak5gi3w9hr-vm-test-run-grafana
 ```
