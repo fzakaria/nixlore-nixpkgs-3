@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.libopenshot: 0.2.0 -> 0.2.1
-Date: Thu, 20 Sep 2018 19:15:32 +0000
-Message-ID: <47037.c423300499@nixpkgs.nixlore.dev>
-In-Reply-To: <47037@nixpkgs.nixlore.dev>
-References: <47037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: 0.46.1 -> 0.47.2
+Date: Thu, 20 Sep 2018 19:16:02 +0000
+Message-ID: <47024.c423300633@nixpkgs.nixlore.dev>
+In-Reply-To: <47024@nixpkgs.nixlore.dev>
+References: <47024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47037#issuecomment-423300499
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47024#issuecomment-423300633
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47037&attempt_id=632f7dd0-1a4c-4f42-96a1-c5385e27099d)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: libsForQt5.libopenshot
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+@ryantm i suggest to blacklist `meson`. Any update is likely to break things and require additional changes.
