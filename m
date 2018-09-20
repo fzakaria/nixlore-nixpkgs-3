@@ -1,22 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] installer: autorun xserver in graphical media
-Date: Thu, 20 Sep 2018 17:16:39 +0000
-Message-ID: <46997.c423263405@nixpkgs.nixlore.dev>
-In-Reply-To: <46997@nixpkgs.nixlore.dev>
-References: <46997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediainfo-gui: 18.08 -> 18.08.1
+Date: Thu, 20 Sep 2018 17:16:51 +0000
+Message-ID: <47013.c423263478@nixpkgs.nixlore.dev>
+In-Reply-To: <47013@nixpkgs.nixlore.dev>
+References: <47013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46997#issuecomment-423263405
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47013#issuecomment-423263478
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would like to know why it wasn't the default. There is probably a reason behind, and knowing it helps ensuring we don't cause any unintended issues.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47013&attempt_id=806b2bed-0988-4228-ad10-8e2aee3e49e7)
 
-It seems it was a while ago https://github.com/NixOS/nixpkgs/blob/f3cc01bd3bf3cdfbdb342ce20dc90479ffedec28/modules/profiles/graphical.nix#L12
+Attempted: mediainfo-gui
 
-> Though, I think this requires the one important sub-feature: the installer media should present an option that disables the display-manager.service so one can use the graphical iso without having X started; in case starting X is causing issues
-
-Was this perceived as a necessary addendum to the feature suggested by @adisbladis?
-If so, could you justify the importance?
+Partial log (click to expand)
+```
+make[2]: Leaving directory '/build/MediaInfo/Project/GNU/GUI'
+make[1]: Leaving directory '/build/MediaInfo/Project/GNU/GUI'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/a4qfj8l1x8sy1492imjlv9r41m29w2nx-mediainfo-gui-18.08.1
+shrinking /nix/store/a4qfj8l1x8sy1492imjlv9r41m29w2nx-mediainfo-gui-18.08.1/bin/mediainfo-gui
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/a4qfj8l1x8sy1492imjlv9r41m29w2nx-mediainfo-gui-18.08.1/bin
+patching script interpreter paths in /nix/store/a4qfj8l1x8sy1492imjlv9r41m29w2nx-mediainfo-gui-18.08.1
+checking for references to /build in /nix/store/a4qfj8l1x8sy1492imjlv9r41m29w2nx-mediainfo-gui-18.08.1...
+/nix/store/a4qfj8l1x8sy1492imjlv9r41m29w2nx-mediainfo-gui-18.08.1
+```
