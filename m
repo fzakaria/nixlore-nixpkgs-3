@@ -1,34 +1,40 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@univ-paris-diderot.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dune: 1.1.1 -> 1.2.1
-Date: Thu, 20 Sep 2018 22:56:08 +0000
-Message-ID: <47074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pyre: 0.0.11 -> 0.0.14
+Date: Thu, 20 Sep 2018 22:56:09 +0000
+Message-ID: <47074.patch.7ff90cd103c2@nixpkgs.nixlore.dev>
+In-Reply-To: <47074@nixpkgs.nixlore.dev>
+References: <47074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47074/commits/7ff90cd103c2fca386ed085afb0559380996d239
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/pyre/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-cc @vbgl
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47074
-base-commit: 8680ac08e0c3795981f7f612c788d2672e002bc0
+diff --git a/pkgs/development/tools/pyre/default.nix b/pkgs/development/tools/pyre/default.nix
+index c466d39eb4e1..99e53610c01c 100644
+--- a/pkgs/development/tools/pyre/default.nix
++++ b/pkgs/development/tools/pyre/default.nix
+@@ -3,7 +3,7 @@
+ let
+   # Manually set version - the setup script requires
+   # hg and git + keeping the .git directory around.
+-  pyre-version = "0.0.11";
++  pyre-version = "0.0.14";
+   versionFile = writeScript "version.ml" ''
+     cat > "./version.ml" <<EOF
+     open Core
+@@ -24,7 +24,7 @@ let
+     owner = "facebook";
+     repo = "pyre-check";
+     rev = "v${pyre-version}";
+-    sha256 = "0ig7bx2kfn2kbxw74wysh5365yp5gyby42l9l29iclrzdghgk32l";
++    sha256 = "0c8xzaa3ljqb6llr041sydw0l4xqn7x21nw9vaymdxh35nx9bp2v";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
