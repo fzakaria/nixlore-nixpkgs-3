@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/yabar: fix module & test
-Date: Thu, 20 Sep 2018 10:35:52 +0000
-Message-ID: <46954.c423133717@nixpkgs.nixlore.dev>
+Date: Thu, 20 Sep 2018 10:40:10 +0000
+Message-ID: <46954.c423134978@nixpkgs.nixlore.dev>
 In-Reply-To: <46954@nixpkgs.nixlore.dev>
 References: <46954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46954#issuecomment-423133717
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46954#issuecomment-423134978
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @xeji
+@GrahamcOfBorg test yabar
