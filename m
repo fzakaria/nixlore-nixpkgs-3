@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediainfo: 18.08 -> 18.08.1
-Date: Thu, 20 Sep 2018 16:39:38 +0000
-Message-ID: <47006.merged.1537461578@nixpkgs.nixlore.dev>
-In-Reply-To: <47006@nixpkgs.nixlore.dev>
-References: <47006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncmpc: 0.30 -> 0.31
+Date: Thu, 20 Sep 2018 16:41:08 +0000
+Message-ID: <46993.merged.1537461668@nixpkgs.nixlore.dev>
+In-Reply-To: <46993@nixpkgs.nixlore.dev>
+References: <46993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47006
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46993
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a454984adb8e6b709f4881774999ebe53d9ed7c3.
+Merged into master as afa5e20b050822068673480c6f98e783632d10c0.
