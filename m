@@ -1,17 +1,27 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "haslersn" <haslersn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrazer: init at 2.3.1 (driver, daemon, lib and NixOS module)
-Date: Thu, 20 Sep 2018 22:01:12 +0000
-Message-ID: <47009.r157483439@nixpkgs.nixlore.dev>
-In-Reply-To: <47009@nixpkgs.nixlore.dev>
-References: <47009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mkspiffs: init at 0.2.3
+Date: Thu, 20 Sep 2018 22:09:35 +0000
+Message-ID: <46674.rc219332825@nixpkgs.nixlore.dev>
+In-Reply-To: <46674.rc219262276@nixpkgs.nixlore.dev>
+References: <46674@nixpkgs.nixlore.dev> <46674.rc219262276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47009#pullrequestreview-157483439
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46674#discussion_r219332825
+X-GitHub-Login: haslersn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/filesystems/mkspiffs/default.nix b/pkgs/tools/filesystems/mkspiffs/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +# The upstream has several named presets for CPPFLAGS whose names will be passed in buildConfigName.
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "mkspiffs-${version}";
+> +  version = "0.2.3";
+> +
+> +  src = fetchgit {
+> +    url = "https://github.com/igrr/mkspiffs";
 
-Looks pretty good. I wrote some minor issues and recommendations inline.
+`fetchFromGitHub` doesn't support `deepClone` as far as I know.
