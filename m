@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubico-piv-tool: 1.6.1 -> 1.6.2
-Date: Thu, 20 Sep 2018 05:26:23 +0000
-Message-ID: <46929.c423044338@nixpkgs.nixlore.dev>
-In-Reply-To: <46929@nixpkgs.nixlore.dev>
-References: <46929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workrave: 1.10.20 -> 1.10.21
+Date: Thu, 20 Sep 2018 05:27:43 +0000
+Message-ID: <46930.c423044520@nixpkgs.nixlore.dev>
+In-Reply-To: <46930@nixpkgs.nixlore.dev>
+References: <46930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46929#issuecomment-423044338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46930#issuecomment-423044520
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46929&attempt_id=c31f8228-2125-4046-810e-aac87180a1f8)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46930&attempt_id=cffc1cda-5695-4b93-abde-11530cb50d12)
 
-Attempted: yubico-piv-tool
+The following builds were skipped because they don't evaluate on x86_64-darwin: workrave
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/vzv4adlvxlgzf241zyjxg31kpw6mrvrm-yubico-piv-tool-1.6.2
-shrinking /nix/store/vzv4adlvxlgzf241zyjxg31kpw6mrvrm-yubico-piv-tool-1.6.2/bin/yubico-piv-tool
-shrinking /nix/store/vzv4adlvxlgzf241zyjxg31kpw6mrvrm-yubico-piv-tool-1.6.2/lib/libykcs11.so.1.4.4
-shrinking /nix/store/vzv4adlvxlgzf241zyjxg31kpw6mrvrm-yubico-piv-tool-1.6.2/lib/libykpiv.so.1.4.4
-gzipping man pages under /nix/store/vzv4adlvxlgzf241zyjxg31kpw6mrvrm-yubico-piv-tool-1.6.2/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vzv4adlvxlgzf241zyjxg31kpw6mrvrm-yubico-piv-tool-1.6.2/lib  /nix/store/vzv4adlvxlgzf241zyjxg31kpw6mrvrm-yubico-piv-tool-1.6.2/bin
-patching script interpreter paths in /nix/store/vzv4adlvxlgzf241zyjxg31kpw6mrvrm-yubico-piv-tool-1.6.2
-checking for references to /build in /nix/store/vzv4adlvxlgzf241zyjxg31kpw6mrvrm-yubico-piv-tool-1.6.2...
-/nix/store/vzv4adlvxlgzf241zyjxg31kpw6mrvrm-yubico-piv-tool-1.6.2
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
