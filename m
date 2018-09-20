@@ -1,37 +1,31 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "Florian Jacob" <projects+git@florianjacob.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd-lib: fix assertValueOneOf
-Date: Thu, 20 Sep 2018 11:48:45 +0000
-Message-ID: <46964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-lib: fix assertValueOneOf when value is not a string
+Date: Thu, 20 Sep 2018 11:48:46 +0000
+Message-ID: <46964.patch.4392ec653c9e@nixpkgs.nixlore.dev>
+In-Reply-To: <46964@nixpkgs.nixlore.dev>
+References: <46964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46964/commits/4392ec653c9e9b87bbd02db9c25c2d8c43742e8d
 X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when value is not a string
-
-###### Motivation for this change
-I was just hit by this because with the current master systemd version, `networkConfig.MulticastDNS` has changed from a bool to a three-state string, which resulted in an unspecific
-```
-error: cannot coerce a boolean to a string, at nixos/modules/system/boot/systemd-lib.nix:66:8
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/systemd-lib.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46964
-base-commit: 05659962cd8c04a9e8bf05b298b735f5747bf12c
+diff --git a/nixos/modules/system/boot/systemd-lib.nix b/nixos/modules/system/boot/systemd-lib.nix
+index 9c8d4a026b4a..68a40377ee13 100644
+--- a/nixos/modules/system/boot/systemd-lib.nix
++++ b/nixos/modules/system/boot/systemd-lib.nix
+@@ -63,7 +63,7 @@ in rec {
+ 
+   assertValueOneOf = name: values: group: attr:
+     optional (attr ? ${name} && !elem attr.${name} values)
+-      "Systemd ${group} field `${name}' cannot have value `${attr.${name}}'.";
++      "Systemd ${group} field `${name}' cannot have value `${toString attr.${name}}'.";
+ 
+   assertHasField = name: group: attr:
+     optional (!(attr ? ${name}))
