@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Nethack cross
-Date: Thu, 20 Sep 2018 17:50:20 +0000
-Message-ID: <47023.c423274384@nixpkgs.nixlore.dev>
-In-Reply-To: <47023@nixpkgs.nixlore.dev>
-References: <47023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwebsockets: 3.0.0 -> 3.0.1
+Date: Thu, 20 Sep 2018 17:50:36 +0000
+Message-ID: <47020.c423274465@nixpkgs.nixlore.dev>
+In-Reply-To: <47020@nixpkgs.nixlore.dev>
+References: <47020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47023#issuecomment-423274384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47020#issuecomment-423274465
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47023&attempt_id=02263cf7-8d7e-40f4-982c-e6f87a6315da)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47020&attempt_id=53835e24-52ef-4220-b259-b30bee6af381)
 
-Attempted: nethack-qt
+Attempted: libwebsockets
 
 Partial log (click to expand)
 ```
-[CC] ../sys/share/unixtty.c
-[CC] ../sys/unix/unixunix.c
-[CC] ../sys/unix/unixres.c
-[CXX] ../win/Qt4/qt4bind.cpp
-/nix/store/cblfnvb5rmhd2z231mqasn0brzh1hhv4-bash-4.4-p23/bin/bash: g++: command not found
-make[1]: *** [Makefile:886: qt4bind.o] Error 127
-make[1]: Leaving directory '/private/tmp/nix-build-nethack-qt-3.6.1.drv-0/nethack-3.6.1/src'
-make: *** [Makefile:155: nethack] Error 2
-builder for '/nix/store/y393i5nznyipkr0g08hzs18gdkf5psai-nethack-qt-3.6.1.drv' failed with exit code 2
-error: build of '/nix/store/y393i5nznyipkr0g08hzs18gdkf5psai-nethack-qt-3.6.1.drv' failed
+shrinking /nix/store/9rv6bvzig8zpcf5sg43z7yn39bcr3vwn-libwebsockets-3.0.1/bin/libwebsockets-test-server-extpoll
+shrinking /nix/store/9rv6bvzig8zpcf5sg43z7yn39bcr3vwn-libwebsockets-3.0.1/bin/libwebsockets-test-server
+shrinking /nix/store/9rv6bvzig8zpcf5sg43z7yn39bcr3vwn-libwebsockets-3.0.1/bin/libwebsockets-test-client
+shrinking /nix/store/9rv6bvzig8zpcf5sg43z7yn39bcr3vwn-libwebsockets-3.0.1/bin/libwebsockets-test-fuzxy
+shrinking /nix/store/9rv6bvzig8zpcf5sg43z7yn39bcr3vwn-libwebsockets-3.0.1/lib/libwebsockets.so.13
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/9rv6bvzig8zpcf5sg43z7yn39bcr3vwn-libwebsockets-3.0.1/lib  /nix/store/9rv6bvzig8zpcf5sg43z7yn39bcr3vwn-libwebsockets-3.0.1/bin
+patching script interpreter paths in /nix/store/9rv6bvzig8zpcf5sg43z7yn39bcr3vwn-libwebsockets-3.0.1
+checking for references to /build in /nix/store/9rv6bvzig8zpcf5sg43z7yn39bcr3vwn-libwebsockets-3.0.1...
+/nix/store/9rv6bvzig8zpcf5sg43z7yn39bcr3vwn-libwebsockets-3.0.1
 ```
