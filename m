@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfs-utils: 2.3.2 -> 2.3.3
-Date: Thu, 20 Sep 2018 14:51:23 +0000
-Message-ID: <46989.c423212947@nixpkgs.nixlore.dev>
-In-Reply-To: <46989@nixpkgs.nixlore.dev>
-References: <46989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-cabal-hashes: update snapshot to Hackage at 2018-09-12T08:26:27Z
+Date: Thu, 20 Sep 2018 14:51:30 +0000
+Message-ID: <46801.merged.1537455090@nixpkgs.nixlore.dev>
+In-Reply-To: <46801@nixpkgs.nixlore.dev>
+References: <46801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46989#issuecomment-423212947
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46801
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46989&attempt_id=02c3d093-788c-47c7-a10c-e0309da96ae5)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: nfs-utils
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Merged into release-18.03 as 4bb22be349480c4b5f82648054f4a71d1847bc96.
