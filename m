@@ -1,15 +1,28 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brotli: ensure CMAKE_SYSTEM_NAME=Windows on mingw cross builds
-Date: Thu, 20 Sep 2018 05:57:44 +0000
-Message-ID: <46773.c423049477@nixpkgs.nixlore.dev>
-In-Reply-To: <46773@nixpkgs.nixlore.dev>
-References: <46773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emby: 3.4.1.0 -> 3.5.2.0
+Date: Thu, 20 Sep 2018 05:59:22 +0000
+Message-ID: <46724.c423049756@nixpkgs.nixlore.dev>
+In-Reply-To: <46724@nixpkgs.nixlore.dev>
+References: <46724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46773#issuecomment-423049477
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46724#issuecomment-423049756
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just don't see how computing the same information every time dynamically is superior to doing it once statically. The wrapper would be a lot simpler than cc-wrapper. It can just be the setup hook and a propagated dependency, in fact.
+In other words, this is what the directory looked like on my machine:
+
+```
+$ ll /var/lib/emby/ProgramData-Server/plugins
+total 58K
+drwxr-xr-x  3 emby emby   6 Aug  6 18:39 ./
+drwxr-xr-x 12 emby emby  12 Aug 18 03:04 ../
+drwxr-xr-x  2 emby emby   4 Aug  6 18:43 configurations/
+-r--r--r--  1 emby emby 40K Jan  1  1970 Emby.Server.CinemaMode.dll
+-r--r--r--  1 emby emby 13K Jan  1  1970 IMVDb.dll
+-r--r--r--  1 emby emby 34K Jan  1  1970 OpenSubtitles.dll
+```
+
+Apparently everything in there needed to be +w.
