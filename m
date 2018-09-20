@@ -1,19 +1,31 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] installer: autorun xserver in graphical media
-Date: Thu, 20 Sep 2018 16:34:30 +0000
-Message-ID: <46997.c423249747@nixpkgs.nixlore.dev>
-In-Reply-To: <46997@nixpkgs.nixlore.dev>
-References: <46997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] altcoins.litecoin: 0.16.0 -> 0.16.2
+Date: Thu, 20 Sep 2018 16:34:56 +0000
+Message-ID: <47007.c423249881@nixpkgs.nixlore.dev>
+In-Reply-To: <47007@nixpkgs.nixlore.dev>
+References: <47007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46997#issuecomment-423249747
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47007#issuecomment-423249881
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to know why it wasn't the default. There is probably a reason behind, and knowing it helps ensuring we don't cause any unintended issues.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47007&attempt_id=1776fda9-9c4e-476f-a59e-2af8535caa73)
 
-* * *
+The following builds were skipped because they don't evaluate on x86_64-darwin: altcoins.litecoin
 
-Though, I think this requires the one important sub-feature: the installer media should present an option that disables the `display-manager.service` so one can use the graphical iso without having X started; in case starting X is causing issues. IIRC this can be done through a [`systemd.mask=display-manager.service`](https://www.freedesktop.org/software/systemd/man/kernel-command-line.html) option on the kernel command line.
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
