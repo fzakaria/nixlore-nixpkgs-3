@@ -1,18 +1,15 @@
-From: "other-mickk" <other-mickk@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualenvwrapper wrapper in a Python environment
-Date: Thu, 13 Sep 2018 20:35:02 +0000
-Message-ID: <30586.c421144064@nixpkgs.nixlore.dev>
-In-Reply-To: <30586@nixpkgs.nixlore.dev>
-References: <30586@nixpkgs.nixlore.dev>
+Subject: Re: Add NixOS option for /etc/fuse.conf entries
+Date: Thu, 20 Sep 2018 06:26:23 +0000
+Message-ID: <30923.c423055430@nixpkgs.nixlore.dev>
+In-Reply-To: <30923@nixpkgs.nixlore.dev>
+References: <30923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30586#issuecomment-421144064
-X-GitHub-Login: other-mickk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30923#issuecomment-423055430
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alanctkc I source the result of substituting `source` for `exec` in the wrapper script:
-```zsh
-source <(sed 's/exec/source/' $(command -v virtualenvwrapper.sh))
-```
+No PR that I know of. But yea I think there should be a new option in NixOS for this.
