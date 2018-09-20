@@ -1,29 +1,31 @@
-From: "et4te" <et4te@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildRustPackage does not produce static libraries
-Date: Thu, 20 Sep 2018 14:00:15 +0000
-Message-ID: <46985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgtap: 0.98.0 -> 0.99.0
+Date: Thu, 20 Sep 2018 14:00:59 +0000
+Message-ID: <46980.c423194476@nixpkgs.nixlore.dev>
+In-Reply-To: <46980@nixpkgs.nixlore.dev>
+References: <46980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46985
-X-GitHub-Login: et4te
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46980#issuecomment-423194476
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46980&attempt_id=677cc952-549f-4f13-b17d-07c8a2edce9f)
 
-Whilst using the latest buildRustPackage from master or from the mozilla overlay, if you use the following flags in Cargo.toml:
+The following builds were skipped because they don't evaluate on x86_64-darwin: pgtap
 
-```toml
-[lib]
-crate-type = ["staticlib", "cdylib"]
+Partial log (click to expand)
 ```
 
-A dynamic library gets created in $out/bin when it should be in /lib and more importantly no static lib (a .so is produced but no .a). Running `cargo build --release` manually builds both as expected.
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
 
-### Steps to reproduce
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
 
-Add crate-type "staticlib" to Cargo.toml.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/46985
+```
