@@ -1,49 +1,31 @@
-From: "spiderbit" <spiderbit@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Container forwardPorts get filtered
-Date: Thu, 20 Sep 2018 13:15:07 +0000
-Message-ID: <46975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proj: 4.9.3 -> 5.2.0
+Date: Thu, 20 Sep 2018 13:16:48 +0000
+Message-ID: <46971.c423179153@nixpkgs.nixlore.dev>
+In-Reply-To: <46971@nixpkgs.nixlore.dev>
+References: <46971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46975
-X-GitHub-Login: spiderbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46971#issuecomment-423179153
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps to reproduce
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46971&attempt_id=afc92861-cbd3-4cd1-8adf-8500b9a46336)
 
+Attempted: proj
+
+Partial log (click to expand)
 ```
-  containers.sshtest = {
-    autoStart = true;
-    privateNetwork = true;
-    hostAddress = "192.168.20.10";
-    localAddress = "192.168.20.11";
-    forwardPorts = [ { protocol = "tcp"; hostPort = 25; containerPort = 22; } ];
-    config =
-    { config, pkgs, ... }:
-    {
-      services.openssh.enable = true;
-    };
-  };
-
-  networking = {
-    nat.enable = true;
-    nat.internalInterfaces = ["ve-+"];
-    nat.externalInterface = "enp7s0";
-    firewall.enable = false;
-  };
+make[2]: Nothing to be done for 'install-exec-am'.
+ /nix/store/zkfqg7icazgz0kj7rff6zdfbcf3v79sa-coreutils-8.29/bin/mkdir -p '/nix/store/365ycjd9dsqkppghz30y3igv6xakw6s4-proj-5.2.0/lib/pkgconfig'
+ /nix/store/zkfqg7icazgz0kj7rff6zdfbcf3v79sa-coreutils-8.29/bin/install -c -m 644 proj.pc '/nix/store/365ycjd9dsqkppghz30y3igv6xakw6s4-proj-5.2.0/lib/pkgconfig'
+make[2]: Leaving directory '/private/tmp/nix-build-proj-5.2.0.drv-0/proj-5.2.0'
+make[1]: Leaving directory '/private/tmp/nix-build-proj-5.2.0.drv-0/proj-5.2.0'
+post-installation fixup
+gzipping man pages under /nix/store/365ycjd9dsqkppghz30y3igv6xakw6s4-proj-5.2.0/share/man/
+strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/365ycjd9dsqkppghz30y3igv6xakw6s4-proj-5.2.0/lib  /nix/store/365ycjd9dsqkppghz30y3igv6xakw6s4-proj-5.2.0/bin
+patching script interpreter paths in /nix/store/365ycjd9dsqkppghz30y3igv6xakw6s4-proj-5.2.0
 ```
-$ nmap sshtest -p 22
-22/tcp open  ssh
-
-$  nmap 192.168.1.110 -p 25
-25/tcp filtered smtp
-
-Why does the firewall prevent access onto the service? Why does forwardPort configuration not setup the system that it actually does forward the port?
-
-I think that is a bug if that is a feature I would say it's a bug in the documentation.
-
-with nat.enable = false; it's the same result.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/46975
