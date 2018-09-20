@@ -1,15 +1,31 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_rpi: add support for 64-bit Raspberry Pi 3
-Date: Thu, 20 Sep 2018 19:23:36 +0000
-Message-ID: <46653.c423302663@nixpkgs.nixlore.dev>
-In-Reply-To: <46653@nixpkgs.nixlore.dev>
-References: <46653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lgogdownloader: 3.3 -> 3.4
+Date: Thu, 20 Sep 2018 19:24:54 +0000
+Message-ID: <47039.c423303039@nixpkgs.nixlore.dev>
+In-Reply-To: <47039@nixpkgs.nixlore.dev>
+References: <47039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46653#issuecomment-423302663
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47039#issuecomment-423303039
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dezgeg Your patch boots correctly for me.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47039&attempt_id=023639e9-b114-44d9-8eec-fd77fc47b730)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: lgogdownloader
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
