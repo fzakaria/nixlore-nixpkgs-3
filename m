@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Nethack cross
-Date: Thu, 20 Sep 2018 18:08:23 +0000
-Message-ID: <47023.c423280133@nixpkgs.nixlore.dev>
-In-Reply-To: <47023@nixpkgs.nixlore.dev>
-References: <47023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lnav: 0.8.3 -> 0.8.4
+Date: Thu, 20 Sep 2018 18:13:18 +0000
+Message-ID: <47022.c423281600@nixpkgs.nixlore.dev>
+In-Reply-To: <47022@nixpkgs.nixlore.dev>
+References: <47022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47023#issuecomment-423280133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47022#issuecomment-423281600
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47023&attempt_id=80ef8984-66f5-444a-9255-67a717656235)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47022&attempt_id=cae70e06-4099-4ca1-91d2-af8f4b5ad83c)
 
-Attempted: nethack-qt, nethack-x11, nethack
+Attempted: lnav
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/ypkvxx2y2a8a9qlljfm83dgynkhzs7s9-nethack-qt-3.6.1/games/lib/nethackdir/nethack
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ypkvxx2y2a8a9qlljfm83dgynkhzs7s9-nethack-qt-3.6.1/libexec  /nix/store/ypkvxx2y2a8a9qlljfm83dgynkhzs7s9-nethack-qt-3.6.1/bin
-patching script interpreter paths in /nix/store/ypkvxx2y2a8a9qlljfm83dgynkhzs7s9-nethack-qt-3.6.1
-/nix/store/ypkvxx2y2a8a9qlljfm83dgynkhzs7s9-nethack-qt-3.6.1/games/nethack: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/ypkvxx2y2a8a9qlljfm83dgynkhzs7s9-nethack-qt-3.6.1...
-postPatchMkspecs
-/nix/store/ypkvxx2y2a8a9qlljfm83dgynkhzs7s9-nethack-qt-3.6.1
-/nix/store/lhw14zjdxqv0iwxlw9qgrzr24y92yy9n-nethack-x11-3.6.1
-/nix/store/kkkk4v8ixbyzbsj86ab1aa3maq2vvs2z-nethack-3.6.1
+make[1]: Leaving directory '/build/lnav-0.8.4'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/s1pvc1b78fhz31s2322ign42j8p39jmb-lnav-0.8.4
+shrinking /nix/store/s1pvc1b78fhz31s2322ign42j8p39jmb-lnav-0.8.4/bin/lnav
+gzipping man pages under /nix/store/s1pvc1b78fhz31s2322ign42j8p39jmb-lnav-0.8.4/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/s1pvc1b78fhz31s2322ign42j8p39jmb-lnav-0.8.4/bin
+patching script interpreter paths in /nix/store/s1pvc1b78fhz31s2322ign42j8p39jmb-lnav-0.8.4
+checking for references to /build in /nix/store/s1pvc1b78fhz31s2322ign42j8p39jmb-lnav-0.8.4...
+/nix/store/s1pvc1b78fhz31s2322ign42j8p39jmb-lnav-0.8.4
 ```
