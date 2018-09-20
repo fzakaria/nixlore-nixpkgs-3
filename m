@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] circleci-cli: 0.1.0 -> 0.1.2307
-Date: Thu, 20 Sep 2018 14:27:44 +0000
-Message-ID: <46983.c423204220@nixpkgs.nixlore.dev>
-In-Reply-To: <46983@nixpkgs.nixlore.dev>
-References: <46983@nixpkgs.nixlore.dev>
+Subject: Packaging PeerTube
+Date: Thu, 20 Sep 2018 14:32:39 +0000
+Message-ID: <46987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46983#issuecomment-423204220
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46987
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46983&attempt_id=8ae62453-49b9-4db3-9e4e-b9c701a4a824)
+I began to work on packaging [PeerTube](https://github.com/Chocobozzz/PeerTube).
 
-Attempted: circleci-cli
+But I am new to packaging Yarn applications and I can't figure how to use yarn2nix properly for this one.
 
-Partial log (click to expand)
+For now I tried to create a `default.nix` :
 ```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/azd1zkcczywj6x07pqi24yf7gd23nbgs-circleci-cli-0.1.2307-bin
-shrinking /nix/store/azd1zkcczywj6x07pqi24yf7gd23nbgs-circleci-cli-0.1.2307-bin/bin/circleci-cli
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/azd1zkcczywj6x07pqi24yf7gd23nbgs-circleci-cli-0.1.2307-bin/bin
-patching script interpreter paths in /nix/store/azd1zkcczywj6x07pqi24yf7gd23nbgs-circleci-cli-0.1.2307-bin
-checking for references to /build in /nix/store/azd1zkcczywj6x07pqi24yf7gd23nbgs-circleci-cli-0.1.2307-bin...
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-/nix/store/azd1zkcczywj6x07pqi24yf7gd23nbgs-circleci-cli-0.1.2307-bin
+with (import <nixos-unstable> {});
+rec {
+  peertube = mkYarnPackage {
+    name = "peertube";
+    src = ./.;
+    packageJson = ./package.json;
+    yarnLock = ./yarn.lock;
+  };
+}
+
 ```
+But when I do a `nix-build` I get the error `found changes in the lockfile`. I can get past it by generating the yarn.nix file manually with `yarn2nix > yarn.nix`, but then I get a mismatch hash error on one of the packets :
+```
+fixed-output derivation produced path '/nix/store/rpn43kya4gyk9g9izc365ijd0bc0z2gi-jsonld-signatures' with sha1 hash 'g5np5r3shqhib0l1hkr39r611zw4ibyi' instead of the expected hash 'bxk2jqr1skczjmfjs90lbsr2wxihjrkp'
+```
+So if someone with interest in packaging this application could help me, I am ready to take advices
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/46987
