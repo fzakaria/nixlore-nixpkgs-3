@@ -1,10 +1,12 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] circleci-cli: 0.1.0 -> 0.1.2307
-Date: Thu, 20 Sep 2018 13:57:36 +0000
-Message-ID: <46983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] circleci-cli: 0.1.0 -> 0.1.2307
+Date: Thu, 20 Sep 2018 13:57:37 +0000
+Message-ID: <46983.patch.e9aeb9862f78@nixpkgs.nixlore.dev>
+In-Reply-To: <46983@nixpkgs.nixlore.dev>
+References: <46983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46983/commits/e9aeb9862f785ca7a05272de8aad88d1858b1b64
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,22 +14,54 @@ Content-Transfer-Encoding: 8bit
 
 We are also building from source now, instead of using a pre-packaged
 version. This means we need Go. Also did minor refactors.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/misc/circleci-cli/default.nix       | 32 ++++++++-----------
+ 1 file changed, 14 insertions(+), 18 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46983
-base-commit: 7d30b3d10c8dbc9d024525a84742fca6d44f24bf
+diff --git a/pkgs/development/tools/misc/circleci-cli/default.nix b/pkgs/development/tools/misc/circleci-cli/default.nix
+index 62c7cf3d8774..eeb3641e737d 100644
+--- a/pkgs/development/tools/misc/circleci-cli/default.nix
++++ b/pkgs/development/tools/misc/circleci-cli/default.nix
+@@ -1,28 +1,24 @@
+-{ stdenv, fetchFromGitHub, docker, makeWrapper }:
++{ stdenv, fetchFromGitHub, docker, makeWrapper, buildGoPackage }:
+ 
+-stdenv.mkDerivation rec {
+-  name = "${pname}-${version}";
++let
++  owner = "CircleCI-Public";
+   pname = "circleci-cli";
+-  version = "0.1.0";
++  version = "0.1.2307";
++in
++buildGoPackage rec {
++  name = "${pname}-${version}";
++  inherit version;
+ 
+-  src = fetchFromGitHub {
+-    owner = "circleci";
+-    repo = "local-cli";
++  src =  fetchFromGitHub {
++    inherit owner;
++    repo = pname;
+     rev = "v${version}";
+-    sha256 = "1bv1ck5zvyl6pyvbfglizg8ybna4yg2nz441kiv5rmp4g27n6db2";
++    sha256 = "0z71jnq42idvhgpgn3mdpbajmgn4b41rpifv5qxn3h1pgi08f75s";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  goPackagePath = "github.com/${owner}/${pname}";
+ 
+-  installPhase = ''
+-    mkdir -p "$out/bin/"
+-    cp "$src/circleci.sh" "$out/bin/circleci"
+-  '';
+-
+-  postFixup = ''
+-    wrapProgram $out/bin/circleci \
+-      --prefix "PATH" : "${docker}/bin"
+-  '';
++  nativeBuildInputs = [ makeWrapper ];
+ 
+   meta = with stdenv.lib; {
+     # Box blurb edited from the AUR package circleci-cli
