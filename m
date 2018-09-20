@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Nethack cross
-Date: Thu, 20 Sep 2018 18:26:44 +0000
-Message-ID: <47023.c423285817@nixpkgs.nixlore.dev>
-In-Reply-To: <47023@nixpkgs.nixlore.dev>
-References: <47023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latte-dock: 0.8.0 -> 0.8.1
+Date: Thu, 20 Sep 2018 18:28:12 +0000
+Message-ID: <47027.c423286289@nixpkgs.nixlore.dev>
+In-Reply-To: <47027@nixpkgs.nixlore.dev>
+References: <47027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47023#issuecomment-423285817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47027#issuecomment-423286289
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47023&attempt_id=d3badc8d-7dc0-4cec-9951-5b272148b9d1)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47027&attempt_id=a8320933-21c7-47c3-8b12-d7140ad8f95a)
 
-Attempted: nethack
+The following builds were skipped because they don't evaluate on x86_64-darwin: latte-dock
 
 Partial log (click to expand)
 ```
-/nix/store/kkkk4v8ixbyzbsj86ab1aa3maq2vvs2z-nethack-3.6.1
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
