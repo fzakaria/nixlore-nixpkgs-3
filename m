@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compton{,-git}: bump to v2, set COMPTON_VERSION so '--version' has sane output
-Date: Thu, 20 Sep 2018 08:00:19 +0000
-Message-ID: <46685.merged.1537430419@nixpkgs.nixlore.dev>
-In-Reply-To: <46685@nixpkgs.nixlore.dev>
-References: <46685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.cohttp: 1.0.2 -> 1.1.1
+Date: Thu, 20 Sep 2018 08:01:31 +0000
+Message-ID: <46906.c423082341@nixpkgs.nixlore.dev>
+In-Reply-To: <46906@nixpkgs.nixlore.dev>
+References: <46906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46685
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46906#issuecomment-423082341
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2eed7b735055c7b2d6fabd81dbb5871e2438c1b3.
+Thanks! It's unclear to me whether this is a minor bump that ought to be backported (at least to 18.09) or a api breaking change that shouldn't be, do you know?
