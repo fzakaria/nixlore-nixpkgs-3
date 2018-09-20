@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rdma-core: 19 -> 20
-Date: Thu, 20 Sep 2018 12:36:28 +0000
-Message-ID: <46969.c423166661@nixpkgs.nixlore.dev>
+Date: Thu, 20 Sep 2018 12:36:58 +0000
+Message-ID: <46969.c423166833@nixpkgs.nixlore.dev>
 In-Reply-To: <46969@nixpkgs.nixlore.dev>
 References: <46969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46969#issuecomment-423166661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46969#issuecomment-423166833
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46969&attempt_id=b9e2e48b-2bb6-4289-be59-cae2869246e9)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46969&attempt_id=1aa5c62d-6cfa-4e35-932d-e4dcade0bdb9)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: rdma-core
+The following builds were skipped because they don't evaluate on aarch64-linux: rdma-core
 
 Partial log (click to expand)
 ```
