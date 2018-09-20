@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mono-addins: 1.2 -> 1.3.3
-Date: Thu, 20 Sep 2018 15:46:51 +0000
-Message-ID: <46999.c423233570@nixpkgs.nixlore.dev>
-In-Reply-To: <46999@nixpkgs.nixlore.dev>
-References: <46999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] links2: 2.16 -> 2.17
+Date: Thu, 20 Sep 2018 15:52:27 +0000
+Message-ID: <47000.c423235543@nixpkgs.nixlore.dev>
+In-Reply-To: <47000@nixpkgs.nixlore.dev>
+References: <47000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46999#issuecomment-423233570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47000#issuecomment-423235543
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46999&attempt_id=8900cba9-8f4e-4a6e-8b63-486bf58cc672)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47000&attempt_id=8e8887c2-920b-49ce-bf75-8695f56ea396)
 
-Attempted: mono-addins
+Attempted: links2
 
 Partial log (click to expand)
 ```
-make[2]: Leaving directory '/build/source'
-make[1]: Leaving directory '/build/source'
-glibPreFixupPhase
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/g0cnjbnqq8aqmlp7jq8g7yf97ssm4yyl-mono-addins-1.3.3
-gzipping man pages under /nix/store/g0cnjbnqq8aqmlp7jq8g7yf97ssm4yyl-mono-addins-1.3.3/share/man/
-patching script interpreter paths in /nix/store/g0cnjbnqq8aqmlp7jq8g7yf97ssm4yyl-mono-addins-1.3.3
-/nix/store/g0cnjbnqq8aqmlp7jq8g7yf97ssm4yyl-mono-addins-1.3.3/bin/mautil: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/g0cnjbnqq8aqmlp7jq8g7yf97ssm4yyl-mono-addins-1.3.3...
-/nix/store/g0cnjbnqq8aqmlp7jq8g7yf97ssm4yyl-mono-addins-1.3.3
+moving /nix/store/98nlicz56wmkl4k7b1spi0nw5g395h0z-links2-2.17/man to /nix/store/98nlicz56wmkl4k7b1spi0nw5g395h0z-links2-2.17/share/man
+shrinking RPATHs of ELF executables and libraries in /nix/store/98nlicz56wmkl4k7b1spi0nw5g395h0z-links2-2.17
+shrinking /nix/store/98nlicz56wmkl4k7b1spi0nw5g395h0z-links2-2.17/bin/links
+gzipping man pages under /nix/store/98nlicz56wmkl4k7b1spi0nw5g395h0z-links2-2.17/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/98nlicz56wmkl4k7b1spi0nw5g395h0z-links2-2.17/bin
+patching script interpreter paths in /nix/store/98nlicz56wmkl4k7b1spi0nw5g395h0z-links2-2.17
+checking for references to /build in /nix/store/98nlicz56wmkl4k7b1spi0nw5g395h0z-links2-2.17...
+/nix/store/98nlicz56wmkl4k7b1spi0nw5g395h0z-links2-2.17
 ```
