@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml_=E2=89=A4_4.05:_mark_as_broken_on_Aarch64?=
-Date: Thu, 20 Sep 2018 19:19:35 +0000
-Message-ID: <47010.c423301561@nixpkgs.nixlore.dev>
-In-Reply-To: <47010@nixpkgs.nixlore.dev>
-References: <47010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin: 1.2.61 -> 1.2.70
+Date: Thu, 20 Sep 2018 19:20:50 +0000
+Message-ID: <47038.c423301898@nixpkgs.nixlore.dev>
+In-Reply-To: <47038@nixpkgs.nixlore.dev>
+References: <47038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47010#issuecomment-423301561
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47038#issuecomment-423301898
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported to 18.09: 355a0377b11
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47038&attempt_id=d0a3ddf0-3426-44b1-8209-79a141c3ded2)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: kotlin
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
