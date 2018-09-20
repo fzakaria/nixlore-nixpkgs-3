@@ -1,46 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/emby: ensure plugins are writeable
-Date: Thu, 20 Sep 2018 10:58:00 +0000
-Message-ID: <46959.patch.a16c6d85a129@nixpkgs.nixlore.dev>
-In-Reply-To: <46959@nixpkgs.nixlore.dev>
-References: <46959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.sbv: fix location of z3 executable
+Date: Thu, 20 Sep 2018 11:02:41 +0000
+Message-ID: <46956.c423141946@nixpkgs.nixlore.dev>
+In-Reply-To: <46956@nixpkgs.nixlore.dev>
+References: <46956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46959/commits/a16c6d85a1291beede624cdc14833247610eb706
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46956#issuecomment-423141946
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/emby.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46956&attempt_id=0ef3670d-6e40-4941-b5c4-0def1e0f01b6)
 
-diff --git a/nixos/modules/services/misc/emby.nix b/nixos/modules/services/misc/emby.nix
-index 64cc9c610ac3..ff68b850cd91 100644
---- a/nixos/modules/services/misc/emby.nix
-+++ b/nixos/modules/services/misc/emby.nix
-@@ -36,11 +36,18 @@ in
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
-       preStart = ''
--        test -d ${cfg.dataDir} || {
--          echo "Creating initial Emby data directory in ${cfg.dataDir}"
--          mkdir -p ${cfg.dataDir}
--          chown -R ${cfg.user}:${cfg.group} ${cfg.dataDir}
--          }
-+        if [ -d ${cfg.dataDir} ]
-+        then
-+            for plugin in ${cfg.dataDir}/plugins/*
-+            do
-+                echo "Correcting permissions of plugin: $plugin"
-+                chmod u+w $plugin
-+            done
-+        else
-+            echo "Creating initial Emby data directory in ${cfg.dataDir}"
-+            mkdir -p ${cfg.dataDir}
-+            chown -R ${cfg.user}:${cfg.group} ${cfg.dataDir}
-+        fi
-       '';
- 
-       serviceConfig = {
+Attempted: haskellPackages.sbv
+
+Partial log (click to expand)
+```
+Installing library in /nix/store/7v0xg9snsn15pyr9sljp89a8gy5cw4rn-sbv-7.10/lib/ghc-8.4.3/x86_64-osx-ghc-8.4.3/sbv-7.10-6mxzPj6Ed7b9CGtfCh531I
+post-installation fixup
+strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7v0xg9snsn15pyr9sljp89a8gy5cw4rn-sbv-7.10/lib
+patching script interpreter paths in /nix/store/7v0xg9snsn15pyr9sljp89a8gy5cw4rn-sbv-7.10
+strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/daxpnjsy0ybim5nc5rkqlznlcdlcw2a0-sbv-7.10-data
+strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/sn17c3h7fjy3k98yqzrrckg6cbg3s5hv-sbv-7.10-doc
+/nix/store/7v0xg9snsn15pyr9sljp89a8gy5cw4rn-sbv-7.10
+```
