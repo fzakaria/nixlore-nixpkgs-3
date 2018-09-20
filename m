@@ -1,32 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] numix-icon-theme-square: 18-08-17 -> 18.09.19
-Date: Thu, 20 Sep 2018 17:17:57 +0000
-Message-ID: <47019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] numix-icon-theme-square: 18-08-17 -> 18.09.19
+Date: Thu, 20 Sep 2018 17:17:58 +0000
+Message-ID: <47019.patch.06daa1bb7a87@nixpkgs.nixlore.dev>
+In-Reply-To: <47019@nixpkgs.nixlore.dev>
+References: <47019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47019/commits/06daa1bb7a87c4540693dbe2b0cf4754292c42bc
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version 18.09.19
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/47019
-base-commit: ae093d7d9b2d6030af8624fdc57177796dfb02a9
+ pkgs/data/icons/numix-icon-theme-square/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/icons/numix-icon-theme-square/default.nix b/pkgs/data/icons/numix-icon-theme-square/default.nix
+index ec6972c4cac7..03c1ba0f827a 100644
+--- a/pkgs/data/icons/numix-icon-theme-square/default.nix
++++ b/pkgs/data/icons/numix-icon-theme-square/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec {
+   name = "${package-name}-${version}";
+   package-name = "numix-icon-theme-square";
+-  version = "18.08.17";
++  version = "18.09.19";
+ 
+   src = fetchFromGitHub {
+     owner = "numixproject";
+     repo = package-name;
+     rev = version;
+-    sha256 = "0pn5m73zd240bk2kilcgv57xn7grhbcj5ay4w1jzzn1f4ifaa0w8";
++    sha256 = "0q5p901qj3gyzgpy5kk9q5sqb13ka5cfg6wvazlfch1k3kaqksz1";
+   };
+ 
+   nativeBuildInputs = [ gtk3 numix-icon-theme ];
