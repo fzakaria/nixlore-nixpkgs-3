@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/networking.virtual: prevent non-deterministic failure
-Date: Thu, 20 Sep 2018 11:21:50 +0000
-Message-ID: <46949.c423147359@nixpkgs.nixlore.dev>
-In-Reply-To: <46949@nixpkgs.nixlore.dev>
-References: <46949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smtube: 18.3.0 -> 18.9.0
+Date: Thu, 20 Sep 2018 11:23:27 +0000
+Message-ID: <46960.c423147740@nixpkgs.nixlore.dev>
+In-Reply-To: <46960@nixpkgs.nixlore.dev>
+References: <46960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46949#issuecomment-423147359
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46960#issuecomment-423147740
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported: d5cbdecd3b081c82232392190cac02a97506447f
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46960&attempt_id=deee6f06-055d-40af-ac86-fde4339f41c0)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: smtube
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
