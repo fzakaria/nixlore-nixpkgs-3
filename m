@@ -1,44 +1,66 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_060/100]_gnome3.file-roller:_3.28.1_=E2=86=92_3.30.1?=
-Date: Thu, 20 Sep 2018 05:30:03 +0000
-Message-ID: <46931.patch.813c96b7c5b2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_061/100]_gnome3.five-or-more:_3.28.0_=E2=86=92_3.30.0?=
+Date: Thu, 20 Sep 2018 05:30:04 +0000
+Message-ID: <46931.patch.f6c9a6729e6b@nixpkgs.nixlore.dev>
 In-Reply-To: <46931@nixpkgs.nixlore.dev>
 References: <46931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46931/commits/813c96b7c5b21dd500bb1b4fe7e9a6377fe6d48a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46931/commits/f6c9a6729e6b57cb00c3781ddb83f3a1fc4c6ba5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/apps/file-roller/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../gnome-3/games/five-or-more/default.nix    | 29 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/file-roller/default.nix b/pkgs/desktops/gnome-3/apps/file-roller/default.nix
-index 1066cea177aa..fe307bca797b 100644
---- a/pkgs/desktops/gnome-3/apps/file-roller/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/file-roller/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/desktops/gnome-3/games/five-or-more/default.nix b/pkgs/desktops/gnome-3/games/five-or-more/default.nix
+index e5dfd279bc75..4e302e9f8b11 100644
+--- a/pkgs/desktops/gnome-3/games/five-or-more/default.nix
++++ b/pkgs/desktops/gnome-3/games/five-or-more/default.nix
+@@ -1,25 +1,32 @@
+-{ stdenv, fetchurl, pkgconfig, gnome3, gtk3, wrapGAppsHook
+-, librsvg, intltool, itstool, libxml2 }:
++{ stdenv, fetchurl, meson, ninja, pkgconfig, gnome3, gtk3, wrapGAppsHook
++, librsvg, libgnome-games-support, gettext, itstool, libxml2, python3 }:
  
  stdenv.mkDerivation rec {
-   name = "file-roller-${version}";
--  version = "3.28.1";
-+  version = "3.30.1";
+   name = "five-or-more-${version}";
+-  version = "3.28.0";
++  version = "3.30.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/file-roller/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "09y2blmlsccfxc2npcayhicq00r9n03897s1aizkahn1m970hjsp";
-+    sha256 = "0kiragsqyixyx15747b71qc4nw8y4jx9d55wgg612xb0hp5l9pj1";
+     url = "mirror://gnome/sources/five-or-more/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "1fy4a7qdjqvabm0cl45d6xlx6hy4paxvm0b2paifff73bl250d5c";
++    sha256 = "00d729p251kh96624i7qg2370r5mxwafs016i6hy01vsr71jzb9x";
    };
  
-   LANG = "en_US.UTF-8"; # postinstall.py
-@@ -21,6 +21,7 @@ stdenv.mkDerivation rec {
-   postPatch = ''
-     chmod +x postinstall.py # patchShebangs requires executable file
-     patchShebangs postinstall.py
-+    patchShebangs data/set-mime-type-entry.py
-   '';
+-  passthru = {
+-    updateScript = gnome3.updateScript { packageName = "five-or-more"; attrPath = "gnome3.five-or-more"; };
+-  };
+-
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ meson ninja pkgconfig gettext itstool libxml2 python3 wrapGAppsHook ];
+   buildInputs = [
+-    gtk3 wrapGAppsHook librsvg intltool itstool libxml2
+-    gnome3.defaultIconTheme
++    gtk3 librsvg libgnome-games-support gnome3.defaultIconTheme
+   ];
  
-   passthru = {
++  postPatch = ''
++    chmod +x meson_post_install.py # patchShebangs requires executable file
++    patchShebangs meson_post_install.py
++  '';
++
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = "five-or-more";
++      attrPath = "gnome3.five-or-more";
++    };
++  };
++
+   meta = with stdenv.lib; {
+     homepage = https://wiki.gnome.org/Apps/Five_or_more;
+     description = "Remove colored balls from the board by forming lines";
