@@ -1,15 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slimserver service in 18.09 fails to start
-Date: Thu, 20 Sep 2018 07:59:17 +0000
-Message-ID: <46813.c423081492@nixpkgs.nixlore.dev>
-In-Reply-To: <46813@nixpkgs.nixlore.dev>
-References: <46813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compton{,-git}: bump to v2, set COMPTON_VERSION so '--version' has sane output
+Date: Thu, 20 Sep 2018 08:00:19 +0000
+Message-ID: <46685.merged.1537430419@nixpkgs.nixlore.dev>
+In-Reply-To: <46685@nixpkgs.nixlore.dev>
+References: <46685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46813#issuecomment-423081492
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46685
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phile314 Do you plan on making a pull request ?
+Merged into master as 2eed7b735055c7b2d6fabd81dbb5871e2438c1b3.
