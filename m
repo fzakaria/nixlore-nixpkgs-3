@@ -1,34 +1,46 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "Michael Fellinger" <michael.fellinger@xing.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phraseapp: 1.6.0 -> 1.11.0
-Date: Thu, 20 Sep 2018 13:01:54 +0000
-Message-ID: <46972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phraseapp: 1.6.0 -> 1.11.0
+Date: Thu, 20 Sep 2018 13:01:55 +0000
+Message-ID: <46972.patch.aaccb826e6b6@nixpkgs.nixlore.dev>
+In-Reply-To: <46972@nixpkgs.nixlore.dev>
+References: <46972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46972/commits/aaccb826e6b6461506705387499534744f017378
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-simple version bump, but also add `phraseapp` executable for compatiblity with normal phraseapp installs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/phraseapp-client/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/46972
-base-commit: b2042983ef013465473d30c50697fe628fd80283
+diff --git a/pkgs/tools/misc/phraseapp-client/default.nix b/pkgs/tools/misc/phraseapp-client/default.nix
+index b4cfe7b26c0e..74d24db574ff 100644
+--- a/pkgs/tools/misc/phraseapp-client/default.nix
++++ b/pkgs/tools/misc/phraseapp-client/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "phraseapp-client-${version}";
+-  version = "1.6.0";
++  version = "1.11.0";
+ 
+   goPackagePath = "github.com/phrase/phraseapp-client";
+   subPackages = [ "." ];
+@@ -11,9 +11,13 @@ buildGoPackage rec {
+     owner = "phrase";
+     repo = "phraseapp-client";
+     rev = version;
+-    sha256 = "0rgwl0rgkci045hg36s0q8jwkni1hzapqpi0mc0gk3rl7nagw622";
++    sha256 = "0lfx0wv95hgczi74qnkw2cripwgvl53z2gi5i6nyflisy4r7vvkr";
+   };
+ 
++  postInstall = ''
++    ln -s $bin/bin/phraseapp-client $bin/bin/phraseapp
++  '';
++
+   meta = with stdenv.lib; {
+     homepage = http://docs.phraseapp.com;
+     description = "PhraseApp API v2 Command Line Client";
