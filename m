@@ -1,15 +1,31 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_rpi: add support for 64-bit Raspberry Pi 3
-Date: Thu, 20 Sep 2018 13:37:37 +0000
-Message-ID: <46653.c423186037@nixpkgs.nixlore.dev>
-In-Reply-To: <46653@nixpkgs.nixlore.dev>
-References: <46653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] psmisc: 23.1 -> 23.2
+Date: Thu, 20 Sep 2018 13:38:36 +0000
+Message-ID: <46977.c423186416@nixpkgs.nixlore.dev>
+In-Reply-To: <46977@nixpkgs.nixlore.dev>
+References: <46977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46653#issuecomment-423186037
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46977#issuecomment-423186416
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mogorman Add `boot.kernelPackages = pkgs.linuxPackages_rpi;` to your config and then run `nixos-rebuild -I nixpkgs=/path/to/nixpkgs switch` where `/path/to/nixpkgs` is the nixpkgs git repo with this branch checked out.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46977&attempt_id=bf37d278-5800-46a9-b7c3-791d65a0edf2)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: psmisc
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
