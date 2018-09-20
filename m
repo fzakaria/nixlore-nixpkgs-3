@@ -1,15 +1,32 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: e2fsprogs-1.44.4 fails to build under musl
-Date: Thu, 20 Sep 2018 04:30:13 +0000
-Message-ID: <46923.c423036681@nixpkgs.nixlore.dev>
-In-Reply-To: <46923@nixpkgs.nixlore.dev>
-References: <46923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] azcopy: init at 10.0.1
+Date: Thu, 20 Sep 2018 04:43:08 +0000
+Message-ID: <46924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46923#issuecomment-423036681
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46924
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's really good to know. I'm using the 18.09-beta nixpkgs just because it seemed convenient, but if that change has made it to some other recent nixpkgs branch then I'm happy to use that instead.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46924
+base-commit: a4e9ab65f6121fb5999bfe5a034c96099cc5d346
