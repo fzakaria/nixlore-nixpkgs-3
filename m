@@ -1,27 +1,27 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] minecraft-server: 1.12.2 -> 1.13.2 + service refactor
-Date: Thu, 20 Sep 2018 17:57:00 +0000
-Message-ID: <45412.rc219260931@nixpkgs.nixlore.dev>
-In-Reply-To: <45412.rc219245864@nixpkgs.nixlore.dev>
-References: <45412@nixpkgs.nixlore.dev> <45412.rc219245864@nixpkgs.nixlore.dev>
+Date: Thu, 20 Sep 2018 18:19:53 +0000
+Message-ID: <45412.rc219268165@nixpkgs.nixlore.dev>
+In-Reply-To: <45412.rc219240959@nixpkgs.nixlore.dev>
+References: <45412@nixpkgs.nixlore.dev> <45412.rc219240959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45412#discussion_r219260931
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45412#discussion_r219268165
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/games/minecraft-server.nix b/nixos/modules/services/games/minecraft-server.nix
-> @@ -4,6 +4,68 @@ with lib;
+> @@ -36,6 +104,20 @@ in
 > [...]
-> +    spawn-animals = true;
-> +    spawn-monsters = true;
-> +    spawn-npcs = true;
-> +    spawn-protection = 16;
-> +    use-native-transport = true;
-> +    view-distance = 10;
-> +    white-list = false;
-> +  };
+> +        type = types.nullOr (types.attrsOf types.str);
+> +        default = null;
+> +        description = "attribute set of { uuid = name }";
+> +        example = { "xxxxx-xxx-xxxxx-xxxx" = "username1"; "yyyyyy-yyy-yyyyy-yyyy" = "username2"; };
+> +      };
+> +
+> +      serverProperties = mkOption {
+> +        type = types.attrs; # can have bool, strings, and ints.
 
-Yes the minecraft server can handle missing values. I did this mostly for documentation on what all the correct key, values are. I agree that the default values may change over time.
+No, but you can nest them
