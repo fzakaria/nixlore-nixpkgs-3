@@ -1,25 +1,31 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nslcd: restart when nslcd.conf changes and let pwdutils tools use libnss_ldap.so
-Date: Thu, 20 Sep 2018 23:07:26 +0000
-Message-ID: <46792.rc219344423@nixpkgs.nixlore.dev>
-In-Reply-To: <46792.rc218994380@nixpkgs.nixlore.dev>
-References: <46792@nixpkgs.nixlore.dev> <46792.rc218994380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: 1.8.8 -> 1.9.0
+Date: Thu, 20 Sep 2018 23:14:17 +0000
+Message-ID: <47049.c423363805@nixpkgs.nixlore.dev>
+In-Reply-To: <47049@nixpkgs.nixlore.dev>
+References: <47049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46792#discussion_r219344423
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47049#issuecomment-423363805
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/ldap.nix b/nixos/modules/config/ldap.nix
-> @@ -214,6 +214,9 @@ in
->        if cfg.daemon.enable then nss_pam_ldapd else nss_ldap
->      );
->  
-> +    # Let pwdutils tools query nslcd through lbnss_ldap.so.
-> +    environment.sessionVariables.LD_LIBRARY_PATH = config.system.nssModules.path;
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47049&attempt_id=b5b391cb-40f6-42da-a4b2-900efc86d96f)
 
-But here it's not `nslcd` which is missing `libnss_ldap.so`, it's `glibc`'s utilities like `getent` or `passwd`, which, as far as I can understand, need to load `libnss_ldap.so` to reach `nslcd`.
-Like in this 2012 bug on Ubuntu: https://bugs.launchpad.net/ubuntu/+source/libnss-ldap/+bug/1022903
-Maybe those utilities can be listed and wrapped to set the correct `LD_LIBRARY_PATH`, maybe there is another mechanism for that kind of situation. I don't know. Meanwhile, a system wide `LD_LIBRARY_PATH` does the job :s
+Attempted: harfbuzz
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/jbfm5pybzx5qhm5ki6gwddc8qk905h36-harfbuzz-1.9.0-dev
+shrinking /nix/store/jbfm5pybzx5qhm5ki6gwddc8qk905h36-harfbuzz-1.9.0-dev/bin/hb-ot-shape-closure
+shrinking /nix/store/jbfm5pybzx5qhm5ki6gwddc8qk905h36-harfbuzz-1.9.0-dev/bin/hb-subset
+shrinking /nix/store/jbfm5pybzx5qhm5ki6gwddc8qk905h36-harfbuzz-1.9.0-dev/bin/hb-shape
+shrinking /nix/store/jbfm5pybzx5qhm5ki6gwddc8qk905h36-harfbuzz-1.9.0-dev/bin/hb-view
+strip is /nix/store/842p712rvbhidp5bzvd5q9dkjpxrnhid-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/jbfm5pybzx5qhm5ki6gwddc8qk905h36-harfbuzz-1.9.0-dev/lib  /nix/store/jbfm5pybzx5qhm5ki6gwddc8qk905h36-harfbuzz-1.9.0-dev/bin
+patching script interpreter paths in /nix/store/jbfm5pybzx5qhm5ki6gwddc8qk905h36-harfbuzz-1.9.0-dev
+checking for references to /build in /nix/store/jbfm5pybzx5qhm5ki6gwddc8qk905h36-harfbuzz-1.9.0-dev...
+/nix/store/8d181krcv22ilh0r1j4vgmrl319ia65d-harfbuzz-1.9.0
+```
