@@ -1,19 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools.buildImage: support impure dates
-Date: Thu, 20 Sep 2018 20:43:30 +0000
-Message-ID: <47005.c423326574@nixpkgs.nixlore.dev>
-In-Reply-To: <47005@nixpkgs.nixlore.dev>
-References: <47005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpxsee: 5.17 -> 5.18
+Date: Thu, 20 Sep 2018 20:44:20 +0000
+Message-ID: <47052.c423326807@nixpkgs.nixlore.dev>
+In-Reply-To: <47052@nixpkgs.nixlore.dev>
+References: <47052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47005#issuecomment-423326574
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47052#issuecomment-423326807
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what if the docs said:
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47052&attempt_id=21663d01-69fe-461a-849f-900274e79b99)
 
-> You can break binary reproducibility but have a sorted, meaningful CREATED column by setting <literal>created</literal> to <literal>now</literal>.
+The following builds were skipped because they don't evaluate on x86_64-darwin: gpxsee
 
-*edit: changed and to but*
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
