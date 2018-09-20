@@ -1,17 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emby: 3.4.1.0 -> 3.5.2.0
-Date: Thu, 20 Sep 2018 08:42:30 +0000
-Message-ID: <46724.c423096161@nixpkgs.nixlore.dev>
-In-Reply-To: <46724@nixpkgs.nixlore.dev>
-References: <46724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] glxinfo: 8.3.0 -> 8.4.0
+Date: Thu, 20 Sep 2018 08:47:46 +0000
+Message-ID: <46943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46724#issuecomment-423096161
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46943
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we can do something here https://github.com/NixOS/nixpkgs/blob/139924308181c0ad1b7b27d1e22e15e25b04f7ba/nixos/modules/services/misc/emby.nix#L38
-that if this directory exists we ensure everything in it has the correct permissions.
-Though I wonder why it isn't so in the first place.
+###### Motivation for this change
+New upstream version. cc maintainer @abbradar
+
+Also adding es2 tools.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/46943
+base-commit: 280ebc2e40fabc3cf697c812fb0ecfd594446efc
