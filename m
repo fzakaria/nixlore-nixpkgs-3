@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsigrokdecode: 0.5.1 -> 0.5.2
-Date: Thu, 20 Sep 2018 15:56:26 +0000
-Message-ID: <47001.c423236920@nixpkgs.nixlore.dev>
-In-Reply-To: <47001@nixpkgs.nixlore.dev>
-References: <47001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libre: 0.5.8 -> 0.5.9
+Date: Thu, 20 Sep 2018 15:57:06 +0000
+Message-ID: <47002.c423237141@nixpkgs.nixlore.dev>
+In-Reply-To: <47002@nixpkgs.nixlore.dev>
+References: <47002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47001#issuecomment-423236920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47002#issuecomment-423237141
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47001&attempt_id=c99fc212-996b-46db-b252-3e9846cd476a)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47002&attempt_id=ead398c7-d13d-43dc-9371-3417af53e7d4)
 
-Attempted: libsigrokdecode
+The following builds were skipped because they don't evaluate on x86_64-darwin: libre
 
 Partial log (click to expand)
 ```
-plugtrx sdcard srdhelper
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/4rjb5m6znmdg0kwrn1cfhisdfl0cfq7i-libsigrokdecode-0.5.2
-shrinking /nix/store/4rjb5m6znmdg0kwrn1cfhisdfl0cfq7i-libsigrokdecode-0.5.2/lib/libsigrokdecode.so.4.2.0
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4rjb5m6znmdg0kwrn1cfhisdfl0cfq7i-libsigrokdecode-0.5.2/lib
-patching script interpreter paths in /nix/store/4rjb5m6znmdg0kwrn1cfhisdfl0cfq7i-libsigrokdecode-0.5.2
-checking for references to /build in /nix/store/4rjb5m6znmdg0kwrn1cfhisdfl0cfq7i-libsigrokdecode-0.5.2...
-/nix/store/4rjb5m6znmdg0kwrn1cfhisdfl0cfq7i-libsigrokdecode-0.5.2
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
