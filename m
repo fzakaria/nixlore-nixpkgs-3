@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azcopy: init at 10.0.1
-Date: Fri, 21 Sep 2018 08:06:28 +0000
-Message-ID: <46924.c423450404@nixpkgs.nixlore.dev>
-In-Reply-To: <46924@nixpkgs.nixlore.dev>
-References: <46924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrazer: init at 2.3.1 (driver, daemon, lib and NixOS module)
+Date: Fri, 21 Sep 2018 08:29:02 +0000
+Message-ID: <47009.c423456390@nixpkgs.nixlore.dev>
+In-Reply-To: <47009@nixpkgs.nixlore.dev>
+References: <47009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46924#issuecomment-423450404
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47009#issuecomment-423456390
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @srhb! I've made the requested changes.
+@GrahamcOfBorg build linuxPackages.openrazer python3Packages.openrazer python3Packages.openrazer-daemon
