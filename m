@@ -1,37 +1,40 @@
-From: "Christian Kauhaus" <kc@flyingcircus.io>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lua: 5.2.3 -> 5.2.4
-Date: Fri, 21 Sep 2018 13:47:57 +0000
-Message-ID: <47126.patch.7175161e6f40@nixpkgs.nixlore.dev>
-In-Reply-To: <47126@nixpkgs.nixlore.dev>
-References: <47126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lua: remove lua4 and lua5_0
+Date: Fri, 21 Sep 2018 13:58:17 +0000
+Message-ID: <47127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47126/commits/7175161e6f4081bacd96ed57445bf25cdf6fff38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47127
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lua 5.2.4 is the EOL point release of the 5.2 series.
----
- pkgs/development/interpreters/lua-5/5.2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/lua-5/5.2.nix b/pkgs/development/interpreters/lua-5/5.2.nix
-index 6d8de7bae27e..a8badf647c0c 100644
---- a/pkgs/development/interpreters/lua-5/5.2.nix
-+++ b/pkgs/development/interpreters/lua-5/5.2.nix
-@@ -10,11 +10,11 @@ in
- stdenv.mkDerivation rec {
-   name = "lua-${version}";
-   luaversion = "5.2";
--  version = "${luaversion}.3";
-+  version = "${luaversion}.4";
- 
-   src = fetchurl {
-     url = "https://www.lua.org/ftp/${name}.tar.gz";
--    sha256 = "0b8034v1s82n4dg5rzcn12067ha3nxaylp2vdp8gg08kjsbzphhk";
-+    sha256 = "0jwznq0l8qg9wh5grwg07b5cy3lzngvl5m2nl1ikp6vqssmf9qmr";
-   };
- 
-   buildInputs = [ readline ];
+Both versions are not maintained anymore upstream and have open security
+issues, e.g. https://nvd.nist.gov/vuln/detail/CVE-2014-5461.
+
+The same holds for lua5_1 but that seems to be in use in some places.
+
+Re #47122
+Re #47123
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47127
+base-commit: 9908e9cd80d20d24ee8e483d9a3040d4dee4ad37
