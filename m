@@ -1,65 +1,31 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eiskaltdcpp: mark linux only
-Date: Fri, 21 Sep 2018 18:53:17 +0000
-Message-ID: <47148.patch.52ad963b507c@nixpkgs.nixlore.dev>
-In-Reply-To: <47148@nixpkgs.nixlore.dev>
-References: <47148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devpi-client: 3.1.0 -> 4.1.0, fix tests
+Date: Fri, 21 Sep 2018 18:54:22 +0000
+Message-ID: <47142.c423637838@nixpkgs.nixlore.dev>
+In-Reply-To: <47142@nixpkgs.nixlore.dev>
+References: <47142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47148/commits/52ad963b507c3f459d1c5894b3e015178f37fb7a
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47142#issuecomment-423637838
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The darwin build fails and other platforms will probably run into
-similar issues.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47142&attempt_id=fb3757d0-2659-4b34-990a-65a432575e5b)
 
-    Determining if the Q_WS_QWS exist failed with the following output:
-    Change Dir: /tmp/nix-build-eiskaltdcpp-2.2.10.drv-0/source/build/CMakeFiles/CMakeTmp
+Attempted: devpi-client
 
-    Run Build Command:"/nix/store/qfag24z6xsr6jkyi8gb4cv62rp945rbk-gnumake-4.2.1/bin/make" "cmTC_14e67/fast"
-    /nix/store/qfag24z6xsr6jkyi8gb4cv62rp945rbk-gnumake-4.2.1/bin/make -f CMakeFiles/cmTC_14e67.dir/build.make CMakeFiles/cmTC_14e67.dir/build
-    make[1]: Entering directory '/private/tmp/nix-build-eiskaltdcpp-2.2.10.drv-0/source/build/CMakeFiles/CMakeTmp'
-    Building CXX object CMakeFiles/cmTC_14e67.dir/CheckSymbolExists.cxx.o
-    /nix/store/2gdwhdzhy4iwkp7fh8v6gy6nxj1zi9pv-clang-wrapper-5.0.2/bin/clang++   -I/nix/store/8dzqilmdr0p3qmmrxh51xk7wli6grm0i-qt-4.8.7/include -F/nix/store/8dzqilmdr0p3qmmrxh51xk7wli6grm0i-qt-4.8.7/lib  -std=c++0x -pipe -Wformat -Werror=format-security  -arch x86_64   -o CMakeFiles/cmTC_14e67.dir/CheckSymbolExists.cxx.o -c /tmp/nix-build-eiskaltdcpp-2.2.10.drv-0/source/build/CMakeFiles/CMakeTmp/CheckSymbolExists.cxx
-    /tmp/nix-build-eiskaltdcpp-2.2.10.drv-0/source/build/CMakeFiles/CMakeTmp/CheckSymbolExists.cxx:8:19: error: use of undeclared identifier 'Q_WS_QWS'
-      return ((int*)(&Q_WS_QWS))[argc];
-                  ^
+Partial log (click to expand)
+```
+SKIP [1] testing/test_list_remove.py:129: devpi-server before 4.6.0 didn't support deleting single release files.
+SKIP [1] testing/test_main.py:57: condition: sys.version_info < (3,)
 
-/cc ZHF #45961
----
- pkgs/applications/networking/p2p/eiskaltdcpp/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+=============================== warnings summary ===============================
+<undetermined location>
+  Module already imported so cannot be rewritten: _pytest.pytester
 
-diff --git a/pkgs/applications/networking/p2p/eiskaltdcpp/default.nix b/pkgs/applications/networking/p2p/eiskaltdcpp/default.nix
-index 48b2d883849b..db30da82bdb2 100644
---- a/pkgs/applications/networking/p2p/eiskaltdcpp/default.nix
-+++ b/pkgs/applications/networking/p2p/eiskaltdcpp/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, cmake, pkgconfig, qt4, boost, bzip2, libX11
--, fetchpatch, pcre-cpp, libidn, lua5, miniupnpc, aspell, gettext }:
-+, fetchpatch, libiconv, pcre-cpp, libidn, lua5, miniupnpc, aspell, gettext }:
- 
- stdenv.mkDerivation rec {
-   name = "eiskaltdcpp-${version}";
-@@ -12,8 +12,9 @@ stdenv.mkDerivation rec {
-     sha256 = "1mqz0g69njmlghcra3izarjxbxi1jrhiwn4ww94b8jv8xb9cv682";
-   };
- 
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ cmake qt4 boost bzip2 libX11 pcre-cpp libidn lua5 miniupnpc aspell gettext ];
-+  nativeBuildInputs = [ cmake pkgconfig ];
-+  buildInputs = [ qt4 boost bzip2 libX11 pcre-cpp libidn lua5 miniupnpc aspell gettext ]
-+    ++ stdenv.lib.optional stdenv.isDarwin libiconv;
- 
-   patches = [
-     (fetchpatch {
-@@ -59,6 +60,6 @@ stdenv.mkDerivation rec {
-     description = "A cross-platform program that uses the Direct Connect and ADC protocols";
-     homepage = https://github.com/eiskaltdcpp/eiskaltdcpp;
-     license = licenses.gpl3Plus;
--    platforms = platforms.all;
-+    platforms = platforms.linux;
-   };
- }
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+====== 188 passed, 3 skipped, 1 deselected, 1 warnings in 963.63 seconds =======
+/nix/store/sbc86j0ypm7hf8ixchpfy0basss4fgzl-devpi-client-4.1.0
+```
