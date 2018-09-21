@@ -1,33 +1,33 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos lircd: fix deletion of lircd socket
-Date: Fri, 21 Sep 2018 21:50:11 +0000
-Message-ID: <47154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos lircd: fix deletion of lircd socket
+Date: Fri, 21 Sep 2018 21:50:12 +0000
+Message-ID: <47154.patch.1ce496bfab37@nixpkgs.nixlore.dev>
+In-Reply-To: <47154@nixpkgs.nixlore.dev>
+References: <47154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47154/commits/1ce496bfab37bca1619c053db7a535e0ff96eed6
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-socket gets delete during stop/restart. This PR fixes that issue.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/hardware/lirc.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47154
-base-commit: 4a68689bb4956364b95f49a94dfd64284e8abc16
+diff --git a/nixos/modules/services/hardware/lirc.nix b/nixos/modules/services/hardware/lirc.nix
+index a66a7fbf495f..5635d6f09715 100644
+--- a/nixos/modules/services/hardware/lirc.nix
++++ b/nixos/modules/services/hardware/lirc.nix
+@@ -65,6 +65,10 @@ in {
+ 
+       serviceConfig = {
+         RuntimeDirectory = "lirc";
++
++        # socket lives in runtime directory; we have to keep is available
++        RuntimeDirectoryPreserve = true;
++
+         ExecStart = ''
+           ${pkgs.lirc}/bin/lircd --nodaemon \
+             ${escapeShellArgs cfg.extraArguments} \
