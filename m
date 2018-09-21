@@ -1,16 +1,34 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cryus-sasl: cleanup, fix w/musl (although not at all musl-specific)
-Date: Fri, 21 Sep 2018 14:26:43 +0000
-Message-ID: <47129.c423550355@nixpkgs.nixlore.dev>
-In-Reply-To: <47129@nixpkgs.nixlore.dev>
-References: <47129@nixpkgs.nixlore.dev>
+Subject: rsyslog not working as expected
+Date: Fri, 21 Sep 2018 14:46:39 +0000
+Message-ID: <47130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47129#issuecomment-423550355
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47130
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hopefully 2.1.27 is soon and is much less broken regarding autoconf/libtool bits.  Looks like we're in the minority for not having a big stack of patches for this already.
-(the LFS patch currently applied on FreeBSD has some fixes for this, FWIW)
+## Issue description
+I've enabled rsyslog on a server but I don't see any files being generated under /var/log from rsyslog. I would expect to see some output by simply enabling the service.
+
+If I'm missing a step I would appreciate knowing what.
+
+### Steps to reproduce
+Add services.rsyslogd.enable = true; to your configuration.
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.70, NixOS, 18.09beta408.b853e73d528 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.1`
+ - channels(root): `"nixos-18.09pre148742.945a24db1ba"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/47130
