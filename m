@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mame: 2017-03-02 -> 2018-09-13
-Date: Fri, 21 Sep 2018 17:47:09 +0000
-Message-ID: <47137.c423619036@nixpkgs.nixlore.dev>
-In-Reply-To: <47137@nixpkgs.nixlore.dev>
-References: <47137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dvtm: refactor (fix on darwin)
+Date: Fri, 21 Sep 2018 18:05:50 +0000
+Message-ID: <47103.rc219582344@nixpkgs.nixlore.dev>
+In-Reply-To: <47103.patch.32b467bf6a54@nixpkgs.nixlore.dev>
+References: <47103@nixpkgs.nixlore.dev> <47103.patch.32b467bf6a54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47137#issuecomment-423619036
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47103#discussion_r219582344
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47137&attempt_id=12791327-20d7-4b6d-aada-59e3d76a7a75)
+> diff --git a/pkgs/tools/misc/dvtm/default.nix b/pkgs/tools/misc/dvtm/default.nix
+> @@ -28,7 +39,6 @@ stdenv.mkDerivation rec {
+>      description = "Dynamic virtual terminal manager";
+>      homepage = http://www.brain-dump.org/projects/dvtm;
+>      license = licenses.mit;
+> -    platforms = platforms.linux;
 
-Attempted: libretro.mame
-
-Partial log (click to expand)
-```
-g++    -MMD -MP -MP -D__LIBRETRO__ -DPTR64=1 -DCRLF=2 -DLSB_FIRST -DFLAC__NO_DLL -DPUGIXML_HEADER_ONLY -DNATIVE_DRC=drcbe_x64 -DLUA_COMPAT_ALL -DLUA_COMPAT_5_1 -DLUA_COMPAT_5_2 -I"../../../../../src/osd" -I"../../../../../src/emu" -I"../../../../../src/devices" -I"../../../../../src/mame" -I"../../../../../src/lib" -I"../../../../../src/lib/util" -I"../../../../../src/lib/netlist" -I"../../../../../3rdparty" -I"../../../../generated/mame/layout" -I"../../../../../3rdparty/libflac/include" -I"../../../../../3rdparty/glm" -I"../../../../../3rdparty/libjpeg"   -O2 -m64 -fPIC -pipe -O3 -fno-strict-aliasing -Wno-unknown-pragmas -Wall -Wcast-align -Wundef -Wformat-security -Wwrite-strings -Wno-sign-compare -Wno-conversion -Wno-error=deprecated-declarations -Wno-unused-result -Wno-array-bounds -m64 -x c++ -std=c++14 -Woverloaded-virtual -Wsuggest-override -flifetime-dse=1 -include ../../../../libretro/obj/x64/libretro/emu.h -include /build/mame-9f9e6b6/src/osd/libretro/retroprefix.h -o "../../../../libretro/obj/x64/libretro/src/mame/drivers/xain.o" -c "../../../../../src/mame/drivers/xain.cpp"
-Compiling src/mame/video/senjyo.cpp...
-g++    -MMD -MP -MP -D__LIBRETRO__ -DPTR64=1 -DCRLF=2 -DLSB_FIRST -DFLAC__NO_DLL -DPUGIXML_HEADER_ONLY -DNATIVE_DRC=drcbe_x64 -DLUA_COMPAT_ALL -DLUA_COMPAT_5_1 -DLUA_COMPAT_5_2 -I"../../../../../src/osd" -I"../../../../../src/emu" -I"../../../../../src/devices" -I"../../../../../src/mame" -I"../../../../../src/lib" -I"../../../../../src/lib/util" -I"../../../../../src/lib/netlist" -I"../../../../../3rdparty" -I"../../../../generated/mame/layout" -I"../../../../../3rdparty/libflac/include" -I"../../../../../3rdparty/glm" -I"../../../../../3rdparty/libjpeg"   -O2 -m64 -fPIC -pipe -O3 -fno-strict-aliasing -Wno-unknown-pragmas -Wall -Wcast-align -Wundef -Wformat-security -Wwrite-strings -Wno-sign-compare -Wno-conversion -Wno-error=deprecated-declarations -Wno-unused-result -Wno-array-bounds -m64 -x c++ -std=c++14 -Woverloaded-virtual -Wsuggest-override -flifetime-dse=1 -include ../../../../libretro/obj/x64/libretro/emu.h -include /build/mame-9f9e6b6/src/osd/libretro/retroprefix.h -o "../../../../libretro/obj/x64/libretro/src/mame/video/senjyo.o" -c "../../../../../src/mame/video/senjyo.cpp"
-Compiling src/mame/drivers/nycaptor.cpp...
-g++    -MMD -MP -MP -D__LIBRETRO__ -DPTR64=1 -DCRLF=2 -DLSB_FIRST -DFLAC__NO_DLL -DPUGIXML_HEADER_ONLY -DNATIVE_DRC=drcbe_x64 -DLUA_COMPAT_ALL -DLUA_COMPAT_5_1 -DLUA_COMPAT_5_2 -I"../../../../../src/osd" -I"../../../../../src/emu" -I"../../../../../src/devices" -I"../../../../../src/mame" -I"../../../../../src/lib" -I"../../../../../src/lib/util" -I"../../../../../src/lib/netlist" -I"../../../../../3rdparty" -I"../../../../generated/mame/layout" -I"../../../../../3rdparty/libflac/include" -I"../../../../../3rdparty/glm" -I"../../../../../3rdparty/libjpeg"   -O2 -m64 -fPIC -pipe -O3 -fno-strict-aliasing -Wno-unknown-pragmas -Wall -Wcast-align -Wundef -Wformat-security -Wwrite-strings -Wno-sign-compare -Wno-conversion -Wno-error=deprecated-declarations -Wno-unused-result -Wno-array-bounds -m64 -x c++ -std=c++14 -Woverloaded-virtual -Wsuggest-override -flifetime-dse=1 -include ../../../../libretro/obj/x64/libretro/emu.h -include /build/mame-9f9e6b6/src/osd/libretro/retroprefix.h -o "../../../../libretro/obj/x64/libretro/src/mame/drivers/nycaptor.o" -c "../../../../../src/mame/drivers/nycaptor.cpp"
-Compiling src/mame/video/solomon.cpp...
-g++    -MMD -MP -MP -D__LIBRETRO__ -DPTR64=1 -DCRLF=2 -DLSB_FIRST -DFLAC__NO_DLL -DPUGIXML_HEADER_ONLY -DNATIVE_DRC=drcbe_x64 -DLUA_COMPAT_ALL -DLUA_COMPAT_5_1 -DLUA_COMPAT_5_2 -I"../../../../../src/osd" -I"../../../../../src/emu" -I"../../../../../src/devices" -I"../../../../../src/mame" -I"../../../../../src/lib" -I"../../../../../src/lib/util" -I"../../../../../src/lib/netlist" -I"../../../../../3rdparty" -I"../../../../generated/mame/layout" -I"../../../../../3rdparty/libflac/include" -I"../../../../../3rdparty/glm" -I"../../../../../3rdparty/libjpeg"   -O2 -m64 -fPIC -pipe -O3 -fno-strict-aliasing -Wno-unknown-pragmas -Wall -Wcast-align -Wundef -Wformat-security -Wwrite-strings -Wno-sign-compare -Wno-conversion -Wno-error=deprecated-declarations -Wno-unused-result -Wno-array-bounds -m64 -x c++ -std=c++14 -Woverloaded-virtual -Wsuggest-override -flifetime-dse=1 -include ../../../../libretro/obj/x64/libretro/emu.h -include /build/mame-9f9e6b6/src/osd/libretro/retroprefix.h -o "../../../../libretro/obj/x64/libretro/src/mame/video/solomon.o" -c "../../../../../src/mame/video/solomon.cpp"
-Compiling src/mame/video/spbactn.cpp...
-building of '/nix/store/hb7yqv6xm214dbksbxg3nb5plf7w6gkf-libretro-mame-2017-06-04.drv' timed out after 1800 seconds
-error: build of '/nix/store/hb7yqv6xm214dbksbxg3nb5plf7w6gkf-libretro-mame-2017-06-04.drv' failed
-```
+Don't remove platforms, use `platforms.unix` or `platforms.linux ++ platforms.darwin`
