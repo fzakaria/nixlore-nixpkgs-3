@@ -1,15 +1,15 @@
-From: "jhenahan" <jhenahan@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hasktags: remove dontCheck
-Date: Fri, 21 Sep 2018 16:11:30 +0000
-Message-ID: <47111.c423589282@nixpkgs.nixlore.dev>
-In-Reply-To: <47111@nixpkgs.nixlore.dev>
-References: <47111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Mark long-failing packages broken for 18.09 (2)
+Date: Fri, 21 Sep 2018 16:14:16 +0000
+Message-ID: <47108.c423590207@nixpkgs.nixlore.dev>
+In-Reply-To: <47108@nixpkgs.nixlore.dev>
+References: <47108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47111#issuecomment-423589282
-X-GitHub-Login: jhenahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47108#issuecomment-423590207
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done and done.
+(I'm just reverting these to keep track. Will cleanup before merge.)
