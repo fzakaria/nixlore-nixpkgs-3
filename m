@@ -1,17 +1,34 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Mark long-failing packages broken for 18.09 (2)
-Date: Fri, 21 Sep 2018 15:24:12 +0000
-Message-ID: <47108.c423572186@nixpkgs.nixlore.dev>
-In-Reply-To: <47108@nixpkgs.nixlore.dev>
-References: <47108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rage: add dependency on mesa_noglu.dev
+Date: Fri, 21 Sep 2018 15:26:26 +0000
+Message-ID: <47132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47108#issuecomment-423572186
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47132
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh, looks like I was even involved in fixing the build failure, [back in May](https://github.com/acl2/acl2/commit/f2754b4c9d1426e99277def897223df54b878ec8#diff-9a51e23c47fa1489979221f314272e1aR195)... my memory must be failing :P I should have cut a 8.0.post.2018.05.09 back then.
+###### Motivation for this change
 
-About GitHub releases/tags, one needs to check [acl2-devel/acl2-devel](https://github.com/acl2-devel/acl2-devel/releases), which is the repository mentioned in the nix derivation, rather than [acl2/acl2](https://github.com/acl2/acl2/releases) (yeah it's confusing). I'll sync git tags between the two repos soon.
+Building rage fails because the file `gbm.pc` is not being found. Adding the `mesa_noglu.dev` dependency fixes this.
+
+Fixes build failure reported on #47108.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47132
+base-commit: 53ac7e5f2f48bd9589f11eb636d4bd91a6c47af0
