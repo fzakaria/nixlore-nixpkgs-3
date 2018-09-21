@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hdf5 pulls in gcc-wrapper
-Date: Tue, 21 Aug 2018 15:32:21 +0000
-Message-ID: <29889.reopened.1534865541@nixpkgs.nixlore.dev>
-In-Reply-To: <29889@nixpkgs.nixlore.dev>
-References: <29889@nixpkgs.nixlore.dev>
+Subject: Re: HAProxy and Lua integration not working quite right
+Date: Fri, 21 Sep 2018 14:39:55 +0000
+Message-ID: <29624.c423555311@nixpkgs.nixlore.dev>
+In-Reply-To: <29624@nixpkgs.nixlore.dev>
+References: <29624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29889
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29624#issuecomment-423555311
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Unable to reproduce the problem on 18.03 or later. I assume that the problem has been fixed in the meantime. This ticket should probably get closed.
