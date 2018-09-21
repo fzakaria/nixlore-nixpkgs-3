@@ -1,19 +1,25 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] (WIP) matrix-synapse: 0.31.2 -> 0.33.0
-Date: Thu, 20 Sep 2018 16:23:22 +0000
-Message-ID: <43889.c423246136@nixpkgs.nixlore.dev>
-In-Reply-To: <43889@nixpkgs.nixlore.dev>
-References: <43889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vagrant: update deps for 2.1.2
+Date: Fri, 21 Sep 2018 09:22:10 +0000
+Message-ID: <43620.rc219435538@nixpkgs.nixlore.dev>
+In-Reply-To: <43620.patch.982f9d86162c@nixpkgs.nixlore.dev>
+References: <43620@nixpkgs.nixlore.dev> <43620.patch.982f9d86162c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43889#issuecomment-423246136
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43620#discussion_r219435538
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat 
+> diff --git a/pkgs/development/tools/vagrant/default.nix b/pkgs/development/tools/vagrant/default.nix
+> @@ -1,6 +1,10 @@
+>  { lib, fetchurl, buildRubyGem, bundlerEnv, ruby, libarchive }:
+>  
+>  let
+> +  # NOTE: bumping the version and updating the hash is insufficient;
+> +  # you must copy a fresh Gemfile.lock from the vagrant source,
+> +  # and use bundix to generate a new gemset.nix.
+> +  # Do not change the existing Gemfile.
 
-> I do have a WIP section for the manual. I'll polish it and ping you soon.
-
-Do you have any news in this domain? :)
+@aneeshusa I was just looking into updating Vagrant again and saw this comment. What's the reason for not changing the existing Gemfile? It references an old version of Vagrant now, but presumably that was current at the time. Is there a reason that shouldn't be changed?
