@@ -1,34 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rage: add dependency on mesa_noglu.dev
-Date: Fri, 21 Sep 2018 15:26:26 +0000
-Message-ID: <47132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rage: add dependency on mesa_noglu.dev
+Date: Fri, 21 Sep 2018 15:26:27 +0000
+Message-ID: <47132.patch.6bff6b411a42@nixpkgs.nixlore.dev>
+In-Reply-To: <47132@nixpkgs.nixlore.dev>
+References: <47132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47132/commits/6bff6b411a421d26a4c03eb1184bf7a61e9583a1
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Building rage fails because the file `gbm.pc` is not being found. Adding the `mesa_noglu.dev` dependency fixes this.
-
-Fixes build failure reported on #47108.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/47132
-base-commit: 53ac7e5f2f48bd9589f11eb636d4bd91a6c47af0
+ pkgs/desktops/enlightenment/rage.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/enlightenment/rage.nix b/pkgs/desktops/enlightenment/rage.nix
+index 5de225220733..e7dfb5ca3989 100644
+--- a/pkgs/desktops/enlightenment/rage.nix
++++ b/pkgs/desktops/enlightenment/rage.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, meson, ninja, pkgconfig, efl, gst_all_1, pcre, wrapGAppsHook }:
++{ stdenv, fetchurl, meson, ninja, pkgconfig, efl, gst_all_1, pcre, mesa_noglu, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   name = "rage-${version}";
+@@ -13,6 +13,7 @@ stdenv.mkDerivation rec {
+     meson
+     ninja
+     (pkgconfig.override { vanilla = true; })
++    mesa_noglu.dev
+     wrapGAppsHook
+   ];
+ 
