@@ -1,17 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hasktags: remove dontCheck
-Date: Fri, 21 Sep 2018 15:40:15 +0000
-Message-ID: <47111.c423578128@nixpkgs.nixlore.dev>
-In-Reply-To: <47111@nixpkgs.nixlore.dev>
-References: <47111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rage: add dependency on mesa_noglu.dev
+Date: Fri, 21 Sep 2018 15:41:01 +0000
+Message-ID: <47132.c423578430@nixpkgs.nixlore.dev>
+In-Reply-To: <47132@nixpkgs.nixlore.dev>
+References: <47132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47111#issuecomment-423578128
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47132#issuecomment-423578430
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, could you also rename your commit according to [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md). Maybe something like:
-
-"haskellPackages.hasktags: remove dontCheck"
+Can you please also have a look at `enlightenment.ephoto`? : https://hydra.nixos.org/build/81781979
