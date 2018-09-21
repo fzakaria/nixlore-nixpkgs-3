@@ -1,15 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smarty3: 3.1.32 -> 3.1.33
-Date: Fri, 21 Sep 2018 15:57:55 +0000
-Message-ID: <46947.merged.1537545475@nixpkgs.nixlore.dev>
-In-Reply-To: <46947@nixpkgs.nixlore.dev>
-References: <46947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numix-cursor-theme: 20160110 -> 1.1
+Date: Fri, 21 Sep 2018 16:30:13 +0000
+Message-ID: <47016.merged.1537547413@nixpkgs.nixlore.dev>
+In-Reply-To: <47016@nixpkgs.nixlore.dev>
+References: <47016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47016
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 907a9fa83db9948d79541ba39bf1b24ff35bc16e.
+Merged into master as e2ed4f3d2267b0268cff1b27611140448486ae39.
