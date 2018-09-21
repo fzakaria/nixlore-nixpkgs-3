@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] netbsd: 7.1.2 -> 8.0
-Date: Fri, 21 Sep 2018 04:41:35 +0000
-Message-ID: <47098.c423411359@nixpkgs.nixlore.dev>
-In-Reply-To: <47098@nixpkgs.nixlore.dev>
-References: <47098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bat: install man page
+Date: Fri, 21 Sep 2018 04:45:41 +0000
+Message-ID: <47099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47098#issuecomment-423411359
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47099
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47098&attempt_id=9a9bd066-de12-4c4d-98bb-a7ae99bf4710)
+###### Motivation for this change
 
-Attempted: netbsd.libcurses
+###### Things done
 
-Partial log (click to expand)
-```
-#   install  /nix/store/lqcxaf3isrb8wq2i4nvwpzq027pj1mah-bsd-libcurses-netbsd-8.0/share/man/html3/wvline.html
-install -U -l h -o root -g wheel -m 444  /nix/store/lqcxaf3isrb8wq2i4nvwpzq027pj1mah-bsd-libcurses-netbsd-8.0/share/man/html3/curses_line.html /nix/store/lqcxaf3isrb8wq2i4nvwpzq027pj1mah-bsd-libcurses-netbsd-8.0/share/man/html3/wvline.html
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/lqcxaf3isrb8wq2i4nvwpzq027pj1mah-bsd-libcurses-netbsd-8.0
-shrinking /nix/store/lqcxaf3isrb8wq2i4nvwpzq027pj1mah-bsd-libcurses-netbsd-8.0/lib/libcurses.so.7.1
-gzipping man pages under /nix/store/lqcxaf3isrb8wq2i4nvwpzq027pj1mah-bsd-libcurses-netbsd-8.0/share/man/
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/lqcxaf3isrb8wq2i4nvwpzq027pj1mah-bsd-libcurses-netbsd-8.0/lib
-patching script interpreter paths in /nix/store/lqcxaf3isrb8wq2i4nvwpzq027pj1mah-bsd-libcurses-netbsd-8.0
-checking for references to /build in /nix/store/lqcxaf3isrb8wq2i4nvwpzq027pj1mah-bsd-libcurses-netbsd-8.0...
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47099
+base-commit: 8a41a11d6696040025bbc49e76f1ff4957b4cc2d
