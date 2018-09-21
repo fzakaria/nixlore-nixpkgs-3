@@ -1,31 +1,15 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libusb1: Build everywhere, since MinGW works
-Date: Fri, 21 Sep 2018 18:28:09 +0000
-Message-ID: <47144.patch.452a81c991d3@nixpkgs.nixlore.dev>
-In-Reply-To: <47144@nixpkgs.nixlore.dev>
-References: <47144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libusb1: Build everywhere, since MinGW works
+Date: Fri, 21 Sep 2018 18:28:29 +0000
+Message-ID: <47143.merged.1537554509@nixpkgs.nixlore.dev>
+In-Reply-To: <47143@nixpkgs.nixlore.dev>
+References: <47143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47144/commits/452a81c991d34fc5e6c56b7fdbcdff97c693b51f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47143
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libusb1/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
-index 69afd9d4c691..7ec714f02237 100644
---- a/pkgs/development/libraries/libusb1/default.nix
-+++ b/pkgs/development/libraries/libusb1/default.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     homepage = http://www.libusb.info;
-     description = "User-space USB library";
--    platforms = stdenv.lib.platforms.unix;
-+    platforms = stdenv.lib.platforms.all;
-     maintainers = [ ];
-   };
- }
+Merged into master as a94879630b7288c1643cc18f5859e9cac823a3d5.
