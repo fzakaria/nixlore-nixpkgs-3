@@ -1,15 +1,31 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ephoto: add dependency on mesa_noglu.dev
-Date: Fri, 21 Sep 2018 16:01:29 +0000
-Message-ID: <47136.c423585898@nixpkgs.nixlore.dev>
+Date: Fri, 21 Sep 2018 16:01:48 +0000
+Message-ID: <47136.c423585996@nixpkgs.nixlore.dev>
 In-Reply-To: <47136@nixpkgs.nixlore.dev>
 References: <47136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47136#issuecomment-423585898
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47136#issuecomment-423585996
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build enlightenment.ephoto
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47136&attempt_id=771ca0b3-4ad4-4681-ad39-158eb6924bfa)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: enlightenment.ephoto
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
