@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] afflib: 3.7.16 -> 3.7.17
+Subject: Re: [PATCH 0/1] apr: 1.6.3 -> 1.6.5
 Date: Fri, 21 Sep 2018 01:12:33 +0000
-Message-ID: <47090.c423382391@nixpkgs.nixlore.dev>
-In-Reply-To: <47090@nixpkgs.nixlore.dev>
-References: <47090@nixpkgs.nixlore.dev>
+Message-ID: <47091.c423382392@nixpkgs.nixlore.dev>
+In-Reply-To: <47091@nixpkgs.nixlore.dev>
+References: <47091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47090#issuecomment-423382391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47091#issuecomment-423382392
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47090&attempt_id=842c3d5a-a39d-4c8e-b762-022a34613c0e)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47091&attempt_id=c9379ef1-d81d-4f2e-9674-f3368dabdc54)
 
-Attempted: afflib
+Attempted: apr
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/4xvbg5gcj4db5paibldfqqbwyaqhjs0w-afflib-3.7.17/bin/affconvert
-shrinking /nix/store/4xvbg5gcj4db5paibldfqqbwyaqhjs0w-afflib-3.7.17/bin/affcompare
-shrinking /nix/store/4xvbg5gcj4db5paibldfqqbwyaqhjs0w-afflib-3.7.17/bin/affcat
-shrinking /nix/store/4xvbg5gcj4db5paibldfqqbwyaqhjs0w-afflib-3.7.17/lib/libafflib.so.0.0.0
-gzipping man pages under /nix/store/4xvbg5gcj4db5paibldfqqbwyaqhjs0w-afflib-3.7.17/share/man/
+patching script interpreter paths in /nix/store/5bm44gr2x46dj3aw07hcjncmf0p9f10l-apr-1.6.5
+checking for references to /build in /nix/store/5bm44gr2x46dj3aw07hcjncmf0p9f10l-apr-1.6.5...
+shrinking RPATHs of ELF executables and libraries in /nix/store/g007b0svwdsw73dr13my489dmbvwdf3x-apr-1.6.5-dev
 strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4xvbg5gcj4db5paibldfqqbwyaqhjs0w-afflib-3.7.17/lib  /nix/store/4xvbg5gcj4db5paibldfqqbwyaqhjs0w-afflib-3.7.17/bin
-patching script interpreter paths in /nix/store/4xvbg5gcj4db5paibldfqqbwyaqhjs0w-afflib-3.7.17
-checking for references to /build in /nix/store/4xvbg5gcj4db5paibldfqqbwyaqhjs0w-afflib-3.7.17...
-/nix/store/4xvbg5gcj4db5paibldfqqbwyaqhjs0w-afflib-3.7.17
+stripping (with command strip and flags -S) in /nix/store/g007b0svwdsw73dr13my489dmbvwdf3x-apr-1.6.5-dev/lib  /nix/store/g007b0svwdsw73dr13my489dmbvwdf3x-apr-1.6.5-dev/bin
+patching script interpreter paths in /nix/store/g007b0svwdsw73dr13my489dmbvwdf3x-apr-1.6.5-dev
+/nix/store/g007b0svwdsw73dr13my489dmbvwdf3x-apr-1.6.5-dev/share/build/mkdir.sh: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
+/nix/store/g007b0svwdsw73dr13my489dmbvwdf3x-apr-1.6.5-dev/bin/apr-1-config: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/g007b0svwdsw73dr13my489dmbvwdf3x-apr-1.6.5-dev...
+/nix/store/5bm44gr2x46dj3aw07hcjncmf0p9f10l-apr-1.6.5
 ```
