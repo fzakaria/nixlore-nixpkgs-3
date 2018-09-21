@@ -1,31 +1,20 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ammonite: 1.2.0 -> 1.2.1
-Date: Fri, 21 Sep 2018 01:15:23 +0000
-Message-ID: <47092.c423382797@nixpkgs.nixlore.dev>
-In-Reply-To: <47092@nixpkgs.nixlore.dev>
-References: <47092@nixpkgs.nixlore.dev>
+Subject: Re: Transmission-gtk segmentation faul on macOS
+Date: Fri, 21 Sep 2018 01:17:52 +0000
+Message-ID: <47094.c423383162@nixpkgs.nixlore.dev>
+In-Reply-To: <47094@nixpkgs.nixlore.dev>
+References: <47094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47092#issuecomment-423382797
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47094#issuecomment-423383162
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47092&attempt_id=5fc16bd0-ed6e-4348-8059-6d6029c8a82b)
+Related to not finding themes - shouldn't a default be provided?
 
-The following builds were skipped because they don't evaluate on aarch64-linux: ammonite
-
-Partial log (click to expand)
+Workaround:
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+XDG_DATA_DIRS=$(nix-build '<nixpkgs>' -A gnome3.adwaita-icon-theme)/share nix run nixpkgs.transmission_gtk -c transmission-gtk
 ```
