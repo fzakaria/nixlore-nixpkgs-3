@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jdupes: 1.10.2 -> 1.10.4
-Date: Fri, 21 Sep 2018 19:10:37 +0000
-Message-ID: <47040.c423642210@nixpkgs.nixlore.dev>
-In-Reply-To: <47040@nixpkgs.nixlore.dev>
-References: <47040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_rpi: add support for 64-bit Raspberry Pi 3
+Date: Fri, 21 Sep 2018 19:19:56 +0000
+Message-ID: <46653.c423644495@nixpkgs.nixlore.dev>
+In-Reply-To: <46653@nixpkgs.nixlore.dev>
+References: <46653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47040#issuecomment-423642210
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46653#issuecomment-423644495
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47040&attempt_id=ea81656f-16f0-45d3-af82-89c742e254eb)
+@lopsided98 thanks that booted for me. I did have a question if you know how to resolve. I am trying to get my clusterhat, clusterhat.com to show up. it uses the pi i2c hat logic to populate /proc/device-tree/hat 
 
-Attempted: jdupes
+when using the raspberry pi kernel i thought it would just show up but it did not. I tried enabling i2c as described in some of the guides ive found but no change to my proc tree. do you happen to know how to fix this?
 
-Partial log (click to expand)
-```
-install  -m 0644                jdupes.1 /nix/store/h2h6d7zx5ik1505gf84jv98ak815d7bw-jdupes-1.10.4/share/man/man1/jdupes.1
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/h2h6d7zx5ik1505gf84jv98ak815d7bw-jdupes-1.10.4
-shrinking /nix/store/h2h6d7zx5ik1505gf84jv98ak815d7bw-jdupes-1.10.4/bin/jdupes
-gzipping man pages under /nix/store/h2h6d7zx5ik1505gf84jv98ak815d7bw-jdupes-1.10.4/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/h2h6d7zx5ik1505gf84jv98ak815d7bw-jdupes-1.10.4/bin
-patching script interpreter paths in /nix/store/h2h6d7zx5ik1505gf84jv98ak815d7bw-jdupes-1.10.4
-checking for references to /build in /nix/store/h2h6d7zx5ik1505gf84jv98ak815d7bw-jdupes-1.10.4...
-/nix/store/h2h6d7zx5ik1505gf84jv98ak815d7bw-jdupes-1.10.4
-```
+information about hat definition https://github.com/raspberrypi/hats
