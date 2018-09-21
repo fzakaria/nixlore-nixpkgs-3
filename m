@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ioping: 1.0 -> 1.1
-Date: Fri, 21 Sep 2018 05:53:46 +0000
-Message-ID: <47036.merged.1537509226@nixpkgs.nixlore.dev>
-In-Reply-To: <47036@nixpkgs.nixlore.dev>
-References: <47036@nixpkgs.nixlore.dev>
+Subject: Re: Attribute 'buildPythonApplication' missing in multibootusb
+Date: Fri, 21 Sep 2018 06:43:29 +0000
+Message-ID: <46798.c423430736@nixpkgs.nixlore.dev>
+In-Reply-To: <46798@nixpkgs.nixlore.dev>
+References: <46798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47036
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46798#issuecomment-423430736
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 559ffd4850270cf9cea26f132df9de251d51e3dd.
+@LnL7 @matthewbauer : any ideas of what may cause this issue? That's a blocker for me, it can't use `nix` anymore.
