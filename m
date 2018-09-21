@@ -1,49 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libinput: fix build w/1.12.0
-Date: Fri, 21 Sep 2018 12:58:38 +0000
-Message-ID: <47119.patch.a2bf8dbb398e@nixpkgs.nixlore.dev>
-In-Reply-To: <47119@nixpkgs.nixlore.dev>
-References: <47119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xf86-input-libinput: 0.26.0 -> 0.28.0
+Date: Fri, 21 Sep 2018 13:00:37 +0000
+Message-ID: <47120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47119/commits/a2bf8dbb398e13f26f59e3f4cdb05dd4656f6a8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47120
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libinput/default.nix             | 6 ------
- .../development/libraries/libinput/udev-absolute-path.patch | 2 +-
- 2 files changed, 1 insertion(+), 7 deletions(-)
+https://cgit.freedesktop.org/xorg/driver/xf86-input-libinput/log/
 
-diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
-index 925b278f5b71..4c85971cc3ce 100644
---- a/pkgs/development/libraries/libinput/default.nix
-+++ b/pkgs/development/libraries/libinput/default.nix
-@@ -46,12 +46,6 @@ stdenv.mkDerivation rec {
- 
-   patches = [ ./udev-absolute-path.patch ];
- 
--   preBuild = ''
--    # meson setup-hook changes the directory so the files are located one level up
--    patchShebangs ../udev/parse_hwdb.py
--    patchShebangs ../test/symbols-leak-test.in
--  '';
--
-   doCheck = testsSupport;
- 
-   meta = {
-diff --git a/pkgs/development/libraries/libinput/udev-absolute-path.patch b/pkgs/development/libraries/libinput/udev-absolute-path.patch
-index fb22fea40e80..5c85b8639486 100644
---- a/pkgs/development/libraries/libinput/udev-absolute-path.patch
-+++ b/pkgs/development/libraries/libinput/udev-absolute-path.patch
-@@ -5,7 +5,7 @@
-  
-  udev_rules_config = configuration_data()
- -udev_rules_config.set('UDEV_TEST_PATH', '')
--+udev_rules_config.set('UDEV_TEST_PATH', udev_dir + '/')
-++udev_rules_config.set('UDEV_TEST_PATH', dir_udev + '/')
-  configure_file(input : 'udev/80-libinput-device-groups.rules.in',
-  	       output : '80-libinput-device-groups.rules',
-  	       install : true,
+Fixes features update goodness.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Testing in conjunction with libinput 1.12 update, but that's not a
+requirement for this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47120
+base-commit: 8680ac08e0c3795981f7f612c788d2672e002bc0
