@@ -1,23 +1,15 @@
-From: "shmish111" <shmish111@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elk6Version 6.3.2 -> 6.4.1
-Date: Fri, 21 Sep 2018 15:46:53 +0000
-Message-ID: <47118.rc219543272@nixpkgs.nixlore.dev>
-In-Reply-To: <47118.rc219541355@nixpkgs.nixlore.dev>
-References: <47118@nixpkgs.nixlore.dev> <47118.rc219541355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rage: add dependency on mesa_noglu.dev
+Date: Fri, 21 Sep 2018 15:47:19 +0000
+Message-ID: <47132.c423580763@nixpkgs.nixlore.dev>
+In-Reply-To: <47132@nixpkgs.nixlore.dev>
+References: <47132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47118#discussion_r219543272
-X-GitHub-Login: shmish111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47132#issuecomment-423580763
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/search/elasticsearch/plugins.nix b/pkgs/servers/search/elasticsearch/plugins.nix
-> @@ -6,6 +6,8 @@ let
->      installPhase ? ''
->        mkdir -p $out/config
->        mkdir -p $out/plugins
-> +      mkdir -p $out/lib
-> +      cp -r ${elasticsearch-oss}/lib/* $out/lib/
-
-um, don't understand :-(
+I'm not sure why, but `libGL.dev` doesn't contain `gbm.pc`.
