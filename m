@@ -1,16 +1,17 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tensorflow 1.9.0: libforestprotos.so: cannot open shared object file
-Date: Fri, 21 Sep 2018 05:26:00 +0000
-Message-ID: <46841.c423417201@nixpkgs.nixlore.dev>
-In-Reply-To: <46841@nixpkgs.nixlore.dev>
-References: <46841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zathura: disable synctexSupport by default
+Date: Fri, 21 Sep 2018 05:46:53 +0000
+Message-ID: <47033.c423420466@nixpkgs.nixlore.dev>
+In-Reply-To: <47033@nixpkgs.nixlore.dev>
+References: <47033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46841#issuecomment-423417201
-X-GitHub-Login: jyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47033#issuecomment-423420466
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@baracoder Can you find out if this library is normally distributed with tensorflow or not?
-When you know where it is, the RPATH needs to be adjusted in the tensorflow/binary.nix derivation.
+I think Zathura builds fine on master: https://hydra.nixos.org/job/nixpkgs/trunk/zathura.x86_64-linux
+
+Maybe this PR should be against 18.09 directly?
