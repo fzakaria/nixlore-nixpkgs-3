@@ -1,19 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elk6Version 6.3.2 -> 6.4.1
-Date: Fri, 21 Sep 2018 15:36:37 +0000
-Message-ID: <47118.c423576818@nixpkgs.nixlore.dev>
-In-Reply-To: <47118@nixpkgs.nixlore.dev>
-References: <47118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cryus-sasl: cleanup, fix w/musl (although not at all musl-specific)
+Date: Fri, 21 Sep 2018 15:38:07 +0000
+Message-ID: <47129.c423577351@nixpkgs.nixlore.dev>
+In-Reply-To: <47129@nixpkgs.nixlore.dev>
+References: <47129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47118#issuecomment-423576818
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47129#issuecomment-423577351
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux
-
-Attempted: tests.elk
-
-No partial log is available.
+Good call, and sorry for the review-invite spam after rebase.
