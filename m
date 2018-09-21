@@ -1,44 +1,21 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tensorflow 1.9.0: libforestprotos.so: cannot open shared object file
-Date: Fri, 21 Sep 2018 11:12:07 +0000
-Message-ID: <46841.c423497513@nixpkgs.nixlore.dev>
-In-Reply-To: <46841@nixpkgs.nixlore.dev>
-References: <46841@nixpkgs.nixlore.dev>
+Subject: Re: Group management is broken
+Date: Fri, 21 Sep 2018 11:15:48 +0000
+Message-ID: <46966.c423498238@nixpkgs.nixlore.dev>
+In-Reply-To: <46966@nixpkgs.nixlore.dev>
+References: <46966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46841#issuecomment-423497513
-X-GitHub-Login: jyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46966#issuecomment-423498238
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for debugging this!
+@7c6f434c Thank you for your high quality insights.
 
-The tensorflow 1.10.1 PR has been queued for a very long time now. You may
-have a better chance with a separate PR.
+Is there any resource which states that `nixos-rebuild switch` is allowed to be non-atomic? 
 
-On Fri, Sep 21, 2018 at 11:49 AM baracoder <notifications@github.com> wrote:
+If there is not, I think that's the bug here and that should be resolved. Documenting it seems like a way to dramatically reduce the value proposition of NixOS. E.g. at that point you can just as well run e.g. Ansible or Puppet with a complex chain of deployment tools to actually obtain such a guarantee. 
 
-> @jyp <https://github.com/jyp> thank you for the help.
-> I have added contrib/tensor_forest to the rpath and it is working
-> master...baracoder:tf-fix-contrib
-> <https://github.com/NixOS/nixpkgs/compare/master...baracoder:tf-fix-contrib>
->
-> Would you add it to your pull request for tensorflow 1.10.1 or should it
-> be a different pull request?
->
-> I have checked for any other missing libraries with
->
-> find /nix/store/pns825s1pbqkihavqi6cmclhb6mv64xn-python3.6-tensorflow-1.9.0/ -iname '*.so*' -exec bash -c 'echo {} ; ldd {}' \;|grep -C 6 'not found'
->
-> There is libnvinfer.so.4 missing, it is nowhere on my system, but I don't
-> know what the effect of it is.
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/46841#issuecomment-423478277>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AABsYxLsQ8v17wIVqUygYnxY_hdtCPBRks5udLY9gaJpZM4WuOpz>
-> .
->
+It's a fairly fundamental feature or non-feature. NixOS claims it is "fully declarative" on its website, which it won't be anymore when this `nixos-rebuild switch` is documented to not be atomic. I would not be able in good conscience to continue to say it is "fully declarative". So, if a documentation change is implemented a website change should also be done.
