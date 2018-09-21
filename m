@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apr: 1.6.3 -> 1.6.5
-Date: Fri, 21 Sep 2018 10:02:54 +0000
-Message-ID: <47091.merged.1537524174@nixpkgs.nixlore.dev>
-In-Reply-To: <47091@nixpkgs.nixlore.dev>
-References: <47091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Mark long-failing packages broken for 18.09 (2)
+Date: Fri, 21 Sep 2018 10:09:46 +0000
+Message-ID: <47108.c423483394@nixpkgs.nixlore.dev>
+In-Reply-To: <47108@nixpkgs.nixlore.dev>
+References: <47108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47091
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47108#issuecomment-423483394
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20c22eb6c5bbb764065bfd28b3b7d43d510e2465.
+@7c6f434c : thanks! Can I backport the fix to 18.09?
