@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] broken darwin packages (d)
-Date: Fri, 21 Sep 2018 18:15:01 +0000
-Message-ID: <47051.merged.1537553701@nixpkgs.nixlore.dev>
-In-Reply-To: <47051@nixpkgs.nixlore.dev>
-References: <47051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lgogdownloader: 3.3 -> 3.4
+Date: Fri, 21 Sep 2018 18:45:08 +0000
+Message-ID: <47039.merged.1537555508@nixpkgs.nixlore.dev>
+In-Reply-To: <47039@nixpkgs.nixlore.dev>
+References: <47039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47051
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47039
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a1a5af2521e754cd603c007f63e362cd07a083d.
+Merged into master as 3ac97c054f9fc35d0872a6e05dbfe839a07ec73d.
