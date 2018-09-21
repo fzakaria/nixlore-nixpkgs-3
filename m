@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] double-conversion: 3.0.0 -> 3.1.1
-Date: Fri, 21 Sep 2018 00:00:30 +0000
-Message-ID: <47080.c423371845@nixpkgs.nixlore.dev>
-In-Reply-To: <47080@nixpkgs.nixlore.dev>
-References: <47080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elfutils: 0.173 -> 0.174
+Date: Fri, 21 Sep 2018 00:05:47 +0000
+Message-ID: <47081.c423372824@nixpkgs.nixlore.dev>
+In-Reply-To: <47081@nixpkgs.nixlore.dev>
+References: <47081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47080#issuecomment-423371845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47081#issuecomment-423372824
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47080&attempt_id=dee6ce60-428b-49df-891d-53ed8b0da0ab)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47081&attempt_id=08730e91-a1dc-49b8-8431-86e72239d154)
 
-Attempted: double-conversion
+The following builds were skipped because they don't evaluate on x86_64-darwin: elfutils
 
 Partial log (click to expand)
 ```
--- Installing: /nix/store/rwdb1xix72dsiaw5zi95x05x0riz43hy-double-conversion-3.1.1/lib/cmake/double-conversion/double-conversionTargets.cmake
--- Installing: /nix/store/rwdb1xix72dsiaw5zi95x05x0riz43hy-double-conversion-3.1.1/lib/cmake/double-conversion/double-conversionTargets-release.cmake
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/rwdb1xix72dsiaw5zi95x05x0riz43hy-double-conversion-3.1.1
-shrinking /nix/store/rwdb1xix72dsiaw5zi95x05x0riz43hy-double-conversion-3.1.1/lib/libdouble-conversion.so.3.0.0
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rwdb1xix72dsiaw5zi95x05x0riz43hy-double-conversion-3.1.1/lib
-patching script interpreter paths in /nix/store/rwdb1xix72dsiaw5zi95x05x0riz43hy-double-conversion-3.1.1
-checking for references to /build in /nix/store/rwdb1xix72dsiaw5zi95x05x0riz43hy-double-conversion-3.1.1...
-/nix/store/rwdb1xix72dsiaw5zi95x05x0riz43hy-double-conversion-3.1.1
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
