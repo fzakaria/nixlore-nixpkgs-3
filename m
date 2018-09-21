@@ -1,33 +1,32 @@
-From: "Jack Henahan" <jhenahan@me.com>
+From: "Avaq" <Avaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.hasktags: remove dontCheck
-Date: Fri, 21 Sep 2018 11:32:03 +0000
-Message-ID: <47111.patch.94943d819715@nixpkgs.nixlore.dev>
-In-Reply-To: <47111@nixpkgs.nixlore.dev>
-References: <47111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] twa: init at 1.3.1
+Date: Fri, 21 Sep 2018 11:36:24 +0000
+Message-ID: <47112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47111/commits/94943d819715d678fd61231cc70d1df1b10e490c
-X-GitHub-Login: jhenahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47112
+X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/MarcWeber/hasktags/issues/52 has been closed and a new version (0.71.1) has been released.
----
- pkgs/development/haskell-modules/configuration-common.nix | 3 ---
- 1 file changed, 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 6f654c32dbb2..316f2d851b99 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1103,9 +1103,6 @@ self: super: {
-   # Can be removed once yi-language >= 0.18 is in the LTS
-   yi-core = super.yi-core.overrideScope (self: super: { yi-language = self.yi-language_0_18_0; });
- 
--  # https://github.com/MarcWeber/hasktags/issues/52
--  hasktags = dontCheck super.hasktags;
--
-   # https://github.com/haskell/hoopl/issues/50
-   hoopl = dontCheck super.hoopl;
- 
+More and more of my colleagues are making the switch to NixOS, and it would be convenient for them, and myself, if we could install `twa` (a tool we use) directly from nixpkgs.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47112
+base-commit: f9197b9f63da8b6d9244c5a8e99507fdd294dcc5
