@@ -1,16 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "krav" <krav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 18.09 Zero Hydra Failures
-Date: Fri, 21 Sep 2018 07:57:42 +0000
-Message-ID: <45960.c423448164@nixpkgs.nixlore.dev>
-In-Reply-To: <45960@nixpkgs.nixlore.dev>
-References: <45960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] gitlab: 10.8.0 -> 11.3.0, gitlab-ee: init at 11.3.0
+Date: Fri, 21 Sep 2018 08:10:32 +0000
+Message-ID: <45574.c423451433@nixpkgs.nixlore.dev>
+In-Reply-To: <45574@nixpkgs.nixlore.dev>
+References: <45574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45960#issuecomment-423448164
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45574#issuecomment-423451433
+X-GitHub-Login: krav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-staging-18.09 [looks pretty good on Hydra](https://hydra.nixos.org/eval/1479550), but there are some timed out `gnome3` jobs that need restarting. 
-@vcunat @samueldr
+@afrepues Done
