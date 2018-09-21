@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hunspellDict.fr-any: Link `fr-moderne.dic` to `fr_FR.dic`
-Date: Fri, 21 Sep 2018 21:24:35 +0000
-Message-ID: <47153.c423674901@nixpkgs.nixlore.dev>
-In-Reply-To: <47153@nixpkgs.nixlore.dev>
-References: <47153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: 2018.09.10 -> 2018.09.18
+Date: Fri, 21 Sep 2018 21:28:36 +0000
+Message-ID: <47151.c423675734@nixpkgs.nixlore.dev>
+In-Reply-To: <47151@nixpkgs.nixlore.dev>
+References: <47151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47153#issuecomment-423674901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47151#issuecomment-423675734
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47153&attempt_id=969e467a-b4fc-4915-ae35-1f81674c91f7)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47151&attempt_id=8e9573cf-79df-4543-9f63-7095d227427d)
 
-Attempted: hunspellDicts.fr-any, ibus-engines.typing-booster
+Attempted: python36Packages.youtube-dl, python27Packages.youtube-dl, mpv
 
 Partial log (click to expand)
 ```
+shrinking /nix/store/ijc7ir7isnry3110ffjpm6n6vlwmkj4s-mpv-0.29.0/lib/libmpv.so.1.101.0
+shrinking /nix/store/ijc7ir7isnry3110ffjpm6n6vlwmkj4s-mpv-0.29.0/bin/.mpv-wrapped
+gzipping man pages under /nix/store/ijc7ir7isnry3110ffjpm6n6vlwmkj4s-mpv-0.29.0/share/man/
 strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/dx498490ylglb6jk5wpdiq6czq1c1cyv-ibus-typing-booster-2.1.1/libexec  /nix/store/dx498490ylglb6jk5wpdiq6czq1c1cyv-ibus-typing-booster-2.1.1/bin
-patching script interpreter paths in /nix/store/dx498490ylglb6jk5wpdiq6czq1c1cyv-ibus-typing-booster-2.1.1
-/nix/store/dx498490ylglb6jk5wpdiq6czq1c1cyv-ibus-typing-booster-2.1.1/libexec/.ibus-engine-typing-booster-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
-/nix/store/dx498490ylglb6jk5wpdiq6czq1c1cyv-ibus-typing-booster-2.1.1/libexec/.ibus-setup-typing-booster-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
-/nix/store/dx498490ylglb6jk5wpdiq6czq1c1cyv-ibus-typing-booster-2.1.1/bin/.emoji-picker-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/dx498490ylglb6jk5wpdiq6czq1c1cyv-ibus-typing-booster-2.1.1...
-building '/nix/store/jm3mmcc76s74anpb7yi87x4yrdhy73xp-ibus-typing-booster-2.1.1-with-hunspell.drv'...
-/nix/store/zbsyiqqli4j1738mfm57lkbam3fwsckw-hunspell-dict-fr-any-dicollecte-5.3
-/nix/store/f794mrr013dhxh6gr6p0h6q3phl28gjd-ibus-typing-booster-2.1.1-with-hunspell
+stripping (with command strip and flags -S) in /nix/store/ijc7ir7isnry3110ffjpm6n6vlwmkj4s-mpv-0.29.0/lib  /nix/store/ijc7ir7isnry3110ffjpm6n6vlwmkj4s-mpv-0.29.0/bin
+patching script interpreter paths in /nix/store/ijc7ir7isnry3110ffjpm6n6vlwmkj4s-mpv-0.29.0
+checking for references to /build in /nix/store/ijc7ir7isnry3110ffjpm6n6vlwmkj4s-mpv-0.29.0...
+/nix/store/jlmv1xiq9pap5y6q4i53gck1c6aynvbz-python3.6-youtube-dl-2018.09.18
+/nix/store/9im07j9hx4kqh89p4b19jbss2vahv97n-python2.7-youtube-dl-2018.09.18
+/nix/store/ijc7ir7isnry3110ffjpm6n6vlwmkj4s-mpv-0.29.0
 ```
