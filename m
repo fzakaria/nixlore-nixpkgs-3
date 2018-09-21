@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Gstreamer: 1.14.0 -> 1.14.2
-Date: Thu, 20 Sep 2018 23:03:15 +0000
-Message-ID: <45776.c423361807@nixpkgs.nixlore.dev>
-In-Reply-To: <45776@nixpkgs.nixlore.dev>
-References: <45776@nixpkgs.nixlore.dev>
+Subject: Re: All dapphub packages are unmaintained
+Date: Fri, 21 Sep 2018 03:50:27 +0000
+Message-ID: <45696.c423405201@nixpkgs.nixlore.dev>
+In-Reply-To: <45696@nixpkgs.nixlore.dev>
+References: <45696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45776#issuecomment-423361807
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45696#issuecomment-423405201
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep that should work
+ping @dapphub
