@@ -1,97 +1,31 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] jackline: 2017-12-24 -> 2018-05-11
-Date: Fri, 21 Sep 2018 17:19:11 +0000
-Message-ID: <47141.patch.dbd57837913b@nixpkgs.nixlore.dev>
-In-Reply-To: <47141@nixpkgs.nixlore.dev>
-References: <47141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mame: 2017-03-02 -> 2018-09-13
+Date: Fri, 21 Sep 2018 17:27:18 +0000
+Message-ID: <47137.c423613161@nixpkgs.nixlore.dev>
+In-Reply-To: <47137@nixpkgs.nixlore.dev>
+References: <47137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47141/commits/dbd57837913b6322a314c52a071a8b343318b543
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47137#issuecomment-423613161
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/jackline/default.nix   |  8 ++---
- .../jackline/tls-0.9.0.patch                  | 29 -------------------
- pkgs/top-level/all-packages.nix               |  4 +--
- 3 files changed, 4 insertions(+), 37 deletions(-)
- delete mode 100644 pkgs/applications/networking/instant-messengers/jackline/tls-0.9.0.patch
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47137&attempt_id=b3f97cb9-07c8-4fd3-9455-8024f9e97503)
 
-diff --git a/pkgs/applications/networking/instant-messengers/jackline/default.nix b/pkgs/applications/networking/instant-messengers/jackline/default.nix
-index e8cbd27de614..689445d7dcb8 100644
---- a/pkgs/applications/networking/instant-messengers/jackline/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/jackline/default.nix
-@@ -3,18 +3,16 @@
- assert stdenv.lib.versionAtLeast ocamlPackages.ocaml.version "4.02.2";
- 
- stdenv.mkDerivation rec {
--  version = "2017-12-24";
-+  version = "2018-05-11";
-   name = "jackline-${version}";
- 
-   src = fetchFromGitHub {
-     owner  = "hannesm";
-     repo   = "jackline";
--    rev    = "8678e8a1a06e641218a31ae25150040202f89289";
--    sha256 = "05z9kvd7gwr59ic7hnmbayhwyyqd41xxz01cvdlcgplk3z7zlwg5";
-+    rev    = "bc36b1c8b80fee6baba4f91011cd01b82a06e8eb";
-+    sha256 = "1xx2yx8a95m84sa1bkxi3rlx7pd39zkqwk3znj0zzz3cni6apfrz";
-   };
- 
--  patches = [ ./tls-0.9.0.patch ];
--
-   buildInputs = with ocamlPackages; [
-                   ocaml ocamlbuild findlib topkg ppx_sexp_conv
-                   erm_xmpp tls nocrypto x509 ocaml_lwt otr astring
-diff --git a/pkgs/applications/networking/instant-messengers/jackline/tls-0.9.0.patch b/pkgs/applications/networking/instant-messengers/jackline/tls-0.9.0.patch
-deleted file mode 100644
-index 38f38a03a802..000000000000
---- a/pkgs/applications/networking/instant-messengers/jackline/tls-0.9.0.patch
-+++ /dev/null
-@@ -1,29 +0,0 @@
--diff --git a/cli/cli_config.ml b/cli/cli_config.ml
--index 991ee77..59a0edb 100644
----- a/cli/cli_config.ml
--+++ b/cli/cli_config.ml
--@@ -207,7 +207,9 @@ let configure term () =
--     ask above "CA file: " (fun x -> x) (fun x -> if Sys.file_exists x then `Ok x else `Invalid) term >>= fun trust_anchor ->
--     Lwt_unix.access trust_anchor [ Unix.F_OK ; Unix.R_OK ] >>= fun () ->
--     X509_lwt.certs_of_pem trust_anchor >>= fun tas ->
---    (match X509.Validation.valid_cas ~time:(Unix.time ()) tas with
--+    let time = match Ptime.of_float_s (Unix.time ())
--+      with Some time -> time | None -> assert false in
--+    (match X509.Validation.valid_cas ~time tas with
--      | [] -> Lwt.fail (Invalid_argument "trust anchor file is empty!")
--      | _ -> Lwt.return (`Trust_anchor trust_anchor))
--   | Some fp -> Lwt.return (`Fingerprint fp) ) >>= fun authenticator ->
--diff --git a/cli/cli_state.ml b/cli/cli_state.ml
--index d5db502..91540c9 100644
----- a/cli/cli_state.ml
--+++ b/cli/cli_state.ml
--@@ -262,7 +262,8 @@ module Connect = struct
--           (match config.Xconfig.authenticator with
--            | `Trust_anchor x -> X509_lwt.authenticator (`Ca_file x)
--            | `Fingerprint fp ->
---             let time = Unix.gettimeofday () in
--+             let time = match Ptime.of_float_s (Unix.gettimeofday ())
--+               with Some time -> time | None -> assert false in
--              let fp =
--                Nocrypto.Uncommon.Cs.of_hex
--                  (String.map (function ':' -> ' ' | x -> x) fp)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c6448a0b4bd6..6aa6f2df1923 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16954,9 +16954,7 @@ with pkgs;
-     extra-packages = [ csound ];
-   };
- 
--  jackline = callPackage ../applications/networking/instant-messengers/jackline {
--    ocamlPackages = ocaml-ng.ocamlPackages_4_05;
--  };
-+  jackline = callPackage ../applications/networking/instant-messengers/jackline { };
- 
-   slack = callPackage ../applications/networking/instant-messengers/slack { };
- 
+Attempted: libretro.mame
+
+Partial log (click to expand)
+```
+Compiling src/mame/drivers/mpu4mod2sw.cpp...
+g++    -MMD -MP -MP -D__LIBRETRO__ -DPTR64=1 -DCRLF=2 -DLSB_FIRST -DFLAC__NO_DLL -DPUGIXML_HEADER_ONLY -DNATIVE_DRC=drcbe_x64 -DLUA_COMPAT_ALL -DLUA_COMPAT_5_1 -DLUA_COMPAT_5_2 -I"../../../../../src/osd" -I"../../../../../src/emu" -I"../../../../../src/devices" -I"../../../../../src/mame" -I"../../../../../src/lib" -I"../../../../../src/lib/util" -I"../../../../../src/lib/netlist" -I"../../../../../3rdparty" -I"../../../../generated/mame/layout" -I"../../../../../3rdparty/libflac/include" -I"../../../../../3rdparty/glm" -I"../../../../../3rdparty/libjpeg"   -O2 -m64 -fPIC -pipe -O3 -fno-strict-aliasing -Wno-unknown-pragmas -Wall -Wcast-align -Wundef -Wformat-security -Wwrite-strings -Wno-sign-compare -Wno-conversion -Wno-error=deprecated-declarations -Wno-unused-result -Wno-array-bounds -m64 -x c++ -std=c++14 -Woverloaded-virtual -Wsuggest-override -flifetime-dse=1 -include ../../../../libretro/obj/x64/libretro/emu.h -include /build/mame-9f9e6b6/src/osd/libretro/retroprefix.h -o "../../../../libretro/obj/x64/libretro/src/mame/drivers/mpu4mod2sw.o" -c "../../../../../src/mame/drivers/mpu4mod2sw.cpp"
+Compiling src/mame/drivers/mpu4mod4yam.cpp...
+g++    -MMD -MP -MP -D__LIBRETRO__ -DPTR64=1 -DCRLF=2 -DLSB_FIRST -DFLAC__NO_DLL -DPUGIXML_HEADER_ONLY -DNATIVE_DRC=drcbe_x64 -DLUA_COMPAT_ALL -DLUA_COMPAT_5_1 -DLUA_COMPAT_5_2 -I"../../../../../src/osd" -I"../../../../../src/emu" -I"../../../../../src/devices" -I"../../../../../src/mame" -I"../../../../../src/lib" -I"../../../../../src/lib/util" -I"../../../../../src/lib/netlist" -I"../../../../../3rdparty" -I"../../../../generated/mame/layout" -I"../../../../../3rdparty/libflac/include" -I"../../../../../3rdparty/glm" -I"../../../../../3rdparty/libjpeg"   -O2 -m64 -fPIC -pipe -O3 -fno-strict-aliasing -Wno-unknown-pragmas -Wall -Wcast-align -Wundef -Wformat-security -Wwrite-strings -Wno-sign-compare -Wno-conversion -Wno-error=deprecated-declarations -Wno-unused-result -Wno-array-bounds -m64 -x c++ -std=c++14 -Woverloaded-virtual -Wsuggest-override -flifetime-dse=1 -include ../../../../libretro/obj/x64/libretro/emu.h -include /build/mame-9f9e6b6/src/osd/libretro/retroprefix.h -o "../../../../libretro/obj/x64/libretro/src/mame/drivers/mpu4mod4yam.o" -c "../../../../../src/mame/drivers/mpu4mod4yam.cpp"
+Compiling src/mame/drivers/mpu4plasma.cpp...
+g++    -MMD -MP -MP -D__LIBRETRO__ -DPTR64=1 -DCRLF=2 -DLSB_FIRST -DFLAC__NO_DLL -DPUGIXML_HEADER_ONLY -DNATIVE_DRC=drcbe_x64 -DLUA_COMPAT_ALL -DLUA_COMPAT_5_1 -DLUA_COMPAT_5_2 -I"../../../../../src/osd" -I"../../../../../src/emu" -I"../../../../../src/devices" -I"../../../../../src/mame" -I"../../../../../src/lib" -I"../../../../../src/lib/util" -I"../../../../../src/lib/netlist" -I"../../../../../3rdparty" -I"../../../../generated/mame/layout" -I"../../../../../3rdparty/libflac/include" -I"../../../../../3rdparty/glm" -I"../../../../../3rdparty/libjpeg"   -O2 -m64 -fPIC -pipe -O3 -fno-strict-aliasing -Wno-unknown-pragmas -Wall -Wcast-align -Wundef -Wformat-security -Wwrite-strings -Wno-sign-compare -Wno-conversion -Wno-error=deprecated-declarations -Wno-unused-result -Wno-array-bounds -m64 -x c++ -std=c++14 -Woverloaded-virtual -Wsuggest-override -flifetime-dse=1 -include ../../../../libretro/obj/x64/libretro/emu.h -include /build/mame-9f9e6b6/src/osd/libretro/retroprefix.h -o "../../../../libretro/obj/x64/libretro/src/mame/drivers/mpu4plasma.o" -c "../../../../../src/mame/drivers/mpu4plasma.cpp"
+Compiling src/mame/drivers/mpu4sw.cpp...
+g++    -MMD -MP -MP -D__LIBRETRO__ -DPTR64=1 -DCRLF=2 -DLSB_FIRST -DFLAC__NO_DLL -DPUGIXML_HEADER_ONLY -DNATIVE_DRC=drcbe_x64 -DLUA_COMPAT_ALL -DLUA_COMPAT_5_1 -DLUA_COMPAT_5_2 -I"../../../../../src/osd" -I"../../../../../src/emu" -I"../../../../../src/devices" -I"../../../../../src/mame" -I"../../../../../src/lib" -I"../../../../../src/lib/util" -I"../../../../../src/lib/netlist" -I"../../../../../3rdparty" -I"../../../../generated/mame/layout" -I"../../../../../3rdparty/libflac/include" -I"../../../../../3rdparty/glm" -I"../../../../../3rdparty/libjpeg"   -O2 -m64 -fPIC -pipe -O3 -fno-strict-aliasing -Wno-unknown-pragmas -Wall -Wcast-align -Wundef -Wformat-security -Wwrite-strings -Wno-sign-compare -Wno-conversion -Wno-error=deprecated-declarations -Wno-unused-result -Wno-array-bounds -m64 -x c++ -std=c++14 -Woverloaded-virtual -Wsuggest-override -flifetime-dse=1 -include ../../../../libretro/obj/x64/libretro/emu.h -include /build/mame-9f9e6b6/src/osd/libretro/retroprefix.h -o "../../../../libretro/obj/x64/libretro/src/mame/drivers/mpu4sw.o" -c "../../../../../src/mame/drivers/mpu4sw.cpp"
+building of '/nix/store/hb7yqv6xm214dbksbxg3nb5plf7w6gkf-libretro-mame-2017-06-04.drv' timed out after 3600 seconds
+error: build of '/nix/store/hb7yqv6xm214dbksbxg3nb5plf7w6gkf-libretro-mame-2017-06-04.drv' failed
+```
