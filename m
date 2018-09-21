@@ -1,15 +1,19 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zathura: disable synctexSupport by default
-Date: Fri, 21 Sep 2018 17:06:01 +0000
-Message-ID: <47033.c423607130@nixpkgs.nixlore.dev>
-In-Reply-To: <47033@nixpkgs.nixlore.dev>
-References: <47033@nixpkgs.nixlore.dev>
+Subject: Re: Attribute 'buildPythonApplication' missing in multibootusb
+Date: Fri, 21 Sep 2018 17:57:08 +0000
+Message-ID: <46798.c423621766@nixpkgs.nixlore.dev>
+In-Reply-To: <46798@nixpkgs.nixlore.dev>
+References: <46798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47033#issuecomment-423607130
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46798#issuecomment-423621766
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An update to zathura 0.4.1 (released yesterday) fixes the synctex issue (on 18.09, can't test on master yet). Working on a PR right now.
+nixpkgs-unstable has updated since (06df7c9a332) and I can't reproduce it with the latest version.
+
+```
+nix-env -f channel:nixpkgs-unstable -qc
+```
