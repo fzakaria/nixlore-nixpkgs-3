@@ -1,15 +1,23 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rage: add dependency on mesa_noglu.dev
-Date: Fri, 21 Sep 2018 15:44:47 +0000
-Message-ID: <47132.c423579852@nixpkgs.nixlore.dev>
-In-Reply-To: <47132@nixpkgs.nixlore.dev>
-References: <47132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elk6Version 6.3.2 -> 6.4.1
+Date: Fri, 21 Sep 2018 15:45:15 +0000
+Message-ID: <47118.rc219542653@nixpkgs.nixlore.dev>
+In-Reply-To: <47118.rc219541355@nixpkgs.nixlore.dev>
+References: <47118@nixpkgs.nixlore.dev> <47118.rc219541355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47132#issuecomment-423579852
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47118#discussion_r219542653
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why `gbm.pc` is not being found when just using `libGL`? Shouldn't it? Aren't they the same on linux?
+> diff --git a/pkgs/servers/search/elasticsearch/plugins.nix b/pkgs/servers/search/elasticsearch/plugins.nix
+> @@ -6,6 +6,8 @@ let
+>      installPhase ? ''
+>        mkdir -p $out/config
+>        mkdir -p $out/plugins
+> +      mkdir -p $out/lib
+> +      cp -r ${elasticsearch-oss}/lib/* $out/lib/
+
+Is @shmish111 symlinking the libraries possible?
