@@ -1,15 +1,15 @@
-From: "luke-clifton" <luke-clifton@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dvtm: refactor (fix on darwin)
-Date: Fri, 21 Sep 2018 13:30:30 +0000
-Message-ID: <47103.c423531537@nixpkgs.nixlore.dev>
-In-Reply-To: <47103@nixpkgs.nixlore.dev>
-References: <47103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rage: revert to using default patched pkg-config
+Date: Fri, 21 Sep 2018 13:37:31 +0000
+Message-ID: <47125.c423533547@nixpkgs.nixlore.dev>
+In-Reply-To: <47125@nixpkgs.nixlore.dev>
+References: <47125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47103#issuecomment-423531537
-X-GitHub-Login: luke-clifton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47125#issuecomment-423533547
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vrthra are you able to review this?
+@GrahamcOfBorg build enlightenment.rage
