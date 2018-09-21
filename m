@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gImageReader: init at 3.2.99 [rdy]
-Date: Fri, 21 Sep 2018 09:46:38 +0000
-Message-ID: <46844.c423477522@nixpkgs.nixlore.dev>
-In-Reply-To: <46844@nixpkgs.nixlore.dev>
-References: <46844@nixpkgs.nixlore.dev>
+Subject: Re: tensorflow 1.9.0: libforestprotos.so: cannot open shared object file
+Date: Fri, 21 Sep 2018 09:49:37 +0000
+Message-ID: <46841.c423478277@nixpkgs.nixlore.dev>
+In-Reply-To: <46841@nixpkgs.nixlore.dev>
+References: <46841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46844#issuecomment-423477522
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46841#issuecomment-423478277
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46844&attempt_id=9e4e1986-6165-4258-8093-452676522f26)
+@jyp thank you for the help.
+I have added `contrib/tensor_forest` to the rpath and it is working https://github.com/NixOS/nixpkgs/compare/master...baracoder:tf-fix-contrib
 
-Attempted: gImageReader
+Would you add it to your pull request for tensorflow 1.10.1 or should it be a different pull request?
 
-Partial log (click to expand)
+I have checked for any other missing libraries with
 ```
-glibPreFixupPhase
-post-installation fixup
-Wrapping program /nix/store/6289zvzk177i8dhm08prsciq8m84fxnn-gImageReader-3.2.99/bin/gimagereader-gtk
-shrinking RPATHs of ELF executables and libraries in /nix/store/6289zvzk177i8dhm08prsciq8m84fxnn-gImageReader-3.2.99
-shrinking /nix/store/6289zvzk177i8dhm08prsciq8m84fxnn-gImageReader-3.2.99/bin/.gimagereader-gtk-wrapped
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6289zvzk177i8dhm08prsciq8m84fxnn-gImageReader-3.2.99/bin
-patching script interpreter paths in /nix/store/6289zvzk177i8dhm08prsciq8m84fxnn-gImageReader-3.2.99
-checking for references to /build in /nix/store/6289zvzk177i8dhm08prsciq8m84fxnn-gImageReader-3.2.99...
-/nix/store/6289zvzk177i8dhm08prsciq8m84fxnn-gImageReader-3.2.99
+find /nix/store/pns825s1pbqkihavqi6cmclhb6mv64xn-python3.6-tensorflow-1.9.0/ -iname '*.so*' -exec bash -c 'echo {} ; ldd {}' \;|grep -C 6 'not found'
 ```
+There is `libnvinfer.so.4` missing, it is nowhere on my system, but I don't know what the effect of it is.
