@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mesa: 18.1.8 -> 18.2.1
-Date: Fri, 21 Sep 2018 20:07:06 +0000
-Message-ID: <47147.c423656242@nixpkgs.nixlore.dev>
-In-Reply-To: <47147@nixpkgs.nixlore.dev>
-References: <47147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virglrenderer: 0.6.0 -> 0.7.0
+Date: Fri, 21 Sep 2018 20:16:26 +0000
+Message-ID: <47150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47147#issuecomment-423656242
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47150
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47147&attempt_id=fe964625-f79e-4a7a-aa76-fcbfe2c51e9e)
 
-Attempted: mesa
+###### Things done
 
-Partial log (click to expand)
-```
-  CC       util/u_tile.lo
-  CC       util/u_transfer.lo
-  CC       util/u_transfer_helper.lo
-  CC       util/u_threaded_context.lo
-  CC       util/u_upload_mgr.lo
-  CC       util/u_vbuf.lo
-  CC       nir/tgsi_to_nir.lo
-  CC       indices/u_indices_gen.lo
-building of '/nix/store/x6n9nmkd4viczpslqgy0xlr55dql0f4y-mesa-noglu-18.2.1.drv' timed out after 3600 seconds
-error: build of '/nix/store/x6n9nmkd4viczpslqgy0xlr55dql0f4y-mesa-noglu-18.2.1.drv' failed
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size  +120k
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47150
+base-commit: 3748c250bbf592d2df36efd5c621096783b642e2
