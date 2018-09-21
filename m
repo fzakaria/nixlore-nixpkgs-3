@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] afflib: 3.7.16 -> 3.7.17
-Date: Fri, 21 Sep 2018 06:06:16 +0000
-Message-ID: <47090.c423423633@nixpkgs.nixlore.dev>
-In-Reply-To: <47090@nixpkgs.nixlore.dev>
-References: <47090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/atd: wait for atd to start
+Date: Fri, 21 Sep 2018 07:28:19 +0000
+Message-ID: <47102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47090#issuecomment-423423633
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47102
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47090&attempt_id=c28674db-c7e5-4579-af1b-f164c87821e8)
+###### Motivation for this change
 
-Attempted: sleuthkit
+The test [failed non-deterministically on Hydra](https://hydra.nixos.org/build/81774753) when an `at` command was issued before the `atd` daemon was running.
 
-Partial log (click to expand)
-```
-gzipping man pages under /nix/store/zhp99cnrrmmblrdqz79nwz7gr9wg87vn-sleuthkit-4.6.2/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zhp99cnrrmmblrdqz79nwz7gr9wg87vn-sleuthkit-4.6.2/lib  /nix/store/zhp99cnrrmmblrdqz79nwz7gr9wg87vn-sleuthkit-4.6.2/bin
-patching script interpreter paths in /nix/store/zhp99cnrrmmblrdqz79nwz7gr9wg87vn-sleuthkit-4.6.2
-basename: invalid option -- 'w'
-Try 'basename --help' for more information.
-basename: invalid option -- 'w'
-Try 'basename --help' for more information.
-checking for references to /build in /nix/store/zhp99cnrrmmblrdqz79nwz7gr9wg87vn-sleuthkit-4.6.2...
-/nix/store/zhp99cnrrmmblrdqz79nwz7gr9wg87vn-sleuthkit-4.6.2
-```
+ZHF #45960, please backport.
+
+###### Things done
+
+- [x] NixOS test passes locally for x86_64-linux and i686-linux
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47102
+base-commit: 77ce79d4e954f9862be74b405d86d83728411566
