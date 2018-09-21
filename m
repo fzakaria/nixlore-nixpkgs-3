@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Mark long-failing packages broken for 18.09 (2)
-Date: Fri, 21 Sep 2018 10:02:00 +0000
-Message-ID: <47108.c423481497@nixpkgs.nixlore.dev>
-In-Reply-To: <47108@nixpkgs.nixlore.dev>
-References: <47108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apr: 1.6.3 -> 1.6.5
+Date: Fri, 21 Sep 2018 10:02:54 +0000
+Message-ID: <47091.merged.1537524174@nixpkgs.nixlore.dev>
+In-Reply-To: <47091@nixpkgs.nixlore.dev>
+References: <47091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47108#issuecomment-423481497
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47091
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`acl2`: I guess no point in waiting for release, and the patch that solves the immediate problem is not applicable directly to 8.0, and it doesn't look like they have many regressions, so a pre-release bump: de764e65f0d655c6cdd9fca23abd101290a2a6b6
+Merged into master as 20c22eb6c5bbb764065bfd28b3b7d43d510e2465.
