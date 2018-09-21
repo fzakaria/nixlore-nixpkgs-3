@@ -1,27 +1,19 @@
-From: "haslersn" <haslersn@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mkspiffs: init at 0.2.3
-Date: Fri, 21 Sep 2018 00:23:48 +0000
-Message-ID: <46674.rc219355288@nixpkgs.nixlore.dev>
-In-Reply-To: <46674.rc219262276@nixpkgs.nixlore.dev>
-References: <46674@nixpkgs.nixlore.dev> <46674.rc219262276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jdupes: 1.10.2 -> 1.10.4
+Date: Fri, 21 Sep 2018 00:38:24 +0000
+Message-ID: <47040.c423377411@nixpkgs.nixlore.dev>
+In-Reply-To: <47040@nixpkgs.nixlore.dev>
+References: <47040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46674#discussion_r219355288
-X-GitHub-Login: haslersn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47040#issuecomment-423377411
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/mkspiffs/default.nix b/pkgs/tools/filesystems/mkspiffs/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +# The upstream has several named presets for CPPFLAGS whose names will be passed in buildConfigName.
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "mkspiffs-${version}";
-> +  version = "0.2.3";
-> +
-> +  src = fetchgit {
-> +    url = "https://github.com/igrr/mkspiffs";
+Please, try with the following:
 
-However, for `fetchFromGitHub` there is `fetchSubmodules = true;` which does what I want.
+```
+    sha256 = "03a2jxv634xy5qwjrk784k3y3pd8f94pndf5m84yg2y7i8dvppnk";
+```
