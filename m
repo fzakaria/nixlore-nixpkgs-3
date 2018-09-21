@@ -1,31 +1,19 @@
-From: "Herman Fries" <h.fries@nyris.io>
+From: "Avaq" <Avaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tensorflow: Add contrib/tensor_forest to rpath
-Date: Fri, 21 Sep 2018 12:09:15 +0000
-Message-ID: <47114.patch.b0507f46f9ec@nixpkgs.nixlore.dev>
-In-Reply-To: <47114@nixpkgs.nixlore.dev>
-References: <47114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twa: init at 1.3.1
+Date: Fri, 21 Sep 2018 12:16:28 +0000
+Message-ID: <47112.c423511677@nixpkgs.nixlore.dev>
+In-Reply-To: <47112@nixpkgs.nixlore.dev>
+References: <47112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47114/commits/b0507f46f9ecd9694bfb3b330c524e2fc405c5de
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47112#issuecomment-423511677
+X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tensorflow/bin.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> needs to be wrapped with makeWrapper to have curl, netcat and ncurses in its PATH -- @Mic92 
 
-diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
-index b09da2d4cecf..cad2a93640ae 100644
---- a/pkgs/development/python-modules/tensorflow/bin.nix
-+++ b/pkgs/development/python-modules/tensorflow/bin.nix
-@@ -72,7 +72,7 @@ in buildPythonPackage rec {
-       ([ stdenv.cc.cc.lib zlib ] ++ lib.optionals cudaSupport [ cudatoolkit_joined cudnn nvidia_x11 ]);
-   in
-   lib.optionalString (stdenv.isLinux) ''
--    rrPath="$out/${python.sitePackages}/tensorflow/:${rpath}"
-+    rrPath="$out/${python.sitePackages}/tensorflow/:$out/${python.sitePackages}/tensorflow/contrib/tensor_forest/:${rpath}"
-     internalLibPath="$out/${python.sitePackages}/tensorflow/python/_pywrap_tensorflow_internal.so"
-     find $out -name '*${stdenv.hostPlatform.extensions.sharedLibrary}' -exec patchelf --set-rpath "$rrPath" {} \;
-   '';
+Done. This time I tested with `nix-shell --pure` and found it working.
+
+However, I also realized that the `tscore` command being installed runs with `awk` as the interpreter. Is it normal that this (and bash for `twa`) are kind of implicit run-time dependencies?
