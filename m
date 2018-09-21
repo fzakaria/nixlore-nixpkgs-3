@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmidecode: 3.1 -> 3.2
-Date: Fri, 21 Sep 2018 00:41:33 +0000
-Message-ID: <47087.c423377847@nixpkgs.nixlore.dev>
-In-Reply-To: <47087@nixpkgs.nixlore.dev>
-References: <47087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elisa: 0.2.1 -> 0.2.80
+Date: Fri, 21 Sep 2018 00:43:37 +0000
+Message-ID: <47085.c423378157@nixpkgs.nixlore.dev>
+In-Reply-To: <47085@nixpkgs.nixlore.dev>
+References: <47085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47087#issuecomment-423377847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47085#issuecomment-423378157
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47087&attempt_id=82173473-1268-4bfe-80df-f850f488c81a)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47085&attempt_id=1044115b-6c49-4d94-b92f-c0ec87da1ff7)
 
-Attempted: dmidecode
+The following builds were skipped because they don't evaluate on x86_64-darwin: elisa
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/dakmqkn4qnm4704z3fpw0gl29505xnvm-dmidecode-3.2
-shrinking /nix/store/dakmqkn4qnm4704z3fpw0gl29505xnvm-dmidecode-3.2/sbin/dmidecode
-gzipping man pages under /nix/store/dakmqkn4qnm4704z3fpw0gl29505xnvm-dmidecode-3.2/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/dakmqkn4qnm4704z3fpw0gl29505xnvm-dmidecode-3.2/sbin
-patching script interpreter paths in /nix/store/dakmqkn4qnm4704z3fpw0gl29505xnvm-dmidecode-3.2
-checking for references to /build in /nix/store/dakmqkn4qnm4704z3fpw0gl29505xnvm-dmidecode-3.2...
-moving /nix/store/dakmqkn4qnm4704z3fpw0gl29505xnvm-dmidecode-3.2/sbin/* to /nix/store/dakmqkn4qnm4704z3fpw0gl29505xnvm-dmidecode-3.2/bin
-/nix/store/dakmqkn4qnm4704z3fpw0gl29505xnvm-dmidecode-3.2
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
