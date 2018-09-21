@@ -1,24 +1,22 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tensorflow 1.9.0: libforestprotos.so: cannot open shared object file
-Date: Fri, 21 Sep 2018 09:49:37 +0000
-Message-ID: <46841.c423478277@nixpkgs.nixlore.dev>
-In-Reply-To: <46841@nixpkgs.nixlore.dev>
-References: <46841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gImageReader: init at 3.2.99 [rdy]
+Date: Fri, 21 Sep 2018 10:04:22 +0000
+Message-ID: <46844.c423482044@nixpkgs.nixlore.dev>
+In-Reply-To: <46844@nixpkgs.nixlore.dev>
+References: <46844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46841#issuecomment-423478277
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46844#issuecomment-423482044
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jyp thank you for the help.
-I have added `contrib/tensor_forest` to the rpath and it is working https://github.com/NixOS/nixpkgs/compare/master...baracoder:tf-fix-contrib
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46844&attempt_id=181676d4-03b7-464b-a7ae-907ea6a8faf8)
 
-Would you add it to your pull request for tensorflow 1.10.1 or should it be a different pull request?
+Attempted: gImageReader
 
-I have checked for any other missing libraries with
+Partial log (click to expand)
 ```
-find /nix/store/pns825s1pbqkihavqi6cmclhb6mv64xn-python3.6-tensorflow-1.9.0/ -iname '*.so*' -exec bash -c 'echo {} ; ldd {}' \;|grep -C 6 'not found'
+/nix/store/6289zvzk177i8dhm08prsciq8m84fxnn-gImageReader-3.2.99
 ```
-There is `libnvinfer.so.4` missing, it is nowhere on my system, but I don't know what the effect of it is.
