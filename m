@@ -1,16 +1,15 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "nek0" <nek0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] paperless: add package and service
-Date: Mon, 17 Sep 2018 08:51:30 +0000
-Message-ID: <44086.c421932361@nixpkgs.nixlore.dev>
-In-Reply-To: <44086@nixpkgs.nixlore.dev>
-References: <44086@nixpkgs.nixlore.dev>
+Subject: Re: openra fails to install
+Date: Fri, 21 Sep 2018 13:20:42 +0000
+Message-ID: <44470.c423528485@nixpkgs.nixlore.dev>
+In-Reply-To: <44470@nixpkgs.nixlore.dev>
+References: <44470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#issuecomment-421932361
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44470#issuecomment-423528485
+X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've addressed some remaining quirks and corner cases.
-This PR is now finished. Let me know if you spot anything left to be done.
+It builds again at last!
