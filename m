@@ -1,15 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "andrewrk" <andrewrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] range-v3: 0.3.6 -> 0.3.7
-Date: Fri, 21 Sep 2018 22:00:15 +0000
-Message-ID: <46988.merged.1537567215@nixpkgs.nixlore.dev>
-In-Reply-To: <46988@nixpkgs.nixlore.dev>
-References: <46988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] llvm7
+Date: Fri, 21 Sep 2018 22:01:29 +0000
+Message-ID: <46888.c423682782@nixpkgs.nixlore.dev>
+In-Reply-To: <46888@nixpkgs.nixlore.dev>
+References: <46888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46988
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46888#issuecomment-423682782
+X-GitHub-Login: andrewrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7df10f388dabe9af3320fe91dd715fc84f4c7e8a.
+> Might end up merging without Darwin support
+
+no complaints here; I have no use case for darwin support of llvm7 and I'm sure someone who does can pick up the work from here.
