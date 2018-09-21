@@ -1,22 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libusb1: Build everywhere, since MinGW works
-Date: Fri, 21 Sep 2018 18:41:23 +0000
-Message-ID: <47143.c423634282@nixpkgs.nixlore.dev>
-In-Reply-To: <47143@nixpkgs.nixlore.dev>
-References: <47143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] mesa: 18.1.8 -> 18.2.1
+Date: Fri, 21 Sep 2018 18:41:46 +0000
+Message-ID: <47147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47143#issuecomment-423634282
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47147
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47143&attempt_id=712aba02-64a3-4daa-8c14-f378c4a900ba)
+Bump libxcb as well, since new version is required.
 
-Attempted: libusb1
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Partial log (click to expand)
-```
-/nix/store/h75d19dp50rcr165xa0zya04ay39i711-libusb-1.0.22
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47147
+base-commit: eeeeacc9a61d44ada034e5eec72487fbbe10744f
