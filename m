@@ -1,38 +1,18 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "akamaus" <akamaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.28_=E2=86=92_3.30?=
-Date: Fri, 21 Sep 2018 14:59:52 +0000
-Message-ID: <45950.c423562876@nixpkgs.nixlore.dev>
-In-Reply-To: <45950@nixpkgs.nixlore.dev>
-References: <45950@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build pytorch
+Date: Fri, 21 Sep 2018 15:06:42 +0000
+Message-ID: <46032.c423565522@nixpkgs.nixlore.dev>
+In-Reply-To: <46032@nixpkgs.nixlore.dev>
+References: <46032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45950#issuecomment-423562876
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46032#issuecomment-423565522
+X-GitHub-Login: akamaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be all new failures when compared to job 1478835:
-
-### Remaining failures
-- [x] [`gnucash`](https://hydra.nixos.org/build/81615471/log) deprecrated-declaration from glib, but the regular fix doeesn't work
-- [x] [`gxneur`](https://hydra.nixos.org/build/81606559/log) glib deprecated usage, has patch upstream, but it's not packaged properly yet.
-- [x] [`purple-facebook`](https://hydra.nixos.org/build/81611292/log) looks like some python version mismatch?
-- [x] [`mikutter`](https://hydra.nixos.org/build/81608564/log) ruby fails on some gtk2 stuff
-- [x] [`hardinfo`](https://hydra.nixos.org/build/81613583/log)  fails on some libsoup thing
-- [x] [`haskellPackages.gi-soup`](https://hydra.nixos.org/build/81612877/nixlog/1) complains about some libsoup thing too
-- [x] `tarball` fails on the ad-hoc update commit it seems
-
-### Not reproducable:
-These builds locally for me:
-- `erlang`
-- `neko`
-- `ponyc`
-- `julia_10`
-
-### Transient test failures?
-- `sage`, looks like transient test failures, but not sure.
-- `python3Packages.nilearn` looking at trunk the same test failure happens there sometimes too
-
-
-The rest looks like transient problems, like eg. `can't allocate more memory` when building `cntk`.
+@jyp 
+I'm able to reproduce your problem. Previously I tested without --pure flag and it was a mistake. I'm trying to understand what's going on. `ldd` shows identical dependencies for `_C.cpython-36m-x86_64-linux-gnu.so` library in both environments. 
+`strace  -e file  python -c 'import torch' 2>&1 |grep -i cuda` shows identical accesses to library files too.
+I stumbled upon a somewhat similar issue: https://github.com/pytorch/pytorch/pull/3455. But its marked as fixed almost a year ago.
