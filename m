@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] protobuf: 3.5.1.1 -> 3.6.1, grpc: 1.10.1 -> 1.15.0
-Date: Sat, 22 Sep 2018 21:25:54 +0000
-Message-ID: <47184.c423774584@nixpkgs.nixlore.dev>
-In-Reply-To: <47184@nixpkgs.nixlore.dev>
-References: <47184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsyslogd: fix broken module
+Date: Sat, 22 Sep 2018 21:30:53 +0000
+Message-ID: <47134.c423774855@nixpkgs.nixlore.dev>
+In-Reply-To: <47134@nixpkgs.nixlore.dev>
+References: <47134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47184#issuecomment-423774584
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47134#issuecomment-423774855
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change affects many packages. How did you test it?
+That sounds reasonable. Any suggestions for a new rsyslog property name?
