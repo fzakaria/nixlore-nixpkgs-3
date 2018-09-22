@@ -1,15 +1,21 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "vanzef" <vanzef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] desync: init at 0.3.0
-Date: Sat, 22 Sep 2018 23:22:08 +0000
-Message-ID: <47195.merged.1537658528@nixpkgs.nixlore.dev>
-In-Reply-To: <47195@nixpkgs.nixlore.dev>
-References: <47195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitAndTools.pass-git-helper: init at 0.4
+Date: Sat, 22 Sep 2018 23:22:36 +0000
+Message-ID: <47056.rc219684311@nixpkgs.nixlore.dev>
+In-Reply-To: <47056.rc219622638@nixpkgs.nixlore.dev>
+References: <47056@nixpkgs.nixlore.dev> <47056.rc219622638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47195
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47056#discussion_r219684311
+X-GitHub-Login: vanzef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd13ef5944a01f02006bcd4caafaaeba6a52d323.
+> diff --git a/pkgs/applications/version-management/git-and-tools/pass-git-helper/default.nix b/pkgs/applications/version-management/git-and-tools/pass-git-helper/default.nix
+> @@ -0,0 +1,24 @@
+> +{ stdenv, buildPythonPackage, isPy3k, fetchFromGitHub, pyxdg }:
+> +
+> +buildPythonPackage rec {
+
+Done.
