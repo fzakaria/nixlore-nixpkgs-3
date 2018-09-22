@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mkl: init at 2019.0.117
-Date: Sat, 22 Sep 2018 19:39:32 +0000
-Message-ID: <47182.c423768186@nixpkgs.nixlore.dev>
-In-Reply-To: <47182@nixpkgs.nixlore.dev>
-References: <47182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/containers-restart_networking: disable on Hydra
+Date: Sat, 22 Sep 2018 19:41:21 +0000
+Message-ID: <47183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47182#issuecomment-423768186
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47183
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47182&attempt_id=7219182e-7f88-499c-bf0b-ad69be82f7c8)
+###### Motivation for this change
 
-The following builds were skipped because they don't evaluate on x86_64-linux: mkl
+This test has continuously failed since 2017-10-31 and I can't figure out what's wrong (yet).
+No point in retrying every time, just a waste of Hydra resources.
 
-Partial log (click to expand)
-```
+ZHF #45960, needs backport. 
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
+---
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47183
+base-commit: 6e6e0a987bde5bdc0c7aa653b7446937135a53fc
