@@ -1,31 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsndfile: Add patch for CVE-2018-13139
-Date: Sat, 22 Sep 2018 17:30:22 +0000
-Message-ID: <47160.c423760278@nixpkgs.nixlore.dev>
-In-Reply-To: <47160@nixpkgs.nixlore.dev>
-References: <47160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glfw: hardwire path to libGL.so.1
+Date: Sat, 22 Sep 2018 17:31:34 +0000
+Message-ID: <47175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47160#issuecomment-423760278
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47175
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47160&attempt_id=de7710cb-b71c-4ffa-a89d-1210139a7bae)
+###### Motivation for this change
 
-Attempted: libsndfile
+glfw use direct path to dlopen'ing libGL, so let hardwire path to libGL.so.1 (aka libglvnd).
+Fix #46423. Possible that glfw-2.x package need a similiar fix.
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/nknsmpc96w4xjyplia5gssicfw5c9rn3-libsndfile-1.0.28-man
-gzipping man pages under /nix/store/nknsmpc96w4xjyplia5gssicfw5c9rn3-libsndfile-1.0.28-man/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/nknsmpc96w4xjyplia5gssicfw5c9rn3-libsndfile-1.0.28-man
-checking for references to /build in /nix/store/nknsmpc96w4xjyplia5gssicfw5c9rn3-libsndfile-1.0.28-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/2xh5jn80yzyhgrc3rxlxr0kdra9pg7zi-libsndfile-1.0.28-doc
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/2xh5jn80yzyhgrc3rxlxr0kdra9pg7zi-libsndfile-1.0.28-doc
-checking for references to /build in /nix/store/2xh5jn80yzyhgrc3rxlxr0kdra9pg7zi-libsndfile-1.0.28-doc...
-/nix/store/nqn36mgadwvjimhbp6gcg2wvcy7mriwm-libsndfile-1.0.28-bin
-```
+/cc @samueldr  (possible this commit is candidate to release-18.09 branch)
+
+PS I also update epoxy as part of work on #46423, which is subject of own PR
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47175
+base-commit: 5b3c8485d60475ce8b316eab6b56afa47e11dea6
