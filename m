@@ -1,38 +1,48 @@
-From: "pschuprikov" <pschuprikov@users.noreply.github.com>
+From: "Pavel Chuprikov" <pschuprikov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vim plugins: fix for multiple clang outputs, use clang 6.0
-Date: Sat, 22 Sep 2018 16:33:04 +0000
-Message-ID: <47171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vim plugins: use v6.0 of the Clang library
+Date: Sat, 22 Sep 2018 16:33:05 +0000
+Message-ID: <47171.patch.70f87e66b393@nixpkgs.nixlore.dev>
+In-Reply-To: <47171@nixpkgs.nixlore.dev>
+References: <47171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47171/commits/70f87e66b3936ab449c007e3050baedd741124e0
 X-GitHub-Login: pschuprikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR fixes two plugins using `llvmPackages`, namely  **clang_complete** and **clighter8**, to support multiple outputs in `clang`, and changes the version of `llvmPackages` to 6.0. The main reason for the latter change is that **clighter** uses python bindings that don't work with clang 5.0.
-
-*May be it was more appropriate to leave **clang_complete** with the default (clang 5.0) version.*
-
-This PR is created as a more complete replacement for #45954
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+  clighter8 plugin seems to be using python bindings for clang 6.0
+  clang_complete, another plugin using clang, works ok with this version
 ---
+ pkgs/misc/vim-plugins/default.nix | 1 +
+ pkgs/top-level/all-packages.nix   | 4 ++--
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47171
-base-commit: 233a4ed5739c4790efc155a703b86fe23f08e4b9
+diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
+index 4cde30556a33..f5053c2ec6e8 100644
+--- a/pkgs/misc/vim-plugins/default.nix
++++ b/pkgs/misc/vim-plugins/default.nix
+@@ -19,6 +19,7 @@ let
+   overrides = callPackage ./overrides.nix {
+     inherit (darwin.apple_sdk.frameworks) Cocoa CoreFoundation CoreServices;
+     inherit buildVimPluginFrom2Nix;
++    inherit llvmPackages;
+   };
+ 
+   overriden = generated // (overrides generated);
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 719ff9a5d6b9..be8d2e0cfa74 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22654,8 +22654,8 @@ with pkgs;
+ 
+   vimUtils = callPackage ../misc/vim-plugins/vim-utils.nix { };
+ 
+-  vimPlugins = recurseIntoAttrs (callPackage ../misc/vim-plugins {
+-    llvmPackages = llvmPackages_39;
++  vimPlugins = recurseIntoAttrs (callPackage ../misc/vim-plugins { 
++    llvmPackages = llvmPackages_6;
+   });
+ 
+   vimprobable2-unwrapped = callPackage ../applications/networking/browsers/vimprobable2 {
