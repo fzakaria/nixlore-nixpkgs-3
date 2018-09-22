@@ -1,39 +1,31 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fixup! php: Refactor so we can upgrade php per platform
-Date: Sat, 22 Sep 2018 07:36:55 +0000
-Message-ID: <47162.patch.9159fb85c2e9@nixpkgs.nixlore.dev>
-In-Reply-To: <47162@nixpkgs.nixlore.dev>
-References: <47162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gsconnect: init at 20
+Date: Sat, 22 Sep 2018 08:03:19 +0000
+Message-ID: <47059.c423725880@nixpkgs.nixlore.dev>
+In-Reply-To: <47059@nixpkgs.nixlore.dev>
+References: <47059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47162/commits/9159fb85c2e9e9f868329dd702c3ff35df895319
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47059#issuecomment-423725880
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/php/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47059&attempt_id=1ebcec56-ba93-4dc2-b4c8-3bcd2e873934)
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 1a5fd9a86378..5af569a5e7c8 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -226,13 +226,13 @@ in {
-   # We can't update the darwin versions because they simply don't compile at
-   # all due to a bug in the intl extensions.
-   #
--  # The bug so far is present in 7.1.21, 7.2.9, 7.2.10.
-+  # The bug so far is present in 7.1.21, 7.1.22, 7.2.9, 7.2.10.
- 
-   php71 = generic (
-     if stdenv.isDarwin then
-       {
--        version = "7.1.21";
--        sha256 = "104mn4kppklb21hgz1a50kgmc0ak5y996sx990xpc8yy9dbrqh62";
-+        version = "7.1.20";
-+        sha256 = "0i8xd6p4zdg8fl6f0j430raanlshsshr3s3jlm72b0gvi1n4f6rs";
-       }
-     else
-       {
+Attempted: gnomeExtensions.gsconnect
+
+Partial log (click to expand)
+```
+Installing /build/source/build/org.gnome.Shell.Extensions.GSConnect.service to /nix/store/87bca56kdpvyz2mwhaaxd895hx2yifir-gnome-shell-gsconnect-13-alpha/share/dbus-1/services
+Installing /build/source/src/nautilus-gsconnect.py to /nix/store/87bca56kdpvyz2mwhaaxd895hx2yifir-gnome-shell-gsconnect-13-alpha/share/nautilus-python/extensions
+Installing /build/source/build/org.gnome.shell.extensions.gsconnect.json to /nix/store/87bca56kdpvyz2mwhaaxd895hx2yifir-gnome-shell-gsconnect-13-alpha/lib/mozilla/native-messaging-hosts
+Installing /build/source/data/org.gnome.Shell.Extensions.GSConnect.gschema.xml to /nix/store/87bca56kdpvyz2mwhaaxd895hx2yifir-gnome-shell-gsconnect-13-alpha/share/glib-2.0/schemas
+Running custom install script '/build/source/meson/nmh.sh etc'
+FAILED: meson-install
+/nix/store/hy65mn4wjswqih75gfr6g4q3xgqdm325-python3-3.6.6/bin/python3.6m /nix/store/0wrv6cips8sfzk04ca67w6vlsgy4lb3z-meson-0.46.1/bin/meson --internal install /build/source/build/meson-private/install.dat
+ninja: build stopped: subcommand failed.
+builder for '/nix/store/c92k5aqgdcnmy2h1wfsb76fb6xkg7q10-gnome-shell-gsconnect-13-alpha.drv' failed with exit code 1
+error: build of '/nix/store/c92k5aqgdcnmy2h1wfsb76fb6xkg7q10-gnome-shell-gsconnect-13-alpha.drv' failed
+```
