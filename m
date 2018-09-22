@@ -1,41 +1,21 @@
-From: "Vincent Bernat" <vincent@bernat.ch>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] znc: require network-online.target to start
-Date: Sat, 22 Sep 2018 09:52:35 +0000
-Message-ID: <47163.patch.5a01664600df@nixpkgs.nixlore.dev>
-In-Reply-To: <47163@nixpkgs.nixlore.dev>
-References: <47163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests/installer: prevent race between parted and udev
+Date: Sat, 22 Sep 2018 10:11:07 +0000
+Message-ID: <47155.c423732558@nixpkgs.nixlore.dev>
+In-Reply-To: <47155@nixpkgs.nixlore.dev>
+References: <47155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47163/commits/5a01664600dfe11a8fc1996b4abe84f634793019
-X-GitHub-Login: vincentbernat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47155#issuecomment-423732558
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZNC fails to connect to a remote IRC server just after boot due to
-name resolution failure. For some reason, it keeps the failure in a
-local cache and isn't able to recover without a restart.
+It will be difficult to eliminate all causes of such races. Just looking at how they [tried to fix this in parted](http://git.savannah.gnu.org/cgit/parted.git/commit/?h=v3.2&id=0f850220b3f26bb969a1a7ff78dc550691a89566) by "sleep-and-retry" doesn't look promising.
 
-This happens with znc 1.6.5 in 18.03. This is also reported in various
-places, like: https://bugzilla.redhat.com/show_bug.cgi?id=1381580.
-This may be fixed in more recent versions of znc. However, it doesn't
-hurt to put a hard dependency on network-online.target since znc is of
-little use without a proper network connection.
----
- nixos/modules/services/networking/znc.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Two things we can do to further reduce the probability of failure:
 
-diff --git a/nixos/modules/services/networking/znc.nix b/nixos/modules/services/networking/znc.nix
-index f817db2ad000..71197458beca 100644
---- a/nixos/modules/services/networking/znc.nix
-+++ b/nixos/modules/services/networking/znc.nix
-@@ -375,7 +375,8 @@ in
-     systemd.services.znc = {
-       description = "ZNC Server";
-       wantedBy = [ "multi-user.target" ];
--      after = [ "network.service" ];
-+      after = [ "network-online.target" ];
-+      requires = [ "network-online.target" ];
-       serviceConfig = {
-         User = cfg.user;
-         Group = cfg.group;
+- Wrap each `parted` (and maybe also `mkfs` etc.) call with `flock /dev/vda parted ...` to acquire an exclusive lock on the device. That's what `util-linux` [recommends for `sfdisk`](https://github.com/karelzak/util-linux/blob/78686983e072bfd405c56fe18a45331dfedaeeef/disk-utils/sfdisk.8#L71). Doesn't work with `device-mapper` devices like `md` though.
+
+-  For the swraid test which is the only one using `mdadm`, disable udev queue execution with `udevadm control --stop-exec-queue` like mentioned in the google groups thread above.
