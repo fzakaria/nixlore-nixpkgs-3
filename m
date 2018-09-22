@@ -1,15 +1,17 @@
-From: "mogorman" <mogorman@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_rpi: add support for 64-bit Raspberry Pi 3
-Date: Sat, 22 Sep 2018 13:03:35 +0000
-Message-ID: <46653.c423742722@nixpkgs.nixlore.dev>
-In-Reply-To: <46653@nixpkgs.nixlore.dev>
-References: <46653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wine: 3.0.2 -> 3.0.3, 3.17 -> 3.18
+Date: Sat, 22 Sep 2018 13:33:07 +0000
+Message-ID: <46738.c423744473@nixpkgs.nixlore.dev>
+In-Reply-To: <46738@nixpkgs.nixlore.dev>
+References: <46738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46653#issuecomment-423742722
-X-GitHub-Login: mogorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46738#issuecomment-423744473
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lopsided98 thank you for the advice. following that I am getting the raspberry pi firmware on boot but it doesnt seem to boot the linuxPackages_latest kernel or the rpi one when using aarch64. not sure why yet it just hangs on the rainbow screen.
+I'm generally not a very big fan of multiple changes in a single commit, even if they are somewhat related.
+
+ofborg seems to think it's alright, but let me try building this myself.
