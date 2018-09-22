@@ -1,15 +1,15 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 47 (master)
-Date: Sat, 22 Sep 2018 06:15:00 +0000
-Message-ID: <47121.c423720121@nixpkgs.nixlore.dev>
-In-Reply-To: <47121@nixpkgs.nixlore.dev>
-References: <47121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jabref: 3.8.1 -> 4.3.1
+Date: Sat, 22 Sep 2018 06:37:46 +0000
+Message-ID: <47113.c423721326@nixpkgs.nixlore.dev>
+In-Reply-To: <47113@nixpkgs.nixlore.dev>
+References: <47113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47121#issuecomment-423720121
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47113#issuecomment-423721326
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like `CVE-2018-13419` doesn't yet have a proof-of-concept, and nobody except the reporter has been able to reproduce (see [here](https://github.com/erikd/libsndfile/issues/398)).
+And also that oraclejdk is not packaged for Darwin. Do you have any idea of what it would take to packages openjfx ?
