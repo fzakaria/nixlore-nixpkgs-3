@@ -1,18 +1,37 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tests/installer: prevent race between parted and udev
-Date: Sat, 22 Sep 2018 00:27:28 +0000
-Message-ID: <47155.c423702722@nixpkgs.nixlore.dev>
-In-Reply-To: <47155@nixpkgs.nixlore.dev>
-References: <47155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaPackages.luadbi: 0.5 -> 0.6
+Date: Sat, 22 Sep 2018 00:31:13 +0000
+Message-ID: <47156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47155#issuecomment-423702722
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47156
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've noticed the races myself at some point as well: 
-https://github.com/NixOS/nixpkgs/pull/40230#issuecomment-388513572
+Switch to maintained fork that is compatible with lua5.2/lua5.3.
+This package was tested with prosody (the only user in nixpkgs itself).
+Since it was not actually compatible with lua5.2 before I would recommend to backport it,
+otherwise prosody will not work.
 
-I have a fear that even after this a similar race condition exists. Namely, udev can still be holding the partition devices open during the time mkfs programs or mdadm are run and want to open the partition for exclusive access, leading to `Device or resource busy` errors. See e.g. this thread: https://groups.google.com/forum/#!topic/scylladb-dev/u87yHgo3ylU
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47156
+base-commit: 39817f728b1bb1e539daf2fe5c5b364523a04405
