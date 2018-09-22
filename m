@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.nixpkgs: init at 0.2.2
-Date: Sat, 22 Sep 2018 16:23:38 +0000
-Message-ID: <47169.c423755663@nixpkgs.nixlore.dev>
-In-Reply-To: <47169@nixpkgs.nixlore.dev>
-References: <47169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dune: 1.1.1 -> 1.2.1
+Date: Sat, 22 Sep 2018 16:24:18 +0000
+Message-ID: <47074.c423755709@nixpkgs.nixlore.dev>
+In-Reply-To: <47074@nixpkgs.nixlore.dev>
+References: <47074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47169#issuecomment-423755663
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47074#issuecomment-423755709
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @dotlambda
+Merged in d1b97bcbe8dffdf53e1a81e0839cf42d397e9c9f.
