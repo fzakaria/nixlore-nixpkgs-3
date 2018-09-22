@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ffmpeg: don't use gcc on darwin
-Date: Sat, 22 Sep 2018 21:02:36 +0000
-Message-ID: <47189.c423773225@nixpkgs.nixlore.dev>
+Date: Sat, 22 Sep 2018 21:10:08 +0000
+Message-ID: <47189.c423773680@nixpkgs.nixlore.dev>
 In-Reply-To: <47189@nixpkgs.nixlore.dev>
 References: <47189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47189#issuecomment-423773225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47189#issuecomment-423773680
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47189&attempt_id=c6c9394b-19cd-4105-bde5-2db737044a94)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47189&attempt_id=f519c467-dc72-46bf-9229-7460e0a050c9)
 
 Attempted: ffmpeg
 
 Partial log (click to expand)
 ```
-  /nix/store/vyd0fwkb8r04lmkhvjf4q4pm8jb4pchq-ffmpeg-3.4.4
-  /nix/store/wxgrm714pg31iqr52l0lv8v0g8bhzxgb-lame-3.100-lib
-  /nix/store/xp9lrd4sh3v4x0xg7qnbwdfjf20rhn3c-libva-2.1.0
-copying path '/nix/store/wxgrm714pg31iqr52l0lv8v0g8bhzxgb-lame-3.100-lib' from 'https://cache.nixos.org'...
-copying path '/nix/store/fj48im5m76lmazrzwzs0fn2d8yqb4y3r-libvdpau-1.1.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/xp9lrd4sh3v4x0xg7qnbwdfjf20rhn3c-libva-2.1.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/kjphxrq2krd0rdlcb4skwc1p0k5nbira-soxr-0.1.3' from 'https://cache.nixos.org'...
-copying path '/nix/store/vyd0fwkb8r04lmkhvjf4q4pm8jb4pchq-ffmpeg-3.4.4' from 'https://cache.nixos.org'...
-copying path '/nix/store/3274k30sa4zfcprgy37dv4nazyal4lnj-ffmpeg-3.4.4-bin' from 'https://cache.nixos.org'...
-/nix/store/3274k30sa4zfcprgy37dv4nazyal4lnj-ffmpeg-3.4.4-bin
+find: '/nix/store/5slnycwlcjn08i36cbbnkdh5csn2sw5a-ffmpeg-3.4.4-doc': No such file or directory
+find: '/nix/store/5slnycwlcjn08i36cbbnkdh5csn2sw5a-ffmpeg-3.4.4-doc': No such file or directory
+find: '/nix/store/5slnycwlcjn08i36cbbnkdh5csn2sw5a-ffmpeg-3.4.4-doc': No such file or directory
+find: '/nix/store/5slnycwlcjn08i36cbbnkdh5csn2sw5a-ffmpeg-3.4.4-doc': No such file or directory
+find: '/nix/store/5slnycwlcjn08i36cbbnkdh5csn2sw5a-ffmpeg-3.4.4-doc': No such file or directory
+Moving /nix/store/0s9kjf01ny3f0zpadng4djkc0al7q5rz-ffmpeg-3.4.4/bin to /nix/store/jrcgmv9n0bjkbrwzm0zixxx5mvmkvzhd-ffmpeg-3.4.4-bin/bin
+rmdir: failed to remove '/nix/store/0s9kjf01ny3f0zpadng4djkc0al7q5rz-ffmpeg-3.4.4': Directory not empty
+Moving /nix/store/0s9kjf01ny3f0zpadng4djkc0al7q5rz-ffmpeg-3.4.4/share/ffmpeg/examples to /nix/store/5slnycwlcjn08i36cbbnkdh5csn2sw5a-ffmpeg-3.4.4-doc/share/ffmpeg/examples
+rmdir: failed to remove '/nix/store/0s9kjf01ny3f0zpadng4djkc0al7q5rz-ffmpeg-3.4.4/share/ffmpeg': Directory not empty
+/nix/store/jrcgmv9n0bjkbrwzm0zixxx5mvmkvzhd-ffmpeg-3.4.4-bin
 ```
