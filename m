@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "rowhit" <rowhit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.luadbi: 0.5 -> 0.6
-Date: Sat, 22 Sep 2018 00:49:35 +0000
-Message-ID: <47156.c423704685@nixpkgs.nixlore.dev>
-In-Reply-To: <47156@nixpkgs.nixlore.dev>
-References: <47156@nixpkgs.nixlore.dev>
+Subject: [Build Failure]: Unable to build in texlive from scratch to a custom NIX_STORE
+Date: Sat, 22 Sep 2018 01:15:41 +0000
+Message-ID: <47157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47156#issuecomment-423704685
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47157
+X-GitHub-Login: rowhit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47156&attempt_id=1c1ed223-1267-4e74-99b1-23d1903bf1f7)
+## Issue description
+- Unable to build **texlive** when trying to build to a custom NIX_STORE.
 
-Attempted: luaPackages.luadbi
+### Steps to reproduce
+nix-env -f '<nixpkgs>' -iA texlive
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/zl04zwkfqx27gqqwhf7i3h6psc6ivhc2-lua5.2-luadbi-0.6
-shrinking /nix/store/zl04zwkfqx27gqqwhf7i3h6psc6ivhc2-lua5.2-luadbi-0.6/lib/lua/5.2/dbd/sqlite3.so
-shrinking /nix/store/zl04zwkfqx27gqqwhf7i3h6psc6ivhc2-lua5.2-luadbi-0.6/lib/lua/5.2/dbd/postgresql.so
-shrinking /nix/store/zl04zwkfqx27gqqwhf7i3h6psc6ivhc2-lua5.2-luadbi-0.6/lib/lua/5.2/dbd/mysql.so
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zl04zwkfqx27gqqwhf7i3h6psc6ivhc2-lua5.2-luadbi-0.6/lib
-patching script interpreter paths in /nix/store/zl04zwkfqx27gqqwhf7i3h6psc6ivhc2-lua5.2-luadbi-0.6
-checking for references to /build in /nix/store/zl04zwkfqx27gqqwhf7i3h6psc6ivhc2-lua5.2-luadbi-0.6...
-/nix/store/zl04zwkfqx27gqqwhf7i3h6psc6ivhc2-lua5.2-luadbi-0.6
-```
+## Technical details
+configure: ** PCRE (Headers)
+checking pcre.h usability... yes
+checking pcre.h presence... yes
+checking for pcre.h... yes
+configure: ** PCRE (Functions)
+checking for library containing pcre_compile... no
+configure: error: cannot find PCRE library
+make[1]: Entering directory '/tmp/nix-build-clisp-2.49.drv-0/clisp-2.49/builddir/pcre'
+make[1]: *** No rule to make target 'clisp-module'.  Stop.
+make[1]: Leaving directory '/tmp/nix-build-clisp-2.49.drv-0/clisp-2.49/builddir/pcre'
+make: *** [Makefile:2597: pcre] Error 2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/47157
