@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomecast: 1.4.0 -> 1.4.1
-Date: Sat, 22 Sep 2018 21:33:51 +0000
-Message-ID: <47191.c423775009@nixpkgs.nixlore.dev>
-In-Reply-To: <47191@nixpkgs.nixlore.dev>
-References: <47191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mkl: init at 2019.0.117
+Date: Sat, 22 Sep 2018 21:36:52 +0000
+Message-ID: <47182.rc219682746@nixpkgs.nixlore.dev>
+In-Reply-To: <47182.rc219681022@nixpkgs.nixlore.dev>
+References: <47182@nixpkgs.nixlore.dev> <47182.rc219681022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47191#issuecomment-423775009
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47182#discussion_r219682746
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47191&attempt_id=e41905ea-e5ad-4761-acb9-29b2543e552e)
+> diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    longDescription = ''
+> +      Intel Math Kernel Library (Intel MKL) optimizes code with minimal effort
+> +      for future generations of Intel processors. It is compatible with your
+> +      choice of compilers, languages, operating systems, and linking and
+> +      threading models.
+> +    '';
+> +    homepage = https://software.intel.com/en-us/mkl;
+> +    license = licenses.issl;
 
-Attempted: gnomecast
+I agree with
 
-Partial log (click to expand)
-```
-writing top-level names to gnomecast.egg-info/top_level.txt
-reading manifest file 'gnomecast.egg-info/SOURCES.txt'
-writing manifest file 'gnomecast.egg-info/SOURCES.txt'
-running build_ext
+> We should probably use licenses.unfreeRedistributable to build this on Hydra
 
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
+but not with 
 
-OK
-/nix/store/8x240sv2jscd3yib6x4m5n3qmn7nxsfw-gnomecast-1.4.1
-```
+> or extend isUnfree to support arbitrary unfree redistributable licenses.
+
+because then they would be probably be installed with `allowUnfree = false;`, which is not what users expect.
