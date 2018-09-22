@@ -1,15 +1,15 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] trezord: 2.0.14 -> 2.0.19 and nixos/trezord: revised and updated udev rules
-Date: Sat, 22 Sep 2018 13:55:58 +0000
-Message-ID: <46657.closed.1537624558@nixpkgs.nixlore.dev>
-In-Reply-To: <46657@nixpkgs.nixlore.dev>
-References: <46657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wesnoth: 1.14.4 -> 1.14.5
+Date: Sat, 22 Sep 2018 13:59:09 +0000
+Message-ID: <46935.merged.1537624749@nixpkgs.nixlore.dev>
+In-Reply-To: <46935@nixpkgs.nixlore.dev>
+References: <46935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46657
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46935
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 62366489cd487447db2b9b720f18f65bc6924823.
