@@ -1,18 +1,17 @@
-From: "akamaus" <akamaus@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build pytorch
-Date: Fri, 21 Sep 2018 15:06:42 +0000
-Message-ID: <46032.c423565522@nixpkgs.nixlore.dev>
-In-Reply-To: <46032@nixpkgs.nixlore.dev>
-References: <46032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild: use `nix build` and `nix copy`
+Date: Sat, 22 Sep 2018 11:22:21 +0000
+Message-ID: <45919.c423737333@nixpkgs.nixlore.dev>
+In-Reply-To: <45919@nixpkgs.nixlore.dev>
+References: <45919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46032#issuecomment-423565522
-X-GitHub-Login: akamaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45919#issuecomment-423737333
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jyp 
-I'm able to reproduce your problem. Previously I tested without --pure flag and it was a mistake. I'm trying to understand what's going on. `ldd` shows identical dependencies for `_C.cpython-36m-x86_64-linux-gnu.so` library in both environments. 
-`strace  -e file  python -c 'import torch' 2>&1 |grep -i cuda` shows identical accesses to library files too.
-I stumbled upon a somewhat similar issue: https://github.com/pytorch/pytorch/pull/3455. But its marked as fixed almost a year ago.
+I looked into gating it behind an env var, but it's awkward because the valid arguments are different for `nix-build`/`nix build`.
+
+I also noticed that this is a behaviour change: because it's passing `--out-link` explicitly in order to get the result of the build and then cleaning it up, `nixos-rebuild test` etc. won't produce output links any more. This seems bad.
