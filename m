@@ -1,31 +1,42 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vincentbernat" <vincentbernat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gsconnect: init at 20
-Date: Sat, 22 Sep 2018 08:07:20 +0000
-Message-ID: <47059.c423726099@nixpkgs.nixlore.dev>
-In-Reply-To: <47059@nixpkgs.nixlore.dev>
-References: <47059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] znc: require network-online.target to start
+Date: Sat, 22 Sep 2018 09:52:34 +0000
+Message-ID: <47163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47059#issuecomment-423726099
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47163
+X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47059&attempt_id=1de5a1e7-a7c6-45c8-b16d-492bd5047186)
+###### Motivation for this change
 
-Attempted: gnomeExtensions.gsconnect
+ZNC fails to connect to a remote IRC server just after boot due to
+name resolution failure. For some reason, it keeps the failure in a
+local cache and isn't able to recover without a restart.
 
-Partial log (click to expand)
-```
-Installing /build/source/build/org.gnome.Shell.Extensions.GSConnect.service to /nix/store/dxbgmc735cwwszwa30hl7098sjgzbzcq-gnome-shell-gsconnect-13-alpha/share/dbus-1/services
-Installing /build/source/src/nautilus-gsconnect.py to /nix/store/dxbgmc735cwwszwa30hl7098sjgzbzcq-gnome-shell-gsconnect-13-alpha/share/nautilus-python/extensions
-Installing /build/source/build/org.gnome.shell.extensions.gsconnect.json to /nix/store/dxbgmc735cwwszwa30hl7098sjgzbzcq-gnome-shell-gsconnect-13-alpha/lib/mozilla/native-messaging-hosts
-Installing /build/source/data/org.gnome.Shell.Extensions.GSConnect.gschema.xml to /nix/store/dxbgmc735cwwszwa30hl7098sjgzbzcq-gnome-shell-gsconnect-13-alpha/share/glib-2.0/schemas
-Running custom install script '/build/source/meson/nmh.sh etc'
-FAILED: meson-install
-/nix/store/sb88r9crdhinhkm6vpxwzf5zmij86p8v-python3-3.6.6/bin/python3.6m /nix/store/rr64y8pqq6xgxhv2g8xwzxfpd9zy06i6-meson-0.46.1/bin/meson --internal install /build/source/build/meson-private/install.dat
-ninja: build stopped: subcommand failed.
-builder for '/nix/store/2rjfbd374hvrvw1cbam6xc6avvd1r436-gnome-shell-gsconnect-13-alpha.drv' failed with exit code 1
-error: build of '/nix/store/2rjfbd374hvrvw1cbam6xc6avvd1r436-gnome-shell-gsconnect-13-alpha.drv' failed
-```
+This happens with znc 1.6.5 in 18.03. This is also reported in various
+places, like: https://bugzilla.redhat.com/show_bug.cgi?id=1381580.
+This may be fixed in more recent versions of znc. However, it doesn't
+hurt to put a hard dependency on network-online.target since znc is of
+little use without a proper network connection.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47163
+base-commit: 39817f728b1bb1e539daf2fe5c5b364523a04405
