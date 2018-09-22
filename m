@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tarigo" <tarigo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.luadbi: 0.5 -> 0.6
-Date: Sat, 22 Sep 2018 20:03:21 +0000
-Message-ID: <47156.c423769570@nixpkgs.nixlore.dev>
-In-Reply-To: <47156@nixpkgs.nixlore.dev>
-References: <47156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] protobuf: 3.5.1.1 -> 3.6.1, grpc: 1.10.1 -> 1.15.0
+Date: Sat, 22 Sep 2018 20:19:00 +0000
+Message-ID: <47184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47156#issuecomment-423769570
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47184
+X-GitHub-Login: tarigo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47156&attempt_id=4489d243-5e8a-4366-b3aa-7839917ab659)
+###### Motivation for this change
 
-Attempted: tests.prosody
+###### Things done
 
-Partial log (click to expand)
-```
-machine: exit status 1
-syncing
-machine: running command: sync
-machine: exit status 0
-test script finished in 90.74s
-cleaning up
-killing machine (pid 597)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/dqcm09r5ns09chrbyh0gf3q3amw7dp45-vm-test-run-prosody
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47184
+base-commit: 9fee74d61694184b41ad1a3aed6cf7a791ed77e8
