@@ -1,41 +1,15 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nextcloud: fix sendmail path discovery
-Date: Sat, 22 Sep 2018 04:58:14 +0000
-Message-ID: <47159.patch.1fd6477b3557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud module: init
+Date: Sat, 22 Sep 2018 05:13:09 +0000
+Message-ID: <47159.c423717545@nixpkgs.nixlore.dev>
 In-Reply-To: <47159@nixpkgs.nixlore.dev>
 References: <47159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47159/commits/1fd6477b35579ae254999128843e28f848cedaaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47159#issuecomment-423717545
 X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nextcloud/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index a0f848da250b..3b5e46cdb2a8 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, fetchpatch }:
- 
- stdenv.mkDerivation rec {
-   name = "nextcloud-${version}";
-@@ -9,6 +9,12 @@ stdenv.mkDerivation rec {
-     sha256 = "14ymc6fr91735yyc2gqh7c89mbbwsgamhhysf6crp9kp27l83z5a";
-   };
- 
-+  patches = [ (fetchpatch {
-+    name = "Mailer-discover-sendmail-path-instead-of-hardcoding-.patch";
-+    url = https://github.com/nextcloud/server/pull/11404.patch;
-+    sha256 = "1h0cqnfwn735vqrm3yh9nh6a7h6srr9h29p13vywd6rqbcndqjjd";
-+  }) ];
-+
-   installPhase = ''
-     mkdir -p $out/
-     cp -R . $out/
+FWIW I'm using this on my own server and it seems OK: https://github.com/eqyiel/dotfiles/blob/66dc34c3071fb5678afaca4229530aac9190bdf5/nix/.config/nixpkgs/nixops/realms/maher.fyi/config/nextcloud.nix#L6-L46
