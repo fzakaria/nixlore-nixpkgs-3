@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.luadbi: 0.5 -> 0.6
-Date: Sat, 22 Sep 2018 20:00:04 +0000
-Message-ID: <47156.c423769370@nixpkgs.nixlore.dev>
-In-Reply-To: <47156@nixpkgs.nixlore.dev>
-References: <47156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mkl: init at 2019.0.117
+Date: Sat, 22 Sep 2018 20:00:27 +0000
+Message-ID: <47182.c423769395@nixpkgs.nixlore.dev>
+In-Reply-To: <47182@nixpkgs.nixlore.dev>
+References: <47182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47156#issuecomment-423769370
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47182#issuecomment-423769395
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test prosody
+I think borg doesn't like it because it's an unfree package?  The platform matches on NixOS.
