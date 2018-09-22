@@ -1,49 +1,35 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] U-Boot: Add Orange Pi Zero Plus2 (H5) build
-Date: Sat, 22 Sep 2018 20:34:37 +0000
-Message-ID: <47187.patch.0501360c21cf@nixpkgs.nixlore.dev>
-In-Reply-To: <47187@nixpkgs.nixlore.dev>
-References: <47187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnuradio: PYTHONPATH and wrapper updates
+Date: Sat, 22 Sep 2018 20:35:29 +0000
+Message-ID: <47188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47187/commits/0501360c21cfb700fe2eff6091ada5bc590de8ff
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47188
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/uboot/default.nix     | 7 +++++++
- pkgs/top-level/all-packages.nix | 1 +
- 2 files changed, 8 insertions(+)
+###### Motivation for this change
+This change is in preparation for upcoming changes to gnuradio. The gnuradio python library must be present after other paths when there is a namespace conflict.
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index be770b634a30..ac77df8d7cd2 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -158,6 +158,13 @@ in rec {
-     filesToInstall = ["u-boot-sunxi-with-spl.bin"];
-   };
- 
-+  ubootOrangePiZeroPlus2H5 = buildUBoot rec {
-+    defconfig = "orangepi_zero_plus2_defconfig";
-+    extraMeta.platforms = ["aarch64-linux"];
-+    BL31 = "${armTrustedFirmwareAllwinner}/bl31.bin";
-+    filesToInstall = ["u-boot-sunxi-with-spl.bin"];
-+  };
-+
-   ubootPcduino3Nano = buildUBoot rec {
-     defconfig = "Linksprite_pcDuino3_Nano_defconfig";
-     extraMeta.platforms = ["armv7l-linux"];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 32af34bf70b0..881d66558b60 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14738,6 +14738,7 @@ with pkgs;
-     ubootNovena
-     ubootOdroidXU3
-     ubootOrangePiPc
-+    ubootOrangePiZeroPlus2H5
-     ubootPcduino3Nano
-     ubootPine64
-     ubootQemuAarch64
+I will soon add a "master" or "unstable" version for the 3.8 tech-preview soon (https://github.com/gnuradio/gnuradio/releases/tag/3.8tech-preview).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47188
+base-commit: de0612c46cf17a368e92eaac91fd94affbe36488
