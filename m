@@ -1,27 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gsconnect: init at 20
-Date: Sat, 22 Sep 2018 18:19:16 +0000
-Message-ID: <47059.rc219678791@nixpkgs.nixlore.dev>
-In-Reply-To: <47059.rc219677161@nixpkgs.nixlore.dev>
-References: <47059@nixpkgs.nixlore.dev> <47059.rc219677161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: Refactor so we can upgrade PHP per platform
+Date: Sat, 22 Sep 2018 18:19:18 +0000
+Message-ID: <47162.c423763367@nixpkgs.nixlore.dev>
+In-Reply-To: <47162@nixpkgs.nixlore.dev>
+References: <47162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47059#discussion_r219678791
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47162#issuecomment-423763367
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix b/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +    sha256 = "070i8cyc4xi44j7pcdggpnhppchysmdj6i59vcnpy27rgkpgdwx6";
-> +  };
-> +
-> +  patches = [
-> +    (substituteAll {
-> +      src = ./fix-paths.patch;
-> +      inherit sshfs openssl which;
-> +      python3 = python3.withPackages [ python3.pkgs.pygobject3 ];
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47162&attempt_id=fb5417e4-294d-4c4f-8369-74d4a3a3a106)
 
-Should be `python3.withPackages (pkgs: [ python3.pkgs.pygobject3 ])` but it is still broken until we fix it as described above.
+Attempted: php
+
+Partial log (click to expand)
+```
+/nix/store/0ym4zzr74b3pygkkyvpd3yzm089kzvz0-php-7.2.10
+```
