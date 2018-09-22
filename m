@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud module: init
-Date: Sat, 22 Sep 2018 11:03:31 +0000
-Message-ID: <47159.c423736284@nixpkgs.nixlore.dev>
-In-Reply-To: <47159@nixpkgs.nixlore.dev>
-References: <47159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests/installer: prevent race between parted and udev
+Date: Sat, 22 Sep 2018 11:04:03 +0000
+Message-ID: <47155.c423736307@nixpkgs.nixlore.dev>
+In-Reply-To: <47155@nixpkgs.nixlore.dev>
+References: <47155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47159#issuecomment-423736284
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47155#issuecomment-423736307
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47159&attempt_id=77bf55b7-4327-4fe7-96d8-679aab763b68)
-
-The following builds were skipped because they don't evaluate on aarch64-linux: tests.nextcloud
-
-Partial log (click to expand)
-```
-while evaluating the attribute 'isDefined' at /var/lib/gc-of-borg/nix-test-rs-23/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-23/lib/modules.nix:374:5:
-while evaluating the attribute 'values' at /var/lib/gc-of-borg/nix-test-rs-23/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-23/lib/modules.nix:362:9:
-while evaluating the attribute 'values' at /var/lib/gc-of-borg/nix-test-rs-23/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-23/lib/modules.nix:458:7:
-while evaluating anonymous function at /var/lib/gc-of-borg/nix-test-rs-23/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-23/lib/modules.nix:348:28, called from /var/lib/gc-of-borg/nix-test-rs-23/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-23/lib/modules.nix:348:17:
-while evaluating 'dischargeProperties' at /var/lib/gc-of-borg/nix-test-rs-23/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-23/lib/modules.nix:416:25, called from /var/lib/gc-of-borg/nix-test-rs-23/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-23/lib/modules.nix:349:62:
-while evaluating the attribute 'value' at /var/lib/gc-of-borg/nix-test-rs-23/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-23/lib/modules.nix:232:58:
-while evaluating the attribute 'config.script' at /var/lib/gc-of-borg/nix-test-rs-23/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-23/nixos/modules/services/web-apps/nextcloud.nix:255:11:
-while evaluating the attribute 'text' of the derivation 'nextcloud-autoconfig.php' at /var/lib/gc-of-borg/nix-test-rs-23/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-23/pkgs/stdenv/generic/make-derivation.nix:177:11:
-cannot coerce null to a string, at /var/lib/gc-of-borg/nix-test-rs-23/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-23/nixos/modules/services/web-apps/nextcloud.nix:236:20
-
-```
+Example data point: In the [latest 18.09 Hydra eval](https://hydra.nixos.org/build/81815038#tabs-constituents) there are 5 installer test failures blocking the channel, and all of them show the kind of error addressed by this PR. So these changes can really improve things.
