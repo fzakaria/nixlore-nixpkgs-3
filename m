@@ -1,20 +1,17 @@
 From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] crystal: 0.26.1 and introduce 0.25.1
-Date: Sat, 22 Sep 2018 13:37:07 +0000
-Message-ID: <47166.rc219671910@nixpkgs.nixlore.dev>
-In-Reply-To: <47166.patch.b7efce77d0fc@nixpkgs.nixlore.dev>
-References: <47166@nixpkgs.nixlore.dev> <47166.patch.b7efce77d0fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsyslogd: fix broken module
+Date: Sat, 22 Sep 2018 13:48:19 +0000
+Message-ID: <47134.c423745480@nixpkgs.nixlore.dev>
+In-Reply-To: <47134@nixpkgs.nixlore.dev>
+References: <47134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47166#discussion_r219671910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47134#issuecomment-423745480
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/shards/default.nix b/pkgs/development/tools/build-managers/shards/default.nix
-> @@ -1,28 +1,33 @@
-> -{ stdenv, fetchurl, crystal, libyaml, which }:
-> +{ stdenv, fetchFromGitHub, crystal, libyaml, which }:
+This PR appears to make it impossible to run rsyslogd without forwarding everything from journald to rsyslogd. It this really the desired behaviour?
 
-pcre missing here
+I also thought ForwardToSyslog had been off by default several years, iirc. Am I mistaken?
