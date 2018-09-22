@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua: 5.2.3 -> 5.2.4
-Date: Sat, 22 Sep 2018 16:35:38 +0000
-Message-ID: <47126.c423756465@nixpkgs.nixlore.dev>
-In-Reply-To: <47126@nixpkgs.nixlore.dev>
-References: <47126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [WIP] spotifyd: init at 0.2.2
+Date: Sat, 22 Sep 2018 16:40:28 +0000
+Message-ID: <47172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47126#issuecomment-423756465
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47172
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47126&attempt_id=46d3f70d-c6f1-4eec-a00b-4e0841dd7f19)
+###### Motivation for this change
 
-Attempted: lua
+Spotifyd is a daemon for Spotify. It is especially useful for headless servers that need to be able to play songs from Spotify.
 
-Partial log (click to expand)
-```
-cd src && cp -d liblua.5.2.4.dylib /nix/store/jn4cqfhqikdk0p71ickylaym2z60gc7h-lua-5.2.4/lib
-cd doc && cp -d lua.1 luac.1 /nix/store/jn4cqfhqikdk0p71ickylaym2z60gc7h-lua-5.2.4/share/man/man1
-ln -s -f liblua.5.2.4.dylib /nix/store/jn4cqfhqikdk0p71ickylaym2z60gc7h-lua-5.2.4/lib/liblua.5.2.dylib
-ln -s -f liblua.5.2.dylib /nix/store/jn4cqfhqikdk0p71ickylaym2z60gc7h-lua-5.2.4/lib/liblua.dylib
-post-installation fixup
-gzipping man pages under /nix/store/jn4cqfhqikdk0p71ickylaym2z60gc7h-lua-5.2.4/share/man/
-strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/jn4cqfhqikdk0p71ickylaym2z60gc7h-lua-5.2.4/lib  /nix/store/jn4cqfhqikdk0p71ickylaym2z60gc7h-lua-5.2.4/bin
-patching script interpreter paths in /nix/store/jn4cqfhqikdk0p71ickylaym2z60gc7h-lua-5.2.4
-/nix/store/jn4cqfhqikdk0p71ickylaym2z60gc7h-lua-5.2.4
-```
+This PR includes a basic implementation for a spotifyd module.
+
+This PR is WIP because the package was not able to build. This problem is related to https://github.com/NixOS/nixpkgs/issues/30742.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47172
+base-commit: aefb40b671d76964623005cf11a4b251c1267c14
