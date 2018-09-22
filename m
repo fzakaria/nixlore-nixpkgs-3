@@ -1,33 +1,34 @@
-From: "Alexander V. Nikolaev" <avn@avnik.info>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glfw: hardwire path to libGL.so.1
-Date: Sat, 22 Sep 2018 17:31:35 +0000
-Message-ID: <47175.patch.f664181ef259@nixpkgs.nixlore.dev>
-In-Reply-To: <47175@nixpkgs.nixlore.dev>
-References: <47175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnuradio-limesdr: init at 1.0.0-RC
+Date: Sat, 22 Sep 2018 17:31:57 +0000
+Message-ID: <47176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47175/commits/f664181ef2594f35936073b349ec2a21c14c1757
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47176
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/glfw/3.x.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
+This gnuradio module adds source and sink blocks for LimeSDR devices.
 
-diff --git a/pkgs/development/libraries/glfw/3.x.nix b/pkgs/development/libraries/glfw/3.x.nix
-index 8d4d4d10038a..73e2ca3e76dc 100644
---- a/pkgs/development/libraries/glfw/3.x.nix
-+++ b/pkgs/development/libraries/glfw/3.x.nix
-@@ -25,6 +25,10 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
- 
-+  preConfigure  = lib.optional (!stdenv.isDarwin) ''
-+    substituteInPlace src/glx_context.c --replace "libGL.so.1" "${lib.getLib libGL}/lib/libGL.so.1"
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "Multi-platform library for creating OpenGL contexts and managing input, including keyboard, mouse, joystick and time";
-     homepage = http://www.glfw.org/;
+###### Things done
+Tested with a LimeSDR-mini
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47176
+base-commit: bd13ef5944a01f02006bcd4caafaaeba6a52d323
