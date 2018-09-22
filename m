@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wesnoth: 1.14.4 -> 1.14.5
-Date: Sat, 22 Sep 2018 13:59:15 +0000
-Message-ID: <46935.c423746104@nixpkgs.nixlore.dev>
-In-Reply-To: <46935@nixpkgs.nixlore.dev>
-References: <46935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] factorio: download using token, not password
+Date: Sat, 22 Sep 2018 14:04:41 +0000
+Message-ID: <46586.c423746461@nixpkgs.nixlore.dev>
+In-Reply-To: <46586@nixpkgs.nixlore.dev>
+References: <46586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46935#issuecomment-423746104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46586#issuecomment-423746461
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you
+Is this ready?
