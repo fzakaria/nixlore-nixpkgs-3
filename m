@@ -1,15 +1,17 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] factorio: download using token, not password
-Date: Sat, 22 Sep 2018 18:29:53 +0000
-Message-ID: <46586.c423763987@nixpkgs.nixlore.dev>
-In-Reply-To: <46586@nixpkgs.nixlore.dev>
-References: <46586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgtap: 0.98.0 -> 0.99.0
+Date: Sat, 22 Sep 2018 18:34:05 +0000
+Message-ID: <46980.r157918477@nixpkgs.nixlore.dev>
+In-Reply-To: <46980@nixpkgs.nixlore.dev>
+References: <46980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46586#issuecomment-423763987
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46980#pullrequestreview-157918477
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes.
+Approved.
+
+Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>
