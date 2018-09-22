@@ -1,17 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] trezord: 2.0.12 -> 2.0.19 and nixos/trezord: revised and updated udev rules
-Date: Sat, 22 Sep 2018 12:37:41 +0000
-Message-ID: <46658.c423741253@nixpkgs.nixlore.dev>
-In-Reply-To: <46658@nixpkgs.nixlore.dev>
-References: <46658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_rpi: add support for 64-bit Raspberry Pi 3
+Date: Sat, 22 Sep 2018 13:03:35 +0000
+Message-ID: <46653.c423742722@nixpkgs.nixlore.dev>
+In-Reply-To: <46653@nixpkgs.nixlore.dev>
+References: <46653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46658#issuecomment-423741253
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46653#issuecomment-423742722
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@1000101 Can you give a short description of the purpose of the changes to the udev rules? I'm no udev expert, so it's not obvious to me what's going on.
-
-I'll be happy to merge after this, if it's tested and working. :)
+@lopsided98 thank you for the advice. following that I am getting the raspberry pi firmware on boot but it doesnt seem to boot the linuxPackages_latest kernel or the rpi one when using aarch64. not sure why yet it just hangs on the rainbow screen.
