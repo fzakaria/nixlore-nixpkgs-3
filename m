@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sign bootloader to make it compatible with UEFI secure boot?
-Date: Mon, 10 Sep 2018 03:38:20 +0000
-Message-ID: <42127.c419778389@nixpkgs.nixlore.dev>
-In-Reply-To: <42127@nixpkgs.nixlore.dev>
-References: <42127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] init targetcli and dependencies for lio iscsi target management
+Date: Sat, 22 Sep 2018 16:03:09 +0000
+Message-ID: <42543.c423754175@nixpkgs.nixlore.dev>
+In-Reply-To: <42543@nixpkgs.nixlore.dev>
+References: <42543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42127#issuecomment-419778389
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42543#issuecomment-423754175
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be possible to sign files during activation, rather than during build? The problem, I suppose, would be that the activation script then depends on a signing key existing unencrypted on your file system, which is both impure and insecure. We can't have the activation script prompt the user for a decryption password, can we?
+@FRidh What is the state of this? It seems like all points were resolved.
