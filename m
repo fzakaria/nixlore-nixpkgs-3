@@ -1,17 +1,22 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "mbode" <mbode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hylafaxplus: 5.6.0 -> 5.6.1
-Date: Sat, 22 Sep 2018 07:20:50 +0000
-Message-ID: <47045.c423723472@nixpkgs.nixlore.dev>
-In-Reply-To: <47045@nixpkgs.nixlore.dev>
-References: <47045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doitlive: 3.0.3 -> 4.0.1
+Date: Sat, 22 Sep 2018 07:54:29 +0000
+Message-ID: <46668.rc219664724@nixpkgs.nixlore.dev>
+In-Reply-To: <46668.rc217895705@nixpkgs.nixlore.dev>
+References: <46668@nixpkgs.nixlore.dev> <46668.rc217895705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47045#issuecomment-423723472
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46668#discussion_r219664724
+X-GitHub-Login: mbode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I built and tested with current channel `nixos-unstable`: I successfully sent and received a fax. I approve merging it with master.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -554,6 +554,8 @@ in {
+>  
+>    serversyncstorage = callPackage ../development/python-modules/serversyncstorage {};
+>  
+> +  shellingham = callPackage ../development/python-modules/shellingham {};
 
-Thanks @r-ryantm for this (semi)automatic reminder and tests!
+done, also disabled the failing python2 build
