@@ -1,17 +1,19 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgtap: 0.98.0 -> 0.99.0
-Date: Sat, 22 Sep 2018 18:34:05 +0000
-Message-ID: <46980.r157918477@nixpkgs.nixlore.dev>
-In-Reply-To: <46980@nixpkgs.nixlore.dev>
-References: <46980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_rpi: add support for 64-bit Raspberry Pi 3
+Date: Sat, 22 Sep 2018 18:46:35 +0000
+Message-ID: <46653.c423764997@nixpkgs.nixlore.dev>
+In-Reply-To: <46653@nixpkgs.nixlore.dev>
+References: <46653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46980#pullrequestreview-157918477
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46653#issuecomment-423764997
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>
+I just looked at my config and remembered that I had to add:
+```
+initramfs initrd followkernel
+```
+to `config.txt` to get it to boot. Once you get it booted, you can that line to `boot.loader.raspberryPi.firmwareConfig`.
