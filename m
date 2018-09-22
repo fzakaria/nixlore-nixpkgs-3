@@ -1,27 +1,26 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cryus-sasl: cleanup, fix w/musl (although not at all musl-specific)
-Date: Sat, 22 Sep 2018 05:45:38 +0000
-Message-ID: <47129.rc219662403@nixpkgs.nixlore.dev>
-In-Reply-To: <47129.rc219662397@nixpkgs.nixlore.dev>
-References: <47129@nixpkgs.nixlore.dev> <47129.rc219662397@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 47 (master)
+Date: Sat, 22 Sep 2018 06:01:48 +0000
+Message-ID: <47121.c423719517@nixpkgs.nixlore.dev>
+In-Reply-To: <47121@nixpkgs.nixlore.dev>
+References: <47121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47129#discussion_r219662403
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47121#issuecomment-423719517
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/cyrus-sasl/default.nix b/pkgs/development/libraries/cyrus-sasl/default.nix
-> @@ -36,15 +36,15 @@ stdenv.mkDerivation rec {
-> [...]
-> -    configureFlagsArray=( --with-plugindir=$out/lib/sasl2
-> -                          --with-saslauthd=/run/saslauthd
-> -                          --enable-login
-> -                        )
-> -  '';
-> +  # Avoid triggering regenerating using broken autoconf/libtool bits.
-> +  # (many distributions carry patches to remove/replace, but this works for now)
-> +  dontUpdateAutotoolsGnuConfigScripts = true;
+Some initial investigations:
 
-Maybe set it to null if not musl.
+`CVE-2018-12900` (libtiff) is marked as "no upstream fix yet" in [Ubuntu's tracker](https://people.canonical.com/~ubuntu-security/cve/2018/CVE-2018-12900.html).
+
+`CVE-2018-14423` (openjpeg) was reported [on July 16th](https://github.com/uclouvain/openjpeg/issues/1123) but appears to not have a fix yet (unmerged PR is [here](https://github.com/uclouvain/openjpeg/pull/1139)).
+
+`CVE-2018-1121` (procps) - "As of 2018-09-12 no upstream fix is available" from [here](https://people.canonical.com/~ubuntu-security/cve/2018/CVE-2018-1121.html).
+
+`CVE-2018-14345` (sddm) - #43978 
+
+`CVE-2018-13410` (zip) - This appears to be disputed:
+> NOTE: it is unclear whether there are realistic scenarios in which an untrusted party controls the -TT value, given that the entire purpose of -TT is execution of arbitrary commands.
