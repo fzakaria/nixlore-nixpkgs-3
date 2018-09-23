@@ -1,46 +1,35 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: containers-restart_networking test fails
-Date: Sun, 23 Sep 2018 10:54:53 +0000
-Message-ID: <47210.c423807935@nixpkgs.nixlore.dev>
-In-Reply-To: <47210@nixpkgs.nixlore.dev>
-References: <47210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openvpn plugins: use absolute paths to configuration gui
+Date: Sun, 23 Sep 2018 10:59:31 +0000
+Message-ID: <47212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47210#issuecomment-423807935
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47212
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-During reconfiguration the `br0` bridge interface is destroyed and then recreated with the same name but a new interface id (while the container network namespace is unchanged):
+###### Motivation for this change
+This is based on the suggestion of @jtojnar here https://github.com/NixOS/nixpkgs/pull/46901#issuecomment-422934494
 
-Initial:
-```
-client# 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
-client#     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
-client# 2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
-client#     link/ether 52:54:00:12:34:56 brd ff:ff:ff:ff:ff:ff
-client# 3: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
-client#     link/ether 52:54:00:12:01:01 brd ff:ff:ff:ff:ff:ff
-client# 4: br0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
-client#     link/ether b6:40:cc:8b:3b:25 brd ff:ff:ff:ff:ff:ff
-client# 5: vb-webserver@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br0 state UP mode DEFAULT group default qlen 1000
-client#     link/ether b6:40:cc:8b:3b:25 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+This should fix all network manager plugins; I have tested openvpn iodine and vpnc.
 
-```
-After switching config:
-```
+###### Things done
 
-client# 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
-client#     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
-client# 2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
-client#     link/ether 52:54:00:12:34:56 brd ff:ff:ff:ff:ff:ff
-client# 3: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast master br0 state UP mode DEFAULT group default
-qlen 1000
-client#     link/ether 52:54:00:12:01:01 brd ff:ff:ff:ff:ff:ff
-client# 5: vb-webserver@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
-client#     link/ether b6:40:cc:8b:3b:25 brd ff:ff:ff:ff:ff:ff link-netnsid 0
-client# 6: br0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
-client#     link/ether 52:54:00:12:01:01 brd ff:ff:ff:ff:ff:ff
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47212
+base-commit: d9f7d27ef54188158311fb787c273afd7d8e5f12
