@@ -1,33 +1,19 @@
-From: "Andrew Dunham" <andrew@du.nham.ca>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.flask_assets: fix tests
-Date: Sun, 23 Sep 2018 04:13:27 +0000
-Message-ID: <47203.patch.c01e73252aa6@nixpkgs.nixlore.dev>
-In-Reply-To: <47203@nixpkgs.nixlore.dev>
-References: <47203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: make firefox the default browser
+Date: Sun, 23 Sep 2018 04:35:46 +0000
+Message-ID: <47204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47203/commits/c01e73252aa64f52d4fb06fe4769b5b0953074e0
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47204
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flask-assets/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Without this, the graphical installer has no way to open the manual. You can fix it yourself by installing any HTML browser but this might be unfamiliar to users new to NixOS and without any other way to open the manual. The downside is that it increases sizes for the graphical installer and VirtualBox appliance.
 
-diff --git a/pkgs/development/python-modules/flask-assets/default.nix b/pkgs/development/python-modules/flask-assets/default.nix
-index 7f3b6367b6ee..a8e454f4a2cc 100644
---- a/pkgs/development/python-modules/flask-assets/default.nix
-+++ b/pkgs/development/python-modules/flask-assets/default.nix
-@@ -9,6 +9,10 @@ buildPythonPackage rec {
-     sha256 = "0ivqsihk994rxw58vdgzrx4d77d7lpzjm4qxb38hjdgvi5xm4cb0";
-   };
- 
-+  patchPhase = ''
-+    substituteInPlace tests/test_integration.py --replace 'static_path=' 'static_url_path='
-+  '';
-+
-   propagatedBuildInputs = [ flask webassets flask_script nose ];
- 
-   meta = with lib; {
+Fixes #46537
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47204
+base-commit: bd13ef5944a01f02006bcd4caafaaeba6a52d323
