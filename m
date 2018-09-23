@@ -1,17 +1,34 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pvgoran" <pvgoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gsconnect: init at 20
-Date: Sun, 23 Sep 2018 14:51:29 +0000
-Message-ID: <47059.c423822105@nixpkgs.nixlore.dev>
-In-Reply-To: <47059@nixpkgs.nixlore.dev>
-References: <47059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tomcat: add aliases sub-option for virtual hosts
+Date: Sun, 23 Sep 2018 14:51:35 +0000
+Message-ID: <47224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47059#issuecomment-423822105
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47224
+X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Caribou was missing as well, I added it.
+###### Motivation for this change
 
-Also reported some errors: https://github.com/andyholmes/gnome-shell-extension-gsconnect/issues/202
+Specifying aliases is an essential part of the virtual host feature.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47224
+base-commit: 4445414073205b5e282e570abbc0931ccacece60
