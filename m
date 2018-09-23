@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez-alsa: init at 1.3.1
-Date: Sun, 23 Sep 2018 21:13:48 +0000
-Message-ID: <47236.c423848394@nixpkgs.nixlore.dev>
-In-Reply-To: <47236@nixpkgs.nixlore.dev>
-References: <47236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] valgrind: enable debug info
+Date: Sun, 23 Sep 2018 21:22:38 +0000
+Message-ID: <47251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47236#issuecomment-423848394
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47251
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47236&attempt_id=da31e491-1711-45a9-b0dc-ba8f24ca2c7c)
+###### Motivation for this change
 
-Attempted: bluez-alsa
+At least on ARM, valgrind produces no stack trace unless debug info is available for its own libraries.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/m92x49mcy2b112lxgw5mx0s1qp3753mg-bluez-alsa-1.3.1/bin/bluealsa-rfcomm
-shrinking /nix/store/m92x49mcy2b112lxgw5mx0s1qp3753mg-bluez-alsa-1.3.1/bin/bluealsa-aplay
-shrinking /nix/store/m92x49mcy2b112lxgw5mx0s1qp3753mg-bluez-alsa-1.3.1/bin/bluealsa
-shrinking /nix/store/m92x49mcy2b112lxgw5mx0s1qp3753mg-bluez-alsa-1.3.1/lib/alsa-lib/libasound_module_pcm_bluealsa.so
-shrinking /nix/store/m92x49mcy2b112lxgw5mx0s1qp3753mg-bluez-alsa-1.3.1/lib/alsa-lib/libasound_module_ctl_bluealsa.so
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/m92x49mcy2b112lxgw5mx0s1qp3753mg-bluez-alsa-1.3.1/lib  /nix/store/m92x49mcy2b112lxgw5mx0s1qp3753mg-bluez-alsa-1.3.1/bin
-patching script interpreter paths in /nix/store/m92x49mcy2b112lxgw5mx0s1qp3753mg-bluez-alsa-1.3.1
-checking for references to /build in /nix/store/m92x49mcy2b112lxgw5mx0s1qp3753mg-bluez-alsa-1.3.1...
-/nix/store/m92x49mcy2b112lxgw5mx0s1qp3753mg-bluez-alsa-1.3.1
-```
+Also, anyone who tries to use valgrind on NixOS should be aware that the option `--extra-debuginfo-path` does not work with `.build-id` debug files like NixOS uses, so until that is fixed, the only way to use valgrind on NixOS is to symlink the debug info directory to `/usr/lib/debug`
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47251
+base-commit: 193d248569f2f6aa2667e9f5319328bf5a61e137
