@@ -1,36 +1,46 @@
-From: "Boris Babic" <boris.ivan.babic@gmail.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.pre-commit: 1.11.0 -> 1.11.1
-Date: Sun, 23 Sep 2018 10:48:05 +0000
-Message-ID: <47211.patch.47f8d6f5a20d@nixpkgs.nixlore.dev>
-In-Reply-To: <47211@nixpkgs.nixlore.dev>
-References: <47211@nixpkgs.nixlore.dev>
+Subject: Re: containers-restart_networking test fails
+Date: Sun, 23 Sep 2018 10:54:53 +0000
+Message-ID: <47210.c423807935@nixpkgs.nixlore.dev>
+In-Reply-To: <47210@nixpkgs.nixlore.dev>
+References: <47210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47211/commits/47f8d6f5a20de77a0535d18aceb20236f57767c7
-X-GitHub-Login: borisbabic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47210#issuecomment-423807935
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/pre-commit/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+During reconfiguration the `br0` bridge interface is destroyed and then recreated with the same name but a new interface id (while the container network namespace is unchanged):
 
-diff --git a/pkgs/applications/version-management/git-and-tools/pre-commit/default.nix b/pkgs/applications/version-management/git-and-tools/pre-commit/default.nix
-index bc36a8879f4d..331b020d8ca7 100644
---- a/pkgs/applications/version-management/git-and-tools/pre-commit/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/pre-commit/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, python3Packages }:
- with python3Packages; buildPythonApplication rec {
-   pname = "pre_commit";
--  version = "1.11.0";
-+  version = "1.11.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "03nxkma8qp5j2bg6ailclnyqfhakp8r8d1mn6zcnjw0ac5r9imc8";
-+    sha256 = "1kjrq8z78b6aqhyyw07dlwf6cqls88kik6f5l07hs71fj5ddvs9w";
-   };
- 
-   propagatedBuildInputs = [
+Initial:
+```
+client# 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+client#     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+client# 2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
+client#     link/ether 52:54:00:12:34:56 brd ff:ff:ff:ff:ff:ff
+client# 3: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
+client#     link/ether 52:54:00:12:01:01 brd ff:ff:ff:ff:ff:ff
+client# 4: br0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+client#     link/ether b6:40:cc:8b:3b:25 brd ff:ff:ff:ff:ff:ff
+client# 5: vb-webserver@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br0 state UP mode DEFAULT group default qlen 1000
+client#     link/ether b6:40:cc:8b:3b:25 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+
+```
+After switching config:
+```
+
+client# 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+client#     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+client# 2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
+client#     link/ether 52:54:00:12:34:56 brd ff:ff:ff:ff:ff:ff
+client# 3: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast master br0 state UP mode DEFAULT group default
+qlen 1000
+client#     link/ether 52:54:00:12:01:01 brd ff:ff:ff:ff:ff:ff
+client# 5: vb-webserver@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+client#     link/ether b6:40:cc:8b:3b:25 brd ff:ff:ff:ff:ff:ff link-netnsid 0
+client# 6: br0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+client#     link/ether 52:54:00:12:01:01 brd ff:ff:ff:ff:ff:ff
+
+```
