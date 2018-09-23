@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] graphviz: fix CVE-2018-10196
-Date: Sun, 23 Sep 2018 18:47:08 +0000
-Message-ID: <47229.c423838288@nixpkgs.nixlore.dev>
+Date: Sun, 23 Sep 2018 18:47:45 +0000
+Message-ID: <47229.c423838328@nixpkgs.nixlore.dev>
 In-Reply-To: <47229@nixpkgs.nixlore.dev>
 References: <47229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47229#issuecomment-423838288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47229#issuecomment-423838328
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47229&attempt_id=b0fed75c-199e-4d8c-a664-b3b8ff4e1afe)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47229&attempt_id=23c7cf8c-1bd3-4f4c-93c7-7266c5d40ef7)
 
 Attempted: graphviz
 
 Partial log (click to expand)
 ```
-building of '/nix/store/5z9al7m2dpbhhx8gai5hs5hwcqjdv2b3-mesa-noglu-18.1.8.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/90q0dfhlwm0d7zinhmbgmg5r2wa93632-libGL-1.0.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/7a8a8xnvbfzbvzbsiaisnargiqgbxmyf-cairo-1.15.12.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/x6kpfbpcc7kabimrdwg8bqg7is7dj0z2-libdevil-1.7.8.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/0gybd7zp2dizp412hymzy2fwvffpm6md-absolute_gir_path.patch.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/nv3z4mmspq3h511kbs4svcb1718dbvc5-harfbuzz-1.8.8.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/rh09mzmc1sj7092kz2hfxmc36ixja0qz-gobject-introspection-1.56.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/5bl22sj0b01jnr859940a6w21vp83cjw-pango-1.42.4.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/98n4d5w2hgk64jhc64jhb3naqn5vym5g-graphviz-2.40.1.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/98n4d5w2hgk64jhc64jhb3naqn5vym5g-graphviz-2.40.1.drv' failed
+gzipping man pages under /nix/store/mm58zwigx3crn0rlllnm5yzclm7k3pyz-graphviz-2.40.1/share/man/
+strip is /nix/store/842p712rvbhidp5bzvd5q9dkjpxrnhid-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/mm58zwigx3crn0rlllnm5yzclm7k3pyz-graphviz-2.40.1/lib  /nix/store/mm58zwigx3crn0rlllnm5yzclm7k3pyz-graphviz-2.40.1/bin
+patching script interpreter paths in /nix/store/mm58zwigx3crn0rlllnm5yzclm7k3pyz-graphviz-2.40.1
+/nix/store/mm58zwigx3crn0rlllnm5yzclm7k3pyz-graphviz-2.40.1/bin/gvmap.sh: interpreter directive changed from "/bin/sh" to "/nix/store/1lgzhz3pk4g6219lrbjhh9bsrkz5cp83-bash-4.4-p23/bin/sh"
+/nix/store/mm58zwigx3crn0rlllnm5yzclm7k3pyz-graphviz-2.40.1/bin/dotty: interpreter directive changed from "/bin/sh" to "/nix/store/1lgzhz3pk4g6219lrbjhh9bsrkz5cp83-bash-4.4-p23/bin/sh"
+/nix/store/mm58zwigx3crn0rlllnm5yzclm7k3pyz-graphviz-2.40.1/bin/lneato: interpreter directive changed from "/bin/sh" to "/nix/store/1lgzhz3pk4g6219lrbjhh9bsrkz5cp83-bash-4.4-p23/bin/sh"
+/nix/store/mm58zwigx3crn0rlllnm5yzclm7k3pyz-graphviz-2.40.1/bin/vimdot: interpreter directive changed from "/bin/sh" to "/nix/store/1lgzhz3pk4g6219lrbjhh9bsrkz5cp83-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/mm58zwigx3crn0rlllnm5yzclm7k3pyz-graphviz-2.40.1...
+/nix/store/mm58zwigx3crn0rlllnm5yzclm7k3pyz-graphviz-2.40.1
 ```
