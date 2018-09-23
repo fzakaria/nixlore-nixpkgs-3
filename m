@@ -1,27 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: remove legacy additional-nix-code
-Date: Sun, 23 Sep 2018 14:26:58 +0000
-Message-ID: <47221.c423820494@nixpkgs.nixlore.dev>
-In-Reply-To: <47221@nixpkgs.nixlore.dev>
-References: <47221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] autoPatchelfHook: do not patch statically linked files
+Date: Sun, 23 Sep 2018 14:28:07 +0000
+Message-ID: <47222.c423820565@nixpkgs.nixlore.dev>
+In-Reply-To: <47222@nixpkgs.nixlore.dev>
+References: <47222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47221#issuecomment-423820494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47222#issuecomment-423820565
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47221&attempt_id=58dd4604-17e1-434b-bd64-65365822b0e8)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47222&attempt_id=fa7a5c2d-260d-4016-8d69-851bd6eee2d6)
 
-Attempted: vim
+Attempted: autoPatchelfHook
 
 Partial log (click to expand)
 ```
-these paths will be fetched (6.73 MiB download, 33.65 MiB unpacked):
-  /nix/store/b2s98k8rrhiivrk27wp9v535cm4sba4i-vim-8.1.0348
-  /nix/store/vlanzrrh4c1isxqknq93lypwr62pj14m-ncurses-6.1
-copying path '/nix/store/vlanzrrh4c1isxqknq93lypwr62pj14m-ncurses-6.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/b2s98k8rrhiivrk27wp9v535cm4sba4i-vim-8.1.0348' from 'https://cache.nixos.org'...
-/nix/store/b2s98k8rrhiivrk27wp9v535cm4sba4i-vim-8.1.0348
+  /nix/store/j6migyd1qv56z6mspvbskwjx96yaqfa6-coreutils-8.29
+  /nix/store/nghz9s7syj5hjflq9fk0r6480sh18h04-findutils-4.6.0
+  /nix/store/vhyv19xv3lzs9sdd8ss81fx05bq96zv0-stdenv-linux
+copying path '/nix/store/bkzcra2m4fn9y0jjhlzb2s66b97rjf32-file-5.34' from 'https://cache.nixos.org'...
+copying path '/nix/store/j6migyd1qv56z6mspvbskwjx96yaqfa6-coreutils-8.29' from 'https://cache.nixos.org'...
+copying path '/nix/store/102z71i6ps917xm39il291dc2dqbj52g-diffutils-3.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/nghz9s7syj5hjflq9fk0r6480sh18h04-findutils-4.6.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/vhyv19xv3lzs9sdd8ss81fx05bq96zv0-stdenv-linux' from 'https://cache.nixos.org'...
+building '/nix/store/sd8kxd0ndkl7cls9cydvgpdgnzvm9b89-auto-patchelf-hook.drv'...
+/nix/store/g8gx227yax0zvz3qb79mqvqfqyf9b6lz-auto-patchelf-hook
 ```
