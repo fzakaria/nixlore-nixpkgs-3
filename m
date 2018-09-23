@@ -1,37 +1,32 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-rebuild does not install the lastes version of a package
-Date: Sun, 23 Sep 2018 12:17:26 +0000
-Message-ID: <47215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bat: 0.7.0 -> 0.7.1
+Date: Sun, 23 Sep 2018 12:23:57 +0000
+Message-ID: <47216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47215
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47216
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+https://github.com/sharkdp/bat/releases/tag/v0.7.1
 
-When I updated the system with `nixos-rebuild switch --update` plasmashell crashed on startup until I reinstalled it with `sudo nix-env -i plasma-workspace`,and the same with powerdevil.
-Said commands updated the above programs from 5.13.0 to 5.13.5
+###### Things done
 
-### Steps to reproduce
-
-1. Update to the lastest version with `sudo nixos-rebuild switch --upgrade`
-2. Restart `plasmashell` and see it crash because of the usual qt versioning hell
-3. Run `sudo nix-env -i plasma-workspace` and see it update from 5.13.0 to 5.13.5
-4. Restart `plasmashell` without any problems
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.71, NixOS, 19.03pre153158.7df10f388da (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1pre6377_954d1f4d`
- - channels(root): `"nixpkgs-19.03pre153158.7df10f388da"`
- - channels(pasquale): `"nixpkgs-19.03pre153158.7df10f388da"`
- - nixpkgs: `/home/pasquale/.nix-defexpr/channels/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/47215
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47216
+base-commit: f799dff21bd70738a0724419752dbb8d9ed3ce6b
