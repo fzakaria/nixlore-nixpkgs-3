@@ -1,31 +1,53 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "abhi18av" <abhi18av@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] crystal: 0.26.1 and introduce 0.25.1
-Date: Sun, 23 Sep 2018 00:41:07 +0000
-Message-ID: <47166.c423783175@nixpkgs.nixlore.dev>
-In-Reply-To: <47166@nixpkgs.nixlore.dev>
-References: <47166@nixpkgs.nixlore.dev>
+Subject: Unable to use the docker daemon
+Date: Sun, 23 Sep 2018 01:46:47 +0000
+Message-ID: <47201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47166#issuecomment-423783175
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47201
+X-GitHub-Login: abhi18av
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47166&attempt_id=5e1535b5-de48-45f1-bf54-57233f2503d2)
+## Issue description
 
-Attempted: crystal, shards
+Here' the output of the `docker pull` command
 
-Partial log (click to expand)
 ```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/5cnm3knpsd9l4mysvghk5b7yfinxvs07-shards-0.8.1
-shrinking /nix/store/5cnm3knpsd9l4mysvghk5b7yfinxvs07-shards-0.8.1/bin/shards
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5cnm3knpsd9l4mysvghk5b7yfinxvs07-shards-0.8.1/bin
-patching script interpreter paths in /nix/store/5cnm3knpsd9l4mysvghk5b7yfinxvs07-shards-0.8.1
-checking for references to /build in /nix/store/5cnm3knpsd9l4mysvghk5b7yfinxvs07-shards-0.8.1...
-/nix/store/4s2hk41s6sl951i7z9m4drwxb33ibzdv-crystal-0.26.1
-/nix/store/5cnm3knpsd9l4mysvghk5b7yfinxvs07-shards-0.8.1
+[root@emilynabhinav:~]# sudo docker pull postgres
+Using default tag: latest
+Warning: failed to get default registry endpoint from daemon (Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?). Using system default: https://index.docker.io/v1/
+Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
+
 ```
+
+And the output of `systemd` command
+
+```
+[root@emilynabhinav:~]# sudo systemctl start docker
+Failed to start docker.service: Unit docker.service not found.
+
+
+```
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+```
+[root@emilynabhinav:~]# nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.48, NixOS, 18.03.132610.49a6964a425 (Impala)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.0.2`
+ - channels(root): `"nixos-18.03.133245.d16a7abceb7, nixpkgs-19.03pre153155.93408aecc4a"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/47201
