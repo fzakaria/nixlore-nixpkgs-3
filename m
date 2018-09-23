@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "clojurians-org" <clojurians-org@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] crystal: 0.26.1 and introduce 0.25.1
-Date: Sun, 23 Sep 2018 00:36:29 +0000
-Message-ID: <47166.c423783032@nixpkgs.nixlore.dev>
-In-Reply-To: <47166@nixpkgs.nixlore.dev>
-References: <47166@nixpkgs.nixlore.dev>
+Subject: how to load postgreSQL plugins without service module
+Date: Sun, 23 Sep 2018 00:39:28 +0000
+Message-ID: <47200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47166#issuecomment-423783032
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47200
+X-GitHub-Login: clojurians-org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47166&attempt_id=8f0903d0-57b4-4c2d-b1a6-730e17226929)
+i have nix-2.0.4 + postgresql-10.4  install on readhat 7 server.
+but the directory /nix/store/zzrphwnp8kzv4s5r4z1nqzn8hbnlsm7b-postgresql-10.4/share/extension/ is read-only filesystem, i can't copy the plugin into it.
 
-The following builds were skipped because they don't evaluate on aarch64-linux: crystal, shards
+i look into the service module solution, it use override to solve it. but i have no root rights, so what's the right way to do it under this situation.
 
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/47200
