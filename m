@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nextcloud module: init
-Date: Sun, 23 Sep 2018 14:21:30 +0000
-Message-ID: <47159.c423820122@nixpkgs.nixlore.dev>
-In-Reply-To: <47159@nixpkgs.nixlore.dev>
-References: <47159@nixpkgs.nixlore.dev>
+Date: Sun, 23 Sep 2018 14:21:35 +0000
+Message-ID: <47159.rc219700475@nixpkgs.nixlore.dev>
+In-Reply-To: <47159.patch.ebd38185c8f5@nixpkgs.nixlore.dev>
+References: <47159@nixpkgs.nixlore.dev> <47159.patch.ebd38185c8f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47159#issuecomment-423820122
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47159#discussion_r219700475
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47159&attempt_id=51551fc7-c126-4a27-a56d-687df299ebd5)
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -0,0 +1,411 @@
+> [...]
+> +            mkdir -p ${cfg.home}/config ${cfg.home}/data ${cfg.home}/store-apps
+> +            ln -sf ${overrideConfig} ${cfg.home}/config/override.config.php
+> +
+> +            # Do not create autoconfig if already installed
+> +            [ -e ${cfg.home}/config/config.php ] && exit 0
+> +
+> +            ln -sf ${autoConfig} ${cfg.home}/config/autoconfig.php
+> +            chown -R nextcloud:nginx ${cfg.home}/config ${cfg.home}/data ${cfg.home}/store-apps
 
-Attempted: tests.nextcloud
+The initial request currently does the whole nextcloud installation. This ran into timeouts:
 
-Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/bpi99khc6zcsrgnlkpys94qj7v2mszan-etc.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/991y23jvs92cwwmkgzbmc7sqvlw4r6wr-stage-1-init.sh.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/r5i8wrm2yzn5irk8n2br1l5zlvvzpjvg-initrd.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/vk9plkimifk8ysnv9126l9qcsl55j6x1-nixos-system-nextcloud-19.03.git.5149f62.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/iyihfnfhcd1dl3mzcl7iv0rdzfhn0c18-closure-info.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/bnipz4685i1r5kbak5nzizsymia57zhf-run-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/p3mdmysdhskwzq6c8l3kz3xyaygzqflm-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/5rirrjjrf4gdhkl91wkl4lsz8cjs4yy2-nixos-test-driver-nextcloud.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/q29rf7gyla6maf6gamr1bmxp8v2f0rvl-vm-test-run-nextcloud.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/q29rf7gyla6maf6gamr1bmxp8v2f0rvl-vm-test-run-nextcloud.drv' failed
+nextcloud# [  140.665158] nginx[690]: 2018/09/23 13:55:18 [error] 691#691: *1 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 192.168.1.1, server: nextcloud, request: "GET /login HTTP/1.1", upstream: "fastcgi://unix:/run/phpfpm/nextcloud", host: "nextcloud"
 ```
+
+It might help to run the [nextcloud installation via nextcloud-occ](https://docs.nextcloud.com/server/14/admin_manual/configuration_server/occ_command.html#command-line-installation) inside this `nextcloud-setup` unit - On the first HTTP request, everything will be setup already.
