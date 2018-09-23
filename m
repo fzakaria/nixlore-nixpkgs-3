@@ -1,22 +1,16 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "clojurians-org" <clojurians-org@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] U-Boot: Add Orange Pi Zero Plus2 (H5) build
-Date: Sun, 23 Sep 2018 02:50:04 +0000
-Message-ID: <47187.rc219686908@nixpkgs.nixlore.dev>
-In-Reply-To: <47187.rc219686613@nixpkgs.nixlore.dev>
-References: <47187@nixpkgs.nixlore.dev> <47187.rc219686613@nixpkgs.nixlore.dev>
+Subject: Re: how to load postgreSQL plugins without service module
+Date: Sun, 23 Sep 2018 02:58:12 +0000
+Message-ID: <47200.c423788098@nixpkgs.nixlore.dev>
+In-Reply-To: <47200@nixpkgs.nixlore.dev>
+References: <47200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47187#discussion_r219686908
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47200#issuecomment-423788098
+X-GitHub-Login: clojurians-org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14751,6 +14751,7 @@ with pkgs;
->      ubootSopine
->      ubootUtilite
->      ubootWandboard
-> +    ubootOrangePiZeroPlus2H5
-
-Fixed, according to the alphabetical order of Z coming after P.
+it seems i can build a postgresqlAnPlugins package, then copy postgres package and extension into it?
+how can i implement in stdenv.mkDerivation? can someone offer me an example?
