@@ -1,31 +1,40 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud module: init
-Date: Sun, 23 Sep 2018 16:40:18 +0000
-Message-ID: <47159.rc219704250@nixpkgs.nixlore.dev>
-In-Reply-To: <47159.rc219700304@nixpkgs.nixlore.dev>
-References: <47159@nixpkgs.nixlore.dev> <47159.rc219700304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Remove dead code from stdenv check-meta license logic
+Date: Sun, 23 Sep 2018 16:49:42 +0000
+Message-ID: <47230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47159#discussion_r219704250
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47230
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -0,0 +1,411 @@
-> [...]
-> +        "opcache.enable_cli" = "1";
-> +        "opcache.interned_strings_buffer" = "8";
-> +        "opcache.max_accelerated_files" = "10000";
-> +        "opcache.memory_consumption" = "128";
-> +        "opcache.revalidate_freq" = "1";
-> +        "opcache.fast_shutdown" = "1";
-> +        "openssl.cafile" = "/etc/ssl/certs/ca-certificates.crt";
-> +        "sendmail_path" = "/var/setuid-wrappers/sendmail -t -i";
+The `unfree` and `unfreeRedistributable` licenses both have `free = false`,
+which will trigger the first portion of logic. This removes dead code to
+simplify the logic.
 
-turns out, this is already set in `nixos/modules/services/web-servers/phpfpm/default.nix`, and support for `mail()` was dropped in the upstream mail library used by nextcloud anyhow - so no need to set it here.
+As a follow-up, I plan to add an attribute `redistributable = [true|false]`,
+which can be used by Hydra to determine whether a given package with a given
+license can be included in the channel.
 
-This leaves only `smtp` (connecting to an smtp server) and `sendmail` (nextcloud discovering and calling the `sendmail` binary on it's own) mail sending methods around.
+###### Motivation for this change
 
-The latter currently seems to fail to detect the `sendmail` binary, I'll have a look into that, but this line can go for sure.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47230
+base-commit: 243cdbf24e27985c78d5bcec482bf938e514e693
