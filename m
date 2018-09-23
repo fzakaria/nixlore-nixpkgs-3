@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio-limesdr: init at 1.0.0-RC
-Date: Sun, 23 Sep 2018 00:00:09 +0000
-Message-ID: <47176.c423781679@nixpkgs.nixlore.dev>
-In-Reply-To: <47176@nixpkgs.nixlore.dev>
-References: <47176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gsconnect: init at 20
+Date: Sun, 23 Sep 2018 00:03:54 +0000
+Message-ID: <47059.c423781850@nixpkgs.nixlore.dev>
+In-Reply-To: <47059@nixpkgs.nixlore.dev>
+References: <47059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47176#issuecomment-423781679
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47059#issuecomment-423781850
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47176&attempt_id=81f6d2d1-a18b-4f80-bbb7-80a9d010e6b0)
+That is pretty weird:
 
-Attempted: gnuradio-limesdr
+```ShellSession
+$ rg shared-library $(nix-build -A gnome3.folks)/share/gir-1.0/Folks-0.6.gir
+$ rg shared-library $(nix-build -A atk.dev)/share/gir-1.0/Atk-1.0.gir
+14:             shared-library="/nix/store/qhx7xr563xwlabxvb2azrllj5xdm3zyh-atk-2.28.1/lib/libatk-1.0.so.0"
+```
 
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/b4zcf1ki60wnnry6jp1zid9j92qh5nyy-gnuradio-limesdr-1.0.0-RC
-shrinking /nix/store/b4zcf1ki60wnnry6jp1zid9j92qh5nyy-gnuradio-limesdr-1.0.0-RC/lib/python2.7/site-packages/limesdr/_limesdr_swig.so
-shrinking /nix/store/b4zcf1ki60wnnry6jp1zid9j92qh5nyy-gnuradio-limesdr-1.0.0-RC/lib/libgnuradio-limesdr.so
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/b4zcf1ki60wnnry6jp1zid9j92qh5nyy-gnuradio-limesdr-1.0.0-RC/lib
-patching script interpreter paths in /nix/store/b4zcf1ki60wnnry6jp1zid9j92qh5nyy-gnuradio-limesdr-1.0.0-RC
-checking for references to /build in /nix/store/b4zcf1ki60wnnry6jp1zid9j92qh5nyy-gnuradio-limesdr-1.0.0-RC...
-/nix/store/b4zcf1ki60wnnry6jp1zid9j92qh5nyy-gnuradio-limesdr-1.0.0-RC
-```
+Folks does not declare a library name in the GIR file.
+
+cc @hedning
