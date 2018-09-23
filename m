@@ -1,29 +1,38 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tig: fix zsh completion
-Date: Sun, 23 Sep 2018 18:15:47 +0000
-Message-ID: <47234.c423836149@nixpkgs.nixlore.dev>
-In-Reply-To: <47234@nixpkgs.nixlore.dev>
-References: <47234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib: Deprecate `overrideScope` in lieu of `overrideScope'` taking arguments in the conventional order
+Date: Sun, 23 Sep 2018 18:16:05 +0000
+Message-ID: <47238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47234#issuecomment-423836149
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47238
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you know why I have to explicitly source this file also it is in my fpath?
+###### Motivation for this change
 
-```
-$ echo $fpath
-/home/joerg/.zsh-completions /usr/local/share/zsh/site-functions /usr/local/share/zsh/site-functions /nix/store/ia8kkrzlmqy91wc3vpzj5x2vw1hyr8dd-zsh-5.6.2/share/zsh/site-functions /nix/store/ia8kkrzlmqy91wc3vpzj5x2vw1hyr8dd-zsh-5.6.2/share/zsh/5.6.2/functions /etc/profiles/per-user/joerg/share/zsh/site-functions /etc/profiles/per-user/joerg/share/zsh/5.6.2/functions /etc/profiles/per-user/joerg/share/zsh/vendor-completions /run/current-system/sw/share/zsh/site-functions /run/current-system/sw/share/zsh/5.6.2/functions /run/current-system/sw/share/zsh/vendor-completions /nix/var/nix/profiles/default/share/zsh/site-functions /nix/var/nix/profiles/default/share/zsh/5.6.2/functions /nix/var/nix/profiles/default/share/zsh/vendor-completions /home/joerg/.nix-profile/share/zsh/site-functions /home/joerg/.nix-profile/share/zsh/5.6.2/functions /home/joerg/.nix-profile/share/zsh/vendor-completions
-$ cat /home/joerg/.nix-profile/share/zsh/site-functions/_tig
-```
+Consistency with everything else. See the doc changes for details.
 
-If I do:
+Since that implementation did not even share any code either until I changed it recently in 3cf43547f4be03d1d6eb0bbfc557e2dbc13b4095, this inconsistency is almost certainly an oversight and not intentional.
 
-```
-source /home/joerg/.nix-profile/share/zsh/site-functions/_tig
-```
+There's no way to make this a smooth transition, sadly, but I hope in listing common uses in the manual, people searching for fixes to their problems will easy find it.
 
-It works.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47238
+base-commit: 60909fddf8e9d68ceb36daf8ce8c0db45d3ece39
