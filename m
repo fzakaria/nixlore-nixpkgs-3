@@ -1,20 +1,15 @@
-From: "dermetfan" <dermetfan@users.noreply.github.com>
+From: "leira" <leira@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xserver: Implement configuration of NVIDIA Optimus via PRIME
-Date: Sat, 22 Sep 2018 16:21:55 +0000
-Message-ID: <42846.c423755549@nixpkgs.nixlore.dev>
-In-Reply-To: <42846@nixpkgs.nixlore.dev>
-References: <42846@nixpkgs.nixlore.dev>
+Subject: Re: Cannot set Elvish shell as login shell
+Date: Sun, 23 Sep 2018 00:30:40 +0000
+Message-ID: <42764.c423782832@nixpkgs.nixlore.dev>
+In-Reply-To: <42764@nixpkgs.nixlore.dev>
+References: <42764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42846#issuecomment-423755549
-X-GitHub-Login: dermetfan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42764#issuecomment-423782832
+X-GitHub-Login: leira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mschonfinkel
-1. clone the nixpkgs repo
-2. add [ambrop72/nixpkgs](https://github.com/ambrop72/nixpkgs) as remote
-3. check out the `optimus-prime-config-master` branch
-4. enable options from this PR in your `configuration.nix`
-5. `nixos-rebuild switch -I nixpkgs=/path/to/your/clone`
+There is an [elvish module](https://github.com/zzamboni/elvish-modules/blob/master/nix.elv) to setup nix env, which is also mentioned on the [wiki page](https://nixos.wiki/wiki/Elvish).
