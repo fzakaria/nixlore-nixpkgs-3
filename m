@@ -1,23 +1,20 @@
-From: "abhi18av" <abhi18av@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to download the oraclejdk package
-Date: Sun, 23 Sep 2018 14:17:59 +0000
-Message-ID: <47223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-manual: Include all modules in documentation generation
+Date: Sun, 23 Sep 2018 14:18:42 +0000
+Message-ID: <47177.c423819933@nixpkgs.nixlore.dev>
+In-Reply-To: <47177@nixpkgs.nixlore.dev>
+References: <47177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47223
-X-GitHub-Login: abhi18av
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47177#issuecomment-423819933
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi everyone,
+I like the idea, but
 
-I'd like to know how can I install the `oraclejdk8` which seems to be listed here 
-https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/compilers/oraclejdk
+- I think you can just add `modules` argument to the top of the whole expression and get the whole list of modules loaded by the current configuration.
+- Hence, I expected this to simply add `++ optionals optionName modules` thing after `baseModules`, not to rewrite the whole attribute.
 
-I do need oraclejdk for my workload and so far I've been trying without any success.
-
-Please do help me out :)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/47223
+E.g. why did you go from `evalModules` back to `eval-config.nix` and remove all the stuff the old version did with `localSystem`?
