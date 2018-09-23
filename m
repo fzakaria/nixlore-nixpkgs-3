@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 47 (master)
-Date: Sun, 23 Sep 2018 12:47:26 +0000
-Message-ID: <47121.c423814152@nixpkgs.nixlore.dev>
-In-Reply-To: <47121@nixpkgs.nixlore.dev>
-References: <47121@nixpkgs.nixlore.dev>
+Subject: Re: Unable to use the docker daemon
+Date: Sun, 23 Sep 2018 12:51:40 +0000
+Message-ID: <47201.c423814386@nixpkgs.nixlore.dev>
+In-Reply-To: <47201@nixpkgs.nixlore.dev>
+References: <47201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47121#issuecomment-423814152
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47201#issuecomment-423814386
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`exempi`: fix proposed in https://github.com/hfiguiere/exempi/pull/7 , not yet merged.
+@abhi18av Yes, this is normal behaviour. In order to enable the docker daemon, you need to enable the aforementioned option. :) Feel free to get back to us if that causes you any issues. :)
