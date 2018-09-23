@@ -1,32 +1,36 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] texinfo: cleanup with a mass rebuild
-Date: Sun, 23 Sep 2018 17:27:45 +0000
-Message-ID: <47233.patch.2067b2a5246e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] newt: cleanup with a mass rebuild
+Date: Sun, 23 Sep 2018 17:27:46 +0000
+Message-ID: <47233.patch.c77ba8b8f680@nixpkgs.nixlore.dev>
 In-Reply-To: <47233@nixpkgs.nixlore.dev>
 References: <47233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47233/commits/2067b2a5246edd36d015ef30a4c957f2dfe4d48c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47233/commits/c77ba8b8f680ef29fe19b2fa4babe6d615c89f9c
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/texinfo/common.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/libraries/newt/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
-index c6877ed4d1a1..391179e2eb3f 100644
---- a/pkgs/development/tools/misc/texinfo/common.nix
-+++ b/pkgs/development/tools/misc/texinfo/common.nix
-@@ -17,8 +17,7 @@ stdenv.mkDerivation rec {
-     inherit sha256;
-   };
+diff --git a/pkgs/development/libraries/newt/default.nix b/pkgs/development/libraries/newt/default.nix
+index a10f52462a8e..1a5656b7ca16 100644
+--- a/pkgs/development/libraries/newt/default.nix
++++ b/pkgs/development/libraries/newt/default.nix
+@@ -22,10 +22,9 @@ stdenv.mkDerivation rec {
+     unset CPP
+   '';
  
--  # TODO: fix on mass rebuild
--  ${if interactive then "patches" else null} = optional (version == "6.5") ./perl.patch;
-+  patches = optional (version == "6.5") ./perl.patch;
+-  # Use `lib.optionalString` next mass rebuild.
+-  makeFlags = if stdenv.buildPlatform == stdenv.hostPlatform
+-              then null
+-              else "CROSS_COMPILE=${stdenv.cc.targetPrefix}";
++  makeFlags = stdenv.lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++    "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
++  ];
  
-   # We need a native compiler to build perl XS extensions
-   # when cross-compiling.
+   meta = with stdenv.lib; {
+     homepage = https://fedorahosted.org/newt/;
