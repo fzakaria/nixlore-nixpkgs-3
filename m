@@ -1,36 +1,31 @@
-From: "danme" <danme@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia-x11: Fix vulkan VK_KHR_xcb_surface
-Date: Sun, 23 Sep 2018 20:25:51 +0000
-Message-ID: <47248.patch.44fba6df79bd@nixpkgs.nixlore.dev>
-In-Reply-To: <47248@nixpkgs.nixlore.dev>
-References: <47248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyftgl: fix build
+Date: Sun, 23 Sep 2018 20:26:30 +0000
+Message-ID: <47232.c423845386@nixpkgs.nixlore.dev>
+In-Reply-To: <47232@nixpkgs.nixlore.dev>
+References: <47232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47248/commits/44fba6df79bde4974694e6189698cff8c590afb5
-X-GitHub-Login: danme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47232#issuecomment-423845386
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the issue: https://github.com/NixOS/nixpkgs/issues/39149
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47232&attempt_id=73de79e6-7dda-4cec-b7e5-657cfa988671)
 
-Problem was that the Nvidia driver did not find the libxcb-glx at runtime.
+Attempted: python36Packages.pyftgl, python27Packages.pyftgl
 
-(cherry picked from commit bda072cafcef4cf5ff99828852ddc8e06ce1fdbf)
----
- pkgs/os-specific/linux/nvidia-x11/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Partial log (click to expand)
+```
+writing manifest file 'PyFTGL.egg-info/SOURCES.txt'
+running build_ext
+copying build/lib.macosx-10.10-x86_64-2.7/FTGL.so ->
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-index 06125787a588..090fce3a485c 100644
---- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-@@ -62,7 +62,7 @@ let
-     dontStrip = true;
-     dontPatchELF = true;
- 
--    libPath = makeLibraryPath [ xorg.libXext xorg.libX11 xorg.libXv xorg.libXrandr zlib stdenv.cc.cc ];
-+    libPath = makeLibraryPath [ xorg.libXext xorg.libX11 xorg.libXv xorg.libXrandr xorg.libxcb zlib stdenv.cc.cc ];
- 
-     nativeBuildInputs = [ perl nukeReferences ]
-       ++ optionals (!libsOnly) kernel.moduleBuildDependencies;
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/7mha1imy6p2w6ci4rzyrks8my6dj80r8-python3.6-pyftgl-0.4b
+/nix/store/irs6ih0bhhpc3ishgga57k5140h5zqlq-python2.7-pyftgl-0.4b
+```
