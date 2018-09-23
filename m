@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tig: fix zsh completion
-Date: Sun, 23 Sep 2018 17:59:33 +0000
-Message-ID: <47234.c423835000@nixpkgs.nixlore.dev>
-In-Reply-To: <47234@nixpkgs.nixlore.dev>
-References: <47234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mkl: init at 2019.0.117
+Date: Sun, 23 Sep 2018 18:03:24 +0000
+Message-ID: <47182.rc219706552@nixpkgs.nixlore.dev>
+In-Reply-To: <47182.rc219681022@nixpkgs.nixlore.dev>
+References: <47182@nixpkgs.nixlore.dev> <47182.rc219681022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47234#issuecomment-423835000
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47182#discussion_r219706552
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47234&attempt_id=e46902c5-f543-4979-ade9-fff8497c72f7)
+> diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    longDescription = ''
+> +      Intel Math Kernel Library (Intel MKL) optimizes code with minimal effort
+> +      for future generations of Intel processors. It is compatible with your
+> +      choice of compilers, languages, operating systems, and linking and
+> +      threading models.
+> +    '';
+> +    homepage = https://software.intel.com/en-us/mkl;
+> +    license = licenses.issl;
 
-Attempted: tig
+Actually, are we sure `unfreeRedistributable` is working as intended?  I've started digging in, and it looks like Hydra doesn't actually build any of these things.  I spot-checked 5-10 packages and didn't see any of them on the [hydra nixpkgs jobset](https://hydra.nixos.org/jobset/nixpkgs/trunk#tabs-jobs).  For example, consider the package [aliza](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/science/medicine/aliza/default.nix), which is nowhere to be found on Hydra despite having an `unfreeRedistributable` license.  Looking at the source code on hydra and the meta evaluator, it looks like there's no extra condition for free = false but redistributable.
 
-Partial log (click to expand)
-```
-rm doc/tigmanual.7.xml doc/tig.1.xml doc/tigrc.5.xml
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/4sdv4nxbsi70hvfxiwgks7s4mdviyrqn-tig-2.4.1
-shrinking /nix/store/4sdv4nxbsi70hvfxiwgks7s4mdviyrqn-tig-2.4.1/bin/.tig-wrapped
-gzipping man pages under /nix/store/4sdv4nxbsi70hvfxiwgks7s4mdviyrqn-tig-2.4.1/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4sdv4nxbsi70hvfxiwgks7s4mdviyrqn-tig-2.4.1/bin
-patching script interpreter paths in /nix/store/4sdv4nxbsi70hvfxiwgks7s4mdviyrqn-tig-2.4.1
-checking for references to /build in /nix/store/4sdv4nxbsi70hvfxiwgks7s4mdviyrqn-tig-2.4.1...
-/nix/store/4sdv4nxbsi70hvfxiwgks7s4mdviyrqn-tig-2.4.1
-```
+There's another license, `unfreeRedistributableFirmware`, that *is* being built and distributed -- but the reason for that is that it declares itself as `free = true`.
+
+At any rate, I think we can cleanup some of this logic and fix these issues by updating Hydra with an unfreePredicate filter that allows through redistributable packages.  There's an initial WIP RFC [here](https://github.com/NixOS/nixpkgs/pull/47237)
