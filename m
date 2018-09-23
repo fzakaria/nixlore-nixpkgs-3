@@ -1,76 +1,23 @@
-From: "clojurians-org" <clojurians-org@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: make: *** No targets specified and no makefile found. Stop.
-Date: Sun, 23 Sep 2018 06:06:55 +0000
-Message-ID: <47208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gsconnect: init at 20
+Date: Sun, 23 Sep 2018 06:08:06 +0000
+Message-ID: <47059.c423794293@nixpkgs.nixlore.dev>
+In-Reply-To: <47059@nixpkgs.nixlore.dev>
+References: <47059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47208
-X-GitHub-Login: clojurians-org
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47059#issuecomment-423794293
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when i build the mysql_fdw, this following error occur:
-    make: *** No targets specified and no makefile found.  Stop.
-how should i resolve it?
+Nice fixes, now I have it running on a second box and manage to discover and connect my Phone. I can send commands to my phone like `find my phone` stuff from the UI. Running commands from the phone on the gnome desktop seems to work as well. I can also send files from my desktop to my phone.
 
-more details:
-```shell
-[larluo@larluo-nixos:~/my-env]$ cat nix.conf/postgresql-and-plugins-10.4/default.nix
-{ stdenv, fetchFromGitHub, pkgs, postgresql, ... }:
-let mysql_fdw = stdenv.mkDerivation rec {
-  name = "mysql_fdw-${version}";
-  version = "2.4";
+I tested sending a file from my phone with kdeconnect, that worked and a notification showed up in gnome giving me the option to open the directory or open the file.
 
-  buildInputs = [ postgresql pkgs.mysql ];
+The mounting of files seems to work, though not integrated to so I could find how to make it do that through nautilus. But I could do that from the context menu in the gsettings application which open nautilus and let me browse the phone.
 
-  src = fetchFromGitHub {
-    owner  = "EnterpriseDB";
-    repo   = "mysql_fdw";
-    rev = "6d436e01266a0e04d7b4c9a4a5558b7da1284684" ;
-    sha256 = "0wzhbkp4c8sp6wrk4ilz3skxp14scdnm3mw2xmxxrsifymzs2f5n";
-  };
+Messaging seems to pop up as well. It seems to work to send SMS through it as well.
 
-  buildPhase = "USE_PGXS=1 make";
-
-  installPhase = ''
-    mkdir -p $out/{lib,share/extension}
-    cp *.so      $out/lib
-    cp *.sql     $out/share/extension
-    cp *.control $out/share/extension
-  '';
-} ;
-in
-  pkgs.buildEnv rec {
-    name = "postgresql-and-plugins-10.4";
-    paths = [ postgresql postgresql.lib pkgs.postgis pkgs.pgjwt pkgs.pgtap pkgs.pg_cron mysql_fdw ] ;
-    buildInputs = [ pkgs.makeWrapper ];
-    postBuild =
-      ''
-        mkdir -p $out/bin
-        rm $out/bin/{pg_config,postgres,pg_ctl}
-        cp --target-directory=$out/bin ${postgresql}/bin/{postgres,pg_config,pg_ctl}
-        wrapProgram $out/bin/postgres --set NIX_PGLIBDIR $out/lib
-      '';
-  }
-
-[larluo@larluo-nixos:~/my-env]$ nix-build -E 'with import <nixos-unstable> {}; callPackage ./nix.conf/postgresql-and-plugins-10.4/default.nix {}'
-these derivations will be built:
-  /nix/store/fbq6397f2i7fh4v6dq6wiayxpd838in6-mysql_fdw-2.4.drv
-  /nix/store/d8slw2i8zvjhqd13fmbcwmvf3wj9m0hs-postgresql-and-plugins-10.4.drv
-building '/nix/store/fbq6397f2i7fh4v6dq6wiayxpd838in6-mysql_fdw-2.4.drv'...
-unpacking sources
-unpacking source archive /nix/store/mfn9v7fzmh86000jac9128l1icdw8xcf-source
-source root is source
-patching sources
-configuring
-no configure script, doing nothing
-building
-make: *** No targets specified and no makefile found.  Stop.
-builder for '/nix/store/fbq6397f2i7fh4v6dq6wiayxpd838in6-mysql_fdw-2.4.drv' failed with exit code 2
-cannot build derivation '/nix/store/d8slw2i8zvjhqd13fmbcwmvf3wj9m0hs-postgresql-and-plugins-10.4.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/d8slw2i8zvjhqd13fmbcwmvf3wj9m0hs-postgresql-and-plugins-10.4.drv' failed
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/47208
+So feature-wise, I think we're getting there.
