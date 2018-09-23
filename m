@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mono-addins: 1.2 -> 1.3.3
-Date: Sun, 23 Sep 2018 20:42:48 +0000
-Message-ID: <46999.merged.1537735368@nixpkgs.nixlore.dev>
-In-Reply-To: <46999@nixpkgs.nixlore.dev>
-References: <46999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_rpi: add support for 64-bit Raspberry Pi 3
+Date: Sun, 23 Sep 2018 21:01:11 +0000
+Message-ID: <46653.c423847579@nixpkgs.nixlore.dev>
+In-Reply-To: <46653@nixpkgs.nixlore.dev>
+References: <46653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46999
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46653#issuecomment-423847579
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8346ddd9b63cb4c5a864f8dd272ba4a8dd24ed7a.
+@mogorman See #47250
