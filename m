@@ -1,19 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gsconnect: init at 20
-Date: Sun, 23 Sep 2018 11:34:52 +0000
-Message-ID: <47059.c423809922@nixpkgs.nixlore.dev>
-In-Reply-To: <47059@nixpkgs.nixlore.dev>
-References: <47059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlangR18: apply upstream patches to fix nondeterministic build failures
+Date: Sun, 23 Sep 2018 11:35:24 +0000
+Message-ID: <47202.c423809949@nixpkgs.nixlore.dev>
+In-Reply-To: <47202@nixpkgs.nixlore.dev>
+References: <47202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47059#issuecomment-423809922
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47202#issuecomment-423809949
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I've installed the firefox extension gsconnect and that doesn't connect either.
-> 
-> Did you try `(pkgs.firefox.override { extraNativeMessagingHosts = [ pkgs.gnomeExtensions.gsconnect ]; })`?
-
-Nope, I had not. But now I have and it seems to work. Thanks :)
+@andrew-d unfortunately it still fails in the latest Hydra evaluation: https://hydra.nixos.org/build/81833440 . This build os based on master d9f7d27ef54188158311fb787c273afd7d8e5f12 , which contains your fix. Please have a look.
