@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.libxcb: 1.12 -> 1.13
-Date: Sun, 23 Sep 2018 13:57:05 +0000
-Message-ID: <47219.c423818433@nixpkgs.nixlore.dev>
-In-Reply-To: <47219@nixpkgs.nixlore.dev>
-References: <47219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim: remove legacy additional-nix-code
+Date: Sun, 23 Sep 2018 13:57:23 +0000
+Message-ID: <47221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47219#issuecomment-423818433
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47221
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47219&attempt_id=ca769978-8483-4c24-8507-e96bd778b51c)
+This is a left-over from https://github.com/NixOS/nixpkgs/pull/46394
+We no longer use this.
 
-Attempted: xorg.libxcb
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/846b04xzwv09d1yrg11yv9855b36nnjk-libxcb-1.13-man
-gzipping man pages under /nix/store/846b04xzwv09d1yrg11yv9855b36nnjk-libxcb-1.13-man/share/man/
-strip is /nix/store/842p712rvbhidp5bzvd5q9dkjpxrnhid-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/846b04xzwv09d1yrg11yv9855b36nnjk-libxcb-1.13-man
-checking for references to /build in /nix/store/846b04xzwv09d1yrg11yv9855b36nnjk-libxcb-1.13-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/1mq19jamv5a9pk99b5cr1nmchyfgcywn-libxcb-1.13-doc
-strip is /nix/store/842p712rvbhidp5bzvd5q9dkjpxrnhid-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/1mq19jamv5a9pk99b5cr1nmchyfgcywn-libxcb-1.13-doc
-checking for references to /build in /nix/store/1mq19jamv5a9pk99b5cr1nmchyfgcywn-libxcb-1.13-doc...
-/nix/store/b7w62g4hc6gra3iv0nl0fbli8jq5glzk-libxcb-1.13
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47221
+base-commit: ef764eb0d8314b81a012dae04642b4766199956d
