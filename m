@@ -1,15 +1,31 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/containers-restart_networking: disable on Hydra
-Date: Sun, 23 Sep 2018 08:54:38 +0000
-Message-ID: <47183.c423801616@nixpkgs.nixlore.dev>
-In-Reply-To: <47183@nixpkgs.nixlore.dev>
-References: <47183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlangR18: apply upstream patches to fix nondeterministic build failures
+Date: Sun, 23 Sep 2018 08:55:32 +0000
+Message-ID: <47202.c423801657@nixpkgs.nixlore.dev>
+In-Reply-To: <47202@nixpkgs.nixlore.dev>
+References: <47202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47183#issuecomment-423801616
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47202#issuecomment-423801657
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-git bisect reveals that the breaking commit is 07e0c0e0a2f237639600f2a0d62f6eac748b1e6e
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47202&attempt_id=44e7a808-b591-4be2-aa44-5e0b0ffe069b)
+
+Attempted: erlangR18
+
+Partial log (click to expand)
+```
+/nix/store/2z503v8mq99x2l3i1zff41cmfs2bv5aw-erlang-18.3.4.8/lib/erlang/erts-7.3.1.4/bin/erl: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+/nix/store/2z503v8mq99x2l3i1zff41cmfs2bv5aw-erlang-18.3.4.8/lib/erlang/erts-7.3.1.4/bin/start: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+/nix/store/2z503v8mq99x2l3i1zff41cmfs2bv5aw-erlang-18.3.4.8/lib/erlang/bin/start_erl: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+/nix/store/2z503v8mq99x2l3i1zff41cmfs2bv5aw-erlang-18.3.4.8/lib/erlang/bin/erl: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+/nix/store/2z503v8mq99x2l3i1zff41cmfs2bv5aw-erlang-18.3.4.8/lib/erlang/bin/start: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/2z503v8mq99x2l3i1zff41cmfs2bv5aw-erlang-18.3.4.8...
+wrong ELF type
+wrong ELF type
+wrong ELF type
+/nix/store/2z503v8mq99x2l3i1zff41cmfs2bv5aw-erlang-18.3.4.8
+```
