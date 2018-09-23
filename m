@@ -1,19 +1,31 @@
-From: "clojurians-org" <clojurians-org@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: how to load postgreSQL plugins without service module
-Date: Sun, 23 Sep 2018 00:39:28 +0000
-Message-ID: <47200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] crystal: 0.26.1 and introduce 0.25.1
+Date: Sun, 23 Sep 2018 00:41:07 +0000
+Message-ID: <47166.c423783175@nixpkgs.nixlore.dev>
+In-Reply-To: <47166@nixpkgs.nixlore.dev>
+References: <47166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47200
-X-GitHub-Login: clojurians-org
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47166#issuecomment-423783175
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i have nix-2.0.4 + postgresql-10.4  install on readhat 7 server.
-but the directory /nix/store/zzrphwnp8kzv4s5r4z1nqzn8hbnlsm7b-postgresql-10.4/share/extension/ is read-only filesystem, i can't copy the plugin into it.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47166&attempt_id=5e1535b5-de48-45f1-bf54-57233f2503d2)
 
-i look into the service module solution, it use override to solve it. but i have no root rights, so what's the right way to do it under this situation.
+Attempted: crystal, shards
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/47200
+Partial log (click to expand)
+```
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/5cnm3knpsd9l4mysvghk5b7yfinxvs07-shards-0.8.1
+shrinking /nix/store/5cnm3knpsd9l4mysvghk5b7yfinxvs07-shards-0.8.1/bin/shards
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5cnm3knpsd9l4mysvghk5b7yfinxvs07-shards-0.8.1/bin
+patching script interpreter paths in /nix/store/5cnm3knpsd9l4mysvghk5b7yfinxvs07-shards-0.8.1
+checking for references to /build in /nix/store/5cnm3knpsd9l4mysvghk5b7yfinxvs07-shards-0.8.1...
+/nix/store/4s2hk41s6sl951i7z9m4drwxb33ibzdv-crystal-0.26.1
+/nix/store/5cnm3knpsd9l4mysvghk5b7yfinxvs07-shards-0.8.1
+```
