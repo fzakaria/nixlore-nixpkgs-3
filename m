@@ -1,25 +1,44 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "moaxcp" <moaxcp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gsconnect: init at 20
-Date: Sun, 23 Sep 2018 00:03:54 +0000
-Message-ID: <47059.c423781850@nixpkgs.nixlore.dev>
-In-Reply-To: <47059@nixpkgs.nixlore.dev>
-References: <47059@nixpkgs.nixlore.dev>
+Subject: Cannot update system
+Date: Sun, 23 Sep 2018 00:30:22 +0000
+Message-ID: <47199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47059#issuecomment-423781850
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47199
+X-GitHub-Login: moaxcp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is pretty weird:
+## Issue description
 
-```ShellSession
-$ rg shared-library $(nix-build -A gnome3.folks)/share/gir-1.0/Folks-0.6.gir
-$ rg shared-library $(nix-build -A atk.dev)/share/gir-1.0/Atk-1.0.gir
-14:             shared-library="/nix/store/qhx7xr563xwlabxvb2azrllj5xdm3zyh-atk-2.28.1/lib/libatk-1.0.so.0"
+When I run a rebuild I get an sqlite error. I'm not sure how to fix this.
+
+
+### Steps to reproduce
+
+```
+0 + n1 john # nixos-rebuild --upgrade switch
+unpacking channels...
+error: executing SQLite query 'select id, hash, registrationTime, deriver, narSize, ultimate, sigs, ca from ValidPaths where path = ?;': disk I/O error (in '/nix/var/nix/db/db.sqlite')
+(use '--show-trace' to show detailed location information)
+building Nix...
+error: executing SQLite query 'select id, hash, registrationTime, deriver, narSize, ultimate, sigs, ca from ValidPaths where path = ?;': disk I/O error (in '/nix/var/nix/db/db.sqlite')
+(use '--show-trace' to show detailed location information)
+error: executing SQLite query 'select id, hash, registrationTime, deriver, narSize, ultimate, sigs, ca from ValidPaths where path = ?;': disk I/O error (in '/nix/var/nix/db/db.sqlite')
+(use '--show-trace' to show detailed location information)
+/tmp/nixos-rebuild.3MExGY/nix
+building the system configuration...
+error: executing SQLite query 'select id, hash, registrationTime, deriver, narSize, ultimate, sigs, ca from ValidPaths where path = ?;': disk I/O error (in '/nix/var/nix/db/db.sqlite')
+(use '--show-trace' to show detailed location information)
 ```
 
-Folks does not declare a library name in the GIR file.
+## Technical details
 
-cc @hedning
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+N/A
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/47199
