@@ -1,31 +1,44 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyjet: init at 1.3.0
-Date: Sun, 23 Sep 2018 20:34:47 +0000
-Message-ID: <47243.c423845894@nixpkgs.nixlore.dev>
-In-Reply-To: <47243@nixpkgs.nixlore.dev>
-References: <47243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: add hostname to /etc/hosts by default, simplify
+Date: Sun, 23 Sep 2018 20:35:28 +0000
+Message-ID: <47241.c423845932@nixpkgs.nixlore.dev>
+In-Reply-To: <47241@nixpkgs.nixlore.dev>
+References: <47241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47243#issuecomment-423845894
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47241#issuecomment-423845932
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47243&attempt_id=358dde33-989a-4a4b-a72c-f2f441607866)
+> Did you mean
+> ```networking.hosts = lib.mkOptionDefault { ...```
+No, this is intended. Any non-default priority will break configs that set `networking.hosts` directly without priority qualifiers. (Which, I expect, most do.)
 
-Attempted: python27Packages.pyjet, python36Packages.pyjet
-
-Partial log (click to expand)
+With my version both
 ```
-writing manifest file 'pyjet.egg-info/SOURCES.txt'
-running build_ext
-copying build/lib.macosx-10.6-x86_64-3.6/pyjet/_libpyjet.cpython-36m-darwin.so -> pyjet
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/nip7zch4n4y6d5agfg9xh8vifvaqd99x-python2.7-pyjet-1.3.0
-/nix/store/1bfmryd0b3m53h6bsqb1bx61laz9b8vh-python3.6-pyjet-1.3.0
+  networking.hosts = {
+     ...
+  };
 ```
+and
+```
+  networking.hosts = mkForce {
+     ...
+  };
+```
+work exactly as before.
+
+> I'd order all IPv4 before IPv6 (or IPv6 before IPv4, it does not matter) instead of current alphanumeric string sort.
+> ...
+
+I see, but note that the same issue applies to `master`.
+
+This implementation changes nothing in this regard in the most common use case because digits are `<` than ":" in ASCII order, hence this produces the same `/etc/hosts` as before (+ "127.0.1.1" when `hostName` is not empty).
+
+This can only be an issue if you explicitly add non-zero prefixed IPv6 addresses to `networking.hosts`.
+
+> (It might worth a separate issue/PR...)
+
+In that sense I agree, if that's an actual issue, we can split `cfg.hosts` into IPv4 and IPv6 parts in a separate PR.
