@@ -1,17 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: containers-restart_networking test fails
-Date: Sun, 23 Sep 2018 16:03:00 +0000
-Message-ID: <47210.c423826924@nixpkgs.nixlore.dev>
-In-Reply-To: <47210@nixpkgs.nixlore.dev>
-References: <47210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: set mysql socket path if mysql[i] or pdo_mysql support is enabled
+Date: Sun, 23 Sep 2018 16:06:47 +0000
+Message-ID: <47227.c423827182@nixpkgs.nixlore.dev>
+In-Reply-To: <47227@nixpkgs.nixlore.dev>
+References: <47227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47210#issuecomment-423826924
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47227#issuecomment-423827182
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand step 2. Why restart the entire networking setup because one address has changed? But we can't just revert 07e0c0e0a2f237639600f2a0d62f6eac748b1e6e because that it fixed a nixops bug https://github.com/NixOS/nixops/issues/640 unrelated to bridge interfaces.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47227&attempt_id=88c92c94-da6c-4a31-bd87-5923f0b03f5c)
 
-As a hack, we could skip deleting the bridge if a container veth is still associated with it.
+Attempted: php
+
+Partial log (click to expand)
+```
+/nix/store/lqc4lp6ivh7pp9dk5pjfj4maxzkpi3as-php-7.2.8/lib/build/config.guess: interpreter directive changed from " /bin/sh" to "/nix/store/lw7xaqhakk0i1c631m3cvac3x4lc5gr5-bash-4.4-p12/bin/sh"
+/nix/store/lqc4lp6ivh7pp9dk5pjfj4maxzkpi3as-php-7.2.8/lib/build/shtool: interpreter directive changed from "/bin/sh" to "/nix/store/lw7xaqhakk0i1c631m3cvac3x4lc5gr5-bash-4.4-p12/bin/sh"
+/nix/store/lqc4lp6ivh7pp9dk5pjfj4maxzkpi3as-php-7.2.8/lib/build/config.sub: interpreter directive changed from " /bin/sh" to "/nix/store/lw7xaqhakk0i1c631m3cvac3x4lc5gr5-bash-4.4-p12/bin/sh"
+checking for references to /build in /nix/store/lqc4lp6ivh7pp9dk5pjfj4maxzkpi3as-php-7.2.8...
+moving /nix/store/lqc4lp6ivh7pp9dk5pjfj4maxzkpi3as-php-7.2.8/sbin/* to /nix/store/lqc4lp6ivh7pp9dk5pjfj4maxzkpi3as-php-7.2.8/bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/ilm8nz0hwydyv9p93abkcz9rrgnn8hh8-php-7.2.8-dev
+strip is /nix/store/k8b9hqv58dd1z0j4ikak24ykndcm91s6-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/ilm8nz0hwydyv9p93abkcz9rrgnn8hh8-php-7.2.8-dev
+checking for references to /build in /nix/store/ilm8nz0hwydyv9p93abkcz9rrgnn8hh8-php-7.2.8-dev...
+/nix/store/lqc4lp6ivh7pp9dk5pjfj4maxzkpi3as-php-7.2.8
+```
