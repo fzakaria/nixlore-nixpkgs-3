@@ -1,21 +1,41 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glfw: hardwire path to libGL.so.1
-Date: Sun, 23 Sep 2018 02:29:25 +0000
-Message-ID: <47175.c423787121@nixpkgs.nixlore.dev>
-In-Reply-To: <47175@nixpkgs.nixlore.dev>
-References: <47175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erlangR18: apply upstream patches to fix nondeterministic build failures
+Date: Sun, 23 Sep 2018 02:44:48 +0000
+Message-ID: <47202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47175#issuecomment-423787121
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47202
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi!
+###### Motivation for this change
 
-`lib.optional`, when false, will still change the environment when adding a new attribute. That is because `lib.optionla` returns an empty list. This sets `preConfigure` to `[]`,  which in turn, in bash, will be `preConfigure=`. The `glfw` derivation *did* change for macOS, though largely a no-op.
+As per the following bug report, sometimes erts/start_scripts will fail to compile because of a Makefile ordering issue. Apply the upstream patches to fix this.
+  https://bugs.erlang.org/browse/ERL-241
 
-* * *
+This also fixes, at the very least, `yaws`.
 
-As far as backporting to 18.09, I'm all for, assuming this is the right fix for the issue. Ping me for the backport after someone else with the OpenGL infrastructure knowledge has approved (and possibly merged) this PR. I'm not sure I know how to verify the validity of the change.
+/cc ZHF #45960
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @the-kenny @sjmackenzie @couchemar @gleber
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47202
+base-commit: 3f883b443cfcbaede0cc8b8171c14178496ea003
