@@ -1,25 +1,27 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove dead code from stdenv check-meta license logic
-Date: Sun, 23 Sep 2018 17:26:54 +0000
-Message-ID: <47230.rc219705575@nixpkgs.nixlore.dev>
-In-Reply-To: <47230.patch.0b9d9ab25601@nixpkgs.nixlore.dev>
-References: <47230@nixpkgs.nixlore.dev> <47230.patch.0b9d9ab25601@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] treewide: mass rebuild noop cleanups
+Date: Sun, 23 Sep 2018 17:27:39 +0000
+Message-ID: <47233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47230#discussion_r219705575
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47233
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -42,8 +42,7 @@ let
->    allowUnsupportedSystem = config.allowUnsupportedSystem or false
->      || builtins.getEnv "NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM" == "1";
->  
-> -  isUnfree = licenses: lib.lists.any (l:
-> -    !l.free or true || l == "unfree" || l == "unfree-redistributable") licenses;
-> +  isUnfree = licenses: lib.lists.any (l: !l.free or true) licenses;
+###### Motivation for this change
 
-I may be reading this incorrectly, but as far as I can tell both `unfree` and `unfreeRedistributable` have `free = false`, which means the first condition will always return true and we don't need the special casing:
-https://github.com/NixOS/nixpkgs/blob/master/lib/licenses.nix#L600-L608
+First patch is the first patch of #46115 (which should also close #43547 again, but without the "controversial" second patch of #46115), second patch is a fixed edited version of #46127, the rest are trivial noop changes that cause mass rebuilds.
+
+###### Things done
+
+- [X] Trivial.
+- [X] All touched packages still build.
+- [X] Running on top of this for a month without issues.
+
+/cc @Ericson2314
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47233
+base-commit: 0ae8ac86510aae6491f49964f0b8af99dc2869e9
