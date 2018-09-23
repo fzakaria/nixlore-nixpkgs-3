@@ -1,41 +1,50 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] release-notes/19.03: add release notes for nix 2.0 requirement bump
-Date: Sun, 23 Sep 2018 15:58:23 +0000
-Message-ID: <47228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] release-notes: Add missing "Backward Incompatibilities" section
+Date: Sun, 23 Sep 2018 15:58:24 +0000
+Message-ID: <47228.patch.fe20b58d6676@nixpkgs.nixlore.dev>
+In-Reply-To: <47228@nixpkgs.nixlore.dev>
+References: <47228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47228/commits/fe20b58d6676858802cd627721c782f65d48a43b
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-###### release-notes: Add missing "Backward Incompatibilities" section
-
 This has been part of every release since 17.03. I think the template
 for new releases should be updated to contain this.
-
-###### release-notes/19.03: add release notes for nix 2.0 requirement bump
-
-This is taken from the 18.09 change, which was reverted on release-18.09 but not master. The now-false 18.09 release notes were just removed from master in 29854e2, but since the underlying change is still there, release notes for 19.03 are warranted. This commit takes the now-reverted release notes and reuses them for that.
-
-##### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-1903.xml | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47228
-base-commit: 29854e24265457991448afb93363bdcc9e5d2eca
+diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
+index 9ae34dd58ab0..2e971996b864 100644
+--- a/nixos/doc/manual/release-notes/rl-1903.xml
++++ b/nixos/doc/manual/release-notes/rl-1903.xml
+@@ -42,6 +42,25 @@
+   </itemizedlist>
+  </section>
+ 
++ <section xmlns="http://docbook.org/ns/docbook"
++         xmlns:xlink="http://www.w3.org/1999/xlink"
++         xmlns:xi="http://www.w3.org/2001/XInclude"
++         version="5.0"
++         xml:id="sec-release-18.09-incompatibilities">
++  <title>Backward Incompatibilities</title>
++
++  <para>
++   When upgrading from a previous release, please be aware of the following
++   incompatible changes:
++  </para>
++
++  <itemizedlist>
++   <listitem>
++    <para />
++   </listitem>
++  </itemizedlist>
++ </section>
++
+  <section xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:xi="http://www.w3.org/2001/XInclude"
