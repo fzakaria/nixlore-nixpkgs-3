@@ -1,31 +1,31 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mkl: init at 2019.0.117
-Date: Sun, 23 Sep 2018 18:03:24 +0000
-Message-ID: <47182.rc219706552@nixpkgs.nixlore.dev>
-In-Reply-To: <47182.rc219681022@nixpkgs.nixlore.dev>
-References: <47182@nixpkgs.nixlore.dev> <47182.rc219681022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphviz: fix CVE-2018-10196
+Date: Sun, 23 Sep 2018 18:06:54 +0000
+Message-ID: <47229.c423835530@nixpkgs.nixlore.dev>
+In-Reply-To: <47229@nixpkgs.nixlore.dev>
+References: <47229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47182#discussion_r219706552
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47229#issuecomment-423835530
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    longDescription = ''
-> +      Intel Math Kernel Library (Intel MKL) optimizes code with minimal effort
-> +      for future generations of Intel processors. It is compatible with your
-> +      choice of compilers, languages, operating systems, and linking and
-> +      threading models.
-> +    '';
-> +    homepage = https://software.intel.com/en-us/mkl;
-> +    license = licenses.issl;
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47229&attempt_id=9ca8c85b-f856-4db7-b7d5-2b4408cd6606)
 
-Actually, are we sure `unfreeRedistributable` is working as intended?  I've started digging in, and it looks like Hydra doesn't actually build any of these things.  I spot-checked 5-10 packages and didn't see any of them on the [hydra nixpkgs jobset](https://hydra.nixos.org/jobset/nixpkgs/trunk#tabs-jobs).  For example, consider the package [aliza](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/science/medicine/aliza/default.nix), which is nowhere to be found on Hydra despite having an `unfreeRedistributable` license.  Looking at the source code on hydra and the meta evaluator, it looks like there's no extra condition for free = false but redistributable.
+Attempted: graphviz
 
-There's another license, `unfreeRedistributableFirmware`, that *is* being built and distributed -- but the reason for that is that it declares itself as `free = true`.
-
-At any rate, I think we can cleanup some of this logic and fix these issues by updating Hydra with an unfreePredicate filter that allows through redistributable packages.  There's an initial WIP RFC [here](https://github.com/NixOS/nixpkgs/pull/47237)
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/8ddrllvw09590zxwak6x43wcksn32p3r-cairo-1.15.12.drv': 20 dependencies couldn't be built
+cannot build derivation '/nix/store/mbars76jn4h976a81bwlryyhzjqq6mr2-absolute_gir_path.patch.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/n5z8nigvh2g2chnnyl93s2ka4vhr98k1-harfbuzz-1.8.8.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/g8fidggr77w7kh23z2nsb2ybi9dnj8dr-mesa-noglu-18.1.8.drv': 32 dependencies couldn't be built
+cannot build derivation '/nix/store/w39ccryqc4fpkij5l43iyhsck6d7zd1a-gobject-introspection-1.56.0.drv': 12 dependencies couldn't be built
+cannot build derivation '/nix/store/2babdbf7glsdn1z65hji1z502mv8rfc7-libGL-1.0.0.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/jr9yi34javdmvpfkyl4r8v6l5p6s97q6-libdevil-1.7.8.drv': 12 dependencies couldn't be built
+cannot build derivation '/nix/store/mhbnmf9ai6kcjnjyqw73dq7jd2ykk9ip-pango-1.42.4.drv': 16 dependencies couldn't be built
+cannot build derivation '/nix/store/q1yb0c1pzjg6l3addfwcrqzb9gni2m0g-graphviz-2.40.1.drv': 22 dependencies couldn't be built
+error: build of '/nix/store/q1yb0c1pzjg6l3addfwcrqzb9gni2m0g-graphviz-2.40.1.drv' failed
+```
