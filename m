@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.libxcb: 1.12 -> 1.13
-Date: Sun, 23 Sep 2018 13:21:42 +0000
-Message-ID: <47219.c423816113@nixpkgs.nixlore.dev>
-In-Reply-To: <47219@nixpkgs.nixlore.dev>
-References: <47219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl: disallow cc in perl
+Date: Sun, 23 Sep 2018 13:22:03 +0000
+Message-ID: <47207.rc219698731@nixpkgs.nixlore.dev>
+In-Reply-To: <47207.rc219698280@nixpkgs.nixlore.dev>
+References: <47207@nixpkgs.nixlore.dev> <47207.rc219698280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47219#issuecomment-423816113
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47207#discussion_r219698731
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47219&attempt_id=4bf476bc-d226-41da-bcc8-bd3919fc0bb4)
+> diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
+> @@ -118,6 +120,7 @@ let
+>            --replace "${
+>                if stdenv.cc.cc or null != null then stdenv.cc.cc else "/no-such-path"
+>              }" /no-such-path \
+> +          --replace "${stdenv.cc}" /no-such-path \
 
-Attempted: xorg.libxcb
-
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/qhmammyv6wkvh8cs35m9vq35wik11nav-libxcb-1.13-man
-gzipping man pages under /nix/store/qhmammyv6wkvh8cs35m9vq35wik11nav-libxcb-1.13-man/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/qhmammyv6wkvh8cs35m9vq35wik11nav-libxcb-1.13-man
-checking for references to /build in /nix/store/qhmammyv6wkvh8cs35m9vq35wik11nav-libxcb-1.13-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/a36kkjlnv2r51k7kyf6ysy7nxqb5i3v5-libxcb-1.13-doc
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/a36kkjlnv2r51k7kyf6ysy7nxqb5i3v5-libxcb-1.13-doc
-checking for references to /build in /nix/store/a36kkjlnv2r51k7kyf6ysy7nxqb5i3v5-libxcb-1.13-doc...
-/nix/store/qcyg5alsk0blzr0pjp3jaizljfkisppn-libxcb-1.13
-```
+One is wrapped and other is unwrapped.  (that should hold for any platform)
