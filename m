@@ -1,33 +1,22 @@
-From: "tkerber" <tkerber@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Adobe Blank selected over sensible fallback fonts
-Date: Sun, 23 Sep 2018 11:05:41 +0000
-Message-ID: <47213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gsconnect: init at 20
+Date: Sun, 23 Sep 2018 11:08:00 +0000
+Message-ID: <47059.c423808581@nixpkgs.nixlore.dev>
+In-Reply-To: <47059@nixpkgs.nixlore.dev>
+References: <47059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47213
-X-GitHub-Login: tkerber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47059#issuecomment-423808581
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Does the libfolks integration work for you with the `LD_LIBRARY_PATH` hack? The need to restart the session is pretty annoying to testing.
 
-Adobe Blank appears to be prioritised over some fonts by default. Having a blank font be selected over fallback fonts leads to glyphs not rendering unexpectedly.
+From what I have seen before that, everything seems to work, including the connection status in the menu. I am connecting through Wi-Fi with the following firewall settings:
 
-### Steps to reproduce
-
-Install `google-fonts` and `noto-fonts-cjk`. For instance, the character `傻` will not render, as Adobe Blank is selected for it.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.18.9, NixOS, 19.03pre153134.e372ab46265 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.2`
- - channels(root): `"nixos-19.03pre153134.e372ab46265, nixos-stable-18.03.133245.d16a7abceb7"`
- - channels(tk): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/47213
+```nix
+  networking.firewall.allowedTCPPortRanges = [ { from = 1714; to = 1764; }];
+  networking.firewall.allowedUDPPortRanges = [ { from = 1714; to = 1764; }];
+```
