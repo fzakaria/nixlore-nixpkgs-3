@@ -1,34 +1,32 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] valgrind: enable debug info
-Date: Sun, 23 Sep 2018 21:22:38 +0000
-Message-ID: <47251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] valgrind: enable debug info
+Date: Sun, 23 Sep 2018 21:22:39 +0000
+Message-ID: <47251.patch.8a30fe3a1950@nixpkgs.nixlore.dev>
+In-Reply-To: <47251@nixpkgs.nixlore.dev>
+References: <47251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47251/commits/8a30fe3a1950f333a32f90f6919495feb779dbc8
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-At least on ARM, valgrind produces no stack trace unless debug info is available for its own libraries.
-
-Also, anyone who tries to use valgrind on NixOS should be aware that the option `--extra-debuginfo-path` does not work with `.build-id` debug files like NixOS uses, so until that is fixed, the only way to use valgrind on NixOS is to symlink the debug info directory to `/usr/lib/debug`
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+At least on ARM, valgrind produces no stack trace unless debug info is
+available for its own libraries.
 ---
+ pkgs/development/tools/analysis/valgrind/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47251
-base-commit: 193d248569f2f6aa2667e9f5319328bf5a61e137
+diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
+index 5734a0f27953..ccc2cf9b4ab5 100644
+--- a/pkgs/development/tools/analysis/valgrind/default.nix
++++ b/pkgs/development/tools/analysis/valgrind/default.nix
+@@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ perl gdb ]  ++ stdenv.lib.optionals (stdenv.isDarwin) [ bootstrap_cmds xnu ];
+ 
+   enableParallelBuilding = true;
++  separateDebugInfo = stdenv.isLinux;
+ 
+   preConfigure = stdenv.lib.optionalString stdenv.isDarwin (
+     let OSRELEASE = ''
