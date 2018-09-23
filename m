@@ -1,22 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solargraph: 0.27.1 -> 0.28.1
-Date: Sun, 23 Sep 2018 19:29:03 +0000
-Message-ID: <47242.c423841481@nixpkgs.nixlore.dev>
-In-Reply-To: <47242@nixpkgs.nixlore.dev>
-References: <47242@nixpkgs.nixlore.dev>
+Subject: Re: Add option to automatically update the nix search cache
+Date: Sun, 23 Sep 2018 19:31:11 +0000
+Message-ID: <47225.c423841642@nixpkgs.nixlore.dev>
+In-Reply-To: <47225@nixpkgs.nixlore.dev>
+References: <47225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47242#issuecomment-423841481
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47225#issuecomment-423841642
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47242&attempt_id=efb3905d-c152-4356-b2c9-91e06b88ef7e)
+Yes definitely would be useful.
 
-Attempted: solargraph
-
-Partial log (click to expand)
-```
-/nix/store/7vmkh3m3lisp2c469gpl7j7ma3y2s4bj-solargraph-0.28.1
-```
+You really only need to update it when you run ```nix-channel --update```. I wonder if nix-channel could be made to run ```nix search -u``` automatically. Even better, just include the .json cache file in the channel tarball.
