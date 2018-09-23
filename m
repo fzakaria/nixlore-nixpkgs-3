@@ -1,22 +1,21 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] U-Boot: Add Orange Pi Zero Plus2 (H5) build
-Date: Sun, 23 Sep 2018 02:21:32 +0000
-Message-ID: <47187.rc219686613@nixpkgs.nixlore.dev>
-In-Reply-To: <47187.patch.0501360c21cf@nixpkgs.nixlore.dev>
-References: <47187@nixpkgs.nixlore.dev> <47187.patch.0501360c21cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glfw: hardwire path to libGL.so.1
+Date: Sun, 23 Sep 2018 02:29:25 +0000
+Message-ID: <47175.c423787121@nixpkgs.nixlore.dev>
+In-Reply-To: <47175@nixpkgs.nixlore.dev>
+References: <47175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47187#discussion_r219686613
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47175#issuecomment-423787121
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14751,6 +14751,7 @@ with pkgs;
->      ubootSopine
->      ubootUtilite
->      ubootWandboard
-> +    ubootOrangePiZeroPlus2H5
+Hi!
 
-Same here.
+`lib.optional`, when false, will still change the environment when adding a new attribute. That is because `lib.optionla` returns an empty list. This sets `preConfigure` to `[]`,  which in turn, in bash, will be `preConfigure=`. The `glfw` derivation *did* change for macOS, though largely a no-op.
+
+* * *
+
+As far as backporting to 18.09, I'm all for, assuming this is the right fix for the issue. Ping me for the backport after someone else with the OpenGL infrastructure knowledge has approved (and possibly merged) this PR. I'm not sure I know how to verify the validity of the change.
