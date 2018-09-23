@@ -1,24 +1,19 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xserver: Implement configuration of NVIDIA Optimus via PRIME
-Date: Sun, 23 Sep 2018 07:31:53 +0000
-Message-ID: <42846.c423797658@nixpkgs.nixlore.dev>
-In-Reply-To: <42846@nixpkgs.nixlore.dev>
-References: <42846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resolvconf.conf: Remove forced NSCD service restart
+Date: Sun, 23 Sep 2018 14:17:21 +0000
+Message-ID: <42569.c423819848@nixpkgs.nixlore.dev>
+In-Reply-To: <42569@nixpkgs.nixlore.dev>
+References: <42569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42846#issuecomment-423797658
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42569#issuecomment-423819848
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mschonfinkel, @dermetfan 
-Doing that literally is not a good idea because the pull request hasn't been updated in some time and is not based on a tested channels release. Instead one should check out the latest 18.09 channel from the nixpkgs-channels repository and then manually merge this:
-```
-git clone --single-branch -b nixos-18.09 https://github.com/NixOS/nixpkgs-channels.git nixpkgs
-cd nixpkgs
-git remote add ambrop72 https://github.com/ambrop72/nixpkgs.git
-git fetch ambrop72 optimus-prime-config-master
-git merge ambrop72/optimus-prime-config-master
-```
-And then configure and build like @dermetfan wrote.
+I've had to revert this locally.
+
+I began noticing after a `nixos-unstable` update in July that my DNS was ... flaky.  The main symptom was that, usually but not always, after connecting to my `vpnc` VPN, DNS lookups would still resolve to the public IPs rather than the private IPs.  But lookups would fail intermittently in other ways as well.
+
+I finally had time to `strace` one such failure, and in so doing learned of the existence of `nscd`.  That gave me another thing to `git log --grep` for, which is how I found this commit.  `sudo systemctl restart nscd` immediately fixed the DNS misbehaviour I was diagnosing.  And reverting this commit seems to have cleared up all of the flakiness for me since I did it five days ago.
