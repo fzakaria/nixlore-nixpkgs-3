@@ -1,19 +1,23 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: mass rebuild noop cleanups
-Date: Sun, 23 Sep 2018 17:44:26 +0000
-Message-ID: <47233.r157946396@nixpkgs.nixlore.dev>
-In-Reply-To: <47233@nixpkgs.nixlore.dev>
-References: <47233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcardiacarrest: 12.1-6 -> 12.1-7
+Date: Sun, 23 Sep 2018 17:51:07 +0000
+Message-ID: <47235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47233#pullrequestreview-157946396
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47235
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-I want to give time for opinions, but LGTM.
+Bugfix release. Fixes a bug found via `doCheckByDefault`. Yay for `doCheckByDefault`, again.
 
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+###### Things done
+
+- [X] Everything works.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47235
+base-commit: e39a73cc55bf6fb9559d9d51e1959a5340c2510b
