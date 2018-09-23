@@ -1,13 +1,13 @@
-From: "mat8913" <mat8913@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Workaround for issue #44254 (Steam cannot connect to friends network)
-Date: Sun, 23 Sep 2018 06:31:32 +0000
-Message-ID: <44602.rc219689582@nixpkgs.nixlore.dev>
-In-Reply-To: <44602.rc219689346@nixpkgs.nixlore.dev>
-References: <44602@nixpkgs.nixlore.dev> <44602.rc219689346@nixpkgs.nixlore.dev>
+Date: Sun, 23 Sep 2018 06:56:07 +0000
+Message-ID: <44602.rc219690052@nixpkgs.nixlore.dev>
+In-Reply-To: <44602.rc219689332@nixpkgs.nixlore.dev>
+References: <44602@nixpkgs.nixlore.dev> <44602.rc219689332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44602#discussion_r219689582
-X-GitHub-Login: mat8913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44602#discussion_r219690052
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,5 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +    # https://github.com/NixOS/nixpkgs/issues/44254
 > +    test -z ''${TZ+x} &&
 > +    new_TZ="$(readlink -f /etc/localtime | grep -o '(?<=/zoneinfo/).*$' -P)" &&
+> +    export TZ="$new_TZ"
 
-Thanks for the advice. I'll do that.
+Oh indeed. Maybe add in a comment to warn future code readers not to do what I was thinking of? :)
