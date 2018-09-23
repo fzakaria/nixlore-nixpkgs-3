@@ -1,15 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jackline: 2017-12-24 -> 2018-05-11
-Date: Sun, 23 Sep 2018 21:29:10 +0000
-Message-ID: <47141.merged.1537738150@nixpkgs.nixlore.dev>
-In-Reply-To: <47141@nixpkgs.nixlore.dev>
-References: <47141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cryus-sasl: cleanup, fix w/musl (although not at all musl-specific)
+Date: Sun, 23 Sep 2018 21:31:02 +0000
+Message-ID: <47129.rc219712261@nixpkgs.nixlore.dev>
+In-Reply-To: <47129.rc219662397@nixpkgs.nixlore.dev>
+References: <47129@nixpkgs.nixlore.dev> <47129.rc219662397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47141
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47129#discussion_r219712261
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccd2862130a4c2a5bad2b928fdb348de1e471d34.
+> diff --git a/pkgs/development/libraries/cyrus-sasl/default.nix b/pkgs/development/libraries/cyrus-sasl/default.nix
+> @@ -36,15 +36,15 @@ stdenv.mkDerivation rec {
+> [...]
+> -    configureFlagsArray=( --with-plugindir=$out/lib/sasl2
+> -                          --with-saslauthd=/run/saslauthd
+> -                          --enable-login
+> -                        )
+> -  '';
+> +  # Avoid triggering regenerating using broken autoconf/libtool bits.
+> +  # (many distributions carry patches to remove/replace, but this works for now)
+> +  dontUpdateAutotoolsGnuConfigScripts = true;
+
+Yeah makes sense. I wonder if it just needs to regenerate some files though? Changing the config.* files should be harmless.
