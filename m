@@ -1,45 +1,45 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Revert "Revert "Merge #42880: coreutils: 8.29 -> 8.30""
-Date: Sun, 23 Sep 2018 20:01:44 +0000
-Message-ID: <47245.patch.095ef623d917@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] make-bootstrap-tools: fix with latest coreutils
+Date: Sun, 23 Sep 2018 20:01:45 +0000
+Message-ID: <47245.patch.4d9f9f171b77@nixpkgs.nixlore.dev>
 In-Reply-To: <47245@nixpkgs.nixlore.dev>
 References: <47245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47245/commits/095ef623d917f3bbd3e560e8ff9f2a6e953fa7ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47245/commits/4d9f9f171b776ede7765aabb4cd4ae588f9fbf68
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit e3ee9c098a64deb30e8d9edb180e613b93046f45.
----
- pkgs/tools/misc/coreutils/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Since gcc.lib/lib64 is a symlink to 'lib', the use of
+"lib*/libgcc_s.so*" triggered a warning (error) with
+the latest coreutils.  Essentially we were doing:
 
-diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-index 3d1c7145698c..582f8d8f05f9 100644
---- a/pkgs/tools/misc/coreutils/default.nix
-+++ b/pkgs/tools/misc/coreutils/default.nix
-@@ -16,11 +16,11 @@ assert selinuxSupport -> libselinux != null && libsepol != null;
- with lib;
- 
- stdenv.mkDerivation rec {
--  name = "coreutils-8.29";
-+  name = "coreutils-8.30";
- 
-   src = fetchurl {
-     url = "mirror://gnu/coreutils/${name}.tar.xz";
--    sha256 = "0plm1zs9il6bb5mk881qvbghq4glc8ybbgakk2lfzb0w64fgml4j";
-+    sha256 = "0mxhw43d4wpqmvg0l4znk1vm10fy92biyh90lzdnqjcic2lb6cg8";
-   };
- 
-   patches = optional stdenv.hostPlatform.isCygwin ./coreutils-8.23-4.cygwin.patch;
-@@ -32,6 +32,7 @@ stdenv.mkDerivation rec {
-     sed '2i echo Skipping rm deep-2 test && exit 0' -i ./tests/rm/deep-2.sh
-     sed '2i echo Skipping du long-from-unreadable test && exit 0' -i ./tests/du/long-from-unreadable.sh
-     sed '2i echo Skipping chmod setgid test && exit 0' -i ./tests/chmod/setgid.sh
-+    sed '2i print "Skipping env -S test";  exit 0;' -i ./tests/misc/env-S.pl
-     substituteInPlace ./tests/install/install-C.sh \
-       --replace 'mode3=2755' 'mode3=1755'
-   '';
+$ cp a/x b/x y/
+
+And latest coreutils rejects such invocations.
+
+Just copy from 'lib', lib64 is a link to it anyway.
+
+* Nothing else in this file bothers looking at lib*
+* AFAICT lib* only ever possibly matched lib64 anyway
+---
+ pkgs/stdenv/linux/make-bootstrap-tools.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+index 4fc9999b538c..59ded9d81108 100644
+--- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
+@@ -112,8 +112,8 @@ in with pkgs; rec {
+         cp -d ${gcc.cc.out}/bin/gcc $out/bin
+         cp -d ${gcc.cc.out}/bin/cpp $out/bin
+         cp -d ${gcc.cc.out}/bin/g++ $out/bin
+-        cp -d ${gcc.cc.lib}/lib*/libgcc_s.so* $out/lib
+-        cp -d ${gcc.cc.lib}/lib*/libstdc++.so* $out/lib
++        cp -d ${gcc.cc.lib}/lib/libgcc_s.so* $out/lib
++        cp -d ${gcc.cc.lib}/lib/libstdc++.so* $out/lib
+         cp -rd ${gcc.cc.out}/lib/gcc $out/lib
+         chmod -R u+w $out/lib
+         rm -f $out/lib/gcc/*/*/include*/linux
