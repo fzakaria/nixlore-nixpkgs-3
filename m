@@ -1,33 +1,28 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud module: init
-Date: Sun, 23 Sep 2018 14:21:35 +0000
-Message-ID: <47159.rc219700475@nixpkgs.nixlore.dev>
-In-Reply-To: <47159.patch.ebd38185c8f5@nixpkgs.nixlore.dev>
-References: <47159@nixpkgs.nixlore.dev> <47159.patch.ebd38185c8f5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] autoPatchelfHook: do not patch statically linked files
+Date: Sun, 23 Sep 2018 14:24:03 +0000
+Message-ID: <47222.c423820285@nixpkgs.nixlore.dev>
+In-Reply-To: <47222@nixpkgs.nixlore.dev>
+References: <47222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47159#discussion_r219700475
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47222#issuecomment-423820285
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -0,0 +1,411 @@
-> [...]
-> +            mkdir -p ${cfg.home}/config ${cfg.home}/data ${cfg.home}/store-apps
-> +            ln -sf ${overrideConfig} ${cfg.home}/config/override.config.php
-> +
-> +            # Do not create autoconfig if already installed
-> +            [ -e ${cfg.home}/config/config.php ] && exit 0
-> +
-> +            ln -sf ${autoConfig} ${cfg.home}/config/autoconfig.php
-> +            chown -R nextcloud:nginx ${cfg.home}/config ${cfg.home}/data ${cfg.home}/store-apps
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47222&attempt_id=ca0b9204-b21f-44ce-a44d-5dbe2f9c0623)
 
-The initial request currently does the whole nextcloud installation. This ran into timeouts:
+Attempted: autoPatchelfHook
 
+Partial log (click to expand)
 ```
-nextcloud# [  140.665158] nginx[690]: 2018/09/23 13:55:18 [error] 691#691: *1 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 192.168.1.1, server: nextcloud, request: "GET /login HTTP/1.1", upstream: "fastcgi://unix:/run/phpfpm/nextcloud", host: "nextcloud"
+these derivations will be built:
+  /nix/store/lmiihhfxffmbmrfjz5p3yl3k3ps7njpf-auto-patchelf-hook.drv
+these paths will be fetched (0.27 MiB download, 5.26 MiB unpacked):
+  /nix/store/hnkii4sq1g48k5wq5d479wddw8pj844j-file-5.34
+copying path '/nix/store/hnkii4sq1g48k5wq5d479wddw8pj844j-file-5.34' from 'https://cache.nixos.org'...
+building '/nix/store/lmiihhfxffmbmrfjz5p3yl3k3ps7njpf-auto-patchelf-hook.drv'...
+/nix/store/06kjp7k4dcl03rs5rimzlq3y9vapjwg9-auto-patchelf-hook
 ```
-
-It might help to run the [nextcloud installation via nextcloud-occ](https://docs.nextcloud.com/server/14/admin_manual/configuration_server/occ_command.html#command-line-installation) inside this `nextcloud-setup` unit - On the first HTTP request, everything will be setup already.
