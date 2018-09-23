@@ -1,15 +1,23 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xloadimage: init at 4.1
-Date: Sun, 23 Sep 2018 07:29:02 +0000
-Message-ID: <47198.c423797522@nixpkgs.nixlore.dev>
-In-Reply-To: <47198@nixpkgs.nixlore.dev>
-References: <47198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde: add kdoctools to default environment
+Date: Sun, 23 Sep 2018 07:29:22 +0000
+Message-ID: <47205.rc219690666@nixpkgs.nixlore.dev>
+In-Reply-To: <47205.patch.611cc31aa4b7@nixpkgs.nixlore.dev>
+References: <47205@nixpkgs.nixlore.dev> <47205.patch.611cc31aa4b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47198#issuecomment-423797522
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47205#discussion_r219690666
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build xloadimage
+> diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+> @@ -141,7 +142,7 @@ in
+>  
+>            plasma-desktop
+>            plasma-workspace
+> -          plasma-workspace-wallpapers
+> +          # plasma-workspace-wallpapers
+
+Why did you comment them out?
