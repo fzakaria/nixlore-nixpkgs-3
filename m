@@ -1,16 +1,15 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: Include the "cue" option to the pam_u2f.so invocation.
-Date: Sun, 23 Sep 2018 17:12:14 +0000
-Message-ID: <45905.c423831767@nixpkgs.nixlore.dev>
-In-Reply-To: <45905@nixpkgs.nixlore.dev>
-References: <45905@nixpkgs.nixlore.dev>
+Subject: Re: 18.09 Zero Hydra Failures
+Date: Sun, 23 Sep 2018 17:27:22 +0000
+Message-ID: <45960.c423832789@nixpkgs.nixlore.dev>
+In-Reply-To: <45960@nixpkgs.nixlore.dev>
+References: <45960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45905#issuecomment-423831767
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45960#issuecomment-423832789
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[I have extended the builtin u2f module](
-https://gist.github.com/vlaci/80bebce47a8ac6770035d362b3d004e0) with an option to make such customization possible. In my oppinion it would be much more flexible to implement configuration options for passing arbitrary arguments to PAM modules.
+I [pushed a fix](https://github.com/NixOS/nixpkgs/compare/9f4d633d93c8b72d6b34f37cfc421093d61c6979..e611a82197238bf7be8afb03a0f443519ae63f8d) for: [`nixpkgs.haskellPackages.tensorflow-logging.x86_64-linux`](https://hydra.nixos.org/build/81377101) and [`nixpkgs.haskellPackages.tensorflow-ops.x86_64-linux`](https://hydra.nixos.org/build/81377101)`.
