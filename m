@@ -1,17 +1,34 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlangR18: apply upstream patches to fix nondeterministic build failures
-Date: Sun, 23 Sep 2018 21:43:07 +0000
-Message-ID: <47202.c423850175@nixpkgs.nixlore.dev>
-In-Reply-To: <47202@nixpkgs.nixlore.dev>
-References: <47202@nixpkgs.nixlore.dev>
+Subject: systemd 239 and nspawn containers break on upgrade to 18.09
+Date: Sun, 23 Sep 2018 21:43:33 +0000
+Message-ID: <47253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47202#issuecomment-423850175
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47253
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @andrew-d unfortunately it still fails in the latest Hydra evaluation: https://hydra.nixos.org/build/81833440 . This build os based on master d9f7d27 , which contains your fix. Please have a look.
+## Issue description
+With systemd 239, running containers containing older systemd versions broke: https://github.com/systemd/systemd/issues/9563 , with fix available here: https://github.com/systemd/systemd/pull/10104
 
-I _think_ that's a build timeout or something similar - I don't see any particular error message in [the log](https://hydra.nixos.org/log/i0h1gm22svp6a6x5bmvh777pkzfzi5xa-erlang-18.3.4.8.drv) - output just ends without any messages.
+Currently, upgrading from `nixos-18.03` to `nixos-18.09` (and systemd 237 to 239) won't boot up containers with an older systemd again.
+We should evaluate backporting above patch to `release-18.09`, to prevent breakage.
+
+### Steps to reproduce
+
+With NixOS, this can be reproduced like this:
+```
+systemd.targets."machines.target".requiredBy = ["default.target"];
+systemd.nspawn."foo" = {
+  enable = true;
+  wantedBy = [ "machines.target" ];
+};
+```
+Extract a debian stretch bootstrap to `/var/lib/machines/foo`, try to start it.
+
+/cc @vcunat @samueldr
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/47253
