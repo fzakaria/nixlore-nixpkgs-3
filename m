@@ -1,27 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradient_halide: init at 2018-08-31
-Date: Sun, 23 Sep 2018 08:14:12 +0000
-Message-ID: <46349.rc219691547@nixpkgs.nixlore.dev>
-In-Reply-To: <46349.patch.d8e305616dda@nixpkgs.nixlore.dev>
-References: <46349@nixpkgs.nixlore.dev> <46349.patch.d8e305616dda@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qesteidutil: Fixes build from Qt upgrade.
+Date: Sun, 23 Sep 2018 08:14:44 +0000
+Message-ID: <46083.c423799749@nixpkgs.nixlore.dev>
+In-Reply-To: <46083@nixpkgs.nixlore.dev>
+References: <46083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46349#discussion_r219691547
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46083#issuecomment-423799749
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gradient-halide/default.nix b/pkgs/development/compilers/gradient-halide/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +
-> +  # No install target for cmake available.
-> +  # Calling install target in Makefile causes complete rebuild
-> +  # and the library rpath is broken, because libncursesw.so.6 is missing.
-> +  # Another way is using "make halide_archive", but the tarball is not easy
-> +  # to disassemble.
-> +  installPhase = ''
-> +    find
-
-Not needed anymore :)
+Sorry this got delayed. Since the maintainer approves, let's merge it.
