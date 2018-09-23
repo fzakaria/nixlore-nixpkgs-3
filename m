@@ -1,34 +1,25 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systemd 239 and nspawn containers break on upgrade to 18.09
-Date: Sun, 23 Sep 2018 21:43:33 +0000
-Message-ID: <47253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf4: fix build on aarch64-linux
+Date: Sun, 23 Sep 2018 21:43:44 +0000
+Message-ID: <47209.rc219712622@nixpkgs.nixlore.dev>
+In-Reply-To: <47209.rc219696547@nixpkgs.nixlore.dev>
+References: <47209@nixpkgs.nixlore.dev> <47209.rc219696547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47253
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47209#discussion_r219712622
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-With systemd 239, running containers containing older systemd versions broke: https://github.com/systemd/systemd/issues/9563 , with fix available here: https://github.com/systemd/systemd/pull/10104
+> diff --git a/pkgs/tools/misc/hdf4/default.nix b/pkgs/tools/misc/hdf4/default.nix
+> @@ -6,6 +6,15 @@
+>  , szip ? null
+>  }:
+>  
+> +let
+> +  debianPatches = fetchurl {
+> +    # NOTE: debian hasn't packaged 4.2.14 just yet, but these patches apply cleanly.
+> +    url = "mirror://debian/pool/main/libh/libhdf4/libhdf4_4.2.13-4.debian.tar.xz";
 
-Currently, upgrading from `nixos-18.03` to `nixos-18.09` (and systemd 237 to 239) won't boot up containers with an older systemd again.
-We should evaluate backporting above patch to `release-18.09`, to prevent breakage.
-
-### Steps to reproduce
-
-With NixOS, this can be reproduced like this:
-```
-systemd.targets."machines.target".requiredBy = ["default.target"];
-systemd.nspawn."foo" = {
-  enable = true;
-  wantedBy = [ "machines.target" ];
-};
-```
-Extract a debian stretch bootstrap to `/var/lib/machines/foo`, try to start it.
-
-/cc @vcunat @samueldr
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/47253
+(and  yes , `fetchpatch` ing each patch individually is the standard way to do it :+1: ).
