@@ -1,20 +1,21 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-manual: Include all modules in documentation generation
-Date: Sun, 23 Sep 2018 14:18:42 +0000
-Message-ID: <47177.c423819933@nixpkgs.nixlore.dev>
-In-Reply-To: <47177@nixpkgs.nixlore.dev>
-References: <47177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gsconnect: init at 20
+Date: Sun, 23 Sep 2018 14:21:17 +0000
+Message-ID: <47059.c423820108@nixpkgs.nixlore.dev>
+In-Reply-To: <47059@nixpkgs.nixlore.dev>
+References: <47059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47177#issuecomment-423819933
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47059#issuecomment-423820108
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the idea, but
+`valac` is generating the gir which means our gobject-introspection patches have no effect. Not sure why it doesn't declare a library name, though that wouldn't have fixed the absolute path issue anyway.
 
-- I think you can just add `modules` argument to the top of the whole expression and get the whole list of modules loaded by the current configuration.
-- Hence, I expected this to simply add `++ optionals optionName modules` thing after `baseModules`, not to rewrite the whole attribute.
+A similar behavior can be seen with `granite`, eg. in `nix-shell -p granite gobjectIntrospection 'python3.withPackages (p: [p.pygobject3 ]) --command python` `from gi.repository Granite` fails as it can't find the required typelibs (first one it tries is `Gee`).
 
-E.g. why did you go from `evalModules` back to `eval-config.nix` and remove all the stuff the old version did with `localSystem`?
+So it looks like gobject introspection is quite broken in vala and we've just been «lucky» not to have run into it before (I guess there's not that many apps written in eg. pyhton or js that use these vala libraries). I guess we'll have to fix vala to get things to work out of the box :(
+
+This is probably outside the scope of this PR though, I'll create a separate issue.
