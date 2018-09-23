@@ -1,19 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coreutils: try 8.30 again, fix bootstrap tools expression motivating revert before
-Date: Sun, 23 Sep 2018 20:30:06 +0000
-Message-ID: <47245.r157950809@nixpkgs.nixlore.dev>
-In-Reply-To: <47245@nixpkgs.nixlore.dev>
-References: <47245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] autoPatchelfHook: do not patch statically linked files
+Date: Sun, 23 Sep 2018 20:31:22 +0000
+Message-ID: <47222.rc219710486@nixpkgs.nixlore.dev>
+In-Reply-To: <47222.rc219709538@nixpkgs.nixlore.dev>
+References: <47222@nixpkgs.nixlore.dev> <47222.rc219709538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47245#pullrequestreview-157950809
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47222#discussion_r219710486
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+> @@ -167,9 +153,14 @@ autoPatchelf() {
+>      # findDependency outside of this, the dependency cache needs to be rebuilt
+>      # from scratch, so keep this in mind if you want to run findDependency
+>      # outside of this function.
+> -    findElfs "$prefix" | while read -r elffile; do
+> -        autoPatchelfFile "$elffile"
+> -    done
+> +    while IFS= read -r -d $'\0' file; do
 
-Sounds good :smile:  (I haven't re-tested anything.)
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+taken from here: http://mywiki.wooledge.org/BashFAQ/020
