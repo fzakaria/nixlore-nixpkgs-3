@@ -1,34 +1,32 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] autoPatchelfHook: do not patch statically linked files
-Date: Sun, 23 Sep 2018 20:01:42 +0000
-Message-ID: <47222.rc219709577@nixpkgs.nixlore.dev>
-In-Reply-To: <47222.patch.b4526040a213@nixpkgs.nixlore.dev>
-References: <47222@nixpkgs.nixlore.dev> <47222.patch.b4526040a213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] coreutils: try 8.30 again, fix bootstrap tools expression motivating revert before
+Date: Sun, 23 Sep 2018 20:01:43 +0000
+Message-ID: <47245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47222#discussion_r219709577
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47245
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-> @@ -167,9 +153,14 @@ autoPatchelf() {
->      # findDependency outside of this, the dependency cache needs to be rebuilt
->      # from scratch, so keep this in mind if you want to run findDependency
->      # outside of this function.
-> -    findElfs "$prefix" | while read -r elffile; do
-> -        autoPatchelfFile "$elffile"
-> -    done
-> +    while IFS= read -r -d $'\0' file; do
-> +        if isELF "$file"; then
+Looks like was a simple small problem, see commit fixing.
 
-Maybe even:
+cc @vcunat
 
-```sh
-isELF "$file" || continue
-readelf -l "$file" | grep -q '^ *INTERP\>' || continue
-autoPatchelfFile "$file"
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-IMHO makes it less "pyramidic".
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47245
+base-commit: 193d248569f2f6aa2667e9f5319328bf5a61e137
