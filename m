@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mosquitto: ipv6 and tls cert store fixes
-Date: Sun, 23 Sep 2018 14:53:53 +0000
-Message-ID: <46572.c423822269@nixpkgs.nixlore.dev>
-In-Reply-To: <46572@nixpkgs.nixlore.dev>
-References: <46572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NetworkManager VPN plugins are broken on master (and 18.09)
+Date: Sun, 23 Sep 2018 18:14:10 +0000
+Message-ID: <46901.c423836024@nixpkgs.nixlore.dev>
+In-Reply-To: <46901@nixpkgs.nixlore.dev>
+References: <46901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46572#issuecomment-423822269
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46901#issuecomment-423836024
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This uncovered a bug in the mosquitto networking code I have to look at first..
+Closing since it has been done in #47212, and tnx @jtojnar for the tip. i couldn't find time to get it done
