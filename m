@@ -1,90 +1,145 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] bintools-wrapper, cc-wrapper, stdenv: infer propagateDoc automatically
-Date: Sun, 23 Sep 2018 17:27:40 +0000
-Message-ID: <47233.patch.b2c7a5a27126@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] gcc-*: Clean up crossStageStatic logic
+Date: Sun, 23 Sep 2018 17:27:41 +0000
+Message-ID: <47233.patch.b14db1b0baea@nixpkgs.nixlore.dev>
 In-Reply-To: <47233@nixpkgs.nixlore.dev>
 References: <47233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47233/commits/b2c7a5a271269175bbcb2907ca821139a7ee465f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47233/commits/b14db1b0baea19934313ee90b56b157315ab328b
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-02c09e01712ce0b61e5c8f7159047699a434f7fc (NixOS/nixpkgs#44558) was reverted in
-c981787db951afb11c1328461df82d4277ebec07 but, as it turns out, it fixed an issue
-I didn't know about at the time: the values of `propagateDoc` options were
-(and now again are) inconsistent with the underlying things those wrappers wrap
-(see NixOS/nixpkgs#46119), which was (and now is) likely to produce more instances
-of NixOS/nixpkgs#43547, if not now, then eventually as stdenv changes.
-
-This patch (which is a simplified version of the original reverted patch) is the
-simplest solution to this whole thing: it forces wrappers to directly inspect the
-outputs of the things they are wrapping instead of making stdenv guess the correct
-values.
+54282b9610e80b1ed93136319e24cb79c5bbcc33 tread carefuly to avoid a mass
+rebuild. This embraces the mass rebuild to clean things up.
 ---
- pkgs/build-support/bintools-wrapper/default.nix | 7 ++++---
- pkgs/build-support/cc-wrapper/default.nix       | 4 +++-
- pkgs/stdenv/darwin/default.nix                  | 1 -
- pkgs/stdenv/linux/default.nix                   | 1 -
- 4 files changed, 7 insertions(+), 6 deletions(-)
+ pkgs/development/compilers/gcc/4.8/default.nix      | 4 +---
+ pkgs/development/compilers/gcc/4.9/default.nix      | 4 +---
+ pkgs/development/compilers/gcc/5/default.nix        | 4 +---
+ pkgs/development/compilers/gcc/6/default.nix        | 4 +---
+ pkgs/development/compilers/gcc/7/default.nix        | 4 +---
+ pkgs/development/compilers/gcc/8/default.nix        | 4 +---
+ pkgs/development/compilers/gcc/builder.sh           | 2 +-
+ pkgs/development/compilers/gcc/snapshot/default.nix | 4 +---
+ 8 files changed, 8 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 7948f726c629..f9ca245beea6 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -6,9 +6,10 @@
- # compiler and the linker just "work".
+diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
+index 60db368c403a..d9376f597a70 100644
+--- a/pkgs/development/compilers/gcc/4.8/default.nix
++++ b/pkgs/development/compilers/gcc/4.8/default.nix
+@@ -201,9 +201,7 @@ stdenv.mkDerivation ({
+         ''
+     else null;
  
- { name ? ""
--, stdenvNoCC, nativeTools, propagateDoc ? !nativeTools, noLibc ? false, nativeLibc, nativePrefix ? ""
--, bintools ? null, libc ? null
--, coreutils ? null, shell ? stdenvNoCC.shell, gnugrep ? null
-+, stdenvNoCC
-+, bintools ? null, libc ? null, coreutils ? null, shell ? stdenvNoCC.shell, gnugrep ? null
-+, nativeTools, noLibc ? false, nativeLibc, nativePrefix ? ""
-+, propagateDoc ? bintools != null && bintools ? man
- , extraPackages ? [], extraBuildCommands ? ""
- , buildPackages ? {}
- , useMacosReexportHack ? false
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 301bc2694c4f..e59758371a38 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -6,8 +6,10 @@
- # compiler and the linker just "work".
+-  # TODO(@Ericson2314): Make passthru instead. Weird to avoid mass rebuild,
+-  crossStageStatic = targetPlatform == hostPlatform || crossStageStatic;
+-  inherit noSysDirs staticCompiler langJava
++  inherit noSysDirs staticCompiler langJava crossStageStatic
+     libcCross crossMingw;
  
- { name ? ""
--, stdenvNoCC, nativeTools, propagateDoc ? !nativeTools, noLibc ? false, nativeLibc, nativePrefix ? ""
-+, stdenvNoCC
- , cc ? null, libc ? null, bintools, coreutils ? null, shell ? stdenvNoCC.shell
-+, nativeTools, noLibc ? false, nativeLibc, nativePrefix ? ""
-+, propagateDoc ? cc != null && cc ? man
- , extraPackages ? [], extraBuildCommands ? ""
- , isGNU ? false, isClang ? cc.isClang or false, gnugrep ? null
- , buildPackages ? {}
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index 6d224e4cc44f..bfeac09ea650 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -88,7 +88,6 @@ in rec {
-         extraPackages = lib.optional (libcxx != null) libcxx;
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
+index 361db92cb767..c60f54f1560c 100644
+--- a/pkgs/development/compilers/gcc/4.9/default.nix
++++ b/pkgs/development/compilers/gcc/4.9/default.nix
+@@ -210,9 +210,7 @@ stdenv.mkDerivation ({
+         ''
+     else null;
  
-         nativeTools  = false;
--        propagateDoc = false;
-         nativeLibc   = false;
-         inherit buildPackages coreutils gnugrep bintools;
-         libc         = last.pkgs.darwin.Libsystem;
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index 08703b6934e5..978beea692c6 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -92,7 +92,6 @@ let
-              else lib.makeOverridable (import ../../build-support/cc-wrapper) {
-           name = "${name}-gcc-wrapper";
-           nativeTools = false;
--          propagateDoc = false;
-           nativeLibc = false;
-           buildPackages = lib.optionalAttrs (prevStage ? stdenv) {
-             inherit (prevStage) stdenv;
+-  # TODO(@Ericson2314): Make passthru instead. Weird to avoid mass rebuild,
+-  crossStageStatic = targetPlatform == hostPlatform || crossStageStatic;
+-  inherit noSysDirs staticCompiler langJava
++  inherit noSysDirs staticCompiler langJava crossStageStatic
+     libcCross crossMingw;
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+diff --git a/pkgs/development/compilers/gcc/5/default.nix b/pkgs/development/compilers/gcc/5/default.nix
+index 2e51e9c05066..efd6ec072573 100644
+--- a/pkgs/development/compilers/gcc/5/default.nix
++++ b/pkgs/development/compilers/gcc/5/default.nix
+@@ -215,9 +215,7 @@ stdenv.mkDerivation ({
+         )
+     else null;
+ 
+-  # TODO(@Ericson2314): Make passthru instead. Weird to avoid mass rebuild,
+-  crossStageStatic = targetPlatform == hostPlatform || crossStageStatic;
+-  inherit noSysDirs staticCompiler langJava
++  inherit noSysDirs staticCompiler langJava crossStageStatic
+     libcCross crossMingw;
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
+index e6825afcfa84..4760d18a7d81 100644
+--- a/pkgs/development/compilers/gcc/6/default.nix
++++ b/pkgs/development/compilers/gcc/6/default.nix
+@@ -216,9 +216,7 @@ stdenv.mkDerivation ({
+         )
+     else null;
+ 
+-  # TODO(@Ericson2314): Make passthru instead. Weird to avoid mass rebuild,
+-  crossStageStatic = targetPlatform == hostPlatform || crossStageStatic;
+-  inherit noSysDirs staticCompiler langJava
++  inherit noSysDirs staticCompiler langJava crossStageStatic
+     libcCross crossMingw;
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
+index 4dfbcf0f5458..bb8a3638b2db 100644
+--- a/pkgs/development/compilers/gcc/7/default.nix
++++ b/pkgs/development/compilers/gcc/7/default.nix
+@@ -189,9 +189,7 @@ stdenv.mkDerivation ({
+         )
+     else "");
+ 
+-  # TODO(@Ericson2314): Make passthru instead. Weird to avoid mass rebuild,
+-  crossStageStatic = targetPlatform == hostPlatform || crossStageStatic;
+-  inherit noSysDirs staticCompiler
++  inherit noSysDirs staticCompiler crossStageStatic
+     libcCross crossMingw;
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
+index 04054df8bf82..59d7653c52cd 100644
+--- a/pkgs/development/compilers/gcc/8/default.nix
++++ b/pkgs/development/compilers/gcc/8/default.nix
+@@ -184,9 +184,7 @@ stdenv.mkDerivation ({
+         )
+     else "");
+ 
+-  # TODO(@Ericson2314): Make passthru instead. Weird to avoid mass rebuild,
+-  crossStageStatic = targetPlatform == hostPlatform || crossStageStatic;
+-  inherit noSysDirs staticCompiler
++  inherit noSysDirs staticCompiler crossStageStatic
+     libcCross crossMingw;
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
+index a3250f4021a5..75e70006d749 100644
+--- a/pkgs/development/compilers/gcc/builder.sh
++++ b/pkgs/development/compilers/gcc/builder.sh
+@@ -131,7 +131,7 @@ if test "$noSysDirs" = "1"; then
+         )
+     fi
+ 
+-    if test -n "${targetConfig-}" -a "$crossStageStatic" == 1; then
++    if test "$crossStageStatic" == 1; then
+         # We don't want the gcc build to assume there will be a libc providing
+         # limits.h in this stagae
+         makeFlagsArray+=(
+diff --git a/pkgs/development/compilers/gcc/snapshot/default.nix b/pkgs/development/compilers/gcc/snapshot/default.nix
+index 230409e97538..0de6be36c351 100644
+--- a/pkgs/development/compilers/gcc/snapshot/default.nix
++++ b/pkgs/development/compilers/gcc/snapshot/default.nix
+@@ -154,9 +154,7 @@ stdenv.mkDerivation ({
+         ''
+     else null;
+ 
+-  # TODO(@Ericson2314): Make passthru instead. Weird to avoid mass rebuild,
+-  crossStageStatic = targetPlatform == hostPlatform || crossStageStatic;
+-  inherit noSysDirs staticCompiler
++  inherit noSysDirs staticCompiler crossStageStatic
+     libcCross crossMingw;
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
