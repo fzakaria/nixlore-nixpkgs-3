@@ -1,17 +1,19 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 18.09 Zero Hydra Failures
-Date: Sun, 23 Sep 2018 07:48:31 +0000
-Message-ID: <45960.c423798464@nixpkgs.nixlore.dev>
-In-Reply-To: <45960@nixpkgs.nixlore.dev>
-References: <45960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia_x11: 390.77 -> 390.87
+Date: Sun, 23 Sep 2018 10:02:07 +0000
+Message-ID: <45683.r157934431@nixpkgs.nixlore.dev>
+In-Reply-To: <45683@nixpkgs.nixlore.dev>
+References: <45683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45960#issuecomment-423798464
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45683#pullrequestreview-157934431
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The leancheck issue has been filed upstream
+Approved.
 
-https://github.com/rudymatela/leancheck/issues/7
+Tested running on 18.09 with 4.18 kernel, and building with 4.19 kernel.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
