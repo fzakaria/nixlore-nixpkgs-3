@@ -1,30 +1,57 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] pkgconfig: cleanup with a mass rebuild
-Date: Sun, 23 Sep 2018 17:27:47 +0000
-Message-ID: <47233.patch.d5ddae51bd9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] libdaemon: cleanup with a mass rebuild
+Date: Sun, 23 Sep 2018 17:27:48 +0000
+Message-ID: <47233.patch.d0c6bf0a738b@nixpkgs.nixlore.dev>
 In-Reply-To: <47233@nixpkgs.nixlore.dev>
 References: <47233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47233/commits/d5ddae51bd9b438aa6697ec8104ef9b8e13f30f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47233/commits/d0c6bf0a738b854c57bd87c1a1b4ce63c096d542
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/pkgconfig/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/libraries/libdaemon/default.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/pkgconfig/default.nix b/pkgs/development/tools/misc/pkgconfig/default.nix
-index 7235af49c2e6..1ae8a32b6405 100644
---- a/pkgs/development/tools/misc/pkgconfig/default.nix
-+++ b/pkgs/development/tools/misc/pkgconfig/default.nix
-@@ -19,7 +19,6 @@ stdenv.mkDerivation rec {
-   patches = optional (!vanilla) ./requires-private.patch
-     ++ optional stdenv.isCygwin ./2.36.3-not-win32.patch;
+diff --git a/pkgs/development/libraries/libdaemon/default.nix b/pkgs/development/libraries/libdaemon/default.nix
+index 59e576fd3923..5dc153dd5ccc 100644
+--- a/pkgs/development/libraries/libdaemon/default.nix
++++ b/pkgs/development/libraries/libdaemon/default.nix
+@@ -1,6 +1,6 @@
+ {stdenv, fetchurl}:
  
--  preConfigure = ""; # TODO(@Ericson2314): Remove next mass rebuild
-   buildInputs = optional (stdenv.isCygwin || stdenv.isDarwin || stdenv.isSunOS) libiconv;
+-stdenv.mkDerivation (rec {
++stdenv.mkDerivation rec {
+   name = "libdaemon-0.14";
  
-   configureFlags = [ "--with-internal-glib" ]
+   src = fetchurl {
+@@ -8,6 +8,8 @@ stdenv.mkDerivation (rec {
+     sha256 = "0d5qlq5ab95wh1xc87rqrh1vx6i8lddka1w3f1zcqvcqdxgyn8zx";
+   };
+ 
++  patches = [ ./fix-includes.patch ];
++
+   configureFlags = [ "--disable-lynx" ]
+     ++ stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
+     [ # Can't run this test while cross-compiling
+@@ -16,16 +18,8 @@ stdenv.mkDerivation (rec {
+ 
+   meta = {
+     description = "Lightweight C library that eases the writing of UNIX daemons";
+-
+     homepage = http://0pointer.de/lennart/projects/libdaemon/;
+-
+     license = stdenv.lib.licenses.lgpl2Plus;
+-
+     platforms = stdenv.lib.platforms.unix;
+-    maintainers = [ ];
+   };
+-} // stdenv.lib.optionalAttrs stdenv.hostPlatform.isMusl {
+-  # This patch should be applied unconditionally, but doing so will cause mass rebuild.
+-  patches = ./fix-includes.patch;
+-})
+-
++}
