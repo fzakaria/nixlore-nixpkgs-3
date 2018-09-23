@@ -1,21 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vim plugins: fix for multiple clang outputs, use clang 6.0
-Date: Sun, 23 Sep 2018 13:54:02 +0000
-Message-ID: <47171.rc219699757@nixpkgs.nixlore.dev>
-In-Reply-To: <47171@nixpkgs.nixlore.dev>
-References: <47171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud module: init
+Date: Sun, 23 Sep 2018 13:55:19 +0000
+Message-ID: <47159.c423818308@nixpkgs.nixlore.dev>
+In-Reply-To: <47159@nixpkgs.nixlore.dev>
+References: <47159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47171#discussion_r219699757
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47159#issuecomment-423818308
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/vim2nix/additional-nix-code/clang_complete b/pkgs/misc/vim-plugins/vim2nix/additional-nix-code/clang_complete
-> @@ -7,5 +7,8 @@
->      # $ eval echo $(nix-instantiate --eval --expr 'with (import <nixpkgs>) {}; clang.default_cxx_stdlib_compile')
->      preFixup = ''
->        substituteInPlace "$out"/share/vim-plugins/clang_complete/plugin/clang_complete.vim \
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47159&attempt_id=636dc8ab-9d7e-4542-bdbf-fbbd9a4f7741)
 
-I forgot to remove `additional-nix-code` when adding the new plugin updater, we only use `override.nix` these days.
+Attempted: tests.nextcloud
+
+Partial log (click to expand)
+```
+nextcloud: exit status 22
+nextcloud: output:
+error: command `curl -sSf http://nextcloud/login' did not succeed (exit code 22)
+command `curl -sSf http://nextcloud/login' did not succeed (exit code 22)
+cleaning up
+killing nextcloud (pid 631)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+builder for '/nix/store/ipdlchp4krphj1mpzpmsl5blifrjgsxp-vm-test-run-nextcloud.drv' failed with exit code 255
+error: build of '/nix/store/ipdlchp4krphj1mpzpmsl5blifrjgsxp-vm-test-run-nextcloud.drv' failed
+```
