@@ -1,33 +1,36 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] gcc7: cleanup with a mass rebuild
-Date: Sun, 23 Sep 2018 17:27:42 +0000
-Message-ID: <47233.patch.1abf1971cde7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] llvm_5: cleanup with a mass rebuild
+Date: Sun, 23 Sep 2018 17:27:43 +0000
+Message-ID: <47233.patch.d2674c5e1548@nixpkgs.nixlore.dev>
 In-Reply-To: <47233@nixpkgs.nixlore.dev>
 References: <47233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47233/commits/1abf1971cde752357fd9537dd963886c83fd8c03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47233/commits/d2674c5e154881261ab17d6b0b2c2e77bb4be8ab
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gcc/7/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/compilers/llvm/5/libc++/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-index bb8a3638b2db..e2c686b7e7e8 100644
---- a/pkgs/development/compilers/gcc/7/default.nix
-+++ b/pkgs/development/compilers/gcc/7/default.nix
-@@ -217,9 +217,7 @@ stdenv.mkDerivation ({
-     ++ (optional hostPlatform.isDarwin targetPackages.stdenv.cc.bintools)
-     ;
+diff --git a/pkgs/development/compilers/llvm/5/libc++/default.nix b/pkgs/development/compilers/llvm/5/libc++/default.nix
+index c7b4615e374a..b182f1250e72 100644
+--- a/pkgs/development/compilers/llvm/5/libc++/default.nix
++++ b/pkgs/development/compilers/llvm/5/libc++/default.nix
+@@ -10,11 +10,9 @@ stdenv.mkDerivation rec {
+     export LIBCXXABI_INCLUDE_DIR="$PWD/$(ls -d libcxxabi-${version}*)/include"
+   '';
  
--  # TODO: Use optionalString with next rebuild.
--  ${if (stdenv.cc.isClang && langFortran) then "NIX_CFLAGS_COMPILE" else null} = "-Wno-unused-command-line-argument";
--
-+  NIX_CFLAGS_COMPILE = stdenv.lib.optionalString (stdenv.cc.isClang && langFortran) "-Wno-unused-command-line-argument";
-   NIX_LDFLAGS = stdenv.lib.optionalString  hostPlatform.isSunOS "-lm -ldl";
+-  # on next rebuild, this can be replaced with optionals; for now set to null to avoid
+-  # patches = stdenv.lib.optionals stdenv.hostPlatform.isMusl [
+-  patches = if stdenv.hostPlatform.isMusl then [
++  patches = stdenv.lib.optionals stdenv.hostPlatform.isMusl [
+     ../../libcxx-0001-musl-hacks.patch
+-  ] else null;
++  ];
  
-   preConfigure = stdenv.lib.optionalString (hostPlatform.isSunOS && hostPlatform.is64bit) ''
+   prePatch = ''
+     substituteInPlace lib/CMakeLists.txt --replace "/usr/lib/libc++" "\''${LIBCXX_LIBCXXABI_LIB_PATH}/libc++"
