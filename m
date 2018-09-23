@@ -1,23 +1,31 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde: add kdoctools to default environment
-Date: Sun, 23 Sep 2018 07:29:22 +0000
-Message-ID: <47205.rc219690666@nixpkgs.nixlore.dev>
-In-Reply-To: <47205.patch.611cc31aa4b7@nixpkgs.nixlore.dev>
-References: <47205@nixpkgs.nixlore.dev> <47205.patch.611cc31aa4b7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xloadimage: init at 4.1
+Date: Sun, 23 Sep 2018 07:29:37 +0000
+Message-ID: <47198.c423797549@nixpkgs.nixlore.dev>
+In-Reply-To: <47198@nixpkgs.nixlore.dev>
+References: <47198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47205#discussion_r219690666
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47198#issuecomment-423797549
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-> @@ -141,7 +142,7 @@ in
->  
->            plasma-desktop
->            plasma-workspace
-> -          plasma-workspace-wallpapers
-> +          # plasma-workspace-wallpapers
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47198&attempt_id=8e3d4722-7d93-48cf-acb4-a7f48520312f)
 
-Why did you comment them out?
+Attempted: xloadimage
+
+Partial log (click to expand)
+```
+'/nix/store/6abvrkjzpbp57bsvsi97sn4ijfrh7yqz-xloadimage-4.1/share/man/man1/xsetbg.1x' -> '/nix/store/6abvrkjzpbp57bsvsi97sn4ijfrh7yqz-xloadimage-4.1/share/man/man1/xloadimage.1x'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/6abvrkjzpbp57bsvsi97sn4ijfrh7yqz-xloadimage-4.1
+shrinking /nix/store/6abvrkjzpbp57bsvsi97sn4ijfrh7yqz-xloadimage-4.1/bin/xloadimage
+gzipping man pages under /nix/store/6abvrkjzpbp57bsvsi97sn4ijfrh7yqz-xloadimage-4.1/share/man/
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/6abvrkjzpbp57bsvsi97sn4ijfrh7yqz-xloadimage-4.1/bin
+patching script interpreter paths in /nix/store/6abvrkjzpbp57bsvsi97sn4ijfrh7yqz-xloadimage-4.1
+checking for references to /build in /nix/store/6abvrkjzpbp57bsvsi97sn4ijfrh7yqz-xloadimage-4.1...
+/nix/store/6abvrkjzpbp57bsvsi97sn4ijfrh7yqz-xloadimage-4.1
+```
