@@ -1,44 +1,31 @@
-From: "moaxcp" <moaxcp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot update system
-Date: Sun, 23 Sep 2018 00:30:22 +0000
-Message-ID: <47199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] crystal: 0.26.1 and introduce 0.25.1
+Date: Sun, 23 Sep 2018 00:36:29 +0000
+Message-ID: <47166.c423783032@nixpkgs.nixlore.dev>
+In-Reply-To: <47166@nixpkgs.nixlore.dev>
+References: <47166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47199
-X-GitHub-Login: moaxcp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47166#issuecomment-423783032
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47166&attempt_id=8f0903d0-57b4-4c2d-b1a6-730e17226929)
 
-When I run a rebuild I get an sqlite error. I'm not sure how to fix this.
+The following builds were skipped because they don't evaluate on aarch64-linux: crystal, shards
 
-
-### Steps to reproduce
-
-```
-0 + n1 john # nixos-rebuild --upgrade switch
-unpacking channels...
-error: executing SQLite query 'select id, hash, registrationTime, deriver, narSize, ultimate, sigs, ca from ValidPaths where path = ?;': disk I/O error (in '/nix/var/nix/db/db.sqlite')
-(use '--show-trace' to show detailed location information)
-building Nix...
-error: executing SQLite query 'select id, hash, registrationTime, deriver, narSize, ultimate, sigs, ca from ValidPaths where path = ?;': disk I/O error (in '/nix/var/nix/db/db.sqlite')
-(use '--show-trace' to show detailed location information)
-error: executing SQLite query 'select id, hash, registrationTime, deriver, narSize, ultimate, sigs, ca from ValidPaths where path = ?;': disk I/O error (in '/nix/var/nix/db/db.sqlite')
-(use '--show-trace' to show detailed location information)
-/tmp/nixos-rebuild.3MExGY/nix
-building the system configuration...
-error: executing SQLite query 'select id, hash, registrationTime, deriver, narSize, ultimate, sigs, ca from ValidPaths where path = ?;': disk I/O error (in '/nix/var/nix/db/db.sqlite')
-(use '--show-trace' to show detailed location information)
+Partial log (click to expand)
 ```
 
-## Technical details
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
 
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
 
-N/A
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/47199
+```
