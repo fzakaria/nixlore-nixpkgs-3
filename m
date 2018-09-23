@@ -1,25 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] autoPatchelfHook: do not patch statically linked files
-Date: Sun, 23 Sep 2018 20:31:22 +0000
-Message-ID: <47222.rc219710486@nixpkgs.nixlore.dev>
-In-Reply-To: <47222.rc219709538@nixpkgs.nixlore.dev>
-References: <47222@nixpkgs.nixlore.dev> <47222.rc219709538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solargraph: 0.27.1 -> 0.28.1
+Date: Sun, 23 Sep 2018 20:31:54 +0000
+Message-ID: <47242.merged.1537734714@nixpkgs.nixlore.dev>
+In-Reply-To: <47242@nixpkgs.nixlore.dev>
+References: <47242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47222#discussion_r219710486
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47242
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-> @@ -167,9 +153,14 @@ autoPatchelf() {
->      # findDependency outside of this, the dependency cache needs to be rebuilt
->      # from scratch, so keep this in mind if you want to run findDependency
->      # outside of this function.
-> -    findElfs "$prefix" | while read -r elffile; do
-> -        autoPatchelfFile "$elffile"
-> -    done
-> +    while IFS= read -r -d $'\0' file; do
-
-taken from here: http://mywiki.wooledge.org/BashFAQ/020
+Merged into master as 843d056bc5df44761e75dfdd7024737749994e5b.
