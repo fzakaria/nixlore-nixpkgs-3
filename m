@@ -1,27 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez-alsa: init at 1.3.1
-Date: Sun, 23 Sep 2018 19:15:50 +0000
-Message-ID: <47236.rc219708498@nixpkgs.nixlore.dev>
-In-Reply-To: <47236.patch.02bf602819f2@nixpkgs.nixlore.dev>
-References: <47236@nixpkgs.nixlore.dev> <47236.patch.02bf602819f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] autoPatchelfHook: do not patch statically linked files
+Date: Sun, 23 Sep 2018 19:17:30 +0000
+Message-ID: <47222.c423840583@nixpkgs.nixlore.dev>
+In-Reply-To: <47222@nixpkgs.nixlore.dev>
+References: <47222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47236#discussion_r219708498
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47222#issuecomment-423840583
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/bluetooth/bluez-alsa/default.nix b/pkgs/tools/bluetooth/bluez-alsa/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +# TODO: aptxSupport
-> +}:
-> +
-> +with stdenv.lib;
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "bluez-alsa-${version}";
-> +  version = "1.3.0";
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47222&attempt_id=227513d4-266f-4851-bd91-9d573c005902)
 
-Why not upgrade to 1.3.1?
+Attempted: autoPatchelfHook
+
+Partial log (click to expand)
+```
+these derivations will be built:
+  /nix/store/hi8nybl5zvn69f4qgfjxrlay311ff4ry-auto-patchelf-hook.drv
+building '/nix/store/hi8nybl5zvn69f4qgfjxrlay311ff4ry-auto-patchelf-hook.drv'...
+/nix/store/rmkcnyzfcgmf040h935w192cncvs222q-auto-patchelf-hook
+```
