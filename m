@@ -1,33 +1,41 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] agedu: 20180522.5b12791 -> 20180918.80c7beb
-Date: Sun, 23 Sep 2018 16:51:13 +0000
-Message-ID: <47231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] agedu: 20180522.5b12791 -> 20180918.80c7beb
+Date: Sun, 23 Sep 2018 16:51:14 +0000
+Message-ID: <47231.patch.b4930ccbe17e@nixpkgs.nixlore.dev>
+In-Reply-To: <47231@nixpkgs.nixlore.dev>
+References: <47231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47231/commits/b4930ccbe17e447e21b42eba6db0e86e12c4c48e
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/agedu/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47231
-base-commit: 243cdbf24e27985c78d5bcec482bf938e514e693
+diff --git a/pkgs/tools/misc/agedu/default.nix b/pkgs/tools/misc/agedu/default.nix
+index 2f9615a1fdbb..d0254e9ce9f5 100644
+--- a/pkgs/tools/misc/agedu/default.nix
++++ b/pkgs/tools/misc/agedu/default.nix
+@@ -1,7 +1,7 @@
+ {stdenv, fetchgit, autoreconfHook, halibut}:
+ let
+-  date = "20180522";
+-  rev = "5b12791";
++  date = "20180918";
++  rev = "80c7beb";
+ in
+ stdenv.mkDerivation {
+   name = "agedu-${date}.${rev}";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation {
+   src = fetchgit {
+     url = https://git.tartarus.org/simon/agedu.git;
+     inherit rev;
+-    sha256 = "1zyxif0i3yil4xm8y9aqk6wsdwi7b3jg682lv6ds6a6bl047fz1q";
++    sha256 = "0i930izna3s73p2q52qa377ixd14zij5q1n7w3irl7csyy78g0cd";
+   };
+ 
+   nativeBuildInputs = [autoreconfHook halibut];
