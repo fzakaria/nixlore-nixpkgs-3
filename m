@@ -1,30 +1,34 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: Factoring out unfree non-redistributable vs. unfree redistributale licenses
-Date: Sun, 23 Sep 2018 18:18:05 +0000
-Message-ID: <47237.rc219706959@nixpkgs.nixlore.dev>
-In-Reply-To: <47237.patch.430a713dda2f@nixpkgs.nixlore.dev>
-References: <47237@nixpkgs.nixlore.dev> <47237.patch.430a713dda2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib: Make `overrideScope` take arguments in the conventional order for 18.09
+Date: Sun, 23 Sep 2018 18:19:04 +0000
+Message-ID: <47239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47237#discussion_r219706959
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47239
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-> @@ -15,8 +15,14 @@
-> [...]
-> +  # Attributes passed to nixpkgs. Don't build packages marked as unfree, unless
-> +  # they are also marked as redistributable.
-> +  # TODO: Consider adding this predicate to stdenv's check-meta for generic re-use?
-> +,  nixpkgsArgs ? { config = {
-> +     allowUnfree = false;
-> +     allowUnfreePredicate = (p: p.meta.license.redistributable or false);
-> +     inHydra = true;
-> +   }; }
+###### Motivation for this change
 
-We could add an attribute that can go into the config called `allowUnfreeRedistributable`, that gets checked before the more generic `allowUnfree` in the evaluator:
-https://github.com/NixOS/nixpkgs/blob/18.03/pkgs/stdenv/generic/check-meta.nix#L184-L185
+Backport of #47238.
 
-and has a nice warning message letting you know that you could get the pkg either by setting `allowUnfree = true` or `allowUnfreeRedistributable = true` in your `config`.  I'm not entirely sure if this is the way we want to go, since at an end-user level there's not a huge difference (it's more of a Hydra/distribution distinction), and the meta evaluator is already quite complex and heavy -- so I figured I'd open a WIP PR to see if anyone else has thoughts.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47239
+base-commit: 19e8f7c977b4661b53d17c95524bffbadef12ea9
