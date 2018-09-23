@@ -1,15 +1,18 @@
-From: "nek0" <nek0@users.noreply.github.com>
+From: "pvgoran" <pvgoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openra fails to install
-Date: Fri, 21 Sep 2018 13:21:23 +0000
-Message-ID: <44470.closed.1537536083@nixpkgs.nixlore.dev>
-In-Reply-To: <44470@nixpkgs.nixlore.dev>
-References: <44470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tomcat: add purifyOnStart option
+Date: Sun, 23 Sep 2018 07:01:08 +0000
+Message-ID: <44303.c423796344@nixpkgs.nixlore.dev>
+In-Reply-To: <44303@nixpkgs.nixlore.dev>
+References: <44303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44470
-X-GitHub-Login: nek0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44303#issuecomment-423796344
+X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+For some reason, the previous commit actually did not include the advertised changes ("I replaced removal of "everything except logs" with removal of specific directories/symlinks"), now this is corrected by 
+fefcd78.
+
+Any chance for merging this soon?
