@@ -1,34 +1,37 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages: Avoid outer `rec { .. }` for 18.09
-Date: Mon, 24 Sep 2018 22:43:17 +0000
-Message-ID: <47301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: Avoid outer `rec { .. }`
+Date: Mon, 24 Sep 2018 22:43:18 +0000
+Message-ID: <47301.patch.5779fdb3d053@nixpkgs.nixlore.dev>
+In-Reply-To: <47301@nixpkgs.nixlore.dev>
+References: <47301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47301/commits/5779fdb3d0534aff0690b7c6242c1f3123dcd959
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #47300.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is much nicer for overlays. For example, if someone binds a new
+compiler / package set, its integer-simple variation will automatically
+appear.
 ---
+ pkgs/top-level/haskell-packages.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47301
-base-commit: c896936cd13d91bc1e0ffa68f3903d44b929a63f
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index 0dd0e8edf17a..92fbdd85b359 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -36,7 +36,10 @@ let
+     });
+   };
+ 
+-in rec {
++  # Use this rather than `rec { ... }` below for sake of overlays.
++  inherit (pkgs.haskell) compiler packages;
++
++in {
+   lib = haskellLib;
+ 
+   compiler = {
