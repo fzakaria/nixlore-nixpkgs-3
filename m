@@ -1,64 +1,65 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] apfel: init at 3.0.3
-Date: Mon, 24 Sep 2018 18:39:44 +0000
-Message-ID: <47291.patch.530de1cd8258@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] apfelgrid: init at 1.0.1
+Date: Mon, 24 Sep 2018 18:39:45 +0000
+Message-ID: <47291.patch.23e5af9e95e3@nixpkgs.nixlore.dev>
 In-Reply-To: <47291@nixpkgs.nixlore.dev>
 References: <47291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47291/commits/530de1cd8258a9d34b6653dde4617cb353521956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47291/commits/23e5af9e95e3f1720087e37f6af600806d063b62
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/physics/apfel/default.nix       | 25 +++++++++++++++++++
+ .../libraries/physics/apfelgrid/default.nix   | 26 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/libraries/physics/apfel/default.nix
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/libraries/physics/apfelgrid/default.nix
 
-diff --git a/pkgs/development/libraries/physics/apfel/default.nix b/pkgs/development/libraries/physics/apfel/default.nix
+diff --git a/pkgs/development/libraries/physics/apfelgrid/default.nix b/pkgs/development/libraries/physics/apfelgrid/default.nix
 new file mode 100644
-index 000000000000..3eb4ddaab693
+index 000000000000..6509b04f0113
 --- /dev/null
-+++ b/pkgs/development/libraries/physics/apfel/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchFromGitHub, gfortran, lhapdf, python2 }:
++++ b/pkgs/development/libraries/physics/apfelgrid/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchFromGitHub, autoreconfHook, apfel, applgrid, lhapdf, root }:
 +
 +stdenv.mkDerivation rec {
-+  name = "apfel-${version}";
-+  version = "3.0.3";
++  name = "apfelgrid-${version}";
++  version = "1.0.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "scarrazza";
-+    repo = "apfel";
-+    rev = version;
-+    sha256 = "13dvcc5ba6djflrcy5zf5ikaw8s78zd8ac6ickc0hxhbmx1gjb4j";
++    owner = "nhartland";
++    repo = "APFELgrid";
++    rev = "v${version}";
++    sha256 = "0l0cyxd00kmb5aggzwsxg83ah0qiwav0shbxkxwrz3dvw78n89jk";
 +  };
 +
-+  buildInputs = [ gfortran lhapdf python2 ];
++  nativeBuildInputs = [ autoreconfHook ];
++  buildInputs = [ apfel applgrid lhapdf root ];
 +
 +  enableParallelBuilding = true;
 +
 +  meta = with stdenv.lib; {
-+    description = "A PDF Evolution Library";
-+    license     = licenses.gpl3;
-+    homepage    = http://apfel.mi.infn.it/;
++    description = "Ultra-fast theory predictions for collider observables";
++    license     = licenses.mit;
++    homepage    = http://nhartland.github.io/APFELgrid/;
 +    platforms   = platforms.unix;
 +    maintainers = with maintainers; [ veprbl ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2ceb8527874e..e2f7c80efc64 100644
+index e2f7c80efc64..43d71a3fa4d0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -21405,6 +21405,8 @@ with pkgs;
  
    ### SCIENCE / PHYSICS
  
-+  apfel = callPackage ../development/libraries/physics/apfel { };
++  apfelgrid = callPackage ../development/libraries/physics/apfelgrid { };
 +
-   applgrid = callPackage ../development/libraries/physics/applgrid { };
+   apfel = callPackage ../development/libraries/physics/apfel { };
  
-   hoppet = callPackage ../development/libraries/physics/hoppet { };
+   applgrid = callPackage ../development/libraries/physics/applgrid { };
