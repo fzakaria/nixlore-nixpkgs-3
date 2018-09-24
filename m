@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpPackages.phpc(bf|s): 3.3.1 -> 3.3.2
-Date: Mon, 24 Sep 2018 15:16:54 +0000
-Message-ID: <47272.c424012184@nixpkgs.nixlore.dev>
-In-Reply-To: <47272@nixpkgs.nixlore.dev>
-References: <47272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] testssl: 2.9.5-6 -> 2.9.5-7
+Date: Mon, 24 Sep 2018 15:17:47 +0000
+Message-ID: <47274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47272#issuecomment-424012184
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47274
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47272&attempt_id=4efd689d-e661-44d7-83b9-9197c03a3672)
+###### Motivation for this change
+Changelog: https://github.com/drwetter/testssl.sh/releases/tag/v2.9.5-7
 
-Attempted: phpPackages.phpcbf, phpPackages.phpcs
+###### Things done
 
-Partial log (click to expand)
-```
-                                 Dload  Upload   Total   Spent    Left  Speed
-100 1115k  100 1115k    0     0  3597k      0 --:--:-- --:--:-- --:--:-- 3597k
-100   599    0   599    0     0   5348      0 --:--:-- --:--:-- --:--:--  5348
-100 1115k  100 1115k    0     0  3940k      0 --:--:-- --:--:-- --:--:-- 21.7M
-building '/nix/store/aq83faw37348cy8z329ilmpscf6pidsn-phpcbf-3.3.2.drv'...
-building '/nix/store/iy1ska576znzd80mfs2jxdprv3ac2wcg-phpcs-3.3.2.drv'...
-installing
-installing
-/nix/store/nap2f2f14qiv11iidmna9jalfq6k0xxv-phpcbf-3.3.2
-/nix/store/q3palpqabn858bbmxz53ck4zpfkczzp2-phpcs-3.3.2
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47274
+base-commit: 491a580716dbebe2728b19090e3625e19e899251
