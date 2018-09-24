@@ -1,34 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] bitcoin: don't build things not used, enable parallel building
-Date: Mon, 24 Sep 2018 03:07:28 +0000
-Message-ID: <47258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] bitcoin: don't build tests that aren't used, don't build benchmarks
+Date: Mon, 24 Sep 2018 03:07:29 +0000
+Message-ID: <47258.patch.8b184ec2e145@nixpkgs.nixlore.dev>
+In-Reply-To: <47258@nixpkgs.nixlore.dev>
+References: <47258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47258/commits/8b184ec2e14574ed97fbf0911431bd43538542be
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was taking a very long time to build,
-the parallel build was the big win probably but
-doesn't help building things not used.
-
-Probably not used, anyway?
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit d51c0a87b2ebf756015784839ec9c13950c45323)
 ---
+ pkgs/applications/altcoins/bitcoin.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47258
-base-commit: 5e5cd96189baed683d759509cc040b855eaaae08
+diff --git a/pkgs/applications/altcoins/bitcoin.nix b/pkgs/applications/altcoins/bitcoin.nix
+index 878cb6064e8c..fbc22935d8c0 100644
+--- a/pkgs/applications/altcoins/bitcoin.nix
++++ b/pkgs/applications/altcoins/bitcoin.nix
+@@ -20,7 +20,11 @@ stdenv.mkDerivation rec{
+                   ++ optionals stdenv.isLinux [ utillinux ]
+                   ++ optionals withGui [ qtbase qttools qrencode ];
+ 
+-  configureFlags = [ "--with-boost-libdir=${boost.out}/lib" ]
++  configureFlags = [ "--with-boost-libdir=${boost.out}/lib"
++                     "--disable-bench"
++                     "--disable-tests"
++                     "--disable-gui-tests"
++                   ]
+                      ++ optionals withGui [ "--with-gui=qt5"
+                                             "--with-qt-bindir=${qtbase.dev}/bin:${qttools.dev}/bin"
+                                           ];
