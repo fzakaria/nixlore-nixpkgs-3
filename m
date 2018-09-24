@@ -1,63 +1,64 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot simultaneously install Python3 packages cairocffi and bokeh
-Date: Mon, 24 Sep 2018 17:59:58 +0000
-Message-ID: <47285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clightning: 0.6.0 -> 0.6.1
+Date: Mon, 24 Sep 2018 18:05:46 +0000
+Message-ID: <47286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47285
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47286
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Update to the latest release.
 
-Since upgrading NixOS to 18.09, I cannot install my Python 3 environment if I include both `cairocffi` and `bokeh` packages.  I can install each of them individually or with other packages.
+Highlights for c-lightning users
+--------------------------------
 
-### Steps to reproduce
+  - Less stuck payments: Liveness ping test before locking up funds with peers.
+  - Better routing: now considers size of channels.
+  - Fewer spurious closes: fee estimate improvements, and new feerates command
+  - Several annoying bugs fixed.
 
-If I put this in my `~/.nixpkgs/config.nix`:
-```nix
-{
-  packageOverrides = pkgs: {
-    myPythonEnv = pkgs.python36.withPackages (
-      pythonPkgs: [
-        pythonPkgs.cairocffi
-        pythonPkgs.bokeh
-      ]
-    );
-  };
-}
-```
-and try to install `myPythonEnv`, I get:
-```ShellSession
-$ nix-env -iA nixos.myPythonEnv
-replacing old 'python3-3.6.6-env'
-installing 'python3-3.6.6-env'
-these derivations will be built:
-  /nix/store/7qxarg5i94l7k1gs4gjbcmcld2wvwack-python3-3.6.6-env.drv
-building '/nix/store/7qxarg5i94l7k1gs4gjbcmcld2wvwack-python3-3.6.6-env.drv'...
-collision between `/nix/store/2l451q4974w431hmyz8wxfp984vnlvcz-python3.6-Bottleneck-1.2.1/lib/python3.6/site-packages/.pytest_cache/v/cache/nodeids' and `/nix/store/89p096cqhrxwhbd70mmc4mb6mhkjbn4n-python3.6-cairocffi-0.9.0/lib/python3.6/site-packages/.pytest_cache/v/cache/nodeids'
-builder for '/nix/store/7qxarg5i94l7k1gs4gjbcmcld2wvwack-python3-3.6.6-env.drv' failed with exit code 25
-error: build of '/nix/store/7qxarg5i94l7k1gs4gjbcmcld2wvwack-python3-3.6.6-env.drv' failed
-```
+Highlights for the network
+--------------------------
 
-## Technical details
+  - Gossipd now less spammy with channel_update.
+  - option_data_loss_protect to protect peers against being out-of-date.
+  - Payment errors now refer to the correct channel.
 
-```ShellSession
-$  nix-shell -p nix-info --run "nix-info -m"
-these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
-  /nix/store/kic17fw8wil74k04kzh3dha43izrr9j3-bash-interactive-4.4-p23-dev
-copying path '/nix/store/kic17fw8wil74k04kzh3dha43izrr9j3-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.71, NixOS, 18.09beta521.e4966591ef6 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.1`
- - channels(alexey): `"nixos-17.03-17.03.1949.78e9665b48f, nixos-17.09-17.09.3238.e984f9e48e1"`
- - channels(root): `"nixos-18.09beta521.e4966591ef6"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+Internal Improvements
+---------------------
+
+  - Simplified client flow; after init message exchange by connectd, each is
+    isolated in its own daemon.
+  - JSON parameter handling vastly simplfied.
+  - Python testing framework now uses proper fixtures, and split into separate
+    files.
+  - Many other cleanups and clarifications.
+  - We keepachangelog.com!
+
+Signed-off-by: William Casarin <jb55@jb55.com>
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/47285
+
+cc @roconnor
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47286
+base-commit: d123b30ed1abd706c51c65bbf58ce5f8b882ad88
