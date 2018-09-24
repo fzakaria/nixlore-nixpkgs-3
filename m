@@ -1,65 +1,456 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] apfelgrid: init at 1.0.1
-Date: Mon, 24 Sep 2018 18:39:45 +0000
-Message-ID: <47291.patch.23e5af9e95e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] xfitter: init at 2.0.0
+Date: Mon, 24 Sep 2018 18:39:46 +0000
+Message-ID: <47291.patch.39c85c3bf9a8@nixpkgs.nixlore.dev>
 In-Reply-To: <47291@nixpkgs.nixlore.dev>
 References: <47291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47291/commits/23e5af9e95e3f1720087e37f6af600806d063b62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47291/commits/39c85c3bf9a8ed82a46230bb2474da60ae31c778
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/physics/apfelgrid/default.nix   | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/libraries/physics/apfelgrid/default.nix
+ .../physics/xfitter/calling_convention.patch  | 355 ++++++++++++++++++
+ .../science/physics/xfitter/default.nix       |  54 +++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 3 files changed, 411 insertions(+)
+ create mode 100644 pkgs/applications/science/physics/xfitter/calling_convention.patch
+ create mode 100644 pkgs/applications/science/physics/xfitter/default.nix
 
-diff --git a/pkgs/development/libraries/physics/apfelgrid/default.nix b/pkgs/development/libraries/physics/apfelgrid/default.nix
+diff --git a/pkgs/applications/science/physics/xfitter/calling_convention.patch b/pkgs/applications/science/physics/xfitter/calling_convention.patch
 new file mode 100644
-index 000000000000..6509b04f0113
+index 000000000000..5b216b6e0928
 --- /dev/null
-+++ b/pkgs/development/libraries/physics/apfelgrid/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, apfel, applgrid, lhapdf, root }:
++++ b/pkgs/applications/science/physics/xfitter/calling_convention.patch
+@@ -0,0 +1,355 @@
++diff --git a/DY/src/finterface.cc b/DY/src/finterface.cc
++index 0405786..eb171d0 100644
++--- a/DY/src/finterface.cc
+++++ b/DY/src/finterface.cc
++@@ -14,17 +14,17 @@
++ using namespace std;
++ 
++ extern "C" {
++-  int dy_create_calc_(const int *ds_id, const int *chg_prod, 
+++  void dy_create_calc_(const int *ds_id, const int *chg_prod, 
++       const double *beam_en, const char *boz,
++       const double *ranges, const char *var_name, 
++       const int *n_bins, const double *bin_edges);
++ 
++-  int dy_do_calc_();
+++  void dy_do_calc_();
++ 
++-  int dy_get_res_(const int *ds_id, double *calc_res);
+++  void dy_get_res_(const int *ds_id, double *calc_res);
++ 
++   int dy_release_();
++-  int dy_set_ewpars_();
+++  void dy_set_ewpars_();
++ }
++ 
++ typedef map <int, DYcalc* > DCmap;
++@@ -34,7 +34,7 @@ vector<BinMatrix*> gBinMatrices;
++ 
++ // initializes Drell-Yan LO calculations with info on
++ // beam, process, kinematic cuts, and bins.
++-int dy_create_calc_(const int *ds_id, const int *chg_prod, 
+++void dy_create_calc_(const int *ds_id, const int *chg_prod, 
++     const double *beam_en, const char *boz,
++     const double *ranges, const char *var_name, 
++     const int *n_bins, const double *bin_edges)
++@@ -99,13 +99,11 @@ int dy_create_calc_(const int *ds_id, const int *chg_prod,
++   // create calculator and put to map
++   DYcalc * dc = new DYcalc(bm, pc, int_steps);
++   gCalcs.insert( pair<int,DYcalc*>( *ds_id,dc ) );
++-
++-  return 1;
++ }
++ 
++ 
++ // calculate Drell-Yan LO cross sections for all data sets
++-int dy_do_calc_()
+++void dy_do_calc_()
++ {
++   // evolve convolutions
++   vector<PDFconv*>::iterator ipc = gPDFconvs.begin();
++@@ -118,24 +116,20 @@ int dy_do_calc_()
++     if ( true != idc->second->Integrate() ) {
++       cout << "Something is wrong with DY integration for " 
++            << idc->first << " data set." << endl;
++-      return 0;
+++      return;
++     }
++   }
++-
++-  return 1;
++ }
++ 
++ 
++ // return DY calculations for data set ds_name
++-int dy_get_res_(const int *ds_id, double *calc_res)
+++void dy_get_res_(const int *ds_id, double *calc_res)
++ {
++   DYcalc * dc = gCalcs.find(*ds_id)->second;
++   dc->getCalcRes(calc_res);
++-
++-  return 1;
++ }
++ 
++-int dy_set_ewpars_(){
+++void dy_set_ewpars_(){
++   PhysPar::setPhysPar();
++ }
++ 
++@@ -155,6 +149,4 @@ int dy_release_()
++   for (; idc != gCalcs.end() ; idc++){
++     delete (idc->second);
++   }
++-
++-  return 1;
++ }
++diff --git a/FastNLO/src/FastNLOInterface.cc b/FastNLO/src/FastNLOInterface.cc
++index 20f8a75..a6dac79 100644
++--- a/FastNLO/src/FastNLOInterface.cc
+++++ b/FastNLO/src/FastNLOInterface.cc
++@@ -39,14 +39,14 @@ void gauleg(double x1,double x2,double *x,double *w, int n);
++ 
++ 
++ extern "C" {
++-  int fastnloinit_(const char *s, const int *idataset, const char *thfile, int *I_FIT_ORDER, bool *PublicationUnits , double* murdef, double* murscale, double *mufdef, double* mufscale);
++-  int fastnlocalc_(const int *idataset, double *xsec);
++-  int fastnlocalctop_(const int *idataset, double *xsec, double *thbin, double *tot, int *Npt);
++-  int fastnlopointskip_(const int *idataset, int *point, int *npoints);
++-  int hf_errlog_(const int* ID, const char* TEXT, long length);
++-  int hf_stop_();
+++  void fastnloinit_(const char *s, const int *idataset, const char *thfile, int *I_FIT_ORDER, bool *PublicationUnits , double* murdef, double* murscale, double *mufdef, double* mufscale);
+++  void fastnlocalc_(const int *idataset, double *xsec);
+++  void fastnlocalctop_(const int *idataset, double *xsec, double *thbin, double *tot, int *Npt);
+++  void fastnlopointskip_(const int *idataset, int *point, int *npoints);
+++  void hf_errlog_(const int* ID, const char* TEXT, long length);
+++  void hf_stop_();
++   double interp_(double *A, double *xx1, double *x, int *NGrid1, double *res);
++-  int setfastnlotoppar_(const int *idataset);
+++  void setfastnlotoppar_(const int *idataset);
++ }
++ 
++ 
++@@ -58,7 +58,7 @@ map<int, FastNLOxFitter*> gFastNLO_array;
++ map<int, BoolArray*>     gUsedPoints_array;
++ int CreateUsedPointsArray(int idataset, int npoints);
++ 
++-int fastnloinit_(const char *s, const int *idataset, const char *thfile, int *I_FIT_ORDER, bool *PublicationUnits , double* murdef, double* murscale, double *mufdef, double* mufscale) {
+++void fastnloinit_(const char *s, const int *idataset, const char *thfile, int *I_FIT_ORDER, bool *PublicationUnits , double* murdef, double* murscale, double *mufdef, double* mufscale) {
++ 
++   
++    map<int, FastNLOxFitter*>::const_iterator FastNLOIterator = gFastNLO_array.find(*idataset);
++@@ -67,7 +67,7 @@ int fastnloinit_(const char *s, const int *idataset, const char *thfile, int *I_
++      const char* text = "I: Double initialization of the same fastnlo data set!";
++      hf_errlog_(&id, text, (long)strlen(text));
++      //hf_stop_();
++-     return 1;
+++     return;
++    }
++    
++    FastNLOxFitter* fnloreader = new FastNLOxFitter( thfile );  
++@@ -112,10 +112,9 @@ int fastnloinit_(const char *s, const int *idataset, const char *thfile, int *I_
++    }
++    
++    gFastNLO_array.insert(pair<int, FastNLOxFitter*>(*idataset, fnloreader) );
++-   return 0;
++ }
++ 
++-int setfastnlotoppar_(const int *idataset) {
+++void setfastnlotoppar_(const int *idataset) {
++    //!< Dedicated settings for difftop
++    map<int, FastNLOxFitter*>::const_iterator FastNLOIterator = gFastNLO_array.find(*idataset);
++    map<int, BoolArray*>::const_iterator UsedPointsIterator = gUsedPoints_array.find(*idataset);
++@@ -130,11 +129,9 @@ int setfastnlotoppar_(const int *idataset) {
++    fnloreader->SetExternalFuncForMuF( &Function_Mu );
++    fnloreader->SetExternalFuncForMuR( &Function_Mu);
++    //fnloreader->SetScaleFactorsMuRMuF(1.0,1.0); //Be reminded that muR and muF scales are hard coded (that's not true!)
++-
++-   return 0;
++ }
++ 
++-int fastnlocalc_(const int *idataset, double *xsec) {
+++void fastnlocalc_(const int *idataset, double *xsec) {
++   
++    map<int, FastNLOxFitter*>::const_iterator FastNLOIterator = gFastNLO_array.find(*idataset);
++    map<int, BoolArray*>::const_iterator UsedPointsIterator = gUsedPoints_array.find(*idataset);
++@@ -176,13 +173,10 @@ int fastnlocalc_(const int *idataset, double *xsec) {
++        outputidx++;
++      }
++    }
++- 
++-
++-   return 0;
++ }
++ 
++ //MK14 New function for Difftop calculation: it is called in trunk/src/difftop_fastnlo.f
++-int fastnlocalctop_(const int *idataset, double *xsec, double *thbin, double *tot, int *Npt){
+++void fastnlocalctop_(const int *idataset, double *xsec, double *thbin, double *tot, int *Npt){
++   
++    map<int, FastNLOxFitter*>::const_iterator FastNLOIterator = gFastNLO_array.find(*idataset);
++    map<int, BoolArray*>::const_iterator UsedPointsIterator = gUsedPoints_array.find(*idataset);
++@@ -262,10 +256,6 @@ int fastnlocalctop_(const int *idataset, double *xsec, double *thbin, double *to
++      Total += interpC(xsec,xg[k],thbin,Nthpoints)*wg[k];
++ 
++    *tot = Total;
++-
++-
++-
++-   return 0;
++ }
++ 
++ 
++@@ -277,7 +267,7 @@ int fastnlocalctop_(const int *idataset, double *xsec, double *thbin, double *to
++ 
++ 
++ 
++-int fastnlopointskip_(const int *idataset, int *point, int *npoints) {
+++void fastnlopointskip_(const int *idataset, int *point, int *npoints) {
++   map<int, BoolArray*>::const_iterator UsedPointsIterator = gUsedPoints_array.find(*idataset);
++   if(UsedPointsIterator == gUsedPoints_array.end( )) 
++     CreateUsedPointsArray(*idataset, *npoints);
++@@ -292,8 +282,6 @@ int fastnlopointskip_(const int *idataset, int *point, int *npoints) {
++   
++   BoolArray*     usedpoints = UsedPointsIterator->second;
++   usedpoints->at(*point-1) = false;
++-
++-  return 0;
++ }
++ 
++ int CreateUsedPointsArray(int idataset, int npoints) {
++diff --git a/Hathor/src/HathorInterface.cc b/Hathor/src/HathorInterface.cc
++index 7da88b1..96576a3 100644
++--- a/Hathor/src/HathorInterface.cc
+++++ b/Hathor/src/HathorInterface.cc
++@@ -6,9 +6,9 @@
++ #include "../interface/xFitterPdf.h"
++ 
++ extern "C" {
++-  int hathorinit_(const int* idataset, const double& sqrtS, const bool& ppbar, const double& mt,
+++  void hathorinit_(const int* idataset, const double& sqrtS, const bool& ppbar, const double& mt,
++ 		  const unsigned int& pertubOrder, const unsigned int& precisionLevel);
++-  int hathorcalc_(const int *idataset, double *xsec);
+++  void hathorcalc_(const int *idataset, double *xsec);
++ }
++ 
++ extern "C" {
++@@ -19,7 +19,7 @@ extern "C" {
++ }
++ 
++ extern "C" {
++-  int hf_errlog_(const int* ID, const char* TEXT, long length);
+++  void hf_errlog_(const int* ID, const char* TEXT, long length);
++ }
++ 
++ // FIXME: delete pointers at the end! (in some hathordestroy_ or so)
++@@ -28,7 +28,7 @@ xFitterPdf* pdf;
++ int* rndStore;
++ double mtop;
++ 
++-int hathorinit_(const int* idataset, const double& sqrtS, const bool& ppbar, const double& mt,
+++void hathorinit_(const int* idataset, const double& sqrtS, const bool& ppbar, const double& mt,
++ 		const unsigned int& pertubOrder, const unsigned int& precisionLevel) {
++ 
++   if(hathor_array.size()==0) {
++@@ -69,7 +69,7 @@ int hathorinit_(const int* idataset, const double& sqrtS, const bool& ppbar, con
++   return 0;
++ }
++ 
++-int hathorcalc_(const int *idataset, double *xsec) {
+++void hathorcalc_(const int *idataset, double *xsec) {
++   rlxd_reset(rndStore);
++ 
++   std::map<int, Hathor*>::const_iterator hathorIter = hathor_array.find(*idataset);
++diff --git a/src/ftheor_eval.cc b/src/ftheor_eval.cc
++index 1dd4e8b..8bc7991 100644
++--- a/src/ftheor_eval.cc
+++++ b/src/ftheor_eval.cc
++@@ -19,15 +19,15 @@
++ using namespace std;
++ 
++ extern "C" {
++-  int set_theor_eval_(int *dsId);//, int *nTerms, char **TermName, char **TermType, 
+++  void set_theor_eval_(int *dsId);//, int *nTerms, char **TermName, char **TermType, 
++ //    char **TermSource, char *TermExpr);
++-  int set_theor_bins_(int *dsId, int *nBinDimension, int *nPoints, int *binFlags, 
+++  void set_theor_bins_(int *dsId, int *nBinDimension, int *nPoints, int *binFlags, 
++     double *allBins);
++ //  int set_theor_units_(int *dsId, double *units);
++-  int init_theor_eval_(int *dsId);
++-  int update_theor_ckm_();
++-  int get_theor_eval_(int *dsId, int* np, int* idx);
++-  int close_theor_eval_();
+++  void init_theor_eval_(int *dsId);
+++  void update_theor_ckm_();
+++  void get_theor_eval_(int *dsId, int* np, int* idx);
+++  void close_theor_eval_();
++ }
++ 
++ /// global dataset to theory evaluation pointer map
++@@ -59,7 +59,7 @@ extern struct ord_scales {
++  dataset ID.
++  write details on argumets
++  */
++-int set_theor_eval_(int *dsId)//, int *nTerms, char **TermName, char **TermType, 
+++void set_theor_eval_(int *dsId)//, int *nTerms, char **TermName, char **TermType, 
++ //  char **TermSource, char *TermExpr)
++ {
++   // convert fortran strings to c++
++@@ -90,15 +90,13 @@ int set_theor_eval_(int *dsId)//, int *nTerms, char **TermName, char **TermType,
++     << " already exists." << endl;
++     exit(1); // make proper exit later
++   }
++-
++-  return 1;
++ }
++ 
++ /*!
++  Sets datasets bins in theory evaluations.
++  write details on argumets
++  */
++-int set_theor_bins_(int *dsId, int *nBinDimension, int *nPoints, int *binFlags, 
+++void set_theor_bins_(int *dsId, int *nBinDimension, int *nPoints, int *binFlags, 
++   double *allBins)
++ {
++   tTEmap::iterator it = gTEmap.find(*dsId);
++@@ -110,7 +108,6 @@ int set_theor_bins_(int *dsId, int *nBinDimension, int *nPoints, int *binFlags,
++   
++   TheorEval *te = gTEmap.at(*dsId);
++   te->setBins(*nBinDimension, *nPoints, binFlags, allBins);
++-  return 1;
++ }
++ 
++ /*
++@@ -132,7 +129,7 @@ int set_theor_units_(int *dsId, double *units)
++ /*!
++  Initializes theory for requested dataset.
++  */
++-int init_theor_eval_(int *dsId)
+++void init_theor_eval_(int *dsId)
++ {
++   tTEmap::iterator it = gTEmap.find(*dsId);
++   if (it == gTEmap.end() ) { 
++@@ -148,7 +145,7 @@ int init_theor_eval_(int *dsId)
++ /*!
++  Updates the CKM matrix to all the initialized appl grids
++  */
++-int update_theor_ckm_()
+++void update_theor_ckm_()
++ {
++   double a_ckm[] = { ckm_matrix_.Vud, ckm_matrix_.Vus, ckm_matrix_.Vub,
++                                   ckm_matrix_.Vcd, ckm_matrix_.Vcs, ckm_matrix_.Vcb,
++@@ -164,7 +161,7 @@ int update_theor_ckm_()
++ /*!
++  Evaluates theory for requested dataset and writes it to the global THEO array.
++  */
++-int get_theor_eval_(int *dsId, int *np, int*idx)
+++void get_theor_eval_(int *dsId, int *np, int*idx)
++ {
++ 
++   tTEmap::iterator it = gTEmap.find(*dsId);
++@@ -194,11 +191,11 @@ int get_theor_eval_(int *dsId, int *np, int*idx)
++   // write the predictions to THEO array
++   if( ip != *np ){
++     cout << "ERROR in get_theor_eval_: number of points mismatch" << endl;
++-    return -1;
+++    return;
++   }
++ }
++ 
++-int close_theor_eval_()
+++void close_theor_eval_()
++ {
++   tTEmap::iterator it = gTEmap.begin();
++   for (; it!= gTEmap.end(); it++){
++diff --git a/src/lhapdf6_output.c b/src/lhapdf6_output.c
++index 4b20b68..549c521 100644
++--- a/src/lhapdf6_output.c
+++++ b/src/lhapdf6_output.c
++@@ -64,7 +64,7 @@ extern double bvalij_(int *,int *,int *,int *,int *);
++ extern double bvalxq_(int *,int *,double *,double *,int *);
++ extern double hf_get_alphas_(double *);
++ extern int getord_(int *);
++-extern int grpars_(int *, double *, double *, int *, double *, double *, int *);
+++extern void grpars_(int *, double *, double *, int *, double *, double *, int *);
++ extern int getcbt_(int *, double *, double *, double *);
++ extern void getpdfunctype_heraf_(int *mc, int *asymh, int *symh, char *name, size_t size);
++ extern void hf_errlog_(int *, char *, size_t);
+diff --git a/pkgs/applications/science/physics/xfitter/default.nix b/pkgs/applications/science/physics/xfitter/default.nix
+new file mode 100644
+index 000000000000..a6ec9960045d
+--- /dev/null
++++ b/pkgs/applications/science/physics/xfitter/default.nix
+@@ -0,0 +1,54 @@
++{ stdenv, fetchurl, apfel, apfelgrid, applgrid, blas, gfortran, lhapdf, liblapackWithoutAtlas, libyaml, lynx, mela, root5, qcdnum, which }:
 +
 +stdenv.mkDerivation rec {
-+  name = "apfelgrid-${version}";
-+  version = "1.0.1";
++  name = "xfitter-${version}";
++  version = "2.0.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "nhartland";
-+    repo = "APFELgrid";
-+    rev = "v${version}";
-+    sha256 = "0l0cyxd00kmb5aggzwsxg83ah0qiwav0shbxkxwrz3dvw78n89jk";
++  src = fetchurl {
++    name = "${name}.tgz";
++    url = "https://www.xfitter.org/xFitter/xFitter/DownloadPage?action=AttachFile&do=get&target=${name}.tgz";
++    sha256 = "0j47s8laq3aqjlgp769yicvgyzqjb738a3rqss51d9fjrihi2515";
 +  };
 +
-+  nativeBuildInputs = [ autoreconfHook ];
-+  buildInputs = [ apfel applgrid lhapdf root ];
++  patches = [
++    ./calling_convention.patch
++  ];
++
++  preConfigure =
++  # Fix F77LD to workaround for a following build error:
++  #
++  #   gfortran: error: unrecognized command line option '-stdlib=libc++'
++  #
++    stdenv.lib.optionalString stdenv.isDarwin ''
++      substituteInPlace src/Makefile.in \
++        --replace "F77LD = \$(F77)" "F77LD = \$(CXXLD)" \
++    '';
++
++  configureFlags = [
++    "--enable-apfel"
++    "--enable-apfelgrid"
++    "--enable-applgrid"
++    "--enable-mela"
++    "--enable-lhapdf"
++  ];
++
++  nativeBuildInputs = [ gfortran which ];
++  buildInputs =
++    [ apfel apfelgrid applgrid blas lhapdf liblapackWithoutAtlas mela root5 qcdnum ]
++    # pdf2yaml requires fmemopen and open_memstream which are not readily available on Darwin
++    ++ stdenv.lib.optional (!stdenv.isDarwin) libyaml
++    ;
++  propagatedBuildInputs = [ lynx ];
 +
 +  enableParallelBuilding = true;
 +
++  hardeningDisable = [ "format" ];
++
 +  meta = with stdenv.lib; {
-+    description = "Ultra-fast theory predictions for collider observables";
-+    license     = licenses.mit;
-+    homepage    = http://nhartland.github.io/APFELgrid/;
++    description = "The xFitter project is an open source QCD fit framework ready to extract PDFs and assess the impact of new data";
++    license     = licenses.gpl3;
++    homepage    = https://www.xfitter.org/xFitter;
 +    platforms   = platforms.unix;
 +    maintainers = with maintainers; [ veprbl ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e2f7c80efc64..43d71a3fa4d0 100644
+index 43d71a3fa4d0..9776fbf3d1e2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -21405,6 +21405,8 @@ with pkgs;
+@@ -20988,6 +20988,8 @@ with pkgs;
  
-   ### SCIENCE / PHYSICS
+   sherpa = callPackage ../applications/science/physics/sherpa {};
  
-+  apfelgrid = callPackage ../development/libraries/physics/apfelgrid { };
++  xfitter = callPackage ../applications/science/physics/xfitter {};
 +
-   apfel = callPackage ../development/libraries/physics/apfel { };
+   ### SCIENCE/PROGRAMMING
  
-   applgrid = callPackage ../development/libraries/physics/applgrid { };
+   dafny = dotnetPackages.Dafny;
