@@ -1,36 +1,32 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] bitcoin: don't build tests that aren't used, don't build benchmarks
-Date: Mon, 24 Sep 2018 03:07:29 +0000
-Message-ID: <47258.patch.8b184ec2e145@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] bitcoin: parallel build, please! :)
+Date: Mon, 24 Sep 2018 03:07:30 +0000
+Message-ID: <47258.patch.b322a8bd3b58@nixpkgs.nixlore.dev>
 In-Reply-To: <47258@nixpkgs.nixlore.dev>
 References: <47258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47258/commits/8b184ec2e14574ed97fbf0911431bd43538542be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47258/commits/b322a8bd3b58b5644aae6fe0a9ab0fb1c66e996a
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d51c0a87b2ebf756015784839ec9c13950c45323)
+(cherry picked from commit dba5534b06c7dffe97ce644b0a5790aca8527a2e)
 ---
- pkgs/applications/altcoins/bitcoin.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/applications/altcoins/bitcoin.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/applications/altcoins/bitcoin.nix b/pkgs/applications/altcoins/bitcoin.nix
-index 878cb6064e8c..fbc22935d8c0 100644
+index fbc22935d8c0..38ce46163be6 100644
 --- a/pkgs/applications/altcoins/bitcoin.nix
 +++ b/pkgs/applications/altcoins/bitcoin.nix
-@@ -20,7 +20,11 @@ stdenv.mkDerivation rec{
-                   ++ optionals stdenv.isLinux [ utillinux ]
-                   ++ optionals withGui [ qtbase qttools qrencode ];
+@@ -33,6 +33,8 @@ stdenv.mkDerivation rec{
+   # find or load the Qt platform plugin "minimal""
+   doCheck = false;
  
--  configureFlags = [ "--with-boost-libdir=${boost.out}/lib" ]
-+  configureFlags = [ "--with-boost-libdir=${boost.out}/lib"
-+                     "--disable-bench"
-+                     "--disable-tests"
-+                     "--disable-gui-tests"
-+                   ]
-                      ++ optionals withGui [ "--with-gui=qt5"
-                                             "--with-qt-bindir=${qtbase.dev}/bin:${qttools.dev}/bin"
-                                           ];
++  enableParallelBuilding = true;
++
+   meta = {
+     description = "Peer-to-peer electronic cash system";
+     longDescription= ''
