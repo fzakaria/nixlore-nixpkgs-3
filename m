@@ -1,49 +1,31 @@
-From: "Notkea" <pacien@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 0.33.3.1 -> 0.33.5
-Date: Mon, 24 Sep 2018 15:01:34 +0000
-Message-ID: <47273.patch.4cd6502925bb@nixpkgs.nixlore.dev>
-In-Reply-To: <47273@nixpkgs.nixlore.dev>
-References: <47273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpPackages.phpc(bf|s): 3.3.1 -> 3.3.2
+Date: Mon, 24 Sep 2018 15:16:51 +0000
+Message-ID: <47272.c424012165@nixpkgs.nixlore.dev>
+In-Reply-To: <47272@nixpkgs.nixlore.dev>
+References: <47272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47273/commits/4cd6502925bbe78e62226dc2aced5ed47d5ebdc3
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47272#issuecomment-424012165
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade matrix-synapse to the latest version,
-adding a new required dependency (treq)
----
- pkgs/servers/matrix-synapse/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Unexpected error: command failed with exit code 1 on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47272&attempt_id=b0960160-ea20-467c-aa5b-3712c493d9f3)
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 2aea521611c4..8cb93c209de1 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -26,13 +26,13 @@ let
-   };
- in python2Packages.buildPythonApplication rec {
-   name = "matrix-synapse-${version}";
--  version = "0.33.3.1";
-+  version = "0.33.5";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "synapse";
-     rev = "v${version}";
--    sha256 = "0q7rjh2qwj1ym5alnv9dvgw07bm7kk7igfai9ix72c6n7qb4z4i3";
-+    sha256 = "0m8pyh27cxz761wiwspj6w5dqxpm683nlrjn40fsrgf1sgiprgl6";
-   };
- 
-   patches = [
-@@ -45,7 +45,7 @@ in python2Packages.buildPythonApplication rec {
-     signedjson systemd twisted ujson unpaddedbase64 pyyaml prometheus_client
-     matrix-angular-sdk bleach netaddr jinja2 psycopg2
-     psutil msgpack-python lxml matrix-synapse-ldap3
--    phonenumbers jsonschema affinity bcrypt sortedcontainers
-+    phonenumbers jsonschema affinity bcrypt sortedcontainers treq
-   ];
- 
-   # Checks fail because of Tox.
+Attempted: phpPackages.phpcbf, phpPackages.phpcs
+
+Partial log (click to expand)
+```
+/nix/store/cz8xwi6lmz86lbhj7a1nzlhz2n8j6i9f-stdenv-darwin/setup: fork: retry: Resource temporarily unavailable
+/nix/store/cz8xwi6lmz86lbhj7a1nzlhz2n8j6i9f-stdenv-darwin/setup: fork: retry: Resource temporarily unavailable
+/nix/store/cz8xwi6lmz86lbhj7a1nzlhz2n8j6i9f-stdenv-darwin/setup: fork: retry: Resource temporarily unavailable
+/nix/store/cz8xwi6lmz86lbhj7a1nzlhz2n8j6i9f-stdenv-darwin/setup: fork: Resource temporarily unavailable
+/nix/store/cz8xwi6lmz86lbhj7a1nzlhz2n8j6i9f-stdenv-darwin/setup: fork: Resource temporarily unavailable
+builder for '/nix/store/aabsi3xp6bb96n5m4n35bv1hgn9hzps3-phpcbf.phar.drv' failed with exit code 254
+builder for '/nix/store/7yrwcl0j358zc4idy5h8pn50rrxqg28w-phpcs.phar.drv' failed with exit code 254
+cannot build derivation '/nix/store/6ncrvigk12b6vxddk804zznm4s9vx4i5-phpcbf-3.3.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/7w08pi1b80vrjbxs7af78qp9dxsbg0z8-phpcs-3.3.2.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/6ncrvigk12b6vxddk804zznm4s9vx4i5-phpcbf-3.3.2.drv', '/nix/store/7w08pi1b80vrjbxs7af78qp9dxsbg0z8-phpcs-3.3.2.drv' failed
+```
