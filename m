@@ -1,21 +1,31 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networking: add hostname to /etc/hosts by default, simplify
-Date: Mon, 24 Sep 2018 19:05:57 +0000
-Message-ID: <47241.c424089168@nixpkgs.nixlore.dev>
-In-Reply-To: <47241@nixpkgs.nixlore.dev>
-References: <47241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.elasticsearch-dsl: 0.0.9 -> 6.2.1
+Date: Mon, 24 Sep 2018 19:08:21 +0000
+Message-ID: <47283.rc219954122@nixpkgs.nixlore.dev>
+In-Reply-To: <47283.rc219931103@nixpkgs.nixlore.dev>
+References: <47283@nixpkgs.nixlore.dev> <47283.rc219931103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47241#issuecomment-424089168
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47283#discussion_r219954122
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> localhost can resolve to something other than 127.0.0.1
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -2197,27 +2197,9 @@ in {
+> [...]
+> -      homepage = https://github.com/elasticsearch/elasticsearch-dsl-py;
+> -      license = licenses.asl20;
+> -      maintainers = with maintainers; [ desiderius ];
+> -    };
+> -  });
+> +  elasticsearch-dsl = callPackage ../development/python-modules/elasticsearch-dsl { };
+> +  # alias
+> +  elasticsearchdsl = callPackage ../development/python-modules/elasticsearch-dsl { };
 
-Right, I didn't think about that.
+`python-packages` is no `rec` anymore, so I used
 
-> Probably add assert and warning that forbids redefining localhost in `networking.hosts`?
-
-Right, `assert` seems the best option. Will do.
+```
+elasticsearchdsl = self.elasticsearch-dsl
+```
