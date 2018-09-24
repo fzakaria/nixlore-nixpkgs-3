@@ -1,33 +1,29 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: fix fallout from #46193
-Date: Mon, 24 Sep 2018 22:04:44 +0000
-Message-ID: <47298.r158313900@nixpkgs.nixlore.dev>
-In-Reply-To: <47298@nixpkgs.nixlore.dev>
-References: <47298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud module: init
+Date: Mon, 24 Sep 2018 22:29:13 +0000
+Message-ID: <47159.rc220009047@nixpkgs.nixlore.dev>
+In-Reply-To: <47159.rc219700475@nixpkgs.nixlore.dev>
+References: <47159@nixpkgs.nixlore.dev> <47159.rc219700475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47298#pullrequestreview-158313900
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47159#discussion_r220009047
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -0,0 +1,411 @@
+> [...]
+> +            mkdir -p ${cfg.home}/config ${cfg.home}/data ${cfg.home}/store-apps
+> +            ln -sf ${overrideConfig} ${cfg.home}/config/override.config.php
+> +
+> +            # Do not create autoconfig if already installed
+> +            [ -e ${cfg.home}/config/config.php ] && exit 0
+> +
+> +            ln -sf ${autoConfig} ${cfg.home}/config/autoconfig.php
+> +            chown -R nextcloud:nginx ${cfg.home}/config ${cfg.home}/data ${cfg.home}/store-apps
 
-```
-~/tmp/nixpkgs/nixpkgs $ git checkout master
+Seems like this is true: https://github.com/nextcloud/server/issues/8524
 
-~/tmp/nixpkgs/nixpkgs $ nix-build nixos/release.nix -A netboot
-error: attribute 'manual' missing, at /Users/samuel/tmp/nixpkgs/nixpkgs/nixos/modules/services/misc/nixos-manual.nix:57:39
-
-~/tmp/nixpkgs/nixpkgs-PR47298 $ git show | head -n1
-commit 1a6ce11518af319e6029863a7f220c071ce5b467
-
-~/tmp/nixpkgs/nixpkgs-PR47298 $ nix-build nixos/release.nix -A netboot
-these derivations will be built:
-[...]
-```
-
-:+1:  sorry for not catching that in the initial merge.
-
-Reviewed-by: samueldr <samueldr@users.noreply.github.com>
+I don't know how to resolve this except to increase the gateway timeout, so I'll do that.
