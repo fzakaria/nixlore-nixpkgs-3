@@ -1,16 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ISO/OVA closure size reductions
-Date: Mon, 24 Sep 2018 20:55:48 +0000
-Message-ID: <47296.c424121762@nixpkgs.nixlore.dev>
-In-Reply-To: <47296@nixpkgs.nixlore.dev>
-References: <47296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valgrind: enable debug info
+Date: Mon, 24 Sep 2018 20:57:39 +0000
+Message-ID: <47251.merged.1537822659@nixpkgs.nixlore.dev>
+In-Reply-To: <47251@nixpkgs.nixlore.dev>
+References: <47251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47296#issuecomment-424121762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47251
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test nfs3
-@GrahamcOfBorg test nfs4
+Merged into staging as da18634eff4d8a49e9105c84b15dd139c47c1fc1.
