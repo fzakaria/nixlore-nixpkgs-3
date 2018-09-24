@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Modern RabbitMQ
-Date: Mon, 24 Sep 2018 15:34:58 +0000
-Message-ID: <34265.c424019144@nixpkgs.nixlore.dev>
+Date: Mon, 24 Sep 2018 15:40:44 +0000
+Message-ID: <34265.c424021237@nixpkgs.nixlore.dev>
 In-Reply-To: <34265@nixpkgs.nixlore.dev>
 References: <34265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34265#issuecomment-424019144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34265#issuecomment-424021237
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34265&attempt_id=d39c19f0-4994-43e1-9ad8-fd07c225d722)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.34265&attempt_id=30f15deb-0a82-4da2-ad2f-7f966714208f)
 
 Attempted: rabbitmq-server
 
 Partial log (click to expand)
 ```
-/nix/store/qjk2h301faawvbnhv5azhyiaw6vrqalg-builder.sh: fork: retry: Resource temporarily unavailable
-/nix/store/qjk2h301faawvbnhv5azhyiaw6vrqalg-builder.sh: fork: retry: Resource temporarily unavailable
-copying path '/nix/store/vsi0n294sn2g8r6sndjk3c7fr9pq2r5z-erlang-20.3.8' from 'https://cache.nixos.org'...
-/nix/store/qjk2h301faawvbnhv5azhyiaw6vrqalg-builder.sh: fork: retry: Resource temporarily unavailable
-/nix/store/qjk2h301faawvbnhv5azhyiaw6vrqalg-builder.sh: fork: retry: Resource temporarily unavailable
-copying path '/nix/store/yx1sv0lqzglr4hl0i1fv76nfba285vki-elixir-1.6.6' from 'https://cache.nixos.org'...
-/nix/store/qjk2h301faawvbnhv5azhyiaw6vrqalg-builder.sh: fork: Resource temporarily unavailable
-builder for '/nix/store/nn45bfclc6fh4ya15axaw6ifijcrq4dq-rabbitmq-server-3.7.8.tar.xz.drv' failed with exit code 254
-cannot build derivation '/nix/store/0w5f7jh3xg5jyixf4q52zgsdzxs5lhpx-rabbitmq-server-3.7.8.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/0w5f7jh3xg5jyixf4q52zgsdzxs5lhpx-rabbitmq-server-3.7.8.drv' failed
+shrinking RPATHs of ELF executables and libraries in /nix/store/g30cvk3ay8hv56wxfmjk08hn7gzi6q2h-rabbitmq-server-3.7.8-man
+gzipping man pages under /nix/store/g30cvk3ay8hv56wxfmjk08hn7gzi6q2h-rabbitmq-server-3.7.8-man/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/g30cvk3ay8hv56wxfmjk08hn7gzi6q2h-rabbitmq-server-3.7.8-man
+checking for references to /build in /nix/store/g30cvk3ay8hv56wxfmjk08hn7gzi6q2h-rabbitmq-server-3.7.8-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/76dc97my11vin2d7ymlbnl0s7j74s75s-rabbitmq-server-3.7.8-doc
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/76dc97my11vin2d7ymlbnl0s7j74s75s-rabbitmq-server-3.7.8-doc
+checking for references to /build in /nix/store/76dc97my11vin2d7ymlbnl0s7j74s75s-rabbitmq-server-3.7.8-doc...
+/nix/store/v35gyq73wpkn8gi7v0lgb759hsskjvla-rabbitmq-server-3.7.8
 ```
