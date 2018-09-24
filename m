@@ -1,19 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 0.33.3.1 -> 0.33.5
-Date: Mon, 24 Sep 2018 15:54:09 +0000
-Message-ID: <47273.r158173175@nixpkgs.nixlore.dev>
-In-Reply-To: <47273@nixpkgs.nixlore.dev>
-References: <47273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox, firefox-bin:: 61.0.2 -> 62.0.2, firefox-esr: 60.2.0esr -> 60.2.1esr [Moderate security fixes]
+Date: Mon, 24 Sep 2018 15:54:27 +0000
+Message-ID: <47257.merged.1537804467@nixpkgs.nixlore.dev>
+In-Reply-To: <47257@nixpkgs.nixlore.dev>
+References: <47257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47273#pullrequestreview-158173175
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47257
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thank you!
-
-Reviewed-by: Ekleog <Ekleog@users.noreply.github.com>
+Merged into master as 24c58bd1cce6f2e8c15ec1f08537a6572dfc3c23.
