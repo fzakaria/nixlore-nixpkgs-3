@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: doc: implement #12542
-Date: Mon, 24 Sep 2018 04:09:24 +0000
-Message-ID: <46193.merged.1537762164@nixpkgs.nixlore.dev>
-In-Reply-To: <46193@nixpkgs.nixlore.dev>
-References: <46193@nixpkgs.nixlore.dev>
+Subject: Re: glfw broken after move to libglvnd for opengl
+Date: Mon, 24 Sep 2018 08:59:08 +0000
+Message-ID: <46423.c423912723@nixpkgs.nixlore.dev>
+In-Reply-To: <46423@nixpkgs.nixlore.dev>
+References: <46423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46193
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46423#issuecomment-423912723
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebf041d4bd3d63006ac4b0a5a3baa21b68110db4.
+Do we need this in 18.09 as well?
