@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opusfile: 0.10 -> 0.11
-Date: Mon, 24 Sep 2018 03:43:49 +0000
-Message-ID: <46981.merged.1537760629@nixpkgs.nixlore.dev>
-In-Reply-To: <46981@nixpkgs.nixlore.dev>
-References: <46981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.odoc: init at 1.2.0
+Date: Mon, 24 Sep 2018 05:08:39 +0000
+Message-ID: <46727.merged.1537765719@nixpkgs.nixlore.dev>
+In-Reply-To: <46727@nixpkgs.nixlore.dev>
+References: <46727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46981
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46727
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2162bebb85d55c5af81cbe0c2b3b0bc28921089c.
+Merged into master as cbc609ca8c1de13ecf300c52e778f2abc74b8d24.
