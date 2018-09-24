@@ -1,65 +1,124 @@
 From: "Andrew Dunham" <andrew@du.nham.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xsecurelock: add "extraModules" option
-Date: Mon, 24 Sep 2018 06:30:39 +0000
-Message-ID: <47263.patch.6bcd904189b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/xsecurelock: add module for xsecurelock
+Date: Mon, 24 Sep 2018 06:30:40 +0000
+Message-ID: <47263.patch.27eec9386fbf@nixpkgs.nixlore.dev>
 In-Reply-To: <47263@nixpkgs.nixlore.dev>
 References: <47263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47263/commits/6bcd904189b5a5bd36faaab37006fb3d9e51da05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47263/commits/27eec9386fbf370ae16e6b98cf5e80a5ef737b6f
 X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/X11/xsecurelock/default.nix | 32 +++++++++++++++++++++++---
- 1 file changed, 29 insertions(+), 3 deletions(-)
+ nixos/modules/module-list.nix              |  1 +
+ nixos/modules/services/x11/xsecurelock.nix | 86 ++++++++++++++++++++++
+ 2 files changed, 87 insertions(+)
+ create mode 100644 nixos/modules/services/x11/xsecurelock.nix
 
-diff --git a/pkgs/tools/X11/xsecurelock/default.nix b/pkgs/tools/X11/xsecurelock/default.nix
-index 4ee51100b339..afa5d71f7d9c 100644
---- a/pkgs/tools/X11/xsecurelock/default.nix
-+++ b/pkgs/tools/X11/xsecurelock/default.nix
-@@ -1,6 +1,25 @@
--{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkgconfig
--, libX11, libXcomposite, libXft, libXmu, pam, apacheHttpd, imagemagick
--, pamtester, xscreensaver }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 1a8f522a969d..6966b307f279 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -752,6 +752,7 @@
+   ./services/x11/xautolock.nix
+   ./services/x11/xbanish.nix
+   ./services/x11/xfs.nix
++  ./services/x11/xsecurelock.nix
+   ./services/x11/xserver.nix
+   ./system/activation/activation-script.nix
+   ./system/activation/top-level.nix
+diff --git a/nixos/modules/services/x11/xsecurelock.nix b/nixos/modules/services/x11/xsecurelock.nix
+new file mode 100644
+index 000000000000..bceaa34239e3
+--- /dev/null
++++ b/nixos/modules/services/x11/xsecurelock.nix
+@@ -0,0 +1,86 @@
++{ config, lib, pkgs, ... }:
 +
-+, autoreconfHook
-+, pkgconfig
++with lib;
 +
-+, libX11
-+, libXcomposite
-+, libXft
-+, libXmu
-+, pam
-+, apacheHttpd
-+, imagemagick
-+, pamtester
-+, xscreensaver
++let
++  cfg = config.services.xserver.xsecurelock;
 +
-+# Extra modules to be copied into the derivation's helper directory;
-+# xsecurelock will only run modules from this directory, so they must be part
-+# of the derivation.
-+, extraModules ? []
-+}:
- 
- stdenv.mkDerivation rec {
-   name = "xsecurelock-${version}";
-@@ -19,6 +38,13 @@ stdenv.mkDerivation rec {
-     apacheHttpd imagemagick pamtester
-   ];
- 
-+  # Allow adding extra modules to the helper directory
-+  postInstall =
-+    let
-+      copyHelper = path: "cp -v ${path} $out/libexec/xsecurelock/";
-+    in
-+      builtins.concatStringsSep "\n" (map copyHelper extraModules);
++  # Script for the image screensaver.
++  imageSaver = pkgs.writeScriptBin "saver_image" ''
++    #!${pkgs.bash}/bin/sh
++    
++    # Fall back to blanking the screen with the built-in module if we don't
++    # have an image file.
++    if [[ -z "$XSECURELOCK_IMAGE_FILE" ]]; then
++      exec ./saver_blank
++    fi
++    
++    # Otherwise, we draw the image onto the specified window.
++    exec ${pkgs.xloadimage}/bin/xloadimage \
++      -fullscreen \
++      -windowid "$XSCREENSAVER_WINDOW" \
++      "$XSECURELOCK_IMAGE_FILE"
++  '';
 +
-   configureFlags = [
-     "--with-pam-service-name=login"
-     "--with-xscreensaver=${xscreensaver}/libexec/xscreensaver"
++in {
++
++  options = {
++    services.xserver.xsecurelock = {
++      enable = mkEnableOption "xsecurelock";
++
++      imageSaver = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          If enabled, create a screen saver module for xsecurelock that will
++          display an image file.
++        '';
++      };
++
++      extraModules = mkOption  {
++        type = with types; listOf path;
++        default = [];
++
++        description = ''
++          Extra modules to make available to xautolock. Module files must start
++          with "auth_" or "saver_" in order for xautolock to run them, though
++          files with other names may be referenced.
++        '';
++
++        example = literalExample ''
++          services.xserver.xsecurelock.extraModules =
++            let
++              pkg = lib.writeScriptBin "saver_example" '''
++                echo "Do something here; falling back to built-in..."
++                exec ./saver_blank 
++              ''';
++            in
++              [ "''${pkg}/bin/saver_example" ];
++        '';
++      };
++
++      package = mkOption {
++        type = types.package;
++        default = pkgs.xsecurelock;
++
++        description = ''
++          The xsecurelock package to use.
++
++          This may be helpful if you wish to customize the package in ways
++          other than adding additional modules.
++        '';
++      };
++    };
++  };
++
++  config = mkIf cfg.enable {
++
++    environment.systemPackages = [
++      (cfg.package.override {
++        extraModules = cfg.extraModules
++          ++ optional cfg.imageSaver "${imageSaver}/bin/saver_image";
++      })
++    ];
++
++  };
++}
