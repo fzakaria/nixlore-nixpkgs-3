@@ -1,46 +1,34 @@
-From: "1000101" <jan.hrnko@satoshilabs.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/trezord: revised and updated udev rules
-Date: Mon, 24 Sep 2018 18:20:17 +0000
-Message-ID: <47288.patch.ec88e0c9b603@nixpkgs.nixlore.dev>
-In-Reply-To: <47288@nixpkgs.nixlore.dev>
-References: <47288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] trezord: 2.0.14 -> 2.0.19 and nixos/trezord: revised and updated udev rules
+Date: Mon, 24 Sep 2018 18:21:08 +0000
+Message-ID: <47289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47288/commits/ec88e0c9b603e3c5cbde0a9d232504d3bf3b5395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47289
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/trezord.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+###### Motivation for this change
+I'd like to maintain the package up-to-date as we're the company releasing the original code.
 
-diff --git a/nixos/modules/services/hardware/trezord.nix b/nixos/modules/services/hardware/trezord.nix
-index f2ec00a7d3e1..dfefc1171e62 100644
---- a/nixos/modules/services/hardware/trezord.nix
-+++ b/nixos/modules/services/hardware/trezord.nix
-@@ -26,15 +26,14 @@ in {
-       name = "trezord-udev-rules";
-       destination = "/etc/udev/rules.d/51-trezor.rules";
-       text = ''
--        # Trezor 1
--        SUBSYSTEM=="usb",  ATTR{idVendor}=="534c",  ATTR{idProduct}=="0001",  MODE="0666", GROUP="dialout", SYMLINK+="trezor%n"
--        KERNEL=="hidraw*", ATTRS{idVendor}=="534c", ATTRS{idProduct}=="0001", MODE="0666", GROUP="dialout"
--
--        # Trezor 2 (Model-T)
--        SUBSYSTEM=="usb",  ATTR{idVendor}=="1209",  ATTR{idProduct}=="53c0",  MODE="0661", GROUP="dialout", TAG+="uaccess", TAG+="udev-acl", SYMLINK+="trezor%n"
--        SUBSYSTEM=="usb",  ATTR{idVendor}=="1209",  ATTR{idProduct}=="53c1",  MODE="0660", GROUP="dialout", TAG+="uaccess", TAG+="udev-acl", SYMLINK+="trezor%n"
--        KERNEL=="hidraw*", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="53c1", MODE="0660", GROUP="dialout", TAG+="uaccess", TAG+="udev-acl"
--  ];
-+        # TREZOR v1 (One)
-+        SUBSYSTEM=="usb", ATTR{idVendor}=="534c", ATTR{idProduct}=="0001", MODE="0666", GROUP="dialout", TAG+="uaccess", TAG+="udev-acl", SYMLINK+="trezor%n"
-+        KERNEL=="hidraw*", ATTRS{idVendor}=="534c", ATTRS{idProduct}=="0001",  MODE="0666", GROUP="dialout", TAG+="uaccess", TAG+="udev-acl"
-+
-+        # TREZOR v2 (T)
-+        SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="53c0", MODE="0661", GROUP="dialout", TAG+="uaccess", TAG+="udev-acl", SYMLINK+="trezor%n"
-+        SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="53c1", MODE="0666", GROUP="dialout", TAG+="uaccess", TAG+="udev-acl", SYMLINK+="trezor%n"
-+        KERNEL=="hidraw*", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="53c1", MODE="0666", GROUP="dialout", TAG+="uaccess", TAG+="udev-acl"
-       '';
-     });
- 
+###### Things done
+Updated version from 2.0.14 to 2.0.19. Reviewed and updated the service policies and rights.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47289
+base-commit: d123b30ed1abd706c51c65bbf58ce5f8b882ad88
