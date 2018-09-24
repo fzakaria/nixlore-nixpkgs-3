@@ -1,15 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: Deprecate `overrideScope` in lieu of `overrideScope'` taking arguments in the conventional order for 18.09
-Date: Mon, 24 Sep 2018 22:04:36 +0000
-Message-ID: <47299.merged.1537826676@nixpkgs.nixlore.dev>
-In-Reply-To: <47299@nixpkgs.nixlore.dev>
-References: <47299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: fix fallout from #46193
+Date: Mon, 24 Sep 2018 22:04:44 +0000
+Message-ID: <47298.r158313900@nixpkgs.nixlore.dev>
+In-Reply-To: <47298@nixpkgs.nixlore.dev>
+References: <47298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47299
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47298#pullrequestreview-158313900
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as c896936cd13d91bc1e0ffa68f3903d44b929a63f.
+Approved.
+
+```
+~/tmp/nixpkgs/nixpkgs $ git checkout master
+
+~/tmp/nixpkgs/nixpkgs $ nix-build nixos/release.nix -A netboot
+error: attribute 'manual' missing, at /Users/samuel/tmp/nixpkgs/nixpkgs/nixos/modules/services/misc/nixos-manual.nix:57:39
+
+~/tmp/nixpkgs/nixpkgs-PR47298 $ git show | head -n1
+commit 1a6ce11518af319e6029863a7f220c071ce5b467
+
+~/tmp/nixpkgs/nixpkgs-PR47298 $ nix-build nixos/release.nix -A netboot
+these derivations will be built:
+[...]
+```
+
+:+1:  sorry for not catching that in the initial merge.
+
+Reviewed-by: samueldr <samueldr@users.noreply.github.com>
