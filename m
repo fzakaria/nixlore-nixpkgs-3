@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compactor: 0.11.0 -> 0.11.1
-Date: Mon, 24 Sep 2018 21:02:41 +0000
-Message-ID: <47271.c424123884@nixpkgs.nixlore.dev>
-In-Reply-To: <47271@nixpkgs.nixlore.dev>
-References: <47271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ISO/OVA closure size reductions
+Date: Mon, 24 Sep 2018 21:09:16 +0000
+Message-ID: <47296.c424125860@nixpkgs.nixlore.dev>
+In-Reply-To: <47296@nixpkgs.nixlore.dev>
+References: <47296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47271#issuecomment-424123884
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47296#issuecomment-424125860
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47296&attempt_id=572221ed-4b01-4f94-8de8-e78b94696366)
+
+Attempted: tests.nfs3
+
+Partial log (click to expand)
+```
+syncing
+client2: running command: sync
+client2: exit status 0
+test script finished in 559.75s
+cleaning up
+killing client2 (pid 623)
+killing server (pid 789)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/c05vfdzql2x7rnwgw72zck6h6j6vyk9g-vm-test-run-nfs
+```
