@@ -1,13 +1,13 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nextcloud module: init
-Date: Mon, 24 Sep 2018 13:07:01 +0000
-Message-ID: <47159.rc219827704@nixpkgs.nixlore.dev>
+Date: Mon, 24 Sep 2018 13:22:32 +0000
+Message-ID: <47159.rc219832633@nixpkgs.nixlore.dev>
 In-Reply-To: <47159.rc219700475@nixpkgs.nixlore.dev>
 References: <47159@nixpkgs.nixlore.dev> <47159.rc219700475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47159#discussion_r219827704
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47159#discussion_r219832633
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +            ln -sf ${autoConfig} ${cfg.home}/config/autoconfig.php
 > +            chown -R nextcloud:nginx ${cfg.home}/config ${cfg.home}/data ${cfg.home}/store-apps
 
-One cannot use the autoconfig.php with that AFAICS
+Uff, I need to investigate.
+
+Other thing: The `nextcloud-setup` script is idempotent, and seems to be executed on each boot - so we should check with occ if nextcloud is already installed, and skip the installation in that case.
