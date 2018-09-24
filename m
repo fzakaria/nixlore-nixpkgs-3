@@ -1,29 +1,17 @@
-From: "eqyiel" <eqyiel@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud module: init
-Date: Mon, 24 Sep 2018 22:29:13 +0000
-Message-ID: <47159.rc220009047@nixpkgs.nixlore.dev>
-In-Reply-To: <47159.rc219700475@nixpkgs.nixlore.dev>
-References: <47159@nixpkgs.nixlore.dev> <47159.rc219700475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: fix fallout from #46193
+Date: Mon, 24 Sep 2018 22:37:31 +0000
+Message-ID: <47298.c424148447@nixpkgs.nixlore.dev>
+In-Reply-To: <47298@nixpkgs.nixlore.dev>
+References: <47298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47159#discussion_r220009047
-X-GitHub-Login: eqyiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47298#issuecomment-424148447
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -0,0 +1,411 @@
-> [...]
-> +            mkdir -p ${cfg.home}/config ${cfg.home}/data ${cfg.home}/store-apps
-> +            ln -sf ${overrideConfig} ${cfg.home}/config/override.config.php
-> +
-> +            # Do not create autoconfig if already installed
-> +            [ -e ${cfg.home}/config/config.php ] && exit 0
-> +
-> +            ln -sf ${autoConfig} ${cfg.home}/config/autoconfig.php
-> +            chown -R nextcloud:nginx ${cfg.home}/config ${cfg.home}/data ${cfg.home}/store-apps
+Nah, if we are to blame someone then that clearly is my fault.
 
-Seems like this is true: https://github.com/nextcloud/server/issues/8524
-
-I don't know how to resolve this except to increase the gateway timeout, so I'll do that.
+I would've liked OfBorg to catch it, though.
