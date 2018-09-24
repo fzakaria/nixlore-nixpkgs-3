@@ -1,37 +1,37 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] phpPackages.phpc(bf|s): 3.3.1 -> 3.3.2
-Date: Mon, 24 Sep 2018 14:59:57 +0000
-Message-ID: <47272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] phpPackages.phpcs: 3.3.1 -> 3.3.2
+Date: Mon, 24 Sep 2018 14:59:58 +0000
+Message-ID: <47272.patch.13f3dce876fd@nixpkgs.nixlore.dev>
+In-Reply-To: <47272@nixpkgs.nixlore.dev>
+References: <47272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47272/commits/13f3dce876fd5a90b94de987774e1ef7362dd6eb
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Changelog: https://github.com/squizlabs/PHP_CodeSniffer/releases/tag/3.3.2
-
-@GrahamcOfBorg build php72Packages.phpcbf php72Packages.phpcs php71Packages.phpcbf php71Packages.phpcs
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/php-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-cc @CMCDragonkai @javaguirre
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47272
-base-commit: f9c4a74b73bedd619077cc40f63bf6b33e0406c3
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index f235cb639df4..f54b32baea23 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -450,11 +450,11 @@ let
+ 
+   phpcs = pkgs.stdenv.mkDerivation rec {
+     name = "phpcs-${version}";
+-    version = "3.3.1";
++    version = "3.3.2";
+ 
+     src = pkgs.fetchurl {
+       url = "https://github.com/squizlabs/PHP_CodeSniffer/releases/download/${version}/phpcs.phar";
+-      sha256 = "0kw1ffr688wbcip2hmr7yi7bpdf4kzwh22yvxw17lyddzq6vrqaw";
++      sha256 = "0np3bsj32mwyrcccw5pgypz7wchd5l89bq951w9a7bxh80gjhak9";
+     };
+ 
+     phases = [ "installPhase" ];
