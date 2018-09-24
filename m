@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud module: init
-Date: Mon, 24 Sep 2018 14:41:05 +0000
-Message-ID: <47159.rc219861976@nixpkgs.nixlore.dev>
-In-Reply-To: <47159.patch.ebd38185c8f5@nixpkgs.nixlore.dev>
-References: <47159@nixpkgs.nixlore.dev> <47159.patch.ebd38185c8f5@nixpkgs.nixlore.dev>
+Subject: Re: [Build Failure]: Unable to build in texlive from scratch to a custom NIX_STORE
+Date: Mon, 24 Sep 2018 14:41:25 +0000
+Message-ID: <47157.c423999017@nixpkgs.nixlore.dev>
+In-Reply-To: <47157@nixpkgs.nixlore.dev>
+References: <47157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47159#discussion_r219861976
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47157#issuecomment-423999017
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -0,0 +1,428 @@
-> [...]
-> +
-> +            # Do not create autoconfig if already installed
-> +            [ -e ${cfg.home}/config/config.php ] && exit 0
-> +
-> +            ln -sf ${autoConfig} ${cfg.home}/config/autoconfig.php
-> +            chown -R nextcloud:nginx ${cfg.home}/config ${cfg.home}/data ${cfg.home}/store-apps
-> +
-> +            ${occ}/bin/nextcloud-occ maintenance:install
+As to your glibc question: I would guess that previously you used the prebuilt glibc from `cache.nixos.org`, but some change you made in your local fork triggered a local glibc rebuild, which fails with your old kernel. Or maybe you disabled binary caches and forced a complete rebuild of everything.
 
-cool. This means migration is done automatically? Profit!
+Anyway, If you really must use this old kernel, my advice is to use a current version of nixpkgs and not make any modifications that require a local rebuild of glibc or other low level packages, just use the prebuilt versions from the cache. Some things should work with the old kernel, some will not - it's an unsupported configuration.
