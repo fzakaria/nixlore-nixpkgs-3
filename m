@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lhapdf: fix "lhapdf list" interactive tool
-Date: Mon, 24 Sep 2018 20:37:44 +0000
-Message-ID: <44905.merged.1537821464@nixpkgs.nixlore.dev>
-In-Reply-To: <44905@nixpkgs.nixlore.dev>
-References: <44905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blastem: init at 0.5.1
+Date: Mon, 24 Sep 2018 23:41:40 +0000
+Message-ID: <44956.c424160574@nixpkgs.nixlore.dev>
+In-Reply-To: <44956@nixpkgs.nixlore.dev>
+References: <44956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44905
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44956#issuecomment-424160574
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8229fbb48668a6dc95c747b8e412a71770e823d4.
+@ryantm thanks. I didn't realise the sandbox doesn't have `/usr`!
+
+Fixed the problem.
