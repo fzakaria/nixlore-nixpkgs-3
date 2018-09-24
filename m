@@ -1,37 +1,35 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_nixos:_don=E2=80=99t_enableQt4Support_for_installer?= =?utf-8?q?_profile?=
-Date: Mon, 24 Sep 2018 19:57:18 +0000
-Message-ID: <47296.patch.2b7d6e463e0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nfs-utils: properly strip system-generators
+Date: Mon, 24 Sep 2018 19:57:19 +0000
+Message-ID: <47296.patch.1427c50cea86@nixpkgs.nixlore.dev>
 In-Reply-To: <47296@nixpkgs.nixlore.dev>
 References: <47296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47296/commits/2b7d6e463e0d278b4811c2a270814342fd1abf94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47296/commits/1427c50cea8685daf8eb571301651cf347b27e23
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is already done in
-installer/cd-dvd/installation-cd-graphical-kde.nix but not in
-profiles/graphical.nix. Related to #47256.
+nfs-utils had a dependency on gcc through
+etc/systemd/system-generators/*-server-generator. It was not stripped
+correctly because it’s not in an expected path. This adds it to the
+strip list.
 ---
- nixos/modules/profiles/graphical.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/nfs-utils/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/profiles/graphical.nix b/nixos/modules/profiles/graphical.nix
-index 332cf58aa538..8d9fcba82067 100644
---- a/nixos/modules/profiles/graphical.nix
-+++ b/nixos/modules/profiles/graphical.nix
-@@ -7,7 +7,10 @@
-   services.xserver = {
-     enable = true;
-     displayManager.sddm.enable = true;
--    desktopManager.plasma5.enable = true;
-+    desktopManager.plasma5 = {
-+      enable = true;
-+      enableQt4Support = false;
-+    };
-     libinput.enable = true; # for touchpad support on many laptops
-   };
+diff --git a/pkgs/os-specific/linux/nfs-utils/default.nix b/pkgs/os-specific/linux/nfs-utils/default.nix
+index f67663b31061..657f17c16849 100644
+--- a/pkgs/os-specific/linux/nfs-utils/default.nix
++++ b/pkgs/os-specific/linux/nfs-utils/default.nix
+@@ -83,6 +83,8 @@ in stdenv.mkDerivation rec {
+     "statdpath=$(TMPDIR)"
+   ];
  
++  stripDebugList = [ "lib" "libexec" "bin" "etc/systemd/system-generators" ];
++
+   postInstall =
+     ''
+       # Not used on NixOS
