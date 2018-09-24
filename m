@@ -1,35 +1,28 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox-esr: 60.2.0esr -> 60.2.1esr
-Date: Mon, 24 Sep 2018 00:24:54 +0000
-Message-ID: <47257.patch.e5778a999119@nixpkgs.nixlore.dev>
-In-Reply-To: <47257@nixpkgs.nixlore.dev>
-References: <47257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix rmilter socket path, add deprecation notice
+Date: Mon, 24 Sep 2018 00:28:56 +0000
+Message-ID: <47180.c423859366@nixpkgs.nixlore.dev>
+In-Reply-To: <47180@nixpkgs.nixlore.dev>
+References: <47180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47257/commits/e5778a9991194f19c78968ea0f71cb27313595ed
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47180#issuecomment-423859366
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On Sun, Sep 23, 2018 at 05:15:56PM -0700, Jörg Thalheim wrote:
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 73d3000846e1..935be6230cd3 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -70,10 +70,10 @@ rec {
- 
-   firefox-esr-60 = common rec {
-     pname = "firefox-esr";
--    version = "60.2.0esr";
-+    version = "60.2.1esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "1nf7nsycvzafvy4jjli5xh59d2mac17gfx91a1jh86f41w6qcsi3lvkfa8xhxsq8wfdsmqk1f4hmqzyx63h4m691qji7838g2nk49k7";
-+      sha512 = "2mklws09haki91w3js2i5pv8g3z5ck4blnzxvdbk5qllqlv465hn7rvns78hbcbids55mqx50fsn0161la73v25zs04bf8xdhbkcpsm";
-     };
- 
-     patches = nixpkgsPatches ++ [
+> If you are going to remove rmilter before the 19.03 release, we should backport both commits right?
+> 
+
+Thats plan.
+
+If you suggest a slower upgrade path, we can backport only first commit
+(with socket path bugfix), announce deprecation in post 18.09, and
+remove it right after 19.03 branch.
+
+But rmilter itself was added only as requirement to operate rspamd (0.6
+was unable operate as milter directly, but 0.7+ can, and rmilter can be
+avoided). So I suggest to all users switch to builtin rspamd's milter.
