@@ -1,37 +1,65 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "Andrew Dunham" <andrew@du.nham.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xsecurelock: add extra derivation parameter and NixOS module
-Date: Mon, 24 Sep 2018 06:30:38 +0000
-Message-ID: <47263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xsecurelock: add "extraModules" option
+Date: Mon, 24 Sep 2018 06:30:39 +0000
+Message-ID: <47263.patch.6bcd904189b5@nixpkgs.nixlore.dev>
+In-Reply-To: <47263@nixpkgs.nixlore.dev>
+References: <47263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47263/commits/6bcd904189b5a5bd36faaab37006fb3d9e51da05
 X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I'd like to use `xsecurelock` in NixOS, but adding a new screensaver or auth module requires that you build the changes into the derivation.  I've added a NixOS module that allows easier configuration of such modules.
-
-I would appreciate any input; I think this is the first NixOS module I've ever written from scratch.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/X11/xsecurelock/default.nix | 32 +++++++++++++++++++++++---
+ 1 file changed, 29 insertions(+), 3 deletions(-)
 
-cc? @fpletz (maintainer of `xsecurelock`)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47263
-base-commit: 610203c1268fed3c71e3053a1e692d98713732c3
+diff --git a/pkgs/tools/X11/xsecurelock/default.nix b/pkgs/tools/X11/xsecurelock/default.nix
+index 4ee51100b339..afa5d71f7d9c 100644
+--- a/pkgs/tools/X11/xsecurelock/default.nix
++++ b/pkgs/tools/X11/xsecurelock/default.nix
+@@ -1,6 +1,25 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkgconfig
+-, libX11, libXcomposite, libXft, libXmu, pam, apacheHttpd, imagemagick
+-, pamtester, xscreensaver }:
++{ lib
++, stdenv
++, fetchFromGitHub
++
++, autoreconfHook
++, pkgconfig
++
++, libX11
++, libXcomposite
++, libXft
++, libXmu
++, pam
++, apacheHttpd
++, imagemagick
++, pamtester
++, xscreensaver
++
++# Extra modules to be copied into the derivation's helper directory;
++# xsecurelock will only run modules from this directory, so they must be part
++# of the derivation.
++, extraModules ? []
++}:
+ 
+ stdenv.mkDerivation rec {
+   name = "xsecurelock-${version}";
+@@ -19,6 +38,13 @@ stdenv.mkDerivation rec {
+     apacheHttpd imagemagick pamtester
+   ];
+ 
++  # Allow adding extra modules to the helper directory
++  postInstall =
++    let
++      copyHelper = path: "cp -v ${path} $out/libexec/xsecurelock/";
++    in
++      builtins.concatStringsSep "\n" (map copyHelper extraModules);
++
+   configureFlags = [
+     "--with-pam-service-name=login"
+     "--with-xscreensaver=${xscreensaver}/libexec/xscreensaver"
