@@ -1,69 +1,31 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shades-of-gray-theme: init at 1.1.1
-Date: Mon, 24 Sep 2018 16:10:40 +0000
-Message-ID: <47280.patch.b6a49f68d18a@nixpkgs.nixlore.dev>
-In-Reply-To: <47280@nixpkgs.nixlore.dev>
-References: <47280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: limit concurrent jobs to the maximum supported number
+Date: Mon, 24 Sep 2018 16:12:29 +0000
+Message-ID: <47255.c424032581@nixpkgs.nixlore.dev>
+In-Reply-To: <47255@nixpkgs.nixlore.dev>
+References: <47255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47280/commits/b6a49f68d18abcfc55440c53e4e87de81017a562
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47255#issuecomment-424032581
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/themes/shades-of-gray/default.nix | 30 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/misc/themes/shades-of-gray/default.nix
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47255&attempt_id=108398f7-adab-4e30-9d96-b6e0d9babad4)
 
-diff --git a/pkgs/misc/themes/shades-of-gray/default.nix b/pkgs/misc/themes/shades-of-gray/default.nix
-new file mode 100644
-index 000000000000..009a45b39dd9
---- /dev/null
-+++ b/pkgs/misc/themes/shades-of-gray/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchFromGitHub, gtk_engines, gtk-engine-murrine }:
-+
-+stdenv.mkDerivation rec {
-+  name = "shades-of-gray-theme-${version}";
-+  version = "1.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "WernerFP";
-+    repo = "Shades-of-gray-theme";
-+    rev = version;
-+    sha256 = "1m75m6aq4hh39m8qrmbkaw31j4gzkh63ial4xnhw2habf31av682";
-+  };
-+
-+  buildInputs = [ gtk_engines ];
-+
-+  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
-+
-+  installPhase = ''
-+    mkdir -p $out/share/themes
-+    cp -a Shades-of-gray* README.md preview_01.png $out/share/themes/
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A flat dark GTK-theme with ergonomic contrasts";
-+    homepage = https://github.com/WernerFP/Shades-of-gray-theme;
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.romildo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index da1a81bdb085..3dd653b9d340 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22030,6 +22030,8 @@ with pkgs;
-     libsemanage = libsemanage.override { python = python3; };
-   };
- 
-+  shades-of-gray-theme = callPackage ../misc/themes/shades-of-gray { };
-+
-   sierra-gtk-theme = callPackage ../misc/themes/sierra { };
- 
-   slock = callPackage ../misc/screensavers/slock {
+Attempted: boost155, boost164, boost167
+
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/dpb90r2m88b4np5vgwcs0y9cnw6j1pss-boost-1.64.0/lib
+patching script interpreter paths in /nix/store/dpb90r2m88b4np5vgwcs0y9cnw6j1pss-boost-1.64.0
+checking for references to /build in /nix/store/dpb90r2m88b4np5vgwcs0y9cnw6j1pss-boost-1.64.0...
+shrinking RPATHs of ELF executables and libraries in /nix/store/2djdwhq9g8jv63yz238k3i7qc04k1b2z-boost-1.64.0-dev
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/2djdwhq9g8jv63yz238k3i7qc04k1b2z-boost-1.64.0-dev
+checking for references to /build in /nix/store/2djdwhq9g8jv63yz238k3i7qc04k1b2z-boost-1.64.0-dev...
+/nix/store/jg1x98kz9ihcs6cwwvyr043kykwf4ba6-boost-1.55.0
+/nix/store/dpb90r2m88b4np5vgwcs0y9cnw6j1pss-boost-1.64.0
+/nix/store/3l5yykp2apm5q897nhwxjxh8vfjlpvs2-boost-1.67_0
+```
