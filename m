@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 0.33.3.1 -> 0.33.5
-Date: Mon, 24 Sep 2018 15:50:33 +0000
-Message-ID: <47273.c424024765@nixpkgs.nixlore.dev>
-In-Reply-To: <47273@nixpkgs.nixlore.dev>
-References: <47273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] e2fsprogs: patch out glibc instead of local fix so headers are usable
+Date: Mon, 24 Sep 2018 15:52:54 +0000
+Message-ID: <47278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47273#issuecomment-424024765
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47278
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47273&attempt_id=e0593ed2-a86d-4e4f-b0e3-10937c20a4c8)
+Tried to avoid this earlier, but if not patched the headers contain the same
+glibcisms and so aren't usable by others.
 
-Attempted: matrix-synapse
+Apply patch from void instead to make the change propagate.
 
-Partial log (click to expand)
-```
-stripping (with command strip and flags -S) in /nix/store/vn4z6d4gpf0war82yax1x9dzqb5qpv6k-matrix-synapse-0.33.5/lib  /nix/store/vn4z6d4gpf0war82yax1x9dzqb5qpv6k-matrix-synapse-0.33.5/bin
-patching script interpreter paths in /nix/store/vn4z6d4gpf0war82yax1x9dzqb5qpv6k-matrix-synapse-0.33.5
-checking for references to /build in /nix/store/vn4z6d4gpf0war82yax1x9dzqb5qpv6k-matrix-synapse-0.33.5...
-wrapping `/nix/store/vn4z6d4gpf0war82yax1x9dzqb5qpv6k-matrix-synapse-0.33.5/bin/hash_password'...
-wrapping `/nix/store/vn4z6d4gpf0war82yax1x9dzqb5qpv6k-matrix-synapse-0.33.5/bin/homeserver'...
-wrapping `/nix/store/vn4z6d4gpf0war82yax1x9dzqb5qpv6k-matrix-synapse-0.33.5/bin/move_remote_media_to_new_store.py'...
-wrapping `/nix/store/vn4z6d4gpf0war82yax1x9dzqb5qpv6k-matrix-synapse-0.33.5/bin/register_new_matrix_user'...
-wrapping `/nix/store/vn4z6d4gpf0war82yax1x9dzqb5qpv6k-matrix-synapse-0.33.5/bin/synapse_port_db'...
-wrapping `/nix/store/vn4z6d4gpf0war82yax1x9dzqb5qpv6k-matrix-synapse-0.33.5/bin/synctl'...
-/nix/store/vn4z6d4gpf0war82yax1x9dzqb5qpv6k-matrix-synapse-0.33.5
-```
+Staging due to rebuild impact.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47278
+base-commit: c3b2c31b2f18c4cf4cae64c090e06fab24fe6b3e
