@@ -1,15 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Vskilet" <Vskilet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cryus-sasl: cleanup, fix w/musl (although not at all musl-specific)
-Date: Mon, 24 Sep 2018 14:47:07 +0000
-Message-ID: <47129.merged.1537800427@nixpkgs.nixlore.dev>
-In-Reply-To: <47129@nixpkgs.nixlore.dev>
-References: <47129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] roundcube: init at 1.3.7
+Date: Mon, 24 Sep 2018 14:49:17 +0000
+Message-ID: <47270.rc219865182@nixpkgs.nixlore.dev>
+In-Reply-To: <47270.rc219854367@nixpkgs.nixlore.dev>
+References: <47270@nixpkgs.nixlore.dev> <47270.rc219854367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47129
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47270#discussion_r219865182
+X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c3b2c31b2f18c4cf4cae64c090e06fab24fe6b3e.
+> diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz"; 
+> +    sha256 = "31bd37d0f89dc634064f170c6ed8981c258754b6f81eccb59a2634b29d0bb01c";
+> +  };
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/
+> +    cp -R . $out/
+> +    ln -sf /var/lib/roundcube/config/config.inc.php $out/config/config.inc.php
+
+Ok. I changed it
