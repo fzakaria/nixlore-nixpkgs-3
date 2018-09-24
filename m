@@ -1,77 +1,77 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos: top-level: evaluate assertions before warnings
-Date: Mon, 24 Sep 2018 19:48:53 +0000
-Message-ID: <47293.patch.fece91537bc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos: top-level: indent
+Date: Mon, 24 Sep 2018 19:48:54 +0000
+Message-ID: <47293.patch.563d5b1c87d7@nixpkgs.nixlore.dev>
 In-Reply-To: <47293@nixpkgs.nixlore.dev>
 References: <47293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47293/commits/fece91537bc31c070a80015a54149d45644b1ced
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47293/commits/563d5b1c87d7e4ca996c00a4df5b734ccd985095
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-or else at least the following config will fail with an evaluation error
-instead of an assert
-
-```
-{
-  services.nixosManual.enable = false;
-  services.nixosManual.showManual = true;
-}
-```
 ---
- nixos/modules/system/activation/top-level.nix | 23 +++++++++++--------
- 1 file changed, 13 insertions(+), 10 deletions(-)
+ nixos/modules/system/activation/top-level.nix | 48 +++++++++----------
+ 1 file changed, 24 insertions(+), 24 deletions(-)
 
 diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index 254e9266e89e..848587bde294 100644
+index 848587bde294..413543df88c6 100644
 --- a/nixos/modules/system/activation/top-level.nix
 +++ b/nixos/modules/system/activation/top-level.nix
-@@ -93,19 +93,12 @@ let
-       ${config.system.extraSystemBuilderCmds}
-     '';
- 
--  # Handle assertions
--
--  failed = map (x: x.message) (filter (x: !x.assertion) config.assertions);
--
--  showWarnings = res: fold (w: x: builtins.trace "[1;31mwarning: ${w}[0m" x) res config.warnings;
--
-   # Putting it all together.  This builds a store path containing
-   # symlinks to the various parts of the built configuration (the
-   # kernel, systemd units, init scripts, etc.) as well as a script
+@@ -99,30 +99,30 @@ let
    # `switch-to-configuration' that activates the configuration and
    # makes it bootable.
--  baseSystem = showWarnings (
--    if [] == failed then pkgs.stdenvNoCC.mkDerivation {
-+  baseSystem = pkgs.stdenvNoCC.mkDerivation {
-       name = let hn = config.networking.hostName;
-                  nn = if (hn != "") then hn else "unnamed";
-           in "nixos-system-${nn}-${config.system.nixos.label}";
-@@ -130,12 +123,22 @@ let
-       # Needed by switch-to-configuration.
- 
-       perl = "${pkgs.perl}/bin/perl " + (concatMapStringsSep " " (lib: "-I${lib}/${pkgs.perl.libPrefix}") (with pkgs.perlPackages; [ FileSlurp NetDBus XMLParser XMLTwig ]));
--  } else throw "\nFailed assertions:\n${concatStringsSep "\n" (map (x: "- ${x}") failed)}");
-+  };
+   baseSystem = pkgs.stdenvNoCC.mkDerivation {
+-      name = let hn = config.networking.hostName;
+-                 nn = if (hn != "") then hn else "unnamed";
+-          in "nixos-system-${nn}-${config.system.nixos.label}";
+-      preferLocalBuild = true;
+-      allowSubstitutes = false;
+-      buildCommand = systemBuilder;
+-
+-      inherit (pkgs) utillinux coreutils;
+-      systemd = config.systemd.package;
+-      shell = "${pkgs.bash}/bin/sh";
+-
+-      inherit children;
+-      kernelParams = config.boot.kernelParams;
+-      installBootLoader =
+-        config.system.build.installBootLoader
+-        or "echo 'Warning: do not know how to make this configuration bootable; please enable a boot loader.' 1>&2; true";
+-      activationScript = config.system.activationScripts.script;
+-      nixosLabel = config.system.nixos.label;
+-
+-      configurationName = config.boot.loader.grub.configurationName;
+-
+-      # Needed by switch-to-configuration.
+-
+-      perl = "${pkgs.perl}/bin/perl " + (concatMapStringsSep " " (lib: "-I${lib}/${pkgs.perl.libPrefix}") (with pkgs.perlPackages; [ FileSlurp NetDBus XMLParser XMLTwig ]));
++    name = let hn = config.networking.hostName;
++               nn = if (hn != "") then hn else "unnamed";
++        in "nixos-system-${nn}-${config.system.nixos.label}";
++    preferLocalBuild = true;
++    allowSubstitutes = false;
++    buildCommand = systemBuilder;
 +
-+  # Handle assertions and warnings
++    inherit (pkgs) utillinux coreutils;
++    systemd = config.systemd.package;
++    shell = "${pkgs.bash}/bin/sh";
 +
-+  failedAssertions = map (x: x.message) (filter (x: !x.assertion) config.assertions);
++    inherit children;
++    kernelParams = config.boot.kernelParams;
++    installBootLoader =
++      config.system.build.installBootLoader
++      or "echo 'Warning: do not know how to make this configuration bootable; please enable a boot loader.' 1>&2; true";
++    activationScript = config.system.activationScripts.script;
++    nixosLabel = config.system.nixos.label;
 +
-+  showWarnings = res: fold (w: x: builtins.trace "[1;31mwarning: ${w}[0m" x) res config.warnings;
++    configurationName = config.boot.loader.grub.configurationName;
 +
-+  baseSystemAssertWarn = if failedAssertions != []
-+    then throw "\nFailed assertions:\n${concatStringsSep "\n" (map (x: "- ${x}") failedAssertions)}"
-+    else showWarnings baseSystem;
++    # Needed by switch-to-configuration.
++
++    perl = "${pkgs.perl}/bin/perl " + (concatMapStringsSep " " (lib: "-I${lib}/${pkgs.perl.libPrefix}") (with pkgs.perlPackages; [ FileSlurp NetDBus XMLParser XMLTwig ]));
+   };
  
-   # Replace runtime dependencies
-   system = fold ({ oldDependency, newDependency }: drv:
-       pkgs.replaceDependency { inherit oldDependency newDependency drv; }
--    ) baseSystem config.system.replaceRuntimeDependencies;
-+    ) baseSystemAssertWarn config.system.replaceRuntimeDependencies;
- 
- in
- 
+   # Handle assertions and warnings
