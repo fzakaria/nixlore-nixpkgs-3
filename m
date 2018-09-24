@@ -1,17 +1,34 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 0.33.3.1 -> 0.33.5
-Date: Mon, 24 Sep 2018 19:51:59 +0000
-Message-ID: <47273.c424102630@nixpkgs.nixlore.dev>
-In-Reply-To: <47273@nixpkgs.nixlore.dev>
-References: <47273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texlive/combine.nix: drop nix1 support
+Date: Mon, 24 Sep 2018 19:53:05 +0000
+Message-ID: <47294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47273#issuecomment-424102630
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47294
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog is [here](https://matrix.org/blog/2018/09/24/synapse-0-33-5-released/).
+Since 7d1968c0e38 ('Nix minimal version: 1.11 -> 2.0') nixpkgs now require nix 2.0+
 
-This version does include a lot of bugfixes… Just like every other release, given the experimental nature of this software :/
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47294
+base-commit: 0a8bbcbac595ee31e2f60ff32d279889025549a3
