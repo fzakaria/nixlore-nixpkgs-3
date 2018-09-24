@@ -1,80 +1,31 @@
-From: "rokk4" <github@makroell.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ssocr: init at 2018-08-11
-Date: Mon, 24 Sep 2018 18:13:53 +0000
-Message-ID: <47287.patch.c160745a7bcf@nixpkgs.nixlore.dev>
-In-Reply-To: <47287@nixpkgs.nixlore.dev>
-References: <47287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.jool: 3.5.7 -> unstable-20180706
+Date: Mon, 24 Sep 2018 18:14:19 +0000
+Message-ID: <47284.c424072513@nixpkgs.nixlore.dev>
+In-Reply-To: <47284@nixpkgs.nixlore.dev>
+References: <47284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47287/commits/c160745a7bcf975dd8756695df5013575e6866ba
-X-GitHub-Login: rokk4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47284#issuecomment-424072513
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix          |  5 +++++
- pkgs/applications/misc/ssocr/default.nix | 24 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 3 files changed, 31 insertions(+)
- create mode 100644 pkgs/applications/misc/ssocr/default.nix
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47284&attempt_id=459f5c8a-4c94-48ae-b259-debb02953d86)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 726cbd74313a..b2496eb62a6d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2174,6 +2174,11 @@
-     github = "krav";
-     name = "Kristoffer Thømt Ravneberg";
-   };
-+  kroell = {
-+    email = "nixosmainter@makroell.de";
-+    github = "rokk4";
-+    name = "Matthias Axel Kröll";
-+  };
-   kristoff3r = {
-     email = "k.soeholm@gmail.com";
-     github = "kristoff3r";
-diff --git a/pkgs/applications/misc/ssocr/default.nix b/pkgs/applications/misc/ssocr/default.nix
-new file mode 100644
-index 000000000000..aee486ddf0c2
---- /dev/null
-+++ b/pkgs/applications/misc/ssocr/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchFromGitHub, imlib2, libX11 }:
-+
-+stdenv.mkDerivation rec {
-+  name = "ssocr-${version}";
-+  version = "unstable-2018-08-11";
-+
-+  src = fetchFromGitHub {
-+    owner = "auerswal";
-+    repo = "ssocr";
-+    rev = "5e47e26b125a1a13bc79de93a5e87dd0b51354ca";
-+    sha256 = "0yzprwflky9a7zxa3zic7gvdwqg0zy49zvrqkdxng2k1ng78k3s7";
-+  };
-+
-+  nativeBuildInputs = [ imlib2 libX11 ]; 
-+
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Seven Segment Optical Character Recognition";
-+    homepage = https://github.com/auerswal/ssocr;
-+    license = licenses.gpl3;
-+    maintainers = [ maintainers.kroell ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index da1a81bdb085..d877e675fbb1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5404,6 +5404,8 @@ with pkgs;
-     tlsSupport = true;
-   };
- 
-+  ssocr = callPackage ../applications/misc/ssocr { };
-+
-   ssss = callPackage ../tools/security/ssss { };
- 
-   stabber = callPackage ../misc/stabber { };
+The following builds were skipped because they don't evaluate on x86_64-darwin: linuxPackages.jool
+
+Partial log (click to expand)
+```
+while evaluating the attribute 'linux_4_14' at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/top-level/all-packages.nix:14075:3:
+while evaluating 'callPackageWith' at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:108:35, called from /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/top-level/all-packages.nix:14075:16:
+while evaluating 'makeOverridable' at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:67:24, called from /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:112:8:
+while evaluating anonymous function at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/kernel/linux-4.14.nix:1:1, called from /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:69:12:
+while evaluating 'buildLinux' at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/top-level/all-packages.nix:14382:16, called from /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/kernel/linux-4.14.nix:5:1:
+while evaluating 'callPackageWith' at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:108:35, called from /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/top-level/all-packages.nix:14382:23:
+while evaluating 'makeOverridable' at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:67:24, called from /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:112:8:
+while evaluating anonymous function at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/kernel/generic.nix:1:1, called from /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/lib/customisation.nix:69:12:
+assertion failed at /private/var/lib/ofborg/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/lnl7-mac/pkgs/os-specific/linux/kernel/generic.nix:51:1
+
+```
