@@ -1,20 +1,15 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] trezord: 2.0.12 -> 2.0.19 and nixos/trezord: revised and updated udev rules
-Date: Mon, 24 Sep 2018 18:21:39 +0000
-Message-ID: <46658.c424074924@nixpkgs.nixlore.dev>
-In-Reply-To: <46658@nixpkgs.nixlore.dev>
-References: <46658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.10.160 -> 0.10.198
+Date: Mon, 24 Sep 2018 18:40:30 +0000
+Message-ID: <47026.merged.1537814430@nixpkgs.nixlore.dev>
+In-Reply-To: <47026@nixpkgs.nixlore.dev>
+References: <47026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46658#issuecomment-424074924
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47026
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@srhb 
-
-Hi, I'm closing this PR and opening revised and squashed one for master and backport for 18.03:
-
-master https://github.com/NixOS/nixpkgs/pull/47289
-18.03 https://github.com/NixOS/nixpkgs/pull/47288
+Merged into master as f37b39d279d111bfefbae1ba56cc97b535b93a06.
