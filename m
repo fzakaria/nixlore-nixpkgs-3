@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpPackages.phpc(bf|s): 3.3.1 -> 3.3.2
-Date: Mon, 24 Sep 2018 15:40:45 +0000
-Message-ID: <47272.c424021240@nixpkgs.nixlore.dev>
-In-Reply-To: <47272@nixpkgs.nixlore.dev>
-References: <47272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iputils: upstream fixes for musl
+Date: Mon, 24 Sep 2018 15:43:03 +0000
+Message-ID: <47275.c424022104@nixpkgs.nixlore.dev>
+In-Reply-To: <47275@nixpkgs.nixlore.dev>
+References: <47275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47272#issuecomment-424021240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47275#issuecomment-424022104
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47272&attempt_id=2f717e93-e333-49e0-a0c3-a1bc7c04455d)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47275&attempt_id=67b72f34-3597-458a-b875-dbf248865767)
 
-Attempted: phpPackages.phpcbf, phpPackages.phpcs
+Attempted: iputils
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/wcmw5llxjza4zs6gyab366gfk8m4vg76-php-7.2.10-dev
+shrinking /nix/store/j0kdmnjb2aflvgspxss8887kf3np8b46-iputils-20180629/bin/ping
+shrinking /nix/store/j0kdmnjb2aflvgspxss8887kf3np8b46-iputils-20180629/bin/clockdiff
+shrinking /nix/store/j0kdmnjb2aflvgspxss8887kf3np8b46-iputils-20180629/bin/arping
+gzipping man pages under /nix/store/j0kdmnjb2aflvgspxss8887kf3np8b46-iputils-20180629/share/man/
 strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/wcmw5llxjza4zs6gyab366gfk8m4vg76-php-7.2.10-dev
-checking for references to /build in /nix/store/wcmw5llxjza4zs6gyab366gfk8m4vg76-php-7.2.10-dev...
-building '/nix/store/6m54kwnl10jzagi52i4y2xccfh4bdqn1-phpcbf-3.3.2.drv'...
-building '/nix/store/0fkl6vg0k7h9gsrjn4yqy4zyk1q5r6b9-phpcs-3.3.2.drv'...
-installing
-installing
-/nix/store/6hs6rg7qycb2qd1av8v1bfvhxjz7lix6-phpcbf-3.3.2
-/nix/store/2gwignrys6drpizh8pv0c6i30ws2ydql-phpcs-3.3.2
+stripping (with command strip and flags -S) in /nix/store/j0kdmnjb2aflvgspxss8887kf3np8b46-iputils-20180629/bin
+patching script interpreter paths in /nix/store/j0kdmnjb2aflvgspxss8887kf3np8b46-iputils-20180629
+/nix/store/j0kdmnjb2aflvgspxss8887kf3np8b46-iputils-20180629/bin/ipg: interpreter directive changed from " /bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/j0kdmnjb2aflvgspxss8887kf3np8b46-iputils-20180629...
+/nix/store/j0kdmnjb2aflvgspxss8887kf3np8b46-iputils-20180629
 ```
