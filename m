@@ -1,34 +1,36 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive/combine.nix: drop nix1 support
-Date: Mon, 24 Sep 2018 19:53:05 +0000
-Message-ID: <47294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive/combine.nix: drop nix1 support
+Date: Mon, 24 Sep 2018 19:53:06 +0000
+Message-ID: <47294.patch.70a6b68a8379@nixpkgs.nixlore.dev>
+In-Reply-To: <47294@nixpkgs.nixlore.dev>
+References: <47294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47294/commits/70a6b68a837953481db55c0c69516c86bbf12969
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Since 7d1968c0e38 ('Nix minimal version: 1.11 -> 2.0') nixpkgs now require nix 2.0+
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/typesetting/tex/texlive/combine.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47294
-base-commit: 0a8bbcbac595ee31e2f60ff32d279889025549a3
+diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+index 41ec8ad52694..8a01ac744145 100644
+--- a/pkgs/tools/typesetting/tex/texlive/combine.nix
++++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
+@@ -12,11 +12,9 @@ let
+       (bin.core.doc // { pname = "core"; tlType = "doc"; })
+     ];
+   };
+-  partition = builtins.partition or (pred: l:
+-    { right = builtins.filter pred l; wrong = builtins.filter (e: !(pred e)) l; });
+   pkgList = rec {
+     all = lib.filter pkgFilter (combinePkgs pkgSet);
+-    splitBin = partition (p: p.tlType == "bin") all;
++    splitBin = builtins.partition (p: p.tlType == "bin") all;
+     bin = mkUniquePkgs splitBin.right
+       ++ lib.optional
+           (lib.any (p: p.tlType == "run" && p.pname == "pdfcrop") splitBin.wrong)
