@@ -1,33 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bandali" <bandali@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] inkscape, libreoffice-still: fixup to avoid needing to use old poppler
-Date: Mon, 24 Sep 2018 05:14:37 +0000
-Message-ID: <47261.c423878520@nixpkgs.nixlore.dev>
-In-Reply-To: <47261@nixpkgs.nixlore.dev>
-References: <47261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] alloy: add alloy5 and take maintainership
+Date: Mon, 24 Sep 2018 05:20:36 +0000
+Message-ID: <47262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47261#issuecomment-423878520
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47262
+X-GitHub-Login: bandali
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47261&attempt_id=24e436cb-5bc6-4ac1-a3a1-1921e8a968a2)
+Add alloy5 (currently, 5.0.0.1), update homepage and downloadPage, and
+take maintainership of the package.
 
-Attempted: inkscape
+###### Motivation for this change
 
-The following builds were skipped because they don't evaluate on aarch64-linux: libreoffice-still
+I've started using `alloy` for my research, and noticed that the package was orphaned a while ago, and that alloy 5 wasn't available on nixpkgs. So I thought I'd change that :slightly_smiling_face:
 
-Partial log (click to expand)
-```
-[ 89%] Building CXX object src/CMakeFiles/inkscape_base.dir/style.cpp.o
-[ 89%] Building CXX object src/CMakeFiles/inkscape_base.dir/svg-view-widget.cpp.o
-[ 89%] Building CXX object src/CMakeFiles/inkscape_base.dir/style-internal.cpp.o
-[ 89%] Building CXX object src/CMakeFiles/inkscape_base.dir/snapper.cpp.o
-[ 89%] Building CXX object src/CMakeFiles/inkscape_base.dir/snapped-point.cpp.o
-[ 90%] Building CXX object src/CMakeFiles/inkscape_base.dir/svg-view.cpp.o
-[ 90%] Building CXX object src/CMakeFiles/inkscape_base.dir/text-editing.cpp.o
-[ 90%] Building CXX object src/CMakeFiles/inkscape_base.dir/text-chemistry.cpp.o
-building of '/nix/store/lkgvh4xy4yca1y06hjzj5kd8ah1hyl80-inkscape-0.92.3.drv' timed out after 3600 seconds
-error: build of '/nix/store/lkgvh4xy4yca1y06hjzj5kd8ah1hyl80-inkscape-0.92.3.drv' failed
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+This is my first ever contribution to nixpkgs, please feel free to point out any mistakes and/or areas of improvement.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47262
+base-commit: cbc609ca8c1de13ecf300c52e778f2abc74b8d24
