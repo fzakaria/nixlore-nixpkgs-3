@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost: limit concurrent jobs to the maximum supported number
-Date: Mon, 24 Sep 2018 15:46:22 +0000
-Message-ID: <47255.c424023224@nixpkgs.nixlore.dev>
-In-Reply-To: <47255@nixpkgs.nixlore.dev>
-References: <47255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [18.03] firefox, firefox-bin 62.0 -> 62.0.2, firefox-esr: 60.2.0esr -> 60.2.1esr [Moderate security fixes]
+Date: Mon, 24 Sep 2018 15:48:17 +0000
+Message-ID: <47276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47255#issuecomment-424023224
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47276
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47255&attempt_id=f2efa452-6dfa-4948-b77a-c23fec974313)
+###### Motivation for this change
 
-Attempted: boost155, boost164, boost167
+Backport of #47257.
 
-Partial log (click to expand)
-```
-/nix/store/pg5rpi0n4wbgwfy57av3apr48r4lz9fx-stdenv-darwin/setup: fork: retry: Resource temporarily unavailable
-/nix/store/pg5rpi0n4wbgwfy57av3apr48r4lz9fx-stdenv-darwin/setup: fork: retry: Resource temporarily unavailable
-/nix/store/pg5rpi0n4wbgwfy57av3apr48r4lz9fx-stdenv-darwin/setup: fork: retry: Resource temporarily unavailable
-/nix/store/pg5rpi0n4wbgwfy57av3apr48r4lz9fx-stdenv-darwin/setup: fork: retry: Resource temporarily unavailable
-/nix/store/pg5rpi0n4wbgwfy57av3apr48r4lz9fx-stdenv-darwin/setup: fork: retry: Resource temporarily unavailable
-/nix/store/pg5rpi0n4wbgwfy57av3apr48r4lz9fx-stdenv-darwin/setup: fork: retry: Resource temporarily unavailable
-/nix/store/pg5rpi0n4wbgwfy57av3apr48r4lz9fx-stdenv-darwin/setup: fork: Resource temporarily unavailable
-builder for '/nix/store/7d63adbz38zm8qp49lb4m8b7n7z84fwh-boost-1.55.0.drv' failed with exit code 254
-builder for '/nix/store/gg7yplard6lfwm73zwvw024y244glkls-boost-1.64.0.drv' failed with exit code 254
-error: build of '/nix/store/7d63adbz38zm8qp49lb4m8b7n7z84fwh-boost-1.55.0.drv', '/nix/store/gg7yplard6lfwm73zwvw024y244glkls-boost-1.64.0.drv' failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47276
+base-commit: 8e41b9fb41d6991a5aa6884f5981981d342f24f8
