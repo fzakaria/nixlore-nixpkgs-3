@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ISO/OVA closure size reductions
-Date: Mon, 24 Sep 2018 21:19:30 +0000
-Message-ID: <47296.c424128841@nixpkgs.nixlore.dev>
-In-Reply-To: <47296@nixpkgs.nixlore.dev>
-References: <47296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos: fix fallout from #46193
+Date: Mon, 24 Sep 2018 21:19:42 +0000
+Message-ID: <47298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47296#issuecomment-424128841
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47298
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47296&attempt_id=b28ef1e5-5f9e-4cb7-8f32-f7b72177748c)
+###### Motivation for this change
 
-Attempted: tests.nfs4
+Fixes an issue reported in https://github.com/NixOS/nixpkgs/pull/46193#issuecomment-424106727.
 
-Partial log (click to expand)
-```
-syncing
-client2: running command: sync
-client2: exit status 0
-test script finished in 356.02s
-cleaning up
-killing server (pid 767)
-killing client2 (pid 661)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/419619s1w8jx0sk0r8fq5ssi5h4r0xdx-vm-test-run-nfs
-```
+Enabling `minimal` and `installation-device` profiles at the same time (like `netboot` profile does) started failing after #46193.
+
+###### Things done
+
+- [X] Installers in `./nixos/release.nix` evaluate.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47298
+base-commit: 0ce90d58cca7a1318a50268e957f3faa3b80079c
