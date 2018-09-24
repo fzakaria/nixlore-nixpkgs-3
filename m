@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glfw: hardwire path to libGL.so.1
-Date: Mon, 24 Sep 2018 12:22:46 +0000
-Message-ID: <47175.c423956185@nixpkgs.nixlore.dev>
-In-Reply-To: <47175@nixpkgs.nixlore.dev>
-References: <47175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Deprecate `overrideScope` in lieu of `overrideScope'` taking arguments in the conventional order
+Date: Mon, 24 Sep 2018 12:25:10 +0000
+Message-ID: <47238.c423956804@nixpkgs.nixlore.dev>
+In-Reply-To: <47238@nixpkgs.nixlore.dev>
+References: <47238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47175#issuecomment-423956185
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47238#issuecomment-423956804
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maybe @lheckemann
+I agree with @edolstra on this
+
+If we want consistency regardless, we can leave the old function as it is and mark it deprecated, while introducing a differently named new one with the changed argument order.
