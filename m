@@ -1,34 +1,31 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "Colin Rice" <colin@daedrum.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go: Remove pkg/obj directory from the build outputs.
-Date: Mon, 24 Sep 2018 03:47:42 +0000
-Message-ID: <47260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go: Remove pkg/obj directory from the build outputs.
+Date: Mon, 24 Sep 2018 03:47:43 +0000
+Message-ID: <47260.patch.cdeb26ee769b@nixpkgs.nixlore.dev>
+In-Reply-To: <47260@nixpkgs.nixlore.dev>
+References: <47260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47260/commits/cdeb26ee769b04e6495eccc5b7e22906d08206f6
 X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 This appears to be causing the go package to be roughly 900MB in size.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/go/1.11.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47260
-base-commit: 2162bebb85d55c5af81cbe0c2b3b0bc28921089c
+diff --git a/pkgs/development/compilers/go/1.11.nix b/pkgs/development/compilers/go/1.11.nix
+index e4872597e79c..56d363f1015f 100644
+--- a/pkgs/development/compilers/go/1.11.nix
++++ b/pkgs/development/compilers/go/1.11.nix
+@@ -178,6 +178,7 @@ stdenv.mkDerivation rec {
+ 
+   preFixup = ''
+     rm -r $out/share/go/pkg/bootstrap
++    rm -r $out/share/go/pkg/obj
+     ln -s $out/share/go/bin $out/bin
+   '';
+ 
