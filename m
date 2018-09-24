@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py3exiv2: fix build
-Date: Mon, 24 Sep 2018 12:38:30 +0000
-Message-ID: <47268.c423960219@nixpkgs.nixlore.dev>
-In-Reply-To: <47268@nixpkgs.nixlore.dev>
-References: <47268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eiskaltdcpp: mark linux only
+Date: Mon, 24 Sep 2018 12:43:44 +0000
+Message-ID: <47148.c423961629@nixpkgs.nixlore.dev>
+In-Reply-To: <47148@nixpkgs.nixlore.dev>
+References: <47148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47268#issuecomment-423960219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47148#issuecomment-423961629
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47268&attempt_id=166a4867-5c82-4b6a-a235-f6dc015e4f08)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47148&attempt_id=8a6f95be-6d66-46eb-8395-4287e9d102f3)
 
-Attempted: python3Packages.py3exiv2
-
-The following builds were skipped because they don't evaluate on x86_64-linux: python2Packages.py3exiv2
+Attempted: eiskaltdcpp
 
 Partial log (click to expand)
 ```
-reading manifest template 'MANIFEST.in'
-writing manifest file 'src/py3exiv2.egg-info/SOURCES.txt'
-running build_ext
-copying build/lib.linux-x86_64-3.6/libexiv2python.cpython-36m-x86_64-linux-gnu.so -> src
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/2a0g7vq2f85xjsn64yqwa3gyhm97spf4-python3.6-py3exiv2-0.4.0
+/nix/store/nz1661jfm8r8454dwm2c8nkdmm1s2k9a-eiskaltdcpp-2.2.10/share/eiskaltdcpp/update_geoip: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
+/nix/store/nz1661jfm8r8454dwm2c8nkdmm1s2k9a-eiskaltdcpp-2.2.10/share/eiskaltdcpp/examples/amr.en_US.sh: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
+/nix/store/nz1661jfm8r8454dwm2c8nkdmm1s2k9a-eiskaltdcpp-2.2.10/share/eiskaltdcpp/examples/audacious.en_US.sh: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
+/nix/store/nz1661jfm8r8454dwm2c8nkdmm1s2k9a-eiskaltdcpp-2.2.10/share/eiskaltdcpp/examples/deadbeef.ru_RU.UTF-8.sh: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
+/nix/store/nz1661jfm8r8454dwm2c8nkdmm1s2k9a-eiskaltdcpp-2.2.10/share/eiskaltdcpp/examples/mod.amarok.sh: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
+/nix/store/nz1661jfm8r8454dwm2c8nkdmm1s2k9a-eiskaltdcpp-2.2.10/share/eiskaltdcpp/examples/mpc.en_US.sh: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
+/nix/store/nz1661jfm8r8454dwm2c8nkdmm1s2k9a-eiskaltdcpp-2.2.10/share/eiskaltdcpp/examples/mpris_now_playing.en_US.sh: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
+/nix/store/nz1661jfm8r8454dwm2c8nkdmm1s2k9a-eiskaltdcpp-2.2.10/share/eiskaltdcpp/examples/qmmp.ru_RU.UTF-8.sh: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
+/nix/store/nz1661jfm8r8454dwm2c8nkdmm1s2k9a-eiskaltdcpp-2.2.10/share/eiskaltdcpp/examples/rhythmbox.en_US.sh: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/nz1661jfm8r8454dwm2c8nkdmm1s2k9a-eiskaltdcpp-2.2.10...
 ```
