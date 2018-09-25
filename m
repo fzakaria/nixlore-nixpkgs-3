@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: 9.12.2 -> 9.12.2-P2
-Date: Tue, 25 Sep 2018 14:32:41 +0000
-Message-ID: <47324.c424367614@nixpkgs.nixlore.dev>
-In-Reply-To: <47324@nixpkgs.nixlore.dev>
-References: <47324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arpack: 3.5.0 -> 3.6.3
+Date: Tue, 25 Sep 2018 14:36:19 +0000
+Message-ID: <47325.c424369073@nixpkgs.nixlore.dev>
+In-Reply-To: <47325@nixpkgs.nixlore.dev>
+References: <47325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47324#issuecomment-424367614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47325#issuecomment-424369073
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47324&attempt_id=0d4deeed-2945-4c52-aea1-20366fc78fd3)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47325&attempt_id=7e9cf17c-1f5f-4bff-b276-6b3db0cf01d5)
 
-Attempted: bind
+Attempted: arpack
 
 Partial log (click to expand)
 ```
-  /nix/store/r5sw4jlxf5sl1ilak0bqh82crrcmfnln-bind-9.12.2-P2.drv
-building '/nix/store/gzlkcr0y3w5m0056k7w154v9i3ryghgh-bind-9.12.2-P2.tar.gz.drv'...
-/nix/store/qjk2h301faawvbnhv5azhyiaw6vrqalg-builder.sh: fork: retry: Resource temporarily unavailable
-/nix/store/qjk2h301faawvbnhv5azhyiaw6vrqalg-builder.sh: fork: retry: Resource temporarily unavailable
-/nix/store/qjk2h301faawvbnhv5azhyiaw6vrqalg-builder.sh: fork: retry: Resource temporarily unavailable
-/nix/store/qjk2h301faawvbnhv5azhyiaw6vrqalg-builder.sh: fork: retry: Resource temporarily unavailable
-/nix/store/qjk2h301faawvbnhv5azhyiaw6vrqalg-builder.sh: fork: Resource temporarily unavailable
-builder for '/nix/store/gzlkcr0y3w5m0056k7w154v9i3ryghgh-bind-9.12.2-P2.tar.gz.drv' failed with exit code 254
-cannot build derivation '/nix/store/r5sw4jlxf5sl1ilak0bqh82crrcmfnln-bind-9.12.2-P2.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/r5sw4jlxf5sl1ilak0bqh82crrcmfnln-bind-9.12.2-P2.drv' failed
+make[3]: Leaving directory '/build/arpack-ng-3.6.3/PARPACK'
+make[2]: Leaving directory '/build/arpack-ng-3.6.3/PARPACK'
+make[1]: Leaving directory '/build/arpack-ng-3.6.3/PARPACK'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/s67zrd0rxszl1pla2bi683m2bdwzk9nj-arpack-3.6.3
+shrinking /nix/store/s67zrd0rxszl1pla2bi683m2bdwzk9nj-arpack-3.6.3/lib/libarpack.so.2.0.0
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/s67zrd0rxszl1pla2bi683m2bdwzk9nj-arpack-3.6.3/lib
+patching script interpreter paths in /nix/store/s67zrd0rxszl1pla2bi683m2bdwzk9nj-arpack-3.6.3
+checking for references to /build in /nix/store/s67zrd0rxszl1pla2bi683m2bdwzk9nj-arpack-3.6.3...
 ```
