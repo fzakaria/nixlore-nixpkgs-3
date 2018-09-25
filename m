@@ -1,36 +1,34 @@
-From: "Igor Tarasov" <i.s.tarasov@gmail.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python.pkgs.grpcio: 1.14.1 -> 1.15.0
-Date: Tue, 25 Sep 2018 16:12:10 +0000
-Message-ID: <47348.patch.292bb74552c0@nixpkgs.nixlore.dev>
-In-Reply-To: <47348@nixpkgs.nixlore.dev>
-References: <47348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sbsigntool: 0.5 -> 0.9.1
+Date: Tue, 25 Sep 2018 16:16:36 +0000
+Message-ID: <47349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47348/commits/292bb74552c0760b4f67bb8434de198e46dee488
-X-GitHub-Login: tarigo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47349
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/grpcio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/grpcio/default.nix b/pkgs/development/python-modules/grpcio/default.nix
-index 3d3824cdabe4..6141e4a389c2 100644
---- a/pkgs/development/python-modules/grpcio/default.nix
-+++ b/pkgs/development/python-modules/grpcio/default.nix
-@@ -4,11 +4,11 @@
- with stdenv.lib;
- buildPythonPackage rec {
-   pname = "grpcio";
--  version = "1.14.1";
-+  version = "1.15.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4bf23666e763ca7ff6010465864e9f088f4ac7ecc1e11abd6f85b250e66b2c05";
-+    sha256 = "1lhh76kgyibgsk6c54nbzzhkskknkbvn71xvixsk0prfp8izr98m";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ] ++ optional stdenv.isDarwin darwin.cctools;
+0.9.0 adds support for OpenSSL 1.1; 0.9.1 adds engine support.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS (not supported)
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`) (*functionality* not tested across all tools, but *invocation* checked everywhere)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47349
+base-commit: 5a12a5bd5735b52e98f583d35ecb690902fa7c09
