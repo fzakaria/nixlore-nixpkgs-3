@@ -1,27 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add adwaita-qt & qgnomeplatform
+Subject: [PATCH 1/2] protobuf: rename github owner to protocolbuffers
 Date: Tue, 25 Sep 2018 01:57:37 +0000
-Message-ID: <47305.rc220039547@nixpkgs.nixlore.dev>
-In-Reply-To: <47305.patch.6793313708a5@nixpkgs.nixlore.dev>
-References: <47305@nixpkgs.nixlore.dev> <47305.patch.6793313708a5@nixpkgs.nixlore.dev>
+Message-ID: <47307.patch.12a1c2e6c58a@nixpkgs.nixlore.dev>
+In-Reply-To: <47307@nixpkgs.nixlore.dev>
+References: <47307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47305#discussion_r220039547
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47307/commits/12a1c2e6c58aa54446adefa63b9006545fe3617e
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qgnomeplatform/default.nix b/pkgs/development/libraries/qgnomeplatform/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +      --replace "\$\$[QT_INSTALL_PLUGINS]" "$out/$qtPluginPrefix"
-> +  '';
-> +
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "QPlatformTheme for a better Qt application inclusion in GNOME";
-> +    homepage = https://github.com/FedoraQt/QGnomePlatform;
-> +    license = licenses.lgpl21;
+https://github.com/google/protobuf redirects to
+https://github.com/protocolbuffers/protobuf
+---
+ pkgs/development/libraries/protobuf/generic-v3.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Should be `lgpl21Plus`, see the comment in the cpp files.
+diff --git a/pkgs/development/libraries/protobuf/generic-v3.nix b/pkgs/development/libraries/protobuf/generic-v3.nix
+index 5f0006c05894..79e4c387cdf5 100644
+--- a/pkgs/development/libraries/protobuf/generic-v3.nix
++++ b/pkgs/development/libraries/protobuf/generic-v3.nix
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+ 
+   # make sure you test also -A pythonPackages.protobuf
+   src = fetchFromGitHub {
+-    owner = "google";
++    owner = "protocolbuffers";
+     repo = "protobuf";
+     rev = "v${version}";
+     inherit sha256;
