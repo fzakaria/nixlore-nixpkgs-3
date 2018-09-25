@@ -1,24 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added TEXMF variable to environment for tex wrappers, fixes #19279
-Date: Tue, 25 Sep 2018 22:40:15 +0000
-Message-ID: <47370.rc220378342@nixpkgs.nixlore.dev>
-In-Reply-To: <47370.patch.30dab9e72b52@nixpkgs.nixlore.dev>
-References: <47370@nixpkgs.nixlore.dev> <47370.patch.30dab9e72b52@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: top-level: evaluate assertions before warnings
+Date: Tue, 25 Sep 2018 23:29:55 +0000
+Message-ID: <47293.merged.1537918195@nixpkgs.nixlore.dev>
+In-Reply-To: <47293@nixpkgs.nixlore.dev>
+References: <47293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47370#discussion_r220378342
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47293
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-> @@ -155,7 +155,8 @@ in buildEnv {
->        rm "$link"
->        makeWrapper "$target" "$link" \
->          --prefix PATH : "$out/bin:${perl}/bin" \
-> -        --prefix PERL5LIB : "$out/share/texmf/scripts/texlive"
-> +        --prefix PERL5LIB : "$out/share/texmf/scripts/texlive" \
-> +        --prefix TEXMF : "$out/share/texmf"
-
-I think, this is definitely not a case for ```--prefix```. Maybe ```--suffix``` or ```--set-default```.
+Merged into master as 563d5b1c87d7e4ca996c00a4df5b734ccd985095.
