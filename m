@@ -1,15 +1,22 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] raspberrypi-bootloader: allow custom target directory and support 64-bit Raspberry Pi 3
-Date: Tue, 25 Sep 2018 02:41:34 +0000
-Message-ID: <47250.c424188883@nixpkgs.nixlore.dev>
-In-Reply-To: <47250@nixpkgs.nixlore.dev>
-References: <47250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: Remove pkg/obj directory from the build outputs.
+Date: Tue, 25 Sep 2018 02:55:30 +0000
+Message-ID: <47260.rc220046079@nixpkgs.nixlore.dev>
+In-Reply-To: <47260.rc219789923@nixpkgs.nixlore.dev>
+References: <47260@nixpkgs.nixlore.dev> <47260.rc219789923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47250#issuecomment-424188883
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47260#discussion_r220046079
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added a commit that configures the initrd when not using U-Boot. I have had this in my local config for a long time, but I decided to add it to this PR because, AFAIK, it is not possible to boot directly from the RPi bootloader without this line. This seems to mean that either no one uses the RPi bootloader directly, or everyone has figured out the workaround and applied it to their own config.
+> diff --git a/pkgs/development/compilers/go/1.11.nix b/pkgs/development/compilers/go/1.11.nix
+> @@ -178,6 +178,7 @@ stdenv.mkDerivation rec {
+>  
+>    preFixup = ''
+>      rm -r $out/share/go/pkg/bootstrap
+> +    rm -r $out/share/go/pkg/obj
+
+Nevermind - I was confused. The obj folder is correctly deleted and running go install with the modified package doesn't appear to cause any standard library recompilation.
