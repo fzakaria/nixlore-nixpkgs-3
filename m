@@ -1,19 +1,31 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circleci-cli: 0.1.2307 -> 0.1.2569
-Date: Tue, 25 Sep 2018 16:42:57 +0000
-Message-ID: <47347.c424416800@nixpkgs.nixlore.dev>
-In-Reply-To: <47347@nixpkgs.nixlore.dev>
-References: <47347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retroshare: mark as broken
+Date: Tue, 25 Sep 2018 16:45:02 +0000
+Message-ID: <47350.c424417424@nixpkgs.nixlore.dev>
+In-Reply-To: <47350@nixpkgs.nixlore.dev>
+References: <47350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47347#issuecomment-424416800
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47350#issuecomment-424417424
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Synthetica9 
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47350&attempt_id=87c5d33c-d6a9-45db-9761-3dc93431ad59)
 
-Currently nixpkgs-update has any package that contains `buildGoPackage` [blacklisted](https://github.com/ryantm/nixpkgs-update/blob/master/src/Blacklist.hs#L96), because they usually have a separate dependency lock file that has to be updated in sync and nixpkgs-update doesn't know how to do that currently.
+The following builds were skipped because they don't evaluate on aarch64-linux: retroshare
 
-I don't think you need to worry about keeping up with them, just updating it every few months or whenever you need a new version is great!
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
