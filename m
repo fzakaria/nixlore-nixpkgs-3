@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bfortz" <bfortz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] numpy, scipy: Fix some nativeBuildInputs
-Date: Tue, 25 Sep 2018 18:12:00 +0000
-Message-ID: <47355.c424446380@nixpkgs.nixlore.dev>
-In-Reply-To: <47355@nixpkgs.nixlore.dev>
-References: <47355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] autojump: new program.autojump.enable flag to automatically load autojump
+Date: Tue, 25 Sep 2018 18:12:10 +0000
+Message-ID: <47334.rc220299460@nixpkgs.nixlore.dev>
+In-Reply-To: <47334.rc220293550@nixpkgs.nixlore.dev>
+References: <47334@nixpkgs.nixlore.dev> <47334.rc220293550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47355#issuecomment-424446380
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47334#discussion_r220299460
+X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I left `pycheck` in `checkInputs` for now and just moved `gfortran`. But yes, longer term `checkInputs` doesn't scale :/. I recall there is an issue on this.
+> diff --git a/nixos/modules/programs/autojump.nix b/nixos/modules/programs/autojump.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    };
+> +  }; 
+> +
+> +  ###### implementation
+> +
+> +  config = mkIf cfg.enable {
+> +    environment.pathsToLink = [ "/share/autojump" ];
+> +  };
+
+Indeed... Will fix that asap
