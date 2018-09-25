@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virglrenderer: 0.6.0 -> 0.7.0
-Date: Tue, 25 Sep 2018 11:21:57 +0000
-Message-ID: <47150.c424304792@nixpkgs.nixlore.dev>
-In-Reply-To: <47150@nixpkgs.nixlore.dev>
-References: <47150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ultimate-oldschool-pc-font-pack: simplify using fetchzip
+Date: Tue, 25 Sep 2018 11:29:09 +0000
+Message-ID: <47313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47150#issuecomment-424304792
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47313
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47150&attempt_id=ec93292d-797b-463d-a3b2-d28851e74214)
+###### Motivation for this change
 
-Attempted: qemu
+@volth pointed out that  #45969 could be done much more simply using `fetchzip`, so I fixed it.
 
-Partial log (click to expand)
-```
-  CC      xtensaeb-softmmu/accel/tcg/tcg-runtime-gvec.o
-  CC      microblazeel-softmmu/migration/ram.o
-  CC      sparc64-softmmu/accel/tcg/tcg-runtime-gvec.o
-  CC      m68k-softmmu/accel/stubs/hvf-stub.o
-  CC      aarch64-softmmu/accel/tcg/cputlb.o
-  CC      sparc-linux-user/target/sparc/cpu.o
-  CC      sh4eb-softmmu/accel/tcg/tcg-runtime.o
-  CC      x86_64-softmmu/accel/tcg/tcg-runtime-gvec.o
-building of '/nix/store/mx4k699gvr9337gcnrvmflqsq6azvy3w-qemu-3.0.0.drv' timed out after 3600 seconds
-error: build of '/nix/store/mx4k699gvr9337gcnrvmflqsq6azvy3w-qemu-3.0.0.drv' failed
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47313
+base-commit: a729229d19445750a313e82a74f79845041786b4
