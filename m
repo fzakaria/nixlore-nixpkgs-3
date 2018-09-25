@@ -1,54 +1,38 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nheko: 0.5.5 -> 0.6.0
-Date: Tue, 25 Sep 2018 20:15:37 +0000
-Message-ID: <47365.patch.ab2061bff31c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mtxclient: 0.1.0 -> 0.2.0
+Date: Tue, 25 Sep 2018 20:15:38 +0000
+Message-ID: <47365.patch.332a7ec57f15@nixpkgs.nixlore.dev>
 In-Reply-To: <47365@nixpkgs.nixlore.dev>
 References: <47365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47365/commits/ab2061bff31cd32b8a65e40480c7a079ac4e02ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47365/commits/332a7ec57f15876c73b8ddd7a5fc6d101f9f0105
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/nheko/default.nix       | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/mtxclient/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-index 6716305df8b5..452ed70e824e 100644
---- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchFromGitHub, fetchurl
--, cmake, lmdb, qt5, qtmacextras, mtxclient
-+, cmake, cmark, lmdb, qt5, qtmacextras, mtxclient
- , boost, spdlog, olm, pkgconfig
- }:
+diff --git a/pkgs/development/libraries/mtxclient/default.nix b/pkgs/development/libraries/mtxclient/default.nix
+index 465a70576356..15c82cb12825 100644
+--- a/pkgs/development/libraries/mtxclient/default.nix
++++ b/pkgs/development/libraries/mtxclient/default.nix
+@@ -3,13 +3,13 @@
  
-@@ -20,13 +20,13 @@ let
- in
  stdenv.mkDerivation rec {
-   name = "nheko-${version}";
--  version = "0.5.5";
-+  version = "0.6.0";
+   name = "mtxclient-${version}";
+-  version = "0.1.0";
++  version = "0.2.0";
  
    src = fetchFromGitHub {
      owner = "mujx";
-     repo = "nheko";
+     repo = "mtxclient";
      rev = "v${version}";
--    sha256 = "0k5gmfwmisfavliyz0nfsmwy317ps8a4r3l1d831giqp9pvqvi0i";
-+    sha256 = "1qd2c5684722jlpgqyxq6pbb1rdk1zc3sk88mkjyqypj1k0pj3dc";
+-    sha256 = "0i58y45diysayjzy5ick15356972z67dfxm0w41ay88nm42x1imp";
++    sha256 = "19v1qa6mzvc65m7wy7x0g4i24bcg9xk31y1grwvd3zr0l4v6xcgs";
    };
  
-   # If, on Darwin, you encounter the error
-@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake pkgconfig ];
- 
-   buildInputs = [
--    mtxclient olm boost lmdb spdlog
-+    mtxclient olm boost lmdb spdlog cmark
-     qt5.qtbase qt5.qtmultimedia qt5.qttools
-   ] ++ lib.optional stdenv.isDarwin qtmacextras;
- 
+   postPatch = ''
