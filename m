@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] broken darwin packages (f)
-Date: Tue, 25 Sep 2018 20:55:44 +0000
-Message-ID: <47366.c424498449@nixpkgs.nixlore.dev>
-In-Reply-To: <47366@nixpkgs.nixlore.dev>
-References: <47366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spectral: init at 2018-09-24; nheko: 0.5.0 -> 0.6.0 and bump dep mtxclient
+Date: Tue, 25 Sep 2018 21:04:46 +0000
+Message-ID: <47365.c424501112@nixpkgs.nixlore.dev>
+In-Reply-To: <47365@nixpkgs.nixlore.dev>
+References: <47365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47366#issuecomment-424498449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47365#issuecomment-424501112
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47366&attempt_id=1a05d45c-659e-42f0-9239-e7d2917a68a5)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47365&attempt_id=98c98d24-8bfe-403b-80a9-16bcda982ffd)
 
-Attempted: freedroidrpg
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: flpsed, fox
+Attempted: mtxclient, nheko, spectral
 
 Partial log (click to expand)
 ```
-test -z "/nix/store/kd3v7cfm951n3bx9mr7y0vkygzw3hk2n-freedroidrpg-0.16.1/share/man/man6" || /nix/store/4x7dp4fkx81bf1iw4kphpbfpick844rs-coreutils-8.29/bin/mkdir -p "/nix/store/kd3v7cfm951n3bx9mr7y0vkygzw3hk2n-freedroidrpg-0.16.1/share/man/man6"
- /nix/store/4x7dp4fkx81bf1iw4kphpbfpick844rs-coreutils-8.29/bin/install -c -m 644 freedroidRPG.6 '/nix/store/kd3v7cfm951n3bx9mr7y0vkygzw3hk2n-freedroidrpg-0.16.1/share/man/man6'
-make[2]: Leaving directory '/private/tmp/nix-build-freedroidrpg-0.16.1.drv-0/freedroidrpg-0.16.1'
-make[1]: Leaving directory '/private/tmp/nix-build-freedroidrpg-0.16.1.drv-0/freedroidrpg-0.16.1'
-post-installation fixup
-gzipping man pages under /nix/store/kd3v7cfm951n3bx9mr7y0vkygzw3hk2n-freedroidrpg-0.16.1/share/man/
-strip is /nix/store/4w56qihlrddav67p7d1vy5qkyayaqw11-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/kd3v7cfm951n3bx9mr7y0vkygzw3hk2n-freedroidrpg-0.16.1/bin
-patching script interpreter paths in /nix/store/kd3v7cfm951n3bx9mr7y0vkygzw3hk2n-freedroidrpg-0.16.1
-/nix/store/kd3v7cfm951n3bx9mr7y0vkygzw3hk2n-freedroidrpg-0.16.1
+shrinking RPATHs of ELF executables and libraries in /nix/store/wwf3pm7gmslwgr99gmsv6017hdqxq03k-nheko-0.6.0
+shrinking /nix/store/wwf3pm7gmslwgr99gmsv6017hdqxq03k-nheko-0.6.0/bin/nheko
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wwf3pm7gmslwgr99gmsv6017hdqxq03k-nheko-0.6.0/bin
+patching script interpreter paths in /nix/store/wwf3pm7gmslwgr99gmsv6017hdqxq03k-nheko-0.6.0
+checking for references to /build in /nix/store/wwf3pm7gmslwgr99gmsv6017hdqxq03k-nheko-0.6.0...
+postPatchMkspecs
+/nix/store/7x5hzgcrmyw0lyiw01mr6ybl4534rjyd-mtxclient-0.2.0
+/nix/store/wwf3pm7gmslwgr99gmsv6017hdqxq03k-nheko-0.6.0
+/nix/store/hkqpwrj5njvdjk48w6mpslfigxa2cb5p-spectral-2018-09-24
 ```
