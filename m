@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] AgdaStdlib: 0.16 -> 0.16.1
-Date: Tue, 25 Sep 2018 15:40:54 +0000
-Message-ID: <47339.c424394882@nixpkgs.nixlore.dev>
+Date: Tue, 25 Sep 2018 15:44:32 +0000
+Message-ID: <47339.c424396271@nixpkgs.nixlore.dev>
 In-Reply-To: <47339@nixpkgs.nixlore.dev>
 References: <47339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47339#issuecomment-424394882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47339#issuecomment-424396271
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47339&attempt_id=e0c5cc37-669e-4e12-83d6-011acc0f2f19)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47339&attempt_id=23a8581c-1739-4a4d-915b-946dba56d833)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: AgdaStdlib
+Attempted: AgdaStdlib
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+ Checking Relation.Nullary.Universe (/build/source/src/Relation/Nullary/Universe.agda).
+ Checking Size (/build/source/src/Size.agda).
+ Checking Universe (/build/source/src/Universe.agda).
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/jn0pdqm50525vaxn6is241dkn170addi-agda-stdlib-0.16.1
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/jn0pdqm50525vaxn6is241dkn170addi-agda-stdlib-0.16.1
+checking for references to /build in /nix/store/jn0pdqm50525vaxn6is241dkn170addi-agda-stdlib-0.16.1...
+/nix/store/jn0pdqm50525vaxn6is241dkn170addi-agda-stdlib-0.16.1
 ```
