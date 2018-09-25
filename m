@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lollypop: 0.9.522 -> 0.9.601
-Date: Tue, 25 Sep 2018 16:03:27 +0000
-Message-ID: <47344.c424403518@nixpkgs.nixlore.dev>
-In-Reply-To: <47344@nixpkgs.nixlore.dev>
-References: <47344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rabbitmq module: Update documentation
+Date: Tue, 25 Sep 2018 16:05:25 +0000
+Message-ID: <47346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47344#issuecomment-424403518
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47346
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47344&attempt_id=ebb3ccda-6bc4-4ce8-a4f0-9126c3aadee2)
+Elaborate on the two config file formats.
 
-Attempted: lollypop
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-Wrapping program /nix/store/zlp5lyb8iig3wryy5nbzis65fd3xav2q-lollypop-0.9.601/bin/lollypop
-Wrapping program /nix/store/zlp5lyb8iig3wryy5nbzis65fd3xav2q-lollypop-0.9.601/libexec/lollypop-sp
-shrinking RPATHs of ELF executables and libraries in /nix/store/zlp5lyb8iig3wryy5nbzis65fd3xav2q-lollypop-0.9.601
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zlp5lyb8iig3wryy5nbzis65fd3xav2q-lollypop-0.9.601/lib  /nix/store/zlp5lyb8iig3wryy5nbzis65fd3xav2q-lollypop-0.9.601/libexec  /nix/store/zlp5lyb8iig3wryy5nbzis65fd3xav2q-lollypop-0.9.601/bin
-patching script interpreter paths in /nix/store/zlp5lyb8iig3wryy5nbzis65fd3xav2q-lollypop-0.9.601
-checking for references to /build in /nix/store/zlp5lyb8iig3wryy5nbzis65fd3xav2q-lollypop-0.9.601...
-wrapping `/nix/store/zlp5lyb8iig3wryy5nbzis65fd3xav2q-lollypop-0.9.601/bin/.lollypop-wrapped'...
-wrapping `/nix/store/zlp5lyb8iig3wryy5nbzis65fd3xav2q-lollypop-0.9.601/bin/.lollypop-cli-wrapped'...
-/nix/store/zlp5lyb8iig3wryy5nbzis65fd3xav2q-lollypop-0.9.601
-```
+The module was changed to support both formats, but the documentation was quite minimal.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47346
+base-commit: 32340793aafec24dcef95fee46a21e634dd63457
