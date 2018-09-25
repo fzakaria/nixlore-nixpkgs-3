@@ -1,39 +1,31 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tdesktop: support opening urls under wayland
-Date: Tue, 25 Sep 2018 16:56:30 +0000
-Message-ID: <47351.patch.e79ccc1100df@nixpkgs.nixlore.dev>
-In-Reply-To: <47351@nixpkgs.nixlore.dev>
-References: <47351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-edit: 0.3.0 -> 0.3.1
+Date: Tue, 25 Sep 2018 16:59:33 +0000
+Message-ID: <47343.c424422290@nixpkgs.nixlore.dev>
+In-Reply-To: <47343@nixpkgs.nixlore.dev>
+References: <47343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47351/commits/e79ccc1100df7c6300593e93a9099aa39c193153
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47343#issuecomment-424422290
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/telegram/tdesktop/generic.nix           | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47343&attempt_id=ce4a6e6e-434f-40ae-a101-7c98ff31773f)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/generic.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/generic.nix
-index 2d9a9d10aed9..e8f2c135fa8a 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/generic.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/generic.nix
-@@ -2,7 +2,7 @@
- 
- { mkDerivation, lib, fetchgit, fetchsvn
- , pkgconfig, pythonPackages, cmake, wrapGAppsHook
--, qtbase, qtimageformats, gtk3, libappindicator-gtk3, libnotify
-+, qtbase, qtimageformats, gtk3, libappindicator-gtk3, libnotify, xdg_utils
- , dee, ffmpeg, openalSoft, minizip, libopus, alsaLib, libpulseaudio, range-v3
- }:
- 
-@@ -131,6 +131,7 @@ mkDerivation rec {
-     wrapProgram $out/bin/telegram-desktop \
-       "''${gappsWrapperArgs[@]}" \
-       --prefix QT_PLUGIN_PATH : "${qtbase}/${qtbase.qtPluginPrefix}" \
-+      --prefix PATH : ${xdg_utils}/bin \
-       --set XDG_RUNTIME_DIR "XDG-RUNTIME-DIR"
-     sed -i $out/bin/telegram-desktop \
-       -e "s,'XDG-RUNTIME-DIR',\"\''${XDG_RUNTIME_DIR:-/run/user/\$(id --user)}\","
+Attempted: cargo-edit
+
+Partial log (click to expand)
+```
+updateAutotoolsGnuConfigScriptsPhase
+configuring
+building
+Building src/cargo/lib.rs (cargo)
+Running rustc --crate-name cargo src/cargo/lib.rs --crate-type lib -C opt-level=3 -C codegen-units=1 -C metadata=02fcff569a -C extra-filename=-02fcff569a --out-dir target/lib --emit=dep-info,link -L dependency=target/deps --extern atty=/nix/store/cpijgmf4jpaqx92cbsggsv71ras5rllc-rust_atty-0.2.3/lib/libatty-090dc4bac6.rlib --extern crates_io=/nix/store/z3ngrb4cj2h1h6209fm05263qmrb87cl-rust_crates-io-0.11.0/lib/libcrates_io-5ea0c7bacc.rlib --extern crossbeam=/nix/store/hir77p0h7xz1d6d78xa48pmqxbj4gaq7-rust_crossbeam-0.2.10/lib/libcrossbeam-6fd8a343d1.rlib --extern curl=/nix/store/x58y98l58krvb95ip1ypfczv30b1x60w-rust_curl-0.4.8/lib/libcurl-11a1a62788.rlib --extern docopt=/nix/store/g8hazqj83m5zw4zbnlxhvf00r883zj0z-rust_docopt-0.8.1/lib/libdocopt-2e417fdbd3.rlib --extern env_logger=/nix/store/0m4dz8vgy48vbhd0bki6mpl48vi5r4a5-rust_env_logger-0.4.3/lib/libenv_logger-72a90d6809.rlib --extern error_chain=/nix/store/n05s629xiwjy7m3k8v88lp4inv63mr31-rust_error-chain-0.11.0/lib/liberror_chain-a437f045c0.rlib --extern filetime=/nix/store/qd2ip08b82sg7d7lngr3gyhs6glb1m4v-rust_filetime-0.1.14/lib/libfiletime-89b6cee7ce.rlib --extern flate2=/nix/store/0q89iywwq5hyvnbkb69yiv49gszn8sa1-rust_flate2-0.2.20/lib/libflate2-4528e0e016.rlib --extern fs2=/nix/store/7dml21fg1vy1x4i2zgvcz9xm435hhmxh-rust_fs2-0.4.2/lib/libfs2-da0c00458e.rlib --extern git2=/nix/store/68yxq309ncz99fcrjvwi0bwddj7yzcrp-rust_git2-0.6.8/lib/libgit2-8cfbfe63a0.rlib --extern git2_curl=/nix/store/300z13mw8yaks6pfdmcy4y9b9x418l6a-rust_git2-curl-0.7.0/lib/libgit2_curl-dd1d0c7174.rlib --extern glob=/nix/store/6hq3pnsswsnwlk83xjp5h9c469q3540d-rust_glob-0.2.11/lib/libglob-67202cca89.rlib --extern hex=/nix/store/bs39401dy6k8dqp9v2yr5fg0qdrd4x5w-rust_hex-0.2.0/lib/libhex-90fc0861b4.rlib --extern home=/nix/store/bh3yaycnc32smprb2kradc2fdazl507n-rust_home-0.3.0/lib/libhome-32585ee4fd.rlib --extern ignore=/nix/store/pn9djvljhghm06qmqcjh9wf15fgflzqw-rust_ignore-0.2.2/lib/libignore-d1c95d51d0.rlib --extern jobserver=/nix/store/2slq9kjvc7n9vqq916wy6rpmls3hc7cv-rust_jobserver-0.1.8/lib/libjobserver-7859aa8ad9.rlib --extern libc=/nix/store/xvhnnl90bv6q4qb93d1ip3h8b6gc13sv-rust_libc-0.2.33/lib/liblibc-d762bcb05e.rlib --extern libgit2_sys=/nix/store/j3pj17yrml4jg75a3h3q3w5hngrgprpm-rust_libgit2-sys-0.6.16/lib/liblibgit2_sys-00f3a64833.rlib --extern log=/nix/store/p8piz4xyhqnp3dm8j9bf1njnr47jgvn1-rust_log-0.3.8/lib/liblog-a9505141d2.rlib --extern num_cpus=/nix/store/qpv7j39na787mgaw0m604lcakf3nfhpg-rust_num_cpus-1.7.0/lib/libnum_cpus-c3f011f0be.rlib --extern same_file=/nix/store/hnq1149g518mnp35l0l5lijwb0bz0njb-rust_same-file-0.1.3/lib/libsame_file-1a03fdc49e.rlib --extern scoped_tls=/nix/store/jnaggf0j2dki3bhksiqhv4qv9m3dhq9h-rust_scoped-tls-0.1.0/lib/libscoped_tls-df274e8bcb.rlib --extern semver=/nix/store/dlnx3fwp44snbr1g81gq37hi7zajq3n2-rust_semver-0.7.0/lib/libsemver-0f1d6739f9.rlib --extern serde=/nix/store/bfnf32jgd5zkkzxfdk16amji60hk20fg-rust_serde-1.0.18/lib/libserde-18585dce6b.rlib --extern serde_derive=/nix/store/8jkar1h09l7zsijkm20gh1as87xbxc63-rust_serde_derive-1.0.18/lib/libserde_derive-d70b8b4fd0.so --extern serde_ignored=/nix/store/npfxrb5lvvvlm1dm8i0i30dyn8dcay3f-rust_serde_ignored-0.0.3/lib/libserde_ignored-4d0a6f52d4.rlib --extern serde_json=/nix/store/xf944ai44iglnwvarx6cv60sm78880vv-rust_serde_json-1.0.5/lib/libserde_json-f98856a36a.rlib --extern shell_escape=/nix/store/j8ypi8vbjx51pn7fp1z9rmidaddq7bcz-rust_shell-escape-0.1.3/lib/libshell_escape-b2761a4ae0.rlib --extern tar=/nix/store/lk2s7j167y3mwm2l3vcybpfqysg1c1x5-rust_tar-0.4.13/lib/libtar-773656204e.rlib --extern tempdir=/nix/store/rwh6i5044zyx0nh3z6p2cvwvhvsnwgrz-rust_tempdir-0.3.5/lib/libtempdir-04c7c8b07d.rlib --extern termcolor=/nix/store/skwz67c00gdy57mjpd9j62r4ss7zf00s-rust_termcolor-0.3.3/lib/libtermcolor-fbbf1f7c7b.rlib --extern toml=/nix/store/f497g37933p27bnqawcsq5mzazmb95qf-rust_toml-0.4.5/lib/libtoml-7460c16a3f.rlib --extern url=/nix/store/vrgd55z0jq9hqvqg0n4yp1lsibh1z8f7-rust_url-1.6.0/lib/liburl-2ebd5b18e6.rlib --extern openssl=/nix/store/cnpd03lfrbl8r6mcjmpwn7f4s60chwc3-rust_openssl-0.9.20/lib/libopenssl-1d74c3b605.rlib --cap-lints allow -L native=/nix/store/1mjz1g7k66dr5dhrj8yyybvsklyd5h2c-libgit2-0.26.6/lib -L native=/nix/store/il6pnhlr7qhw7ay5zn9qd3vg0s41rxc8-openssl-1.0.2p/lib -L native=/nix/store/isacnhy3x12sdb3cf2fpn40b9acg2nv4-rust_backtrace-sys-0.1.16/lib/backtrace-sys.out/.libs -L native=/nix/store/sdnlxc8xlrw2fgg37g3npp378m55msvz-curl-7.61.0/lib -L native=/nix/store/slgdylb8bk7asvwsgb6526329bk2zlc9-rust_miniz-sys-0.1.10/lib/miniz-sys.out -L native=/nix/store/y0vzzxlc8f9fgizpppyxdi91n1d5pipa-libssh2-1.8.0/lib -L/nix/store/nibz005bsdprcdyym883saf5sfi6lky0-zlib-1.2.11/lib -l crypto -l curl -l git2 -l ssh2 -l ssl -l static=backtrace -l static=miniz -l z --color always
+building of '/nix/store/g02sjmdg61rfrh85gv8n6n1r8dylh1v5-rust_cargo-0.22.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/wlrbcwhdj10lsk2z6vikljaxwjavk3sa-rust_cargo-vendor-0.1.13.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/ppsp25wh3jq54dq6c63j8gvzzgvd868w-cargo-edit-0.3.1-vendor.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/lwarp9qpbcggg1r72dg3rrj4h91g4q1i-cargo-edit-0.3.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/lwarp9qpbcggg1r72dg3rrj4h91g4q1i-cargo-edit-0.3.1.drv' failed
+```
