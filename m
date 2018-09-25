@@ -1,19 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/weechat: add module
-Date: Tue, 25 Sep 2018 09:01:52 +0000
-Message-ID: <45728.c424262437@nixpkgs.nixlore.dev>
-In-Reply-To: <45728@nixpkgs.nixlore.dev>
-References: <45728@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build pytorch
+Date: Tue, 25 Sep 2018 11:15:26 +0000
+Message-ID: <46032.c424303246@nixpkgs.nixlore.dev>
+In-Reply-To: <46032@nixpkgs.nixlore.dev>
+References: <46032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45728#issuecomment-424262437
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46032#issuecomment-424303246
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey--how is this intended to be used? Anyone have an example?
-
-The documentation suggests this is geared so that you can attach to the screen session (command to do so is mentioned, and modification to screenrc suggested, etc.), but that is a non-starter AFAICT since screen needs to be suid for that to work and our screen is not.
-
-Which makes me wonder--given this was merged so recently... how are folks using it? Or is there a way to attach I'm missing (sorry!)? Or to run as a user service, perhaps? Thanks!
+Sorry, I'm not familiar with the details of opengl-related things, so I'm not sure about the best way to fix this. What you might try is use a program wrapper that appends `/run/opengl-driver/lib` to `LD_LIBRARY_PATH`. Just search for uses of `wrapProgram` in nixpkgs.
