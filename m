@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boehmgc: 7.6.6 -> 8.0.0
-Date: Tue, 25 Sep 2018 15:49:07 +0000
-Message-ID: <47342.c424397954@nixpkgs.nixlore.dev>
-In-Reply-To: <47342@nixpkgs.nixlore.dev>
-References: <47342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eolie: 0.9.36 -> 0.9.37
+Date: Tue, 25 Sep 2018 15:51:04 +0000
+Message-ID: <47345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47342#issuecomment-424397954
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47345
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47342&attempt_id=00f8e0e0-81fe-4faf-8c60-737b047cbe57)
+###### Motivation for this change
 
-Attempted: boehmgc
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/3zzj1n5jnh1187w9bqvn37vl6b6jfzvg-boehm-gc-8.0.0-dev
-patching script interpreter paths in /nix/store/3zzj1n5jnh1187w9bqvn37vl6b6jfzvg-boehm-gc-8.0.0-dev
-checking for references to /build in /nix/store/3zzj1n5jnh1187w9bqvn37vl6b6jfzvg-boehm-gc-8.0.0-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/378fi7jd8ddkf1c91grb2ykh77qry619-boehm-gc-8.0.0-doc
-patching script interpreter paths in /nix/store/378fi7jd8ddkf1c91grb2ykh77qry619-boehm-gc-8.0.0-doc
-checking for references to /build in /nix/store/378fi7jd8ddkf1c91grb2ykh77qry619-boehm-gc-8.0.0-doc...
-shrinking RPATHs of ELF executables and libraries in /nix/store/1sxqas1wcim9n7k5hwc25airid4xjvz2-boehm-gc-8.0.0-debug
-patching script interpreter paths in /nix/store/1sxqas1wcim9n7k5hwc25airid4xjvz2-boehm-gc-8.0.0-debug
-checking for references to /build in /nix/store/1sxqas1wcim9n7k5hwc25airid4xjvz2-boehm-gc-8.0.0-debug...
-/nix/store/kni6jh53xajy38hcs4i7d1j1zl6kzzzb-boehm-gc-8.0.0
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47345
+base-commit: 7e3d35afc5dd459e2586a22f89c23303c5f2b13b
