@@ -1,40 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lollypop: 0.9.522 -> 0.9.601
-Date: Tue, 25 Sep 2018 15:46:11 +0000
-Message-ID: <47344.patch.d168bcb7b1ff@nixpkgs.nixlore.dev>
-In-Reply-To: <47344@nixpkgs.nixlore.dev>
-References: <47344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boehmgc: 7.6.6 -> 8.0.0
+Date: Tue, 25 Sep 2018 15:47:42 +0000
+Message-ID: <47342.c424397463@nixpkgs.nixlore.dev>
+In-Reply-To: <47342@nixpkgs.nixlore.dev>
+References: <47342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47344/commits/d168bcb7b1fff181d9d9eb3dc15300bc36c06d8c
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47342#issuecomment-424397463
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/lollypop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47342&attempt_id=dba2bdda-4a5c-4e9e-9bd1-8be70f4b596a)
 
-diff --git a/pkgs/applications/audio/lollypop/default.nix b/pkgs/applications/audio/lollypop/default.nix
-index 6571a45b2a55..2ba35a9a0444 100644
---- a/pkgs/applications/audio/lollypop/default.nix
-+++ b/pkgs/applications/audio/lollypop/default.nix
-@@ -4,7 +4,7 @@
- , gobjectIntrospection, wrapGAppsHook }:
- 
- python3.pkgs.buildPythonApplication rec  {
--  version = "0.9.522";
-+  version = "0.9.601";
-   name = "lollypop-${version}";
- 
-   format = "other";
-@@ -14,7 +14,7 @@ python3.pkgs.buildPythonApplication rec  {
-     url = "https://gitlab.gnome.org/World/lollypop";
-     rev = "refs/tags/${version}";
-     fetchSubmodules = true;
--    sha256 = "0f2brwv884cvmxj644jcj9sg5hix3wvnjy2ndg0fh5cxyqz0kwn5";
-+    sha256 = "029hyylwjsbwkw1v75nbkkmrncgz30y2qwdysmpz0xyb5q7x6zbj";
-   };
- 
-   nativeBuildInputs = with python3.pkgs; [
+Attempted: boehmgc
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/rifpkrb54jnrvm26kcf0k6bz9bcgk0bz-boehm-gc-8.0.0-dev
+patching script interpreter paths in /nix/store/rifpkrb54jnrvm26kcf0k6bz9bcgk0bz-boehm-gc-8.0.0-dev
+checking for references to /build in /nix/store/rifpkrb54jnrvm26kcf0k6bz9bcgk0bz-boehm-gc-8.0.0-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/1fw9jn5s7cpyx1bygvnyxd2al8db7lc9-boehm-gc-8.0.0-doc
+patching script interpreter paths in /nix/store/1fw9jn5s7cpyx1bygvnyxd2al8db7lc9-boehm-gc-8.0.0-doc
+checking for references to /build in /nix/store/1fw9jn5s7cpyx1bygvnyxd2al8db7lc9-boehm-gc-8.0.0-doc...
+shrinking RPATHs of ELF executables and libraries in /nix/store/xr99b87nh8f9gplw7645yby4nimipwpi-boehm-gc-8.0.0-debug
+patching script interpreter paths in /nix/store/xr99b87nh8f9gplw7645yby4nimipwpi-boehm-gc-8.0.0-debug
+checking for references to /build in /nix/store/xr99b87nh8f9gplw7645yby4nimipwpi-boehm-gc-8.0.0-debug...
+/nix/store/fg5mfc5ba3rlx2f0jpkgcb0352ks79wp-boehm-gc-8.0.0
+```
