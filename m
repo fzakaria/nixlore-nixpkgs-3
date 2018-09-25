@@ -1,15 +1,15 @@
-From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
+From: "mroi" <mroi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] protobuf: default to 3.6
-Date: Tue, 25 Sep 2018 18:57:19 +0000
-Message-ID: <47353.merged.1537901839@nixpkgs.nixlore.dev>
-In-Reply-To: <47353@nixpkgs.nixlore.dev>
-References: <47353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] podofo: fix library linkage on Darwin
+Date: Tue, 25 Sep 2018 18:59:00 +0000
+Message-ID: <47214.c424461610@nixpkgs.nixlore.dev>
+In-Reply-To: <47214@nixpkgs.nixlore.dev>
+References: <47214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47353
-X-GitHub-Login: orivej-nixos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47214#issuecomment-424461610
+X-GitHub-Login: mroi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39f86379c6cc757f945dabde220d5094469dbb02.
+Thanks a lot for this tip. I am rather new to Nix, so I did not know about `stdenv.lib.optionalString`. I fixed the pull request.
