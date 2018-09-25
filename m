@@ -1,34 +1,39 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "tobiasBora" <tobias.bora@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signal-desktop: enable notifications
-Date: Tue, 25 Sep 2018 12:43:00 +0000
-Message-ID: <47315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop: enable notifications
+Date: Tue, 25 Sep 2018 12:43:01 +0000
+Message-ID: <47315.patch.820e1caf8610@nixpkgs.nixlore.dev>
+In-Reply-To: <47315@nixpkgs.nixlore.dev>
+References: <47315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47315/commits/820e1caf8610e6e9a22935ea8e198e0111c3cd00
 X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-As it, signal didn't display any notification when receiving a new message, even when on signal-side everything was setup correctly. This PR is inspired by sphalerite (thanks!) and aims to solve this problem.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/signal-desktop/default.nix   | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47315
-base-commit: 3aa413e08cfb9548bf05555a4dd84c0a667d3f85
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index 8bacf73a80f1..02166e237724 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -2,7 +2,7 @@
+ , gnome2, gtk3, atk, cairo, pango, gdk_pixbuf, glib, freetype, fontconfig
+ , dbus, libX11, xorg, libXi, libXcursor, libXdamage, libXrandr, libXcomposite
+ , libXext, libXfixes, libXrender, libXtst, libXScrnSaver, nss, nspr, alsaLib
+-, cups, expat, udev
++, cups, expat, udev, libnotify
+ # Unfortunately this also overwrites the UI language (not just the spell
+ # checking language!):
+ , hunspellDicts, spellcheckerLanguage ? null # E.g. "de_DE"
+@@ -35,6 +35,7 @@ let
+     gnome2.GConf
+     gtk3
+     pango
++    libnotify
+     libX11
+     libXScrnSaver
+     libXcomposite
