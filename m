@@ -1,24 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qboot: 20150603 -> 20170330, fix build
-Date: Tue, 25 Sep 2018 20:28:03 +0000
-Message-ID: <47364.c424489736@nixpkgs.nixlore.dev>
-In-Reply-To: <47364@nixpkgs.nixlore.dev>
-References: <47364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: Sphinx is a build-time dependency
+Date: Tue, 25 Sep 2018 20:28:34 +0000
+Message-ID: <47363.rc220343404@nixpkgs.nixlore.dev>
+In-Reply-To: <47363.rc220342539@nixpkgs.nixlore.dev>
+References: <47363@nixpkgs.nixlore.dev> <47363.rc220342539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47364#issuecomment-424489736
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47363#discussion_r220343404
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47364&attempt_id=0fb20ef2-0f3b-4bed-9364-ac4fed3aa8e5)
+> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+> @@ -54,13 +54,13 @@ in {
+> [...]
+> +      inherit (buildPackages.python27Packages) sphinx;
+>        buildLlvmPackages = buildPackages.llvmPackages_37;
+>        llvmPackages = pkgs.llvmPackages_37;
+>      };
+>      ghc822 = callPackage ../development/compilers/ghc/8.2.2.nix {
+>        bootPkgs = packages.ghc821Binary;
+> -      sphinx = pkgs.python3Packages.sphinx;
+> +      inherit (buildPackages.python27Packages) sphinx;
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: qboot
-
-Partial log (click to expand)
-```
-Cannot nix-instantiate `qboot' because:
-error: assertion failed at /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/stage.nix:150:21
-
-```
+Good catch, bad copy paste.
