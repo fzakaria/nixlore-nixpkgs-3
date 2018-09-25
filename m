@@ -1,41 +1,31 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rabbitmq module: Update documentation after proofreading
-Date: Tue, 25 Sep 2018 16:05:27 +0000
-Message-ID: <47346.patch.4aa30166d160@nixpkgs.nixlore.dev>
-In-Reply-To: <47346@nixpkgs.nixlore.dev>
-References: <47346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eolie: 0.9.36 -> 0.9.37
+Date: Tue, 25 Sep 2018 16:05:38 +0000
+Message-ID: <47345.c424404424@nixpkgs.nixlore.dev>
+In-Reply-To: <47345@nixpkgs.nixlore.dev>
+References: <47345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47346/commits/4aa30166d160f2d8f27634b7b09d0bf236b8aa73
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47345#issuecomment-424404424
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @c0bw3b, @lsix!
----
- nixos/modules/services/amqp/rabbitmq.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47345&attempt_id=f970061b-260c-4805-a3db-5633ff05b717)
 
-diff --git a/nixos/modules/services/amqp/rabbitmq.nix b/nixos/modules/services/amqp/rabbitmq.nix
-index 43998296a18f..7373be2a9b0b 100644
---- a/nixos/modules/services/amqp/rabbitmq.nix
-+++ b/nixos/modules/services/amqp/rabbitmq.nix
-@@ -95,7 +95,7 @@ in {
- 
-           If you do need to express nested data structures, you can use
-           <literal>config</literal> option. Configuration from <literal>config</literal>
--          will be merged into the these options by RabbitMQ at runtime to
-+          will be merged into these options by RabbitMQ at runtime to
-           form the final configuration.
- 
-           See http://www.rabbitmq.com/configure.html#config-items
-@@ -110,7 +110,7 @@ in {
-           Verbatim advanced configuration file contents using the Erlang syntax.
-           This is also known as the <literal>advanced.config</literal> file or the old config format.
- 
--          Where possible, the use <literal>configItems</literal> is preferred. However, nested
-+          <literal>configItems</literal> is preferred whenever possible. However, nested
-           data structures can only be expressed properly using the <literal>config</literal> option.
- 
-           The contents of this option will be merged into the <literal>configItems</literal>
+Attempted: eolie
+
+Partial log (click to expand)
+```
+Wrapping program /nix/store/kwismrja0dlvjj0mvsgqxi32jzrzvbnh-eolie-0.9.37/bin/eolie
+Wrapping program /nix/store/kwismrja0dlvjj0mvsgqxi32jzrzvbnh-eolie-0.9.37/libexec/eolie-sp
+shrinking RPATHs of ELF executables and libraries in /nix/store/kwismrja0dlvjj0mvsgqxi32jzrzvbnh-eolie-0.9.37
+shrinking /nix/store/kwismrja0dlvjj0mvsgqxi32jzrzvbnh-eolie-0.9.37/lib/eolie/webkitextension/libpythonloader.so
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/kwismrja0dlvjj0mvsgqxi32jzrzvbnh-eolie-0.9.37/lib  /nix/store/kwismrja0dlvjj0mvsgqxi32jzrzvbnh-eolie-0.9.37/libexec  /nix/store/kwismrja0dlvjj0mvsgqxi32jzrzvbnh-eolie-0.9.37/bin
+patching script interpreter paths in /nix/store/kwismrja0dlvjj0mvsgqxi32jzrzvbnh-eolie-0.9.37
+checking for references to /build in /nix/store/kwismrja0dlvjj0mvsgqxi32jzrzvbnh-eolie-0.9.37...
+wrapping `/nix/store/kwismrja0dlvjj0mvsgqxi32jzrzvbnh-eolie-0.9.37/bin/.eolie-wrapped'...
+/nix/store/kwismrja0dlvjj0mvsgqxi32jzrzvbnh-eolie-0.9.37
+```
