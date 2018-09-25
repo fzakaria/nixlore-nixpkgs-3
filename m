@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arpack: 3.5.0 -> 3.6.3
-Date: Tue, 25 Sep 2018 14:39:09 +0000
-Message-ID: <47325.c424370362@nixpkgs.nixlore.dev>
-In-Reply-To: <47325@nixpkgs.nixlore.dev>
-References: <47325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Firefox bin patch channels
+Date: Tue, 25 Sep 2018 14:39:53 +0000
+Message-ID: <47330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47325#issuecomment-424370362
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47330
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47325&attempt_id=0f987a3f-b464-4829-8864-573ad80a4fdc)
+###### Motivation for this change
 
-Attempted: arpack
+Avoid Firefox auto-update checks
 
-Partial log (click to expand)
-```
-make[2]: Leaving directory '/build/arpack-ng-3.6.3/PARPACK'
-make[1]: Leaving directory '/build/arpack-ng-3.6.3/PARPACK'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/mr5glsg933qpnds6wca98afpchf8mi0k-arpack-3.6.3
-shrinking /nix/store/mr5glsg933qpnds6wca98afpchf8mi0k-arpack-3.6.3/lib/libarpack.so.2.0.0
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/mr5glsg933qpnds6wca98afpchf8mi0k-arpack-3.6.3/lib
-patching script interpreter paths in /nix/store/mr5glsg933qpnds6wca98afpchf8mi0k-arpack-3.6.3
-checking for references to /build in /nix/store/mr5glsg933qpnds6wca98afpchf8mi0k-arpack-3.6.3...
-/nix/store/mr5glsg933qpnds6wca98afpchf8mi0k-arpack-3.6.3
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47330
+base-commit: 3a6329db85c0a8d9aa980c9c27aa3f0cd1daa52c
