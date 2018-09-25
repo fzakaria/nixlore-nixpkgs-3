@@ -1,35 +1,33 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] freedroidrpg: don't build on hydra
-Date: Tue, 25 Sep 2018 20:36:26 +0000
-Message-ID: <47366.patch.9b9981928325@nixpkgs.nixlore.dev>
-In-Reply-To: <47366@nixpkgs.nixlore.dev>
-References: <47366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spectral: init at 2018-09-24; nheko: 0.5.0 -> 0.6.0 and bump dep mtxclient
+Date: Tue, 25 Sep 2018 20:39:04 +0000
+Message-ID: <47365.c424493283@nixpkgs.nixlore.dev>
+In-Reply-To: <47365@nixpkgs.nixlore.dev>
+References: <47365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47366/commits/9b9981928325f1c19b9b65291aa0c29d35ae7e11
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47365#issuecomment-424493283
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar to some other builds, sdl-config gets stuck and times out.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47365&attempt_id=ba546437-2325-49a6-880f-938cfad31571)
 
-    checking for sdl-config... /nix/store/q2hm1ka0qxs2gv5bmrxj7j80lygk4b5z-SDL-1.2.15-dev/bin/sdl-config
-    building of '/nix/store/m2d7v0n5hd2498vfxp18i37p7r1lf76p-freedroidrpg-0.16.1' timed out after 7200 seconds of silence
+Attempted: spectral
 
-/cc ZHF #45961
----
- pkgs/games/freedroidrpg/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+The following builds were skipped because they don't evaluate on x86_64-darwin: mtxclient, nheko
 
-diff --git a/pkgs/games/freedroidrpg/default.nix b/pkgs/games/freedroidrpg/default.nix
-index 875af8e06642..2ebb60f3d5db 100644
---- a/pkgs/games/freedroidrpg/default.nix
-+++ b/pkgs/games/freedroidrpg/default.nix
-@@ -58,5 +58,6 @@ in stdenv.mkDerivation rec {
- 
-     maintainers = with maintainers; [ jtojnar ];
-     platforms = platforms.unix;
-+    hydraPlatforms = platforms.linux; # sdl-config times out on darwin
-   };
- }
+Partial log (click to expand)
+```
+/nix/store/hk2gibl7ka7nfzmlvqfra14lgccipzav-qtbase-5.11.1-dev/bin/qmake -install qinstall spectral.app /nix/store/fw5lx22s4v7gi0swmxf9sbh2zfab3jn0-spectral-2018-09-24/bin/spectral.app
+strip /nix/store/fw5lx22s4v7gi0swmxf9sbh2zfab3jn0-spectral-2018-09-24/bin/spectral.app/Contents/MacOS/spectral
+post-installation fixup
+strip is /nix/store/4w56qihlrddav67p7d1vy5qkyayaqw11-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fw5lx22s4v7gi0swmxf9sbh2zfab3jn0-spectral-2018-09-24/bin
+patching script interpreter paths in /nix/store/fw5lx22s4v7gi0swmxf9sbh2zfab3jn0-spectral-2018-09-24
+postPatchMkspecs
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/fw5lx22s4v7gi0swmxf9sbh2zfab3jn0-spectral-2018-09-24
+```
