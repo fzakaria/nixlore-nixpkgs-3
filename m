@@ -1,33 +1,32 @@
-From: "olynch" <olynch@users.noreply.github.com>
+From: "Owen Lynch" <oclynch888@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Added TEXMF variable to environment for tex wrappers, fixes #19279
-Date: Tue, 25 Sep 2018 21:51:57 +0000
-Message-ID: <47370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Added TEXMF variable to environment for tex wrappers, fixes #19279
+Date: Tue, 25 Sep 2018 21:51:58 +0000
+Message-ID: <47370.patch.30dab9e72b52@nixpkgs.nixlore.dev>
+In-Reply-To: <47370@nixpkgs.nixlore.dev>
+References: <47370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47370/commits/30dab9e72b522564015b64fc90f9cbd3f2bf8b31
 X-GitHub-Login: olynch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See issue #19279
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/typesetting/tex/texlive/combine.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47370
-base-commit: fba2cbaf0a4d6d89163b56ef7388cc9e9a5f4932
+diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+index 8a01ac744145..d3ed5be8db8d 100644
+--- a/pkgs/tools/typesetting/tex/texlive/combine.nix
++++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
+@@ -155,7 +155,8 @@ in buildEnv {
+       rm "$link"
+       makeWrapper "$target" "$link" \
+         --prefix PATH : "$out/bin:${perl}/bin" \
+-        --prefix PERL5LIB : "$out/share/texmf/scripts/texlive"
++        --prefix PERL5LIB : "$out/share/texmf/scripts/texlive" \
++        --prefix TEXMF : "$out/share/texmf"
+ 
+       # avoid using non-nix shebang in $target by calling interpreter
+       if [[ "$(head -c 2 "$target")" = "#!" ]]; then
