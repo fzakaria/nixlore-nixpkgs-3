@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromedriver: 2.41 -> 2.42
-Date: Tue, 25 Sep 2018 14:50:07 +0000
-Message-ID: <47329.c424375293@nixpkgs.nixlore.dev>
-In-Reply-To: <47329@nixpkgs.nixlore.dev>
-References: <47329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpd: 2.4.34 -> 2.4.35
+Date: Tue, 25 Sep 2018 14:50:33 +0000
+Message-ID: <47328.c424375463@nixpkgs.nixlore.dev>
+In-Reply-To: <47328@nixpkgs.nixlore.dev>
+References: <47328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47329#issuecomment-424375293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47328#issuecomment-424375463
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47329&attempt_id=0d97972b-12d5-42b7-be66-aa35e8918972)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47328&attempt_id=e0878588-1651-4d8d-9ab9-49f6e17bb8cb)
 
-Attempted: chromedriver
+Attempted: apacheHttpd
 
 Partial log (click to expand)
 ```
-  /nix/store/3v0k8wbj98d1payzmlibnjshgr2ijdnw-chromedriver_mac64.zip
-copying path '/nix/store/3v0k8wbj98d1payzmlibnjshgr2ijdnw-chromedriver_mac64.zip' from 'https://cache.nixos.org'...
-building '/nix/store/yw5jsyzf430bmd3qfd84mjsrfqrvx20i-chromedriver-2.42.drv'...
-/nix/store/ky61xm4xhialdbf2mbjlv8njdcz4x4vh-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: retry: Resource temporarily unavailable
-/nix/store/ky61xm4xhialdbf2mbjlv8njdcz4x4vh-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: retry: Resource temporarily unavailable
-/nix/store/ky61xm4xhialdbf2mbjlv8njdcz4x4vh-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: retry: Resource temporarily unavailable
-/nix/store/ky61xm4xhialdbf2mbjlv8njdcz4x4vh-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: retry: Resource temporarily unavailable
-/nix/store/ky61xm4xhialdbf2mbjlv8njdcz4x4vh-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: Resource temporarily unavailable
-builder for '/nix/store/yw5jsyzf430bmd3qfd84mjsrfqrvx20i-chromedriver-2.42.drv' failed with exit code 254
-error: build of '/nix/store/yw5jsyzf430bmd3qfd84mjsrfqrvx20i-chromedriver-2.42.drv' failed
+shrinking RPATHs of ELF executables and libraries in /nix/store/5k7fhnica7ylrvsl46jlyp8jcsqf0abg-apache-httpd-2.4.35-man
+gzipping man pages under /nix/store/5k7fhnica7ylrvsl46jlyp8jcsqf0abg-apache-httpd-2.4.35-man/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/5k7fhnica7ylrvsl46jlyp8jcsqf0abg-apache-httpd-2.4.35-man
+checking for references to /build in /nix/store/5k7fhnica7ylrvsl46jlyp8jcsqf0abg-apache-httpd-2.4.35-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/327g2ib8igvmj6qvhjc9250xdc8z54mm-apache-httpd-2.4.35-doc
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/327g2ib8igvmj6qvhjc9250xdc8z54mm-apache-httpd-2.4.35-doc
+checking for references to /build in /nix/store/327g2ib8igvmj6qvhjc9250xdc8z54mm-apache-httpd-2.4.35-doc...
+/nix/store/a9cbndza1f3k9hg812qz0dr7f205j5wz-apache-httpd-2.4.35
 ```
