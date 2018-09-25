@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Plasma Wayland
-Date: Tue, 25 Sep 2018 07:22:50 +0000
-Message-ID: <43757.c424234726@nixpkgs.nixlore.dev>
+Date: Tue, 25 Sep 2018 07:29:58 +0000
+Message-ID: <43757.c424236593@nixpkgs.nixlore.dev>
 In-Reply-To: <43757@nixpkgs.nixlore.dev>
 References: <43757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43757#issuecomment-424234726
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43757#issuecomment-424236593
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My bad, sorry for not being specific.
-This one: https://github.com/NixOS/nixpkgs/projects/11
-That said, it's possible this may be an upstream issue.
+I created that project as a place to gather all wayland related issues - it isn't as such a concerted effort to get plasma going. I haven't spent real time on it as wayland KDE is still missing features for my use case(s).
