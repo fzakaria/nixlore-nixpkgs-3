@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] gitlab: 10.8.0 -> 11.3.0, gitlab-ee: init at 11.3.0
-Date: Tue, 25 Sep 2018 01:55:28 +0000
-Message-ID: <45574.c424181454@nixpkgs.nixlore.dev>
-In-Reply-To: <45574@nixpkgs.nixlore.dev>
-References: <45574@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/9]_meson:_0.46.1_=E2=86=92_0.48.2?=
+Date: Tue, 25 Sep 2018 04:10:26 +0000
+Message-ID: <46020.c424201324@nixpkgs.nixlore.dev>
+In-Reply-To: <46020@nixpkgs.nixlore.dev>
+References: <46020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45574#issuecomment-424181454
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46020#issuecomment-424201324
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45574&attempt_id=42f6f4cb-112b-4a7d-8a89-530a1be3178e)
+It looks like `./gir-fallback-path.patch` is no longer needed?
 
-Attempted: gitlab, gitlab-workhorse, gitlab-shell, gitaly
-
-Partial log (click to expand)
-```
-patching file lib/system_check/app/uploads_path_tmp_permission_check.rb
-updateAutotoolsGnuConfigScriptsPhase
-configuring
-no configure script, doing nothing
-building
-tar: Skipping to next header
-tar: Skipping to next header
-tar: Exiting with failure status due to previous errors
-builder for '/nix/store/2768lgmqps0yzbvz0s29mlpghwps9pmw-gitlab-11.3.0.drv' failed with exit code 2
-error: build of '/nix/store/2768lgmqps0yzbvz0s29mlpghwps9pmw-gitlab-11.3.0.drv' failed
+```ShellSession
+$ rg shared-library $(nix-build -A atk.dev)/share/gir-1.0/Atk-1.0.gir
+14:             shared-library="/nix/store/iiamyk9c1j8bzlxrf3lbz9g45xb8zlgd-atk-2.30.0/lib/libatk-1.0.so.0"
+$ rg shared-library $(nix-build -A gst_all_1.gstreamer.dev)/share/gir-1.0/Gst-1.0.gir
+16:             shared-library="/nix/store/drpcbmhq0znjn86k1xzij947kb247hr1-gstreamer-1.14.2/lib/libgstreamer-1.0.so.0"
+$ rg shared-library $(nix-build -A gst_all_1.gstreamer.dev)/share/gir-1.0/Gst-1.0.gir
+16:             shared-library="/nix/store/drpcbmhq0znjn86k1xzij947kb247hr1-gstreamer-1.14.2/lib/libgstreamer-1.0.so.0"
 ```
