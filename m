@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gpgme: enable python3 support
-Date: Tue, 25 Sep 2018 16:10:19 +0000
-Message-ID: <46304.c424406276@nixpkgs.nixlore.dev>
-In-Reply-To: <46304@nixpkgs.nixlore.dev>
-References: <46304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Paperwork 1.2.4
+Date: Tue, 25 Sep 2018 21:17:47 +0000
+Message-ID: <46487.merged.1537910267@nixpkgs.nixlore.dev>
+In-Reply-To: <46487@nixpkgs.nixlore.dev>
+References: <46487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46304#issuecomment-424406276
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46487
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh should I put this into staging ?
+Merged into master as 46cd67e6a194dcfcac62cfe8191748d05497713a.
