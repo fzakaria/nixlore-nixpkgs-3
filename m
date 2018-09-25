@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cb2bib: 1.9.8 -> 1.9.9
-Date: Tue, 25 Sep 2018 15:45:43 +0000
-Message-ID: <47338.c424396748@nixpkgs.nixlore.dev>
-In-Reply-To: <47338@nixpkgs.nixlore.dev>
-References: <47338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lollypop: 0.9.522 -> 0.9.601
+Date: Tue, 25 Sep 2018 15:46:10 +0000
+Message-ID: <47344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47338#issuecomment-424396748
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47344
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47338&attempt_id=93d42a9f-2662-4988-8c34-94c3b2fb5d81)
+###### Motivation for this change
 
-Attempted: cb2bib
+###### Things done
 
-Partial log (click to expand)
-```
-  Source/cmake/WebKitCommon.cmake:50 (include)
-  CMakeLists.txt:137 (include)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
+---
 
--- Configuring incomplete, errors occurred!
-See also "/tmp/nix-build-qtwebkit-5.212-alpha-01-26-2018.drv-0/source/build/CMakeFiles/CMakeOutput.log".
-See also "/tmp/nix-build-qtwebkit-5.212-alpha-01-26-2018.drv-0/source/build/CMakeFiles/CMakeError.log".
-builder for '/nix/store/bjq49yyvwpl1xz1xan166qp248xgr1i0-qtwebkit-5.212-alpha-01-26-2018.drv' failed with exit code 1
-cannot build derivation '/nix/store/j1p58wl2i2acwcyaa4awxm8sdp3xrd9w-cb2bib-1.9.9.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/j1p58wl2i2acwcyaa4awxm8sdp3xrd9w-cb2bib-1.9.9.drv' failed
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47344
+base-commit: 7e3d35afc5dd459e2586a22f89c23303c5f2b13b
