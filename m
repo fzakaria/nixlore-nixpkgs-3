@@ -1,15 +1,28 @@
-From: "mroi" <mroi@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] podofo: fix library linkage on Darwin
-Date: Tue, 25 Sep 2018 20:14:37 +0000
-Message-ID: <47214.c424485420@nixpkgs.nixlore.dev>
-In-Reply-To: <47214@nixpkgs.nixlore.dev>
-References: <47214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qboot: 20150603 -> 20170330, fix build
+Date: Tue, 25 Sep 2018 20:15:34 +0000
+Message-ID: <47364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47214#issuecomment-424485420
-X-GitHub-Login: mroi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47364
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree. Thanks for making contributing to Nix such a nice experience.
+###### Motivation for this change
+
+ZHF #45960. Didn't build.
+Switch back to original upstream repo which is more recent than the fork we used. Bump and fix build.
+
+###### Things done
+
+- [x] built in a sandbox on NixOS
+- [x] firmware boots a kernel in qemu
+
+---
+(listed maintainer: tstrobel, no github account given)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47364
+base-commit: 4b1ffa0b00ec1d45df523b720786e2ae78de210c
