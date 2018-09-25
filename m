@@ -1,34 +1,45 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] broken darwin packages (f)
-Date: Tue, 25 Sep 2018 20:36:23 +0000
-Message-ID: <47366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fox: mark broken on darwin
+Date: Tue, 25 Sep 2018 20:36:24 +0000
+Message-ID: <47366.patch.6390b8b63e62@nixpkgs.nixlore.dev>
+In-Reply-To: <47366@nixpkgs.nixlore.dev>
+References: <47366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47366/commits/6390b8b63e623d83558ff97102cd8a21ed99dd75
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+    Undefined symbols for architecture x86_64:
+      "_MPCreateSemaphore", referenced from:
+          FX::FXSemaphore::FXSemaphore(int) in FXThread.o
+          FX::FXSemaphore::FXSemaphore(int) in FXThread.o
+      "_MPDeleteSemaphore", referenced from:
+          FX::FXSemaphore::~FXSemaphore() in FXThread.o
+          FX::FXSemaphore::~FXSemaphore() in FXThread.o
+      "_MPSignalSemaphore", referenced from:
+          FX::FXSemaphore::post() in FXThread.o
+      "_MPWaitOnSemaphore", referenced from:
+          FX::FXSemaphore::wait() in FXThread.o
+          FX::FXSemaphore::trywait() in FXThread.o
+    ld: symbol(s) not found for architecture x86_64
 
-Mark various packages linux only or broken on darwin
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+/cc ZHF #45961
 ---
+ pkgs/development/libraries/fox/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47366
-base-commit: 4ad424fbd6355c88917c65e307bce810d581e3f1
+diff --git a/pkgs/development/libraries/fox/default.nix b/pkgs/development/libraries/fox/default.nix
+index 8dd78c41b14a..40430f34334c 100644
+--- a/pkgs/development/libraries/fox/default.nix
++++ b/pkgs/development/libraries/fox/default.nix
+@@ -32,6 +32,7 @@ stdenv.mkDerivation rec {
+     homepage = http://fox-toolkit.org;
+     license = licenses.lgpl3;
+     maintainers = [];
++    broken = stdenv.isDarwin;
+     platforms = platforms.all;
+   };
+ }
