@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add adwaita-qt & qgnomeplatform
-Date: Tue, 25 Sep 2018 00:57:20 +0000
-Message-ID: <47305.c424172346@nixpkgs.nixlore.dev>
-In-Reply-To: <47305@nixpkgs.nixlore.dev>
-References: <47305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] rsyslogd & syslog-nd: fix broken module
+Date: Tue, 25 Sep 2018 01:11:15 +0000
+Message-ID: <47306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47305#issuecomment-424172346
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47306
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47305&attempt_id=ec64e49d-b06a-4d22-a71b-0cde3b41809b)
+###### Motivation for this change
+I've tested rsyslogd on NixOS 18.09 and no output is generated from rsyslogd at all. The module appears to be broken because of systemd changes.
 
-Attempted: adwaita-qt, qgnomeplatform
+According to https://wiki.archlinux.org/index.php/rsyslog "ForwardToSyslog=yes" needs to be added to journald.conf.
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/hbxsnhlbxda015137kkhf9rzyzz4p606-adwaita-qt-1.0
-shrinking /nix/store/hbxsnhlbxda015137kkhf9rzyzz4p606-adwaita-qt-1.0/lib/qt-5.11/plugins/styles/adwaita.so
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hbxsnhlbxda015137kkhf9rzyzz4p606-adwaita-qt-1.0/lib
-patching script interpreter paths in /nix/store/hbxsnhlbxda015137kkhf9rzyzz4p606-adwaita-qt-1.0
-checking for references to /build in /nix/store/hbxsnhlbxda015137kkhf9rzyzz4p606-adwaita-qt-1.0...
-postPatchMkspecs
-/nix/store/hbxsnhlbxda015137kkhf9rzyzz4p606-adwaita-qt-1.0
-/nix/store/0mg19qh5906ri8lj0vjy24jdjmp65z42-qgnomeplatform-0.4
-```
+NOTE: This PR is to replace #47134
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47306
+base-commit: 72dd8565d857d84bdf00a189c17be270cec0b9c4
