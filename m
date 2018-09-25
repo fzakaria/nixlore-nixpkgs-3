@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libgcc_s is from bootstrap tools??
-Date: Mon, 17 Sep 2018 10:04:33 +0000
-Message-ID: <36947.c421952885@nixpkgs.nixlore.dev>
-In-Reply-To: <36947@nixpkgs.nixlore.dev>
-References: <36947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] rapid-photo-downloader: init at 0.9.9
+Date: Tue, 25 Sep 2018 11:25:13 +0000
+Message-ID: <36621.c424305577@nixpkgs.nixlore.dev>
+In-Reply-To: <36621@nixpkgs.nixlore.dev>
+References: <36621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36947#issuecomment-421952885
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36621#issuecomment-424305577
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First should be tarball upload, then pushing the equivalent of https://github.com/dezgeg/nixpkgs/commit/2dff64ec69ddf3fc6f90f36453d7b8a8cd79077c (with different URLs) to staging branch(es) to rebuild the world, and finally merging to the main branch(es).
+pymediainfo was broken by #46255
