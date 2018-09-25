@@ -1,37 +1,47 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] rsyslogd & syslog-nd: fix broken module
-Date: Tue, 25 Sep 2018 01:11:15 +0000
-Message-ID: <47306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] journald: forward message to syslog by default if a syslog implementation is installed
+Date: Tue, 25 Sep 2018 01:11:16 +0000
+Message-ID: <47306.patch.a7c429447182@nixpkgs.nixlore.dev>
+In-Reply-To: <47306@nixpkgs.nixlore.dev>
+References: <47306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47306/commits/a7c429447182b8bef61f9f76d5b3bcab1337fd90
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I've tested rsyslogd on NixOS 18.09 and no output is generated from rsyslogd at all. The module appears to be broken because of systemd changes.
-
-According to https://wiki.archlinux.org/index.php/rsyslog "ForwardToSyslog=yes" needs to be added to journald.conf.
-
-NOTE: This PR is to replace #47134
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/systemd.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47306
-base-commit: 72dd8565d857d84bdf00a189c17be270cec0b9c4
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 12e029ae57f8..011f3881c66b 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -587,6 +587,14 @@ in
+       '';
+     };
+ 
++    services.journald.forwardToSyslog = mkOption {
++      default = (if config.services.rsyslog.enable || config.services.syslog-ng.enable then true else false);
++      type = types.bool;
++      description = ''
++        Whether to forward log messages to syslog.
++      '';
++    };
++
+     services.logind.extraConfig = mkOption {
+       default = "";
+       type = types.lines;
+@@ -753,6 +761,9 @@ in
+           ForwardToConsole=yes
+           TTYPath=${config.services.journald.console}
+         ''}
++        ${optionalString (config.services.journald.forwardToSyslog) ''
++          ForwardToSyslog=yes
++        ''}
+         ${config.services.journald.extraConfig}
+       '';
+ 
