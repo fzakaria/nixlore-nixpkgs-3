@@ -1,44 +1,76 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add adwaita-qt & qgnomeplatform
-Date: Tue, 25 Sep 2018 00:41:04 +0000
-Message-ID: <47305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qgnomeplatform: init at 0.4
+Date: Tue, 25 Sep 2018 00:41:05 +0000
+Message-ID: <47305.patch.6793313708a5@nixpkgs.nixlore.dev>
+In-Reply-To: <47305@nixpkgs.nixlore.dev>
+References: <47305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47305/commits/6793313708a5eae29c2cda532bd3d1598d73c7be
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-elementary uses this to improve the look and feel of qt applications.
-(It's default in Fedora for Gnome too...)
-
-###### Screenshots
-Before:
-
-![screenshot_2](https://user-images.githubusercontent.com/28888242/45986636-562b4280-c05c-11e8-9ddb-b00c3e6ffc24.png)
-
-After:
-
-![screenshot](https://user-images.githubusercontent.com/28888242/45986456-292a6000-c05b-11e8-9dee-57b426a0e2a2.png)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-cc @jtojnar
+ .../libraries/qgnomeplatform/default.nix      | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/libraries/qgnomeplatform/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47305
-base-commit: 78ad8d4a6242c9baab4b08ee9d0b2ab94b8ed565
+diff --git a/pkgs/development/libraries/qgnomeplatform/default.nix b/pkgs/development/libraries/qgnomeplatform/default.nix
+new file mode 100644
+index 000000000000..3a3d3e0277c9
+--- /dev/null
++++ b/pkgs/development/libraries/qgnomeplatform/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, fetchFromGitHub, pkgconfig, gtk3, qtbase, qmake }:
++
++stdenv.mkDerivation rec {
++  name = "qgnomeplatform-${version}";
++  version = "0.4";
++
++  src = fetchFromGitHub {
++    owner = "FedoraQt";
++    repo = "QGnomePlatform";
++    rev = version;
++    sha256 = "1403300d435g7ngcxsgnllhryk63nrhl1ahx16b28wkxnh2vi9ly";
++  };
++
++  nativeBuildInputs = [
++    pkgconfig
++    qmake
++  ];
++
++  buildInputs = [
++    gtk3
++    qtbase
++  ];
++
++  postPatch = ''
++    # Fix plugin dir
++    substituteInPlace qgnomeplatform.pro \
++      --replace "\$\$[QT_INSTALL_PLUGINS]" "$out/$qtPluginPrefix"
++  '';
++
++  meta = with stdenv.lib; {
++    description = "QPlatformTheme for a better Qt application inclusion in GNOME";
++    homepage = https://github.com/FedoraQt/QGnomePlatform;
++    license = licenses.lgpl21Plus;
++    maintainers = with maintainers; [ worldofpeace ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 500a713f22ba..699d37095ae8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11953,6 +11953,8 @@ with pkgs;
+ 
+   qrupdate = callPackage ../development/libraries/qrupdate { };
+ 
++  qgnomeplatform =  libsForQt5.callPackage ../development/libraries/qgnomeplatform { };
++
+   resolv_wrapper = callPackage ../development/libraries/resolv_wrapper { };
+ 
+   rhino = callPackage ../development/libraries/java/rhino {
