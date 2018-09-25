@@ -1,38 +1,31 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghc: Sphinx is a build-time dependency
-Date: Tue, 25 Sep 2018 20:05:28 +0000
-Message-ID: <47363.patch.21c2437cc601@nixpkgs.nixlore.dev>
-In-Reply-To: <47363@nixpkgs.nixlore.dev>
-References: <47363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsboat: 2.12 -> 2.13
+Date: Tue, 25 Sep 2018 20:09:09 +0000
+Message-ID: <47359.c424483617@nixpkgs.nixlore.dev>
+In-Reply-To: <47359@nixpkgs.nixlore.dev>
+References: <47359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47363/commits/21c2437cc6017380073ebc67355610596dc51a25
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47359#issuecomment-424483617
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/haskell-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47359&attempt_id=02fccbac-10de-4def-aa90-48333634c7ce)
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index bbb028ceb4b8..ea5cc8ded1db 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -54,13 +54,13 @@ in {
-     };
-     ghc802 = callPackage ../development/compilers/ghc/8.0.2.nix {
-       bootPkgs = packages.ghc7103Binary;
--      sphinx = pkgs.python27Packages.sphinx;
-+      inherit (buildPackages.python27Packages) sphinx;
-       buildLlvmPackages = buildPackages.llvmPackages_37;
-       llvmPackages = pkgs.llvmPackages_37;
-     };
-     ghc822 = callPackage ../development/compilers/ghc/8.2.2.nix {
-       bootPkgs = packages.ghc821Binary;
--      sphinx = pkgs.python3Packages.sphinx;
-+      inherit (buildPackages.python3Packages) sphinx;
-       buildLlvmPackages = buildPackages.llvmPackages_39;
-       llvmPackages = pkgs.llvmPackages_39;
-     };
+Attempted: newsboat
+
+Partial log (click to expand)
+```
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/b17vrcsqzhrmddwphvblvl5lr0420pnk-newsboat-2.13/bin
+patching script interpreter paths in /nix/store/b17vrcsqzhrmddwphvblvl5lr0420pnk-newsboat-2.13
+/nix/store/b17vrcsqzhrmddwphvblvl5lr0420pnk-newsboat-2.13/contrib/bookmark-delicious.sh: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
+/nix/store/b17vrcsqzhrmddwphvblvl5lr0420pnk-newsboat-2.13/contrib/bookmark-pinboard.sh: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
+/nix/store/b17vrcsqzhrmddwphvblvl5lr0420pnk-newsboat-2.13/contrib/bookmark-scuttle.sh: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
+/nix/store/b17vrcsqzhrmddwphvblvl5lr0420pnk-newsboat-2.13/contrib/getpocket.com/create-pocket-user-token.sh: interpreter directive changed from "/bin/sh" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/sh"
+/nix/store/b17vrcsqzhrmddwphvblvl5lr0420pnk-newsboat-2.13/contrib/getpocket.com/send-to-pocket.sh: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/b17vrcsqzhrmddwphvblvl5lr0420pnk-newsboat-2.13...
+/nix/store/b17vrcsqzhrmddwphvblvl5lr0420pnk-newsboat-2.13
+```
