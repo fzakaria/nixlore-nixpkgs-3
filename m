@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ISO/OVA closure size reductions
-Date: Tue, 25 Sep 2018 11:38:57 +0000
-Message-ID: <47296.c424308966@nixpkgs.nixlore.dev>
-In-Reply-To: <47296@nixpkgs.nixlore.dev>
-References: <47296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virglrenderer: 0.6.0 -> 0.7.0
+Date: Tue, 25 Sep 2018 11:39:39 +0000
+Message-ID: <47150.merged.1537875579@nixpkgs.nixlore.dev>
+In-Reply-To: <47150@nixpkgs.nixlore.dev>
+References: <47150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47296#issuecomment-424308966
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47150
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to Hydra the graphical ISO has exactly the same size and OVA won't evaluate.
-```
-in job ‘nixos.ova.x86_64-linux’:
-attribute 'diskInterface' missing, at /nix/store/5k9kk52bv6zsvsyyvpxhm8xmwyn2yjvx-source/pkgs/build-support/vm/default.nix:316:24
-```
+Merged into master as 66b6bf5e0bf459800ca33427a59d132f7da08605.
