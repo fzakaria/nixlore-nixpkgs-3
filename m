@@ -1,21 +1,22 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud module: init
-Date: Tue, 25 Sep 2018 00:32:58 +0000
-Message-ID: <47159.c424168747@nixpkgs.nixlore.dev>
-In-Reply-To: <47159@nixpkgs.nixlore.dev>
-References: <47159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: Remove pkg/obj directory from the build outputs.
+Date: Tue, 25 Sep 2018 00:40:34 +0000
+Message-ID: <47260.rc220030511@nixpkgs.nixlore.dev>
+In-Reply-To: <47260.rc219789923@nixpkgs.nixlore.dev>
+References: <47260@nixpkgs.nixlore.dev> <47260.rc219789923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47159#issuecomment-424168747
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47260#discussion_r220030511
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eqyiel I found the issue!
+> diff --git a/pkgs/development/compilers/go/1.11.nix b/pkgs/development/compilers/go/1.11.nix
+> @@ -178,6 +178,7 @@ stdenv.mkDerivation rec {
+>  
+>    preFixup = ''
+>      rm -r $out/share/go/pkg/bootstrap
+> +    rm -r $out/share/go/pkg/obj
 
-For some reasons, before nextcloud is installed, `occ` doesn't seem to parse the configuration file, so all values stayed at default, which is why installation failed with the error above.
-
-It's possible to set these options manually, see https://docs.nextcloud.com/server/14/admin_manual/configuration_server/occ_command.html#command-line-installation-label .
-
-I did a POC in my [nextcloud branch](https://github.com/flokli/nixpkgs/tree/nextcloud). I didn't test anything other than the vm test, especially the `passFile` bits and using another database needs some testing - could you have a look?
+So I'm pretty sure this is the object cache directory - the actual libraries end up in folders called $GOOS_$GOARCH and a tool and include folder. It's also not shipped by go in their download (https://golang.org/dl/). Oddly enough it also doesn't seem to be working since the folder is still present.
