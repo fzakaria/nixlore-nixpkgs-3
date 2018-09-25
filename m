@@ -1,15 +1,23 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azcopy: init at 10.0.1
-Date: Tue, 25 Sep 2018 08:17:44 +0000
-Message-ID: <46924.merged.1537863464@nixpkgs.nixlore.dev>
-In-Reply-To: <46924@nixpkgs.nixlore.dev>
-References: <46924@nixpkgs.nixlore.dev>
+Subject: Re: Request: Update alacritty to 0.2.0
+Date: Tue, 25 Sep 2018 13:38:21 +0000
+Message-ID: <46807.c424346742@nixpkgs.nixlore.dev>
+In-Reply-To: <46807@nixpkgs.nixlore.dev>
+References: <46807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46924
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46807#issuecomment-424346742
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0260747427737b980f0ddcd1b65201409cd98079.
+There's a successful build from staging [here](https://hydra.nixos.org/build/81735082#tabs-details)
+
+To try it out:
+```bash
+$ nix-store -r /nix/store/18591805zyc6l8p5h2ifzd574fqxiihk-alacritty-0.2.0
+$ /nix/store/18591805zyc6l8p5h2ifzd574fqxiihk-alacritty-0.2.0/bin/alacritty
+```
+
+Scrollback is working well :D
