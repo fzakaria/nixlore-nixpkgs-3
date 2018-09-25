@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] google-compute-engine: 20180510 -> 20180905
-Date: Tue, 25 Sep 2018 22:30:50 +0000
-Message-ID: <47372.c424523458@nixpkgs.nixlore.dev>
+Date: Tue, 25 Sep 2018 22:31:12 +0000
+Message-ID: <47372.c424523546@nixpkgs.nixlore.dev>
 In-Reply-To: <47372@nixpkgs.nixlore.dev>
 References: <47372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47372#issuecomment-424523458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47372#issuecomment-424523546
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47372&attempt_id=86d8b73f-ef15-4fa3-aacb-2acd46df4a15)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47372&attempt_id=8428c6c7-4355-4b5e-a557-d5f071cdc7e3)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: google-compute-engine
+Attempted: google-compute-engine
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+patching script interpreter paths in /nix/store/3305ljm7m7a6f1xxwszng5h8sfrkcyal-google-compute-engine-20180905
+/nix/store/3305ljm7m7a6f1xxwszng5h8sfrkcyal-google-compute-engine-20180905/bin/optimize_local_ssd: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
+/nix/store/3305ljm7m7a6f1xxwszng5h8sfrkcyal-google-compute-engine-20180905/bin/set_multiqueue: interpreter directive changed from "/bin/bash" to "/nix/store/fqm2x6kiay1q4vg7pqp4wp17bdijlyc3-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/3305ljm7m7a6f1xxwszng5h8sfrkcyal-google-compute-engine-20180905...
+wrapping `/nix/store/3305ljm7m7a6f1xxwszng5h8sfrkcyal-google-compute-engine-20180905/bin/google_metadata_script_runner'...
+wrapping `/nix/store/3305ljm7m7a6f1xxwszng5h8sfrkcyal-google-compute-engine-20180905/bin/google_instance_setup'...
+wrapping `/nix/store/3305ljm7m7a6f1xxwszng5h8sfrkcyal-google-compute-engine-20180905/bin/google_accounts_daemon'...
+wrapping `/nix/store/3305ljm7m7a6f1xxwszng5h8sfrkcyal-google-compute-engine-20180905/bin/google_network_daemon'...
+wrapping `/nix/store/3305ljm7m7a6f1xxwszng5h8sfrkcyal-google-compute-engine-20180905/bin/google_clock_skew_daemon'...
+/nix/store/3305ljm7m7a6f1xxwszng5h8sfrkcyal-google-compute-engine-20180905
 ```
