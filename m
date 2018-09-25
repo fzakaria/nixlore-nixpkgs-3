@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apt-cacher-ng: 3.1 -> 3.2
-Date: Tue, 25 Sep 2018 13:51:52 +0000
-Message-ID: <47318.c424351553@nixpkgs.nixlore.dev>
-In-Reply-To: <47318@nixpkgs.nixlore.dev>
-References: <47318@nixpkgs.nixlore.dev>
+Subject: Re: Graphical ISOs and OVAs are too large
+Date: Tue, 25 Sep 2018 13:54:48 +0000
+Message-ID: <47292.c424352745@nixpkgs.nixlore.dev>
+In-Reply-To: <47292@nixpkgs.nixlore.dev>
+References: <47292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47318#issuecomment-424351553
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47292#issuecomment-424352745
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47318&attempt_id=dfa5c2fb-4bd8-40cb-aad7-d591ff873955)
-
-Attempted: apt-cacher-ng
-
-Partial log (click to expand)
-```
-shrinking /nix/store/gwcpkhsjf75smfq1hf00z7vnaic4422a-apt-cacher-ng-3.2/lib/apt-cacher-ng/acngtool
-shrinking /nix/store/gwcpkhsjf75smfq1hf00z7vnaic4422a-apt-cacher-ng-3.2/lib/apt-cacher-ng/acngfs
-shrinking /nix/store/gwcpkhsjf75smfq1hf00z7vnaic4422a-apt-cacher-ng-3.2/lib/apt-cacher-ng/in.acng
-gzipping man pages under /nix/store/gwcpkhsjf75smfq1hf00z7vnaic4422a-apt-cacher-ng-3.2/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/gwcpkhsjf75smfq1hf00z7vnaic4422a-apt-cacher-ng-3.2/lib  /nix/store/gwcpkhsjf75smfq1hf00z7vnaic4422a-apt-cacher-ng-3.2/sbin
-patching script interpreter paths in /nix/store/gwcpkhsjf75smfq1hf00z7vnaic4422a-apt-cacher-ng-3.2
-checking for references to /build in /nix/store/gwcpkhsjf75smfq1hf00z7vnaic4422a-apt-cacher-ng-3.2...
-moving /nix/store/gwcpkhsjf75smfq1hf00z7vnaic4422a-apt-cacher-ng-3.2/sbin/* to /nix/store/gwcpkhsjf75smfq1hf00z7vnaic4422a-apt-cacher-ng-3.2/bin
-/nix/store/gwcpkhsjf75smfq1hf00z7vnaic4422a-apt-cacher-ng-3.2
-```
+@matthewbauer i'm not sure if anyone uses Konqueror, but it would be consistent since it's the default KDE web-browser. When we could remove it from the image to save some space, we could discuss to include Chromium (Chrome is the most popular browser with about 60% market share http://gs.statcounter.com/) or Firefox (it's popular by privacy activists i think).
