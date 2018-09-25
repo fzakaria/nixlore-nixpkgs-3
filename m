@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdesktop: support opening urls under wayland
-Date: Tue, 25 Sep 2018 19:48:51 +0000
-Message-ID: <47351.c424477612@nixpkgs.nixlore.dev>
-In-Reply-To: <47351@nixpkgs.nixlore.dev>
-References: <47351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Update: linux_testing_bcachefs, dolphinEmuMaster, easyjson, quicktemplate, hydron
+Date: Tue, 25 Sep 2018 19:56:52 +0000
+Message-ID: <47335.c424479940@nixpkgs.nixlore.dev>
+In-Reply-To: <47335@nixpkgs.nixlore.dev>
+References: <47335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47351#issuecomment-424477612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47335#issuecomment-424479940
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47351&attempt_id=57494f90-6ec2-4689-83c9-6640395dc8b5)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47335&attempt_id=d46268fa-24d0-44ce-bb70-a1c1e4061692)
 
-Attempted: tdesktop
+Attempted: linux_testing_bcachefs
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/mgac6sjf9jq0m76cj5j33ys0pag8w1f0-telegram-desktop-1.3.14
-shrinking /nix/store/mgac6sjf9jq0m76cj5j33ys0pag8w1f0-telegram-desktop-1.3.14/bin/telegram-desktop
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/mgac6sjf9jq0m76cj5j33ys0pag8w1f0-telegram-desktop-1.3.14/bin
-patching script interpreter paths in /nix/store/mgac6sjf9jq0m76cj5j33ys0pag8w1f0-telegram-desktop-1.3.14
-checking for references to /build in /nix/store/mgac6sjf9jq0m76cj5j33ys0pag8w1f0-telegram-desktop-1.3.14...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/mgac6sjf9jq0m76cj5j33ys0pag8w1f0-telegram-desktop-1.3.14
+  CC [M]  drivers/char/tpm/tpm2-space.o
+  CC [M]  drivers/char/tpm/tpm_ppi.o
+  CC [M]  drivers/char/tpm/eventlog/acpi.o
+  CC [M]  drivers/char/tpm/eventlog/efi.o
+  LD [M]  drivers/char/tpm/tpm.o
+  CC [M]  drivers/char/tpm/tpm_tis_core.o
+  CC [M]  drivers/char/tpm/tpm_tis.o
+  CC [M]  drivers/char/tpm/tpm_tis_spi.o
+building of '/nix/store/hkj3am3rqsc2l95vkfh2n20vinqpdlkp-linux-4.18.2018.09.21.drv' timed out after 3600 seconds
+error: build of '/nix/store/hkj3am3rqsc2l95vkfh2n20vinqpdlkp-linux-4.18.2018.09.21.drv' failed
 ```
