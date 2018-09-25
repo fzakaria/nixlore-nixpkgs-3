@@ -1,39 +1,41 @@
 From: "Okina Matara" <okinan@chiru.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] linux_testing_bcachefs: 4.18.2018.08.31 -> 4.18.2018.09.21
-Date: Tue, 25 Sep 2018 14:52:36 +0000
-Message-ID: <47335.patch.d98b0805ccbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] easyjson: 2018-07-30 -> 2018-08-23
+Date: Tue, 25 Sep 2018 14:52:37 +0000
+Message-ID: <47335.patch.83d69dc43b43@nixpkgs.nixlore.dev>
 In-Reply-To: <47335@nixpkgs.nixlore.dev>
 References: <47335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47335/commits/d98b0805ccbfec487665ef6f8e504e31b1f17c09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47335/commits/83d69dc43b43fac98f72e97d060bf2ac9a294ce0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 6 +++---
+ pkgs/development/tools/easyjson/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-index 6e3a7614a56b..f58ab5c95cc4 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-@@ -1,13 +1,13 @@
- { stdenv, buildPackages, fetchgit, perl, buildLinux, ... } @ args:
+diff --git a/pkgs/development/tools/easyjson/default.nix b/pkgs/development/tools/easyjson/default.nix
+index 3ae172213639..ed650f37698a 100644
+--- a/pkgs/development/tools/easyjson/default.nix
++++ b/pkgs/development/tools/easyjson/default.nix
+@@ -2,15 +2,15 @@
  
- buildLinux (args // rec {
--  version = "4.18.2018.08.31";
-+  version = "4.18.2018.09.21";
-   modDirVersion = "4.18.0";
+ buildGoPackage rec {
+   name = "easyjson-unstable-${version}";
+-  version = "2018-07-30";
++  version = "2018-08-23";
+   goPackagePath = "github.com/mailru/easyjson";
+   goDeps = ./deps.nix;
  
-   src = fetchgit {
-     url = "https://evilpiepirate.org/git/bcachefs.git";
--    rev = "9c08efd02b827e6ee2a6e5a751045c6c6bd484d4";
--    sha256 = "0xnkg0fpilmwckyb1drspggv3ibx8vkqic9ai53d5vx2rrnvvafw";
-+    rev = "2fe17e38d355271a8212a8123a9281e2f9df811f";
-+    sha256 = "1p35qf7fdwpr8sz4alblmbq6rmhd87rwrrwk6xpgxsfkkhmf36d6";
+   src = fetchFromGitHub {
+     owner = "mailru";
+     repo = "easyjson";
+-    rev = "03f2033d19d5860aef995fe360ac7d395cd8ce65";
+-    sha256 = "0r62ym6m1ijby7nwplq0gdnhak8in63njyisrwhr3xpx9vkira97";
++    rev = "60711f1a8329503b04e1c88535f419d0bb440bff";
++    sha256 = "0234jp6134wkihdpdwq1hvzqblgl5khc1wp6dyi2h0hgh88bhdk1";
    };
  
-   extraConfig = "BCACHEFS_FS m";
+   enableParallelBuilding = true;
