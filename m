@@ -1,33 +1,22 @@
-From: "Jean-Philippe Cugnet" <jean-philippe@cugnet.eu>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erlangR19: 19.3.6.6 -> 19.3.6.11
-Date: Tue, 25 Sep 2018 20:43:33 +0000
-Message-ID: <47367.patch.bf2271299359@nixpkgs.nixlore.dev>
-In-Reply-To: <47367@nixpkgs.nixlore.dev>
-References: <47367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: Sphinx is a build-time dependency
+Date: Tue, 25 Sep 2018 20:46:23 +0000
+Message-ID: <47362.c424495540@nixpkgs.nixlore.dev>
+In-Reply-To: <47362@nixpkgs.nixlore.dev>
+References: <47362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47367/commits/bf227129935912caead713fc2706a91767af8ce5
-X-GitHub-Login: ejpcmac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47362#issuecomment-424495540
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/erlang/R19.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47362&attempt_id=cbf7af8f-65d5-42e1-8561-9eae526b8a35)
 
-diff --git a/pkgs/development/interpreters/erlang/R19.nix b/pkgs/development/interpreters/erlang/R19.nix
-index d94d4a5a14d0..e0d4ecbc95ac 100644
---- a/pkgs/development/interpreters/erlang/R19.nix
-+++ b/pkgs/development/interpreters/erlang/R19.nix
-@@ -1,8 +1,8 @@
- { mkDerivation, fetchpatch }:
- 
- mkDerivation rec {
--  version = "19.3.6.6";
--  sha256 = "05l81gig0hmr951pjvwknc9x2qvpm95ph9z072hn4jqg13rzbgvg";
-+  version = "19.3.6.11";
-+  sha256 = "0b02iv8dly1vkc2xnqqi030sdj34h4gji2h4qgilllajr1f868vm";
- 
-   patches = [
-     # macOS 10.13 crypto fix from OTP-20.1.2
+Attempted: ghc
+
+Partial log (click to expand)
+```
+/nix/store/lr9s1fwapid7fn6bysh091wvr8sgzcma-ghc-8.4.3
+```
