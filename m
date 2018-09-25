@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ejpcmac" <ejpcmac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: Sphinx is a build-time dependency
-Date: Tue, 25 Sep 2018 20:42:56 +0000
-Message-ID: <47363.c424494529@nixpkgs.nixlore.dev>
-In-Reply-To: <47363@nixpkgs.nixlore.dev>
-References: <47363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erlangR19: 19.3.6.6 -> 19.3.6.11
+Date: Tue, 25 Sep 2018 20:43:32 +0000
+Message-ID: <47367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47363#issuecomment-424494529
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47367
+X-GitHub-Login: ejpcmac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47363&attempt_id=7d0154b3-7c9b-495b-81e6-9dc567c8849b)
+###### Motivation for this change
 
-Attempted: ghc
+A new version is available.
 
-Partial log (click to expand)
-```
-  /nix/store/wm8va53fh5158ipi0ic9gir64hrvqv1z-coreutils-8.29
-copying path '/nix/store/wm8va53fh5158ipi0ic9gir64hrvqv1z-coreutils-8.29' from 'https://cache.nixos.org'...
-copying path '/nix/store/9ls123vy8ng6dqw29jvgd7lysn381kma-ghc-8.4.3-doc' from 'https://cache.nixos.org'...
-copying path '/nix/store/rxaclc3vhxbzgfllv7601i85z854h48a-gmp-6.1.2' from 'https://cache.nixos.org'...
-copying path '/nix/store/ipba8r4418ls0j55p5y5gi4zmg2kna5n-gmp-6.1.2-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/6yz7851vibc1xjxpiyfzqqi2ksbv6qah-binutils-wrapper-2.30' from 'https://cache.nixos.org'...
-copying path '/nix/store/q9ajsngf2w3r10dg7b1148wzq1avp4gj-perl-5.28.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/iw94llkj05wgaz268mlzvgx8jkbi1ss0-gcc-wrapper-7.3.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/n5i1zdpmk2b1s3z96649xh8f9kr3g96s-ghc-8.4.3' from 'https://cache.nixos.org'...
-/nix/store/n5i1zdpmk2b1s3z96649xh8f9kr3g96s-ghc-8.4.3
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47367
+base-commit: 4ad424fbd6355c88917c65e307bce810d581e3f1
