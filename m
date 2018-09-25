@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alembic: 1.7.8 -> 1.7.9
-Date: Tue, 25 Sep 2018 15:30:42 +0000
-Message-ID: <47333.c424391016@nixpkgs.nixlore.dev>
-In-Reply-To: <47333@nixpkgs.nixlore.dev>
-References: <47333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cairo: 1.15.12 -> 1.15.14
+Date: Tue, 25 Sep 2018 15:35:19 +0000
+Message-ID: <47327.c424392764@nixpkgs.nixlore.dev>
+In-Reply-To: <47327@nixpkgs.nixlore.dev>
+References: <47327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47333#issuecomment-424391016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47327#issuecomment-424392764
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47333&attempt_id=0f3a70da-100b-4be6-bf81-8e7a1e364510)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47327&attempt_id=adc1b18a-21a1-4222-bdbc-31aa6ea0aca3)
 
-Attempted: alembic
+Attempted: cairo
 
 Partial log (click to expand)
 ```
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/xlbqjzhnhry8gcqz0vq7mmcp0q7dgx21-alembic-1.7.9
-checking for references to /build in /nix/store/xlbqjzhnhry8gcqz0vq7mmcp0q7dgx21-alembic-1.7.9...
-shrinking RPATHs of ELF executables and libraries in /nix/store/l835h38sy6acg0cd4smk2hn15hy4yfl2-alembic-1.7.9-lib
-shrinking /nix/store/l835h38sy6acg0cd4smk2hn15hy4yfl2-alembic-1.7.9-lib/lib/libAlembic.so.1.7.9
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/l835h38sy6acg0cd4smk2hn15hy4yfl2-alembic-1.7.9-lib/lib
-patching script interpreter paths in /nix/store/l835h38sy6acg0cd4smk2hn15hy4yfl2-alembic-1.7.9-lib
-checking for references to /build in /nix/store/l835h38sy6acg0cd4smk2hn15hy4yfl2-alembic-1.7.9-lib...
-/nix/store/60awg42pnwr27cqilv5dzb1fj94axi0x-alembic-1.7.9-bin
+cannot build derivation '/nix/store/zwv038a3l8vdhz4f8xc7ggdxjbri8xbz-apple-framework-CoreServices.drv': 12 dependencies couldn't be built
+cannot build derivation '/nix/store/p068c775kb66b1s50za3s6ah5jxdfihk-apple-framework-CoreText.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/ghs7rkmry2wsl1d1dn1gan54jv4pwbrv-apple-framework-ImageIO.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/3kp4zcnhk4g7z9qa5iq5n9dspi2n3fm7-apple-framework-ApplicationServices.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/pgjw66l9f9h60d4g4q74yv46awknn3dn-apple-framework-CoreVideo.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/c0pv1yw4s7aaklqa1a6bvy50dmm8q63b-apple-framework-Foundation.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/vkcav82n9vqvi0sacg2g7jqmr60n5if6-apple-framework-QuartzCore.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/d2ji5pggn3jn057rsf2nj17ygp35gr65-apple-framework-Carbon.drv': 10 dependencies couldn't be built
+cannot build derivation '/nix/store/392znsw4i2gha6zjb5bgam5m1dn0fmry-cairo-1.15.14.drv': 21 dependencies couldn't be built
+error: build of '/nix/store/392znsw4i2gha6zjb5bgam5m1dn0fmry-cairo-1.15.14.drv' failed
 ```
