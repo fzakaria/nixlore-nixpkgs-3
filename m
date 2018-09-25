@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] AgdaStdlib: 0.16 -> 0.16.1
-Date: Tue, 25 Sep 2018 15:44:32 +0000
-Message-ID: <47339.c424396271@nixpkgs.nixlore.dev>
-In-Reply-To: <47339@nixpkgs.nixlore.dev>
-References: <47339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cb2bib: 1.9.8 -> 1.9.9
+Date: Tue, 25 Sep 2018 15:45:43 +0000
+Message-ID: <47338.c424396748@nixpkgs.nixlore.dev>
+In-Reply-To: <47338@nixpkgs.nixlore.dev>
+References: <47338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47339#issuecomment-424396271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47338#issuecomment-424396748
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47339&attempt_id=23a8581c-1739-4a4d-915b-946dba56d833)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47338&attempt_id=93d42a9f-2662-4988-8c34-94c3b2fb5d81)
 
-Attempted: AgdaStdlib
+Attempted: cb2bib
 
 Partial log (click to expand)
 ```
- Checking Relation.Nullary.Universe (/build/source/src/Relation/Nullary/Universe.agda).
- Checking Size (/build/source/src/Size.agda).
- Checking Universe (/build/source/src/Universe.agda).
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/jn0pdqm50525vaxn6is241dkn170addi-agda-stdlib-0.16.1
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/jn0pdqm50525vaxn6is241dkn170addi-agda-stdlib-0.16.1
-checking for references to /build in /nix/store/jn0pdqm50525vaxn6is241dkn170addi-agda-stdlib-0.16.1...
-/nix/store/jn0pdqm50525vaxn6is241dkn170addi-agda-stdlib-0.16.1
+  Source/cmake/WebKitCommon.cmake:50 (include)
+  CMakeLists.txt:137 (include)
+
+
+-- Configuring incomplete, errors occurred!
+See also "/tmp/nix-build-qtwebkit-5.212-alpha-01-26-2018.drv-0/source/build/CMakeFiles/CMakeOutput.log".
+See also "/tmp/nix-build-qtwebkit-5.212-alpha-01-26-2018.drv-0/source/build/CMakeFiles/CMakeError.log".
+builder for '/nix/store/bjq49yyvwpl1xz1xan166qp248xgr1i0-qtwebkit-5.212-alpha-01-26-2018.drv' failed with exit code 1
+cannot build derivation '/nix/store/j1p58wl2i2acwcyaa4awxm8sdp3xrd9w-cb2bib-1.9.9.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/j1p58wl2i2acwcyaa4awxm8sdp3xrd9w-cb2bib-1.9.9.drv' failed
 ```
