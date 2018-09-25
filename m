@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: top-level: evaluate assertions before warnings
-Date: Tue, 25 Sep 2018 23:29:55 +0000
-Message-ID: <47293.merged.1537918195@nixpkgs.nixlore.dev>
-In-Reply-To: <47293@nixpkgs.nixlore.dev>
-References: <47293@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild does not install the lastes version of a package
+Date: Tue, 25 Sep 2018 23:42:04 +0000
+Message-ID: <47215.c424537166@nixpkgs.nixlore.dev>
+In-Reply-To: <47215@nixpkgs.nixlore.dev>
+References: <47215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47293
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47215#issuecomment-424537166
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 563d5b1c87d7e4ca996c00a4df5b734ccd985095.
+No,all my programs were installed via `configure.nix`.I discovered `nix-env` would install the correct version by accident
