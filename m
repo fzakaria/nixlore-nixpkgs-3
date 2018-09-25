@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retroshare: mark as broken
-Date: Tue, 25 Sep 2018 16:33:03 +0000
-Message-ID: <47350.c424413777@nixpkgs.nixlore.dev>
-In-Reply-To: <47350@nixpkgs.nixlore.dev>
-References: <47350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lollypop: 0.9.522 -> 0.9.601
+Date: Tue, 25 Sep 2018 16:33:21 +0000
+Message-ID: <47344.merged.1537893201@nixpkgs.nixlore.dev>
+In-Reply-To: <47344@nixpkgs.nixlore.dev>
+References: <47344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47350#issuecomment-424413777
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47344
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc maintainers @domenkozar
+Merged into master as a51c855d5bfc9269fec9de91ac0e0b75a9a12d9b.
