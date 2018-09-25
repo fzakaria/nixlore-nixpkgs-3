@@ -1,58 +1,34 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qboot: 20150603 -> 20170330, fix build
-Date: Tue, 25 Sep 2018 20:15:35 +0000
-Message-ID: <47364.patch.ab084eebf626@nixpkgs.nixlore.dev>
-In-Reply-To: <47364@nixpkgs.nixlore.dev>
-References: <47364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] spectral: init at 2018-09-24; nheko: 0.5.0 -> 0.6.0 and bump dep mtxclient
+Date: Tue, 25 Sep 2018 20:15:36 +0000
+Message-ID: <47365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47364/commits/ab084eebf626173ab61dea4d721723d41427e610
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47365
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch back to original upstream project which is more recent
-than the fork we used.
----
- pkgs/applications/virtualization/qboot/default.nix | 13 +++++++------
- pkgs/top-level/all-packages.nix                    |  2 +-
- 2 files changed, 8 insertions(+), 7 deletions(-)
+I would love a semi-usable linux client for matrix! :)
 
-diff --git a/pkgs/applications/virtualization/qboot/default.nix b/pkgs/applications/virtualization/qboot/default.nix
-index 0c6e3991b1c0..0678591fc2a3 100644
---- a/pkgs/applications/virtualization/qboot/default.nix
-+++ b/pkgs/applications/virtualization/qboot/default.nix
-@@ -1,12 +1,13 @@
--{ stdenv, fetchgit }:
-+{ stdenv, fetchFromGitHub }:
- 
- stdenv.mkDerivation {
--  name = "qboot-pre-release";
-+  name = "qboot-20170330";
- 
--  src = fetchgit {
--    url = "https://github.com/yangchengwork/qboot";
--    rev = "b2bdaf4c878ef34f309c8c79613fabd1b9c4bf75";
--    sha256 = "00f24125733d24713880e430f409d6ded416286d209c9fabb45541311b01cf8d";
-+  src = fetchFromGitHub {
-+    owner = "bonzini";
-+    repo = "qboot";
-+    rev = "ac9488f26528394856b94bda0797f5bd9c69a26a";
-+    sha256 = "0l83nbjndin1cbcimkqkiqr5df8d76cnhyk26rd3aygb2bf7cspy";
-   };
- 
-   installPhase = ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ae61bafd3601..2b9cce2a952b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13394,7 +13394,7 @@ with pkgs;
-   softether_4_25 = callPackage ../servers/softether/4.25.nix { };
-   softether = softether_4_25;
- 
--  qboot = callPackage ../applications/virtualization/qboot { stdenv = stdenv_32bit; };
-+  qboot = pkgsi686Linux.callPackage ../applications/virtualization/qboot { };
- 
-   OVMF = callPackage ../applications/virtualization/OVMF { seabios = null; openssl = null; };
-   OVMF-CSM = OVMF.override { openssl = null; };
+These are looking pretty good...
+
+See notes on spectral commit.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47365
+base-commit: 4b1ffa0b00ec1d45df523b720786e2ae78de210c
