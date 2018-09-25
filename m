@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] retroshare: mark as broken
-Date: Tue, 25 Sep 2018 16:45:02 +0000
-Message-ID: <47350.c424417429@nixpkgs.nixlore.dev>
+Date: Tue, 25 Sep 2018 16:45:31 +0000
+Message-ID: <47350.c424417586@nixpkgs.nixlore.dev>
 In-Reply-To: <47350@nixpkgs.nixlore.dev>
 References: <47350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47350#issuecomment-424417429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47350#issuecomment-424417586
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47350&attempt_id=64900535-1ad6-4877-887e-4745b400da3e)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47350&attempt_id=9392cfb2-32ea-43a2-8bad-1dacbad93d33)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: retroshare
+The following builds were skipped because they don't evaluate on x86_64-linux: retroshare
 
 Partial log (click to expand)
 ```
