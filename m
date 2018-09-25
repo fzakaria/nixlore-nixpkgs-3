@@ -1,15 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_Merge_remote-tracking_branch_'upstream/release-18.0?= =?utf-8?q?9'_into_haskell-no=E2=80=A6?=
-Date: Tue, 25 Sep 2018 00:13:26 +0000
-Message-ID: <47304.patch.d6e2a2c4da17@nixpkgs.nixlore.dev>
-In-Reply-To: <47304@nixpkgs.nixlore.dev>
-References: <47304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghc, ghcjs: Get rid of extraneous alex, happy, and hscolour args
+Date: Tue, 25 Sep 2018 00:27:40 +0000
+Message-ID: <47303.c424167977@nixpkgs.nixlore.dev>
+In-Reply-To: <47303@nixpkgs.nixlore.dev>
+References: <47303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47304/commits/d6e2a2c4da1732268bc151fb2994cc5f499b5754
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47303#issuecomment-424167977
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d6e2a2c4da1732268bc151fb2994cc5f499b5754 is a merge and has no patch of its own.]
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47303&attempt_id=ec010a53-4035-43cf-9dab-4879c06feeb7)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: ghc
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
