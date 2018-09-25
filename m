@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add adwaita-qt & qgnomeplatform
-Date: Tue, 25 Sep 2018 02:31:21 +0000
-Message-ID: <47305.c424187130@nixpkgs.nixlore.dev>
-In-Reply-To: <47305@nixpkgs.nixlore.dev>
-References: <47305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] raspberrypi-bootloader: allow custom target directory and support 64-bit Raspberry Pi 3
+Date: Tue, 25 Sep 2018 02:41:34 +0000
+Message-ID: <47250.c424188883@nixpkgs.nixlore.dev>
+In-Reply-To: <47250@nixpkgs.nixlore.dev>
+References: <47250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47305#issuecomment-424187130
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47250#issuecomment-424188883
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47305&attempt_id=e22bae4c-c9ff-420c-910f-c9983e507a8d)
-
-Attempted: adwaita-qt, qgnomeplatform
-
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/nalhlvjv4xv7pdmxhpyp1hbmzsby2914-qgnomeplatform-0.4
-shrinking /nix/store/nalhlvjv4xv7pdmxhpyp1hbmzsby2914-qgnomeplatform-0.4/lib/qt-5.11/plugins/platformthemes/libqgnomeplatform.so
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/nalhlvjv4xv7pdmxhpyp1hbmzsby2914-qgnomeplatform-0.4/lib
-patching script interpreter paths in /nix/store/nalhlvjv4xv7pdmxhpyp1hbmzsby2914-qgnomeplatform-0.4
-checking for references to /build in /nix/store/nalhlvjv4xv7pdmxhpyp1hbmzsby2914-qgnomeplatform-0.4...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/rlg2k5w0r1nx4dqm5z834msdxg1m4g0q-adwaita-qt-1.0
-/nix/store/nalhlvjv4xv7pdmxhpyp1hbmzsby2914-qgnomeplatform-0.4
-```
+I added a commit that configures the initrd when not using U-Boot. I have had this in my local config for a long time, but I decided to add it to this PR because, AFAIK, it is not possible to boot directly from the RPi bootloader without this line. This seems to mean that either no one uses the RPi bootloader directly, or everyone has figured out the workaround and applied it to their own config.
