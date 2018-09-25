@@ -1,22 +1,37 @@
-From: "mroi" <mroi@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] podofo: fix library linkage on Darwin
-Date: Tue, 25 Sep 2018 08:21:27 +0000
-Message-ID: <47214.c424250381@nixpkgs.nixlore.dev>
-In-Reply-To: <47214@nixpkgs.nixlore.dev>
-References: <47214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Backport 18.09: ocamlPackages.cohttp: 1.0.2 -> 1.1.1
+Date: Tue, 25 Sep 2018 08:22:23 +0000
+Message-ID: <47311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47214#issuecomment-424250381
-X-GitHub-Login: mroi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47311
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fact is that the current `podofo` package from the Hydra cache does not work on my macOS (18A389). Running the tools fail with this message:
+(cherry picked from commit a3c820d79c60e64e19ffc2807ae5475f1107419e)
+Backport of #46906
 
-```
-dyld: Library not loaded: libpodofo.0.9.6.dylib
-  Referenced from: /nix/store/gakcb85280a3d42v6j6qvz1p75bj42h5-podofo-0.9.6/bin/podofobox
-  Reason: image not found
-Abort trap: 6
-```
+According to discussion in said PR, this is worthy of cherrying in.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47311
+base-commit: e2d0b3be8d54b4c7401e713039523f483644e854
