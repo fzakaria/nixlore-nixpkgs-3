@@ -1,32 +1,15 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] scipy: gfortran should be in nativeBuildInputs
-Date: Tue, 25 Sep 2018 18:04:29 +0000
-Message-ID: <47355.patch.84fc814982a3@nixpkgs.nixlore.dev>
-In-Reply-To: <47355@nixpkgs.nixlore.dev>
-References: <47355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eolie: 0.9.36 -> 0.9.37
+Date: Tue, 25 Sep 2018 18:04:41 +0000
+Message-ID: <47345.c424443953@nixpkgs.nixlore.dev>
+In-Reply-To: <47345@nixpkgs.nixlore.dev>
+References: <47345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47355/commits/84fc814982a3e35d74e292610d389d1a6aab549f
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47345#issuecomment-424443953
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scipy/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-index 140e8cc80b4d..5fdffedc6f27 100644
---- a/pkgs/development/python-modules/scipy/default.nix
-+++ b/pkgs/development/python-modules/scipy/default.nix
-@@ -10,7 +10,8 @@ buildPythonPackage rec {
-   };
- 
-   checkInputs = [ nose pytest ];
--  buildInputs = [ gfortran numpy.blas ];
-+  nativeBuildInputs = [ gfortran ];
-+  buildInputs = [ numpy.blas ];
-   propagatedBuildInputs = [ numpy ];
- 
-   # Remove tests because of broken wrapper
+@xeji  :ping_pong:
