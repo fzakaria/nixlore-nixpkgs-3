@@ -1,15 +1,16 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.28_=E2=86=92_3.30?=
-Date: Tue, 25 Sep 2018 17:06:40 +0000
-Message-ID: <45950.c424424573@nixpkgs.nixlore.dev>
-In-Reply-To: <45950@nixpkgs.nixlore.dev>
-References: <45950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/weechat: add module
+Date: Tue, 25 Sep 2018 19:02:05 +0000
+Message-ID: <45728.c424462613@nixpkgs.nixlore.dev>
+In-Reply-To: <45728@nixpkgs.nixlore.dev>
+References: <45728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45950#issuecomment-424424573
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45728#issuecomment-424462613
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream is releasing 3.30.1 today. In particular `libsoup` is at 2.64.1, in the news file they do note that meson isn't «official» yet so it might be good to switch back to the supported build system in the meantime as we're seeing some failures due to libsoup (eg. with `hardinfo`). Though I haven't tested if it fixes the issue yet.
+Hey! Thanks a lot for you interest in this module!
+Unfortunately I'll a bit busy in the next days, so please give me some time, then I'll have a deeper look at the issue, ok? :)
