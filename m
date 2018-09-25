@@ -1,31 +1,52 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] fixed a typo
-Date: Tue, 25 Sep 2018 01:11:17 +0000
-Message-ID: <47306.patch.f0b711951ff0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] added a test to ensure rsyslog is getting messages when appropriate
+Date: Tue, 25 Sep 2018 01:11:18 +0000
+Message-ID: <47306.patch.3f5933319c4b@nixpkgs.nixlore.dev>
 In-Reply-To: <47306@nixpkgs.nixlore.dev>
 References: <47306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47306/commits/f0b711951ff0d467d84180f9dcaa17159b86bd37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47306/commits/3f5933319c4b6009a017d991199ef5cf71ee2fc6
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/systemd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/rsyslogd.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 nixos/tests/rsyslogd.nix
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 011f3881c66b..4ae0d090b3ea 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -588,7 +588,7 @@ in
-     };
- 
-     services.journald.forwardToSyslog = mkOption {
--      default = (if config.services.rsyslog.enable || config.services.syslog-ng.enable then true else false);
-+      default = (if config.services.rsyslogd.enable || config.services.syslog-ng.enable then true else false);
-       type = types.bool;
-       description = ''
-         Whether to forward log messages to syslog.
+diff --git a/nixos/tests/rsyslogd.nix b/nixos/tests/rsyslogd.nix
+new file mode 100644
+index 000000000000..cb31370fec7a
+--- /dev/null
++++ b/nixos/tests/rsyslogd.nix
+@@ -0,0 +1,27 @@
++import ./make-test.nix ({ pkgs, lib, ... }:
++{
++  name = "rsyslogd";
++  meta.maintainers = [ lib.maintainers.aanderse ];
++
++  nodes = {
++    machine1 =
++      { config, pkgs, ... }:
++      { services.rsyslogd.enable = true;
++        services.journald.forwardToSyslog = false;
++      };
++
++    machine2 =
++      { config, pkgs, ... }:
++      { services.rsyslogd.enable = true;
++      };
++  };
++
++  # ensure rsyslogd is receiving messages from journald if and only if setup to do so
++  testScript = ''
++    $machine1->waitForUnit("default.target");
++    $machine1->fail("test -f /var/log/messages");
++
++    $machine2->waitForUnit("default.target");
++    $machine2->succeed("test -f /var/log/messages");
++  '';
++})
