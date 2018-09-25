@@ -1,39 +1,31 @@
-From: "Okina Matara" <okinan@chiru.no>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] dolphinEmuMaster: 2018-08-17 -> 2018-09-24
-Date: Tue, 25 Sep 2018 14:52:40 +0000
-Message-ID: <47335.patch.55d43d4e02da@nixpkgs.nixlore.dev>
-In-Reply-To: <47335@nixpkgs.nixlore.dev>
-References: <47335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpd: 2.4.34 -> 2.4.35
+Date: Tue, 25 Sep 2018 14:53:03 +0000
+Message-ID: <47328.c424376575@nixpkgs.nixlore.dev>
+In-Reply-To: <47328@nixpkgs.nixlore.dev>
+References: <47328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47335/commits/55d43d4e02da36017de741c1e6ecf70bb7caff24
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47328#issuecomment-424376575
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/dolphin-emu/master.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47328&attempt_id=65edff0d-85fa-4131-a6b7-79d7d1e2266e)
 
-diff --git a/pkgs/misc/emulators/dolphin-emu/master.nix b/pkgs/misc/emulators/dolphin-emu/master.nix
-index 05b75312646d..8717d9355d2b 100644
---- a/pkgs/misc/emulators/dolphin-emu/master.nix
-+++ b/pkgs/misc/emulators/dolphin-emu/master.nix
-@@ -20,13 +20,13 @@ let
-   };
- in stdenv.mkDerivation rec {
-   name = "dolphin-emu-${version}";
--  version = "2018-08-17";
-+  version = "2018-09-24";
- 
-   src = fetchFromGitHub {
-     owner = "dolphin-emu";
-     repo = "dolphin";
--    rev = "12a5fd80bde3c1f5557ea647ebb127d37e74040d";
--    sha256 = "0sk3jn5sm9fabs5bvwy75zw2szrb19qqwns2ypzqpgd4d5zjrs4x";
-+    rev = "97b1a9bb2a0c29f0f68963483156d5285e1fb1d5";
-+    sha256 = "0dwc4l7a7r1f65gh1rhxa854xsknrgp62rr3a0y67lk3xf5y38d7";
-   };
- 
-   enableParallelBuilding = true;
+Attempted: apacheHttpd
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/glx141kn3mg4kghfqz038syfb1i55a0f-apache-httpd-2.4.35-man
+gzipping man pages under /nix/store/glx141kn3mg4kghfqz038syfb1i55a0f-apache-httpd-2.4.35-man/share/man/
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/glx141kn3mg4kghfqz038syfb1i55a0f-apache-httpd-2.4.35-man
+checking for references to /build in /nix/store/glx141kn3mg4kghfqz038syfb1i55a0f-apache-httpd-2.4.35-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/k7lz1hg19v11hgrpcdw0r8yfw83fv7zs-apache-httpd-2.4.35-doc
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/k7lz1hg19v11hgrpcdw0r8yfw83fv7zs-apache-httpd-2.4.35-doc
+checking for references to /build in /nix/store/k7lz1hg19v11hgrpcdw0r8yfw83fv7zs-apache-httpd-2.4.35-doc...
+/nix/store/1kzjmjvjm4jk0icdywqp5zmvgz88f24s-apache-httpd-2.4.35
+```
