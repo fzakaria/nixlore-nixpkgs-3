@@ -1,15 +1,15 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "lo1tuma" <lo1tuma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] Update openssh to 7.8p1, disable DSA host keys in client-side config
-Date: Tue, 25 Sep 2018 09:07:11 +0000
-Message-ID: <47312.c424264013@nixpkgs.nixlore.dev>
-In-Reply-To: <47312@nixpkgs.nixlore.dev>
-References: <47312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-10_x: 10.9.0 -> 10.11.0
+Date: Tue, 25 Sep 2018 09:26:16 +0000
+Message-ID: <47107.c424270255@nixpkgs.nixlore.dev>
+In-Reply-To: <47107@nixpkgs.nixlore.dev>
+References: <47107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47312#issuecomment-424264013
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47107#issuecomment-424270255
+X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, the reason I put these two commits together: the DSA patch no longer cleanly applies with 7.8p1, and I decided I'd rather remove it instead of try to update it.
+`libuv` 1.23 is now in `master` so I think this PR could be rebased & reopened.
