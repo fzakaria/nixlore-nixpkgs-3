@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dylex" <dylex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eolie: 0.9.36 -> 0.9.37
-Date: Tue, 25 Sep 2018 18:00:32 +0000
-Message-ID: <47345.c424442471@nixpkgs.nixlore.dev>
-In-Reply-To: <47345@nixpkgs.nixlore.dev>
-References: <47345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.pkgs.cheroot: fix setup patch URL (fix #47320)
+Date: Tue, 25 Sep 2018 18:01:16 +0000
+Message-ID: <47354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47345#issuecomment-424442471
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47354
+X-GitHub-Login: dylex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47345&attempt_id=96bfa4a7-40fd-4e9b-8a98-349841550a17)
+Fix to specific patch revision rather than latest, as per #47320.
 
-Attempted: eolie
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-[2641/3019] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/UIProcess/Notifications/WebNotificationManagerProxy.cpp.o
-[2642/3019] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/Storage/ServiceWorkerClientFetch.cpp.o
-[2643/3019] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/Network/NetworkProcessConnection.cpp.o
-[2644/3019] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/UIProcess/WebPasteboardProxy.cpp.o
-[2645/3019] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/UIProcess/WebContextClient.cpp.o
-[2646/3019] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/Automation/WebAutomationSessionProxy.cpp.o
-[2647/3019] Building CXX object Source/WebKit/CMakeFiles/WebKit.dir/WebProcess/Network/WebSocketStream.cpp.o
-building of '/nix/store/ag8i6xmbh8rbsril8wskwvhr922bz9xg-webkitgtk-2.20.5.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/yicmzdc5ws80rrk1rfsy0fc8zjggbdwk-eolie-0.9.37.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/yicmzdc5ws80rrk1rfsy0fc8zjggbdwk-eolie-0.9.37.drv' failed
-```
+Patch source URL referred to latest revision, which was updated. Set to specific revision, matching current hash.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47354
+base-commit: 5a12a5bd5735b52e98f583d35ecb690902fa7c09
