@@ -1,50 +1,37 @@
-From: "bbarker" <bbarker@users.noreply.github.com>
+From: "kliu128" <kliu128@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updating plan9port
-Date: Tue, 25 Sep 2018 03:00:05 +0000
-Message-ID: <47067.c424191797@nixpkgs.nixlore.dev>
-In-Reply-To: <47067@nixpkgs.nixlore.dev>
-References: <47067@nixpkgs.nixlore.dev>
+Subject: Re: `ack` installs, but reports "use: command not found"
+Date: Tue, 25 Sep 2018 03:06:58 +0000
+Message-ID: <47302.c424192870@nixpkgs.nixlore.dev>
+In-Reply-To: <47302@nixpkgs.nixlore.dev>
+References: <47302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47067#issuecomment-424191797
-X-GitHub-Login: bbarker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47302#issuecomment-424192870
+X-GitHub-Login: kliu128
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@KoviRobi 
-
-I got quite a bit further with the commit I pushed, but ultimately it still fails:
+Seems to work for me on NixOS unstable.
 
 ```
->>> cd /tmp/nix-build-plan9port-2018-09-20.drv-0/plan9port-a82a8b6/src/cmd/rio; mk all
-9l -o o.rio client.o color.o cursor.o error.o event.o grab.o key.o main.o manage.o menu.o rio.o -L/nix/store/9xp35nsxrf959vnv2lf170xhfxn951b6-libXt-1.1.5-dev/include/lib/ -lXext -lX11
-/usr/bin/x86_64-linux-gnu-ld: cannot find -lXext
-/usr/bin/x86_64-linux-gnu-ld: cannot find -lX11
-collect2: error: ld returned 1 exit status
-mk: 9l -o o.rio ...  : exit status=exit(1)
-mk: for i in ...  : exit status=exit(1)
-mk: for i in ...  : exit status=exit(1)
+[nix-shell:~/Documents/zero]$ ack --help                                                                                                                    
+Usage: ack [OPTION]... PATTERN [FILES OR DIRECTORIES]                                                                                                       
+                                                                                                                                                            
+Search for PATTERN in each source file in the tree from the current                                                                                         
+directory on down.  If any files or directories are specified, then                                                                                         
+only those files and directories are checked.  ack may also search                                                                                          
+STDIN, but only if no file or directory arguments are specified,                                                                                            
+or if one of them is "-".                                                                                                                                   
+                                                                                                                                                            
+Default switches may be specified in ACK_OPTIONS environment variable or                                                                                    
+an .ackrc file. If you want no dependency on the environment, turn it                                                                                       
+off with --noenv.
 ```
-
-What helped was adding more of the libs to `LOCAL.config`, but, seems like that isn't being used in the above link command.
-
-As for gcc, I think that may just be a funny way it is reporting both gcc and OS together, since I have:
-
-```
-[nix-shell:acme]$ gcc --version
-gcc (GCC) 7.3.0
-Copyright (C) 2017 Free Software Foundation, Inc.
-This is free software; see the source for copying conditions.  There is NO
-warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
-
-[nix-shell:acme]$ which gcc
-/nix/store/iw94llkj05wgaz268mlzvgx8jkbi1ss0-gcc-wrapper-7.3.0/bin/gcc
-```
-
-Also, may have found another issue that may warrant opening a separate issue to track if you can confirm; I can't seem to get `ssam` to work at all; always get this error:
-
-```
-$ echo "foo" | 9 ssam 's/foo/bar/'
-rc (/nix/store/7wq4afwhl5fd8ghfigv8qxsbd5widhpv-plan9port-2016-04-18/plan9/bin/rc): null list in concatenation
-```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.0-rc4, NixOS, 19.03.git.77f3f43 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.2`
+ - channels(root): `""`
+ - nixpkgs: `/etc/nixos/nixpkgs`
