@@ -1,15 +1,15 @@
-From: "tarigo" <tarigo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] protobuf: 3.5.1.1 -> 3.6.1, grpc: 1.10.1 -> 1.15.0
-Date: Tue, 25 Sep 2018 08:40:21 +0000
-Message-ID: <47184.closed.1537864821@nixpkgs.nixlore.dev>
-In-Reply-To: <47184@nixpkgs.nixlore.dev>
-References: <47184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: Remove pkg/obj directory from the build outputs.
+Date: Tue, 25 Sep 2018 08:46:36 +0000
+Message-ID: <47260.merged.1537865196@nixpkgs.nixlore.dev>
+In-Reply-To: <47260@nixpkgs.nixlore.dev>
+References: <47260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47184
-X-GitHub-Login: tarigo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47260
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 4335a9279e684101c78bdbe6ad52cbf7fd5b1496.
