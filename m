@@ -1,31 +1,207 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golden-cheetah: add desktop item and icon
-Date: Wed, 26 Sep 2018 21:54:22 +0000
-Message-ID: <47409.c424882557@nixpkgs.nixlore.dev>
-In-Reply-To: <47409@nixpkgs.nixlore.dev>
-References: <47409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Multi-Layered Docker Images
+Date: Wed, 26 Sep 2018 21:59:39 +0000
+Message-ID: <47411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47409#issuecomment-424882557
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47411
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47409&attempt_id=0584e54b-8c49-4f0f-9ac7-b6aa2772db69)
+Create a many-layered Docker Image.
 
-Attempted: golden-cheetah
+Implements much less than buildImage:
 
-Partial log (click to expand)
-```
-g++ -c -pipe -Wno-unused-variable -O2 -Wall -W -D_REENTRANT -fPIC -DGC_VIDEO_NONE -DQXT_STATIC -DGC_HAVE_SOAP -DGC_HAVE_KQOAUTH -DQT_NO_DEBUG -DQT_SVG_LIB -DQT_WEBKITWIDGETS_LIB -DQT_MULTIMEDIAWIDGETS_LIB -DQT_WIDGETS_LIB -DQT_WEBKIT_LIB -DQT_MULTIMEDIA_LIB -DQT_GUI_LIB -DQT_XML_LIB -DQT_SQL_LIB -DQT_NETWORK_LIB -DQT_CONCURRENT_LIB -DQT_SERIALPORT_LIB -DQT_BLUETOOTH_LIB -DQT_CORE_LIB -I. -IANT -ITrain -IFileIO -ICloud -ICharts -IMetrics -IGui -ICore -IR -I../qwt/src -I../qxt/src -I../qtsolutions/json -I../qtsolutions/qwtcurve -I../qtsolutions/soap -I../kqoauth -I/nix/store/4hwiyw2zfdb3aaqvq6djv0gha2g8kidj-qtsvg-5.6.3-dev/include -I/nix/store/4hwiyw2zfdb3aaqvq6djv0gha2g8kidj-qtsvg-5.6.3-dev/include/QtSvg -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include/QtWebKitWidgets -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include/QtMultimediaWidgets -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtWidgets -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include/QtWebKit -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include/QtMultimedia -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtGui -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtXml -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtSql -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtNetwork -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtConcurrent -I/nix/store/9560wmjkg0lljys68n4sxzvfjilgh4qr-qtserialport-5.6.3-dev/include -I/nix/store/9560wmjkg0lljys68n4sxzvfjilgh4qr-qtserialport-5.6.3-dev/include/QtSerialPort -I/nix/store/7v52ywqvam0zyrw854q5rzzppx1payl8-qtconnectivity-5.6.3-dev/include -I/nix/store/7v52ywqvam0zyrw854q5rzzppx1payl8-qtconnectivity-5.6.3-dev/include/QtBluetooth -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtCore -I. -I/nix/store/58x57p558inkagc41j7ray21pha1wnjn-libGL-1.0.0-dev/include -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/mkspecs/linux-g++ -o DownloadRideDialog.o Gui/DownloadRideDialog.cpp
-g++ -c -pipe -Wno-unused-variable -O2 -Wall -W -D_REENTRANT -fPIC -DGC_VIDEO_NONE -DQXT_STATIC -DGC_HAVE_SOAP -DGC_HAVE_KQOAUTH -DQT_NO_DEBUG -DQT_SVG_LIB -DQT_WEBKITWIDGETS_LIB -DQT_MULTIMEDIAWIDGETS_LIB -DQT_WIDGETS_LIB -DQT_WEBKIT_LIB -DQT_MULTIMEDIA_LIB -DQT_GUI_LIB -DQT_XML_LIB -DQT_SQL_LIB -DQT_NETWORK_LIB -DQT_CONCURRENT_LIB -DQT_SERIALPORT_LIB -DQT_BLUETOOTH_LIB -DQT_CORE_LIB -I. -IANT -ITrain -IFileIO -ICloud -ICharts -IMetrics -IGui -ICore -IR -I../qwt/src -I../qxt/src -I../qtsolutions/json -I../qtsolutions/qwtcurve -I../qtsolutions/soap -I../kqoauth -I/nix/store/4hwiyw2zfdb3aaqvq6djv0gha2g8kidj-qtsvg-5.6.3-dev/include -I/nix/store/4hwiyw2zfdb3aaqvq6djv0gha2g8kidj-qtsvg-5.6.3-dev/include/QtSvg -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include/QtWebKitWidgets -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include/QtMultimediaWidgets -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtWidgets -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include/QtWebKit -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include/QtMultimedia -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtGui -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtXml -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtSql -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtNetwork -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtConcurrent -I/nix/store/9560wmjkg0lljys68n4sxzvfjilgh4qr-qtserialport-5.6.3-dev/include -I/nix/store/9560wmjkg0lljys68n4sxzvfjilgh4qr-qtserialport-5.6.3-dev/include/QtSerialPort -I/nix/store/7v52ywqvam0zyrw854q5rzzppx1payl8-qtconnectivity-5.6.3-dev/include -I/nix/store/7v52ywqvam0zyrw854q5rzzppx1payl8-qtconnectivity-5.6.3-dev/include/QtBluetooth -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtCore -I. -I/nix/store/58x57p558inkagc41j7ray21pha1wnjn-libGL-1.0.0-dev/include -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/mkspecs/linux-g++ -o ManualRideDialog.o Gui/ManualRideDialog.cpp
-g++ -c -pipe -Wno-unused-variable -O2 -Wall -W -D_REENTRANT -fPIC -DGC_VIDEO_NONE -DQXT_STATIC -DGC_HAVE_SOAP -DGC_HAVE_KQOAUTH -DQT_NO_DEBUG -DQT_SVG_LIB -DQT_WEBKITWIDGETS_LIB -DQT_MULTIMEDIAWIDGETS_LIB -DQT_WIDGETS_LIB -DQT_WEBKIT_LIB -DQT_MULTIMEDIA_LIB -DQT_GUI_LIB -DQT_XML_LIB -DQT_SQL_LIB -DQT_NETWORK_LIB -DQT_CONCURRENT_LIB -DQT_SERIALPORT_LIB -DQT_BLUETOOTH_LIB -DQT_CORE_LIB -I. -IANT -ITrain -IFileIO -ICloud -ICharts -IMetrics -IGui -ICore -IR -I../qwt/src -I../qxt/src -I../qtsolutions/json -I../qtsolutions/qwtcurve -I../qtsolutions/soap -I../kqoauth -I/nix/store/4hwiyw2zfdb3aaqvq6djv0gha2g8kidj-qtsvg-5.6.3-dev/include -I/nix/store/4hwiyw2zfdb3aaqvq6djv0gha2g8kidj-qtsvg-5.6.3-dev/include/QtSvg -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include/QtWebKitWidgets -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include/QtMultimediaWidgets -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtWidgets -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include/QtWebKit -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include/QtMultimedia -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtGui -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtXml -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtSql -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtNetwork -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtConcurrent -I/nix/store/9560wmjkg0lljys68n4sxzvfjilgh4qr-qtserialport-5.6.3-dev/include -I/nix/store/9560wmjkg0lljys68n4sxzvfjilgh4qr-qtserialport-5.6.3-dev/include/QtSerialPort -I/nix/store/7v52ywqvam0zyrw854q5rzzppx1payl8-qtconnectivity-5.6.3-dev/include -I/nix/store/7v52ywqvam0zyrw854q5rzzppx1payl8-qtconnectivity-5.6.3-dev/include/QtBluetooth -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtCore -I. -I/nix/store/58x57p558inkagc41j7ray21pha1wnjn-libGL-1.0.0-dev/include -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/mkspecs/linux-g++ -o EditUserMetricDialog.o Gui/EditUserMetricDialog.cpp
-g++ -c -pipe -Wno-unused-variable -O2 -Wall -W -D_REENTRANT -fPIC -DGC_VIDEO_NONE -DQXT_STATIC -DGC_HAVE_SOAP -DGC_HAVE_KQOAUTH -DQT_NO_DEBUG -DQT_SVG_LIB -DQT_WEBKITWIDGETS_LIB -DQT_MULTIMEDIAWIDGETS_LIB -DQT_WIDGETS_LIB -DQT_WEBKIT_LIB -DQT_MULTIMEDIA_LIB -DQT_GUI_LIB -DQT_XML_LIB -DQT_SQL_LIB -DQT_NETWORK_LIB -DQT_CONCURRENT_LIB -DQT_SERIALPORT_LIB -DQT_BLUETOOTH_LIB -DQT_CORE_LIB -I. -IANT -ITrain -IFileIO -ICloud -ICharts -IMetrics -IGui -ICore -IR -I../qwt/src -I../qxt/src -I../qtsolutions/json -I../qtsolutions/qwtcurve -I../qtsolutions/soap -I../kqoauth -I/nix/store/4hwiyw2zfdb3aaqvq6djv0gha2g8kidj-qtsvg-5.6.3-dev/include -I/nix/store/4hwiyw2zfdb3aaqvq6djv0gha2g8kidj-qtsvg-5.6.3-dev/include/QtSvg -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include/QtWebKitWidgets -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include/QtMultimediaWidgets -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtWidgets -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include/QtWebKit -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include/QtMultimedia -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtGui -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtXml -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtSql -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtNetwork -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtConcurrent -I/nix/store/9560wmjkg0lljys68n4sxzvfjilgh4qr-qtserialport-5.6.3-dev/include -I/nix/store/9560wmjkg0lljys68n4sxzvfjilgh4qr-qtserialport-5.6.3-dev/include/QtSerialPort -I/nix/store/7v52ywqvam0zyrw854q5rzzppx1payl8-qtconnectivity-5.6.3-dev/include -I/nix/store/7v52ywqvam0zyrw854q5rzzppx1payl8-qtconnectivity-5.6.3-dev/include/QtBluetooth -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtCore -I. -I/nix/store/58x57p558inkagc41j7ray21pha1wnjn-libGL-1.0.0-dev/include -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/mkspecs/linux-g++ -o MergeActivityWizard.o Gui/MergeActivityWizard.cpp
-g++ -c -pipe -Wno-unused-variable -O2 -Wall -W -D_REENTRANT -fPIC -DGC_VIDEO_NONE -DQXT_STATIC -DGC_HAVE_SOAP -DGC_HAVE_KQOAUTH -DQT_NO_DEBUG -DQT_SVG_LIB -DQT_WEBKITWIDGETS_LIB -DQT_MULTIMEDIAWIDGETS_LIB -DQT_WIDGETS_LIB -DQT_WEBKIT_LIB -DQT_MULTIMEDIA_LIB -DQT_GUI_LIB -DQT_XML_LIB -DQT_SQL_LIB -DQT_NETWORK_LIB -DQT_CONCURRENT_LIB -DQT_SERIALPORT_LIB -DQT_BLUETOOTH_LIB -DQT_CORE_LIB -I. -IANT -ITrain -IFileIO -ICloud -ICharts -IMetrics -IGui -ICore -IR -I../qwt/src -I../qxt/src -I../qtsolutions/json -I../qtsolutions/qwtcurve -I../qtsolutions/soap -I../kqoauth -I/nix/store/4hwiyw2zfdb3aaqvq6djv0gha2g8kidj-qtsvg-5.6.3-dev/include -I/nix/store/4hwiyw2zfdb3aaqvq6djv0gha2g8kidj-qtsvg-5.6.3-dev/include/QtSvg -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include/QtWebKitWidgets -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include/QtMultimediaWidgets -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtWidgets -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include/QtWebKit -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include/QtMultimedia -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtGui -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtXml -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtSql -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtNetwork -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtConcurrent -I/nix/store/9560wmjkg0lljys68n4sxzvfjilgh4qr-qtserialport-5.6.3-dev/include -I/nix/store/9560wmjkg0lljys68n4sxzvfjilgh4qr-qtserialport-5.6.3-dev/include/QtSerialPort -I/nix/store/7v52ywqvam0zyrw854q5rzzppx1payl8-qtconnectivity-5.6.3-dev/include -I/nix/store/7v52ywqvam0zyrw854q5rzzppx1payl8-qtconnectivity-5.6.3-dev/include/QtBluetooth -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtCore -I. -I/nix/store/58x57p558inkagc41j7ray21pha1wnjn-libGL-1.0.0-dev/include -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/mkspecs/linux-g++ -o RideImportWizard.o Gui/RideImportWizard.cpp
-g++ -c -pipe -Wno-unused-variable -O2 -Wall -W -D_REENTRANT -fPIC -DGC_VIDEO_NONE -DQXT_STATIC -DGC_HAVE_SOAP -DGC_HAVE_KQOAUTH -DQT_NO_DEBUG -DQT_SVG_LIB -DQT_WEBKITWIDGETS_LIB -DQT_MULTIMEDIAWIDGETS_LIB -DQT_WIDGETS_LIB -DQT_WEBKIT_LIB -DQT_MULTIMEDIA_LIB -DQT_GUI_LIB -DQT_XML_LIB -DQT_SQL_LIB -DQT_NETWORK_LIB -DQT_CONCURRENT_LIB -DQT_SERIALPORT_LIB -DQT_BLUETOOTH_LIB -DQT_CORE_LIB -I. -IANT -ITrain -IFileIO -ICloud -ICharts -IMetrics -IGui -ICore -IR -I../qwt/src -I../qxt/src -I../qtsolutions/json -I../qtsolutions/qwtcurve -I../qtsolutions/soap -I../kqoauth -I/nix/store/4hwiyw2zfdb3aaqvq6djv0gha2g8kidj-qtsvg-5.6.3-dev/include -I/nix/store/4hwiyw2zfdb3aaqvq6djv0gha2g8kidj-qtsvg-5.6.3-dev/include/QtSvg -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include/QtWebKitWidgets -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include/QtMultimediaWidgets -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtWidgets -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include/QtWebKit -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include/QtMultimedia -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtGui -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtXml -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtSql -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtNetwork -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtConcurrent -I/nix/store/9560wmjkg0lljys68n4sxzvfjilgh4qr-qtserialport-5.6.3-dev/include -I/nix/store/9560wmjkg0lljys68n4sxzvfjilgh4qr-qtserialport-5.6.3-dev/include/QtSerialPort -I/nix/store/7v52ywqvam0zyrw854q5rzzppx1payl8-qtconnectivity-5.6.3-dev/include -I/nix/store/7v52ywqvam0zyrw854q5rzzppx1payl8-qtconnectivity-5.6.3-dev/include/QtBluetooth -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtCore -I. -I/nix/store/58x57p558inkagc41j7ray21pha1wnjn-libGL-1.0.0-dev/include -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/mkspecs/linux-g++ -o SplitActivityWizard.o Gui/SplitActivityWizard.cpp
-g++ -c -pipe -Wno-unused-variable -O2 -Wall -W -D_REENTRANT -fPIC -DGC_VIDEO_NONE -DQXT_STATIC -DGC_HAVE_SOAP -DGC_HAVE_KQOAUTH -DQT_NO_DEBUG -DQT_SVG_LIB -DQT_WEBKITWIDGETS_LIB -DQT_MULTIMEDIAWIDGETS_LIB -DQT_WIDGETS_LIB -DQT_WEBKIT_LIB -DQT_MULTIMEDIA_LIB -DQT_GUI_LIB -DQT_XML_LIB -DQT_SQL_LIB -DQT_NETWORK_LIB -DQT_CONCURRENT_LIB -DQT_SERIALPORT_LIB -DQT_BLUETOOTH_LIB -DQT_CORE_LIB -I. -IANT -ITrain -IFileIO -ICloud -ICharts -IMetrics -IGui -ICore -IR -I../qwt/src -I../qxt/src -I../qtsolutions/json -I../qtsolutions/qwtcurve -I../qtsolutions/soap -I../kqoauth -I/nix/store/4hwiyw2zfdb3aaqvq6djv0gha2g8kidj-qtsvg-5.6.3-dev/include -I/nix/store/4hwiyw2zfdb3aaqvq6djv0gha2g8kidj-qtsvg-5.6.3-dev/include/QtSvg -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include/QtWebKitWidgets -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include/QtMultimediaWidgets -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtWidgets -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include/QtWebKit -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include/QtMultimedia -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtGui -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtXml -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtSql -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtNetwork -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtConcurrent -I/nix/store/9560wmjkg0lljys68n4sxzvfjilgh4qr-qtserialport-5.6.3-dev/include -I/nix/store/9560wmjkg0lljys68n4sxzvfjilgh4qr-qtserialport-5.6.3-dev/include/QtSerialPort -I/nix/store/7v52ywqvam0zyrw854q5rzzppx1payl8-qtconnectivity-5.6.3-dev/include -I/nix/store/7v52ywqvam0zyrw854q5rzzppx1payl8-qtconnectivity-5.6.3-dev/include/QtBluetooth -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtCore -I. -I/nix/store/58x57p558inkagc41j7ray21pha1wnjn-libGL-1.0.0-dev/include -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/mkspecs/linux-g++ -o SolverDisplay.o Gui/SolverDisplay.cpp
-g++ -c -pipe -Wno-unused-variable -O2 -Wall -W -D_REENTRANT -fPIC -DGC_VIDEO_NONE -DQXT_STATIC -DGC_HAVE_SOAP -DGC_HAVE_KQOAUTH -DQT_NO_DEBUG -DQT_SVG_LIB -DQT_WEBKITWIDGETS_LIB -DQT_MULTIMEDIAWIDGETS_LIB -DQT_WIDGETS_LIB -DQT_WEBKIT_LIB -DQT_MULTIMEDIA_LIB -DQT_GUI_LIB -DQT_XML_LIB -DQT_SQL_LIB -DQT_NETWORK_LIB -DQT_CONCURRENT_LIB -DQT_SERIALPORT_LIB -DQT_BLUETOOTH_LIB -DQT_CORE_LIB -I. -IANT -ITrain -IFileIO -ICloud -ICharts -IMetrics -IGui -ICore -IR -I../qwt/src -I../qxt/src -I../qtsolutions/json -I../qtsolutions/qwtcurve -I../qtsolutions/soap -I../kqoauth -I/nix/store/4hwiyw2zfdb3aaqvq6djv0gha2g8kidj-qtsvg-5.6.3-dev/include -I/nix/store/4hwiyw2zfdb3aaqvq6djv0gha2g8kidj-qtsvg-5.6.3-dev/include/QtSvg -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include/QtWebKitWidgets -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include/QtMultimediaWidgets -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtWidgets -I/nix/store/yyw67jdvnr6b8iwjijwcii2ch2hnlqka-qtwebkit-5.6.3-dev/include/QtWebKit -I/nix/store/hb9d675bi8cmflfpyrabbh2s00ql40wc-qtmultimedia-5.6.3-dev/include/QtMultimedia -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtGui -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtXml -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtSql -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtNetwork -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtConcurrent -I/nix/store/9560wmjkg0lljys68n4sxzvfjilgh4qr-qtserialport-5.6.3-dev/include -I/nix/store/9560wmjkg0lljys68n4sxzvfjilgh4qr-qtserialport-5.6.3-dev/include/QtSerialPort -I/nix/store/7v52ywqvam0zyrw854q5rzzppx1payl8-qtconnectivity-5.6.3-dev/include -I/nix/store/7v52ywqvam0zyrw854q5rzzppx1payl8-qtconnectivity-5.6.3-dev/include/QtBluetooth -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/include/QtCore -I. -I/nix/store/58x57p558inkagc41j7ray21pha1wnjn-libGL-1.0.0-dev/include -I/nix/store/kx01g7qs5pkfwqsz5wr7wg7h9xwahmcm-qtbase-5.6.3-dev/mkspecs/linux-g++ -o aBikeScore.o Metrics/aBikeScore.cpp
-building of '/nix/store/j6g7426r8km1w1mj7wj2mbnyabq93gy8-golden-cheetah-3.4.drv' timed out after 3600 seconds
-error: build of '/nix/store/j6g7426r8km1w1mj7wj2mbnyabq93gy8-golden-cheetah-3.4.drv' failed
-```
+ - Doesn't support specific uids/gids
+ - Doesn't support runninng commands after building
+ - Doesn't require qemu
+ - Doesn't create mutable copies of the files in the path
+ - Doesn't support parent images
+
+If you want those feature, I recommend using buildImage.
+
+Notably, it does support:
+
+ - Caching low level, common paths based on a graph traversial
+   algorithm, see later in this description.
+ - Configurable number of layers. If you're not using AUFS or not
+   extending the image, you can specify a larger number of layers at
+   build time:
+
+       pkgs.dockerTools.buildLayeredImage {
+         name = "hello";
+         maxLayers = 128;
+         config.Cmd = [ "${pkgs.gitFull}/bin/git" ];
+       };
+
+ - Parallelized creation of the layers, improving build speed.
+ - The contents of the image includes the closure of the configuration,
+   so you don't have to specify paths in contents and config.
+
+   With buildImage, paths referred to by the config were not included
+   automatically in the image. Thus, if you wanted to call Git, you
+   had to specify it twice:
+
+       pkgs.dockerTools.buildImage {
+         name = "hello";
+         contents = [ pkgs.gitFull ];
+         config.Cmd = [ "${pkgs.gitFull}/bin/git" ];
+       };
+
+   buildLayeredImage on the other hand includes the runtime closure of
+   the config when calculating the contents of the image:
+
+       pkgs.dockerTools.buildImage {
+         name = "hello";
+         config.Cmd = [ "${pkgs.gitFull}/bin/git" ];
+       };
+
+## Minor Problems
+
+ - If any of the store paths change, every layer will be rebuilt in
+   the nix-build. However, beacuse the layers are bit-for-bit
+   reproducable, when these images are loaded in to Docker they will
+   match existing layers and not be imported or uploaded twice.
+
+## Common Questions
+
+ - Aren't Docker layers ordered?
+
+   No. People who have used a Dockerfile before assume Docker's
+   Layers are inherently ordered. However, this is not true -- Docker
+   layers are content-addressable and are not explicitly layered until
+   they are composed in to an Image.
+
+ - What happens if I have more than maxLayers of store paths?
+
+   The first (maxLayers-2) most "popular" paths will have their own
+   individual layers, then layer #(maxLayers-1) will contain all the
+   remaining "unpopular" paths, and finally layer #(maxLayers) will
+   contain the Image configuration.
+
+# Popularity Contest Algorithm
+
+Using a simple algorithm, convert the references to a path in to a
+sorted list of dependent paths based on how often they're referenced
+and how deep in the tree they live. Equally-"popular" paths are then
+sorted by name.
+
+The existing writeReferencesToFile prints the paths in a simple
+ascii-based sorting of the paths.
+
+Sorting the paths by graph improves the chances that the difference
+between two builds appear near the end of the list, instead of near
+the beginning. This makes a difference for Nix builds which export a
+closure for another program to consume, if that program implements its
+own level of binary diffing.
+
+For an example, Docker Images. If each store path is a separate layer
+then Docker Images can be very efficiently transfered between systems,
+and we get very good cache reuse between images built with the same
+version of Nixpkgs. However, since Docker only reliably supports a
+small number of layers (42) it is important to pick the individual
+layers carefully. By storing very popular store paths in the first 40
+layers, we improve the chances that the next Docker image will share
+many of those layers.*
+
+Given the dependency tree:
+
+    A - B - C - D -\
+     \   \   \      \
+      \   \   \      \
+       \   \ - E ---- F
+        \- G
+
+Nodes which have multiple references are duplicated:
+
+    A - B - C - D - F
+     \   \   \
+      \   \   \- E - F
+       \   \
+        \   \- E - F
+         \
+          \- G
+
+Each leaf node is now replaced by a counter defaulted to 1:
+
+    A - B - C - D - (F:1)
+     \   \   \
+      \   \   \- E - (F:1)
+       \   \
+        \   \- E - (F:1)
+         \
+          \- (G:1)
+
+Then each leaf counter is merged with its parent node, replacing the
+parent node with a counter of 1, and each existing counter being
+incremented by 1. That is to say `- D - (F:1)` becomes `- (D:1, F:2)`:
+
+    A - B - C - (D:1, F:2)
+     \   \   \
+      \   \   \- (E:1, F:2)
+       \   \
+        \   \- (E:1, F:2)
+         \
+          \- (G:1)
+
+Then each leaf counter is merged with its parent node again, merging
+any counters, then incrementing each:
+
+    A - B - (C:1, D:2, E:2, F:5)
+     \   \
+      \   \- (E:1, F:2)
+       \
+        \- (G:1)
+
+And again:
+
+    A - (B:1, C:2, D:3, E:4, F:8)
+     \
+      \- (G:1)
+
+And again:
+
+    (A:1, B:2, C:3, D:4, E:5, F:9, G:2)
+
+and then paths have the following "popularity":
+
+    A     1
+    B     2
+    C     3
+    D     4
+    E     5
+    F     9
+    G     2
+
+and the popularity contest would result in the paths being printed as:
+
+    F
+    E
+    D
+    C
+    B
+    G
+    A
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+This PR was written while working for Target.
+
+cc @adelbertc @shlevy @stew
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47411
+base-commit: 26ce2652584b46adac8704d67e04984069fdc799
