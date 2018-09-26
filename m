@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] abi-compliance-checker: init at 2.3
-Date: Wed, 26 Sep 2018 20:36:57 +0000
-Message-ID: <47408.c424861059@nixpkgs.nixlore.dev>
-In-Reply-To: <47408@nixpkgs.nixlore.dev>
-References: <47408@nixpkgs.nixlore.dev>
+Subject: Re: DEs probably shouldn't link `/share`
+Date: Wed, 26 Sep 2018 20:36:58 +0000
+Message-ID: <47173.c424861061@nixpkgs.nixlore.dev>
+In-Reply-To: <47173@nixpkgs.nixlore.dev>
+References: <47173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47408#issuecomment-424861059
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47173#issuecomment-424861061
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47408&attempt_id=065f6af6-d0bc-4012-b790-e06c0f9c37f0)
+> I think packages should only link paths if they expect contributions from other packages at runtime, otherwise they shouldn't.
 
-Attempted: abi-compliance-checker, abi-dumper, vtable-dumper
+Indeed – packages should be able to load their own data from the prefix that was set during compilation. Only packages that need to be loaded by many other apps should be linked to system path. It might be fine to use global plug-in directory for packages that support plug-ins **temporarily**, but eventually, they should be ported to a wrapper with `symlinkJoin` like e.g. deadbeef.
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/bp8g6pzv3kafbvv3h6ma04dmc29dgmsd-abi-compliance-checker-2.3
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/bp8g6pzv3kafbvv3h6ma04dmc29dgmsd-abi-compliance-checker-2.3/bin
-patching script interpreter paths in /nix/store/bp8g6pzv3kafbvv3h6ma04dmc29dgmsd-abi-compliance-checker-2.3
-/nix/store/bp8g6pzv3kafbvv3h6ma04dmc29dgmsd-abi-compliance-checker-2.3/bin/abi-compliance-checker: interpreter directive changed from "/usr/bin/perl" to "/nix/store/kdbzhdzm43r58smfx29x3233dagihxp5-perl-5.28.0/bin/perl"
-checking for references to /build in /nix/store/bp8g6pzv3kafbvv3h6ma04dmc29dgmsd-abi-compliance-checker-2.3...
-/nix/store/bp8g6pzv3kafbvv3h6ma04dmc29dgmsd-abi-compliance-checker-2.3
-/nix/store/ibsbv4v0apjwhdcb8a0xsx9q5z4kgy14-abi-dumper-1.1
-/nix/store/l2axf7amp6c87ry4gvg426cpb4244sbw-vtable-dumper-1.2
-```
+> We should probably have a more general `AppStream` module than just `metainfo`, there is also stuff that goes in `app-info` and some other places.
+
+Yes, the AppStream specification has a legacy path that would need to be supported as well.
+
+> I think we also want a gtk module, and maybe something for gsettings-schemas?
+
+Those are not a Freedesktop standard but, you are right, we might want to support them. Though on the latter, I keep alternating between accepting that schemas were designed to be global data, and my hate of global state and wanting to eliminate it.
+
+Also, this issue seems to be missing a link to the original freedesktop module: https://github.com/NixOS/nixpkgs/pull/45058
