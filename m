@@ -1,29 +1,16 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "akamaus" <akamaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Cannot build pytorch
-Date: Wed, 26 Sep 2018 14:55:56 +0000
-Message-ID: <46032.c424747128@nixpkgs.nixlore.dev>
+Date: Wed, 26 Sep 2018 16:27:16 +0000
+Message-ID: <46032.c424782112@nixpkgs.nixlore.dev>
 In-Reply-To: <46032@nixpkgs.nixlore.dev>
 References: <46032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46032#issuecomment-424747128
-X-GitHub-Login: jyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46032#issuecomment-424782112
+X-GitHub-Login: akamaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-@akamaus It works!
-
-```
-LD_PRELOAD=/lib64/libcuda.so.1:/lib64/libnvidia-fatbinaryloader.so.390.67 python
-Python 3.6.6 (default, Jun 27 2018, 05:47:41) 
-[GCC 7.3.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> import torch
->>> 
-```
-
-I am quite aware of the version mismatch problem --- I've been maintainer of the TF package for many months. I don't think that there is any way around it though, since the driver is loaded in the kernel. (But perhaps you'll surprise me again...)
-
-To wrap up: I am ready to close this issue. It would be nice to document all this somewhere in nixpkgs manual though.
+@jyp 
+from one side I have a feeling of incompleteness. From another side looks like it's a result of ideological conflict between user-space isolation provided by Nix and singleton nature of a kernel. So proper resolution is probably out of the scope of any particular cuda-using package. Seems to me libcuda is similar to glibc in it's role and should be tackled in a similar way. So, let's close this.
