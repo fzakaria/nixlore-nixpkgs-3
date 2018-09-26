@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paxctl: Fix darwin and cross without mass-rebuild for 18.09
-Date: Wed, 26 Sep 2018 19:03:38 +0000
-Message-ID: <47401.c424833255@nixpkgs.nixlore.dev>
-In-Reply-To: <47401@nixpkgs.nixlore.dev>
-References: <47401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nheko: 0.6.0 -> 0.6.1
+Date: Wed, 26 Sep 2018 19:03:40 +0000
+Message-ID: <47402.c424833262@nixpkgs.nixlore.dev>
+In-Reply-To: <47402@nixpkgs.nixlore.dev>
+References: <47402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47401#issuecomment-424833255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47402#issuecomment-424833262
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47401&attempt_id=71e27af6-15db-43a5-8e73-28f45d3d1327)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47402&attempt_id=382d3e35-a016-4c94-a7aa-3b6f9030a459)
 
-Attempted: paxctl
+Attempted: nheko
 
 Partial log (click to expand)
 ```
-/nix/store/5mkmmv570vcd316zyrl2gjx9fx7diamx-paxctl-0.9
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/a6b8xfas7vq32kdryjhphj7w5cl1i36m-nheko-0.6.1
+shrinking /nix/store/a6b8xfas7vq32kdryjhphj7w5cl1i36m-nheko-0.6.1/bin/nheko
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/a6b8xfas7vq32kdryjhphj7w5cl1i36m-nheko-0.6.1/bin
+patching script interpreter paths in /nix/store/a6b8xfas7vq32kdryjhphj7w5cl1i36m-nheko-0.6.1
+checking for references to /build in /nix/store/a6b8xfas7vq32kdryjhphj7w5cl1i36m-nheko-0.6.1...
+postPatchMkspecs
+/nix/store/a6b8xfas7vq32kdryjhphj7w5cl1i36m-nheko-0.6.1
 ```
