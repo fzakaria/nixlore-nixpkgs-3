@@ -1,31 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rsyslogd & syslog-nd: fix broken module
-Date: Wed, 26 Sep 2018 12:42:40 +0000
-Message-ID: <47306.rc220544101@nixpkgs.nixlore.dev>
-In-Reply-To: <47306.rc220103362@nixpkgs.nixlore.dev>
-References: <47306@nixpkgs.nixlore.dev> <47306.rc220103362@nixpkgs.nixlore.dev>
+Subject: Re: DEs probably shouldn't link `/share`
+Date: Wed, 26 Sep 2018 12:45:46 +0000
+Message-ID: <47173.c424701629@nixpkgs.nixlore.dev>
+In-Reply-To: <47173@nixpkgs.nixlore.dev>
+References: <47173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47306#discussion_r220544101
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47173#issuecomment-424701629
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/rsyslogd.nix b/nixos/tests/rsyslogd.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +      { services.rsyslogd.enable = true;
-> +        services.journald.forwardToSyslog = false;
-> +      };
-> +
-> +    machine2 =
-> +      { config, pkgs, ... }:
-> +      { services.rsyslogd.enable = true;
-> +      };
-
-Take elasticsearch as an example:
-
-```console
-$ nix-build nixos/tests/elk.nix -A ELK-5
-```
+Ideally, packages should not rely on global state. If they do, fix should be attempted first. See deadbeef, for an example how to how to use plug-ins without global state.
