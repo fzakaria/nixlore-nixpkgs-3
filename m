@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DEs probably shouldn't link `/share`
-Date: Wed, 26 Sep 2018 12:41:47 +0000
-Message-ID: <47173.c424700445@nixpkgs.nixlore.dev>
-In-Reply-To: <47173@nixpkgs.nixlore.dev>
-References: <47173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ISO/OVA closure size reductions
+Date: Wed, 26 Sep 2018 12:42:20 +0000
+Message-ID: <47296.c424700601@nixpkgs.nixlore.dev>
+In-Reply-To: <47296@nixpkgs.nixlore.dev>
+References: <47296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47173#issuecomment-424700445
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47296#issuecomment-424700601
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As an i3 user, I support the initiative. How to proceed then ?  should we move ` environment.pathsToLink = [ "/share" ];` to the modules. Can't it be a problem for packages without a module ?
+Right.  Hydra shows the OVA size did go down by roughly 25 MiB.
