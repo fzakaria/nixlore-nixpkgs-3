@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bibutils: 6.6 -> 6.7
-Date: Wed, 26 Sep 2018 08:21:34 +0000
-Message-ID: <47326.merged.1537950094@nixpkgs.nixlore.dev>
-In-Reply-To: <47326@nixpkgs.nixlore.dev>
-References: <47326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arpack: 3.5.0 -> 3.6.3
+Date: Wed, 26 Sep 2018 09:29:00 +0000
+Message-ID: <47325.merged.1537954140@nixpkgs.nixlore.dev>
+In-Reply-To: <47325@nixpkgs.nixlore.dev>
+References: <47325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47326
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47325
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 957eec3122a330ac066fa3ebe5ae07ae171cab54.
+Merged into master as 0e5e4aed067bd715e103dd974831deebd200404b.
