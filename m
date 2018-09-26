@@ -1,34 +1,36 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vivaldi: 1.15.1147.64-1 -> 2.0.1309.29-2
-Date: Wed, 26 Sep 2018 22:56:48 +0000
-Message-ID: <47412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vivaldi: 1.15.1147.64-1 -> 2.0.1309.29-2
+Date: Wed, 26 Sep 2018 22:56:49 +0000
+Message-ID: <47412.patch.71eb7adfb2c1@nixpkgs.nixlore.dev>
+In-Reply-To: <47412@nixpkgs.nixlore.dev>
+References: <47412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47412/commits/71eb7adfb2c13fc0cad29da70cc2f04fe19fe6c4
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Vivaldi 2.0 is out!
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/browsers/vivaldi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47412
-base-commit: de39960f6f0cbfdf8224a7ce1523b3c000ec3199
+diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
+index 1c45efaddf81..8a21f2f0cc2a 100644
+--- a/pkgs/applications/networking/browsers/vivaldi/default.nix
++++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
+@@ -13,11 +13,11 @@
+ stdenv.mkDerivation rec {
+   name = "${product}-${version}";
+   product = "vivaldi";
+-  version = "1.15.1147.64-1";
++  version = "2.0.1309.29-2";
+ 
+   src = fetchurl {
+     url = "https://downloads.vivaldi.com/stable/${product}-stable_${version}_amd64.deb";
+-    sha256 = "01xbfrrq2kj75cb6grpq9a4y88j1s87h2nnvy1fmyb4a2db6y0ag";
++    sha256 = "09vaf191djbrfijvhklivh2ifj8w68car2vz956gsw4lhz07kzck";
+   };
+ 
+   unpackPhase = ''
