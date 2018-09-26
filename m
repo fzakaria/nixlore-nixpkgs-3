@@ -1,32 +1,168 @@
-From: "jonoabroad" <jonoabroad@users.noreply.github.com>
+From: "Jonathan Ferguson" <jono@underscore.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sublimeMerge: init at 1058
-Date: Wed, 26 Sep 2018 00:51:59 +0000
-Message-ID: <47378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Sublime Merge: Initial commit, version 1058
+Date: Wed, 26 Sep 2018 00:52:00 +0000
+Message-ID: <47378.patch.b3eaf2ab02fa@nixpkgs.nixlore.dev>
+In-Reply-To: <47378@nixpkgs.nixlore.dev>
+References: <47378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47378/commits/b3eaf2ab02faccb309670f2d6ba150e2fb636c47
 X-GitHub-Login: jonoabroad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Provide git client Sublime Merge  addressing https://github.com/NixOS/nixpkgs/issues/47377
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix               |  5 ++
+ .../tools/sublime-merge/common.nix            | 90 +++++++++++++++++++
+ .../tools/sublime-merge/packages.nix          | 11 +++
+ pkgs/top-level/all-packages.nix               |  4 +
+ 4 files changed, 110 insertions(+)
+ create mode 100644 pkgs/development/tools/sublime-merge/common.nix
+ create mode 100644 pkgs/development/tools/sublime-merge/packages.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47378
-base-commit: 9bfd864c592a0e1d04e0224fb4427965cba1d78d
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f3b0772faa86..1cdd5f164af6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2015,6 +2015,11 @@
+     github = "joncojonathan";
+     name = "Jonathan Haddock";
+   };
++  jonoabroad = {
++    email = "github@jonoabroad.com";
++    github = "jonoabroad";
++    name = "Jonathan Ferguson";
++  };
+   jpdoyle = {
+     email = "joethedoyle@gmail.com";
+     github = "jpdoyle";
+diff --git a/pkgs/development/tools/sublime-merge/common.nix b/pkgs/development/tools/sublime-merge/common.nix
+new file mode 100644
+index 000000000000..1f5994b6ec7c
+--- /dev/null
++++ b/pkgs/development/tools/sublime-merge/common.nix
+@@ -0,0 +1,90 @@
++{buildVersion, x64sha256}:
++
++{ fetchurl, stdenv, glib, xorg, cairo, gtk2, pango, makeWrapper, openssl, bzip2,
++  pkexecPath ? "/run/wrappers/bin/pkexec", libredirect,
++  gksuSupport ? false, gksu, unzip, zip, bash}:
++
++assert gksuSupport -> gksu != null;
++
++let
++
++  libPath = stdenv.lib.makeLibraryPath [glib xorg.libX11 gtk2 cairo pango];
++  redirects = [ "/usr/bin/pkexec=${pkexecPath}" ]
++    ++ stdenv.lib.optional gksuSupport "/usr/bin/gksudo=${gksu}/bin/gksudo";
++in let
++
++  # package with just the binaries
++  sublimeMerge = stdenv.mkDerivation {
++    name = "sublimeMerge-${buildVersion}-bin";
++    src =
++      fetchurl {
++        name = "sublime_merge_${buildVersion}_x64.tar.xz";
++        url = "https://download.sublimetext.com/sublime_merge_build_${buildVersion}_x64.tar.xz";
++        sha256 = x64sha256;
++      };
++
++    dontStrip = true;
++    dontPatchELF = true;
++    buildInputs = [ makeWrapper zip unzip ];
++
++    buildPhase = ''
++      for i in crash_reporter git-credential-sublime ssh-askpass-sublime  sublime_merge; do
++        patchelf \
++          --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++          --set-rpath ${libPath}:${stdenv.cc.cc.lib}/lib${stdenv.lib.optionalString stdenv.is64bit "64"} \
++          $i
++      done
++
++      # Rewrite pkexec|gksudo argument. Note that we can't delete bytes in binary.
++      sed -i -e 's,/bin/cp\x00,cp\x00\x00\x00\x00\x00\x00,g' sublime_merge
++    '';
++
++    installPhase = ''
++      # Correct sublime_merge.desktop to exec `sublime' instead of /opt/sublime_merge
++      sed -e "s,/opt/sublime_merge/sublime_merge,$out/sublime_merge," -i sublime_merge.desktop
++
++      mkdir -p $out
++      cp -prvd * $out/
++
++      # We can't just call /usr/bin/env bash because a relocation error occurs
++      # when trying to run a build from within Sublime Merge
++      ln -s ${bash}/bin/bash $out/sublime_bash
++      wrapProgram $out/sublime_bash \
++        --set LD_PRELOAD "${stdenv.cc.cc.lib}/lib${stdenv.lib.optionalString stdenv.is64bit "64"}/libgcc_s.so.1"
++
++      wrapProgram $out/sublime_merge \
++        --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
++        --set NIX_REDIRECTS ${builtins.concatStringsSep ":" redirects}
++    '';
++  };
++in stdenv.mkDerivation (rec {
++  name = "sublimemerge-${buildVersion}";
++
++  phases = [ "installPhase" ];
++
++  inherit sublimeMerge;
++
++  installPhase = ''
++    mkdir -p $out/bin
++
++    cat > $out/bin/sublM <<-EOF
++    #!/bin/sh
++    exec $sublimeMerge/sublime_merge "\$@"
++    EOF
++    chmod +x $out/bin/sublM
++
++    ln $out/bin/sublM $out/bin/sublime_merge
++    ln $out/bin/sublM $out/bin/sublimeMerge
++    mkdir -p $out/share/applications
++    ln -s $sublimeMerge/sublime_merge.desktop $out/share/applications/sublime_merge.desktop
++    ln -s $sublimeMerge/Icon/256x256/ $out/share/icons
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Meet a new Git client, from the makers of Sublime Text";
++    homepage = https://www.sublimemerge.com/;
++    maintainers = with maintainers; [ jonoabroad ];
++    license = licenses.unfree;
++    platforms = [ "x86_64-linux" "i686-linux" ];
++  };
++})
+diff --git a/pkgs/development/tools/sublime-merge/packages.nix b/pkgs/development/tools/sublime-merge/packages.nix
+new file mode 100644
+index 000000000000..6b9e47b64c67
+--- /dev/null
++++ b/pkgs/development/tools/sublime-merge/packages.nix
+@@ -0,0 +1,11 @@
++{ callPackage }:
++
++let
++  common = opts: callPackage (import ./common.nix opts);
++in
++  rec {
++    sublimeMerge = common {
++      buildVersion = "1058";
++      x64sha256 = "1yj3cg3z9421h36mgjprr94p4m0i4hl4ndi215bfp1i1b02rrva8";
++    } {};
++  }
+\ No newline at end of file
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 44a6e9808ca3..d61dabc91a80 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18806,6 +18806,10 @@ with pkgs;
+     pythonBindings = true;
+   });
+ 
++  sublimeMergePackages = recurseIntoAttrs (callPackage ../development/tools/sublime-merge/packages.nix { });
++
++  sublimeMerge = sublimeMergePackages.sublimeMerge;
++
+   subunit = callPackage ../development/libraries/subunit { };
+ 
+   surf = callPackage ../applications/networking/browsers/surf { gtk = gtk2; };
