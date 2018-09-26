@@ -1,13 +1,13 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Paperwork 1.2.4
-Date: Wed, 26 Sep 2018 14:09:30 +0000
-Message-ID: <46487.rc220578340@nixpkgs.nixlore.dev>
+Date: Wed, 26 Sep 2018 14:10:19 +0000
+Message-ID: <46487.rc220578640@nixpkgs.nixlore.dev>
 In-Reply-To: <46487.rc217231024@nixpkgs.nixlore.dev>
 References: <46487@nixpkgs.nixlore.dev> <46487.rc217231024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46487#discussion_r220578340
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46487#discussion_r220578640
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    meta.homepage = "https://${domain}/${lib.optionalString (group != null) group+"/"}${owner}/${repo}/";
 > +  } // removeAttrs args [ "domain" "owner" "group" "repo" "rev" ]) // { inherit rev; };
 
-@ryantm: Ah, this is just a grouping issue, going to fix that instead.
+More context https://github.com/NixOS/nixpkgs/pull/46977#issuecomment-424722471
