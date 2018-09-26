@@ -1,27 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Paperwork 1.2.4
-Date: Wed, 26 Sep 2018 14:22:08 +0000
-Message-ID: <46487.rc220583723@nixpkgs.nixlore.dev>
-In-Reply-To: <46487.rc217231024@nixpkgs.nixlore.dev>
-References: <46487@nixpkgs.nixlore.dev> <46487.rc217231024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.shellFor: Fix ghc calls
+Date: Wed, 26 Sep 2018 15:25:59 +0000
+Message-ID: <46453.c424758486@nixpkgs.nixlore.dev>
+In-Reply-To: <46453@nixpkgs.nixlore.dev>
+References: <46453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46487#discussion_r220583723
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46453#issuecomment-424758486
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -288,13 +288,13 @@ with pkgs;
-> [...]
->    }@args: fetchzip ({
->      inherit name;
-> -    url = "https://${domain}/api/v4/projects/${owner}%2F${repo}/repository/archive.tar.gz?sha=${rev}";
-> -    meta.homepage = "https://${domain}/${owner}/${repo}/";
-> -  } // removeAttrs args [ "domain" "owner" "repo" "rev" ]) // { inherit rev; };
-> +    url = "https://${domain}/api/v4/projects/${lib.optionalString (group != null) group+"%2F"}${owner}%2F${repo}/repository/archive.tar.gz?sha=${rev}";
-> +    meta.homepage = "https://${domain}/${lib.optionalString (group != null) group+"/"}${owner}/${repo}/";
-> +  } // removeAttrs args [ "domain" "owner" "group" "repo" "rev" ]) // { inherit rev; };
-
-Fixed in 593062ddc2104cf91b1cf9cc0e4f4b1437f59f6b.
+@teto did you test this with HIE?
