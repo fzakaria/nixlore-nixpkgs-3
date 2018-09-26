@@ -1,15 +1,15 @@
-From: "rembo10" <rembo10@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] arc-theme: 2017-05-12 -> 2018-07-13
-Date: Wed, 26 Sep 2018 09:25:33 +0000
-Message-ID: <43490.c424647925@nixpkgs.nixlore.dev>
+Date: Wed, 26 Sep 2018 11:15:09 +0000
+Message-ID: <43490.c424677850@nixpkgs.nixlore.dev>
 In-Reply-To: <43490@nixpkgs.nixlore.dev>
 References: <43490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43490#issuecomment-424647925
-X-GitHub-Login: rembo10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43490#issuecomment-424677850
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@romildo I agree with all your comments and made those changes.
+@xeji Maybe you can take a look at this PR and merge it into master. It is becoming old.
