@@ -1,16 +1,17 @@
 From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tensorflow: 1.9.0 -> 1.11.0
-Date: Wed, 26 Sep 2018 06:38:01 +0000
-Message-ID: <45709.c424602089@nixpkgs.nixlore.dev>
-In-Reply-To: <45709@nixpkgs.nixlore.dev>
-References: <45709@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build pytorch
+Date: Wed, 26 Sep 2018 06:54:41 +0000
+Message-ID: <46032.c424605853@nixpkgs.nixlore.dev>
+In-Reply-To: <46032@nixpkgs.nixlore.dev>
+References: <46032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45709#issuecomment-424602089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46032#issuecomment-424605853
 X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej Done, thanks for the heads up.
-@FRidh Please re-consider merging this :)
+@xeji Thanks for this.
+
+However, @akamaus, shouldn't it be that the rpath of _nvrtc.cpython-36m-x86_64-linux-gnu.so should be changed instead of changing LD_LIBRARY_PATH using a wrapper? (I am really not an expert in this, but as far as I understand this is what I have been doing so far in the tensorflow package).
