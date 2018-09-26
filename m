@@ -1,22 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paxctl: Fix darwin and cross without mass-rebuild
-Date: Wed, 26 Sep 2018 19:00:35 +0000
-Message-ID: <47400.c424832301@nixpkgs.nixlore.dev>
-In-Reply-To: <47400@nixpkgs.nixlore.dev>
-References: <47400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mkl: init at 2019.0.117
+Date: Wed, 26 Sep 2018 19:03:16 +0000
+Message-ID: <47182.c424833128@nixpkgs.nixlore.dev>
+In-Reply-To: <47182@nixpkgs.nixlore.dev>
+References: <47182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47400#issuecomment-424832301
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47182#issuecomment-424833128
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47400&attempt_id=9e07f721-0d66-48bf-b0a6-35434b2c40d0)
+> It's >800M download after all, and the "build" operations are really trivial. It makes no sense to put it in the binary cache.
 
-Attempted: paxctl
+I don't know which is better, but there is a benefit of having it in the binary cache in saving user's disk space: if they build it themselves, they'll store both the source archives and the unpacked content.
 
-Partial log (click to expand)
-```
-/nix/store/63j8mi5vjyxfc89rhjknwxaxqg3a2sx2-paxctl-0.9
-```
+Cache efficiency can be improved by moving the extracted content into a fixed output derivation (e.g. by replacing `fetchurl` with `fetchzip` with a custom `postFetch` script, as is common in [fonts](https://github.com/NixOS/nixpkgs/blob/18.03/pkgs/data/fonts/baekmuk-ttf/default.nix)) and symlinking the content into the final `openmp`-dependent derivation.
