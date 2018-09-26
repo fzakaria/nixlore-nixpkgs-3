@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluejeans-gui: init at 1.6.39
-Date: Wed, 26 Sep 2018 18:26:53 +0000
-Message-ID: <45934.merged.1537986413@nixpkgs.nixlore.dev>
-In-Reply-To: <45934@nixpkgs.nixlore.dev>
-References: <45934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openmpi: 3.1.0->3.1.2
+Date: Wed, 26 Sep 2018 21:59:41 +0000
+Message-ID: <46007.c424883872@nixpkgs.nixlore.dev>
+In-Reply-To: <46007@nixpkgs.nixlore.dev>
+References: <46007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45934
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46007#issuecomment-424883872
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07cc937d60dcb6f752cf39997458acbadc40ae7d.
+@GrahamcOfBorg build python36Packages.mpi4py
