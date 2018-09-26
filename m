@@ -1,15 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] spectral: init at 2018-09-24; nheko: 0.5.0 -> 0.6.0 and bump dep mtxclient
-Date: Wed, 26 Sep 2018 03:14:29 +0000
-Message-ID: <47365.merged.1537931669@nixpkgs.nixlore.dev>
-In-Reply-To: <47365@nixpkgs.nixlore.dev>
-References: <47365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allure: init at 2.7.0
+Date: Wed, 26 Sep 2018 03:15:20 +0000
+Message-ID: <47376.rc220415857@nixpkgs.nixlore.dev>
+In-Reply-To: <47376.rc220404184@nixpkgs.nixlore.dev>
+References: <47376@nixpkgs.nixlore.dev> <47376.rc220404184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47365
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47376#discussion_r220415857
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0248a0b6819153e3fdbc62ce32d7f4e61695c99.
+> diff --git a/pkgs/development/tools/allure/default.nix b/pkgs/development/tools/allure/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  buildInputs = [ jre ];
+> +
+> +  src = fetchurl {
+> +    url = "https://dl.bintray.com/qameta/generic/io/qameta/allure/${pname}/${version}/${pname}-${version}.tgz";
+> +    sha256 = "181996wayplpmss5x4kiilpr4wg1mnbzbv88kr8kv3j22gwygx0g";
+> +  };
+
+Now, nothing looks like the finished `*.tar.gz` content I packaged. Any idea?
