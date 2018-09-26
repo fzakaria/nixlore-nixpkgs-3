@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Paperwork 1.2.4
-Date: Tue, 25 Sep 2018 21:17:47 +0000
-Message-ID: <46487.merged.1537910267@nixpkgs.nixlore.dev>
-In-Reply-To: <46487@nixpkgs.nixlore.dev>
-References: <46487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobject-introspection: Fix macos shared lib paths
+Date: Wed, 26 Sep 2018 03:10:45 +0000
+Message-ID: <46310.c424569999@nixpkgs.nixlore.dev>
+In-Reply-To: <46310@nixpkgs.nixlore.dev>
+References: <46310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46487
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46310#issuecomment-424569999
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46cd67e6a194dcfcac62cfe8191748d05497713a.
+Will this fix https://hydra.nixos.org/build/82003202?
