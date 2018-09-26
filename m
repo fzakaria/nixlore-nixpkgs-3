@@ -1,34 +1,56 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] paxctl: Fix darwin and cross without mass-rebuild
-Date: Wed, 26 Sep 2018 18:40:49 +0000
-Message-ID: <47400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] paxctl: Fix cross and Darwin builds
+Date: Wed, 26 Sep 2018 18:40:50 +0000
+Message-ID: <47400.patch.a3fd29883a3e@nixpkgs.nixlore.dev>
+In-Reply-To: <47400@nixpkgs.nixlore.dev>
+References: <47400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47400/commits/a3fd29883a3e1f6656bcb928849a805ade95c66a
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See #47395 (and #47399). This is a stop-gap until those hit master (and release-18.09).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/paxctl/default.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47400
-base-commit: 07cc937d60dcb6f752cf39997458acbadc40ae7d
+diff --git a/pkgs/os-specific/linux/paxctl/default.nix b/pkgs/os-specific/linux/paxctl/default.nix
+index 270be695f03a..52e4c512f9a2 100644
+--- a/pkgs/os-specific/linux/paxctl/default.nix
++++ b/pkgs/os-specific/linux/paxctl/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv }:
++{ fetchurl, stdenv, elf-header }:
+ 
+ stdenv.mkDerivation rec {
+   name = "paxctl-${version}";
+@@ -9,7 +9,17 @@ stdenv.mkDerivation rec {
+     sha256 = "0biw882fp1lmgs6kpxznp1v6758r7dg9x8iv5a06k0b82bcdsc53";
+   };
+ 
+-  preBuild = ''
++  # TODO Always do first way next mass rebuild.
++  buildInputs = stdenv.lib.optional
++    (!stdenv.hostPlatform.isLinux || !stdenv.buildPlatform.isLinux)
++    elf-header;
++
++  # TODO Always do first way next mass rebuild.
++  preBuild = if !stdenv.hostPlatform.isLinux || !stdenv.buildPlatform.isLinux then ''
++    sed -i Makefile \
++      -e 's|--owner 0 --group 0||g' \
++      -e '/CC:=gcc/d'
++  '' else ''
+     sed "s|--owner 0 --group 0||g" -i Makefile
+   '';
+ 
+@@ -24,7 +34,7 @@ stdenv.mkDerivation rec {
+     description = "A tool for controlling PaX flags on a per binary basis";
+     homepage    = "https://pax.grsecurity.net";
+     license     = licenses.gpl2;
+-    platforms   = platforms.linux;
++    platforms   = platforms.all;
+     maintainers = with maintainers; [ thoughtpolice ];
+   };
+ }
