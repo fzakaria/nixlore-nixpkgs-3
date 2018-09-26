@@ -1,22 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] paxctl: Fix darwin and cross and use for linux cross for 18.09
-Date: Wed, 26 Sep 2018 20:10:25 +0000
-Message-ID: <47399.c424853047@nixpkgs.nixlore.dev>
-In-Reply-To: <47399@nixpkgs.nixlore.dev>
-References: <47399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] terraform: update all providers and move nixos provider under terraform.withPlugins
+Date: Wed, 26 Sep 2018 20:11:58 +0000
+Message-ID: <47407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47399#issuecomment-424853047
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47407
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47399&attempt_id=948f22b2-d0aa-4a27-bff1-cc50f4582983)
+###### Motivation for this change
 
-Attempted: paxctl
+###### Things done
 
-Partial log (click to expand)
-```
-/nix/store/vd3awdlmn0cqy5r03wx3w5345ab63zkl-paxctl-0.9
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+/cc @jgeerds @zimbatm @peterhoeg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47407
+base-commit: 8172085eb1bc23059c40aa95b9434d60a51aac76
