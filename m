@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sublimeMerge: init at 1058
-Date: Wed, 26 Sep 2018 07:59:37 +0000
-Message-ID: <47378.rc220460911@nixpkgs.nixlore.dev>
-In-Reply-To: <47378.patch.8b8cf2453796@nixpkgs.nixlore.dev>
-References: <47378@nixpkgs.nixlore.dev> <47378.patch.8b8cf2453796@nixpkgs.nixlore.dev>
+Date: Wed, 26 Sep 2018 08:05:30 +0000
+Message-ID: <47378.rc220462585@nixpkgs.nixlore.dev>
+In-Reply-To: <47378.rc220460911@nixpkgs.nixlore.dev>
+References: <47378@nixpkgs.nixlore.dev> <47378.rc220460911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47378#discussion_r220460911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47378#discussion_r220462585
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  redirects = [ "/usr/bin/pkexec=${pkexecPath}" ]
 > +    ++ stdenv.lib.optional gksuSupport "/usr/bin/gksudo=${gksu}/bin/gksudo";
 
-Maybe we can convince upstream to not use absolute paths here.
+Is the sublime forum the right place to ask? @guillermooo
