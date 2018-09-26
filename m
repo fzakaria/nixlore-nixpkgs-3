@@ -1,71 +1,79 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zita-njbridge: init at 0.4.4
-Date: Wed, 26 Sep 2018 02:20:49 +0000
-Message-ID: <47382.patch.32f3e4588fe3@nixpkgs.nixlore.dev>
-In-Reply-To: <47382@nixpkgs.nixlore.dev>
-References: <47382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allure: init at 2.7.0
+Date: Wed, 26 Sep 2018 02:31:09 +0000
+Message-ID: <47376.rc220410821@nixpkgs.nixlore.dev>
+In-Reply-To: <47376.rc220404184@nixpkgs.nixlore.dev>
+References: <47376@nixpkgs.nixlore.dev> <47376.rc220404184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47382/commits/32f3e4588fe3836316ace027aea589da8043e1db
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47376#discussion_r220410821
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../audio/zita-njbridge/default.nix           | 32 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/applications/audio/zita-njbridge/default.nix
+> diff --git a/pkgs/development/tools/allure/default.nix b/pkgs/development/tools/allure/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  buildInputs = [ jre ];
+> +
+> +  src = fetchurl {
+> +    url = "https://dl.bintray.com/qameta/generic/io/qameta/allure/${pname}/${version}/${pname}-${version}.tgz";
+> +    sha256 = "181996wayplpmss5x4kiilpr4wg1mnbzbv88kr8kv3j22gwygx0g";
+> +  };
 
-diff --git a/pkgs/applications/audio/zita-njbridge/default.nix b/pkgs/applications/audio/zita-njbridge/default.nix
-new file mode 100644
-index 000000000000..faa90e684aea
---- /dev/null
-+++ b/pkgs/applications/audio/zita-njbridge/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, fetchurl, libjack2, zita-resampler }:
-+
-+stdenv.mkDerivation rec {
-+  version = "0.4.4";
-+  name = "zita-njbridge-${version}";
-+
-+  src = fetchurl {
-+    url = "https://kokkinizita.linuxaudio.org/linuxaudio/downloads/${name}.tar.bz2";
-+    sha256 = "1l8rszdjhp0gq7mr54sdgfs6y6cmw11ssmqb1v9yrkrz5rmwzg8j";
-+  };
-+
-+  buildInputs = [ libjack2 zita-resampler ];
-+
-+  preConfigure = ''
-+    cd ./source/
-+  '';
-+
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+    "MANDIR=$(out)"
-+    "SUFFIX=''"
-+  ];
-+
-+
-+  meta = with stdenv.lib; {
-+    description = "command line Jack clients to transmit full quality multichannel audio over a local IP network";
-+    homepage = http://kokkinizita.linuxaudio.org/linuxaudio/index.html;
-+    license = licenses.gpl3;
-+    maintainers = [ maintainers.magnetophon ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 94a09120d7f7..1bc286b1c263 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19731,6 +19731,8 @@ with pkgs;
- 
-   zim = callPackage ../applications/office/zim { };
- 
-+  zita-njbridge = callPackage ../applications/audio/zita-njbridge { };
-+
-   zoom-us = libsForQt59.callPackage ../applications/networking/instant-messengers/zoom-us { };
- 
-   zotero = callPackage ../applications/office/zotero { };
+You picked the wrong project, that was the java integration/listener for allure. Here's the one for this PR: <https://github.com/allure-framework/allure2>.
+
+However as there are no clear build from source instruction, I'm not sure it is worth the time finding a way to build this and most likely other java packages bundled with it. If you just take a look at the lib folder:
+```
+allure-2.7.0/lib]$ find .
+.
+./slf4j-log4j12-1.7.25.jar
+./flexmark-0.34.8.jar
+./jackson-module-jaxb-annotations-2.9.6.jar
+./allure-commandline-2.7.0.jar
+./jcommander-1.72.jar
+./tika-core-1.18.jar
+./jetty-http-9.4.11.v20180605.jar
+./commons-codec-1.10.jar
+./commons-beanutils-1.9.3.jar
+./jackson-core-2.9.6.jar
+./jackson-databind-2.9.6.jar
+./slf4j-api-1.7.25.jar
+./commons-io-2.6.jar
+./jackson-dataformat-xml-2.9.6.jar
+./javax.servlet-api-3.1.0.jar
+./woodstox-core-5.0.3.jar
+./allure2-model-api-1.0.0.jar
+./jackson-dataformat-yaml-2.9.6.jar
+./commons-logging-1.2.jar
+./allure1-model-1.0.jar
+./allure-plugin-api-2.7.0.jar
+./stax2-api-3.1.4.jar
+./properties-2.0.RC5.jar
+./commons-collections-3.2.2.jar
+./allure-generator-2.7.0.jar
+./snakeyaml-1.18.jar
+./httpcore-4.4.10.jar
+./jetty-server-9.4.11.v20180605.jar
+./jaxb-utils-1.0.jar
+./jackson-annotations-2.9.0.jar
+./log4j-1.2.17.jar
+./jaxb-api-2.3.0.jar
+./allure2-model-jackson-1.0.0.jar
+./flexmark-util-0.34.8.jar
+./commons-lang3-3.7.jar
+./jetty-util-9.4.11.v20180605.jar
+./commons-collections4-4.1.jar
+./commons-text-1.4.jar
+./freemarker-2.3.28.jar
+./opencsv-4.2.jar
+./jetty-io-9.4.11.v20180605.jar
+./config
+./config/jetty-logging.properties
+./config/log4j.properties
+./httpclient-4.5.6.jar
+./allure2-model-pojo-1.0.0.jar
+```
