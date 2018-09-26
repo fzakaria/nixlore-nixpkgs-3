@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mkl: init at 2019.0.117
-Date: Wed, 26 Sep 2018 01:27:01 +0000
-Message-ID: <47182.c424553983@nixpkgs.nixlore.dev>
-In-Reply-To: <47182@nixpkgs.nixlore.dev>
-References: <47182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allure: init at 2.7.0
+Date: Wed, 26 Sep 2018 01:35:33 +0000
+Message-ID: <47376.rc220404184@nixpkgs.nixlore.dev>
+In-Reply-To: <47376.patch.b1c11ef11d90@nixpkgs.nixlore.dev>
+References: <47376@nixpkgs.nixlore.dev> <47376.patch.b1c11ef11d90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47182#issuecomment-424553983
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47376#discussion_r220404184
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47182&attempt_id=7dd2f7f9-ef91-478a-9b2f-50f668c77b38)
+> diff --git a/pkgs/development/tools/allure/default.nix b/pkgs/development/tools/allure/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  buildInputs = [ jre ];
+> +
+> +  src = fetchurl {
+> +    url = "https://dl.bintray.com/qameta/generic/io/qameta/allure/${pname}/${version}/${pname}-${version}.tgz";
+> +    sha256 = "181996wayplpmss5x4kiilpr4wg1mnbzbv88kr8kv3j22gwygx0g";
+> +  };
 
-The following builds were skipped because they don't evaluate on x86_64-linux: mkl
+Since this is an open source project and the source code is available, we generally prefer to build from source instead of downloading and re-distributing binaries.
 
-Partial log (click to expand)
-```
+https://github.com/allure-framework/allure-java
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+There ought to be a handful of other gradle built projects floating around, but IIRC the Java toolchain in Nix could use some love and improvement to bring it up to speed with the other languages.  (There's also maven2nix for maven project generation.)
