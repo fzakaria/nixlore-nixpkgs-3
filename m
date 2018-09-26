@@ -1,88 +1,65 @@
 From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] abi-dumper: init at 1.1
-Date: Wed, 26 Sep 2018 20:16:16 +0000
-Message-ID: <47408.patch.cc07807b5bda@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] abi-compliance-checker: init at 2.3
+Date: Wed, 26 Sep 2018 20:16:17 +0000
+Message-ID: <47408.patch.8d42787c61e1@nixpkgs.nixlore.dev>
 In-Reply-To: <47408@nixpkgs.nixlore.dev>
 References: <47408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47408/commits/cc07807b5bdaa20acd2b4fb59097edd0cd15b14e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47408/commits/8d42787c61e149f58e708a641a6e9ffc017efece
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/misc/abi-dumper/default.nix         | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  6 ++--
- 2 files changed, 37 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/tools/misc/abi-dumper/default.nix
+ .../misc/abi-compliance-checker/default.nix   | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/abi-compliance-checker/default.nix
 
-diff --git a/pkgs/development/tools/misc/abi-dumper/default.nix b/pkgs/development/tools/misc/abi-dumper/default.nix
+diff --git a/pkgs/development/tools/misc/abi-compliance-checker/default.nix b/pkgs/development/tools/misc/abi-compliance-checker/default.nix
 new file mode 100644
-index 000000000000..047cd466baac
+index 000000000000..db0e41d27ab3
 --- /dev/null
-+++ b/pkgs/development/tools/misc/abi-dumper/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchFromGitHub, ctags, perl, elfutils, vtable-dumper }:
++++ b/pkgs/development/tools/misc/abi-compliance-checker/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchFromGitHub, ctags, perl, binutils, abi-dumper }:
 +
 +stdenv.mkDerivation rec {
-+  name = "abi-dumper-${version}";
-+  version = "1.1";
++  name = "abi-compliance-checker-${version}";
++  version = "2.3";
 +
 +  src = fetchFromGitHub {
 +    owner = "lvc";
-+    repo = "abi-dumper";
++    repo = "abi-compliance-checker";
 +    rev = version;
-+    sha256 = "1byhw132aj7a5a5zh5s3pnjlrhdk4cz6xd5irp1y08jl980qba5j";
++    sha256 = "1f1f9j2nf9j83sfl2ljadch99v6ha8rq8xm7ax5akc05hjpyckij";
 +  };
 +
-+  patchPhase = ''
-+    substituteInPlace abi-dumper.pl \
-+      --replace eu-readelf ${elfutils}/bin/eu-readelf \
-+      --replace vtable-dumper ${vtable-dumper}/bin/vtable-dumper \
-+      --replace '"ctags"' '"${ctags}/bin/ctags"'
-+  '';
++  buildInputs = [ binutils ctags perl ];
++  propagatedBuildInputs = [ abi-dumper ];
 +
-+  buildInputs = [ elfutils ctags perl vtable-dumper ];
-+
-+  preBuild = "mkdir -p $out";
 +  makeFlags = [ "prefix=$(out)" ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/lvc/abi-dumper;
-+    description = "Dump ABI of an ELF object containing DWARF debug info";
++    homepage = https://lvc.github.io/abi-compliance-checker;
++    description = "A tool for checking backward API/ABI compatibility of a C/C++ library";
 +    license = licenses.lgpl21;
 +    maintainers = [ maintainers.bhipple ];
 +    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 469ab09c53b3..f2026c2b7ed8 100644
+index f2026c2b7ed8..1195ba9863cb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -7960,6 +7960,8 @@ with pkgs;
  
    ### DEVELOPMENT / TOOLS
  
-+  abi-dumper = callPackage ../development/tools/misc/abi-dumper { };
++  abi-compliance-checker = callPackage ../development/tools/misc/abi-compliance-checker { };
 +
+   abi-dumper = callPackage ../development/tools/misc/abi-dumper { };
+ 
    activator = throw ''
-     Typesafe Activator was removed in 2017-05-08 as the actual package reaches end of life.
- 
-@@ -7968,13 +7970,13 @@ with pkgs;
-     for more information.
-   '';
- 
-+  adtool = callPackage ../tools/admin/adtool { };
-+
-   inherit (callPackage ../development/tools/alloy { })
-     alloy4
-     alloy5
-     alloy;
- 
--  adtool = callPackage ../tools/admin/adtool { };
--
-   augeas = callPackage ../tools/system/augeas { };
- 
-   inherit (callPackages ../tools/admin/ansible {})
