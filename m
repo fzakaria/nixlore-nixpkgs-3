@@ -1,31 +1,27 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] allure: init at 2.7.0
-Date: Wed, 26 Sep 2018 01:35:33 +0000
-Message-ID: <47376.rc220404184@nixpkgs.nixlore.dev>
-In-Reply-To: <47376.patch.b1c11ef11d90@nixpkgs.nixlore.dev>
-References: <47376@nixpkgs.nixlore.dev> <47376.patch.b1c11ef11d90@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sublimeMerge: init at 1058
+Date: Wed, 26 Sep 2018 01:36:14 +0000
+Message-ID: <47378.rc220404259@nixpkgs.nixlore.dev>
+In-Reply-To: <47378.patch.8b8cf2453796@nixpkgs.nixlore.dev>
+References: <47378@nixpkgs.nixlore.dev> <47378.patch.8b8cf2453796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47376#discussion_r220404184
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47378#discussion_r220404259
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/allure/default.nix b/pkgs/development/tools/allure/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/development/tools/sublime-merge/common.nix b/pkgs/development/tools/sublime-merge/common.nix
+> @@ -0,0 +1,90 @@
 > [...]
-> +  nativeBuildInputs = [ makeWrapper ];
+> +        patchelf \
+> +          --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+> +          --set-rpath ${libPath}:${stdenv.cc.cc.lib}/lib${stdenv.lib.optionalString stdenv.is64bit "64"} \
+> +          $i
+> +      done
 > +
-> +  buildInputs = [ jre ];
-> +
-> +  src = fetchurl {
-> +    url = "https://dl.bintray.com/qameta/generic/io/qameta/allure/${pname}/${version}/${pname}-${version}.tgz";
-> +    sha256 = "181996wayplpmss5x4kiilpr4wg1mnbzbv88kr8kv3j22gwygx0g";
-> +  };
+> +      # Rewrite pkexec|gksudo argument. Note that we can't delete bytes in binary.
+> +      sed -i -e 's,/bin/cp\x00,cp\x00\x00\x00\x00\x00\x00,g' sublime_merge
 
-Since this is an open source project and the source code is available, we generally prefer to build from source instead of downloading and re-distributing binaries.
-
-https://github.com/allure-framework/allure-java
-
-There ought to be a handful of other gradle built projects floating around, but IIRC the Java toolchain in Nix could use some love and improvement to bring it up to speed with the other languages.  (There's also maven2nix for maven project generation.)
+This does not seem to be necessary.
