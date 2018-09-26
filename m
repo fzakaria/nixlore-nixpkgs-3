@@ -1,25 +1,36 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos module for dunst
-Date: Wed, 26 Sep 2018 17:58:07 +0000
-Message-ID: <47398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] paxctl: Fix darwin and cross and use for linux cross for 18.09
+Date: Wed, 26 Sep 2018 17:59:04 +0000
+Message-ID: <47399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47398
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47399
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-The dunst notification daemon currently doesn't have a nixos module. This prevents users from setting system wide dunst configuration declaratively in their nix config.
+Backport #47395. But I'll hold off on doing such a Linux a mass rebuild so close to the release until someone gives me the OK.
 
-My own custom module (https://gitlab.com/xaverdh/my-nixos-config/blob/master/dunst.nix) might serve as a starting point (feel free to copy things from there). Its probably overkill, and unmaintainable in the current state though, since it served as an experiment with the module system for me.
+This is even less pressing now that #47401 is merged.
 
-The minimal implementation would be, to add an option to inject custom configuration into dunsts command line or a system wide config file.
+###### Things done
 
-
-cc @domenkozar
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/47398
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47399
+base-commit: 8e2e8bb882fe1dd4a47da2d5c1b39109a4bf25db
