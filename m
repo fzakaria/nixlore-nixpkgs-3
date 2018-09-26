@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] psmisc: 23.1 -> 23.2
-Date: Wed, 26 Sep 2018 14:51:38 +0000
-Message-ID: <46977.c424745439@nixpkgs.nixlore.dev>
+Date: Wed, 26 Sep 2018 14:52:38 +0000
+Message-ID: <46977.c424745838@nixpkgs.nixlore.dev>
 In-Reply-To: <46977@nixpkgs.nixlore.dev>
 References: <46977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46977#issuecomment-424745439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46977#issuecomment-424745838
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46977&attempt_id=830a2742-bb71-4a5e-a8ba-5f102f9b47af)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46977&attempt_id=06c69ff0-8fde-4fb6-87d1-359874d27197)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: psmisc
+Attempted: psmisc
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking /nix/store/8lqpp0ysz6zf4gfimnmr0m6gprd84zlh-psmisc-23.2/bin/pstree
+shrinking /nix/store/8lqpp0ysz6zf4gfimnmr0m6gprd84zlh-psmisc-23.2/bin/prtstat
+shrinking /nix/store/8lqpp0ysz6zf4gfimnmr0m6gprd84zlh-psmisc-23.2/bin/pslog
+shrinking /nix/store/8lqpp0ysz6zf4gfimnmr0m6gprd84zlh-psmisc-23.2/bin/killall
+gzipping man pages under /nix/store/8lqpp0ysz6zf4gfimnmr0m6gprd84zlh-psmisc-23.2/share/man/
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8lqpp0ysz6zf4gfimnmr0m6gprd84zlh-psmisc-23.2/bin
+patching script interpreter paths in /nix/store/8lqpp0ysz6zf4gfimnmr0m6gprd84zlh-psmisc-23.2
+checking for references to /build in /nix/store/8lqpp0ysz6zf4gfimnmr0m6gprd84zlh-psmisc-23.2...
+/nix/store/8lqpp0ysz6zf4gfimnmr0m6gprd84zlh-psmisc-23.2
 ```
