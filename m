@@ -1,51 +1,33 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] paxctl: Fix cross and Darwin builds
-Date: Wed, 26 Sep 2018 17:59:05 +0000
-Message-ID: <47399.patch.115bc86e6c48@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Revert "stdenv: partial revert of f2bb59e"
+Date: Wed, 26 Sep 2018 17:59:06 +0000
+Message-ID: <47399.patch.361521f5b006@nixpkgs.nixlore.dev>
 In-Reply-To: <47399@nixpkgs.nixlore.dev>
 References: <47399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47399/commits/115bc86e6c48f83d718ad03c2ad1380c6da4ed00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47399/commits/361521f5b0062d396dabe72b3f0ca0cdd31b8bf9
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 607063f61be3b19a2da054776b360d9c5b03038a.
 ---
- pkgs/os-specific/linux/paxctl/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/stdenv/cross/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/paxctl/default.nix b/pkgs/os-specific/linux/paxctl/default.nix
-index 270be695f03a..8fdd2356c30d 100644
---- a/pkgs/os-specific/linux/paxctl/default.nix
-+++ b/pkgs/os-specific/linux/paxctl/default.nix
-@@ -1,4 +1,4 @@
--{ fetchurl, stdenv }:
-+{ fetchurl, stdenv, elf-header }:
+diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
+index d1efa3602374..daa9f66615c9 100644
+--- a/pkgs/stdenv/cross/default.nix
++++ b/pkgs/stdenv/cross/default.nix
+@@ -53,6 +53,9 @@ in lib.init bootStages ++ [
+            else buildPackages.gcc;
  
- stdenv.mkDerivation rec {
-   name = "paxctl-${version}";
-@@ -9,8 +9,12 @@ stdenv.mkDerivation rec {
-     sha256 = "0biw882fp1lmgs6kpxznp1v6758r7dg9x8iv5a06k0b82bcdsc53";
-   };
- 
-+  buildInputs = [ elf-header ];
-+
-   preBuild = ''
--    sed "s|--owner 0 --group 0||g" -i Makefile
-+    sed -i Makefile \
-+      -e 's|--owner 0 --group 0||g' \
-+      -e '/CC:=gcc/d'
-   '';
- 
-   makeFlags = [
-@@ -24,7 +28,7 @@ stdenv.mkDerivation rec {
-     description = "A tool for controlling PaX flags on a per binary basis";
-     homepage    = "https://pax.grsecurity.net";
-     license     = licenses.gpl2;
--    platforms   = platforms.linux;
-+    platforms   = platforms.all;
-     maintainers = with maintainers; [ thoughtpolice ];
-   };
- }
+       extraNativeBuildInputs = old.extraNativeBuildInputs
++        ++ lib.optionals
++             (hostPlatform.isLinux && !buildPlatform.isLinux)
++             [ buildPackages.patchelf buildPackages.paxctl ]
+         ++ lib.optional
+              (let f = p: !p.isx86 || p.libc == "musl"; in f hostPlatform && !(f buildPlatform))
+              buildPackages.updateAutotoolsGnuConfigScriptsHook
