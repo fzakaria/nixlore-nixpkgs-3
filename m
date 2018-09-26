@@ -1,27 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DEs probably shouldn't link `/share`
-Date: Wed, 26 Sep 2018 20:36:58 +0000
-Message-ID: <47173.c424861061@nixpkgs.nixlore.dev>
-In-Reply-To: <47173@nixpkgs.nixlore.dev>
-References: <47173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] golden-cheetah: add desktop item and icon
+Date: Wed, 26 Sep 2018 20:39:03 +0000
+Message-ID: <47409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47173#issuecomment-424861061
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47409
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think packages should only link paths if they expect contributions from other packages at runtime, otherwise they shouldn't.
+###### Motivation for this change
+This adds the currently missing `.desktop` file and its icon to GoldenCheetah.
 
-Indeed – packages should be able to load their own data from the prefix that was set during compilation. Only packages that need to be loaded by many other apps should be linked to system path. It might be fine to use global plug-in directory for packages that support plug-ins **temporarily**, but eventually, they should be ported to a wrapper with `symlinkJoin` like e.g. deadbeef.
+Shouldn't hurt to add this to 18.09 as well :-)
 
-> We should probably have a more general `AppStream` module than just `metainfo`, there is also stuff that goes in `app-info` and some other places.
+###### Things done
 
-Yes, the AppStream specification has a legacy path that would need to be supported as well.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> I think we also want a gtk module, and maybe something for gsettings-schemas?
+---
 
-Those are not a Freedesktop standard but, you are right, we might want to support them. Though on the latter, I keep alternating between accepting that schemas were designed to be global data, and my hate of global state and wanting to eliminate it.
-
-Also, this issue seems to be missing a link to the original freedesktop module: https://github.com/NixOS/nixpkgs/pull/45058
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47409
+base-commit: 23900febe79a3a6aaab1276cde8689e0fa3f3d5c
