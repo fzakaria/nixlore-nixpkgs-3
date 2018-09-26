@@ -1,52 +1,31 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lc0-cuda: use cudatoolkit from cudnn
-Date: Wed, 26 Sep 2018 14:38:40 +0000
-Message-ID: <47392.patch.83b1e4dbc628@nixpkgs.nixlore.dev>
-In-Reply-To: <47392@nixpkgs.nixlore.dev>
-References: <47392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octave: 4.2.2 -> 4.4.1
+Date: Wed, 26 Sep 2018 14:42:24 +0000
+Message-ID: <47391.c424741873@nixpkgs.nixlore.dev>
+In-Reply-To: <47391@nixpkgs.nixlore.dev>
+References: <47391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47392/commits/83b1e4dbc628292cb69248fa1da42fdbd7bc5df3
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47391#issuecomment-424741873
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/lc0/default.nix      | 3 ++-
- pkgs/top-level/all-packages.nix | 1 -
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47391&attempt_id=45754f06-b27b-483e-a587-ef6e40ab906c)
 
-diff --git a/pkgs/games/lc0/default.nix b/pkgs/games/lc0/default.nix
-index 3b20ffdee864..2010c49222ad 100644
---- a/pkgs/games/lc0/default.nix
-+++ b/pkgs/games/lc0/default.nix
-@@ -3,7 +3,7 @@
-   meson, ninja, pkgconfig,
-   zlib, ispc,
-   protobuf, protobufc, gtest,
--  useCUDA ? false, cudatoolkit ? null, cudnn ? null, symlinkJoin,
-+  useCUDA ? false, cudnn ? null, symlinkJoin,
-   useOpenCL ? false, opencl-headers ? null, ocl-icd ? null,
-   useOpenBLAS ? false, openblas ? null
- }:
-@@ -12,6 +12,7 @@ let
-   version = "0.18.1";
-   optionals = stdenv.lib.optionals;
-   buildBackends = useCUDA || useOpenBLAS || useOpenCL;
-+  cudatoolkit = cudnn.cudotoolkit or null;
- 
-   cuda-combined = symlinkJoin {
-     name = "cuda-combined";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2440bf36d853..e4b170d1d58c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20354,7 +20354,6 @@ with pkgs;
- 
-   lc0-cuda = lc0.override {
-     useCUDA = true;
--    cudatoolkit = cudatoolkit;
-     cudnn = cudnn;
-   };
- 
+Attempted: octave
+
+Partial log (click to expand)
+```
+shrinking /nix/store/8bs4h3f38wh9ml5dfy3dm0qpb0xklmc2-octave-4.4.1/bin/octave-config-4.4.1
+shrinking /nix/store/8bs4h3f38wh9ml5dfy3dm0qpb0xklmc2-octave-4.4.1/bin/mkoctfile-4.4.1
+shrinking /nix/store/8bs4h3f38wh9ml5dfy3dm0qpb0xklmc2-octave-4.4.1/bin/octave-cli-4.4.1
+shrinking /nix/store/8bs4h3f38wh9ml5dfy3dm0qpb0xklmc2-octave-4.4.1/bin/octave-4.4.1
+gzipping man pages under /nix/store/8bs4h3f38wh9ml5dfy3dm0qpb0xklmc2-octave-4.4.1/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8bs4h3f38wh9ml5dfy3dm0qpb0xklmc2-octave-4.4.1/lib  /nix/store/8bs4h3f38wh9ml5dfy3dm0qpb0xklmc2-octave-4.4.1/libexec  /nix/store/8bs4h3f38wh9ml5dfy3dm0qpb0xklmc2-octave-4.4.1/bin
+patching script interpreter paths in /nix/store/8bs4h3f38wh9ml5dfy3dm0qpb0xklmc2-octave-4.4.1
+checking for references to /build in /nix/store/8bs4h3f38wh9ml5dfy3dm0qpb0xklmc2-octave-4.4.1...
+/nix/store/8bs4h3f38wh9ml5dfy3dm0qpb0xklmc2-octave-4.4.1
+```
