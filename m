@@ -1,17 +1,32 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "screendriver" <screendriver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mkl: init at 2019.0.117
-Date: Wed, 26 Sep 2018 19:41:59 +0000
-Message-ID: <47182.c424844445@nixpkgs.nixlore.dev>
-In-Reply-To: <47182@nixpkgs.nixlore.dev>
-References: <47182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yarn: 1.9.4 -> 1.10.1
+Date: Wed, 26 Sep 2018 19:44:07 +0000
+Message-ID: <47405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47182#issuecomment-424844445
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47405
+X-GitHub-Login: screendriver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Cache efficiency can be improved by moving the extracted content into a fixed output derivation (e.g. by replacing fetchurl with fetchzip with a custom postFetch script, as is common in fonts) and symlinking the content into the final openmp-dependent derivation.
+###### Motivation for this change
 
-Good idea! Couldn't we do that locally to avoid duplication in the local store without involving the binary cache?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47405
+base-commit: 07cc937d60dcb6f752cf39997458acbadc40ae7d
