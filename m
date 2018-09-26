@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] paxctl: Fix darwin and cross and use for linux cross for 18.09
-Date: Wed, 26 Sep 2018 19:22:43 +0000
-Message-ID: <47399.c424838958@nixpkgs.nixlore.dev>
-In-Reply-To: <47399@nixpkgs.nixlore.dev>
-References: <47399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nheko: 0.6.0 -> 0.6.1
+Date: Wed, 26 Sep 2018 19:29:16 +0000
+Message-ID: <47402.c424840840@nixpkgs.nixlore.dev>
+In-Reply-To: <47402@nixpkgs.nixlore.dev>
+References: <47402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47399#issuecomment-424838958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47402#issuecomment-424840840
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47399&attempt_id=54b514e3-0563-434e-aab2-f63370a8d641)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47402&attempt_id=d8b7e3e6-beac-417f-9fe2-6c48855a1e24)
 
-Attempted: paxctl
+Attempted: nheko
 
 Partial log (click to expand)
 ```
-install -D  --mode a=r paxctl.1 /nix/store/vd3awdlmn0cqy5r03wx3w5345ab63zkl-paxctl-0.9/share/man/man1/paxctl.1
+glibPreFixupPhase
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/vd3awdlmn0cqy5r03wx3w5345ab63zkl-paxctl-0.9
-shrinking /nix/store/vd3awdlmn0cqy5r03wx3w5345ab63zkl-paxctl-0.9/sbin/paxctl
-gzipping man pages under /nix/store/vd3awdlmn0cqy5r03wx3w5345ab63zkl-paxctl-0.9/share/man/
-strip is /nix/store/8zbl35kgg8v7gircl3pvy9027vslll1q-bootstrap-tools/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vd3awdlmn0cqy5r03wx3w5345ab63zkl-paxctl-0.9/sbin
-checking for references to /build in /nix/store/vd3awdlmn0cqy5r03wx3w5345ab63zkl-paxctl-0.9...
-moving /nix/store/vd3awdlmn0cqy5r03wx3w5345ab63zkl-paxctl-0.9/sbin/* to /nix/store/vd3awdlmn0cqy5r03wx3w5345ab63zkl-paxctl-0.9/bin
-/nix/store/vd3awdlmn0cqy5r03wx3w5345ab63zkl-paxctl-0.9
+shrinking RPATHs of ELF executables and libraries in /nix/store/760f0rjc2x0fcyzwqjjy5npbf9gisjqk-nheko-0.6.1
+shrinking /nix/store/760f0rjc2x0fcyzwqjjy5npbf9gisjqk-nheko-0.6.1/bin/nheko
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/760f0rjc2x0fcyzwqjjy5npbf9gisjqk-nheko-0.6.1/bin
+patching script interpreter paths in /nix/store/760f0rjc2x0fcyzwqjjy5npbf9gisjqk-nheko-0.6.1
+checking for references to /build in /nix/store/760f0rjc2x0fcyzwqjjy5npbf9gisjqk-nheko-0.6.1...
+postPatchMkspecs
+/nix/store/760f0rjc2x0fcyzwqjjy5npbf9gisjqk-nheko-0.6.1
 ```
