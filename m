@@ -1,31 +1,42 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golden-cheetah: add desktop item and icon
+Subject: [PATCH 1/1] openmolcas: 20180529 -> 18.09
 Date: Wed, 26 Sep 2018 21:17:56 +0000
-Message-ID: <47409.c424872991@nixpkgs.nixlore.dev>
-In-Reply-To: <47409@nixpkgs.nixlore.dev>
-References: <47409@nixpkgs.nixlore.dev>
+Message-ID: <47410.patch.25cc8f85cd83@nixpkgs.nixlore.dev>
+In-Reply-To: <47410@nixpkgs.nixlore.dev>
+References: <47410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47409#issuecomment-424872991
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47410/commits/25cc8f85cd83ca60906ace26a7f6cceed53a25db
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47409&attempt_id=03776d86-7c4b-4d8f-af3d-fc16d4259806)
+---
+ pkgs/applications/science/chemistry/openmolcas/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Attempted: golden-cheetah
-
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/xcag8wj9mk28r1s1brnsml4s7ivx841q-golden-cheetah-3.4
-shrinking /nix/store/xcag8wj9mk28r1s1brnsml4s7ivx841q-golden-cheetah-3.4/bin/.GoldenCheetah-wrapped
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/xcag8wj9mk28r1s1brnsml4s7ivx841q-golden-cheetah-3.4/bin
-patching script interpreter paths in /nix/store/xcag8wj9mk28r1s1brnsml4s7ivx841q-golden-cheetah-3.4
-checking for references to /build in /nix/store/xcag8wj9mk28r1s1brnsml4s7ivx841q-golden-cheetah-3.4...
-postPatchMkspecs
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/xcag8wj9mk28r1s1brnsml4s7ivx841q-golden-cheetah-3.4
-```
+diff --git a/pkgs/applications/science/chemistry/openmolcas/default.nix b/pkgs/applications/science/chemistry/openmolcas/default.nix
+index 5e1628a4fba7..70e79023c0ff 100644
+--- a/pkgs/applications/science/chemistry/openmolcas/default.nix
++++ b/pkgs/applications/science/chemistry/openmolcas/default.nix
+@@ -5,8 +5,8 @@
+ } :
+ 
+ let
+-  version = "20180529";
+-  gitLabRev = "b6b9ceffccae0dd7f14c099468334fee0b1071fc";
++  version = "18.09";
++  gitLabRev = "v${version}";
+ 
+   python = python3.withPackages (ps : with ps; [ six pyparsing ]);
+ 
+@@ -17,7 +17,7 @@ in stdenv.mkDerivation {
+     owner = "Molcas";
+     repo = "OpenMolcas";
+     rev = gitLabRev;
+-    sha256 = "1wbjjdv07lg1x4kdnf28anyrjgy33gdgrd5d7zi1c97nz7vhdjaz";
++    sha256 = "1di1ygifx7ycfpwh25mv76xlv15wqfdmqzjsg5nani2d5z0arri2";
+   };
+ 
+   nativeBuildInputs = [ perl cmake texlive.combined.scheme-minimal makeWrapper ];
