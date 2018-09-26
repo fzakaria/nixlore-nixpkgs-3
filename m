@@ -1,40 +1,34 @@
 From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/61] python.pkgs.protobuf: build with the default protobuf
-Date: Wed, 26 Sep 2018 07:18:58 +0000
-Message-ID: <47386.patch.9eb751496ca8@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/61] pokerth: build with protobuf 3.4
+Date: Wed, 26 Sep 2018 07:18:59 +0000
+Message-ID: <47386.patch.42df4e6686b6@nixpkgs.nixlore.dev>
 In-Reply-To: <47386@nixpkgs.nixlore.dev>
 References: <47386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47386/commits/9eb751496ca8bf1cb6b859cf5be5f8a67310af3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47386/commits/42df4e6686b6a854a08cabc3a7b3a49ea4d96d77
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It fails to compile with 3.5 and 3.6.
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c8fc8c64de39..db4c20b84807 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1123,7 +1123,7 @@ in {
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 956ab1a6f498..46cc486788d7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20164,7 +20164,9 @@ with pkgs;
  
-   blessed = callPackage ../development/python-modules/blessed {};
--  
-+
-   block-io = callPackage ../development/python-modules/block-io {};
+   pong3d = callPackage ../games/pong3d { };
  
-   # Build boost for this specific Python version
-@@ -9725,7 +9725,7 @@ in {
-   protobuf = callPackage ../development/python-modules/protobuf {
-     disabled = isPyPy;
-     doCheck = !isPy3k;
--    protobuf = pkgs.protobuf3_5;
-+    protobuf = pkgs.protobuf;
-   };
+-  pokerth = callPackage ../games/pokerth { };
++  pokerth = callPackage ../games/pokerth {
++    protobuf = protobuf3_4;
++  };
  
-   protobuf3_1 = callPackage ../development/python-modules/protobuf {
+   pokerth-server = pokerth.server;
+ 
