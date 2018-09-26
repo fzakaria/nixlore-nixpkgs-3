@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] terraform: update all providers and move nixos provider under terraform.withPlugins
-Date: Wed, 26 Sep 2018 20:30:25 +0000
-Message-ID: <47407.c424859054@nixpkgs.nixlore.dev>
-In-Reply-To: <47407@nixpkgs.nixlore.dev>
-References: <47407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mkl: init at 2019.0.117
+Date: Wed, 26 Sep 2018 20:30:55 +0000
+Message-ID: <47182.c424859204@nixpkgs.nixlore.dev>
+In-Reply-To: <47182@nixpkgs.nixlore.dev>
+References: <47182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47407#issuecomment-424859054
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47182#issuecomment-424859204
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47407&attempt_id=c8c836bf-cb06-4cd3-997f-b08a5177960f)
+> Good idea! Couldn't we do that locally to avoid duplication in the local store without involving the binary cache?
 
-Attempted: terraform
-
-Partial log (click to expand)
-```
-github.com/hashicorp/terraform/vendor/github.com/hashicorp/go-plugin
-github.com/hashicorp/terraform/vendor/github.com/hashicorp/go-getter
-github.com/hashicorp/terraform/moduledeps
-github.com/hashicorp/terraform/config
-github.com/hashicorp/terraform/config/module
-github.com/hashicorp/terraform/terraform
-github.com/hashicorp/terraform/plugin
-github.com/hashicorp/terraform/tools/terraform-bundle
-builder for '/nix/store/x1vxybzxkd4wpwvww3s5lv27sw83pb5q-terraform-0.11.8.drv' failed with exit code 51
-error: build of '/nix/store/x1vxybzxkd4wpwvww3s5lv27sw83pb5q-terraform-0.11.8.drv' failed
-```
+My point was that Hydra would cache the fixed-output derivation once per version (rather than once per stdenv/openmp rebuild), but yes, this will also be space-efficient with `preferLocalBuild = true;`.
