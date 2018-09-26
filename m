@@ -1,33 +1,31 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openmolcas: 20180529 -> 18.09
-Date: Wed, 26 Sep 2018 21:17:55 +0000
-Message-ID: <47410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golden-cheetah: add desktop item and icon
+Date: Wed, 26 Sep 2018 21:17:56 +0000
+Message-ID: <47409.c424872991@nixpkgs.nixlore.dev>
+In-Reply-To: <47409@nixpkgs.nixlore.dev>
+References: <47409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47410
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47409#issuecomment-424872991
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update from git revision to release.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47409&attempt_id=03776d86-7c4b-4d8f-af3d-fc16d4259806)
 
-###### Things done
+Attempted: golden-cheetah
 
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47410
-base-commit: 23900febe79a3a6aaab1276cde8689e0fa3f3d5c
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/xcag8wj9mk28r1s1brnsml4s7ivx841q-golden-cheetah-3.4
+shrinking /nix/store/xcag8wj9mk28r1s1brnsml4s7ivx841q-golden-cheetah-3.4/bin/.GoldenCheetah-wrapped
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/xcag8wj9mk28r1s1brnsml4s7ivx841q-golden-cheetah-3.4/bin
+patching script interpreter paths in /nix/store/xcag8wj9mk28r1s1brnsml4s7ivx841q-golden-cheetah-3.4
+checking for references to /build in /nix/store/xcag8wj9mk28r1s1brnsml4s7ivx841q-golden-cheetah-3.4...
+postPatchMkspecs
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/xcag8wj9mk28r1s1brnsml4s7ivx841q-golden-cheetah-3.4
+```
