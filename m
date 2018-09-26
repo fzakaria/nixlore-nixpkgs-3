@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Paperwork 1.2.4
-Date: Wed, 26 Sep 2018 14:05:35 +0000
-Message-ID: <46487.rc220576764@nixpkgs.nixlore.dev>
+Date: Wed, 26 Sep 2018 14:07:09 +0000
+Message-ID: <46487.rc220577477@nixpkgs.nixlore.dev>
 In-Reply-To: <46487.rc217231024@nixpkgs.nixlore.dev>
 References: <46487@nixpkgs.nixlore.dev> <46487.rc217231024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46487#discussion_r220576764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46487#discussion_r220577477
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    meta.homepage = "https://${domain}/${lib.optionalString (group != null) group+"/"}${owner}/${repo}/";
 > +  } // removeAttrs args [ "domain" "owner" "group" "repo" "rev" ]) // { inherit rev; };
 
-This breaks `fetchFromGitLab`.
-
-Before:
-`https://gitlab.com/api/v4/projects/psmisc%2Fpsmisc/repository/archive.tar.gz?sha=v23.2`
-After:
-`https://gitlab.com/api/v4/projects/%2Fpsmisc%2Fpsmisc/repository/archive.tar.gz?sha=v23.2`
+@azlig I'd like to revert this PR until this is resolved, okay?
