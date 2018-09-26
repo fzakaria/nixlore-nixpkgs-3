@@ -1,15 +1,28 @@
-From: "bfortz" <bfortz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] autojump: new program.autojump.enable flag to automatically load autojump
-Date: Wed, 26 Sep 2018 13:08:35 +0000
-Message-ID: <47334.c424708489@nixpkgs.nixlore.dev>
-In-Reply-To: <47334@nixpkgs.nixlore.dev>
-References: <47334@nixpkgs.nixlore.dev>
+Subject: Meson does not run tests in buildPythonPackage
+Date: Wed, 26 Sep 2018 13:12:46 +0000
+Message-ID: <47390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47334#issuecomment-424708489
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47390
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Following comments in #40725, programs.autojump.enable now automatically pulls the necessary scripts in bash (tested), zsh (tested) and fish (? @yurrriq could you test, I'm not using fish).
+When `buildPythonPackage` is using `meson`, tests are not run and the following is printed:
+
+```
+no Makefile or custom buildPhase, doing nothing
+```
+
+This happens because meson setup-hook overrides `checkPhase`:
+
+https://github.com/NixOS/nixpkgs/blob/82f2ae02608549c3d72906787dd104b80a35a8e7/pkgs/development/tools/build-managers/meson/setup-hook.sh#L52
+
+while `buildPythonApplication` expects `installCheckPhase`:
+
+https://github.com/NixOS/nixpkgs/blob/82f2ae02608549c3d72906787dd104b80a35a8e7/pkgs/development/interpreters/python/mk-python-derivation.nix#L87
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/47390
