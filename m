@@ -1,17 +1,15 @@
-From: "lrworth" <lrworth@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC on macOS fails with undefined symbols related to iconv.
-Date: Wed, 26 Sep 2018 01:01:35 +0000
-Message-ID: <46814.c424550048@nixpkgs.nixlore.dev>
-In-Reply-To: <46814@nixpkgs.nixlore.dev>
-References: <46814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsigrokdecode: 0.5.1 -> 0.5.2
+Date: Wed, 26 Sep 2018 09:36:19 +0000
+Message-ID: <47001.merged.1537954579@nixpkgs.nixlore.dev>
+In-Reply-To: <47001@nixpkgs.nixlore.dev>
+References: <47001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46814#issuecomment-424550048
-X-GitHub-Login: lrworth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47001
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this only a problem with `new-build` or does the old style `build` also fail?
-
-`build` also fails with the same message.
+Merged into master as 0441faea05c3ffaf378e3f3249f09b0e35528c97.
