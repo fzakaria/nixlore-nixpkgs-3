@@ -1,33 +1,15 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "stdenv: partial revert of f2bb59e"
-Date: Wed, 26 Sep 2018 18:41:48 +0000
-Message-ID: <47401.patch.f49ca01c50c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paxctl: Fix darwin and cross without mass-rebuild for 18.09
+Date: Wed, 26 Sep 2018 18:43:40 +0000
+Message-ID: <47401.c424826857@nixpkgs.nixlore.dev>
 In-Reply-To: <47401@nixpkgs.nixlore.dev>
 References: <47401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47401/commits/f49ca01c50c37d5f050fc5053d48e0605d10d4f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47401#issuecomment-424826857
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 607063f61be3b19a2da054776b360d9c5b03038a.
----
- pkgs/stdenv/cross/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
-index d1efa3602374..daa9f66615c9 100644
---- a/pkgs/stdenv/cross/default.nix
-+++ b/pkgs/stdenv/cross/default.nix
-@@ -53,6 +53,9 @@ in lib.init bootStages ++ [
-            else buildPackages.gcc;
- 
-       extraNativeBuildInputs = old.extraNativeBuildInputs
-+        ++ lib.optionals
-+             (hostPlatform.isLinux && !buildPlatform.isLinux)
-+             [ buildPackages.patchelf buildPackages.paxctl ]
-         ++ lib.optional
-              (let f = p: !p.isx86 || p.libc == "musl"; in f hostPlatform && !(f buildPlatform))
-              buildPackages.updateAutotoolsGnuConfigScriptsHook
+@oxij philosoraptor me: if I do the staging cleanup first, then I cannot forget. :D
