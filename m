@@ -1,12 +1,12 @@
 From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] allure: init at 2.7.0
-Date: Wed, 26 Sep 2018 04:11:14 +0000
-Message-ID: <47376.rc220421782@nixpkgs.nixlore.dev>
+Date: Wed, 26 Sep 2018 04:16:28 +0000
+Message-ID: <47376.rc220422243@nixpkgs.nixlore.dev>
 In-Reply-To: <47376.rc220404184@nixpkgs.nixlore.dev>
 References: <47376@nixpkgs.nixlore.dev> <47376.rc220404184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47376#discussion_r220421782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47376#discussion_r220422243
 X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "181996wayplpmss5x4kiilpr4wg1mnbzbv88kr8kv3j22gwygx0g";
 > +  };
 
-#17342 : Seems to be related to this (that is, if we really want to go with the sources approach).
+The source approach would depends on a yet to be developed `gradle2nix` tool. So for the time being, I believe the jar route is the way forward.
