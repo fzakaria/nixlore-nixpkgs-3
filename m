@@ -1,15 +1,15 @@
-From: "bfortz" <bfortz@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autojump: rework
-Date: Wed, 26 Sep 2018 08:14:33 +0000
-Message-ID: <40725.c424626706@nixpkgs.nixlore.dev>
-In-Reply-To: <40725@nixpkgs.nixlore.dev>
-References: <40725@nixpkgs.nixlore.dev>
+Subject: Re: pcsx2: GS plugin failed to open
+Date: Thu, 27 Sep 2018 16:13:11 +0000
+Message-ID: <40834.c425152549@nixpkgs.nixlore.dev>
+In-Reply-To: <40834@nixpkgs.nixlore.dev>
+References: <40834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40725#issuecomment-424626706
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40834#issuecomment-425152549
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The best option imo would be to have autojump.bash loaded automatically when programs.autojump.enable is set (and the same should apply to zsh - this would even remove the need for the oh-my-zsh autojump plugin). **Done** in #47334.
+(triage) All the problems in this issue appear solved (at least no one pointed since a few months ago that @hrdinka's answers didn't work, so…?). Maybe this can be closed? :)
