@@ -1,13 +1,13 @@
-From: "Taneb" <Taneb@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.generic-lens: dontCheck
-Date: Thu, 27 Sep 2018 20:04:53 +0000
-Message-ID: <47424.rc221059176@nixpkgs.nixlore.dev>
+Date: Thu, 27 Sep 2018 20:20:16 +0000
+Message-ID: <47424.rc221063557@nixpkgs.nixlore.dev>
 In-Reply-To: <47424.rc221051498@nixpkgs.nixlore.dev>
 References: <47424@nixpkgs.nixlore.dev> <47424.rc221051498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47424#discussion_r221059176
-X-GitHub-Login: Taneb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47424#discussion_r221063557
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  generic-lens = dontCheck super.generic-lens;
 > +
 
-Honestly, because I didn't know you could do that. Is it OK to force-push to do that instead?
+Yes no problem.
