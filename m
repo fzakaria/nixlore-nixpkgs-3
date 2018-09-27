@@ -1,33 +1,33 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] google-chrome: fix native inputs, otherwise uses wrong patchelf
-Date: Thu, 27 Sep 2018 22:50:48 +0000
-Message-ID: <47444.patch.776e6da54485@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] google-chrome: use patchelfUnstable for nicer static binary handling
+Date: Thu, 27 Sep 2018 22:50:49 +0000
+Message-ID: <47444.patch.196c405efb95@nixpkgs.nixlore.dev>
 In-Reply-To: <47444@nixpkgs.nixlore.dev>
 References: <47444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47444/commits/776e6da54485c4b04655ccef6ec7cf7a14860415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47444/commits/196c405efb957a4c419b5eef5b6639ce95604fc8
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Current/previous behavior is the patchelf process aborting after
+a somewhat unfriendly message about an assertion failure.
 ---
- .../applications/networking/browsers/google-chrome/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
-index 52a2ccb292bb..0d86e4f8294c 100644
---- a/pkgs/applications/networking/browsers/google-chrome/default.nix
-+++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
-@@ -71,9 +71,8 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3b8b440e6bb7..736b3118f2dc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16865,7 +16865,7 @@ with pkgs;
  
-   src = chromium.upstream-info.binary;
+   googleearth = callPackage ../applications/misc/googleearth { };
  
-+  nativeBuildInputs = [ patchelf makeWrapper ];
-   buildInputs = [
--    patchelf makeWrapper
--
-     # needed for GSETTINGS_SCHEMAS_PATH
-     gsettings-desktop-schemas glib gtk
+-  google-chrome = callPackage ../applications/networking/browsers/google-chrome { gconf = gnome2.GConf; };
++  google-chrome = callPackage ../applications/networking/browsers/google-chrome { gconf = gnome2.GConf; patchelf = patchelfUnstable; };
+ 
+   google-chrome-beta = google-chrome.override { chromium = chromiumBeta; channel = "beta"; };
  
