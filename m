@@ -1,15 +1,22 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steamPackages.steam-udev: init at 1.0.0.51
-Date: Thu, 27 Sep 2018 23:32:44 +0000
-Message-ID: <47447.c425274622@nixpkgs.nixlore.dev>
-In-Reply-To: <47447@nixpkgs.nixlore.dev>
-References: <47447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud module: init
+Date: Thu, 27 Sep 2018 23:48:22 +0000
+Message-ID: <47159.rc221109310@nixpkgs.nixlore.dev>
+In-Reply-To: <47159.rc221103518@nixpkgs.nixlore.dev>
+References: <47159@nixpkgs.nixlore.dev> <47159.rc221103518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47447#issuecomment-425274622
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47159#discussion_r221109310
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Next step would be to create a module to activate those rules easily
+> diff --git a/nixos/release.nix b/nixos/release.nix
+> @@ -360,6 +360,7 @@ in rec {
+>    tests.netdata = callTest tests/netdata.nix { };
+>    tests.networking.networkd = callSubTests tests/networking.nix { networkd = true; };
+>    tests.networking.scripted = callSubTests tests/networking.nix { networkd = false; };
+> +  tests.nextcloud = callTest tests/nextcloud.nix { };
+
+Maybe.  Either way this path needs to be adjusted :sweat_smile:
