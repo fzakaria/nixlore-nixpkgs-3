@@ -1,35 +1,46 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "eeva" <eeva@kktdr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] renoise: add mpg123 to runtime deps
-Date: Thu, 27 Sep 2018 18:39:39 +0000
-Message-ID: <47435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] renoise: add mpg123 to runtime deps
+Date: Thu, 27 Sep 2018 18:39:40 +0000
+Message-ID: <47435.patch.b5d3c414df32@nixpkgs.nixlore.dev>
+In-Reply-To: <47435@nixpkgs.nixlore.dev>
+References: <47435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47435/commits/b5d3c414df32fe78d9a54b7d3f8092b0aa7cf7b2
 X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Renoise cannot read/use MP3 samples unless mpg123 is available to it.
-It's an optional dependency and maybe there's a better way to provide this.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/renoise/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47435
-base-commit: 62bf19d2fcd1ebd7de0381f95c17bcc802b08483
+diff --git a/pkgs/applications/audio/renoise/default.nix b/pkgs/applications/audio/renoise/default.nix
+index cd06fa80f5aa..366b7a0ece85 100644
+--- a/pkgs/applications/audio/renoise/default.nix
++++ b/pkgs/applications/audio/renoise/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv, fetchurl, libX11, libXext, libXcursor, libXrandr, libjack2, alsaLib, releasePath ? null }:
++{ stdenv, fetchurl, libX11, libXext, libXcursor, libXrandr, libjack2, alsaLib,
++  mpg123, makeWrapper, releasePath ? null }:
+ 
+ with stdenv.lib;
+ 
+@@ -35,7 +36,7 @@ stdenv.mkDerivation rec {
+         releasePath
+     else throw "Platform is not supported by Renoise";
+ 
+-  buildInputs = [ libX11 libXext libXcursor libXrandr alsaLib libjack2 ];
++  buildInputs = [ makeWrapper libX11 libXext libXcursor libXrandr alsaLib libjack2 ];
+ 
+   installPhase = ''
+     cp -r Resources $out
+@@ -56,6 +57,7 @@ stdenv.mkDerivation rec {
+     ln -s $out/renoise $out/bin/renoise
+ 
+     patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) --set-rpath $out/lib $out/renoise
++    wrapProgram "$out/renoise" --prefix LD_LIBRARY_PATH : "${mpg123}/lib"
+   '';
+ 
+   meta = {
