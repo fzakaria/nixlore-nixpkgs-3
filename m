@@ -1,39 +1,33 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] steamPackages.steam-udev: use archive and version from steamPackages.steam
-Date: Thu, 27 Sep 2018 23:15:48 +0000
-Message-ID: <47447.patch.7a3f36832807@nixpkgs.nixlore.dev>
-In-Reply-To: <47447@nixpkgs.nixlore.dev>
-References: <47447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] google-chrome, treewide: fix patchelf usages to not crash constantly, patchelf as native
+Date: Thu, 27 Sep 2018 23:17:04 +0000
+Message-ID: <47444.c425271968@nixpkgs.nixlore.dev>
+In-Reply-To: <47444@nixpkgs.nixlore.dev>
+References: <47444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47447/commits/7a3f36832807fc8e24c5fd82fbb34d2db1feb98f
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47444#issuecomment-425271968
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/steam/steam-udev.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47444&attempt_id=5297f748-8d68-47cb-9558-9c38f5761540)
 
-diff --git a/pkgs/games/steam/steam-udev.nix b/pkgs/games/steam/steam-udev.nix
-index c7cabd7a7dab..80336b788e0d 100644
---- a/pkgs/games/steam/steam-udev.nix
-+++ b/pkgs/games/steam/steam-udev.nix
-@@ -1,13 +1,10 @@
--{ lib, stdenv, fetchurl }:
-+{ lib, stdenv, steamPackages }:
- 
- stdenv.mkDerivation rec {
-   name= "steam-udev-${version}";
--  version = "1.0.0.56";
-+  version = lib.getVersion steamPackages.steam.name;
- 
--  src = fetchurl {
--    url = "http://repo.steampowered.com/steam/pool/steam/s/steam/steam_${version}.tar.gz"; 
--    sha256 = "01jgp909biqf4rr56kb08jkl7g5xql6r2g4ch6lc71njgcsbn5fs";
--  };
-+  src = steamPackages.steam.src;
-  
-   installPhase = ''
-     install -d $out/lib/udev/rules.d
+Attempted: virtualbox
+
+The following builds were skipped because they don't evaluate on x86_64-linux: google-chrome
+
+Partial log (click to expand)
+```
+patchelf: cannot find section '.dynamic'. The input file is most likely statically linked
+patchelf: wrong ELF type
+patchelf: wrong ELF type
+patchelf: wrong ELF type
+patchelf: wrong ELF type
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/v3wdajb2kbwia7rpic1nqk69g7yh8dsf-virtualbox-5.2.14-modsrc
+/nix/store/v3wdajb2kbwia7rpic1nqk69g7yh8dsf-virtualbox-5.2.14-modsrc/build_in_tmp: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/v3wdajb2kbwia7rpic1nqk69g7yh8dsf-virtualbox-5.2.14-modsrc...
+postPatchMkspecs
+```
