@@ -1,46 +1,33 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ghcjs-{7.10, 8.0}: Expose the good `.override`
-Date: Thu, 27 Sep 2018 22:50:40 +0000
-Message-ID: <47443.patch.5ba8458ebde7@nixpkgs.nixlore.dev>
-In-Reply-To: <47443@nixpkgs.nixlore.dev>
-References: <47443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] google-chrome, treewide: fix patchelf usages to not crash constantly, patchelf as native
+Date: Thu, 27 Sep 2018 22:50:47 +0000
+Message-ID: <47444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47443/commits/5ba8458ebde700ea37c9371fb73a6537b438ac7e
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47444
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The per-version `default.nix`es just fill in default arguments. It is
-much more useful to have the `.override` from the inner `callPackage`,
-for finer control. Converting the outer `callPackage` to a plain import
-makes the inner one the only one, revealing its `.override`.
----
- pkgs/top-level/haskell-packages.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Tired of seeing build logs telling me patchelf segfaults 20 times or
+unfriendly assertion failure messages, neither of which are reasonable state of "normal".
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 69fcc283326d..6bdcaf49af91 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -80,13 +80,17 @@ in {
-       llvmPackages = pkgs.llvmPackages_5;
-     };
-     ghcjs = compiler.ghcjs84;
--    ghcjs710 = packages.ghc7103.callPackage ../development/compilers/ghcjs/7.10 {
-+    # Use `import` because `callPackage inside`.
-+    ghcjs710 = import ../development/compilers/ghcjs/7.10 {
-       bootPkgs = packages.ghc7103;
-       inherit (pkgs) cabal-install;
-+      inherit (buildPackages) fetchgit fetchFromGitHub;
-     };
--    ghcjs80 = packages.ghc802.callPackage ../development/compilers/ghcjs/8.0 {
-+    # `import` on purpose; see above.
-+    ghcjs80 = import ../development/compilers/ghcjs/8.0 {
-       bootPkgs = packages.ghc802;
-       inherit (pkgs) cabal-install;
-+      inherit (buildPackages) fetchgit fetchFromGitHub;
-     };
-     ghcjs82 = callPackage ../development/compilers/ghcjs-ng {
-       bootPkgs = packages.ghc822;
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Tested virtualbox, google-chrome, and a number of the expressions modified but not all.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47444
+base-commit: 6514142348471d5efdbc0e4ea18dede40ba06364
