@@ -1,26 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: generate MkIV caches
-Date: Thu, 27 Sep 2018 18:04:30 +0000
-Message-ID: <47426.c425188674@nixpkgs.nixlore.dev>
-In-Reply-To: <47426@nixpkgs.nixlore.dev>
-References: <47426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eclipse-platform, eclipse-sdk: 4.8 -> 4.9
+Date: Thu, 27 Sep 2018 18:10:16 +0000
+Message-ID: <47434.c425190553@nixpkgs.nixlore.dev>
+In-Reply-To: <47434@nixpkgs.nixlore.dev>
+References: <47434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47426#issuecomment-425188674
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47434#issuecomment-425190553
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick check for this patch. Without patch:
-```
-# mtxrun --path=nowhere --script context test.tex
-
-mtxrun          | unknown script 'context.lua' or 'mtx-context.lua'
-```
-With the patch
-```
-# mtxrun --path=nowhere --script context test.tex
-mtxrun          | unable to change to path 'nowhere'
-
-```
+@grahamcofborg build list eclipses.eclipse-platform eclipses.eclipse-sdk eclipses.plugins.jdt
