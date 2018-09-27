@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] udisks: 2.8.0 -> 2.8.1
-Date: Thu, 27 Sep 2018 13:48:33 +0000
-Message-ID: <47422.c425099446@nixpkgs.nixlore.dev>
+Date: Thu, 27 Sep 2018 13:56:42 +0000
+Message-ID: <47422.c425102396@nixpkgs.nixlore.dev>
 In-Reply-To: <47422@nixpkgs.nixlore.dev>
 References: <47422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47422#issuecomment-425099446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47422#issuecomment-425102396
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47422&attempt_id=788007e6-a090-4aff-be0b-eeddb794ff9a)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47422&attempt_id=2d580239-bc3f-45d4-aa99-c9b25d1e723e)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: udisks
+Attempted: udisks
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking RPATHs of ELF executables and libraries in /nix/store/2cwh3kjl69q3p19i9g36y9wj4qcdpaac-udisks-2.8.1-dev
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/2cwh3kjl69q3p19i9g36y9wj4qcdpaac-udisks-2.8.1-dev/lib
+patching script interpreter paths in /nix/store/2cwh3kjl69q3p19i9g36y9wj4qcdpaac-udisks-2.8.1-dev
+checking for references to /build in /nix/store/2cwh3kjl69q3p19i9g36y9wj4qcdpaac-udisks-2.8.1-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/s8xld4ylw75gh338z6hkqk0w0minzzil-udisks-2.8.1-devdoc
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/s8xld4ylw75gh338z6hkqk0w0minzzil-udisks-2.8.1-devdoc
+checking for references to /build in /nix/store/s8xld4ylw75gh338z6hkqk0w0minzzil-udisks-2.8.1-devdoc...
+/nix/store/pz2pl7yyah27aiqc4vhgv5j5ra80hfri-udisks-2.8.1
 ```
