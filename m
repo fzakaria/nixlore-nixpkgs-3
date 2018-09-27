@@ -1,27 +1,36 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] terraform: update all providers and move nixos provider under terraform.withPlugins
-Date: Thu, 27 Sep 2018 16:52:08 +0000
-Message-ID: <47407.rc220999470@nixpkgs.nixlore.dev>
-In-Reply-To: <47407.rc220925807@nixpkgs.nixlore.dev>
-References: <47407@nixpkgs.nixlore.dev> <47407.rc220925807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] traefik: 1.6.5 -> 1.7.0
+Date: Thu, 27 Sep 2018 16:54:26 +0000
+Message-ID: <47431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47407#discussion_r220999470
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47431
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform/providers/providers.txt b/pkgs/applications/networking/cluster/terraform/providers/providers.txt
-> @@ -0,0 +1,13 @@
-> [...]
-> +# The accepted format (double escape all grep expresssions):
-> +#  <organisation>         [grep-expression] [grep-v-expression]  - include all repositories in the organisation.
-> +#                                                                   grep-expression:   filter repo matching the expression
-> +#                                                                   grep-v-expression: filter repo not matching the expression
-> +#  <organisation>/<repo>                                         - include only the named repository.
-> +
-> +# include all terraform-providers
-> +terraform-providers terraform-provider- terraform-provider-azure-classic\\|terraform-provider-scaffolding
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
 
-@Mic92 PTAL.
+###### Motivation for this change
+
+Bump to latest version
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47431
+base-commit: 312c41c3c4aaa77b70ce4ce2fbaf96dc9e678e3c
