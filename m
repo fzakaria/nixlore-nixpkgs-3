@@ -1,27 +1,23 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rabbitmq module: Update documentation
-Date: Thu, 27 Sep 2018 11:10:35 +0000
-Message-ID: <47346.rc220882533@nixpkgs.nixlore.dev>
-In-Reply-To: <47346.rc220860770@nixpkgs.nixlore.dev>
-References: <47346@nixpkgs.nixlore.dev> <47346.rc220860770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud module: init
+Date: Thu, 27 Sep 2018 11:29:26 +0000
+Message-ID: <47159.c425056067@nixpkgs.nixlore.dev>
+In-Reply-To: <47159@nixpkgs.nixlore.dev>
+References: <47159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47346#discussion_r220882533
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47159#issuecomment-425056067
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/amqp/rabbitmq.nix b/nixos/modules/services/amqp/rabbitmq.nix
-> @@ -87,20 +87,37 @@ in {
-> [...]
->          description = ''
-> -          Verbatim advanced configuration file contents.
-> -          Prefered way is to use configItems.
-> +          Verbatim advanced configuration file contents using the Erlang syntax.
-> +          This is also known as the <literal>advanced.config</literal> file or the old config format.
-> +
-> +          Where possible, the use <literal>configItems</literal> is preferred. However, nested
-> +          data structures can only be expressed properly using the <literal>configItems</literal> option.
+I added a bunch of tests.  Between them, they use the `adminpassFile` and `dbpassFile` features, Redis, Memcached, Postgres, MariaDB.  They also use `davfs2` to log in as the admin user from another test machine (and check that a file was shared).
 
-Yes, thank you!
+I'm not really happy about doing stuff like this https://github.com/NixOS/nixpkgs/blob/adad63aa824e137bc3bfea883f414ec7b8b19e26/nixos/tests/nextcloud/basic.nix#L44-L45 but I couldn't find a way to guarantee that FUSE was ready.
+
+I haven't tried this on my own server yet (so neither have I tried a migration from 14.0.0 to 14.0.1), I'll do that as soon as I get a chance.
+
+@flokli do you still see errors like that after migration if you nuke the `$NEXTCLOUD_CONFIG_DIR/../data/appdata_oc*` folders?  I vaguely remember something like that.
+
+@globin are you happy to be put down as a maintainer for the two new ones `with-postgresql-and-redis.nix` and `with-mysql-and-memcached.nix`?
