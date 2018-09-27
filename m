@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] psmisc: 23.1 -> 23.2
-Date: Thu, 27 Sep 2018 08:49:30 +0000
-Message-ID: <46977.merged.1538038170@nixpkgs.nixlore.dev>
-In-Reply-To: <46977@nixpkgs.nixlore.dev>
-References: <46977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jmol: 14.29.19 -> 14.29.22
+Date: Thu, 27 Sep 2018 10:09:02 +0000
+Message-ID: <47043.merged.1538042942@nixpkgs.nixlore.dev>
+In-Reply-To: <47043@nixpkgs.nixlore.dev>
+References: <47043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46977
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47043
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 929680d531c4ea06323a25bc8ce5991dd99bd737.
+Merged into master as 87ca34b895cc060f28c520811cc06a2fbbdc3dff.
