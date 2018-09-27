@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/rspamd: Preserve runtime directory when using socket activation
-Date: Thu, 27 Sep 2018 13:09:13 +0000
-Message-ID: <35690.merged.1538053753@nixpkgs.nixlore.dev>
+Date: Thu, 27 Sep 2018 13:10:26 +0000
+Message-ID: <35690.c425084651@nixpkgs.nixlore.dev>
 In-Reply-To: <35690@nixpkgs.nixlore.dev>
 References: <35690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35690#issuecomment-425084651
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2dc1d75eb45eb92779291a6b194af230329d7c8f.
+also backported: 0f4e1170540
