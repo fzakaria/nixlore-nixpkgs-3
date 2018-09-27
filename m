@@ -1,17 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.shellFor: Fix ghc calls
-Date: Thu, 27 Sep 2018 13:38:17 +0000
-Message-ID: <46453.c425095843@nixpkgs.nixlore.dev>
-In-Reply-To: <46453@nixpkgs.nixlore.dev>
-References: <46453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: 8.1.1 -> 8.2, rework debug-info-from-env
+Date: Thu, 27 Sep 2018 13:48:21 +0000
+Message-ID: <46229.c425099377@nixpkgs.nixlore.dev>
+In-Reply-To: <46229@nixpkgs.nixlore.dev>
+References: <46229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46453#issuecomment-425095843
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46229#issuecomment-425099377
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What should we test to assure this works and doesn't regress?
-
-People who develop Haskell code with Nix should be able to switch their development environment to the new code and everything should still work. In particular, `ghcWithPackages` and `ghcWithHoogle` should work properly with those changes applied.
+Gdb does not work from nixpkgs on darwin anyway because it is not signed at the moment, which is required for ptrace users.
