@@ -1,41 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] udisks: 2.8.0 -> 2.8.1
-Date: Thu, 27 Sep 2018 13:35:46 +0000
-Message-ID: <47422.patch.9a74fd0b0fdb@nixpkgs.nixlore.dev>
-In-Reply-To: <47422@nixpkgs.nixlore.dev>
-References: <47422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] terraform: update all providers and move nixos provider under terraform.withPlugins
+Date: Thu, 27 Sep 2018 13:37:54 +0000
+Message-ID: <47407.rc220925807@nixpkgs.nixlore.dev>
+In-Reply-To: <47407.patch.ef64786cda06@nixpkgs.nixlore.dev>
+References: <47407@nixpkgs.nixlore.dev> <47407.patch.ef64786cda06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47422/commits/9a74fd0b0fdb7243f5f5db944dd326a374cf493a
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47407#discussion_r220925807
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/storaged-project/udisks/blob/udisks-2.8.1/NEWS
----
- pkgs/os-specific/linux/udisks/2-default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/terraform/providers/providers.txt b/pkgs/applications/networking/cluster/terraform/providers/providers.txt
+> @@ -0,0 +1,13 @@
+> [...]
+> +# The accepted format (double escape all grep expresssions):
+> +#  <organisation>         [grep-expression] [grep-v-expression]  - include all repositories in the organisation.
+> +#                                                                   grep-expression:   filter repo matching the expression
+> +#                                                                   grep-v-expression: filter repo not matching the expression
+> +#  <organisation>/<repo>                                         - include only the named repository.
+> +
+> +# include all terraform-providers
+> +terraform-providers terraform-provider- terraform-provider-azure-classic\\|terraform-provider-scaffolding
 
-diff --git a/pkgs/os-specific/linux/udisks/2-default.nix b/pkgs/os-specific/linux/udisks/2-default.nix
-index 78ab6b37532d..a816a2139395 100644
---- a/pkgs/os-specific/linux/udisks/2-default.nix
-+++ b/pkgs/os-specific/linux/udisks/2-default.nix
-@@ -6,7 +6,7 @@
- }:
- 
- let
--  version = "2.8.0";
-+  version = "2.8.1";
- in stdenv.mkDerivation rec {
-   name = "udisks-${version}";
- 
-@@ -14,7 +14,7 @@ in stdenv.mkDerivation rec {
-     owner = "storaged-project";
-     repo = "udisks";
-     rev = name;
--    sha256 = "110g3vyai3p6vjzy01yd0bbvxk7n7dl5glxf54f3jvqf0zmaqipx";
-+    sha256 = "073iqa0pwa7ab0qw33h3ic89508a78incmg6rq914d6br7s030zy";
-   };
- 
-   outputs = [ "out" "man" "dev" "devdoc" ];
+Looks good, but you also need to filter out: terraform-provider-google-beta
+
+```
+*** terraform-provider-google-beta ***
+fetching https://api.github.com/repos/terraform-providers/terraform-provider-google-beta/git/refs/tags?per_page=100
+##O#- #
+curl: (22) The requested URL returned error: 404 Not Found
+The curl command has failed. Attempt 1/30
+```
