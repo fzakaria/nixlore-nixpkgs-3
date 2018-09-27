@@ -1,10 +1,12 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive: generate MkIV caches
-Date: Thu, 27 Sep 2018 15:59:16 +0000
-Message-ID: <47426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive: generate MkIV caches
+Date: Thu, 27 Sep 2018 15:59:17 +0000
+Message-ID: <47426.patch.91c304030a50@nixpkgs.nixlore.dev>
+In-Reply-To: <47426@nixpkgs.nixlore.dev>
+References: <47426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47426/commits/91c304030a509c1913d6baf5d274e2d078d10bfd
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,24 +17,31 @@ http://www.pragma-ade.com/general/manuals/tools-mkiv.pdf
 
 Fixes: #19279
 Closes: #47370
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/typesetting/tex/texlive/combine.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47426
-base-commit: b53b8639a60a77e08e5d4452238a0523c52a96ac
+diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+index 8a01ac744145..f76b71ced3cf 100644
+--- a/pkgs/tools/typesetting/tex/texlive/combine.nix
++++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
+@@ -235,6 +235,19 @@ in buildEnv {
+         ln -s -t . ../texmf/doc/"$d"/*
+       )
+     done
++  '' +
++  # MkIV uses its own lookup mechanism and we need to initialize
++  # caches for it. Unsetting TEXMFCNF is needed to let mtxrun
++  # determine it from kpathsea so that the config path is given with
++  # "selfautodir:" as it will be in runtime. This is important because
++  # the cache is identified by a hash of this path.
++  ''
++    if [[ -e "$out/bin/mtxrun" ]]; then
++      (
++        unset TEXMFCNF
++        mtxrun --generate
++      )
++    fi
+   ''
+     + bin.cleanBrokenLinks
+   ;
