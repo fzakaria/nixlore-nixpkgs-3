@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udisks: 2.8.0 -> 2.8.1
-Date: Thu, 27 Sep 2018 13:56:42 +0000
-Message-ID: <47422.c425102396@nixpkgs.nixlore.dev>
-In-Reply-To: <47422@nixpkgs.nixlore.dev>
-References: <47422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] rsyslogd & syslog-nd: fix broken module
+Date: Thu, 27 Sep 2018 13:58:00 +0000
+Message-ID: <47306.rc220933724@nixpkgs.nixlore.dev>
+In-Reply-To: <47306.rc220103362@nixpkgs.nixlore.dev>
+References: <47306@nixpkgs.nixlore.dev> <47306.rc220103362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47422#issuecomment-425102396
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47306#discussion_r220933724
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47422&attempt_id=2d580239-bc3f-45d4-aa99-c9b25d1e723e)
+> diff --git a/nixos/tests/rsyslogd.nix b/nixos/tests/rsyslogd.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +      { services.rsyslogd.enable = true;
+> +        services.journald.forwardToSyslog = false;
+> +      };
+> +
+> +    machine2 =
+> +      { config, pkgs, ... }:
+> +      { services.rsyslogd.enable = true;
+> +      };
 
-Attempted: udisks
+I miss-understood you. Just use:
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/2cwh3kjl69q3p19i9g36y9wj4qcdpaac-udisks-2.8.1-dev
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2cwh3kjl69q3p19i9g36y9wj4qcdpaac-udisks-2.8.1-dev/lib
-patching script interpreter paths in /nix/store/2cwh3kjl69q3p19i9g36y9wj4qcdpaac-udisks-2.8.1-dev
-checking for references to /build in /nix/store/2cwh3kjl69q3p19i9g36y9wj4qcdpaac-udisks-2.8.1-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/s8xld4ylw75gh338z6hkqk0w0minzzil-udisks-2.8.1-devdoc
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/s8xld4ylw75gh338z6hkqk0w0minzzil-udisks-2.8.1-devdoc
-checking for references to /build in /nix/store/s8xld4ylw75gh338z6hkqk0w0minzzil-udisks-2.8.1-devdoc...
-/nix/store/pz2pl7yyah27aiqc4vhgv5j5ra80hfri-udisks-2.8.1
+```console
+$ nix-build nixos/tests/elk.nix -A ELK-5.driver   
 ```
