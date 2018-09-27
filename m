@@ -1,46 +1,31 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ghcjs-{7.10, 8.0}: Expose the good `.override`
-Date: Thu, 27 Sep 2018 22:51:24 +0000
-Message-ID: <47445.patch.5ba8458ebde7@nixpkgs.nixlore.dev>
-In-Reply-To: <47445@nixpkgs.nixlore.dev>
-References: <47445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] google-chrome, treewide: fix patchelf usages to not crash constantly, patchelf as native
+Date: Thu, 27 Sep 2018 23:05:26 +0000
+Message-ID: <47444.c425269715@nixpkgs.nixlore.dev>
+In-Reply-To: <47444@nixpkgs.nixlore.dev>
+References: <47444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47445/commits/5ba8458ebde700ea37c9371fb73a6537b438ac7e
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47444#issuecomment-425269715
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The per-version `default.nix`es just fill in default arguments. It is
-much more useful to have the `.override` from the inner `callPackage`,
-for finer control. Converting the outer `callPackage` to a plain import
-makes the inner one the only one, revealing its `.override`.
----
- pkgs/top-level/haskell-packages.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47444&attempt_id=07e935b2-d9f7-45cc-9e2c-7fb9a69022d2)
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 69fcc283326d..6bdcaf49af91 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -80,13 +80,17 @@ in {
-       llvmPackages = pkgs.llvmPackages_5;
-     };
-     ghcjs = compiler.ghcjs84;
--    ghcjs710 = packages.ghc7103.callPackage ../development/compilers/ghcjs/7.10 {
-+    # Use `import` because `callPackage inside`.
-+    ghcjs710 = import ../development/compilers/ghcjs/7.10 {
-       bootPkgs = packages.ghc7103;
-       inherit (pkgs) cabal-install;
-+      inherit (buildPackages) fetchgit fetchFromGitHub;
-     };
--    ghcjs80 = packages.ghc802.callPackage ../development/compilers/ghcjs/8.0 {
-+    # `import` on purpose; see above.
-+    ghcjs80 = import ../development/compilers/ghcjs/8.0 {
-       bootPkgs = packages.ghc802;
-       inherit (pkgs) cabal-install;
-+      inherit (buildPackages) fetchgit fetchFromGitHub;
-     };
-     ghcjs82 = callPackage ../development/compilers/ghcjs-ng {
-       bootPkgs = packages.ghc822;
+The following builds were skipped because they don't evaluate on x86_64-darwin: google-chrome, virtualbox
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
