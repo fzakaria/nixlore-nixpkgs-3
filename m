@@ -1,33 +1,36 @@
-From: "nek0" <nek0@chelnok.de>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] fix CImg dependency
-Date: Thu, 27 Sep 2018 22:46:16 +0000
-Message-ID: <47442.patch.4303814b3002@nixpkgs.nixlore.dev>
-In-Reply-To: <47442@nixpkgs.nixlore.dev>
-References: <47442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ghcjs-{7.10, 8.0}: Improve overriding situation
+Date: Thu, 27 Sep 2018 22:50:38 +0000
+Message-ID: <47443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47442/commits/4303814b3002e00cfcbc04996bf50fb8ea574d52
-X-GitHub-Login: nek0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47443
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/gmic_krita_qt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/graphics/gmic_krita_qt/default.nix b/pkgs/tools/graphics/gmic_krita_qt/default.nix
-index 8b75f2e5713d..14d47dc30bd8 100644
---- a/pkgs/tools/graphics/gmic_krita_qt/default.nix
-+++ b/pkgs/tools/graphics/gmic_krita_qt/default.nix
-@@ -18,8 +18,8 @@ in stdenv.mkDerivation rec {
- 
-   CImg = fetchgit {
-     url = "https://framagit.org/dtschump/CImg";
--    rev = "c523f0026f3b03831c0778335fe7c7661bf9a719";
--    sha256 = "13ja8immpjkm2xskddc920axq2rp4hc2sr5ghgvgy1rshc3lp8i8";
-+    rev = "90f5657d8eab7b549ef945103ef680e747385805";
-+    sha256 = "1af3dwqq18dkw0lz2gvnlw8y0kc1cw01hnc72rf3pg2wyjcp0pvc";
-   };
- 
-   gmic_stdlib = fetchurl {
+The package are more symmetrical, and the `.override` more powerful.
+
+###### Things. done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+CC @ElvishJerricco
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47443
+base-commit: f5f9625bffac5f6a56cae78ea392e551fb61d6f3
