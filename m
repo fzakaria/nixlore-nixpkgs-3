@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkgs.extend for adding overlays
-Date: Thu, 27 Sep 2018 16:38:48 +0000
-Message-ID: <47430.c425160770@nixpkgs.nixlore.dev>
-In-Reply-To: <47430@nixpkgs.nixlore.dev>
-References: <47430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: generate MkIV caches
+Date: Thu, 27 Sep 2018 16:39:41 +0000
+Message-ID: <47426.c425161028@nixpkgs.nixlore.dev>
+In-Reply-To: <47426@nixpkgs.nixlore.dev>
+References: <47426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47430#issuecomment-425160770
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47426#issuecomment-425161028
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 you added a comment in the code that indicates `nixpkgsFun` should be avoided. Is this a good replacement?
+The aarch64 failure looks unrelated, but darwin looks like a bug: `mtxrun: command not found`
