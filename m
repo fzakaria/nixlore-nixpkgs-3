@@ -1,27 +1,32 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rabbitmq module: Update documentation
-Date: Thu, 27 Sep 2018 09:49:26 +0000
-Message-ID: <47346.rc220860770@nixpkgs.nixlore.dev>
-In-Reply-To: <47346.patch.4aa30166d160@nixpkgs.nixlore.dev>
-References: <47346@nixpkgs.nixlore.dev> <47346.patch.4aa30166d160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] atom, atom-beta: 1.30.0 -> 1.31.0, 1.31.0-beta0 -> 1.32.0-beta0
+Date: Thu, 27 Sep 2018 10:05:05 +0000
+Message-ID: <47417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47346#discussion_r220860770
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47417
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/amqp/rabbitmq.nix b/nixos/modules/services/amqp/rabbitmq.nix
-> @@ -87,20 +87,37 @@ in {
-> [...]
->          description = ''
-> -          Verbatim advanced configuration file contents.
-> -          Prefered way is to use configItems.
-> +          Verbatim advanced configuration file contents using the Erlang syntax.
-> +          This is also known as the <literal>advanced.config</literal> file or the old config format.
-> +
-> +          Where possible, the use <literal>configItems</literal> is preferred. However, nested
-> +          data structures can only be expressed properly using the <literal>configItems</literal> option.
+###### Motivation for this change
 
-I think you meant `config` instead of `configItems` here
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47417
+base-commit: ea817ad88d67d603af8ae8fdd18c626f73b2cada
