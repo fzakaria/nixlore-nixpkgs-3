@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rspamd: sockets for socketActivation are not always correctly ordered
-Date: Thu, 27 Sep 2018 21:43:07 +0000
-Message-ID: <47421.c425252539@nixpkgs.nixlore.dev>
-In-Reply-To: <47421@nixpkgs.nixlore.dev>
-References: <47421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] renoise: add mpg123 to runtime deps
+Date: Thu, 27 Sep 2018 21:48:59 +0000
+Message-ID: <47435.c425254106@nixpkgs.nixlore.dev>
+In-Reply-To: <47435@nixpkgs.nixlore.dev>
+References: <47435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47421#issuecomment-425252539
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47435#issuecomment-425254106
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@griff is it possible to only have a single socket unit?
+@the-kenny for review?
