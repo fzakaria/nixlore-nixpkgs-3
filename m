@@ -1,12 +1,12 @@
 From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] atom: 1.30.0 -> 1.31.0
-Date: Thu, 27 Sep 2018 10:05:06 +0000
-Message-ID: <47417.patch.7b574a497bf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] atom-beta: 1.31.0-beta0 -> 1.32.0-beta0
+Date: Thu, 27 Sep 2018 10:05:07 +0000
+Message-ID: <47417.patch.45b8bf41b9d8@nixpkgs.nixlore.dev>
 In-Reply-To: <47417@nixpkgs.nixlore.dev>
 References: <47417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47417/commits/7b574a497bf8465cd6d0d4775dfbdf4ba81e656d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47417/commits/45b8bf41b9d81caca53812ce30600cd940b32c09
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
-index d5e0259d2adc..1dca59308dcc 100644
+index 1dca59308dcc..25b5cad34dd2 100644
 --- a/pkgs/applications/editors/atom/default.nix
 +++ b/pkgs/applications/editors/atom/default.nix
-@@ -73,8 +73,8 @@ let
-   };
- in stdenv.lib.mapAttrs common {
-   atom = {
--    version = "1.30.0";
--    sha256 = "1hqizfn9c249l51rlpfgk0h374maqgw6pagswlh4xa278qzb6qzs";
-+    version = "1.31.0";
-+    sha256 = "184vsj7qcpzwiq2v5kh8i21wfzhinhybxmr71y41sjqp78s2gy57";
+@@ -78,8 +78,8 @@ in stdenv.lib.mapAttrs common {
    };
  
    atom-beta = {
+-    version = "1.31.0";
++    version = "1.32.0";
+     beta = 0;
+-    sha256 = "11nlaz89rg6lgzsxp83qdqk4bnn2cij2p5aqjd9a3phd7v70xmy5";
++    sha256 = "12k5cn70a0diyaqbmq6s6l2sbi9i3d9p7i38qnm97lnw0y1kh0jm";
+   };
+ }
