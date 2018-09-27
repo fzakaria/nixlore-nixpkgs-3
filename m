@@ -1,15 +1,42 @@
-From: "griff" <griff@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rspamd: sockets for socketActivation are not always correctly ordered
-Date: Thu, 27 Sep 2018 15:15:48 +0000
-Message-ID: <47421.c425131974@nixpkgs.nixlore.dev>
-In-Reply-To: <47421@nixpkgs.nixlore.dev>
-References: <47421@nixpkgs.nixlore.dev>
+Subject: Re: Haskell project with freeglut gives error
+Date: Thu, 27 Sep 2018 15:16:56 +0000
+Message-ID: <47415.c425132406@nixpkgs.nixlore.dev>
+In-Reply-To: <47415@nixpkgs.nixlore.dev>
+References: <47415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47421#issuecomment-425131974
-X-GitHub-Login: griff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47415#issuecomment-425132406
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are totally right the socket ordering is messed up. I will do some more testing and see if I can't find a fix.
+For a MWE, consider the following:
+
+Make sure you have cabal and stack installed. Then follow these commands:
+
+    $ mkdir tempgloss
+    $ cd tempgloss
+
+Create two files with these contents:
+
+
+    $ cat Main.hs 
+    import Graphics.Gloss
+    main = display (InWindow "Nice Window" (200, 200) (10, 10)) white (Circle 80)
+    
+    $ cat stack.yaml 
+    resolver: lts-12.10
+    nix:
+      enable: true
+      packages: [libGL libGLU freeglut]
+
+
+Now execute:
+
+    $ cabal init --is-executable -n --main-is=Main.hs -d gloss -d base -l MIT
+    [...]
+    $ stack build
+    [...]
+    $ stack exec tempgloss
