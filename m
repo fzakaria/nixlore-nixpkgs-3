@@ -1,23 +1,35 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Multi-Layered Docker Images
-Date: Thu, 27 Sep 2018 18:23:13 +0000
-Message-ID: <47411.c425194834@nixpkgs.nixlore.dev>
-In-Reply-To: <47411@nixpkgs.nixlore.dev>
-References: <47411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] renoise: add mpg123 to runtime deps
+Date: Thu, 27 Sep 2018 18:39:39 +0000
+Message-ID: <47435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47411#issuecomment-425194834
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47435
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It would be nice to add a basic test (build and run a layered image) in nixos/test/docker-tools.nix.
+###### Motivation for this change
 
-Test added!
+Renoise cannot read/use MP3 samples unless mpg123 is available to it.
+It's an optional dependency and maybe there's a better way to provide this.
 
-> It seems to me that small packages might be a problem if there are too many, but it may not be a problem in practice. If it is, there may be another heuristic to cluster the small ones in a clever way.
+###### Things done
 
-Unfortunately trying to combine any paths makes it much less likely that different images would share anything. Small packages don't seem to be such a problem or cause issue.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I've tested this with images containing python, fortran, java, haskell, php, bash... sometimes all at once :)
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47435
+base-commit: 62bf19d2fcd1ebd7de0381f95c17bcc802b08483
