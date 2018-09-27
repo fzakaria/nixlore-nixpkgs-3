@@ -1,12 +1,12 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add developer accessible backdoor to VM tests infrastructure.
-Date: Thu, 27 Sep 2018 10:37:36 +0000
-Message-ID: <47418.rc220874185@nixpkgs.nixlore.dev>
+Date: Thu, 27 Sep 2018 10:39:51 +0000
+Message-ID: <47418.rc220874734@nixpkgs.nixlore.dev>
 In-Reply-To: <47418.rc220872338@nixpkgs.nixlore.dev>
 References: <47418@nixpkgs.nixlore.dev> <47418.rc220872338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47418#discussion_r220874185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47418#discussion_r220874734
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +    users.extraUsers.root.initialPassword = "backdoor";
 
-Not really. I was hesitant to do that, but then again once it has a backdoor, why even bother with passwords.
+Done.
