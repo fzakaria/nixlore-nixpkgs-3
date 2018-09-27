@@ -1,15 +1,15 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Julia Pkgs in NixOS
-Date: Tue, 18 Sep 2018 16:15:37 +0000
-Message-ID: <20649.c422456335@nixpkgs.nixlore.dev>
-In-Reply-To: <20649@nixpkgs.nixlore.dev>
-References: <20649@nixpkgs.nixlore.dev>
+Subject: Re: Setup of Rmilter and Rspamd for spam filtering?
+Date: Thu, 27 Sep 2018 13:23:19 +0000
+Message-ID: <20715.c425089847@nixpkgs.nixlore.dev>
+In-Reply-To: <20715@nixpkgs.nixlore.dev>
+References: <20715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20649#issuecomment-422456335
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20715#issuecomment-425089847
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that julia 1.0 is in the repository and Pkg3 is working well, I think it's time to have this issue solved! @mnacamura do you have a wip or something to start on?
+I have an updated example for rspamd + dovecot + postfix with sieve scripts:  https://github.com/Mic92/dotfiles/commit/71e19337376f8a77f8fa7c0d7d1b7b08c984607b
