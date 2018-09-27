@@ -1,34 +1,15 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] doc: Add link from overrides to overlays
-Date: Thu, 27 Sep 2018 16:37:50 +0000
-Message-ID: <47430.patch.a5c4642ddf03@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pkgs.extend for adding overlays
+Date: Thu, 27 Sep 2018 16:38:48 +0000
+Message-ID: <47430.c425160770@nixpkgs.nixlore.dev>
 In-Reply-To: <47430@nixpkgs.nixlore.dev>
 References: <47430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47430/commits/a5c4642ddf03f792c29764c53725f9b04e06decd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47430#issuecomment-425160770
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/functions/overrides.xml | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/doc/functions/overrides.xml b/doc/functions/overrides.xml
-index 5532951d1a79..4ba861bd1a42 100644
---- a/doc/functions/overrides.xml
-+++ b/doc/functions/overrides.xml
-@@ -11,8 +11,9 @@
- 
-  <para>
-   These functions are used to make changes to packages, returning only single
--  packages. Overlays, on the other hand, can be used to combine the overridden
--  packages across the entire package set of Nixpkgs.
-+  packages. <link xlink:href="#chap-overlays">Overlays</link>, on the other
-+  hand, can be used to combine the overridden packages across the entire
-+  package set of Nixpkgs.
-  </para>
- 
-  <section xml:id="sec-pkg-override">
+@Ericson2314 you added a comment in the code that indicates `nixpkgsFun` should be avoided. Is this a good replacement?
