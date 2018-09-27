@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlangR20: 20.3.8 -> 20.3.8.9
-Date: Thu, 27 Sep 2018 08:21:44 +0000
-Message-ID: <47369.merged.1538036504@nixpkgs.nixlore.dev>
-In-Reply-To: <47369@nixpkgs.nixlore.dev>
-References: <47369@nixpkgs.nixlore.dev>
+Subject: Re: Haskell project with freeglut gives error
+Date: Thu, 27 Sep 2018 08:22:52 +0000
+Message-ID: <47415.c425002676@nixpkgs.nixlore.dev>
+In-Reply-To: <47415@nixpkgs.nixlore.dev>
+References: <47415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47369
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47415#issuecomment-425002676
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0ded2e261d7303a87ffbb1c8479b1c434babe74.
+This occurs on two different systems, both with KDE/plasma
