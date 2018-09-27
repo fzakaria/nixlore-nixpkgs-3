@@ -1,46 +1,41 @@
-From: "eeva" <eeva@kktdr>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] renoise: add mpg123 to runtime deps
-Date: Thu, 27 Sep 2018 18:39:40 +0000
-Message-ID: <47435.patch.b5d3c414df32@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] renoise: split native build inputs
+Date: Thu, 27 Sep 2018 18:39:41 +0000
+Message-ID: <47435.patch.254fd85d7d03@nixpkgs.nixlore.dev>
 In-Reply-To: <47435@nixpkgs.nixlore.dev>
 References: <47435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47435/commits/b5d3c414df32fe78d9a54b7d3f8092b0aa7cf7b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47435/commits/254fd85d7d037cd7b5875396be0f47d26a6d46fa
 X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/renoise/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/renoise/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/audio/renoise/default.nix b/pkgs/applications/audio/renoise/default.nix
-index cd06fa80f5aa..366b7a0ece85 100644
+index 366b7a0ece85..c3474b60348e 100644
 --- a/pkgs/applications/audio/renoise/default.nix
 +++ b/pkgs/applications/audio/renoise/default.nix
-@@ -1,4 +1,5 @@
--{ stdenv, fetchurl, libX11, libXext, libXcursor, libXrandr, libjack2, alsaLib, releasePath ? null }:
-+{ stdenv, fetchurl, libX11, libXext, libXcursor, libXrandr, libjack2, alsaLib,
-+  mpg123, makeWrapper, releasePath ? null }:
- 
- with stdenv.lib;
- 
-@@ -35,7 +36,7 @@ stdenv.mkDerivation rec {
+@@ -36,7 +36,8 @@ stdenv.mkDerivation rec {
          releasePath
      else throw "Platform is not supported by Renoise";
  
--  buildInputs = [ libX11 libXext libXcursor libXrandr alsaLib libjack2 ];
-+  buildInputs = [ makeWrapper libX11 libXext libXcursor libXrandr alsaLib libjack2 ];
+-  buildInputs = [ makeWrapper libX11 libXext libXcursor libXrandr alsaLib libjack2 ];
++  nativeBuildInputs = [ makeWrapper ];
++  buildInputs = [ libX11 libXext libXcursor libXrandr alsaLib libjack2 ];
  
    installPhase = ''
      cp -r Resources $out
-@@ -56,6 +57,7 @@ stdenv.mkDerivation rec {
-     ln -s $out/renoise $out/bin/renoise
- 
-     patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) --set-rpath $out/lib $out/renoise
-+    wrapProgram "$out/renoise" --prefix LD_LIBRARY_PATH : "${mpg123}/lib"
-   '';
+@@ -62,7 +63,7 @@ stdenv.mkDerivation rec {
  
    meta = {
+     description = "Modern tracker-based DAW";
+-    homepage = http://www.renoise.com/;
++    homepage = https://www.renoise.com/;
+     license = licenses.unfree;
+     maintainers = [];
+     platforms = [ "i686-linux" "x86_64-linux" ];
