@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "phile314" <phile314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/rmilter: fix default bindSocket.path and bindSocket.address.
-Date: Thu, 27 Sep 2018 12:55:58 +0000
-Message-ID: <46637.c425079920@nixpkgs.nixlore.dev>
-In-Reply-To: <46637@nixpkgs.nixlore.dev>
-References: <46637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slimserver: Relax audio scan dependency
+Date: Thu, 27 Sep 2018 16:48:32 +0000
+Message-ID: <47029.c425163792@nixpkgs.nixlore.dev>
+In-Reply-To: <47029@nixpkgs.nixlore.dev>
+References: <47029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46637#issuecomment-425079920
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47029#issuecomment-425163792
+X-GitHub-Login: phile314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @avnik because this one seems to modify more socket related stuff.
+ping
