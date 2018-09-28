@@ -1,15 +1,38 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "griff" <griff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add developer accessible backdoor to VM tests infrastructure.
-Date: Fri, 28 Sep 2018 01:55:04 +0000
-Message-ID: <47418.c425295705@nixpkgs.nixlore.dev>
-In-Reply-To: <47418@nixpkgs.nixlore.dev>
-References: <47418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/rspamd: Remove non-working socket activation
+Date: Fri, 28 Sep 2018 02:06:47 +0000
+Message-ID: <47449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47418#issuecomment-425295705
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47449
+X-GitHub-Login: griff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm... what if we add a `.debug` attribute to the result of `makeTest` that turns the whole thing into a fixed output derivation (where we have networking) with a dummy hash, allowing to connect directly via SPICE for example?
+###### Motivation for this change
+
+The socket activation I added to the rspamd module doesn't actually work
+and can't be made to work without changes to rspamd.
+
+See: #47421
+See: rspamd/rspamd#2035
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47449
+base-commit: 6514142348471d5efdbc0e4ea18dede40ba06364
