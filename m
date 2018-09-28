@@ -1,49 +1,40 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unit ordering cycle
-Date: Fri, 28 Sep 2018 12:00:50 +0000
-Message-ID: <47474@nixpkgs.nixlore.dev>
+Subject: Restarts of accountservice crashes gnome3
+Date: Fri, 28 Sep 2018 12:14:00 +0000
+Message-ID: <47475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47474
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47475
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
+If account-daemon restarts in a gnome3 session it totally breaks and becomes unusable.
 
-Setting both
-`boot.tmpOnTmpfs`
-as well as
-`zramSwap.enable`
-results in in an ordering cycle:
+What happens for me if account-daemon restarts is that I see the screen flash like the login animation from gdm. All programs are still up. But the mouse is frozen and I can't even switch to a tty with my keyboard. The only thing that it actually responds to seems to be Ctrl+Alt+Delete which triggers a reboot. And this indicates that I'm actually in a tty but I see an image of my gnome-session.
 
+This is a problem when doing nixos-rebuild switch etc.
 
-sysinit.target: Found ordering cycle on systemd-timesyncd.service/start
-sysinit.target: Found dependency on tmp.mount/start
-sysinit.target: Found dependency on swap.target/start
-sysinit.target: Found dependency on dev-zram0.swap/start
-sysinit.target: Found dependency on zram-init-zram0.service/start
-sysinit.target: Job systemd-timesyncd.service/start deleted to break ordering cycle starting with sysinit.target/start
+I had a proposed fix in https://github.com/NixOS/nixpkgs/pull/45936 but dropped my branch because I was unsure if that fixed the issue, but I'm having that overriden in my personal config here: https://github.com/etu/nixconfig/commit/052b9d67adc4581532e7805b78c2da1fd492c3ff
 
-..and similar output.
+And it's much better while doing `nixos-rebuild switch` or `nixos-rebuild test` or so than it was before.
 
 ### Steps to reproduce
-
-Set both zramSwap.enable and boot.tmpOnTmpfs to true.
+This can be tested by just doing a `sudo systemctl restart accounts-daemon.service`.
 
 ## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
  - system: `"x86_64-linux"`
- - host os: `Linux 4.18.10, NixOS, 19.03pre153673.a70d3bab72d (Koi)`
+ - host os: `Linux 4.14.72, NixOS, 19.03pre153701.46651b82b87 (Koi)`
  - multi-user?: `yes`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.1.2`
- - channels(root): `"nixos-19.03pre153673.a70d3bab72d"`
+ - channels(etu): `""`
+ - channels(root): `"nixos-19.03pre153701.46651b82b87"`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
+cc @talyz @jtojnar
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/47474
+GitHub: https://github.com/NixOS/nixpkgs/issues/47475
