@@ -1,27 +1,37 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] RFC: Use systemd-tmpfiles to manage /etc symlinks
-Date: Fri, 28 Sep 2018 06:52:45 +0000
-Message-ID: <47453.rc221156256@nixpkgs.nixlore.dev>
-In-Reply-To: <47453.rc221155916@nixpkgs.nixlore.dev>
-References: <47453@nixpkgs.nixlore.dev> <47453.rc221155916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud module: init
+Date: Fri, 28 Sep 2018 06:57:14 +0000
+Message-ID: <47159.rc221157151@nixpkgs.nixlore.dev>
+In-Reply-To: <47159.patch.ebd38185c8f5@nixpkgs.nixlore.dev>
+References: <47159@nixpkgs.nixlore.dev> <47159.patch.ebd38185c8f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47453#discussion_r221156256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47159#discussion_r221157151
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
-> @@ -148,13 +143,27 @@ in
+> diff --git a/nixos/tests/nextcloud/basic.nix b/nixos/tests/nextcloud/basic.nix
+> @@ -0,0 +1,61 @@
 > [...]
 > +
-> +        # remove old files from /etc
-> +        source ${./etc-tmpfiles.sh} ${etc-tmpfiles} /etc/.created |
-> +          SYSTEMD_LOG_LEVEL=debug ${config.systemd.package}/bin/systemd-tmpfiles --remove -
+> +  };
 > +
-> +        # finally, create new files in /etc
-> +        SYSTEMD_LOG_LEVEL=debug ${config.systemd.package}/bin/systemd-tmpfiles --create ${etc-tmpfiles}
-> +        ln -sf ${etc-tmpfiles} /etc/.created
+> +  testScript = let
+> +    diffSharedFile = pkgs.writeScript "diff-shared-file" ''
+> +      #!${pkgs.stdenv.shell}
+> +      echo "waiting for FUSE..."
+> +      sleep 10
 
-How does it make the process mostly atomic?
+cc @xeji 
+
+Could you do something like:
+
+```
+while ! mountpoint -q /mnt; do
+  sleep 0.1
+end
+```
+
+I am pretty sure 10 seconds will be not enough at some point under heavy load.
