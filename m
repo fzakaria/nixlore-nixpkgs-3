@@ -1,15 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyloggingpp: 9.96.4 -> 9.96.5
-Date: Fri, 28 Sep 2018 20:16:08 +0000
-Message-ID: <47083.merged.1538165768@nixpkgs.nixlore.dev>
-In-Reply-To: <47083@nixpkgs.nixlore.dev>
-References: <47083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmsh: 4.0.0 -> 4.0.1
+Date: Fri, 28 Sep 2018 20:17:33 +0000
+Message-ID: <47060.merged.1538165853@nixpkgs.nixlore.dev>
+In-Reply-To: <47060@nixpkgs.nixlore.dev>
+References: <47060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47060
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b862d82b79aa7c2adc9c1db12b32ea69e4fc34c6.
+Merged into master as b65fbe8fcdd279ea57511eece61e3e1d7d56a47e.
