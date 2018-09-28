@@ -1,36 +1,31 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] steamPackages.steam: add udev rules and update to 1.0.0.56
-Date: Fri, 28 Sep 2018 07:37:19 +0000
-Message-ID: <47455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] steamPackages.steam: add udev rules
+Date: Fri, 28 Sep 2018 07:37:20 +0000
+Message-ID: <47455.patch.30240a59fe5f@nixpkgs.nixlore.dev>
+In-Reply-To: <47455@nixpkgs.nixlore.dev>
+References: <47455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47455/commits/30240a59fe5f6eecc61830ed9a0a588c91677e68
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #47314
-Close #47447
-
-Hello @Mic92 I did your suggestion
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/steam/steam.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47455
-base-commit: b66d6f404ef73035dfb13acedf360ac796f38ec8
+diff --git a/pkgs/games/steam/steam.nix b/pkgs/games/steam/steam.nix
+index b8e1982a989f..d0b221c51339 100644
+--- a/pkgs/games/steam/steam.nix
++++ b/pkgs/games/steam/steam.nix
+@@ -25,6 +25,8 @@ in stdenv.mkDerivation rec {
+       EOF
+       chmod +x $out/bin/steamdeps
+     ''}
++    install -d $out/lib/udev/rules.d
++    install -m644 lib/udev/rules.d/*.rules $out/lib/udev/rules.d
+   '';
+ 
+   meta = with stdenv.lib; {
