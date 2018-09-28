@@ -1,42 +1,56 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos on hyperv: load proper modules and make installer use the module
-Date: Fri, 28 Sep 2018 14:35:58 +0000
-Message-ID: <47482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos on hyperv: load modules and set video mode
+Date: Fri, 28 Sep 2018 14:35:59 +0000
+Message-ID: <47482.patch.3a76bc7a79e1@nixpkgs.nixlore.dev>
+In-Reply-To: <47482@nixpkgs.nixlore.dev>
+References: <47482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47482/commits/3a76bc7a79e18020716ba063dcd1bd8ec11b0790
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
- - properly load the required kernel modules on hyperv
- - installer now uses the nixos module when it detects hyperv
- - support hot-adding CPUs
-
-We run quite a bit of NixOS on HyperV and have had a number of changes in use that were never upstreamed. I'm trying to rectify that.
-
-Would love for some people who run on HyperV to test this out.
-
-Cc: @akavel
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/hyperv-guest.nix | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47482
-base-commit: eabaf4e30a80a5bab8ff53eed9d07407fc23a961
+diff --git a/nixos/modules/virtualisation/hyperv-guest.nix b/nixos/modules/virtualisation/hyperv-guest.nix
+index ecd2a8117710..d86cb9fe1ab9 100644
+--- a/nixos/modules/virtualisation/hyperv-guest.nix
++++ b/nixos/modules/virtualisation/hyperv-guest.nix
+@@ -9,10 +9,33 @@ in {
+   options = {
+     virtualisation.hypervGuest = {
+       enable = mkEnableOption "Hyper-V Guest Support";
++
++      videoMode = mkOption {
++        type = types.str;
++        default = "1152x864";
++        example = "1024x768";
++        description = ''
++          Resolution at which to initialize the video adapter.
++
++          Supports screen resolution up to Full HD 1920x1080 with 32 bit color
++          on Windows Server 2012, and 1600x1200 with 16 bit color on Windows
++          Server 2008 R2 or earlier.
++        '';
++      };
+     };
+   };
+ 
+   config = mkIf cfg.enable {
++    boot = {
++      initrd.kernelModules = [
++        "hv_balloon" "hv_netvsc" "hv_storvsc" "hv_utils" "hv_vmbus"
++      ];
++
++      kernelParams = [
++        "video=hyperv_fb:${cfg.videoMode}"
++      ];
++    };
++
+     environment.systemPackages = [ config.boot.kernelPackages.hyperv-daemons.bin ];
+ 
+     security.rngd.enable = false;
