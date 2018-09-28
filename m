@@ -1,15 +1,17 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell project with freeglut gives error
-Date: Fri, 28 Sep 2018 08:23:08 +0000
-Message-ID: <47415.c425360923@nixpkgs.nixlore.dev>
-In-Reply-To: <47415@nixpkgs.nixlore.dev>
-References: <47415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.term-rewriting: doJailbreak and dontCheck
+Date: Fri, 28 Sep 2018 08:41:17 +0000
+Message-ID: <47456.c425365727@nixpkgs.nixlore.dev>
+In-Reply-To: <47456@nixpkgs.nixlore.dev>
+References: <47456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47415#issuecomment-425360923
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47456#issuecomment-425365727
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Honestly I know too little about stack to say for sure, I just wanted to give you what information I could get from a small test. But certainly it might be possible that they can help out with this. :)
+Thanks Sarah, I'll merge once ofborg says it builds.
+
+@GrahamcOfBorg build haskellPackages.term-rewriting
