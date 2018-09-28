@@ -1,16 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrazer: init at 2.3.1 (driver, daemon, lib and NixOS module)
-Date: Fri, 28 Sep 2018 09:25:43 +0000
-Message-ID: <47009.c425377696@nixpkgs.nixlore.dev>
-In-Reply-To: <47009@nixpkgs.nixlore.dev>
-References: <47009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fping: 4.0 -> 4.1
+Date: Fri, 28 Sep 2018 18:41:16 +0000
+Message-ID: <47054.merged.1538160076@nixpkgs.nixlore.dev>
+In-Reply-To: <47054@nixpkgs.nixlore.dev>
+References: <47054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47009#issuecomment-425377696
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47054
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roelvandijk what about using @lezed1's trick of having a `common.nix` file instead of `src.nix`? This saves a bit of common code. I implemented this at: 
-https://github.com/LumiGuide/nixpkgs/compare/feat-openrazer...LumiGuide:feat-openrazer-common
+Merged into master as a84000501a166f084178c7560871fda2babf3968.
