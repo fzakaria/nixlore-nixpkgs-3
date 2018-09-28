@@ -1,43 +1,34 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos on hyperv: hot-add CPU
-Date: Fri, 28 Sep 2018 14:36:01 +0000
-Message-ID: <47482.patch.6e3e136f77b3@nixpkgs.nixlore.dev>
-In-Reply-To: <47482@nixpkgs.nixlore.dev>
-References: <47482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redoflacs: init at 0.30.20150202
+Date: Fri, 28 Sep 2018 14:44:10 +0000
+Message-ID: <47483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47482/commits/6e3e136f77b3103a0c3b3fe7578c5864932b649c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47483
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/hyperv-guest.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/virtualisation/hyperv-guest.nix b/nixos/modules/virtualisation/hyperv-guest.nix
-index d86cb9fe1ab9..0f1f052880c5 100644
---- a/nixos/modules/virtualisation/hyperv-guest.nix
-+++ b/nixos/modules/virtualisation/hyperv-guest.nix
-@@ -40,12 +40,16 @@ in {
- 
-     security.rngd.enable = false;
- 
--    # enable hotadding memory
-+    # enable hotadding cpu/memory
-     services.udev.packages = lib.singleton (pkgs.writeTextFile {
--      name = "hyperv-memory-hotadd-udev-rules";
--      destination = "/etc/udev/rules.d/99-hyperv-memory-hotadd.rules";
-+      name = "hyperv-cpu-and-memory-hotadd-udev-rules";
-+      destination = "/etc/udev/rules.d/99-hyperv-cpu-and-memory-hotadd.rules";
-       text = ''
--        ACTION="add", SUBSYSTEM=="memory", ATTR{state}="online"
-+        # Memory hotadd
-+        SUBSYSTEM=="memory", ACTION=="add", DEVPATH=="/devices/system/memory/memory[0-9]*", TEST=="state", ATTR{state}="online"
-+
-+        # CPU hotadd
-+        SUBSYSTEM=="cpu", ACTION=="add", DEVPATH=="/devices/system/cpu/cpu[0-9]*", TEST=="online", ATTR{online}="1"
-       '';
-     });
- 
+FLAC recompressor
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47483
+base-commit: eabaf4e30a80a5bab8ff53eed9d07407fc23a961
