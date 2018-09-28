@@ -1,25 +1,17 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] patch-shebangs: use isScript to safely check for shebang start
-Date: Fri, 28 Sep 2018 15:04:57 +0000
-Message-ID: <47446.rc221284926@nixpkgs.nixlore.dev>
-In-Reply-To: <47446.rc221158372@nixpkgs.nixlore.dev>
-References: <47446@nixpkgs.nixlore.dev> <47446.rc221158372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] terraform: update all providers and move nixos provider under terraform.withPlugins
+Date: Fri, 28 Sep 2018 15:09:47 +0000
+Message-ID: <47407.c425467204@nixpkgs.nixlore.dev>
+In-Reply-To: <47407@nixpkgs.nixlore.dev>
+References: <47407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47446#discussion_r221284926
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47407#issuecomment-425467204
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-> @@ -19,9 +19,8 @@ patchShebangs() {
->      local newInterpreterLine
->  
->      find "$dir" -type f -perm -0100 | while read f; do
-> -        if [ "$(head -1 "$f" | head -c+2)" != '#!' ]; then
-> -            # missing shebang => not a script
-> -            continue
-> +        if ! isScript "$f"; then
+@kalbasit just pushed a change to your branch to move the providers to their own `terraform-providers` group. I wanted to add an alias from terraform-provider-nixos and the target wasn't reachable.
 
-Although I personally find `isScript "$f" || continue` more readable.
+For the remaining 2 plugins, since they have special requirements they could just be moved under that group with callPackage links so the generic builder doesn't have to be extended.
