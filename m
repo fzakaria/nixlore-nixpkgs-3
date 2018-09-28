@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request: fractal
-Date: Fri, 28 Sep 2018 15:53:12 +0000
-Message-ID: <47486.c425480837@nixpkgs.nixlore.dev>
-In-Reply-To: <47486@nixpkgs.nixlore.dev>
-References: <47486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] terraform: update all providers and move nixos provider under terraform.withPlugins
+Date: Fri, 28 Sep 2018 16:07:37 +0000
+Message-ID: <47407.c425485403@nixpkgs.nixlore.dev>
+In-Reply-To: <47407@nixpkgs.nixlore.dev>
+References: <47407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47486#issuecomment-425480837
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47407#issuecomment-425485403
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well looking at release tags it sure doesn't seem new to 3.30 haha not sure where I got that from!
+@zimbatm thx for the contribution but the eval is failing, can you take another look at it?
