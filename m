@@ -1,19 +1,15 @@
 From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Multi-Layered Docker Images
-Date: Fri, 28 Sep 2018 02:50:05 +0000
-Message-ID: <47411.c425304321@nixpkgs.nixlore.dev>
-In-Reply-To: <47411@nixpkgs.nixlore.dev>
-References: <47411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.nixpkgs: init at 0.2.2
+Date: Fri, 28 Sep 2018 03:41:32 +0000
+Message-ID: <47169.c425311621@nixpkgs.nixlore.dev>
+In-Reply-To: <47169@nixpkgs.nixlore.dev>
+References: <47169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47411#issuecomment-425304321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47169#issuecomment-425311621
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems to me that small packages might be a problem if there are too many, but it may not be a problem in practice. If it is, there may be another heuristic to cluster the small ones in a clever way.
-Well, that's just me speculating.
-
-I did run into this issue building images based on nodejs with ~800 packages in one image.
-I'm thinking that this PR is a good general approach to the problem but we may need to take a different approach in some pathological cases.
+@t184256 It would be great if you could bump this PR to the latest version.
