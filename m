@@ -1,27 +1,28 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bazel-watcher: init at 0.5.0
-Date: Fri, 28 Sep 2018 07:12:03 +0000
-Message-ID: <47448.rc221159674@nixpkgs.nixlore.dev>
-In-Reply-To: <47448.patch.86a5535b2fdb@nixpkgs.nixlore.dev>
-References: <47448@nixpkgs.nixlore.dev> <47448.patch.86a5535b2fdb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] gmic_krita_qt: Init at 2.3.6
+Date: Fri, 28 Sep 2018 07:12:05 +0000
+Message-ID: <47442.rc221159677@nixpkgs.nixlore.dev>
+In-Reply-To: <47442.patch.b7f2c92d0669@nixpkgs.nixlore.dev>
+References: <47442@nixpkgs.nixlore.dev> <47442.patch.b7f2c92d0669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47448#discussion_r221159674
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47442#discussion_r221159677
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/bazel-watcher/default.nix b/pkgs/development/tools/bazel-watcher/default.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/tools/graphics/gmic-qt/default.nix b/pkgs/tools/graphics/gmic-qt/default.nix
+> @@ -0,0 +1,80 @@
 > [...]
-> +      # Remove all built in external workspaces, Bazel will recreate them when building
-> +      rm -rf $bazelOut/external/{bazel_tools,\@bazel_tools.marker}
-> +      rm -rf $bazelOut/external/{embedded_jdk,\@embedded_jdk.marker}
-> +      rm -rf $bazelOut/external/{go_sdk,\@go_sdk.marker}
-> +      rm -rf $bazelOut/external/{local_*,\@local_*}
-> +    '';
+> +    rev = "b9a6876684f40852ca39300c9d7e7d676cb81b14";
+> +    sha256 = "0f69r460lyfb021m7bs8s4rxa3png51cbp1izywsy3sprjd1s57p";
+> +  };
 > +
-> +    sha256 = "0m7sjlbhg3p3l3mhs5smd28mj3zyzf6jrk3dgg0mjfb3zwfnfz32";
+> +  gmic_qt = fetchFromGitHub {
+> +    owner = "c-koi";
+> +    repo = "gmic-qt";
+> +    rev = "9e992cff2db418032b849458f5c9443267c7162c";
 
-If you're sure this hash was correct at the time, this derivation is not stable. I immediately got a hash mismatch here.
+Do they have release versions or git tags instead of hashes?
+Do you also have a hint for future people to know what git hashes they have to use that are compatible with each other?
