@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kail: 0.6.0 -> 0.7.0
-Date: Fri, 28 Sep 2018 18:05:47 +0000
-Message-ID: <47472.c425519765@nixpkgs.nixlore.dev>
-In-Reply-To: <47472@nixpkgs.nixlore.dev>
-References: <47472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drone: 0.8.5 -> 0.8.6
+Date: Fri, 28 Sep 2018 18:06:15 +0000
+Message-ID: <47470.c425519900@nixpkgs.nixlore.dev>
+In-Reply-To: <47470@nixpkgs.nixlore.dev>
+References: <47470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47472#issuecomment-425519765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47470#issuecomment-425519900
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47472&attempt_id=cd465c94-095b-42f6-9b6e-5b4f33f039bf)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47470&attempt_id=b7fc9e6e-60af-40ef-8a90-e33f08df4e0f)
 
-Attempted: kail
+Attempted: drone
 
 Partial log (click to expand)
 ```
-github.com/boz/kail/cmd/kail
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/r8q4ln5kpgxhaqngjnpw27w5qqd1z4dc-kail-0.7.0-bin
-shrinking /nix/store/r8q4ln5kpgxhaqngjnpw27w5qqd1z4dc-kail-0.7.0-bin/bin/kail
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/r8q4ln5kpgxhaqngjnpw27w5qqd1z4dc-kail-0.7.0-bin/bin
-patching script interpreter paths in /nix/store/r8q4ln5kpgxhaqngjnpw27w5qqd1z4dc-kail-0.7.0-bin
-checking for references to /build in /nix/store/r8q4ln5kpgxhaqngjnpw27w5qqd1z4dc-kail-0.7.0-bin...
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+find: '/nix/store/fbpgz4hmqdg3h6q389f73vgx2hd8alqf-drone.io-0.8.6-20180727-c481507': No such file or directory
+find: '/nix/store/fbpgz4hmqdg3h6q389f73vgx2hd8alqf-drone.io-0.8.6-20180727-c481507': No such file or directory
+find: '/nix/store/fbpgz4hmqdg3h6q389f73vgx2hd8alqf-drone.io-0.8.6-20180727-c481507': No such file or directory
+find: '/nix/store/fbpgz4hmqdg3h6q389f73vgx2hd8alqf-drone.io-0.8.6-20180727-c481507': No such file or directory
+find: '/nix/store/fbpgz4hmqdg3h6q389f73vgx2hd8alqf-drone.io-0.8.6-20180727-c481507': No such file or directory
+find: '/nix/store/fbpgz4hmqdg3h6q389f73vgx2hd8alqf-drone.io-0.8.6-20180727-c481507': No such file or directory
+find: '/nix/store/fbpgz4hmqdg3h6q389f73vgx2hd8alqf-drone.io-0.8.6-20180727-c481507': No such file or directory
+find: '/nix/store/fbpgz4hmqdg3h6q389f73vgx2hd8alqf-drone.io-0.8.6-20180727-c481507': No such file or directory
+find: '/nix/store/fbpgz4hmqdg3h6q389f73vgx2hd8alqf-drone.io-0.8.6-20180727-c481507': No such file or directory
+/nix/store/7qx3x40dmg6k2gxb5wh8akc3prfrdw72-drone.io-0.8.6-20180727-c481507-bin
 ```
