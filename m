@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] gmic_krita_qt: Init at 2.3.6
-Date: Fri, 28 Sep 2018 12:34:55 +0000
-Message-ID: <47442.c425421411@nixpkgs.nixlore.dev>
-In-Reply-To: <47442@nixpkgs.nixlore.dev>
-References: <47442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] steamPackages.steam: 1.0.0.51 -> 1.0.0.56
+Date: Fri, 28 Sep 2018 12:45:05 +0000
+Message-ID: <47476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47442#issuecomment-425421411
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47476
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47442&attempt_id=181cbf75-8b6a-4250-a35c-2fcfde1ecb9d)
+###### Motivation for this change
 
-Attempted: gmic-qt
+This update include udev rules needed for HTC vive and more supported controller
+The udev rules are included in the package by this PR #47455
 
-Partial log (click to expand)
-```
-copying path '/nix/store/4rq4db7pawrvlnarsf7m6h27mysf7rm3-kxmlgui-5.50.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/npmirnf2j67aqfa056ng8q963fcy1bb3-ktextwidgets-5.50.0-bin' from 'https://cache.nixos.org'...
-copying path '/nix/store/vpc7c9rh6g7d80nhpaqd25s28gghhalc-kwallet-5.50.0-bin' from 'https://cache.nixos.org'...
-copying path '/nix/store/fzv6d014xdj8yn7sf29h9yihizi2c9yh-kxmlgui-5.50.0-bin' from 'https://cache.nixos.org'...
-copying path '/nix/store/5r7y5ic7z7s6z05q9fhpr5dmvh8wy66y-kbookmarks-5.50.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/ldchfa852jzi5wckfmif0z1i11lpdixy-kio-5.50.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/yz2wmsni941q4r726dr40x9qz0r4hlr0-kio-5.50.0-bin' from 'https://cache.nixos.org'...
-copying path '/nix/store/ni6p6rx7qdkwh6j6bkgq91vfds04gj07-krita-4.1.1' from 'https://cache.nixos.org'...
-cannot build derivation '/nix/store/x9w1rz3nmnbga9kr8aw7xq714l90gc4v-gmic-qt-2.3.6.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/x9w1rz3nmnbga9kr8aw7xq714l90gc4v-gmic-qt-2.3.6.drv' failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47476
+base-commit: 599c4df46a90c7415a6cc0689f0b23d22e7fdb67
