@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bfortz" <bfortz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.term-rewriting: doJailbreak and dontCheck
-Date: Fri, 28 Sep 2018 08:42:23 +0000
-Message-ID: <47456.c425366050@nixpkgs.nixlore.dev>
-In-Reply-To: <47456@nixpkgs.nixlore.dev>
-References: <47456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rxvt_unicode: fixes annoying locale mismatch bug
+Date: Fri, 28 Sep 2018 08:42:54 +0000
+Message-ID: <47457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47456#issuecomment-425366050
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47457
+X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47456&attempt_id=dfa9bfbc-083f-4de9-b866-c75b36bd30e4)
+###### Motivation for this change
 
-Attempted: haskellPackages.term-rewriting
+We've been here before: if the package is build with a different glibclocale version than the default on the system it is run on, it results in bad behaviour. (Especially annoying for non-nixos systems).
 
-Partial log (click to expand)
-```
-dist/doc/html/term-rewriting/term-rewriting.txt
-installing
-Installing library in /nix/store/8sp4rjpp5khq6rsgj9k6xmc15ssbz9r5-term-rewriting-0.2.1.1/lib/ghc-8.4.3/x86_64-osx-ghc-8.4.3/term-rewriting-0.2.1.1-JZk6DYncF9W8iJLTjQ2Sab
-post-installation fixup
-strip is /nix/store/4w56qihlrddav67p7d1vy5qkyayaqw11-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8sp4rjpp5khq6rsgj9k6xmc15ssbz9r5-term-rewriting-0.2.1.1/lib
-patching script interpreter paths in /nix/store/8sp4rjpp5khq6rsgj9k6xmc15ssbz9r5-term-rewriting-0.2.1.1
-strip is /nix/store/4w56qihlrddav67p7d1vy5qkyayaqw11-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/sy8qgiapgayx4fcrsgx15kl52g9rgqk2-term-rewriting-0.2.1.1-doc
-/nix/store/8sp4rjpp5khq6rsgj9k6xmc15ssbz9r5-term-rewriting-0.2.1.1
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47457
+base-commit: dd7de496d87c64f53508a1f461c1cb74551837b7
