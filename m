@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] leatherman: 1.4.2 -> 1.5.0
-Date: Fri, 28 Sep 2018 20:26:36 +0000
-Message-ID: <47035.c425556199@nixpkgs.nixlore.dev>
+Date: Fri, 28 Sep 2018 20:30:55 +0000
+Message-ID: <47035.c425557268@nixpkgs.nixlore.dev>
 In-Reply-To: <47035@nixpkgs.nixlore.dev>
 References: <47035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47035#issuecomment-425556199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47035#issuecomment-425557268
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47035&attempt_id=64f5d269-65a1-43d5-b47b-43e60bbc5993)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47035&attempt_id=3ff3381d-ca77-4cd9-8269-cc7a71c43ec4)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: facter, libwhereami, cpp-hocon
+Attempted: facter, libwhereami, cpp-hocon
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking /nix/store/siyq848m8f8m3r5jipn1dfx0bb22shb7-facter-3.11.4/lib/libfacter.so.3.11.4
+shrinking /nix/store/siyq848m8f8m3r5jipn1dfx0bb22shb7-facter-3.11.4/bin/facter
+gzipping man pages under /nix/store/siyq848m8f8m3r5jipn1dfx0bb22shb7-facter-3.11.4/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/siyq848m8f8m3r5jipn1dfx0bb22shb7-facter-3.11.4/lib  /nix/store/siyq848m8f8m3r5jipn1dfx0bb22shb7-facter-3.11.4/bin
+patching script interpreter paths in /nix/store/siyq848m8f8m3r5jipn1dfx0bb22shb7-facter-3.11.4
+checking for references to /build in /nix/store/siyq848m8f8m3r5jipn1dfx0bb22shb7-facter-3.11.4...
+/nix/store/siyq848m8f8m3r5jipn1dfx0bb22shb7-facter-3.11.4
+/nix/store/zb5yy4xkaqxr58jzl1wskm5jgd4lscl1-libwhereami-0.2.0
+/nix/store/1lbiiycyqvgqz0rjczck447xf7mgmsfb-cpp-hocon-0.1.7
 ```
