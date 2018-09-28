@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubetail: 1.6.1 -> 1.6.4
-Date: Fri, 28 Sep 2018 22:48:27 +0000
-Message-ID: <47502.c425587168@nixpkgs.nixlore.dev>
-In-Reply-To: <47502@nixpkgs.nixlore.dev>
-References: <47502@nixpkgs.nixlore.dev>
+Subject: $EDITOR is set to nano with "services.emacs.defaultEditor = true"
+Date: Fri, 28 Sep 2018 22:50:00 +0000
+Message-ID: <47503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47502#issuecomment-425587168
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47503
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47502&attempt_id=f3783ab1-6d01-43b4-a7b1-0be492b999a5)
+## Issue description
 
-Attempted: kubetail
+My config has:
+```
+services.emacs = {
+  enable = true;
+  defaultEditor = true;
+  };
+```
+but I get:
+```
+echo $EDITOR
+nano
+```
 
-Partial log (click to expand)
-```
-no Makefile, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/bapx145iyvffj2g1jqqjgb8ywmkph70s-kubetail-1.6.4
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/bapx145iyvffj2g1jqqjgb8ywmkph70s-kubetail-1.6.4/bin
-patching script interpreter paths in /nix/store/bapx145iyvffj2g1jqqjgb8ywmkph70s-kubetail-1.6.4
-/nix/store/bapx145iyvffj2g1jqqjgb8ywmkph70s-kubetail-1.6.4/bin/kubetail: interpreter directive changed from "/bin/bash" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/bapx145iyvffj2g1jqqjgb8ywmkph70s-kubetail-1.6.4...
-/nix/store/bapx145iyvffj2g1jqqjgb8ywmkph70s-kubetail-1.6.4
-```
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.18.10, NixOS, 19.03pre153701.46651b82b87 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.2`
+ - channels(bart): `""`
+ - channels(root): `"nixos-19.03pre153701.46651b82b87"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/47503
