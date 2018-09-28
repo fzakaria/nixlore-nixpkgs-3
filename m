@@ -1,27 +1,25 @@
-From: "nek0" <nek0@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] gmic_krita_qt: Init at 2.3.6
-Date: Fri, 28 Sep 2018 09:10:24 +0000
-Message-ID: <47442.rc221188768@nixpkgs.nixlore.dev>
-In-Reply-To: <47442.rc221159877@nixpkgs.nixlore.dev>
-References: <47442@nixpkgs.nixlore.dev> <47442.rc221159877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octave: 4.2.2 -> 4.4.1
+Date: Fri, 28 Sep 2018 09:12:18 +0000
+Message-ID: <47391.c425374111@nixpkgs.nixlore.dev>
+In-Reply-To: <47391@nixpkgs.nixlore.dev>
+References: <47391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47442#discussion_r221188768
-X-GitHub-Login: nek0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47391#issuecomment-425374111
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/gmic-qt/default.nix b/pkgs/tools/graphics/gmic-qt/default.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +    ln -s ${gmic-community} gmic-community
-> +    cp -r ${gmic_qt} gmic_qt
-> +    chmod -R +w gmic gmic_qt
-> +    ln -s ${CImg} CImg
-> +
-> +    cp ${gmic_stdlib} gmic/src/gmic_stdlib.h
-> +
-> +    make -C gmic/src CImg.h gmic_stdlib.h
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47391&attempt_id=fd91d4b0-7de3-484d-9b9b-a79f9df0bb9b)
 
-will do.
+Attempted: octave
+
+Partial log (click to expand)
+```
+these derivations will be built:
+  /nix/store/mhkpcxmd4l7hx120qqxalj0kci3l5v02-octave-4.4.1.drv
+waiting for locks or build slots...
+/nix/store/m3b9y6lavs875nwjvdsd8f0124v1njf1-octave-4.4.1
+```
