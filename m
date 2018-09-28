@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] patch-shebangs: use isScript to safely check for shebang start
-Date: Fri, 28 Sep 2018 18:24:38 +0000
-Message-ID: <47446.merged.1538159078@nixpkgs.nixlore.dev>
-In-Reply-To: <47446@nixpkgs.nixlore.dev>
-References: <47446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn: 1.9.4 -> 1.10.1
+Date: Fri, 28 Sep 2018 18:27:53 +0000
+Message-ID: <47405.c425525982@nixpkgs.nixlore.dev>
+In-Reply-To: <47405@nixpkgs.nixlore.dev>
+References: <47405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47446
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47405#issuecomment-425525982
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 14fee8442990556cc5ae59bf2f10c060b2ff113a.
+@GrahamcOfBorg build yarn2nix
