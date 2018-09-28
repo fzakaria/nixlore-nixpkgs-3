@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chromium: update to 69.0.3497.100 (and others), ran update.sh
-Date: Fri, 28 Sep 2018 19:35:19 +0000
-Message-ID: <47492.c425543376@nixpkgs.nixlore.dev>
+Date: Fri, 28 Sep 2018 19:49:44 +0000
+Message-ID: <47492.c425546776@nixpkgs.nixlore.dev>
 In-Reply-To: <47492@nixpkgs.nixlore.dev>
 References: <47492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47492#issuecomment-425543376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47492#issuecomment-425546776
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47492&attempt_id=ffe92230-feb4-4050-81da-40aa9becd56c)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47492&attempt_id=26159030-5bdb-4e41-a281-cb974e654060)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: google-chrome, chromium
+The following builds were skipped because they don't evaluate on x86_64-darwin: chromium
 
 Partial log (click to expand)
 ```
