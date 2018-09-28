@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] patch-shebangs: use isScript to safely check for shebang start
-Date: Fri, 28 Sep 2018 07:05:07 +0000
-Message-ID: <47446.rc221158517@nixpkgs.nixlore.dev>
-In-Reply-To: <47446.rc221158372@nixpkgs.nixlore.dev>
-References: <47446@nixpkgs.nixlore.dev> <47446.rc221158372@nixpkgs.nixlore.dev>
+Date: Fri, 28 Sep 2018 07:08:17 +0000
+Message-ID: <47446.rc221159023@nixpkgs.nixlore.dev>
+In-Reply-To: <47446.patch.f7db28796024@nixpkgs.nixlore.dev>
+References: <47446@nixpkgs.nixlore.dev> <47446.patch.f7db28796024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47446#discussion_r221158517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47446#discussion_r221159023
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,9 +17,5 @@ Content-Transfer-Encoding: 8bit
 >      local newInterpreterLine
 >  
 >      find "$dir" -type f -perm -0100 | while read f; do
-> -        if [ "$(head -1 "$f" | head -c+2)" != '#!' ]; then
-> -            # missing shebang => not a script
-> -            continue
-> +        if ! isScript "$f"; then
 
-@aszlig any further remarks?
+This surprisingly worked well for us. However I wonder if this should be also just use https://stackoverflow.com/a/1120952
