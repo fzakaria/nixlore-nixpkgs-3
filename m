@@ -1,39 +1,19 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steamPackages.steam: 1.0.0.51 -> 1.0.0.56
-Date: Fri, 28 Sep 2018 12:45:06 +0000
-Message-ID: <47476.patch.db31d4fb4059@nixpkgs.nixlore.dev>
-In-Reply-To: <47476@nixpkgs.nixlore.dev>
-References: <47476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] gmic_krita_qt: Init at 2.3.6
+Date: Fri, 28 Sep 2018 12:45:13 +0000
+Message-ID: <47442.rc221240052@nixpkgs.nixlore.dev>
+In-Reply-To: <47442.patch.b7f2c92d0669@nixpkgs.nixlore.dev>
+References: <47442@nixpkgs.nixlore.dev> <47442.patch.b7f2c92d0669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47476/commits/db31d4fb405904a82a8bfb7e3a51fe42d5031354
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47442#discussion_r221240052
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/steam/steam.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/graphics/gmic-qt/default.nix b/pkgs/tools/graphics/gmic-qt/default.nix
+> @@ -0,0 +1,82 @@
+> +{ stdenv, fetchurl, fetchFromGitHub, cmake, ninja, pkgconfig, qt5
 
-diff --git a/pkgs/games/steam/steam.nix b/pkgs/games/steam/steam.nix
-index b8e1982a989f..cd8fae331930 100644
---- a/pkgs/games/steam/steam.nix
-+++ b/pkgs/games/steam/steam.nix
-@@ -2,14 +2,14 @@
- 
- let
-   traceLog = "/tmp/steam-trace-dependencies.log";
--  version = "1.0.0.51";
-+  version = "1.0.0.56";
- 
- in stdenv.mkDerivation rec {
-   name = "steam-original-${version}";
- 
-   src = fetchurl {
-     url = "http://repo.steampowered.com/steam/pool/steam/s/steam/steam_${version}.tar.gz";
--    sha256 = "1ghrfznm9rckm8v87zvh7hx820r5pp7sq575wxwq0fncbyq6sxmz";
-+    sha256 = "01jgp909biqf4rr56kb08jkl7g5xql6r2g4ch6lc71njgcsbn5fs";
-   };
- 
-   makeFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
+according to https://nixos.org/nixpkgs/manual/#sec-language-qt you should not use `qt5` as an argument but use `libsForQt5.callPackage` (or maybe a plugin qualifies as a library ?)
