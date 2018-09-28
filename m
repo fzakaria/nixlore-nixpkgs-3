@@ -1,21 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] patch-shebangs: use isScript to safely check for shebang start
-Date: Fri, 28 Sep 2018 07:10:13 +0000
-Message-ID: <47446.rc221159381@nixpkgs.nixlore.dev>
-In-Reply-To: <47446.rc221159023@nixpkgs.nixlore.dev>
-References: <47446@nixpkgs.nixlore.dev> <47446.rc221159023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bazel-watcher: init at 0.5.0
+Date: Fri, 28 Sep 2018 07:12:03 +0000
+Message-ID: <47448.rc221159674@nixpkgs.nixlore.dev>
+In-Reply-To: <47448.patch.86a5535b2fdb@nixpkgs.nixlore.dev>
+References: <47448@nixpkgs.nixlore.dev> <47448.patch.86a5535b2fdb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47446#discussion_r221159381
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47448#discussion_r221159674
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-> @@ -19,9 +19,8 @@ patchShebangs() {
->      local newInterpreterLine
->  
->      find "$dir" -type f -perm -0100 | while read f; do
+> diff --git a/pkgs/development/tools/bazel-watcher/default.nix b/pkgs/development/tools/bazel-watcher/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +      # Remove all built in external workspaces, Bazel will recreate them when building
+> +      rm -rf $bazelOut/external/{bazel_tools,\@bazel_tools.marker}
+> +      rm -rf $bazelOut/external/{embedded_jdk,\@embedded_jdk.marker}
+> +      rm -rf $bazelOut/external/{go_sdk,\@go_sdk.marker}
+> +      rm -rf $bazelOut/external/{local_*,\@local_*}
+> +    '';
+> +
+> +    sha256 = "0m7sjlbhg3p3l3mhs5smd28mj3zyzf6jrk3dgg0mjfb3zwfnfz32";
 
-This can also go in different pull request also I thought it might be easy enough to change here as well.
+If you're sure this hash was correct at the time, this derivation is not stable. I immediately got a hash mismatch here.
