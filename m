@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: remove useless patchelfUnstable build input
-Date: Fri, 28 Sep 2018 10:31:38 +0000
-Message-ID: <47461.c425394511@nixpkgs.nixlore.dev>
-In-Reply-To: <47461@nixpkgs.nixlore.dev>
-References: <47461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: don't restart user-runtime-dir@ on upgrades
+Date: Fri, 28 Sep 2018 10:38:38 +0000
+Message-ID: <47462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47461#issuecomment-425394511
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47462
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47461&attempt_id=9a2624fe-d0cb-48dc-8365-3cb9e2e5d291)
+Likewise logind we should not try to restart this service after upgrade,
+the user's current session depends on it.
+This should be backported to stable.
 
-The following builds were skipped because they don't evaluate on aarch64-linux: virtualbox
+###### Motivation for this change
 
-Partial log (click to expand)
-```
+###### Things done
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+---
 
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47462
+base-commit: c917407575edab32c695c23c972fb4a85d795196
