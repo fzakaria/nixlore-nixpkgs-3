@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add roccat-tools and libgaminggear dependency
-Date: Fri, 28 Sep 2018 20:20:01 +0000
-Message-ID: <47493.c425554544@nixpkgs.nixlore.dev>
-In-Reply-To: <47493@nixpkgs.nixlore.dev>
-References: <47493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: update to 69.0.3497.100 (and others), ran update.sh
+Date: Fri, 28 Sep 2018 20:21:08 +0000
+Message-ID: <47492.c425554820@nixpkgs.nixlore.dev>
+In-Reply-To: <47492@nixpkgs.nixlore.dev>
+References: <47492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47493#issuecomment-425554544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47492#issuecomment-425554820
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47493&attempt_id=bf9f789f-67ff-4b13-80bd-68e2d20dbfca)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47492&attempt_id=ae9881ce-e8c9-4e41-a9cc-ed23e90d25d4)
 
-Attempted: libgaminggear, roccat-tools
+Attempted: chromium
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/j2qdbql9q3nn9fki1ajgqmkk67ixxg90-roccat-tools-5.7.0/lib/libroccatarvo.so.5.7.0
-shrinking /nix/store/j2qdbql9q3nn9fki1ajgqmkk67ixxg90-roccat-tools-5.7.0/lib/libroccatwidget.so.5.7.0
-shrinking /nix/store/j2qdbql9q3nn9fki1ajgqmkk67ixxg90-roccat-tools-5.7.0/lib/libroccat.so.5.7.0
-gzipping man pages under /nix/store/j2qdbql9q3nn9fki1ajgqmkk67ixxg90-roccat-tools-5.7.0/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/j2qdbql9q3nn9fki1ajgqmkk67ixxg90-roccat-tools-5.7.0/lib  /nix/store/j2qdbql9q3nn9fki1ajgqmkk67ixxg90-roccat-tools-5.7.0/bin
-patching script interpreter paths in /nix/store/j2qdbql9q3nn9fki1ajgqmkk67ixxg90-roccat-tools-5.7.0
-checking for references to /build in /nix/store/j2qdbql9q3nn9fki1ajgqmkk67ixxg90-roccat-tools-5.7.0...
-/nix/store/g2xjhq3knj06swiaihac0qcv1m800652-libgaminggear-0.15.1-dev
-/nix/store/j2qdbql9q3nn9fki1ajgqmkk67ixxg90-roccat-tools-5.7.0
+[1179/31340] STAMP obj/components/visitedlink/common/interfaces__parser.stamp
+[1180/31340] STAMP obj/third_party/webrtc/modules/audio_processing/gain_control_interface.stamp
+[1181/31340] STAMP obj/third_party/webrtc/modules/audio_processing/aec/aec.inputdeps.stamp
+[1182/31340] CXX obj/components/url_formatter/top_domains/top_domain_generator/trie_entry.o
+[1183/31340] CXX obj/third_party/webrtc/modules/audio_processing/aec/aec/aec_resampler.o
+[1184/31340] STAMP obj/third_party/webrtc/modules/audio_processing/audio_processing.inputdeps.stamp
+[1185/31340] CXX obj/third_party/webrtc/modules/audio_processing/aec/aec/echo_cancellation.o
+building of '/nix/store/505q37n7p3gyd50r5hm7ygxwz2zmgsia-chromium-69.0.3497.100.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/zkyksmzgpl7c4gryr5wlcy2pawbw5amg-chromium-69.0.3497.100.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/zkyksmzgpl7c4gryr5wlcy2pawbw5amg-chromium-69.0.3497.100.drv' failed
 ```
