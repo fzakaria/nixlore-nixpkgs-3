@@ -1,36 +1,44 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghcjs-*: Expose the version of GHC used
-Date: Fri, 28 Sep 2018 16:14:25 +0000
-Message-ID: <47488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghcjs-*: Expose the version of GHC used
+Date: Fri, 28 Sep 2018 16:14:26 +0000
+Message-ID: <47488.patch.d892f1aa90c3@nixpkgs.nixlore.dev>
+In-Reply-To: <47488@nixpkgs.nixlore.dev>
+References: <47488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47488/commits/d892f1aa90c3a22016d78e3bedefa773dc66879a
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #47487.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is more meaningful than the GHCJS version for most tasks.
 ---
+ pkgs/development/compilers/ghcjs-ng/default.nix | 1 +
+ pkgs/development/compilers/ghcjs/base.nix       | 1 +
+ 2 files changed, 2 insertions(+)
 
-CC @ElvishJerricco
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47488
-base-commit: 1e9f50f1569a9c73afeed29c023b727057b7cd67
+diff --git a/pkgs/development/compilers/ghcjs-ng/default.nix b/pkgs/development/compilers/ghcjs-ng/default.nix
+index 92211042acd9..025d74bcda04 100644
+--- a/pkgs/development/compilers/ghcjs-ng/default.nix
++++ b/pkgs/development/compilers/ghcjs-ng/default.nix
+@@ -42,6 +42,7 @@ let
+     targetPrefix = "";
+     inherit bootGhcjs;
+     inherit (bootGhcjs) version;
++    ghcVersion = bootPkgs.ghc.version;
+     isGhcjs = true;
+ 
+     enableShared = true;
+diff --git a/pkgs/development/compilers/ghcjs/base.nix b/pkgs/development/compilers/ghcjs/base.nix
+index 34c332d87d91..93e6a47934fc 100644
+--- a/pkgs/development/compilers/ghcjs/base.nix
++++ b/pkgs/development/compilers/ghcjs/base.nix
+@@ -133,6 +133,7 @@ in mkDerivation (rec {
+   '';
+   passthru = {
+     inherit bootPkgs;
++    ghcVersion = ghc.version;
+     isCross = true;
+     isGhcjs = true;
+     inherit nodejs ghcjsBoot;
