@@ -1,34 +1,31 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.odoc: fix resolution of odoc.css
-Date: Fri, 28 Sep 2018 09:03:30 +0000
-Message-ID: <47458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.odoc: fix resolution of odoc.css
+Date: Fri, 28 Sep 2018 09:03:31 +0000
+Message-ID: <47458.patch.2eb473f7a782@nixpkgs.nixlore.dev>
+In-Reply-To: <47458@nixpkgs.nixlore.dev>
+References: <47458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47458/commits/2eb473f7a7824b815425e3f6a8f57336ec486191
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix call to `odoc css -o …`
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/odoc/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47458
-base-commit: 0ab8fa2181a5d6561de673a91d51a2a082622328
+diff --git a/pkgs/development/ocaml-modules/odoc/default.nix b/pkgs/development/ocaml-modules/odoc/default.nix
+index 4c5da695eb6c..3b1005106272 100644
+--- a/pkgs/development/ocaml-modules/odoc/default.nix
++++ b/pkgs/development/ocaml-modules/odoc/default.nix
+@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
+ 
+   propagatedBuildInputs = [ bos doc-ock-html doc-ock-xml ];
+ 
++  configurePhase = "ocaml bin/set-etc bin/odoc_etc.ml $out/etc/odoc";
++
+   inherit (dune) installPhase;
+ 
+   meta = {
