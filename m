@@ -1,35 +1,32 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.term-rewriting: doJailbreak and dontCheck
-Date: Fri, 28 Sep 2018 07:47:47 +0000
-Message-ID: <47456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.term-rewriting: doJailbreak and dontCheck
+Date: Fri, 28 Sep 2018 07:47:48 +0000
+Message-ID: <47456.patch.5c45ca0943b1@nixpkgs.nixlore.dev>
+In-Reply-To: <47456@nixpkgs.nixlore.dev>
+References: <47456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47456/commits/5c45ca0943b170aa31e917288f1b0aaa9cbb2da1
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes #47439
-
-Upstream issue: https://github.com/haskell-rewriting/term-rewriting/issues/11
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47456
-base-commit: 535ac188d0c13597452aa1c5ef54b635cff9b279
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 8beca9572e7e..5034aaee6336 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -999,6 +999,9 @@ self: super: {
+     '';
+   });
+ 
++  # https://github.com/haskell-rewriting/term-rewriting/issues/11
++  term-rewriting = dontCheck (doJailbreak super.term-rewriting);
++
+   # https://github.com/nick8325/twee/pull/1
+   twee-lib = dontHaddock super.twee-lib;
+ 
