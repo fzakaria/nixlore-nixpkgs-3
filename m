@@ -1,19 +1,30 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: hostapd service, degrated systemd dependencies
-Date: Wed, 22 Aug 2018 11:28:28 +0000
-Message-ID: <16090.c415000624@nixpkgs.nixlore.dev>
+Date: Fri, 28 Sep 2018 11:50:50 +0000
+Message-ID: <16090.c425411343@nixpkgs.nixlore.dev>
 In-Reply-To: <16090@nixpkgs.nixlore.dev>
 References: <16090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16090#issuecomment-415000624
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16090#issuecomment-425411343
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue is not fixed, and the race is still present in the master branch. I have submitted a PR though, and I would welcome testing.
+i've tried to reproduce my original problem using (18.03) 45f52f765cd but it doesn't hit the race at all. that said, i tested:
 
-The root cause of this is that if hostapd.service loses the race against br0-netdev.service the latter will call `ip link wlp4s0 set master br0` which fails if hostapd hasn't put the device into AP mode yet. The failure bubbles up and the bridge setup all together fails.
+*  without any patch -> works
+* tested with my patch -> works
+* tested with your patch -> works
 
-The fix is moving hostapd between br0-netdev.service by hanging it below network-link-wlp4s0.service which br0-netdev.service depends on. This is mostly achieved by cleaning up the "after" clause and introducing a requiredBy clause. See PR for a PDF of the cleaned-up systemd dependency tree.
+i'll do some more investitation but don't understand why it works now.
+
+update: 
+
+```
+nixos-rebuild -I nixpkgs=/root/nixpkgs switch
+warning: Nix search path entry '/root/nixpkgs' does not exist, ignoring
+```
+
+missed the warning in the output and virtually updated the system without any patch of mine... who creates these defaults? why not 'abort' instead of warning?
