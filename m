@@ -1,45 +1,31 @@
-From: "Vincent Demeester" <vincent@sbr.pm>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vndr: 20171005 -> unstable-2018-06-23
-Date: Fri, 28 Sep 2018 10:41:38 +0000
-Message-ID: <47466.patch.2b2692d0fc57@nixpkgs.nixlore.dev>
-In-Reply-To: <47466@nixpkgs.nixlore.dev>
-References: <47466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: remove useless patchelfUnstable build input
+Date: Fri, 28 Sep 2018 10:42:08 +0000
+Message-ID: <47461.c425396908@nixpkgs.nixlore.dev>
+In-Reply-To: <47461@nixpkgs.nixlore.dev>
+References: <47461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47466/commits/2b2692d0fc57b254d673f25145d6d7ec8051b53a
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47461#issuecomment-425396908
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Vincent Demeester <vincent@sbr.pm>
----
- pkgs/development/tools/vndr/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47461&attempt_id=a7e861a4-2a15-4bc0-8af9-abd222e7cfd2)
 
-diff --git a/pkgs/development/tools/vndr/default.nix b/pkgs/development/tools/vndr/default.nix
-index 0fbcd7b71a60..42cf6f07f4d0 100644
---- a/pkgs/development/tools/vndr/default.nix
-+++ b/pkgs/development/tools/vndr/default.nix
-@@ -1,9 +1,9 @@
- { lib, buildGoPackage, fetchFromGitHub }:
- 
- buildGoPackage rec {
--  name = "vndr-${version}";
--  version = "20171005-${lib.strings.substring 0 7 rev}";
--  rev = "b57c5799efd5ed743f347a025482babf01ba963e";
-+  name = "vndr-unstable-${version}";
-+  version = "2018-06-23";
-+  rev = "81cb8916aad3c8d06193f008dba3e16f82851f52";
- 
-   goPackagePath = "github.com/LK4D4/vndr";
-   excludedPackages = "test";
-@@ -12,7 +12,7 @@ buildGoPackage rec {
-     inherit rev;
-     owner = "LK4D4";
-     repo = "vndr";
--    sha256 = "15mmy4a06jgzvlbjbmd89f0xx695x8wg7jqi76kiz495i6figk2v";
-+    sha256 = "0c0k0cic35d1141az72gbf8r0vm9zaq4xi8v1sqpxhlzf28m297l";
-   };
- 
-   meta = {
+Attempted: virtualbox
+
+Partial log (click to expand)
+```
+wrong ELF type
+cannot find section .dynamic
+strange: no string table
+strange: no string table
+shrinking RPATHs of ELF executables and libraries in /nix/store/m32y8129vqzm7gx32hbd4ama0rf3mi39-virtualbox-5.2.14-modsrc
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/m32y8129vqzm7gx32hbd4ama0rf3mi39-virtualbox-5.2.14-modsrc
+/nix/store/m32y8129vqzm7gx32hbd4ama0rf3mi39-virtualbox-5.2.14-modsrc/build_in_tmp: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/m32y8129vqzm7gx32hbd4ama0rf3mi39-virtualbox-5.2.14-modsrc...
+postPatchMkspecs
+```
