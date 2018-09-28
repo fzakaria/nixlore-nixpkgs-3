@@ -1,15 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "ento" <ento@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gixy: 0.1.9 -> 0.1.20
-Date: Fri, 28 Sep 2018 21:28:11 +0000
-Message-ID: <47497.merged.1538170091@nixpkgs.nixlore.dev>
-In-Reply-To: <47497@nixpkgs.nixlore.dev>
-References: <47497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-env: init at 0.4
+Date: Fri, 28 Sep 2018 21:29:04 +0000
+Message-ID: <47414.rc221385826@nixpkgs.nixlore.dev>
+In-Reply-To: <47414.rc221161325@nixpkgs.nixlore.dev>
+References: <47414@nixpkgs.nixlore.dev> <47414.rc221161325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47497
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47414#discussion_r221385826
+X-GitHub-Login: ento
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6535a39ef9b4f9ec7732305b5fbb657407a2f36b.
+> diff --git a/pkgs/tools/admin/aws-env/default.nix b/pkgs/tools/admin/aws-env/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +buildGoPackage rec {
+> +  name = "aws-env-${version}";
+> +  version = "0.4";
+> +  rev = "82c83402547c73a63bc478af08b156da1ba363e6";
+> +
+> +  goPackagePath = "github.com/Droplr/aws-env";
+> +
+> +  src = fetchgit {
+
+Done: 0e1e742
