@@ -1,15 +1,18 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] gmic_krita_qt: Init at 2.3.6
-Date: Fri, 28 Sep 2018 14:09:29 +0000
-Message-ID: <47442.c425447664@nixpkgs.nixlore.dev>
-In-Reply-To: <47442@nixpkgs.nixlore.dev>
-References: <47442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] modules/kexec: fix typo in kexec
+Date: Fri, 28 Sep 2018 14:10:45 +0000
+Message-ID: <47479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47442#issuecomment-425447664
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47479
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see ofborg output.
+fix typo introduced in https://github.com/NixOS/nixpkgs/commit/599c4df46a90c7415a6cc0689f0b23d22e7fdb67
+@dezgeg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47479
+base-commit: 599c4df46a90c7415a6cc0689f0b23d22e7fdb67
