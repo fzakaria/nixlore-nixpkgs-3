@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] google-chrome, treewide: fix patchelf usages to not crash constantly, patchelf as native
-Date: Fri, 28 Sep 2018 17:06:46 +0000
-Message-ID: <47444.c425502639@nixpkgs.nixlore.dev>
+Date: Fri, 28 Sep 2018 17:08:07 +0000
+Message-ID: <47444.c425503059@nixpkgs.nixlore.dev>
 In-Reply-To: <47444@nixpkgs.nixlore.dev>
 References: <47444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47444#issuecomment-425502639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47444#issuecomment-425503059
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47444&attempt_id=72057917-0797-4540-be4d-cc6323405889)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47444&attempt_id=334ffd10-b8fc-4cb3-b90d-ac71939476e4)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: google-chrome
+The following builds were skipped because they don't evaluate on aarch64-linux: google-chrome
 
 Partial log (click to expand)
 ```
