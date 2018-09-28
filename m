@@ -1,38 +1,31 @@
-From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubetail: 1.6.1 -> 1.6.4
-Date: Fri, 28 Sep 2018 22:36:04 +0000
-Message-ID: <47502.patch.18681d9f7980@nixpkgs.nixlore.dev>
-In-Reply-To: <47502@nixpkgs.nixlore.dev>
-References: <47502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] browsh: 1.4.10 -> 1.4.13
+Date: Fri, 28 Sep 2018 22:46:56 +0000
+Message-ID: <47501.c425586883@nixpkgs.nixlore.dev>
+In-Reply-To: <47501@nixpkgs.nixlore.dev>
+References: <47501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47502/commits/18681d9f798098d9b181676316e4aa281f690789
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47501#issuecomment-425586883
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubetail/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47501&attempt_id=13d1b636-9ec0-439f-8ed5-d876306855a1)
 
-diff --git a/pkgs/applications/networking/cluster/kubetail/default.nix b/pkgs/applications/networking/cluster/kubetail/default.nix
-index 201e3e8b30d2..91f1d958ab61 100644
---- a/pkgs/applications/networking/cluster/kubetail/default.nix
-+++ b/pkgs/applications/networking/cluster/kubetail/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "kubetail-${version}";
--  version = "1.6.1";
-+  version = "1.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "johanhaleby";
-     repo = "kubetail";
-     rev = "${version}";
--    sha256 = "10ql1kdsmyrk73jb6f5saf2q38znm0vdihscj3c9n0qhyhk9blpl";
-+    sha256 = "13y3g27z2v4jx1cvphcwl0a5xshm6vcqcxasid5sbg6cpwc2xc66";
-   };
- 
-   installPhase = ''
+Attempted: browsh
+
+Partial log (click to expand)
+```
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/w5sky96i8f65dpdn5wcq2gd30dlmf7ak-browsh-1.4.13-bin
+shrinking /nix/store/w5sky96i8f65dpdn5wcq2gd30dlmf7ak-browsh-1.4.13-bin/bin/browsh
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/w5sky96i8f65dpdn5wcq2gd30dlmf7ak-browsh-1.4.13-bin/bin
+patching script interpreter paths in /nix/store/w5sky96i8f65dpdn5wcq2gd30dlmf7ak-browsh-1.4.13-bin
+checking for references to /build in /nix/store/w5sky96i8f65dpdn5wcq2gd30dlmf7ak-browsh-1.4.13-bin...
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+/nix/store/w5sky96i8f65dpdn5wcq2gd30dlmf7ak-browsh-1.4.13-bin
+```
