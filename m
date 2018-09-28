@@ -1,32 +1,47 @@
-From: "TealG" <TealG@users.noreply.github.com>
+From: "Teal Gaure" <~@Teal.Gr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] axoloti: 1.0.12-1 -> 1.0.12-2
-Date: Fri, 28 Sep 2018 19:10:34 +0000
-Message-ID: <47490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers/maintainer-list: remove TealG
+Date: Fri, 28 Sep 2018 19:10:35 +0000
+Message-ID: <47490.patch.861cab6ada18@nixpkgs.nixlore.dev>
+In-Reply-To: <47490@nixpkgs.nixlore.dev>
+References: <47490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47490/commits/861cab6ada1813dee5d6f4a50c65836960ce6e41
 X-GitHub-Login: TealG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix             | 5 -----
+ pkgs/applications/audio/axoloti/default.nix | 2 +-
+ 2 files changed, 1 insertion(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47490
-base-commit: 6b8657e159a6ea0485f3f789222347848a1891e4
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5ae4e1209ca2..ca31832f7371 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4063,11 +4063,6 @@
+     github = "tazjin";
+     name = "Vincent Ambo";
+   };
+-  TealG = {
+-    email = "~@Teal.Gr";
+-    github = "TealG";
+-    name = "Teal Gaure";
+-  };
+   teh = {
+     email = "tehunger@gmail.com";
+     github = "teh";
+diff --git a/pkgs/applications/audio/axoloti/default.nix b/pkgs/applications/audio/axoloti/default.nix
+index 986e476779cb..1217a746c52a 100644
+--- a/pkgs/applications/audio/axoloti/default.nix
++++ b/pkgs/applications/audio/axoloti/default.nix
+@@ -96,6 +96,6 @@ stdenv.mkDerivation rec {
+       <literal>SUBSYSTEM=="usb", ATTR{idVendor}=="16c0", ATTR{idProduct}=="0442", OWNER="someuser", GROUP="somegroup"</literal>
+     '';
+     license = licenses.gpl3;
+-    maintainers = with maintainers; [ TealG ];
++    maintainers = with maintainers; [ ];
+   };
+ }
