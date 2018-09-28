@@ -1,31 +1,42 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] gmic_krita_qt: Init at 2.3.6
-Date: Fri, 28 Sep 2018 14:32:57 +0000
-Message-ID: <47442.c425455096@nixpkgs.nixlore.dev>
-In-Reply-To: <47442@nixpkgs.nixlore.dev>
-References: <47442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos on hyperv: load proper modules and make installer use the module
+Date: Fri, 28 Sep 2018 14:35:58 +0000
+Message-ID: <47482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47442#issuecomment-425455096
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47482
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47442&attempt_id=4de2c7f7-363f-4b73-afec-e5cdb895fabb)
+###### Motivation for this change
 
-Attempted: gmic_krita_qt
+ - properly load the required kernel modules on hyperv
+ - installer now uses the nixos module when it detects hyperv
+ - support hot-adding CPUs
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/2i1f7ccfwbsqyqpac8naxnwqbmfjmrzp-gmic_krita_qt-2.3.6
-shrinking /nix/store/2i1f7ccfwbsqyqpac8naxnwqbmfjmrzp-gmic_krita_qt-2.3.6/bin/gmic_krita_qt
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2i1f7ccfwbsqyqpac8naxnwqbmfjmrzp-gmic_krita_qt-2.3.6/bin
-patching script interpreter paths in /nix/store/2i1f7ccfwbsqyqpac8naxnwqbmfjmrzp-gmic_krita_qt-2.3.6
-checking for references to /build in /nix/store/2i1f7ccfwbsqyqpac8naxnwqbmfjmrzp-gmic_krita_qt-2.3.6...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/2i1f7ccfwbsqyqpac8naxnwqbmfjmrzp-gmic_krita_qt-2.3.6
-```
+We run quite a bit of NixOS on HyperV and have had a number of changes in use that were never upstreamed. I'm trying to rectify that.
+
+Would love for some people who run on HyperV to test this out.
+
+Cc: @akavel
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47482
+base-commit: eabaf4e30a80a5bab8ff53eed9d07407fc23a961
