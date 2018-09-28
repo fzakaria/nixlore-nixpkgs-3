@@ -1,15 +1,16 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.nixpkgs: init at 0.2.2
-Date: Fri, 28 Sep 2018 04:59:18 +0000
-Message-ID: <47169.merged.1538110758@nixpkgs.nixlore.dev>
-In-Reply-To: <47169@nixpkgs.nixlore.dev>
-References: <47169@nixpkgs.nixlore.dev>
+Subject: Re: 19.03/18.09 user-runtime-dir failure leaves system in bad state
+Date: Fri, 28 Sep 2018 05:52:08 +0000
+Message-ID: <47387.c425328712@nixpkgs.nixlore.dev>
+In-Reply-To: <47387@nixpkgs.nixlore.dev>
+References: <47387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47169
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47387#issuecomment-425328712
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1a66a49fb2a0e9f68bc66bde4cd6984bdb122ec.
+I am always at the tip of channels/nixos-unstable and just switching from the previous to the new channels/nixos-unstable triggered it (I've also had the problem before) so switching to  18.09 channel does not seem required to trigger it. IT should be marked as a blocker since losing /run/user/1000 kills the sound/makes neovim/nix-shell error out (when using pip) and other nice things.
+Running `systemctl restart user-runtime-dir@1000.service` recreates it.
