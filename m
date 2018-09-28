@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] gmic_krita_qt: Init at 2.3.6
-Date: Fri, 28 Sep 2018 14:20:48 +0000
-Message-ID: <47442.c425451123@nixpkgs.nixlore.dev>
+Date: Fri, 28 Sep 2018 14:22:36 +0000
+Message-ID: <47442.c425451704@nixpkgs.nixlore.dev>
 In-Reply-To: <47442@nixpkgs.nixlore.dev>
 References: <47442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47442#issuecomment-425451123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47442#issuecomment-425451704
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47442&attempt_id=9c3458ff-0846-470d-a973-47b911a68347)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47442&attempt_id=a736dee2-79c2-41ff-9ece-52568dd44111)
 
 Attempted: gmic_krita_qt
 
@@ -26,6 +26,6 @@ CMake Error at CMakeLists.txt:83 (message):
 
 -- Configuring incomplete, errors occurred!
 See also "/build/gmic_qt/build/CMakeFiles/CMakeOutput.log".
-builder for '/nix/store/cnn327ijkasq6gidngbic7iiy24gjdfl-gmic_krita_qt-2.3.6.drv' failed with exit code 1
-error: build of '/nix/store/cnn327ijkasq6gidngbic7iiy24gjdfl-gmic_krita_qt-2.3.6.drv' failed
+builder for '/nix/store/39v9nmcxs7s9ci143gqhylsrggq0jdrr-gmic_krita_qt-2.3.6.drv' failed with exit code 1
+error: build of '/nix/store/39v9nmcxs7s9ci143gqhylsrggq0jdrr-gmic_krita_qt-2.3.6.drv' failed
 ```
