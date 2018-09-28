@@ -1,29 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ranger: syntax highlight previews by default
-Date: Fri, 28 Sep 2018 09:28:50 +0000
-Message-ID: <47432.c425378533@nixpkgs.nixlore.dev>
-In-Reply-To: <47432@nixpkgs.nixlore.dev>
-References: <47432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octave: 4.2.2 -> 4.4.1
+Date: Fri, 28 Sep 2018 09:31:05 +0000
+Message-ID: <47391.c425379120@nixpkgs.nixlore.dev>
+In-Reply-To: <47391@nixpkgs.nixlore.dev>
+References: <47391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47432#issuecomment-425378533
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47391#issuecomment-425379120
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could use pygments instead, it has nix support but it will probably increase the closure even more:
-```patch
---- a/pkgs/applications/misc/ranger/default.nix
-+++ b/pkgs/applications/misc/ranger/default.nix
-@@ -24,6 +24,9 @@ python3Packages.buildPythonApplication rec {
-   '';
- 
-   preConfigure = ''
-+    sed -i -e 's|# pygmentize|${python3Packages.pygments}/bin/pygmentize|' \
-+      ranger/data/scope.sh
-+
-     substituteInPlace ranger/data/scope.sh \
-       --replace "/bin/echo" "echo"
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47391&attempt_id=5fc9da40-2f69-45cb-b2b3-ea5d6f0d5033)
 
- ```
+Attempted: octave
+
+Partial log (click to expand)
+```
+shrinking /nix/store/8bs4h3f38wh9ml5dfy3dm0qpb0xklmc2-octave-4.4.1/lib/octave/4.4.1/oct/x86_64-pc-linux-gnu/__delaunayn__.oct
+shrinking /nix/store/8bs4h3f38wh9ml5dfy3dm0qpb0xklmc2-octave-4.4.1/lib/octave/4.4.1/oct/x86_64-pc-linux-gnu/__voronoi__.oct
+shrinking /nix/store/8bs4h3f38wh9ml5dfy3dm0qpb0xklmc2-octave-4.4.1/lib/octave/4.4.1/oct/x86_64-pc-linux-gnu/convhulln.oct
+shrinking /nix/store/8bs4h3f38wh9ml5dfy3dm0qpb0xklmc2-octave-4.4.1/lib/octave/4.4.1/liboctave.so.6.0.0
+gzipping man pages under /nix/store/8bs4h3f38wh9ml5dfy3dm0qpb0xklmc2-octave-4.4.1/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8bs4h3f38wh9ml5dfy3dm0qpb0xklmc2-octave-4.4.1/lib  /nix/store/8bs4h3f38wh9ml5dfy3dm0qpb0xklmc2-octave-4.4.1/libexec  /nix/store/8bs4h3f38wh9ml5dfy3dm0qpb0xklmc2-octave-4.4.1/bin
+patching script interpreter paths in /nix/store/8bs4h3f38wh9ml5dfy3dm0qpb0xklmc2-octave-4.4.1
+checking for references to /build in /nix/store/8bs4h3f38wh9ml5dfy3dm0qpb0xklmc2-octave-4.4.1...
+/nix/store/8bs4h3f38wh9ml5dfy3dm0qpb0xklmc2-octave-4.4.1
+```
