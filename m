@@ -1,43 +1,25 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.django-raster: Improve django version support
-Date: Fri, 28 Sep 2018 15:17:15 +0000
-Message-ID: <47484.patch.5bbaa6e920bb@nixpkgs.nixlore.dev>
-In-Reply-To: <47484@nixpkgs.nixlore.dev>
-References: <47484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: remove useless patchelfUnstable build input
+Date: Fri, 28 Sep 2018 15:17:56 +0000
+Message-ID: <47461.c425469770@nixpkgs.nixlore.dev>
+In-Reply-To: <47461@nixpkgs.nixlore.dev>
+References: <47461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47484/commits/5bbaa6e920bbf5cd36bf146ffd400c89922e43e7
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47461#issuecomment-425469770
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-raster/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Ha! Okay sure if my PR is needed to fix this then arguably it never did anything and since it seems to work regardless....
 
-diff --git a/pkgs/development/python-modules/django-raster/default.nix b/pkgs/development/python-modules/django-raster/default.nix
-index 39634b8d293a..b5cb017956c4 100644
---- a/pkgs/development/python-modules/django-raster/default.nix
-+++ b/pkgs/development/python-modules/django-raster/default.nix
-@@ -1,7 +1,10 @@
- { stdenv, buildPythonPackage, fetchPypi, isPy3k,
-   numpy, django_colorful, pillow, psycopg2,
--  pyparsing, django_2_1, celery, boto3
-+  pyparsing, django, celery, boto3
- }:
-+if stdenv.lib.versionOlder django.version "2.0"
-+then throw "django-raster requires Django >= 2.0. Consider overiding the python package set to use django_2."
-+else
- buildPythonPackage rec {
-   version = "0.6";
-   pname = "django-raster";
-@@ -17,7 +20,7 @@ buildPythonPackage rec {
-   doCheck = false;
- 
-   propagatedBuildInputs = [ numpy django_colorful pillow psycopg2
--                            pyparsing django_2_1 celery boto3 ];
-+                            pyparsing django celery boto3 ];
- 
-   meta = with stdenv.lib; {
-     description = "Basic raster data integration for Django";
+Even so I kinda would like to stop the production of errors like this (copied from Borg output above):
+```
+patchelf: patchelf.cc:1046: void ElfFile<Elf_Ehdr, Elf_Phdr, Elf_Shdr, Elf_Addr, Elf_Off, Elf_Dyn, Elf_Sym>::modifyRPath(ElfFile<Elf_Ehdr, Elf_Phdr, Elf_Shdr, Elf_Addr, Elf_Off, Elf_Dyn, Elf_Sym>::RPathOp, std::__cxx11::string) [with Elf_Ehdr = Elf32_Ehdr; Elf_Phdr = Elf32_Phdr; Elf_Shdr = Elf32_Shdr; Elf_Addr = unsigned int; Elf_Off = unsigned int; Elf_Dyn = Elf32_Dyn; Elf_Sym = Elf32_Sym; std::__cxx11::string = std::__cxx11::basic_string<char>]: Assertion `strTabAddr == rdi(shdrDynStr.sh_addr)' failed.
+
+/nix/store/bqp3d4yhpx6h60fv8jww5id0nkm44034-patchelf-0.9/nix-support/setup-hook: line 7: 23193 Aborted
+
+
+```
+which is what that PR resolves, if a bit messily.  Honestly I'm good with this if we don't like the approach/fix proposed there, but in absence of pushback prefer avoiding the errors and aborted processes.
