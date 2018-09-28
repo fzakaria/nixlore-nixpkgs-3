@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] google-chrome, treewide: fix patchelf usages to not crash constantly, patchelf as native
-Date: Fri, 28 Sep 2018 15:37:14 +0000
-Message-ID: <47444.c425475957@nixpkgs.nixlore.dev>
-In-Reply-To: <47444@nixpkgs.nixlore.dev>
-References: <47444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vndr: 20171005 -> unstable-2018-06-23
+Date: Fri, 28 Sep 2018 15:38:33 +0000
+Message-ID: <47466.c425476398@nixpkgs.nixlore.dev>
+In-Reply-To: <47466@nixpkgs.nixlore.dev>
+References: <47466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47444#issuecomment-425475957
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47466#issuecomment-425476398
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't looked at the details yet, but for virtualbox it might be easier to override stdenv in all-packages.nix to replace patchelf with patchelfUnstable. Similar to overrideCC ...
+@Grahamcofborg build vndr
