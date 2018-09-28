@@ -1,27 +1,17 @@
 From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune: 1.2.1 -> 1.3.0
-Date: Fri, 28 Sep 2018 07:15:54 +0000
-Message-ID: <47436.rc221160428@nixpkgs.nixlore.dev>
-In-Reply-To: <47436.patch.d4ba6c0bc424@nixpkgs.nixlore.dev>
-References: <47436@nixpkgs.nixlore.dev> <47436.patch.d4ba6c0bc424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-env: init at 0.4
+Date: Fri, 28 Sep 2018 07:19:28 +0000
+Message-ID: <47414.c425345508@nixpkgs.nixlore.dev>
+In-Reply-To: <47414@nixpkgs.nixlore.dev>
+References: <47414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47436#discussion_r221160428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47414#issuecomment-425345508
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/dune/default.nix b/pkgs/development/tools/ocaml/dune/default.nix
-> @@ -1,26 +1,26 @@
-> [...]
-> -  version = "1.2.1";
-> -  src = fetchFromGitHub {
-> -    owner = "ocaml";
-> -    repo = "dune";
-> -    rev = "${version}";
-> -    sha256 = "14m5zg1b6d0y03c5qsmqmwiwz2h0iys02rlgn6kzm519ck679bkq";
-> +  version = "1.3.0";
-> +  src = fetchurl {
+@GrahamcOfBorg build aws-env
 
-Why not fetchFromGitHub?
+@ento I don't believe it's a hard requirement that new packages absolutely *must* have a maintainer, but it certainly is preferable by a large margin, so that people at least have someone to ping on github to ask for reviews of version bumps etc.
