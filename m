@@ -1,27 +1,36 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bazel-watcher: init at 0.5.0
-Date: Fri, 28 Sep 2018 16:08:59 +0000
-Message-ID: <47448.rc221305184@nixpkgs.nixlore.dev>
-In-Reply-To: <47448.rc221159674@nixpkgs.nixlore.dev>
-References: <47448@nixpkgs.nixlore.dev> <47448.rc221159674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghcjs-*: Expose the version of GHC used
+Date: Fri, 28 Sep 2018 16:10:05 +0000
+Message-ID: <47487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47448#discussion_r221305184
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47487
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/bazel-watcher/default.nix b/pkgs/development/tools/bazel-watcher/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +      # Remove all built in external workspaces, Bazel will recreate them when building
-> +      rm -rf $bazelOut/external/{bazel_tools,\@bazel_tools.marker}
-> +      rm -rf $bazelOut/external/{embedded_jdk,\@embedded_jdk.marker}
-> +      rm -rf $bazelOut/external/{go_sdk,\@go_sdk.marker}
-> +      rm -rf $bazelOut/external/{local_*,\@local_*}
-> +    '';
-> +
-> +    sha256 = "0m7sjlbhg3p3l3mhs5smd28mj3zyzf6jrk3dgg0mjfb3zwfnfz32";
+###### Motivation for this change
 
-interesting, thx for checking @srhb, probably something else needs to be removed before computing the hash.
+This is more meaningful than the GHCJS version for most tasks.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+CC @ElvishJerricco
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47487
+base-commit: fd8bca45c994fc3b36dce4263c1d4419493f193e
