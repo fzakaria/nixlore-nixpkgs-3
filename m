@@ -1,19 +1,15 @@
-From: "nek0" <nek0@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] gmic_krita_qt: Init at 2.3.6
-Date: Fri, 28 Sep 2018 13:51:37 +0000
-Message-ID: <47442.rc221259645@nixpkgs.nixlore.dev>
-In-Reply-To: <47442.rc221240052@nixpkgs.nixlore.dev>
-References: <47442@nixpkgs.nixlore.dev> <47442.rc221240052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] RFC: Use systemd-tmpfiles to manage /etc symlinks
+Date: Fri, 28 Sep 2018 13:55:48 +0000
+Message-ID: <47453.c425443527@nixpkgs.nixlore.dev>
+In-Reply-To: <47453@nixpkgs.nixlore.dev>
+References: <47453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47442#discussion_r221259645
-X-GitHub-Login: nek0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47453#issuecomment-425443527
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/gmic-qt/default.nix b/pkgs/tools/graphics/gmic-qt/default.nix
-> @@ -0,0 +1,82 @@
-> +{ stdenv, fetchurl, fetchFromGitHub, cmake, ninja, pkgconfig, qt5
-
-i changed it in the latest commit
+This is very nice and I think it's a good first step.   I've been doing some research  myself for replacing `stage-2-init` last week.  And exactly for the same reason, namely me wanting to create immutable images reliably. Perhaps we can create a tracking issue for that goal where I can put all these brainstorm ideas?   For example,  `systemd` can do stuff like  and expanding and creating file systems, which we currently do ourselves in the activation script.  (https://www.freedesktop.org/software/systemd/man/systemd-makefs@.service.html)
