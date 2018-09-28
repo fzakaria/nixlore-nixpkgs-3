@@ -1,29 +1,31 @@
-From: "Christian Rackerseder" <git@echooff.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodePackages_8_x: add http-server
-Date: Fri, 28 Sep 2018 21:12:01 +0000
-Message-ID: <47499.patch.189d534d2b81@nixpkgs.nixlore.dev>
-In-Reply-To: <47499@nixpkgs.nixlore.dev>
-References: <47499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gixy: 0.1.9 -> 0.1.20
+Date: Fri, 28 Sep 2018 21:18:17 +0000
+Message-ID: <47497.c425568952@nixpkgs.nixlore.dev>
+In-Reply-To: <47497@nixpkgs.nixlore.dev>
+References: <47497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47499/commits/189d534d2b818adc5b6645f21206396d6aa706b7
-X-GitHub-Login: screendriver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47497#issuecomment-425568952
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../node-packages/node-packages-v10.nix       |   53 +-
- .../node-packages/node-packages-v6.nix        |   53 +-
- .../node-packages/node-packages-v8.json       |    1 +
- .../node-packages/node-packages-v8.nix        | 7593 +++++++++++------
- 4 files changed, 4952 insertions(+), 2748 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47497&attempt_id=62193679-1af5-4c04-b1f8-ac94c2c977a2)
 
-[nixlore: this patch is 596351 bytes, so its hunks are left out. The file headers below are complete.]
+The following builds were skipped because they don't evaluate on x86_64-darwin: gixy
 
-diff --git a/pkgs/development/node-packages/node-packages-v10.nix b/pkgs/development/node-packages/node-packages-v10.nix
-diff --git a/pkgs/development/node-packages/node-packages-v6.nix b/pkgs/development/node-packages/node-packages-v6.nix
-diff --git a/pkgs/development/node-packages/node-packages-v8.json b/pkgs/development/node-packages/node-packages-v8.json
-diff --git a/pkgs/development/node-packages/node-packages-v8.nix b/pkgs/development/node-packages/node-packages-v8.nix
+Partial log (click to expand)
+```
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/189d534d2b818adc5b6645f21206396d6aa706b7.patch
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
