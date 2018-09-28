@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: Clean up Gemfile
-Date: Fri, 28 Sep 2018 09:25:32 +0000
-Message-ID: <47310.c425377652@nixpkgs.nixlore.dev>
-In-Reply-To: <47310@nixpkgs.nixlore.dev>
-References: <47310@nixpkgs.nixlore.dev>
+Subject: Re: how to build nix package with stack for running on other linux?
+Date: Fri, 28 Sep 2018 09:27:53 +0000
+Message-ID: <47454.c425378299@nixpkgs.nixlore.dev>
+In-Reply-To: <47454@nixpkgs.nixlore.dev>
+References: <47454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47310#issuecomment-425377652
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47454#issuecomment-425378299
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could we not give `bundlerEnv` the Gemfile and Gemfile.lock straight from the clone of the Vagrant repository?
+Oh, I see. You might be able to use `patchelf` to fix that.
