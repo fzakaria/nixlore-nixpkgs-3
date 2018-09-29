@@ -1,15 +1,31 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] axoloti: 1.0.12-1 -> 1.0.12-2
-Date: Sat, 29 Sep 2018 07:57:01 +0000
-Message-ID: <47490.c425625420@nixpkgs.nixlore.dev>
+Date: Sat, 29 Sep 2018 07:57:12 +0000
+Message-ID: <47490.c425625437@nixpkgs.nixlore.dev>
 In-Reply-To: <47490@nixpkgs.nixlore.dev>
 References: <47490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47490#issuecomment-425625420
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47490#issuecomment-425625437
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build axoloti
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47490&attempt_id=d0f3400e-fa8d-4700-9fa0-2aa73e7de78f)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: axoloti
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
