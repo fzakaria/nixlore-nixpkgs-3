@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patchelf: fix license
-Date: Sat, 29 Sep 2018 20:56:30 +0000
-Message-ID: <47539.c425674963@nixpkgs.nixlore.dev>
-In-Reply-To: <47539@nixpkgs.nixlore.dev>
-References: <47539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bazel-watcher: init at 0.5.0
+Date: Sat, 29 Sep 2018 20:57:10 +0000
+Message-ID: <47448.c425675003@nixpkgs.nixlore.dev>
+In-Reply-To: <47448@nixpkgs.nixlore.dev>
+References: <47448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47539#issuecomment-425674963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47448#issuecomment-425675003
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47539&attempt_id=6074cd2b-d6cc-47f8-9d8e-68b238604745)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47448&attempt_id=b75d9619-359b-4458-86fd-faf704cd0be3)
 
-Attempted: patchelf
+The following builds were skipped because they don't evaluate on aarch64-linux: bazel-watcher
 
 Partial log (click to expand)
 ```
-/nix/store/62gd6xxj27mm48pkpg5w9jx06fvqq86c-patchelf-0.9
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
