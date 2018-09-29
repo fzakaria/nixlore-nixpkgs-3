@@ -1,36 +1,32 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "Milan Svoboda" <milan.svoboda@centrum.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Boost fiber fix #47537
-Date: Sat, 29 Sep 2018 21:16:38 +0000
-Message-ID: <47540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Boost fiber fix #47537
+Date: Sat, 29 Sep 2018 21:16:39 +0000
+Message-ID: <47540.patch.ca40041c3228@nixpkgs.nixlore.dev>
+In-Reply-To: <47540@nixpkgs.nixlore.dev>
+References: <47540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47540/commits/ca40041c3228f25286251c1aed97656e35881a5d
 X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 include/boost/fiber/detail/context_spmc_queue.hpp:1:1: error: stray ‘\357’ in program
-
-###### Motivation for this change
-
-Fix #47537
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/boost/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47540
-base-commit: 0a784c094f2c69b22a3baece6a1d32c86f99b3cc
+diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+index 4131e5f7a27c..978526cd2ee1 100644
+--- a/pkgs/development/libraries/boost/generic.nix
++++ b/pkgs/development/libraries/boost/generic.nix
+@@ -171,7 +171,7 @@ stdenv.mkDerivation {
+   postFixup = ''
+     # Make boost header paths relative so that they are not runtime dependencies
+     cd "$dev" && find include \( -name '*.hpp' -or -name '*.h' -or -name '*.ipp' \) \
+-      -exec sed '1i#line 1 "{}"' -i '{}' \;
++      -exec sed 's/^\xef\xbb\xbf//;1i#line 1 "{}"' -i '{}' \;
+   '' + optionalString (stdenv.hostPlatform.libc == "msvcrt") ''
+     $RANLIB "$out/lib/"*.a
+   '';
