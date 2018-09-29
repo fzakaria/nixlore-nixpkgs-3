@@ -1,51 +1,37 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/26] flpsed: mark linux only
-Date: Sat, 29 Sep 2018 10:59:15 +0000
-Message-ID: <47514.patch.e087e2023961@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/26] freedroidrpg: don't build on hydra
+Date: Sat, 29 Sep 2018 10:59:16 +0000
+Message-ID: <47514.patch.f5db056efd08@nixpkgs.nixlore.dev>
 In-Reply-To: <47514@nixpkgs.nixlore.dev>
 References: <47514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47514/commits/e087e2023961266f33a521ad17345c4911864a2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47514/commits/f5db056efd08680810ed25ddf58e4cb1a426b94a
 X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't build on darwin and probably other platforms.
+Similar to some other builds, sdl-config gets stuck and times out.
 
-    GsWidget.H:26:3: error: 'Atom' does not name a type; did you mean 'tm'?
-       Atom atoms[5];
-       ^~~~
-       tm
-    GsWidget.cxx: In member function 'void GsWidget::setProps()':
-    GsWidget.cxx:47:2: error: 'atoms' was not declared in this scope
-      atoms[0] = XInternAtom(fl_display,"GHOSTVIEW" , false);
-      ^~~~~
+    checking for sdl-config... /nix/store/q2hm1ka0qxs2gv5bmrxj7j80lygk4b5z-SDL-1.2.15-dev/bin/sdl-config
+    building of '/nix/store/m2d7v0n5hd2498vfxp18i37p7r1lf76p-freedroidrpg-0.16.1' timed out after 7200 seconds of silence
 
 /cc ZHF #45961
 
-(cherry picked from commit cd78d0cc3ff97924bbc810b025fc0833e2b71916)
+(cherry picked from commit 9b9981928325f1c19b9b65291aa0c29d35ae7e11)
 ---
- pkgs/applications/editors/flpsed/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/games/freedroidrpg/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/editors/flpsed/default.nix b/pkgs/applications/editors/flpsed/default.nix
-index 67f789eee782..1c40b509bfe4 100644
---- a/pkgs/applications/editors/flpsed/default.nix
-+++ b/pkgs/applications/editors/flpsed/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, fltk13, ghostscript}:
-+{ stdenv, fetchurl, fltk13, ghostscript, xlibs }:
+diff --git a/pkgs/games/freedroidrpg/default.nix b/pkgs/games/freedroidrpg/default.nix
+index 875af8e06642..2ebb60f3d5db 100644
+--- a/pkgs/games/freedroidrpg/default.nix
++++ b/pkgs/games/freedroidrpg/default.nix
+@@ -58,5 +58,6 @@ in stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   name = "flpsed-${version}";
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-     description = "WYSIWYG PostScript annotator";
-     homepage = http://flpsed.org/flpsed.html;
-     license = licenses.gpl3;
--    platforms = platforms.mesaPlatforms;
-+    platforms = platforms.linux;
-     maintainers = with maintainers; [ fuuzetsu ];
+     maintainers = with maintainers; [ jtojnar ];
+     platforms = platforms.unix;
++    hydraPlatforms = platforms.linux; # sdl-config times out on darwin
    };
  }
