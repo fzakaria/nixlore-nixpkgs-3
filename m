@@ -1,15 +1,34 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell project with freeglut gives error
-Date: Sat, 29 Sep 2018 20:37:12 +0000
-Message-ID: <47415.c425673921@nixpkgs.nixlore.dev>
-In-Reply-To: <47415@nixpkgs.nixlore.dev>
-References: <47415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] patchelf: fix license
+Date: Sat, 29 Sep 2018 20:38:35 +0000
+Message-ID: <47539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47415#issuecomment-425673921
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47539
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that I still feel this is a wrong solution though. It really should work with LibGL! I just haven't figured out why it doesn't. :)
+Use the attr set instead of a string
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47539
+base-commit: 0a784c094f2c69b22a3baece6a1d32c86f99b3cc
