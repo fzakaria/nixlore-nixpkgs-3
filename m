@@ -1,56 +1,31 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/kmscon: Add autologin option
-Date: Sat, 29 Sep 2018 20:04:45 +0000
-Message-ID: <47538.patch.73de0734057b@nixpkgs.nixlore.dev>
-In-Reply-To: <47538@nixpkgs.nixlore.dev>
-References: <47538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig: 0.2.0 -> 0.3.0
+Date: Sat, 29 Sep 2018 20:09:46 +0000
+Message-ID: <47534.c425672419@nixpkgs.nixlore.dev>
+In-Reply-To: <47534@nixpkgs.nixlore.dev>
+References: <47534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47538/commits/73de0734057b2b0b5203a92e941e6f13fdf1b488
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47534#issuecomment-425672419
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/ttys/kmscon.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47534&attempt_id=65ee7d0d-8556-4279-a621-803532ecb10a)
 
-diff --git a/nixos/modules/services/ttys/kmscon.nix b/nixos/modules/services/ttys/kmscon.nix
-index 59c45fcb44ee..82b6a51028e3 100644
---- a/nixos/modules/services/ttys/kmscon.nix
-+++ b/nixos/modules/services/ttys/kmscon.nix
-@@ -4,6 +4,8 @@ let
- 
-   cfg = config.services.kmscon;
- 
-+  autologinArg = lib.optionalString (cfg.autologinUser != null) "-f ${cfg.autologinUser}";
-+
-   configDir = pkgs.writeTextFile { name = "kmscon-config"; destination = "/kmscon.conf"; text = cfg.extraConfig; };
- in {
-   options = {
-@@ -39,6 +41,15 @@ in {
-         default = "";
-         example = "--term xterm-256color";
-       };
-+
-+      autologinUser = mkOption {
-+        type = types.nullOr types.str;
-+        default = null;
-+        description = ''
-+          Username of the account that will be automatically logged in at the console.
-+          If unspecified, a login prompt is shown as usual.
-+        '';
-+      };
-     };
-   };
- 
-@@ -61,7 +72,7 @@ in {
- 
-       [Service]
-       ExecStart=
--      ExecStart=${pkgs.kmscon}/bin/kmscon "--vt=%I" ${cfg.extraOptions} --seats=seat0 --no-switchvt --configdir ${configDir} --login -- ${pkgs.shadow}/bin/login -p
-+      ExecStart=${pkgs.kmscon}/bin/kmscon "--vt=%I" ${cfg.extraOptions} --seats=seat0 --no-switchvt --configdir ${configDir} --login -- ${pkgs.shadow}/bin/login -p ${autologinArg}
-       UtmpIdentifier=%I
-       TTYPath=/dev/%I
-       TTYReset=yes
+Attempted: zig
+
+Partial log (click to expand)
+```
+[ 68%] Building CXX object lib/StaticAnalyzer/Checkers/CMakeFiles/clangStaticAnalyzerCheckers.dir/UndefResultChecker.cpp.o
+[ 68%] Building CXX object tools/extra/clang-tidy/android/CMakeFiles/clangTidyAndroidModule.dir/CloexecFopenCheck.cpp.o
+[ 68%] Building CXX object lib/StaticAnalyzer/Checkers/CMakeFiles/clangStaticAnalyzerCheckers.dir/UndefinedArraySubscriptChecker.cpp.o
+[ 68%] Building CXX object tools/extra/clang-tidy/android/CMakeFiles/clangTidyAndroidModule.dir/CloexecInotifyInit1Check.cpp.o
+[ 68%] Building CXX object lib/StaticAnalyzer/Checkers/CMakeFiles/clangStaticAnalyzerCheckers.dir/UndefinedAssignmentChecker.cpp.o
+[ 68%] Building CXX object tools/extra/clang-tidy/android/CMakeFiles/clangTidyAndroidModule.dir/CloexecInotifyInitCheck.cpp.o
+[ 68%] Building CXX object lib/StaticAnalyzer/Checkers/CMakeFiles/clangStaticAnalyzerCheckers.dir/UninitializedObjectChecker.cpp.o
+building of '/nix/store/fg57qk8hzwkcgvnma0b9gi3pfcm19mp6-clang-7.0.0.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/izzp9cjr3fh1z0zgwp4fjnv3g4kjxh1c-zig-0.3.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/izzp9cjr3fh1z0zgwp4fjnv3g4kjxh1c-zig-0.3.0.drv' failed
+```
