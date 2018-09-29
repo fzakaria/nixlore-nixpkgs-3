@@ -1,54 +1,33 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: 18.09 Zero Hydra Failures
-Date: Sat, 29 Sep 2018 09:32:03 +0000
-Message-ID: <45960.c425631320@nixpkgs.nixlore.dev>
+Date: Sat, 29 Sep 2018 10:55:08 +0000
+Message-ID: <45960.c425636155@nixpkgs.nixlore.dev>
 In-Reply-To: <45960@nixpkgs.nixlore.dev>
 References: <45960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45960#issuecomment-425631320
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45960#issuecomment-425636155
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you lack a implementation (library, egg) where fib is defined, see the error
+@vcunat I still cannot reproduce that locally. The main error seems to be
 
-`NameError: name 'fib' is not defined`
 ```
-**********************************************************************
-File "/nix/store/9nix1fnsj56iqqcjavkar8gbjnic8djm-sage-src-8.3/src/sage/repl/ipython_extension.py", line 403, in sage.repl.ipython_extension.SageMagics.fortran
+File "/nix/store/9nix1fnsj56iqqcjavkar8gbjnic8djm-sage-src-8.3/src/sage/misc/inline_fortran.py", line 65, in sage.misc.inline_fortran.InlineFortran.eval
 Failed example:
-    fib
+    fortran(code, globals())
 Exception raised:
     Traceback (most recent call last):
-      File "/nix/store/0bg15dw9whi80i71ldkxkyh1v5ck74lv-python-2.7.15-env/lib/python2.7/site-packages/sage/doctest/forker.py", line 573, in _run
-        self.compile_and_execute(example, compiler, test.globs)
-      File "/nix/store/0bg15dw9whi80i71ldkxkyh1v5ck74lv-python-2.7.15-env/lib/python2.7/site-packages/sage/doctest/forker.py", line 983, in compile_and_execute
-        exec(compiled, globs)
-      File "<doctest sage.repl.ipython_extension.SageMagics.fortran[3]>", line 1, in <module>
-        fib
-    NameError: name 'fib' is not defined
-**********************************************************************
-File "/nix/store/9nix1fnsj56iqqcjavkar8gbjnic8djm-sage-src-8.3/src/sage/repl/ipython_extension.py", line 407, in sage.repl.ipython_extension.SageMagics.fortran
-Failed example:
-    fib(a, 10)
-Exception raised:
-    Traceback (most recent call last):
-      File "/nix/store/0bg15dw9whi80i71ldkxkyh1v5ck74lv-python-2.7.15-env/lib/python2.7/site-packages/sage/doctest/forker.py", line 573, in _run
-        self.compile_and_execute(example, compiler, test.globs)
-      File "/nix/store/0bg15dw9whi80i71ldkxkyh1v5ck74lv-python-2.7.15-env/lib/python2.7/site-packages/sage/doctest/forker.py", line 983, in compile_and_execute
-        exec(compiled, globs)
-      File "<doctest sage.repl.ipython_extension.SageMagics.fortran[6]>", line 1, in <module>
-        fib(a, Integer(10))
-    NameError: name 'fib' is not defined
-**********************************************************************
-File "/nix/store/9nix1fnsj56iqqcjavkar8gbjnic8djm-sage-src-8.3/src/sage/repl/ipython_extension.py", line 408, in sage.repl.ipython_extension.SageMagics.fortran
-Failed example:
-    a
-Expected:
-    array([  0.,   1.,   1.,   2.,   3.,   5.,   8.,  13.,  21.,  34.])
-Got:
-    array([0., 1., 2., 3., 4., 5., 6., 7., 8., 9.])
-**********************************************************************
+      ...
+      File "/nix/store/0bg15dw9whi80i71ldkxkyh1v5ck74lv-python-2.7.15-env/lib/python2.7/site-packages/sage/misc/inline_fortran.py", line 125, in eval
+        raise RuntimeError("failed to compile Fortran code:\n" + log_string)
+    RuntimeError: failed to compile Fortran code:
+      ...
+      File "/nix/store/0bg15dw9whi80i71ldkxkyh1v5ck74lv-python-2.7.15-env/lib/python2.7/threading.py", line 736, in start
+        _start_new_thread(self.__bootstrap, ())
+    thread.error: can't start new thread
 ```
+
+With the rest being avalanche errors. Could that be some sort of hydra threading issue? Can anybody reproduce the error?
