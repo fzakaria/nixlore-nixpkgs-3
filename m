@@ -1,17 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uftrace: init at 0.9
-Date: Sat, 29 Sep 2018 19:54:13 +0000
-Message-ID: <47117.r160091886@nixpkgs.nixlore.dev>
-In-Reply-To: <47117@nixpkgs.nixlore.dev>
-References: <47117@nixpkgs.nixlore.dev>
+Subject: Re: Haskell project with freeglut gives error
+Date: Sat, 29 Sep 2018 19:54:19 +0000
+Message-ID: <47415.c425671480@nixpkgs.nixlore.dev>
+In-Reply-To: <47415@nixpkgs.nixlore.dev>
+References: <47415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47117#pullrequestreview-160091886
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47415#issuecomment-425671480
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-fix build in sandbox
+@srhb: You're my NixOS heroine now! Thanks!
