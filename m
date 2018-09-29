@@ -1,35 +1,31 @@
-From: "Jean-Philippe Cugnet" <jean-philippe@cugnet.eu>
+From: "Brian Olsen" <brian@maven-group.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/26] erlangR19: 19.3.6.6 -> 19.3.6.11
-Date: Sat, 29 Sep 2018 10:59:01 +0000
-Message-ID: <47514.patch.cdb33d1ddcf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/26] nixos/rspamd: Preserve runtime directory when using socket activation
+Date: Sat, 29 Sep 2018 10:59:02 +0000
+Message-ID: <47514.patch.0f4e11705408@nixpkgs.nixlore.dev>
 In-Reply-To: <47514@nixpkgs.nixlore.dev>
 References: <47514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47514/commits/cdb33d1ddcf3dbd019cffe7849ff4f4409d70890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47514/commits/0f4e1170540809de4428d9e0f77939b7de8deb6b
 X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bf227129935912caead713fc2706a91767af8ce5)
-Backport of #47367
+(cherry picked from commit 458bcc8f7a95874afc21cc58ddef6e87d9924d5a)
 ---
- pkgs/development/interpreters/erlang/R19.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/mail/rspamd.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/interpreters/erlang/R19.nix b/pkgs/development/interpreters/erlang/R19.nix
-index d94d4a5a14d0..e0d4ecbc95ac 100644
---- a/pkgs/development/interpreters/erlang/R19.nix
-+++ b/pkgs/development/interpreters/erlang/R19.nix
-@@ -1,8 +1,8 @@
- { mkDerivation, fetchpatch }:
- 
- mkDerivation rec {
--  version = "19.3.6.6";
--  sha256 = "05l81gig0hmr951pjvwknc9x2qvpm95ph9z072hn4jqg13rzbgvg";
-+  version = "19.3.6.11";
-+  sha256 = "0b02iv8dly1vkc2xnqqi030sdj34h4gji2h4qgilllajr1f868vm";
- 
-   patches = [
-     # macOS 10.13 crypto fix from OTP-20.1.2
+diff --git a/nixos/modules/services/mail/rspamd.nix b/nixos/modules/services/mail/rspamd.nix
+index b3dae60c2c7e..5ecdd3ef6cf4 100644
+--- a/nixos/modules/services/mail/rspamd.nix
++++ b/nixos/modules/services/mail/rspamd.nix
+@@ -308,6 +308,7 @@ in
+         ExecStart = "${pkgs.rspamd}/bin/rspamd ${optionalString cfg.debug "-d"} --user=${cfg.user} --group=${cfg.group} --pid=/run/rspamd.pid -c ${rspamdConfFile} -f";
+         Restart = "always";
+         RuntimeDirectory = "rspamd";
++        RuntimeDirectoryPreserve = mkIf cfg.socketActivation true;
+         PrivateTmp = true;
+         Sockets = mkIf cfg.socketActivation (concatStringsSep " " allSocketNames);
+       };
