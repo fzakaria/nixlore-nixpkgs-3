@@ -1,60 +1,31 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] menumaker: init at 0.99.10
-Date: Sat, 29 Sep 2018 02:48:11 +0000
-Message-ID: <47507.patch.f2d58e567709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] menumaker: init at 0.99.10
+Date: Sat, 29 Sep 2018 03:00:23 +0000
+Message-ID: <47507.c425610446@nixpkgs.nixlore.dev>
 In-Reply-To: <47507@nixpkgs.nixlore.dev>
 References: <47507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47507/commits/f2d58e5677090fd7c15d56bfed3d8d4bca73e6f8
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47507#issuecomment-425610446
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/menumaker/default.nix | 21 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/applications/misc/menumaker/default.nix
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47507&attempt_id=7142a973-af2e-49c5-8074-72f2028fdccf)
 
-diff --git a/pkgs/applications/misc/menumaker/default.nix b/pkgs/applications/misc/menumaker/default.nix
-new file mode 100644
-index 000000000000..56854e7863fe
---- /dev/null
-+++ b/pkgs/applications/misc/menumaker/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, fetchurl, pythonPackages }:
-+
-+pythonPackages.buildPythonApplication rec {
-+  name = "menumaker-${version}";
-+  version = "0.99.10";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/menumaker/${name}.tar.gz";
-+    sha256 = "1mm4cvg3kphkkd8nwrhcg6d9nm5ar7mgc0wf6fxk6zck1l7xn8ky";
-+  };
-+
-+  format = "other";
-+
-+  meta = with stdenv.lib; {
-+    description = "Heuristics-driven menu generator for several window managers";
-+    homepage = http://menumaker.sourceforge.net;
-+    license = licenses.bsd2;
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.romildo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3b8b440e6bb7..ed3d5c7cfb99 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17540,6 +17540,8 @@ with pkgs;
-     gconf = pkgs.gnome2.GConf;
-   };
- 
-+  menumaker = callPackage ../applications/misc/menumaker { };
-+
-   mercurial = callPackage ../applications/version-management/mercurial {
-     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
-     guiSupport = false; # use mercurialFull to get hgk GUI
+Attempted: menumaker
+
+Partial log (click to expand)
+```
+ /nix/store/4x7dp4fkx81bf1iw4kphpbfpick844rs-coreutils-8.29/bin/install -c -m 644  Prophet/Desktop/__init__.py '/nix/store/ak0m809rrhmh7v23j9b1yyrdiky90v61-menumaker-0.99.10/share/menumaker/Prophet/Desktop'
+make[2]: Leaving directory '/private/tmp/nix-build-menumaker-0.99.10.drv-0/menumaker-0.99.10'
+make[1]: Leaving directory '/private/tmp/nix-build-menumaker-0.99.10.drv-0/menumaker-0.99.10'
+post-installation fixup
+strip is /nix/store/4w56qihlrddav67p7d1vy5qkyayaqw11-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ak0m809rrhmh7v23j9b1yyrdiky90v61-menumaker-0.99.10/bin
+patching script interpreter paths in /nix/store/ak0m809rrhmh7v23j9b1yyrdiky90v61-menumaker-0.99.10
+/nix/store/ak0m809rrhmh7v23j9b1yyrdiky90v61-menumaker-0.99.10/bin/mmaker: interpreter directive changed from "/usr/bin/env python" to "/nix/store/n1l7rs42a8idw195kqsw0slsg1pbmh17-python-2.7.15/bin/python"
+wrapping `/nix/store/ak0m809rrhmh7v23j9b1yyrdiky90v61-menumaker-0.99.10/bin/mmaker'...
+/nix/store/ak0m809rrhmh7v23j9b1yyrdiky90v61-menumaker-0.99.10
+```
