@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "roconnor" <roconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upower: 0.99.7 -> 0.99.8
-Date: Sat, 29 Sep 2018 16:17:30 +0000
-Message-ID: <47527.c425656817@nixpkgs.nixlore.dev>
-In-Reply-To: <47527@nixpkgs.nixlore.dev>
-References: <47527@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitcoin: 0.15.0.1 -> 0.15.2
+Date: Sat, 29 Sep 2018 16:23:16 +0000
+Message-ID: <47528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47527#issuecomment-425656817
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47528
+X-GitHub-Login: roconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47527&attempt_id=db3a0096-59dc-4e18-bc00-2913b718d2ec)
+Fixes DoS vulnerability CVE-2018-17144.
 
-Attempted: upower
+###### Things done
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/g4hvjl8brq7nn20wiagxvj4y0f8p4dhi-upower-0.99.8
-shrinking /nix/store/g4hvjl8brq7nn20wiagxvj4y0f8p4dhi-upower-0.99.8/libexec/upowerd
-shrinking /nix/store/g4hvjl8brq7nn20wiagxvj4y0f8p4dhi-upower-0.99.8/bin/upower
-shrinking /nix/store/g4hvjl8brq7nn20wiagxvj4y0f8p4dhi-upower-0.99.8/lib/libupower-glib.so.3.0.1
-gzipping man pages under /nix/store/g4hvjl8brq7nn20wiagxvj4y0f8p4dhi-upower-0.99.8/share/man/
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/g4hvjl8brq7nn20wiagxvj4y0f8p4dhi-upower-0.99.8/lib  /nix/store/g4hvjl8brq7nn20wiagxvj4y0f8p4dhi-upower-0.99.8/libexec  /nix/store/g4hvjl8brq7nn20wiagxvj4y0f8p4dhi-upower-0.99.8/bin
-patching script interpreter paths in /nix/store/g4hvjl8brq7nn20wiagxvj4y0f8p4dhi-upower-0.99.8
-checking for references to /build in /nix/store/g4hvjl8brq7nn20wiagxvj4y0f8p4dhi-upower-0.99.8...
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47528
+base-commit: 14f9ee66e63077539252f8b4550049381a082518
