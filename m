@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] parity-beta: 2.0.1 -> 2.0.3, parity: 1.11.8 -> 1.11.10
-Date: Sat, 29 Sep 2018 19:08:27 +0000
-Message-ID: <46160.merged.1538248107@nixpkgs.nixlore.dev>
-In-Reply-To: <46160@nixpkgs.nixlore.dev>
-References: <46160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lidarr: init at 0.3.1.471
+Date: Sat, 29 Sep 2018 19:41:53 +0000
+Message-ID: <46416.c425670767@nixpkgs.nixlore.dev>
+In-Reply-To: <46416@nixpkgs.nixlore.dev>
+References: <46416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46160
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46416#issuecomment-425670767
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6362817e5d95e2f607eb408b7445ee499897fb9c.
+LGTM, rebased and applied in aba95986d2e76b24ad2c45bed2076dda8b1451b3
