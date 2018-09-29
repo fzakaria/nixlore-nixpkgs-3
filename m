@@ -1,38 +1,39 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libreoffice-srcs.nix: regen (openssl 1.0.2o -> 1.0.2p)
-Date: Sat, 29 Sep 2018 17:49:40 +0000
-Message-ID: <47530.patch.00262d7d0739@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libreoffice-fresh: update hashes for help and translations
+Date: Sat, 29 Sep 2018 17:49:41 +0000
+Message-ID: <47530.patch.41cb5926db45@nixpkgs.nixlore.dev>
 In-Reply-To: <47530@nixpkgs.nixlore.dev>
 References: <47530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47530/commits/00262d7d073921566464a200a9aef985a4cd50ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47530/commits/41cb5926db4534970a2cfcb7eddbd83e386ed526
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/libreoffice/libreoffice-srcs.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/office/libreoffice/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/office/libreoffice/libreoffice-srcs.nix b/pkgs/applications/office/libreoffice/libreoffice-srcs.nix
-index aac3ed155202..ce3b3533bec3 100644
---- a/pkgs/applications/office/libreoffice/libreoffice-srcs.nix
-+++ b/pkgs/applications/office/libreoffice/libreoffice-srcs.nix
-@@ -658,11 +658,11 @@
-     md5name = "cdd6cffdebcd95161a73305ec13fc7a78e9707b46ca9f84fb897cd5626df3824-openldap-2.4.45.tgz";
-   }
-   {
--    name = "openssl-1.0.2o.tar.gz";
--    url = "http://dev-www.libreoffice.org/src/openssl-1.0.2o.tar.gz";
--    sha256 = "ec3f5c9714ba0fd45cb4e087301eb1336c317e0d20b575a125050470e8089e4d";
-+    name = "openssl-1.0.2p.tar.gz";
-+    url = "http://dev-www.libreoffice.org/src/openssl-1.0.2p.tar.gz";
-+    sha256 = "50a98e07b1a89eb8f6a99477f262df71c6fa7bef77df4dc83025a2845c827d00";
-     md5 = "";
--    md5name = "ec3f5c9714ba0fd45cb4e087301eb1336c317e0d20b575a125050470e8089e4d-openssl-1.0.2o.tar.gz";
-+    md5name = "50a98e07b1a89eb8f6a99477f262df71c6fa7bef77df4dc83025a2845c827d00-openssl-1.0.2p.tar.gz";
-   }
-   {
-     name = "liborcus-0.13.4.tar.gz";
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index aa0cdc703455..93c14929aa42 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -48,14 +48,14 @@ let
+ 
+     translations = fetchSrc {
+       name = "translations";
+-      sha256 = "2933d0898fbc8ea32cb39b773cf49c5f7da165f75a33522ff91c88d7bd0c7440";
++      sha256 = "33e13d07e9328cdbccbd019ab2491f74f5bb897707886c074791080881544bcc";
+     };
+ 
+     # TODO: dictionaries
+ 
+     help = fetchSrc {
+       name = "help";
+-      sha256 = "41e1af094f2ca5a9ab88894c2dceca2d91e6c28568d7f002f56c647e973cc595";
++      sha256 = "dffee97ffce5b4979140aa56fa333608e7b004bfc2451245bab33ed97fc4c205";
+     };
+ 
+   };
