@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosh: fix clang build
-Date: Sat, 29 Sep 2018 21:49:35 +0000
-Message-ID: <47541.c425677748@nixpkgs.nixlore.dev>
-In-Reply-To: <47541@nixpkgs.nixlore.dev>
-References: <47541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghcjs-*: Expose the version of GHC used
+Date: Sat, 29 Sep 2018 21:58:03 +0000
+Message-ID: <47487.c425678164@nixpkgs.nixlore.dev>
+In-Reply-To: <47487@nixpkgs.nixlore.dev>
+References: <47487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47541#issuecomment-425677748
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47487#issuecomment-425678164
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47541&attempt_id=ef419ea7-e2dc-4e0e-b086-1eb45643bbe4)
+@Elvishjerricco so first I was thinking exactly what you are. (Indeed I like the way your ghcjs-ng uses `bootPkgs` and separates booting from normal cabal2nix derivation a lot better.) But then I remembered that GHCJS is *both* using that GHC's executable component to build itself, and linking its library component for the early compiler stages. So insofar that it inherits behavior from the GHC library, it's *not* a coincidence.
 
-Attempted: mosh
-
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/admyw00h6m9x5x6w70bjshqfw0bjw3b9-mosh-1.3.2
-shrinking /nix/store/admyw00h6m9x5x6w70bjshqfw0bjw3b9-mosh-1.3.2/bin/mosh-client
-shrinking /nix/store/admyw00h6m9x5x6w70bjshqfw0bjw3b9-mosh-1.3.2/bin/mosh-server
-gzipping man pages under /nix/store/admyw00h6m9x5x6w70bjshqfw0bjw3b9-mosh-1.3.2/share/man/
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/admyw00h6m9x5x6w70bjshqfw0bjw3b9-mosh-1.3.2/bin
-patching script interpreter paths in /nix/store/admyw00h6m9x5x6w70bjshqfw0bjw3b9-mosh-1.3.2
-/nix/store/admyw00h6m9x5x6w70bjshqfw0bjw3b9-mosh-1.3.2/bin/.mosh-wrapped: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/kdbzhdzm43r58smfx29x3233dagihxp5-perl-5.28.0/bin/perl"
-checking for references to /build in /nix/store/admyw00h6m9x5x6w70bjshqfw0bjw3b9-mosh-1.3.2...
-```
+Eventually with butter GHCJS (or webasm ;)) we'll be better, but I don't think it's worth messing with the boot process to get separate GHC exe and GHC library derivation dependencies.
