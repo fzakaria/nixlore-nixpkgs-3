@@ -1,58 +1,71 @@
-From: "Corey O'Connor" <coreyoconnor@gmail.com>
+From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/26] vlc: 3.0.3 -> 3.0.4 (#47406)
-Date: Sat, 29 Sep 2018 10:58:57 +0000
-Message-ID: <47514.patch.d26e830997dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/26] libiio: install python bindings
+Date: Sat, 29 Sep 2018 10:58:58 +0000
+Message-ID: <47514.patch.3c85e586b39b@nixpkgs.nixlore.dev>
 In-Reply-To: <47514@nixpkgs.nixlore.dev>
 References: <47514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47514/commits/d26e830997dd03deff62d585da94ddbb58f7b83f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47514/commits/3c85e586b39b183354a235634e6a0b761ad18d76
 X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 26ce2652584b46adac8704d67e04984069fdc799)
-
-Didn't build, invalid url for vlc-qt5.11.patch.
+Signed-off-by: Austin Seipp <aseipp@pobox.com>
+(cherry picked from commit af48e5783a11091e73c43be7722aa7a3ca51ff8c)
 ---
- pkgs/applications/video/vlc/default.nix | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+ pkgs/development/libraries/libiio/default.nix | 13 +++++++++++--
+ pkgs/top-level/python-packages.nix            |  5 +++++
+ 2 files changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
-index 6fedc227e447..b08ff812ace4 100644
---- a/pkgs/applications/video/vlc/default.nix
-+++ b/pkgs/applications/video/vlc/default.nix
-@@ -20,11 +20,11 @@ assert (withQt5 -> qtbase != null && qtsvg != null && qtx11extras != null);
+diff --git a/pkgs/development/libraries/libiio/default.nix b/pkgs/development/libraries/libiio/default.nix
+index defb17bcd88a..51cdc289d626 100644
+--- a/pkgs/development/libraries/libiio/default.nix
++++ b/pkgs/development/libraries/libiio/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchFromGitHub
+ , cmake, flex, bison
+-, libxml2
++, libxml2, python
+ }:
  
  stdenv.mkDerivation rec {
-   name = "vlc-${version}";
--  version = "3.0.3";
-+  version = "3.0.4";
- 
-   src = fetchurl {
-     url = "http://get.videolan.org/vlc/${version}/${name}.tar.xz";
--    sha256 = "0lavzly8l0ll1d9iris9cnirgcs77g48lxj14058dxqkvd5v1a4v";
-+    sha256 = "17jsq0zqpqyxw4ckvjba0hf6zk8ywc4wf8sy3z03hh3ij0vxpwq1";
+@@ -14,11 +14,20 @@ stdenv.mkDerivation rec {
+     sha256 = "05sbvvjka03qi080ad6g2y6gfwqp3n3zv7dpv237dym0zjyxqfa7";
    };
  
-   # VLC uses a *ton* of libraries for various pieces of functionality, many of
-@@ -52,18 +52,6 @@ stdenv.mkDerivation rec {
-   # set the path to the compiler
-   BUILDCC = "${stdenv.cc}/bin/gcc";
+-  outputs = [ "out" "lib" "dev" ];
++  outputs = [ "out" "lib" "dev" "python" ];
  
--  patches = [
--    (fetchpatch {
--      name = "vlc-qt5.11.patch";
--      url = "https://git.archlinux.org/svntogit/packages.git/plain/trunk/vlc-qt5.11.patch?h=packages/vlc";
--      sha256 = "0yh65bhhaz876cazhagnafs1dr61184lpj3y0m3y7k37bswykj8p";
--    })
--    (fetchpatch {
--      url = "https://github.com/videolan/vlc/commit/26e2d3906658c30f2f88f4b1bc9630ec43bf5525.patch";
--      sha256 = "0sm73cbzxva8sww526bh5yin1k2pdkvj826wdlmqnj7xf0f3mki4";
--    })
--  ];
--
-   postPatch = ''
-     substituteInPlace configure \
-       --replace /bin/echo echo
+   nativeBuildInputs = [ cmake flex bison ];
+   buildInputs = [ libxml2 ];
+ 
++  postInstall = ''
++    mkdir -p $python/lib/${python.libPrefix}/site-packages/
++    touch $python/lib/${python.libPrefix}/site-packages/
++    cp ../bindings/python/iio.py $python/lib/${python.libPrefix}/site-packages/
++
++    substitute ../bindings/python/iio.py $python/lib/${python.libPrefix}/site-packages/iio.py \
++      --replace 'libiio.so.0' $lib/lib/libiio.so.0
++  '';
++
+   meta = with stdenv.lib; {
+     description = "API for interfacing with the Linux Industrial I/O Subsystem";
+     homepage    = https://github.com/analogdevicesinc/libiio;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 98c646e4157e..9b79c1bcc5c9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17314,6 +17314,11 @@ EOF
+   libtorrentRasterbar = (toPythonModule (pkgs.libtorrentRasterbar.override {
+     inherit python;
+   })).python;
++
++  libiio = (toPythonModule (pkgs.libiio.override {
++    inherit python;
++  })).python;
++
+ });
+ 
+ in fix' (extends overrides packages)
