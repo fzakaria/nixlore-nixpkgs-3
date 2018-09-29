@@ -1,22 +1,17 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: GNOME 3 does not start with SDDM
-Date: Sat, 29 Sep 2018 17:40:19 +0000
-Message-ID: <24298.c425662780@nixpkgs.nixlore.dev>
+Date: Sat, 29 Sep 2018 19:54:31 +0000
+Message-ID: <24298.c425671499@nixpkgs.nixlore.dev>
 In-Reply-To: <24298@nixpkgs.nixlore.dev>
 References: <24298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24298#issuecomment-425662780
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24298#issuecomment-425671499
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, currently, on NixOS 18.09, I cannot even enable both SDDM display manager and GNOME3 desktop manager, apparently because enabling GNOME3 automatically enables GDM, which conflicts with SDDM:
-```console
-# nixos-rebuild boot
-building Nix...
-building the system configuration...
-error: The unique option `services.xserver.displayManager.job.execCmd' is defined multiple times, in `/nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/x11/display-managers/sddm.nix' and `/nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/x11/display-managers/gdm.nix'.
-(use '--show-trace' to show detailed location information)
-```
+Yup: https://github.com/NixOS/nixpkgs/commit/fc035da4a4a39d860e0edea0c95c6ca2de79e889
+
+You can explicitly disable it with `services.xserver.displayManager.gdm.enable = false`.  However, note that GNOME does not really support other DMs and some features (screen lock, IIRC) might be missing.
