@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] notmuch-bower: 2017-09-27 -> 0.8.1
-Date: Sat, 29 Sep 2018 06:12:37 +0000
-Message-ID: <47510.c425619602@nixpkgs.nixlore.dev>
+Date: Sat, 29 Sep 2018 06:14:26 +0000
+Message-ID: <47510.c425619693@nixpkgs.nixlore.dev>
 In-Reply-To: <47510@nixpkgs.nixlore.dev>
 References: <47510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47510#issuecomment-425619602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47510#issuecomment-425619693
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47510&attempt_id=9cdcda3d-08bb-4481-ab4f-1d0d01ca3b50)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47510&attempt_id=51582fd6-2567-4aab-b68c-c9937673605f)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: notmuch-bower
+Attempted: notmuch-bower
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/vx1sg9x9k3b34bgxkgj2ybsc6sgi6k79-notmuch-bower-0.8.1
+shrinking /nix/store/vx1sg9x9k3b34bgxkgj2ybsc6sgi6k79-notmuch-bower-0.8.1/bin/bower
+gzipping man pages under /nix/store/vx1sg9x9k3b34bgxkgj2ybsc6sgi6k79-notmuch-bower-0.8.1/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/vx1sg9x9k3b34bgxkgj2ybsc6sgi6k79-notmuch-bower-0.8.1/bin
+patching script interpreter paths in /nix/store/vx1sg9x9k3b34bgxkgj2ybsc6sgi6k79-notmuch-bower-0.8.1
+checking for references to /build in /nix/store/vx1sg9x9k3b34bgxkgj2ybsc6sgi6k79-notmuch-bower-0.8.1...
+/nix/store/vx1sg9x9k3b34bgxkgj2ybsc6sgi6k79-notmuch-bower-0.8.1
 ```
