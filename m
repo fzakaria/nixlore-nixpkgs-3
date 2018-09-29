@@ -1,33 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME keeps suspending on unstable
-Date: Fri, 28 Sep 2018 21:23:06 +0000
-Message-ID: <42053.c425570100@nixpkgs.nixlore.dev>
-In-Reply-To: <42053@nixpkgs.nixlore.dev>
-References: <42053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] init androidenv.buildGradleApp
+Date: Sat, 29 Sep 2018 05:13:35 +0000
+Message-ID: <41855.c425616806@nixpkgs.nixlore.dev>
+In-Reply-To: <41855@nixpkgs.nixlore.dev>
+References: <41855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42053#issuecomment-425570100
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41855#issuecomment-425616806
+X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternately, you can try
+This PR does not have any tests to demonstrate the usability of the function "buildGradleApps". Shall we add some tests for it @matthewbauer?
 
-```nix
-  programs.dconf.enable = true;
-  programs.dconf.profiles.user = pkgs.writeText "dconf-user-profile" ''
-    user-db:user
-    system-db:local
-  '';
-
-  environment.etc."dconf/db/local.d/01-cros-ui".text = ''
-    [org.gnome.settings-daemon.plugins.power]
-    power-button-action='nothing'
-    idle-dim=true
-    sleep-inactive-battery-type='nothing'
-    sleep-inactive-ac-timeout=3600
-    sleep-inactive-ac-type='nothing'
-    sleep-inactive-battery-timeout=1800
-  '';
-```
+In addition. Note that `buildGradleApps` needs `mavenDeps`. Currently from a given `gradle` project, there is no feasible way, to my knowledge, to export a list of `maven` dependencies. The feasibility of this solution to build any recent Android apps is questiionable.
