@@ -1,27 +1,19 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: 0.2.0 -> 0.3.0
-Date: Sat, 29 Sep 2018 19:55:38 +0000
-Message-ID: <47534.rc221438224@nixpkgs.nixlore.dev>
-In-Reply-To: <47534.patch.f2fe5f77093c@nixpkgs.nixlore.dev>
-References: <47534@nixpkgs.nixlore.dev> <47534.patch.f2fe5f77093c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gsconnect: init at 20
+Date: Sat, 29 Sep 2018 19:55:39 +0000
+Message-ID: <47059.c425671588@nixpkgs.nixlore.dev>
+In-Reply-To: <47059@nixpkgs.nixlore.dev>
+References: <47059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47534#discussion_r221438224
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47059#issuecomment-425671588
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/default.nix b/pkgs/development/compilers/zig/default.nix
-> @@ -1,30 +1,23 @@
-> [...]
->      "-DCMAKE_BUILD_TYPE=Release"
-> -    "-DZIG_EACH_LIB_RPATH=On"
->    ];
->  
-> -  preConfigure = ''
-> -    cmakeFlags="$cmakeFlags -DZIG_LIBC_STATIC_LIB_DIR=$(dirname $(cc -print-file-name=crtbegin.o)) -DZIG_DYNAMIC_LINKER=$(cc -print-file-name=ld-linux-x86-64.so.2)"
-> -  '';
-> -
+@andyholmes Hey man, my laptop has been suspended since the morning. And when I unsuspended it and unlocked gnome I saw some flashing of my dash-to-dock (indicating some reloading in gnome I guess) and then a bunch of icons appeared from gsconnect.
 
-These are no longer needed? :grin:
+Here you have *everything* in my journalctl since just before I suspended until right after I noticed this and dumped the log: https://ptpb.pw/MzuX/text
+
+I hope it can be of use. I hope it's not too much other garbage in there :sweat_smile:
