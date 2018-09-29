@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-env: init at 0.4
-Date: Sat, 29 Sep 2018 07:37:19 +0000
-Message-ID: <47414.c425624275@nixpkgs.nixlore.dev>
-In-Reply-To: <47414@nixpkgs.nixlore.dev>
-References: <47414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gremlin-console: init at 3.3.3
+Date: Sat, 29 Sep 2018 07:37:39 +0000
+Message-ID: <47511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47414#issuecomment-425624275
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47511
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47414&attempt_id=90bf9b3c-1f5d-4b12-a35d-fd26f663ab41)
+###### Motivation for this change
 
-Attempted: aws-env
+###### Things done
 
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/7gi1dcjvdhfh3v60d0ikckf54vi5imnl-aws-env-0.4-bin
-shrinking /nix/store/7gi1dcjvdhfh3v60d0ikckf54vi5imnl-aws-env-0.4-bin/bin/aws-env
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7gi1dcjvdhfh3v60d0ikckf54vi5imnl-aws-env-0.4-bin/bin
-patching script interpreter paths in /nix/store/7gi1dcjvdhfh3v60d0ikckf54vi5imnl-aws-env-0.4-bin
-checking for references to /build in /nix/store/7gi1dcjvdhfh3v60d0ikckf54vi5imnl-aws-env-0.4-bin...
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-/nix/store/7gi1dcjvdhfh3v60d0ikckf54vi5imnl-aws-env-0.4-bin
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47511
+base-commit: 3ec657ab0c4bc271e685f9be025b2c17df83ba22
