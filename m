@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wine: 3.0.2 -> 3.0.3, 3.17 -> 3.18
-Date: Sat, 29 Sep 2018 06:04:40 +0000
-Message-ID: <46738.c425619179@nixpkgs.nixlore.dev>
-In-Reply-To: <46738@nixpkgs.nixlore.dev>
-References: <46738@nixpkgs.nixlore.dev>
+Subject: Re: Provide `hunspell` dictionary with `fr_FR.dict`
+Date: Sat, 29 Sep 2018 11:28:23 +0000
+Message-ID: <46940.c425637880@nixpkgs.nixlore.dev>
+In-Reply-To: <46940@nixpkgs.nixlore.dev>
+References: <46940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46738#issuecomment-425619179
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46940#issuecomment-425637880
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46738&attempt_id=4d749258-393f-48f6-bd86-17a48c687fdb)
+First of all, thanks a lot for your detailed elaboration @symphorien!
 
-Attempted: wine, winetricks
+I had a look at the Debian package, they ship `hunspell-fr` as "dependency package", so it depends on *one* of the available variants and is satisfied if one is installed (https://packages.debian.org/buster/hunspell-fr). When I try to install `hunspell-fr` on a fresh Debian VM, I get the classical variant which is declared at first in the package definition (https://salsa.debian.org/debian/hunspell-fr/blob/master/debian/control).
 
-Partial log (click to expand)
-```
-install -d /nix/store/whlfp0n94j9gpi7c1iacnmbr0xwz8m6r-winetricks-20180815/share/bash-completion/completions
-install -m 644 src/winetricks.bash-completion /nix/store/whlfp0n94j9gpi7c1iacnmbr0xwz8m6r-winetricks-20180815/share/bash-completion/completions/winetricks
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/whlfp0n94j9gpi7c1iacnmbr0xwz8m6r-winetricks-20180815
-gzipping man pages under /nix/store/whlfp0n94j9gpi7c1iacnmbr0xwz8m6r-winetricks-20180815/share/man/
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/whlfp0n94j9gpi7c1iacnmbr0xwz8m6r-winetricks-20180815/bin
-patching script interpreter paths in /nix/store/whlfp0n94j9gpi7c1iacnmbr0xwz8m6r-winetricks-20180815
-/nix/store/whlfp0n94j9gpi7c1iacnmbr0xwz8m6r-winetricks-20180815/bin/winetricks: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/whlfp0n94j9gpi7c1iacnmbr0xwz8m6r-winetricks-20180815...
-```
+It seems as other distros don't share consensus about this either, however I'd change my PR to use `moderne` for now if both of you agree:)
