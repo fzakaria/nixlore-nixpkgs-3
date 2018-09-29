@@ -1,21 +1,34 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [18.09] flatpak: 0.99.3 -> 1.0.2 (cherry-picked from master)
-Date: Sat, 29 Sep 2018 11:39:31 +0000
-Message-ID: <47515.c425638463@nixpkgs.nixlore.dev>
-In-Reply-To: <47515@nixpkgs.nixlore.dev>
-References: <47515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pystemd: init at 0.5.0
+Date: Sat, 29 Sep 2018 11:46:50 +0000
+Message-ID: <47517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47515#issuecomment-425638463
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47517
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly because something is messed up in my user config of flatpak, I cannot currently do `flatpak update` on NixOS 18.09:
-```console
-$ flatpak update
-error: While opening repository /home/alexey/.local/share/flatpak/repo: min-free-space-percent and min-free-space-size are mutually exclusive
-```
+###### Motivation for this change
+This adds pystemd, a thin Cython-based wrapper on top of libsystemd, focused on exposing the dbus API via sd-bus in an automated and easy to consume way.
 
-I hope this is fixed in Flatpak 1.0.2: https://github.com/ostreedev/ostree/pull/1685
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+Please backport to 18.09 as well.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47517
+base-commit: c527619db69e6f8dd886680681619903b57acb63
