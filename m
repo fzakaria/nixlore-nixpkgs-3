@@ -1,58 +1,64 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] ostree: 2018.6 -> 2018.8
-Date: Sat, 29 Sep 2018 11:26:28 +0000
-Message-ID: <47515.patch.7569e9650874@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] xdg-dbus-proxy: init at 0.1.0
+Date: Sat, 29 Sep 2018 11:26:29 +0000
+Message-ID: <47515.patch.941941b15183@nixpkgs.nixlore.dev>
 In-Reply-To: <47515@nixpkgs.nixlore.dev>
 References: <47515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47515/commits/7569e9650874af2e80449293a5c5fc95e2f1fbc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47515/commits/941941b15183852d103dae75ceca19bb5f839388
 X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 87d11ae99c4e85944112392000c5b1b51eeb59c0)
+(cherry picked from commit 2d19ee62473403de5e7d6e26c9a520b8fe3a89e9)
 ---
- pkgs/tools/misc/ostree/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../libraries/xdg-dbus-proxy/default.nix      | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/libraries/xdg-dbus-proxy/default.nix
 
-diff --git a/pkgs/tools/misc/ostree/default.nix b/pkgs/tools/misc/ostree/default.nix
-index 7fdddb566ea2..3cbdd498aa73 100644
---- a/pkgs/tools/misc/ostree/default.nix
-+++ b/pkgs/tools/misc/ostree/default.nix
-@@ -4,13 +4,13 @@
- }:
- 
- let
--  version = "2018.6";
-+  version = "2018.8";
- 
-   libglnx-src = fetchFromGitHub {
-     owner = "GNOME";
-     repo = "libglnx";
--    rev = "e1a78cf2f5351d5394ccfb79f3f5a7b4917f73f3";
--    sha256 = "10kzyjbrmr98i65hlz8jc1v5bijyqwwfp6qqjbd5g3y0n520iaxc";
-+    rev = "470af8763ff7b99bec950a6ae0a957c1dcfc8edd";
-+    sha256 = "1fwik38i6w3r6pn4qkizradcqp1m83n7ljh9jg0y3p3kvrbfxh15";
-   };
- 
-   bsdiff-src = fetchFromGitHub {
-@@ -28,7 +28,7 @@ in stdenv.mkDerivation {
-     rev = "v${version}";
-     owner = "ostreedev";
-     repo = "ostree";
--    sha256 = "0kk04pznk6m6fqdz609m2zcnkalcw9q8fsx8wm42k6dhf6cw7l3g";
-+    sha256 = "0i7b7hvlv8m44k39fr5389wskf810vda8s7ivy2whj1nan5951yx";
-   };
- 
-   patches = [
-@@ -68,6 +68,8 @@ in stdenv.mkDerivation {
-     env NOCONFIGURE=1 ./autogen.sh
-   '';
- 
-+  enableParallelBuilding = true;
+diff --git a/pkgs/development/libraries/xdg-dbus-proxy/default.nix b/pkgs/development/libraries/xdg-dbus-proxy/default.nix
+new file mode 100644
+index 000000000000..247b8ee45d0b
+--- /dev/null
++++ b/pkgs/development/libraries/xdg-dbus-proxy/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchurl, pkgconfig, glib }:
 +
-   configureFlags = [
-     "--with-systemdsystemunitdir=$(out)/lib/systemd/system"
-     "--with-systemdsystemgeneratordir=$(out)/lib/systemd/system-generators"
++let
++  version = "0.1.0";
++in stdenv.mkDerivation rec {
++  name = "xdg-dbus-proxy-${version}";
++
++  src = fetchurl {
++    url = "https://github.com/flatpak/xdg-dbus-proxy/releases/download/${version}/${name}.tar.xz";
++    sha256 = "055wli36lvdannp6qqwbvd78353n61wn9kp8y3dchh39wq7x7vwy";
++  };
++
++  nativeBuildInputs = [ pkgconfig ];
++
++  buildInputs = [ glib ];
++
++  meta = with stdenv.lib; {
++    description = "DBus proxy for Flatpak and others";
++    homepage = https://flatpak.org/;
++    license = licenses.lgpl21Plus;
++    maintainers = with maintainers; [ jtojnar ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c0a2299deb4f..9a8b907abd37 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19389,6 +19389,8 @@ with pkgs;
+ 
+   xdaliclock = callPackage ../tools/misc/xdaliclock {};
+ 
++  xdg-dbus-proxy = callPackage ../development/libraries/xdg-dbus-proxy { };
++
+   xdg-desktop-portal = callPackage ../development/libraries/xdg-desktop-portal { };
+ 
+   xdg-desktop-portal-gtk = callPackage ../development/libraries/xdg-desktop-portal-gtk { };
