@@ -1,38 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] isync: add zlib dep for compression support
-Date: Sat, 29 Sep 2018 04:00:33 +0000
-Message-ID: <47508.patch.0a1564340121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isync: add zlib dep for compression support
+Date: Sat, 29 Sep 2018 04:14:55 +0000
+Message-ID: <47508.c425614324@nixpkgs.nixlore.dev>
 In-Reply-To: <47508@nixpkgs.nixlore.dev>
 References: <47508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47508/commits/0a156434012133040ec783f81e3594346ac70317
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47508#issuecomment-425614324
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f26f2c8b6f755708a8bfa7aa4f56c52a2c751df6)
----
- pkgs/tools/networking/isync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47508&attempt_id=d8454358-481f-43c4-8857-b2fa80bcf11a)
 
-diff --git a/pkgs/tools/networking/isync/default.nix b/pkgs/tools/networking/isync/default.nix
-index 581a45eaebb9..5bdbe17e4d10 100644
---- a/pkgs/tools/networking/isync/default.nix
-+++ b/pkgs/tools/networking/isync/default.nix
-@@ -1,4 +1,4 @@
--{ fetchurl, stdenv, openssl, pkgconfig, db, cyrus_sasl, perl }:
-+{ fetchurl, stdenv, openssl, pkgconfig, db, zlib, cyrus_sasl, perl }:
- 
- stdenv.mkDerivation rec {
-   name = "isync-1.3.0";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ pkgconfig perl ];
--  buildInputs = [ openssl db cyrus_sasl ];
-+  buildInputs = [ openssl db cyrus_sasl zlib ];
- 
-   meta = with stdenv.lib; {
-     homepage = http://isync.sourceforge.net/;
+Attempted: isync
+
+Partial log (click to expand)
+```
+shrinking /nix/store/nni30xfmlsp2vm2ah5g7iz5dqkhy6s19-isync-1.3.0/bin/mbsync
+shrinking /nix/store/nni30xfmlsp2vm2ah5g7iz5dqkhy6s19-isync-1.3.0/bin/mdconvert
+shrinking /nix/store/nni30xfmlsp2vm2ah5g7iz5dqkhy6s19-isync-1.3.0/bin/isync
+gzipping man pages under /nix/store/nni30xfmlsp2vm2ah5g7iz5dqkhy6s19-isync-1.3.0/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/nni30xfmlsp2vm2ah5g7iz5dqkhy6s19-isync-1.3.0/bin
+patching script interpreter paths in /nix/store/nni30xfmlsp2vm2ah5g7iz5dqkhy6s19-isync-1.3.0
+/nix/store/nni30xfmlsp2vm2ah5g7iz5dqkhy6s19-isync-1.3.0/bin/mbsync-get-cert: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/nni30xfmlsp2vm2ah5g7iz5dqkhy6s19-isync-1.3.0...
+/nix/store/nni30xfmlsp2vm2ah5g7iz5dqkhy6s19-isync-1.3.0
+```
