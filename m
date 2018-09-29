@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/syncthing: bad default settings (perms 700 on home)
-Date: Sat, 29 Sep 2018 13:33:29 +0000
-Message-ID: <47513.c425645642@nixpkgs.nixlore.dev>
-In-Reply-To: <47513@nixpkgs.nixlore.dev>
-References: <47513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ns-2: init at 2.35
+Date: Sat, 29 Sep 2018 13:37:09 +0000
+Message-ID: <47524.c425645878@nixpkgs.nixlore.dev>
+In-Reply-To: <47524@nixpkgs.nixlore.dev>
+References: <47524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47513#issuecomment-425645642
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47524#issuecomment-425645878
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix is easy but it will break all existing setups. We could add a `if versionAtLeast config.system.stateVersion "18.09"` and mention it in the release changes.
+Is this project still maintained? Last release is 2011 and it needs 3 patches to compile.
