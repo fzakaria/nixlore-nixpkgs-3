@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vim-plugins: update and add few I use or have used
-Date: Sat, 29 Sep 2018 18:31:50 +0000
-Message-ID: <47531.merged.1538245910@nixpkgs.nixlore.dev>
-In-Reply-To: <47531@nixpkgs.nixlore.dev>
-References: <47531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ejson: init at 1.2.0
+Date: Sat, 29 Sep 2018 18:37:05 +0000
+Message-ID: <47389.r160089869@nixpkgs.nixlore.dev>
+In-Reply-To: <47389@nixpkgs.nixlore.dev>
+References: <47389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47531
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47389#pullrequestreview-160089869
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da333a58a35ff9f62e8a4568244c7bc186a7a551.
+Approved.
+
+Looks good. As an aside, I hate how many files and extra lines we need to add for packages like this. It would be nice if they could share dependencies like we do with haskell and node.
+
+Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
