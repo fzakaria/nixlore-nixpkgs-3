@@ -1,33 +1,31 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mosh: fix clang build
-Date: Sat, 29 Sep 2018 21:32:23 +0000
-Message-ID: <47541.patch.9d59281c61a4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosh: fix clang build
+Date: Sat, 29 Sep 2018 21:49:32 +0000
+Message-ID: <47541.c425677746@nixpkgs.nixlore.dev>
 In-Reply-To: <47541@nixpkgs.nixlore.dev>
 References: <47541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47541/commits/9d59281c61a48adffa8d3de8c5aac89efb753b55
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47541#issuecomment-425677746
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The darwin build started to fail because of protobuf c++11 related
-errors https://hydra.nixos.org/build/82082958.
----
- pkgs/tools/networking/mosh/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47541&attempt_id=ca842781-1697-44f1-b152-345809735db8)
 
-diff --git a/pkgs/tools/networking/mosh/default.nix b/pkgs/tools/networking/mosh/default.nix
-index 1a2086810724..c83ab66b27a0 100644
---- a/pkgs/tools/networking/mosh/default.nix
-+++ b/pkgs/tools/networking/mosh/default.nix
-@@ -25,6 +25,8 @@ stdenv.mkDerivation rec {
-       wrapProgram $out/bin/mosh --prefix PERL5LIB : $PERL5LIB
-   '';
- 
-+  CXXFLAGS = stdenv.lib.optionalString stdenv.cc.isClang "-std=c++11";
-+
-   meta = {
-     homepage = https://mosh.org/;
-     description = "Mobile shell (ssh replacement)";
+Attempted: mosh
+
+Partial log (click to expand)
+```
+make[3]: Leaving directory '/private/tmp/nix-build-mosh-1.3.2.drv-0/mosh-1.3.2'
+make[2]: Leaving directory '/private/tmp/nix-build-mosh-1.3.2.drv-0/mosh-1.3.2'
+make[1]: Leaving directory '/private/tmp/nix-build-mosh-1.3.2.drv-0/mosh-1.3.2'
+post-installation fixup
+gzipping man pages under /nix/store/mxvif3kz12733dkqk0zd6x3rz0zx3d0x-mosh-1.3.2/share/man/
+strip is /nix/store/4w56qihlrddav67p7d1vy5qkyayaqw11-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/mxvif3kz12733dkqk0zd6x3rz0zx3d0x-mosh-1.3.2/bin
+patching script interpreter paths in /nix/store/mxvif3kz12733dkqk0zd6x3rz0zx3d0x-mosh-1.3.2
+/nix/store/mxvif3kz12733dkqk0zd6x3rz0zx3d0x-mosh-1.3.2/bin/.mosh-wrapped: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/4v9w2v08amyi4x8jrmygwa44yg5yyn76-perl-5.28.0/bin/perl"
+/nix/store/mxvif3kz12733dkqk0zd6x3rz0zx3d0x-mosh-1.3.2
+```
