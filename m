@@ -1,27 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gremlin-console: init at 3.3.3
-Date: Sat, 29 Sep 2018 07:51:26 +0000
-Message-ID: <47511.c425625097@nixpkgs.nixlore.dev>
+Date: Sat, 29 Sep 2018 07:52:00 +0000
+Message-ID: <47511.c425625131@nixpkgs.nixlore.dev>
 In-Reply-To: <47511@nixpkgs.nixlore.dev>
 References: <47511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47511#issuecomment-425625097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47511#issuecomment-425625131
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47511&attempt_id=8cb03b29-5c7e-4605-8a14-036b512ea8ce)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47511&attempt_id=5802b39a-0f55-442f-8e44-4745cc3f641a)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: gremlin-console
+Attempted: gremlin-console
 
 Partial log (click to expand)
 ```
-Cannot nix-instantiate `gremlin-console' because:
-error: while evaluating the attribute 'installPhase' of the derivation 'gremlin-console-3.3.3' at /var/lib/gc-of-borg/nix-test-rs-32/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-32/pkgs/stdenv/generic/make-derivation.nix:177:11:
-while evaluating the attribute 'buildInputs' of the derivation 'openjdk-8u181b13' at /var/lib/gc-of-borg/nix-test-rs-32/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-32/pkgs/stdenv/generic/make-derivation.nix:177:11:
-while evaluating the attribute 'buildCommand' of the derivation 'openjdk-bootstrap' at /var/lib/gc-of-borg/nix-test-rs-32/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-32/pkgs/stdenv/generic/make-derivation.nix:177:11:
-No bootstrap for system
-
+no configure script, doing nothing
+building
+no Makefile, doing nothing
+installing
+post-installation fixup
+strip is /nix/store/4w56qihlrddav67p7d1vy5qkyayaqw11-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/c6fpkdswdnqwafdvl7ylp3g73vrd82a5-gremlin-console-3.3.3/bin
+patching script interpreter paths in /nix/store/c6fpkdswdnqwafdvl7ylp3g73vrd82a5-gremlin-console-3.3.3
+/nix/store/c6fpkdswdnqwafdvl7ylp3g73vrd82a5-gremlin-console-3.3.3/opt/bin/gremlin-console: interpreter directive changed from "/bin/bash" to "/nix/store/z2pc6bbx9d1mwwahnds31a7nlvjbi9zr-bash-4.4-p23/bin/bash"
+/nix/store/c6fpkdswdnqwafdvl7ylp3g73vrd82a5-gremlin-console-3.3.3
 ```
