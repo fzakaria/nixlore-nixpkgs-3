@@ -1,43 +1,31 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cpupower commands in powerUpCommands do not find modprobe
-Date: Sat, 29 Sep 2018 12:32:53 +0000
-Message-ID: <47523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperfine: 1.1.0 -> 1.3.0
+Date: Sat, 29 Sep 2018 12:43:16 +0000
+Message-ID: <47521.c425642201@nixpkgs.nixlore.dev>
+In-Reply-To: <47521@nixpkgs.nixlore.dev>
+References: <47521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47523
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47521#issuecomment-425642201
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The following fails for me with
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47521&attempt_id=10764ef3-ccd8-4aee-b5b0-dfa32026549e)
 
-> stage-2-init: sh: modprobe: command not found
-> stage-2-init: Error setting perf-bias value on CPU 0
+Attempted: hyperfine
 
- in powerManagement.powerUpCommands:
+Partial log (click to expand)
+```
 
- `${pkgs.cpupower}/bin/cpupower -c all set -b 15`
-
-The reason seems to be, that kmod is not pulled into stage-2 init.
-
-Superficially related but really seems to be a separate issue: https://github.com/NixOS/nixpkgs/issues/9611
-
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.18.10, NixOS, 19.03pre153673.a70d3bab72d (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.2`
- - channels(root): `"nixos-19.03pre153673.a70d3bab72d"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/47523
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/0wzk77fn0jhng0dg1qm47dgrj060d1br-hyperfine-1.3.0
+shrinking /nix/store/0wzk77fn0jhng0dg1qm47dgrj060d1br-hyperfine-1.3.0/bin/hyperfine
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/0wzk77fn0jhng0dg1qm47dgrj060d1br-hyperfine-1.3.0/bin
+patching script interpreter paths in /nix/store/0wzk77fn0jhng0dg1qm47dgrj060d1br-hyperfine-1.3.0
+checking for references to /build in /nix/store/0wzk77fn0jhng0dg1qm47dgrj060d1br-hyperfine-1.3.0...
+/nix/store/0wzk77fn0jhng0dg1qm47dgrj060d1br-hyperfine-1.3.0
+```
