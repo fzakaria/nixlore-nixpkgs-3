@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xsecurelock: add extra derivation parameter and NixOS module
-Date: Sat, 29 Sep 2018 06:00:06 +0000
-Message-ID: <47263.c425618948@nixpkgs.nixlore.dev>
-In-Reply-To: <47263@nixpkgs.nixlore.dev>
-References: <47263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssocr: init at 2018-08-11
+Date: Sat, 29 Sep 2018 06:00:08 +0000
+Message-ID: <47287.c425618949@nixpkgs.nixlore.dev>
+In-Reply-To: <47287@nixpkgs.nixlore.dev>
+References: <47287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47263#issuecomment-425618948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47287#issuecomment-425618949
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47263&attempt_id=dc680885-e3c9-4948-93d1-ec9fafa6c3bf)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47287&attempt_id=bb381f02-fdd2-4b8c-b962-94baedecdc46)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: xsecurelock
+Attempted: ssocr
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+install -m 0644 AUTHORS COPYING INSTALL README THANKS /nix/store/kl9fzmx753b57kkxr9c97wpqmq1g8js6-ssocr-unstable-2018-08-11/share/doc/ssocr
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/kl9fzmx753b57kkxr9c97wpqmq1g8js6-ssocr-unstable-2018-08-11
+shrinking /nix/store/kl9fzmx753b57kkxr9c97wpqmq1g8js6-ssocr-unstable-2018-08-11/bin/ssocr
+gzipping man pages under /nix/store/kl9fzmx753b57kkxr9c97wpqmq1g8js6-ssocr-unstable-2018-08-11/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/kl9fzmx753b57kkxr9c97wpqmq1g8js6-ssocr-unstable-2018-08-11/bin
+patching script interpreter paths in /nix/store/kl9fzmx753b57kkxr9c97wpqmq1g8js6-ssocr-unstable-2018-08-11
+checking for references to /build in /nix/store/kl9fzmx753b57kkxr9c97wpqmq1g8js6-ssocr-unstable-2018-08-11...
+/nix/store/kl9fzmx753b57kkxr9c97wpqmq1g8js6-ssocr-unstable-2018-08-11
 ```
