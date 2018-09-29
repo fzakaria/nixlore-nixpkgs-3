@@ -1,35 +1,35 @@
 From: "Jean-Philippe Cugnet" <jean-philippe@cugnet.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/26] erlangR20: 20.3.8 -> 20.3.8.9
-Date: Sat, 29 Sep 2018 10:59:00 +0000
-Message-ID: <47514.patch.d101614d7123@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/26] erlangR19: 19.3.6.6 -> 19.3.6.11
+Date: Sat, 29 Sep 2018 10:59:01 +0000
+Message-ID: <47514.patch.cdb33d1ddcf3@nixpkgs.nixlore.dev>
 In-Reply-To: <47514@nixpkgs.nixlore.dev>
 References: <47514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47514/commits/d101614d7123a4cf9b4be89fa31e701dba3e3716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47514/commits/cdb33d1ddcf3dbd019cffe7849ff4f4409d70890
 X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6e5682ab41030afc2f04591cb431eeb7808e2f79)
-Backport #47369
+(cherry picked from commit bf227129935912caead713fc2706a91767af8ce5)
+Backport of #47367
 ---
- pkgs/development/interpreters/erlang/R20.nix | 4 ++--
+ pkgs/development/interpreters/erlang/R19.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/erlang/R20.nix b/pkgs/development/interpreters/erlang/R20.nix
-index 19ac6d355926..c408d21d9b31 100644
---- a/pkgs/development/interpreters/erlang/R20.nix
-+++ b/pkgs/development/interpreters/erlang/R20.nix
+diff --git a/pkgs/development/interpreters/erlang/R19.nix b/pkgs/development/interpreters/erlang/R19.nix
+index d94d4a5a14d0..e0d4ecbc95ac 100644
+--- a/pkgs/development/interpreters/erlang/R19.nix
++++ b/pkgs/development/interpreters/erlang/R19.nix
 @@ -1,8 +1,8 @@
- { mkDerivation }:
+ { mkDerivation, fetchpatch }:
  
  mkDerivation rec {
--  version = "20.3.8";
--  sha256 = "1griiszz1x34idmwi6234br7bqd1d7mimim63amjgi9ds79jh6jj";
-+  version = "20.3.8.9";
-+  sha256 = "0v2iiyzss8hiih98wvj0gi2qzdmmhh7bvc9p025wlfm4k7r1109a";
+-  version = "19.3.6.6";
+-  sha256 = "05l81gig0hmr951pjvwknc9x2qvpm95ph9z072hn4jqg13rzbgvg";
++  version = "19.3.6.11";
++  sha256 = "0b02iv8dly1vkc2xnqqi030sdj34h4gji2h4qgilllajr1f868vm";
  
-   prePatch = ''
-     substituteInPlace configure.in --replace '`sw_vers -productVersion`' '10.10'
+   patches = [
+     # macOS 10.13 crypto fix from OTP-20.1.2
