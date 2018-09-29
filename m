@@ -1,15 +1,16 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd 239 and nspawn containers break on upgrade to 18.09
-Date: Sat, 29 Sep 2018 12:57:21 +0000
-Message-ID: <47253.c425643287@nixpkgs.nixlore.dev>
-In-Reply-To: <47253@nixpkgs.nixlore.dev>
-References: <47253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard-tools: Fix build
+Date: Sat, 29 Sep 2018 13:09:47 +0000
+Message-ID: <47520.c425644149@nixpkgs.nixlore.dev>
+In-Reply-To: <47520@nixpkgs.nixlore.dev>
+References: <47520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47253#issuecomment-425643287
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47520#issuecomment-425644149
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already in channels/nixos-18.09-small, thanks!
+The wireguard build is not really broken as you can see here: https://hydra.nixos.org/build/81868965
+as it also accept a list of list. However your solution is better
