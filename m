@@ -1,15 +1,15 @@
 From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] axoloti: 1.0.12-1 -> 1.0.12-2
-Date: Sat, 29 Sep 2018 08:03:41 +0000
-Message-ID: <47490.c425625843@nixpkgs.nixlore.dev>
-In-Reply-To: <47490@nixpkgs.nixlore.dev>
-References: <47490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mozilla-plugins/trezor: remove applications/networking/browsers/mozilla-plugins/trezor
+Date: Sat, 29 Sep 2018 08:05:23 +0000
+Message-ID: <47485.c425625936@nixpkgs.nixlore.dev>
+In-Reply-To: <47485@nixpkgs.nixlore.dev>
+References: <47485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47490#issuecomment-425625843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47485#issuecomment-425625936
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be better to split this into two commits, if you don't want maintainership anymore. Just in case the bump ever gets reverted. :-)
+You'll need to remove any references to this file as well.
