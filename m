@@ -1,19 +1,26 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] NIX_PATH: don't prepend $HOME-based value in session variable, set later
-Date: Fri, 28 Sep 2018 22:18:02 +0000
-Message-ID: <45400.r160040649@nixpkgs.nixlore.dev>
-In-Reply-To: <45400@nixpkgs.nixlore.dev>
-References: <45400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firejail: add wrappedPackages option
+Date: Sat, 29 Sep 2018 18:43:55 +0000
+Message-ID: <45469.rc221436565@nixpkgs.nixlore.dev>
+In-Reply-To: <45469.patch.a85e19bc6a81@nixpkgs.nixlore.dev>
+References: <45469@nixpkgs.nixlore.dev> <45469.patch.a85e19bc6a81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45400#pullrequestreview-160040649
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45469#discussion_r221436565
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/programs/firejail.nix b/nixos/modules/programs/firejail.nix
+> @@ -20,13 +19,37 @@ let
+>      '';
+>    };
+>  
+> +  wrappedPkgs = map (pkg:
+> +    pkgs.symlinkJoin {
+> +      name = "firejail-" + pkg.name;
+> +      paths = [ pkg ];
+> +      buildInputs = with pkgs; [ tree ];
 
-Looks good to me, I'd prefer this over reverting user channels back to nix-env only like before.
-
-Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
+I don't think this should be needed as a build input. All of the below commands are included in stdenv.
