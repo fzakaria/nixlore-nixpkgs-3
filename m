@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ns-2: init at 2.35
-Date: Sat, 29 Sep 2018 13:38:17 +0000
-Message-ID: <47524.c425645962@nixpkgs.nixlore.dev>
-In-Reply-To: <47524@nixpkgs.nixlore.dev>
-References: <47524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] gmic_krita_qt: Init at 2.3.6
+Date: Sat, 29 Sep 2018 13:48:28 +0000
+Message-ID: <47442.merged.1538228908@nixpkgs.nixlore.dev>
+In-Reply-To: <47442@nixpkgs.nixlore.dev>
+References: <47442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47524#issuecomment-425645962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47442
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @teto
+Merged into master as a19357241973538212b5cb435dde84ad25cbe337.
