@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgroonga: 2.0.9 -> 2.1.3
-Date: Sat, 29 Sep 2018 18:54:43 +0000
-Message-ID: <46984.merged.1538247283@nixpkgs.nixlore.dev>
-In-Reply-To: <46984@nixpkgs.nixlore.dev>
-References: <46984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Sickbeard/Sickgear/Sickrage: Init and module
+Date: Sat, 29 Sep 2018 18:58:43 +0000
+Message-ID: <46607.merged.1538247523@nixpkgs.nixlore.dev>
+In-Reply-To: <46607@nixpkgs.nixlore.dev>
+References: <46607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46984
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46607
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1b8d73464fb819587a624ebc515da829b37af14.
+Merged into master as 21c26ca3907dd0d4599440cdfb5bcb1062179bec.
