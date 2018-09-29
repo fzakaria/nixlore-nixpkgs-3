@@ -1,39 +1,32 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] flatpak-builder: add libyaml
-Date: Sat, 29 Sep 2018 11:26:30 +0000
-Message-ID: <47515.patch.0f9355abb2dc@nixpkgs.nixlore.dev>
-In-Reply-To: <47515@nixpkgs.nixlore.dev>
-References: <47515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbmate: init at 1.4.1
+Date: Sat, 29 Sep 2018 11:31:36 +0000
+Message-ID: <47516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47515/commits/0f9355abb2dc4217b118e132c86d642593300f21
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47516
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7d2c8bbe9a1712511150d533871eb4966754d180)
----
- pkgs/development/tools/flatpak-builder/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/flatpak-builder/default.nix b/pkgs/development/tools/flatpak-builder/default.nix
-index 33f9ade46811..d2052bc0e8e2 100644
---- a/pkgs/development/tools/flatpak-builder/default.nix
-+++ b/pkgs/development/tools/flatpak-builder/default.nix
-@@ -29,6 +29,7 @@
- , libcap
- , libdwarf
- , libsoup
-+, libyaml
- , ostree
- , patch
- , rpm
-@@ -72,6 +73,7 @@ in stdenv.mkDerivation rec {
-     libdwarf
-     libsoup
-     libxml2
-+    libyaml
-     ostree
-   ];
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47516
+base-commit: c527619db69e6f8dd886680681619903b57acb63
