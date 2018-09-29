@@ -1,31 +1,27 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csa: init at 0.5.100810
-Date: Sat, 29 Sep 2018 07:46:08 +0000
-Message-ID: <47506.c425624793@nixpkgs.nixlore.dev>
-In-Reply-To: <47506@nixpkgs.nixlore.dev>
-References: <47506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gremlin-console: init at 3.3.3
+Date: Sat, 29 Sep 2018 07:51:26 +0000
+Message-ID: <47511.c425625097@nixpkgs.nixlore.dev>
+In-Reply-To: <47511@nixpkgs.nixlore.dev>
+References: <47511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47506#issuecomment-425624793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47511#issuecomment-425625097
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47506&attempt_id=2806c535-2ea6-487f-9b23-b236166ef5a9)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47511&attempt_id=8cb03b29-5c7e-4605-8a14-036b512ea8ce)
 
-Attempted: csa
+The following builds were skipped because they don't evaluate on aarch64-linux: gremlin-console
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/d91i8kv7arqih4dbn65y4r6r043pqy3a-csa-0.5.100810/lib/ladspa/falolim_3895.so
-shrinking /nix/store/d91i8kv7arqih4dbn65y4r6r043pqy3a-csa-0.5.100810/lib/ladspa/blindpm_3891.so
-shrinking /nix/store/d91i8kv7arqih4dbn65y4r6r043pqy3a-csa-0.5.100810/lib/ladspa/efll_3894.so
-shrinking /nix/store/d91i8kv7arqih4dbn65y4r6r043pqy3a-csa-0.5.100810/lib/ladspa/celll_3893.so
-shrinking /nix/store/d91i8kv7arqih4dbn65y4r6r043pqy3a-csa-0.5.100810/lib/ladspa/ovrect_3896.so
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/d91i8kv7arqih4dbn65y4r6r043pqy3a-csa-0.5.100810/lib
-patching script interpreter paths in /nix/store/d91i8kv7arqih4dbn65y4r6r043pqy3a-csa-0.5.100810
-checking for references to /build in /nix/store/d91i8kv7arqih4dbn65y4r6r043pqy3a-csa-0.5.100810...
-/nix/store/d91i8kv7arqih4dbn65y4r6r043pqy3a-csa-0.5.100810
+Cannot nix-instantiate `gremlin-console' because:
+error: while evaluating the attribute 'installPhase' of the derivation 'gremlin-console-3.3.3' at /var/lib/gc-of-borg/nix-test-rs-32/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-32/pkgs/stdenv/generic/make-derivation.nix:177:11:
+while evaluating the attribute 'buildInputs' of the derivation 'openjdk-8u181b13' at /var/lib/gc-of-borg/nix-test-rs-32/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-32/pkgs/stdenv/generic/make-derivation.nix:177:11:
+while evaluating the attribute 'buildCommand' of the derivation 'openjdk-bootstrap' at /var/lib/gc-of-borg/nix-test-rs-32/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-32/pkgs/stdenv/generic/make-derivation.nix:177:11:
+No bootstrap for system
+
 ```
