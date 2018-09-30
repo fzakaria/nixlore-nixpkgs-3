@@ -1,24 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Replace several activation script snippets with declarative configuration
-Date: Sun, 30 Sep 2018 21:45:44 +0000
-Message-ID: <47563.rc221474610@nixpkgs.nixlore.dev>
-In-Reply-To: <47563.rc221474534@nixpkgs.nixlore.dev>
-References: <47563@nixpkgs.nixlore.dev> <47563.rc221474534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3status-rust: 0.9.0.2018-06-22 -> 0.9.0.2018-09-30
+Date: Sun, 30 Sep 2018 21:49:35 +0000
+Message-ID: <47566.c425754874@nixpkgs.nixlore.dev>
+In-Reply-To: <47566@nixpkgs.nixlore.dev>
+References: <47566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47563#discussion_r221474610
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47566#issuecomment-425754874
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -783,19 +784,6 @@ in
->  
->      services.dbus.enable = true;
->  
-> -    system.activationScripts.systemd = stringAfter [ "groups" ]
-> -      ''
-> -        mkdir -m 0755 -p /var/lib/udev
-
-And this was also used in pre-systemd times.
+Please mark this broken on aarch64, it never built on that platform according to hydra logs.
