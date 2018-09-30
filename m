@@ -1,44 +1,31 @@
-From: "chekoopa" <chekoopa@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: slim themes lead to Xorg crash, when applied in displayManager.slim.theme
-Date: Sun, 30 Sep 2018 02:59:55 +0000
-Message-ID: <47548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lz4: 1.8.2 -> 1.8.3
+Date: Sun, 30 Sep 2018 03:05:02 +0000
+Message-ID: <47547.c425690459@nixpkgs.nixlore.dev>
+In-Reply-To: <47547@nixpkgs.nixlore.dev>
+References: <47547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47548
-X-GitHub-Login: chekoopa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47547#issuecomment-425690459
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47547&attempt_id=ee1b9641-e2fd-49b0-ad51-6e2da647699b)
 
-Tried to find a new SLiM theme, found some in nixpkgs (listed by `nox slim`). Edited my config to pick one, switched and got X crashed. The snippet below is from `systemctl status display-manager`.
+Attempted: lz4
 
-```display-manager[853]: /nix/store/vgb1c2qj1pmdc7l9bnp2c5014kvrpw39-xsession "none+i3" - none+i3
-display-manager[853]: slim: Failed to open default theme file /nix/store/31fk04vb48yph754r3wribxkpspdrx5p-slim-theme/default/slim.theme
-systemd[1]: display-manager.service: Main process exited, code=exited, status=1/FAILURE
-systemd[1]: display-manager.service: Failed with result 'exit-code'.
+Partial log (click to expand)
 ```
-
-Yes, that was a silly thing, as I've already examined a theme package contents, it has global directory structure. I don't know a neat way to apply any theme from system-installed package (aren't they isolated?), and there's no close-available documentation about SLiM themes. I've had to find theme URL by myself, retrieve its SHA-256 and install it by `pkgs.fetchurl`. Not that handy, still.
-
-### Steps to reproduce
-
-* put something like `displayManager.slim.theme = pkgs.slimThemes.gentooSimple` in your configuration file
-* `nixos-rebuild` and try starting SLiM
-* enjoy the silence
-
-## Technical details
-
-Don't forget to eat your veggies and run `nix-shell -p nix-info --run "nix-info -m"`.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.66, NixOS, 18.03.133154.f094fd6379b (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.03.133154.f094fd6379b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/47548
+post-installation fixup
+Patching '/nix/store/g4468haap38gkfwrspmm9bccvvhbhlgp-lz4-1.8.3-dev/lib/pkgconfig/liblz4.pc' includedir to output /nix/store/g4468haap38gkfwrspmm9bccvvhbhlgp-lz4-1.8.3-dev
+gzipping man pages under /nix/store/r4vqqbnh8sk3g0r5rm8gakp26sfzfgri-lz4-1.8.3/share/man/
+strip is /nix/store/4w56qihlrddav67p7d1vy5qkyayaqw11-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/r4vqqbnh8sk3g0r5rm8gakp26sfzfgri-lz4-1.8.3/lib  /nix/store/r4vqqbnh8sk3g0r5rm8gakp26sfzfgri-lz4-1.8.3/bin
+patching script interpreter paths in /nix/store/r4vqqbnh8sk3g0r5rm8gakp26sfzfgri-lz4-1.8.3
+strip is /nix/store/4w56qihlrddav67p7d1vy5qkyayaqw11-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/g4468haap38gkfwrspmm9bccvvhbhlgp-lz4-1.8.3-dev/lib
+patching script interpreter paths in /nix/store/g4468haap38gkfwrspmm9bccvvhbhlgp-lz4-1.8.3-dev
+/nix/store/r4vqqbnh8sk3g0r5rm8gakp26sfzfgri-lz4-1.8.3
+```
