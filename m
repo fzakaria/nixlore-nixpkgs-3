@@ -1,43 +1,31 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] plex: 1.13.5.5291 -> 1.13.8.5395
-Date: Sun, 30 Sep 2018 17:56:42 +0000
-Message-ID: <47562.patch.89727b3c9a0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] plex: allow the dataDir to contain spaces by quoting the path
+Date: Sun, 30 Sep 2018 17:56:43 +0000
+Message-ID: <47562.patch.ef0b280751aa@nixpkgs.nixlore.dev>
 In-Reply-To: <47562@nixpkgs.nixlore.dev>
 References: <47562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47562/commits/89727b3c9a0a3f43524e78997ac9f33e30b9a169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47562/commits/ef0b280751aa451e22d70212723973f2d76778b2
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/plex/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/servers/plex/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/plex/default.nix b/pkgs/servers/plex/default.nix
-index 88a8d0e87071..16070eb5dc5c 100644
+index 16070eb5dc5c..f0f89c3f0fa0 100644
 --- a/pkgs/servers/plex/default.nix
 +++ b/pkgs/servers/plex/default.nix
-@@ -6,9 +6,9 @@
- let
-   plexPass = throw "Plex pass has been removed at upstream's request; please unset nixpkgs.config.plex.pass";
-   plexpkg = if enablePlexPass then plexPass else {
--    version = "1.13.5.5291";
--    vsnHash = "6fa5e50a8";
--    sha256 = "1h0r7hxxw5jf2dn8w4cnj71dm873y2j0l87rg8pf0r3cyx6rhxnx";
-+    version = "1.13.8.5395";
-+    vsnHash = "10d48da0d";
-+    sha256 = "0lpsh87kcrqwi2qqkj1ccb86hif535yb45hhc41c0ixsfxbqk5cw";
-   };
+@@ -65,7 +65,7 @@ in stdenv.mkDerivation rec {
+     RSC=$out/usr/lib/plexmediaserver/Resources
+     for db in "com.plexapp.plugins.library.db"; do
+         mv $RSC/$db $RSC/base_$db
+-        ln -s ${dataDir}/.skeleton/$db $RSC/$db
++        ln -s "${dataDir}/.skeleton/$db" $RSC/$db
+     done
+   '';
  
- in stdenv.mkDerivation rec {
-@@ -39,7 +39,6 @@ in stdenv.mkDerivation rec {
-     for bin in "Plex Media Server"              \
-                "Plex DLNA Server"               \
-                "Plex Media Scanner"             \
--               "Plex Media Server Tests"        \
-                "Plex Relay"                     \
-                "Plex Script Host"               \
-                "Plex Transcoder"                \
