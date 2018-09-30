@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lz4: 1.8.2 -> 1.8.3
-Date: Sun, 30 Sep 2018 05:26:28 +0000
-Message-ID: <47547.c425695746@nixpkgs.nixlore.dev>
-In-Reply-To: <47547@nixpkgs.nixlore.dev>
-References: <47547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libosinfo: 1.1.0 -> 1.2.0, osinfo-db: 20180903 -> 20180920
+Date: Sun, 30 Sep 2018 05:40:16 +0000
+Message-ID: <47509.c425696303@nixpkgs.nixlore.dev>
+In-Reply-To: <47509@nixpkgs.nixlore.dev>
+References: <47509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47547#issuecomment-425695746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47509#issuecomment-425696303
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47547&attempt_id=eea89530-418f-4980-bfb8-bea138a615a2)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47509&attempt_id=c81021c7-72b1-4326-b3fc-3f3a2cf6229a)
 
-Attempted: lz4
+The following builds were skipped because they don't evaluate on x86_64-darwin: libosinfo, osinfo-db
 
 Partial log (click to expand)
 ```
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/a05pa9n714yf9wdwynhyl05gnl46y59d-lz4-1.8.3/lib  /nix/store/a05pa9n714yf9wdwynhyl05gnl46y59d-lz4-1.8.3/bin
-patching script interpreter paths in /nix/store/a05pa9n714yf9wdwynhyl05gnl46y59d-lz4-1.8.3
-checking for references to /build in /nix/store/a05pa9n714yf9wdwynhyl05gnl46y59d-lz4-1.8.3...
-shrinking RPATHs of ELF executables and libraries in /nix/store/bg29f398k2h62jny631b03v5qvyw5lxy-lz4-1.8.3-dev
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/bg29f398k2h62jny631b03v5qvyw5lxy-lz4-1.8.3-dev/lib
-patching script interpreter paths in /nix/store/bg29f398k2h62jny631b03v5qvyw5lxy-lz4-1.8.3-dev
-checking for references to /build in /nix/store/bg29f398k2h62jny631b03v5qvyw5lxy-lz4-1.8.3-dev...
-/nix/store/a05pa9n714yf9wdwynhyl05gnl46y59d-lz4-1.8.3
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
