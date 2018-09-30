@@ -1,15 +1,15 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: 0.2.0 -> 0.3.0
-Date: Sun, 30 Sep 2018 05:17:52 +0000
-Message-ID: <47534.c425695475@nixpkgs.nixlore.dev>
-In-Reply-To: <47534@nixpkgs.nixlore.dev>
-References: <47534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libreoffice-fresh: 6.1.1.2 -> 6.1.2.1
+Date: Sun, 30 Sep 2018 05:17:54 +0000
+Message-ID: <47530.merged.1538284674@nixpkgs.nixlore.dev>
+In-Reply-To: <47530@nixpkgs.nixlore.dev>
+References: <47530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47534#issuecomment-425695475
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47530
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into master as b66d6f404ef73035dfb13acedf360ac796f38ec8.
