@@ -1,76 +1,49 @@
 From: "Jamey Sharp" <jamey@minilop.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] nixos/stage-2: create empty machine-id at boot
-Date: Sun, 30 Sep 2018 18:43:07 +0000
-Message-ID: <47563.patch.8d40083690c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] nixos/systemd: let journald create /var/log/journal
+Date: Sun, 30 Sep 2018 18:43:08 +0000
+Message-ID: <47563.patch.10e865051548@nixpkgs.nixlore.dev>
 In-Reply-To: <47563@nixpkgs.nixlore.dev>
 References: <47563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47563/commits/8d40083690c2d20d20c32d7d90b9fd7b7f559042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47563/commits/10e865051548f39e8bff205ea09a648c49304d11
 X-GitHub-Login: jameysharp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, the activation script was responsible for ensuring that
-/etc/machine-id exists. However, the only time it could not already
-exist is during stage-2-init, not while switching configurations,
-because one of the first things systemd does when starting up as PID 1
-is to create this file. So I've moved the initialization to
-stage-2-init.
+The default value for journald's Storage option is "auto", which
+determines whether to log to /var/log/journal based on whether that
+directory already exists. So NixOS has been unconditionally creating
+that directory in activation scripts.
 
-Furthermore, since systemd will do the equivalent of
-systemd-machine-id-setup if /etc/machine-id doesn't have valid contents,
-we don't need to do that ourselves.
-
-We _do_, however, want to ensure that the file at least exists, because
-systemd also uses the non-existence of this file to guess that this is a
-first-boot situation. In that case, systemd tries to create some
-symlinks in /etc/systemd/system according to its presets, which it can't
-do because we've already populated /etc according to the current NixOS
-configuration.
-
-This is not necessary for any other activation script snippets, so it's
-okay to do it after stage-2-init runs the activation script. None of
-them declare a dependency on the "systemd" snippet. Also, most of them
-only create files or directories in ways that obviously don't need the
-machine-id set.
+However, we can get the same behavior by configuring journald.conf to
+set Storage to "persistent" instead. In that case, journald will create
+the directory itself if necessary.
 ---
- nixos/modules/system/boot/stage-2-init.sh | 8 ++++++++
- nixos/modules/system/boot/systemd.nix     | 4 ----
- 2 files changed, 8 insertions(+), 4 deletions(-)
+ nixos/modules/system/boot/systemd.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
-index 49764b75a557..03daafa1ce4f 100644
---- a/nixos/modules/system/boot/stage-2-init.sh
-+++ b/nixos/modules/system/boot/stage-2-init.sh
-@@ -152,6 +152,14 @@ ln -sfn /run/booted-system /nix/var/nix/gcroots/booted-system
- @shell@ @postBootCommands@
- 
- 
-+# Ensure systemd doesn't try to populate /etc, by forcing its first-boot
-+# heuristic off. It doesn't matter what's in /etc/machine-id for this purpose,
-+# and systemd will immediately fill in the file when it starts, so just
-+# creating it is enough. This `: >>` pattern avoids forking and avoids changing
-+# the mtime if the file already exists.
-+: >> /etc/machine-id
-+
-+
- # Reset the logging file descriptors.
- exec 1>&$logOutFd 2>&$logErrFd
- exec {logOutFd}>&- {logErrFd}>&-
 diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index c96a502a892f..94bbd6180a80 100644
+index 94bbd6180a80..c0d1bd750655 100644
 --- a/nixos/modules/system/boot/systemd.nix
 +++ b/nixos/modules/system/boot/systemd.nix
-@@ -787,10 +787,6 @@ in
+@@ -747,6 +747,7 @@ in
+ 
+       "systemd/journald.conf".text = ''
+         [Journal]
++        Storage=persistent
+         RateLimitInterval=${config.services.journald.rateLimitInterval}
+         RateLimitBurst=${toString config.services.journald.rateLimitBurst}
+         ${optionalString (config.services.journald.console != "") ''
+@@ -786,10 +787,6 @@ in
+     system.activationScripts.systemd =
        ''
          mkdir -m 0755 -p /var/lib/udev
- 
--        if ! [ -e /etc/machine-id ]; then
--          ${systemd}/bin/systemd-machine-id-setup
--        fi
 -
-         # Keep a persistent journal. Note that systemd-tmpfiles will
-         # set proper ownership/permissions.
-         mkdir -m 0700 -p /var/log/journal
+-        # Keep a persistent journal. Note that systemd-tmpfiles will
+-        # set proper ownership/permissions.
+-        mkdir -m 0700 -p /var/log/journal
+       '';
+ 
+     users.users.systemd-network.uid = config.ids.uids.systemd-network;
