@@ -1,40 +1,34 @@
-From: "jameysharp" <jameysharp@users.noreply.github.com>
+From: "Jamey Sharp" <jamey@minilop.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] Replace several activation script snippets with declarative configuration
-Date: Sun, 30 Sep 2018 18:43:05 +0000
-Message-ID: <47563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] nixos/systemd: remove activation dependency
+Date: Sun, 30 Sep 2018 18:43:06 +0000
+Message-ID: <47563.patch.f449242e83bd@nixpkgs.nixlore.dev>
+In-Reply-To: <47563@nixpkgs.nixlore.dev>
+References: <47563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47563/commits/f449242e83bd441300f009321157dd308326cfcc
 X-GitHub-Login: jameysharp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I find it difficult to understand what the dependencies are between the fragments of scripts that implement stage-2 init and activation. This branch illustrates several ways of eliminating some fragments of those scripts in favor of systemd tools like tmpfiles.d. In one case I found the snippet was not necessary at all, as far as I can tell.
-
-As I reported in #47550, using tmpfiles.d is not entirely safe on NixOS, but so many things rely on it at this point that I think that just needs to be fixed, rather than continuing to use activation snippets to avoid the problem.
-
-###### Things done
-
-This series changes only modules that I'm personally using. I've tested these patches against my personal system config in QEMU, by first starting with an empty disk and verifying that first-boot comes up without errors; then rebooting the VM and verifying that stage-2-init still works with an already-initialized filesystem; and finally running `/run/current-system/bin/switch-to-configuration test` and verifying that activation on a running system works.
-
-I don't know which NixOS tests are relevant and haven't figured out how to run any of them yet, so presumably I need to go read some documentation somewhere...
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+As far as I can tell, the systemd snippet hasn't depended on groups
+being initialized since 5d02c02a9bfd6912e4e0f700b1b35e76d1d6bd3f in
+2015, when a `setfacl` call was removed.
 ---
+ nixos/modules/system/boot/systemd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47563
-base-commit: aaef04f86528c19afc122d5ae4d4dc50101ca417
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 12e029ae57f8..c96a502a892f 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -783,7 +783,7 @@ in
+ 
+     services.dbus.enable = true;
+ 
+-    system.activationScripts.systemd = stringAfter [ "groups" ]
++    system.activationScripts.systemd =
+       ''
+         mkdir -m 0755 -p /var/lib/udev
+ 
