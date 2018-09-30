@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart: 1.24.3 -> 2.0.0
-Date: Sun, 30 Sep 2018 20:04:01 +0000
-Message-ID: <47549.closed.1538337841@nixpkgs.nixlore.dev>
-In-Reply-To: <47549@nixpkgs.nixlore.dev>
-References: <47549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperfine: 1.1.0 -> 1.3.0
+Date: Sun, 30 Sep 2018 20:22:44 +0000
+Message-ID: <47521.c425749068@nixpkgs.nixlore.dev>
+In-Reply-To: <47521@nixpkgs.nixlore.dev>
+References: <47521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47549
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47521#issuecomment-425749068
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+That's odd. Could you please provide some logs?
