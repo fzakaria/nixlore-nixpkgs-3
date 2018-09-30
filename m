@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nek0" <nek0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lz4: 1.8.2 -> 1.8.3
-Date: Sun, 30 Sep 2018 06:18:23 +0000
-Message-ID: <47547.c425697772@nixpkgs.nixlore.dev>
-In-Reply-To: <47547@nixpkgs.nixlore.dev>
-References: <47547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openra: 20180307 -> 20180923
+Date: Sun, 30 Sep 2018 06:37:28 +0000
+Message-ID: <47545.c425698634@nixpkgs.nixlore.dev>
+In-Reply-To: <47545@nixpkgs.nixlore.dev>
+References: <47545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47547#issuecomment-425697772
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47545#issuecomment-425698634
+X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47547&attempt_id=a43cdbbc-a6fd-44cd-86d8-b4ae324366a5)
+> Builds on NixOS.
+> Unable to run on Ubuntu, could be a local problem.
 
-Attempted: lz4
+There is a known bug about the game crashing at startup. The temporary workaround is to invoke it like this:
 
-Partial log (click to expand)
+```bash
+TERM=xterm openra
 ```
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zkv7knyzwv4y8aggm4qr8r3x8wvgfvxw-lz4-1.8.3/lib  /nix/store/zkv7knyzwv4y8aggm4qr8r3x8wvgfvxw-lz4-1.8.3/bin
-patching script interpreter paths in /nix/store/zkv7knyzwv4y8aggm4qr8r3x8wvgfvxw-lz4-1.8.3
-checking for references to /build in /nix/store/zkv7knyzwv4y8aggm4qr8r3x8wvgfvxw-lz4-1.8.3...
-shrinking RPATHs of ELF executables and libraries in /nix/store/szcqi6g285h13iwynp1crhiq9xjf4zrq-lz4-1.8.3-dev
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/szcqi6g285h13iwynp1crhiq9xjf4zrq-lz4-1.8.3-dev/lib
-patching script interpreter paths in /nix/store/szcqi6g285h13iwynp1crhiq9xjf4zrq-lz4-1.8.3-dev
-checking for references to /build in /nix/store/szcqi6g285h13iwynp1crhiq9xjf4zrq-lz4-1.8.3-dev...
-/nix/store/zkv7knyzwv4y8aggm4qr8r3x8wvgfvxw-lz4-1.8.3
-```
+executable runs under these conditions on my system.
