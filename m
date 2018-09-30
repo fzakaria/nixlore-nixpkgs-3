@@ -1,34 +1,46 @@
-From: "nek0" <nek0@users.noreply.github.com>
+From: "nek0" <nek0@chelnok.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] EmptyEpsilon: fix version numbering
-Date: Sun, 30 Sep 2018 01:42:33 +0000
-Message-ID: <47546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fix version numbering
+Date: Sun, 30 Sep 2018 01:42:34 +0000
+Message-ID: <47546.patch.0c18f6283cc2@nixpkgs.nixlore.dev>
+In-Reply-To: <47546@nixpkgs.nixlore.dev>
+References: <47546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47546/commits/0c18f6283cc2b6857b3e1ff9384983fd2af34d61
 X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Previous scheme produced incompatible versions for multiplayer
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/empty-epsilon/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47546
-base-commit: 8413f22bb39bd1c8adcf2ca9e6fcd4c59ddb3549
+diff --git a/pkgs/games/empty-epsilon/default.nix b/pkgs/games/empty-epsilon/default.nix
+index bf3b16dc9a40..845e646bf148 100644
+--- a/pkgs/games/empty-epsilon/default.nix
++++ b/pkgs/games/empty-epsilon/default.nix
+@@ -2,7 +2,11 @@
+ 
+ let
+ 
+-  version = "2018.02.15";
++  major = "2018"
++  minor = "02"
++  patch = "15"
++
++  version = "${major}.${minor}.${patch}";
+ 
+   serious-proton = stdenv.mkDerivation rec {
+     name = "serious-proton-${version}";
+@@ -46,6 +50,10 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [
+     "-DSERIOUS_PROTON_DIR=${serious-proton.src}"
++    "-DCPACK_PACKAGE_VERSION=${version}"
++    "-DCPACK_PACKAGE_VERSION_MAJOR=${major}"
++    "-DCPACK_PACKAGE_VERSION_MINOR=${minor}"
++    "-DCPACK_PACKAGE_VERSION_PATCH=${patch}"
+   ];
+ 
+   meta = with lib; {
