@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepass: 2.39.1 -> 2.40
-Date: Sat, 29 Sep 2018 19:38:50 +0000
-Message-ID: <47042.merged.1538249930@nixpkgs.nixlore.dev>
-In-Reply-To: <47042@nixpkgs.nixlore.dev>
-References: <47042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libosinfo: 1.1.0 -> 1.2.0
+Date: Sun, 30 Sep 2018 05:26:14 +0000
+Message-ID: <47041.c425695736@nixpkgs.nixlore.dev>
+In-Reply-To: <47041@nixpkgs.nixlore.dev>
+References: <47041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47042
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47041#issuecomment-425695736
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18db34f09bd03fa8f3bb2549c93d190e79b50a5f.
+So that's strange! Tests failed for me --hence the patches.  I guess because of the previous commit updating osinfo-db? brb checking...
