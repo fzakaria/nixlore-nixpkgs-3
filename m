@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS-specific systemd patch makes tmpfiles.d unreliable
-Date: Sun, 30 Sep 2018 19:34:56 +0000
-Message-ID: <47550.c425745539@nixpkgs.nixlore.dev>
-In-Reply-To: <47550@nixpkgs.nixlore.dev>
-References: <47550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snipes: init at 20180930
+Date: Sun, 30 Sep 2018 19:37:55 +0000
+Message-ID: <47551.r160125767@nixpkgs.nixlore.dev>
+In-Reply-To: <47551@nixpkgs.nixlore.dev>
+References: <47551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47550#issuecomment-425745539
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47551#pullrequestreview-160125767
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is the send-keys feature for reference: https://github.com/NixOS/nixops/blob/master/nix/keys.nix#L249
+Approved.
+
+nice!
+
+Reviewed-by: xeji <xeji@users.noreply.github.com>
