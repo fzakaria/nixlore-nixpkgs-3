@@ -1,23 +1,27 @@
-From: "nek0" <nek0@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openra: 20180307 -> 20180923
-Date: Sun, 30 Sep 2018 06:37:28 +0000
-Message-ID: <47545.c425698634@nixpkgs.nixlore.dev>
-In-Reply-To: <47545@nixpkgs.nixlore.dev>
-References: <47545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csa: init at 0.5.100810
+Date: Sun, 30 Sep 2018 06:59:05 +0000
+Message-ID: <47506.rc221449543@nixpkgs.nixlore.dev>
+In-Reply-To: <47506.patch.396320cab710@nixpkgs.nixlore.dev>
+References: <47506@nixpkgs.nixlore.dev> <47506.patch.396320cab710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47545#issuecomment-425698634
-X-GitHub-Login: nek0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47506#discussion_r221449543
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Builds on NixOS.
-> Unable to run on Ubuntu, could be a local problem.
+> diff --git a/pkgs/applications/audio/csa/default.nix b/pkgs/applications/audio/csa/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  # after running either cellular leveler mono or stereo, the other stops working,
+> +  # so we remove one of them:
+> +  postInstall = "rm $out/lib/ladspa/celllm_3890.*";
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://sourceforge.net/projects/csa/;
+> +    description = "A group of LADSPA Audio plugins for FM broadcast and more.";
 
-There is a known bug about the game crashing at startup. The temporary workaround is to invoke it like this:
-
-```bash
-TERM=xterm openra
-```
-executable runs under these conditions on my system.
+Could you remove the dot at the end of the description?
