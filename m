@@ -1,24 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperfine: 1.1.0 -> 1.3.0
-Date: Sun, 30 Sep 2018 01:05:54 +0000
-Message-ID: <47521.c425685556@nixpkgs.nixlore.dev>
-In-Reply-To: <47521@nixpkgs.nixlore.dev>
-References: <47521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghcjs-*: Expose the version of GHC used
+Date: Sun, 30 Sep 2018 01:14:32 +0000
+Message-ID: <47487.c425685893@nixpkgs.nixlore.dev>
+In-Reply-To: <47487@nixpkgs.nixlore.dev>
+References: <47487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47521#issuecomment-425685556
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47487#issuecomment-425685893
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failed on Ubuntu with error below. Works fine on NixOS:
-```
-...
-  Compiling unreachable v1.0.0
-   Compiling regex-syntax v0.6.2
-   Compiling regex-syntax v0.5.6
-error: failed to run custom build command for `num-traits v0.2.6`                                                  
-could not execute process `/run/nix/nix-build-hyperfine-1.3.0.drv-0/source/target/release/build/num-traits-0bcee0243813104a/build-script-build` (never executed)
-warning: build failed, waiting for other jobs to finish...    
-```
+Oh my bad. Well then let's redefine them for the latter two then. I made this for the earlier two since they had very different version numbers, and then coppied it to the latter two without checking so I could always get the version from GHCJS the same way.
