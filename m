@@ -1,15 +1,15 @@
 From: "jafonsor" <jafonsor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Connection editor does not open in Plasma
-Date: Sun, 30 Sep 2018 20:31:01 +0000
-Message-ID: <41494.c425749651@nixpkgs.nixlore.dev>
+Date: Sun, 30 Sep 2018 20:33:42 +0000
+Message-ID: <41494.c425749851@nixpkgs.nixlore.dev>
 In-Reply-To: <41494@nixpkgs.nixlore.dev>
 References: <41494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41494#issuecomment-425749651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41494#issuecomment-425749851
 X-GitHub-Login: jafonsor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi. I the same problem, after I added `networking.networkmanager.enable = true;` to the `configuration.nix`. It got solved when I installed `plasma-nm`.
+Actually I think that the `plasma-nm` package should be automatically installed after enabling the network manager.
