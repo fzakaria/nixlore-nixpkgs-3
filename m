@@ -1,15 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Replace several activation script snippets with declarative configuration
-Date: Sun, 30 Sep 2018 19:41:59 +0000
-Message-ID: <47563.c425746038@nixpkgs.nixlore.dev>
+Date: Sun, 30 Sep 2018 19:43:04 +0000
+Message-ID: <47563.c425746106@nixpkgs.nixlore.dev>
 In-Reply-To: <47563@nixpkgs.nixlore.dev>
 References: <47563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47563#issuecomment-425746038
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47563#issuecomment-425746106
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test containers-imperative
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47563&attempt_id=70dc1c78-9e21-40b6-b4f2-e567166f3725)
+
+Attempted: tests.boot-stage1
+
+Partial log (click to expand)
+```
+machine: exit status 1
+syncing
+machine: running command: sync
+machine: exit status 0
+test script finished in 7.98s
+cleaning up
+killing machine (pid 600)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/cdh89mnbdqgf3s7h4sl8bwrzbrqq7g2a-vm-test-run-boot-stage1
+```
