@@ -1,84 +1,42 @@
-From: "Alexander Sosedkin" <monk@unboiled.info>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omegat: init at 4.1.5.2
-Date: Sun, 30 Sep 2018 16:29:36 +0000
-Message-ID: <47559.patch.983563105004@nixpkgs.nixlore.dev>
-In-Reply-To: <47559@nixpkgs.nixlore.dev>
-References: <47559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes: 1.11.3 -> 1.12.0
+Date: Sun, 30 Sep 2018 16:32:04 +0000
+Message-ID: <47560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47559/commits/983563105004f4968b930689dc1a619087c2f56c
-X-GitHub-Login: t184256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47560
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OmegaT is a Computer-Assisted Translation tool written in Java.
-This derivation doesn't build it from source, but rather downloads
-a 'Cross-platform without JRE' zip file.
-I took the liberty of shorting the upstream version naming of
-"4.1.5 update 2 Beta" to a more concise "4.1.5.2".
----
- pkgs/applications/misc/omegat.nix | 40 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/applications/misc/omegat.nix
+Kubelet CAdvisor port has been removed in kubernetes 1.12, thus the cadvisorPort option has been removed from the kubernetes module accordingly.
 
-diff --git a/pkgs/applications/misc/omegat.nix b/pkgs/applications/misc/omegat.nix
-new file mode 100644
-index 000000000000..e6a6be88b6c0
---- /dev/null
-+++ b/pkgs/applications/misc/omegat.nix
-@@ -0,0 +1,40 @@
-+{ stdenv, fetchurl, unzip, jdk, makeWrapper}:
-+
-+stdenv.mkDerivation rec {
-+  version = "4.1.5.2";
-+  name = "omegat";
-+
-+  src = fetchurl {  # their zip has repeated files or something, so no fetchzip
-+    url = mirror://sourceforge/project/omegat/OmegaT%20-%20Latest/OmegaT%204.1.5%20update%202/OmegaT_4.1.5_02_Beta_Without_JRE.zip;
-+    sha256 = "1mdnsvjgsccpd5xwpqzgva5jjp8yd1akq9aqpild4v6k70lqql2b";
-+  };
-+
-+  buildInputs = [ unzip makeWrapper ];
-+
-+  unpackCmd = "unzip -o $curSrc";  # tries to go interactive without -o
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp -r lib docs images plugins scripts *.txt *.html OmegaT.jar $out/
-+
-+    cat > $out/bin/omegat <<EOF
-+    #! $SHELL -e
-+    CLASSPATH="$out/lib"
-+    exec ${jdk}/bin/java -jar -Xmx1024M $out/OmegaT.jar "\$@"
-+    EOF
-+    chmod +x $out/bin/omegat
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "The free computer aided translation (CAT) tool for professionals";
-+    longDescription = ''
-+      OmegaT is a free and open source multiplatform Computer Assisted Translation
-+      tool with fuzzy matching, translation memory, keyword search, glossaries, and
-+      translation leveraging into updated projects.
-+    '';
-+    homepage = http://www.omegat.org/;
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ t184256 ];
-+    platforms = [ "i686-linux" "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f1a04e636997..36e6bc1a3b0c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18021,6 +18021,8 @@ with pkgs;
- 
-   ogmtools = callPackage ../applications/video/ogmtools { };
- 
-+  omegat = callPackage ../applications/misc/omegat.nix { };
-+
-   omxplayer = callPackage ../applications/video/omxplayer { };
- 
-   openbox = callPackage ../applications/window-managers/openbox { };
+###### Motivation for this change
+Bump kubernetes major version to 1.12
+
+###### Things done
+
+The following NixOS tests checks out clean:
+
+/nixos/tests/kubernetes/rbac.nix
+/nixos/tests/kubernetes/dns.nix
+
+Real cluster testing has been performed on a 3 node, 3 master vmware cluster.
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47560
+base-commit: b46666a86770198f891fb43cc64bf5dcdd3c731d
