@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libgcc_s is from bootstrap tools??
-Date: Sat, 29 Sep 2018 09:35:18 +0000
-Message-ID: <36947.c425631513@nixpkgs.nixlore.dev>
-In-Reply-To: <36947@nixpkgs.nixlore.dev>
-References: <36947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Teleconsole
+Date: Sun, 30 Sep 2018 02:31:05 +0000
+Message-ID: <36897.c425689017@nixpkgs.nixlore.dev>
+In-Reply-To: <36897@nixpkgs.nixlore.dev>
+References: <36897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36947#issuecomment-425631513
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36897#issuecomment-425689017
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That would be possible, but not nice, and we might just forget to upload it for a very long time.  18.09 certainly won't contain this at release time (days away), but I think it might be possible to pick it later, as update of bootstrapping tools should be very non-intrusive (it's mainly a mass rebuild).
+0.4.0 is out now. Perhaps it will build? I remember playing with this a while back for `teleport`.
