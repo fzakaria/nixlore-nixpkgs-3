@@ -1,33 +1,37 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Add licenses
-Date: Sun, 30 Sep 2018 17:03:05 +0000
-Message-ID: <47561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] boringssl: add licenses
+Date: Sun, 30 Sep 2018 17:03:06 +0000
+Message-ID: <47561.patch.e86c84d607a9@nixpkgs.nixlore.dev>
+In-Reply-To: <47561@nixpkgs.nixlore.dev>
+References: <47561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47561/commits/e86c84d607a9a1ada80f06d1d0b69ab52ad91e74
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Another round for https://github.com/NixOS/nixpkgs/issues/43716
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/boringssl/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47561
-base-commit: b46666a86770198f891fb43cc64bf5dcdd3c731d
+diff --git a/pkgs/development/libraries/boringssl/default.nix b/pkgs/development/libraries/boringssl/default.nix
+index ff48ffe67f0a..9d65fb554ffe 100644
+--- a/pkgs/development/libraries/boringssl/default.nix
++++ b/pkgs/development/libraries/boringssl/default.nix
+@@ -27,10 +27,11 @@ stdenv.mkDerivation rec {
+     mv ../include/openssl $out/include
+   '';
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "Free TLS/SSL implementation";
+     homepage    = "https://boringssl.googlesource.com";
+-    platforms   = stdenv.lib.platforms.all;
+-    maintainers = [ stdenv.lib.maintainers.thoughtpolice ];
++    platforms   = platforms.all;
++    maintainers = [ maintainers.thoughtpolice ];
++    license = with licenses; [ openssl isc mit bsd3 ];
+   };
+ }
