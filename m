@@ -1,23 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libosinfo: 1.1.0 -> 1.2.0, osinfo-db: 20180903 -> 20180920
-Date: Sun, 30 Sep 2018 05:24:44 +0000
-Message-ID: <47509.rc221447855@nixpkgs.nixlore.dev>
-In-Reply-To: <47509.rc221439270@nixpkgs.nixlore.dev>
-References: <47509@nixpkgs.nixlore.dev> <47509.rc221439270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lz4: 1.8.2 -> 1.8.3
+Date: Sun, 30 Sep 2018 05:26:28 +0000
+Message-ID: <47547.c425695746@nixpkgs.nixlore.dev>
+In-Reply-To: <47547@nixpkgs.nixlore.dev>
+References: <47547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47509#discussion_r221447855
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47547#issuecomment-425695746
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libosinfo/default.nix b/pkgs/development/libraries/libosinfo/default.nix
-> @@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
->  
->    patches = [
->      ./osinfo-db-data-dir.patch
-> +    ./0001-tests-Expand-the-arch-s-parser-for-isodetect.patch
-> +    ./0002-db-Force-anchored-patterns-when-matching-regex.patch
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47547&attempt_id=eea89530-418f-4980-bfb8-bea138a615a2)
 
-Sure thing! Updated accordingly. o7
+Attempted: lz4
+
+Partial log (click to expand)
+```
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/a05pa9n714yf9wdwynhyl05gnl46y59d-lz4-1.8.3/lib  /nix/store/a05pa9n714yf9wdwynhyl05gnl46y59d-lz4-1.8.3/bin
+patching script interpreter paths in /nix/store/a05pa9n714yf9wdwynhyl05gnl46y59d-lz4-1.8.3
+checking for references to /build in /nix/store/a05pa9n714yf9wdwynhyl05gnl46y59d-lz4-1.8.3...
+shrinking RPATHs of ELF executables and libraries in /nix/store/bg29f398k2h62jny631b03v5qvyw5lxy-lz4-1.8.3-dev
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/bg29f398k2h62jny631b03v5qvyw5lxy-lz4-1.8.3-dev/lib
+patching script interpreter paths in /nix/store/bg29f398k2h62jny631b03v5qvyw5lxy-lz4-1.8.3-dev
+checking for references to /build in /nix/store/bg29f398k2h62jny631b03v5qvyw5lxy-lz4-1.8.3-dev...
+/nix/store/a05pa9n714yf9wdwynhyl05gnl46y59d-lz4-1.8.3
+```
