@@ -1,34 +1,31 @@
-From: "nek0" <nek0@users.noreply.github.com>
+From: "nek0" <nek0@chelnok.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] openra: 20180307 -> 20180923
-Date: Sun, 30 Sep 2018 01:30:23 +0000
-Message-ID: <47545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] update openra version
+Date: Sun, 30 Sep 2018 01:30:24 +0000
+Message-ID: <47545.patch.170f73d8979a@nixpkgs.nixlore.dev>
+In-Reply-To: <47545@nixpkgs.nixlore.dev>
+References: <47545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47545/commits/170f73d8979a539b5635b77b304fb3e3e4eced06
 X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-version bump to latest version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/openra/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47545
-base-commit: 8413f22bb39bd1c8adcf2ca9e6fcd4c59ddb3549
+diff --git a/pkgs/games/openra/default.nix b/pkgs/games/openra/default.nix
+index 069ed900e8f0..25bf5fc90a5c 100644
+--- a/pkgs/games/openra/default.nix
++++ b/pkgs/games/openra/default.nix
+@@ -5,7 +5,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "openra-${version}";
+-  version = "20180307";
++  version = "20180923";
+ 
+   meta = with stdenv.lib; {
+     description = "Real Time Strategy game engine recreating the C&C titles";
