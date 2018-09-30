@@ -1,27 +1,24 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networking: add hostname to /etc/hosts by default, simplify
-Date: Sun, 30 Sep 2018 20:31:43 +0000
-Message-ID: <47241.rc221472416@nixpkgs.nixlore.dev>
-In-Reply-To: <47241.patch.c57892462bf2@nixpkgs.nixlore.dev>
-References: <47241@nixpkgs.nixlore.dev> <47241.patch.c57892462bf2@nixpkgs.nixlore.dev>
+Subject: Re: boost fiber: compile error stray '\357' in program
+Date: Sun, 30 Sep 2018 21:14:57 +0000
+Message-ID: <47537.c425752654@nixpkgs.nixlore.dev>
+In-Reply-To: <47537@nixpkgs.nixlore.dev>
+References: <47537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47241#discussion_r221472416
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47537#issuecomment-425752654
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
-> @@ -192,6 +198,33 @@ in
-> [...]
-> +      assertion = !cfg.enableIPv6 || localhostMapped6;
-> +      message = "`networking.hosts` doesn't map `::1` to `localhost`";
-> +    } {
-> +      assertion = !localhostMultiple;
-> +      message = ''
-> +        `networking.hosts` maps a non-loopback address to `localhost`. Generated
-> +        `/etc/hosts` might make `localhost` resolve to that non-loopback address instead
-> +        of `127.0.0.1` and `::1` which would break some applications. Please use
+Thanks for spotting this bug!
+Results of a brief analysis:
+- I verified that `nix-build boost.src` produces a source tarball whose sha256 matches upstream data: https://www.boost.org/users/history/version_1_67_0.html, so we're downloading the correct source.
+- The file `context_spmc_queue.hpp` is ok in the source tarball
+- Build output (produced locally on x86_64-linux with `nix-build boost --check`) contains a broken version of `context_spmc_queue.hpp` with the `<feff>` character.
 
-This message should be simplified. It is also not very correct, because one may map "127.0.0.2" to localhost and it would be perfectly correct mapping
+This means that the file gets messed up somehow during the build process. This might be a symptom of  a more general issue.
+
+cc maintainers @peti @wkennington
+cc @dtzWill
