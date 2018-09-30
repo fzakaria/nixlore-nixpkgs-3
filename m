@@ -1,18 +1,23 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Update section about imperative containers
-Date: Sun, 30 Sep 2018 02:18:04 +0000
-Message-ID: <47473.c425688488@nixpkgs.nixlore.dev>
-In-Reply-To: <47473@nixpkgs.nixlore.dev>
-References: <47473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fceux: adding optional gtk ui
+Date: Sun, 30 Sep 2018 02:35:59 +0000
+Message-ID: <47543.rc221445605@nixpkgs.nixlore.dev>
+In-Reply-To: <47543.patch.54e7e2b35ca9@nixpkgs.nixlore.dev>
+References: <47543@nixpkgs.nixlore.dev> <47543.patch.54e7e2b35ca9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47473#issuecomment-425688488
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47543#discussion_r221445605
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc fixed it meanwhile.
+> diff --git a/pkgs/misc/emulators/fceux/default.nix b/pkgs/misc/emulators/fceux/default.nix
+> @@ -10,7 +16,7 @@ stdenv.mkDerivation {
+>  
+>    nativeBuildInputs = [ pkgconfig ];
+>    buildInputs = [
+> -    scons zlib SDL lua5_1
+> +    scons zlib SDL lua5_1 enableGtk gtk2
 
- * https://github.com/NixOS/nixpkgs/compare/243e28bc96db...9622cd3b38dd
- * https://github.com/NixOS/nixpkgs/compare/4c3a0ae44566...4867086bc7e1
+This should use stdenv.lib.optional
