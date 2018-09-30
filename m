@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.11.3 -> 1.12.0
-Date: Sun, 30 Sep 2018 18:01:38 +0000
-Message-ID: <47560.c425739207@nixpkgs.nixlore.dev>
-In-Reply-To: <47560@nixpkgs.nixlore.dev>
-References: <47560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plex: 1.13.5.5291 -> 1.13.8.5395
+Date: Sun, 30 Sep 2018 18:08:40 +0000
+Message-ID: <47562.c425739644@nixpkgs.nixlore.dev>
+In-Reply-To: <47562@nixpkgs.nixlore.dev>
+References: <47562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47560#issuecomment-425739207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47562#issuecomment-425739644
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47560&attempt_id=405ebf7e-f813-4329-8866-3e9b808755ae)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47562&attempt_id=d75a74ae-264c-4c05-b628-9745b5be9ad7)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: tests.kubernetes.rbac.singlenode, tests.kubernetes.dns.singlenode, tests.kubernetes.rbac.multinode, tests.kubernetes.dns.multinode
+The following builds were skipped because they don't evaluate on aarch64-linux: plex
 
 Partial log (click to expand)
 ```
 
-Cannot nix-instantiate `tests.kubernetes.dns.singlenode' because:
-error: attribute 'singlenode' in selection path 'tests.kubernetes.dns.singlenode' not found
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
 
-Cannot nix-instantiate `tests.kubernetes.rbac.multinode' because:
-error: attribute 'multinode' in selection path 'tests.kubernetes.rbac.multinode' not found
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
 
-Cannot nix-instantiate `tests.kubernetes.dns.multinode' because:
-error: attribute 'multinode' in selection path 'tests.kubernetes.dns.multinode' not found
 
 ```
