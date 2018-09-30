@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature Request: define firefox settings from about:config declaratively
-Date: Fri, 28 Sep 2018 13:45:14 +0000
-Message-ID: <21244.c425440271@nixpkgs.nixlore.dev>
-In-Reply-To: <21244@nixpkgs.nixlore.dev>
-References: <21244@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 17.03pre96925.1c50bdd -> stat --printf (unrecognized option)
+Date: Sun, 30 Sep 2018 03:27:16 +0000
+Message-ID: <21152.c425691339@nixpkgs.nixlore.dev>
+In-Reply-To: <21152@nixpkgs.nixlore.dev>
+References: <21152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21244#issuecomment-425440271
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21152#issuecomment-425691339
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm. Unlike the tor-browser-bundle, the standard firefox wrapper does not have an extraPrefs option as far as I can see.
+Close?
