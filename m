@@ -1,15 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "stevesoltys" <stevesoltys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] NIX_PATH: don't prepend $HOME-based value in session variable, set later
-Date: Sun, 30 Sep 2018 00:34:49 +0000
-Message-ID: <45400.closed.1538267689@nixpkgs.nixlore.dev>
-In-Reply-To: <45400@nixpkgs.nixlore.dev>
-References: <45400@nixpkgs.nixlore.dev>
+Subject: Re: container DNS config broken on update
+Date: Sun, 30 Sep 2018 16:51:59 +0000
+Message-ID: <45450.c425734560@nixpkgs.nixlore.dev>
+In-Reply-To: <45450@nixpkgs.nixlore.dev>
+References: <45450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45400
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45450#issuecomment-425734560
+X-GitHub-Login: stevesoltys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@andrewchambers 
+
+I resolved this by enabling `networking.useHostResolvConf` inside the container. Not sure if you already have that enabled?
