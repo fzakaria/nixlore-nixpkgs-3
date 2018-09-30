@@ -1,15 +1,15 @@
-From: "jameysharp" <jameysharp@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] RFC: Use systemd-tmpfiles to manage /etc symlinks
-Date: Sun, 30 Sep 2018 18:46:22 +0000
-Message-ID: <47453.c425742176@nixpkgs.nixlore.dev>
-In-Reply-To: <47453@nixpkgs.nixlore.dev>
-References: <47453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libosinfo: 1.1.0 -> 1.2.0, osinfo-db: 20180903 -> 20180920
+Date: Sun, 30 Sep 2018 19:21:10 +0000
+Message-ID: <47509.c425744576@nixpkgs.nixlore.dev>
+In-Reply-To: <47509@nixpkgs.nixlore.dev>
+References: <47509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47453#issuecomment-425742176
-X-GitHub-Login: jameysharp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47509#issuecomment-425744576
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Folks interested in this pull request might also be interested in #47563 which I just filed, which is a proof-of-concept for getting rid of some of the shell scripting during stage-2 and activation.
+Let's start with stdenv and fetchpatch the rest :rofl:
