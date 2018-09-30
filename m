@@ -1,31 +1,59 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lz4: 1.8.2 -> 1.8.3
-Date: Sun, 30 Sep 2018 06:11:28 +0000
-Message-ID: <47547.c425697502@nixpkgs.nixlore.dev>
-In-Reply-To: <47547@nixpkgs.nixlore.dev>
-References: <47547@nixpkgs.nixlore.dev>
+Subject: Clear reproduction of Qt versions mismatch causing plasma failure
+Date: Sun, 30 Sep 2018 06:14:27 +0000
+Message-ID: <47552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47547#issuecomment-425697502
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47552
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47547&attempt_id=1c08801b-68fd-478f-b34a-114229894a5d)
+First of all: ♥ nixos and the ability to create a self-contained configuration of a system which one can easily use to see a full system failure.
 
-Attempted: lz4
+* * *
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/6y4kz2cszr206y4c0g2f6j8shnwdw62b-perl-5.28.0.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/x4vkib8a9pdr5ws23zz5nkgbx2j64a4n-pkg-config-0.29.2.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/ynmxpnvbzw3zdmkddq615bg5zac1amcy-unzip-6.0.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/kzx3rmxp28kdf1wxpiqikmjwc9clnfvx-openssl-1.0.2p.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/mi69karlwrj6nvll82cq0lra0riv8hr3-libssh2-1.8.0.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/7slh3201sgzm3czr7bv67j1fvkv929xg-nghttp2-1.32.0.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/3hgark3b9md8vs9w72n3y9nxlg5xlqix-curl-7.61.1.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/1gjyajh201677rqiaigqaz33h0rmgr79-source.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/v54k9lp53gsg2jkdslh8mxaqaik1qqha-lz4-1.8.3.drv': 3 dependencies couldn't be built
-error: build of '/nix/store/v54k9lp53gsg2jkdslh8mxaqaik1qqha-lz4-1.8.3.drv' failed
-```
+### What is this all about? 
+
+Users may face issues when upgrading their system, if a Qt dependency was installed in their profile. Their user profile may be at a stale revision, which has a previous Qt version, and the system a newer, but at the same major version.
+
+If the user uses `plasma` as their desktop, it could cause serious headaches, where their session decisively doesn't want to work anymore.
+
+### But why?
+
+This is because of how Qt loads its plugins. See #44047 where there is details about how Qt loads plugins.
+
+### Reproducing
+
+See [this gist](https://gist.github.com/samueldr/fae3aa2116c0380877d12287e7184412) which has a script (`./build.sh`) which can be used to build the VM represented in `configuration.nix`.
+
+ 1. Start the vm (`./build.sh`)
+ 1. Login as alice, password is `foobar`.
+ 1. Open `konsole` (type it in the app menu if you can't find it).
+ 1. Try starting `heimdall-frontend`. It should fail with: `qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.`
+ 1. Use the `break-env` script to install it "properly" (`nix-env -iA`)
+ 1. The script will tell you that `heimdall-frontend` should work, test it.
+ 1. Logout, (`loginctl terminate-user alice`)
+ 1. Try logging back in.
+
+If the environment was broken as expected, it will restart sddm on login.
+
+### What to do?
+
+Ideally, fix this. See #44047 for an attempt at reviewing how nixpkgs-built Qt apps load their plugins.
+
+Additionally, and for the current release, note in the release notes why plasma could be failing on upgrade, and how to resolve (update user environment OR uninstall Qt apps from there).
+
+### What's left to check
+
+Whether 17.09 -> 18.03 faced the same issue or if this is a regression. (Where a stale older minor version of Qt-latest would break plasma.)
+
+### Related
+
+ * An IRC user [faced the issue](https://logs.nix.samueldr.com/nixos/2018-09-29#1608324;).
+ * if #44047 doesn't fix this, care should be taken so it does.
+ * #47168 is a user facing a similar issue (but with less dire consequences.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/47552
