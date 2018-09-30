@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plex: 1.13.5.5291 -> 1.13.8.5395
-Date: Sun, 30 Sep 2018 18:09:06 +0000
-Message-ID: <47562.c425739674@nixpkgs.nixlore.dev>
-In-Reply-To: <47562@nixpkgs.nixlore.dev>
-References: <47562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.11.3 -> 1.12.0
+Date: Sun, 30 Sep 2018 18:16:08 +0000
+Message-ID: <47560.c425740162@nixpkgs.nixlore.dev>
+In-Reply-To: <47560@nixpkgs.nixlore.dev>
+References: <47560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47562#issuecomment-425739674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47560#issuecomment-425740162
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47562&attempt_id=9f511d8f-2ab0-41db-9b0e-0738c1483d38)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47560&attempt_id=e1667e61-7c49-427c-96d8-b3170922b78e)
 
-The following builds were skipped because they don't evaluate on x86_64-linux: plex
+Attempted: tests.kubernetes.rbac.singlenode, tests.kubernetes.dns.singlenode, tests.kubernetes.rbac.multinode, tests.kubernetes.dns.multinode
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+machine1: exit status 0
+test script finished in 53.45s
+cleaning up
+killing machine1 (pid 600)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/ypcg1p3np2zmfch9qawsylk3sxmvpn7r-vm-test-run-kubernetes-rbac-singlenode
+/nix/store/l5la0p7f542s6vjzvidahavz9is5yf7g-vm-test-run-kubernetes-dns-singlenode
+/nix/store/p909aisgvpx1cwa9d2rp9f4yq2qx0brx-vm-test-run-kubernetes-rbac-multinode
+/nix/store/zniicgb0z8mxdsjm64nycz31zczkq5ys-vm-test-run-kubernetes-dns-multinode
 ```
