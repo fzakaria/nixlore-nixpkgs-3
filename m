@@ -1,73 +1,34 @@
-From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.python-mapnik: Fix build
-Date: Sun, 30 Sep 2018 14:22:04 +0000
-Message-ID: <47557.patch.be6451e0205e@nixpkgs.nixlore.dev>
-In-Reply-To: <47557@nixpkgs.nixlore.dev>
-References: <47557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.py-cpuinfo: Fix darwin build
+Date: Sun, 30 Sep 2018 14:54:52 +0000
+Message-ID: <47558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47557/commits/be6451e0205ecf779986128b0f7e0171cb64803a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47558
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There were two things to fix:
-- Boost started shipping libboost_python.so as libboost_python{Major}{Minor}
-- Make sure that mapnik and boost link to the correct version of python.
----
- pkgs/top-level/python-packages.nix | 32 ++++++++++++++++++++++++++----
- 1 file changed, 28 insertions(+), 4 deletions(-)
+###### Motivation for this change
+This should fix the darwin build of py-cpuinfo.
+I couldn't figure out why the test doesn't run on darwin, but I tested the resulting `cpuinfo` script and it seems do work outside of the build environment
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 157f45f3f2a9..758f84c1a099 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3345,19 +3345,43 @@ in {
- 
-   python-mapnik = buildPythonPackage rec {
-     name = "python-mapnik-${version}";
--    version = "3.0.13";
-+    version = "3.0.16";
- 
-     src = pkgs.fetchFromGitHub {
-       owner = "mapnik";
-       repo = "python-mapnik";
-       rev = "v${version}";
--      sha256 = "0biw9bfkbsgfyjihyvkj4abx9s9r3h81rk6dc1y32022rypsqhkp";
-+      sha256 = "1gqs4kvmjawdgl80j0ab5r8y0va9kw0rvwix3093xsv4hwd00lcc";
-     };
- 
-     disabled = isPyPy;
-     doCheck = false; # doesn't find needed test data files
--    buildInputs = with pkgs;
--      [ boost cairo harfbuzz icu libjpeg libpng libtiff libwebp mapnik proj zlib ];
-+    preBuild = let
-+      pythonVersion = with stdenv.lib.versions; "${major python.version}${minor python.version}";
-+    in ''
-+      export BOOST_PYTHON_LIB="boost_python${pythonVersion}"
-+      export BOOST_THREAD_LIB="boost_thread"
-+      export BOOST_SYSTEM_LIB="boost_system"
-+    '';
-+    buildInputs = with pkgs; [
-+        (boost.override {
-+          enablePython = true;
-+          inherit python;
-+        })
-+        (mapnik.override {
-+          inherit python;
-+          boost = (boost.override { enablePython = true; inherit python; });
-+        })
-+        cairo
-+        harfbuzz
-+        icu
-+        libjpeg
-+        libpng
-+        libtiff
-+        libwebp
-+        proj
-+        zlib
-+      ];
-     propagatedBuildInputs = with self; [ pillow pycairo ];
- 
-     meta = with stdenv.lib; {
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47558
+base-commit: 766e3228c2fab89cf4fae3e93f4c0d89912b016e
