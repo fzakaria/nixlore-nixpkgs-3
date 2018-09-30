@@ -1,24 +1,19 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boost fiber: compile error stray '\357' in program
-Date: Sun, 30 Sep 2018 21:14:57 +0000
-Message-ID: <47537.c425752654@nixpkgs.nixlore.dev>
-In-Reply-To: <47537@nixpkgs.nixlore.dev>
-References: <47537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Boost fiber fix #47537
+Date: Sun, 30 Sep 2018 21:19:02 +0000
+Message-ID: <47540.c425752904@nixpkgs.nixlore.dev>
+In-Reply-To: <47540@nixpkgs.nixlore.dev>
+References: <47540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47537#issuecomment-425752654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47540#issuecomment-425752904
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for spotting this bug!
-Results of a brief analysis:
-- I verified that `nix-build boost.src` produces a source tarball whose sha256 matches upstream data: https://www.boost.org/users/history/version_1_67_0.html, so we're downloading the correct source.
-- The file `context_spmc_queue.hpp` is ok in the source tarball
-- Build output (produced locally on x86_64-linux with `nix-build boost --check`) contains a broken version of `context_spmc_queue.hpp` with the `<feff>` character.
+Thank you for spotting this bug. However, a first analysis (see https://github.com/NixOS/nixpkgs/issues/47537#issuecomment-425752654) indicates that the header file is broken during the build process, which may be a result of a more general bug.
 
-This means that the file gets messed up somehow during the build process. This might be a symptom of  a more general issue.
+So instead of fixing the symptom in `postFixup` like you do here, let's find and fix the underlying issue causing it.  A purely symptomatic fix should only be a last resort.
 
-cc maintainers @peti @wkennington
-cc @dtzWill
+I advise against merging this unless we really understand the cause of the problem.
