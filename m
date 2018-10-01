@@ -1,15 +1,15 @@
 From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dockerTools: Use nix instead of nixUnstable
-Date: Mon, 01 Oct 2018 07:55:00 +0000
-Message-ID: <47582.c425819394@nixpkgs.nixlore.dev>
+Date: Mon, 01 Oct 2018 07:55:27 +0000
+Message-ID: <47582.c425819503@nixpkgs.nixlore.dev>
 In-Reply-To: <47582@nixpkgs.nixlore.dev>
 References: <47582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47582#issuecomment-425819394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47582#issuecomment-425819503
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build dockerTools.examples
+@GrahamcOfBorg test docker-tools
