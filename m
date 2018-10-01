@@ -1,51 +1,33 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] tor: disable parallel checking
-Date: Mon, 01 Oct 2018 17:48:00 +0000
-Message-ID: <47604.patch.e48f2d02268f@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] vala_0_34: 0.34.17 -> 0.34.18
+Date: Mon, 01 Oct 2018 17:48:01 +0000
+Message-ID: <47604.patch.902b35a4888e@nixpkgs.nixlore.dev>
 In-Reply-To: <47604@nixpkgs.nixlore.dev>
 References: <47604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47604/commits/e48f2d02268fe926ef16cbd8b2a87391bea739c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47604/commits/902b35a4888e7a58ea13ba7a378fbd17299c35c5
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/tor/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/compilers/vala/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
-index bb49e478910d..b03c753b0a32 100644
---- a/pkgs/tools/security/tor/default.nix
-+++ b/pkgs/tools/security/tor/default.nix
-@@ -23,8 +23,6 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
+index a4a8aa980b62..6e9e844e771a 100644
+--- a/pkgs/development/compilers/vala/default.nix
++++ b/pkgs/development/compilers/vala/default.nix
+@@ -45,8 +45,8 @@ let
+ in rec {
+   vala_0_34 = generic {
+     major   = "0.34";
+-    minor   = "17";
+-    sha256  = "0wd2zxww4z1ys4iqz218lvzjqjjqwsaad4x2by8pcyy43sbr7qp2";
++    minor   = "18";
++    sha256  = "1lhw3ghns059y5d6pdldy5p4yjwlhcls84k892i6qmbhxg34945q";
+   };
  
-   outputs = [ "out" "geoip" ];
- 
--  enableParallelBuilding = true;
--
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ libevent openssl zlib ] ++
-     stdenv.lib.optionals stdenv.isLinux [ libseccomp systemd libcap ];
-@@ -37,14 +35,17 @@ stdenv.mkDerivation rec {
-       --replace 'exec torsocks' 'exec ${torsocks}/bin/torsocks'
-   '';
- 
-+  enableParallelBuilding = true;
-+  enableParallelChecking = false; # 4 tests fail randomly
-+
-+  doCheck = true;
-+
-   postInstall = ''
-     mkdir -p $geoip/share/tor
-     mv $out/share/tor/geoip{,6} $geoip/share/tor
-     rm -rf $out/share/tor
-   '';
- 
--  doCheck = true;
--
-   passthru.updateScript = import ./update.nix {
-     inherit (stdenv) lib;
-     inherit
+   vala_0_36 = generic {
