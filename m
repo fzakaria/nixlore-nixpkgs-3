@@ -1,40 +1,31 @@
-From: "makefu" <github@syntax-fehler.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gen-oath-safe: 2017-06-30 -> 0.11.0
-Date: Mon, 01 Oct 2018 22:52:26 +0000
-Message-ID: <47633.patch.6f07287c1a3b@nixpkgs.nixlore.dev>
-In-Reply-To: <47633@nixpkgs.nixlore.dev>
-References: <47633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bento4: init at 1.5.1-624
+Date: Mon, 01 Oct 2018 22:56:34 +0000
+Message-ID: <47632.c426091252@nixpkgs.nixlore.dev>
+In-Reply-To: <47632@nixpkgs.nixlore.dev>
+References: <47632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47633/commits/6f07287c1a3b91e8515cafe5fae7da52b0a468ac
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47632#issuecomment-426091252
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gen-oath-safe/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47632&attempt_id=b8ade848-4eb7-4b16-968e-fae1aba586c9)
 
-diff --git a/pkgs/tools/security/gen-oath-safe/default.nix b/pkgs/tools/security/gen-oath-safe/default.nix
-index 49770813b2b6..ca7793281ef9 100644
---- a/pkgs/tools/security/gen-oath-safe/default.nix
-+++ b/pkgs/tools/security/gen-oath-safe/default.nix
-@@ -1,12 +1,13 @@
- { coreutils, fetchFromGitHub, libcaca, makeWrapper, python, openssl, qrencode, stdenv, yubikey-manager }:
- 
--stdenv.mkDerivation {
--  name = "gen-oath-safe-2017-01-23";
-+stdenv.mkDerivation rec {
-+  name = "gen-oath-safe-${version}";
-+  version = "0.11.0";
-   src = fetchFromGitHub {
-     owner = "mcepl";
-     repo = "gen-oath-safe";
--    rev = "fb53841";
--    sha256 = "0018kqmhg0861r5xkbis2a1rx49gyn0dxcyj05wap5ms7zz69m0m";
-+    rev = version;
-+    sha256 = "1914z0jgj7lni0nf3hslkjgkv87mhxdr92cmhmbzhpjgjgr23ydp";
-   };
- 
-   buildInputs = [ makeWrapper ];
+The following builds were skipped because they don't evaluate on x86_64-darwin: bento4
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
