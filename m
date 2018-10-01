@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildRustPackage now installs binaries to bin and libraries to lib
-Date: Mon, 01 Oct 2018 06:55:29 +0000
-Message-ID: <47556.rc221507841@nixpkgs.nixlore.dev>
-In-Reply-To: <47556.rc221507585@nixpkgs.nixlore.dev>
-References: <47556@nixpkgs.nixlore.dev> <47556.rc221507585@nixpkgs.nixlore.dev>
+Date: Mon, 01 Oct 2018 06:56:00 +0000
+Message-ID: <47556.rc221507924@nixpkgs.nixlore.dev>
+In-Reply-To: <47556.patch.541475ff7cd0@nixpkgs.nixlore.dev>
+References: <47556@nixpkgs.nixlore.dev> <47556.patch.541475ff7cd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47556#discussion_r221507841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47556#discussion_r221507924
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,5 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -    find target/release -maxdepth 1 -executable -type f -exec cp "{}" $out/bin \;
 > +    mkdir -p $out/lib
 > +    find target/release -maxdepth 1 -type f -executable ! \( -name "*.so.*" -o -name "*.so" -o -name "*.a" -o -name "*.dylib" \) | xargs -r -n 1 cp -t $out/bin
+> +    find target/release -maxdepth 1 -name "*.so.*" -o -name "*.so" -o -name "*.a" -o -name "*.dylib" | xargs -r -n 1 cp -t $out/lib
 
-Does `cp` not allow multiple arguments to be passed?
+Also here `find -print0` and `xargs -0`.
