@@ -1,59 +1,77 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] git: 2.18.0 -> 2.19.0 (#46723)
-Date: Mon, 01 Oct 2018 17:49:00 +0000
-Message-ID: <47604.patch.50454ec5f17a@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] texlive: fix missing synctex header
+Date: Mon, 01 Oct 2018 17:49:01 +0000
+Message-ID: <47604.patch.ce6e72a11cc2@nixpkgs.nixlore.dev>
 In-Reply-To: <47604@nixpkgs.nixlore.dev>
 References: <47604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47604/commits/50454ec5f17a2a1095de51907d0406eb6f8614dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47604/commits/ce6e72a11cc2f52d6e92224791fe5db7f9e2ecdd
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/git/default.nix     | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+The automake file was patched but `automake` not run.
+Also since the texk/web2c folder is not in autoconfig's
+SUBDIRS the autoreconfHook has to be run in there.
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index 6cc109c48c75..8bd6457a9e50 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -20,7 +20,7 @@ assert sendEmailSupport -> perlSupport;
- assert svnSupport -> perlSupport;
+Completely fixes #46376
+---
+ pkgs/tools/typesetting/tex/texlive/bin.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+index e3528ce699d1..73d8b6d0edb6 100644
+--- a/pkgs/tools/typesetting/tex/texlive/bin.nix
++++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
+@@ -2,7 +2,7 @@
+ , texlive
+ , zlib, libiconv, libpng, libX11
+ , freetype, gd, libXaw, icu, ghostscript, libXpm, libXmu, libXext
+-, perl, pkgconfig
++, perl, pkgconfig, autoreconfHook
+ , poppler, libpaper, graphite2, zziplib, harfbuzz, potrace, gmp, mpfr
+ , cairo, pixman, xorg, clisp, biber
+ , makeWrapper
+@@ -38,6 +38,9 @@ let
+         sha256 = "1c4aq8lk8g3mlfq3mdjnxvmhss3qs7nni5rmw0k054dmj6q1xj5n";
+       })
+     ];
++    # remove when removing synctex-missing-header.patch
++    preAutoreconf = "pushd texk/web2c";
++    postAutoreconf = "popd";
  
- let
--  version = "2.18.0";
-+  version = "2.19.0";
-   svn = subversionClient.override { perlBindings = perlSupport; };
- in
+     configureFlags = [
+       "--with-banner-add=/NixOS.org"
+@@ -69,11 +72,11 @@ texliveYear = year;
+ core = stdenv.mkDerivation rec {
+   name = "texlive-bin-${version}";
  
-@@ -29,7 +29,7 @@ stdenv.mkDerivation {
+-  inherit (common) src patches;
++  inherit (common) src patches preAutoreconf postAutoreconf;
  
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
--    sha256 = "14hfwfkrci829a9316hnvkglnqqw1p03cw9k56p4fcb078wbwh4b";
-+    sha256 = "1x1y5z3awabmfg7hk6zb331jxngad4nal4507v96bnf0izsyy3qq";
-   };
+   outputs = [ "out" "doc" ];
  
-   outputs = [ "out" ] ++ stdenv.lib.optional perlSupport "gitweb";
-@@ -283,7 +283,7 @@ EOF
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ pkgconfig autoreconfHook ];
+   buildInputs = [
+     /*teckit*/ zziplib poppler mpfr gmp
+     pixman potrace gd freetype libpng libpaper zlib
+@@ -106,7 +109,6 @@ core = stdenv.mkDerivation rec {
+       "xetex" "bibtexu" "bibtex8" "bibtex-x" "upmendex" # ICU isn't small
+     ] ++ stdenv.lib.optional (stdenv.hostPlatform.isPower && stdenv.hostPlatform.is64bit) "mfluajit")
+     ++ [ "--without-system-harfbuzz" "--without-system-icu" ] # bogus configure
+-    
+     ;
  
-     # XXX: I failed to understand why this one fails.
-     # Could someone try to re-enable it on the next release ?
--    # Tested to fail: 2.18.0
-+    # Tested to fail: 2.18.0 and 2.19.0
-     disable_test t1700-split-index "null sha1"
+   enableParallelBuilding = true;
+@@ -170,7 +172,7 @@ inherit (core-big) metafont metapost luatex xetex;
+ core-big = stdenv.mkDerivation { #TODO: upmendex
+   name = "texlive-core-big.bin-${version}";
  
-     # Tested to fail: 2.18.0
-@@ -292,6 +292,9 @@ EOF
+-  inherit (common) src patches;
++  inherit (common) src patches preAutoreconf postAutoreconf;
  
-     # Tested to fail: 2.18.0
-     disable_test t9902-completion "sourcing the completion script clears cached --options"
-+
-+    # As of 2.19.0, t5562 refers to #!/usr/bin/perl
-+    patchShebangs t/t5562/invoke-with-content-length.pl
-   '' + stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
-     # Test fails (as of 2.17.0, musl 1.1.19)
-     disable_test t3900-i18n-commit
+   hardeningDisable = [ "format" ];
+ 
