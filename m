@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slimserver: Relax audio scan dependency
-Date: Mon, 01 Oct 2018 22:08:00 +0000
-Message-ID: <47029.merged.1538431680@nixpkgs.nixlore.dev>
-In-Reply-To: <47029@nixpkgs.nixlore.dev>
-References: <47029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openspin: init at 2018-10-02
+Date: Mon, 01 Oct 2018 23:34:03 +0000
+Message-ID: <46753.c426098118@nixpkgs.nixlore.dev>
+In-Reply-To: <46753@nixpkgs.nixlore.dev>
+References: <46753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47029
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46753#issuecomment-426098118
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09df5da98f6dfe09dba0541c3a40d5c8a570ff6a.
+@GrahamcOfBorg build openspin
