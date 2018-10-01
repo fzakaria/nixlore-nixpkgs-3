@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner-v1: remove v1 package
-Date: Mon, 01 Oct 2018 21:37:05 +0000
-Message-ID: <47624.c426071701@nixpkgs.nixlore.dev>
-In-Reply-To: <47624@nixpkgs.nixlore.dev>
-References: <47624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvtop: use version-independent libnvidia-ml.so symlink
+Date: Mon, 01 Oct 2018 21:37:09 +0000
+Message-ID: <47628.c426071728@nixpkgs.nixlore.dev>
+In-Reply-To: <47628@nixpkgs.nixlore.dev>
+References: <47628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47624#issuecomment-426071701
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47628#issuecomment-426071728
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aarch64 failure looks unrelated, see https://github.com/NixOS/nixpkgs/pull/47623#issuecomment-426053955
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47628&attempt_id=ac681e8a-5235-4b04-92ac-c3bebda1ddc9)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: nvtop
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
