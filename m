@@ -1,85 +1,124 @@
 From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.peewee: init at 3.7.1
-Date: Mon, 01 Oct 2018 22:21:41 +0000
-Message-ID: <47631.patch.ff444175b3a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cozy: init at 0.6.3
+Date: Mon, 01 Oct 2018 22:21:42 +0000
+Message-ID: <47631.patch.f20899dd41f8@nixpkgs.nixlore.dev>
 In-Reply-To: <47631@nixpkgs.nixlore.dev>
 References: <47631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47631/commits/ff444175b3a48994e280e4516c2b32a5f7cbe5fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47631/commits/f20899dd41f8fac6028a6a811da068e2b3a1460e
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/peewee/default.nix         | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/peewee/default.nix
+ .../audio/cozy-audiobooks/default.nix         | 85 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 87 insertions(+)
+ create mode 100644 pkgs/applications/audio/cozy-audiobooks/default.nix
 
-diff --git a/pkgs/development/python-modules/peewee/default.nix b/pkgs/development/python-modules/peewee/default.nix
+diff --git a/pkgs/applications/audio/cozy-audiobooks/default.nix b/pkgs/applications/audio/cozy-audiobooks/default.nix
 new file mode 100644
-index 000000000000..09ee7dc92eaa
+index 000000000000..f0a7280b038d
 --- /dev/null
-+++ b/pkgs/development/python-modules/peewee/default.nix
-@@ -0,0 +1,46 @@
-+{ stdenv, lib, buildPythonPackage, fetchFromGitHub
++++ b/pkgs/applications/audio/cozy-audiobooks/default.nix
+@@ -0,0 +1,85 @@
++{ stdenv, fetchFromGitHub
++, ninja
++, boost
++, meson
++, pkgconfig
++, wrapGAppsHook
++, appstream-glib
++, desktop-file-utils
++, gtk3
++, gst_all_1
++, gobjectIntrospection
++, python3Packages
++, file
++, cairo
 +, sqlite
-+, cython
-+, apsw
-+, flask
-+, withPostgres ? false, psycopg2
-+, withMysql ? false, mysql-connector
++, gettext
++, gnome3
 +}:
 +
-+buildPythonPackage rec {
++python3Packages.buildPythonApplication rec {
 +
-+  pname = "peewee";
-+  version = "3.7.1";
++  format = "other"; # no setup.py
 +
-+  # pypi release does not provide tests
++  name = "cozy-${version}";
++  version = "0.6.3";
++
 +  src = fetchFromGitHub {
-+    owner = "coleifer";
-+    repo = pname;
++    owner = "geigi";
++    repo = "cozy";
 +    rev = version;
-+    sha256 = "0chn8mknzvkmcmysy2291hanf0vg3sfzqgfc5hqx1nnrd6qkiq8r";
++    sha256 = "0xs6vzvmx0nvybpjqlrngggv2x8b2ky073slh760iirs1p0dclbc";
 +  };
 +
-+
-+  checkInputs = [ flask ];
-+
-+  checkPhase = ''
-+    rm -r playhouse # avoid using the folder in the cwd
-+    python runtests.py
-+  '';
-+
-+  buildInputs = [
-+    sqlite
-+    cython # compile speedups
++  nativeBuildInputs = [
++    meson ninja pkgconfig
++    wrapGAppsHook
++    appstream-glib
++    desktop-file-utils
++    gobjectIntrospection
 +  ];
 +
-+  propagatedBuildInputs = [
-+    apsw # sqlite performance improvement
-+  ] ++ (lib.optional withPostgres psycopg2)
-+    ++ (lib.optional withMysql mysql-connector);
++  buildInputs = [
++    gtk3
++    cairo
++    gettext
++    gnome3.defaultIconTheme
++  ] ++ (with gst_all_1; [
++    gstreamer
++    gst-plugins-good
++    gst-plugins-ugly
++    gst-plugins-base
++  ]);
 +
-+  meta = with stdenv.lib;{
-+    description = "a small, expressive orm";
-+    homepage    = http://peewee-orm.com;
-+    license     = licenses.mit;
++  propagatedBuildInputs = with python3Packages; [
++    gst-python
++    pygobject3
++    dbus-python
++    mutagen
++    peewee
++    magic
++  ];
++
++  postPatch = ''
++    chmod +x data/meson_post_install.py
++    patchShebangs data/meson_post_install.py
++    substituteInPlace cozy/magic/magic.py --replace "ctypes.util.find_library('magic')" "'${file}/lib/libmagic${stdenv.hostPlatform.extensions.sharedLibrary}'"
++  '';
++
++  checkPhase = ''
++    ninja test
++  '';
++
++  postInstall = ''
++    ln -s $out/bin/com.github.geigi.cozy $out/bin/cozy
++  '';
++
++  meta = with stdenv.lib; {
++    description = ''
++       A modern audio book player for Linux using GTK+ 3
++    '';
++    homepage = https://cozy.geigi.de/;
++    maintainers = [ maintainers.makefu ];
++    license = licenses.gpl3;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2da2892f9beb..ee1bee109a3f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3666,6 +3666,8 @@ in {
-     };
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 23b2b7ac91b0..2c118561c8b7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -653,6 +653,8 @@ with pkgs;
  
-+  peewee =  callPackage ../development/python-modules/peewee { };
+   chkcrontab = callPackage ../tools/admin/chkcrontab { };
+ 
++  cozy = callPackage ../applications/audio/cozy-audiobooks { };
 +
-   peppercorn = buildPythonPackage rec {
-     name = "peppercorn-0.5";
+   djmount = callPackage ../tools/filesystems/djmount { };
  
+   dgsh = callPackage ../shells/dgsh { };
