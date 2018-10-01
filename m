@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/bitlbee: add pam option
-Date: Mon, 01 Oct 2018 17:42:01 +0000
-Message-ID: <47603.c425997507@nixpkgs.nixlore.dev>
+Date: Mon, 01 Oct 2018 17:42:02 +0000
+Message-ID: <47603.c425997510@nixpkgs.nixlore.dev>
 In-Reply-To: <47603@nixpkgs.nixlore.dev>
 References: <47603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47603#issuecomment-425997507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47603#issuecomment-425997510
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47603&attempt_id=7a0130c6-e4cd-4e11-bc90-5cb7cac40479)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47603&attempt_id=52faa01c-992d-40c9-988a-b7f4dcefba66)
 
-Attempted: bitlbee
+The following builds were skipped because they don't evaluate on x86_64-darwin: bitlbee
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/aswf1d61g7jlwvdzp0i6y9vc0j6lzgg9-bitlbee-3.5.1
-shrinking /nix/store/aswf1d61g7jlwvdzp0i6y9vc0j6lzgg9-bitlbee-3.5.1/sbin/bitlbee
-gzipping man pages under /nix/store/aswf1d61g7jlwvdzp0i6y9vc0j6lzgg9-bitlbee-3.5.1/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/aswf1d61g7jlwvdzp0i6y9vc0j6lzgg9-bitlbee-3.5.1/lib  /nix/store/aswf1d61g7jlwvdzp0i6y9vc0j6lzgg9-bitlbee-3.5.1/sbin
-patching script interpreter paths in /nix/store/aswf1d61g7jlwvdzp0i6y9vc0j6lzgg9-bitlbee-3.5.1
-checking for references to /build in /nix/store/aswf1d61g7jlwvdzp0i6y9vc0j6lzgg9-bitlbee-3.5.1...
-moving /nix/store/aswf1d61g7jlwvdzp0i6y9vc0j6lzgg9-bitlbee-3.5.1/sbin/* to /nix/store/aswf1d61g7jlwvdzp0i6y9vc0j6lzgg9-bitlbee-3.5.1/bin
-/nix/store/aswf1d61g7jlwvdzp0i6y9vc0j6lzgg9-bitlbee-3.5.1
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
