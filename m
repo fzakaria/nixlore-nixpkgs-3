@@ -1,27 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "waynr" <waynr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xserver: Implement configuration of NVIDIA Optimus via PRIME
-Date: Sun, 30 Sep 2018 22:33:01 +0000
-Message-ID: <42846.rc221476151@nixpkgs.nixlore.dev>
-In-Reply-To: <42846.rc201110566@nixpkgs.nixlore.dev>
-References: <42846@nixpkgs.nixlore.dev> <42846.rc201110566@nixpkgs.nixlore.dev>
+Subject: Re: FreeCAD segmentation fault
+Date: Mon, 01 Oct 2018 13:53:57 +0000
+Message-ID: <42790.c425916148@nixpkgs.nixlore.dev>
+In-Reply-To: <42790@nixpkgs.nixlore.dev>
+References: <42790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42846#discussion_r221476151
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42790#issuecomment-425916148
+X-GitHub-Login: waynr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -26,26 +26,136 @@ let
-> [...]
-> +        Enabling this fixes screen tearing when using Optimus via PRIME (see
-> +        <option>hardware.nvidia.optimus_prime.enable</option>. This is not enabled
-> +        by default because it is not officially supported by NVIDIA and would not
-> +        work with SLI.
-> +      '';
-> +    };
-> +
-> +    hardware.nvidia.optimus_prime.enable = lib.mkOption {
-
-Looking at https://wiki.archlinux.org/index.php/NVIDIA_Optimus it appears there is another option where you use the proprietary NVIDIA drivers.
+I just saw this on my machine; I can probably work on this sometime in the next few days. I think I have a rough idea of how to do it.
