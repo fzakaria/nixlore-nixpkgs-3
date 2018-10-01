@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hyperfine: 1.1.0 -> 1.3.0
-Date: Mon, 01 Oct 2018 22:22:47 +0000
-Message-ID: <47521.c426084031@nixpkgs.nixlore.dev>
+Date: Mon, 01 Oct 2018 22:23:32 +0000
+Message-ID: <47521.c426084217@nixpkgs.nixlore.dev>
 In-Reply-To: <47521@nixpkgs.nixlore.dev>
 References: <47521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47521#issuecomment-426084031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47521#issuecomment-426084217
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47521&attempt_id=13174d3e-fdd2-4591-bf55-1c5baaf55806)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47521&attempt_id=86b638a7-bad8-49b2-9f55-36f13a95985b)
 
 Attempted: hyperfine
 
 Partial log (click to expand)
 ```
+          clang-5.0: error: linker command failed with exit code 1 (use -v to see invocation)
 
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/yiin8pw2jdcycvik208jbd96iccllpzh-hyperfine-1.3.0
-shrinking /nix/store/yiin8pw2jdcycvik208jbd96iccllpzh-hyperfine-1.3.0/bin/hyperfine
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/yiin8pw2jdcycvik208jbd96iccllpzh-hyperfine-1.3.0/bin
-patching script interpreter paths in /nix/store/yiin8pw2jdcycvik208jbd96iccllpzh-hyperfine-1.3.0
-checking for references to /build in /nix/store/yiin8pw2jdcycvik208jbd96iccllpzh-hyperfine-1.3.0...
-/nix/store/yiin8pw2jdcycvik208jbd96iccllpzh-hyperfine-1.3.0
+
+error: aborting due to previous error
+
+error: Could not compile `hyperfine`.
+
+To learn more, run the command again with --verbose.
+builder for '/nix/store/qn4izjnsjsxvw3a5i5dinzrw9d0imh85-hyperfine-1.3.0.drv' failed with exit code 101
+error: build of '/nix/store/qn4izjnsjsxvw3a5i5dinzrw9d0imh85-hyperfine-1.3.0.drv' failed
 ```
