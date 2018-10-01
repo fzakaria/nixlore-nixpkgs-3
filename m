@@ -1,33 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] TBS: fix modules
-Date: Mon, 01 Oct 2018 22:48:25 +0000
-Message-ID: <47596.c426089584@nixpkgs.nixlore.dev>
-In-Reply-To: <47596@nixpkgs.nixlore.dev>
-References: <47596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gen-oath-safe: 2017-06-30 -> 0.11.0
+Date: Mon, 01 Oct 2018 22:52:25 +0000
+Message-ID: <47633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47596#issuecomment-426089584
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47633
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47596&attempt_id=04aa7dc3-809a-43d7-a593-46a517e4b8ef)
+###### Motivation for this change
 
-Attempted: linuxPackages.tbs
+follow official releases of gen-oath-safe, prepares auto-update
 
-The following builds were skipped because they don't evaluate on x86_64-linux: linuxPackages_latest.tbs
+###### Things done
 
-Partial log (click to expand)
-```
-  LD [M]  /build/media_build/v4l/rc-azurewave-ad-tu700.ko
-  CC      /build/media_build/v4l/rc-behold-columbus.mod.o
-  LD [M]  /build/media_build/v4l/rc-behold-columbus.ko
-  CC      /build/media_build/v4l/rc-behold.mod.o
-  LD [M]  /build/media_build/v4l/rc-behold.ko
-  CC      /build/media_build/v4l/rc-budget-ci-old.mod.o
-  LD [M]  /build/media_build/v4l/rc-budget-ci-old.ko
-  CC      /build/media_build/v4l/rc-cec.mod.o
-building of '/nix/store/f1pwa1fadxa8391px63qj7sqczm64m45-tbs-2018.04.18-4.14.73.drv' timed out after 3600 seconds
-error: build of '/nix/store/f1pwa1fadxa8391px63qj7sqczm64m45-tbs-2018.04.18-4.14.73.drv' failed
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47633
+base-commit: 2ada8f78d041fe958814f2c7b49e50eeacac0eb0
