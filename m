@@ -1,15 +1,42 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] Merge pull request #46756 from copumpkin/patch-shebangs-test
-Date: Mon, 01 Oct 2018 17:48:52 +0000
-Message-ID: <47604.patch.bb6506561d82@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] fetchcargo: Fix cargo-vendor-normalise for darwin
+Date: Mon, 01 Oct 2018 17:48:53 +0000
+Message-ID: <47604.patch.50578abfc5e4@nixpkgs.nixlore.dev>
 In-Reply-To: <47604@nixpkgs.nixlore.dev>
 References: <47604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47604/commits/bb6506561d8219fc0d40ce9e3aaf26a54d92e5ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47604/commits/50578abfc5e42b47247c486bf845c310c2299d8d
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bb6506561d8219fc0d40ce9e3aaf26a54d92e5ba is a merge and has no patch of its own.]
+---
+ pkgs/build-support/rust/fetchcargo.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/rust/fetchcargo.nix b/pkgs/build-support/rust/fetchcargo.nix
+index eb51e5c4ff9a..9e77f8817b24 100644
+--- a/pkgs/build-support/rust/fetchcargo.nix
++++ b/pkgs/build-support/rust/fetchcargo.nix
+@@ -2,8 +2,11 @@
+ let cargo-vendor-normalise = stdenv.mkDerivation {
+   name = "cargo-vendor-normalise";
+   src = ./cargo-vendor-normalise.py;
++  nativeBuildInputs = [ python3.pkgs.wrapPython ];
+   unpackPhase = ":";
+   installPhase = "install -D $src $out/bin/cargo-vendor-normalise";
++  pythonPath = [ python3.pkgs.toml ];
++  postFixup = "wrapPythonPrograms";
+   doInstallCheck = true;
+   installCheckPhase = ''
+     # check that ./fetchcargo-default-config.toml is a fix point
+@@ -11,7 +14,6 @@ let cargo-vendor-normalise = stdenv.mkDerivation {
+     < $reference $out/bin/cargo-vendor-normalise > test;
+     cmp test $reference
+   '';
+-  buildInputs = [ (python3.withPackages(ps: [ ps.toml ])) ];
+   preferLocalBuild = true;
+ };
+ in
