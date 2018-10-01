@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] alacritty: 2018-08-30 -> 0.2.0 (backport)
-Date: Mon, 01 Oct 2018 11:28:56 +0000
-Message-ID: <47592.c425874611@nixpkgs.nixlore.dev>
-In-Reply-To: <47592@nixpkgs.nixlore.dev>
-References: <47592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sourcetrail: init at 2018.3.55
+Date: Mon, 01 Oct 2018 11:53:46 +0000
+Message-ID: <47594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47592#issuecomment-425874611
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47594
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47592&attempt_id=6218b9a9-634b-42df-9c21-d58b2a1984cb)
+###### Motivation for this change
+Sourcetrail is a cross referencer for C/C++/Java
 
-Attempted: alacritty
+###### Things done
 
-Partial log (click to expand)
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-installing
-post-installation fixup
-gzipping man pages under /nix/store/8ddr24djj97gm5rqv4v577p97y42xi19-alacritty-unstable-0.2.0/share/man/
-strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8ddr24djj97gm5rqv4v577p97y42xi19-alacritty-unstable-0.2.0/bin
-patching script interpreter paths in /nix/store/8ddr24djj97gm5rqv4v577p97y42xi19-alacritty-unstable-0.2.0
-strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/bzw5402c4095wmpvp9ff8hflgg6pysnq-alacritty-unstable-0.2.0-terminfo
-/nix/store/8ddr24djj97gm5rqv4v577p97y42xi19-alacritty-unstable-0.2.0
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47594
+base-commit: 66760c7c5c08c9d632e5a786a88626c97299a6a4
