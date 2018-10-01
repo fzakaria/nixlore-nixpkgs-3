@@ -1,34 +1,32 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvtop: use version-independent libnvidia-ml.so symlink (backport)
-Date: Mon, 01 Oct 2018 22:02:48 +0000
-Message-ID: <47629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvtop: use version-independent libnvidia-ml.so symlink
+Date: Mon, 01 Oct 2018 22:02:49 +0000
+Message-ID: <47629.patch.b0cf699f057a@nixpkgs.nixlore.dev>
+In-Reply-To: <47629@nixpkgs.nixlore.dev>
+References: <47629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47629/commits/b0cf699f057aa11fc0038c308dee853da9372339
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport for #47628
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 781206217e7ebf46a6b98b1a229022e34ec3b0cf)
 ---
+ pkgs/tools/system/nvtop/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-/cc @vcunat @samueldr
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47629
-base-commit: d296abb484f915b8b20886be6667b84beaac2ca4
+diff --git a/pkgs/tools/system/nvtop/default.nix b/pkgs/tools/system/nvtop/default.nix
+index 054de73c080f..0b4a33e43853 100644
+--- a/pkgs/tools/system/nvtop/default.nix
++++ b/pkgs/tools/system/nvtop/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [
+     "-DNVML_INCLUDE_DIRS=${cudatoolkit}/include"
+-    "-DNVML_LIBRARIES=${nvidia_x11}/lib/libnvidia-ml.so.390.67"
++    "-DNVML_LIBRARIES=${nvidia_x11}/lib/libnvidia-ml.so"
+     "-DCMAKE_BUILD_TYPE=Release"
+   ];
+ 
