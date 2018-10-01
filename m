@@ -1,15 +1,15 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sddm: 0.17.0 -> 0.18.0
-Date: Mon, 01 Oct 2018 06:04:15 +0000
-Message-ID: <43978.c425798234@nixpkgs.nixlore.dev>
-In-Reply-To: <43978@nixpkgs.nixlore.dev>
-References: <43978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra.xf86videodummy: init at 0.3.8
+Date: Mon, 01 Oct 2018 19:11:30 +0000
+Message-ID: <43562.c426027405@nixpkgs.nixlore.dev>
+In-Reply-To: <43562@nixpkgs.nixlore.dev>
+References: <43562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43978#issuecomment-425798234
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43562#issuecomment-426027405
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did not had time yet to test it. Sorry.
+@GrahamcOfBorg build xpra.xf86-video-dummy
