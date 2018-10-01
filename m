@@ -1,19 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Boost fiber fix #47537
-Date: Mon, 01 Oct 2018 20:15:26 +0000
-Message-ID: <47540.r160465396@nixpkgs.nixlore.dev>
-In-Reply-To: <47540@nixpkgs.nixlore.dev>
-References: <47540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc-arm-embedded: 6-2017-q2-update -> 7-2018-q2-update
+Date: Mon, 01 Oct 2018 20:23:16 +0000
+Message-ID: <47542.c426049605@nixpkgs.nixlore.dev>
+In-Reply-To: <47542@nixpkgs.nixlore.dev>
+References: <47542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47540#pullrequestreview-160465396
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47542#issuecomment-426049605
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thank you, after looking at the issue I can confirm this is the appropriate fix, and there seems to be no more general underlying issue.
-
-Reviewed-by: xeji <xeji@users.noreply.github.com>
+@tomberek I was able to investigate the gcc-arm-embedded-7 compatibility further and found out that the only package that failed with the new gcc-arm-embedded-7 is `blackmagic`. Luckily, this issue was fixed in their git, so I updated it to the latest revision. Are you OK with that @pjones? This is applied in 4b4e256ed29b472dc7d189dd38c115cf3ad0e6d8, which now passed the `nox-review`.
