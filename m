@@ -1,15 +1,22 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "jvican" <jvican@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ConTeXt can't find mtx-context.lua unless TEXMF is manually set
-Date: Thu, 27 Sep 2018 18:16:56 +0000
-Message-ID: <19279.c425192882@nixpkgs.nixlore.dev>
-In-Reply-To: <19279@nixpkgs.nixlore.dev>
-References: <19279@nixpkgs.nixlore.dev>
+Subject: Re: Screen tearing with DRI3 enabled on Intel
+Date: Mon, 01 Oct 2018 15:48:11 +0000
+Message-ID: <19231.c425957982@nixpkgs.nixlore.dev>
+In-Reply-To: <19231@nixpkgs.nixlore.dev>
+References: <19231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19279#issuecomment-425192882
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19231#issuecomment-425957982
+X-GitHub-Login: jvican
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed in #47426
+The following worked for me too (thanks to https://wiki.archlinux.org/index.php/intel_graphics#DRI3_issues and @Mic92's suggestion):
+```
+  videoDrivers = [ "intel" ];                                                                                                                                                                        
+  deviceSection = ''                                                                            
+    Option "DRI" "2"                                                                            
+    Option "TearFree" "true"                                                                    
+  '';
+```
