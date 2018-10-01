@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifdnfc: init at 2016-03-01
-Date: Mon, 01 Oct 2018 22:39:15 +0000
-Message-ID: <47625.c426087709@nixpkgs.nixlore.dev>
-In-Reply-To: <47625@nixpkgs.nixlore.dev>
-References: <47625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple-websocket-server: Init at 20180414
+Date: Mon, 01 Oct 2018 22:39:24 +0000
+Message-ID: <47567.c426087747@nixpkgs.nixlore.dev>
+In-Reply-To: <47567@nixpkgs.nixlore.dev>
+References: <47567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47625#issuecomment-426087709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47567#issuecomment-426087747
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47625&attempt_id=8af1fe1d-fb35-4d3f-abb5-491feed2a92c)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47567&attempt_id=256717f6-93c1-4e8d-9d29-bef092a8ce0a)
 
-Attempted: ifdnfc
+Attempted: python27Packages.simple-websocket-server, python36Packages.simple-websocket-server
 
 Partial log (click to expand)
 ```
+Processing ./SimpleWebSocketServer-0.1.0-py3-none-any.whl
+Installing collected packages: SimpleWebSocketServer
+Successfully installed SimpleWebSocketServer-0.1.0
+/private/tmp/nix-build-python3.6-simple-websocket-server-20180414.drv-0/source
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/ndxpyqcppamzh716g52gm11ia73fiiv3-ifdnfc-2016-03-01
-shrinking /nix/store/ndxpyqcppamzh716g52gm11ia73fiiv3-ifdnfc-2016-03-01/pcsc/drivers/ifdnfc.bundle/Contents/Linux/libifdnfc.so.0.1.4
-shrinking /nix/store/ndxpyqcppamzh716g52gm11ia73fiiv3-ifdnfc-2016-03-01/bin/ifdnfc-activate
-shrinking /nix/store/ndxpyqcppamzh716g52gm11ia73fiiv3-ifdnfc-2016-03-01/lib/libifdnfc.so.0.0.0
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ndxpyqcppamzh716g52gm11ia73fiiv3-ifdnfc-2016-03-01/lib  /nix/store/ndxpyqcppamzh716g52gm11ia73fiiv3-ifdnfc-2016-03-01/bin
-patching script interpreter paths in /nix/store/ndxpyqcppamzh716g52gm11ia73fiiv3-ifdnfc-2016-03-01
-checking for references to /build in /nix/store/ndxpyqcppamzh716g52gm11ia73fiiv3-ifdnfc-2016-03-01...
-/nix/store/ndxpyqcppamzh716g52gm11ia73fiiv3-ifdnfc-2016-03-01
+strip is /nix/store/4w56qihlrddav67p7d1vy5qkyayaqw11-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/dvr9yh988q6af793fhiz95300qm923km-python3.6-simple-websocket-server-20180414/lib
+patching script interpreter paths in /nix/store/dvr9yh988q6af793fhiz95300qm923km-python3.6-simple-websocket-server-20180414
+/nix/store/cn4yfw08wrwnf8ajl7p8a8daz8zn5r4s-python2.7-simple-websocket-server-20180414
+/nix/store/dvr9yh988q6af793fhiz95300qm923km-python3.6-simple-websocket-server-20180414
 ```
