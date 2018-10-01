@@ -1,42 +1,60 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] fetchcargo: Fix cargo-vendor-normalise for darwin
-Date: Mon, 01 Oct 2018 17:48:53 +0000
-Message-ID: <47604.patch.50578abfc5e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] stdenv: fix HOST_PATH change
+Date: Mon, 01 Oct 2018 17:48:54 +0000
+Message-ID: <47604.patch.ba5717a6f5d2@nixpkgs.nixlore.dev>
 In-Reply-To: <47604@nixpkgs.nixlore.dev>
 References: <47604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47604/commits/50578abfc5e42b47247c486bf845c310c2299d8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47604/commits/ba5717a6f5d2e474a4caf65a1be5750469b447bd
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/rust/fetchcargo.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+a4630c65caf was incorrect in assuming $SHELL would be a path to the
+bash derivation. In fact $SHELL will be a path to the bash executable.
 
-diff --git a/pkgs/build-support/rust/fetchcargo.nix b/pkgs/build-support/rust/fetchcargo.nix
-index eb51e5c4ff9a..9e77f8817b24 100644
---- a/pkgs/build-support/rust/fetchcargo.nix
-+++ b/pkgs/build-support/rust/fetchcargo.nix
-@@ -2,8 +2,11 @@
- let cargo-vendor-normalise = stdenv.mkDerivation {
-   name = "cargo-vendor-normalise";
-   src = ./cargo-vendor-normalise.py;
-+  nativeBuildInputs = [ python3.pkgs.wrapPython ];
-   unpackPhase = ":";
-   installPhase = "install -D $src $out/bin/cargo-vendor-normalise";
-+  pythonPath = [ python3.pkgs.toml ];
-+  postFixup = "wrapPythonPrograms";
-   doInstallCheck = true;
-   installCheckPhase = ''
-     # check that ./fetchcargo-default-config.toml is a fix point
-@@ -11,7 +14,6 @@ let cargo-vendor-normalise = stdenv.mkDerivation {
-     < $reference $out/bin/cargo-vendor-normalise > test;
-     cmp test $reference
-   '';
--  buildInputs = [ (python3.withPackages(ps: [ ps.toml ])) ];
-   preferLocalBuild = true;
- };
- in
+Unfortunately this did not fix the original issue. So instead, we just
+have to reuse initialPath can be added like PATH is.
+
+Sorry for the inconvenience! I hadn’t thought through the effects of
+the last commit.
+
+/cc @copumpkin @ericson2314
+---
+ pkgs/stdenv/generic/setup.sh | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 9a620abfbade..11d0f1fbce43 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -261,6 +261,13 @@ HOST_PATH=
+ for i in $initialPath; do
+     if [ "$i" = / ]; then i=; fi
+     addToSearchPath PATH "$i/bin"
++
++    # For backward compatibility, we add initial path to HOST_PATH so
++    # it can be used in auto patch-shebangs. Unfortunately this will
++    # not work with cross compilation.
++    if [ -z "${strictDeps-}" ]; then
++        addToSearchPath HOST_PATH "$i/bin"
++    fi
+ done
+ 
+ if (( "${NIX_DEBUG:-0}" >= 1 )); then
+@@ -273,13 +280,6 @@ if [ -z "${SHELL:-}" ]; then echo "SHELL not set"; exit 1; fi
+ BASH="$SHELL"
+ export CONFIG_SHELL="$SHELL"
+ 
+-# For backward compatibility, we add SHELL to HOST_PATH so it can be
+-# used in auto patch-shebangs. Unfortunately this will not work with
+-# cross compilation because it will be for the builder’s platform.
+-if [ -z "${strictDeps-}" ]; then
+-    addToSearchPath HOST_PATH "$SHELL/bin"
+-fi
+-
+ # Dummy implementation of the paxmark function. On Linux, this is
+ # overwritten by paxctl's setup hook.
+ paxmark() { true; }
