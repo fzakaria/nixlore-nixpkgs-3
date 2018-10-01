@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode.cpptools: 0.17.6 -> 0.19.0
-Date: Mon, 01 Oct 2018 05:51:04 +0000
-Message-ID: <47573.merged.1538373064@nixpkgs.nixlore.dev>
-In-Reply-To: <47573@nixpkgs.nixlore.dev>
-References: <47573@nixpkgs.nixlore.dev>
+Subject: Re: Boot hangs with encrypted home and plasma
+Date: Mon, 01 Oct 2018 05:52:20 +0000
+Message-ID: <47577.c425796520@nixpkgs.nixlore.dev>
+In-Reply-To: <47577@nixpkgs.nixlore.dev>
+References: <47577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47573
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47577#issuecomment-425796520
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c95508641fe780efe41885366e03339b95d04fb.
+A side-effect of this is that ```nixos-rebuild test|switch``` will also prompt for the password to unlock the volume which is admittedly not critical - just annoying.
