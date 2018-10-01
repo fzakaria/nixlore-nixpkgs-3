@@ -1,40 +1,37 @@
-From: "Maximilian Bode" <maximilian.bode@tngtech.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-rotate-key: 1.0.0 -> 1.0.3
-Date: Mon, 01 Oct 2018 18:11:16 +0000
-Message-ID: <47607.patch.1cfe58e82278@nixpkgs.nixlore.dev>
-In-Reply-To: <47607@nixpkgs.nixlore.dev>
-References: <47607@nixpkgs.nixlore.dev>
+Subject: zoom-us: blank UI
+Date: Mon, 01 Oct 2018 18:12:19 +0000
+Message-ID: <47608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47607/commits/1cfe58e8227804b6a8ce35ec71cb6c350f88fa25
-X-GitHub-Login: mbode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47608
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/aws-rotate-key/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/tools/admin/aws-rotate-key/default.nix b/pkgs/tools/admin/aws-rotate-key/default.nix
-index cffb67e7d6ca..a8c00cf0eefa 100644
---- a/pkgs/tools/admin/aws-rotate-key/default.nix
-+++ b/pkgs/tools/admin/aws-rotate-key/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "aws-rotate-key-${version}";
--  version = "1.0.0";
-+  version = "1.0.3";
- 
-   goPackagePath = "github.com/Fullscreen/aws-rotate-key";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     rev = "v${version}";
-     owner = "Fullscreen";
-     repo = "aws-rotate-key";
--    sha256 = "13q7rns65cj8b4i0s75dbswijpra9z74b462zribwfjdm29by5k1";
-+    sha256 = "15na7flc0vp14amaq3116a5glqlb4ydvdlzv0q7mwl73pc38zxn3";
-   };
- 
-   goDeps = ./deps.nix;
+Since a recent update, `zoom-us` shows a blank UI.
+
+![screenshot from 2018-10-01 11-10-11](https://user-images.githubusercontent.com/129148/46307006-9f065e00-c56a-11e8-8587-1130a168d967.png)
+
+![screenshot from 2018-10-01 11-09-05](https://user-images.githubusercontent.com/129148/46307008-a2014e80-c56a-11e8-8545-2399993ea629.png)
+
+### Steps to reproduce
+
+Install `zoom-us` and launch it. Settings and other windows can be activated via the tray icon, but they are all blank.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.18.10, NixOS, 19.03pre153701.46651b82b87 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.2`
+ - channels(root): `"nixos-19.03pre153701.46651b82b87"`
+ - channels(tad): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/47608
