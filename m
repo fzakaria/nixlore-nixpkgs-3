@@ -1,31 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] alacritty: 2018-08-30 -> 0.2.0
-Date: Mon, 01 Oct 2018 11:15:32 +0000
-Message-ID: <47591.c425871425@nixpkgs.nixlore.dev>
+Date: Mon, 01 Oct 2018 11:15:38 +0000
+Message-ID: <47591.c425871444@nixpkgs.nixlore.dev>
 In-Reply-To: <47591@nixpkgs.nixlore.dev>
 References: <47591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47591#issuecomment-425871425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47591#issuecomment-425871444
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47591&attempt_id=af50804e-48cf-40bb-894d-0720d70a7db9)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47591&attempt_id=315aa0bb-0814-4a6c-8db8-84196c19b4f1)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: alacritty
+Attempted: alacritty
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+/nix/store/vl1sy5md36hmhwr4my6m7v7hjm1b2v3i-alacritty-unstable-0.2.0
 ```
