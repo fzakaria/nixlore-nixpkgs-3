@@ -1,15 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darwin: fix Libsystem compatibility for macOS 10.14
-Date: Thu, 27 Sep 2018 18:59:55 +0000
-Message-ID: <43140.c425206084@nixpkgs.nixlore.dev>
-In-Reply-To: <43140@nixpkgs.nixlore.dev>
-References: <43140@nixpkgs.nixlore.dev>
+Subject: Re: firejail --help doesn't work
+Date: Mon, 01 Oct 2018 09:56:07 +0000
+Message-ID: <43487.c425851882@nixpkgs.nixlore.dev>
+In-Reply-To: <43487@nixpkgs.nixlore.dev>
+References: <43487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43140#issuecomment-425206084
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43487#issuecomment-425851882
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar That's a little bit of a different issue that effects only things using darwin.Security. I think it might be time to just use the impure darwin.apple_sdk.frameworks.Security. It's unfortunate because it's using Apple-built stuff but I think it would lead to less issues like this.
+After running firejail as root once, the error changes to
+```$ firejail
+Error: cannot create /run/firejail/profile/26961
+```
+The `suid` bit is missing on `/run/current-system/sw/bin/firejail` and `/nix/store/.....firejail-0.9.54/bin/firejail`.
