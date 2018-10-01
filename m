@@ -1,15 +1,17 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: Fix letsencrypt test nginx servernames
-Date: Tue, 25 Sep 2018 06:43:26 +0000
-Message-ID: <37759.closed.1537857806@nixpkgs.nixlore.dev>
-In-Reply-To: <37759@nixpkgs.nixlore.dev>
-References: <37759@nixpkgs.nixlore.dev>
+Subject: Re: lesspipe: missing dependency on file
+Date: Mon, 01 Oct 2018 09:18:23 +0000
+Message-ID: <37709.c425841297@nixpkgs.nixlore.dev>
+In-Reply-To: <37709@nixpkgs.nixlore.dev>
+References: <37709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37759
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37709#issuecomment-425841297
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@snaar already fixed it in e0d5f644ac0b63570f5aa989072e71312cadbb5b
+
+Thanks!
