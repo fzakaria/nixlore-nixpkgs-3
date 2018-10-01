@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildRustPackage now installs binaries to bin and libraries to lib
-Date: Mon, 01 Oct 2018 23:36:27 +0000
-Message-ID: <47556.c426098502@nixpkgs.nixlore.dev>
-In-Reply-To: <47556@nixpkgs.nixlore.dev>
-References: <47556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] csv2svn: 2.4.0 -> 2.5.0
+Date: Mon, 01 Oct 2018 23:51:06 +0000
+Message-ID: <47635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47556#issuecomment-426098502
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47635
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47556&attempt_id=59250294-1777-4dba-abb3-3089680b4a6f)
+###### Motivation for this change
+update csv2svn to the latest version.
+use buildPythonApplication instead of manual setup.py call
 
-Attempted: fd
+###### Things done
 
-Partial log (click to expand)
-```
-post-installation fixup
-moving /nix/store/pbwwr1g1ic714jdpchsf3dyz5lb9hg5p-fd-7.1.0/man to /nix/store/pbwwr1g1ic714jdpchsf3dyz5lb9hg5p-fd-7.1.0/share/man
-shrinking RPATHs of ELF executables and libraries in /nix/store/pbwwr1g1ic714jdpchsf3dyz5lb9hg5p-fd-7.1.0
-shrinking /nix/store/pbwwr1g1ic714jdpchsf3dyz5lb9hg5p-fd-7.1.0/bin/fd
-gzipping man pages under /nix/store/pbwwr1g1ic714jdpchsf3dyz5lb9hg5p-fd-7.1.0/share/man/
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/pbwwr1g1ic714jdpchsf3dyz5lb9hg5p-fd-7.1.0/bin
-patching script interpreter paths in /nix/store/pbwwr1g1ic714jdpchsf3dyz5lb9hg5p-fd-7.1.0
-checking for references to /build in /nix/store/pbwwr1g1ic714jdpchsf3dyz5lb9hg5p-fd-7.1.0...
-/nix/store/pbwwr1g1ic714jdpchsf3dyz5lb9hg5p-fd-7.1.0
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47635
+base-commit: 2ada8f78d041fe958814f2c7b49e50eeacac0eb0
