@@ -1,15 +1,34 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: Use nix instead of nixUnstable
-Date: Mon, 01 Oct 2018 08:08:03 +0000
-Message-ID: <47582.c425822560@nixpkgs.nixlore.dev>
-In-Reply-To: <47582@nixpkgs.nixlore.dev>
-References: <47582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/nix-ssh-serve.nix: Use stable nix
+Date: Mon, 01 Oct 2018 08:14:03 +0000
+Message-ID: <47584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47582#issuecomment-425822560
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47584
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported in ff37ba70283d7a6222590171f52ac7e0a63a33ca
+###### Motivation for this change
+Stable Nix supports ssh-ng since 2.x.
+Should be backported to 18.09
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47584
+base-commit: 976edf17bc4e95fdf75cd9995f71229f85e912d3
