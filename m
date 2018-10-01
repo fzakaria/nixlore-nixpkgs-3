@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-rotate-key: 1.0.0 -> 1.0.3
-Date: Mon, 01 Oct 2018 19:48:27 +0000
-Message-ID: <47607.c426038860@nixpkgs.nixlore.dev>
-In-Reply-To: <47607@nixpkgs.nixlore.dev>
-References: <47607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obsidian icon and gtk theme updates
+Date: Mon, 01 Oct 2018 19:50:04 +0000
+Message-ID: <47616.merged.1538423404@nixpkgs.nixlore.dev>
+In-Reply-To: <47616@nixpkgs.nixlore.dev>
+References: <47616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47607#issuecomment-426038860
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47616
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please fix the package name in the commit message?
+Merged into master as 10a41bc1aff047df9da0991f67c7ada3b88e2f43.
