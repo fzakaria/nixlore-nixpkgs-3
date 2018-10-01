@@ -1,36 +1,41 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "Matthieu Coudron" <coudron@iij.ad.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] cargo-vendor-normalise: add a small install check
-Date: Mon, 01 Oct 2018 17:48:32 +0000
-Message-ID: <47604.patch.a3e1da17cb10@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] iproute: add $dev output (#46558)
+Date: Mon, 01 Oct 2018 17:48:33 +0000
+Message-ID: <47604.patch.d8b7ffc7efa6@nixpkgs.nixlore.dev>
 In-Reply-To: <47604@nixpkgs.nixlore.dev>
 References: <47604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47604/commits/a3e1da17cb10327f1045e22f49dba1f959ac769e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47604/commits/d8b7ffc7efa63d03eeaf3ee26555c75b14c43881
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+to provide the user API include/ that was previously dropped.
 ---
- pkgs/build-support/rust/fetchcargo.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/os-specific/linux/iproute/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/rust/fetchcargo.nix b/pkgs/build-support/rust/fetchcargo.nix
-index 1a40a362d9b5..eb51e5c4ff9a 100644
---- a/pkgs/build-support/rust/fetchcargo.nix
-+++ b/pkgs/build-support/rust/fetchcargo.nix
-@@ -4,6 +4,13 @@ let cargo-vendor-normalise = stdenv.mkDerivation {
-   src = ./cargo-vendor-normalise.py;
-   unpackPhase = ":";
-   installPhase = "install -D $src $out/bin/cargo-vendor-normalise";
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    # check that ./fetchcargo-default-config.toml is a fix point
-+    reference=${./fetchcargo-default-config.toml}
-+    < $reference $out/bin/cargo-vendor-normalise > test;
-+    cmp test $reference
-+  '';
-   buildInputs = [ (python3.withPackages(ps: [ ps.toml ])) ];
-   preferLocalBuild = true;
- };
+diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
+index 13135844aa7a..8f81ec4918ed 100644
+--- a/pkgs/os-specific/linux/iproute/default.nix
++++ b/pkgs/os-specific/linux/iproute/default.nix
+@@ -16,6 +16,8 @@ stdenv.mkDerivation rec {
+     substituteInPlace Makefile --replace " netem " " "
+   '';
+ 
++  outputs = [ "out" "dev"];
++
+   makeFlags = [
+     "DESTDIR="
+     "LIBDIR=$(out)/lib"
+@@ -23,7 +25,7 @@ stdenv.mkDerivation rec {
+     "MANDIR=$(out)/share/man"
+     "BASH_COMPDIR=$(out)/share/bash-completion/completions"
+     "DOCDIR=$(TMPDIR)/share/doc/${name}" # Don't install docs
+-    "HDRDIR=$(TMPDIR)/include/iproute2" # Don't install headers
++    "HDRDIR=$(dev)/include/iproute2"
+   ];
+ 
+   buildFlags = [
