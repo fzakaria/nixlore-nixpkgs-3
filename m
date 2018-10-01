@@ -1,27 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourcetrail: init at 2018.3.55
-Date: Mon, 01 Oct 2018 12:18:26 +0000
-Message-ID: <47594.rc221587345@nixpkgs.nixlore.dev>
-In-Reply-To: <47594.rc221583150@nixpkgs.nixlore.dev>
-References: <47594@nixpkgs.nixlore.dev> <47594.rc221583150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: 1.2018.10 -> 1.2018.11
+Date: Mon, 01 Oct 2018 12:24:52 +0000
+Message-ID: <47587.merged.1538396692@nixpkgs.nixlore.dev>
+In-Reply-To: <47587@nixpkgs.nixlore.dev>
+References: <47587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47594#discussion_r221587345
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47587
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/sourcetrail/default.nix b/pkgs/development/tools/sourcetrail/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +      patchelf --set-rpath "$out/opt/lib:${rpath}" "$l"
-> +    done
-> +
-> +    substituteInPlace \
-> +      $out/share/applications/sourcetrail.desktop \
-> +      --replace /usr/bin/ $out/bin/
-> +
-> +    # FIXME: not working
-
-Everything in the nix store is always read only.
+Merged into master as ae2bb82a8d3e6b33d37cf1eb41bbcfdf6e0fec71.
