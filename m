@@ -1,31 +1,15 @@
-From: "Matt Votava" <mvnetbiz@gmail.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Don't need to disable check anymore
-Date: Mon, 01 Oct 2018 13:46:37 +0000
-Message-ID: <47597.patch.4237e140f626@nixpkgs.nixlore.dev>
-In-Reply-To: <47597@nixpkgs.nixlore.dev>
-References: <47597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mint: 0.2.1 -> 0.3.1
+Date: Mon, 01 Oct 2018 14:07:55 +0000
+Message-ID: <47586.c425921153@nixpkgs.nixlore.dev>
+In-Reply-To: <47586@nixpkgs.nixlore.dev>
+References: <47586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47597/commits/4237e140f626d8cd87110925794b3df6e873ba16
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47586#issuecomment-425921153
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ckb/default.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/ckb/default.nix b/pkgs/tools/misc/ckb/default.nix
-index c2a961d9ed5d..8bad7588179d 100644
---- a/pkgs/tools/misc/ckb/default.nix
-+++ b/pkgs/tools/misc/ckb/default.nix
-@@ -48,8 +48,6 @@ stdenv.mkDerivation rec {
- 
-   ];
- 
--  doCheck = false;
--
-   meta = with stdenv.lib; {
-     description = "Driver and configuration tool for Corsair keyboards and mice";
-     homepage = https://github.com/ckb-next/ckb-next;
+I would love to compile mint using `crystal build --static` to reduce closure size, but can't get it to build :(
