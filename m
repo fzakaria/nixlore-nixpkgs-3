@@ -1,15 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "graham-at-target" <graham-at-target@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.django-raster: Improve django version support
-Date: Mon, 01 Oct 2018 16:20:12 +0000
-Message-ID: <47484.c425969672@nixpkgs.nixlore.dev>
-In-Reply-To: <47484@nixpkgs.nixlore.dev>
-References: <47484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Multi-Layered Docker Images
+Date: Mon, 01 Oct 2018 16:28:00 +0000
+Message-ID: <47411.c425972450@nixpkgs.nixlore.dev>
+In-Reply-To: <47411@nixpkgs.nixlore.dev>
+References: <47411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47484#issuecomment-425969672
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47411#issuecomment-425972450
+X-GitHub-Login: graham-at-target
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xeji I have updated to throw an exception with a proper error message if django is too old.
+Indeed, a hard limit at 125: https://github.com/moby/moby/blob/b3e9f7b13b0f0c414fa6253e1f17a86b2cff68b5/layer/layer_store.go#L23-L26 it looks like your code there uses IFD. is that right?
