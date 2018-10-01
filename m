@@ -1,30 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildRustPackage now installs binaries to bin and libraries to lib
-Date: Mon, 01 Oct 2018 06:57:59 +0000
-Message-ID: <47556.rc221508199@nixpkgs.nixlore.dev>
-In-Reply-To: <47556.patch.541475ff7cd0@nixpkgs.nixlore.dev>
-References: <47556@nixpkgs.nixlore.dev> <47556.patch.541475ff7cd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dockerTools: Use nix instead of nixUnstable
+Date: Mon, 01 Oct 2018 07:54:34 +0000
+Message-ID: <47582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47556#discussion_r221508199
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47582
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-> @@ -94,7 +94,9 @@ in stdenv.mkDerivation (args // {
->    installPhase = args.installPhase or ''
->      runHook preInstall
->      mkdir -p $out/bin
-> -    find target/release -maxdepth 1 -executable -type f -exec cp "{}" $out/bin \;
-> +    mkdir -p $out/lib
-> +    find target/release -maxdepth 1 -type f -executable ! \( -name "*.so.*" -o -name "*.so" -o -name "*.a" -o -name "*.dylib" \) | xargs -r -n 1 cp -t $out/bin
-> +    find target/release -maxdepth 1 -name "*.so.*" -o -name "*.so" -o -name "*.a" -o -name "*.dylib" | xargs -r -n 1 cp -t $out/lib
->      runHook postInstall
+###### Motivation for this change
+I believe the usage of `nixUnstable` is an oversight since the original 2.x bump.
+This should probably be backported to 18.09
 
-```
-rmdir $out/lib 2>/dev/null || true
-```
+###### Things done
 
-would remove empty lib directories again.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47582
+base-commit: 56b4db9710ffddfe6efcf4c153123725e0f2aa2c
