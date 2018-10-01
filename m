@@ -1,32 +1,31 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvtop: use version-independent libnvidia-ml.so symlink
-Date: Mon, 01 Oct 2018 22:02:49 +0000
-Message-ID: <47629.patch.b0cf699f057a@nixpkgs.nixlore.dev>
-In-Reply-To: <47629@nixpkgs.nixlore.dev>
-References: <47629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: Add hardened test kernel
+Date: Mon, 01 Oct 2018 22:05:16 +0000
+Message-ID: <47570.c426079887@nixpkgs.nixlore.dev>
+In-Reply-To: <47570@nixpkgs.nixlore.dev>
+References: <47570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47629/commits/b0cf699f057aa11fc0038c308dee853da9372339
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47570#issuecomment-426079887
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 781206217e7ebf46a6b98b1a229022e34ec3b0cf)
----
- pkgs/tools/system/nvtop/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47570&attempt_id=ea4fe20f-71af-4023-983c-c84d58891daf)
 
-diff --git a/pkgs/tools/system/nvtop/default.nix b/pkgs/tools/system/nvtop/default.nix
-index 054de73c080f..0b4a33e43853 100644
---- a/pkgs/tools/system/nvtop/default.nix
-+++ b/pkgs/tools/system/nvtop/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [
-     "-DNVML_INCLUDE_DIRS=${cudatoolkit}/include"
--    "-DNVML_LIBRARIES=${nvidia_x11}/lib/libnvidia-ml.so.390.67"
-+    "-DNVML_LIBRARIES=${nvidia_x11}/lib/libnvidia-ml.so"
-     "-DCMAKE_BUILD_TYPE=Release"
-   ];
- 
+Attempted: linux_testing_hardened
+
+Partial log (click to expand)
+```
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+cannot find section .dynamic
+/nix/store/ggxphdkq3xx32586w7k7nlylvvl4zzgk-linux-4.19-rc6
+```
