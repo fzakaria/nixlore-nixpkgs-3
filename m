@@ -1,42 +1,42 @@
 From: "John Ericson" <Ericson2314@Yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ghcHEAD: Force INTEGER_LIBRARY like the other GHCs
-Date: Mon, 01 Oct 2018 20:55:26 +0000
-Message-ID: <47626.patch.d4b5df711a08@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ghcHEAD: Copy android hack that other GHCs have
+Date: Mon, 01 Oct 2018 20:55:27 +0000
+Message-ID: <47626.patch.cb442d93459a@nixpkgs.nixlore.dev>
 In-Reply-To: <47626@nixpkgs.nixlore.dev>
 References: <47626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47626/commits/d4b5df711a08f773755b575849b26b562045a9cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47626/commits/cb442d93459a16812fd2ae5d3598223ca799a198
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We really need to abstract to avoid these copy-paste errors.
+Not sure why this one doesn't
 ---
- pkgs/development/compilers/ghc/head.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/ghc/head.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index af5efbd7df8c..dcb1aabaf09a 100644
+index dcb1aabaf09a..1339edf0afd0 100644
 --- a/pkgs/development/compilers/ghc/head.nix
 +++ b/pkgs/development/compilers/ghc/head.nix
-@@ -32,6 +32,8 @@
-   ghcFlavour ? stdenv.lib.optionalString (stdenv.targetPlatform != stdenv.hostPlatform) "perf-cross"
- }:
+@@ -78,7 +78,7 @@ let
+   targetCC = builtins.head toolsForTarget;
  
-+assert !enableIntegerSimple -> gmp != null;
-+
- let
-   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (rec {
+   inherit version;
+   inherit (src) rev;
+   name = "${targetPrefix}ghc-${version}";
+@@ -207,4 +207,8 @@ stdenv.mkDerivation rec {
+     inherit (ghc.meta) license platforms;
+   };
  
-@@ -48,8 +50,7 @@ let
-     include mk/flavours/\$(BuildFlavour).mk
-     endif
-     DYNAMIC_GHC_PROGRAMS = ${if enableShared then "YES" else "NO"}
--  '' + stdenv.lib.optionalString enableIntegerSimple ''
--    INTEGER_LIBRARY = integer-simple
-+    INTEGER_LIBRARY = ${if enableIntegerSimple then "integer-simple" else "integer-gmp"}
-   '' + stdenv.lib.optionalString (targetPlatform != hostPlatform) ''
-     Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
-     CrossCompilePrefix = ${targetPrefix}
+-}
++} // stdenv.lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
++  dontStrip = true;
++  dontPatchELF = true;
++  noAuditTmpdir = true;
++})
