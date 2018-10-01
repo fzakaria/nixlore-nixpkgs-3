@@ -1,48 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tetra-gtk-theme: simplify a bit
-Date: Mon, 01 Oct 2018 19:04:33 +0000
-Message-ID: <47617.patch.894872c96ab4@nixpkgs.nixlore.dev>
-In-Reply-To: <47617@nixpkgs.nixlore.dev>
-References: <47617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adapta-gtk-theme: 3.94.0.132 -> 3.95.0.1
+Date: Mon, 01 Oct 2018 19:05:27 +0000
+Message-ID: <47610.c426025570@nixpkgs.nixlore.dev>
+In-Reply-To: <47610@nixpkgs.nixlore.dev>
+References: <47610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47617/commits/894872c96ab4e800b538ba28a19826908a4912dd
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47610#issuecomment-426025570
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/themes/tetra/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47610&attempt_id=ec4a8d34-2c31-4534-8b3c-0fdb6de293ca)
 
-diff --git a/pkgs/misc/themes/tetra/default.nix b/pkgs/misc/themes/tetra/default.nix
-index f899ddd8717d..079cf19440bb 100644
---- a/pkgs/misc/themes/tetra/default.nix
-+++ b/pkgs/misc/themes/tetra/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, gtk3, sassc, optipng, inkscape, which }:
-+{ stdenv, fetchFromGitHub, gtk3, sassc }:
- 
- let
-   pname = "tetra-gtk-theme";
-@@ -20,14 +20,15 @@ stdenv.mkDerivation rec {
-     export HOME="$NIX_BUILD_ROOT"
-   '';
- 
--  nativeBuildInputs = [ sassc optipng inkscape which ];
-+  nativeBuildInputs = [ sassc ];
-   buildInputs = [ gtk3 ];
- 
-   postPatch = "patchShebangs .";
- 
--  buildPhase = "./render-assets.sh";
--
--  installPhase = "./install.sh -d $out";
-+  installPhase = ''
-+    mkdir -p $out/share/themes
-+    ./install.sh -d $out/share/themes
-+  '';
- 
-   meta = with stdenv.lib; {
-     description = "Adwaita-based gtk+ theme with design influence from elementary OS and Vertex gtk+ theme.";
+Attempted: adapta-gtk-theme
+
+Partial log (click to expand)
+```
+make[3]: Leaving directory '/build/source'
+make[2]: Leaving directory '/build/source'
+make[1]: Leaving directory '/build/source'
+glibPreFixupPhase
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/zam6apa8xmx6f5h0zryihlmm0nb3x8ca-adapta-gtk-theme-3.95.0.1
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/zam6apa8xmx6f5h0zryihlmm0nb3x8ca-adapta-gtk-theme-3.95.0.1
+checking for references to /build in /nix/store/zam6apa8xmx6f5h0zryihlmm0nb3x8ca-adapta-gtk-theme-3.95.0.1...
+```
