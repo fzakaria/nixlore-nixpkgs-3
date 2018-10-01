@@ -1,15 +1,22 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "siers" <siers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wine: 3.0.2 -> 3.0.3, 3.17 -> 3.18
-Date: Mon, 01 Oct 2018 09:20:25 +0000
-Message-ID: <46738.c425841876@nixpkgs.nixlore.dev>
-In-Reply-To: <46738@nixpkgs.nixlore.dev>
-References: <46738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] link-grammar: init at 5.5.0
+Date: Mon, 01 Oct 2018 10:12:02 +0000
+Message-ID: <46863.rc221556759@nixpkgs.nixlore.dev>
+In-Reply-To: <46863.rc221417159@nixpkgs.nixlore.dev>
+References: <46863@nixpkgs.nixlore.dev> <46863.rc221417159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46738#issuecomment-425841876
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46863#discussion_r221556759
+X-GitHub-Login: siers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wine 3.17 staging built fine and runs on my laptop
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1421,6 +1421,8 @@ with pkgs;
+>  
+>    libxnd = callPackage ../development/libraries/libxnd { };
+>  
+> +  link-grammar = callPackages ../tools/text/link-grammar { };
+
+true, fixed
