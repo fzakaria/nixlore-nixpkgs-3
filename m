@@ -1,15 +1,22 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snipes: init at 20180930
-Date: Mon, 01 Oct 2018 02:26:43 +0000
-Message-ID: <47551.merged.1538360803@nixpkgs.nixlore.dev>
-In-Reply-To: <47551@nixpkgs.nixlore.dev>
-References: <47551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] light: 1.1.2 -> 1.2, use new udev support instead of setuid wrapper.
+Date: Mon, 01 Oct 2018 02:33:16 +0000
+Message-ID: <47554.c425774753@nixpkgs.nixlore.dev>
+In-Reply-To: <47554@nixpkgs.nixlore.dev>
+References: <47554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47551
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47554#issuecomment-425774753
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8e758a46536c8620df8c3edee2f99b52008ed1d.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47554&attempt_id=2b4ccd74-43be-430e-8f31-0342edced784)
+
+Attempted: light
+
+Partial log (click to expand)
+```
+/nix/store/dkcqb8rsxi7h2hv4biw193dhqqs02k2g-light-1.2
+```
