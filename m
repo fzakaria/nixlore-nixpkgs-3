@@ -1,39 +1,27 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "mbode" <mbode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elementary-xfce-icon-theme: 0.13 -> 0.13.1
-Date: Mon, 01 Oct 2018 18:58:49 +0000
-Message-ID: <47614.patch.66183c769ad4@nixpkgs.nixlore.dev>
-In-Reply-To: <47614@nixpkgs.nixlore.dev>
-References: <47614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-rotate-key: 1.0.0 -> 1.0.3
+Date: Mon, 01 Oct 2018 18:59:11 +0000
+Message-ID: <47607.rc221719849@nixpkgs.nixlore.dev>
+In-Reply-To: <47607.rc221710266@nixpkgs.nixlore.dev>
+References: <47607@nixpkgs.nixlore.dev> <47607.rc221710266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47614/commits/66183c769ad412dc9b0e33d2ec923f1fd18f70fd
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47607#discussion_r221719849
+X-GitHub-Login: mbode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 24d8eb1cfdddeffb1c512f40fe9f19881bd8dfd3)
----
- pkgs/data/icons/elementary-xfce-icon-theme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/admin/aws-rotate-key/default.nix b/pkgs/tools/admin/aws-rotate-key/default.nix
+> @@ -2,15 +2,15 @@
+> [...]
+>    goPackagePath = "github.com/Fullscreen/aws-rotate-key";
+>  
+>    src = fetchFromGitHub {
+>      rev = "v${version}";
+>      owner = "Fullscreen";
+>      repo = "aws-rotate-key";
+> -    sha256 = "13q7rns65cj8b4i0s75dbswijpra9z74b462zribwfjdm29by5k1";
+> +    sha256 = "0pcdnp1i88wxbxjj9cwpxasa785wc1nd6iy54sb12i95alxc4r3ml";
 
-diff --git a/pkgs/data/icons/elementary-xfce-icon-theme/default.nix b/pkgs/data/icons/elementary-xfce-icon-theme/default.nix
-index c457a8c69ec8..d4a15a105cd3 100644
---- a/pkgs/data/icons/elementary-xfce-icon-theme/default.nix
-+++ b/pkgs/data/icons/elementary-xfce-icon-theme/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "elementary-xfce-icon-theme-${version}";
--  version = "0.13";
-+  version = "0.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "shimmerproject";
-     repo = "elementary-xfce";
-     rev = "v${version}";
--    sha256 = "01hlpw4vh4kgyghki01jp0snbn0g79mys28fb1m993mivnlzmn75";
-+    sha256 = "16msdrazhbv80cvh5ffvgj13xmkpf87r7mq6xz071fza6nv7g0jn";
-   };
- 
-   nativeBuildInputs = [ pkgconfig gdk_pixbuf librsvg optipng gtk3 hicolor-icon-theme ];
+whoops, sorry about that!
