@@ -1,37 +1,34 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: use default patchelf, "fixes" nacl_helper crashing.
-Date: Mon, 01 Oct 2018 18:54:52 +0000
-Message-ID: <47612.patch.e7345efa6a63@nixpkgs.nixlore.dev>
-In-Reply-To: <47612@nixpkgs.nixlore.dev>
-References: <47612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitcoin: 0.16.3 -> 0.17.0
+Date: Mon, 01 Oct 2018 18:57:46 +0000
+Message-ID: <47613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47612/commits/e7345efa6a63b3ad1610fbef28657945f8bc9266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47613
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what the problem is, precisely, but even so
-this was preventing use of things like cast'ing--
-not that I'm entirely clear on what that would be the case either :/.
+https://github.com/bitcoin/bitcoin/releases/tag/v0.17.0
 
-Err on caution and let's go back to what the situation was before
-and fix it properly when we better understand the issue.
+I've built/tested this (and a few rc's leading to it) on a branch that's
+pretty much master with a few changes I don't expect to be relevant but
+ust FYI :).
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e4177bce4d22..9c1c2238596b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16895,7 +16895,7 @@ with pkgs;
- 
-   googleearth = callPackage ../applications/misc/googleearth { };
- 
--  google-chrome = callPackage ../applications/networking/browsers/google-chrome { gconf = gnome2.GConf; patchelf = patchelfUnstable; };
-+  google-chrome = callPackage ../applications/networking/browsers/google-chrome { gconf = gnome2.GConf; };
- 
-   google-chrome-beta = google-chrome.override { chromium = chromiumBeta; channel = "beta"; };
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47613
+base-commit: 4652b54f380630037a5a32efd448515928024540
