@@ -1,26 +1,35 @@
-From: "et4te" <et4te@users.noreply.github.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildRustPackage now installs binaries to bin and libraries to lib
-Date: Mon, 01 Oct 2018 13:35:44 +0000
-Message-ID: <47556.rc221610461@nixpkgs.nixlore.dev>
-In-Reply-To: <47556.rc221599181@nixpkgs.nixlore.dev>
-References: <47556@nixpkgs.nixlore.dev> <47556.rc221599181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ckb-next: from 0.2.9 0 -> 0.3.1
+Date: Mon, 01 Oct 2018 13:46:34 +0000
+Message-ID: <47597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47556#discussion_r221610461
-X-GitHub-Login: et4te
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47597
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-> @@ -93,8 +93,11 @@ in stdenv.mkDerivation (args // {
->  
->    installPhase = args.installPhase or ''
->      runHook preInstall
-> -    mkdir -p $out/bin
-> -    find target/release -maxdepth 1 -executable -type f -exec cp "{}" $out/bin \;
-> +    mkdir -p $out/bin $out/lib
-> +    find target/release -maxdepth 1 -type f -executable ! \( -regex ".*.\(so.[0-9]\|so\|a\|dylib\)" \) -print0 | xargs -r -0 cp -t $out/bin
-> +    find target/release -maxdepth 1 -regex ".*.\(so.[0-9]\|so\|a\|dylib\)" -print0 | xargs -r -0 cp -t $out/lib
+Update to new release. Changed to cmake. Added udev rules for
+/dev/input/by-id/ to give keyboard consistent name (for VM input, etc.)
 
-I changed it to `[0-9.]+` since the escape char breaks it. According to `man` `find` matches on the whole path.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47597
+base-commit: 62bf19d2fcd1ebd7de0381f95c17bcc802b08483
