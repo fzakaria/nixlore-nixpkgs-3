@@ -1,15 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib: Fix #30902
-Date: Wed, 26 Sep 2018 13:44:47 +0000
-Message-ID: <34444.c424720534@nixpkgs.nixlore.dev>
-In-Reply-To: <34444@nixpkgs.nixlore.dev>
-References: <34444@nixpkgs.nixlore.dev>
+Subject: Re: Terminal broken under NixOS-17.09.2826.5141f28405e
+Date: Mon, 01 Oct 2018 16:07:13 +0000
+Message-ID: <34364.c425964860@nixpkgs.nixlore.dev>
+In-Reply-To: <34364@nixpkgs.nixlore.dev>
+References: <34364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34444#issuecomment-424720534
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34364#issuecomment-425964860
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah. The new ones are https://github.com/NixOS/nixpkgs/blob/master/lib/systems/for-meta.nix made from https://github.com/NixOS/nixpkgs/blob/master/lib/systems/inspect.nix . There's still no negation but if you combine the x86 pattern with all the unix ones, you can get `isx86 && isUnix`.
+Does this issue still exist in 18.09 ?  The nix issue ^^  was fixed. 
+Maybe this can be closed.
