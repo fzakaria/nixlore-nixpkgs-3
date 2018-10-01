@@ -1,30 +1,26 @@
-From: "wykurz" <wykurz@users.noreply.github.com>
+From: "et4te" <et4te@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty: 2018-08-30 -> 2018-09-29
-Date: Mon, 01 Oct 2018 13:11:33 +0000
-Message-ID: <47579.c425901974@nixpkgs.nixlore.dev>
-In-Reply-To: <47579@nixpkgs.nixlore.dev>
-References: <47579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildRustPackage now installs binaries to bin and libraries to lib
+Date: Mon, 01 Oct 2018 13:35:44 +0000
+Message-ID: <47556.rc221610461@nixpkgs.nixlore.dev>
+In-Reply-To: <47556.rc221599181@nixpkgs.nixlore.dev>
+References: <47556@nixpkgs.nixlore.dev> <47556.rc221599181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47579#issuecomment-425901974
-X-GitHub-Login: wykurz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47556#discussion_r221610461
+X-GitHub-Login: et4te
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I appreciate your offer but no need since my branch will not be
-used. Feel free to close this PR (or I can do it later tonight).
+> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+> @@ -93,8 +93,11 @@ in stdenv.mkDerivation (args // {
+>  
+>    installPhase = args.installPhase or ''
+>      runHook preInstall
+> -    mkdir -p $out/bin
+> -    find target/release -maxdepth 1 -executable -type f -exec cp "{}" $out/bin \;
+> +    mkdir -p $out/bin $out/lib
+> +    find target/release -maxdepth 1 -type f -executable ! \( -regex ".*.\(so.[0-9]\|so\|a\|dylib\)" \) -print0 | xargs -r -0 cp -t $out/bin
+> +    find target/release -maxdepth 1 -regex ".*.\(so.[0-9]\|so\|a\|dylib\)" -print0 | xargs -r -0 cp -t $out/lib
 
-On Mon, Oct 1, 2018, 7:02 AM Jörg Thalheim <notifications@github.com> wrote:
-
-> The other pull request is merged. You can add yourself as maintainer if
-> you want.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/47579#issuecomment-425868405>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AAdgiejGySx9oM_30yJh0B4vAnGHud2Kks5ugfY_gaJpZM4XBW9J>
-> .
->
+I changed it to `[0-9.]+` since the escape char breaks it. According to `man` `find` matches on the whole path.
