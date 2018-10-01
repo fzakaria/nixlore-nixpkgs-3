@@ -1,38 +1,30 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] obsidian2: 2.5 -> 2.6
-Date: Mon, 01 Oct 2018 19:02:15 +0000
-Message-ID: <47616.patch.619d66feb068@nixpkgs.nixlore.dev>
-In-Reply-To: <47616@nixpkgs.nixlore.dev>
-References: <47616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tetra-gtk-theme: init at 1.6
+Date: Mon, 01 Oct 2018 19:04:31 +0000
+Message-ID: <47617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47616/commits/619d66feb0689773a8fae42299663abddd421421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47617
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/themes/obsidian2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Looked like I might want it, thought others might find it interesting as well.
 
-diff --git a/pkgs/misc/themes/obsidian2/default.nix b/pkgs/misc/themes/obsidian2/default.nix
-index 41f29f34be88..d5de3bc43edf 100644
---- a/pkgs/misc/themes/obsidian2/default.nix
-+++ b/pkgs/misc/themes/obsidian2/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "theme-obsidian2-${version}";
--  version = "2.5";
-+  version = "2.6";
- 
-   src = fetchFromGitHub {
-     owner = "madmaxms";
-     repo = "theme-obsidian-2";
-     rev = "v${version}";
--    sha256 = "12jya1gzmhpfh602vbf51vi69fmis7sanvx278h3skm03a7civlv";
-+    sha256 = "1bb629y11j79h0rxi36iszki6m6l59iwlcraygr472gf44a2xp11";
-   };
- 
-   propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47617
+base-commit: 4652b54f380630037a5a32efd448515928024540
