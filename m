@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: move configuration to condigDir
-Date: Mon, 01 Oct 2018 09:10:02 +0000
-Message-ID: <47526.c425839043@nixpkgs.nixlore.dev>
-In-Reply-To: <47526@nixpkgs.nixlore.dev>
-References: <47526@nixpkgs.nixlore.dev>
+Subject: Re: git Annex has hash mismatch
+Date: Mon, 01 Oct 2018 09:21:43 +0000
+Message-ID: <47477.c425842218@nixpkgs.nixlore.dev>
+In-Reply-To: <47477@nixpkgs.nixlore.dev>
+References: <47477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47526#issuecomment-425839043
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47477#issuecomment-425842218
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor done. Thank you.
+Fixed in d994f1cfd4d9e04fc45e40f911b1d72b786d5d03.
