@@ -1,24 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ghc: Misc cross fixes
-Date: Mon, 01 Oct 2018 23:20:49 +0000
-Message-ID: <47626.rc221786389@nixpkgs.nixlore.dev>
-In-Reply-To: <47626.rc221754574@nixpkgs.nixlore.dev>
-References: <47626@nixpkgs.nixlore.dev> <47626.rc221754574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildRustPackage now installs binaries to bin and libraries to lib
+Date: Mon, 01 Oct 2018 23:20:56 +0000
+Message-ID: <47556.c426095805@nixpkgs.nixlore.dev>
+In-Reply-To: <47556@nixpkgs.nixlore.dev>
+References: <47556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47626#discussion_r221786389
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47556#issuecomment-426095805
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/8.2.2.nix b/pkgs/development/compilers/ghc/8.2.2.nix
-> @@ -239,4 +239,8 @@ stdenv.mkDerivation rec {
->      inherit (ghc.meta) license platforms;
->    };
->  
-> -}
-> +} // stdenv.lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
-> +  dontStrip = true;
-
-No idea what the don't patchelf side of it about. I could try removing that across the board *after* reunification. :)
+Please change this pull request to the staging branch (since it rebuilds quite a lot).
+This will also require a local rebase + force push usually.
+Alternatively you can use `git cherry-pick` on the checked out staging branch.
