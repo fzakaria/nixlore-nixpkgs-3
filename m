@@ -1,28 +1,22 @@
-From: "ali-abrar" <ali-abrar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] init androidenv.buildGradleApp
-Date: Sat, 29 Sep 2018 18:46:26 +0000
-Message-ID: <41855.c425667242@nixpkgs.nixlore.dev>
-In-Reply-To: <41855@nixpkgs.nixlore.dev>
-References: <41855@nixpkgs.nixlore.dev>
+Subject: Re: GNOME keeps suspending on unstable
+Date: Mon, 01 Oct 2018 13:02:38 +0000
+Message-ID: <42053.c425899376@nixpkgs.nixlore.dev>
+In-Reply-To: <42053@nixpkgs.nixlore.dev>
+References: <42053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41855#issuecomment-425667242
-X-GitHub-Login: ali-abrar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42053#issuecomment-425899376
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might be helpful: https://github.com/obsidiansystems/haven
+@jtojnar, I added these lines to my `configuration.nix`, but they made no difference. The outcome is the same: my desktop suspends after ~20 minutes when no user is logged in.
 
-On Fri, 28 Sep 2018 22:13:42 -0700
-Ding Xiang Fei <notifications@github.com> wrote:
+Also, I'm getting errors running `dconf` after these changes are applied:
 
-> This PR does not have any tests to demonstrate the usability of the function "buildGradleApps". Shall we add some tests for it?
->
-> --
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/41855#issuecomment-425616806
-
---
-Ali Abrar <aliabrar@gmail.com>
+~~~
+# dconf list /
+(dconf:7808): dconf-WARNING **: 15:00:28.249: unable to open file '/etc/dconf/db/local': Failed to open file “/etc/dconf/db/local”: open() failed: No such file or directory; expect degraded performance
+~~~
