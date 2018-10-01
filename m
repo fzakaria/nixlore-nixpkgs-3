@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gen-oath-safe: 2017-06-30 -> 0.11.0
-Date: Mon, 01 Oct 2018 23:07:35 +0000
-Message-ID: <47633.c426093311@nixpkgs.nixlore.dev>
-In-Reply-To: <47633@nixpkgs.nixlore.dev>
-References: <47633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcanberra: fix darwin build
+Date: Mon, 01 Oct 2018 23:14:17 +0000
+Message-ID: <47634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47633#issuecomment-426093311
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47634
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47633&attempt_id=b8cfc041-4593-46ba-80ab-4336d85502fb)
+###### Motivation for this change
+This should fix the darwin build of libcanberra. Please backport to 18.09. (#45961)
 
-Attempted: gen-oath-safe
+###### Things done
 
-Partial log (click to expand)
-```
-building
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/yf58ii4i9brfk28qri3nv4gi4pskj2p0-gen-oath-safe-0.11.0
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/yf58ii4i9brfk28qri3nv4gi4pskj2p0-gen-oath-safe-0.11.0/bin
-patching script interpreter paths in /nix/store/yf58ii4i9brfk28qri3nv4gi4pskj2p0-gen-oath-safe-0.11.0
-/nix/store/yf58ii4i9brfk28qri3nv4gi4pskj2p0-gen-oath-safe-0.11.0/bin/.gen-oath-safe-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/yf58ii4i9brfk28qri3nv4gi4pskj2p0-gen-oath-safe-0.11.0...
-/nix/store/yf58ii4i9brfk28qri3nv4gi4pskj2p0-gen-oath-safe-0.11.0
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47634
+base-commit: 2ada8f78d041fe958814f2c7b49e50eeacac0eb0
