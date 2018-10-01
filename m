@@ -1,36 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pasystray: 0.6.0 -> 0.7.0
-Date: Mon, 01 Oct 2018 19:07:19 +0000
-Message-ID: <47618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pasystray: 0.6.0 -> 0.7.0
+Date: Mon, 01 Oct 2018 19:07:20 +0000
+Message-ID: <47618.patch.176b0b43755f@nixpkgs.nixlore.dev>
+In-Reply-To: <47618@nixpkgs.nixlore.dev>
+References: <47618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47618/commits/176b0b43755f52449b477f0d9579fc7c33d7de59
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/christophgysin/pasystray/releases/tag/pasystray-0.7.0
-
-Release notes say this updates pasystray to 0.7.0.
-
-I would hope so! :D
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/audio/pasystray/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Running it right now, all day! :)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47618
-base-commit: 4652b54f380630037a5a32efd448515928024540
+diff --git a/pkgs/tools/audio/pasystray/default.nix b/pkgs/tools/audio/pasystray/default.nix
+index 8fe6feaee0a6..57896fd7f637 100644
+--- a/pkgs/tools/audio/pasystray/default.nix
++++ b/pkgs/tools/audio/pasystray/default.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "pasystray-${version}";
+-  version = "0.6.0";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "christophgysin";
+     repo = "pasystray";
+     rev = name;
+-    sha256 = "0k13s7pmz5ks3kli8pwhzd47hcjwv46gd2fgk7i4fbkfwf3z279h";
++    sha256 = "0cc9hjyw4gr4ip4lw74pzb1l9sxs3ffhf0xn0m1fhmyfbjyixwkh";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
