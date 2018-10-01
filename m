@@ -1,34 +1,40 @@
-From: "tkerber" <tkerber@users.noreply.github.com>
+From: "Thomas Kerber" <t.kerber@ed.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fira-code: 1.205 -> 1.206
-Date: Mon, 01 Oct 2018 14:21:36 +0000
-Message-ID: <47598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fira-code: 1.205 -> 1.206
+Date: Mon, 01 Oct 2018 14:21:37 +0000
+Message-ID: <47598.patch.006c4fe2ae08@nixpkgs.nixlore.dev>
+In-Reply-To: <47598@nixpkgs.nixlore.dev>
+References: <47598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47598/commits/006c4fe2ae08ad5ebd3e1b2104a267907f13d288
 X-GitHub-Login: tkerber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump; added ligatures.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/fira-code/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47598
-base-commit: ae2bb82a8d3e6b33d37cf1eb41bbcfdf6e0fec71
+diff --git a/pkgs/data/fonts/fira-code/default.nix b/pkgs/data/fonts/fira-code/default.nix
+index 191e52c427a7..b0b58b0ebfcc 100644
+--- a/pkgs/data/fonts/fira-code/default.nix
++++ b/pkgs/data/fonts/fira-code/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchzip }:
+ 
+ let
+-  version = "1.205";
++  version = "1.206";
+ in fetchzip {
+   name = "fira-code-${version}";
+ 
+@@ -12,7 +12,7 @@ in fetchzip {
+     unzip -j $downloadedFile \*.otf -d $out/share/fonts/opentype
+   '';
+ 
+-  sha256 = "0h8b89d1n3y56k7x9zrwm9fic09ccg1mc7g1258g152m5g6z6zms";
++  sha256 = "0074d8q4m802f5yms8yxdx4rdz5xnpgv1w5hs330zg2p9ksicgzy";
+ 
+   meta = with stdenv.lib; {
+     homepage = https://github.com/tonsky/FiraCode;
