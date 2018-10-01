@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] NixOS/zabbix-{server,agent}: 1.8 -> 3.4 wip
-Date: Thu, 27 Sep 2018 14:29:14 +0000
-Message-ID: <31123.c425114189@nixpkgs.nixlore.dev>
-In-Reply-To: <31123@nixpkgs.nixlore.dev>
-References: <31123@nixpkgs.nixlore.dev>
+Subject: Re: xkbvalidate does not consult the services.xserver.xkbDir option
+Date: Mon, 01 Oct 2018 12:50:45 +0000
+Message-ID: <31138.c425895482@nixpkgs.nixlore.dev>
+In-Reply-To: <31138@nixpkgs.nixlore.dev>
+References: <31138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/31123#issuecomment-425114189
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31138#issuecomment-425895482
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adamtulinius Only supporting the newest is, at it stands, way more reasonable than having every version be unsupported, so please don't let that perceived requirement hold you back. :)
+There is now an updated version of the post. See http://stesie.github.io/2018/09/nixos-custom-keyboard-layout-revisited
