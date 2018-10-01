@@ -1,94 +1,48 @@
-From: "Dan Peebles" <pumpkin@me.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] top-level/release.nix: add patchShebangs test
-Date: Mon, 01 Oct 2018 17:48:44 +0000
-Message-ID: <47604.patch.88a969d1b764@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] stdenv: add shell to HOST_PATH for backwards compatibility
+Date: Mon, 01 Oct 2018 17:48:45 +0000
+Message-ID: <47604.patch.a4630c65caf8@nixpkgs.nixlore.dev>
 In-Reply-To: <47604@nixpkgs.nixlore.dev>
 References: <47604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47604/commits/88a969d1b764968de26ad93f140cd6f35c9e90db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47604/commits/a4630c65caf8a239b9ba5c013466d485c4fd7fde
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is currently failing but nobody noticed!
+To avoid breaking things, we need to make sure SHELL goes into
+HOST_PATH. This reflects my changes to patch-shebangs to make it cross
+compilation ready. When a script is patched from the Nix store it now
+looks to HOST_PATH to get the targeted machine’s executables.
+Unfortunately, this only works in native builds.
 ---
- pkgs/test/default.nix                |  2 ++
- pkgs/test/patch-shebangs/default.nix | 26 ++++++++++++++++++++++++++
- pkgs/top-level/release.nix           |  3 +++
- 3 files changed, 31 insertions(+)
- create mode 100644 pkgs/test/patch-shebangs/default.nix
+ pkgs/stdenv/generic/setup.sh | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
-index 774077949b25..eb7fd82b945c 100644
---- a/pkgs/test/default.nix
-+++ b/pkgs/test/default.nix
-@@ -27,4 +27,6 @@ with pkgs;
-   macOSSierraShared = callPackage ./macos-sierra-shared {};
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index e51dc1f1a0a6..9a620abfbade 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -257,6 +257,7 @@ shopt -s nullglob
  
-   cross = callPackage ./cross {};
-+
-+  patch-shebangs = callPackage ./patch-shebangs {};
- }
-diff --git a/pkgs/test/patch-shebangs/default.nix b/pkgs/test/patch-shebangs/default.nix
-new file mode 100644
-index 000000000000..a82e5e1e1982
---- /dev/null
-+++ b/pkgs/test/patch-shebangs/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, runCommand }:
-+
-+let
-+  bad-shebang = stdenv.mkDerivation {
-+    name         = "bad-shebang";
-+    unpackPhase  = ":";
-+    installPhase = ''
-+      mkdir -p $out/bin
-+      echo "#!/bin/sh" > $out/bin/test
-+      echo "echo -n hello" >> $out/bin/test
-+      chmod +x $out/bin/test
-+    '';
-+  };
-+in runCommand "patch-shebangs-test" {
-+  passthru = { inherit bad-shebang; };
-+  meta.platforms = stdenv.lib.platforms.all;
-+} ''
-+  printf "checking whether patchShebangs works properly... ">&2
-+  if ! grep -q '^#!/bin/sh' ${bad-shebang}/bin/test; then
-+    echo "yes" >&2
-+    touch $out
-+  else
-+    echo "no" >&2
-+    exit 1
-+  fi
-+''
-\ No newline at end of file
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index 6ebc640ea219..93400bf0ee65 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -77,6 +77,7 @@ let
-               jobs.tests.cc-wrapper-libcxx-39.x86_64-darwin
-               jobs.tests.stdenv-inputs.x86_64-darwin
-               jobs.tests.macOSSierraShared.x86_64-darwin
-+              jobs.tests.patch-shebangs.x86_64-darwin
-             ];
-         } else null;
+ # Set up the initial path.
+ PATH=
++HOST_PATH=
+ for i in $initialPath; do
+     if [ "$i" = / ]; then i=; fi
+     addToSearchPath PATH "$i/bin"
+@@ -272,6 +273,12 @@ if [ -z "${SHELL:-}" ]; then echo "SHELL not set"; exit 1; fi
+ BASH="$SHELL"
+ export CONFIG_SHELL="$SHELL"
  
-@@ -119,6 +120,7 @@ let
-               jobs.tests.cc-multilib-gcc.x86_64-linux
-               jobs.tests.cc-multilib-clang.x86_64-linux
-               jobs.tests.stdenv-inputs.x86_64-linux
-+              jobs.tests.patch-shebangs.x86_64-linux
-             ]
-             ++ lib.collect lib.isDerivation jobs.stdenvBootstrapTools
-             ++ lib.optionals supportDarwin [
-@@ -148,6 +150,7 @@ let
-               jobs.tests.cc-wrapper-libcxx-6.x86_64-darwin
-               jobs.tests.stdenv-inputs.x86_64-darwin
-               jobs.tests.macOSSierraShared.x86_64-darwin
-+              jobs.tests.patch-shebangs.x86_64-darwin
-             ];
-         };
++# For backward compatibility, we add SHELL to HOST_PATH so it can be
++# used in auto patch-shebangs. Unfortunately this will not work with
++# cross compilation because it will be for the builder’s platform.
++if [ -z "${strictDeps-}" ]; then
++    addToSearchPath HOST_PATH "$SHELL/bin"
++fi
  
+ # Dummy implementation of the paxmark function. On Linux, this is
+ # overwritten by paxctl's setup hook.
