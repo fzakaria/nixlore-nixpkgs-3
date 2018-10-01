@@ -1,30 +1,78 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tetra-gtk-theme: init at 1.6
-Date: Mon, 01 Oct 2018 19:04:31 +0000
-Message-ID: <47617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tetra-gtk-theme: init at 1.6
+Date: Mon, 01 Oct 2018 19:04:32 +0000
+Message-ID: <47617.patch.292d44640010@nixpkgs.nixlore.dev>
+In-Reply-To: <47617@nixpkgs.nixlore.dev>
+References: <47617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47617/commits/292d4464001063ee5319e30d923e8851f8cc5f6f
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looked like I might want it, thought others might find it interesting as well.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/themes/tetra/default.nix | 39 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/misc/themes/tetra/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47617
-base-commit: 4652b54f380630037a5a32efd448515928024540
+diff --git a/pkgs/misc/themes/tetra/default.nix b/pkgs/misc/themes/tetra/default.nix
+new file mode 100644
+index 000000000000..f899ddd8717d
+--- /dev/null
++++ b/pkgs/misc/themes/tetra/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv, fetchFromGitHub, gtk3, sassc, optipng, inkscape, which }:
++
++let
++  pname = "tetra-gtk-theme";
++in
++
++stdenv.mkDerivation rec {
++  name = "${pname}-${version}";
++  version = "0.1.6";
++
++  src = fetchFromGitHub {
++    owner  = "hrdwrrsk";
++    repo   = pname;
++    rev    = version;
++    sha256 = "0jdgj7ac9842cgrjnzdqlf1f3hlf9v7xk377pvqcz2lwcr1dfaxz";
++  };
++
++  preBuild = ''
++    # Shut up inkscape's warnings
++    export HOME="$NIX_BUILD_ROOT"
++  '';
++
++  nativeBuildInputs = [ sassc optipng inkscape which ];
++  buildInputs = [ gtk3 ];
++
++  postPatch = "patchShebangs .";
++
++  buildPhase = "./render-assets.sh";
++
++  installPhase = "./install.sh -d $out";
++
++  meta = with stdenv.lib; {
++    description = "Adwaita-based gtk+ theme with design influence from elementary OS and Vertex gtk+ theme.";
++    homepage    = https://github.com/hrdwrrsk/tetra-gtk-theme;
++    license     = licenses.gpl3;
++    maintainers = with maintainers; [ dtzWill ];
++    platforms   = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e4177bce4d22..23b2b7ac91b0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22157,6 +22157,8 @@ with pkgs;
+ 
+   tetex = callPackage ../tools/typesetting/tex/tetex { libpng = libpng12; };
+ 
++  tetra-gtk-theme = callPackage ../misc/themes/tetra { };
++
+   tewi-font = callPackage ../data/fonts/tewi  {};
+ 
+   texFunctions = callPackage ../tools/typesetting/tex/nix pkgs;
