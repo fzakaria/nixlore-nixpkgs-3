@@ -1,32 +1,40 @@
-From: "mbode" <mbode@users.noreply.github.com>
+From: "Maximilian Bode" <maximilian.bode@tngtech.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] heptio-ark: 0.9.4 -> 0.9.6
-Date: Mon, 01 Oct 2018 18:38:15 +0000
-Message-ID: <47609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] heptio-ark: 0.9.4 -> 0.9.6
+Date: Mon, 01 Oct 2018 18:38:16 +0000
+Message-ID: <47609.patch.438559182f0c@nixpkgs.nixlore.dev>
+In-Reply-To: <47609@nixpkgs.nixlore.dev>
+References: <47609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47609/commits/438559182f0c95dd75328f8f16e43793e328ddde
 X-GitHub-Login: mbode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/heptio-ark/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47609
-base-commit: 4652b54f380630037a5a32efd448515928024540
+diff --git a/pkgs/applications/networking/cluster/heptio-ark/default.nix b/pkgs/applications/networking/cluster/heptio-ark/default.nix
+index f786bff01d62..6a83ac34f3f9 100644
+--- a/pkgs/applications/networking/cluster/heptio-ark/default.nix
++++ b/pkgs/applications/networking/cluster/heptio-ark/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "heptio-ark-${version}";
+-  version = "0.9.4";
++  version = "0.9.6";
+ 
+   goPackagePath = "github.com/heptio/ark";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     rev = "v${version}";
+     owner = "heptio";
+     repo = "ark";
+-    sha256 = "01z0zkw7l6haxky9l45iqqnvs6104xx4195jm250nv9j1x8n59ai";
++    sha256 = "0q353a6f3hvg1gr6rmg8pbqnkrbgjchdr7f6f9503l1qbyyf95fz";
+   };
+ 
+   postInstall = "rm $bin/bin/generate";
