@@ -1,27 +1,33 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adapta-gtk-theme: 3.94.0.132 -> 3.95.0.1
-Date: Mon, 01 Oct 2018 21:20:44 +0000
-Message-ID: <47610.rc221760568@nixpkgs.nixlore.dev>
-In-Reply-To: <47610.patch.44fd8cc5be35@nixpkgs.nixlore.dev>
-References: <47610@nixpkgs.nixlore.dev> <47610.patch.44fd8cc5be35@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvtop: use version-independent libnvidia-ml.so symlink
+Date: Mon, 01 Oct 2018 21:21:22 +0000
+Message-ID: <47628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47610#discussion_r221760568
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47628
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/themes/adapta/default.nix b/pkgs/misc/themes/adapta/default.nix
-> @@ -33,11 +49,24 @@ stdenv.mkDerivation rec {
-> [...]
-> -    "--disable-gtk_legacy"
-> -    "--disable-gtk_next"
-> -    "--disable-unity"
-> -  ];
-> +  configureFlags =
-> +    let
-> +      inherit (stdenv.lib) enableFeature optional;
-> +      withOptional = feat: value: optional (value != null) "--with-${feat}=${value}";
+###### Motivation for this change
+When I originally packaged nvtop, I referenced the management library directly. In the meantime the version and therefore the filename have changed, which breaks the build.
 
-Are you sure there is no `--without` counterpart? Isn't that an autotools standard? Or are they not using autotools?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47628
+base-commit: a3d86b49b4c927f1dbb01083c04a6500defac4b3
