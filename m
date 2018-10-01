@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/bitlbee: add pam option
-Date: Mon, 01 Oct 2018 17:42:02 +0000
-Message-ID: <47603.c425997510@nixpkgs.nixlore.dev>
+Date: Mon, 01 Oct 2018 17:43:29 +0000
+Message-ID: <47603.c425997983@nixpkgs.nixlore.dev>
 In-Reply-To: <47603@nixpkgs.nixlore.dev>
 References: <47603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47603#issuecomment-425997510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47603#issuecomment-425997983
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47603&attempt_id=52faa01c-992d-40c9-988a-b7f4dcefba66)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47603&attempt_id=d52f195a-87b1-42e7-9e97-967e7677143d)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: bitlbee
+Attempted: bitlbee
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/jhd1jvikajv8bj6vqkjv4niy4h3s1avz-bitlbee-3.5.1
+shrinking /nix/store/jhd1jvikajv8bj6vqkjv4niy4h3s1avz-bitlbee-3.5.1/sbin/bitlbee
+gzipping man pages under /nix/store/jhd1jvikajv8bj6vqkjv4niy4h3s1avz-bitlbee-3.5.1/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/jhd1jvikajv8bj6vqkjv4niy4h3s1avz-bitlbee-3.5.1/lib  /nix/store/jhd1jvikajv8bj6vqkjv4niy4h3s1avz-bitlbee-3.5.1/sbin
+patching script interpreter paths in /nix/store/jhd1jvikajv8bj6vqkjv4niy4h3s1avz-bitlbee-3.5.1
+checking for references to /build in /nix/store/jhd1jvikajv8bj6vqkjv4niy4h3s1avz-bitlbee-3.5.1...
+moving /nix/store/jhd1jvikajv8bj6vqkjv4niy4h3s1avz-bitlbee-3.5.1/sbin/* to /nix/store/jhd1jvikajv8bj6vqkjv4niy4h3s1avz-bitlbee-3.5.1/bin
+/nix/store/jhd1jvikajv8bj6vqkjv4niy4h3s1avz-bitlbee-3.5.1
 ```
