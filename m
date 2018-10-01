@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adapta-gtk-theme: 3.94.0.132 -> 3.95.0.1
-Date: Mon, 01 Oct 2018 21:10:34 +0000
-Message-ID: <47610.c426064112@nixpkgs.nixlore.dev>
-In-Reply-To: <47610@nixpkgs.nixlore.dev>
-References: <47610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ghc: Misc cross fixes
+Date: Mon, 01 Oct 2018 21:19:32 +0000
+Message-ID: <47626.merged.1538428772@nixpkgs.nixlore.dev>
+In-Reply-To: <47626@nixpkgs.nixlore.dev>
+References: <47626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47610#issuecomment-426064112
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47626
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47610&attempt_id=722e5060-910d-4cc3-8400-70bd6edffccc)
-
-Attempted: adapta-gtk-theme
-
-Partial log (click to expand)
-```
-make[3]: Leaving directory '/build/source'
-make[2]: Leaving directory '/build/source'
-make[1]: Leaving directory '/build/source'
-glibPreFixupPhase
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/wnxrywqmc861w8gl7gh0qn9mmlm6z2vw-adapta-gtk-theme-3.95.0.1
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/wnxrywqmc861w8gl7gh0qn9mmlm6z2vw-adapta-gtk-theme-3.95.0.1
-checking for references to /build in /nix/store/wnxrywqmc861w8gl7gh0qn9mmlm6z2vw-adapta-gtk-theme-3.95.0.1...
-```
+Merged into master as a3d86b49b4c927f1dbb01083c04a6500defac4b3.
