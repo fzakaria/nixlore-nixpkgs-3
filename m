@@ -1,24 +1,68 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "blaxill" <blaxill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: 4.19-rc5 -> 4.19-rc6
-Date: Mon, 01 Oct 2018 04:27:28 +0000
-Message-ID: <47569.c425786322@nixpkgs.nixlore.dev>
-In-Reply-To: <47569@nixpkgs.nixlore.dev>
-References: <47569@nixpkgs.nixlore.dev>
+Subject: Mixing per interface TCP firewall rules with global UDP rules fails
+Date: Mon, 01 Oct 2018 04:40:06 +0000
+Message-ID: <47580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47569#issuecomment-425786322
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47580
+X-GitHub-Login: blaxill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM:
+## Issue description
+
+Mixing per interface TCP firewall rules with global UDP rules fails. This might be expected behavior but caught me by surprise. At least a warning noting the unused rules would help Nix newbies like me. A "workaround" is to just use interface specific rules for both TCP and UDP.
+
+### Steps to reproduce
+
+Relevant `/etc/nixos/configuration.nix` lines:
+
+~~~nix
+  networking.firewall.allowedUDPPorts = [12912];
+  networking.firewall.allowedTCPPorts = [22];
+~~~
+
+Generates correct iptable dump (only showing relevant lines):
+
+~~~bash
+# iptables -S
+...
+   -A nixos-fw -p tcp -m tcp --dport 22 -j nixos-fw-accept
+   -A nixos-fw -p tcp -m tcp --dport 22 -j nixos-fw-accept
+   -A nixos-fw -p udp -m udp --dport 12912 -j nixos-fw-accept
+...
+~~~
+
+Changed `/etc/nixos/configuration.nix` lines:
+
+~~~nix
+  networking.firewall.allowedUDPPorts = [12912];
+  networking.firewall.interfaces = {
+    "wg0" = { allowedTCPPorts = [22]; };
+  };
+~~~
+
+Causes no UDP rules to be generated:
+
+~~~bash
+# iptables -S
+...
+  -A nixos-fw -i wg0 -p tcp -m tcp --dport 22 -j nixos-fw-accept
+...
+~~~
+
+## Technical details
 
  - system: `"x86_64-linux"`
- - host os: `Linux 4.19.0-rc6, NixOS, 19.03.git.24d8eb1 (Koi)`
+ - host os: `Linux 4.14.69, NixOS, 18.09beta446.ef450efb9df (Jellyfish)`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.2dtz-mux-39e27cd`
- - channels(will): `"nur-nopkgs, testing, unstable-19.03pre153673.a70d3bab72d, nixos-1609-16.09.1943.25f4906da6"`
- - channels(root): `"nixos-18.09beta621.c922e20b5d3"`
+ - version: `nix-env (Nix) 2.1.1`
+ - channels(root): `"nixos-18.09beta446.ef450efb9df"`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+#41459
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/47580
