@@ -1,62 +1,35 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_mptcp: 0.94 -> 0.94.1
-Date: Mon, 01 Oct 2018 15:50:43 +0000
-Message-ID: <47601.patch.3c94e4782f57@nixpkgs.nixlore.dev>
-In-Reply-To: <47601@nixpkgs.nixlore.dev>
-References: <47601@nixpkgs.nixlore.dev>
+Subject: Tracking issue for partitioning instructions issues
+Date: Mon, 01 Oct 2018 16:00:11 +0000
+Message-ID: <47602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47601/commits/3c94e4782f57ffe5d477cf4431f4aeee8d83c0f0
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47602
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also introduce linux_mptcp_94 alias to prevent from overriding the wrong kernel
-when switching across branches.
+This is a tracking issue created only to track the different issues and pull requests related to the partitioning instructions in the manual.
 
-test
+### The `fdisk` instructions in the manual may not be working right.
+
+They may show more than one issue, the ordering of the partition may not match the expected ones for the following installation instructions, and the bootable flag might not be set properly.
+
+ * https://github.com/NixOS/nixpkgs/issues/39354
+ * https://github.com/NixOS/nixpkgs/pull/46309
+ * https://github.com/NixOS/nixpkgs/pull/39942
+ * https://github.com/NixOS/nixpkgs/pull/45478
+ * https://logs.nix.samueldr.com/nixos/2018-10-01#1611513;
+ * https://logs.nix.samueldr.com/nixos/2018-10-01#1538353591-1538353667;
+
+* * *
+
+This issue is meant to track the problem and ask for help in finding a proper resolution. Not asking for others to write up, but asking to see if there would be issues in recommending things other than `fdisk`.
+
+I, myself, am extremely reluctant into fixing this using other `fdisk` incantations. They pretty much look like a self-selecting filter by obscurity. I would lean much more towards using `parted` commands, [like our installers tests do](https://github.com/NixOS/nixpkgs/blob/0ff4bb5f875afe8eb208bbabb3f52dc29539d2bc/nixos/tests/installer.nix#L280-L284). (Though, not using `--script`).
+
+Interfaces like `parted` are probably easier to reason about than single-letter commands which's meaning may change again in the future. They would also reduce the verbosity of the steps; it would be a set number of instructions, one per actual action, instead of a list of commands. (One for the disk format, one for setting the boot flag, and one per partition.)
+
 ---
- pkgs/os-specific/linux/kernel/linux-mptcp.nix | 6 +++---
- pkgs/top-level/all-packages.nix               | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/linux-mptcp.nix b/pkgs/os-specific/linux/kernel/linux-mptcp.nix
-index 8014cb565267..7375daf61da5 100644
---- a/pkgs/os-specific/linux/kernel/linux-mptcp.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-mptcp.nix
-@@ -1,8 +1,8 @@
- { stdenv, buildPackages, fetchFromGitHub, perl, buildLinux, ... } @ args:
- 
- buildLinux (rec {
--  mptcpVersion = "0.94";
--  modDirVersion = "4.14.24";
-+  mptcpVersion = "0.94.1";
-+  modDirVersion = "4.14.70";
-   version = "${modDirVersion}-mptcp_v${mptcpVersion}";
-   # autoModules= true;
- 
-@@ -15,7 +15,7 @@ buildLinux (rec {
-     owner = "multipath-tcp";
-     repo = "mptcp";
-     rev = "v${mptcpVersion}";
--    sha256 = "01y3jf5awdxcv6vfpr30n0vaa8w1wgip0whiv88d610550299hkv";
-+    sha256 = "13mi672jr1x463kzig1hi9cpdi8x6nqdfd4bqlrjn8zca48f4ln4";
-   };
- 
-   extraConfig = ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b152a2e019ff..a76f5576de02 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14067,8 +14067,8 @@ with pkgs;
-       ];
-   };
- 
--  # linux mptcp is based on the 4.4 kernel
--  linux_mptcp = callPackage ../os-specific/linux/kernel/linux-mptcp.nix {
-+  linux_mptcp = linux_mptcp_94;
-+  linux_mptcp_94 = callPackage ../os-specific/linux/kernel/linux-mptcp.nix {
-     kernelPatches =
-       [ kernelPatches.bridge_stp_helper
-         kernelPatches.cpu-cgroup-v2."4.11"
+GitHub: https://github.com/NixOS/nixpkgs/issues/47602
