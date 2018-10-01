@@ -1,27 +1,34 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "tkerber" <tkerber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourcetrail: init at 2018.3.55
-Date: Mon, 01 Oct 2018 14:21:59 +0000
-Message-ID: <47594.rc221627152@nixpkgs.nixlore.dev>
-In-Reply-To: <47594.rc221583150@nixpkgs.nixlore.dev>
-References: <47594@nixpkgs.nixlore.dev> <47594.rc221583150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitty: 0.12.0 -> 0.12.3
+Date: Mon, 01 Oct 2018 14:25:00 +0000
+Message-ID: <47599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47594#discussion_r221627152
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47599
+X-GitHub-Login: tkerber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/sourcetrail/default.nix b/pkgs/development/tools/sourcetrail/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +      patchelf --set-rpath "$out/opt/lib:${rpath}" "$l"
-> +    done
-> +
-> +    substituteInPlace \
-> +      $out/share/applications/sourcetrail.desktop \
-> +      --replace /usr/bin/ $out/bin/
-> +
-> +    # FIXME: not working
+###### Motivation for this change
 
-When the build is over, `$out` will be made read only.
+Version bump.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47599
+base-commit: ae2bb82a8d3e6b33d37cf1eb41bbcfdf6e0fec71
