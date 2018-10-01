@@ -1,71 +1,36 @@
-From: "Michael Fellinger" <michael.fellinger@xing.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mint: 0.2.1 -> 0.3.1
-Date: Mon, 01 Oct 2018 09:12:11 +0000
-Message-ID: <47586.patch.2e7e3a0d6025@nixpkgs.nixlore.dev>
-In-Reply-To: <47586@nixpkgs.nixlore.dev>
-References: <47586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plantuml: 1.2018.10 -> 1.2018.11
+Date: Mon, 01 Oct 2018 09:18:05 +0000
+Message-ID: <47587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47586/commits/2e7e3a0d6025c1308661596a1e4764d2de6e8f86
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47587
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/mint/default.nix | 11 +++++------
- pkgs/development/compilers/mint/shards.nix  |  4 ++--
- 2 files changed, 7 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/mint/default.nix b/pkgs/development/compilers/mint/default.nix
-index 2896c0c09139..de7e3bd6a07e 100644
---- a/pkgs/development/compilers/mint/default.nix
-+++ b/pkgs/development/compilers/mint/default.nix
-@@ -1,9 +1,9 @@
- # Updating the dependencies for this package:
- #
--#   wget https://github.com/mint-lang/mint/blob/0.2.1/shard.lock
-+#   wget https://raw.githubusercontent.com/mint-lang/mint/0.3.1/shard.lock
- #   nix-shell -p crystal libyaml --run 'crystal run crystal2nix.cr'
- #
--{stdenv, lib, fetchFromGitHub, crystal, zlib, openssl, duktape, which }:
-+{stdenv, lib, fetchFromGitHub, crystal, zlib, openssl, duktape, which, libyaml }:
- let
-   crystalPackages = lib.mapAttrs (name: src:
-     stdenv.mkDerivation {
-@@ -33,17 +33,16 @@ let
-   };
- in
- stdenv.mkDerivation rec {
--  version = "0.2.1";
-+  version = "0.3.1";
-   name = "mint-${version}";
-   src = fetchFromGitHub {
-     owner = "mint-lang";
-     repo = "mint";
-     rev = version;
--    sha256 = "0r8hv2j5yz0rlvrbpnybihj44562pkmsssa8f0hjs45m1ifvf4b1";
-+    sha256 = "1f49ax045zdjj0ypc2j4ms9gx80rl63qcsfzm3r0k0lcavfp57zr";
-   };
- 
--  nativeBuildInputs = [ which ];
--  buildInputs = [ crystal zlib openssl duktape ];
-+  nativeBuildInputs = [ which crystal zlib openssl duktape libyaml ];
- 
-   buildPhase = ''
-     mkdir -p $out/bin tmp
-diff --git a/pkgs/development/compilers/mint/shards.nix b/pkgs/development/compilers/mint/shards.nix
-index 069df52ba12d..fbf85ef80426 100644
---- a/pkgs/development/compilers/mint/shards.nix
-+++ b/pkgs/development/compilers/mint/shards.nix
-@@ -8,8 +8,8 @@
-   ameba = {
-     owner = "veelenga";
-     repo = "ameba";
--    rev = "v0.7.0";
--    sha256 = "01h0a1ba5l254r04mgkqhjdfn21cs0q7fmvk4gj35cj5lpr2bp17";
-+    rev = "v0.8.0";
-+    sha256 = "0i9vc5xy05kzxgjid2rnvc7ksvxm9gba25qqi6939q2m1s07qjka";
-   };
-   baked_file_system = {
-     owner = "schovi";
+Instead of manually hacking together a wrapper script, just use ```makeWrapper``` instead.
+
+Cc: @bjornfor
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47587
+base-commit: 89b618771ad4b0cfdb874dee3d51eb267c4257dd
