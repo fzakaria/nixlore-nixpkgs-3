@@ -1,23 +1,17 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: 18.09 Zero Hydra Failures
-Date: Mon, 01 Oct 2018 02:52:04 +0000
-Message-ID: <45960.c425776774@nixpkgs.nixlore.dev>
+Date: Mon, 01 Oct 2018 03:05:17 +0000
+Message-ID: <45960.c425778201@nixpkgs.nixlore.dev>
 In-Reply-To: <45960@nixpkgs.nixlore.dev>
 References: <45960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45960#issuecomment-425776774
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45960#issuecomment-425778201
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, last times I wanted to generate a report there weren't good evals to check. Now there is:
+It sounds alright to me. Someone had mentioned merging #42846 before the release but since it's a nonessential module I would consider it nonblocking (although might be worthwhile backporting).
 
- * https://gist.github.com/d5d5b4915c4dc9cf126323188f3d48ad
-
-It looks like a chunk of the new failures on aarch64 would be fixed with #47564.
-
-@vcunat any blockers for a release you think? I don't have anything in mind, since staging was merged and the last things I knew of were all on staging.
-
-While not strictly ZHF related, [the blockers](https://github.com/NixOS/nixpkgs/issues?utf8=%E2%9C%93&q=is%3Aopen+label%3A%221.severity%3A+blocker%22+milestone%3A18.09+) don't seem to be severe enough to warrant blocking the release? Most are either older than this release cycle, or things that don't really block, but still would be great to finalize.
+Make sure you look at the 18.09 milestone PRs though too: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+milestone%3A18.09
