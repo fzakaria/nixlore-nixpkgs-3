@@ -1,10 +1,12 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains.idea-community: add IntelliJ keyword to the longDescription
-Date: Tue, 02 Oct 2018 06:45:18 +0000
-Message-ID: <47650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains.idea-community: add IntelliJ keyword to the longDescription
+Date: Tue, 02 Oct 2018 06:45:19 +0000
+Message-ID: <47650.patch.9cd0f8856298@nixpkgs.nixlore.dev>
+In-Reply-To: <47650@nixpkgs.nixlore.dev>
+References: <47650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47650/commits/9cd0f88562989af1f8e1ea3d72604805559b4c2e
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,27 +15,22 @@ Content-Transfer-Encoding: 8bit
 This should make it easier to find the package under the name
 IntelliJ in eg. [1]
 
-If possible, please backport :)
-
 [1] https://nixos.org/nixos/packages.html#intellij
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/jetbrains/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47650
-base-commit: e1605d9b21b9c5762408349df83d77f2fc8cc3b8
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index 9bf80b050a86..23ecfb0c19d3 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -130,7 +130,8 @@ let
+         longDescription = ''
+           IDE for Java SE, Groovy & Scala development Powerful
+           environment for building Google Android apps Integration
+-          with JUnit, TestNG, popular SCMs, Ant & Maven.
++          with JUnit, TestNG, popular SCMs, Ant & Maven. Also known
++          as IntelliJ.
+         '';
+         maintainers = with maintainers; [ edwtjo ];
+         platforms = platforms.linux;
