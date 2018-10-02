@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] maintainers/maintainer-list.nix: add PGP/GPG fingerprints
-Date: Tue, 02 Oct 2018 17:39:32 +0000
-Message-ID: <47663.rc222046059@nixpkgs.nixlore.dev>
-In-Reply-To: <47663.patch.419ea86540a0@nixpkgs.nixlore.dev>
-References: <47663@nixpkgs.nixlore.dev> <47663.patch.419ea86540a0@nixpkgs.nixlore.dev>
+Date: Tue, 02 Oct 2018 17:42:15 +0000
+Message-ID: <47663.rc222047004@nixpkgs.nixlore.dev>
+In-Reply-To: <47663.rc222046059@nixpkgs.nixlore.dev>
+References: <47663@nixpkgs.nixlore.dev> <47663.rc222046059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47663#discussion_r222046059
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47663#discussion_r222047004
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  !!! Note that PGP/GPG values stored here are for informational purposes only, don't use this file as a singe source of truth.
 
-Is there a way to check keys against the github API?
+There is `https://api.github.com/users/tilpner/gpg_keys` in the v3 API. This might indeed be useable for the initial population of this list
+
+Edit: Unfortunately, it seems GH processes the public key into some other format. I have no idea how to convert it back into something gpg can handle
