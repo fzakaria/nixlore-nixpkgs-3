@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csv2svn: 2.4.0 -> 2.5.0
-Date: Tue, 02 Oct 2018 07:09:39 +0000
-Message-ID: <47635.c426171521@nixpkgs.nixlore.dev>
-In-Reply-To: <47635@nixpkgs.nixlore.dev>
-References: <47635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustc: 1.29.0 -> 1.29.1
+Date: Tue, 02 Oct 2018 07:13:59 +0000
+Message-ID: <47649.c426172460@nixpkgs.nixlore.dev>
+In-Reply-To: <47649@nixpkgs.nixlore.dev>
+References: <47649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47635#issuecomment-426171521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47649#issuecomment-426172460
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47635&attempt_id=32512910-a496-4631-9afe-3ce6d928a080)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47649&attempt_id=1915fb67-106f-440a-8979-8830a1e8c036)
 
-Attempted: cvs2svn
+Attempted: rustc
 
 Partial log (click to expand)
 ```
-/build/cvs2svn-2.5.0
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/3kf6l6a3lhxhnqf170z6dvcacp470c7d-cvs2svn-2.5.0
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/3kf6l6a3lhxhnqf170z6dvcacp470c7d-cvs2svn-2.5.0/lib  /nix/store/3kf6l6a3lhxhnqf170z6dvcacp470c7d-cvs2svn-2.5.0/bin
-patching script interpreter paths in /nix/store/3kf6l6a3lhxhnqf170z6dvcacp470c7d-cvs2svn-2.5.0
-checking for references to /build in /nix/store/3kf6l6a3lhxhnqf170z6dvcacp470c7d-cvs2svn-2.5.0...
-wrapping `/nix/store/3kf6l6a3lhxhnqf170z6dvcacp470c7d-cvs2svn-2.5.0/bin/.cvs2git-wrapped'...
-wrapping `/nix/store/3kf6l6a3lhxhnqf170z6dvcacp470c7d-cvs2svn-2.5.0/bin/.cvs2svn-wrapped'...
-wrapping `/nix/store/3kf6l6a3lhxhnqf170z6dvcacp470c7d-cvs2svn-2.5.0/bin/.cvs2bzr-wrapped'...
+cannot build derivation '/nix/store/ggf8cp4pzbc1g3l7aryrmcnmlrda57sn-xmlto-0.0.28.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/y760i4bbln7cdiq7fmnlag5x4ivjzn23-opensp-1.5.2.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/gk9y8r5hxp1flr1fbzhxk3pghlvy3swq-swift-corefoundation.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/ravvpxxzcfjq22wrhmh340qx4bb5w0il-apple-framework-IOKit.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/8pqgq2lh74npwfa92hspp6z9jcws15s2-docbook2X-0.8.8.drv': 16 dependencies couldn't be built
+cannot build derivation '/nix/store/3xcx7zsc3nf4qqzx01d3mb3n1315f66p-apple-framework-Security.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/pc51qs0v2xrzh6fazzkccpj0l3gqmsj0-git-2.19.0.drv': 29 dependencies couldn't be built
+cannot build derivation '/nix/store/3v54z42cfc7dfz40r47knwh683rafyr8-rustc-bootstrap-1.28.0.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/xs36ffkpkp5q1cs92ilnb9a0qrpyhga1-rustc-1.29.1.drv': 16 dependencies couldn't be built
+error: build of '/nix/store/xs36ffkpkp5q1cs92ilnb9a0qrpyhga1-rustc-1.29.1.drv' failed
 ```
