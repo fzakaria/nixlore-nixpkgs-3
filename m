@@ -1,33 +1,32 @@
-From: "John Ericson" <Ericson2314@Yahoo.com>
+From: "et4te" <et4te@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghc-8.2.2: Oops, added adjacent patch the one I wanted
-Date: Tue, 02 Oct 2018 05:44:16 +0000
-Message-ID: <47646.patch.bfef8113f672@nixpkgs.nixlore.dev>
-In-Reply-To: <47646@nixpkgs.nixlore.dev>
-References: <47646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildRustPackage now installs binaries to bin and libraries to lib
+Date: Tue, 02 Oct 2018 05:44:31 +0000
+Message-ID: <47556.rc221830293@nixpkgs.nixlore.dev>
+In-Reply-To: <47556.rc221786031@nixpkgs.nixlore.dev>
+References: <47556@nixpkgs.nixlore.dev> <47556.rc221786031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47646/commits/bfef8113f672eba8850772aa2422265b69bd2d73
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47556#discussion_r221830293
+X-GitHub-Login: et4te
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ghc/8.2.2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+> @@ -93,8 +93,10 @@ in stdenv.mkDerivation (args // {
+>  
+>    installPhase = args.installPhase or ''
+>      runHook preInstall
+> -    mkdir -p $out/bin
+> -    find target/release -maxdepth 1 -executable -type f -exec cp "{}" $out/bin \;
+> +    mkdir -p $out/bin $out/lib
+> +    find target/release -maxdepth 1 -type f -executable ! \( -regex ".*.\(so.[0-9.]+\|so\|a\|dylib\)" \) -print0 | xargs -r -0 cp -t $out/bin
 
-diff --git a/pkgs/development/compilers/ghc/8.2.2.nix b/pkgs/development/compilers/ghc/8.2.2.nix
-index b1c615f1ce28..124e0e1fe1f9 100644
---- a/pkgs/development/compilers/ghc/8.2.2.nix
-+++ b/pkgs/development/compilers/ghc/8.2.2.nix
-@@ -110,8 +110,8 @@ stdenv.mkDerivation (rec {
-       stripLen = 1;
-     })
-     (fetchpatch {
--      url = "https://git.haskell.org/hsc2hs.git/patch/d1e191766742e9166a90656c94a7cf3bd73444df";
--      sha256 = "0q25n0k0sbgji6qvalx5j3lmw80j2k0d2k87k4v4y7xqc4ihpi12";
-+      url = "https://git.haskell.org/hsc2hs.git/patch/598303cbffcd230635fbce28ce4105d177fdf76a";
-+      sha256 = "0hqcg434qbh1bz1pk85cap2q4v9i8bs6x65yzq4spz6xk3zq6af7";
-       extraPrefix = "utils/hsc2hs/";
-       stripLen = 1;
-     })
+This fails locally for me hence why I did not escape the +.
+
+```bash
+$ find target/release -maxdepth 1 -regex ".*.\(so.[0-9.]+\|so\|a\|dylib\)" -print0
+target/release/libcrypto.so.0.0.1
+$ find target/release -maxdepth 1 -regex ".*.\(so.[0-9.]\+\|so\|a\|dylib\)" -print0
+
+```
