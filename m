@@ -1,32 +1,37 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "Spencer Baugh" <sbaugh@catern.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.trio: 0.6.0 -> 0.7.0
-Date: Tue, 02 Oct 2018 01:32:52 +0000
-Message-ID: <47638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.trio: 0.6.0 -> 0.7.0
+Date: Tue, 02 Oct 2018 01:32:53 +0000
+Message-ID: <47638.patch.2b62c8b0227c@nixpkgs.nixlore.dev>
+In-Reply-To: <47638@nixpkgs.nixlore.dev>
+References: <47638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47638/commits/2b62c8b0227ca4f70a91f4e68a8bb36a858eea75
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/trio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47638
-base-commit: bc0d87a4f1a3335d3f8e63626a600327ef3d55f4
+diff --git a/pkgs/development/python-modules/trio/default.nix b/pkgs/development/python-modules/trio/default.nix
+index 89addb377dc4..ab816cde8355 100644
+--- a/pkgs/development/python-modules/trio/default.nix
++++ b/pkgs/development/python-modules/trio/default.nix
+@@ -13,12 +13,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "trio";
+-  version = "0.6.0";
++  version = "0.7.0";
+   disabled = pythonOlder "3.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "7a80c10b89068950aa649edd4b09a6f56236642c2c2e648b956289d2301fdb9e";
++    sha256 = "0df152qnj4xgxrxzd8619f8h77mzry7z8sp4m76fi21gnrcr297n";
+   };
+ 
+   checkInputs = [ pytest pyopenssl trustme ];
