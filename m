@@ -1,36 +1,31 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.idea-community: add IntelliJ keyword to the longDescription
-Date: Tue, 02 Oct 2018 06:45:19 +0000
-Message-ID: <47650.patch.9cd0f8856298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.idea-community: add IntelliJ keyword to the longDescription
+Date: Tue, 02 Oct 2018 07:01:09 +0000
+Message-ID: <47650.c426169680@nixpkgs.nixlore.dev>
 In-Reply-To: <47650@nixpkgs.nixlore.dev>
 References: <47650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47650/commits/9cd0f88562989af1f8e1ea3d72604805559b4c2e
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47650#issuecomment-426169680
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should make it easier to find the package under the name
-IntelliJ in eg. [1]
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47650&attempt_id=a777a046-6895-457e-a539-268ec5b5fcc3)
 
-[1] https://nixos.org/nixos/packages.html#intellij
----
- pkgs/applications/editors/jetbrains/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+The following builds were skipped because they don't evaluate on aarch64-linux: jetbrains.idea-community
 
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 9bf80b050a86..23ecfb0c19d3 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -130,7 +130,8 @@ let
-         longDescription = ''
-           IDE for Java SE, Groovy & Scala development Powerful
-           environment for building Google Android apps Integration
--          with JUnit, TestNG, popular SCMs, Ant & Maven.
-+          with JUnit, TestNG, popular SCMs, Ant & Maven. Also known
-+          as IntelliJ.
-         '';
-         maintainers = with maintainers; [ edwtjo ];
-         platforms = platforms.linux;
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
