@@ -1,32 +1,34 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Remove incorrect sentence from make-channel comment
-Date: Tue, 02 Oct 2018 20:14:02 +0000
-Message-ID: <47679.patch.17e863d0176f@nixpkgs.nixlore.dev>
-In-Reply-To: <47679@nixpkgs.nixlore.dev>
-References: <47679@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] all-packages.nix: Documented some fetch functions
+Date: Tue, 02 Oct 2018 20:14:16 +0000
+Message-ID: <47680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47679/commits/17e863d0176f76712b4d12e58364e80bedbf7285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47680
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Besides being incorrect, claims like these tend to stick around
-after they become incorrect.
----
- nixos/lib/make-channel.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/lib/make-channel.nix b/nixos/lib/make-channel.nix
-index 0db4a46151de..9b920b989fcf 100644
---- a/nixos/lib/make-channel.nix
-+++ b/nixos/lib/make-channel.nix
-@@ -1,6 +1,6 @@
- /* Build a channel tarball. These contain, in addition to the nixpkgs
-  * expressions themselves, files that indicate the version of nixpkgs
-- * that they represent. This only seems to be used by Travis.
-+ * that they represent.
-  */
- { pkgs, nixpkgs, version, versionSuffix }:
- 
+This documentation was written 11 months ago by @FPtje during the NixCon 2017 hackathon. I've rebased it so it can be of use.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47680
+base-commit: 1643967b8dc3d0d618a9ebc960996bf807dbbf4c
