@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cozy-audiobooks: init at 0.6.3
-Date: Tue, 02 Oct 2018 00:15:12 +0000
-Message-ID: <47631.c426104980@nixpkgs.nixlore.dev>
-In-Reply-To: <47631@nixpkgs.nixlore.dev>
-References: <47631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP nixos/nix-daemon: Organize buildMachine options with a submodule
+Date: Tue, 02 Oct 2018 00:20:53 +0000
+Message-ID: <47636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47631#issuecomment-426104980
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47636
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47631&attempt_id=804523f7-cb27-41d3-8fb0-eea2add70948)
+###### Motivation for this change
 
-Attempted: cozy-audiobooks
+What's the best way to test this sort of thing?
+```
+nixos-option -I nixpkgs=(pwd) nix.buildMachines.foo.bar
+```
+did _not_ work for example.
 
-Partial log (click to expand)
-```
-post-installation fixup
-Wrapping program /nix/store/7wb35lh0nyzyl1j0fdz6fr137ada3rn0-cozy-0.6.3/bin/.com.github.geigi.cozy-wrapped
-Wrapping program /nix/store/7wb35lh0nyzyl1j0fdz6fr137ada3rn0-cozy-0.6.3/bin/com.github.geigi.cozy
-Wrapping program /nix/store/7wb35lh0nyzyl1j0fdz6fr137ada3rn0-cozy-0.6.3/bin/cozy-audiobooks
-shrinking RPATHs of ELF executables and libraries in /nix/store/7wb35lh0nyzyl1j0fdz6fr137ada3rn0-cozy-0.6.3
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7wb35lh0nyzyl1j0fdz6fr137ada3rn0-cozy-0.6.3/lib  /nix/store/7wb35lh0nyzyl1j0fdz6fr137ada3rn0-cozy-0.6.3/bin
-patching script interpreter paths in /nix/store/7wb35lh0nyzyl1j0fdz6fr137ada3rn0-cozy-0.6.3
-checking for references to /build in /nix/store/7wb35lh0nyzyl1j0fdz6fr137ada3rn0-cozy-0.6.3...
-/nix/store/7wb35lh0nyzyl1j0fdz6fr137ada3rn0-cozy-0.6.3
-```
+Also, is this reasonable for 18.09 or is that fact that garbage attributes will be rejected a problem?
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47636
+base-commit: bc0d87a4f1a3335d3f8e63626a600327ef3d55f4
