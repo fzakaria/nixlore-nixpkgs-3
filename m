@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nano-wallet: 16.0 -> 16.1
-Date: Tue, 02 Oct 2018 16:53:08 +0000
-Message-ID: <47667.c426348884@nixpkgs.nixlore.dev>
-In-Reply-To: <47667@nixpkgs.nixlore.dev>
-References: <47667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Tue, 02 Oct 2018 16:53:23 +0000
+Message-ID: <47604.c426348966@nixpkgs.nixlore.dev>
+In-Reply-To: <47604@nixpkgs.nixlore.dev>
+References: <47604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47667#issuecomment-426348884
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47604#issuecomment-426348966
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47667&attempt_id=b031e560-aed9-4949-97ff-a6b8cdf04a9a)
-
-Attempted: nano-wallet
-
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/jbyq570wyfbdrdg5m8rqfgrcyhdlsqk7-nano-wallet-16.1
-shrinking /nix/store/jbyq570wyfbdrdg5m8rqfgrcyhdlsqk7-nano-wallet-16.1/bin/rai_node
-shrinking /nix/store/jbyq570wyfbdrdg5m8rqfgrcyhdlsqk7-nano-wallet-16.1/bin/nano_wallet
-strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/jbyq570wyfbdrdg5m8rqfgrcyhdlsqk7-nano-wallet-16.1/lib  /nix/store/jbyq570wyfbdrdg5m8rqfgrcyhdlsqk7-nano-wallet-16.1/bin
-patching script interpreter paths in /nix/store/jbyq570wyfbdrdg5m8rqfgrcyhdlsqk7-nano-wallet-16.1
-checking for references to /build in /nix/store/jbyq570wyfbdrdg5m8rqfgrcyhdlsqk7-nano-wallet-16.1...
-postPatchMkspecs
-/nix/store/jbyq570wyfbdrdg5m8rqfgrcyhdlsqk7-nano-wallet-16.1
-```
+Don't know, really. There weren't many rebuilds left, and considering changes have been in there for a month I don't care so much if it breaks stuff; at that point whoever broke stuff should have already stepped up and reverted.
