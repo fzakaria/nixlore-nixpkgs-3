@@ -1,38 +1,37 @@
-From: "Yurii Rashkovskii" <yrashk@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sit: 0.4.0 -> 0.4.1
-Date: Tue, 02 Oct 2018 04:18:38 +0000
-Message-ID: <47643.patch.c25e2f04d3f4@nixpkgs.nixlore.dev>
-In-Reply-To: <47643@nixpkgs.nixlore.dev>
-References: <47643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghc-8.2.2: Fix which hsc2hs is installed on cross
+Date: Tue, 02 Oct 2018 04:44:28 +0000
+Message-ID: <47644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47643/commits/c25e2f04d3f47e12258f4b511e37ac2707b1646b
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47644
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/sit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/sit/default.nix b/pkgs/applications/version-management/sit/default.nix
-index 75368bd88463..44f3c6ce32c2 100644
---- a/pkgs/applications/version-management/sit/default.nix
-+++ b/pkgs/applications/version-management/sit/default.nix
-@@ -4,13 +4,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   name = "sit-${version}";
--  version = "0.4.0";
-+  version = "0.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "sit-fyi";
-     repo = "sit";
-     rev = "v${version}";
--    sha256 = "10ycs6vc7mfzxnxrki09xn974pcwh196h1pfnsds98x6r87hxkpn";
-+    sha256 = "06xkhlfix0h6di6cnvc4blbj3mjy90scbh89dvywbx16wjlc79pf";
-   };
- 
-   buildInputs = [ cmake libzip gnupg ] ++
+These commits all ended up on later GHCs, and are already being patched
+in for ghc-8.4.3 in nixpkgs.
+
+These patches actually largely cancel out, but I figure it's better to fetch original commits than make a new patch with looser provenance and no good place to put it.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47644
+base-commit: 5a179ffb014ab77c0b9161bfbe4655bea4933ad7
