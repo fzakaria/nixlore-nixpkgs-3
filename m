@@ -1,31 +1,44 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] theme-obsidian2: fix theme name in index.theme
-Date: Tue, 02 Oct 2018 11:23:03 +0000
-Message-ID: <47661.c426238072@nixpkgs.nixlore.dev>
-In-Reply-To: <47661@nixpkgs.nixlore.dev>
-References: <47661@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us: blank UI
+Date: Tue, 02 Oct 2018 12:12:36 +0000
+Message-ID: <47608.c426250122@nixpkgs.nixlore.dev>
+In-Reply-To: <47608@nixpkgs.nixlore.dev>
+References: <47608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47661#issuecomment-426238072
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47608#issuecomment-426250122
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47661&attempt_id=2a83291b-3c23-462b-ab5f-0ffac3edc638)
+@danbst Thanks a lot for your response. Why would the script not be "very good"? 
 
-Attempted: theme-obsidian2
+The version below assumes a bit more (the non-free configuration bit), for example. So, if someone can still fix that, then the below would work on *all* systems. 
 
-Partial log (click to expand)
+I wrote the following (and that gives me a working Zoom): 
+
 ```
-no configure script, doing nothing
-building
-no Makefile, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/k4n7b7lc4l07fw7ql322cq94pmryla1s-theme-obsidian2-2.6
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/k4n7b7lc4l07fw7ql322cq94pmryla1s-theme-obsidian2-2.6
-checking for references to /build in /nix/store/k4n7b7lc4l07fw7ql322cq94pmryla1s-theme-obsidian2-2.6...
-/nix/store/k4n7b7lc4l07fw7ql322cq94pmryla1s-theme-obsidian2-2.6
+#!/bin/sh
+
+version=18.09
+
+src=$HOME/src
+name=nixpkgs-channels-zoom
+zoom=$src/$name
+mkdir -p "$src" &&
+cd "$src" &&
+
+if [ ! -e "$zoom" ]; then
+  git clone https://github.com/NixOS/nixpkgs-channels.git "$name" 
+else
+  (cd "$zoom" && git pull)
+fi &&
+cd "$zoom" &&
+git checkout nixos-"$version" &&
+./pkgs/applications/networking/instant-messengers/zoom-us/update.sh &&
+nix-env -if . -A zoom-us &&
+"${HOME}"/.nix-profile/bin/zoom-us "$@"
 ```
+
+A version which wouldn't actually install anything (probably via nix-shell) would even be better.
