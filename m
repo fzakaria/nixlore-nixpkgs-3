@@ -1,49 +1,32 @@
-From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] twa: set meta.platforms to platforms.unix
-Date: Tue, 02 Oct 2018 18:12:20 +0000
-Message-ID: <47675.patch.9b08685e9645@nixpkgs.nixlore.dev>
-In-Reply-To: <47675@nixpkgs.nixlore.dev>
-References: <47675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell: fix x509-system on mojave
+Date: Tue, 02 Oct 2018 18:15:35 +0000
+Message-ID: <47676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47675/commits/9b08685e9645d0a0c1ff66fcd73a4a57654eb5c6
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47676
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/twa/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+darwin.security_tool is currently broken in Mojave. See issue #45042
+for more info. Our security_tool stuff comes from 10.9 so I suspect
+that it needs an update.
 
-diff --git a/pkgs/tools/networking/twa/default.nix b/pkgs/tools/networking/twa/default.nix
-index ba7f0669f376..8e9a88ad6f94 100644
---- a/pkgs/tools/networking/twa/default.nix
-+++ b/pkgs/tools/networking/twa/default.nix
-@@ -1,9 +1,10 @@
- { stdenv
- , bash
--, host
- , curl
- , fetchFromGitHub
- , gawk
-+, host
-+, lib
- , makeWrapper
- , ncurses
- , netcat
-@@ -34,10 +35,11 @@ stdenv.mkDerivation rec {
-       --prefix PATH : ${stdenv.lib.makeBinPath [ curl netcat ncurses host.dnsutils ]}
-   '';
- 
--  meta = {
-+  meta = with lib; {
-     description = "A tiny web auditor with strong opinions";
-     homepage = https://github.com/trailofbits/twa;
--    license = stdenv.lib.licenses.mit;
--    maintainers = with stdenv.lib.maintainers; [ avaq ];
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ avaq ];
-+    platforms = platforms.unix;
-   };
- }
+Here I am putting in a hack to get things working again. This uses the
+system provided security binary at /usr/bin/security to avoid the
+issue in Haskell’s x509-system package. Unfortunately, this will break
+with the sandbox. I am also working on a proper fix, but this requires
+updating lots of Apple stuff (and also copumpkin’s new CF). You can
+follow the progress on this branch:
+
+  https://github.com/matthewbauer/nixpkgs/tree/xcode-security
+
+This commit should be backported to release-18.03 and release-18.09.
+
+/cc @copumpkin @lnl7 @pikajude
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47676
+base-commit: 1643967b8dc3d0d618a9ebc960996bf807dbbf4c
