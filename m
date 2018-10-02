@@ -1,27 +1,22 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP nixos/nix-daemon: Organize buildMachine options with a submodule
-Date: Tue, 02 Oct 2018 00:38:05 +0000
-Message-ID: <47636.rc221797888@nixpkgs.nixlore.dev>
-In-Reply-To: <47636.rc221796821@nixpkgs.nixlore.dev>
-References: <47636@nixpkgs.nixlore.dev> <47636.rc221796821@nixpkgs.nixlore.dev>
+Subject: NixOS 18.09 boot failure
+Date: Tue, 02 Oct 2018 00:39:56 +0000
+Message-ID: <47637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47636#discussion_r221797888
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47637
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-> @@ -189,7 +189,92 @@ in
-> [...]
-> +            };
-> +            supportedFeatures = mkOptions {
-> +              type = types.listOf types.string;
-> +              default = [];
-> +              decriptions = ''
-> +                A list of features derivations built with this remote may choose
-> +                to use or not. (See the documentation on Nix itself for what
-> +                those features are.)
+Hey, sorry for the very vague bug report, but I'm not sure what more information I can provide. When I try switching from 18.03 to 18.09, my system is no longer bootable. Some text flies by, then the screen blanks.
 
-oh haha
+https://www.youtube.com/watch?v=88-z3AcsrK8 (apologies for the terribly dirty screen...)
+
+My NixOS config: https://github.com/chris-martin/home/blob/c095e1430a27150d0c8190e86521d1f70c079af4/nix/os/cubby.nix
+
+Reverting to an old build of 18.03 still works.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/47637
