@@ -1,35 +1,51 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] i3lock-color: 2.11-c -> 2.12.c
-Date: Tue, 02 Oct 2018 17:47:54 +0000
-Message-ID: <47674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] i3lock-color: 2.11-c -> 2.12.c
+Date: Tue, 02 Oct 2018 17:47:55 +0000
+Message-ID: <47674.patch.3aca4f413100@nixpkgs.nixlore.dev>
+In-Reply-To: <47674@nixpkgs.nixlore.dev>
+References: <47674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47674/commits/3aca4f4131001ff85fe1ca8eb1dc4f53de426ca1
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Note the change in naming scheme, this is intentional
 (https://github.com/PandorasFox/i3lock-color/issues/92)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/window-managers/i3/lock-color.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47674
-base-commit: 4d1abc44199c8957105f538119c2d19d67aee26f
+diff --git a/pkgs/applications/window-managers/i3/lock-color.nix b/pkgs/applications/window-managers/i3/lock-color.nix
+index fa1ddcf810b7..8c775833c28a 100644
+--- a/pkgs/applications/window-managers/i3/lock-color.nix
++++ b/pkgs/applications/window-managers/i3/lock-color.nix
+@@ -1,22 +1,22 @@
+ { stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, libxcb,
+   xcbutilkeysyms , xcbutilimage, pam, libX11, libev, cairo, libxkbcommon,
+-  libxkbfile, libjpeg_turbo
++  libxkbfile, libjpeg_turbo, xcbutilxrm
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.11-c";
++  version = "2.12.c";
+   name = "i3lock-color-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "PandorasFox";
+     repo = "i3lock-color";
+     rev = version;
+-    sha256 = "1myq9fazkwd776agrnj27bm5nwskvss9v9a5qb77n037dv8d0rdw";
++    sha256 = "08fhnchf187b73h52xgzb86g6byzxz085zs9galsvl687g5zxk34";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+   buildInputs = [ libxcb xcbutilkeysyms xcbutilimage pam libX11
+-    libev cairo libxkbcommon libxkbfile libjpeg_turbo ];
++    libev cairo libxkbcommon libxkbfile libjpeg_turbo xcbutilxrm ];
+ 
+   makeFlags = "all";
+   preInstall = ''
