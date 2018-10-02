@@ -1,15 +1,34 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Tue, 02 Oct 2018 16:53:23 +0000
-Message-ID: <47604.c426348966@nixpkgs.nixlore.dev>
-In-Reply-To: <47604@nixpkgs.nixlore.dev>
-References: <47604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pvlib: 0.5.2 -> 0.6.0
+Date: Tue, 02 Oct 2018 16:54:41 +0000
+Message-ID: <47671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47604#issuecomment-426348966
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47671
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't know, really. There weren't many rebuilds left, and considering changes have been in there for a month I don't care so much if it breaks stuff; at that point whoever broke stuff should have already stepped up and reverted.
+###### Motivation for this change
+
+Update Python package pvlib.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47671
+base-commit: 4d1abc44199c8957105f538119c2d19d67aee26f
