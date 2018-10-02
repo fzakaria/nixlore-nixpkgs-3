@@ -1,27 +1,34 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-packages.nix: Documented some fetch functions
-Date: Tue, 02 Oct 2018 21:33:40 +0000
-Message-ID: <47680.rc222119741@nixpkgs.nixlore.dev>
-In-Reply-To: <47680.rc222102766@nixpkgs.nixlore.dev>
-References: <47680@nixpkgs.nixlore.dev> <47680.rc222102766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3status-rust: 0.9.0.2018-09-30 -> 0.9.0.2018-10-02
+Date: Tue, 02 Oct 2018 21:33:48 +0000
+Message-ID: <47687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47680#discussion_r222119741
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47687
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -168,12 +207,51 @@ with pkgs;
-> [...]
-> +
-> +     Example:
-> +        fetchgit {
-> +          url = "git://git.ardour.org/ardour/ardour.git";
-> +          rev = "ae0dcdc0c5d13483271065c360e378202d20170a";
-> +          sha256 = "0mla5lm51ryikc2rrk53max2m7a5ds6i1ai921l2h95wrha45nkr";
-> +        };
-> +  */
+###### Motivation for this change
 
-:thumbsup:
+should fix build on aarch64
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47687
+base-commit: 33d8ba28aac280c7c7ccc967e89063e9b093dc70
