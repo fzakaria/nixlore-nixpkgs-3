@@ -1,27 +1,31 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP nixos/nix-daemon: Organize buildMachine options with a submodule
-Date: Tue, 02 Oct 2018 16:42:54 +0000
-Message-ID: <47636.rc222027029@nixpkgs.nixlore.dev>
-In-Reply-To: <47636.rc221796998@nixpkgs.nixlore.dev>
-References: <47636@nixpkgs.nixlore.dev> <47636.rc221796998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 0.14.50 -> 0.14.51
+Date: Tue, 02 Oct 2018 16:44:06 +0000
+Message-ID: <47668.c426345773@nixpkgs.nixlore.dev>
+In-Reply-To: <47668@nixpkgs.nixlore.dev>
+References: <47668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47636#discussion_r222027029
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47668#issuecomment-426345773
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-> @@ -189,7 +189,92 @@ in
-> [...]
-> +              description = ''
-> +                The user as who to SSH to the build machine.
-> +              '';
-> +            };
-> +            hostName = mkOption {
-> +              type = types.string;
-> +              description = ''
-> +                The hostname of the build machine.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47668&attempt_id=9cbbcf4f-7aa0-47b5-82b4-b8cd4bae1d0a)
 
-what good can be hostname that doesn't resolve ?
+Attempted: syncthing
+
+Partial log (click to expand)
+```
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/1ab2k8qwldm0lx3sh1fscsy3whq859cz-syncthing-0.14.51
+shrinking /nix/store/1ab2k8qwldm0lx3sh1fscsy3whq859cz-syncthing-0.14.51/bin/syncthing
+gzipping man pages under /nix/store/1ab2k8qwldm0lx3sh1fscsy3whq859cz-syncthing-0.14.51/share/man/
+strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/1ab2k8qwldm0lx3sh1fscsy3whq859cz-syncthing-0.14.51/lib  /nix/store/1ab2k8qwldm0lx3sh1fscsy3whq859cz-syncthing-0.14.51/bin
+patching script interpreter paths in /nix/store/1ab2k8qwldm0lx3sh1fscsy3whq859cz-syncthing-0.14.51
+checking for references to /build in /nix/store/1ab2k8qwldm0lx3sh1fscsy3whq859cz-syncthing-0.14.51...
+/nix/store/1ab2k8qwldm0lx3sh1fscsy3whq859cz-syncthing-0.14.51
+```
