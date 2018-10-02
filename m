@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] initrd.network: support predictable interface names
-Date: Tue, 02 Oct 2018 16:48:31 +0000
-Message-ID: <47664.c426347221@nixpkgs.nixlore.dev>
-In-Reply-To: <47664@nixpkgs.nixlore.dev>
-References: <47664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustc: 1.29.0 -> 1.29.1
+Date: Tue, 02 Oct 2018 16:49:14 +0000
+Message-ID: <47649.c426347475@nixpkgs.nixlore.dev>
+In-Reply-To: <47649@nixpkgs.nixlore.dev>
+References: <47649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47664#issuecomment-426347221
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47649#issuecomment-426347475
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did that in #39329 but there was no consensus on how to avoid breaking existing configurations, so it wasn't merged yet.
+Maybe this should go straight to staging-next, since it's security sensitive.
