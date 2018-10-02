@@ -1,17 +1,31 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Unifi updates
-Date: Tue, 02 Oct 2018 22:11:59 +0000
-Message-ID: <47620.r160944743@nixpkgs.nixlore.dev>
+Date: Tue, 02 Oct 2018 22:12:09 +0000
+Message-ID: <47620.c426447981@nixpkgs.nixlore.dev>
 In-Reply-To: <47620@nixpkgs.nixlore.dev>
 References: <47620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47620#pullrequestreview-160944743
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47620#issuecomment-426447981
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47620&attempt_id=e2a32dad-ba30-4367-978f-6887df826533)
 
-Reviewed-by: timokau <timokau@users.noreply.github.com>
+The following builds were skipped because they don't evaluate on aarch64-linux: unifiStable, unifiTesting
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
