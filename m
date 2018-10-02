@@ -1,32 +1,34 @@
-From: "shreyanshk" <shreyanshk@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: helpers/content.go: call rst2html directly to render content
-Date: Tue, 02 Oct 2018 05:41:24 +0000
-Message-ID: <47600.rc221829925@nixpkgs.nixlore.dev>
-In-Reply-To: <47600.rc221695888@nixpkgs.nixlore.dev>
-References: <47600@nixpkgs.nixlore.dev> <47600.rc221695888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghc-8.2.2: Oops, added adjacent patch the one I wanted
+Date: Tue, 02 Oct 2018 05:44:15 +0000
+Message-ID: <47646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47600#discussion_r221829925
-X-GitHub-Login: shreyanshk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47646
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/hugo/010-call-rst2html-directly.patch b/pkgs/applications/misc/hugo/010-call-rst2html-directly.patch
-> @@ -0,0 +1,51 @@
-> [...]
-> +--- a/helpers/content.go
-> ++++ b/helpers/content.go
-> +@@ -664,21 +664,9 @@ func getRstExecPath() string {
-> + 	return path
-> + }
-> +
-> +-func getPythonExecPath() string {
-> +-	path, err := exec.LookPath("python")
+###### Motivation for this change
 
-I know. I am unable to follow their reasoning as well.
-I opened an issue upstream like a month ago but haven't received any response at all.
-I think it's maybe because Nix is not on their priority list as they have quite a many other issues open. So, maybe we can apply the patch ourselves.
+We need the one that changed the cabal file, not the one that changes the Travis job!
 
-Of all the platforms where Nix works, except Windows, all natively support shebangs.
-And, on Windows, Nix works under WSL (experimental) which supports shebangs. So, I believe, we can directly call rst2html for our use case without any issues.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47646
+base-commit: 0ce08514420a43caca728cc25c88e2824daf3462
