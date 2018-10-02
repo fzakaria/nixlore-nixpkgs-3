@@ -1,34 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <Ericson2314@Yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghc-8.2.2: Oops, added adjacent patch to the one I wanted for master
-Date: Tue, 02 Oct 2018 05:47:41 +0000
-Message-ID: <47647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghc-8.2.2: Oops, added adjacent patch the one I wanted
+Date: Tue, 02 Oct 2018 05:47:42 +0000
+Message-ID: <47647.patch.bfef8113f672@nixpkgs.nixlore.dev>
+In-Reply-To: <47647@nixpkgs.nixlore.dev>
+References: <47647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47647/commits/bfef8113f672eba8850772aa2422265b69bd2d73
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-We need the one that changed the cabal file, not the one that changes the Travis job!
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/ghc/8.2.2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47647
-base-commit: ea857466e13647a2215d992ed66e65a898a339d4
+diff --git a/pkgs/development/compilers/ghc/8.2.2.nix b/pkgs/development/compilers/ghc/8.2.2.nix
+index b1c615f1ce28..124e0e1fe1f9 100644
+--- a/pkgs/development/compilers/ghc/8.2.2.nix
++++ b/pkgs/development/compilers/ghc/8.2.2.nix
+@@ -110,8 +110,8 @@ stdenv.mkDerivation (rec {
+       stripLen = 1;
+     })
+     (fetchpatch {
+-      url = "https://git.haskell.org/hsc2hs.git/patch/d1e191766742e9166a90656c94a7cf3bd73444df";
+-      sha256 = "0q25n0k0sbgji6qvalx5j3lmw80j2k0d2k87k4v4y7xqc4ihpi12";
++      url = "https://git.haskell.org/hsc2hs.git/patch/598303cbffcd230635fbce28ce4105d177fdf76a";
++      sha256 = "0hqcg434qbh1bz1pk85cap2q4v9i8bs6x65yzq4spz6xk3zq6af7";
+       extraPrefix = "utils/hsc2hs/";
+       stripLen = 1;
+     })
