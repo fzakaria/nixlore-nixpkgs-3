@@ -1,31 +1,35 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] WIP emby: 3.5.2.0 -> 3.5.3.0 and migration from mono to dotnet
+Subject: Re: [PATCH 0/2] Update macOS frameworks to 10.12
 Date: Tue, 02 Oct 2018 20:01:47 +0000
-Message-ID: <47659.rc222092248@nixpkgs.nixlore.dev>
-In-Reply-To: <47659.rc221981681@nixpkgs.nixlore.dev>
-References: <47659@nixpkgs.nixlore.dev> <47659.rc221981681@nixpkgs.nixlore.dev>
+Message-ID: <47678.rc222092250@nixpkgs.nixlore.dev>
+In-Reply-To: <47678.rc222088088@nixpkgs.nixlore.dev>
+References: <47678@nixpkgs.nixlore.dev> <47678.rc222088088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47659#discussion_r222092248
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47678#discussion_r222092250
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/emby/default.nix b/pkgs/servers/emby/default.nix
-> @@ -21,26 +21,22 @@ stdenv.mkDerivation rec {
-> [...]
-> +    rm -rf {electron,runtimes}
->    '';
->  
->    installPhase = ''
-> -    mkdir -p "$out/bin"
-> -    cp -r * "$out/bin"
-> +    install -dm 755 "$out/usr/lib/emby-server"
-> +    cp -r * "$out/usr/lib/emby-server"
+> diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_kernel_symbols b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_kernel_symbols
+> @@ -790,6 +790,8 @@ _removexattr
+>  _rename
+>  _rename_ext
+>  _renameat
+> +_renamex_np
+> +_renameatx_np
 
-I have tested the build and there are no unwanted files in the result directory.
-It seams I have misunderstood the origin of the problem in the other issue:
-I assumed that the env-vars file is created as part of the setup for every build, but it is not. Also it seams to be not required, that an archive contains a directory for the files first. I will have to look at why it is again.
-So I am sorry for adding this confusion.
-Edit: :man_facepalming:  Found my stupid mistake: The new zip file is organized in the expected manner. There is only one subdirectory named `system`, so everything works out.
+It looks like they were introduced in xnu-3789.70.16 which corresponds to 10.12. gnulib uses it since this commit:
+
+https://github.com/coreutils/gnulib/commit/9abc08406d458ce18eb98a286aaae618a33dd231
+
+and from updating to latest xnu:
+
+https://github.com/apple/darwin-xnu/blob/0a798f6738bc1db01281fc08ae024145e84df927/bsd/sys/stdio.h#L47-L48
+
+Here is the file that defines it in XNU:
+
+http://newosxbook.com/src.jl?tree=xnu-3789.70.16&file=/libsyscall/wrappers/renamex.c
+
+I wonder what people think about breaking support for 10.10 and 10.11? How common are they in the wild?
