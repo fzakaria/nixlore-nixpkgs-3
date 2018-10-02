@@ -1,32 +1,33 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] theme-obsidian2: fix theme name in index.theme
-Date: Tue, 02 Oct 2018 11:06:03 +0000
-Message-ID: <47661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] theme-obsidian2: fix theme name in index.theme
+Date: Tue, 02 Oct 2018 11:06:04 +0000
+Message-ID: <47661.patch.cfb2b9de577c@nixpkgs.nixlore.dev>
+In-Reply-To: <47661@nixpkgs.nixlore.dev>
+References: <47661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47661/commits/cfb2b9de577c9bf2c3cc3a3b526ea221a1fad8ce
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Remove the suffix `-Local` from the theme name in file `index.theme`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/47661
-base-commit: aeee761abaf1cb44fa73156ceea7a4e9598a1b17
+ pkgs/misc/themes/obsidian2/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/misc/themes/obsidian2/default.nix b/pkgs/misc/themes/obsidian2/default.nix
+index d5de3bc43edf..61f7d1debcc0 100644
+--- a/pkgs/misc/themes/obsidian2/default.nix
++++ b/pkgs/misc/themes/obsidian2/default.nix
+@@ -13,6 +13,10 @@ stdenv.mkDerivation rec {
+ 
+   propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+ 
++  postPatch = ''
++    sed -i -e 's|Obsidian-2-Local|Obsidian-2|' Obsidian-2/index.theme
++  '';
++
+   installPhase = ''
+     mkdir -p $out/share/themes
+     cp -a Obsidian-2 $out/share/themes
