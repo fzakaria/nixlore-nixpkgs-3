@@ -1,47 +1,31 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] tests: Don't use pkgs.extend. OfBorg will reject it.
-Date: Tue, 02 Oct 2018 20:44:59 +0000
-Message-ID: <47684.patch.5d594d764ebc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] pkgs.nixosTest: format
+Date: Tue, 02 Oct 2018 20:45:00 +0000
+Message-ID: <47684.patch.d82e1528f866@nixpkgs.nixlore.dev>
 In-Reply-To: <47684@nixpkgs.nixlore.dev>
 References: <47684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47684/commits/5d594d764ebc488075596fbfccdc9baf95925bb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47684/commits/d82e1528f866b27fadee020e101458cd6a14d5c4
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The good news is that it worked as expected.
 ---
- pkgs/test/nixos-functions/default.nix | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/test/nixos-functions/default.nix b/pkgs/test/nixos-functions/default.nix
-index 3f345152539c..a53157066bb7 100644
---- a/pkgs/test/nixos-functions/default.nix
-+++ b/pkgs/test/nixos-functions/default.nix
-@@ -8,20 +8,10 @@ lib.optionalAttrs stdenv.hostPlatform.isLinux (
-       fileSystems."/".device = "/dev/null";
-     }).toplevel;
- 
--    nixosTest-test = let
--      # extend pkgs with an extra overlay to make sure pkgs is passed along properly to machines.
--      altPkgs = pkgs.extend (self: super: {
--        # To test pkgs in machine
--        hello_s9e8ghsi = self.hello;
--        # To test lib in test
--        lib = super.lib // { testSubject_dohra8w = "nixosTest"; };
--        # To test pkgs in test
--        dash-test_ny3dseg = "-test";
--       });
--    in altPkgs.nixosTest ({ lib, pkgs, ... }: {
--      name = "${lib.testSubject_dohra8w}${pkgs.dash-test_ny3dseg}"; # These would fail if it's the wrong pkgs or lib
-+    nixosTest-test = pkgs.nixosTest ({ lib, pkgs, ... }: {
-+      name = "nixosTest-test";
-       machine = { pkgs, ... }: {
--        environment.systemPackages = [ pkgs.hello_s9e8ghsi ];
-+        environment.systemPackages = [ pkgs.hello ];
-       };
-       testScript = ''
-         $machine->succeed("hello");
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0a86c8ba5169..d25b0807e9cf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22247,7 +22247,7 @@ with pkgs;
+   /*
+    * Run a NixOS VM network test.
+    *
+-   * This is equivalent to  import ./make-test.nix  from the NixOS manual
++   * This is equivalent to `import ./make-test.nix` from the NixOS manual
+    * For details see https://nixos.org/nixos/manual/index.html#sec-nixos-tests
+    *
+    * Parameter:
