@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: Add GNOME Flashback support.
-Date: Fri, 28 Sep 2018 02:36:58 +0000
-Message-ID: <26528.closed.1538102218@nixpkgs.nixlore.dev>
-In-Reply-To: <26528@nixpkgs.nixlore.dev>
-References: <26528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-daemon: Add CPU and IO weight options
+Date: Tue, 02 Oct 2018 01:52:37 +0000
+Message-ID: <26520.c426120341@nixpkgs.nixlore.dev>
+In-Reply-To: <26520@nixpkgs.nixlore.dev>
+References: <26520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26528
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26520#issuecomment-426120341
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+(triage) @edolstra, do you have an answer for https://github.com/NixOS/nixpkgs/pull/26520#issuecomment-308772784 ?
