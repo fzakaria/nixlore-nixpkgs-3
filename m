@@ -1,12 +1,12 @@
 From: "Tim Dysinger" <tim@dysinger.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] added flwrap: fldigi companion application
-Date: Tue, 02 Oct 2018 19:22:27 +0000
-Message-ID: <47677.patch.b560d6499f0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] added flrig: fldigi companion application
+Date: Tue, 02 Oct 2018 19:22:28 +0000
+Message-ID: <47677.patch.43cba4f446a6@nixpkgs.nixlore.dev>
 In-Reply-To: <47677@nixpkgs.nixlore.dev>
 References: <47677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47677/commits/b560d6499f0b790f2078074a307740b98384b412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47677/commits/43cba4f446a63eacd1ffb964e3d96543634a8832
 X-GitHub-Login: dysinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Tim Dysinger <tim@dysinger.net>
 ---
- pkgs/applications/misc/flwrap/default.nix | 34 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
+ pkgs/applications/misc/flrig/default.nix | 34 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
  2 files changed, 36 insertions(+)
- create mode 100644 pkgs/applications/misc/flwrap/default.nix
+ create mode 100644 pkgs/applications/misc/flrig/default.nix
 
-diff --git a/pkgs/applications/misc/flwrap/default.nix b/pkgs/applications/misc/flwrap/default.nix
+diff --git a/pkgs/applications/misc/flrig/default.nix b/pkgs/applications/misc/flrig/default.nix
 new file mode 100644
-index 000000000000..b96f3c2b3278
+index 000000000000..baee3010d696
 --- /dev/null
-+++ b/pkgs/applications/misc/flwrap/default.nix
++++ b/pkgs/applications/misc/flrig/default.nix
 @@ -0,0 +1,34 @@
 +{ stdenv
 +, fetchurl
@@ -33,13 +33,13 @@ index 000000000000..b96f3c2b3278
 +}:
 +
 +stdenv.mkDerivation rec {
-+  version = "1.3.5";
-+  pname = "flwrap";
++  version = "1.3.40";
++  pname = "flrig";
 +  name = "${pname}-${version}";
 +
 +  src = fetchurl {
 +    url = "mirror://sourceforge/fldigi/${name}.tar.gz";
-+    sha256 = "0qqivqkkravcg7j45740xfky2q3k7czqpkj6y364qff424q2pppg";
++    sha256 = "1wr7bb2577gha7y3a8m5w60m4xdv8m0199cj2c6349sgbds373w9";
 +  };
 +
 +  buildInputs = [
@@ -52,7 +52,7 @@ index 000000000000..b96f3c2b3278
 +  ];
 +
 +  meta = {
-+    description = "Digital modem file transfer program";
++    description = "Digital modem rig control program";
 +    homepage = https://sourceforge.net/projects/fldigi/;
 +    license = stdenv.lib.licenses.gpl3Plus;
 +    maintainers = with stdenv.lib.maintainers; [ dysinger ];
@@ -60,15 +60,15 @@ index 000000000000..b96f3c2b3278
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6c84bc275eae..dc28026bd8b7 100644
+index dc28026bd8b7..05d8171a1b86 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -16433,6 +16433,8 @@ with pkgs;
  
    flmsg = callPackage ../applications/misc/flmsg { };
  
-+  flwrap = callPackage ../applications/misc/flwrap { };
++  flrig = callPackage ../applications/misc/flrig { };
 +
+   flwrap = callPackage ../applications/misc/flwrap { };
+ 
    fluidsynth = callPackage ../applications/audio/fluidsynth {
-      inherit (darwin.apple_sdk.frameworks) AudioUnit CoreAudio CoreMIDI CoreServices;
-   };
