@@ -1,34 +1,100 @@
-From: "Vskilet" <Vskilet@users.noreply.github.com>
+From: "Victor SENE" <victor@sene.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixos/roundcube: add roundcube module
-Date: Tue, 02 Oct 2018 08:59:41 +0000
-Message-ID: <47655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/roundcube: add roundcube module
+Date: Tue, 02 Oct 2018 08:59:42 +0000
+Message-ID: <47655.patch.63c850a425f8@nixpkgs.nixlore.dev>
+In-Reply-To: <47655@nixpkgs.nixlore.dev>
+References: <47655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47655/commits/63c850a425f8f898807949f5735f553df0808e81
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I added Roundcube package (#47270) one week ago, so it sound good to have the module to use it 👍
-It's my first pull request for a nixos module, so feedbacks are welcome.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/mail/roundcube.nix | 75 +++++++++++++++++++++++
+ 1 file changed, 75 insertions(+)
+ create mode 100644 nixos/modules/services/mail/roundcube.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47655
-base-commit: 34f20090d3878d6a313660d1ecf1439ae1ea5119
+diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
+new file mode 100644
+index 000000000000..2901291d0a22
+--- /dev/null
++++ b/nixos/modules/services/mail/roundcube.nix
+@@ -0,0 +1,75 @@
++{ lib, config, pkgs, ... }:
++
++with lib;
++
++let
++  cfg = config.services.roundcube;
++in
++{
++  options.services.roundcube = {
++    enable = mkEnableOption "Roundcube";
++
++    listenAddress = mkOption {
++      type = types.str;
++      default = 127.0.0.1;
++      description = "Listening address";
++    };
++
++    listenPort = mkOption {
++      type = types.int;
++      default = 80;
++      description = "Listening port";
++    };
++    
++    domain = mkOption {
++      type = types.str;
++      example = "webmail.domain.tld";
++      description = "Sub-domain to use";
++    };
++    
++    extraConfig = mkOption {
++      type = types.str;
++    };
++  };
++
++  config = mkIf cfg.enable {
++    environment.etc."roundcube/config.inc.php".text = cfg.extraConfig;
++
++    services.nginx.virtualHosts = {
++      "roundcube" = {
++        listen = [ { addr = cfg.listenAddress; port = cfg.listenPort; } ];
++        locations."/" = {
++          root = pkgs.roundcube;
++          index = "index.php";
++          extraConfig = ''
++            location ~* \.php$ {
++              fastcgi_split_path_info ^(.+\.php)(/.+)$;
++              fastcgi_pass unix:/run/phpfpm/roundcube;
++              include ${pkgs.nginx}/conf/fastcgi_params;
++              include ${pkgs.nginx}/conf/fastcgi.conf;
++            }
++          '';
++        };
++      };
++    };
++
++    services.phpfpm.poolConfigs.roundcube = ''
++      listen = /run/phpfpm/roundcube
++      listen.owner = nginx
++      listen.group = nginx
++      listen.mode = 0660
++      user = nginx
++      pm = dynamic
++      pm.max_children = 75
++      pm.start_servers = 2
++      pm.min_spare_servers = 1
++      pm.max_spare_servers = 20
++      pm.max_requests = 500
++      php_admin_value[error_log] = 'stderr'
++      php_admin_flag[log_errors] = on
++      php_admin_value[post_max_size] = 25M
++      php_admin_value[upload_max_filesize] = 25M
++      catch_workers_output = yes
++   '';
++  };
++}
