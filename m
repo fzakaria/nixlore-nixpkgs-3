@@ -1,32 +1,15 @@
-From: "et4te" <et4te@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildRustPackage now installs binaries to bin and libraries to lib
-Date: Tue, 02 Oct 2018 05:44:31 +0000
-Message-ID: <47556.rc221830293@nixpkgs.nixlore.dev>
-In-Reply-To: <47556.rc221786031@nixpkgs.nixlore.dev>
-References: <47556@nixpkgs.nixlore.dev> <47556.rc221786031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc-8.2.2: Oops, added adjacent patch the one I wanted
+Date: Tue, 02 Oct 2018 05:46:39 +0000
+Message-ID: <47646.merged.1538459199@nixpkgs.nixlore.dev>
+In-Reply-To: <47646@nixpkgs.nixlore.dev>
+References: <47646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47556#discussion_r221830293
-X-GitHub-Login: et4te
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47646
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-> @@ -93,8 +93,10 @@ in stdenv.mkDerivation (args // {
->  
->    installPhase = args.installPhase or ''
->      runHook preInstall
-> -    mkdir -p $out/bin
-> -    find target/release -maxdepth 1 -executable -type f -exec cp "{}" $out/bin \;
-> +    mkdir -p $out/bin $out/lib
-> +    find target/release -maxdepth 1 -type f -executable ! \( -regex ".*.\(so.[0-9.]+\|so\|a\|dylib\)" \) -print0 | xargs -r -0 cp -t $out/bin
-
-This fails locally for me hence why I did not escape the +.
-
-```bash
-$ find target/release -maxdepth 1 -regex ".*.\(so.[0-9.]+\|so\|a\|dylib\)" -print0
-target/release/libcrypto.so.0.0.1
-$ find target/release -maxdepth 1 -regex ".*.\(so.[0-9.]\+\|so\|a\|dylib\)" -print0
-
-```
+Merged into release-18.09 as 3e55299b41428ec92516568120a31f79b13f878e.
