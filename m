@@ -1,15 +1,22 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwjs-sdk: init at 0.33.4
-Date: Tue, 02 Oct 2018 08:24:06 +0000
-Message-ID: <45320.merged.1538468646@nixpkgs.nixlore.dev>
-In-Reply-To: <45320@nixpkgs.nixlore.dev>
-References: <45320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma5: improve kbuildsycoca activation script
+Date: Tue, 02 Oct 2018 08:44:55 +0000
+Message-ID: <45290.c426196336@nixpkgs.nixlore.dev>
+In-Reply-To: <45290@nixpkgs.nixlore.dev>
+References: <45290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45320
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45290#issuecomment-426196336
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34f20090d3878d6a313660d1ecf1439ae1ea5119.
+```
+peter@dolores:~ $ echo $DISPLAY
+:0
+peter@dolores:~ $ unset DISPLAY
+peter@dolores:~ $ kbuildsycoca5
+Error: could not determine $DISPLAY.
+kbuildsycoca5 running...
+```
