@@ -1,15 +1,27 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] maintainers/maintainer-list.nix: add PGP/GPG fingerprints
-Date: Tue, 02 Oct 2018 16:37:31 +0000
-Message-ID: <47663.c426343467@nixpkgs.nixlore.dev>
-In-Reply-To: <47663@nixpkgs.nixlore.dev>
-References: <47663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP nixos/nix-daemon: Organize buildMachine options with a submodule
+Date: Tue, 02 Oct 2018 16:42:54 +0000
+Message-ID: <47636.rc222027029@nixpkgs.nixlore.dev>
+In-Reply-To: <47636.rc221796998@nixpkgs.nixlore.dev>
+References: <47636@nixpkgs.nixlore.dev> <47636.rc221796998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47663#issuecomment-426343467
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47636#discussion_r222027029
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxij That's correct, they all have the same name and email. I currently have three signing subkeys, one for each device I sign things from. My motivation was to be able to revoke a single device on compromise, instead of having to re-do all of them.
+> diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+> @@ -189,7 +189,92 @@ in
+> [...]
+> +              description = ''
+> +                The user as who to SSH to the build machine.
+> +              '';
+> +            };
+> +            hostName = mkOption {
+> +              type = types.string;
+> +              description = ''
+> +                The hostname of the build machine.
+
+what good can be hostname that doesn't resolve ?
