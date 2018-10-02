@@ -1,15 +1,16 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "tiramiseb" <tiramiseb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bazel-watcher: init at 0.5.0
-Date: Tue, 02 Oct 2018 07:02:57 +0000
-Message-ID: <47448.c426170068@nixpkgs.nixlore.dev>
-In-Reply-To: <47448@nixpkgs.nixlore.dev>
-References: <47448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-provider-gandi: init at 0.0.1
+Date: Tue, 02 Oct 2018 07:08:44 +0000
+Message-ID: <47246.c426171322@nixpkgs.nixlore.dev>
+In-Reply-To: <47246@nixpkgs.nixlore.dev>
+References: <47246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47448#issuecomment-426170068
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47246#issuecomment-426171322
+X-GitHub-Login: tiramiseb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc Do you know what this error is about? It appears to work just fine locally, sandboxed and all. https://logs.nix.ci/?key=nixos/nixpkgs.47448&attempt_id=4a8c1c59-ccb8-424a-b8ed-ce5d6c8fe945
+Hi ! I'm the author of terraform-provider-gandi. I'm familiar with Nix packages needs, I have created some Nix packages myself ;)
+FYI, I will make a release very soon. It will be version 1.0.0.
