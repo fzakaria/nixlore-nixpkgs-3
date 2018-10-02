@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: 0.14.50 -> 0.14.51
-Date: Tue, 02 Oct 2018 19:19:55 +0000
-Message-ID: <47668.merged.1538507995@nixpkgs.nixlore.dev>
-In-Reply-To: <47668@nixpkgs.nixlore.dev>
-References: <47668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] WIP emby: 3.5.2.0 -> 3.5.3.0 and migration from mono to dotnet
+Date: Tue, 02 Oct 2018 19:20:05 +0000
+Message-ID: <47659.rc222079648@nixpkgs.nixlore.dev>
+In-Reply-To: <47659.rc221981681@nixpkgs.nixlore.dev>
+References: <47659@nixpkgs.nixlore.dev> <47659.rc221981681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47668
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47659#discussion_r222079648
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1643967b8dc3d0d618a9ebc960996bf807dbbf4c.
+> diff --git a/pkgs/servers/emby/default.nix b/pkgs/servers/emby/default.nix
+> @@ -21,26 +21,22 @@ stdenv.mkDerivation rec {
+> [...]
+> +    rm -rf {electron,runtimes}
+>    '';
+>  
+>    installPhase = ''
+> -    mkdir -p "$out/bin"
+> -    cp -r * "$out/bin"
+> +    install -dm 755 "$out/usr/lib/emby-server"
+> +    cp -r * "$out/usr/lib/emby-server"
+
+I can't figure out what shouldn't be copied. By inspecting the result simlink it seems that only needed files are here.
