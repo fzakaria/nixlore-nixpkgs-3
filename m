@@ -1,19 +1,19 @@
-From: "ento" <ento@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-env: init at 0.4
-Date: Tue, 02 Oct 2018 22:52:14 +0000
-Message-ID: <47414.c426456812@nixpkgs.nixlore.dev>
-In-Reply-To: <47414@nixpkgs.nixlore.dev>
-References: <47414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boohu: init at 0.10.0
+Date: Tue, 02 Oct 2018 23:35:04 +0000
+Message-ID: <47381.r160962729@nixpkgs.nixlore.dev>
+In-Reply-To: <47381@nixpkgs.nixlore.dev>
+References: <47381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47414#issuecomment-426456812
-X-GitHub-Login: ento
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47381#pullrequestreview-160962729
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They've been squashed.
+Approved.
 
-> "hey, I updated this package, is that OK?"
+LGTM, although I don't have permissions to merge it myself. ping @Infinisil @xeji @Mic92.
 
-Being a mere user of aws-env, I'll only be able to say "I guess?" and double-check any open issues for aws-env at most. So I'll cc @orfin for any interest in having your name listed as a maintainer / point of contact for aws-env in [Nix](https://nixos.org/nix/) (if there's interest, we can update the package metadata in a separate PR), and ask the good reviewer(s) of nixpkgs to consider it a non-blocker to have no maintainer listed for this package for now.
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
