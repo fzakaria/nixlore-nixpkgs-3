@@ -1,17 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 18.09 Zero Hydra Failures
-Date: Mon, 01 Oct 2018 16:01:09 +0000
-Message-ID: <45960.c425962646@nixpkgs.nixlore.dev>
-In-Reply-To: <45960@nixpkgs.nixlore.dev>
-References: <45960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Gstreamer: 1.14.0 -> 1.14.2
+Date: Tue, 02 Oct 2018 16:49:21 +0000
+Message-ID: <45776.c426347518@nixpkgs.nixlore.dev>
+In-Reply-To: <45776@nixpkgs.nixlore.dev>
+References: <45776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45960#issuecomment-425962646
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45776#issuecomment-426347518
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, what do you know: I found a blocker, and I should have known better and known it is one beforehand:
-
-See #47602, while this doesn't block on a technical side, this is a definite blocker on the human side, with a side dish of bad user experience as their first bite into NixOS.
+Unless it's a security fix, changes should go to staging and not directly staging-next.
