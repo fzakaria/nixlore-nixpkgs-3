@@ -1,10 +1,12 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell: fix x509-system on mojave
-Date: Tue, 02 Oct 2018 18:15:35 +0000
-Message-ID: <47676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell: fix x509-system on mojave
+Date: Tue, 02 Oct 2018 18:15:36 +0000
+Message-ID: <47676.patch.300ff965ae3e@nixpkgs.nixlore.dev>
+In-Reply-To: <47676@nixpkgs.nixlore.dev>
+References: <47676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47676/commits/300ff965ae3e45548f62bc300059dbecb4a93e7b
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,7 +28,29 @@ follow the progress on this branch:
 This commit should be backported to release-18.03 and release-18.09.
 
 /cc @copumpkin @lnl7 @pikajude
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/47676
-base-commit: 1643967b8dc3d0d618a9ebc960996bf807dbbf4c
+ pkgs/development/haskell-modules/configuration-nix.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 43ba2d000eb5..bb9b0e5d5fe6 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -131,8 +131,16 @@ self: super: builtins.intersectAttrs super {
+   x509-system = if pkgs.stdenv.hostPlatform.isDarwin && !pkgs.stdenv.cc.nativeLibc
+     then let inherit (pkgs.darwin) security_tool;
+       in pkgs.lib.overrideDerivation (addBuildDepend super.x509-system security_tool) (drv: {
++        # darwin.security_tool is broken in Mojave (#45042)
++
++        # We will use the system provided security for now.
++        # Beware this WILL break in sandboxes!
++
++        # TODO(matthewbauer): If someone really needs this to work in sandboxes,
++        # I think we can add a propagatedImpureHost dep here, but I’m hoping to
++        # get a proper fix available soonish.
+         postPatch = (drv.postPatch or "") + ''
+-          substituteInPlace System/X509/MacOS.hs --replace security ${security_tool}/bin/security
++          substituteInPlace System/X509/MacOS.hs --replace security /usr/bin/security
+         '';
+       })
+     else super.x509-system;
