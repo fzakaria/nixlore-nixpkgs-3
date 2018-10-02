@@ -1,13 +1,13 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Minor initrd improvements
-Date: Tue, 02 Oct 2018 16:31:13 +0000
-Message-ID: <47665.rc222023047@nixpkgs.nixlore.dev>
-In-Reply-To: <47665.patch.215c91d79e82@nixpkgs.nixlore.dev>
-References: <47665@nixpkgs.nixlore.dev> <47665.patch.215c91d79e82@nixpkgs.nixlore.dev>
+Date: Tue, 02 Oct 2018 16:33:36 +0000
+Message-ID: <47665.rc222023795@nixpkgs.nixlore.dev>
+In-Reply-To: <47665.rc222023047@nixpkgs.nixlore.dev>
+References: <47665@nixpkgs.nixlore.dev> <47665.rc222023047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47665#discussion_r222023047
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47665#discussion_r222023795
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +        boot.initrd.availableKernelModules.
 > +        <literal>lspci -v | grep -iA8 'network\|ethernet'</literal>
 
-I am not used to the doc but shouldn't it be `<command>` instead ?
+Be what? :relaxed:
