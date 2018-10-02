@@ -1,24 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Minor initrd improvements
-Date: Tue, 02 Oct 2018 16:36:59 +0000
-Message-ID: <47665.rc222024922@nixpkgs.nixlore.dev>
-In-Reply-To: <47665.rc222023047@nixpkgs.nixlore.dev>
-References: <47665@nixpkgs.nixlore.dev> <47665.rc222023047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers/maintainer-list.nix: add PGP/GPG fingerprints
+Date: Tue, 02 Oct 2018 16:37:31 +0000
+Message-ID: <47663.c426343467@nixpkgs.nixlore.dev>
+In-Reply-To: <47663@nixpkgs.nixlore.dev>
+References: <47663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47665#discussion_r222024922
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47663#issuecomment-426343467
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/initrd-network.nix b/nixos/modules/system/boot/initrd-network.nix
-> @@ -45,7 +45,8 @@ in
->          is acquired using DHCP.
-> 
->          You should add the module(s) required for your network card to
-> -        boot.initrd.availableKernelModules. lspci -v -s &lt;ethernet controller&gt;
-> +        boot.initrd.availableKernelModules.
-> +        <literal>lspci -v | grep -iA8 'network\|ethernet'</literal>
-
-github hid the text between < > xD
+@oxij That's correct, they all have the same name and email. I currently have three signing subkeys, one for each device I sign things from. My motivation was to be able to revoke a single device on compromise, instead of having to re-do all of them.
