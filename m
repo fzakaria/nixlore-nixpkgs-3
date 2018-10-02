@@ -1,34 +1,34 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] WIP emby: 3.5.2.0 -> 3.5.3.0 and migration from mono to dotnet
-Date: Tue, 02 Oct 2018 18:10:37 +0000
-Message-ID: <47659.rc222056688@nixpkgs.nixlore.dev>
-In-Reply-To: <47659.rc221981681@nixpkgs.nixlore.dev>
-References: <47659@nixpkgs.nixlore.dev> <47659.rc221981681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] twa: 1.3.1 -> 1.5.1
+Date: Tue, 02 Oct 2018 18:12:18 +0000
+Message-ID: <47675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47659#discussion_r222056688
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47675
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/emby/default.nix b/pkgs/servers/emby/default.nix
-> @@ -21,26 +21,22 @@ stdenv.mkDerivation rec {
-> [...]
-> +    rm -rf {electron,runtimes}
->    '';
->  
->    installPhase = ''
-> -    mkdir -p "$out/bin"
-> -    cp -r * "$out/bin"
-> +    install -dm 755 "$out/usr/lib/emby-server"
-> +    cp -r * "$out/usr/lib/emby-server"
+###### Motivation for this change
 
-In the linked issue, I have changed the unpacking phase to create the expected source directory
-```
-    unpackPhase = ''
-      mkdir src
-      cd src
-      tar xvzf $src
-    '';
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @Avaq
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47675
+base-commit: 4d1abc44199c8957105f538119c2d19d67aee26f
