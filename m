@@ -1,31 +1,16 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hyperfine: 1.1.0 -> 1.3.0
-Date: Tue, 02 Oct 2018 21:30:57 +0000
-Message-ID: <47521.c426437518@nixpkgs.nixlore.dev>
+Date: Tue, 02 Oct 2018 21:31:58 +0000
+Message-ID: <47521.c426437814@nixpkgs.nixlore.dev>
 In-Reply-To: <47521@nixpkgs.nixlore.dev>
 References: <47521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47521#issuecomment-426437518
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47521#issuecomment-426437814
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47521&attempt_id=76db0301-4904-4d85-9ba9-dc5e01dbb713)
-
-Attempted: hyperfine
-
-Partial log (click to expand)
-```
-
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/l6akzd1spgbch7rfyfq4dz5l0991mafi-hyperfine-1.3.0
-shrinking /nix/store/l6akzd1spgbch7rfyfq4dz5l0991mafi-hyperfine-1.3.0/bin/hyperfine
-strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/l6akzd1spgbch7rfyfq4dz5l0991mafi-hyperfine-1.3.0/bin
-patching script interpreter paths in /nix/store/l6akzd1spgbch7rfyfq4dz5l0991mafi-hyperfine-1.3.0
-checking for references to /build in /nix/store/l6akzd1spgbch7rfyfq4dz5l0991mafi-hyperfine-1.3.0...
-/nix/store/l6akzd1spgbch7rfyfq4dz5l0991mafi-hyperfine-1.3.0
-```
+let's try darwin
+@GrahamcOfBorg build hyperfine
