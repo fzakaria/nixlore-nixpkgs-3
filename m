@@ -1,27 +1,31 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourcetrail: init at 2018.3.55
-Date: Tue, 02 Oct 2018 14:24:44 +0000
-Message-ID: <47594.rc221972142@nixpkgs.nixlore.dev>
-In-Reply-To: <47594.rc221787025@nixpkgs.nixlore.dev>
-References: <47594@nixpkgs.nixlore.dev> <47594.rc221787025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wmfocus: init at 1.0.2
+Date: Tue, 02 Oct 2018 14:25:25 +0000
+Message-ID: <47662.c426293976@nixpkgs.nixlore.dev>
+In-Reply-To: <47662@nixpkgs.nixlore.dev>
+References: <47662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47594#discussion_r221972142
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47662#issuecomment-426293976
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/sourcetrail/default.nix b/pkgs/development/tools/sourcetrail/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +    name = "sourtrail.tar.gz";
-> +    url = "https://www.sourcetrail.com/downloads/${version}/linux/64bit";
-> +    sha256 = "6f5fbbecc221e7165ecbf1c4d208e302dade4feea9d43eb3265521efc0a376e2";
-> +  };
-> +
-> +  dontBuild = true;
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47662&attempt_id=f6ae129c-0d74-44bb-8703-94de73c24a61)
 
-Have you considered moving this to nixpkgs?
+Attempted: wmfocus
+
+Partial log (click to expand)
+```
+installing
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/9lzl18a7z36cffkwrikn1pfkxgajx9q1-wmfocus-1.0.2
+shrinking /nix/store/9lzl18a7z36cffkwrikn1pfkxgajx9q1-wmfocus-1.0.2/bin/wmfocus
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/9lzl18a7z36cffkwrikn1pfkxgajx9q1-wmfocus-1.0.2/bin
+patching script interpreter paths in /nix/store/9lzl18a7z36cffkwrikn1pfkxgajx9q1-wmfocus-1.0.2
+checking for references to /build in /nix/store/9lzl18a7z36cffkwrikn1pfkxgajx9q1-wmfocus-1.0.2...
+/nix/store/9lzl18a7z36cffkwrikn1pfkxgajx9q1-wmfocus-1.0.2
+```
