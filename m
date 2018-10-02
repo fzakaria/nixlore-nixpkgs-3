@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bazel-watcher: init at 0.5.0
-Date: Tue, 02 Oct 2018 16:44:18 +0000
-Message-ID: <47448.c426345832@nixpkgs.nixlore.dev>
+Date: Tue, 02 Oct 2018 16:44:27 +0000
+Message-ID: <47448.c426345875@nixpkgs.nixlore.dev>
 In-Reply-To: <47448@nixpkgs.nixlore.dev>
 References: <47448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47448#issuecomment-426345832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47448#issuecomment-426345875
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47448&attempt_id=7b16cd18-e0eb-4f0a-ac93-f7a08cd7453e)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47448&attempt_id=fb7e8d2b-d6b4-4629-9a93-db686b539d95)
 
 The following builds were skipped because they don't evaluate on aarch64-linux: bazel-watcher
 
