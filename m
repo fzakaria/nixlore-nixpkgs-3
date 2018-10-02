@@ -1,27 +1,45 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ckb-next: from 0.2.9 0 -> 0.3.1
-Date: Tue, 02 Oct 2018 15:23:12 +0000
-Message-ID: <47597.rc221997137@nixpkgs.nixlore.dev>
-In-Reply-To: <47597.rc221731953@nixpkgs.nixlore.dev>
-References: <47597@nixpkgs.nixlore.dev> <47597.rc221731953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sit: 0.4.0 -> 0.4.1
+Date: Tue, 02 Oct 2018 15:23:14 +0000
+Message-ID: <47643.c426316063@nixpkgs.nixlore.dev>
+In-Reply-To: <47643@nixpkgs.nixlore.dev>
+References: <47643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47597#discussion_r221997137
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47643#issuecomment-426316063
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ckb/default.nix b/pkgs/tools/misc/ckb/default.nix
-> @@ -1,47 +1,54 @@
-> [...]
-> +    (substituteAll {
-> +      name = "udev_rules.patch";
-> +      src = ./udev_rules.patch;
-> +      inherit gnused;
-> +    })
->    ];
->  
->    doCheck = false;
+gnupg related tests fail sometimes and have been in the previous version.
+They will be gone in the future.
 
-That is because `false` is actually the default. What happens if you set it to `true`?
+On Tue, Oct 2, 2018, 1:48 AM GrahamC of Borg <notifications@github.com>
+wrote:
+
+> Success on aarch64-linux (full log)
+> <https://logs.nix.ci/?key=nixos/nixpkgs.47643&attempt_id=00fe3686-009d-45e1-aa10-cab4d115abc9>
+>
+> Attempted: sit
+> Partial log (click to expand)
+>
+> installing
+> post-installation fixup
+> shrinking RPATHs of ELF executables and libraries in /nix/store/bj7xh0d55x4gv292g5047d9r6dfwzbg2-sit-0.4.1
+> shrinking /nix/store/bj7xh0d55x4gv292g5047d9r6dfwzbg2-sit-0.4.1/bin/sit
+> shrinking /nix/store/bj7xh0d55x4gv292g5047d9r6dfwzbg2-sit-0.4.1/bin/sit-web
+> strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+> stripping (with command strip and flags -S) in /nix/store/bj7xh0d55x4gv292g5047d9r6dfwzbg2-sit-0.4.1/bin
+> patching script interpreter paths in /nix/store/bj7xh0d55x4gv292g5047d9r6dfwzbg2-sit-0.4.1
+> checking for references to /build in /nix/store/bj7xh0d55x4gv292g5047d9r6dfwzbg2-sit-0.4.1...
+> /nix/store/bj7xh0d55x4gv292g5047d9r6dfwzbg2-sit-0.4.1
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/47643#issuecomment-426197366>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AAABxAhjcqE7EYv4Zvp0o-bCOH-FsAvuks5ugyhfgaJpZM4XDTd8>
+> .
+>
