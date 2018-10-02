@@ -1,40 +1,90 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "Florian Jacob" <projects+git@florianjacob.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/matomo: introduce services.matomo.package option
-Date: Tue, 02 Oct 2018 22:39:29 +0000
-Message-ID: <47691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/matomo: introduce services.matomo.package option
+Date: Tue, 02 Oct 2018 22:39:30 +0000
+Message-ID: <47691.patch.a1825aecfcbf@nixpkgs.nixlore.dev>
+In-Reply-To: <47691@nixpkgs.nixlore.dev>
+References: <47691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47691/commits/a1825aecfcbf4605047cbb0cb33241e25dcd0b38
 X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for e.g. being able to use an updated matomo from unstable or custom sources.
-
-###### Motivation for this change
-During 18.03's lifetime, I had several maintainership issues with Matomo releasing new versions that are not strictly security-relveant, but were still of crucial importance to a limited set of people.
-The most prominent example was the GDPR update: If GDPR did not apply to you, you might would not want to risk the stability of your system, but for users in/targeting Europe, the update was crucial to be allowed to still operate a Matomo instance.
-
-This option should allow me to be more strict on what's required for stable, as users really needing the update could easily get it from unstable with this option. The service definition itself is very unlikely to break with Matomo new releases, so this should just work.
-
-Can we still get this into 18.09, at least eventually? I know I'm late, but this should not be able to break anything and help maintaining a stable Matomo during 18.09's lifetime.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-1903.xml |  6 +++++-
+ nixos/modules/services/web-apps/matomo.nix | 15 +++++++++++----
+ 2 files changed, 16 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47691
-base-commit: 0c7103b131667b0174296869bed6325608eed697
+diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
+index 1f26d4765b97..ef17f104ff1e 100644
+--- a/nixos/doc/manual/release-notes/rl-1903.xml
++++ b/nixos/doc/manual/release-notes/rl-1903.xml
+@@ -117,7 +117,11 @@
+ 
+   <itemizedlist>
+    <listitem>
+-    <para />
++    <para>
++     The <option>services.matomo</option> module gained the option
++     <option>services.matomo.package</option> which determines the used
++     Matomo version.
++    </para>
+    </listitem>
+   </itemizedlist>
+  </section>
+diff --git a/nixos/modules/services/web-apps/matomo.nix b/nixos/modules/services/web-apps/matomo.nix
+index fbbd7715c6b3..9fddf8320748 100644
+--- a/nixos/modules/services/web-apps/matomo.nix
++++ b/nixos/modules/services/web-apps/matomo.nix
+@@ -34,6 +34,13 @@ in {
+         '';
+       };
+ 
++      package = mkOption {
++        type = types.package;
++        description = "Matomo package to use";
++        default = pkgs.matomo;
++        defaultText = "pkgs.matomo";
++      };
++
+       webServerUser = mkOption {
+         type = types.nullOr types.str;
+         default = null;
+@@ -124,7 +131,7 @@ in {
+       # the update part of the script can only work if the database is already up and running
+       requires = [ databaseService ];
+       after = [ databaseService ];
+-      path = [ pkgs.matomo ];
++      path = [ cfg.package ];
+       serviceConfig = {
+         Type = "oneshot";
+         User = user;
+@@ -151,7 +158,7 @@ in {
+             # Use User-Private Group scheme to protect matomo data, but allow administration / backup via matomo group
+             # Copy config folder
+             chmod g+s "${dataDir}"
+-            cp -r "${pkgs.matomo}/config" "${dataDir}/"
++            cp -r "${cfg.package}/config" "${dataDir}/"
+             chmod -R u+rwX,g+rwX,o-rwx "${dataDir}"
+ 
+             # check whether user setup has already been done
+@@ -164,7 +171,7 @@ in {
+ 
+     systemd.services.${phpExecutionUnit} = {
+       # stop phpfpm on package upgrade, do database upgrade via matomo_setup_update, and then restart
+-      restartTriggers = [ pkgs.matomo ];
++      restartTriggers = [ cfg.package ];
+       # stop config.ini.php from getting written with read permission for others
+       serviceConfig.UMask = "0007";
+     };
+@@ -195,7 +202,7 @@ in {
+       "${user}.${fqdn}" = mkMerge [ cfg.nginx {
+         # don't allow to override the root easily, as it will almost certainly break matomo.
+         # disadvantage: not shown as default in docs.
+-        root = mkForce "${pkgs.matomo}/share";
++        root = mkForce "${cfg.package}/share";
+ 
+         # define locations here instead of as the submodule option's default
+         # so that they can easily be extended with additional locations if required
