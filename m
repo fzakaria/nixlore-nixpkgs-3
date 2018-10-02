@@ -1,34 +1,41 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "Vincent Demeester" <vincent@sbr.pm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] traefik: 1.7.0 -> 1.7.1
-Date: Tue, 02 Oct 2018 10:47:16 +0000
-Message-ID: <47660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] traefik: 1.7.0 -> 1.7.1
+Date: Tue, 02 Oct 2018 10:47:17 +0000
+Message-ID: <47660.patch.a5ea53babc6f@nixpkgs.nixlore.dev>
+In-Reply-To: <47660@nixpkgs.nixlore.dev>
+References: <47660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47660/commits/a5ea53babc6fb0e8444a45c6f1eb50e6ba95d835
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump `traefik` to latest patch release : see https://github.com/containous/traefik/compare/v1.7.0...v1.7.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
 ---
+ pkgs/servers/traefik/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47660
-base-commit: c254feb860e1df8a025539faf74dab6f3cb32a7b
+diff --git a/pkgs/servers/traefik/default.nix b/pkgs/servers/traefik/default.nix
+index be279937ef8a..b1097c1e96fc 100644
+--- a/pkgs/servers/traefik/default.nix
++++ b/pkgs/servers/traefik/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "traefik-${version}";
+-  version = "1.7.0";
++  version = "1.7.1";
+ 
+   goPackagePath = "github.com/containous/traefik";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner = "containous";
+     repo = "traefik";
+     rev = "v${version}";
+-    sha256 = "1nv2w174vw5dq60cz8a2riwjyl9rzxqwp7z7v5zv7ch0bxq9cvhn";
++    sha256 = "13vvwb1mrnxn4y1ga37pc5c46qdj5jkrcnyn2w9rb59madgq4c77";
+   };
+ 
+   buildInputs = [ go-bindata bash ];
