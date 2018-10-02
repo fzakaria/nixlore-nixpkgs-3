@@ -1,21 +1,22 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Document make-channel.nix
-Date: Tue, 02 Oct 2018 21:07:58 +0000
-Message-ID: <47679.rc222112523@nixpkgs.nixlore.dev>
-In-Reply-To: <47679.patch.17e863d0176f@nixpkgs.nixlore.dev>
-References: <47679@nixpkgs.nixlore.dev> <47679.patch.17e863d0176f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustc: 1.29.0 -> 1.29.1
+Date: Tue, 02 Oct 2018 21:08:12 +0000
+Message-ID: <47649.c426430927@nixpkgs.nixlore.dev>
+In-Reply-To: <47649@nixpkgs.nixlore.dev>
+References: <47649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47679#discussion_r222112523
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47649#issuecomment-426430927
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-channel.nix b/nixos/lib/make-channel.nix
-> @@ -1,3 +1,7 @@
-> +/* Build a channel tarball. These contain, in addition to the nixpkgs
-> + * expressions themselves, files that indicate the version of nixpkgs
-> + * that they represent. This only seems to be used by Travis.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47649&attempt_id=f233b5f5-0559-4ca2-8ca5-fc8687d609c7)
 
-Not travis but hydra
+Attempted: rustc
+
+Partial log (click to expand)
+```
+/nix/store/62him3syh1wkcjjwi21gnxj15lzwv3g3-rustc-1.29.1
+```
