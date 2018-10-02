@@ -1,15 +1,15 @@
-From: "ashgillman" <ashgillman@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: meshlab fails on debian with nix
-Date: Fri, 28 Sep 2018 04:13:09 +0000
-Message-ID: <34894.c425315618@nixpkgs.nixlore.dev>
-In-Reply-To: <34894@nixpkgs.nixlore.dev>
-References: <34894@nixpkgs.nixlore.dev>
+Subject: Re: bfq and blk-mq on kernel 4.15.x is broken - upstream issue
+Date: Tue, 02 Oct 2018 02:38:31 +0000
+Message-ID: <35025.c426127795@nixpkgs.nixlore.dev>
+In-Reply-To: <35025@nixpkgs.nixlore.dev>
+References: <35025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34894#issuecomment-425315618
-X-GitHub-Login: ashgillman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35025#issuecomment-426127795
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very similar issue here for a different package. Did you get anywhere with this?
+Closing as we don't carry 4.15.x any longer
