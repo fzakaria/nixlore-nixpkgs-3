@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libdap: 3.19.1 -> 3.20.0
-Date: Wed, 03 Oct 2018 17:59:53 +0000
-Message-ID: <47785.c426735834@nixpkgs.nixlore.dev>
-In-Reply-To: <47785@nixpkgs.nixlore.dev>
-References: <47785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nauty: 26r10 -> 26r11
+Date: Wed, 03 Oct 2018 18:01:16 +0000
+Message-ID: <47754.c426736378@nixpkgs.nixlore.dev>
+In-Reply-To: <47754@nixpkgs.nixlore.dev>
+References: <47754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47785#issuecomment-426735834
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47754#issuecomment-426736378
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47785&attempt_id=6b8ebcc1-16b7-4db4-8807-b727d4816b40)
-
-Attempted: libdap
-
-Partial log (click to expand)
-```
-shrinking /nix/store/wzzwkybdijz9f8hxazdldhmh5dk27l7a-libdap-3.20.0/lib/libdapclient.so.6.1.8
-shrinking /nix/store/wzzwkybdijz9f8hxazdldhmh5dk27l7a-libdap-3.20.0/lib/libdap.so.25.1.0
-gzipping man pages under /nix/store/wzzwkybdijz9f8hxazdldhmh5dk27l7a-libdap-3.20.0/share/man/
-strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wzzwkybdijz9f8hxazdldhmh5dk27l7a-libdap-3.20.0/lib  /nix/store/wzzwkybdijz9f8hxazdldhmh5dk27l7a-libdap-3.20.0/bin
-patching script interpreter paths in /nix/store/wzzwkybdijz9f8hxazdldhmh5dk27l7a-libdap-3.20.0
-/nix/store/wzzwkybdijz9f8hxazdldhmh5dk27l7a-libdap-3.20.0/bin/dap-config-pkgconfig: interpreter directive changed from " /bin/sh" to "/nix/store/017xymp5i03qzigafnfx7sgf6602gmzq-bash-4.4-p23/bin/sh"
-/nix/store/wzzwkybdijz9f8hxazdldhmh5dk27l7a-libdap-3.20.0/bin/dap-config: interpreter directive changed from " /bin/sh" to "/nix/store/017xymp5i03qzigafnfx7sgf6602gmzq-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/wzzwkybdijz9f8hxazdldhmh5dk27l7a-libdap-3.20.0...
-/nix/store/wzzwkybdijz9f8hxazdldhmh5dk27l7a-libdap-3.20.0
-```
+@timokau Is this OK for Sage?
