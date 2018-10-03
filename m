@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmmp: 1.2.3 -> 1.2.4
-Date: Wed, 03 Oct 2018 11:15:27 +0000
-Message-ID: <47730.c426599203@nixpkgs.nixlore.dev>
-In-Reply-To: <47730@nixpkgs.nixlore.dev>
-References: <47730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectx: 0.5.1 -> 0.6.1
+Date: Wed, 03 Oct 2018 11:15:35 +0000
+Message-ID: <47731.c426599231@nixpkgs.nixlore.dev>
+In-Reply-To: <47731@nixpkgs.nixlore.dev>
+References: <47731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47730#issuecomment-426599203
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47731#issuecomment-426599231
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47730&attempt_id=6715f808-ae1b-47e1-9214-dc3eb9b25b13)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: qmmp
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Right, I have zsh completions working normally, I mean that they don't appear to do anything for kubectx. I'm just wondering if I need to change something with kubectl in order to get them to work. Did you test them yourself? If it works for you, that's fine too.
