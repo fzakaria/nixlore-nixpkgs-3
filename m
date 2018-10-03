@@ -1,16 +1,16 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox-esr-60: 60.2.1 -> 60.2.2 [critical security fixes]
+Subject: [PATCH 0/3] [18.03] firefox{-bin,}: 62.0.2 -> 62.0.3, firefox-esr-60: 60.2.1 -> 60.2.2
 Date: Wed, 03 Oct 2018 08:05:05 +0000
-Message-ID: <47712.patch.246d2848ff65@nixpkgs.nixlore.dev>
-In-Reply-To: <47712@nixpkgs.nixlore.dev>
-References: <47712@nixpkgs.nixlore.dev>
+Message-ID: <47713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47712/commits/246d2848ff657d56fcf2d8596709e8869ce8616a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47713
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+###### Motivation for this change
 
 This update bumps the package to the latest stable version containing a
 few security fixes:
@@ -28,25 +28,23 @@ few security fixes:
   address to the calling function which can be used as part of an
   exploit inside the sandboxed content process.
 
-Source: https://www.mozilla.org/en-US/security/advisories/mfsa2018-24/
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Source: mozilla.org/en-US/security/advisories/mfsa2018-24
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 1f1f8d127ab1..369b18d5ead5 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -70,10 +70,10 @@ rec {
- 
-   firefox-esr-60 = common rec {
-     pname = "firefox-esr";
--    version = "60.2.1esr";
-+    version = "60.2.2esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "2mklws09haki91w3js2i5pv8g3z5ck4blnzxvdbk5qllqlv465hn7rvns78hbcbids55mqx50fsn0161la73v25zs04bf8xdhbkcpsm";
-+      sha512 = "2h2naaxx4lv90bjpcrsma4sdhl4mvsisx3zi09vakjwv2lad91gy41cmcpqprpcbsmlvpqf8yiv52ah4d02a8d9335xhw2ajw6asjc1";
-     };
- 
-     patches = nixpkgsPatches ++ [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47713
+base-commit: b79abf031472773490108e05b0a58cdff90473fa
