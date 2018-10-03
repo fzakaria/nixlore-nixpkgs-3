@@ -1,15 +1,31 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suspend to RAM gone in 18.09?
-Date: Wed, 03 Oct 2018 15:19:03 +0000
-Message-ID: <47760.c426676844@nixpkgs.nixlore.dev>
-In-Reply-To: <47760@nixpkgs.nixlore.dev>
-References: <47760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustc: 1.29.0 -> 1.29.1
+Date: Wed, 03 Oct 2018 15:20:00 +0000
+Message-ID: <47649.c426677213@nixpkgs.nixlore.dev>
+In-Reply-To: <47649@nixpkgs.nixlore.dev>
+References: <47649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47760#issuecomment-426676844
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47649#issuecomment-426677213
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does `systemctl suspend` in a terminal (as a normal user) work for you?
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47649&attempt_id=e27e8228-f167-444e-a866-a92ebcf58c72)
+
+Attempted: rustc
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/l1sp2v620mgvmg4y2pgmrzg6ycr0ndsn-xmlto-0.0.28.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/nb3p1pc8kjn64i1hj6lf5xrn1kzbq9bk-opensp-1.5.2.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/lgvd6crk3gbw3h7n16lgf36cbgxwdgdn-swift-corefoundation.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/biqrvwkxlx0rrvyxjwb61rzi5d33mwh0-apple-framework-IOKit.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/cbwjdv23b2zh2vfgjzkg676z2n04cbrh-docbook2X-0.8.8.drv': 16 dependencies couldn't be built
+cannot build derivation '/nix/store/n4sfjl84a64483fkbmfb6hwydmii1rvk-apple-framework-Security.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/06vry6q4fxcpc85zqfg3wwh1s46pcknq-git-2.19.0.drv': 29 dependencies couldn't be built
+cannot build derivation '/nix/store/pib6d1l56gjj5ssp691p1p8nhdlsln46-rustc-bootstrap-1.28.0.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/mlwmqvjfpq5f5kpahj1l02andwpljixx-rustc-1.29.1.drv': 16 dependencies couldn't be built
+error: build of '/nix/store/mlwmqvjfpq5f5kpahj1l02andwpljixx-rustc-1.29.1.drv' failed
+```
