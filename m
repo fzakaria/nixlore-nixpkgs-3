@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mkvtoolnix: 26.0.0 -> 27.0.0
-Date: Wed, 03 Oct 2018 14:42:31 +0000
-Message-ID: <47762.c426663504@nixpkgs.nixlore.dev>
+Date: Wed, 03 Oct 2018 14:46:31 +0000
+Message-ID: <47762.c426664927@nixpkgs.nixlore.dev>
 In-Reply-To: <47762@nixpkgs.nixlore.dev>
 References: <47762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47762#issuecomment-426663504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47762#issuecomment-426664927
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47762&attempt_id=5a9b2779-94df-4ea0-86e3-daf46878df39)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47762&attempt_id=63a5874e-a539-4308-a895-9ce3506cb56b)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: mkvtoolnix
+Attempted: mkvtoolnix
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking /nix/store/x7nwsa2sxk581xx0xvrmnf7hd0m3ckm7-mkvtoolnix-27.0.0/bin/mkvextract
+shrinking /nix/store/x7nwsa2sxk581xx0xvrmnf7hd0m3ckm7-mkvtoolnix-27.0.0/bin/mkvinfo
+shrinking /nix/store/x7nwsa2sxk581xx0xvrmnf7hd0m3ckm7-mkvtoolnix-27.0.0/bin/mkvmerge
+gzipping man pages under /nix/store/x7nwsa2sxk581xx0xvrmnf7hd0m3ckm7-mkvtoolnix-27.0.0/share/man/
+strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/x7nwsa2sxk581xx0xvrmnf7hd0m3ckm7-mkvtoolnix-27.0.0/bin
+patching script interpreter paths in /nix/store/x7nwsa2sxk581xx0xvrmnf7hd0m3ckm7-mkvtoolnix-27.0.0
+checking for references to /build in /nix/store/x7nwsa2sxk581xx0xvrmnf7hd0m3ckm7-mkvtoolnix-27.0.0...
+postPatchMkspecs
+/nix/store/x7nwsa2sxk581xx0xvrmnf7hd0m3ckm7-mkvtoolnix-27.0.0
 ```
