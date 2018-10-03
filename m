@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envsubst: init at 1.1.0
-Date: Wed, 03 Oct 2018 02:23:04 +0000
-Message-ID: <47693.c426491386@nixpkgs.nixlore.dev>
-In-Reply-To: <47693@nixpkgs.nixlore.dev>
-References: <47693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nano-wallet: 16.0 -> 16.1
+Date: Wed, 03 Oct 2018 02:29:28 +0000
+Message-ID: <47667.c426492259@nixpkgs.nixlore.dev>
+In-Reply-To: <47667@nixpkgs.nixlore.dev>
+References: <47667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47693#issuecomment-426491386
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47667#issuecomment-426492259
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds/runs locally on Ubuntu and NixOS.
+@GrahamcOfBorg build nano-wallet
