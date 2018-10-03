@@ -1,31 +1,49 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: 4.1.1 -> 4.1.3
-Date: Wed, 03 Oct 2018 16:42:47 +0000
-Message-ID: <47776.c426709264@nixpkgs.nixlore.dev>
-In-Reply-To: <47776@nixpkgs.nixlore.dev>
-References: <47776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] j: 808 -> 807
+Date: Wed, 03 Oct 2018 16:43:15 +0000
+Message-ID: <47778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47776#issuecomment-426709264
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47778
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47776&attempt_id=40b93f38-da07-4f99-ad06-840981a97d7b)
+###### Motivation for this change
 
-Attempted: krita
+"But Synthetica", I hear you say, "isn't that a downgrade?".
 
-Partial log (click to expand)
-```
-copying path '/nix/store/k70wczrzdykng1c60j9rfimsbvh6jb2h-kwallet-5.50.0-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/qj6v9ggxxfhfybvhz5as13i5ilx7jfa9-kxmlgui-5.50.0-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/9gw18k8a81ziznwl1km4632xx61ydya1-kbookmarks-5.50.0-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/f4dp91q7bp9v5z03ka7nrkrx055d73s1-kio-5.50.0-dev' from 'https://cache.nixos.org'...
- 13  232M   13 31.3M    0     0  5743k      0  0:00:41  0:00:05  0:00:36 7070k
-curl: (56) Recv failure: Connection reset by peer
-error: cannot download krita-4.1.3.tar.gz from any mirror
-builder for '/nix/store/8nj558k0rx8md5f37sgwada0lw6fb5s6-krita-4.1.3.tar.gz.drv' failed with exit code 1
-cannot build derivation '/nix/store/4p4nww4am3rg4gkkbrkwwdjl3bsm4631-krita-4.1.3.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/4p4nww4am3rg4gkkbrkwwdjl3bsm4631-krita-4.1.3.drv' failed
-```
+That's what I orignally thought as well! So I mailed the only other
+maintainer for the only other repo that had J on version 808, BSD
+FreePorts. Since they also didn't know what was going on here, I emailed
+Jsoftware themselves. I got a lovely email back from Mr. Iverson (Jr. I
+presume?) himself:
+
+![The email](https://i.imgur.com/RidiODe.png)
+
+So it has been confirmed from the horse's mouth that this _is_ the
+correct version to be on.
+
+I also re-enabled all the tests, since they all pass now, enabled the
+build on ARM and Darwin (I don't have access to either kind of machine,
+but I don't see why it wouldn't work), and added myself as a maintainer.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47778
+base-commit: 24cc141afdb1531264688fcc68bbaa5e2eb6a8c5
