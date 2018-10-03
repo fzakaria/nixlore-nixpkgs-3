@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [18.03] thunderbird: 52.9.0 -> 60, thunderbird-bin: 52.9.0 -> 60
-Date: Wed, 03 Oct 2018 15:02:58 +0000
-Message-ID: <47761.c426671046@nixpkgs.nixlore.dev>
-In-Reply-To: <47761@nixpkgs.nixlore.dev>
-References: <47761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libuv: 1.23.0 -> 1.23.1
+Date: Wed, 03 Oct 2018 15:03:07 +0000
+Message-ID: <47763.c426671099@nixpkgs.nixlore.dev>
+In-Reply-To: <47763@nixpkgs.nixlore.dev>
+References: <47763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47761#issuecomment-426671046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47763#issuecomment-426671099
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47761&attempt_id=268e24f6-049b-474e-a16f-0d294fa058d9)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47763&attempt_id=0a78fbcd-216e-42a3-909b-99c26d7277c3)
 
-Attempted: thunderbird
-
-The following builds were skipped because they don't evaluate on x86_64-linux: thunderbird-bin
+Attempted: libuv
 
 Partial log (click to expand)
 ```
-rm -f libdom_workers.a
-/build/objdir/_virtualenv/bin/python /build/thunderbird-60.2.1/config/expandlibs_gen.py -o libdom_workers.a.desc Unified_cpp_dom_workers0.o Unified_cpp_dom_workers1.o
-make[3]: Leaving directory '/build/objdir/dom/workers'
-make[3]: Entering directory '/build/objdir/dom/xbl'
-mkdir -p '.deps/'
-/nix/store/9y2f87qb1djmpjs1gxl6smfkpl581waa-gcc-wrapper-7.3.0/bin/g++ -o Unified_cpp_dom_xbl0.o -c -I/build/objdir/dist/stl_wrappers -I/build/objdir/dist/system_wrappers -include /build/thunderbird-60.2.1/config/gcc_hidden.h -DNDEBUG=1 -DTRIMMED=1 -DSTATIC_EXPORTABLE_JS_API -DMOZ_HAS_MOZGLUE -DMOZILLA_INTERNAL_API -DIMPL_LIBXUL -I/build/thunderbird-60.2.1/dom/xbl -I/build/objdir/dom/xbl -I/build/thunderbird-60.2.1/dom/base -I/build/thunderbird-60.2.1/dom/html -I/build/thunderbird-60.2.1/dom/xml -I/build/thunderbird-60.2.1/dom/xul -I/build/thunderbird-60.2.1/layout/style -I/build/objdir/dist/include -I/nix/store/zam1virs532gjsychlin4gq58w4h2pgn-nspr-4.19-dev/include -I/nix/store/g9dps4vzjb0nwa7yq2xxganxlpliz434-nss-3.38-dev/include/nss -I/nix/store/fd63gix8rs8jyaxzb79bycy2b892q8rv-pixman-0.34.0/include/pixman-1 -fPIC -DMOZILLA_CLIENT -include /build/objdir/mozilla-config.h -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -Wall -Wempty-body -Wignored-qualifiers -Woverloaded-virtual -Wpointer-arith -Wsign-compare -Wtype-limits -Wunreachable-code -Wwrite-strings -Wno-invalid-offsetof -Wc++1z-compat -Wduplicated-cond -Wimplicit-fallthrough -Wno-error=maybe-uninitialized -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wformat -Wformat-security -Wformat-overflow=2 -fno-sized-deallocation -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-exceptions -fno-strict-aliasing -fno-rtti -ffunction-sections -fdata-sections -fno-exceptions -fno-math-errno -pthread -pipe -I/nix/store/3andck6v2a9yzi133fpr8qq54b5p5i5s-icu4c-59.1-dev/include -freorder-blocks -O2 -fomit-frame-pointer -Wno-error=shadow  -MD -MP -MF .deps/Unified_cpp_dom_xbl0.o.pp   /build/objdir/dom/xbl/Unified_cpp_dom_xbl0.cpp
-/nix/store/9y2f87qb1djmpjs1gxl6smfkpl581waa-gcc-wrapper-7.3.0/bin/g++ -o Unified_cpp_dom_smil1.o -c -I/build/objdir/dist/stl_wrappers -I/build/objdir/dist/system_wrappers -include /build/thunderbird-60.2.1/config/gcc_hidden.h -DNDEBUG=1 -DTRIMMED=1 -DSTATIC_EXPORTABLE_JS_API -DMOZ_HAS_MOZGLUE -DMOZILLA_INTERNAL_API -DIMPL_LIBXUL -I/build/thunderbird-60.2.1/dom/smil -I/build/objdir/dom/smil -I/build/thunderbird-60.2.1/dom/base -I/build/thunderbird-60.2.1/dom/svg -I/build/thunderbird-60.2.1/layout/base -I/build/thunderbird-60.2.1/layout/style -I/build/objdir/dist/include -I/nix/store/zam1virs532gjsychlin4gq58w4h2pgn-nspr-4.19-dev/include -I/nix/store/g9dps4vzjb0nwa7yq2xxganxlpliz434-nss-3.38-dev/include/nss -I/nix/store/fd63gix8rs8jyaxzb79bycy2b892q8rv-pixman-0.34.0/include/pixman-1 -fPIC -DMOZILLA_CLIENT -include /build/objdir/mozilla-config.h -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -Wall -Wempty-body -Wignored-qualifiers -Woverloaded-virtual -Wpointer-arith -Wsign-compare -Wtype-limits -Wunreachable-code -Wwrite-strings -Wno-invalid-offsetof -Wc++1z-compat -Wduplicated-cond -Wimplicit-fallthrough -Wno-error=maybe-uninitialized -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wformat -Wformat-security -Wformat-overflow=2 -fno-sized-deallocation -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-exceptions -fno-strict-aliasing -fno-rtti -ffunction-sections -fdata-sections -fno-exceptions -fno-math-errno -pthread -pipe -I/nix/store/3andck6v2a9yzi133fpr8qq54b5p5i5s-icu4c-59.1-dev/include -freorder-blocks -O2 -fomit-frame-pointer  -MD -MP -MF .deps/Unified_cpp_dom_smil1.o.pp   /build/objdir/dom/smil/Unified_cpp_dom_smil1.cpp
-/nix/store/9y2f87qb1djmpjs1gxl6smfkpl581waa-gcc-wrapper-7.3.0/bin/g++ -o Unified_cpp_dom_indexedDB1.o -c -I/build/objdir/dist/stl_wrappers -I/build/objdir/dist/system_wrappers -include /build/thunderbird-60.2.1/config/gcc_hidden.h -DNDEBUG=1 -DTRIMMED=1 -DOS_POSIX=1 -DOS_LINUX=1 -DSTATIC_EXPORTABLE_JS_API -DMOZ_HAS_MOZGLUE -DMOZILLA_INTERNAL_API -DIMPL_LIBXUL -I/build/thunderbird-60.2.1/dom/indexedDB -I/build/objdir/dom/indexedDB -I/build/objdir/ipc/ipdl/_ipdlheaders -I/build/thunderbird-60.2.1/ipc/chromium/src -I/build/thunderbird-60.2.1/ipc/glue -I/build/thunderbird-60.2.1/db/sqlite3/src -I/build/thunderbird-60.2.1/dom/base -I/build/thunderbird-60.2.1/dom/storage -I/build/thunderbird-60.2.1/ipc/glue -I/build/thunderbird-60.2.1/xpcom/build -I/build/thunderbird-60.2.1/xpcom/threads -I/build/objdir/dist/include -I/nix/store/zam1virs532gjsychlin4gq58w4h2pgn-nspr-4.19-dev/include -I/nix/store/g9dps4vzjb0nwa7yq2xxganxlpliz434-nss-3.38-dev/include/nss -I/nix/store/fd63gix8rs8jyaxzb79bycy2b892q8rv-pixman-0.34.0/include/pixman-1 -fPIC -DMOZILLA_CLIENT -include /build/objdir/mozilla-config.h -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -Wall -Wempty-body -Wignored-qualifiers -Woverloaded-virtual -Wpointer-arith -Wsign-compare -Wtype-limits -Wunreachable-code -Wwrite-strings -Wno-invalid-offsetof -Wc++1z-compat -Wduplicated-cond -Wimplicit-fallthrough -Wno-error=maybe-uninitialized -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wformat -Wformat-security -Wformat-overflow=2 -fno-sized-deallocation -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-exceptions -fno-strict-aliasing -fno-rtti -ffunction-sections -fdata-sections -fno-exceptions -fno-math-errno -pthread -pipe -I/nix/store/3andck6v2a9yzi133fpr8qq54b5p5i5s-icu4c-59.1-dev/include -freorder-blocks -O2 -fomit-frame-pointer -Wno-error=shadow  -MD -MP -MF .deps/Unified_cpp_dom_indexedDB1.o.pp   /build/objdir/dom/indexedDB/Unified_cpp_dom_indexedDB1.cpp
-building of '/nix/store/jlsr3zgfl744iiww7hbh4mgh4769gar5-thunderbird-60.2.1.drv' timed out after 1800 seconds
-error: build of '/nix/store/jlsr3zgfl744iiww7hbh4mgh4769gar5-thunderbird-60.2.1.drv' failed
+ /nix/store/hr4y6cdbg56hc8b6vjdim5p7247gkk8z-coreutils-8.30/bin/install -c -m 644 include/uv/errno.h include/uv/threadpool.h include/uv/version.h include/uv/unix.h include/uv/linux.h '/nix/store/cd95xj6vrkl0ppfipiv221kyyz7f28wj-libuv-1.23.1/include/uv'
+make[1]: Leaving directory '/build/source'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/cd95xj6vrkl0ppfipiv221kyyz7f28wj-libuv-1.23.1
+shrinking /nix/store/cd95xj6vrkl0ppfipiv221kyyz7f28wj-libuv-1.23.1/lib/libuv.so.1.0.0
+strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/cd95xj6vrkl0ppfipiv221kyyz7f28wj-libuv-1.23.1/lib
+patching script interpreter paths in /nix/store/cd95xj6vrkl0ppfipiv221kyyz7f28wj-libuv-1.23.1
+checking for references to /build in /nix/store/cd95xj6vrkl0ppfipiv221kyyz7f28wj-libuv-1.23.1...
+/nix/store/cd95xj6vrkl0ppfipiv221kyyz7f28wj-libuv-1.23.1
 ```
