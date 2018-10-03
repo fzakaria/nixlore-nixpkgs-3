@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] visualvm: 1.4.1 -> 1.4.2
-Date: Wed, 03 Oct 2018 10:32:09 +0000
-Message-ID: <47716.merged.1538562729@nixpkgs.nixlore.dev>
-In-Reply-To: <47716@nixpkgs.nixlore.dev>
-References: <47716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/activation: fix systemd-user daemon-reload in auto-upgrade service
+Date: Wed, 03 Oct 2018 10:32:53 +0000
+Message-ID: <47695.c426587946@nixpkgs.nixlore.dev>
+In-Reply-To: <47695@nixpkgs.nixlore.dev>
+References: <47695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47716
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47695#issuecomment-426587946
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b769de74c5b7c4708e1a4aa8f46beca58ace5d8.
+@xeji I guess you're on it and this message may be redundant (I'm writing it just in case it's not). But I think this should be backported to 18.09 since it throws warnings there as well.
