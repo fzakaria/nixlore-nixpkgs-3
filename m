@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duo-unix: 1.10.4 -> 1.10.5
-Date: Wed, 03 Oct 2018 21:47:29 +0000
-Message-ID: <47819.c426815085@nixpkgs.nixlore.dev>
-In-Reply-To: <47819@nixpkgs.nixlore.dev>
-References: <47819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copyq: 3.5.0 -> 3.6.1
+Date: Wed, 03 Oct 2018 21:48:11 +0000
+Message-ID: <47818.c426815257@nixpkgs.nixlore.dev>
+In-Reply-To: <47818@nixpkgs.nixlore.dev>
+References: <47818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47819#issuecomment-426815085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47818#issuecomment-426815257
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47819&attempt_id=b48be40d-5014-46c4-95d2-7dd51c5e440e)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47818&attempt_id=e1531481-8cab-49a3-b026-c8290487998f)
 
-Attempted: duo-unix
+Attempted: copyq
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/hs3skngj53ymrwc6xjmm1kspa9mn4cf1-duo-unix-1.10.5
-shrinking /nix/store/hs3skngj53ymrwc6xjmm1kspa9mn4cf1-duo-unix-1.10.5/sbin/login_duo
-shrinking /nix/store/hs3skngj53ymrwc6xjmm1kspa9mn4cf1-duo-unix-1.10.5/lib/security/pam_duo.so
-gzipping man pages under /nix/store/hs3skngj53ymrwc6xjmm1kspa9mn4cf1-duo-unix-1.10.5/share/man/
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hs3skngj53ymrwc6xjmm1kspa9mn4cf1-duo-unix-1.10.5/lib  /nix/store/hs3skngj53ymrwc6xjmm1kspa9mn4cf1-duo-unix-1.10.5/sbin
-patching script interpreter paths in /nix/store/hs3skngj53ymrwc6xjmm1kspa9mn4cf1-duo-unix-1.10.5
-checking for references to /build in /nix/store/hs3skngj53ymrwc6xjmm1kspa9mn4cf1-duo-unix-1.10.5...
-moving /nix/store/hs3skngj53ymrwc6xjmm1kspa9mn4cf1-duo-unix-1.10.5/sbin/* to /nix/store/hs3skngj53ymrwc6xjmm1kspa9mn4cf1-duo-unix-1.10.5/bin
+shrinking /nix/store/82pnnxsn5m797xy08vx304h0vx4ivjyn-CopyQ-3.6.1/lib/copyq/plugins/libitemencrypted.so
+shrinking /nix/store/82pnnxsn5m797xy08vx304h0vx4ivjyn-CopyQ-3.6.1/lib/copyq/plugins/libitemdata.so
+shrinking /nix/store/82pnnxsn5m797xy08vx304h0vx4ivjyn-CopyQ-3.6.1/bin/copyq
+gzipping man pages under /nix/store/82pnnxsn5m797xy08vx304h0vx4ivjyn-CopyQ-3.6.1/share/man/
+strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/82pnnxsn5m797xy08vx304h0vx4ivjyn-CopyQ-3.6.1/lib  /nix/store/82pnnxsn5m797xy08vx304h0vx4ivjyn-CopyQ-3.6.1/bin
+patching script interpreter paths in /nix/store/82pnnxsn5m797xy08vx304h0vx4ivjyn-CopyQ-3.6.1
+checking for references to /build in /nix/store/82pnnxsn5m797xy08vx304h0vx4ivjyn-CopyQ-3.6.1...
+postPatchMkspecs
+/nix/store/82pnnxsn5m797xy08vx304h0vx4ivjyn-CopyQ-3.6.1
 ```
