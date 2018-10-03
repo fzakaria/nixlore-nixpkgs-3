@@ -1,23 +1,33 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeself: backport megastep/makeself#142
-Date: Wed, 03 Oct 2018 02:37:05 +0000
-Message-ID: <45285.rc222166836@nixpkgs.nixlore.dev>
-In-Reply-To: <45285.rc221802932@nixpkgs.nixlore.dev>
-References: <45285@nixpkgs.nixlore.dev> <45285.rc221802932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firejail: add wrappedPackages option
+Date: Wed, 03 Oct 2018 08:35:09 +0000
+Message-ID: <45469.rc222226197@nixpkgs.nixlore.dev>
+In-Reply-To: <45469.patch.a85e19bc6a81@nixpkgs.nixlore.dev>
+References: <45469@nixpkgs.nixlore.dev> <45469.patch.a85e19bc6a81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45285#discussion_r222166836
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45469#discussion_r222226197
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/makeself/default.nix b/pkgs/applications/misc/makeself/default.nix
-> @@ -11,7 +11,9 @@ stdenv.mkDerivation rec {
->      sha256 = "1lw3gx1zpzp2wmzrw5v7k31vfsrdzadqha9ni309fp07g8inrr9n";
->    };
->  
-> -  patchPhase = ''
-> +  patches = [ ./Use-rm-from-PATH.patch ];
+> diff --git a/nixos/modules/programs/firejail.nix b/nixos/modules/programs/firejail.nix
+> @@ -20,13 +19,37 @@ let
+> [...]
+> +      name = "firejail-" + pkg.name;
+> +      paths = [ pkg ];
+> +      buildInputs = with pkgs; [ tree ];
+> +      postBuild = ''
+> +        for bin in $(find "$out/bin" -type l); do
+> +        oldbin="$(readlink "$bin")"
+> +        rm "$bin"
+> +        cat <<_EOF >"$bin"
 
-The commit from my PR, which is now merged upstream, doesn't apply as a patch to 2.4.0, unfortunately.
+Instead of manually creating shell scripts (they are admittedly basic), just use makeWrapper.
+
+```
+  makeWrapper $bin /run/wrappers/bin/firejail \
+    --argv0 $bin \
+    --add-flags $oldbin
+```
