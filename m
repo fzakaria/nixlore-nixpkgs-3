@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xdgmenumaker: 1.4 -> 1.5
-Date: Wed, 03 Oct 2018 07:27:42 +0000
-Message-ID: <47708.c426538115@nixpkgs.nixlore.dev>
+Date: Wed, 03 Oct 2018 07:27:48 +0000
+Message-ID: <47708.c426538138@nixpkgs.nixlore.dev>
 In-Reply-To: <47708@nixpkgs.nixlore.dev>
 References: <47708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47708#issuecomment-426538115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47708#issuecomment-426538138
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47708&attempt_id=640d6dda-9a3b-4761-82a3-ab2b67649981)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47708&attempt_id=1ed4a05c-ba47-47a5-81d8-c76fee2e859b)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: xdgmenumaker
+Attempted: xdgmenumaker
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+chmod 755 //nix/store/f5p9b2pblis25rs858n9173wa2pvyxcv-xdgmenumaker-1.5/bin/xdgmenumaker
+wrapping `/nix/store/f5p9b2pblis25rs858n9173wa2pvyxcv-xdgmenumaker-1.5/bin/.xdgmenumaker-wrapped'...
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/f5p9b2pblis25rs858n9173wa2pvyxcv-xdgmenumaker-1.5
+gzipping man pages under /nix/store/f5p9b2pblis25rs858n9173wa2pvyxcv-xdgmenumaker-1.5/share/man/
+strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/f5p9b2pblis25rs858n9173wa2pvyxcv-xdgmenumaker-1.5/bin
+patching script interpreter paths in /nix/store/f5p9b2pblis25rs858n9173wa2pvyxcv-xdgmenumaker-1.5
+checking for references to /build in /nix/store/f5p9b2pblis25rs858n9173wa2pvyxcv-xdgmenumaker-1.5...
+/nix/store/f5p9b2pblis25rs858n9173wa2pvyxcv-xdgmenumaker-1.5
 ```
