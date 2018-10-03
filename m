@@ -1,24 +1,21 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix evaluation problems
-Date: Wed, 03 Oct 2018 04:42:09 +0000
-Message-ID: <47700.rc222179419@nixpkgs.nixlore.dev>
-In-Reply-To: <47700.patch.856fbc8dba94@nixpkgs.nixlore.dev>
-References: <47700@nixpkgs.nixlore.dev> <47700.patch.856fbc8dba94@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Document make-channel.nix
+Date: Wed, 03 Oct 2018 04:48:15 +0000
+Message-ID: <47679.rc222180556@nixpkgs.nixlore.dev>
+In-Reply-To: <47679.rc222112523@nixpkgs.nixlore.dev>
+References: <47679@nixpkgs.nixlore.dev> <47679.rc222112523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47700#discussion_r222179419
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47679#discussion_r222180556
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -22155,11 +22155,6 @@ with pkgs;
->      callPackage ../applications/networking/cluster/terraform-providers {}
->    );
->  
-> -  terraform-provider-libvirt = callPackage ../applications/networking/cluster/terraform-provider-libvirt {};
-> -
-> -  terraform-provider-ibm = callPackage ../applications/networking/cluster/terraform-provider-ibm {};
+> diff --git a/nixos/lib/make-channel.nix b/nixos/lib/make-channel.nix
+> @@ -1,3 +1,7 @@
+> +/* Build a channel tarball. These contain, in addition to the nixpkgs
+> + * expressions themselves, files that indicate the version of nixpkgs
+> + * that they represent. This only seems to be used by Travis.
 
-oops, my bad. Thanks for the fix @ryantm
+Yes, I'm not sure where I got that idea from…
