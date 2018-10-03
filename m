@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groonga: 8.0.6 -> 8.0.7
-Date: Wed, 03 Oct 2018 19:26:36 +0000
-Message-ID: <47796.c426767109@nixpkgs.nixlore.dev>
-In-Reply-To: <47796@nixpkgs.nixlore.dev>
-References: <47796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elm-format: 0.8.0 -> 0.8.1
+Date: Wed, 03 Oct 2018 19:28:56 +0000
+Message-ID: <47651.c426767824@nixpkgs.nixlore.dev>
+In-Reply-To: <47651@nixpkgs.nixlore.dev>
+References: <47651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47796#issuecomment-426767109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47651#issuecomment-426767824
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47796&attempt_id=7ad301b7-6248-4c59-98de-771fa5dd9a2c)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47651&attempt_id=53e8b116-c7fe-41cd-8737-ed03c551d525)
 
-Attempted: groonga
+Attempted: elmPackages.elm-format
 
 Partial log (click to expand)
 ```
-/nix/store/bzhiylz8awd5dhw7f1i6l7z1sal02my0-groonga-8.0.7/share/groonga/examples/dictionary/init-db.sh: interpreter directive changed from "/bin/sh" to "/nix/store/017xymp5i03qzigafnfx7sgf6602gmzq-bash-4.4-p23/bin/sh"
-/nix/store/bzhiylz8awd5dhw7f1i6l7z1sal02my0-groonga-8.0.7/share/groonga/examples/dictionary/gene95/gene-import.sh: interpreter directive changed from "/bin/sh" to "/nix/store/017xymp5i03qzigafnfx7sgf6602gmzq-bash-4.4-p23/bin/sh"
-/nix/store/bzhiylz8awd5dhw7f1i6l7z1sal02my0-groonga-8.0.7/share/groonga/examples/dictionary/eijiro/eijiro-import.sh: interpreter directive changed from "/bin/sh" to "/nix/store/017xymp5i03qzigafnfx7sgf6602gmzq-bash-4.4-p23/bin/sh"
-/nix/store/bzhiylz8awd5dhw7f1i6l7z1sal02my0-groonga-8.0.7/share/groonga/examples/dictionary/edict/edict-import.sh: interpreter directive changed from "/bin/sh" to "/nix/store/017xymp5i03qzigafnfx7sgf6602gmzq-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/bzhiylz8awd5dhw7f1i6l7z1sal02my0-groonga-8.0.7...
-moving /nix/store/bzhiylz8awd5dhw7f1i6l7z1sal02my0-groonga-8.0.7/sbin/* to /nix/store/bzhiylz8awd5dhw7f1i6l7z1sal02my0-groonga-8.0.7/bin
-running install tests
-Groonga 8.0.7 [linux-gnu,aarch64,utf8,match-escalation-threshold=0,nfkc,mecab,onigmo,epoll]
-
-configure options: < '--disable-static' '--disable-dependency-tracking' '--prefix=/nix/store/bzhiylz8awd5dhw7f1i6l7z1sal02my0-groonga-8.0.7' 'CC=gcc' 'CXX=g++' 'PKG_CONFIG_PATH=/nix/store/yp5r32c0wm0109xpfpx9xwgxm5cjh3rj-kytea-0.4.7/lib/pkgconfig:/nix/store/cdxi8pxq3r4hrc78ympgays4931zdf6c-libedit-20180525-3.1-dev/lib/pkgconfig:/nix/store/2akn8knxjkxbp40yvnnmb663f1j2ri38-ncurses-6.1-dev/lib/pkgconfig'>
+shrinking /nix/store/ycgksjr6f5hmggijwjy3z8kd4a440x9s-elm-format-0.8.1/bin/elm-format
+shrinking /nix/store/ycgksjr6f5hmggijwjy3z8kd4a440x9s-elm-format-0.8.1/lib/ghc-8.2.2/x86_64-linux-ghc-8.2.2/elm-format-0.8.1-7j79M9xPhUa9jLBEDFxezN/HSelm-format-0.8.1-7j79M9xPhUa9jLBEDFxezN.o
+wrong ELF type
+shrinking /nix/store/ycgksjr6f5hmggijwjy3z8kd4a440x9s-elm-format-0.8.1/lib/ghc-8.2.2/x86_64-linux-ghc-8.2.2/libHSelm-format-0.8.1-7j79M9xPhUa9jLBEDFxezN-ghc8.2.2.so
+strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ycgksjr6f5hmggijwjy3z8kd4a440x9s-elm-format-0.8.1/lib  /nix/store/ycgksjr6f5hmggijwjy3z8kd4a440x9s-elm-format-0.8.1/bin
+patching script interpreter paths in /nix/store/ycgksjr6f5hmggijwjy3z8kd4a440x9s-elm-format-0.8.1
+checking for references to /build in /nix/store/ycgksjr6f5hmggijwjy3z8kd4a440x9s-elm-format-0.8.1...
+wrong ELF type
+/nix/store/ycgksjr6f5hmggijwjy3z8kd4a440x9s-elm-format-0.8.1
 ```
