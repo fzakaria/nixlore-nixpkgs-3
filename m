@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite-interactive: 3.24.0 -> 3.25.2
-Date: Wed, 03 Oct 2018 09:10:12 +0000
-Message-ID: <47723.c426565028@nixpkgs.nixlore.dev>
-In-Reply-To: <47723@nixpkgs.nixlore.dev>
-References: <47723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] st: remove unused build inputs, drop wrapper
+Date: Wed, 03 Oct 2018 09:14:10 +0000
+Message-ID: <47724.c426566299@nixpkgs.nixlore.dev>
+In-Reply-To: <47724@nixpkgs.nixlore.dev>
+References: <47724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47723#issuecomment-426565028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47724#issuecomment-426566299
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47723&attempt_id=49ae0820-c265-428c-ae05-1481725fc4b7)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47724&attempt_id=34767f73-54bb-4780-b24d-b4b97231510f)
 
-Attempted: sqlite-interactive
+Attempted: st
 
 Partial log (click to expand)
 ```
-strip is /nix/store/9xjkb4xz0b5lmizij9ppxy7lkxdxhx6b-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/mhrd5670f3myzfb7ghdqzcxqj079fgfa-sqlite-3.25.2-bin/bin
-patching script interpreter paths in /nix/store/mhrd5670f3myzfb7ghdqzcxqj079fgfa-sqlite-3.25.2-bin
-strip is /nix/store/9xjkb4xz0b5lmizij9ppxy7lkxdxhx6b-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7xbxpicphqb4h7knndmyj00krfwvz4i9-sqlite-3.25.2-dev/lib
-patching script interpreter paths in /nix/store/7xbxpicphqb4h7knndmyj00krfwvz4i9-sqlite-3.25.2-dev
-strip is /nix/store/9xjkb4xz0b5lmizij9ppxy7lkxdxhx6b-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/g3iry1lg94rfhizqkawd0iycdjkpsjwg-sqlite-3.25.2/lib
-patching script interpreter paths in /nix/store/g3iry1lg94rfhizqkawd0iycdjkpsjwg-sqlite-3.25.2
-/nix/store/mhrd5670f3myzfb7ghdqzcxqj079fgfa-sqlite-3.25.2-bin
+Please see the README file regarding the terminfo entry of st.
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/jzhh76mq4abclbz4wbmcic5vfsiln417-st-0.8.1
+shrinking /nix/store/jzhh76mq4abclbz4wbmcic5vfsiln417-st-0.8.1/bin/st
+gzipping man pages under /nix/store/jzhh76mq4abclbz4wbmcic5vfsiln417-st-0.8.1/share/man/
+strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/jzhh76mq4abclbz4wbmcic5vfsiln417-st-0.8.1/bin
+patching script interpreter paths in /nix/store/jzhh76mq4abclbz4wbmcic5vfsiln417-st-0.8.1
+checking for references to /build in /nix/store/jzhh76mq4abclbz4wbmcic5vfsiln417-st-0.8.1...
+/nix/store/jzhh76mq4abclbz4wbmcic5vfsiln417-st-0.8.1
 ```
