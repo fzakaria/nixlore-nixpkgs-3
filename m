@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haproxy: 1.8.13 -> 1.8.14
-Date: Wed, 03 Oct 2018 19:36:41 +0000
-Message-ID: <47797.c426770639@nixpkgs.nixlore.dev>
-In-Reply-To: <47797@nixpkgs.nixlore.dev>
-References: <47797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guake: 3.3.2 -> 3.4.0
+Date: Wed, 03 Oct 2018 19:37:10 +0000
+Message-ID: <47795.c426770822@nixpkgs.nixlore.dev>
+In-Reply-To: <47795@nixpkgs.nixlore.dev>
+References: <47795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47797#issuecomment-426770639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47795#issuecomment-426770822
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47797&attempt_id=539a59ab-ece9-4cfb-bce7-fc0d4eb09fae)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47795&attempt_id=dcf11442-03da-4691-a6fb-6a9ee75c8114)
 
-Attempted: haproxy
+The following builds were skipped because they don't evaluate on x86_64-darwin: guake
 
 Partial log (click to expand)
 ```
-moving /nix/store/32rclz4p1j0w4y8a23kqqwwxzzlyvxdc-haproxy-1.8.14/doc to /nix/store/32rclz4p1j0w4y8a23kqqwwxzzlyvxdc-haproxy-1.8.14/share/doc
-shrinking RPATHs of ELF executables and libraries in /nix/store/32rclz4p1j0w4y8a23kqqwwxzzlyvxdc-haproxy-1.8.14
-shrinking /nix/store/32rclz4p1j0w4y8a23kqqwwxzzlyvxdc-haproxy-1.8.14/sbin/haproxy
-gzipping man pages under /nix/store/32rclz4p1j0w4y8a23kqqwwxzzlyvxdc-haproxy-1.8.14/share/man/
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/32rclz4p1j0w4y8a23kqqwwxzzlyvxdc-haproxy-1.8.14/sbin
-patching script interpreter paths in /nix/store/32rclz4p1j0w4y8a23kqqwwxzzlyvxdc-haproxy-1.8.14
-checking for references to /build in /nix/store/32rclz4p1j0w4y8a23kqqwwxzzlyvxdc-haproxy-1.8.14...
-moving /nix/store/32rclz4p1j0w4y8a23kqqwwxzzlyvxdc-haproxy-1.8.14/sbin/* to /nix/store/32rclz4p1j0w4y8a23kqqwwxzzlyvxdc-haproxy-1.8.14/bin
-/nix/store/32rclz4p1j0w4y8a23kqqwwxzzlyvxdc-haproxy-1.8.14
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
