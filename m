@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] j: 808 -> 807
-Date: Wed, 03 Oct 2018 16:58:02 +0000
-Message-ID: <47778.c426714576@nixpkgs.nixlore.dev>
-In-Reply-To: <47778@nixpkgs.nixlore.dev>
-References: <47778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adapta-gtk-theme: 3.94.0.132 -> 3.95.0.1
+Date: Wed, 03 Oct 2018 16:58:29 +0000
+Message-ID: <47610.rc222388421@nixpkgs.nixlore.dev>
+In-Reply-To: <47610.rc221760568@nixpkgs.nixlore.dev>
+References: <47610@nixpkgs.nixlore.dev> <47610.rc221760568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47778#issuecomment-426714576
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47610#discussion_r222388421
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47778&attempt_id=5a0dae86-b996-4540-8c7b-2e9012badd4a)
+> diff --git a/pkgs/misc/themes/adapta/default.nix b/pkgs/misc/themes/adapta/default.nix
+> @@ -33,11 +49,24 @@ stdenv.mkDerivation rec {
+> [...]
+> -    "--disable-gtk_legacy"
+> -    "--disable-gtk_next"
+> -    "--disable-unity"
+> -  ];
+> +  configureFlags =
+> +    let
+> +      inherit (stdenv.lib) enableFeature optional;
+> +      withOptional = feat: value: optional (value != null) "--with-${feat}=${value}";
 
-Attempted: j
-
-Partial log (click to expand)
-```
-./build_all.sh: interpreter directive changed from "/bin/bash" to "/nix/store/017xymp5i03qzigafnfx7sgf6602gmzq-bash-4.4-p23/bin/bash"
-building  /build/bld/j64/bin/jconsole
-output in /build/bld/j64/bin/build_jconsole.txt
-/build/source/jsrc/jeload.c:214:3: warning: ignoring return value of 'getcwd', declared with attribute warn_unused_result [-Wunused-result]
-building  /build/bld/j64/bin/libj.so
-output in /build/bld/j64/bin/build_libj.so.txt
-gcc: error: unrecognized command line option '-mavx'
-cp: cannot stat 'libj.so': No such file or directory
-builder for '/nix/store/k77vgsq0gdv0zrwryq79v3cmgvljs8sj-j-807.drv' failed with exit code 1
-error: build of '/nix/store/k77vgsq0gdv0zrwryq79v3cmgvljs8sj-j-807.drv' failed
-```
+They are using autotools, but these options are provided via [custom m4 scripts](https://github.com/adapta-project/adapta-gtk-theme/blob/master/m4/adapta-color-scheme.m4). These are simple customization options, not feature flags.
