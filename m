@@ -1,35 +1,54 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "Vincent Demeester" <vincent@sbr.pm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minikube: 0.28.1 -> 0.29.0
-Date: Wed, 03 Oct 2018 14:42:22 +0000
-Message-ID: <47765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minikube: 0.28.1 -> 0.29.0
+Date: Wed, 03 Oct 2018 14:42:23 +0000
+Message-ID: <47765.patch.ba98a7aea19c@nixpkgs.nixlore.dev>
+In-Reply-To: <47765@nixpkgs.nixlore.dev>
+References: <47765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47765/commits/ba98a7aea19cf2b56de4ff39a085b840419f9eee
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Hard-code kubernetes version as the upstream python script is broken/not-up-to-date
 
-Bump to latest `minikube` version.
-This hard-code kubernetes version as the upstream python script is broken/not-up-to-date
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
 ---
+ pkgs/applications/networking/cluster/minikube/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47765
-base-commit: 13c300df6cddfffbe6de697ead663bdbf16ddd79
+diff --git a/pkgs/applications/networking/cluster/minikube/default.nix b/pkgs/applications/networking/cluster/minikube/default.nix
+index 37431b0fbc44..c68fb48fa1a4 100644
+--- a/pkgs/applications/networking/cluster/minikube/default.nix
++++ b/pkgs/applications/networking/cluster/minikube/default.nix
+@@ -14,7 +14,9 @@ let
+ in buildGoPackage rec {
+   pname   = "minikube";
+   name    = "${pname}-${version}";
+-  version = "0.28.1";
++  version = "0.29.0";
++
++  kubernetesVersion = "1.11.2";
+ 
+   goPackagePath = "k8s.io/minikube";
+ 
+@@ -22,7 +24,7 @@ in buildGoPackage rec {
+     owner  = "kubernetes";
+     repo   = "minikube";
+     rev    = "v${version}";
+-    sha256 = "0c36rzsdzxf9q6l4hl506bsd4qwmw033i0k1xhqszv9agg7qjlmm";
++    sha256 = "09px8pxml7xrnfhyjvlhf1hw7zdj9sw47a0fv5wj5aard54lhs1l";
+   };
+ 
+   buildInputs = [ go-bindata makeWrapper gpgme ] ++ stdenv.lib.optional stdenv.hostPlatform.isDarwin vmnet;
+@@ -35,7 +37,7 @@ in buildGoPackage rec {
+ 
+     ISO_VERSION=$(grep "^ISO_VERSION" Makefile | sed "s/^.*\s//")
+     ISO_BUCKET=$(grep "^ISO_BUCKET" Makefile | sed "s/^.*\s//")
+-    KUBERNETES_VERSION=$(${python}/bin/python hack/get_k8s_version.py --k8s-version-only 2>&1) || true
++    KUBERNETES_VERSION=${kubernetesVersion}
+ 
+     export buildFlagsArray="-ldflags=\
+       -X k8s.io/minikube/pkg/version.version=v${version} \
