@@ -1,31 +1,31 @@
-From: "Antoine Eiche" <lewo@abesis.fr>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kubernetes-helm: 2.10.0 -> 2.11.0 (fix darwin hash)
-Date: Wed, 03 Oct 2018 17:23:07 +0000
-Message-ID: <47783.patch.5ab5e3c1734e@nixpkgs.nixlore.dev>
-In-Reply-To: <47783@nixpkgs.nixlore.dev>
-References: <47783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iptables: 1.6.2 -> 1.8.0
+Date: Wed, 03 Oct 2018 17:23:56 +0000
+Message-ID: <47780.c426723696@nixpkgs.nixlore.dev>
+In-Reply-To: <47780@nixpkgs.nixlore.dev>
+References: <47780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47783/commits/5ab5e3c1734eb4ec0185b52bc12c05db79065af4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47780#issuecomment-426723696
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/helm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47780&attempt_id=660629d4-9e57-4bee-b515-5b483dd50bdc)
 
-diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-index bc1e623a9e39..72ab44e1934a 100644
---- a/pkgs/applications/networking/cluster/helm/default.nix
-+++ b/pkgs/applications/networking/cluster/helm/default.nix
-@@ -6,7 +6,7 @@ let
-          else "darwin-amd64";
-   checksum = if isLinux
-              then "18bk4zqdxdrdcl34qay5mpzzywy9srmpz3mm91l0za6nhqapb902"
--             else "1l8y9i8vhibhwbn5kn5qp722q4dcx464kymlzy2bkmhiqbxnnkkw";
-+             else "03xb73769awc6dpvz86nqm9fbgp3yrw30kf5lphf76klk2ii66sm";
-   pname = "helm";
-   version = "2.11.0";
- in
+Attempted: iptables
+
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/pw7ysx59yl123xijw3q5xq6z36a07hf1-iptables-1.8.0/lib  /nix/store/pw7ysx59yl123xijw3q5xq6z36a07hf1-iptables-1.8.0/bin  /nix/store/pw7ysx59yl123xijw3q5xq6z36a07hf1-iptables-1.8.0/sbin
+patching script interpreter paths in /nix/store/pw7ysx59yl123xijw3q5xq6z36a07hf1-iptables-1.8.0
+checking for references to /build in /nix/store/pw7ysx59yl123xijw3q5xq6z36a07hf1-iptables-1.8.0...
+moving /nix/store/pw7ysx59yl123xijw3q5xq6z36a07hf1-iptables-1.8.0/sbin/* to /nix/store/pw7ysx59yl123xijw3q5xq6z36a07hf1-iptables-1.8.0/bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/ahds4d6y7i2mxv32zznnx2jjwl15k51k-iptables-1.8.0-dev
+strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ahds4d6y7i2mxv32zznnx2jjwl15k51k-iptables-1.8.0-dev/lib
+patching script interpreter paths in /nix/store/ahds4d6y7i2mxv32zznnx2jjwl15k51k-iptables-1.8.0-dev
+checking for references to /build in /nix/store/ahds4d6y7i2mxv32zznnx2jjwl15k51k-iptables-1.8.0-dev...
+/nix/store/pw7ysx59yl123xijw3q5xq6z36a07hf1-iptables-1.8.0
+```
