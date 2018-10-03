@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hiredis: 0.13.3 -> 0.14.0
-Date: Wed, 03 Oct 2018 19:02:36 +0000
-Message-ID: <47793.c426759054@nixpkgs.nixlore.dev>
-In-Reply-To: <47793@nixpkgs.nixlore.dev>
-References: <47793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] help2man: 1.47.6 -> 1.47.7
+Date: Wed, 03 Oct 2018 19:02:46 +0000
+Message-ID: <47790.c426759116@nixpkgs.nixlore.dev>
+In-Reply-To: <47790@nixpkgs.nixlore.dev>
+References: <47790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47793#issuecomment-426759054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47790#issuecomment-426759116
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47793&attempt_id=5e2bb2a7-ddd9-4722-ba93-dd9fd949ab5e)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47790&attempt_id=074d8826-53df-4af1-92f1-359ad708028d)
 
-Attempted: hiredis
+Attempted: help2man
 
 Partial log (click to expand)
 ```
-mkdir -p /nix/store/6i5m34prm2iq1sasw25gq0ya1f241jhi-hiredis-0.14.0/lib/pkgconfig
-cp -pPR hiredis.pc /nix/store/6i5m34prm2iq1sasw25gq0ya1f241jhi-hiredis-0.14.0/lib/pkgconfig
+mkdir -p -- /nix/store/2lyf9zca1yyi8g3w9a9xsw48lvc50rh7-help2man-1.47.7/share/man/ru/man1
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/6i5m34prm2iq1sasw25gq0ya1f241jhi-hiredis-0.14.0
-shrinking /nix/store/6i5m34prm2iq1sasw25gq0ya1f241jhi-hiredis-0.14.0/lib/libhiredis.so.0.14
-strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6i5m34prm2iq1sasw25gq0ya1f241jhi-hiredis-0.14.0/lib
-patching script interpreter paths in /nix/store/6i5m34prm2iq1sasw25gq0ya1f241jhi-hiredis-0.14.0
-checking for references to /build in /nix/store/6i5m34prm2iq1sasw25gq0ya1f241jhi-hiredis-0.14.0...
-/nix/store/6i5m34prm2iq1sasw25gq0ya1f241jhi-hiredis-0.14.0
+shrinking RPATHs of ELF executables and libraries in /nix/store/2lyf9zca1yyi8g3w9a9xsw48lvc50rh7-help2man-1.47.7
+shrinking /nix/store/2lyf9zca1yyi8g3w9a9xsw48lvc50rh7-help2man-1.47.7/lib/help2man/bindtextdomain.so
+gzipping man pages under /nix/store/2lyf9zca1yyi8g3w9a9xsw48lvc50rh7-help2man-1.47.7/share/man/
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/2lyf9zca1yyi8g3w9a9xsw48lvc50rh7-help2man-1.47.7/lib  /nix/store/2lyf9zca1yyi8g3w9a9xsw48lvc50rh7-help2man-1.47.7/bin
+patching script interpreter paths in /nix/store/2lyf9zca1yyi8g3w9a9xsw48lvc50rh7-help2man-1.47.7
+checking for references to /build in /nix/store/2lyf9zca1yyi8g3w9a9xsw48lvc50rh7-help2man-1.47.7...
+/nix/store/2lyf9zca1yyi8g3w9a9xsw48lvc50rh7-help2man-1.47.7
 ```
