@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adapta-gtk-theme: 3.94.0.132 -> 3.95.0.1
-Date: Wed, 03 Oct 2018 17:24:47 +0000
-Message-ID: <47610.c426723952@nixpkgs.nixlore.dev>
-In-Reply-To: <47610@nixpkgs.nixlore.dev>
-References: <47610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libisoburn: 1.4.8 -> 1.5.0
+Date: Wed, 03 Oct 2018 17:28:01 +0000
+Message-ID: <47781.c426725095@nixpkgs.nixlore.dev>
+In-Reply-To: <47781@nixpkgs.nixlore.dev>
+References: <47781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47610#issuecomment-426723952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47781#issuecomment-426725095
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47610&attempt_id=c8d613a8-80a4-4eac-910a-100d496f4def)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47781&attempt_id=e7a96335-9d5c-4e85-8d33-668631fe81d8)
 
-Attempted: adapta-gtk-theme
+The following builds were skipped because they don't evaluate on x86_64-darwin: libisoburn
 
 Partial log (click to expand)
 ```
-/nix/store/9dlwflh2zf2q1yf5zday5xjn70bg6ndc-adapta-gtk-theme-3.95.0.1
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
