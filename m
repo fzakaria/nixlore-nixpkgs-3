@@ -1,15 +1,38 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/activation: fix systemd-user daemon-reload in auto-upgrade service
-Date: Wed, 03 Oct 2018 00:03:15 +0000
-Message-ID: <47695.c426470089@nixpkgs.nixlore.dev>
-In-Reply-To: <47695@nixpkgs.nixlore.dev>
-References: <47695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/thefuck: don't run thefuck on `environment.shellInit'
+Date: Wed, 03 Oct 2018 00:16:45 +0000
+Message-ID: <47696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47695#issuecomment-426470089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47696
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @etu sorry for this, can you recheck? I tested this locally and executed the `nixos-upgrade.service` manually to see if this works now:)
+###### Motivation for this change
+
+The init script slightly differs depending on which shell is in use.
+So for bash it should be in the interactiveShellInit as well.
+
+In this case we don't need a mkIf as `bash` is enabled by default
+on NixOS.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47696
+base-commit: 889c72032f8595fcd7542c6032c208f6b8033db6
