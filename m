@@ -1,27 +1,31 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] WIP emby: 3.5.2.0 -> 3.5.3.0 and migration from mono to dotnet
-Date: Wed, 03 Oct 2018 07:48:26 +0000
-Message-ID: <47659.rc222213346@nixpkgs.nixlore.dev>
-In-Reply-To: <47659.rc222131404@nixpkgs.nixlore.dev>
-References: <47659@nixpkgs.nixlore.dev> <47659.rc222131404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeal: 0.6.0 -> 0.6.1
+Date: Wed, 03 Oct 2018 07:49:18 +0000
+Message-ID: <47710.c426543325@nixpkgs.nixlore.dev>
+In-Reply-To: <47710@nixpkgs.nixlore.dev>
+References: <47710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47659#discussion_r222213346
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47710#issuecomment-426543325
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/emby/default.nix b/pkgs/servers/emby/default.nix
-> @@ -21,26 +21,25 @@ stdenv.mkDerivation rec {
-> [...]
->  
->    installPhase = ''
-> -    mkdir -p "$out/bin"
-> -    cp -r * "$out/bin"
-> -
-> -    makeWrapper "${mono54}/bin/mono" $out/bin/MediaBrowser.Server.Mono \
-> -      --add-flags "$out/bin/MediaBrowser.Server.Mono.exe -ffmpeg ${ffmpeg}/bin/ffmpeg -ffprobe ${ffmpeg}/bin/ffprobe"
-> +    install -dm 755 "$out/usr/lib/emby-server"
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47710&attempt_id=c263e614-9ac3-409c-a5f9-2b52a0a7450b)
 
-Is `/lib` the correct folder ? I putted it here because it mostly consisted of dll files, but maybe `/opt` would be better ?
+The following builds were skipped because they don't evaluate on x86_64-darwin: zeal
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
