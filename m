@@ -1,34 +1,57 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "Paul TREHIOU" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [18.09] jackett: cherry-pick 0.10.250
-Date: Wed, 03 Oct 2018 13:29:29 +0000
-Message-ID: <47757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] jackett: 0.9.41 -> 0.10.160 (#46114)
+Date: Wed, 03 Oct 2018 13:29:30 +0000
+Message-ID: <47757.patch.5a725dcbd051@nixpkgs.nixlore.dev>
+In-Reply-To: <47757@nixpkgs.nixlore.dev>
+References: <47757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47757/commits/5a725dcbd051c10e1ee12c312a3475c4fb7b398d
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+* jackett: update mono to 5.8
 
-Several trackers are broken with the current version
+Jackett needs mono version >= 5.8
 
-###### Things done
+https://github.com/Jackett/Jackett/blob/master/README.md#supported-systems
 
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+* jackett: 0.9.41 -> 0.10.160
 ---
+ pkgs/servers/jackett/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix  | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47757
-base-commit: 04675c8aaa68b5fef9c35036f713271acf729aeb
+diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+index 774f8df94a7d..49f7b59ddc6f 100644
+--- a/pkgs/servers/jackett/default.nix
++++ b/pkgs/servers/jackett/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "jackett-${version}";
+-  version = "0.9.41";
++  version = "0.10.160";
+ 
+   src = fetchurl {
+     url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.Mono.tar.gz";
+-    sha256 = "0ndzn1p876rkj56g6vscgkmyzi1k0gmqby4rmrb4ilxzjpskii8m";
++    sha256 = "1msy11s89r63vcan6d8mjn2jic1zwvl2j852mjj06bfb3yldx6vq";
+   };
+ 
+   buildInputs = [ makeWrapper ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 46973ff5ca7d..377f3db61e3d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3364,7 +3364,7 @@ with pkgs;
+   jaaa = callPackage ../applications/audio/jaaa { };
+ 
+   jackett = callPackage ../servers/jackett {
+-    mono = mono50;
++    mono = mono5;
+   };
+ 
+   jade = callPackage ../tools/text/sgml/jade { };
