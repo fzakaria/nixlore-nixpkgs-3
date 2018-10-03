@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "et4te" <et4te@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdgmenumaker: 1.4 -> 1.5
-Date: Wed, 03 Oct 2018 07:27:48 +0000
-Message-ID: <47708.c426538138@nixpkgs.nixlore.dev>
-In-Reply-To: <47708@nixpkgs.nixlore.dev>
-References: <47708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] buildRustPackage: install binaries to bin and libraries to lib correctly
+Date: Wed, 03 Oct 2018 07:28:41 +0000
+Message-ID: <47709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47708#issuecomment-426538138
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47709
+X-GitHub-Login: et4te
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47708&attempt_id=1ed4a05c-ba47-47a5-81d8-c76fee2e859b)
+###### Motivation for this change
 
-Attempted: xdgmenumaker
+See here: https://github.com/NixOS/nixpkgs/pull/47556
 
-Partial log (click to expand)
-```
-chmod 755 //nix/store/f5p9b2pblis25rs858n9173wa2pvyxcv-xdgmenumaker-1.5/bin/xdgmenumaker
-wrapping `/nix/store/f5p9b2pblis25rs858n9173wa2pvyxcv-xdgmenumaker-1.5/bin/.xdgmenumaker-wrapped'...
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/f5p9b2pblis25rs858n9173wa2pvyxcv-xdgmenumaker-1.5
-gzipping man pages under /nix/store/f5p9b2pblis25rs858n9173wa2pvyxcv-xdgmenumaker-1.5/share/man/
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/f5p9b2pblis25rs858n9173wa2pvyxcv-xdgmenumaker-1.5/bin
-patching script interpreter paths in /nix/store/f5p9b2pblis25rs858n9173wa2pvyxcv-xdgmenumaker-1.5
-checking for references to /build in /nix/store/f5p9b2pblis25rs858n9173wa2pvyxcv-xdgmenumaker-1.5...
-/nix/store/f5p9b2pblis25rs858n9173wa2pvyxcv-xdgmenumaker-1.5
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47709
+base-commit: f2faf3299e6ef62c8d1e8014be22f99038e0cfa8
