@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sourcetrail: init at 2018.3.55
-Date: Wed, 03 Oct 2018 12:00:27 +0000
-Message-ID: <47594.rc222281462@nixpkgs.nixlore.dev>
+Date: Wed, 03 Oct 2018 12:01:14 +0000
+Message-ID: <47594.rc222281618@nixpkgs.nixlore.dev>
 In-Reply-To: <47594.rc221787025@nixpkgs.nixlore.dev>
 References: <47594@nixpkgs.nixlore.dev> <47594.rc221787025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47594#discussion_r222281462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47594#discussion_r222281618
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ makeWrapper ];
 
-No, I don't use it and do not have a license.
+I will remove it from NUR once it lands in nixpkgs.
