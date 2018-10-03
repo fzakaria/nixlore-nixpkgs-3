@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duc: 1.4.3 -> 1.4.4
-Date: Wed, 03 Oct 2018 22:30:28 +0000
-Message-ID: <47824.c426825210@nixpkgs.nixlore.dev>
-In-Reply-To: <47824@nixpkgs.nixlore.dev>
-References: <47824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acpica-tools: 20180810 -> 20180927
+Date: Wed, 03 Oct 2018 22:34:44 +0000
+Message-ID: <47825.c426826123@nixpkgs.nixlore.dev>
+In-Reply-To: <47825@nixpkgs.nixlore.dev>
+References: <47825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47824#issuecomment-426825210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47825#issuecomment-426826123
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47824&attempt_id=7461f802-5612-4853-a033-fa8939d78ad9)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47825&attempt_id=c27969fc-b675-438e-8d02-b0851ad7c3c9)
 
-Attempted: duc
+The following builds were skipped because they don't evaluate on x86_64-darwin: acpica-tools
 
 Partial log (click to expand)
 ```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/s9ks1pm7i6l51j76bbr4im2llc7fbfsf-duc-1.4.4
-shrinking /nix/store/s9ks1pm7i6l51j76bbr4im2llc7fbfsf-duc-1.4.4/bin/duc
-gzipping man pages under /nix/store/s9ks1pm7i6l51j76bbr4im2llc7fbfsf-duc-1.4.4/share/man/
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/s9ks1pm7i6l51j76bbr4im2llc7fbfsf-duc-1.4.4/bin
-patching script interpreter paths in /nix/store/s9ks1pm7i6l51j76bbr4im2llc7fbfsf-duc-1.4.4
-checking for references to /build in /nix/store/s9ks1pm7i6l51j76bbr4im2llc7fbfsf-duc-1.4.4...
-/nix/store/s9ks1pm7i6l51j76bbr4im2llc7fbfsf-duc-1.4.4
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
