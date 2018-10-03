@@ -1,54 +1,31 @@
-From: "Vincent Demeester" <vincent@sbr.pm>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minikube: 0.28.1 -> 0.29.0
-Date: Wed, 03 Oct 2018 14:42:23 +0000
-Message-ID: <47765.patch.ba98a7aea19c@nixpkgs.nixlore.dev>
-In-Reply-To: <47765@nixpkgs.nixlore.dev>
-References: <47765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 26.0.0 -> 27.0.0
+Date: Wed, 03 Oct 2018 14:42:31 +0000
+Message-ID: <47762.c426663504@nixpkgs.nixlore.dev>
+In-Reply-To: <47762@nixpkgs.nixlore.dev>
+References: <47762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47765/commits/ba98a7aea19cf2b56de4ff39a085b840419f9eee
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47762#issuecomment-426663504
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hard-code kubernetes version as the upstream python script is broken/not-up-to-date
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47762&attempt_id=5a9b2779-94df-4ea0-86e3-daf46878df39)
 
-Signed-off-by: Vincent Demeester <vincent@sbr.pm>
----
- pkgs/applications/networking/cluster/minikube/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+The following builds were skipped because they don't evaluate on x86_64-darwin: mkvtoolnix
 
-diff --git a/pkgs/applications/networking/cluster/minikube/default.nix b/pkgs/applications/networking/cluster/minikube/default.nix
-index 37431b0fbc44..c68fb48fa1a4 100644
---- a/pkgs/applications/networking/cluster/minikube/default.nix
-+++ b/pkgs/applications/networking/cluster/minikube/default.nix
-@@ -14,7 +14,9 @@ let
- in buildGoPackage rec {
-   pname   = "minikube";
-   name    = "${pname}-${version}";
--  version = "0.28.1";
-+  version = "0.29.0";
-+
-+  kubernetesVersion = "1.11.2";
- 
-   goPackagePath = "k8s.io/minikube";
- 
-@@ -22,7 +24,7 @@ in buildGoPackage rec {
-     owner  = "kubernetes";
-     repo   = "minikube";
-     rev    = "v${version}";
--    sha256 = "0c36rzsdzxf9q6l4hl506bsd4qwmw033i0k1xhqszv9agg7qjlmm";
-+    sha256 = "09px8pxml7xrnfhyjvlhf1hw7zdj9sw47a0fv5wj5aard54lhs1l";
-   };
- 
-   buildInputs = [ go-bindata makeWrapper gpgme ] ++ stdenv.lib.optional stdenv.hostPlatform.isDarwin vmnet;
-@@ -35,7 +37,7 @@ in buildGoPackage rec {
- 
-     ISO_VERSION=$(grep "^ISO_VERSION" Makefile | sed "s/^.*\s//")
-     ISO_BUCKET=$(grep "^ISO_BUCKET" Makefile | sed "s/^.*\s//")
--    KUBERNETES_VERSION=$(${python}/bin/python hack/get_k8s_version.py --k8s-version-only 2>&1) || true
-+    KUBERNETES_VERSION=${kubernetesVersion}
- 
-     export buildFlagsArray="-ldflags=\
-       -X k8s.io/minikube/pkg/version.version=v${version} \
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
