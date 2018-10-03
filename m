@@ -1,31 +1,43 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "binarin" <binarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiled: 1.1.6 -> 1.2.0
-Date: Wed, 03 Oct 2018 09:30:26 +0000
-Message-ID: <47720.c426570865@nixpkgs.nixlore.dev>
-In-Reply-To: <47720@nixpkgs.nixlore.dev>
-References: <47720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rabbitmq: make all dependencies explicit
+Date: Wed, 03 Oct 2018 09:30:46 +0000
+Message-ID: <47728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47720#issuecomment-426570865
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47728
+X-GitHub-Login: binarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47720&attempt_id=fcd0da29-bb09-4bfc-9fe9-90a022d31259)
+###### Motivation for this change
 
-Attempted: tiled
++ Some things were provided by default, some by systemd unit and some
+were just miraculously working. This turns them into explicit
+dependencies of the package itself, making everything properly
+overrideable.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/hsib0ah3zlf677f5kgnr055pvwz3z103-tiled-1.2.0/bin/terraingenerator
-shrinking /nix/store/hsib0ah3zlf677f5kgnr055pvwz3z103-tiled-1.2.0/bin/automappingconverter
-gzipping man pages under /nix/store/hsib0ah3zlf677f5kgnr055pvwz3z103-tiled-1.2.0/share/man/
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hsib0ah3zlf677f5kgnr055pvwz3z103-tiled-1.2.0/lib  /nix/store/hsib0ah3zlf677f5kgnr055pvwz3z103-tiled-1.2.0/bin
-patching script interpreter paths in /nix/store/hsib0ah3zlf677f5kgnr055pvwz3z103-tiled-1.2.0
-checking for references to /build in /nix/store/hsib0ah3zlf677f5kgnr055pvwz3z103-tiled-1.2.0...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/hsib0ah3zlf677f5kgnr055pvwz3z103-tiled-1.2.0
-```
++ providing glibcLocales fixes elixir compile warnings
+
++ providing systemd dependency allows rabbit to use `systemctl` for unit
+  activation check instead of falling back to sleep. This was seen as
+  a warning during startup.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47728
+base-commit: 1fc81e7b3afbaa0e80dce57a837f6f25385fe296
