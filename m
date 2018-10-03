@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yoshimi: 1.5.8.2 -> 1.5.9
-Date: Wed, 03 Oct 2018 07:25:38 +0000
-Message-ID: <47706.c426537629@nixpkgs.nixlore.dev>
-In-Reply-To: <47706@nixpkgs.nixlore.dev>
-References: <47706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdgmenumaker: 1.4 -> 1.5
+Date: Wed, 03 Oct 2018 07:27:41 +0000
+Message-ID: <47708.c426538112@nixpkgs.nixlore.dev>
+In-Reply-To: <47708@nixpkgs.nixlore.dev>
+References: <47708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47706#issuecomment-426537629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47708#issuecomment-426538112
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47706&attempt_id=3cfe29e4-629a-402a-b549-7ed5f9252039)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47708&attempt_id=890e8dc0-3a6d-410e-8731-7c82ad926eed)
 
-Attempted: yoshimi
+Attempted: xdgmenumaker
 
 Partial log (click to expand)
 ```
-glibPreFixupPhase
+chmod 755 //nix/store/hjgkv61xmvdz1xh2f4vs6qx8y2949s5r-xdgmenumaker-1.5/bin/xdgmenumaker
+wrapping `/nix/store/hjgkv61xmvdz1xh2f4vs6qx8y2949s5r-xdgmenumaker-1.5/bin/.xdgmenumaker-wrapped'...
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/k7cjh52nbd3qz2i3qj6lpkbrw70k014r-yoshimi-1.5.9
-shrinking /nix/store/k7cjh52nbd3qz2i3qj6lpkbrw70k014r-yoshimi-1.5.9/lib/lv2/yoshimi.lv2/yoshimi_lv2.so
-shrinking /nix/store/k7cjh52nbd3qz2i3qj6lpkbrw70k014r-yoshimi-1.5.9/bin/yoshimi
-gzipping man pages under /nix/store/k7cjh52nbd3qz2i3qj6lpkbrw70k014r-yoshimi-1.5.9/share/man/
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/k7cjh52nbd3qz2i3qj6lpkbrw70k014r-yoshimi-1.5.9/lib  /nix/store/k7cjh52nbd3qz2i3qj6lpkbrw70k014r-yoshimi-1.5.9/bin
-patching script interpreter paths in /nix/store/k7cjh52nbd3qz2i3qj6lpkbrw70k014r-yoshimi-1.5.9
-checking for references to /build in /nix/store/k7cjh52nbd3qz2i3qj6lpkbrw70k014r-yoshimi-1.5.9...
+shrinking RPATHs of ELF executables and libraries in /nix/store/hjgkv61xmvdz1xh2f4vs6qx8y2949s5r-xdgmenumaker-1.5
+gzipping man pages under /nix/store/hjgkv61xmvdz1xh2f4vs6qx8y2949s5r-xdgmenumaker-1.5/share/man/
+strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/hjgkv61xmvdz1xh2f4vs6qx8y2949s5r-xdgmenumaker-1.5/bin
+patching script interpreter paths in /nix/store/hjgkv61xmvdz1xh2f4vs6qx8y2949s5r-xdgmenumaker-1.5
+checking for references to /build in /nix/store/hjgkv61xmvdz1xh2f4vs6qx8y2949s5r-xdgmenumaker-1.5...
+/nix/store/hjgkv61xmvdz1xh2f4vs6qx8y2949s5r-xdgmenumaker-1.5
 ```
