@@ -1,12 +1,12 @@
 From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Manual: reviews partitioning steps
-Date: Wed, 03 Oct 2018 16:02:35 +0000
-Message-ID: <47697.rc222369712@nixpkgs.nixlore.dev>
-In-Reply-To: <47697.rc222366337@nixpkgs.nixlore.dev>
-References: <47697@nixpkgs.nixlore.dev> <47697.rc222366337@nixpkgs.nixlore.dev>
+Date: Wed, 03 Oct 2018 16:02:36 +0000
+Message-ID: <47697.rc222369722@nixpkgs.nixlore.dev>
+In-Reply-To: <47697.rc222365965@nixpkgs.nixlore.dev>
+References: <47697@nixpkgs.nixlore.dev> <47697.rc222365965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47697#discussion_r222369712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47697#discussion_r222369722
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
 > @@ -169,242 +263,249 @@
 > [...]
-> -    <filename>hardware-configuration.nix</filename> is included from
-> -    <filename>configuration.nix</filename> and will be overwritten by future
-> -    invocations of <command>nixos-generate-config</command>; thus, you
-> -    generally should not modify it.)
-> -   </para>
-> -   <note>
-> +     If you’re using the graphical ISO image, other editors may be available
-> +     (such as <command>vim</command>). If you have network access, you can also
+> +       </para>
+> +      </listitem>
+> +     </varlistentry>
+> +    </variablelist>
+> +   </listitem>
+> +   <listitem>
+> +    <para>
+> +     If your machine has a limited amount of memory, you may want to activate
 
 *Out of scope, steps are as written beforehand.*
