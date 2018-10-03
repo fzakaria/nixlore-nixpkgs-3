@@ -1,27 +1,31 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adapta-gtk-theme: 3.94.0.132 -> 3.95.0.1
-Date: Wed, 03 Oct 2018 17:00:28 +0000
-Message-ID: <47610.rc222389049@nixpkgs.nixlore.dev>
-In-Reply-To: <47610.rc221761079@nixpkgs.nixlore.dev>
-References: <47610@nixpkgs.nixlore.dev> <47610.rc221761079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] j: 808 -> 807
+Date: Wed, 03 Oct 2018 17:02:26 +0000
+Message-ID: <47778.c426716171@nixpkgs.nixlore.dev>
+In-Reply-To: <47778@nixpkgs.nixlore.dev>
+References: <47778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47610#discussion_r222389049
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47778#issuecomment-426716171
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/themes/adapta/default.nix b/pkgs/misc/themes/adapta/default.nix
-> @@ -33,11 +49,24 @@ stdenv.mkDerivation rec {
-> [...]
-> -  ];
-> +  configureFlags =
-> +    let
-> +      inherit (stdenv.lib) enableFeature optional;
-> +      withOptional = feat: value: optional (value != null) "--with-${feat}=${value}";
-> +    in [
-> +      "--enable-parallel"
-> +      (enableFeature enableGnome     "gnome")
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47778&attempt_id=39fc681c-2b88-4f6d-ba7e-1ae9ffaf5d8f)
 
-[enableFeature](https://github.com/NixOS/nixpkgs/blob/master/lib/strings.nix#L424) doesn't produce assignments, so you'll get either `--enable-{feature}` or `--disable-{feature}`.
+Attempted: j
+
+Partial log (click to expand)
+```
+./domake.sh: interpreter directive changed from "/bin/bash" to "/nix/store/nii7pk6pv4x4as7vsxbvwyzjn67vax6r-bash-4.4-p23/bin/bash"
+building  /build/bld/j64/bin/jconsole
+output in /build/bld/j64/bin/build_jconsole.txt
+/build/source/jsrc/jeload.c:214:3: warning: ignoring return value of 'getcwd', declared with attribute warn_unused_result [-Wunused-result]
+building  /build/bld/j64/bin/libj.so
+output in /build/bld/j64/bin/build_libj.so.txt
+
+running tests
+builder for '/nix/store/73bppvsm0dvbrwkrcxahgpabm1q06kyi-j-807.drv' failed with exit code 1
+error: build of '/nix/store/73bppvsm0dvbrwkrcxahgpabm1q06kyi-j-807.drv' failed
+```
