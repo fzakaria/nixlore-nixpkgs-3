@@ -1,27 +1,18 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Manual: reviews partitioning steps
-Date: Wed, 03 Oct 2018 15:52:20 +0000
-Message-ID: <47697.rc222365965@nixpkgs.nixlore.dev>
-In-Reply-To: <47697.patch.6cfbf403ca32@nixpkgs.nixlore.dev>
-References: <47697@nixpkgs.nixlore.dev> <47697.patch.6cfbf403ca32@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-plugins: init at 1.1.4
+Date: Wed, 03 Oct 2018 15:52:54 +0000
+Message-ID: <47694.c426690133@nixpkgs.nixlore.dev>
+In-Reply-To: <47694@nixpkgs.nixlore.dev>
+References: <47694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47697#discussion_r222365965
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47694#issuecomment-426690133
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
-> @@ -169,242 +263,249 @@
-> [...]
-> +       </para>
-> +      </listitem>
-> +     </varlistentry>
-> +    </variablelist>
-> +   </listitem>
-> +   <listitem>
-> +    <para>
-> +     If your machine has a limited amount of memory, you may want to activate
+@peterhoeg Thanks for your feedback.
+Should be all OK now, except for the tests not being ran afaik.
 
-Could we be more specific here?
+Could you take a look at https://github.com/NixOS/nixpkgs/pull/47382 as well?
