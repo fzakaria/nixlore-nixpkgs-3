@@ -1,17 +1,17 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] WIP: treewide: Always prefix compilers
-Date: Wed, 03 Oct 2018 13:13:03 +0000
-Message-ID: <44583.c426632338@nixpkgs.nixlore.dev>
+Date: Wed, 03 Oct 2018 14:49:44 +0000
+Message-ID: <44583.c426666136@nixpkgs.nixlore.dev>
 In-Reply-To: <44583@nixpkgs.nixlore.dev>
 References: <44583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44583#issuecomment-426632338
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44583#issuecomment-426666136
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I completely agree with the gain offered by always prefixing the compilers in stdenv: it is the removal of another source of impurity (the host system), which is what nix is all about.
+`gcc` and `stdenv.cc` are currently the same thing (for Linux). I didn't change that but we could.
 
-However, a cursory read (which can easily be wrong) makes me think `nix-shell -p gcc` would also only yield prefixed-gcc, which would not be acceptable as `gcc` is then supposed to be used by the end-user, and not by nix. Did I read correctly?
+I sort of rather fix that after as `cc-wrapper` has a bunch of other issues for manual usage too.
