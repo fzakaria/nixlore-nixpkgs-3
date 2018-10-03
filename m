@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osl: 1.9.9 -> 1.9.10
-Date: Wed, 03 Oct 2018 12:29:37 +0000
-Message-ID: <47742.c426619506@nixpkgs.nixlore.dev>
-In-Reply-To: <47742@nixpkgs.nixlore.dev>
-References: <47742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] thunderbird, thunderbird-bin: 60.0 -> 60.2.1
+Date: Wed, 03 Oct 2018 12:34:44 +0000
+Message-ID: <47748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47742#issuecomment-426619506
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47748
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47742&attempt_id=f9e453af-13fb-43d3-b7e5-320713189bd8)
+###### Motivation for this change
 
-Attempted: osl
+https://www.thunderbird.net/en-US/thunderbird/60.2.1/releasenotes/
 
-Partial log (click to expand)
-```
-shrinking /nix/store/5qs6kf1p9qbbfzb8cvsxn5l6m0hhza7b-openshadinglanguage-1.9.10/lib/liboslquery.so.1.9.10
-shrinking /nix/store/5qs6kf1p9qbbfzb8cvsxn5l6m0hhza7b-openshadinglanguage-1.9.10/bin/testshade
-shrinking /nix/store/5qs6kf1p9qbbfzb8cvsxn5l6m0hhza7b-openshadinglanguage-1.9.10/bin/testshade_dso
-shrinking /nix/store/5qs6kf1p9qbbfzb8cvsxn5l6m0hhza7b-openshadinglanguage-1.9.10/bin/oslinfo
-shrinking /nix/store/5qs6kf1p9qbbfzb8cvsxn5l6m0hhza7b-openshadinglanguage-1.9.10/bin/oslc
-shrinking /nix/store/5qs6kf1p9qbbfzb8cvsxn5l6m0hhza7b-openshadinglanguage-1.9.10/bin/testrender
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5qs6kf1p9qbbfzb8cvsxn5l6m0hhza7b-openshadinglanguage-1.9.10/lib  /nix/store/5qs6kf1p9qbbfzb8cvsxn5l6m0hhza7b-openshadinglanguage-1.9.10/bin
-patching script interpreter paths in /nix/store/5qs6kf1p9qbbfzb8cvsxn5l6m0hhza7b-openshadinglanguage-1.9.10
-checking for references to /build in /nix/store/5qs6kf1p9qbbfzb8cvsxn5l6m0hhza7b-openshadinglanguage-1.9.10...
-```
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47748
+base-commit: 22e39f642bf8e8d04fabc068bcd77503e424b7d8
