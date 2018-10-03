@@ -1,27 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] j: 808 -> 807
-Date: Wed, 03 Oct 2018 17:51:38 +0000
-Message-ID: <47778.rc222405755@nixpkgs.nixlore.dev>
-In-Reply-To: <47778.rc222405560@nixpkgs.nixlore.dev>
-References: <47778@nixpkgs.nixlore.dev> <47778.rc222405560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] languagetool: 4.2 -> 4.3
+Date: Wed, 03 Oct 2018 17:51:47 +0000
+Message-ID: <47777.merged.1538589107@nixpkgs.nixlore.dev>
+In-Reply-To: <47777@nixpkgs.nixlore.dev>
+References: <47777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47778#discussion_r222405755
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47777
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/j/default.nix b/pkgs/development/interpreters/j/default.nix
-> @@ -60,16 +66,17 @@ stdenv.mkDerivation rec {
-> [...]
-> -    # do
-> -    #   echo $f
-> -    #   $JBIN/jconsole < $f
-> -    # done
-> +    for f in *.ijs
-> +    do
-> +      echo $f
-> +      $JBIN/jconsole < $f > /dev/null || echo FAIL && echo PASS
-
-There's a lot of spam output.
+Merged into master as 24cc141afdb1531264688fcc68bbaa5e2eb6a8c5.
