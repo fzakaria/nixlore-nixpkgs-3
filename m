@@ -1,184 +1,106 @@
 From: "Thomas Bereknyei" <tomberek@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Rebase
-Date: Wed, 03 Oct 2018 07:14:14 +0000
-Message-ID: <47707.patch.008a5fff89be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Add qt libraries for runtime
+Date: Wed, 03 Oct 2018 07:14:15 +0000
+Message-ID: <47707.patch.0f6a3a442f11@nixpkgs.nixlore.dev>
 In-Reply-To: <47707@nixpkgs.nixlore.dev>
 References: <47707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47707/commits/008a5fff89be19c7ec45018dc44f4652746ea666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47707/commits/0f6a3a442f11a996182dd713c2a9b3e4bf2fb14d
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/gnuradio/3_8.nix | 137 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  10 +-
- 2 files changed, 146 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/misc/gnuradio/3_8.nix
+ pkgs/applications/misc/gnuradio/3_8.nix | 25 ++++++++++++++++++++-----
+ pkgs/top-level/all-packages.nix         |  5 +++--
+ 2 files changed, 23 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/applications/misc/gnuradio/3_8.nix b/pkgs/applications/misc/gnuradio/3_8.nix
-new file mode 100644
-index 000000000000..809bd996427c
---- /dev/null
+index 809bd996427c..e4c14c8f5a3f 100644
+--- a/pkgs/applications/misc/gnuradio/3_8.nix
 +++ b/pkgs/applications/misc/gnuradio/3_8.nix
-@@ -0,0 +1,137 @@
-+{ stdenv, fetchFromGitHub, writeText, makeWrapper
-+# Dependencies documented @ https://gnuradio.org/doc/doxygen/build_guide.html
-+# => core dependencies
-+, cmake, pkgconfig, git, boost, cppunit, fftw
-+# => python wrappers
-+, python3, python3Packages, swig3, numpy, scipy, matplotlib,
-+pyopengl,
-+pyaml, sphinx, lxml, pygobject3, pycairo, gtk3, gobjectIntrospection
-+# => grc - the gnu radio companion
-+, Mako, pygtk
-+# => gr-wavelet: collection of wavelet blocks
-+, gsl
-+# => gr-qtgui: the Qt-based GUI
-+, qt5, qwt, qwt6, pyqt5
-+# => gr-audio: audio subsystems (system/OS dependent)
-+, alsaLib   # linux   'audio-alsa'
-+, CoreAudio # darwin  'audio-osx'
-+# => uhd: the Ettus USRP Hardware Driver Interface
-+, uhd
-+# => gr-video-sdl: PAL and NTSC display
-+, SDL
-+# Other
-+, libusb1, orc, cppzmq, zeromq, doxygen, wrapGAppsHook, pango, cairo, log4cpp
-+, ccache
-+}:
-+
-+stdenv.mkDerivation rec {
-+  name = "gnuradio-${version}";
-+  version = "3.8-techpreview";
-+
-+  src = fetchFromGitHub {
-+    owner = "gnuradio";
-+    repo = "gnuradio";
-+    rev = "d9c981e5137f04a0a226d7b29d5814ecf53b2df2";
-+    sha256 = "1hl05xjxq9hkwv64ynlj72bnfrgzvxi7f9s6330qbik1vny9bi0n";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake pkgconfig git makeWrapper cppunit orc
+@@ -21,23 +21,36 @@ pyaml, sphinx, lxml, pygobject3, pycairo, gtk3, gobjectIntrospection
+ , SDL
+ # Other
+ , libusb1, orc, cppzmq, zeromq, doxygen, wrapGAppsHook, pango, cairo, log4cpp
++, wrapQtAppsHook
+ , ccache
+ }:
+ 
+ stdenv.mkDerivation rec {
+   name = "gnuradio-${version}";
+-  version = "3.8-techpreview";
++  version = "3.8.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "gnuradio";
+     repo = "gnuradio";
+-    rev = "d9c981e5137f04a0a226d7b29d5814ecf53b2df2";
+-    sha256 = "1hl05xjxq9hkwv64ynlj72bnfrgzvxi7f9s6330qbik1vny9bi0n";
++    rev = "4cc4c74c10411235fb36de58be09022c5573dbd8";
++    sha256 = "30ec08d49a6aaa412e6edc005a5645d1cc8ae9e10f45d88946f1424817f53128";
+     fetchSubmodules = true;
+   };
+ 
+   nativeBuildInputs = [
+     cmake pkgconfig git makeWrapper cppunit orc
++    wrapQtAppsHook
 +  ];
 +
-+  buildInputs = [
-+      cppzmq zeromq
-+      doxygen
-+      wrapGAppsHook
-+      gtk3
-+      gobjectIntrospection
-+      ccache
-+      boost fftw swig3 qt5.qtbase qwt6
-+      pango.out
-+      cairo
-+      qwt SDL libusb1 uhd gsl log4cpp
-+    ] ++ stdenv.lib.optionals stdenv.isLinux  [ alsaLib   ]
-+      ++ stdenv.lib.optionals stdenv.isDarwin [ CoreAudio ];
++  makeWrapperArgs = [
++    # Firstly, add all necessary QT variables
++    "\${qtWrapperArgs[@]}"
 +
-+  propagatedBuildInputs = with python3Packages; [
-+        Mako numpy scipy matplotlib pyqt5 pyopengl
-+        pyaml
-+        sphinx
-+        lxml
-+        pygobject3
-+        pycairo
-+        gtk3
-+        gobjectIntrospection
-+        (python3.withPackages (ps : with ps; [pygobject3]))
-+  ];
++    # Then, add the installed scripts/ directory to the python path
++    "--prefix" "PYTHONPATH" ":" "$out/lib/${python3Packages.python.libPrefix}/site-packages"
 +
-+  enableParallelBuilding = true;
-+
-+  postPatch = ''
-+    substituteInPlace \
-+        gr-fec/include/gnuradio/fec/polar_decoder_common.h \
-+        --replace BOOST_CONSTEXPR_OR_CONST const
-+  '';
-+
-+  # Enables composition with nix-shell
-+  grcSetupHook = writeText "grcSetupHook.sh" ''
-+    addGRCBlocksPath() {
-+      addToSearchPath GRC_BLOCKS_PATH $1/share/gnuradio/grc/blocks
-+    }
-+    addEnvHooks "$targetOffset" addGRCBlocksPath
-+  '';
-+
-+  setupHook = [ grcSetupHook ];
-+
-+  # patch wxgui and pygtk check due to python importerror in a headless environment
-+  # wxgtk gui will be removed in GR3.8
-+  # c++11 hack may not be necessary anymore
-+  preConfigure = ''
-+      export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -Wno-unused-variable ${stdenv.lib.optionalString (!stdenv.isDarwin) "-std=c++11"}"
-+      sed -i 's/.*pygtk_version.*/set(PYGTK_FOUND TRUE)/g' grc/CMakeLists.txt
-+      find . -name "CMakeLists.txt" -exec sed -i '1iadd_compile_options($<$<COMPILE_LANGUAGE:CXX>:-std=c++11>)' "{}" ";"
-+    '';
-+
-+  # Framework path needed for qwt6_qt4 but not qwt5
-+  cmakeFlags =
-+    stdenv.lib.optionals stdenv.isDarwin [ "-DCMAKE_FRAMEWORK_PATH=${qwt}/lib" ];
-+
-+  # - Ensure we get an interactive backend for matplotlib. If not the gr_plot_*
-+  #   programs will not display anything. Yes, $MATPLOTLIBRC must point to the
-+  #   *dirname* where matplotlibrc is located, not the file itself.
-+  # - GNU Radio core is C++ but the user interface (GUI and API) is Python, so
-+  #   we must wrap the stuff in bin/.
-+  # Notes:
-+  # - May want to use makeWrapper instead of wrapProgram
-+  # - may want to change interpreter path on Python examples instead of wrapping
-+  # - see https://github.com/NixOS/nixpkgs/issues/22688 regarding use of --prefix / python.withPackages
-+  # - see https://github.com/NixOS/nixpkgs/issues/24693 regarding use of DYLD_FRAMEWORK_PATH on Darwin
-+  # - The tech preview places python libraries into dist-packages, upstream has an issue to fix this for the proper release.
-+  postFixup = ''
-+      printf "backend : Qt5Agg\n" > "$out/share/gnuradio/matplotlibrc"
-+      for file in $(find $out/bin $out/share/gnuradio/examples -type f -executable); do
-+          wrapProgram "$file" \
-+              --prefix PYTHONPATH : $PYTHONPATH:$(toPythonPath "$out"):$(toPythonPath "$out")/../dist-packages \
-+              --set MATPLOTLIBRC "$out/share/gnuradio" \
-+              ${stdenv.lib.optionalString stdenv.isDarwin "--set DYLD_FRAMEWORK_PATH /System/Library/Frameworks"}
-+      done
-+    '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Software Defined Radio (SDR) software";
-+    longDescription = ''
-+      GNU Radio is a free & open-source software development toolkit that
-+      provides signal processing blocks to implement software radios. It can be
-+      used with readily-available low-cost external RF hardware to create
-+      software-defined radios, or without hardware in a simulation-like
-+      environment. It is widely used in hobbyist, academic and commercial
-+      environments to support both wireless communications research and
-+      real-world radio systems.
-+    '';
-+    homepage = https://www.gnuradio.org;
-+    license = licenses.gpl3;
-+    platforms = platforms.linux ++ platforms.darwin;
-+    maintainers = with maintainers; [ bjornfor fpletz tomberek ];
-+  };
-+}
++    # Finally, move to directory that contains data
++    "--run" "\"cd $out/share/${name}\""
+   ];
+ 
+   buildInputs = [
+@@ -47,7 +60,7 @@ stdenv.mkDerivation rec {
+       gtk3
+       gobjectIntrospection
+       ccache
+-      boost fftw swig3 qt5.qtbase qwt6
++      boost fftw swig3 qt5.qtbase
+       pango.out
+       cairo
+       qwt SDL libusb1 uhd gsl log4cpp
+@@ -63,6 +76,7 @@ stdenv.mkDerivation rec {
+         pycairo
+         gtk3
+         gobjectIntrospection
++        qwt
+         (python3.withPackages (ps : with ps; [pygobject3]))
+   ];
+ 
+@@ -95,7 +109,8 @@ stdenv.mkDerivation rec {
+ 
+   # Framework path needed for qwt6_qt4 but not qwt5
+   cmakeFlags =
+-    stdenv.lib.optionals stdenv.isDarwin [ "-DCMAKE_FRAMEWORK_PATH=${qwt}/lib" ];
++    ["-DQWT_LIBRARIES=${qwt}/lib/libqwt.so"] ++
++    (stdenv.lib.optionals stdenv.isDarwin [ "-DCMAKE_FRAMEWORK_PATH=${qwt}/lib" ]);
+ 
+   # - Ensure we get an interactive backend for matplotlib. If not the gr_plot_*
+   #   programs will not display anything. Yes, $MATPLOTLIBRC must point to the
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8e75a8407718..683aa83f9e69 100644
+index 683aa83f9e69..4e29767e8597 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18982,7 +18982,15 @@ in
+@@ -18982,8 +18982,9 @@ in
  
    gnss-sdr = callPackage ../applications/radio/gnss-sdr { boost=boost166; };
  
--  gnuradio = callPackage ../applications/radio/gnuradio {
-+  gnuradio_3_8  = lowPrio (callPackage ../applications/misc/gnuradio/3_8.nix {
-+    inherit (python3Packages) python3Packages numpy scipy matplotlib
-+Mako pyqt5 pyopengl
-+pyaml sphinx lxml pygobject3 pycairo pygtk;
-+    inherit (darwin.apple_sdk.frameworks) CoreAudio;
-+    fftw = fftwFloat;
-+    qwt = qwt6_qt4;
-+  });
-+  gnuradio = callPackage ../applications/misc/gnuradio {
-     inherit (python2Packages) cheetah lxml Mako matplotlib numpy python pyopengl pyqt4 scipy wxPython pygtk;
+-  gnuradio_3_8  = lowPrio (callPackage ../applications/misc/gnuradio/3_8.nix {
+-    inherit (python3Packages) python3Packages numpy scipy matplotlib
++  gnuradio_3_8  = lowPrio (qt5.callPackage ../applications/misc/gnuradio/3_8.nix {
++    inherit python3Packages;
++    inherit (python3Packages) numpy scipy matplotlib
+ Mako pyqt5 pyopengl
+ pyaml sphinx lxml pygobject3 pycairo pygtk;
      inherit (darwin.apple_sdk.frameworks) CoreAudio;
-     fftw = fftwFloat;
