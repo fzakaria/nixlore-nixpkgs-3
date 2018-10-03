@@ -1,37 +1,28 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "shreyanshk" <shreyanshk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firejail: override files should be in /etc/firejail
-Date: Wed, 03 Oct 2018 08:28:34 +0000
-Message-ID: <47718.patch.04bbb2ab6b7f@nixpkgs.nixlore.dev>
-In-Reply-To: <47718@nixpkgs.nixlore.dev>
-References: <47718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: helpers/content.go: call rst2html directly to render content
+Date: Wed, 03 Oct 2018 08:28:42 +0000
+Message-ID: <47600.rc222224355@nixpkgs.nixlore.dev>
+In-Reply-To: <47600.rc221695888@nixpkgs.nixlore.dev>
+References: <47600@nixpkgs.nixlore.dev> <47600.rc221695888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47718/commits/04bbb2ab6b7faf595e60fedc4da2cd5010d0d616
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47600#discussion_r222224355
+X-GitHub-Login: shreyanshk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/firejail/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/applications/misc/hugo/010-call-rst2html-directly.patch b/pkgs/applications/misc/hugo/010-call-rst2html-directly.patch
+> @@ -0,0 +1,51 @@
+> [...]
+> +--- a/helpers/content.go
+> ++++ b/helpers/content.go
+> +@@ -664,21 +664,9 @@ func getRstExecPath() string {
+> + 	return path
+> + }
+> +
+> +-func getPythonExecPath() string {
+> +-	path, err := exec.LookPath("python")
 
-diff --git a/pkgs/os-specific/linux/firejail/default.nix b/pkgs/os-specific/linux/firejail/default.nix
-index 568e474f444a..553b3804a038 100644
---- a/pkgs/os-specific/linux/firejail/default.nix
-+++ b/pkgs/os-specific/linux/firejail/default.nix
-@@ -37,6 +37,14 @@ stdenv.mkDerivation {
-     sed -e "s@/etc/@$out/etc/@g" -e "/chmod u+s/d" -i Makefile
-   '';
- 
-+  # We need to set the directory for the .local override files back to
-+  # /etc/firejail so we can actually override them
-+  postInstall = ''
-+    sed -E -e 's@^include (.*)(/firejail/.*.local)$@include /etc\2@g' -i $out/etc/firejail/*.profile
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-   meta = {
-     inherit (s) version;
-     description = ''Namespace-based sandboxing tool for Linux'';
+Additionally for reference: https://github.com/gohugoio/hugo/issues/5167
+Hopefully the devs will find a solution.
