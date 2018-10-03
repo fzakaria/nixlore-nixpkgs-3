@@ -1,15 +1,30 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird: fix build with rustc that supports `aarch64-fuchsia`
-Date: Wed, 03 Oct 2018 13:57:01 +0000
-Message-ID: <47734.closed.1538575021@nixpkgs.nixlore.dev>
-In-Reply-To: <47734@nixpkgs.nixlore.dev>
-References: <47734@nixpkgs.nixlore.dev>
+Subject: Suspend to RAM gone in 18.09?
+Date: Wed, 03 Oct 2018 14:08:02 +0000
+Message-ID: <47760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47734
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47760
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## Issue description
+It used to be possible to press Alt-F2 in Plasma5, and then type Suspend which would then complete to Suspend to RAM. This is no longer possible. 
+
+Similarly, in the K menu, there is also no option anymore to suspend to RAM.
+
+## Workaround
+Press sleep function key (which likely calls some systemd thing). 
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.73, NixOS, 18.09.git.3e44d2f (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/47760
