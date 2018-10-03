@@ -1,31 +1,27 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpra: 2.3.3 -> 2.3.4
-Date: Wed, 03 Oct 2018 07:19:59 +0000
-Message-ID: <47705.c426536290@nixpkgs.nixlore.dev>
-In-Reply-To: <47705@nixpkgs.nixlore.dev>
-References: <47705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yoshimi: 1.5.8.2 -> 1.5.9
+Date: Wed, 03 Oct 2018 07:24:31 +0000
+Message-ID: <47706.c426537358@nixpkgs.nixlore.dev>
+In-Reply-To: <47706@nixpkgs.nixlore.dev>
+References: <47706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47705#issuecomment-426536290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47706#issuecomment-426537358
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47705&attempt_id=1282ec56-13d3-43a6-a806-5d89931103e3)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47706&attempt_id=7ff976bb-a61d-44ec-9736-6db291b214a4)
 
-Attempted: xpra
+The following builds were skipped because they don't evaluate on x86_64-darwin: yoshimi
 
 Partial log (click to expand)
 ```
-/nix/store/jvsinv1qjb6cqfpb2ld928c5rxgfmiaf-xpra-2.3.4/lib/xpra/auth_dialog: interpreter directive changed from "/usr/bin/env python" to "/nix/store/hwvbbmqyshry7q5r6qb612i12z8pgva9-python-2.7.15/bin/python"
-/nix/store/jvsinv1qjb6cqfpb2ld928c5rxgfmiaf-xpra-2.3.4/lib/xpra/gnome-open: interpreter directive changed from "/bin/sh" to "/nix/store/017xymp5i03qzigafnfx7sgf6602gmzq-bash-4.4-p23/bin/sh"
-/nix/store/jvsinv1qjb6cqfpb2ld928c5rxgfmiaf-xpra-2.3.4/lib/xpra/gvfs-open: interpreter directive changed from "/bin/sh" to "/nix/store/017xymp5i03qzigafnfx7sgf6602gmzq-bash-4.4-p23/bin/sh"
-/nix/store/jvsinv1qjb6cqfpb2ld928c5rxgfmiaf-xpra-2.3.4/lib/xpra/xdg-open: interpreter directive changed from "/usr/bin/env python" to "/nix/store/hwvbbmqyshry7q5r6qb612i12z8pgva9-python-2.7.15/bin/python"
-checking for references to /build in /nix/store/jvsinv1qjb6cqfpb2ld928c5rxgfmiaf-xpra-2.3.4...
-wrapping `/nix/store/jvsinv1qjb6cqfpb2ld928c5rxgfmiaf-xpra-2.3.4/bin/.xpra-wrapped'...
-wrapping `/nix/store/jvsinv1qjb6cqfpb2ld928c5rxgfmiaf-xpra-2.3.4/bin/xpra_browser'...
-wrapping `/nix/store/jvsinv1qjb6cqfpb2ld928c5rxgfmiaf-xpra-2.3.4/bin/xpra_launcher'...
-wrapping `/nix/store/jvsinv1qjb6cqfpb2ld928c5rxgfmiaf-xpra-2.3.4/bin/xpra_signal_listener'...
-running install tests
+Cannot nix-instantiate `yoshimi' because:
+error: while evaluating 'callPackageWith' at /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix:108:35, called from /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/all-packages.nix:19744:13:
+while evaluating 'makeOverridable' at /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix:67:24, called from /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix:112:8:
+while evaluating anonymous function at /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/applications/audio/yoshimi/default.nix:1:1, called from /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix:69:12:
+assertion failed at /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/applications/audio/yoshimi/default.nix:5:1
+
 ```
