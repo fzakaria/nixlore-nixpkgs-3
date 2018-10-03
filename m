@@ -1,19 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boohu: init at 0.10.0
-Date: Wed, 03 Oct 2018 16:39:35 +0000
-Message-ID: <47381.rc222382399@nixpkgs.nixlore.dev>
-In-Reply-To: <47381.rc222273369@nixpkgs.nixlore.dev>
-References: <47381@nixpkgs.nixlore.dev> <47381.rc222273369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc-arm-embedded: 6-2017-q2-update -> 7-2018-q2-update
+Date: Wed, 03 Oct 2018 16:45:39 +0000
+Message-ID: <47542.c426710314@nixpkgs.nixlore.dev>
+In-Reply-To: <47542@nixpkgs.nixlore.dev>
+References: <47542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47381#discussion_r222382399
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47542#issuecomment-426710314
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/boohu/default.nix b/pkgs/games/boohu/default.nix
-> @@ -0,0 +1,38 @@
-> +{stdenv, lib, fetchurl, buildGoPackage, ansiTag ? false}:
-
-If we can remove `platforms` depends whether `buildGoPackage` sets a default value. Otherwise it will be not build on hydra.
+@Mic92 Thanks for the merge. What is the correct process to get this into 18.09 release?
