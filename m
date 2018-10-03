@@ -1,28 +1,22 @@
-From: "shreyanshk" <shreyanshk@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: helpers/content.go: call rst2html directly to render content
-Date: Wed, 03 Oct 2018 08:28:42 +0000
-Message-ID: <47600.rc222224355@nixpkgs.nixlore.dev>
-In-Reply-To: <47600.rc221695888@nixpkgs.nixlore.dev>
-References: <47600@nixpkgs.nixlore.dev> <47600.rc221695888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firejail: override files should be in /etc/firejail
+Date: Wed, 03 Oct 2018 08:32:05 +0000
+Message-ID: <47718.c426554422@nixpkgs.nixlore.dev>
+In-Reply-To: <47718@nixpkgs.nixlore.dev>
+References: <47718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47600#discussion_r222224355
-X-GitHub-Login: shreyanshk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47718#issuecomment-426554422
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/hugo/010-call-rst2html-directly.patch b/pkgs/applications/misc/hugo/010-call-rst2html-directly.patch
-> @@ -0,0 +1,51 @@
-> [...]
-> +--- a/helpers/content.go
-> ++++ b/helpers/content.go
-> +@@ -664,21 +664,9 @@ func getRstExecPath() string {
-> + 	return path
-> + }
-> +
-> +-func getPythonExecPath() string {
-> +-	path, err := exec.LookPath("python")
+@dotlambda, just after hitting submit, I just thought of what might be the nicer option:
 
-Additionally for reference: https://github.com/gohugoio/hugo/issues/5167
-Hopefully the devs will find a solution.
+1. split out the ```$out/etc/firejail``` files into a separate derivation
+2. have the ```programs.firejail``` module support taking a list of packages with config
+3. automatically add the config from step 1
+4. a mechanism to create a new derivation with overrides and add that to the list in step 2
+
+This PR however, is obviously the easier option...
