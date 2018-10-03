@@ -1,15 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin: 0.16.3 -> 0.17.0
-Date: Wed, 03 Oct 2018 22:08:38 +0000
-Message-ID: <47613.c426820399@nixpkgs.nixlore.dev>
-In-Reply-To: <47613@nixpkgs.nixlore.dev>
-References: <47613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eccodes: 2.8.2 -> 2.9.0
+Date: Wed, 03 Oct 2018 22:09:14 +0000
+Message-ID: <47822.c426820558@nixpkgs.nixlore.dev>
+In-Reply-To: <47822@nixpkgs.nixlore.dev>
+References: <47822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47613#issuecomment-426820399
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47822#issuecomment-426820558
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, thanks!
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47822&attempt_id=04d95233-c8fb-4c7a-8f7c-76edfa97636a)
+
+Attempted: eccodes
+
+Partial log (click to expand)
+```
+-- Installing: /nix/store/zfcm9i93z551fa3yxqa3fk9nnnlflqpn-eccodes-2.9.0/share/eccodes/ifs_samples/grib1_mlgrib2_ieee64/sh_ml_grib2.tmpl
+-- Installing: /nix/store/zfcm9i93z551fa3yxqa3fk9nnnlflqpn-eccodes-2.9.0/share/eccodes/ifs_samples/grib1_mlgrib2_ieee64/sh_pl_grib1.tmpl
+-- Installing: /nix/store/zfcm9i93z551fa3yxqa3fk9nnnlflqpn-eccodes-2.9.0/share/eccodes/ifs_samples/grib1_mlgrib2_ieee64/sh_pl_grib2.tmpl
+-- Installing: /nix/store/zfcm9i93z551fa3yxqa3fk9nnnlflqpn-eccodes-2.9.0/share/eccodes/ifs_samples/grib1_mlgrib2_ieee64/sh_sfc_grib1.tmpl
+-- Installing: /nix/store/zfcm9i93z551fa3yxqa3fk9nnnlflqpn-eccodes-2.9.0/share/eccodes/ifs_samples/grib1_mlgrib2_ieee64/sh_sfc_grib2.tmpl
+post-installation fixup
+strip is /nix/store/9xjkb4xz0b5lmizij9ppxy7lkxdxhx6b-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zfcm9i93z551fa3yxqa3fk9nnnlflqpn-eccodes-2.9.0/lib  /nix/store/zfcm9i93z551fa3yxqa3fk9nnnlflqpn-eccodes-2.9.0/bin
+patching script interpreter paths in /nix/store/zfcm9i93z551fa3yxqa3fk9nnnlflqpn-eccodes-2.9.0
+/nix/store/zfcm9i93z551fa3yxqa3fk9nnnlflqpn-eccodes-2.9.0/bin/bufr_filter: interpreter directive changed from "/bin/sh" to "/nix/store/f2lp21azk4w88f17zgf4mji64agb18ga-bash-4.4-p23/bin/sh"
+```
