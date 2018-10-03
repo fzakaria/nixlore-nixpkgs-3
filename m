@@ -1,16 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite-interactive: 3.24.0 -> 3.25.2
-Date: Wed, 03 Oct 2018 10:29:54 +0000
-Message-ID: <47723.c426587222@nixpkgs.nixlore.dev>
-In-Reply-To: <47723@nixpkgs.nixlore.dev>
-References: <47723@nixpkgs.nixlore.dev>
+Subject: Re: nixos/activation for users in a nixos-upgrade.service
+Date: Wed, 03 Oct 2018 10:31:09 +0000
+Message-ID: <47648.closed.1538562669@nixpkgs.nixlore.dev>
+In-Reply-To: <47648@nixpkgs.nixlore.dev>
+References: <47648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47723#issuecomment-426587222
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47648
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did the bot not move commits automatically to staging? @ryantm
-Nevertheless we do not want this on master for sure.
+Closed.
