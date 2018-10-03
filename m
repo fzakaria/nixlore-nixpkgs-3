@@ -1,27 +1,15 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adapta-gtk-theme: 3.94.0.132 -> 3.95.0.1
-Date: Wed, 03 Oct 2018 16:58:29 +0000
-Message-ID: <47610.rc222388421@nixpkgs.nixlore.dev>
-In-Reply-To: <47610.rc221760568@nixpkgs.nixlore.dev>
-References: <47610@nixpkgs.nixlore.dev> <47610.rc221760568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libressl_2_8: 2.8.0 -> 2.8.1
+Date: Wed, 03 Oct 2018 16:58:33 +0000
+Message-ID: <47769.merged.1538585913@nixpkgs.nixlore.dev>
+In-Reply-To: <47769@nixpkgs.nixlore.dev>
+References: <47769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47610#discussion_r222388421
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47769
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/themes/adapta/default.nix b/pkgs/misc/themes/adapta/default.nix
-> @@ -33,11 +49,24 @@ stdenv.mkDerivation rec {
-> [...]
-> -    "--disable-gtk_legacy"
-> -    "--disable-gtk_next"
-> -    "--disable-unity"
-> -  ];
-> +  configureFlags =
-> +    let
-> +      inherit (stdenv.lib) enableFeature optional;
-> +      withOptional = feat: value: optional (value != null) "--with-${feat}=${value}";
-
-They are using autotools, but these options are provided via [custom m4 scripts](https://github.com/adapta-project/adapta-gtk-theme/blob/master/m4/adapta-color-scheme.m4). These are simple customization options, not feature flags.
+Merged into master as 807d73c391d037ecf4291c5f1109006b92b5cf23.
