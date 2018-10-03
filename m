@@ -1,27 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourcetrail: init at 2018.3.55
-Date: Wed, 03 Oct 2018 12:01:14 +0000
-Message-ID: <47594.rc222281618@nixpkgs.nixlore.dev>
-In-Reply-To: <47594.rc221787025@nixpkgs.nixlore.dev>
-References: <47594@nixpkgs.nixlore.dev> <47594.rc221787025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulseeffects: 4.3.5 -> 4.3.7
+Date: Wed, 03 Oct 2018 12:01:22 +0000
+Message-ID: <47738.c426610760@nixpkgs.nixlore.dev>
+In-Reply-To: <47738@nixpkgs.nixlore.dev>
+References: <47738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47594#discussion_r222281618
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47738#issuecomment-426610760
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/sourcetrail/default.nix b/pkgs/development/tools/sourcetrail/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +    name = "sourtrail.tar.gz";
-> +    url = "https://www.sourcetrail.com/downloads/${version}/linux/64bit";
-> +    sha256 = "6f5fbbecc221e7165ecbf1c4d208e302dade4feea9d43eb3265521efc0a376e2";
-> +  };
-> +
-> +  dontBuild = true;
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47738&attempt_id=7370d344-17c5-4c31-86b0-8403ee53398a)
 
-I will remove it from NUR once it lands in nixpkgs.
+Attempted: pulseeffects
+
+Partial log (click to expand)
+```
+shrinking /nix/store/cxm04a4hmff7g5h993xiapfmvnljhp2j-pulseeffects-4.3.7/lib/gstreamer-1.0/libgstpeautogain.so
+shrinking /nix/store/cxm04a4hmff7g5h993xiapfmvnljhp2j-pulseeffects-4.3.7/lib/gstreamer-1.0/libgstpeadapter.so
+shrinking /nix/store/cxm04a4hmff7g5h993xiapfmvnljhp2j-pulseeffects-4.3.7/lib/gstreamer-1.0/libgstpecrystalizer.so
+shrinking /nix/store/cxm04a4hmff7g5h993xiapfmvnljhp2j-pulseeffects-4.3.7/lib/gstreamer-1.0/libgstpeconvolver.so
+shrinking /nix/store/cxm04a4hmff7g5h993xiapfmvnljhp2j-pulseeffects-4.3.7/bin/.pulseeffects-wrapped
+strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/cxm04a4hmff7g5h993xiapfmvnljhp2j-pulseeffects-4.3.7/lib  /nix/store/cxm04a4hmff7g5h993xiapfmvnljhp2j-pulseeffects-4.3.7/bin
+patching script interpreter paths in /nix/store/cxm04a4hmff7g5h993xiapfmvnljhp2j-pulseeffects-4.3.7
+checking for references to /build in /nix/store/cxm04a4hmff7g5h993xiapfmvnljhp2j-pulseeffects-4.3.7...
+/nix/store/cxm04a4hmff7g5h993xiapfmvnljhp2j-pulseeffects-4.3.7
+```
