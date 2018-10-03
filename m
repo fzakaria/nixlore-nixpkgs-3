@@ -1,36 +1,32 @@
-From: "brainrake" <brainrake@users.noreply.github.com>
+From: =?utf-8?q?M=C3=A1rton_Boros?= <martonboros@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix systemd timer unit documentation
-Date: Wed, 03 Oct 2018 12:40:31 +0000
-Message-ID: <47752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix systemd timer unit documentation
+Date: Wed, 03 Oct 2018 12:40:32 +0000
+Message-ID: <47752.patch.d8a555d81904@nixpkgs.nixlore.dev>
+In-Reply-To: <47752@nixpkgs.nixlore.dev>
+References: <47752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47752/commits/d8a555d81904b6c92c5ac0502235260111ff0e7a
 X-GitHub-Login: brainrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #36210
-
-###### Motivation for this change
-
-Fix mistake in documentation.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/systemd-unit-options.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47752
-base-commit: 22e39f642bf8e8d04fabc068bcd77503e424b7d8
+diff --git a/nixos/modules/system/boot/systemd-unit-options.nix b/nixos/modules/system/boot/systemd-unit-options.nix
+index 2cff25a8c854..5f2bec5c34ae 100644
+--- a/nixos/modules/system/boot/systemd-unit-options.nix
++++ b/nixos/modules/system/boot/systemd-unit-options.nix
+@@ -394,7 +394,7 @@ in rec {
+         Each attribute in this set specifies an option in the
+         <literal>[Timer]</literal> section of the unit.  See
+         <citerefentry><refentrytitle>systemd.timer</refentrytitle>
+-        <manvolnum>7</manvolnum></citerefentry> and
++        <manvolnum>5</manvolnum></citerefentry> and
+         <citerefentry><refentrytitle>systemd.time</refentrytitle>
+         <manvolnum>7</manvolnum></citerefentry> for details.
+       '';
