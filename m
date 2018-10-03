@@ -1,23 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update macOS frameworks to 10.12
-Date: Wed, 03 Oct 2018 19:02:06 +0000
-Message-ID: <47678.rc222429918@nixpkgs.nixlore.dev>
-In-Reply-To: <47678.rc222088088@nixpkgs.nixlore.dev>
-References: <47678@nixpkgs.nixlore.dev> <47678.rc222088088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hiredis: 0.13.3 -> 0.14.0
+Date: Wed, 03 Oct 2018 19:02:35 +0000
+Message-ID: <47793.c426759047@nixpkgs.nixlore.dev>
+In-Reply-To: <47793@nixpkgs.nixlore.dev>
+References: <47793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47678#discussion_r222429918
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47793#issuecomment-426759047
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_kernel_symbols b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_kernel_symbols
-> @@ -790,6 +790,8 @@ _removexattr
->  _rename
->  _rename_ext
->  _renameat
-> +_renamex_np
-> +_renameatx_np
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47793&attempt_id=0cad9efb-3a4b-4cad-8088-30fad49700ab)
 
-Yeah that definitely seems useful. We don't want to use the symbols from the latest libsystem just because it would break for older versions. I wonder if anyone is still running 10.12 who could run the script? Most likely there's only a few new symbols.
+Attempted: hiredis
+
+Partial log (click to expand)
+```
+cp -pPR libhiredis.dylib /nix/store/xswivmf0gf7l5crzs7v543pg5nmdfb0l-hiredis-0.14.0/lib/libhiredis.0.14.dylib
+cd /nix/store/xswivmf0gf7l5crzs7v543pg5nmdfb0l-hiredis-0.14.0/lib && ln -sf libhiredis.0.14.dylib libhiredis.dylib
+cp -pPR libhiredis.a /nix/store/xswivmf0gf7l5crzs7v543pg5nmdfb0l-hiredis-0.14.0/lib
+mkdir -p /nix/store/xswivmf0gf7l5crzs7v543pg5nmdfb0l-hiredis-0.14.0/lib/pkgconfig
+cp -pPR hiredis.pc /nix/store/xswivmf0gf7l5crzs7v543pg5nmdfb0l-hiredis-0.14.0/lib/pkgconfig
+post-installation fixup
+strip is /nix/store/9xjkb4xz0b5lmizij9ppxy7lkxdxhx6b-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/xswivmf0gf7l5crzs7v543pg5nmdfb0l-hiredis-0.14.0/lib
+patching script interpreter paths in /nix/store/xswivmf0gf7l5crzs7v543pg5nmdfb0l-hiredis-0.14.0
+/nix/store/xswivmf0gf7l5crzs7v543pg5nmdfb0l-hiredis-0.14.0
+```
