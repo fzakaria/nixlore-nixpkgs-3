@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dar: 2.5.16 -> 2.5.17
-Date: Wed, 03 Oct 2018 21:43:04 +0000
-Message-ID: <47817.c426813928@nixpkgs.nixlore.dev>
-In-Reply-To: <47817@nixpkgs.nixlore.dev>
-References: <47817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copyq: 3.5.0 -> 3.6.1
+Date: Wed, 03 Oct 2018 21:45:59 +0000
+Message-ID: <47818.c426814694@nixpkgs.nixlore.dev>
+In-Reply-To: <47818@nixpkgs.nixlore.dev>
+References: <47818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47817#issuecomment-426813928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47818#issuecomment-426814694
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47817&attempt_id=80164a8f-4c66-4891-826c-fa5412cba87c)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47818&attempt_id=47bb5168-fff0-4b03-a12a-69c7845905a1)
 
-Attempted: dar
+The following builds were skipped because they don't evaluate on x86_64-darwin: copyq
 
 Partial log (click to expand)
 ```
-make[2]: Nothing to be done for 'install-data-am'.
-make[2]: Leaving directory '/private/tmp/nix-build-dar-2.5.17.drv-0/dar-2.5.17'
-make[1]: Leaving directory '/private/tmp/nix-build-dar-2.5.17.drv-0/dar-2.5.17'
-glibPreFixupPhase
-post-installation fixup
-gzipping man pages under /nix/store/nj4kaix397hr5z6zh9r9qpjlkx114abd-dar-2.5.17/share/man/
-strip is /nix/store/9xjkb4xz0b5lmizij9ppxy7lkxdxhx6b-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/nj4kaix397hr5z6zh9r9qpjlkx114abd-dar-2.5.17/lib  /nix/store/nj4kaix397hr5z6zh9r9qpjlkx114abd-dar-2.5.17/bin
-patching script interpreter paths in /nix/store/nj4kaix397hr5z6zh9r9qpjlkx114abd-dar-2.5.17
-/nix/store/nj4kaix397hr5z6zh9r9qpjlkx114abd-dar-2.5.17
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
