@@ -1,29 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeself: backport megastep/makeself#142
-Date: Wed, 03 Oct 2018 09:54:52 +0000
-Message-ID: <45285.rc222250077@nixpkgs.nixlore.dev>
-In-Reply-To: <45285.rc221802932@nixpkgs.nixlore.dev>
-References: <45285@nixpkgs.nixlore.dev> <45285.rc221802932@nixpkgs.nixlore.dev>
+Subject: Re: pytest doesn't find xdist
+Date: Wed, 03 Oct 2018 12:52:04 +0000
+Message-ID: <45060.c426626024@nixpkgs.nixlore.dev>
+In-Reply-To: <45060@nixpkgs.nixlore.dev>
+References: <45060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45285#discussion_r222250077
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45060#issuecomment-426626024
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/makeself/default.nix b/pkgs/applications/misc/makeself/default.nix
-> @@ -11,7 +11,9 @@ stdenv.mkDerivation rec {
->      sha256 = "1lw3gx1zpzp2wmzrw5v7k31vfsrdzadqha9ni309fp07g8inrr9n";
->    };
->  
-> -  patchPhase = ''
-> +  patches = [ ./Use-rm-from-PATH.patch ];
+I'm having a similar issue, but without Nix, and encountered the following which may apply here as well:
+https://stackoverflow.com/questions/37058544/how-to-register-entry-points-for-network-python-package-installs
 
-Ok. Please add:
+---
 
-```
-# backported from https://github.com/megastep/makeself/commit/77156e28ff21231c400423facc7049d9c60fd1bd
-```
-
-comment so know we can remove this later.
+In my case the issue was that I purged the dist-info folders. Those are however needed as they store entry point information.
