@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: 26.0.0 -> 27.0.0
-Date: Wed, 03 Oct 2018 15:43:30 +0000
-Message-ID: <47762.c426686514@nixpkgs.nixlore.dev>
-In-Reply-To: <47762@nixpkgs.nixlore.dev>
-References: <47762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Manual: reviews partitioning steps
+Date: Wed, 03 Oct 2018 15:43:49 +0000
+Message-ID: <47697.rc222362728@nixpkgs.nixlore.dev>
+In-Reply-To: <47697.patch.8467dc857bd1@nixpkgs.nixlore.dev>
+References: <47697@nixpkgs.nixlore.dev> <47697.patch.8467dc857bd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47762#issuecomment-426686514
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47697#discussion_r222362728
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47762&attempt_id=cf0f3324-f89c-49cb-a173-b49688c8eb36)
+> diff --git a/nixos/doc/manual/installation/installing-usb.xml b/nixos/doc/manual/installation/installing-usb.xml
+> @@ -9,13 +9,12 @@
+>    For systems without CD drive, the NixOS live CD can be booted from a USB
+>    stick. You can use the <command>dd</command> utility to write the image:
+>    <command>dd if=<replaceable>path-to-image</replaceable>
+> -  of=<replaceable>/dev/sdb</replaceable></command>. Be careful about specifying
+> +  of=<replaceable>/dev/sdX</replaceable></command>. Be careful about specifying
+>    the correct drive; you can use the <command>lsblk</command> command to get a
 
-Attempted: mkvtoolnix
-
-Partial log (click to expand)
-```
-         CXX src/extract/chapters.cpp
-          AR src/extract/libmtxextract.a
-      RANLIB src/extract/libmtxextract.a
-        LINK src/mkvextract
-         CXX src/propedit/propedit.cpp
-         CXX src/propedit/segment_info_target.cpp
-         CXX src/propedit/track_target.cpp
-         CXX src/propedit/change.cpp
-building of '/nix/store/vw4i7yhdjkirr9zq2qh7cykqdqvdwfaq-mkvtoolnix-27.0.0.drv' timed out after 3600 seconds
-error: build of '/nix/store/vw4i7yhdjkirr9zq2qh7cykqdqvdwfaq-mkvtoolnix-27.0.0.drv' failed
-```
+Depending on how beginner-friendly we want to be we may want to be more specific: "Be careful about specifying the correct drive *instead of sdX*".
