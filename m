@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mkl: init at 2019.0.117
-Date: Wed, 03 Oct 2018 03:07:09 +0000
-Message-ID: <47182.c426497510@nixpkgs.nixlore.dev>
-In-Reply-To: <47182@nixpkgs.nixlore.dev>
-References: <47182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos on hyperv: load proper modules and make installer use the module
+Date: Wed, 03 Oct 2018 03:45:29 +0000
+Message-ID: <47482.merged.1538538329@nixpkgs.nixlore.dev>
+In-Reply-To: <47482@nixpkgs.nixlore.dev>
+References: <47482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47182#issuecomment-426497510
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47482
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47182&attempt_id=c36d7f69-caef-41a4-a903-11dbc48b09c3)
-
-The following builds were skipped because they don't evaluate on x86_64-linux: mkl
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Merged into master as 7af39cb9b8f88d7f2658a0ce3608371dc99056b6.
