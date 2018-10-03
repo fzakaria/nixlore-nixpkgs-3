@@ -1,15 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "brainrake" <brainrake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Decide how to handle GHC(JS) plugins
-Date: Sat, 22 Sep 2018 18:17:39 +0000
-Message-ID: <26192.closed.1537640259@nixpkgs.nixlore.dev>
-In-Reply-To: <26192@nixpkgs.nixlore.dev>
-References: <26192@nixpkgs.nixlore.dev>
+Subject: Re: OpenVPN: custom start command
+Date: Wed, 03 Oct 2018 12:32:42 +0000
+Message-ID: <26255.c426620374@nixpkgs.nixlore.dev>
+In-Reply-To: <26255@nixpkgs.nixlore.dev>
+References: <26255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26192
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26255#issuecomment-426620374
+X-GitHub-Login: brainrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Afaict the above solves the problem. Can we close this @plchldr  ?
