@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgcli: 1.10.3 -> 1.11.0
-Date: Wed, 03 Oct 2018 12:03:17 +0000
-Message-ID: <47739.c426611354@nixpkgs.nixlore.dev>
-In-Reply-To: <47739@nixpkgs.nixlore.dev>
-References: <47739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel: 20180822 -> 20180922
+Date: Wed, 03 Oct 2018 12:08:22 +0000
+Message-ID: <47741.c426612964@nixpkgs.nixlore.dev>
+In-Reply-To: <47741@nixpkgs.nixlore.dev>
+References: <47741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47739#issuecomment-426611354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47741#issuecomment-426612964
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47739&attempt_id=3afece33-c340-4ba9-824f-24e8dd98abc8)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47741&attempt_id=10905e3c-9c8f-4ba3-90b1-625ea2c43233)
 
-Attempted: pgcli
+Attempted: parallel
 
 Partial log (click to expand)
 ```
-...................................x.................................... [ 94%]
-......................................................                   [ 96%]
-tests/parseutils/test_ctes.py ..............                             [ 97%]
-tests/parseutils/test_function_metadata.py .                             [ 97%]
-tests/parseutils/test_parseutils.py ....................X............... [ 98%]
-...............................                                          [100%]
-
- 2425 passed, 100 skipped, 3 deselected, 1 xfailed, 1 xpassed in 18.65 seconds =
-pytestcachePhase
-/nix/store/vw7d3c9xy7w21f8sybaz06cmj4vycl3z-pgcli-1.11.0
+patching script interpreter paths in /nix/store/sriljkz9s0q0x38lf47zramxm8mzb0df-parallel-20180922
+/nix/store/sriljkz9s0q0x38lf47zramxm8mzb0df-parallel-20180922/bin/niceload: interpreter directive changed from "/usr/bin/perl -w" to "/nix/store/c5a3d01x5n14f97hr2ni45z39cbqm6hk-perl-5.28.0/bin/perl -w"
+/nix/store/sriljkz9s0q0x38lf47zramxm8mzb0df-parallel-20180922/bin/parset: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/f2lp21azk4w88f17zgf4mji64agb18ga-bash-4.4-p23/bin/bash"
+/nix/store/sriljkz9s0q0x38lf47zramxm8mzb0df-parallel-20180922/bin/.parallel-wrapped: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/c5a3d01x5n14f97hr2ni45z39cbqm6hk-perl-5.28.0/bin/perl"
+/nix/store/sriljkz9s0q0x38lf47zramxm8mzb0df-parallel-20180922/bin/env_parallel.sh: interpreter directive changed from "/usr/bin/env sh" to "/nix/store/f2lp21azk4w88f17zgf4mji64agb18ga-bash-4.4-p23/bin/sh"
+/nix/store/sriljkz9s0q0x38lf47zramxm8mzb0df-parallel-20180922/bin/env_parallel.bash: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/f2lp21azk4w88f17zgf4mji64agb18ga-bash-4.4-p23/bin/bash"
+/nix/store/sriljkz9s0q0x38lf47zramxm8mzb0df-parallel-20180922/bin/parcat: interpreter directive changed from "/usr/bin/perl" to "/nix/store/c5a3d01x5n14f97hr2ni45z39cbqm6hk-perl-5.28.0/bin/perl"
+/nix/store/sriljkz9s0q0x38lf47zramxm8mzb0df-parallel-20180922/bin/env_parallel: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/f2lp21azk4w88f17zgf4mji64agb18ga-bash-4.4-p23/bin/bash"
+/nix/store/sriljkz9s0q0x38lf47zramxm8mzb0df-parallel-20180922/bin/sql: interpreter directive changed from "/usr/bin/perl -w" to "/nix/store/c5a3d01x5n14f97hr2ni45z39cbqm6hk-perl-5.28.0/bin/perl -w"
+/nix/store/sriljkz9s0q0x38lf47zramxm8mzb0df-parallel-20180922
 ```
