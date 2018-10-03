@@ -1,15 +1,15 @@
-From: "brainrake" <brainrake@users.noreply.github.com>
+From: "uskudnik" <uskudnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Increase Virtualbox disk image size
-Date: Wed, 03 Oct 2018 12:29:23 +0000
-Message-ID: <46649.c426619429@nixpkgs.nixlore.dev>
-In-Reply-To: <46649@nixpkgs.nixlore.dev>
-References: <46649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tsung: Add package tsung version 1.7.0
+Date: Wed, 03 Oct 2018 13:48:23 +0000
+Message-ID: <46577.c426644054@nixpkgs.nixlore.dev>
+In-Reply-To: <46577@nixpkgs.nixlore.dev>
+References: <46577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46649#issuecomment-426619429
-X-GitHub-Login: brainrake
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46577#issuecomment-426644054
+X-GitHub-Login: uskudnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no drawback for having a larger virtual disk, the on-disk size does not increase noticeably.
+@srhb Fixed.
