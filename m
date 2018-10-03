@@ -1,33 +1,29 @@
-From: "SupraSummus" <SupraSummus@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Network bridge setup fails on boot
-Date: Sun, 23 Sep 2018 12:06:42 +0000
-Message-ID: <30225.c423811703@nixpkgs.nixlore.dev>
-In-Reply-To: <30225@nixpkgs.nixlore.dev>
-References: <30225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: always set up the basic Nix env during shell initialization
+Date: Wed, 03 Oct 2018 02:31:23 +0000
+Message-ID: <30284.rc222166253@nixpkgs.nixlore.dev>
+In-Reply-To: <30284.rc149316326@nixpkgs.nixlore.dev>
+References: <30284@nixpkgs.nixlore.dev> <30284.rc149316326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30225#issuecomment-423811703
-X-GitHub-Login: SupraSummus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30284#discussion_r222166253
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@falsifian no. My wifi is currently made by commercial, closed-source AP... this is my little hypocrisy ;-)
+> diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
+> @@ -172,6 +172,13 @@ in
+> [...]
+>         '';
+>  
+> +    # The set-environment.sh script is exposed here for use by shells in
+> +    # loading the essential Nix environment variables. It is loaded automatically
+> +    # by Nixpkgs' fish package, but it can by used by other shells in and
+> +    # outside of Nixpkgs. This is meant to be a path which can be used in common
+> +    # among different Nix module systems, for example NixOS and nix-darwin.
+> +    environment.etc."nix/support/set-environment.sh".source = "${system.build.setEnvironment}";
 
-However, I found some commented lines in my config, which may be related to the issue. Take a look at last two lines.
+Looks like this went in directly under `/etc` [here](https://github.com/NixOS/nixpkgs/pull/45784/files#diff-82a095f8dc31ee61c534cf139301af25R167)
 
-```
-  #services.hostapd = {
-  #  enable = true;
-  #  interface = "wlp2s0";
-  #  ssid = "test";
-  #  wpaPassphrase = "12345678";
-  #  extraConfig = ''
-  #    bridge=lan
-  #  '';
-  #};
-  #systemd.services.hostapd.wants = ["lan-netdev.service"];
-  #systemd.services.lan-netdev.before = ["hostapd.service"];
-```
-
-I remember battling with order the services are started, but I can't recall if the last two lines were enough.
+If pushing for documentation/standardization is still warranted (it probably is) that's now the thing to document
