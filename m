@@ -1,15 +1,15 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bitcoin: 0.16.3 -> 0.17.0
-Date: Thu, 04 Oct 2018 22:22:21 +0000
-Message-ID: <47855.c427188712@nixpkgs.nixlore.dev>
-In-Reply-To: <47855@nixpkgs.nixlore.dev>
-References: <47855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GRV: Fix typos in description
+Date: Thu, 04 Oct 2018 22:26:10 +0000
+Message-ID: <47888.merged.1538691970@nixpkgs.nixlore.dev>
+In-Reply-To: <47888@nixpkgs.nixlore.dev>
+References: <47888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47855#issuecomment-427188712
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47888
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill Cool.  Do you think I should remove `doCheck` as a parameter and just set `doCheck = true`?
+Merged into master as 4d9d6859414fb6164b2f93891699b0928fb6a9bc.
