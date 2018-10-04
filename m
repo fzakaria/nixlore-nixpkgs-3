@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Wine update
-Date: Thu, 04 Oct 2018 20:02:02 +0000
-Message-ID: <47879.c427150585@nixpkgs.nixlore.dev>
-In-Reply-To: <47879@nixpkgs.nixlore.dev>
-References: <47879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.dpath: init at 1.4.2
+Date: Thu, 04 Oct 2018 20:08:23 +0000
+Message-ID: <47887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47879#issuecomment-427150585
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47887
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47879&attempt_id=acb2c887-25e4-488c-b9a3-c0edc88f7d06)
+###### Motivation for this change
 
-Attempted: wine, wineUnstable
+###### Things done
 
-Partial log (click to expand)
-```
-/nix/store/v5rp6icknfm4m6762cbywyay1v8ddsn7-wine-3.17/bin/msiexec: interpreter directive changed from "/bin/sh" to "/nix/store/nyqbh67x8kbl82dx3sax9kn2y71kd7ib-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/v5rp6icknfm4m6762cbywyay1v8ddsn7-wine-3.17...
-cannot find section .dynamic
-copying path '/nix/store/n5w26ivs98wd0z002yn3flqpi8qc45mf-gupnp-igd-0.2.5-dev' from 'https://cache.nixos.org'...
-warning: unable to download 'https://cache.nixos.org/nar/0dm0i8b3fdpm8aww2dlwj86bcawy39bjlnpz6qnvx2mz22wpxmvv.nar.xz': Stream error in the HTTP/2 framing layer (92); retrying in 337 ms
-copying path '/nix/store/4vhwsmifg4fsnnpngzjdn31vwws058d0-libnice-0.1.14' from 'https://cache.nixos.org'...
-copying path '/nix/store/nlb8j45l2lys9qsvci0dsbf0b3pz0gxi-gst-plugins-bad-1.14.2' from 'https://cache.nixos.org'...
-copying path '/nix/store/7cqywgbakw7g2ckfmhyw0m36acjfaqni-wine-3.0.2' from 'https://cache.nixos.org'...
-/nix/store/7cqywgbakw7g2ckfmhyw0m36acjfaqni-wine-3.0.2
-/nix/store/v5rp6icknfm4m6762cbywyay1v8ddsn7-wine-3.17
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47887
+base-commit: b6a5cd897068298934583c5a8139d9112521f6fa
