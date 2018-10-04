@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpplint: init at 1.3.0
-Date: Thu, 04 Oct 2018 15:23:30 +0000
-Message-ID: <47836.c427060935@nixpkgs.nixlore.dev>
-In-Reply-To: <47836@nixpkgs.nixlore.dev>
-References: <47836@nixpkgs.nixlore.dev>
+Subject: Re: nixos-option broken and 18.09 beta
+Date: Thu, 04 Oct 2018 15:26:07 +0000
+Message-ID: <47722.closed.1538666767@nixpkgs.nixlore.dev>
+In-Reply-To: <47722@nixpkgs.nixlore.dev>
+References: <47722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47836#issuecomment-427060935
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47722
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @FRidh for python review
+Closed.
