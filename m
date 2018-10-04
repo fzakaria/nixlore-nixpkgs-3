@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgal: 4.12.1 -> 4.13
-Date: Thu, 04 Oct 2018 18:49:00 +0000
-Message-ID: <47826.c427129283@nixpkgs.nixlore.dev>
-In-Reply-To: <47826@nixpkgs.nixlore.dev>
-References: <47826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [18.03] fscrypt: 0.2.3 -> 0.2.4 (security, CVE-2018-6558)
+Date: Thu, 04 Oct 2018 18:50:09 +0000
+Message-ID: <47881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47826#issuecomment-427129283
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47881
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47826&attempt_id=9aec55a6-76f1-4926-9e8d-7069bf9bfcfb)
+###### Motivation for this change
 
-Attempted: openscad
+###### Things done
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/xsy3bq9p3ss17rrybby48kgzhm7vingl-openscad-2018.04-git
-shrinking /nix/store/xsy3bq9p3ss17rrybby48kgzhm7vingl-openscad-2018.04-git/bin/openscad
-gzipping man pages under /nix/store/xsy3bq9p3ss17rrybby48kgzhm7vingl-openscad-2018.04-git/share/man/
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/xsy3bq9p3ss17rrybby48kgzhm7vingl-openscad-2018.04-git/bin
-patching script interpreter paths in /nix/store/xsy3bq9p3ss17rrybby48kgzhm7vingl-openscad-2018.04-git
-checking for references to /build in /nix/store/xsy3bq9p3ss17rrybby48kgzhm7vingl-openscad-2018.04-git...
-postPatchMkspecs
-/nix/store/xsy3bq9p3ss17rrybby48kgzhm7vingl-openscad-2018.04-git
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47881
+base-commit: 26775934876879c23cf08b88881bf5b2058a787a
