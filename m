@@ -1,34 +1,37 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unoconv: fix reference to libreoffice
-Date: Thu, 04 Oct 2018 05:39:03 +0000
-Message-ID: <47847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unoconv: fix reference to libreoffice
+Date: Thu, 04 Oct 2018 05:39:04 +0000
+Message-ID: <47847.patch.01bba4d063f1@nixpkgs.nixlore.dev>
+In-Reply-To: <47847@nixpkgs.nixlore.dev>
+References: <47847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47847/commits/01bba4d063f1db1008e191bbe25fced65418fbcf
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #43489. cc @Radvendii.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/unoconv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47847
-base-commit: 3f81cb1b278fc99932d46f6bc9b3ad8010fbfd36
+diff --git a/pkgs/tools/text/unoconv/default.nix b/pkgs/tools/text/unoconv/default.nix
+index ac90cb556f90..879f903ade97 100644
+--- a/pkgs/tools/text/unoconv/default.nix
++++ b/pkgs/tools/text/unoconv/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, python3, libreoffice, asciidoc, makeWrapper
++{ stdenv, fetchurl, python3, libreoffice-unwrapped, asciidoc, makeWrapper
+ # whether to install odt2pdf/odt2doc/... symlinks to unoconv
+ , installSymlinks ? true
+ }:
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+ 
+   postInstall = ''
+     sed -i "s|/usr/bin/env python.*|${python3}/bin/${python3.executable}|" "$out/bin/unoconv"
+-    wrapProgram "$out/bin/unoconv" --set UNO_PATH "${libreoffice}/lib/libreoffice/program/"
++    wrapProgram "$out/bin/unoconv" --set UNO_PATH "${libreoffice-unwrapped}/lib/libreoffice/program/"
+   '' + (if installSymlinks then ''
+     make install-links prefix="$out"
+   '' else "");
