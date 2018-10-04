@@ -1,37 +1,44 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iwd: 0.8 -> 0.9
-Date: Thu, 04 Oct 2018 19:03:50 +0000
-Message-ID: <47882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iwd: 0.8 -> 0.9
+Date: Thu, 04 Oct 2018 19:03:51 +0000
+Message-ID: <47882.patch.9fe857de7d1c@nixpkgs.nixlore.dev>
+In-Reply-To: <47882@nixpkgs.nixlore.dev>
+References: <47882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47882/commits/9fe857de7d1c77156da1a83276f29e3a5c9a9140
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  ver 0.9:
->	Fix issue with handling EAP-WSC passwords.
->	Add support for TTLS-CHAP and TTLS-PAP.
->	Add support for handling FT over SAE.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/iwd/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-cc @Mic92
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47882
-base-commit: c7b7eb3b53d754795b138a6801fc288cb533ba94
+diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
+index 1e3286f64d68..f30eac588a2f 100644
+--- a/pkgs/os-specific/linux/iwd/default.nix
++++ b/pkgs/os-specific/linux/iwd/default.nix
+@@ -3,17 +3,17 @@
+ let
+   ell = fetchgit {
+      url = https://git.kernel.org/pub/scm/libs/ell/ell.git;
+-     rev = "0.10";
+-     sha256 = "1yzbx4l3a6hbdmirgbvnrjfiwflyzd38mbxnp23gn9hg3ni3br34";
++     rev = "0.11";
++     sha256 = "0nifa5w6fxy7cagyas2a0zhcppi83yrcsnnp70ls2rc90x4r1ip8";
+   };
+ in stdenv.mkDerivation rec {
+   name = "iwd-${version}";
+-  version = "0.8";
++  version = "0.9";
+ 
+   src = fetchgit {
+     url = https://git.kernel.org/pub/scm/network/wireless/iwd.git;
+     rev = version;
+-    sha256 = "0bx31f77mz3rbl3xja48lb5zgwgialg7hvax889kpkz92wg26mgv";
++    sha256 = "1l1jbwsshjbz32s4rf0zfcn3fd16si4y9qa0zaxp00bfzflnpcd4";
+   };
+ 
+   nativeBuildInputs = [
