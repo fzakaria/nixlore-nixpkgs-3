@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] WIP emby: 3.5.2.0 -> 3.5.3.0 and migration from mono to dotnet
-Date: Thu, 04 Oct 2018 21:08:27 +0000
-Message-ID: <47659.merged.1538687307@nixpkgs.nixlore.dev>
-In-Reply-To: <47659@nixpkgs.nixlore.dev>
-References: <47659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kbd: Renamed norwegian dvorak keymap to dvorak-no.
+Date: Thu, 04 Oct 2018 21:12:36 +0000
+Message-ID: <47878.c427171062@nixpkgs.nixlore.dev>
+In-Reply-To: <47878@nixpkgs.nixlore.dev>
+References: <47878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47659
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47878#issuecomment-427171062
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11068c62a57d0df70205c7d94c88e0f13f166467.
+There are quite a few duplicates: https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/kbd
