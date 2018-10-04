@@ -1,22 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] khard: fixup zsh autocompletion
+Subject: [PATCH 62/83] tree-wide: /var/run -> /run
 Date: Thu, 04 Oct 2018 07:17:11 +0000
-Message-ID: <47854.c426910907@nixpkgs.nixlore.dev>
-In-Reply-To: <47854@nixpkgs.nixlore.dev>
-References: <47854@nixpkgs.nixlore.dev>
+Message-ID: <47856.patch.88fa4390f382@nixpkgs.nixlore.dev>
+In-Reply-To: <47856@nixpkgs.nixlore.dev>
+References: <47856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47854#issuecomment-426910907
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47856/commits/88fa4390f38265712f4219fec6ed3e36d65458e4
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47854&attempt_id=01758f73-0ee8-4a81-bf2e-dc76ec718757)
+---
+ pkgs/applications/networking/remote/teamviewer/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Attempted: khard
-
-Partial log (click to expand)
-```
-/nix/store/c5rl4n89wzmgqpf95jswxwpyd9v5na8n-khard-0.12.2
-```
+diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
+index e4715cce8e18..3d88b39464cc 100644
+--- a/pkgs/applications/networking/remote/teamviewer/default.nix
++++ b/pkgs/applications/networking/remote/teamviewer/default.nix
+@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
+     substituteInPlace $out/share/teamviewer/tv_bin/script/tvw_aux \
+       --replace '/lib64/ld-linux-x86-64.so.2' '${glibc.out}/lib/ld-linux-x86-64.so.2'
+     substituteInPlace $out/share/teamviewer/tv_bin/script/tvw_config \
+-      --replace '/var/run/' '/run/'
++      --replace '/run/' '/run/'
+     wrapProgram $out/share/teamviewer/tv_bin/script/teamviewer --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ libXrandr libX11 ]}"
+     wrapProgram $out/share/teamviewer/tv_bin/teamviewerd --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ libXrandr libX11 ]}"
+   '';
