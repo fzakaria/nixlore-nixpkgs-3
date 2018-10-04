@@ -1,15 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "shreyanshk" <shreyanshk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: security.wrappers should check if file exists
-Date: Thu, 04 Oct 2018 02:25:57 +0000
-Message-ID: <47839.c426864499@nixpkgs.nixlore.dev>
-In-Reply-To: <47839@nixpkgs.nixlore.dev>
-References: <47839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: helpers/content.go: call rst2html directly to render content
+Date: Thu, 04 Oct 2018 02:37:35 +0000
+Message-ID: <47600.rc222522867@nixpkgs.nixlore.dev>
+In-Reply-To: <47600.rc221695888@nixpkgs.nixlore.dev>
+References: <47600@nixpkgs.nixlore.dev> <47600.rc221695888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47839#issuecomment-426864499
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47600#discussion_r222522867
+X-GitHub-Login: shreyanshk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've assigned myself but anyone is very welcome to take a stab at it.
+> diff --git a/pkgs/applications/misc/hugo/010-call-rst2html-directly.patch b/pkgs/applications/misc/hugo/010-call-rst2html-directly.patch
+> @@ -0,0 +1,51 @@
+> [...]
+> +--- a/helpers/content.go
+> ++++ b/helpers/content.go
+> +@@ -664,21 +664,9 @@ func getRstExecPath() string {
+> + 	return path
+> + }
+> +
+> +-func getPythonExecPath() string {
+> +-	path, err := exec.LookPath("python")
+
+Ideally, it should be merged. Hugo's next release is at least a month away.
