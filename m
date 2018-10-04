@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpra.xf86videodummy: init at 0.3.8
-Date: Mon, 01 Oct 2018 19:15:23 +0000
-Message-ID: <43562.c426028757@nixpkgs.nixlore.dev>
-In-Reply-To: <43562@nixpkgs.nixlore.dev>
-References: <43562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gitlab: fix module and corresponding test
+Date: Thu, 04 Oct 2018 08:16:31 +0000
+Message-ID: <43844.c426926797@nixpkgs.nixlore.dev>
+In-Reply-To: <43844@nixpkgs.nixlore.dev>
+References: <43844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43562#issuecomment-426028757
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43844#issuecomment-426926797
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@binarin ping ;-)
