@@ -1,34 +1,31 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] khard: fixup zsh autocompletion
-Date: Thu, 04 Oct 2018 06:38:23 +0000
-Message-ID: <47854.patch.e30a2b020780@nixpkgs.nixlore.dev>
-In-Reply-To: <47854@nixpkgs.nixlore.dev>
-References: <47854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bzflag: 2.4.14 -> 2.4.16
+Date: Thu, 04 Oct 2018 06:41:20 +0000
+Message-ID: <47852.c426902746@nixpkgs.nixlore.dev>
+In-Reply-To: <47852@nixpkgs.nixlore.dev>
+References: <47852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47854/commits/e30a2b0207803730da54ecfeea3e519d0f937918
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47852#issuecomment-426902746
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I introduced an error in, install -D will create the folders until the last component excluded
-so I needed to add the filename for it to create _khard
-https://github.com/NixOS/nixpkgs/pull/46515
----
- pkgs/applications/misc/khard/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47852&attempt_id=0eb8dfa3-12dd-481b-ab62-00be73957733)
 
-diff --git a/pkgs/applications/misc/khard/default.nix b/pkgs/applications/misc/khard/default.nix
-index 35c3c9748492..8ec4e7f06d16 100644
---- a/pkgs/applications/misc/khard/default.nix
-+++ b/pkgs/applications/misc/khard/default.nix
-@@ -41,7 +41,7 @@ in with python.pkgs; buildPythonApplication rec {
-   ];
- 
-   postInstall = ''
--    install -D misc/zsh/_khard $out/share/zsh/site-functions/
-+    install -D misc/zsh/_khard $out/share/zsh/site-functions/_khard
-   '';
- 
-   # Fails; but there are no tests anyway.
+Attempted: bzflag
+
+Partial log (click to expand)
+```
+shrinking /nix/store/qd8d59p832wrcdbk1x793mxbqy2c8ylf-bzflag-2.4.16/lib/bzflag/airspawn.so
+shrinking /nix/store/qd8d59p832wrcdbk1x793mxbqy2c8ylf-bzflag-2.4.16/bin/bzadmin
+shrinking /nix/store/qd8d59p832wrcdbk1x793mxbqy2c8ylf-bzflag-2.4.16/bin/bzflag
+shrinking /nix/store/qd8d59p832wrcdbk1x793mxbqy2c8ylf-bzflag-2.4.16/bin/bzfs
+gzipping man pages under /nix/store/qd8d59p832wrcdbk1x793mxbqy2c8ylf-bzflag-2.4.16/share/man/
+strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/qd8d59p832wrcdbk1x793mxbqy2c8ylf-bzflag-2.4.16/lib  /nix/store/qd8d59p832wrcdbk1x793mxbqy2c8ylf-bzflag-2.4.16/bin
+patching script interpreter paths in /nix/store/qd8d59p832wrcdbk1x793mxbqy2c8ylf-bzflag-2.4.16
+checking for references to /build in /nix/store/qd8d59p832wrcdbk1x793mxbqy2c8ylf-bzflag-2.4.16...
+/nix/store/qd8d59p832wrcdbk1x793mxbqy2c8ylf-bzflag-2.4.16
+```
