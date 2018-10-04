@@ -1,27 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Manual: reviews partitioning steps
-Date: Thu, 04 Oct 2018 20:51:15 +0000
-Message-ID: <47697.rc222822800@nixpkgs.nixlore.dev>
-In-Reply-To: <47697.rc222512388@nixpkgs.nixlore.dev>
-References: <47697@nixpkgs.nixlore.dev> <47697.rc222512388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubeval: init at 0.7.3
+Date: Thu, 04 Oct 2018 20:53:15 +0000
+Message-ID: <47692.rc222823388@nixpkgs.nixlore.dev>
+In-Reply-To: <47692.rc222802576@nixpkgs.nixlore.dev>
+References: <47692@nixpkgs.nixlore.dev> <47692.rc222802576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47697#discussion_r222822800
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47692#discussion_r222823388
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
-> @@ -4,119 +4,213 @@
+> diff --git a/pkgs/applications/networking/cluster/kubeval/default.nix b/pkgs/applications/networking/cluster/kubeval/default.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +       Create a <emphasis>GPT</emphasis> partition table.
-> +<screen language="commands"># parted /dev/sda -- mklabel gpt</screen>
->        </para>
->       </listitem>
-> +     <listitem>
-> +      <para>
-> +       Add a <emphasis>swap</emphasis> partition. The size required will vary
-> +       according to needs, here a 8GiB one is created. The space left in front
+> +in
+> +
+> +buildGoPackage rec {
+> +  name = "kubeval-${version}";
+> +  version = "0.7.3";
+> +
+> +  goPackagePath = "github.com/garethr/kubeval";
+> +  src = fetchgit {
 
-Isn't hibernation somewhat sketchy if you just have the same amount of swap as you have RAM?
+Good point.  Done.
