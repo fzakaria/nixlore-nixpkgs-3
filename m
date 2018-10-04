@@ -1,51 +1,35 @@
-From: "Erlend Pedersen" <erlendpe@online.no>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kbd: Rename some keymaps.
-Date: Thu, 04 Oct 2018 18:18:35 +0000
-Message-ID: <47878.patch.c4c507d32b48@nixpkgs.nixlore.dev>
-In-Reply-To: <47878@nixpkgs.nixlore.dev>
-References: <47878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Wine update
+Date: Thu, 04 Oct 2018 18:28:57 +0000
+Message-ID: <47879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47878/commits/c4c507d32b482b08611754b4b9748b9e1db003cd
-X-GitHub-Login: plutotulp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47879
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From upstream kbd, some keymap names are reused across very different
-keyboard layouts. This is a a problem because loadkeys just picks the
-first keymap it sees. The clashing names lead to e.g.  "loadkeys no"
-defaulting to a norwegian dvorak map instead of the much more common
-qwerty one.
+###### Motivation for this change
 
-Used Arch Linux's list of keymaps that need renaming, with a small
-deviation: the norwegian dvorak map becomes dvorak-no instead of
-no-dvorak, to match the naming scheme for all the other dvorak maps.
+Update wine unstable and staging to next release
+(note, I tested only 32bit wine builds)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/kbd/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/kbd/default.nix b/pkgs/os-specific/linux/kbd/default.nix
-index bfade509fcac..a37e65f8cb50 100644
---- a/pkgs/os-specific/linux/kbd/default.nix
-+++ b/pkgs/os-specific/linux/kbd/default.nix
-@@ -25,6 +25,19 @@ stdenv.mkDerivation rec {
-       # Add Neo keymap subdirectory
-       sed -i -e 's,^KEYMAPSUBDIRS *= *,&i386/neo ,' data/Makefile.am
- 
-+      # Renaming keymaps with name clashes, because loadkeys just picks
-+      # the first keymap it sees. The clashing names lead to e.g.
-+      # "loadkeys no" defaulting to a norwegian dvorak map instead of
-+      # the much more common qwerty one.
-+      pushd data/keymaps/i386
-+      mv qwertz/cz{,-qwertz}.map
-+      mv olpc/es{,-olpc}.map
-+      mv olpc/pt{,-olpc}.map
-+      mv dvorak/{no.map,dvorak-no.map}
-+      mv fgGIod/trf{,-fgGIod}.map
-+      mv colemak/{en-latin9,colemak}.map
-+      popd
-+
-       # Fix the path to gzip/bzip2.
-       substituteInPlace src/libkeymap/findfile.c \
-         --replace gzip ${gzip}/bin/gzip \
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47879
+base-commit: 8c2c14ac392e5b96a1b3d12e16ba0439689024c7
