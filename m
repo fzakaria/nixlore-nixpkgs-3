@@ -1,31 +1,34 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kcheckpass: it is in kscreenlocker, not plasma-workspace
-Date: Thu, 04 Oct 2018 02:20:07 +0000
-Message-ID: <47838.patch.d10a84eb21a5@nixpkgs.nixlore.dev>
-In-Reply-To: <47838@nixpkgs.nixlore.dev>
-References: <47838@nixpkgs.nixlore.dev>
+Subject: security.wrappers should check if file exists
+Date: Thu, 04 Oct 2018 02:25:22 +0000
+Message-ID: <47839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47838/commits/d10a84eb21a52343041ccb5afa07992845b2b1e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47839
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/desktop-managers/plasma5.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
 
-diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-index e759f69db897..f29a838facdc 100644
---- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
-+++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-@@ -64,7 +64,7 @@ in
-       };
- 
-       security.wrappers = {
--        kcheckpass.source = "${lib.getBin plasma5.plasma-workspace}/lib/libexec/kcheckpass";
-+        kcheckpass.source = "${lib.getBin plasma5.kscreenlocker}/lib/libexec/kcheckpass";
-         "start_kdeinit".source = "${lib.getBin pkgs.kinit}/lib/libexec/kf5/start_kdeinit";
-         kwin_wayland = {
-           source = "${lib.getBin plasma5.kwin}/bin/kwin_wayland";
+The suid wrappers configured via ```security.wrappers``` are not checking if a referenced file exists which leads to:
+
+```
+$ kcheckpass
+kcheckpass: cannot run `/nix/store/gdfndzkmz221lnhfkfa1z7c2mdr0yqc7-plasma-workspace-5.13.5-bin/lib/libexec/kcheckpass': No such file or directory
+```
+
+For the case above, it's fixed in #47838 but we really should ```assert``` on file presence.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.18.10, NixOS, 19.03.git.1e7c1a82c6cM (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.2`
+ - channels(root): `"nixos-18.03pre121670.4cbbecc85db"`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/47839
