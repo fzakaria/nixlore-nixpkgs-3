@@ -1,33 +1,37 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fscrypt: Fix the build (requires Go 1.10)
-Date: Thu, 04 Oct 2018 18:50:11 +0000
-Message-ID: <47881.patch.27018df730e4@nixpkgs.nixlore.dev>
-In-Reply-To: <47881@nixpkgs.nixlore.dev>
-References: <47881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud : added options to customize the listening address/port
+Date: Thu, 04 Oct 2018 18:50:37 +0000
+Message-ID: <47868.rc222787431@nixpkgs.nixlore.dev>
+In-Reply-To: <47868.patch.c5b5826cbf38@nixpkgs.nixlore.dev>
+References: <47868@nixpkgs.nixlore.dev> <47868.patch.c5b5826cbf38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47881/commits/27018df730e47bd6af8f6dc6aa07013e8d6d4f17
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47868#discussion_r222787431
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/fscrypt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -70,7 +70,19 @@ in {
+>        '';
+>      };
+>  
+> -    nginx.enable = mkEnableOption "nginx vhost management";
+> +    nginx = {
+> +      enable = mkEnableOption "nginx vhost management";
+> +      addr = mkOption {
 
-diff --git a/pkgs/os-specific/linux/fscrypt/default.nix b/pkgs/os-specific/linux/fscrypt/default.nix
-index da787d84d79d..1a9e36f516d3 100644
---- a/pkgs/os-specific/linux/fscrypt/default.nix
-+++ b/pkgs/os-specific/linux/fscrypt/default.nix
-@@ -1,8 +1,8 @@
--{ stdenv, buildGoPackage, fetchFromGitHub, pam }:
-+{ stdenv, buildGo110Package, fetchFromGitHub, pam }:
- 
- # Don't use this for anything important yet!
- 
--buildGoPackage rec {
-+buildGo110Package rec {
-   name = "fscrypt-${version}";
-   version = "0.2.4";
- 
+Should we really duplicate this or rather add documentation how to access/extend the vhost documentation of nginx?
+```
+nginx.enable = mkOption {
+  type = types.bool;
+  default = false;
+  description = ''
+    Enable nginx vhost management.
+    Further nginx configuration can be done by adapting <literal>nginx.virtualHosts.&lt;hostName&gt;</literal>.
+    See <insert-link-to-virtualHosts-doc> for further information.
+  '';
+}:
+```
+Otherwise we also end up duplicating options like letsencrypt.
