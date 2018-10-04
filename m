@@ -1,15 +1,27 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zita-njbridge: init at 0.4.4
-Date: Thu, 04 Oct 2018 04:32:29 +0000
-Message-ID: <47382.c426882132@nixpkgs.nixlore.dev>
-In-Reply-To: <47382@nixpkgs.nixlore.dev>
-References: <47382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mkl: init at 2019.0.117
+Date: Thu, 04 Oct 2018 08:52:01 +0000
+Message-ID: <47182.rc222586519@nixpkgs.nixlore.dev>
+In-Reply-To: <47182.rc222521464@nixpkgs.nixlore.dev>
+References: <47182@nixpkgs.nixlore.dev> <47182.rc222521464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47382#issuecomment-426882132
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47182#discussion_r222586519
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  dontPatchELF = true;
+> +
+> +  # Since these are unmodified binaries from Intel, they do not depend on stdenv
+> +  # and we can make them fixed-output derivations for cache efficiency.
+> +  outputHashAlgo = "sha256";
+> +  outputHashMode = "recursive";
+> +  outputHash = if stdenvNoCC.isDarwin
+> +    then "0000000000000000000000000000000000000000000000000000"
+
+Here it is: "1224dln7n8px1rk8biiggf77wjhxh8mzw0hd8zlyjm8i6j8w7i12"
