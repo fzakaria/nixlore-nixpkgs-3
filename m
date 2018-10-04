@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bowtie2: 2.3.4.2 -> 2.3.4.3
-Date: Thu, 04 Oct 2018 05:02:58 +0000
-Message-ID: <47845.c426886266@nixpkgs.nixlore.dev>
+Date: Thu, 04 Oct 2018 05:05:48 +0000
+Message-ID: <47845.c426886645@nixpkgs.nixlore.dev>
 In-Reply-To: <47845@nixpkgs.nixlore.dev>
 References: <47845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47845#issuecomment-426886266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47845#issuecomment-426886645
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47845&attempt_id=1695d142-2f64-4d6a-8dbd-4e62149d7237)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47845&attempt_id=aab2f440-69d4-4efb-857a-cbb991b97cf8)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: bowtie2
+Attempted: bowtie2
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+/nix/store/f2lp21azk4w88f17zgf4mji64agb18ga-bash-4.4-p23/bin/bash: which: command not found
+mkdir -p /nix/store/zxc100q46z3p334lriq3kp2bi51q12lv-bowtie2-2.3.4.3/bin
+for file in bowtie2-build-s bowtie2-build-l bowtie2-align-s bowtie2-align-l bowtie2-inspect-s bowtie2-inspect-l bowtie2-inspect bowtie2-build bowtie2 ; do \
+        cp -f $file /nix/store/zxc100q46z3p334lriq3kp2bi51q12lv-bowtie2-2.3.4.3/bin ; \
+done
+post-installation fixup
+strip is /nix/store/9xjkb4xz0b5lmizij9ppxy7lkxdxhx6b-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zxc100q46z3p334lriq3kp2bi51q12lv-bowtie2-2.3.4.3/bin
+patching script interpreter paths in /nix/store/zxc100q46z3p334lriq3kp2bi51q12lv-bowtie2-2.3.4.3
+/nix/store/zxc100q46z3p334lriq3kp2bi51q12lv-bowtie2-2.3.4.3
 ```
