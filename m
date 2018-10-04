@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [18.09] thunderbird: 60.0 -> 60.2.1, thunderbird-bin: 60.0 -> 60.2.1
-Date: Thu, 04 Oct 2018 17:37:56 +0000
-Message-ID: <47874.c427106452@nixpkgs.nixlore.dev>
-In-Reply-To: <47874@nixpkgs.nixlore.dev>
-References: <47874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages_latest.ocaml: 4.07.0 -> 4.07.1
+Date: Thu, 04 Oct 2018 17:38:20 +0000
+Message-ID: <47875.c427106587@nixpkgs.nixlore.dev>
+In-Reply-To: <47875@nixpkgs.nixlore.dev>
+References: <47875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47874#issuecomment-427106452
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47875#issuecomment-427106587
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47874&attempt_id=a71cdd6a-10af-40c4-a2c1-97cc054ad8a9)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: thunderbird, thunderbird-bin
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+@GrahamcOfBorg build ocamlPackages_latest.merlin
