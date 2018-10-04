@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bubblewrap: 0.3.0 -> 0.3.1
-Date: Thu, 04 Oct 2018 07:03:59 +0000
-Message-ID: <47846.merged.1538636639@nixpkgs.nixlore.dev>
-In-Reply-To: <47846@nixpkgs.nixlore.dev>
-References: <47846@nixpkgs.nixlore.dev>
+Subject: Re: Credstash not runnable as an application
+Date: Thu, 04 Oct 2018 07:05:24 +0000
+Message-ID: <47751.c426908165@nixpkgs.nixlore.dev>
+In-Reply-To: <47751@nixpkgs.nixlore.dev>
+References: <47751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47846
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47751#issuecomment-426908165
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06956fa9daa472ed112cf61ae77e40e8296a7104.
+A quick thought - try building it with ```dontWrapPythonPrograms = true;``` and see if that does the trick.
