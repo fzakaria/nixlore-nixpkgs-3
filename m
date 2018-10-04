@@ -1,15 +1,15 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam: games cannot find `libsteam_api.so` in root of game folder
-Date: Tue, 02 Oct 2018 22:27:35 +0000
-Message-ID: <40209.c426451571@nixpkgs.nixlore.dev>
-In-Reply-To: <40209@nixpkgs.nixlore.dev>
-References: <40209@nixpkgs.nixlore.dev>
+Subject: Re: Moving Linux Kernels out of all-packages.nix
+Date: Thu, 04 Oct 2018 08:44:59 +0000
+Message-ID: <40190.c426935641@nixpkgs.nixlore.dev>
+In-Reply-To: <40190@nixpkgs.nixlore.dev>
+References: <40190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40209#issuecomment-426451571
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40190#issuecomment-426935641
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hitting this as well when trying to run SteamVR
+Break up nixpkgs itself, then use a nix expression to create a second tree which builds the OS. Nix is the perfect tool for handling complexity, so it should build nixpkgs itself. That would render the code base modular, using multiple repos.
