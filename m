@@ -1,19 +1,34 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: init at 0.24.0
-Date: Thu, 04 Oct 2018 17:35:32 +0000
-Message-ID: <47864.c427105685@nixpkgs.nixlore.dev>
-In-Reply-To: <47864@nixpkgs.nixlore.dev>
-References: <47864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages_latest.ocaml: 4.07.0 -> 4.07.1
+Date: Thu, 04 Oct 2018 17:36:04 +0000
+Message-ID: <47875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47864#issuecomment-427105685
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47875
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Presumably it must be possible to build this from source instead of unpacking the deb? Doing so would likely handle things like the rpath automatically.
+###### Motivation for this change
 
-I think that's strongly encouraged given how often we deal with binary package breakages. It's not a hard requirement though - we'd much rather have this package built from the deb than not available at all.
+Bugfix release.
 
-Brave is built on libchromiumcontent which would be nice to start building in Nixpkgs though (Electron also uses it IIRC).
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47875
+base-commit: 6d746f7d4ac820815cdef6d43285e932a89817d9
