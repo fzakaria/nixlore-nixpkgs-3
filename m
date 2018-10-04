@@ -1,57 +1,90 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos system-activation: support activation scripts run in a user context
-Date: Thu, 04 Oct 2018 04:15:59 +0000
-Message-ID: <47842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] system-activation: support script fragments to run in a user context
+Date: Thu, 04 Oct 2018 04:16:00 +0000
+Message-ID: <47842.patch.1353ba26787d@nixpkgs.nixlore.dev>
+In-Reply-To: <47842@nixpkgs.nixlore.dev>
+References: <47842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47842/commits/1353ba26787d398f3595deea28e21a134978df83
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some ```system.activationScripts``` are user specific but are run by root using ```su```. That causes a number of problems:
-
- - if $HOME is on a dm-crypt volume, ```stage-2-init``` will try to activate the volume (and fail) during boot causing a hang until the user hits escape which isn't obvious if plymouth and KDE is enabled
- - it only works with users defined declaratively and not for those from other sources (LDAP, NIS, local)
- - the script will run for each user even if they are not logged in
-
-There is now ```system.userActivationScripts``` which will be run by a systemd user service when ```$XDG_RUNTIME_DIR/.nixos-activate``` is changed.
-
-We could easily use a different activation mechanism but the file based option chosen here is very straight forward.
-
-I have tried it out here and tested as follows:
-
-1. rebooted with this PR applied
-2. there was no hang during boot and no ```stage-2-init``` errors
-3. added ```ktorrent``` to ```environment.systemPackages```
-4. ran ```nixos-rebuild switch```
-5. verified that the user service ```nixos-active.service``` ran and as a consequence ```kbuildsycoca5``` as well
-6. verified that ```ktorrent``` is now available in the menu
-
-I haven't gone through all the various activation scripts but there are likely more that should be moved to ```system.userActivationScripts```.
-
-Fixes #47577. Supersedes #45290
-
-Cc: @vcunat @samueldr
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../system/activation/activation-script.nix   | 54 +++++++++++++++++++
+ 1 file changed, 54 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47842
-base-commit: 8a4a732e997201bc02d4b5b16756e81b83df797e
+diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
+index 93a1b13a81dd..5a87a2ec7623 100644
+--- a/nixos/modules/system/activation/activation-script.nix
++++ b/nixos/modules/system/activation/activation-script.nix
+@@ -100,6 +100,52 @@ in
+             exit $_status
+           '';
+       };
++    };
++
++    system.userActivationScripts = mkOption {
++      default = {};
++
++      example = literalExample ''
++        { plasmaSetup = {
++            text = '''
++              ${pkgs.libsForQt5.kservice}/bin/kbuildsycoca5"
++            ''';
++            deps = [];
++          };
++        }
++      '';
++
++      description = ''
++        A set of shell script fragments that are executed by a systemd user
++        service when a NixOS system configuration is activated. Examples are
++        rebuilding the .desktop file cache for showing applications in the menu.
++        Since these are executed every time you run
++        <command>nixos-rebuild</command>, it's important that they are
++        idempotent and fast.
++      '';
++
++      type = types.attrsOf types.unspecified;
++
++      apply = set: {
++        script = ''
++          unset PATH
++          for i in ${toString path}; do
++            PATH=$PATH:$i/bin:$i/sbin
++          done
++
++          _status=0
++          trap "_status=1 _localstatus=\$?" ERR
++
++          ${
++            let
++              set' = mapAttrs (n: v: if isString v then noDepEntry v else v) set;
++              withHeadlines = addAttributeName set';
++            in textClosureMap id (withHeadlines) (attrNames withHeadlines)
++          }
++
++          exit $_status
++        '';
++      };
+ 
+     };
+ 
+@@ -177,6 +223,14 @@ in
+         source ${config.system.build.earlyMountScript}
+       '';
+ 
++    systemd.user = {
++      services.nixos-activation = {
++        description = "Run user specific NixOS activation";
++        script = config.system.userActivationScripts.script;
++        unitConfig.ConditionUser = "!@system";
++        serviceConfig.Type = "oneshot";
++      };
++    };
+   };
+ 
+ }
