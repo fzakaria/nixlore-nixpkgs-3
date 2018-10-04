@@ -1,15 +1,15 @@
-From: "eqyiel" <eqyiel@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud module: init
-Date: Wed, 03 Oct 2018 23:49:10 +0000
-Message-ID: <47159.c426840012@nixpkgs.nixlore.dev>
-In-Reply-To: <47159@nixpkgs.nixlore.dev>
-References: <47159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zsh: use `escapeShellArg' for shell aliases
+Date: Thu, 04 Oct 2018 01:15:41 +0000
+Message-ID: <47471.c426853775@nixpkgs.nixlore.dev>
+In-Reply-To: <47471@nixpkgs.nixlore.dev>
+References: <47471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47159#issuecomment-426840012
-X-GitHub-Login: eqyiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47471#issuecomment-426853775
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 thanks!
+Has this also been done for Bash?
