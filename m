@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arangodb: 3.3.15 -> 3.3.16
-Date: Thu, 04 Oct 2018 07:15:22 +0000
-Message-ID: <47848.c426910486@nixpkgs.nixlore.dev>
-In-Reply-To: <47848@nixpkgs.nixlore.dev>
-References: <47848@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/83] tree-wide: /var/run -> /run [WIP]
+Date: Thu, 04 Oct 2018 07:16:09 +0000
+Message-ID: <47856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47848#issuecomment-426910486
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47856
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47848&attempt_id=f337f675-34ba-4603-9b40-e16e16d5232a)
+###### Motivation for this change
+```/var/run/``` is deprecated in favour of ```/run```.
 
-Attempted: arangodb
+Further to #47775
 
-Partial log (click to expand)
-```
-       return Shape::SeededHashForObject(key, GetHeap()->HashSeed(), object);
-                                                       ^~
-In file included from ../../../../3rdParty/V8/v5.7.492.77/./src/code-events.h:11:0,
-                 from ../../../../3rdParty/V8/v5.7.492.77/./src/profiler/profiler-listener.h:10,
-                 from ../../../../3rdParty/V8/v5.7.492.77/src/profiler/profiler-listener.cc:5:
-../../../../3rdParty/V8/v5.7.492.77/./src/globals.h:441:7: note: forward declaration of 'class v8::internal::Heap'
- class Heap;
-       ^~~~
-building of '/nix/store/lrs2s5qq5jyl16iw4xdkglan5psa4d48-arangodb-3.3.16.drv' timed out after 3600 seconds
-error: build of '/nix/store/lrs2s5qq5jyl16iw4xdkglan5psa4d48-arangodb-3.3.16.drv' failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47856
+base-commit: 06956fa9daa472ed112cf61ae77e40e8296a7104
