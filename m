@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Moving Linux Kernels out of all-packages.nix
-Date: Thu, 04 Oct 2018 08:44:59 +0000
-Message-ID: <40190.c426935641@nixpkgs.nixlore.dev>
-In-Reply-To: <40190@nixpkgs.nixlore.dev>
-References: <40190@nixpkgs.nixlore.dev>
+Subject: Re: warning: Nix search path entry '$HOME/.nix-defexpr/channels' does not exist, ignoring
+Date: Thu, 04 Oct 2018 14:14:03 +0000
+Message-ID: <40165.c427035055@nixpkgs.nixlore.dev>
+In-Reply-To: <40165@nixpkgs.nixlore.dev>
+References: <40165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40190#issuecomment-426935641
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40165#issuecomment-427035055
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Break up nixpkgs itself, then use a nix expression to create a second tree which builds the OS. Nix is the perfect tool for handling complexity, so it should build nixpkgs itself. That would render the code base modular, using multiple repos.
+Seems fixed now on 18.09 and master.  _And 18.03 shouldn't suffer from this IIRC._
