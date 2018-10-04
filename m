@@ -1,20 +1,32 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Manual: reviews partitioning steps
-Date: Thu, 04 Oct 2018 02:58:57 +0000
-Message-ID: <47697.c426869401@nixpkgs.nixlore.dev>
-In-Reply-To: <47697@nixpkgs.nixlore.dev>
-References: <47697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tambura: init at 1.0
+Date: Thu, 04 Oct 2018 03:09:48 +0000
+Message-ID: <47840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47697#issuecomment-426869401
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47840
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported in:
+###### Motivation for this change
 
-  91c3bc1dfe7 doc: installing-usb: removes notes about unetbootin.
-  9da278dc38d doc: Reviews partitioning instructions to use parted.
-  292d4fce90c nixos/doc: Adds sub-folder to input files.
-  59f5dea6bd4 doc: installing-usb make macOS note a note.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47840
+base-commit: a8878f4aefcdb75f942ae8d55bca030b261fa614
