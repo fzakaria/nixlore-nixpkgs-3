@@ -1,26 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform: add plugins tests
-Date: Thu, 04 Oct 2018 20:16:11 +0000
-Message-ID: <47861.rc222812514@nixpkgs.nixlore.dev>
-In-Reply-To: <47861.rc222766859@nixpkgs.nixlore.dev>
-References: <47861@nixpkgs.nixlore.dev> <47861.rc222766859@nixpkgs.nixlore.dev>
+Subject: Re: lldb broken on macOS
+Date: Thu, 04 Oct 2018 20:23:25 +0000
+Message-ID: <47886.c427156553@nixpkgs.nixlore.dev>
+In-Reply-To: <47886@nixpkgs.nixlore.dev>
+References: <47886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47861#discussion_r222812514
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47886#issuecomment-427156553
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-> @@ -118,4 +120,23 @@ in rec {
->    });
->  
->    terraform_0_11-full = terraform_0_11.withPlugins lib.attrValues;
-> +
-> +  # Tests that the plugins are being used. Terraform looks at the specific
-> +  # file pattern and if the plugin is not found it will try to download it
-> +  # from the Internet. With sandboxing enable this test will fail if that is
-> +  # the case.
+Very weird... It must have come in from a recent update. You can find libLLDB in the lldb derivation:
 
-sounds good, added
+```
+/nix/store/x786h56j2x0nzp95nx8jf55f2iai8jh0-lldb-5.0.2/lib/liblldb.5.0.2.dylib
+```
