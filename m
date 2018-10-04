@@ -1,13 +1,13 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nextcloud module: init
-Date: Thu, 04 Oct 2018 21:10:14 +0000
-Message-ID: <47159.rc222828235@nixpkgs.nixlore.dev>
+Date: Thu, 04 Oct 2018 21:31:47 +0000
+Message-ID: <47159.rc222834017@nixpkgs.nixlore.dev>
 In-Reply-To: <47159.rc222815045@nixpkgs.nixlore.dev>
 References: <47159@nixpkgs.nixlore.dev> <47159.rc222815045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47159#discussion_r222828235
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47159#discussion_r222834017
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        default = [];
 > +        description = ''
 
-I think there should be a clear distinction there. It might be the desired behavior in 99.9% of all cases, but especially with HTTP servers, some people have pretty wild configs, so this reduces flexibility.
-
-What do you think? Wait until someone complains or leave it flexible?
-Of course, there is always the option to configure `nginx` manually...
+The least we can do is to add it to the description.
