@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pytest: do not store .pytest_cache in $out
-Date: Tue, 02 Oct 2018 16:24:57 +0000
-Message-ID: <40273.c426338854@nixpkgs.nixlore.dev>
-In-Reply-To: <40273@nixpkgs.nixlore.dev>
-References: <40273@nixpkgs.nixlore.dev>
+Subject: Re: Pulp node package breaks with error about asyncWrite.
+Date: Thu, 04 Oct 2018 00:43:26 +0000
+Message-ID: <40406.c426848772@nixpkgs.nixlore.dev>
+In-Reply-To: <40406@nixpkgs.nixlore.dev>
+References: <40406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40273#issuecomment-426338854
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40406#issuecomment-426848772
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest fix landed in master. Now, it still needs to be backported.
+(triage) if I understand correctly this issue is solved in the latest version of `node2nix`? If so, this issue could be closed.
