@@ -1,31 +1,39 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 77/83] tree-wide: /var/run -> /run
-Date: Thu, 04 Oct 2018 07:17:26 +0000
-Message-ID: <47856.patch.8d4ac2fe6f81@nixpkgs.nixlore.dev>
+Subject: [PATCH 78/83] tree-wide: /var/run -> /run
+Date: Thu, 04 Oct 2018 07:17:27 +0000
+Message-ID: <47856.patch.bbedb23ec8b0@nixpkgs.nixlore.dev>
 In-Reply-To: <47856@nixpkgs.nixlore.dev>
 References: <47856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47856/commits/8d4ac2fe6f814999b6dc8e73508cf7a5751eca25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47856/commits/bbedb23ec8b0e953807c94e0b3db7667cc7139ca
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/wicd/wpa2-ttls | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/security/ossec/no-root.patch | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/networking/wicd/wpa2-ttls b/pkgs/tools/networking/wicd/wpa2-ttls
-index c5ac798be5df..650375cbbaae 100644
---- a/pkgs/tools/networking/wicd/wpa2-ttls
-+++ b/pkgs/tools/networking/wicd/wpa2-ttls
-@@ -4,7 +4,7 @@ version = 1
- require identity *Identity anonymous_identity *Anonymous_identity password *Password ca_cert *Path_to_CA_Cert
- protected password *Password
- -----
--ctrl_interface=/var/run/wpa_supplicant
-+ctrl_interface=/run/wpa_supplicant
- network={
-         ssid="$_ESSID"
-         scan_ssid=$_SCAN
+diff --git a/pkgs/tools/security/ossec/no-root.patch b/pkgs/tools/security/ossec/no-root.patch
+index ea6e9c54a9ae..5b76b2b222dc 100644
+--- a/pkgs/tools/security/ossec/no-root.patch
++++ b/pkgs/tools/security/ossec/no-root.patch
+@@ -139,11 +139,11 @@ diff -Naur ossec-hids-2.6-orig/src/InstallAgent.sh ossec-hids-2.6/src/InstallAge
+ +echo chmod 700 ${DIR}/.ssh
+  
+  
+- # For the /var/run
+--chmod 770 ${DIR}/var/run
+--chown root:${GROUP} ${DIR}/var/run
+-+echo chmod 770 ${DIR}/var/run
+-+echo chown root:${GROUP} ${DIR}/var/run
++ # For the /run
++-chmod 770 ${DIR}/run
++-chown root:${GROUP} ${DIR}/run
+++echo chmod 770 ${DIR}/run
+++echo chown root:${GROUP} ${DIR}/run
+  
+  
+  # Moving the binary files
