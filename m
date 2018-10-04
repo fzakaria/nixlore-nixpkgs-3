@@ -1,10 +1,12 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] terraform: add plugins tests
-Date: Thu, 04 Oct 2018 09:33:16 +0000
-Message-ID: <47861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] terraform: add plugins tests
+Date: Thu, 04 Oct 2018 09:33:17 +0000
+Message-ID: <47861.patch.953e1f55979b@nixpkgs.nixlore.dev>
+In-Reply-To: <47861@nixpkgs.nixlore.dev>
+References: <47861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47861/commits/953e1f55979b2eb2c4d9efa340097bda710c02ba
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,24 +14,57 @@ Content-Transfer-Encoding: 8bit
 
 I wasn't sure if the plugins were downloaded from the Internet or not.
 This makes sure that there is no regression in the plugin detection.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/cluster/terraform/default.nix  | 21 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 22 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47861
-base-commit: 3cb5b46e02984f037b0950c0c4e43affe21aca7d
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index 767eb94454d8..a52819a0cfcc 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -4,6 +4,8 @@
+ , buildGoPackage
+ , fetchFromGitHub
+ , makeWrapper
++, runCommand
++, writeText
+ , terraform-providers
+ }:
+ 
+@@ -118,4 +120,23 @@ in rec {
+   });
+ 
+   terraform_0_11-full = terraform_0_11.withPlugins lib.attrValues;
++
++  # Tests that the plugins are being used. Terraform looks at the specific
++  # file pattern and if the plugin is not found it will try to download it
++  # from the Internet. With sandboxing enable this test will fail if that is
++  # the case.
++  terraform_plugins_test = let
++    mainTf = writeText "main.tf" ''
++      resource "random_id" "test" {}
++    '';
++    terraform = terraform_0_11.withPlugins (p: [ p.random ]);
++    test = runCommand "terraform-plugin-test" { buildInputs = [terraform]; }
++      ''
++        set -e
++        cp ${mainTf} main.tf
++        terraform init
++        touch $out
++      '';
++  in test;
++
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e808b70fb41e..77c4e3972bef 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22162,6 +22162,7 @@ with pkgs;
+     terraform_0_10-full
+     terraform_0_11
+     terraform_0_11-full
++    terraform_plugins_test
+     ;
+ 
+   terraform = terraform_0_11;
