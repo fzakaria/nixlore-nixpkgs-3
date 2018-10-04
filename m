@@ -1,20 +1,32 @@
-From: "lierdakil" <lierdakil@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [haskellPackages] pandoc-crossref updated to v0.3.3.0, when it shouldn't be
-Date: Thu, 04 Oct 2018 16:44:35 +0000
-Message-ID: <47872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Minor security backports for 18.03
+Date: Thu, 04 Oct 2018 17:11:03 +0000
+Message-ID: <47873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47872
-X-GitHub-Login: lierdakil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47873
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi. Author of pandoc-crossref here.
+###### Motivation for this change
 
-Not sure why, but apparently pandoc-crossref was updated to v0.3.3.0, while pandoc is still sitting at 2.2.1. pandoc-crossref v0.3.3.0 explicitly requires pandoc v2.3. Hence, building pandoc-crossref is imposible atm.
+###### Things done
 
-So... what's going on here? Catastrophic constraint solver failure? Or is there no constraint solver at all?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/47872
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47873
+base-commit: c4eddcf2407b4a62a844735cbbf2cc270741b25a
