@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport 18.09] nextcloud module: init
-Date: Thu, 04 Oct 2018 17:51:54 +0000
-Message-ID: <47859.c427110963@nixpkgs.nixlore.dev>
-In-Reply-To: <47859@nixpkgs.nixlore.dev>
-References: <47859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages_latest.ocaml: 4.07.0 -> 4.07.1
+Date: Thu, 04 Oct 2018 17:54:14 +0000
+Message-ID: <47875.c427111698@nixpkgs.nixlore.dev>
+In-Reply-To: <47875@nixpkgs.nixlore.dev>
+References: <47875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47859#issuecomment-427110963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47875#issuecomment-427111698
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47859&attempt_id=26202e45-e87b-4f5c-9187-20548869ce1c)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47875&attempt_id=34d88419-94cd-4d34-b476-c62a7dddf2c4)
 
-Attempted: tests.nextcloud.basic, tests.nextcloud.with-mysql-and-memcached, tests.nextcloud.with-postgresql-and-redis
+Attempted: ocamlPackages_latest.merlin
 
 Partial log (click to expand)
 ```
-nextcloud: exit status 0
-test script finished in 201.12s
-cleaning up
-killing client (pid 631)
-killing nextcloud (pid 643)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/6q12byimpylcak97r27hf5090swwsnnj-vm-test-run-nextcloud-basic
-/nix/store/0bjap8yacsmhhf9j9m79yiks3g6y51i3-vm-test-run-nextcloud-with-mysql-and-memcached
-/nix/store/xxzicfxywha9fyzgyg64xv9mxhmd9plj-vm-test-run-nextcloud-with-postgresql-and-redis
+File "src/ocaml/typer/typing/typecore.ml", line 3308, characters 10-22:
+Error: The constructor Ignored_bool expects 1 argument(s),
+       but is applied here to 0 argument(s)
+make[2]: *** [OCamlMakefile:1079: src/ocaml/typer/typing/typecore.cmx] Error 2
+make[2]: Leaving directory '/build/source'
+make[1]: *** [OCamlMakefile:780: native-code] Error 2
+make[1]: Leaving directory '/build/source'
+make: *** [Makefile:59: ocamlmerlin-server] Error 2
+builder for '/nix/store/llnx9mfna04z6i4s1mx7yh5p8snlqk1r-merlin-3.1.0.drv' failed with exit code 2
+error: build of '/nix/store/llnx9mfna04z6i4s1mx7yh5p8snlqk1r-merlin-3.1.0.drv' failed
 ```
