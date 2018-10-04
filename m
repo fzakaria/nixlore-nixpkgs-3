@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/83] tree-wide: /var/run -> /run [WIP]
-Date: Thu, 04 Oct 2018 07:30:16 +0000
-Message-ID: <47856.c426914073@nixpkgs.nixlore.dev>
-In-Reply-To: <47856@nixpkgs.nixlore.dev>
-References: <47856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [WIP] gnuradio: 3.7.14.3 -> 3.8.0.0
+Date: Thu, 04 Oct 2018 07:36:13 +0000
+Message-ID: <47707.c426915695@nixpkgs.nixlore.dev>
+In-Reply-To: <47707@nixpkgs.nixlore.dev>
+References: <47707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47856#issuecomment-426914073
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47707#issuecomment-426915695
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the comprehensive review @volth - I'll clear it all up.
+@fpletz @bjornfor can you give this a test?
