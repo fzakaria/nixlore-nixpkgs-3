@@ -1,19 +1,31 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerd: 1.1.2 -> 1.1.4
-Date: Thu, 04 Oct 2018 06:20:04 +0000
-Message-ID: <47807.r161459736@nixpkgs.nixlore.dev>
-In-Reply-To: <47807@nixpkgs.nixlore.dev>
-References: <47807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babeld: 1.8.2 -> 1.8.3
+Date: Thu, 04 Oct 2018 06:20:13 +0000
+Message-ID: <47850.c426898624@nixpkgs.nixlore.dev>
+In-Reply-To: <47850@nixpkgs.nixlore.dev>
+References: <47850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47807#pullrequestreview-161459736
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47850#issuecomment-426898624
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47850&attempt_id=621980db-d4f7-44ca-9437-6050e35a397e)
 
-LGTM :tiger:
+The following builds were skipped because they don't evaluate on x86_64-darwin: babeld
 
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
