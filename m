@@ -1,54 +1,15 @@
-From: "tv" <tv@krebsco.de>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sec: 2.8.0 -> 2.8.1
-Date: Thu, 04 Oct 2018 07:45:53 +0000
-Message-ID: <47857.patch.75a6afc47e7d@nixpkgs.nixlore.dev>
-In-Reply-To: <47857@nixpkgs.nixlore.dev>
-References: <47857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] camomile: 0.8.7 -> 1.0.1
+Date: Thu, 04 Oct 2018 07:45:55 +0000
+Message-ID: <47833.merged.1538639155@nixpkgs.nixlore.dev>
+In-Reply-To: <47833@nixpkgs.nixlore.dev>
+References: <47833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47857/commits/75a6afc47e7d05f922d1221a715ea25d9c0307ec
-X-GitHub-Login: 4z3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47833
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/sec/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/tools/admin/sec/default.nix b/pkgs/tools/admin/sec/default.nix
-index dede514729ec..6ce42b69f2cf 100644
---- a/pkgs/tools/admin/sec/default.nix
-+++ b/pkgs/tools/admin/sec/default.nix
-@@ -1,11 +1,13 @@
--{ fetchurl, perl, stdenv }:
-+{ fetchFromGitHub, perl, stdenv }:
- 
- stdenv.mkDerivation rec {
--  name = "sec-2.8.0";
-+  name = "sec-${meta.version}";
- 
--  src = fetchurl {
--    url = "mirror://sourceforge/simple-evcorr/${name}.tar.gz";
--    sha256 = "0q9fhkkh0n0jya4kf5c54smk4xbnv01hqhip2y6fnnj9imwskymz";
-+  src = fetchFromGitHub {
-+    owner = "simple-evcorr";
-+    repo = "sec";
-+    rev = meta.version;
-+    sha256 = "17qzw7k1r3svagaf6jb7166grwqsyxwd6p23b2m9q9h3ggcwynp9";
-   };
- 
-   buildInputs = [ perl ];
-@@ -20,10 +22,11 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = {
--    homepage = http://simple-evcorr.sourceforge.net/;
-+    homepage = https://simple-evcorr.github.io;
-     license = stdenv.lib.licenses.gpl2;
-     description = "Simple Event Correlator";
-     maintainers = [ stdenv.lib.maintainers.tv ];
-     platforms = stdenv.lib.platforms.all;
-+    version = "2.8.1";
-   };
- }
+Merged into master as 07c24ee5be48b653bae22e15c0fd718fc1715267.
