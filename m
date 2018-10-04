@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sumologic terraform provider
-Date: Thu, 04 Oct 2018 09:36:13 +0000
-Message-ID: <45699.c426951580@nixpkgs.nixlore.dev>
-In-Reply-To: <45699@nixpkgs.nixlore.dev>
-References: <45699@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.28_=E2=86=92_3.30?=
+Date: Thu, 04 Oct 2018 11:08:51 +0000
+Message-ID: <45950.c426978822@nixpkgs.nixlore.dev>
+In-Reply-To: <45950@nixpkgs.nixlore.dev>
+References: <45950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45699#issuecomment-426951580
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45950#issuecomment-426978822
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have a look in `pkgs/applications/networking/cluster/terraform-providers`. It shouldn't be too hard to follow
+`gnome-session-3.30.1` failed the patchPhase. Pushed updated patch (and the glib.bin commit): https://github.com/hedning/nixpkgs/commits/gnome-3.30
