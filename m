@@ -1,27 +1,33 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsp-plugins: init at 1.1.4
-Date: Thu, 04 Oct 2018 00:30:41 +0000
-Message-ID: <47694.rc222507957@nixpkgs.nixlore.dev>
-In-Reply-To: <47694.rc222166473@nixpkgs.nixlore.dev>
-References: <47694@nixpkgs.nixlore.dev> <47694.rc222166473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] camomile: 0.8.7 -> 1.0.1
+Date: Thu, 04 Oct 2018 00:33:43 +0000
+Message-ID: <47833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47694#discussion_r222507957
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47833
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/lsp-plugins/default.nix b/pkgs/applications/audio/lsp-plugins/default.nix
-> @@ -0,0 +1,144 @@
-> [...]
-> +  patchPhase = ''
-> +    substituteInPlace Makefile --replace "/usr/lib" "$out/lib"
-> +    substituteInPlace ./include/container/jack/main.h --replace "/usr/lib" "$out/lib"
-> +    substituteInPlace ./include/container/vst/main.h --replace "/usr/lib" "$out/lib"
-> +  '';
-> +
-> +  buildPhase = "make all && make release";
-> +
+###### Motivation for this change
+Part of a WIP upgrade of liquidsoap
 
-By default, when you set ```doCheck = true;``` it will run ```make check```. If that's not the name of the target, you can change that by setting ```checkTarget = "all-tests";``` or whatever the relevant make target is.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47833
+base-commit: 932833f519c40b38c19042b4e0502335e00660b3
