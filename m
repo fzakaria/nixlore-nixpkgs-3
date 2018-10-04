@@ -1,22 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] WIP emby: 3.5.2.0 -> 3.5.3.0 and migration from mono to dotnet
-Date: Thu, 04 Oct 2018 17:51:23 +0000
-Message-ID: <47659.r161734936@nixpkgs.nixlore.dev>
-In-Reply-To: <47659@nixpkgs.nixlore.dev>
-References: <47659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport 18.09] nextcloud module: init
+Date: Thu, 04 Oct 2018 17:51:54 +0000
+Message-ID: <47859.c427110963@nixpkgs.nixlore.dev>
+In-Reply-To: <47859@nixpkgs.nixlore.dev>
+References: <47859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47659#pullrequestreview-161734936
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47859#issuecomment-427110963
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47859&attempt_id=26202e45-e87b-4f5c-9187-20548869ce1c)
 
-Tested it locally and such and I'm not having any issues so I think this is good.
-Just squash into and edit this message `WIP emby: 3.5.2.0 -> 3.5.3.0` to `emby: 3.5.2.0 -> 3.5.3.0`
+Attempted: tests.nextcloud.basic, tests.nextcloud.with-mysql-and-memcached, tests.nextcloud.with-postgresql-and-redis
 
-cc @xeji @timokau
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+Partial log (click to expand)
+```
+nextcloud: exit status 0
+test script finished in 201.12s
+cleaning up
+killing client (pid 631)
+killing nextcloud (pid 643)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/6q12byimpylcak97r27hf5090swwsnnj-vm-test-run-nextcloud-basic
+/nix/store/0bjap8yacsmhhf9j9m79yiks3g6y51i3-vm-test-run-nextcloud-with-mysql-and-memcached
+/nix/store/xxzicfxywha9fyzgyg64xv9mxhmd9plj-vm-test-run-nextcloud-with-postgresql-and-redis
+```
