@@ -1,48 +1,31 @@
-From: "jafonsor" <jafonsor@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: spotify "login with facebook" unresponsive
-Date: Thu, 04 Oct 2018 19:42:08 +0000
-Message-ID: <47885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubernetes-helm: 2.10.0 -> 2.11.0
+Date: Thu, 04 Oct 2018 19:42:11 +0000
+Message-ID: <47783.c427144896@nixpkgs.nixlore.dev>
+In-Reply-To: <47783@nixpkgs.nixlore.dev>
+References: <47783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47885
-X-GitHub-Login: jafonsor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47783#issuecomment-427144896
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47783&attempt_id=336d9dec-dd08-425b-ade7-b82463d9fe8e)
 
-Login with facebook button does nothing.
+Attempted: kubernetes-helm
 
-
-### Steps to reproduce
-
-Open spotify with the command line (no spotify app is listed on kde dash).
-
+Partial log (click to expand)
 ```
-~$ spotify
+100 19.3M  100 19.3M    0     0  17.9M      0  0:00:01  0:00:01 --:--:-- 17.9M
+building '/nix/store/8jqh8fiy8iv9x907mcfd8yf1c36hkxd8-helm-2.11.0.drv'...
+building
+installing
+darwin-amd64/
+darwin-amd64/tiller
+darwin-amd64/README.md
+darwin-amd64/helm
+darwin-amd64/LICENSE
+/nix/store/invvv9kpspw9xqzps6hny5ma4g6snrc0-helm-2.11.0
 ```
-
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results:
-
-```
-these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
-  /nix/store/kic17fw8wil74k04kzh3dha43izrr9j3-bash-interactive-4.4-p23-dev
-copying path '/nix/store/kic17fw8wil74k04kzh3dha43izrr9j3-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.72, NixOS, 18.09beta621.c922e20b5d3 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.1`
- - channels(joao): `"nixos-19.03pre153701.46651b82b87"`
- - channels(root): `"nixos-18.09beta621.c922e20b5d3"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/47885
