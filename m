@@ -1,42 +1,58 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Victor SENE" <Vskilet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nextcloud: fix sendmail path discovery
-Date: Thu, 04 Oct 2018 08:39:56 +0000
-Message-ID: <47859.patch.cc340439f867@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/nextcloud: add poolConfig option (#48094)
+Date: Thu, 04 Oct 2018 08:39:57 +0000
+Message-ID: <47859.patch.06c7170e2a50@nixpkgs.nixlore.dev>
 In-Reply-To: <47859@nixpkgs.nixlore.dev>
 References: <47859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47859/commits/cc340439f86735b6a4ac795d1916dfbb106b0999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47859/commits/06c7170e2a502c9c265201236bebb15625f2d4f2
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1fd6477b35579ae254999128843e28f848cedaaa)
+(cherry picked from commit 2dcd512e7431001c7c0b80db60f524e2893c7654)
 ---
- pkgs/servers/nextcloud/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ nixos/modules/services/web-apps/nextcloud.nix | 21 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index a0f848da250b..3b5e46cdb2a8 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, fetchpatch }:
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 44c3df1d057b..db4c8e1a3d85 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -114,6 +114,21 @@ in {
+       '';
+     };
  
- stdenv.mkDerivation rec {
-   name = "nextcloud-${version}";
-@@ -9,6 +9,12 @@ stdenv.mkDerivation rec {
-     sha256 = "14ymc6fr91735yyc2gqh7c89mbbwsgamhhysf6crp9kp27l83z5a";
-   };
- 
-+  patches = [ (fetchpatch {
-+    name = "Mailer-discover-sendmail-path-instead-of-hardcoding-.patch";
-+    url = https://github.com/nextcloud/server/pull/11404.patch;
-+    sha256 = "1h0cqnfwn735vqrm3yh9nh6a7h6srr9h29p13vywd6rqbcndqjjd";
-+  }) ];
++    poolConfig = mkOption {
++      type = types.lines;
++      default = ''
++        pm = dynamic
++        pm.max_children = 32
++        pm.start_servers = 2
++        pm.min_spare_servers = 2
++        pm.max_spare_servers = 4
++        pm.max_requests = 500
++      '';
++      description = ''
++        Options for nextcloud's PHP pool. See the documentation on <literal>php-fpm.conf</literal> for details on configuration directives.
++      '';
++    };
 +
-   installPhase = ''
-     mkdir -p $out/
-     cp -R . $out/
+     config = {
+       dbtype = mkOption {
+         type = types.enum [ "sqlite" "pgsql" "mysql" ];
+@@ -339,11 +354,7 @@ in {
+             listen.group = nginx
+             user = nextcloud
+             group = nginx
+-            pm = dynamic
+-            pm.max_children = 32
+-            pm.start_servers = 2
+-            pm.min_spare_servers = 2
+-            pm.max_spare_servers = 4
++            ${cfg.poolConfig}
+             env[NEXTCLOUD_CONFIG_DIR] = ${cfg.home}/config
+             env[PATH] = /run/wrappers/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin:/usr/bin:/bin
+             ${phpAdminValues}
