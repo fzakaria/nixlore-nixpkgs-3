@@ -1,25 +1,31 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Measure phase metrics in stdenv
-Date: Thu, 04 Oct 2018 02:58:17 +0000
-Message-ID: <45744.rc222524957@nixpkgs.nixlore.dev>
-In-Reply-To: <45744.rc213697635@nixpkgs.nixlore.dev>
-References: <45744@nixpkgs.nixlore.dev> <45744.rc213697635@nixpkgs.nixlore.dev>
+Date: Thu, 04 Oct 2018 03:18:18 +0000
+Message-ID: <45744.c426872258@nixpkgs.nixlore.dev>
+In-Reply-To: <45744@nixpkgs.nixlore.dev>
+References: <45744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45744#discussion_r222524957
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45744#issuecomment-426872258
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -1280,6 +1299,11 @@ genericBuild() {
->          if [ "$curPhase" = unpackPhase ]; then
->              cd "${sourceRoot:-.}"
->          fi
-> +        phase_end_time=$(date '+%s')
-> +        duration=$((phase_end_time - phase_start_time))
-> +        if [ -n "${enablePhaseMetrics:-}" ]; then
-> +            echo "time.$curPhase $duration" >> "$NIX_BUILD_TOP/metrics"
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45744&attempt_id=3d8e491e-0470-436c-93c8-0cf504813b80)
 
-I wanted it to be unique since both would show up in the metrics file, it might get confusing which one is the duration between two timestamps and which one is the performance metric `real` coming from the more detailed function.
+Attempted: stdenv
+
+Partial log (click to expand)
+```
+shrinking /nix/store/125sn8gi3d921cpbg0qbg98m8iz0rfjf-findutils-4.6.0/bin/xargs
+shrinking /nix/store/125sn8gi3d921cpbg0qbg98m8iz0rfjf-findutils-4.6.0/bin/find
+gzipping man pages under /nix/store/125sn8gi3d921cpbg0qbg98m8iz0rfjf-findutils-4.6.0/share/man/
+strip is /nix/store/8zbl35kgg8v7gircl3pvy9027vslll1q-bootstrap-tools/bin/strip
+stripping (with command strip and flags -S) in /nix/store/125sn8gi3d921cpbg0qbg98m8iz0rfjf-findutils-4.6.0/libexec  /nix/store/125sn8gi3d921cpbg0qbg98m8iz0rfjf-findutils-4.6.0/bin
+checking for references to /build in /nix/store/125sn8gi3d921cpbg0qbg98m8iz0rfjf-findutils-4.6.0...
+shrinking RPATHs of ELF executables and libraries in /nix/store/g3p3glf98bvc32pki5ng33a1ikr7jkkw-findutils-4.6.0-info
+strip is /nix/store/8zbl35kgg8v7gircl3pvy9027vslll1q-bootstrap-tools/bin/strip
+checking for references to /build in /nix/store/g3p3glf98bvc32pki5ng33a1ikr7jkkw-findutils-4.6.0-info...
+building '/nix/store/8py47597jwnjlxc360b3d8v0maqgj9a8-stdenv-linux.drv'...
+```
