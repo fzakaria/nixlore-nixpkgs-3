@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot-worker: 1.3.0 -> 1.4.0
-Date: Thu, 04 Oct 2018 06:36:17 +0000
-Message-ID: <47853.c426901672@nixpkgs.nixlore.dev>
-In-Reply-To: <47853@nixpkgs.nixlore.dev>
-References: <47853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] khard: fixup zsh autocompletion
+Date: Thu, 04 Oct 2018 06:38:22 +0000
+Message-ID: <47854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47853#issuecomment-426901672
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47854
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47853&attempt_id=92c61559-fdac-409e-a1cc-8204dc03469a)
-
-Attempted: buildbot-worker
-
-Partial log (click to expand)
+I introduced an error in https://github.com/NixOS/nixpkgs/pull/46515:
 ```
-===============================================================================
-[SKIPPED]
-not a win32 platform
-
-buildbot_worker.test.unit.test_runprocess.TestRunProcess.testPipeString
--------------------------------------------------------------------------------
-Ran 238 tests in 8.113s
-
-PASSED (skips=1, successes=237)
-/nix/store/v1bkigxsdfcm7jd38m1mi4kgg908xx07-buildbot-worker-1.4.0
+/build/khard-0.12.2
+install: target '/nix/store/f8awiqmsici77awywp64j3prr29ij9lk-python3.6-khard-0.12.2/share/zsh/site-functions/' is not a directory: No such file or directory
+note: keeping build directory '/tmp/nix-build-python3.6-khard-0.12.2.drv-0'
 ```
+`install -D` will create the folders until the last component excluded so I needed to add the filename for it to create the `site-functions/` folder.
+
+I had tested it and clearly remembers completion working. I must have messed up somewhere sorry for the inconvenience.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47854
+base-commit: 3f81cb1b278fc99932d46f6bc9b3ad8010fbfd36
