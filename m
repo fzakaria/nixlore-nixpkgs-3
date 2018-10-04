@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mkl: init at 2019.0.117
-Date: Thu, 04 Oct 2018 02:40:49 +0000
-Message-ID: <47182.c426866770@nixpkgs.nixlore.dev>
+Date: Thu, 04 Oct 2018 02:41:11 +0000
+Message-ID: <47182.c426866824@nixpkgs.nixlore.dev>
 In-Reply-To: <47182@nixpkgs.nixlore.dev>
 References: <47182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47182#issuecomment-426866770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47182#issuecomment-426866824
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47182&attempt_id=9304fb38-e61f-4a0d-b18a-850d2d198b3a)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47182&attempt_id=367912bf-f22d-4efa-8ee3-a188a22825fd)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: mkl
+The following builds were skipped because they don't evaluate on x86_64-linux: mkl
 
 Partial log (click to expand)
 ```
