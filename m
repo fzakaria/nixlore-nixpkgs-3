@@ -1,50 +1,42 @@
-From: "Ruben Maher" <ruben@maher.fyi>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nextcloud: 13.0.6 -> 14.0.1
-Date: Thu, 04 Oct 2018 08:39:55 +0000
-Message-ID: <47859.patch.ac5fc67d6a26@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nextcloud: fix sendmail path discovery
+Date: Thu, 04 Oct 2018 08:39:56 +0000
+Message-ID: <47859.patch.cc340439f867@nixpkgs.nixlore.dev>
 In-Reply-To: <47859@nixpkgs.nixlore.dev>
 References: <47859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47859/commits/ac5fc67d6a263ddb02a42e68a8aafeb76515d5bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47859/commits/cc340439f86735b6a4ac795d1916dfbb106b0999
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e5b3ea56e1040a4a10141fb822300f502b0a8ba8)
-
-Co-authored-by: Robin Gloster <mail@glob.in>
+(cherry picked from commit 1fd6477b35579ae254999128843e28f848cedaaa)
 ---
- pkgs/servers/nextcloud/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/nextcloud/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 3245666d8ec3..a0f848da250b 100644
+index a0f848da250b..3b5e46cdb2a8 100644
 --- a/pkgs/servers/nextcloud/default.nix
 +++ b/pkgs/servers/nextcloud/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl }:
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchurl, fetchpatch }:
  
  stdenv.mkDerivation rec {
--  name= "nextcloud-${version}";
--  version = "13.0.5";
-+  name = "nextcloud-${version}";
-+  version = "14.0.1";
- 
-   src = fetchurl {
-     url = "https://download.nextcloud.com/server/releases/${name}.tar.bz2";
--    sha256 = "1sl0kvn52m6p7rglwhgfb737y1897897hc5g2fcbg6i594ld6451";
-+    sha256 = "14ymc6fr91735yyc2gqh7c89mbbwsgamhhysf6crp9kp27l83z5a";
+   name = "nextcloud-${version}";
+@@ -9,6 +9,12 @@ stdenv.mkDerivation rec {
+     sha256 = "14ymc6fr91735yyc2gqh7c89mbbwsgamhhysf6crp9kp27l83z5a";
    };
  
++  patches = [ (fetchpatch {
++    name = "Mailer-discover-sendmail-path-instead-of-hardcoding-.patch";
++    url = https://github.com/nextcloud/server/pull/11404.patch;
++    sha256 = "1h0cqnfwn735vqrm3yh9nh6a7h6srr9h29p13vywd6rqbcndqjjd";
++  }) ];
++
    installPhase = ''
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "Sharing solution for files, calendars, contacts and more";
-     homepage = https://nextcloud.com;
--    maintainers = with stdenv.lib.maintainers; [ schneefux bachp ];
-+    maintainers = with stdenv.lib.maintainers; [ schneefux bachp globin fpletz ];
-     license = stdenv.lib.licenses.agpl3Plus;
-     platforms = with stdenv.lib.platforms; unix;
-   };
+     mkdir -p $out/
+     cp -R . $out/
