@@ -1,61 +1,31 @@
-From: "RCHG" <RCHG@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskell package hnetcdf problem to install
-Date: Thu, 04 Oct 2018 17:43:39 +0000
-Message-ID: <47876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport 18.09] nextcloud module: init
+Date: Thu, 04 Oct 2018 17:45:30 +0000
+Message-ID: <47859.c427108884@nixpkgs.nixlore.dev>
+In-Reply-To: <47859@nixpkgs.nixlore.dev>
+References: <47859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47876
-X-GitHub-Login: RCHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47859#issuecomment-427108884
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I am a beginner on nixos and haskell. To learn both, I have tried to install the haskell package hnetcdf in nixos (via configuration.nix) but also with:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47859&attempt_id=a36c2ae1-5c22-43f0-a650-efa4f7c1d64c)
 
-> nix-env -f "<nixpkgs>" -iA haskellPackages.hnetcdf
+Attempted: tests.nextcloud.basic, tests.nextcloud.with-mysql-and-memcached, tests.nextcloud.with-postgresql-and-redis
 
-and neither seems to work for me
-
-### Steps to reproduce
-
->  nix-env -f "<nixpkgs>" -iA haskellPackages.hnetcdf
+Partial log (click to expand)
 ```
-[...]
-Configuring hnetcdf-0.4.0.0...
-CallStack (from HasCallStack):
-  die', called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:948:20 in Cabal-2.0.1.0:Distribution.Simple.Configure
-  configureFinalizedPackage, called at libraries/Cabal/Cabal/Distribution/Simple/Configure.hs:470:12 in Cabal-2.0.1.0:Distribution.Simple.Configure
-  configure, called at libraries/Cabal/Cabal/Distribution/Simple.hs:570:20 in Cabal-2.0.1.0:Distribution.Simple
-  confHook, called at libraries/Cabal/Cabal/Distribution/Simple/UserHooks.hs:67:5 in Cabal-2.0.1.0:Distribution.Simple.UserHooks
-  configureAction, called at libraries/Cabal/Cabal/Distribution/Simple.hs:174:19 in Cabal-2.0.1.0:Distribution.Simple
-  defaultMainHelper, called at libraries/Cabal/Cabal/Distribution/Simple.hs:119:27 in Cabal-2.0.1.0:Distribution.Simple
-  defaultMain, called at Setup.hs:2:8 in main:Main
-Setup: Encountered missing dependencies:
-HUnit >=1.2.5.2 && <1.4,
-QuickCheck >=2.8.1 && <2.9,
-either ==4.4.*,
-errors >=2.0 && <2.2,
-vector >=0.10.9 && <0.12
-builder for '/nix/store/jsx2cpf07f8iilmbs88k86a5glxhzkhs-hnetcdf-0.4.0.0.drv' failed with exit code 1
-error: build of '/nix/store/jsx2cpf07f8iilmbs88k86a5glxhzkhs-hnetcdf-0.4.0.0.drv' failed
-
+nextcloud: exit status 0
+test script finished in 17.68s
+cleaning up
+killing client (pid 600)
+killing nextcloud (pid 612)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/i5vcw9fw54fzqkvy0j033838vfh6h8g3-vm-test-run-nextcloud-basic
+/nix/store/75nb9wvkv1dqv9v87z23131m9rfk8rcq-vm-test-run-nextcloud-with-mysql-and-memcached
+/nix/store/2vc4wfj1p6dik8cp5zq08ihxamln89p6-vm-test-run-nextcloud-with-postgresql-and-redis
 ```
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.69, NixOS, 18.03.133224.5f59ab7d4e0 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - channels(ramiro): `""`
- - channels(root): `"nixos-18.03"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/47876
