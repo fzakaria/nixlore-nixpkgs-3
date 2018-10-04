@@ -1,25 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud : added options to customize the listening address/port
+Subject: Re: [PATCH 0/3] [18.09] gollum, jekyll (security backports)
 Date: Thu, 04 Oct 2018 19:50:44 +0000
-Message-ID: <47868.rc222805107@nixpkgs.nixlore.dev>
-In-Reply-To: <47868.rc222787431@nixpkgs.nixlore.dev>
-References: <47868@nixpkgs.nixlore.dev> <47868.rc222787431@nixpkgs.nixlore.dev>
+Message-ID: <47884.merged.1538682644@nixpkgs.nixlore.dev>
+In-Reply-To: <47884@nixpkgs.nixlore.dev>
+References: <47884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47868#discussion_r222805107
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47884
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -70,7 +70,19 @@ in {
->        '';
->      };
->  
-> -    nginx.enable = mkEnableOption "nginx vhost management";
-> +    nginx = {
-> +      enable = mkEnableOption "nginx vhost management";
-> +      addr = mkOption {
-
-:+1: for documenting on how to extend this from the nginx module, instead of duplicating options.
+Merged into release-18.09 as cb08cb4333a8548576fe3dbc7a452136049d8569.
