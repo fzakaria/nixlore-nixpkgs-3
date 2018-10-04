@@ -1,19 +1,35 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/display-managers/startx: init
-Date: Thu, 04 Oct 2018 11:46:18 +0000
-Message-ID: <47773.c426988428@nixpkgs.nixlore.dev>
-In-Reply-To: <47773@nixpkgs.nixlore.dev>
-References: <47773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers.matchbox: init at 0.2.2
+Date: Thu, 04 Oct 2018 11:57:18 +0000
+Message-ID: <47863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47773#issuecomment-426988428
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47863
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, thanks! I still think we need to merge #46396, though, `lightdm + xmonad` are still broken for me.
+###### Motivation for this change
+This adds the [terraform-provider-matchbox](https://github.com/coreos/terraform-provider-matchbox)
 
-Will reusing `.xsession` script just work, can I just put `exec .xsession` in `.xinitrc`?
+###### Things done
 
-Why `displayManager.lightdm.enable = lib.mkForce false;`?
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @zimbatm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47863
+base-commit: b9e7935eff113ee3ba75310a78a7cea2a39b8aba
