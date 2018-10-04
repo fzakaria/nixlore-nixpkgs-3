@@ -1,15 +1,15 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matomo: 3.5.1 -> 3.6.0
-Date: Wed, 03 Oct 2018 09:15:43 +0000
-Message-ID: <46242.c426566716@nixpkgs.nixlore.dev>
-In-Reply-To: <46242@nixpkgs.nixlore.dev>
-References: <46242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix making the partition bootable instructions
+Date: Thu, 04 Oct 2018 17:33:26 +0000
+Message-ID: <46309.c427105036@nixpkgs.nixlore.dev>
+In-Reply-To: <46309@nixpkgs.nixlore.dev>
+References: <46309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46242#issuecomment-426566716
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46309#issuecomment-427105036
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xeji thank you! :beers:
+Hi! Closing this issue since the partitioning instructions are now re-written for 18.09. (See #47697)
