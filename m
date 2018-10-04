@@ -1,27 +1,31 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Manual: reviews partitioning steps
-Date: Thu, 04 Oct 2018 02:10:39 +0000
-Message-ID: <47697.rc222519919@nixpkgs.nixlore.dev>
-In-Reply-To: <47697.rc222512289@nixpkgs.nixlore.dev>
-References: <47697@nixpkgs.nixlore.dev> <47697.rc222512289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrow-cpp: 0.9.0 -> 0.10.0
+Date: Thu, 04 Oct 2018 02:12:07 +0000
+Message-ID: <47832.c426862282@nixpkgs.nixlore.dev>
+In-Reply-To: <47832@nixpkgs.nixlore.dev>
+References: <47832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47697#discussion_r222519919
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47832#issuecomment-426862282
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
-> @@ -4,119 +4,213 @@
-> [...]
-> +<screen language="commands"># parted /dev/sda -- mklabel msdos</screen>
-> +      </para>
-> +     </listitem>
-> +     <listitem>
-> +      <para>
-> +       Add a <emphasis>swap</emphasis> partition. The size required will vary
-> +       according to needs, here a 8GiB one is created.
-> +<screen language="commands"># parted /dev/sda -- mkpart primary linux-swap 1M 8GiB</screen>
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47832&attempt_id=91dda5bb-3f2b-4aee-914b-11c9c1a37307)
 
-Yes, this since their white-space matters, they are cattywampus across the manual. Though the initial tag could be left indented, `make format` changes that.
+Attempted: arrow-cpp
+
+Partial log (click to expand)
+```
+-- Installing: /nix/store/wycy9msx7v14lfmmbn7s2vkar58230b0-arrow-cpp-0.10.0/lib/pkgconfig/arrow-python.pc
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/wycy9msx7v14lfmmbn7s2vkar58230b0-arrow-cpp-0.10.0
+shrinking /nix/store/wycy9msx7v14lfmmbn7s2vkar58230b0-arrow-cpp-0.10.0/lib/libarrow.so.10.0.0
+shrinking /nix/store/wycy9msx7v14lfmmbn7s2vkar58230b0-arrow-cpp-0.10.0/lib/libarrow_python.so.10.0.0
+strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wycy9msx7v14lfmmbn7s2vkar58230b0-arrow-cpp-0.10.0/lib
+patching script interpreter paths in /nix/store/wycy9msx7v14lfmmbn7s2vkar58230b0-arrow-cpp-0.10.0
+checking for references to /build in /nix/store/wycy9msx7v14lfmmbn7s2vkar58230b0-arrow-cpp-0.10.0...
+/nix/store/wycy9msx7v14lfmmbn7s2vkar58230b0-arrow-cpp-0.10.0
+```
