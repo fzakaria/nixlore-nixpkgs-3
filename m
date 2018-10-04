@@ -1,27 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "alexherbo2" <alexherbo2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsp-plugins: init at 1.1.4
-Date: Thu, 04 Oct 2018 21:45:29 +0000
-Message-ID: <47694.rc222837280@nixpkgs.nixlore.dev>
-In-Reply-To: <47694.rc222166473@nixpkgs.nixlore.dev>
-References: <47694@nixpkgs.nixlore.dev> <47694.rc222166473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] GRV: Fix typos in description
+Date: Thu, 04 Oct 2018 21:53:51 +0000
+Message-ID: <47888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47694#discussion_r222837280
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47888
+X-GitHub-Login: alexherbo2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/lsp-plugins/default.nix b/pkgs/applications/audio/lsp-plugins/default.nix
-> @@ -0,0 +1,144 @@
-> [...]
-> +  patchPhase = ''
-> +    substituteInPlace Makefile --replace "/usr/lib" "$out/lib"
-> +    substituteInPlace ./include/container/jack/main.h --replace "/usr/lib" "$out/lib"
-> +    substituteInPlace ./include/container/vst/main.h --replace "/usr/lib" "$out/lib"
-> +  '';
-> +
-> +  buildPhase = "make all && make release";
-> +
-
-OK, it's fixed now!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47888
+base-commit: 11068c62a57d0df70205c7d94c88e0f13f166467
