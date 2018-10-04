@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bzflag: 2.4.14 -> 2.4.16
-Date: Thu, 04 Oct 2018 06:26:36 +0000
-Message-ID: <47852.c426899833@nixpkgs.nixlore.dev>
-In-Reply-To: <47852@nixpkgs.nixlore.dev>
-References: <47852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick7: 7.0.8-6 -> 7.0.8-12
+Date: Thu, 04 Oct 2018 06:30:06 +0000
+Message-ID: <47851.c426900475@nixpkgs.nixlore.dev>
+In-Reply-To: <47851@nixpkgs.nixlore.dev>
+References: <47851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47852#issuecomment-426899833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47851#issuecomment-426900475
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47852&attempt_id=03b86c41-bd29-4701-abf5-e0c0363e8521)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47851&attempt_id=b26b08c6-ab47-45bf-b341-56d25fda442d)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: bzflag
+Attempted: imagemagick7
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+stripping (with command strip and flags -S) in /nix/store/4xsnm503ljc3i9kvbh6hlwfsnq4i6w0z-imagemagick-7.0.8-12-dev/lib  /nix/store/4xsnm503ljc3i9kvbh6hlwfsnq4i6w0z-imagemagick-7.0.8-12-dev/bin
+patching script interpreter paths in /nix/store/4xsnm503ljc3i9kvbh6hlwfsnq4i6w0z-imagemagick-7.0.8-12-dev
+/nix/store/4xsnm503ljc3i9kvbh6hlwfsnq4i6w0z-imagemagick-7.0.8-12-dev/bin/Magick++-config: interpreter directive changed from "/bin/sh" to "/nix/store/nii7pk6pv4x4as7vsxbvwyzjn67vax6r-bash-4.4-p23/bin/sh"
+/nix/store/4xsnm503ljc3i9kvbh6hlwfsnq4i6w0z-imagemagick-7.0.8-12-dev/bin/MagickWand-config: interpreter directive changed from "/bin/sh" to "/nix/store/nii7pk6pv4x4as7vsxbvwyzjn67vax6r-bash-4.4-p23/bin/sh"
+/nix/store/4xsnm503ljc3i9kvbh6hlwfsnq4i6w0z-imagemagick-7.0.8-12-dev/bin/MagickCore-config: interpreter directive changed from "/bin/sh" to "/nix/store/nii7pk6pv4x4as7vsxbvwyzjn67vax6r-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/4xsnm503ljc3i9kvbh6hlwfsnq4i6w0z-imagemagick-7.0.8-12-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/v686qqacqx2skb8g4iygaqrlkn2qn7l2-imagemagick-7.0.8-12-doc
+strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/v686qqacqx2skb8g4iygaqrlkn2qn7l2-imagemagick-7.0.8-12-doc
+checking for references to /build in /nix/store/v686qqacqx2skb8g4iygaqrlkn2qn7l2-imagemagick-7.0.8-12-doc...
 ```
