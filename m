@@ -1,15 +1,31 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] terraform: update all providers and move nixos provider under terraform.withPlugins
-Date: Thu, 04 Oct 2018 09:44:58 +0000
-Message-ID: <47407.c426954350@nixpkgs.nixlore.dev>
-In-Reply-To: <47407@nixpkgs.nixlore.dev>
-References: <47407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mkl: init at 2019.0.117
+Date: Thu, 04 Oct 2018 13:33:11 +0000
+Message-ID: <47182.c427020121@nixpkgs.nixlore.dev>
+In-Reply-To: <47182@nixpkgs.nixlore.dev>
+References: <47182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47407#issuecomment-426954350
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47182#issuecomment-427020121
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ported to 18.09 with `git cherry-pick -x -m 1 5547a8b`
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47182&attempt_id=a1482c2e-037e-443d-84a0-e8731dbe77e0)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: mkl
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
