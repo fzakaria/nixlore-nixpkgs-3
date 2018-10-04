@@ -1,19 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lldb broken on macOS
-Date: Thu, 04 Oct 2018 20:23:25 +0000
-Message-ID: <47886.c427156553@nixpkgs.nixlore.dev>
-In-Reply-To: <47886@nixpkgs.nixlore.dev>
-References: <47886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] khard: fixup zsh autocompletion
+Date: Thu, 04 Oct 2018 20:23:50 +0000
+Message-ID: <47854.c427156697@nixpkgs.nixlore.dev>
+In-Reply-To: <47854@nixpkgs.nixlore.dev>
+References: <47854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47886#issuecomment-427156553
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47854#issuecomment-427156697
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very weird... It must have come in from a recent update. You can find libLLDB in the lldb derivation:
+Ran into the same issue, awesome that it is already reported (and fixed)!
 
-```
-/nix/store/x786h56j2x0nzp95nx8jf55f2iai8jh0-lldb-5.0.2/lib/liblldb.5.0.2.dylib
-```
+:heart:
