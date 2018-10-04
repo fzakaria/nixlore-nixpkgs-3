@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages_latest.ocaml: 4.07.0 -> 4.07.1
-Date: Thu, 04 Oct 2018 17:46:22 +0000
-Message-ID: <47875.c427109139@nixpkgs.nixlore.dev>
-In-Reply-To: <47875@nixpkgs.nixlore.dev>
-References: <47875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform: add plugins tests
+Date: Thu, 04 Oct 2018 17:48:08 +0000
+Message-ID: <47861.rc222766859@nixpkgs.nixlore.dev>
+In-Reply-To: <47861.patch.bd0c87fd2b2a@nixpkgs.nixlore.dev>
+References: <47861@nixpkgs.nixlore.dev> <47861.patch.bd0c87fd2b2a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47875#issuecomment-427109139
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47861#discussion_r222766859
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47875&attempt_id=71f0c355-a77e-4498-b7ea-a1214b7a898b)
+> diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+> @@ -118,4 +120,23 @@ in rec {
+>    });
+>  
+>    terraform_0_11-full = terraform_0_11.withPlugins lib.attrValues;
+> +
+> +  # Tests that the plugins are being used. Terraform looks at the specific
+> +  # file pattern and if the plugin is not found it will try to download it
+> +  # from the Internet. With sandboxing enable this test will fail if that is
+> +  # the case.
 
-Attempted: ocamlPackages_latest.merlin
+```
+export HTTP_PROXY=http://127.0.0.1:0 HTTPS_PROXY=https://127.0.0.1:0
+```
 
-Partial log (click to expand)
-```
-File "src/ocaml/typer/typing/typecore.ml", line 3308, characters 10-22:
-Error: The constructor Ignored_bool expects 1 argument(s),
-       but is applied here to 0 argument(s)
-make[2]: *** [OCamlMakefile:1079: src/ocaml/typer/typing/typecore.cmx] Error 2
-make[2]: Leaving directory '/private/tmp/nix-build-merlin-3.1.0.drv-0/source'
-make[1]: *** [OCamlMakefile:780: native-code] Error 2
-make[1]: Leaving directory '/private/tmp/nix-build-merlin-3.1.0.drv-0/source'
-make: *** [Makefile:59: ocamlmerlin-server] Error 2
-builder for '/nix/store/kw7pp449666hrr40bzj4hkwpbkzsg85d-merlin-3.1.0.drv' failed with exit code 2
-error: build of '/nix/store/kw7pp449666hrr40bzj4hkwpbkzsg85d-merlin-3.1.0.drv' failed
-```
+might also make it work without relying on the sandbox.
+But maybe the current solution is already good enough.
