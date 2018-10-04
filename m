@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "roconnor" <roconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos on hyperv: load proper modules and make installer use the module
-Date: Thu, 04 Oct 2018 22:13:13 +0000
-Message-ID: <47699.merged.1538691193@nixpkgs.nixlore.dev>
-In-Reply-To: <47699@nixpkgs.nixlore.dev>
-References: <47699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bitcoin: 0.16.3 -> 0.17.0
+Date: Thu, 04 Oct 2018 22:22:21 +0000
+Message-ID: <47855.c427188712@nixpkgs.nixlore.dev>
+In-Reply-To: <47855@nixpkgs.nixlore.dev>
+References: <47855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47699
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47855#issuecomment-427188712
+X-GitHub-Login: roconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as 9ffdaa1f191a33893688b8206f18d60e99169a3c.
+@dtzWill Cool.  Do you think I should remove `doCheck` as a parameter and just set `doCheck = true`?
