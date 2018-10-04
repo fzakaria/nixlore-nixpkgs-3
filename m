@@ -1,29 +1,25 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsp-plugins: init at 1.1.4
-Date: Thu, 04 Oct 2018 02:05:27 +0000
-Message-ID: <47694.rc222519356@nixpkgs.nixlore.dev>
-In-Reply-To: <47694.rc222166473@nixpkgs.nixlore.dev>
-References: <47694@nixpkgs.nixlore.dev> <47694.rc222166473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs: Start documenting library functions in XML
+Date: Thu, 04 Oct 2018 02:06:37 +0000
+Message-ID: <47837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47694#discussion_r222519356
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47837
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/lsp-plugins/default.nix b/pkgs/applications/audio/lsp-plugins/default.nix
-> @@ -0,0 +1,144 @@
-> [...]
-> +  patchPhase = ''
-> +    substituteInPlace Makefile --replace "/usr/lib" "$out/lib"
-> +    substituteInPlace ./include/container/jack/main.h --replace "/usr/lib" "$out/lib"
-> +    substituteInPlace ./include/container/vst/main.h --replace "/usr/lib" "$out/lib"
-> +  '';
-> +
-> +  buildPhase = "make all && make release";
-> +
+Covers assert functions and about half of the attrsets functions.
 
-I have it building tests now, but it looks like these tests are meant to be [ran manually](https://github.com/sadko4u/lsp-plugins/blob/master/README.txt#L235).
+Some internal consistency around IDs could be improved.
 
-Shall I remove the tests all-together, or run them somehow?
+I considered trying to just get them all done first and then PR, but I'm thinking it would be better to get some merged and released now, and then over time we can add more. For example, I could document one function each morning.
+
+Demo: http://gsc.io/nixpkgs-docs/html/#sec-functions-library
+
+Obviously I'd like to backport this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47837
+base-commit: a00b7de165ddcd017afae9f6ce90b2312e4d89f0
