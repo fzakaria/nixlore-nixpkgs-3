@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aubio: 0.4.6 -> 0.4.7
-Date: Thu, 04 Oct 2018 05:00:41 +0000
-Message-ID: <47844.c426885919@nixpkgs.nixlore.dev>
-In-Reply-To: <47844@nixpkgs.nixlore.dev>
-References: <47844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bowtie2: 2.3.4.2 -> 2.3.4.3
+Date: Thu, 04 Oct 2018 05:02:58 +0000
+Message-ID: <47845.c426886266@nixpkgs.nixlore.dev>
+In-Reply-To: <47845@nixpkgs.nixlore.dev>
+References: <47845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47844#issuecomment-426885919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47845#issuecomment-426886266
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47844&attempt_id=dcf6dda5-8ace-4d78-afee-be30af6346df)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47845&attempt_id=1695d142-2f64-4d6a-8dbd-4e62149d7237)
 
-Attempted: aubio
+The following builds were skipped because they don't evaluate on aarch64-linux: bowtie2
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/acy1g3kig2dqan70y5jnmqm6mlca8jry-aubio-0.4.7/bin/aubioquiet
-shrinking /nix/store/acy1g3kig2dqan70y5jnmqm6mlca8jry-aubio-0.4.7/bin/aubiopitch
-shrinking /nix/store/acy1g3kig2dqan70y5jnmqm6mlca8jry-aubio-0.4.7/bin/aubiomfcc
-shrinking /nix/store/acy1g3kig2dqan70y5jnmqm6mlca8jry-aubio-0.4.7/bin/aubionotes
-shrinking /nix/store/acy1g3kig2dqan70y5jnmqm6mlca8jry-aubio-0.4.7/bin/aubioonset
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/acy1g3kig2dqan70y5jnmqm6mlca8jry-aubio-0.4.7/lib  /nix/store/acy1g3kig2dqan70y5jnmqm6mlca8jry-aubio-0.4.7/bin
-patching script interpreter paths in /nix/store/acy1g3kig2dqan70y5jnmqm6mlca8jry-aubio-0.4.7
-checking for references to /build in /nix/store/acy1g3kig2dqan70y5jnmqm6mlca8jry-aubio-0.4.7...
-/nix/store/acy1g3kig2dqan70y5jnmqm6mlca8jry-aubio-0.4.7
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
