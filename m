@@ -1,35 +1,31 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/83] tree-wide: /var/run -> /run [WIP]
-Date: Thu, 04 Oct 2018 07:16:09 +0000
-Message-ID: <47856@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/83] tree-wide: /var/run -> /run
+Date: Thu, 04 Oct 2018 07:16:10 +0000
+Message-ID: <47856.patch.cfd34b9723f4@nixpkgs.nixlore.dev>
+In-Reply-To: <47856@nixpkgs.nixlore.dev>
+References: <47856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47856/commits/cfd34b9723f4178ca59f1e82d9c0b9883bb44295
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-```/var/run/``` is deprecated in favour of ```/run```.
-
-Further to #47775
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/misc/locate.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47856
-base-commit: 06956fa9daa472ed112cf61ae77e40e8296a7104
+diff --git a/nixos/modules/misc/locate.nix b/nixos/modules/misc/locate.nix
+index 449149e4bb65..ef3e58b45a3c 100644
+--- a/nixos/modules/misc/locate.nix
++++ b/nixos/modules/misc/locate.nix
+@@ -76,7 +76,7 @@ in {
+ 
+     prunePaths = mkOption {
+       type = listOf path;
+-      default = ["/tmp" "/var/tmp" "/var/cache" "/var/lock" "/var/run" "/var/spool" "/nix/store"];
++      default = ["/tmp" "/var/tmp" "/var/cache" "/var/lock" "/run" "/var/spool" "/nix/store"];
+       description = ''
+         Which paths to exclude from indexing
+       '';
