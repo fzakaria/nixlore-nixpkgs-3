@@ -1,31 +1,33 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/83] tree-wide: /var/run -> /run
-Date: Thu, 04 Oct 2018 07:16:32 +0000
-Message-ID: <47856.patch.f638804f92e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/83] tree-wide: /var/run -> /run
+Date: Thu, 04 Oct 2018 07:16:33 +0000
+Message-ID: <47856.patch.7dcd7adcfc97@nixpkgs.nixlore.dev>
 In-Reply-To: <47856@nixpkgs.nixlore.dev>
 References: <47856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47856/commits/f638804f92e93648bcc7194595525e46dffcc7ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47856/commits/7dcd7adcfc974cffe0c3c604250c8a92cd03aee8
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/monitoring/nagios.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../services/monitoring/prometheus/exporters/dovecot.nix      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/nagios.nix b/nixos/modules/services/monitoring/nagios.nix
-index 3e1d727b416e..280d9520634e 100644
---- a/nixos/modules/services/monitoring/nagios.nix
-+++ b/nixos/modules/services/monitoring/nagios.nix
-@@ -22,7 +22,7 @@ let
-       status_file=${nagiosState}/status.dat
-       object_cache_file=${nagiosState}/objects.cache
-       temp_file=${nagiosState}/nagios.tmp
--      lock_file=/var/run/nagios.lock # Not used I think.
-+      lock_file=/run/nagios.lock # Not used I think.
-       state_retention_file=${nagiosState}/retention.dat
-       query_socket=${nagiosState}/nagios.qh
-       check_result_path=${nagiosState}
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/dovecot.nix b/nixos/modules/services/monitoring/prometheus/exporters/dovecot.nix
+index 4ca6d4e5f8b6..9d03ce548e58 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/dovecot.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/dovecot.nix
+@@ -17,8 +17,8 @@ in
+     };
+     socketPath = mkOption {
+       type = types.path;
+-      default = "/var/run/dovecot/stats";
+-      example = "/var/run/dovecot2/stats";
++      default = "/run/dovecot/stats";
++      example = "/run/dovecot2/stats";
+       description = ''
+         Path under which the stats socket is placed.
+         The user/group under which the exporter runs,
