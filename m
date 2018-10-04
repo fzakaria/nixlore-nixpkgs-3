@@ -1,22 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-cpp: 0.9.0 -> 0.10.0
-Date: Thu, 04 Oct 2018 01:57:52 +0000
-Message-ID: <47832.c426860168@nixpkgs.nixlore.dev>
-In-Reply-To: <47832@nixpkgs.nixlore.dev>
-References: <47832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Manual: reviews partitioning steps
+Date: Thu, 04 Oct 2018 01:58:48 +0000
+Message-ID: <47697.rc222518630@nixpkgs.nixlore.dev>
+In-Reply-To: <47697.rc222513156@nixpkgs.nixlore.dev>
+References: <47697@nixpkgs.nixlore.dev> <47697.rc222513156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47832#issuecomment-426860168
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47697#discussion_r222518630
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47832&attempt_id=bcf1450e-27a3-425a-9d90-6d36a70d1f62)
+> diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
+> @@ -4,119 +4,213 @@
+> [...]
+> -  <listitem>
+> +  </section>
+> + </section>
+> + <section xml:id="sec-installation-partitioning">
+> +  <title>Partitioning and formatting</title>
+> +
+> +  <para>
+> +   The NixOS installer doesn’t do any partitioning or formatting yet, so you
 
-Attempted: arrow-cpp
+![image](https://user-images.githubusercontent.com/132835/46448947-798a7780-c757-11e8-98cf-7afeef436a45.png)
 
-Partial log (click to expand)
-```
-/nix/store/i0cg7wi8bakvxnv1ll25y4gxlcsfbr2q-arrow-cpp-0.10.0
-```
+Though yes, I agree.
