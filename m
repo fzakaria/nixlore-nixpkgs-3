@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suspend to RAM gone in 18.09?
-Date: Thu, 04 Oct 2018 07:06:19 +0000
-Message-ID: <47760.c426908382@nixpkgs.nixlore.dev>
-In-Reply-To: <47760@nixpkgs.nixlore.dev>
-References: <47760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxterminal: 0.3.1 -> 0.3.2
+Date: Thu, 04 Oct 2018 07:13:12 +0000
+Message-ID: <47766.c426909978@nixpkgs.nixlore.dev>
+In-Reply-To: <47766@nixpkgs.nixlore.dev>
+References: <47766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47760#issuecomment-426908382
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47766#issuecomment-426909978
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, that works fine on unstable.
+same here.
