@@ -1,20 +1,15 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resolvconf.conf: Remove forced NSCD service restart
-Date: Thu, 04 Oct 2018 01:30:07 +0000
-Message-ID: <42569.c426856066@nixpkgs.nixlore.dev>
-In-Reply-To: <42569@nixpkgs.nixlore.dev>
-References: <42569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xserver: Implement configuration of NVIDIA Optimus via PRIME
+Date: Thu, 04 Oct 2018 03:56:38 +0000
+Message-ID: <42846.c426877160@nixpkgs.nixlore.dev>
+In-Reply-To: <42846@nixpkgs.nixlore.dev>
+References: <42846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42569#issuecomment-426856066
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42846#issuecomment-426877160
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While making that commit, I also noticed that https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/system/nscd.nix#L61 seems to be trying to cause `nscd` to restart when `/etc/hosts` (and a few others) changes.  But the unit file ends up with paths into the store, which of course will never change, so it has no effect:
-
-```
-$ systemctl cat nscd | grep -i restart-trigger
-X-Restart-Triggers=/nix/store/lx2s0ama9994yiv1430yizk7s9fn5k4a-etc-hosts /nix/store/8danxnnq8h86csp8f7fflzllxwpp4a6h-etc-nsswitch.conf /nix/store/x1sg9m5hmy59jb1njgaaj2qqmggcvjwm-etc-nscd.conf
-```
+I definitely agree this has been in the works a little too long. However, at some point we need to resolve the conflict between the naming schemes of all the nvidia stuff. That's been my main hesitancy so far. We can look into backporting this to 18.09 once that has been resolved. Besides naming though it looks to be a good addition.
