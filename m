@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Wine update
-Date: Thu, 04 Oct 2018 19:46:31 +0000
-Message-ID: <47879.c427146132@nixpkgs.nixlore.dev>
+Date: Thu, 04 Oct 2018 19:46:47 +0000
+Message-ID: <47879.c427146197@nixpkgs.nixlore.dev>
 In-Reply-To: <47879@nixpkgs.nixlore.dev>
 References: <47879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47879#issuecomment-427146132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47879#issuecomment-427146197
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47879&attempt_id=efe362a2-a910-4038-8db2-a32b39234007)
+Unexpected error: command failed with exit code 1 on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47879&attempt_id=fe841e91-6c92-4a7a-a32d-6365b5552020)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: wine, wineUnstable
+Attempted: wine, wineUnstable
 
 Partial log (click to expand)
 ```
-while evaluating 'removeRecurseForDerivations' at /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/aliases.nix:8:33, called from /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/aliases.nix:28:31:
-while evaluating 'checkInPkgs' at /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/aliases.nix:22:20, called from /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/aliases.nix:29:32:
-while evaluating the attribute 'unstable' at /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/all-packages.nix:22286:49:
-while evaluating the attribute 'unstable' at /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/wine-packages.nix:48:3:
-while evaluating 'callPackageWith' at /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix:108:35, called from /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/wine-packages.nix:4:13:
-while evaluating 'makeOverridable' at /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix:67:24, called from /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix:112:8:
-while evaluating anonymous function at /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/misc/emulators/wine/default.nix:9:1, called from /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/lib/customisation.nix:69:12:
-while evaluating 'wine-build' at /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/misc/emulators/wine/default.nix:47:25, called from /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/misc/emulators/wine/default.nix:66:3:
-assertion failed at /private/var/lib/ofborg/builds/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndnd/pkgs/top-level/stage.nix:150:21
-
+copying path '/nix/store/k4bz89zrgcdpc8h1xh9garkvn9m698di-gcc-wrapper-7.3.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/h7635d7khjmv8gv9v69mjpk8y1kcn8q1-stdenv-linux' from 'https://cache.nixos.org'...
+copying path '/nix/store/4jgcnkwh32jj8kp828wd2hs6syspy8ml-mesa-noglu-18.2.1-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/47q4d6w68cplj9i5211c1mcg67f7qnjv-mesa-noglu-18.2.1-osmesa' from 'https://cache.nixos.org'...
+copying path '/nix/store/jjjzgmbyq5an52whpn0ag4fhpxjc3nmz-libGL-1.0.0-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/phkjk0cd45qr9gw4429l1zqgpsgss0yn-cairo-1.15.12-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/778r56ixch5na0f92nw2amhdjq5fa162-glu-9.0.0-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/01bmv650qr0vbd8gsc893v4ijnlz5pn7-libGLU-combined' from 'https://cache.nixos.org'...
+copying path '/nix/store/7cqywgbakw7g2ckfmhyw0m36acjfaqni-wine-3.0.2' from 'https://cache.nixos.org'...
+error: a 'i686-linux' is required to build '/nix/store/6jqbd9702wv76xicp63ms4mz50m782cr-wine-3.17.drv', but I am a 'aarch64-linux'
 ```
