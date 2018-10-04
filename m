@@ -1,41 +1,32 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ldconfig misbehaviour in stackage nightly
-Date: Thu, 04 Oct 2018 13:07:33 +0000
-Message-ID: <47865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] taskell: init at 1.3.2
+Date: Thu, 04 Oct 2018 13:07:49 +0000
+Message-ID: <47866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47865
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47866
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+@Profpatsch please ACK this, as you're in the git trailers.
 
-When building a Haskell stack project with stackage `nightly-2018-10-03`, it runs into #35387.
+###### Things done
 
-### Steps to reproduce
-
-Clone any Haskell project with a working `.cabal` file.
-```
-$ git clone git@github.com:ivanperez-keera/dunai.git
-$ cd dunai/
-```
-Build it:
-```
-$ stack build --resolver nightly-2018-10-03 --haddock --test --bench --no-run-benchmarks
-```
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.69, NixOS, 19.03pre153158.7df10f388da (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.2`
- - channels(turion): `""`
- - channels(root): `"nixos-19.03pre153158.7df10f388da"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/47865
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47866
+base-commit: 914c341c6f2a35b03976042a50bea650e54d9e97
