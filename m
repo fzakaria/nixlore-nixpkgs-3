@@ -1,34 +1,53 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uutils-coreutils: 2018-02-09 -> 2018-09-30
-Date: Fri, 05 Oct 2018 08:32:30 +0000
-Message-ID: <47908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uutils-coreutils: 2018-02-09 -> 2018-09-30
+Date: Fri, 05 Oct 2018 08:32:31 +0000
+Message-ID: <47908.patch.1e02a2c063d4@nixpkgs.nixlore.dev>
+In-Reply-To: <47908@nixpkgs.nixlore.dev>
+References: <47908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47908/commits/1e02a2c063d4ed594f0e6001b3f46c36720c6c75
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/uutils-coreutils/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-cc @Ma27
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47908
-base-commit: 8c0d32f8e77119bad1fe42bc51de6adc888b4b00
+diff --git a/pkgs/tools/misc/uutils-coreutils/default.nix b/pkgs/tools/misc/uutils-coreutils/default.nix
+index 411e0324457a..70f304134d90 100644
+--- a/pkgs/tools/misc/uutils-coreutils/default.nix
++++ b/pkgs/tools/misc/uutils-coreutils/default.nix
+@@ -1,18 +1,18 @@
+ { stdenv, fetchFromGitHub, rustPlatform, cargo, cmake, sphinx, lib, prefix ? "uutils-" }:
+ 
+ rustPlatform.buildRustPackage {
+-  name = "uutils-coreutils-2018-02-09";
++  name = "uutils-coreutils-2018-09-30";
+   src = fetchFromGitHub {
+     owner = "uutils";
+     repo = "coreutils";
+-    rev = "f333ab26b03294a32a10c1c203a03c6b5cf8a89a";
+-    sha256 = "0nkggs5nqvc1mxzzgcsqm1ahchh4ll11xh0xqmcljrr5yg1rhhzf";
++    rev = "a161b7e803aef08455ae0547dccd9210e38a4574";
++    sha256 = "19j40cma7rz6yf5j6nyid8qslbcmrnxdk6by53hflal2qx3g555z";
+   };
+ 
+   # too many impure/platform-dependent tests
+   doCheck = false;
+ 
+-  cargoSha256 = "0qv2wz1bxhm5xhzbic7cqmn8jj8fyap0s18ylia4fbwpmv89nkc5";
++  cargoSha256 = "1a9k7i4829plkxgsflmpji3mrw2i1vln6jsnhxmkl14h554yi5j4";
+ 
+   makeFlags =
+     [ "CARGO=${cargo}/bin/cargo" "PREFIX=$(out)" "PROFILE=release" "INSTALLDIR_MAN=$(out)/share/man/man1" ]
+@@ -34,6 +34,6 @@ rustPlatform.buildRustPackage {
+     homepage = https://github.com/uutils/coreutils;
+     maintainers = with maintainers; [ ma27 ];
+     license = licenses.mit;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
