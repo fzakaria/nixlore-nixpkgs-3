@@ -1,35 +1,44 @@
-From: "qolii" <qolii@users.noreply.github.com>
+From: "qoli" <qoli@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-hardkernel: 4.14.69-148 -> 4.14.73-149
-Date: Fri, 05 Oct 2018 01:49:44 +0000
-Message-ID: <47896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-hardkernel: 4.14.69-148 -> 4.14.73-149
+Date: Fri, 05 Oct 2018 01:49:45 +0000
+Message-ID: <47896.patch.678ca44c67f0@nixpkgs.nixlore.dev>
+In-Reply-To: <47896@nixpkgs.nixlore.dev>
+References: <47896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47896/commits/678ca44c67f0e50066d355ccf77826d28cdf2c47
 X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Routine update to match vendor upstream.
-
-This is running on my Odroid HC1 now, no issues so far.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47896
-base-commit: 8a4a732e997201bc02d4b5b16756e81b83df797e
+diff --git a/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix b/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
+index 0afb92d705c6..fc9cb2f238b2 100644
+--- a/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
+@@ -1,10 +1,10 @@
+ { stdenv, buildPackages, fetchFromGitHub, perl, buildLinux, libelf, utillinux, ... } @ args:
+ 
+ buildLinux (args // rec {
+-  version = "4.14.69-148";
++  version = "4.14.73-149";
+ 
+   # modDirVersion needs to be x.y.z.
+-  modDirVersion = "4.14.69";
++  modDirVersion = "4.14.73";
+ 
+   # branchVersion needs to be x.y.
+   extraMeta.branch = "4.14";
+@@ -13,7 +13,7 @@ buildLinux (args // rec {
+     owner = "hardkernel";
+     repo = "linux";
+     rev = version;
+-    sha256 = "1grsmb7lnxnkva03nh8ny4zizvrxjim5kf5ssqkcbfz5mx1fqni0";
++    sha256 = "1zc5py6v3xyvy6dwghnqb7nsn9l1aib3d96i5bqy9dd56vyiy5m2";
+   };
+ 
+   defconfig = "odroidxu4_defconfig";
