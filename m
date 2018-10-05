@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: fix icc profile validation
-Date: Fri, 05 Oct 2018 06:48:10 +0000
-Message-ID: <47903.c427263360@nixpkgs.nixlore.dev>
-In-Reply-To: <47903@nixpkgs.nixlore.dev>
-References: <47903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envsubst: init at 1.1.0
+Date: Fri, 05 Oct 2018 06:54:53 +0000
+Message-ID: <47693.c427264627@nixpkgs.nixlore.dev>
+In-Reply-To: <47693@nixpkgs.nixlore.dev>
+References: <47693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47903#issuecomment-427263360
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47693#issuecomment-427264627
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @vcunat @samueldr
+@GrahamcOfBorg build envsubst
