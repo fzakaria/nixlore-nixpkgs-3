@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault: 0.11.1 -> 0.11.2
-Date: Fri, 05 Oct 2018 21:55:18 +0000
-Message-ID: <47933.c427509410@nixpkgs.nixlore.dev>
-In-Reply-To: <47933@nixpkgs.nixlore.dev>
-References: <47933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: include icc profile validation patch
+Date: Fri, 05 Oct 2018 21:55:51 +0000
+Message-ID: <47937.c427509510@nixpkgs.nixlore.dev>
+In-Reply-To: <47937@nixpkgs.nixlore.dev>
+References: <47937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47933#issuecomment-427509410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47937#issuecomment-427509510
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47933&attempt_id=ea42c434-9395-4ff4-b738-1ece6be041c3)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47937&attempt_id=c115719d-9ca3-4183-b23a-40154703fe43)
 
-Attempted: vault
+Attempted: tests.printing
 
 Partial log (click to expand)
 ```
-t7112-reset-submodule.sh ........................... ok
-t7201-co.sh ........................................ ok
-t7300-clean.sh ..................................... ok
-t7301-clean-interactive.sh ......................... ok
-building of '/nix/store/bvskg1mlz6hxgp7xs8xdsxa3amvivgmk-git-2.19.1.drv' timed out after 1800 seconds
-cannot build derivation '/nix/store/5203jkfib3b8fbc6jqcxyls1z8smszkv-go-1.11.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/y5nvcyy4niljgbd5w9izfxv6qxm0fznd-govers-20150109-3b5f175.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/vi8kbk0xbcgdykdnj3rdi1wl64kgjgn1-gox-0.4.0.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/wmgdfa292kh41blr6m8qqq9hbm4g0w5d-vault-0.11.2.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/wmgdfa292kh41blr6m8qqq9hbm4g0w5d-vault-0.11.2.drv' failed
+server: running command: sync
+server: exit status 0
+4 out of 4 tests succeeded
+test script finished in 143.59s
+cleaning up
+killing client (pid 600)
+killing server (pid 612)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/5pvsdz36dlmaljs13siw4m6qikh1jgch-vm-test-run-printing
 ```
