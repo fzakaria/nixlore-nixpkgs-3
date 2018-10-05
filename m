@@ -1,45 +1,36 @@
-From: "Victor SENE" <victor@sene.ovh>
+From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] nixos/emby : use the dataDir option
-Date: Fri, 05 Oct 2018 11:36:41 +0000
-Message-ID: <47910.patch.ffffb22eac47@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] perlPackages.Mojolicious: 8.01 -> 8.02
+Date: Fri, 05 Oct 2018 11:36:42 +0000
+Message-ID: <47910.patch.20c7b61963db@nixpkgs.nixlore.dev>
 In-Reply-To: <47910@nixpkgs.nixlore.dev>
 References: <47910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47910/commits/ffffb22eac4701b992172e31e1ca45dc349f6d61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47910/commits/20c7b61963db2586b3c593e367517ee2fcf22ef1
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- nixos/modules/services/misc/emby.nix | 2 +-
- pkgs/servers/emby/default.nix        | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/misc/emby.nix b/nixos/modules/services/misc/emby.nix
-index ff68b850cd91..60bc7e754c7c 100644
---- a/nixos/modules/services/misc/emby.nix
-+++ b/nixos/modules/services/misc/emby.nix
-@@ -55,7 +55,7 @@ in
-         User = cfg.user;
-         Group = cfg.group;
-         PermissionsStartOnly = "true";
--        ExecStart = "${pkgs.emby}/bin/MediaBrowser.Server.Mono";
-+        ExecStart = "${pkgs.emby}/bin/MediaBrowser.Server.Mono -programdata ${cfg.dataDir}";
-         Restart = "on-failure";
-       };
-     };
-diff --git a/pkgs/servers/emby/default.nix b/pkgs/servers/emby/default.nix
-index 932d070577e6..12b0dde0c9b4 100644
---- a/pkgs/servers/emby/default.nix
-+++ b/pkgs/servers/emby/default.nix
-@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
-       --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [
-         sqlite
-       ]}" \
--      --add-flags "$out/opt/emby-server/EmbyServer.dll -programdata /var/lib/emby/ProgramData-Server -ffmpeg ${ffmpeg}/bin/ffmpeg -ffprobe ${ffmpeg}/bin/ffprobe"
-+      --add-flags "$out/opt/emby-server/EmbyServer.dll -ffmpeg ${ffmpeg}/bin/ffmpeg -ffprobe ${ffmpeg}/bin/ffprobe"
-   '';
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 56a59b04b5b9..971ebedba77e 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -10005,10 +10005,10 @@ let
+   };
  
-   meta =  with stdenv.lib; {
+   Mojolicious = buildPerlPackage rec {
+-    name = "Mojolicious-8.01";
++    name = "Mojolicious-8.02";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/S/SR/SRI/${name}.tar.gz";
+-      sha256 = "1gwf45s6vblff0ima2awjq3awj4wws4hn7df4d9jmyj9rji04z9c";
++      sha256 = "0m36zlh58bvww15k9ybi6khrrr6ga308y38p49hfq204k7cy02zp";
+     };
+     buildInputs = [ ExtUtilsMakeMaker ];
+     propagatedBuildInputs = [ IOSocketIP JSONPP PodSimple TimeLocal ];
