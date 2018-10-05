@@ -1,54 +1,44 @@
-From: "tv" <tv@krebsco.de>
+From: "qolii" <36613499+qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] sec: 2.8.0 -> 2.8.1 (#47857)
-Date: Fri, 05 Oct 2018 11:36:50 +0000
-Message-ID: <47910.patch.4b613137e4ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] linux-hardkernel: 4.14.69-148 -> 4.14.73-149 (#47896)
+Date: Fri, 05 Oct 2018 11:36:51 +0000
+Message-ID: <47910.patch.03d770c0ee3a@nixpkgs.nixlore.dev>
 In-Reply-To: <47910@nixpkgs.nixlore.dev>
 References: <47910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47910/commits/4b613137e4ca733360501108b3a97ac74567cdd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47910/commits/03d770c0ee3a16f4f67f6074d870fbc17505db7b
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/sec/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/admin/sec/default.nix b/pkgs/tools/admin/sec/default.nix
-index dede514729ec..6ce42b69f2cf 100644
---- a/pkgs/tools/admin/sec/default.nix
-+++ b/pkgs/tools/admin/sec/default.nix
-@@ -1,11 +1,13 @@
--{ fetchurl, perl, stdenv }:
-+{ fetchFromGitHub, perl, stdenv }:
+diff --git a/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix b/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
+index 0afb92d705c6..fc9cb2f238b2 100644
+--- a/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
+@@ -1,10 +1,10 @@
+ { stdenv, buildPackages, fetchFromGitHub, perl, buildLinux, libelf, utillinux, ... } @ args:
  
- stdenv.mkDerivation rec {
--  name = "sec-2.8.0";
-+  name = "sec-${meta.version}";
+ buildLinux (args // rec {
+-  version = "4.14.69-148";
++  version = "4.14.73-149";
  
--  src = fetchurl {
--    url = "mirror://sourceforge/simple-evcorr/${name}.tar.gz";
--    sha256 = "0q9fhkkh0n0jya4kf5c54smk4xbnv01hqhip2y6fnnj9imwskymz";
-+  src = fetchFromGitHub {
-+    owner = "simple-evcorr";
-+    repo = "sec";
-+    rev = meta.version;
-+    sha256 = "17qzw7k1r3svagaf6jb7166grwqsyxwd6p23b2m9q9h3ggcwynp9";
+   # modDirVersion needs to be x.y.z.
+-  modDirVersion = "4.14.69";
++  modDirVersion = "4.14.73";
+ 
+   # branchVersion needs to be x.y.
+   extraMeta.branch = "4.14";
+@@ -13,7 +13,7 @@ buildLinux (args // rec {
+     owner = "hardkernel";
+     repo = "linux";
+     rev = version;
+-    sha256 = "1grsmb7lnxnkva03nh8ny4zizvrxjim5kf5ssqkcbfz5mx1fqni0";
++    sha256 = "1zc5py6v3xyvy6dwghnqb7nsn9l1aib3d96i5bqy9dd56vyiy5m2";
    };
  
-   buildInputs = [ perl ];
-@@ -20,10 +22,11 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = {
--    homepage = http://simple-evcorr.sourceforge.net/;
-+    homepage = https://simple-evcorr.github.io;
-     license = stdenv.lib.licenses.gpl2;
-     description = "Simple Event Correlator";
-     maintainers = [ stdenv.lib.maintainers.tv ];
-     platforms = stdenv.lib.platforms.all;
-+    version = "2.8.1";
-   };
- }
+   defconfig = "odroidxu4_defconfig";
