@@ -1,31 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luigi: init at 2.7.9
-Date: Fri, 05 Oct 2018 01:55:15 +0000
-Message-ID: <47893.c427222845@nixpkgs.nixlore.dev>
-In-Reply-To: <47893@nixpkgs.nixlore.dev>
-References: <47893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pythondaemon: rename to pythonPackages.python-daemon
+Date: Fri, 05 Oct 2018 01:55:32 +0000
+Message-ID: <47897.c427222884@nixpkgs.nixlore.dev>
+In-Reply-To: <47897@nixpkgs.nixlore.dev>
+References: <47897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47893#issuecomment-427222845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47897#issuecomment-427222884
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47893&attempt_id=0d4848e8-9257-4f95-8553-a9f84f2d23a2)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47897&attempt_id=f11fba16-5cc8-44c3-a5b4-52c46666327d)
 
-Attempted: luigi
+Attempted: pythonPackages.python-daemon, pythonPackages.pythondaemon
 
 Partial log (click to expand)
 ```
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/kb0jjdpvi5qvzvb4l5f9w11ijvhj1ch0-luigi-2.7.9/lib  /nix/store/kb0jjdpvi5qvzvb4l5f9w11ijvhj1ch0-luigi-2.7.9/bin
-patching script interpreter paths in /nix/store/kb0jjdpvi5qvzvb4l5f9w11ijvhj1ch0-luigi-2.7.9
-/nix/store/n698z0pvmzdzxc166ly7sf2afa5piyyy-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-checking for references to /build in /nix/store/kb0jjdpvi5qvzvb4l5f9w11ijvhj1ch0-luigi-2.7.9...
-wrapping `/nix/store/kb0jjdpvi5qvzvb4l5f9w11ijvhj1ch0-luigi-2.7.9/bin/luigi'...
-wrapping `/nix/store/kb0jjdpvi5qvzvb4l5f9w11ijvhj1ch0-luigi-2.7.9/bin/luigi-grep'...
-wrapping `/nix/store/kb0jjdpvi5qvzvb4l5f9w11ijvhj1ch0-luigi-2.7.9/bin/luigi-deps'...
-wrapping `/nix/store/kb0jjdpvi5qvzvb4l5f9w11ijvhj1ch0-luigi-2.7.9/bin/luigid'...
-wrapping `/nix/store/kb0jjdpvi5qvzvb4l5f9w11ijvhj1ch0-luigi-2.7.9/bin/luigi-deps-tree'...
+trace: DEPRECATED: pythondaemon has been renamed to python-daemon
+these paths will be fetched (0.03 MiB download, 0.18 MiB unpacked):
+  /nix/store/764c2zdblmi4imf77l2wknxx92mv41mn-python2.7-python-daemon-2.2.0
+  /nix/store/cvfaw2vckl4yl8ifdiqxz4z2p4ykj1yi-python2.7-lockfile-0.12.2
+copying path '/nix/store/cvfaw2vckl4yl8ifdiqxz4z2p4ykj1yi-python2.7-lockfile-0.12.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/764c2zdblmi4imf77l2wknxx92mv41mn-python2.7-python-daemon-2.2.0' from 'https://cache.nixos.org'...
+/nix/store/764c2zdblmi4imf77l2wknxx92mv41mn-python2.7-python-daemon-2.2.0
+/nix/store/764c2zdblmi4imf77l2wknxx92mv41mn-python2.7-python-daemon-2.2.0
 ```
