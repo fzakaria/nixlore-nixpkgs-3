@@ -1,31 +1,36 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "Philip Nelson" <me@pnelson.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] nixos/doc: Updates release date for 18.09
-Date: Fri, 05 Oct 2018 11:37:13 +0000
-Message-ID: <47910.patch.82d1bf969107@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] youtube-dl: 2018.09.26 -> 2018.10.05 (#47940)
+Date: Fri, 05 Oct 2018 11:37:14 +0000
+Message-ID: <47910.patch.3a0fbe3cbece@nixpkgs.nixlore.dev>
 In-Reply-To: <47910@nixpkgs.nixlore.dev>
 References: <47910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47910/commits/82d1bf96910762eadfd94a5da4b9a8263c568b53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47910/commits/3a0fbe3cbececa83a89ff91476be552c4dd1e357
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-1809.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-1809.xml b/nixos/doc/manual/release-notes/rl-1809.xml
-index 1e62f1534248..c5521735428b 100644
---- a/nixos/doc/manual/release-notes/rl-1809.xml
-+++ b/nixos/doc/manual/release-notes/rl-1809.xml
-@@ -3,7 +3,7 @@
-          xmlns:xi="http://www.w3.org/2001/XInclude"
-          version="5.0"
-          xml:id="sec-release-18.09">
-- <title>Release 18.09 (“Jellyfish”, 2018/09/??)</title>
-+ <title>Release 18.09 (“Jellyfish”, 2018/10/05)</title>
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index 8cc224f475b1..9de0f850d49b 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -16,11 +16,11 @@
+ buildPythonPackage rec {
  
-  <section xmlns="http://docbook.org/ns/docbook"
-          xmlns:xlink="http://www.w3.org/1999/xlink"
+   pname = "youtube-dl";
+-  version = "2018.09.26";
++  version = "2018.10.05";
+ 
+   src = fetchurl {
+     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "0b26cnzdzai82d2bsy91jy1aas8m8psakdrs789xy0v4kwwgrk3n";
++    sha256 = "1iq02kwxdgh07bf0w0fvbsjbdshs4kja35gy8m70ji9cj10l1mbw";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
