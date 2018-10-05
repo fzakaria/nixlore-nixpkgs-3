@@ -1,32 +1,58 @@
-From: "Emmanuel Rosa" <emmanuelrosa@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update CONTRIBUTING.md
-Date: Fri, 05 Oct 2018 14:13:10 +0000
-Message-ID: <47916.patch.002309c3fa42@nixpkgs.nixlore.dev>
-In-Reply-To: <47916@nixpkgs.nixlore.dev>
-References: <47916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Fix imperative containers
+Date: Fri, 05 Oct 2018 14:16:09 +0000
+Message-ID: <47917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47916/commits/002309c3fa42ac380715d93ae7520688e454cb66
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47917
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a note regarding the naming of binary packages for which the source code is available.
----
- .github/CONTRIBUTING.md | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/.github/CONTRIBUTING.md b/.github/CONTRIBUTING.md
-index 576beb18de6a..d7713fb6c580 100644
---- a/.github/CONTRIBUTING.md
-+++ b/.github/CONTRIBUTING.md
-@@ -39,6 +39,8 @@ under the terms of [COPYING](../COPYING), which is an MIT-like license.
-   * If there is no upstream license, `meta.license` should default to `stdenv.lib.licenses.unfree`.
- * `meta.maintainers` must be set.
- 
-+If the project can be compiled from source but the package uses a binary distribution, add a `-bin` suffix to the package name and create alias (ex. `firefox = firefox-bin`). This acts as a placeholder for future work to build the project from source. 
-+
- See the nixpkgs manual for more details on [standard meta-attributes](https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes) and on how to [submit changes to nixpkgs](https://nixos.org/nixpkgs/manual/#chap-submitting-changes).
- 
- ## Writing good commit messages
+When logging into a container by using
+  nixos-container root-login
+all nix-related commands in the container would fail, as they
+tried to modify the nix db and nix store, which are mounted
+read-only in the container.  We want nixos-container to not
+try to modify the nix store at all, but instead delegate
+any build commands to the nix daemon of the host operating system.
+
+This already works for non-root users inside a nixos-container,
+as it doesn't 'own' the nix-store, and thus defaults
+to talking to the daemon socket at /nix/var/nix/daemon-socket/,
+which is bind-mounted to the host daemon-socket, causing all nix
+commands to be delegated to the host.
+
+However, when we are the root user inside the container, we have the
+same uid as the nix store owner, eventhough it's not actually
+the same root user (due to user namespaces). Nix gets confused,
+and is convinced it's running in single-user mode, and tries
+to modify the nix store directly instead.
+
+By setting `NIX_REMOTE=daemon` in `/etc/profile`, we force nix
+to operate in multi-user mode, so that it will talk to the host
+daemon instead, which will modify the nix store for the container.
+
+This fixes #40355
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47917
+base-commit: b669a45868eaf31ad3fffe5389c5dec8827a564c
