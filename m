@@ -1,212 +1,382 @@
-From: "Aneesh Agrawal" <aneeshusa@gmail.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] vagrant: remove unused vendored Gemfile{,.lock}
-Date: Fri, 05 Oct 2018 11:36:31 +0000
-Message-ID: <47910.patch.16a8e49ae9c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] Updates 18.09 release notes for release.
+Date: Fri, 05 Oct 2018 11:36:32 +0000
+Message-ID: <47910.patch.6487a4799621@nixpkgs.nixlore.dev>
 In-Reply-To: <47910@nixpkgs.nixlore.dev>
 References: <47910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47910/commits/16a8e49ae9c54e05e76a486457c42e31eee264de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47910/commits/6487a4799621443de16b61c8c7206d4f11df1687
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/vagrant/Gemfile      |   2 -
- pkgs/development/tools/vagrant/Gemfile.lock | 149 --------------------
- pkgs/development/tools/vagrant/default.nix  |   9 +-
- 3 files changed, 4 insertions(+), 156 deletions(-)
- delete mode 100644 pkgs/development/tools/vagrant/Gemfile
- delete mode 100644 pkgs/development/tools/vagrant/Gemfile.lock
+ nixos/doc/manual/release-notes/rl-1809.xml | 339 ++++++++++++++++++++-
+ 1 file changed, 337 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/vagrant/Gemfile b/pkgs/development/tools/vagrant/Gemfile
-deleted file mode 100644
-index d32951f1c054..000000000000
---- a/pkgs/development/tools/vagrant/Gemfile
-+++ /dev/null
-@@ -1,2 +0,0 @@
--source "https://rubygems.org"
--gem 'vagrant'
-diff --git a/pkgs/development/tools/vagrant/Gemfile.lock b/pkgs/development/tools/vagrant/Gemfile.lock
-deleted file mode 100644
-index 2a1515fd1438..000000000000
---- a/pkgs/development/tools/vagrant/Gemfile.lock
-+++ /dev/null
-@@ -1,149 +0,0 @@
--GIT
--  remote: https://github.com/hashicorp/vagrant-spec.git
--  revision: 9413ab298407114528766efefd1fb1ff24589636
--  specs:
--    vagrant-spec (0.0.1)
--      childprocess (~> 0.6.0)
--      log4r (~> 1.1.9)
--      rspec (~> 3.5.0)
--      thor (~> 0.18.1)
--
--PATH
--  remote: .
--  specs:
--    vagrant (2.1.2)
--      childprocess (~> 0.6.0)
--      erubis (~> 2.7.0)
--      hashicorp-checkpoint (~> 0.1.5)
--      i18n (>= 0.6.0, <= 0.8.0)
--      listen (~> 3.1.5)
--      log4r (~> 1.1.9, < 1.1.11)
--      net-scp (~> 1.2.0)
--      net-sftp (~> 2.1)
--      net-ssh (~> 4.2.0)
--      rb-kqueue (~> 0.2.0)
--      rest-client (>= 1.6.0, < 3.0)
--      ruby_dep (<= 1.3.1)
--      wdm (~> 0.1.0)
--      winrm (~> 2.1)
--      winrm-elevated (~> 1.1)
--      winrm-fs (~> 1.0)
--
--GEM
--  remote: https://rubygems.org/
--  specs:
--    addressable (2.5.2)
--      public_suffix (>= 2.0.2, < 4.0)
--    builder (3.2.3)
--    childprocess (0.6.3)
--      ffi (~> 1.0, >= 1.0.11)
--    crack (0.4.3)
--      safe_yaml (~> 1.0.0)
--    diff-lcs (1.3)
--    domain_name (0.5.20180417)
--      unf (>= 0.0.5, < 1.0.0)
--    erubis (2.7.0)
--    fake_ftp (0.1.1)
--    ffi (1.9.23)
--    gssapi (1.2.0)
--      ffi (>= 1.0.1)
--    gyoku (1.3.1)
--      builder (>= 2.1.2)
--    hashdiff (0.3.7)
--    hashicorp-checkpoint (0.1.5)
--    http-cookie (1.0.3)
--      domain_name (~> 0.5)
--    httpclient (2.8.3)
--    i18n (0.8.0)
--    listen (3.1.5)
--      rb-fsevent (~> 0.9, >= 0.9.4)
--      rb-inotify (~> 0.9, >= 0.9.7)
--      ruby_dep (~> 1.2)
--    little-plugger (1.1.4)
--    log4r (1.1.10)
--    logging (2.2.2)
--      little-plugger (~> 1.1)
--      multi_json (~> 1.10)
--    mime-types (3.1)
--      mime-types-data (~> 3.2015)
--    mime-types-data (3.2016.0521)
--    multi_json (1.13.1)
--    net-scp (1.2.1)
--      net-ssh (>= 2.6.5)
--    net-sftp (2.1.2)
--      net-ssh (>= 2.6.5)
--    net-ssh (4.2.0)
--    netrc (0.11.0)
--    nori (2.6.0)
--    public_suffix (3.0.1)
--    rake (12.0.0)
--    rb-fsevent (0.10.3)
--    rb-inotify (0.9.10)
--      ffi (>= 0.5.0, < 2)
--    rb-kqueue (0.2.5)
--      ffi (>= 0.5.0)
--    rest-client (2.0.2)
--      http-cookie (>= 1.0.2, < 2.0)
--      mime-types (>= 1.16, < 4.0)
--      netrc (~> 0.8)
--    rspec (3.5.0)
--      rspec-core (~> 3.5.0)
--      rspec-expectations (~> 3.5.0)
--      rspec-mocks (~> 3.5.0)
--    rspec-core (3.5.4)
--      rspec-support (~> 3.5.0)
--    rspec-expectations (3.5.0)
--      diff-lcs (>= 1.2.0, < 2.0)
--      rspec-support (~> 3.5.0)
--    rspec-its (1.2.0)
--      rspec-core (>= 3.0.0)
--      rspec-expectations (>= 3.0.0)
--    rspec-mocks (3.5.0)
--      diff-lcs (>= 1.2.0, < 2.0)
--      rspec-support (~> 3.5.0)
--    rspec-support (3.5.0)
--    ruby_dep (1.3.1)
--    rubyntlm (0.6.2)
--    rubyzip (1.2.1)
--    safe_yaml (1.0.4)
--    thor (0.18.1)
--    unf (0.1.4)
--      unf_ext
--    unf_ext (0.0.7.5)
--    wdm (0.1.1)
--    webmock (2.3.2)
--      addressable (>= 2.3.6)
--      crack (>= 0.3.2)
--      hashdiff
--    winrm (2.2.3)
--      builder (>= 2.1.2)
--      erubis (~> 2.7)
--      gssapi (~> 1.2)
--      gyoku (~> 1.0)
--      httpclient (~> 2.2, >= 2.2.0.2)
--      logging (>= 1.6.1, < 3.0)
--      nori (~> 2.0)
--      rubyntlm (~> 0.6.0, >= 0.6.1)
--    winrm-elevated (1.1.0)
--      winrm (~> 2.0)
--      winrm-fs (~> 1.0)
--    winrm-fs (1.2.0)
--      erubis (~> 2.7)
--      logging (>= 1.6.1, < 3.0)
--      rubyzip (~> 1.1)
--      winrm (~> 2.0)
--
--PLATFORMS
--  ruby
--
--DEPENDENCIES
--  fake_ftp (~> 0.1.1)
--  rake (~> 12.0.0)
--  rspec (~> 3.5.0)
--  rspec-its (~> 1.2.0)
--  vagrant!
--  vagrant-spec!
--  webmock (~> 2.3.1)
--
--BUNDLED WITH
--   1.16.2
-diff --git a/pkgs/development/tools/vagrant/default.nix b/pkgs/development/tools/vagrant/default.nix
-index f247a20b1b27..ecc1a2d00946 100644
---- a/pkgs/development/tools/vagrant/default.nix
-+++ b/pkgs/development/tools/vagrant/default.nix
-@@ -1,10 +1,8 @@
--{ lib, fetchurl, buildRubyGem, bundlerEnv, ruby, libarchive }:
-+{ lib, fetchurl, buildRubyGem, bundlerEnv, ruby, libarchive, writeText }:
+diff --git a/nixos/doc/manual/release-notes/rl-1809.xml b/nixos/doc/manual/release-notes/rl-1809.xml
+index f0797b51340d..1e62f1534248 100644
+--- a/nixos/doc/manual/release-notes/rl-1809.xml
++++ b/nixos/doc/manual/release-notes/rl-1809.xml
+@@ -14,7 +14,45 @@
  
- let
-   # NOTE: bumping the version and updating the hash is insufficient;
--  # you must copy a fresh Gemfile.lock from the vagrant source,
--  # and use bundix to generate a new gemset.nix.
--  # Do not change the existing Gemfile.
-+  # you must use bundix to generate a new gemset.nix in the Vagrant source.
-   version = "2.1.2";
-   url = "https://github.com/hashicorp/vagrant/archive/v${version}.tar.gz";
-   sha256 = "0fb90v43d30whhyjlgb9mmy93ccbpr01pz97kp5hrg3wfd7703b1";
-@@ -15,7 +13,8 @@ let
-     inherit version;
+   <para>
+    In addition to numerous new and upgraded packages, this release has the
+-   following highlights:
++   following notable updates:
++  </para>
++
++  <itemizedlist>
++   <listitem>
++    <para>
++     End of support is planned for end of April 2019, handing over to 19.03.
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     Platform support: x86_64-linux and x86_64-darwin as always. Support for
++     aarch64-linux is as with the previous releases, not equivalent to the
++     x86-64-linux release, but with efforts to reach parity.
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     Nix has been updated to 2.1; see its
++     <link xlink:href="https://nixos.org/nix/manual/#ssec-relnotes-2.1">release
++     notes</link>.
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     Core versions: linux: 4.14 LTS (unchanged), glibc: 2.26 → 2.27, gcc: 7
++     (unchanged), systemd: 237 → 239.
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     Desktop version changes: gnome: 3.26 → 3.28, (KDE) plasma-desktop: 5.12
++     → 5.13.
++    </para>
++   </listitem>
++  </itemizedlist>
++
++  <para>
++   Notable changes and additions for 18.09 include:
+   </para>
  
-     inherit ruby;
--    gemdir = ./.;
-+    gemfile = writeText "Gemfile" "";
-+    lockfile = writeText "Gemfile.lock" "";
-     gemset = lib.recursiveUpdate (import ./gemset.nix) {
-       vagrant = {
-         source = {
+   <itemizedlist>
+@@ -70,7 +108,7 @@ $ nix-instantiate -E '(import &lt;nixpkgsunstable&gt; {}).gitFull'
+   <title>New Services</title>
+ 
+   <para>
+-   The following new services were added since the last release:
++   A curated selection of new services that were added since the last release:
+   </para>
+ 
+   <itemizedlist>
+@@ -125,6 +163,303 @@ $ nix-instantiate -E '(import &lt;nixpkgsunstable&gt; {}).gitFull'
+     </para>
+    </listitem>
+   </itemizedlist>
++
++  <para>
++   Every new services:
++  </para>
++
++  <itemizedlist>
++   <listitem>
++    <para>
++     <literal>./config/xdg/autostart.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./config/xdg/icons.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./config/xdg/menus.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./config/xdg/mime.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./hardware/brightnessctl.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./hardware/onlykey.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./hardware/video/uvcvideo/default.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./misc/documentation.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./programs/firejail.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./programs/iftop.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./programs/sedutil.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./programs/singularity.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./programs/xss-lock.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./programs/zsh/zsh-autosuggestions.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/admin/oxidized.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/backup/duplicati.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/backup/restic.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/backup/restic-rest-server.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/cluster/hadoop/default.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/databases/aerospike.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/databases/monetdb.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/desktops/bamf.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/desktops/flatpak.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/desktops/zeitgeist.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/development/bloop.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/development/jupyter/default.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/hardware/lcd.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/hardware/undervolt.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/misc/clipmenu.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/misc/gitweb.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/misc/serviio.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/misc/safeeyes.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/misc/sysprof.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/misc/weechat.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/monitoring/datadog-agent.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/monitoring/incron.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/networking/dnsdist.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/networking/freeradius.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/networking/hans.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/networking/morty.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/networking/ndppd.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/networking/ocserv.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/networking/owamp.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/networking/quagga.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/networking/shadowsocks.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/networking/stubby.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/networking/zeronet.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/security/certmgr.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/security/cfssl.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/security/oauth2_proxy_nginx.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/web-apps/virtlyst.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/web-apps/youtrack.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/web-servers/hitch/default.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/web-servers/hydron.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/web-servers/meguca.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./services/web-servers/nginx/gitweb.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./virtualisation/kvmgt.nix</literal>
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++     <literal>./virtualisation/qemu-guest-agent.nix</literal>
++    </para>
++   </listitem>
++  </itemizedlist>
+  </section>
+ 
+  <section xmlns="http://docbook.org/ns/docbook"
