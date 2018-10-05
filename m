@@ -1,33 +1,68 @@
-From: "Vskilet" <Vskilet@users.noreply.github.com>
+From: "Alberto Berti" <alberto@metapensiero.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] nixos/emby : use the dataDir option
-Date: Fri, 05 Oct 2018 11:35:47 +0000
-Message-ID: <47910@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] Allow the definition of extra options on commandline
+Date: Fri, 05 Oct 2018 11:35:48 +0000
+Message-ID: <47910.patch.69e4e4934d0d@nixpkgs.nixlore.dev>
+In-Reply-To: <47910@nixpkgs.nixlore.dev>
+References: <47910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47910/commits/69e4e4934d0dc9e9a0c991abbcd00b7e81519c79
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Before this contribution, dataDir was not use by emby when you launch
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+I stumbled upon an issue with the Alertmanager that required
+an additional comand line option. See https://groups.google.com/forum/#!msg/prometheus-users/-5wd-P13xCI/lGLBHHgnBgAJ
 ---
+ .../monitoring/prometheus/alertmanager.nix    | 23 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47910
-base-commit: bea3f1818590d26221b702c2789932cfad552eee
+diff --git a/nixos/modules/services/monitoring/prometheus/alertmanager.nix b/nixos/modules/services/monitoring/prometheus/alertmanager.nix
+index 8a47c9f1e7d8..8a44cf7fd8f6 100644
+--- a/nixos/modules/services/monitoring/prometheus/alertmanager.nix
++++ b/nixos/modules/services/monitoring/prometheus/alertmanager.nix
+@@ -9,6 +9,15 @@ let
+     if cfg.configText != null then
+       pkgs.writeText "alertmanager.yml" cfg.configText
+     else mkConfigFile;
++  cmdlineArgs = cfg.extraFlags ++ [
++    "--config.file ${alertmanagerYml}"
++    "--web.listen-address ${cfg.listenAddress}:${toString cfg.port}"
++    "--log.level ${cfg.logLevel}"
++    ] ++ (optional (cfg.webExternalUrl != null)
++      "--web.external-url ${cfg.webExternalUrl}"
++    ) ++ (optional (cfg.logFormat != null)
++      "--log.format ${cfg.logFormat}"
++  );
+ in {
+   options = {
+     services.prometheus.alertmanager = {
+@@ -99,6 +108,14 @@ in {
+           Open port in firewall for incoming connections.
+         '';
+       };
++
++      extraFlags = mkOption {
++        type = types.listOf types.str;
++        default = [];
++        description = ''
++          Extra commandline options when launching the Alertmanager.
++        '';
++      };
+     };
+   };
+ 
+@@ -111,11 +128,7 @@ in {
+       after    = [ "network.target" ];
+       script = ''
+         ${pkgs.prometheus-alertmanager.bin}/bin/alertmanager \
+-        --config.file ${alertmanagerYml} \
+-        --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
+-        --log.level ${cfg.logLevel} \
+-        ${optionalString (cfg.webExternalUrl != null) ''--web.external-url ${cfg.webExternalUrl} \''}
+-        ${optionalString (cfg.logFormat != null) "--log.format ${cfg.logFormat}"}
++          ${concatStringsSep " \\\n  " cmdlineArgs}
+       '';
+ 
+       serviceConfig = {
