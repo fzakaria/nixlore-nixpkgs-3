@@ -1,13 +1,13 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xsecurelock: add extra derivation parameter and NixOS module
-Date: Fri, 05 Oct 2018 03:55:48 +0000
-Message-ID: <47263.rc222886356@nixpkgs.nixlore.dev>
-In-Reply-To: <47263.patch.6bcd904189b5@nixpkgs.nixlore.dev>
-References: <47263@nixpkgs.nixlore.dev> <47263.patch.6bcd904189b5@nixpkgs.nixlore.dev>
+Date: Fri, 05 Oct 2018 07:32:39 +0000
+Message-ID: <47263.rc222915046@nixpkgs.nixlore.dev>
+In-Reply-To: <47263.rc222886356@nixpkgs.nixlore.dev>
+References: <47263@nixpkgs.nixlore.dev> <47263.rc222886356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47263#discussion_r222886356
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47263#discussion_r222915046
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    let
 > +      copyHelper = path: "cp -v ${path} $out/libexec/xsecurelock/";
 
-The problem with doing this is we have to rebuild with every new module. Instead, I would recommend patching xsecurelock so that HELPER_PATH is ```/run/curren-system/sw``` that way modules can just go into systemPackages.
+Does that break when you don't have the package installed system-wide, though? Since it's a compile-time option, I think that means that if you're installing this using `nix-env -i`, `xsecurelock` won't be able to find any helpers since they'll be in `/nix/var/nix/profiles/`?
