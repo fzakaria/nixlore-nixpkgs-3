@@ -1,34 +1,36 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scribus: 1.4.6 -> 1.4.7
-Date: Fri, 05 Oct 2018 12:07:53 +0000
-Message-ID: <47912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scribus: 1.4.6 -> 1.4.7
+Date: Fri, 05 Oct 2018 12:07:54 +0000
+Message-ID: <47912.patch.071d72a72287@nixpkgs.nixlore.dev>
+In-Reply-To: <47912@nixpkgs.nixlore.dev>
+References: <47912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47912/commits/071d72a72287cc3ed39a8bcea478d9858529555f
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MarcWeber as maintainer
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/scribus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47912
-base-commit: 778dc453b6770b92b1fe59495ebad310c12c5d8a
+diff --git a/pkgs/applications/office/scribus/default.nix b/pkgs/applications/office/scribus/default.nix
+index ac1bf18e9999..76bf7ac6893e 100644
+--- a/pkgs/applications/office/scribus/default.nix
++++ b/pkgs/applications/office/scribus/default.nix
+@@ -5,11 +5,11 @@
+ let
+   pythonEnv = python2.withPackages(ps: [ps.tkinter]);
+ in stdenv.mkDerivation rec {
+-  name = "scribus-1.4.6";
++  name = "scribus-1.4.7";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/scribus/scribus/${name}.tar.xz";
+-    sha256 = "16m1g38dig37ag0zxjx3wk1rxx9xxzjqfc7prj89rp4y1m83dqr1";
++    sha256 = "1v2ziq3k0yjz35nk5plcbc1jpi53p9v1cq1z3spch9lwlns3bls2";
+   };
+ 
+   enableParallelBuilding = true;
