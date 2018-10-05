@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: include icc profile validation patch
-Date: Fri, 05 Oct 2018 21:47:36 +0000
-Message-ID: <47937.c427507905@nixpkgs.nixlore.dev>
-In-Reply-To: <47937@nixpkgs.nixlore.dev>
-References: <47937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: 0.11.1 -> 0.11.2
+Date: Fri, 05 Oct 2018 21:55:18 +0000
+Message-ID: <47933.c427509410@nixpkgs.nixlore.dev>
+In-Reply-To: <47933@nixpkgs.nixlore.dev>
+References: <47933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47937#issuecomment-427507905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47933#issuecomment-427509410
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47937&attempt_id=0b5b8b09-d55c-401c-a824-181557d01db0)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47933&attempt_id=ea42c434-9395-4ff4-b738-1ece6be041c3)
 
-Attempted: ghostscript
+Attempted: vault
 
 Partial log (click to expand)
 ```
-/nix/store/45vr9k6v8419v8qmz9ri5z0df5miv1vc-ghostscript-9.24/bin/ps2pdfwr: interpreter directive changed from "/bin/sh" to "/nix/store/f2lp21azk4w88f17zgf4mji64agb18ga-bash-4.4-p23/bin/sh"
-/nix/store/45vr9k6v8419v8qmz9ri5z0df5miv1vc-ghostscript-9.24/bin/ps2ps: interpreter directive changed from "/bin/sh" to "/nix/store/f2lp21azk4w88f17zgf4mji64agb18ga-bash-4.4-p23/bin/sh"
-/nix/store/45vr9k6v8419v8qmz9ri5z0df5miv1vc-ghostscript-9.24/bin/ps2ps2: interpreter directive changed from "/bin/sh" to "/nix/store/f2lp21azk4w88f17zgf4mji64agb18ga-bash-4.4-p23/bin/sh"
-/nix/store/45vr9k6v8419v8qmz9ri5z0df5miv1vc-ghostscript-9.24/bin/unix-lpr.sh: interpreter directive changed from "/bin/sh" to "/nix/store/f2lp21azk4w88f17zgf4mji64agb18ga-bash-4.4-p23/bin/sh"
-gzipping man pages under /nix/store/7ab8d7cradrv1d021sxbz1s2nkxz0kyl-ghostscript-9.24-man/share/man/
-strip is /nix/store/9xjkb4xz0b5lmizij9ppxy7lkxdxhx6b-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/7ab8d7cradrv1d021sxbz1s2nkxz0kyl-ghostscript-9.24-man
-strip is /nix/store/9xjkb4xz0b5lmizij9ppxy7lkxdxhx6b-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/pqhxczdd0id3924n85bxwc0j32kh9zds-ghostscript-9.24-doc
-/nix/store/45vr9k6v8419v8qmz9ri5z0df5miv1vc-ghostscript-9.24
+t7112-reset-submodule.sh ........................... ok
+t7201-co.sh ........................................ ok
+t7300-clean.sh ..................................... ok
+t7301-clean-interactive.sh ......................... ok
+building of '/nix/store/bvskg1mlz6hxgp7xs8xdsxa3amvivgmk-git-2.19.1.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/5203jkfib3b8fbc6jqcxyls1z8smszkv-go-1.11.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/y5nvcyy4niljgbd5w9izfxv6qxm0fznd-govers-20150109-3b5f175.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/vi8kbk0xbcgdykdnj3rdi1wl64kgjgn1-gox-0.4.0.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/wmgdfa292kh41blr6m8qqq9hbm4g0w5d-vault-0.11.2.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/wmgdfa292kh41blr6m8qqq9hbm4g0w5d-vault-0.11.2.drv' failed
 ```
