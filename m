@@ -1,31 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: update hash
-Date: Fri, 05 Oct 2018 23:33:43 +0000
-Message-ID: <47946.c427525310@nixpkgs.nixlore.dev>
-In-Reply-To: <47946@nixpkgs.nixlore.dev>
-References: <47946@nixpkgs.nixlore.dev>
+Subject: Paprefs does not work
+Date: Fri, 05 Oct 2018 23:36:09 +0000
+Message-ID: <47947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47946#issuecomment-427525310
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47947
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47946&attempt_id=497cac8f-dc47-49fb-aa24-75a01c0df5ce)
+## Issue description
+Attempting to enable virtual output for all devices in paprefs does not work in KDE.
 
-Attempted: tests.printing
+### Steps to reproduce
+See #47938
 
-Partial log (click to expand)
-```
-client: running command: sync
-client: exit status 0
-4 out of 4 tests succeeded
-test script finished in 245.59s
-cleaning up
-killing server (pid 631)
-killing client (pid 644)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/5nrps7i3hqypm382c5in6plxxn6d2km1-vm-test-run-printing
-```
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.18.12, NixOS, 19.03pre154487.0a7e258012b (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-19.03pre154487.0a7e258012b, nixpkgs-19.03pre153206.f753852e11d"`
+ - channels(okina): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/47947
