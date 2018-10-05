@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault: 0.11.1 -> 0.11.2
-Date: Fri, 05 Oct 2018 21:33:36 +0000
-Message-ID: <47933.c427505070@nixpkgs.nixlore.dev>
-In-Reply-To: <47933@nixpkgs.nixlore.dev>
-References: <47933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bento4: init at 1.5.1-624
+Date: Fri, 05 Oct 2018 21:36:14 +0000
+Message-ID: <47632.c427505649@nixpkgs.nixlore.dev>
+In-Reply-To: <47632@nixpkgs.nixlore.dev>
+References: <47632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47933#issuecomment-427505070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47632#issuecomment-427505649
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47933&attempt_id=6b43d762-2ce2-4358-abd4-144404275db3)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47632&attempt_id=98c8b772-0395-46a4-abff-097193934300)
 
-Attempted: vault
+The following builds were skipped because they don't evaluate on x86_64-darwin: bento4
 
 Partial log (click to expand)
 ```
-==> Checking that build is using go version >= 1.10...
-==> Using go version 1.11...
-==> Removing old directory...
-==> Building...
-No valid platforms to build for. If you specified a value
-for the 'os', 'arch', or 'osarch' flags, make sure you're
-using a valid value.
-make: *** [Makefile:34: dev] Error 1
-builder for '/nix/store/g0xkf1a2c3iq1f7rrhfy6s44njcfmqbi-vault-0.11.2.drv' failed with exit code 2
-error: build of '/nix/store/g0xkf1a2c3iq1f7rrhfy6s44njcfmqbi-vault-0.11.2.drv' failed
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
