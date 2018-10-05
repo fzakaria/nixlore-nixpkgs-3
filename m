@@ -1,29 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pythondaemon: rename to pythonPackages.python-daemon
-Date: Fri, 05 Oct 2018 01:57:57 +0000
-Message-ID: <47897.c427223225@nixpkgs.nixlore.dev>
-In-Reply-To: <47897@nixpkgs.nixlore.dev>
-References: <47897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.dpath: init at 1.4.2
+Date: Fri, 05 Oct 2018 01:58:45 +0000
+Message-ID: <47887.rc222874892@nixpkgs.nixlore.dev>
+In-Reply-To: <47887.patch.09ade5d28135@nixpkgs.nixlore.dev>
+References: <47887@nixpkgs.nixlore.dev> <47887.patch.09ade5d28135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47897#issuecomment-427223225
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47887#discussion_r222874892
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47897&attempt_id=f46ec9b7-85ee-48e0-aafc-46a3d9a93b26)
+> diff --git a/pkgs/development/python-modules/dpath/default.nix b/pkgs/development/python-modules/dpath/default.nix
+> @@ -0,0 +1,17 @@
+> [...]
+> +  version = "1.4.2";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0gr7816pnzbyh9h1ia0qz0q1f9zfzacwb8dc36js8hw8x14myqqg";
+> +  };
+> +
+> +  meta = {
 
-Attempted: pythonPackages.python-daemon, pythonPackages.pythondaemon
+If you're going to add a new package, it's generally expected that you'll add yourself to the maintainers.
 
-Partial log (click to expand)
+Also, we usually try to write the meta like this:
 ```
-trace: DEPRECATED: pythondaemon has been renamed to python-daemon
-these paths will be fetched (0.03 MiB download, 0.18 MiB unpacked):
-  /nix/store/bc4lr49nw788g83zmnbma99iiz6rqv6z-python2.7-python-daemon-2.2.0
-  /nix/store/iyjw573c6s4cxnd9g9fy62a1g2ymnqhq-python2.7-lockfile-0.12.2
-copying path '/nix/store/iyjw573c6s4cxnd9g9fy62a1g2ymnqhq-python2.7-lockfile-0.12.2' from 'https://cache.nixos.org'...
-copying path '/nix/store/bc4lr49nw788g83zmnbma99iiz6rqv6z-python2.7-python-daemon-2.2.0' from 'https://cache.nixos.org'...
-/nix/store/bc4lr49nw788g83zmnbma99iiz6rqv6z-python2.7-python-daemon-2.2.0
-/nix/store/bc4lr49nw788g83zmnbma99iiz6rqv6z-python2.7-python-daemon-2.2.0
+meta = with stdenv.lib; { 
+    ... 
+}
+```
 ```
