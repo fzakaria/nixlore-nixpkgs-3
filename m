@@ -1,40 +1,31 @@
-From: "edef" <edef@edef.eu>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git: 2.16.4 -> 2.16.5 (CVE-2018-17456)
-Date: Fri, 05 Oct 2018 19:05:02 +0000
-Message-ID: <47926.patch.d90b6ca301dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.16.4 -> 2.16.5 (CVE-2018-17456)
+Date: Fri, 05 Oct 2018 19:17:49 +0000
+Message-ID: <47926.c427471880@nixpkgs.nixlore.dev>
 In-Reply-To: <47926@nixpkgs.nixlore.dev>
 References: <47926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47926/commits/d90b6ca301dc3c6cb1555f78039ddef2d4469698
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47926#issuecomment-427471880
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/git/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47926&attempt_id=cc8f5e59-c2af-45b4-b71d-a7749283881d)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index 730a27deb201..a34ad70d4ed9 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -13,7 +13,7 @@
- }:
- 
- let
--  version = "2.16.4";
-+  version = "2.16.5";
-   svn = subversionClient.override { perlBindings = true; };
- in
- 
-@@ -22,7 +22,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
--    sha256 = "0cnmidjvbdf81mybcvxvl0c2r2x2nvq2jj2dl59dmrc7qklv0sbf";
-+    sha256 = "0qiqlrmzs3714dll54iqnviv8472xasyhbwcn32sjf5w7h2ipdyz";
-   };
- 
-   hardeningDisable = [ "format" ];
+Attempted: git
+
+Partial log (click to expand)
+```
+/nix/store/5fi4hkxcrh0s0ayf948k2qlf5nyx59zx-git-2.16.5/share/git/contrib/convert-grafts-to-replace-refs.sh: interpreter directive changed from "/bin/sh" to "/nix/store/i7pgaclm3qrcm9gpqxb5mbw9wsn7prd0-bash-4.4-p12/bin/sh"
+/nix/store/5fi4hkxcrh0s0ayf948k2qlf5nyx59zx-git-2.16.5/share/git/contrib/contacts/git-contacts: interpreter directive changed from "/usr/bin/perl" to "/nix/store/l77x5q2wlgyklkgbd6x9ngyzpkb3k8i1-perl-5.24.3/bin/perl"
+/nix/store/5fi4hkxcrh0s0ayf948k2qlf5nyx59zx-git-2.16.5/share/git/contrib/buildsystems/parse.pl: interpreter directive changed from "/usr/bin/perl -w" to "/nix/store/l77x5q2wlgyklkgbd6x9ngyzpkb3k8i1-perl-5.24.3/bin/perl -w"
+/nix/store/5fi4hkxcrh0s0ayf948k2qlf5nyx59zx-git-2.16.5/share/git/contrib/buildsystems/generate: interpreter directive changed from "/usr/bin/perl -w" to "/nix/store/l77x5q2wlgyklkgbd6x9ngyzpkb3k8i1-perl-5.24.3/bin/perl -w"
+/nix/store/5fi4hkxcrh0s0ayf948k2qlf5nyx59zx-git-2.16.5/share/git/contrib/buildsystems/engine.pl: interpreter directive changed from "/usr/bin/perl -w" to "/nix/store/l77x5q2wlgyklkgbd6x9ngyzpkb3k8i1-perl-5.24.3/bin/perl -w"
+/nix/store/5fi4hkxcrh0s0ayf948k2qlf5nyx59zx-git-2.16.5/share/git-core/templates/hooks/fsmonitor-watchman.sample: interpreter directive changed from "/usr/bin/perl" to "/nix/store/l77x5q2wlgyklkgbd6x9ngyzpkb3k8i1-perl-5.24.3/bin/perl"
+/nix/store/5fi4hkxcrh0s0ayf948k2qlf5nyx59zx-git-2.16.5/libexec/git-core/git-subtree: interpreter directive changed from "/bin/sh" to "/nix/store/i7pgaclm3qrcm9gpqxb5mbw9wsn7prd0-bash-4.4-p12/bin/sh"
+/nix/store/5fi4hkxcrh0s0ayf948k2qlf5nyx59zx-git-2.16.5/libexec/git-core/git-gui--askpass: interpreter directive changed from "/bin/sh" to "/nix/store/i7pgaclm3qrcm9gpqxb5mbw9wsn7prd0-bash-4.4-p12/bin/sh"
+checking for references to /build in /nix/store/5fi4hkxcrh0s0ayf948k2qlf5nyx59zx-git-2.16.5...
+/nix/store/5fi4hkxcrh0s0ayf948k2qlf5nyx59zx-git-2.16.5
+```
