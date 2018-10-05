@@ -1,125 +1,31 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostscript: fix icc profile validation
-Date: Fri, 05 Oct 2018 06:41:55 +0000
-Message-ID: <47903.patch.df4456a4779c@nixpkgs.nixlore.dev>
-In-Reply-To: <47903@nixpkgs.nixlore.dev>
-References: <47903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: use test-database in checkPhase
+Date: Fri, 05 Oct 2018 06:43:07 +0000
+Message-ID: <47871.c427262428@nixpkgs.nixlore.dev>
+In-Reply-To: <47871@nixpkgs.nixlore.dev>
+References: <47871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47903/commits/df4456a4779cbb519d58ae23c7949c854f961551
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47871#issuecomment-427262428
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, printing color documents fails with the following error:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47871&attempt_id=dbcaeac2-4ea7-45d4-8d28-604f4820385c)
 
-Oct 05 08:34:21 tp cupsd[16855]: | ./base/gsicc_manage.c:1863: gsicc_verify_device_profiles(): Mismatch of ICC profiles and device color model
-Oct 05 08:34:21 tp cupsd[16855]: | ./base/gsicc_manage.c:1990: gsicc_set_device_profile(): Error in device profiles
-Oct 05 08:34:21 tp cupsd[16855]: Unrecoverable error: rangecheck in .putdeviceprops
+Attempted: notmuch
 
-Add the corresponding patch from ghostscript master to fix this
----
- ...validation-have-cups-id-iteself-as-D.patch | 80 +++++++++++++++++++
- pkgs/misc/ghostscript/default.nix             |  1 +
- 2 files changed, 81 insertions(+)
- create mode 100644 pkgs/misc/ghostscript/0001-For-ICC-profile-validation-have-cups-id-iteself-as-D.patch
-
-diff --git a/pkgs/misc/ghostscript/0001-For-ICC-profile-validation-have-cups-id-iteself-as-D.patch b/pkgs/misc/ghostscript/0001-For-ICC-profile-validation-have-cups-id-iteself-as-D.patch
-new file mode 100644
-index 000000000000..96b8b6dc02d8
---- /dev/null
-+++ b/pkgs/misc/ghostscript/0001-For-ICC-profile-validation-have-cups-id-iteself-as-D.patch
-@@ -0,0 +1,80 @@
-+From bc3df0773fccf4b4906a3e59652ad646ea0fee91 Mon Sep 17 00:00:00 2001
-+From: Chris Liddell <chris.liddell@artifex.com>
-+Date: Tue, 4 Sep 2018 17:01:08 +0100
-+Subject: [PATCH 01/84] For ICC profile validation, have cups id iteself as
-+ DeviceN
-+
-+Give the range of color spaces and models that cups supports, we can't
-+reasonably provide (or expect others to provide) output ICC profiles for all
-+cases.
-+
-+For the purpose of profile validation, have it claim to be DeviceN and benefit
-+from the extra tolerance in profiles allowed for that class of device.
-+---
-+ cups/gdevcups.c  | 15 ++++++++++++++-
-+ devices/devs.mak |  2 +-
-+ 2 files changed, 15 insertions(+), 2 deletions(-)
-+
-+diff --git a/cups/gdevcups.c b/cups/gdevcups.c
-+index c1574f860..decd8eb35 100644
-+--- a/cups/gdevcups.c
-++++ b/cups/gdevcups.c
-+@@ -70,6 +70,7 @@
-+ #include "std.h"                /* to stop stdlib.h redefining types */
-+ #include "gdevprn.h"
-+ #include "gsparam.h"
-++#include "gxdevsop.h"
-+ #include "arch.h"
-+ #include "gsicc_manage.h"
-+ 
-+@@ -252,6 +253,7 @@ private int cups_put_params(gx_device *, gs_param_list *);
-+ private int cups_set_color_info(gx_device *);
-+ private dev_proc_sync_output(cups_sync_output);
-+ private prn_dev_proc_get_space_params(cups_get_space_params);
-++private int cups_spec_op(gx_device *dev_, int op, void *data, int datasize);
-+ 
-+ #ifdef dev_t_proc_encode_color
-+ private cm_map_proc_gray(cups_map_gray);
-+@@ -392,7 +394,7 @@ private gx_device_procs	cups_procs =
-+    NULL,				/* push_transparency_state */
-+    NULL,				/* pop_transparency_state */
-+    NULL,                                /* put_image */
-+-
-++   cups_spec_op
-+ };
-+ 
-+ #define prn_device_body_copies(dtype, procs, dname, w10, h10, xdpi, ydpi, lo, to, lm, bm, rm, tm, ncomp, depth, mg, mc, dg, dc, print_pages)\
-+@@ -5927,6 +5929,17 @@ cups_print_planar(gx_device_printer *pdev,
-+   return (0);
-+ }
-+ 
-++private int
-++cups_spec_op(gx_device *dev_, int op, void *data, int datasize)
-++{
-++    /* Although not strictly DeviceN, the range of color models
-++       this device supports presets similar issues.
-++     */
-++    if (op == gxdso_supports_devn) {
-++        return true;
-++    }
-++    return gx_default_dev_spec_op(dev_, op, data, datasize);
-++}
-+ 
-+ /*
-+  */
-+diff --git a/devices/devs.mak b/devices/devs.mak
-+index c85604cc0..e8654e566 100644
-+--- a/devices/devs.mak
-++++ b/devices/devs.mak
-+@@ -1860,7 +1860,7 @@ $(DD)pwgraster.dev : $(lcups_dev) $(lcupsi_dev) $(cups_) $(GDEV) \
-+ 	$(ADDMOD) $(DD)pwgraster -include $(lcups_dev)
-+ 	$(ADDMOD) $(DD)pwgraster -include $(lcupsi_dev)
-+ 
-+-$(DEVOBJ)gdevcups.$(OBJ) : $(LCUPSSRCDIR)$(D)gdevcups.c $(std_h) $(DEVS_MAK) $(MAKEDIRS)
-++$(DEVOBJ)gdevcups.$(OBJ) : $(LCUPSSRCDIR)$(D)gdevcups.c $(std_h) $(gxdevsop_h) $(DEVS_MAK) $(MAKEDIRS)
-+ 	$(CUPS_CC) $(DEVO_)gdevcups.$(OBJ) $(C_) $(CFLAGS) $(CUPSCFLAGS) \
-+ 	    $(I_)$(GLSRC) \
-+ 	    $(I_)$(DEVSRC) \
-+-- 
-+2.18.0
-+
-diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-index 54ad32622756..5e5e3fa3668d 100644
---- a/pkgs/misc/ghostscript/default.nix
-+++ b/pkgs/misc/ghostscript/default.nix
-@@ -46,6 +46,7 @@ stdenv.mkDerivation rec {
-   patches = [
-     ./urw-font-files.patch
-     ./doc-no-ref.diff
-+    ./0001-For-ICC-profile-validation-have-cups-id-iteself-as-D.patch
-   ];
- 
-   outputs = [ "out" "man" "doc" ];
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/wk48b5vbgmg9w20b4gxxa104khipzh6j-notmuch-0.27
+shrinking /nix/store/wk48b5vbgmg9w20b4gxxa104khipzh6j-notmuch-0.27/lib/libnotmuch.so.5.2.0
+shrinking /nix/store/wk48b5vbgmg9w20b4gxxa104khipzh6j-notmuch-0.27/bin/notmuch
+strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wk48b5vbgmg9w20b4gxxa104khipzh6j-notmuch-0.27/lib  /nix/store/wk48b5vbgmg9w20b4gxxa104khipzh6j-notmuch-0.27/bin
+patching script interpreter paths in /nix/store/wk48b5vbgmg9w20b4gxxa104khipzh6j-notmuch-0.27
+/nix/store/wk48b5vbgmg9w20b4gxxa104khipzh6j-notmuch-0.27/bin/notmuch-emacs-mua: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/nii7pk6pv4x4as7vsxbvwyzjn67vax6r-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/wk48b5vbgmg9w20b4gxxa104khipzh6j-notmuch-0.27...
+/nix/store/wk48b5vbgmg9w20b4gxxa104khipzh6j-notmuch-0.27
+```
