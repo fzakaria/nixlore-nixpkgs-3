@@ -1,95 +1,84 @@
-From: "Charles Duffy" <chaduffy@cisco.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] sbsigntool: 0.5 -> 0.9.1
-Date: Fri, 05 Oct 2018 11:36:22 +0000
-Message-ID: <47910.patch.5b30ab770e30@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] light: 1.1.2 -> 1.2, use new udev support instead of setuid wrapper.
+Date: Fri, 05 Oct 2018 11:36:23 +0000
+Message-ID: <47910.patch.c78cda2a1a88@nixpkgs.nixlore.dev>
 In-Reply-To: <47910@nixpkgs.nixlore.dev>
 References: <47910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47910/commits/5b30ab770e30743b63841d7a5f747e1539eca414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47910/commits/c78cda2a1a882ef6f4b747a79e6e4cff7686e72d
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/sbsigntool/autoconf.patch | 26 +++++++++++++------
- pkgs/tools/security/sbsigntool/default.nix    | 12 ++++-----
- 2 files changed, 24 insertions(+), 14 deletions(-)
+ nixos/modules/programs/light.nix         |  4 ++--
+ pkgs/os-specific/linux/light/default.nix | 21 +++++++++++++--------
+ 2 files changed, 15 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/tools/security/sbsigntool/autoconf.patch b/pkgs/tools/security/sbsigntool/autoconf.patch
-index 27f5b77c8848..f436a73bca72 100644
---- a/pkgs/tools/security/sbsigntool/autoconf.patch
-+++ b/pkgs/tools/security/sbsigntool/autoconf.patch
-@@ -1,17 +1,27 @@
--diff -uNr sbsigntool/configure.ac sbsigntool-new/configure.ac
----- sbsigntool/configure.ac	2015-07-05 12:18:18.932717136 +0200
--+++ sbsigntool-new/configure.ac	2015-07-05 14:51:39.659284938 +0200
--@@ -65,7 +65,7 @@
-+--- sbsigntools/configure.ac	2018-09-25 10:30:00.878766256 -0500
-++++ configure.ac.new	2018-09-25 10:34:56.231277375 -0500
-+@@ -71,15 +71,16 @@
-+ # no consistent view of where gnu-efi should dump the efi stuff, so find it
-+ ##
-+ for path in /lib /lib64 /usr/lib /usr/lib64 /usr/lib32 /lib/efi /lib64/efi /usr/lib/efi /usr/lib64/efi; do
-+-    if test -e $path/crt0-efi-$EFI_ARCH.o; then
-+-       CRTPATH=$path
-++    if test -e @@NIX_GNUEFI@@/$path/crt0-efi-$EFI_ARCH.o; then
-++       CRTPATH=@@NIX_GNUEFI@@/$path
-++       break
-+     fi
-+ done
-+ if test -z "$CRTPATH"; then
-+    AC_MSG_ERROR([cannot find the gnu-efi crt path])
-+ fi
-  
-- dnl gnu-efi headers require extra include dirs
-- EFI_ARCH=$(uname -m)
- -EFI_CPPFLAGS="-I/usr/include/efi -I/usr/include/efi/$EFI_ARCH \
- +EFI_CPPFLAGS="-I@@NIX_GNUEFI@@/include/efi -I@@NIX_GNUEFI@@/include/efi/$EFI_ARCH \
-   -DEFI_FUNCTION_WRAPPER"
-  CPPFLAGS_save="$CPPFLAGS"
-  CPPFLAGS="$CPPFLAGS $EFI_CPPFLAGS"
--@@ -74,5 +74,5 @@
-- AC_SUBST(EFI_CPPFLAGS, $EFI_CPPFLAGS)
-+@@ -90,5 +91,5 @@
-+ AC_SUBST(CRTPATH, $CRTPATH)
-  
-  AC_CONFIG_FILES([Makefile src/Makefile lib/ccan/Makefile]
- -		[docs/Makefile tests/Makefile])
-diff --git a/pkgs/tools/security/sbsigntool/default.nix b/pkgs/tools/security/sbsigntool/default.nix
-index cfe54967cce3..4f4cbf4fb6f5 100644
---- a/pkgs/tools/security/sbsigntool/default.nix
-+++ b/pkgs/tools/security/sbsigntool/default.nix
-@@ -5,12 +5,12 @@
+diff --git a/nixos/modules/programs/light.nix b/nixos/modules/programs/light.nix
+index 6f8c389acc97..93bfda481fea 100644
+--- a/nixos/modules/programs/light.nix
++++ b/nixos/modules/programs/light.nix
+@@ -13,7 +13,7 @@ in
+         default = false;
+         type = types.bool;
+         description = ''
+-          Whether to install Light backlight control with setuid wrapper.
++          Whether to install Light backlight control command and udev rules.
+         '';
+       };
+     };
+@@ -21,6 +21,6 @@ in
+ 
+   config = mkIf cfg.enable {
+     environment.systemPackages = [ pkgs.light ];
+-    security.wrappers.light.source = "${pkgs.light.out}/bin/light";
++    services.udev.packages = [ pkgs.light ];
+   };
+ }
+diff --git a/pkgs/os-specific/linux/light/default.nix b/pkgs/os-specific/linux/light/default.nix
+index d500019c50b4..1856c8861cc4 100644
+--- a/pkgs/os-specific/linux/light/default.nix
++++ b/pkgs/os-specific/linux/light/default.nix
+@@ -1,26 +1,31 @@
+-{ stdenv, fetchFromGitHub, help2man }:
++{ stdenv, fetchFromGitHub, autoreconfHook, coreutils }:
  
  stdenv.mkDerivation rec {
-   name = "sbsigntool-${version}";
--  version = "0.5";
-+  version = "0.9.1";
- 
-   src = fetchgit {
--    url = "git://kernel.ubuntu.com/jk/sbsigntool";
--    rev = "951ee95a301674c046f55330cd7460e1314deff2";
--    sha256 = "1skqrfhvsaay01l94m57sxxqp909rvn07xwmzc6vzzfcnsh6f2yk";
-+    url = "https://git.kernel.org/pub/scm/linux/kernel/git/jejb/sbsigntools.git";
-+    rev = "v0.9.1";
-+    sha256 = "098gxmhjn8acxjw5bq59wq4xhgkpx1xn8kjvxwdzpqkwq9ivrsbp";
+-  version = "1.1.2";
++  version = "1.2";
+   name = "light-${version}";
+   src = fetchFromGitHub {
+     owner = "haikarainen";
+     repo = "light";
+-    rev = version;
+-    sha256 = "0c934gxav9cgdf94li6dp0rfqmpday9d33vdn9xb2mfp4war9n4w";
++    rev = "v${version}";
++    sha256 = "1h286va0r1xgxlnxfaaarrj3qhxmjjsivfn3khwm0wq1mhkfihra";
    };
  
-   patches = [ ./autoconf.patch ];
-@@ -18,12 +18,12 @@ stdenv.mkDerivation rec {
-   prePatch = "patchShebangs .";
+-  buildInputs = [ help2man ];
++  configureFlags = [ "--with-udev" ];
  
-   nativeBuildInputs = [ autoconf automake pkgconfig help2man ];
--  buildInputs = [ utillinux openssl libuuid gnu-efi libbfd ];
-+  buildInputs = [ openssl libuuid libbfd gnu-efi ];
+-  installPhase = "mkdir -p $out/bin; cp light $out/bin/";
++  nativeBuildInputs = [ autoreconfHook ];
  
-   configurePhase = ''
-     substituteInPlace configure.ac --replace "@@NIX_GNUEFI@@" "${gnu-efi}"
+-  preFixup = "make man; mkdir -p $out/man/man1; mv light.1.gz $out/man/man1";
++  # ensure udev rules can find the commands used
++  postPatch = ''
++    substituteInPlace 90-backlight.rules \
++      --replace '/bin/chgrp' '${coreutils}/bin/chgrp' \
++      --replace '/bin/chmod' '${coreutils}/bin/chmod'
++  '';
  
--    lib/ccan.git/tools/create-ccan-tree --build-type=automake lib/ccan "talloc read_write_all build_assert array_size"
-+    lib/ccan.git/tools/create-ccan-tree --build-type=automake lib/ccan "talloc read_write_all build_assert array_size endian"
-     touch AUTHORS
-     touch ChangeLog
- 
+   meta = {
+     description = "GNU/Linux application to control backlights";
+     homepage = https://haikarainen.github.io/light/;
+     license = stdenv.lib.licenses.gpl3;
+-    maintainers = with stdenv.lib.maintainers; [ puffnfresh ];
++    maintainers = with stdenv.lib.maintainers; [ puffnfresh dtzWill ];
+     platforms = stdenv.lib.platforms.linux;
+   };
+ }
