@@ -1,13 +1,13 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell: re-enable aarch64, but disable parallel builds on that arch.
-Date: Fri, 05 Oct 2018 05:36:47 +0000
-Message-ID: <47901.rc222895616@nixpkgs.nixlore.dev>
-In-Reply-To: <47901.patch.4babe7f799e8@nixpkgs.nixlore.dev>
-References: <47901@nixpkgs.nixlore.dev> <47901.patch.4babe7f799e8@nixpkgs.nixlore.dev>
+Date: Fri, 05 Oct 2018 05:43:41 +0000
+Message-ID: <47901.rc222896410@nixpkgs.nixlore.dev>
+In-Reply-To: <47901.rc222895616@nixpkgs.nixlore.dev>
+References: <47901@nixpkgs.nixlore.dev> <47901.rc222895616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47901#discussion_r222895616
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47901#discussion_r222896410
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -, enableParallelBuilding ? (stdenv.lib.versionOlder "7.8" ghc.version && !isLibrary) || stdenv.lib.versionOlder "8.0.1" ghc.version
 > +#
 
-Are you using this to force a section break or should this line be removed?
+It's just a leftover from a rebase. If the owners agree with the substantive changes, I'll fix it.
