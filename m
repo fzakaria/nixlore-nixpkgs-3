@@ -1,34 +1,31 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/emby: fixes binary name change introduced by #47659
-Date: Fri, 05 Oct 2018 07:26:58 +0000
-Message-ID: <47906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/emby: fixes binary name change introduced by #47659
+Date: Fri, 05 Oct 2018 07:26:59 +0000
+Message-ID: <47906.patch.bb06b5b442c1@nixpkgs.nixlore.dev>
+In-Reply-To: <47906@nixpkgs.nixlore.dev>
+References: <47906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47906/commits/bb06b5b442c132a4cd3db41ab615cd49e5ee21b7
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The previous pull request I made (#47659) introduced a change in the binary name.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/emby.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47906
-base-commit: 8c0d32f8e77119bad1fe42bc51de6adc888b4b00
+diff --git a/nixos/modules/services/misc/emby.nix b/nixos/modules/services/misc/emby.nix
+index ff68b850cd91..151edd0e761a 100644
+--- a/nixos/modules/services/misc/emby.nix
++++ b/nixos/modules/services/misc/emby.nix
+@@ -55,7 +55,7 @@ in
+         User = cfg.user;
+         Group = cfg.group;
+         PermissionsStartOnly = "true";
+-        ExecStart = "${pkgs.emby}/bin/MediaBrowser.Server.Mono";
++        ExecStart = "${pkgs.emby}/bin/emby";
+         Restart = "on-failure";
+       };
+     };
