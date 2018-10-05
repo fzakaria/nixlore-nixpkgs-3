@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.dpath: init at 1.4.2
-Date: Fri, 05 Oct 2018 02:07:42 +0000
-Message-ID: <47887.c427224662@nixpkgs.nixlore.dev>
-In-Reply-To: <47887@nixpkgs.nixlore.dev>
-References: <47887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos system-activation: support activation scripts run in a user context
+Date: Fri, 05 Oct 2018 02:09:48 +0000
+Message-ID: <47842.c427224955@nixpkgs.nixlore.dev>
+In-Reply-To: <47842@nixpkgs.nixlore.dev>
+References: <47842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47887#issuecomment-427224662
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47842#issuecomment-427224955
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like upstream also has some tests, which you can run with `nosetests`.
+I just pushed some untested commits (I'll try them out now) that uses ```switch-to-configuration.pl``` instead.
