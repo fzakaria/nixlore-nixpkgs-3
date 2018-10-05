@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Trezor GPG agent
-Date: Fri, 05 Oct 2018 16:48:34 +0000
-Message-ID: <47891.c427429218@nixpkgs.nixlore.dev>
-In-Reply-To: <47891@nixpkgs.nixlore.dev>
-References: <47891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ezxmlm: init at 1.0.2
+Date: Fri, 05 Oct 2018 16:55:19 +0000
+Message-ID: <47904.rc223074232@nixpkgs.nixlore.dev>
+In-Reply-To: <47904.patch.88395b2a6fff@nixpkgs.nixlore.dev>
+References: <47904@nixpkgs.nixlore.dev> <47904.patch.88395b2a6fff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47891#issuecomment-427429218
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47904#discussion_r223074232
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47891&attempt_id=7baf55aa-5c50-44f3-bf78-157f57ea6ca3)
+> diff --git a/pkgs/development/ocaml-modules/ezxmlm/default.nix b/pkgs/development/ocaml-modules/ezxmlm/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    sha256 = "1dgr61f0hymywikn67inq908x5adrzl3fjx3v14l9k46x7kkacl9";
+> +  };
+> +
+> +  propagatedBuildInputs = [ xmlm ];
+> +
+> +  buildInputs = [ ocaml findlib dune ];
+> +
+> +  buildPhase = "make build";
 
-Attempted: trezor-agent
-
-Partial log (click to expand)
-```
-writing top-level names to trezor_agent.egg-info/top_level.txt
-reading manifest file 'trezor_agent.egg-info/SOURCES.txt'
-writing manifest file 'trezor_agent.egg-info/SOURCES.txt'
-running build_ext
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/dxg9xxb2bmnfbzdvc55zwgwmp90qlkn7-python3.6-trezor_agent-0.12.0
-```
+You may want to use `buildFlags` instead. This makes overriding easier, etc.
