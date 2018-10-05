@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: include icc profile validation patch
-Date: Fri, 05 Oct 2018 21:43:42 +0000
-Message-ID: <47937.c427507177@nixpkgs.nixlore.dev>
-In-Reply-To: <47937@nixpkgs.nixlore.dev>
-References: <47937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: 0.11.1 -> 0.11.2
+Date: Fri, 05 Oct 2018 21:44:36 +0000
+Message-ID: <47933.c427507331@nixpkgs.nixlore.dev>
+In-Reply-To: <47933@nixpkgs.nixlore.dev>
+References: <47933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47937#issuecomment-427507177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47933#issuecomment-427507331
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47937&attempt_id=bb0e7569-5eba-4ad1-9338-6af41ce6aa3f)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47933&attempt_id=983ffc99-1212-4737-975e-11fb54a8a077)
 
-Attempted: ghostscript
+Attempted: tests.vault
 
 Partial log (click to expand)
 ```
-/nix/store/5366iipapa52l3wsn7c073mzxs63gj08-ghostscript-9.24
+machine: exit status 1
+syncing
+machine: running command: sync
+machine: exit status 0
+test script finished in 16.57s
+cleaning up
+killing machine (pid 597)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/j6gyxh5y4b5qfdc7g1qks3b42jgp5d0s-vm-test-run-vault
 ```
