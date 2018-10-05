@@ -1,39 +1,31 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vault: 0.11.1 -> 0.11.2
-Date: Fri, 05 Oct 2018 21:09:15 +0000
-Message-ID: <47933.patch.0bcbb978795b@nixpkgs.nixlore.dev>
-In-Reply-To: <47933@nixpkgs.nixlore.dev>
-References: <47933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 18.2.1 -> 18.2.2
+Date: Fri, 05 Oct 2018 21:12:21 +0000
+Message-ID: <47931.c427500199@nixpkgs.nixlore.dev>
+In-Reply-To: <47931@nixpkgs.nixlore.dev>
+References: <47931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47933/commits/0bcbb978795bab0f1a45accc211b8b0e349f1cdb
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47931#issuecomment-427500199
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/hashicorp/vault/blob/v0.11.2/CHANGELOG.md
----
- pkgs/tools/security/vault/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47931&attempt_id=35ed666d-3ef6-4290-8ffe-698edca2cc56)
 
-diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
-index a0f7d0f6287f..597047a679bb 100644
---- a/pkgs/tools/security/vault/default.nix
-+++ b/pkgs/tools/security/vault/default.nix
-@@ -11,13 +11,13 @@ let
-   };
- in stdenv.mkDerivation rec {
-   name = "vault-${version}";
--  version = "0.11.1";
-+  version = "0.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "vault";
-     rev = "v${version}";
--    sha256 = "1ydnb9z6rd5ck6wza5ir6927xq375i1a9zh5p2xanp29ly6ijiiz";
-+    sha256 = "0lckpfp1yw6rfq2cardsp2qjiajg706qjk98cycrlsa5nr2csafa";
-   };
- 
-   nativeBuildInputs = [ go gox removeReferencesTo ];
+Attempted: mesa
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/4qnhljj178qzpkx1wskiizg29g6r5idz-apple-framework-ApplicationServices.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/p3wz12inlnvrjl8k1fg72mpvmyqnvmzv-python2.7-pytest-3.7.4.drv': 19 dependencies couldn't be built
+cannot build derivation '/nix/store/35q4npiw6ml4dwmajyf0b991vaa0hp57-apple-framework-CoreVideo.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/dckfk16d8k86ahx10qykvqc19hs6ljzq-apple-framework-Foundation.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/5qcq0v6rxlzcc1mv58nmbnf58i71w723-python2.7-Mako-1.0.7.drv': 11 dependencies couldn't be built
+cannot build derivation '/nix/store/3zfjjsmd7jwzfpxsp0zqvadsnqkp621g-apple-framework-QuartzCore.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/50frjbc552mn40nfcgy6588jaqadj55p-apple-framework-Carbon.drv': 10 dependencies couldn't be built
+cannot build derivation '/nix/store/na6mljb1lwdf7svckri1d3rwjgpz8v69-apple-lib-Xplugin.drv': 11 dependencies couldn't be built
+cannot build derivation '/nix/store/pj6s0ic4k5xvxlvjilb6r8vjcjnairyz-mesa-noglu-18.2.2.drv': 34 dependencies couldn't be built
+error: build of '/nix/store/pj6s0ic4k5xvxlvjilb6r8vjcjnairyz-mesa-noglu-18.2.2.drv' failed
+```
