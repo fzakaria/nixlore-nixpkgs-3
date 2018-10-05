@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2018.09.26 -> 2018.10.05
-Date: Fri, 05 Oct 2018 22:36:04 +0000
-Message-ID: <47940.merged.1538778964@nixpkgs.nixlore.dev>
-In-Reply-To: <47940@nixpkgs.nixlore.dev>
-References: <47940@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Plasma_does_not_support_PulseAudio=E2=80=99s_module-gsettin?= =?utf-8?q?gs?=
+Date: Fri, 05 Oct 2018 22:45:08 +0000
+Message-ID: <47938.c427518075@nixpkgs.nixlore.dev>
+In-Reply-To: <47938@nixpkgs.nixlore.dev>
+References: <47938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47940
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47938#issuecomment-427518075
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a0fbe3cbececa83a89ff91476be552c4dd1e357.
+`module-gconf` was replaced with `module-gsettings` in https://github.com/NixOS/nixpkgs/pull/43160. Not really sure how would gconf module help for your use case, though.
