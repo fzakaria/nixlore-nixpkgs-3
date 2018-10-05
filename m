@@ -1,33 +1,48 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <Izorkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mariadb galera: 25.3.23 -> 25.3.24
-Date: Fri, 05 Oct 2018 07:11:06 +0000
-Message-ID: <47905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mariadb galera: 25.3.23 -> 25.3.24
+Date: Fri, 05 Oct 2018 07:11:07 +0000
+Message-ID: <47905.patch.cd204075310f@nixpkgs.nixlore.dev>
+In-Reply-To: <47905@nixpkgs.nixlore.dev>
+References: <47905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47905/commits/cd204075310f76431c12e3656f41fcece5fd6c2c
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update plugin mariadb galera.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/mariadb/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47905
-base-commit: 8c0d32f8e77119bad1fe42bc51de6adc888b4b00
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index da6143c21f0d..b7793c1ac56f 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, cmake, pkgconfig, ncurses, zlib, xz, lzo, lz4, bzip2, snappy
++{ stdenv, fetchurl, fetchFromGitHub, cmake, pkgconfig, ncurses, zlib, xz, lzo, lz4, bzip2, snappy
+ , libiconv, openssl, pcre, boost, judy, bison, libxml2
+ , libaio, libevent, jemalloc, cracklib, systemd, numactl, perl
+ , fixDarwinDylibNames, cctools, CoreServices
+@@ -221,11 +221,14 @@ connector-c = stdenv.mkDerivation rec {
+ 
+ galera = stdenv.mkDerivation rec {
+   name = "mariadb-galera-${version}";
+-  version = "25.3.23";
+-
+-  src = fetchurl {
+-    url = "https://mirrors.nxthost.com/mariadb/mariadb-10.2.14/galera-${version}/src/galera-${version}.tar.gz";
+-    sha256 = "11pfc85z29jk0h6g6bmi3hdv4in4yb00xsr2r0qm1b0y7m2wq3ra";
++  version = "25.3.24";
++
++  src = fetchFromGitHub {
++    owner = "codership";
++    repo = "galera";
++    rev = "release_${version}";
++    sha256 = "1yx3rqy7r4w2l3hnrri30hvsa296v8xidi18p5fdzcpmnhnlwjbi";
++    fetchSubmodules = true;
+   };
+ 
+   buildInputs = [ asio boost check openssl scons ];
