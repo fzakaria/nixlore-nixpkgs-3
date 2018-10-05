@@ -1,21 +1,37 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 0.33.5 -> 0.33.6
-Date: Fri, 05 Oct 2018 09:11:18 +0000
-Message-ID: <47880.c427297884@nixpkgs.nixlore.dev>
-In-Reply-To: <47880@nixpkgs.nixlore.dev>
-References: <47880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: inside nix-shell, allow make menuconfig
+Date: Fri, 05 Oct 2018 09:19:01 +0000
+Message-ID: <47909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47880#issuecomment-427297884
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47909
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@srhb Thank you for the merge and backport to 18.09!
+###### Motivation for this change
 
-For 18.03, I guess you wanted to link https://github.com/NixOS/nixpkgs/pull/47273 ?
+Use stdenv.lib.inNixShell to check for nix-shell and potentially bring pkgconfig/ncurses.
 
-Then you're right, it has not been backported to 18.03… I think because no one requested it? At least it wasn't a conscious choice from me :) Currently 18.03 is at 0.33.3.1 (so ready to accept #47273), and both PRs are bugfix release whose only potential backwards-compat changes are changes to the log format, which I guess we can safely break.
+It's nice to be able to run `make menuconfig ( KCONFIG_CONFIG=build/.config)` while working on the kernel.
+(removes one step from https://nixos.wiki/wiki/Linux_Kernel)
 
-So I'd be in favor of backporting both this and #47273 to 18.03. @Ralith @Mic92, any opinions on that?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47909
+base-commit: 6540a480b4797e0ea5d73010f5aa1a5f709ba798
