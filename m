@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: 9.24 -> 9.25
-Date: Fri, 05 Oct 2018 21:41:28 +0000
-Message-ID: <47934.c427506750@nixpkgs.nixlore.dev>
-In-Reply-To: <47934@nixpkgs.nixlore.dev>
-References: <47934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-wait: init at 0.1+2018-10-05
+Date: Fri, 05 Oct 2018 21:41:48 +0000
+Message-ID: <47936.c427506823@nixpkgs.nixlore.dev>
+In-Reply-To: <47936@nixpkgs.nixlore.dev>
+References: <47936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47934#issuecomment-427506750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47936#issuecomment-427506823
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47934&attempt_id=2e29c37e-abc2-4b7a-800d-0a971bb1fe63)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47936&attempt_id=242b7b93-313a-4e55-8629-d831946267bb)
 
-Attempted: tests.printing
+Attempted: systemd-wait
 
 Partial log (click to expand)
 ```
-client: running command: sync
-client: exit status 0
-4 out of 4 tests succeeded
-test script finished in 143.53s
-cleaning up
-killing server (pid 600)
-killing client (pid 612)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/slyasmjjx8xf7plkp8cwxjjygzdgicxm-vm-test-run-printing
+writing top-level names to systemd_wait.egg-info/top_level.txt
+reading manifest file 'systemd_wait.egg-info/SOURCES.txt'
+writing manifest file 'systemd_wait.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/r9ix51gkcvk56abjibsavh1dh2h971z1-systemd-wait-0.1+2018-10-05
 ```
