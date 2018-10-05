@@ -1,27 +1,32 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Manual: reviews partitioning steps
-Date: Fri, 05 Oct 2018 00:28:53 +0000
-Message-ID: <47697.rc222864951@nixpkgs.nixlore.dev>
-In-Reply-To: <47697.rc222415866@nixpkgs.nixlore.dev>
-References: <47697@nixpkgs.nixlore.dev> <47697.rc222415866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eteroj.lv2: init at 0.4.0
+Date: Fri, 05 Oct 2018 00:41:27 +0000
+Message-ID: <47890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47697#discussion_r222864951
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47890
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
-> @@ -4,119 +4,213 @@
-> [...]
-> +
-> +  <para>
-> +   The NixOS installer ships with different tools and interfaces to partition
-> +   your drive. They include <command>fdisk</command>, <command>gdisk</command>,
-> +   <command>cfdisk</command>, <command>cgdisk</command> and
-> +   <command>parted</command>. While the example partitioning schemes use
-> +   parted, any other tool can achieve the same results.
-> +  </para>
+###### Motivation for this change
 
-Noted for the eventual installation guide refactor. It is a good point.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47890
+base-commit: 5cc18c47813d215c5e198a00f449075df0886f82
