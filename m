@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.19.0 -> 2.19.1 (CVE-2018-17456)
-Date: Fri, 05 Oct 2018 18:59:47 +0000
-Message-ID: <47924.c427467148@nixpkgs.nixlore.dev>
-In-Reply-To: <47924@nixpkgs.nixlore.dev>
-References: <47924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.18.0 -> 2.18.1 (CVE-2018-17456)
+Date: Fri, 05 Oct 2018 19:01:42 +0000
+Message-ID: <47925.c427467710@nixpkgs.nixlore.dev>
+In-Reply-To: <47925@nixpkgs.nixlore.dev>
+References: <47925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47924#issuecomment-427467148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47925#issuecomment-427467710
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47924&attempt_id=cce61fb4-2759-4bf1-ae79-80e71bee3a15)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47925&attempt_id=a2f8af88-0f7d-4e83-8fbf-1c412daf5a70)
 
 Attempted: git
 
 Partial log (click to expand)
 ```
-Files=828, Tests=19376, 123 wallclock secs ( 7.03 usr  1.22 sys + 377.90 cusr 387.82 csys = 773.97 CPU)
+All tests successful.
+Files=817, Tests=19075, 86 wallclock secs ( 9.18 usr 31.86 sys + 535.85 cusr 2935.72 csys = 3512.61 CPU)
 Result: PASS
 make clean-except-prove-cache
-make[2]: Entering directory '/build/git-2.19.1/t'
-rm -f -r 'chainlinttmp'
+make[2]: Entering directory '/build/git-2.18.1/t'
 rm -f -r 'trash directory'.* 'test-results'
 rm -f -r valgrind/bin
-make[2]: Leaving directory '/build/git-2.19.1/t'
-make[1]: Leaving directory '/build/git-2.19.1/t'
-/nix/store/lslxqfdh05x3r65sh0ds580kwsd7lfj2-git-2.19.1
+make[2]: Leaving directory '/build/git-2.18.1/t'
+make[1]: Leaving directory '/build/git-2.18.1/t'
+/nix/store/9x3gqwzrhg11pcazl2wnr2qf7bklj5y9-git-2.18.1
 ```
