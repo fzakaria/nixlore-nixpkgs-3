@@ -1,31 +1,31 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/emby: fixes binary name change introduced by #47659
-Date: Fri, 05 Oct 2018 07:26:59 +0000
-Message-ID: <47906.patch.bb06b5b442c1@nixpkgs.nixlore.dev>
-In-Reply-To: <47906@nixpkgs.nixlore.dev>
-References: <47906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: fix icc profile validation
+Date: Fri, 05 Oct 2018 07:27:23 +0000
+Message-ID: <47903.c427271609@nixpkgs.nixlore.dev>
+In-Reply-To: <47903@nixpkgs.nixlore.dev>
+References: <47903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47906/commits/bb06b5b442c132a4cd3db41ab615cd49e5ee21b7
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47903#issuecomment-427271609
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/emby.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47903&attempt_id=aa9af791-b81f-4186-8117-afb0c3ac5fb5)
 
-diff --git a/nixos/modules/services/misc/emby.nix b/nixos/modules/services/misc/emby.nix
-index ff68b850cd91..151edd0e761a 100644
---- a/nixos/modules/services/misc/emby.nix
-+++ b/nixos/modules/services/misc/emby.nix
-@@ -55,7 +55,7 @@ in
-         User = cfg.user;
-         Group = cfg.group;
-         PermissionsStartOnly = "true";
--        ExecStart = "${pkgs.emby}/bin/MediaBrowser.Server.Mono";
-+        ExecStart = "${pkgs.emby}/bin/emby";
-         Restart = "on-failure";
-       };
-     };
+Attempted: ghostscript
+
+Partial log (click to expand)
+```
+/nix/store/38a415gm0x2h5pl2i0l4x483p7rdyvcg-ghostscript-9.24/bin/unix-lpr.sh: interpreter directive changed from "/bin/sh" to "/nix/store/cblfnvb5rmhd2z231mqasn0brzh1hhv4-bash-4.4-p23/bin/sh"
+/nix/store/38a415gm0x2h5pl2i0l4x483p7rdyvcg-ghostscript-9.24/bin/pdf2ps: interpreter directive changed from "/bin/sh" to "/nix/store/cblfnvb5rmhd2z231mqasn0brzh1hhv4-bash-4.4-p23/bin/sh"
+/nix/store/38a415gm0x2h5pl2i0l4x483p7rdyvcg-ghostscript-9.24/bin/eps2eps: interpreter directive changed from "/bin/sh" to "/nix/store/cblfnvb5rmhd2z231mqasn0brzh1hhv4-bash-4.4-p23/bin/sh"
+/nix/store/38a415gm0x2h5pl2i0l4x483p7rdyvcg-ghostscript-9.24/bin/lprsetup.sh: interpreter directive changed from "/bin/sh" to "/nix/store/cblfnvb5rmhd2z231mqasn0brzh1hhv4-bash-4.4-p23/bin/sh"
+gzipping man pages under /nix/store/772rs1sw0s3n2b4855yq4hkdw1bpcm3h-ghostscript-9.24-man/share/man/
+strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/772rs1sw0s3n2b4855yq4hkdw1bpcm3h-ghostscript-9.24-man
+strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/hph177sqkx42c6vddnr0pcyfi68jvaqn-ghostscript-9.24-doc
+/nix/store/38a415gm0x2h5pl2i0l4x483p7rdyvcg-ghostscript-9.24
+```
