@@ -1,37 +1,37 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: inside nix-shell, allow make menuconfig
-Date: Fri, 05 Oct 2018 09:19:01 +0000
-Message-ID: <47909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: inside nix-shell, allow make menuconfig
+Date: Fri, 05 Oct 2018 09:19:02 +0000
+Message-ID: <47909.patch.e80324c6259f@nixpkgs.nixlore.dev>
+In-Reply-To: <47909@nixpkgs.nixlore.dev>
+References: <47909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47909/commits/e80324c6259fdc462b6efbb373d36c82797f1681
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Use stdenv.lib.inNixShell to check for nix-shell and potentially bring pkgconfig/ncurses.
-
-It's nice to be able to run `make menuconfig ( KCONFIG_CONFIG=build/.config)` while working on the kernel.
-(removes one step from https://nixos.wiki/wiki/Linux_Kernel)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/manual-config.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47909
-base-commit: 6540a480b4797e0ea5d73010f5aa1a5f709ba798
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 5e6023582082..1d280647c5a1 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -1,4 +1,5 @@
+ { buildPackages, runCommand, nettools, bc, bison, flex, perl, rsync, gmp, libmpc, mpfr, openssl
++, pkgconfig ? null, ncurses ? null
+ , libelf
+ , utillinux
+ , writeTextFile
+@@ -265,6 +266,7 @@ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.platform kernelPatches
+       ++ optional (stdenv.lib.versionAtLeast version "4.14") libelf
+       ++ optional (stdenv.lib.versionAtLeast version "4.15") utillinux
+       ++ optionals (stdenv.lib.versionAtLeast version "4.16") [ bison flex ]
++      ++ optionals stdenv.lib.inNixShell [ pkgconfig ncurses ]
+       ;
+ 
+   hardeningDisable = [ "bindnow" "format" "fortify" "stackprotector" "pic" ];
