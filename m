@@ -1,37 +1,17 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: inside nix-shell, allow make menuconfig
-Date: Fri, 05 Oct 2018 09:19:02 +0000
-Message-ID: <47909.patch.e80324c6259f@nixpkgs.nixlore.dev>
-In-Reply-To: <47909@nixpkgs.nixlore.dev>
-References: <47909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 0.33.5 -> 0.33.6
+Date: Fri, 05 Oct 2018 09:25:18 +0000
+Message-ID: <47880.c427301482@nixpkgs.nixlore.dev>
+In-Reply-To: <47880@nixpkgs.nixlore.dev>
+References: <47880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47909/commits/e80324c6259fdc462b6efbb373d36c82797f1681
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47880#issuecomment-427301482
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use stdenv.lib.inNixShell to check for nix-shell and potentially bring pkgconfig/ncurses.
----
- pkgs/os-specific/linux/kernel/manual-config.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> For 18.03, I guess you wanted to link #47273 ?
 
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 5e6023582082..1d280647c5a1 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -1,4 +1,5 @@
- { buildPackages, runCommand, nettools, bc, bison, flex, perl, rsync, gmp, libmpc, mpfr, openssl
-+, pkgconfig ? null, ncurses ? null
- , libelf
- , utillinux
- , writeTextFile
-@@ -265,6 +266,7 @@ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.platform kernelPatches
-       ++ optional (stdenv.lib.versionAtLeast version "4.14") libelf
-       ++ optional (stdenv.lib.versionAtLeast version "4.15") utillinux
-       ++ optionals (stdenv.lib.versionAtLeast version "4.16") [ bison flex ]
-+      ++ optionals stdenv.lib.inNixShell [ pkgconfig ncurses ]
-       ;
- 
-   hardeningDisable = [ "bindnow" "format" "fortify" "stackprotector" "pic" ];
+Oops, yes, thank you. :)
