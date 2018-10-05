@@ -1,40 +1,63 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] docs: Link to Definition
-Date: Fri, 05 Oct 2018 15:13:07 +0000
-Message-ID: <47920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] version.nix: extract revision-fetching function
+Date: Fri, 05 Oct 2018 15:13:08 +0000
+Message-ID: <47920.patch.4312cfdbda18@nixpkgs.nixlore.dev>
+In-Reply-To: <47920@nixpkgs.nixlore.dev>
+References: <47920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47920/commits/4312cfdbda1855088905a3d9959a4fac362fd051
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Check out this here: http://gsc.io/nixpkgs-docs/html/#sec-functions-library
-
->  Located at lib/asserts.nix:21 in <nixpkgs>.
-
-click that lib/asserts.nix bit and see that :fire: :heart_eyes: link to https://github.com/NixOS/nixpkgs/blob/e1c892c29340157e921c5bd2a2489201fa5d2821/lib/asserts.nix#L21 ^.^
-
-Pretty sure the abstraction of the revision finder will cause local users to not rebuild it unnecessarily.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/trivial.nix                | 10 ++++++++++
+ nixos/modules/misc/version.nix |  5 +----
+ 2 files changed, 11 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47920
-base-commit: 730dac1d7bccd4f4d540c780fc94133807757493
+diff --git a/lib/trivial.nix b/lib/trivial.nix
+index b1eea0bf1247..938df6ced476 100644
+--- a/lib/trivial.nix
++++ b/lib/trivial.nix
+@@ -105,6 +105,16 @@ rec {
+     then lib.strings.fileContents suffixFile
+     else "pre-git";
+ 
++  # Attempt to get the revision nixpkgs is from
++  revisionWithDefault = default:
++    let
++      revisionFile = "${toString ./..}/.git-revision";
++      gitRepo      = "${toString ./..}/.git";
++    in if lib.pathIsDirectory gitRepo
++       then lib.commitIdFromGitRepo gitRepo
++       else if lib.pathExists revisionFile then lib.fileContents revisionFile
++       else default;
++
+   nixpkgsVersion = builtins.trace "`lib.nixpkgsVersion` is deprecated, use `lib.version` instead!" version;
+ 
+   # Whether we're being called by nix-shell.
+diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+index c593adcdae6e..6d78b7c593f8 100644
+--- a/nixos/modules/misc/version.nix
++++ b/nixos/modules/misc/version.nix
+@@ -5,7 +5,6 @@ with lib;
+ let
+   cfg = config.system.nixos;
+ 
+-  revisionFile = "${toString pkgs.path}/.git-revision";
+   gitRepo      = "${toString pkgs.path}/.git";
+   gitCommitId  = lib.substring 0 7 (commitIdFromGitRepo gitRepo);
+ in
+@@ -37,9 +36,7 @@ in
+     nixos.revision = mkOption {
+       internal = true;
+       type = types.str;
+-      default = if pathIsDirectory gitRepo then commitIdFromGitRepo gitRepo
+-                else if pathExists revisionFile then fileContents revisionFile
+-                else "master";
++      default = lib.trivial.revisionWithDefault "master";
+       description = "The Git revision from which this NixOS configuration was built.";
+     };
+ 
