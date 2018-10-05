@@ -1,58 +1,65 @@
 From: "Manuel Mendez" <mmendez534@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.eradicate: init at 0.2.1
-Date: Fri, 05 Oct 2018 01:40:33 +0000
-Message-ID: <47895.patch.6c3f99973299@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.pylama: 7.4.3 -> 7.5.5
+Date: Fri, 05 Oct 2018 01:40:34 +0000
+Message-ID: <47895.patch.95d7778e76a6@nixpkgs.nixlore.dev>
 In-Reply-To: <47895@nixpkgs.nixlore.dev>
 References: <47895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47895/commits/6c3f999732999f3d2393e2ee21beae891831e365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47895/commits/95d7778e76a61e6a9741d251849f00062561fb25
 X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/eradicate/default.nix      | 19 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/development/python-modules/eradicate/default.nix
+ .../python-modules/pylama/default.nix         | 23 ++++++++++---------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/eradicate/default.nix b/pkgs/development/python-modules/eradicate/default.nix
-new file mode 100644
-index 000000000000..7c071a5cee6b
---- /dev/null
-+++ b/pkgs/development/python-modules/eradicate/default.nix
-@@ -0,0 +1,19 @@
-+{ lib, buildPythonPackage, fetchPypi }:
-+
-+buildPythonPackage rec {
-+  pname = "eradicate";
-+  version = "0.2.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "092zmck919bn6sl31ixrzhn88g9nvhwzmwzpq8dzgn6c8k2h3bzr";
-+  };
-+
-+  meta = with lib; {
-+    description = "eradicate removes commented-out code from Python files.";
-+    homepage = https://github.com/myint/eradicate;
-+    license = [ licenses.mit ];
-+
-+    maintainers = [ maintainers.mmlb ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8f04a0e710d5..fafac2edf6b4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -300,6 +300,8 @@ in {
+diff --git a/pkgs/development/python-modules/pylama/default.nix b/pkgs/development/python-modules/pylama/default.nix
+index c4ef98b43ef6..c463ab8823c8 100644
+--- a/pkgs/development/python-modules/pylama/default.nix
++++ b/pkgs/development/python-modules/pylama/default.nix
+@@ -1,22 +1,23 @@
+-{ lib, buildPythonPackage, fetchPypi, fetchpatch
+-, mccabe, pycodestyle, pydocstyle, pyflakes
++{ lib, buildPythonPackage, fetchPypi
++, eradicate, mccabe, pycodestyle, pydocstyle, pyflakes
+ , pytest, ipdb }:
  
-   diff-match-patch = callPackage ../development/python-modules/diff-match-patch { };
+ buildPythonPackage rec {
+   pname = "pylama";
+-  version = "7.4.3";
++  version = "7.5.5";
  
-+  eradicate = callPackage ../development/python-modules/eradicate {  };
-+
-   fido2 = callPackage ../development/python-modules/fido2 {  };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "390c1dab1daebdf3d6acc923e551b035c3faa77d8b96b98530c230493f9ec712";
++    sha256 = "1zg7wca9s5srvbj3kawalv4438l47hg7m6gaw8rd4i43lbyyqya6";
+   };
  
-   fire = callPackage ../development/python-modules/fire { };
+-  patches = fetchpatch {
+-    url = "${meta.homepage}/pull/116.patch";
+-    sha256 = "00jz5k2w0xahs1m3s603j6l4cwzz92qsbbk81fh17nq0f47999mv";
+-  };
+-
+-  propagatedBuildInputs = [ mccabe pycodestyle pydocstyle pyflakes ];
++  propagatedBuildInputs = [
++    eradicate
++    mccabe
++    pycodestyle
++    pydocstyle
++    pyflakes
++  ];
+ 
+   checkInputs = [ pytest ipdb ];
+ 
+@@ -27,7 +28,7 @@ buildPythonPackage rec {
+     description = "Code audit tool for python";
+     homepage = https://github.com/klen/pylama;
+     # ambiguous license declarations: https://github.com/klen/pylama/issues/64
+-    license = licenses.lgpl3;
++    license = [ licenses.lgpl3 ];
+     maintainers = with maintainers; [ dotlambda ];
+   };
+ }
