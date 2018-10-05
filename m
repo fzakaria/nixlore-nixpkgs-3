@@ -1,25 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: inside nix-shell, allow make menuconfig
-Date: Fri, 05 Oct 2018 09:34:27 +0000
-Message-ID: <47909.c427303943@nixpkgs.nixlore.dev>
-In-Reply-To: <47909@nixpkgs.nixlore.dev>
-References: <47909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ezxmlm: init at 1.0.2
+Date: Fri, 05 Oct 2018 09:34:37 +0000
+Message-ID: <47904.c427304005@nixpkgs.nixlore.dev>
+In-Reply-To: <47904@nixpkgs.nixlore.dev>
+References: <47904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47909#issuecomment-427303943
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47904#issuecomment-427304005
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47909&attempt_id=513790fa-f69e-422f-949a-7053bc806af6)
+I think it's only the formatting that's mangled, but perhaps you can confirm with a proofread: https://en.wikipedia.org/wiki/ISC_license#OpenBSD_license
 
-Attempted: linux
-
-Partial log (click to expand)
-```
-these paths will be fetched (53.73 MiB download, 61.65 MiB unpacked):
-  /nix/store/rzhgq610mdw7zvhk199s14myarq9ccpr-linux-4.14.74
-copying path '/nix/store/rzhgq610mdw7zvhk199s14myarq9ccpr-linux-4.14.74' from 'https://cache.nixos.org'...
-/nix/store/rzhgq610mdw7zvhk199s14myarq9ccpr-linux-4.14.74
-```
+If that is indeed the case, I think we should just add the openbsd license and refer to that.
