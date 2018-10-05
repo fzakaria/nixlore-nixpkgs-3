@@ -1,29 +1,61 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webhook: init at 2.6.8
-Date: Fri, 05 Oct 2018 12:04:27 +0000
-Message-ID: <47911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webhook: init at 2.6.8
+Date: Fri, 05 Oct 2018 12:04:28 +0000
+Message-ID: <47911.patch.7e3b43d75af6@nixpkgs.nixlore.dev>
+In-Reply-To: <47911@nixpkgs.nixlore.dev>
+References: <47911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47911/commits/7e3b43d75af65b4a81095d19183fbab619f6633e
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/http/webhook/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/servers/http/webhook/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47911
-base-commit: 778dc453b6770b92b1fe59495ebad310c12c5d8a
+diff --git a/pkgs/servers/http/webhook/default.nix b/pkgs/servers/http/webhook/default.nix
+new file mode 100644
+index 000000000000..5d6b47d28b5d
+--- /dev/null
++++ b/pkgs/servers/http/webhook/default.nix
+@@ -0,0 +1,22 @@
++{ lib, buildGoPackage, fetchFromGitHub }:
++
++buildGoPackage rec {
++  name = "webhook-${version}";
++  version = "2.6.8";
++
++  goPackagePath = "github.com/adnanh/webhook";
++  excludedPackages = [ "test" ];
++
++  src = fetchFromGitHub {
++    owner = "adnanh";
++    repo = "webhook";
++    rev = version;
++    sha256 = "05q6nv04ml1gr4k79czg03i3ifl05xq29iapkgrl3k0a36czxlgs";
++  };
++
++  meta = with lib; {
++    homepage = https://github.com/adnanh/webhook;
++    license = [ licenses.mit ];
++    description = "incoming webhook server that executes shell commands";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ab5508ef7331..d23729a55e44 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13690,6 +13690,8 @@ with pkgs;
+ 
+   webmetro = callPackage ../servers/webmetro { };
+ 
++  webhook = callPackage ../servers/http/webhook { };
++
+   winstone = callPackage ../servers/http/winstone { };
+ 
+   xinetd = callPackage ../servers/xinetd { };
