@@ -1,31 +1,50 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 18.2.1 -> 18.2.2
-Date: Fri, 05 Oct 2018 21:12:21 +0000
-Message-ID: <47931.c427500199@nixpkgs.nixlore.dev>
-In-Reply-To: <47931@nixpkgs.nixlore.dev>
-References: <47931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghostscript: 9.24 -> 9.25
+Date: Fri, 05 Oct 2018 21:12:38 +0000
+Message-ID: <47934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47931#issuecomment-427500199
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47934
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47931&attempt_id=35ed666d-3ef6-4290-8ffe-698edca2cc56)
+###### Changelog:
 
-Attempted: mesa
+> This release fixes problems with argument handling, some unintended results of the security fixes to the SAFER file access restrictions (specifically accessing ICC profile files), and some additional security issues over the recent 9.24 release.
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/4qnhljj178qzpkx1wskiizg29g6r5idz-apple-framework-ApplicationServices.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/p3wz12inlnvrjl8k1fg72mpvmyqnvmzv-python2.7-pytest-3.7.4.drv': 19 dependencies couldn't be built
-cannot build derivation '/nix/store/35q4npiw6ml4dwmajyf0b991vaa0hp57-apple-framework-CoreVideo.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/dckfk16d8k86ahx10qykvqc19hs6ljzq-apple-framework-Foundation.drv': 9 dependencies couldn't be built
-cannot build derivation '/nix/store/5qcq0v6rxlzcc1mv58nmbnf58i71w723-python2.7-Mako-1.0.7.drv': 11 dependencies couldn't be built
-cannot build derivation '/nix/store/3zfjjsmd7jwzfpxsp0zqvadsnqkp621g-apple-framework-QuartzCore.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/50frjbc552mn40nfcgy6588jaqadj55p-apple-framework-Carbon.drv': 10 dependencies couldn't be built
-cannot build derivation '/nix/store/na6mljb1lwdf7svckri1d3rwjgpz8v69-apple-lib-Xplugin.drv': 11 dependencies couldn't be built
-cannot build derivation '/nix/store/pj6s0ic4k5xvxlvjilb6r8vjcjnairyz-mesa-noglu-18.2.2.drv': 34 dependencies couldn't be built
-error: build of '/nix/store/pj6s0ic4k5xvxlvjilb6r8vjcjnairyz-mesa-noglu-18.2.2.drv' failed
-```
+- CVE-2018-16802
+- CVE-2018-17183
+
+> Note: The ps2epsi utility does not, and cannot call Ghostscript with the -dSAFER command line option. It should never be called with input from untrusted sources.
+>
+> Security issues have been the primary focus of this release, including solving several (well publicised) real and potential exploits.
+> PLEASE NOTE: We strongly urge users to upgrade to this latest release to avoid these issues.
+>
+> As well as Ghostscript itself, jbig2dec has had a significant amount of work improving its robustness in the face of out specification files.
+>
+> IMPORTANT: We are in the process of forking LittleCMS. LCMS2 is not thread safe, and cannot be made thread safe without breaking the ABI. Our fork will be thread safe, and include performance enhancements (these changes have all be been offered and rejected upstream). We will maintain compatibility between Ghostscript and LCMS2 for a time, but not in perpetuity. Our fork will be available as its own package separately from Ghostscript (and MuPDF).
+>
+> The usual round of bug fixes, compatibility changes, and incremental improvements.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47934
+base-commit: 5acda907bb8a1066f96e6bffa0c5dc7ac4f2490d
