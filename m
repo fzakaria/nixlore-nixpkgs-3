@@ -1,86 +1,80 @@
-From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
+From: "rokk4" <github@makroell.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] carp: init at unstable-2018-09-15
-Date: Fri, 05 Oct 2018 11:36:10 +0000
-Message-ID: <47910.patch.5e5e3d8864d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] ssocr: init at 2018-08-11
+Date: Fri, 05 Oct 2018 11:36:11 +0000
+Message-ID: <47910.patch.c160745a7bcf@nixpkgs.nixlore.dev>
 In-Reply-To: <47910@nixpkgs.nixlore.dev>
 References: <47910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47910/commits/5e5e3d8864d928adc19ddb6ee6df8b1183648778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47910/commits/c160745a7bcf975dd8756695df5013575e6866ba
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/carp/default.nix | 47 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/compilers/carp/default.nix
+ maintainers/maintainer-list.nix          |  5 +++++
+ pkgs/applications/misc/ssocr/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 3 files changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/misc/ssocr/default.nix
 
-diff --git a/pkgs/development/compilers/carp/default.nix b/pkgs/development/compilers/carp/default.nix
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 726cbd74313a..b2496eb62a6d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2174,6 +2174,11 @@
+     github = "krav";
+     name = "Kristoffer Thømt Ravneberg";
+   };
++  kroell = {
++    email = "nixosmainter@makroell.de";
++    github = "rokk4";
++    name = "Matthias Axel Kröll";
++  };
+   kristoff3r = {
+     email = "k.soeholm@gmail.com";
+     github = "kristoff3r";
+diff --git a/pkgs/applications/misc/ssocr/default.nix b/pkgs/applications/misc/ssocr/default.nix
 new file mode 100644
-index 000000000000..65f0481a8010
+index 000000000000..aee486ddf0c2
 --- /dev/null
-+++ b/pkgs/development/compilers/carp/default.nix
-@@ -0,0 +1,47 @@
-+{ stdenv, fetchFromGitHub, makeWrapper, clang, haskellPackages }:
++++ b/pkgs/applications/misc/ssocr/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchFromGitHub, imlib2, libX11 }:
 +
-+haskellPackages.mkDerivation rec {
-+
-+  pname = "carp";
-+  version = "unstable-2018-09-15";
++stdenv.mkDerivation rec {
++  name = "ssocr-${version}";
++  version = "unstable-2018-08-11";
 +
 +  src = fetchFromGitHub {
-+    owner = "carp-lang";
-+    repo = "Carp";
-+    rev = "cf9286c35cab1c170aa819f7b30b5871b9e812e6";
-+    sha256 = "1k6kdxbbaclhi40b9p3fgbkc1x6pc4v0029xjm6gny6pcdci2cli";
++    owner = "auerswal";
++    repo = "ssocr";
++    rev = "5e47e26b125a1a13bc79de93a5e87dd0b51354ca";
++    sha256 = "0yzprwflky9a7zxa3zic7gvdwqg0zy49zvrqkdxng2k1ng78k3s7";
 +  };
 +
-+  buildDepends = [ makeWrapper ];
++  nativeBuildInputs = [ imlib2 libX11 ]; 
 +
-+  executableHaskellDepends = with haskellPackages; [
-+    HUnit blaze-markup blaze-html split cmdargs
-+  ];
++  installFlags = [ "PREFIX=$(out)" ];
 +
-+  isExecutable = true;
-+
-+  # The carp executable must know where to find its core libraries and other
-+  # files. Set the environment variable CARP_DIR so that it points to the root
-+  # of the Carp repo. See:
-+  # https://github.com/carp-lang/Carp/blob/master/docs/Install.md#setting-the-carp_dir
-+  #
-+  # Also, clang must be available run-time because carp is compiled to C which
-+  # is then compiled with clang.
-+  postInstall = ''
-+    wrapProgram $out/bin/carp                                  \
-+      --set CARP_DIR $src                                      \
-+      --prefix PATH : ${clang}/bin
-+    wrapProgram $out/bin/carp-header-parse                     \
-+      --set CARP_DIR $src                                      \
-+      --prefix PATH : ${clang}/bin
-+  '';
-+
-+  description = "A statically typed lisp, without a GC, for real-time applications";
-+  homepage    = https://github.com/carp-lang/Carp;
-+  license     = stdenv.lib.licenses.asl20;
-+  maintainers = with stdenv.lib.maintainers; [ jluttine ];
-+
-+  # Windows not (yet) supported.
-+  platforms   = with stdenv.lib.platforms; unix ++ darwin;
-+
++  meta = with stdenv.lib; {
++    description = "Seven Segment Optical Character Recognition";
++    homepage = https://github.com/auerswal/ssocr;
++    license = licenses.gpl3;
++    maintainers = [ maintainers.kroell ];
++  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 32af34bf70b0..760a7451d45c 100644
+index da1a81bdb085..d877e675fbb1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2320,6 +2320,8 @@ with pkgs;
+@@ -5404,6 +5404,8 @@ with pkgs;
+     tlsSupport = true;
+   };
  
-   buildEmscriptenPackage = callPackage ../development/em-modules/generic { };
- 
-+  carp = callPackage ../development/compilers/carp { };
++  ssocr = callPackage ../applications/misc/ssocr { };
 +
-   emscriptenVersion = "1.37.36";
+   ssss = callPackage ../tools/security/ssss { };
  
-   emscripten = callPackage ../development/compilers/emscripten { };
+   stabber = callPackage ../misc/stabber { };
