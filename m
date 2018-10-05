@@ -1,15 +1,22 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.16.4 -> 2.16.5 (CVE-2018-17456)
-Date: Fri, 05 Oct 2018 19:54:26 +0000
-Message-ID: <47926.merged.1538769266@nixpkgs.nixlore.dev>
-In-Reply-To: <47926@nixpkgs.nixlore.dev>
-References: <47926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.19.0 -> 2.19.1, security fix
+Date: Fri, 05 Oct 2018 19:55:58 +0000
+Message-ID: <47928.c427481285@nixpkgs.nixlore.dev>
+In-Reply-To: <47928@nixpkgs.nixlore.dev>
+References: <47928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47926
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47928#issuecomment-427481285
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.03 as a8e307e93c36fceffe38ae87b8b176391f9876e3.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47928&attempt_id=33a04b61-b227-43e2-8ec9-6f8bd0ba24d6)
+
+Attempted: git
+
+Partial log (click to expand)
+```
+/nix/store/0dknj09953xbmipxw13j53ny1vjbcil8-git-2.19.1
+```
