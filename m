@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "brainrake" <brainrake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GitHub unstable archive tracking issue
-Date: Wed, 03 Oct 2018 20:18:53 +0000
-Message-ID: <32997.c426786407@nixpkgs.nixlore.dev>
-In-Reply-To: <32997@nixpkgs.nixlore.dev>
-References: <32997@nixpkgs.nixlore.dev>
+Subject: Re: [WebkitGTK/NVIDIA] Epiphany sometimes doesn't display websites
+Date: Fri, 05 Oct 2018 10:04:09 +0000
+Message-ID: <32580.c427311875@nixpkgs.nixlore.dev>
+In-Reply-To: <32580@nixpkgs.nixlore.dev>
+References: <32580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32997#issuecomment-426786407
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32580#issuecomment-427311875
+X-GitHub-Login: brainrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`mhwaveedit` addressed in #47808
+Looks like the above solves this issue. Can we close it? Thanks.
