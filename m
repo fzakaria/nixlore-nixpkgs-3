@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luigi: init at 2.7.9
-Date: Fri, 05 Oct 2018 01:11:53 +0000
-Message-ID: <47893.c427216690@nixpkgs.nixlore.dev>
-In-Reply-To: <47893@nixpkgs.nixlore.dev>
-References: <47893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 0.33.5 -> 0.33.6
+Date: Fri, 05 Oct 2018 01:16:49 +0000
+Message-ID: <47880.r161863388@nixpkgs.nixlore.dev>
+In-Reply-To: <47880@nixpkgs.nixlore.dev>
+References: <47880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47893#issuecomment-427216690
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47880#pullrequestreview-161863388
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47893&attempt_id=836a5e26-7598-4a1c-bbe3-d65add4a935b)
+Approved.
 
-Attempted: luigi
+Thanks! Needs backporting to 18.03 and 18.09 IMO :)
 
-Partial log (click to expand)
-```
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/kb0jjdpvi5qvzvb4l5f9w11ijvhj1ch0-luigi-2.7.9/lib  /nix/store/kb0jjdpvi5qvzvb4l5f9w11ijvhj1ch0-luigi-2.7.9/bin
-patching script interpreter paths in /nix/store/kb0jjdpvi5qvzvb4l5f9w11ijvhj1ch0-luigi-2.7.9
-/nix/store/n698z0pvmzdzxc166ly7sf2afa5piyyy-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
-checking for references to /build in /nix/store/kb0jjdpvi5qvzvb4l5f9w11ijvhj1ch0-luigi-2.7.9...
-wrapping `/nix/store/kb0jjdpvi5qvzvb4l5f9w11ijvhj1ch0-luigi-2.7.9/bin/luigi-grep'...
-wrapping `/nix/store/kb0jjdpvi5qvzvb4l5f9w11ijvhj1ch0-luigi-2.7.9/bin/luigi'...
-wrapping `/nix/store/kb0jjdpvi5qvzvb4l5f9w11ijvhj1ch0-luigi-2.7.9/bin/luigid'...
-wrapping `/nix/store/kb0jjdpvi5qvzvb4l5f9w11ijvhj1ch0-luigi-2.7.9/bin/luigi-deps'...
-wrapping `/nix/store/kb0jjdpvi5qvzvb4l5f9w11ijvhj1ch0-luigi-2.7.9/bin/luigi-deps-tree'...
-```
+Reviewed-by: Ekleog <Ekleog@users.noreply.github.com>
