@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envsubst: init at 1.1.0
-Date: Fri, 05 Oct 2018 06:56:31 +0000
-Message-ID: <47693.c427264985@nixpkgs.nixlore.dev>
-In-Reply-To: <47693@nixpkgs.nixlore.dev>
-References: <47693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: fix icc profile validation
+Date: Fri, 05 Oct 2018 06:59:13 +0000
+Message-ID: <47903.c427265537@nixpkgs.nixlore.dev>
+In-Reply-To: <47903@nixpkgs.nixlore.dev>
+References: <47903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47693#issuecomment-427264985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47903#issuecomment-427265537
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47693&attempt_id=7ec7c80c-6dfb-4c81-ac41-c3ccace247d6)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47903&attempt_id=d299f304-05e6-45d8-9916-1a10d0bc4345)
 
-Attempted: envsubst
+Attempted: ghostscript
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/ymx2k3anxk8s46gbkgs4rk8r1fyx3iik-envsubst-1.1.0-bin
-shrinking /nix/store/ymx2k3anxk8s46gbkgs4rk8r1fyx3iik-envsubst-1.1.0-bin/bin/envsubst
-cannot find section .dynamic
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ymx2k3anxk8s46gbkgs4rk8r1fyx3iik-envsubst-1.1.0-bin/bin
-patching script interpreter paths in /nix/store/ymx2k3anxk8s46gbkgs4rk8r1fyx3iik-envsubst-1.1.0-bin
-checking for references to /build in /nix/store/ymx2k3anxk8s46gbkgs4rk8r1fyx3iik-envsubst-1.1.0-bin...
-cannot find section .dynamic
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-/nix/store/ymx2k3anxk8s46gbkgs4rk8r1fyx3iik-envsubst-1.1.0-bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/mfw6kyiryxyc2khjxgf78l38vrll9bkj-ghostscript-9.24-man
+gzipping man pages under /nix/store/mfw6kyiryxyc2khjxgf78l38vrll9bkj-ghostscript-9.24-man/share/man/
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/mfw6kyiryxyc2khjxgf78l38vrll9bkj-ghostscript-9.24-man
+checking for references to /build in /nix/store/mfw6kyiryxyc2khjxgf78l38vrll9bkj-ghostscript-9.24-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/c2136mql4l417wdvfrlgg7cc7437f6mc-ghostscript-9.24-doc
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/c2136mql4l417wdvfrlgg7cc7437f6mc-ghostscript-9.24-doc
+checking for references to /build in /nix/store/c2136mql4l417wdvfrlgg7cc7437f6mc-ghostscript-9.24-doc...
+/nix/store/yh5afax8jsidcz2354n8rz880z76n8kg-ghostscript-9.24
 ```
