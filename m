@@ -1,27 +1,36 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Trezor GPG agent
-Date: Fri, 05 Oct 2018 16:26:55 +0000
-Message-ID: <47891.rc223066298@nixpkgs.nixlore.dev>
-In-Reply-To: <47891.rc222924850@nixpkgs.nixlore.dev>
-References: <47891@nixpkgs.nixlore.dev> <47891.rc222924850@nixpkgs.nixlore.dev>
+Subject: nerdfonts not installing
+Date: Fri, 05 Oct 2018 16:42:09 +0000
+Message-ID: <47921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47891#discussion_r223066298
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47921
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/trezor-agent/default.nix b/pkgs/tools/security/trezor-agent/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +      --prefix PATH : ${lib.makeBinPath [ pinentry ]}
-> +  '';
-> +
-> +  meta = with stdenv; {
-> +    description = "Using Trezor as hardware SSH agent";
-> +    homepage = https://github.com/romanz/trezor-agent;
-> +    license = licenses.gpl3;
-> +    maintainers = with maintainers; [ jb55 np ];
+## Issue description
+nerdfonts is not installing from nixpkgs-unstable neither on arch linux or nixos. Nothing appears on the command line and it doesn't appear to be doing anything.
 
-oops, for some reason this works for me. very strange. will fix.
+
+### Steps to reproduce
+
+try to install nerdfonts and it gets stuck right after downloading the tarball
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.18.5-arch1-1-ARCH, Arch Linux, noversion`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixpkgs-18.09pre151052.4477cf04b67"`
+ - channels(eco): `"nixpkgs-18.09pre151052.4477cf04b67"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/47921
