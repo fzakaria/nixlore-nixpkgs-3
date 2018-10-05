@@ -1,73 +1,42 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd-wait: init at 0.1+2018-10-05
-Date: Fri, 05 Oct 2018 21:23:57 +0000
-Message-ID: <47936.patch.13883ff4bce8@nixpkgs.nixlore.dev>
-In-Reply-To: <47936@nixpkgs.nixlore.dev>
-References: <47936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghostscript: include icc profile validation patch
+Date: Fri, 05 Oct 2018 21:25:19 +0000
+Message-ID: <47937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47936/commits/13883ff4bce838c91dd318e62195804afcdccf1a
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47937
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/systemd-wait/default.nix            | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++-
- 2 files changed, 28 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/os-specific/linux/systemd-wait/default.nix
+See https://github.com/apple/cups/issues/5394
 
-diff --git a/pkgs/os-specific/linux/systemd-wait/default.nix b/pkgs/os-specific/linux/systemd-wait/default.nix
-new file mode 100644
-index 000000000000..114f4c2444e6
---- /dev/null
-+++ b/pkgs/os-specific/linux/systemd-wait/default.nix
-@@ -0,0 +1,25 @@
-+{ python3Packages, fetchFromGitHub, lib }:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "systemd-wait";
-+  version = "0.1+2018-10-05";
-+
-+  src = fetchFromGitHub {
-+    owner = "Stebalien";
-+    repo = pname;
-+    rev = "bbb58dd4584cc08ad20c3888edb7628f28aee3c7";
-+    sha256 = "1l8rd0wzf3m7fk0g1c8wc0csdisdfac0filhixpgp0ck9ignayq5";
-+  };
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    dbus-python pygobject3
-+  ];
-+
-+  meta = {
-+    homepage = https://github.com/Stebalien/systemd-wait;
-+    license = lib.licenses.gpl3;
-+    description = "Wait for a systemd unit to enter a specific state";
-+    maintainers = [ lib.maintainers.benley ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f1a04e636997..2d57ae3bb915 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1539,7 +1539,7 @@ with pkgs;
-   riot-web = callPackage ../applications/networking/instant-messengers/riot/riot-web.nix {
-     conf = config.riot-web.conf or null;
-   };
--  
-+
-   roundcube = callPackage ../servers/roundcube { };
- 
-   rsbep = callPackage ../tools/backup/rsbep { };
-@@ -14746,6 +14746,8 @@ with pkgs;
-       '';
-   }));
- 
-+  systemd-wait = callPackages ../os-specific/linux/systemd-wait { };
-+
-   sysvinit = callPackage ../os-specific/linux/sysvinit { };
- 
-   sysvtools = sysvinit.override {
+closes #47193, #46216
+
+source url http://git.ghostscript.com/?p=ghostpdl.git;a=patch;h=bc3df0773fcc
+contains invalid characters, which is why we don't fetchpatch.
+
+(cherry picked from commit 2aa750694e2e0d77bf14e3145c4999b6bcee25b0)
+
+###### Motivation for this change
+see #47193
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47937
+base-commit: 5acda907bb8a1066f96e6bffa0c5dc7ac4f2490d
