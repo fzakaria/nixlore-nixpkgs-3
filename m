@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] black: 18.6b4 -> 18.9b0
-Date: Fri, 05 Oct 2018 13:51:43 +0000
-Message-ID: <47914.c427373102@nixpkgs.nixlore.dev>
-In-Reply-To: <47914@nixpkgs.nixlore.dev>
-References: <47914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zn_poly: 0.9 -> 0.9.1
+Date: Fri, 05 Oct 2018 13:51:59 +0000
+Message-ID: <47915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47914#issuecomment-427373102
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47915
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47914&attempt_id=f7f2d082-6128-415d-984e-aabc1300fc5d)
+###### Motivation for this change
 
-Attempted: python36Packages.black, python36Packages.pyls-black
+Sage has taken over maintenance since the original author no longer
+maintains the project.
 
-Partial log (click to expand)
-```
-            py36=config["py36"],
-            pyi=config["pyi"],
->           skip_string_normalization=config["skip_string_normalization"],
-        )
-E       TypeError: from_configuration() missing 1 required keyword-only argument: 'skip_numeric_underscore_normalization'
+The upgrade integrates various patches from sage. It also enables tuning by default, which now has to be disabled explicitly.
 
-/nix/store/jl5yr7gvbdp6nsfq7ydy0l84mxgj1l9n-python3.6-pyls-black-0.2.1/lib/python3.6/site-packages/pyls_black/plugin.py:49: TypeError
-====================== 9 failed, 2 passed in 0.90 seconds ======================
-builder for '/nix/store/m1g04i49l52dh118fpnnzxw3aa10spbx-python3.6-pyls-black-0.2.1.drv' failed with exit code 1
-error: build of '/nix/store/m1g04i49l52dh118fpnnzxw3aa10spbx-python3.6-pyls-black-0.2.1.drv' failed
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47915
+base-commit: a5d6705e20d730abb6fb1ad99c4499fc8bef2b3f
