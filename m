@@ -1,16 +1,16 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Arian van Putten" <aeroboy94@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fix imperative containers
-Date: Fri, 05 Oct 2018 14:16:09 +0000
-Message-ID: <47917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos-container: Force container to talk to host nix-daemon
+Date: Fri, 05 Oct 2018 14:16:10 +0000
+Message-ID: <47917.patch.3624bb536244@nixpkgs.nixlore.dev>
+In-Reply-To: <47917@nixpkgs.nixlore.dev>
+References: <47917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47917/commits/3624bb536244ea99f9f9a6d18ff00bbe4a5204af
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 When logging into a container by using
   nixos-container root-login
@@ -37,22 +37,25 @@ to operate in multi-user mode, so that it will talk to the host
 daemon instead, which will modify the nix store for the container.
 
 This fixes #40355
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/container-config.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47917
-base-commit: b669a45868eaf31ad3fffe5389c5dec8827a564c
+diff --git a/nixos/modules/virtualisation/container-config.nix b/nixos/modules/virtualisation/container-config.nix
+index 5e368acd6d8b..561db7cabcfb 100644
+--- a/nixos/modules/virtualisation/container-config.nix
++++ b/nixos/modules/virtualisation/container-config.nix
+@@ -22,6 +22,13 @@ with lib;
+     # Not supported in systemd-nspawn containers.
+     security.audit.enable = false;
+ 
++    # Make sure that root user in container will talk to host nix-daemon
++    environment.etc."profile".text = ''
++    export NIX_REMOTE=daemon
++    '';
++
++
++
+   };
+ 
+ }
