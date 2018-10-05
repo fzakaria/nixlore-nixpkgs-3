@@ -1,27 +1,40 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: helpers/content.go: call rst2html directly to render content
-Date: Fri, 05 Oct 2018 12:22:22 +0000
-Message-ID: <47600.rc222986186@nixpkgs.nixlore.dev>
-In-Reply-To: <47600.rc221695888@nixpkgs.nixlore.dev>
-References: <47600@nixpkgs.nixlore.dev> <47600.rc221695888@nixpkgs.nixlore.dev>
+Subject: Re: Credstash not runnable as an application
+Date: Fri, 05 Oct 2018 12:30:28 +0000
+Message-ID: <47751.c427348996@nixpkgs.nixlore.dev>
+In-Reply-To: <47751@nixpkgs.nixlore.dev>
+References: <47751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47600#discussion_r222986186
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47751#issuecomment-427348996
+X-GitHub-Login: ivanbrennan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/hugo/010-call-rst2html-directly.patch b/pkgs/applications/misc/hugo/010-call-rst2html-directly.patch
-> @@ -0,0 +1,51 @@
-> [...]
-> +--- a/helpers/content.go
-> ++++ b/helpers/content.go
-> +@@ -664,21 +664,9 @@ func getRstExecPath() string {
-> + 	return path
-> + }
-> +
-> +-func getPythonExecPath() string {
-> +-	path, err := exec.LookPath("python")
-
-The community looks active hopefully this will not take long.
+@peterhoeg It looks like setting `dontWrapPythonPrograms = true;` breaks dependency lookups. I set up an overlay to try it:
+```nix
+self: super: {
+  pythonX = self.python.override {
+    packageOverrides = self': super': {
+      credstash = super'.credstash.overridePythonAttrs(old: rec {
+        dontWrapPythonPrograms = true;
+      });
+    };
+  };
+}
+```
+and installed:
+```
+$ nix-env --install --attr nixos.pythonX.pkgs.credstash
+```
+But now I get:
+```
+$ credstash setup
+Traceback (most recent call last):
+  File "/home/ivan/.nix-profile/bin/credstash", line 7, in <module>
+    from credstash import main
+  File "/nix/store/r4xwdkm0077c52dvqkrsrvshjl0kxq9g-python2.7-credstash-1.14.0/bin/credstash.py", line 26, in <module>
+    import boto3
+ImportError: No module named boto3
+```
