@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 0.33.5 -> 0.33.6
-Date: Fri, 05 Oct 2018 01:10:00 +0000
-Message-ID: <47880.c427216415@nixpkgs.nixlore.dev>
-In-Reply-To: <47880@nixpkgs.nixlore.dev>
-References: <47880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luigi: init at 2.7.9
+Date: Fri, 05 Oct 2018 01:10:32 +0000
+Message-ID: <47893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47880#issuecomment-427216415
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47893
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47880&attempt_id=765f6859-c4d0-4bfd-baf3-24ceb098c7eb)
+###### Motivation for this change
+Batch job scheduler and runner.
 
-Attempted: tests.matrix-synapse
+###### Things done
 
-Partial log (click to expand)
-```
-serversqlite: exit status 0
-serverpostgres: running command: sync
-serverpostgres: exit status 0
-test script finished in 142.40s
-cleaning up
-killing serversqlite (pid 597)
-killing serverpostgres (pid 608)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/smsbxqydxpf38hnc5sj71hikjxm3j21h-vm-test-run-matrix-synapse
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47893
+base-commit: 91ecdd56056b39e7323f3e0c4b9657b2b23159cb
