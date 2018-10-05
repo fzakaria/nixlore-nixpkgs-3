@@ -1,44 +1,33 @@
-From: "qolii" <36613499+qolii@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] linux-hardkernel: 4.14.69-148 -> 4.14.73-149 (#47896)
-Date: Fri, 05 Oct 2018 11:36:51 +0000
-Message-ID: <47910.patch.03d770c0ee3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] imagemagick7: 7.0.8-6 -> 7.0.8-12 (#47851)
+Date: Fri, 05 Oct 2018 11:36:52 +0000
+Message-ID: <47910.patch.a5d6705e20d7@nixpkgs.nixlore.dev>
 In-Reply-To: <47910@nixpkgs.nixlore.dev>
 References: <47910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47910/commits/03d770c0ee3a16f4f67f6074d870fbc17505db7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47910/commits/a5d6705e20d730abb6fb1ad99c4499fc8bef2b3f
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix b/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
-index 0afb92d705c6..fc9cb2f238b2 100644
---- a/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
-@@ -1,10 +1,10 @@
- { stdenv, buildPackages, fetchFromGitHub, perl, buildLinux, libelf, utillinux, ... } @ args:
+diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
+index 7881741a1cbb..e164a789459b 100644
+--- a/pkgs/applications/graphics/ImageMagick/7.0.nix
++++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
+@@ -13,8 +13,8 @@ let
+     else throw "ImageMagick is not supported on this platform.";
  
- buildLinux (args // rec {
--  version = "4.14.69-148";
-+  version = "4.14.73-149";
- 
-   # modDirVersion needs to be x.y.z.
--  modDirVersion = "4.14.69";
-+  modDirVersion = "4.14.73";
- 
-   # branchVersion needs to be x.y.
-   extraMeta.branch = "4.14";
-@@ -13,7 +13,7 @@ buildLinux (args // rec {
-     owner = "hardkernel";
-     repo = "linux";
-     rev = version;
--    sha256 = "1grsmb7lnxnkva03nh8ny4zizvrxjim5kf5ssqkcbfz5mx1fqni0";
-+    sha256 = "1zc5py6v3xyvy6dwghnqb7nsn9l1aib3d96i5bqy9dd56vyiy5m2";
+   cfg = {
+-    version = "7.0.8-6";
+-    sha256 = "1v7m1g9a7fqc8nravvv3dy54nzd3ip75hcnkdrpb5wbiz9pqgzi3";
++    version = "7.0.8-12";
++    sha256 = "0rq7qhbfsxvclazi1l6kqi4wqsph7hmzcjbh2pmf0276mrkgm7cd";
+     patches = [];
    };
- 
-   defconfig = "odroidxu4_defconfig";
+ in
