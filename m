@@ -1,36 +1,31 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nerdfonts not installing
-Date: Fri, 05 Oct 2018 16:42:09 +0000
-Message-ID: <47921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Trezor GPG agent
+Date: Fri, 05 Oct 2018 16:47:41 +0000
+Message-ID: <47891.c427428971@nixpkgs.nixlore.dev>
+In-Reply-To: <47891@nixpkgs.nixlore.dev>
+References: <47891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47921
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47891#issuecomment-427428971
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-nerdfonts is not installing from nixpkgs-unstable neither on arch linux or nixos. Nothing appears on the command line and it doesn't appear to be doing anything.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47891&attempt_id=da9bf0cf-d796-43c6-86b7-66d11d0cf03a)
 
+Attempted: trezor-agent
 
-### Steps to reproduce
+Partial log (click to expand)
+```
+writing top-level names to trezor_agent.egg-info/top_level.txt
+reading manifest file 'trezor_agent.egg-info/SOURCES.txt'
+writing manifest file 'trezor_agent.egg-info/SOURCES.txt'
+running build_ext
 
-try to install nerdfonts and it gets stuck right after downloading the tarball
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
 
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.18.5-arch1-1-ARCH, Arch Linux, noversion`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixpkgs-18.09pre151052.4477cf04b67"`
- - channels(eco): `"nixpkgs-18.09pre151052.4477cf04b67"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/47921
+OK
+/nix/store/gwx3azs5dqqy56i506gdh2appzh45cy7-python3.6-trezor_agent-0.12.0
+```
