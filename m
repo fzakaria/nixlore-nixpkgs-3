@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.19.0 -> 2.19.1, security fix
-Date: Fri, 05 Oct 2018 20:04:54 +0000
-Message-ID: <47928.c427483556@nixpkgs.nixlore.dev>
-In-Reply-To: <47928@nixpkgs.nixlore.dev>
-References: <47928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slurm: add lz4 dependency
+Date: Fri, 05 Oct 2018 20:06:25 +0000
+Message-ID: <47922.c427483958@nixpkgs.nixlore.dev>
+In-Reply-To: <47922@nixpkgs.nixlore.dev>
+References: <47922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47928#issuecomment-427483556
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47922#issuecomment-427483958
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Conflict with #47924
+What feature does adding `lz4` activate (other than compression for sbcast)?
