@@ -1,68 +1,84 @@
-From: "Raitis Veinbahs" <veinbahs+nixpkgs@gmail.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] link-grammar: init at 5.5.1
-Date: Fri, 05 Oct 2018 11:36:26 +0000
-Message-ID: <47910.patch.62c4a16ff1e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] coqPackages.coqprime: init at 8.7.2 & 8.8
+Date: Fri, 05 Oct 2018 11:36:27 +0000
+Message-ID: <47910.patch.c71cc0b98b23@nixpkgs.nixlore.dev>
 In-Reply-To: <47910@nixpkgs.nixlore.dev>
 References: <47910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47910/commits/62c4a16ff1e271f7d3613c1b7e23c9c9478e9568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47910/commits/c71cc0b98b23ddf3604bd768bd94751e396fcfa4
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/link-grammar/default.nix | 29 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/tools/text/link-grammar/default.nix
+ .../coq-modules/coqprime/default.nix          | 46 +++++++++++++++++++
+ pkgs/top-level/coq-packages.nix               |  1 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/coq-modules/coqprime/default.nix
 
-diff --git a/pkgs/tools/text/link-grammar/default.nix b/pkgs/tools/text/link-grammar/default.nix
+diff --git a/pkgs/development/coq-modules/coqprime/default.nix b/pkgs/development/coq-modules/coqprime/default.nix
 new file mode 100644
-index 000000000000..294aa1576801
+index 000000000000..54cb7c50e407
 --- /dev/null
-+++ b/pkgs/tools/text/link-grammar/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchurl, pkgconfig, python3, sqlite, libedit, zlib }:
++++ b/pkgs/development/coq-modules/coqprime/default.nix
+@@ -0,0 +1,46 @@
++{ stdenv, fetchFromGitHub, coq, bignums }:
++
++let params =
++  {
++    "8.7" = {
++      version = "8.7.2";
++      sha256 = "15zlcrx06qqxjy3nhh22wzy0rb4npc8l4nx2bbsfsvrisbq1qb7k";
++    };
++    "8.8" = {
++      version = "8.8";
++      sha256 = "075yjczk79pf1hd3lgdjiz84ilkzfxjh18lgzrhhqp7d3kz5lxp5";
++    };
++  };
++  param = params."${coq.coq-version}"
++; in
 +
 +stdenv.mkDerivation rec {
-+  name = "${pname}-${version}";
-+  version = "5.5.1";
-+  pname = "link-grammar";
 +
-+  outputs = [ "bin" "out" "dev" "man" ];
++  inherit (param) version;
++  name = "coq${coq.coq-version}-coqprime-${version}";
 +
-+  src = fetchurl {
-+    url = "http://www.abisource.com/downloads/${pname}/${version}/${name}.tar.gz";
-+    sha256 = "1x8kj1yr3b7b6qrvc5b8mm90ff3m4qdbdqplvzii2xlkpvik92ff";
++  src = fetchFromGitHub {
++    owner = "thery";
++    repo = "coqprime";
++    rev = "v${version}";
++    inherit (param) sha256;
 +  };
 +
-+  nativeBuildInputs = [ pkgconfig python3 ];
-+  buildInputs = [ sqlite libedit zlib ];
++  buildInputs = [ coq ];
 +
-+  configureFlags = [
-+    "--disable-java-bindings"
-+  ];
++  propagatedBuildInputs = [ bignums ];
++
++  installFlags = "COQLIB=$(out)/lib/coq/${coq.coq-version}/";
 +
 +  meta = with stdenv.lib; {
-+    description = "A Grammar Checking library";
-+    homepage = https://www.abisource.com/projects/link-grammar/;
++    description = "Library to certify primality using Pocklington certificate and Elliptic Curve Certificate";
 +    license = licenses.lgpl21;
-+    maintainers = with maintainers; [ jtojnar ];
-+    platforms = platforms.unix;
++    maintainers = [ stdenv.lib.maintainers.vbgl ];
++    inherit (coq.meta) platforms;
++    inherit (src.meta) homepage;
++  };
++
++  passthru = {
++    compatibleCoqVersions = v: builtins.hasAttr v params;
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0b995e561f2d..718f23928daf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1421,6 +1421,8 @@ with pkgs;
- 
-   libxnd = callPackage ../development/libraries/libxnd { };
- 
-+  link-grammar = callPackage ../tools/text/link-grammar { };
-+
-   loadwatch = callPackage ../tools/system/loadwatch { };
- 
-   loccount = callPackage ../development/tools/misc/loccount { };
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index 9c4c9aa9bdab..bc21137903af 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -22,6 +22,7 @@ let
+       CoLoR = callPackage ../development/coq-modules/CoLoR {};
+       coq-ext-lib = callPackage ../development/coq-modules/coq-ext-lib {};
+       coq-haskell = callPackage ../development/coq-modules/coq-haskell { };
++      coqprime = callPackage ../development/coq-modules/coqprime {};
+       coquelicot = callPackage ../development/coq-modules/coquelicot {};
+       dpdgraph = callPackage ../development/coq-modules/dpdgraph {};
+       equations = callPackage ../development/coq-modules/equations { };
