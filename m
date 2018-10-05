@@ -1,50 +1,58 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghostscript: 9.24 -> 9.25
-Date: Fri, 05 Oct 2018 21:12:38 +0000
-Message-ID: <47934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghostscript: 9.24 -> 9.25
+Date: Fri, 05 Oct 2018 21:12:39 +0000
+Message-ID: <47934.patch.5b77b0d2f1ed@nixpkgs.nixlore.dev>
+In-Reply-To: <47934@nixpkgs.nixlore.dev>
+References: <47934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47934/commits/5b77b0d2f1eda9a42fe188eafb499230741e7925
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Changelog:
+Highlights in this release include:
 
-> This release fixes problems with argument handling, some unintended results of the security fixes to the SAFER file access restrictions (specifically accessing ICC profile files), and some additional security issues over the recent 9.24 release.
+This release fixes problems with argument handling, some unintended results of the security fixes to the SAFER file access restrictions (specifically accessing ICC profile files), and some additional security issues over the recent 9.24 release.
 
-- CVE-2018-16802
-- CVE-2018-17183
+CVE-2018-16802
+CVE-2018-17183
 
-> Note: The ps2epsi utility does not, and cannot call Ghostscript with the -dSAFER command line option. It should never be called with input from untrusted sources.
->
-> Security issues have been the primary focus of this release, including solving several (well publicised) real and potential exploits.
-> PLEASE NOTE: We strongly urge users to upgrade to this latest release to avoid these issues.
->
-> As well as Ghostscript itself, jbig2dec has had a significant amount of work improving its robustness in the face of out specification files.
->
-> IMPORTANT: We are in the process of forking LittleCMS. LCMS2 is not thread safe, and cannot be made thread safe without breaking the ABI. Our fork will be thread safe, and include performance enhancements (these changes have all be been offered and rejected upstream). We will maintain compatibility between Ghostscript and LCMS2 for a time, but not in perpetuity. Our fork will be available as its own package separately from Ghostscript (and MuPDF).
->
-> The usual round of bug fixes, compatibility changes, and incremental improvements.
+Note: The ps2epsi utility does not, and cannot call Ghostscript with the -dSAFER command line option. It should never be called with input from untrusted sources.
 
-###### Motivation for this change
+Security issues have been the primary focus of this release, including solving several (well publicised) real and potential exploits.
+PLEASE NOTE: We strongly urge users to upgrade to this latest release to avoid these issues.
 
-###### Things done
+As well as Ghostscript itself, jbig2dec has had a significant amount of work improving its robustness in the face of out specification files.
 
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+IMPORTANT: We are in the process of forking LittleCMS. LCMS2 is not thread safe, and cannot be made thread safe without breaking the ABI. Our fork will be thread safe, and include performance enhancements (these changes have all be been offered and rejected upstream). We will maintain compatibility between Ghostscript and LCMS2 for a time, but not in perpetuity. Our fork will be available as its own package separately from Ghostscript (and MuPDF).
 
+The usual round of bug fixes, compatibility changes, and incremental improvements.
 ---
+ pkgs/misc/ghostscript/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47934
-base-commit: 5acda907bb8a1066f96e6bffa0c5dc7ac4f2490d
+diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
+index 54ad32622756..1e3b6024b01c 100644
+--- a/pkgs/misc/ghostscript/default.nix
++++ b/pkgs/misc/ghostscript/default.nix
+@@ -9,7 +9,7 @@ assert x11Support -> xlibsWrapper != null;
+ assert cupsSupport -> cups != null;
+ let
+   version = "9.${ver_min}";
+-  ver_min = "24";
++  ver_min = "25";
+   # ghostscript*.tar.xz in https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs9xx/SHA512SUMS
+   sha512 = "dcbeeb5d3dd5ccaf949dc4be68363c50b1d35e647be4790a50b1bbf5f259f1d9181f705be27bfca708c4d270f945ff4b24e3db10b57800c1ee0ea7a40931c547";
+ 
+@@ -93,7 +93,8 @@ stdenv.mkDerivation rec {
+     cp -r Resource "$out/share/ghostscript/${version}"
+ 
+     mkdir -p "$doc/share/doc/ghostscript"
+-    mv "$doc/share/doc/${version}" "$doc/share/doc/ghostscript/"
++    # docs are still built into 9.24
++    mv "$doc/share/doc/9.24" "$doc/share/doc/ghostscript/${version}"
+ 
+     ln -s "${fonts}" "$out/share/ghostscript/fonts"
+   '' + stdenv.lib.optionalString stdenv.isDarwin ''
