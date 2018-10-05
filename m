@@ -1,32 +1,17 @@
-From: "James D. Trotter" <james@simula.no>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnulib: add a symlink from bin/gnulib-tool to gnulib-tool
-Date: Fri, 05 Oct 2018 20:23:46 +0000
-Message-ID: <47930.patch.f77fe3f27daa@nixpkgs.nixlore.dev>
-In-Reply-To: <47930@nixpkgs.nixlore.dev>
-References: <47930@nixpkgs.nixlore.dev>
+Subject: Re: Suspend to RAM gone in 18.09?
+Date: Fri, 05 Oct 2018 20:24:05 +0000
+Message-ID: <47760.c427488327@nixpkgs.nixlore.dev>
+In-Reply-To: <47760@nixpkgs.nixlore.dev>
+References: <47760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47930/commits/f77fe3f27daa9cfce0083f877c42b38d11aac3e3
-X-GitHub-Login: jamtrott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47760#issuecomment-427488327
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes gnulib-tool available in the user's path after installing gnulib.
----
- pkgs/development/tools/gnulib/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@peterhoeg Do you know what is needed for an element such as "Suspend to RAM" to show up in that list? I also noticed that the battery applet is not loaded/visible, which might be related, since it's all related to power management.
 
-diff --git a/pkgs/development/tools/gnulib/default.nix b/pkgs/development/tools/gnulib/default.nix
-index eeaec8eb0335..f7aad74cf9b5 100644
---- a/pkgs/development/tools/gnulib/default.nix
-+++ b/pkgs/development/tools/gnulib/default.nix
-@@ -14,6 +14,8 @@ stdenv.mkDerivation {
-   installPhase = ''
-     mkdir -p $out; mv * $out/
-     ln -s $out/lib $out/include
-+    mkdir -p $out/bin
-+    ln -s $out/gnulib-tool $out/bin/
-   '';
- 
-   meta = {
+For a good desktop experience in releases, there should be a test that makes sure that all the basics are there. Not sure how you fake the existence of a battery in a VM, but that is possible, IIRC. Longterm it's probably best to cooperate with the Plasma5 developers to make them write such tests. Is there any contact with the Plasma5 community from the NixOS side?
