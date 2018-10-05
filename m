@@ -1,37 +1,68 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Raitis Veinbahs" <veinbahs+nixpkgs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] nixos/doc: mention light module change in release notes
-Date: Fri, 05 Oct 2018 11:36:25 +0000
-Message-ID: <47910.patch.6b68e6dabdd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] link-grammar: init at 5.5.1
+Date: Fri, 05 Oct 2018 11:36:26 +0000
+Message-ID: <47910.patch.62c4a16ff1e2@nixpkgs.nixlore.dev>
 In-Reply-To: <47910@nixpkgs.nixlore.dev>
 References: <47910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47910/commits/6b68e6dabdd93b7c5f71d126eb6c946af3af9aa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47910/commits/62c4a16ff1e271f7d3613c1b7e23c9c9478e9568
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-1903.xml | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/tools/text/link-grammar/default.nix | 29 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/tools/text/link-grammar/default.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
-index 1f26d4765b97..7a393edb8fbc 100644
---- a/nixos/doc/manual/release-notes/rl-1903.xml
-+++ b/nixos/doc/manual/release-notes/rl-1903.xml
-@@ -105,6 +105,14 @@
-      <varname>rabbitmq-server</varname>.
-     </para>
-    </listitem>
-+   <listitem>
-+     <para>
-+       The <literal>light</literal> module no longer use setuids binary, but
-+       udev rules. As a consequence users of that module have to belong to the
-+       <literal>video</literal> group in order to use the executable
-+       (i.e. <literal>users.users.yourusername.extraGroups = ["video"];</literal>).
-+     </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
+diff --git a/pkgs/tools/text/link-grammar/default.nix b/pkgs/tools/text/link-grammar/default.nix
+new file mode 100644
+index 000000000000..294aa1576801
+--- /dev/null
++++ b/pkgs/tools/text/link-grammar/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchurl, pkgconfig, python3, sqlite, libedit, zlib }:
++
++stdenv.mkDerivation rec {
++  name = "${pname}-${version}";
++  version = "5.5.1";
++  pname = "link-grammar";
++
++  outputs = [ "bin" "out" "dev" "man" ];
++
++  src = fetchurl {
++    url = "http://www.abisource.com/downloads/${pname}/${version}/${name}.tar.gz";
++    sha256 = "1x8kj1yr3b7b6qrvc5b8mm90ff3m4qdbdqplvzii2xlkpvik92ff";
++  };
++
++  nativeBuildInputs = [ pkgconfig python3 ];
++  buildInputs = [ sqlite libedit zlib ];
++
++  configureFlags = [
++    "--disable-java-bindings"
++  ];
++
++  meta = with stdenv.lib; {
++    description = "A Grammar Checking library";
++    homepage = https://www.abisource.com/projects/link-grammar/;
++    license = licenses.lgpl21;
++    maintainers = with maintainers; [ jtojnar ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0b995e561f2d..718f23928daf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1421,6 +1421,8 @@ with pkgs;
  
+   libxnd = callPackage ../development/libraries/libxnd { };
+ 
++  link-grammar = callPackage ../tools/text/link-grammar { };
++
+   loadwatch = callPackage ../tools/system/loadwatch { };
+ 
+   loccount = callPackage ../development/tools/misc/loccount { };
