@@ -2,14 +2,14 @@ From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ghostscript: fix icc profile validation
 Date: Fri, 05 Oct 2018 20:12:15 +0000
-Message-ID: <47903.c427485392@nixpkgs.nixlore.dev>
+Message-ID: <47903.closed.1538770335@nixpkgs.nixlore.dev>
 In-Reply-To: <47903@nixpkgs.nixlore.dev>
 References: <47903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47903#issuecomment-427485392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47903
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-duplicate of #46216.
+Closed without merging.
