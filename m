@@ -1,102 +1,31 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zn_poly: 0.9 -> 0.9.1
-Date: Fri, 05 Oct 2018 13:52:00 +0000
-Message-ID: <47915.patch.65589faa2f4c@nixpkgs.nixlore.dev>
-In-Reply-To: <47915@nixpkgs.nixlore.dev>
-References: <47915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] black: 18.6b4 -> 18.9b0
+Date: Fri, 05 Oct 2018 13:52:11 +0000
+Message-ID: <47914.c427373259@nixpkgs.nixlore.dev>
+In-Reply-To: <47914@nixpkgs.nixlore.dev>
+References: <47914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47915/commits/65589faa2f4c6e922e51d41d6487de0ca4a7d143
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47914#issuecomment-427373259
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sage has taken over maintenance since the original author no longer
-maintains the project.
----
- .../science/math/zn_poly/default.nix          | 41 +++++++++++++++----
- 1 file changed, 32 insertions(+), 9 deletions(-)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47914&attempt_id=0c2bd7a2-1f7f-4628-b22f-daa17245084c)
 
-diff --git a/pkgs/development/libraries/science/math/zn_poly/default.nix b/pkgs/development/libraries/science/math/zn_poly/default.nix
-index 19d63d89834e..ad4d4c017376 100644
---- a/pkgs/development/libraries/science/math/zn_poly/default.nix
-+++ b/pkgs/development/libraries/science/math/zn_poly/default.nix
-@@ -1,17 +1,25 @@
- { stdenv
--, fetchurl
-+, lib
-+, fetchFromGitLab
-+, fetchpatch
- , gmp
- , python2
-+, tune ? false # tune to hardware, impure
- }:
- 
- stdenv.mkDerivation rec {
--  version = "0.9";
-+  version = "0.9.1";
-   pname = "zn_poly";
-   name = "${pname}-${version}";
- 
--  src = fetchurl {
--    url = "http://web.maths.unsw.edu.au/~davidharvey/code/zn_poly/releases/zn_poly-${version}.tar.gz";
--    sha256 = "1kxl25av7i3v68k32hw5bayrfcvmahmqvs97mlh9g238gj4qb851";
-+  # sage has picked up the maintenance (bug fixes and building, not development)
-+  # from the original, now unmaintained project which can be found at
-+  # http://web.maths.unsw.edu.au/~davidharvey/code/zn_poly/
-+  src = fetchFromGitLab {
-+    owner = "sagemath";
-+    repo = "zn_poly";
-+    rev = version;
-+    sha256 = "0ra5vy585bqq7g3317iw6fp44iqgqvds3j0l1va6mswimypq4vxb";
-   };
- 
-   buildInputs = [
-@@ -22,27 +30,42 @@ stdenv.mkDerivation rec {
-     python2 # needed by ./configure to create the makefile
-   ];
- 
--  libname = "libzn_poly${stdenv.targetPlatform.extensions.sharedLibrary}";
-+  # name of library file ("libzn_poly.so")
-+  libbasename = "libzn_poly";
-+  libext = "${stdenv.targetPlatform.extensions.sharedLibrary}";
- 
-   makeFlags = [ "CC=cc" ];
- 
-   # Tuning (either autotuning or with hand-written paramters) is possible
-   # but not implemented here.
-   # It seems buggy anyways (see homepage).
--  buildFlags = [ "all" libname ];
-+  buildFlags = [ "all" "${libbasename}${libext}" ];
- 
-+  configureFlags = lib.optionals (!tune) [
-+    "--disable-tuning"
-+  ];
-+
-+  patches = [
-+    # fix format-security by not passing variables directly to printf
-+    # https://gitlab.com/sagemath/zn_poly/merge_requests/1
-+    (fetchpatch {
-+      name = "format-security.patch";
-+      url = "https://gitlab.com/timokau/zn_poly/commit/1950900a80ec898d342b8bcafa148c8027649766.patch";
-+      sha256 = "1gks9chvsfpc6sg5h3nqqfia4cgvph7jmj9dw67k7dk7kv9y0rk1";
-+    })
-+  ];
- 
-   # `make install` fails to install some header files and the lib file.
-   installPhase = ''
-     mkdir -p "$out/include/zn_poly"
-     mkdir -p "$out/lib"
--    cp "${libname}" "$out/lib"
-+    cp "${libbasename}"*"${libext}" "$out/lib"
-     cp include/*.h "$out/include/zn_poly"
-   '';
- 
-   doCheck = true;
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     homepage = http://web.maths.unsw.edu.au/~davidharvey/code/zn_poly/;
-     description = "Polynomial arithmetic over Z/nZ";
-     license = with licenses; [ gpl3 ];
+Attempted: python36Packages.black, python36Packages.pyls-black
+
+Partial log (click to expand)
+```
+            py36=config["py36"],
+            pyi=config["pyi"],
+>           skip_string_normalization=config["skip_string_normalization"],
+        )
+E       TypeError: from_configuration() missing 1 required keyword-only argument: 'skip_numeric_underscore_normalization'
+
+/nix/store/i63m88jj88y00pz0gwmcl0ww9yi2as56-python3.6-pyls-black-0.2.1/lib/python3.6/site-packages/pyls_black/plugin.py:49: TypeError
+====================== 9 failed, 2 passed in 0.47 seconds ======================
+builder for '/nix/store/6cahzni790nnyn3z8jvbnqdgm5h8v0w1-python3.6-pyls-black-0.2.1.drv' failed with exit code 1
+error: build of '/nix/store/6cahzni790nnyn3z8jvbnqdgm5h8v0w1-python3.6-pyls-black-0.2.1.drv' failed
+```
