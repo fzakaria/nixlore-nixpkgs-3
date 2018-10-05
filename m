@@ -1,73 +1,86 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "William Casarin" <jb55@jb55.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Trezor GPG agent
-Date: Fri, 05 Oct 2018 00:50:38 +0000
-Message-ID: <47891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] trezor-agent: 0.9.0 -> 0.12.0
+Date: Fri, 05 Oct 2018 00:50:39 +0000
+Message-ID: <47891.patch.f9b55bc916c4@nixpkgs.nixlore.dev>
+In-Reply-To: <47891@nixpkgs.nixlore.dev>
+References: <47891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47891/commits/f9b55bc916c4ece08c1bfb583413aef06354f2bf
 X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+trezor-agent now splits agents into different packages.
 
-This is a continuation of #32773 /cc @fpletz @FRidh
+We move trezor-agent out of python modules into the main package tree,
+simply because the "python module" part of trezor-agent is now libagent.
+trezor-agent is now simply a few command line binaries for libagent.
 
-See the commits for why I've moved it out of python modules.
+ledger-agent, etc. should now be packaged separately.
 
-This patchset adds a systemd user service that provides a Trezor GPG agent. This allows you to use your Trezor for signing and encrypting things.
+Signed-off-by: William Casarin <jb55@jb55.com>
+---
+ pkgs/tools/security/trezor-agent/default.nix | 35 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  5 +++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/tools/security/trezor-agent/default.nix
 
-range-diff: v1 -> v2
-```diff
- 1:  1e63ead03d5 < -:  ----------- trezor-agent: 0.9.0 -> 0.9.2
- 2:  939215154c6 < -:  ----------- trezor-agent: support qt pinentry on non-ttys
- -:  ----------- > 1:  09558b61be6 trezor-agent: 0.9.0 -> 0.12.0
- 3:  971112bd12d ! 2:  c35222cbb30 trezor-agent: system service for trezor-gpg-agent
-@@ -4,6 +4,8 @@
- 
-     Allows you to use your Trezor as a GnuPG agent
- 
-+    Signed-off-by: William Casarin <jb55@jb55.com>
+diff --git a/pkgs/tools/security/trezor-agent/default.nix b/pkgs/tools/security/trezor-agent/default.nix
+new file mode 100644
+index 000000000000..e738ac1a9969
+--- /dev/null
++++ b/pkgs/tools/security/trezor-agent/default.nix
+@@ -0,0 +1,35 @@
++{ buildPythonPackage, qtbase, stdenv, fetchFromGitHub,
++  trezor, libagent, lib, pinentry
++}:
 +
- diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
- --- a/nixos/modules/programs/gnupg.nix
- +++ b/nixos/modules/programs/gnupg.nix
-@@ -27,8 +29,8 @@
- +      example = "/home/alice/.gnupg/trezor";
- +      description = ''
- +        The GNUPGHOME path for your Trezor GnuPG config. See
--+        https://github.com/romanz/trezor-agent/blob/master/README-GPG.md on how
--+        to set this up.
-++        https://github.com/romanz/trezor-agent/blob/master/doc/README-GPG.md on
-++        how to set this up.
- +      '';
- +    };
- +
-@@ -51,7 +53,7 @@
- +        GNUPGHOME=cfg.trezor-agent.configPath;
- +      };
- +
--+      serviceConfig.ExecStart = "${pkgs.python27Packages.trezor_agent}/bin/trezor-gpg-agent";
-++      serviceConfig.ExecStart = "${pkgs.trezor-agent}/bin/trezor-gpg-agent";
- +    };
- +  });
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47891
-base-commit: 81d4e65891f92e8e72c244da663c83c1e40dc919
++buildPythonPackage rec {
++  name = "${pname}-${version}";
++  pname = "trezor_agent";
++  version = "0.12.0";
++
++  src = "${fetchFromGitHub {
++    repo = "trezor-agent";
++    owner = "romanz";
++    rev = "7f9aa2b1477aaf411ae5dba382f0e7681d9925c9";
++    sha256 = "1jsijl7ik8q71g1idg182yvqkcg1iggpg6wspj9r2c5hzq2n2qjz";
++  }}/agents/trezor";
++
++  propagatedBuildInputs = [ trezor libagent ];
++
++  postFixup = ''
++    # fix for qt pinentry in non-tty environments such as systemd services
++    wrapProgram $out/bin/trezor-gpg-agent \
++      --set QT_QPA_PLATFORM_PLUGIN_PATH "${qtbase.bin}/lib/qt-*/plugins/platforms/" \
++      --prefix PATH : ${lib.makeBinPath [ pinentry ]}
++
++    wrapProgram $out/bin/trezor-gpg \
++      --prefix PATH : ${lib.makeBinPath [ pinentry ]}
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Using Trezor as hardware SSH agent";
++    homepage = https://github.com/romanz/trezor-agent;
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ jb55 np ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c41cf93d8972..3ad930dbc3ba 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6215,6 +6215,11 @@ in
+ 
+   trezord = callPackage ../servers/trezord { };
+ 
++  trezor-agent = callPackage ../tools/security/trezor-agent {
++    inherit (python3Packages) trezor libagent buildPythonPackage;
++    inherit (qt5) qtbase;
++  };
++
+   tthsum = callPackage ../applications/misc/tthsum { };
+ 
+   chaps = callPackage ../tools/security/chaps { };
