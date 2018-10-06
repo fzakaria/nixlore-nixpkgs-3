@@ -1,33 +1,38 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <Izorkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] percona-toolkit: 3.0.11 -> 3.0.12
-Date: Sat, 06 Oct 2018 10:50:20 +0000
-Message-ID: <47963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] percona-toolkit: 3.0.11 -> 3.0.12
+Date: Sat, 06 Oct 2018 10:50:21 +0000
+Message-ID: <47963.patch.a1f9dc643033@nixpkgs.nixlore.dev>
+In-Reply-To: <47963@nixpkgs.nixlore.dev>
+References: <47963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47963/commits/a1f9dc6430339a81f0e93d4376ad857fa0ca91a0
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update percona-toolkit to ver 3.0.12
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47963
-base-commit: d8e36e5854c94771a71fe9a34eada58367a5a6ab
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index f12f75c69fa9..cc9df70af906 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -12116,12 +12116,12 @@ let
+   };
+ 
+   PerconaToolkit = buildPerlPackage rec {
+-    name = "Percona-Toolkit-3.0.11";
++    name = "Percona-Toolkit-3.0.12";
+     src = fetchFromGitHub {
+       owner = "percona";
+       repo = "percona-toolkit";
+-      rev = "6e5c5c5e6db0a32c6951c8f798c4547539cdab87";
+-      sha256 = "18wxvp7psqrx0zdvg47azrals572hv9fx1s3p0q65s87lnk3q63l";
++      rev = "e3a693afcf30f43bdacd381c9aba191772f62b96";
++      sha256 = "0xk4h4dzl80kf97lbx0nznx9ajrb6kkg7k3iwca3rj6f3rqggv9y";
+     };
+     outputs = [ "out" ];
+     buildInputs = [ DBDmysql DBI DigestMD5 IOSocketSSL TermReadKey TimeHiRes ];
