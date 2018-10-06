@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "gleber" <gleber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsonnet: skip building the website
-Date: Sat, 06 Oct 2018 19:40:32 +0000
-Message-ID: <47981.c427600955@nixpkgs.nixlore.dev>
-In-Reply-To: <47981@nixpkgs.nixlore.dev>
-References: <47981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] woeusb: add p7zip to runtime deps enable extra feature
+Date: Sat, 06 Oct 2018 19:41:49 +0000
+Message-ID: <47982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47981#issuecomment-427600955
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47982
+X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47981&attempt_id=2d22c6c1-266e-415f-bc94-13d898517880)
+WoeUSB depends on presence of '7z` binary in the path to execute an extra step.
+As Windows 7's installation media doesn't place the required EFI bootloaders
+in the right location, WoeUSB extracts them from the system image manually
+using '7z' binary which it checks with 'command -v 7z'.
 
-Attempted: jsonnet
+See related code at:
+https://github.com/slacka/WoeUSB/blob/aea4f91783d60fe092605cf26b996d1ba593f976/src/woeusb#L1530
 
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/3ncdpairh9cyxsvh8mhnbnvxgrpm3j11-jsonnet-0.11.2
-shrinking /nix/store/3ncdpairh9cyxsvh8mhnbnvxgrpm3j11-jsonnet-0.11.2/bin/jsonnet
-shrinking /nix/store/3ncdpairh9cyxsvh8mhnbnvxgrpm3j11-jsonnet-0.11.2/lib/libjsonnet.so
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/3ncdpairh9cyxsvh8mhnbnvxgrpm3j11-jsonnet-0.11.2/lib  /nix/store/3ncdpairh9cyxsvh8mhnbnvxgrpm3j11-jsonnet-0.11.2/bin
-patching script interpreter paths in /nix/store/3ncdpairh9cyxsvh8mhnbnvxgrpm3j11-jsonnet-0.11.2
-checking for references to /build in /nix/store/3ncdpairh9cyxsvh8mhnbnvxgrpm3j11-jsonnet-0.11.2...
-/nix/store/3ncdpairh9cyxsvh8mhnbnvxgrpm3j11-jsonnet-0.11.2
-```
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47982
+base-commit: 4af5457ebb10fe2fb1c10498b0ca307cf6298d92
