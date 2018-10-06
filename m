@@ -1,38 +1,26 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos system-activation: support activation scripts run in a user context
-Date: Sat, 06 Oct 2018 14:08:37 +0000
-Message-ID: <47898.c427576523@nixpkgs.nixlore.dev>
-In-Reply-To: <47898@nixpkgs.nixlore.dev>
-References: <47898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] solvespace: 2.3-20170808 -> 2.3-20180906
+Date: Sat, 06 Oct 2018 14:11:19 +0000
+Message-ID: <47971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47898#issuecomment-427576523
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47971
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I wonder why have an “activation script” not part of the “activate” script, instead of just having these modules create their own use case specific systemd unit.
+###### Things done
 
-> On Oct 6, 2018, at 8:41 AM, Vladimír Čunát <notifications@github.com> wrote:
->
-> @vcunat commented on this pull request.
->
-> In nixos/modules/services/x11/desktop-managers/plasma5.nix:
->
-> > @@ -225,11 +225,8 @@ in
->        security.pam.services.sddm.enableKwallet = true;
->        security.pam.services.slim.enableKwallet = true;
->
-> -      # Update the start menu for each user that has `isNormalUser` set.
-> -      system.activationScripts.plasmaSetup = stringAfter [ "users" "groups" ]
-> -        (concatStringsSep "\n"
-> -          (mapAttrsToList (name: value: "${pkgs.su}/bin/su ${name} -c ${pkgs.libsForQt5.kservice}/bin/kbuildsycoca5")
-> -            (filterAttrs (n: v: v.isNormalUser) config.users.users)));
-> +      # Update the start menu for each user that is currently logged in
-> +      system.userActivationScripts.plasmaSetup = "${pkgs.libsForQt5.kservice}/bin/kbuildsycoca5";
-> You missed that system.userActivationScripts is implemented via a systemd unit?
->
-> —
-> You are receiving this because you commented.
-> Reply to this email directly, view it on GitHub, or mute the thread.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47971
+base-commit: 963dcd935d2e0f6ed1d32dadd68c6e2ec0ba154c
