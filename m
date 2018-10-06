@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] percona-toolkit: 3.0.11 -> 3.0.12
-Date: Sat, 06 Oct 2018 13:36:49 +0000
-Message-ID: <47963.rc223182496@nixpkgs.nixlore.dev>
+Date: Sat, 06 Oct 2018 13:37:56 +0000
+Message-ID: <47963.rc223182519@nixpkgs.nixlore.dev>
 In-Reply-To: <47963.rc223181724@nixpkgs.nixlore.dev>
 References: <47963@nixpkgs.nixlore.dev> <47963.rc223181724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47963#discussion_r223182496
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47963#discussion_r223182519
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      sha256 = "18wxvp7psqrx0zdvg47azrals572hv9fx1s3p0q65s87lnk3q63l";
 > +      rev = "e3a693afcf30f43bdacd381c9aba191772f62b96";
 
-Variant with rev = "release-3.0.12"; not worked - downloaded latest source - master.
+The tag name i just the version: https://github.com/percona/percona-toolkit/releases/tag/3.0.12
