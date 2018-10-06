@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ivan: 053 -> 054
-Date: Sat, 06 Oct 2018 15:30:15 +0000
-Message-ID: <47950.c427582902@nixpkgs.nixlore.dev>
-In-Reply-To: <47950@nixpkgs.nixlore.dev>
-References: <47950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.webtorrent-cli: add node-gyp dependency, fixes build
+Date: Sat, 06 Oct 2018 15:41:14 +0000
+Message-ID: <47869.c427583703@nixpkgs.nixlore.dev>
+In-Reply-To: <47869@nixpkgs.nixlore.dev>
+References: <47869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47950#issuecomment-427582902
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47869#issuecomment-427583703
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xeji Thanks!
+299814b385d
