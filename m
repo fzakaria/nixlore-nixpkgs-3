@@ -1,31 +1,37 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/70] [cpan2nix] perlPackages.Mojolicious: cleanup
-Date: Sat, 06 Oct 2018 10:51:44 +0000
-Message-ID: <47964.patch.ec1b5409fc9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/70] [cpan2nix] perlPackages.PerlOSType: removed built-in
+Date: Sat, 06 Oct 2018 10:51:45 +0000
+Message-ID: <47964.patch.93795465a02f@nixpkgs.nixlore.dev>
 In-Reply-To: <47964@nixpkgs.nixlore.dev>
 References: <47964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/ec1b5409fc9ec557e304ec5c5b8949b6a4051f7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/93795465a02f753c7803c57ba6e972bb1cb8c5c7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 400ee1497fc7..893d65f76ec0 100644
+index 893d65f76ec0..35e642a05869 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9916,8 +9916,6 @@ let
-       url = "mirror://cpan/authors/id/S/SR/SRI/${name}.tar.gz";
-       sha256 = "b266fd32f12cca2504be012e785f34eb09c0a132df52be183ff5d494e87f0b98";
-     };
--    buildInputs = [ ExtUtilsMakeMaker ];
--    propagatedBuildInputs = [ IOSocketIP JSONPP PodSimple TimeLocal ];
-     meta = {
-       homepage = https://mojolicious.org;
-       description = "Real-time web framework";
+@@ -12099,13 +12099,7 @@ let
+     doCheck = false;
+   };
+ 
+-  PerlOSType = buildPerlPackage rec {
+-    name = "Perl-OSType-1.010";
+-    src = fetchurl {
+-      url = "mirror://cpan/authors/id/D/DA/DAGOLDEN/${name}.tar.gz";
+-      sha256 = "1ch36kfjwm229xicb9k7b9fhisy58ihdr16vm8iwniymnna4kvg7";
+-    };
+-  };
++  PerlOSType = null; # part of Perl 5.26
+ 
+   PerlTidy = buildPerlPackage rec {
+     name = "Perl-Tidy-20180220";
