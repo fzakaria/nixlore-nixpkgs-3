@@ -1,39 +1,52 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/70] cairo: 1.15.12 -> 1.15.14
-Date: Sat, 06 Oct 2018 10:51:10 +0000
-Message-ID: <47964.patch.b4323269f57b@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/70] libXinerama: 1.1.3 -> 1.1.4
+Date: Sat, 06 Oct 2018 10:51:11 +0000
+Message-ID: <47964.patch.7047d60ef4a8@nixpkgs.nixlore.dev>
 In-Reply-To: <47964@nixpkgs.nixlore.dev>
 References: <47964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/b4323269f57ba5b92d478b72bf7776115ba1437f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/7047d60ef4a8aa0484ab6f59c594bfacfc054368
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://lists.x.org/archives/xorg-announce/2018-July/002905.html
 ---
- pkgs/development/libraries/cairo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/x11/xorg/default.nix       | 6 +++---
+ pkgs/servers/x11/xorg/tarballs-7.7.list | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
-index db46412ceb55..7c0664533b8f 100644
---- a/pkgs/development/libraries/cairo/default.nix
-+++ b/pkgs/development/libraries/cairo/default.nix
-@@ -10,14 +10,14 @@
- assert glSupport -> libGL != null;
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 06dd540a4818..c33997b72c84 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -908,11 +908,11 @@ let
+   }) // {inherit inputproto libX11 libXext xextproto libXfixes xproto ;};
  
- let
--  version = "1.15.12";
-+  version = "1.15.14";
-   inherit (stdenv.lib) optional optionals;
- in stdenv.mkDerivation rec {
-   name = "cairo-${version}";
- 
-   src = fetchurl {
-     url = "https://cairographics.org/${if stdenv.lib.mod (builtins.fromJSON (stdenv.lib.versions.minor version)) 2 == 0 then "releases" else "snapshots"}/${name}.tar.xz";
--    sha256 = "1jcl0mnqq6j2xip8p506g2cj54sfycm339rrd3p4g2jljhdhh8vn";
-+    sha256 = "1399jfdpdhn4hf812hxlj1gyi3bznxwzhp2rnyq1nxjs05n6nmhn";
-   };
- 
-   outputs = [ "out" "dev" "devdoc" ];
+   libXinerama = (mkDerivation "libXinerama" {
+-    name = "libXinerama-1.1.3";
++    name = "libXinerama-1.1.4";
+     builder = ./builder.sh;
+     src = fetchurl {
+-      url = mirror://xorg/individual/lib/libXinerama-1.1.3.tar.bz2;
+-      sha256 = "1qlqfvzw45gdzk9xirgwlp2qgj0hbsyiqj8yh8zml2bk2ygnjibs";
++      url = mirror://xorg/individual/lib/libXinerama-1.1.4.tar.bz2;
++      sha256 = "086p0axqj57nvkaqa6r00dnr9kyrn1m8blgf0zjy25zpxkbxn200";
+     };
+     nativeBuildInputs = [ pkgconfig ];
+     buildInputs = [ libX11 libXext xextproto xineramaproto ];
+diff --git a/pkgs/servers/x11/xorg/tarballs-7.7.list b/pkgs/servers/x11/xorg/tarballs-7.7.list
+index ca77e6408149..846fa56de30c 100644
+--- a/pkgs/servers/x11/xorg/tarballs-7.7.list
++++ b/pkgs/servers/x11/xorg/tarballs-7.7.list
+@@ -73,7 +73,7 @@ mirror://xorg/individual/lib/libXfont-1.5.4.tar.bz2
+ mirror://xorg/individual/lib/libXfont2-2.0.3.tar.bz2
+ mirror://xorg/individual/lib/libXft-2.3.2.tar.bz2
+ mirror://xorg/individual/lib/libXi-1.7.9.tar.bz2
+-mirror://xorg/individual/lib/libXinerama-1.1.3.tar.bz2
++mirror://xorg/individual/lib/libXinerama-1.1.4.tar.bz2
+ mirror://xorg/individual/lib/libxkbfile-1.0.9.tar.bz2
+ mirror://xorg/individual/lib/libXmu-1.1.2.tar.bz2
+ mirror://xorg/individual/lib/libXpm-3.5.12.tar.bz2
