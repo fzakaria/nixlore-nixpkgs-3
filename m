@@ -1,15 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove dead code from stdenv check-meta license logic
-Date: Sat, 06 Oct 2018 03:58:28 +0000
-Message-ID: <47230.merged.1538798308@nixpkgs.nixlore.dev>
-In-Reply-To: <47230@nixpkgs.nixlore.dev>
-References: <47230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Introduce hardware/bladeRF module
+Date: Sat, 06 Oct 2018 04:01:03 +0000
+Message-ID: <47297.c427543792@nixpkgs.nixlore.dev>
+In-Reply-To: <47297@nixpkgs.nixlore.dev>
+References: <47297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47230
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47297#issuecomment-427543792
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93834fe194271de39d42fe75885dc13a3cdad8a2.
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47297&attempt_id=764aeb4c-00ac-4254-8a91-b0f7c933788d)
+
+Attempted: libbladeRF
+
+Partial log (click to expand)
+```
+[ 16%] Building C object host/libraries/libbladeRF/CMakeFiles/libbladerf_shared.dir/src/driver/thirdparty/adi/ad9361.c.o
+/tmp/nix-build-libbladeRF-2.0.2.drv-0/source/host/libraries/libbladeRF/src/driver/thirdparty/adi/ad9361.c:44:10: fatal error: 'malloc.h' file not found
+#include <malloc.h>
+         ^~~~~~~~~~
+1 error generated.
+make[2]: *** [host/libraries/libbladeRF/CMakeFiles/libbladerf_shared.dir/build.make:583: host/libraries/libbladeRF/CMakeFiles/libbladerf_shared.dir/src/driver/thirdparty/adi/ad9361.c.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:216: host/libraries/libbladeRF/CMakeFiles/libbladerf_shared.dir/all] Error 2
+make: *** [Makefile:130: all] Error 2
+builder for '/nix/store/lv38lzb3cflz5862iha509shq3ram89a-libbladeRF-2.0.2.drv' failed with exit code 2
+error: build of '/nix/store/lv38lzb3cflz5862iha509shq3ram89a-libbladeRF-2.0.2.drv' failed
+```
