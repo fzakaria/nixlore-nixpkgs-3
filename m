@@ -1,34 +1,35 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] firefox-esr-52: mark as unsupported
-Date: Sat, 06 Oct 2018 09:01:34 +0000
-Message-ID: <47957.patch.f26df1572dbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] firefox: provide clang configure flags on i686
+Date: Sat, 06 Oct 2018 09:01:35 +0000
+Message-ID: <47957.patch.98e6fa37385c@nixpkgs.nixlore.dev>
 In-Reply-To: <47957@nixpkgs.nixlore.dev>
 References: <47957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47957/commits/f26df1572dbdf8eb30940c8c9800779931d8818b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47957/commits/98e6fa37385cf833fc2815594549dade19e4a22c
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ESR release is no longer supported by Mozilla. We should mark it as
-insecure as we did on 18.03 and master.
+With the upgrade to firefox 62 clang flags are now required on i686.
 
-Originally marked as insecure on master in 0a3f07077b003905ab42ac26a067afcd79e823fa.
+(cherry picked from commit acf4a4eff315a52d8f9c944a167ecb373bc1fdf9)
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/networking/browsers/firefox/common.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 8864de962547..369b18d5ead5 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -60,6 +60,7 @@ rec {
- 
-     meta = firefox.meta // {
-       description = "A web browser built from Firefox Extended Support Release source tree";
-+      knownVulnerabilities = [ "Support ended in August 2018." ];
-     };
-     updateScript = callPackage ./update.nix {
-       attrPath = "firefox-esr-52-unwrapped";
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index bfdb5fcc0103..7ce7d18c7e5f 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -187,8 +187,7 @@ stdenv.mkDerivation (rec {
+   ]
+   ++ lib.optional (stdenv.isDarwin && lib.versionAtLeast version "61") "--disable-xcode-checks"
+   ++ lib.optional (lib.versionOlder version "61") "--enable-system-hunspell"
+-  ++ lib.optionals (lib.versionAtLeast version "56" && !stdenv.hostPlatform.isi686) [
+-    # on i686-linux: --with-libclang-path is not available in this configuration
++  ++ lib.optionals (lib.versionAtLeast version "56") [
+     "--with-libclang-path=${llvmPackages.libclang}/lib"
+     "--with-clang-path=${llvmPackages.clang}/bin/clang"
+   ]
