@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] heptio-ark: 0.9.4 -> 0.9.6
-Date: Sat, 06 Oct 2018 17:13:21 +0000
-Message-ID: <47609.c427590807@nixpkgs.nixlore.dev>
+Date: Sat, 06 Oct 2018 17:17:16 +0000
+Message-ID: <47609.c427591110@nixpkgs.nixlore.dev>
 In-Reply-To: <47609@nixpkgs.nixlore.dev>
 References: <47609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47609#issuecomment-427590807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47609#issuecomment-427591110
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47609&attempt_id=2fbe8bc9-451c-4529-a6d4-af9a235931cf)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47609&attempt_id=5b5b6efc-aca8-4128-8744-be564509b486)
 
 Attempted: heptio-ark
 
 Partial log (click to expand)
 ```
-github.com/heptio/ark/vendor/k8s.io/apimachinery/pkg/util/intstr
-github.com/heptio/ark/vendor/github.com/googleapis/gnostic/OpenAPIv2
-github.com/heptio/ark/vendor/k8s.io/apimachinery/pkg/runtime
-github.com/heptio/ark/vendor/k8s.io/apimachinery/pkg/runtime/serializer/recognizer
-github.com/heptio/ark/vendor/k8s.io/apimachinery/pkg/runtime/serializer/streaming
-github.com/heptio/ark/vendor/k8s.io/client-go/tools/clientcmd/api
-github.com/heptio/ark/vendor/k8s.io/apimachinery/pkg/runtime/serializer/versioning
-github.com/heptio/ark/vendor/k8s.io/apimachinery/pkg/runtime/serializer/protobuf
-builder for '/nix/store/7s5916wfxf47zfdx253yn0zxvx3p061a-heptio-ark-0.9.6.drv' failed with exit code 37
-error: build of '/nix/store/7s5916wfxf47zfdx253yn0zxvx3p061a-heptio-ark-0.9.6.drv' failed
+shrinking /nix/store/inwbxff3x5dkixcpvbzz83bma0ly2xyg-heptio-ark-0.9.6-bin/bin/ark-restic-restore-helper
+cannot find section .dynamic
+shrinking /nix/store/inwbxff3x5dkixcpvbzz83bma0ly2xyg-heptio-ark-0.9.6-bin/bin/ark
+strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/inwbxff3x5dkixcpvbzz83bma0ly2xyg-heptio-ark-0.9.6-bin/bin
+patching script interpreter paths in /nix/store/inwbxff3x5dkixcpvbzz83bma0ly2xyg-heptio-ark-0.9.6-bin
+checking for references to /build in /nix/store/inwbxff3x5dkixcpvbzz83bma0ly2xyg-heptio-ark-0.9.6-bin...
+cannot find section .dynamic
+strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
+/nix/store/inwbxff3x5dkixcpvbzz83bma0ly2xyg-heptio-ark-0.9.6-bin
 ```
