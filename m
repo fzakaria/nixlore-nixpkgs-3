@@ -1,38 +1,34 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] howl: init at 0.5.3
-Date: Sat, 06 Oct 2018 18:57:09 +0000
-Message-ID: <47979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add pacien
+Date: Sat, 06 Oct 2018 18:57:10 +0000
+Message-ID: <47979.patch.a959bd928a75@nixpkgs.nixlore.dev>
+In-Reply-To: <47979@nixpkgs.nixlore.dev>
+References: <47979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47979/commits/a959bd928a7557cb74f2e830fcd04749174798e6
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR adds a new package for the Howl text editors and registers myself as a maintainer.
-
-The package builds on my NixOS machine and the programs runs fine.
-
-Since the introduction of this new package should not break anything, could this be back-ported to `release-18.03` and `release-18.09`?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47979
-base-commit: fc3120ce90f2636e4c59c52ac9e9f3a4fcc47810
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 737431effaca..ba87e16a7d4c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3120,6 +3120,11 @@
+     github = "oyren";
+     name = "Moritz Scheuren";
+   };
++  pacien = {
++    email = "b4gx3q.nixpkgs@pacien.net";
++    github = "pacien";
++    name = "Pacien Tran-Girard";
++  };
+   paholg = {
+     email = "paho@paholg.com";
+     github = "paholg";
