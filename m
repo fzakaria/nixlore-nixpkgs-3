@@ -1,25 +1,25 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos system-activation: support activation scripts run in a user context
-Date: Sat, 06 Oct 2018 20:47:31 +0000
-Message-ID: <47898.c427605134@nixpkgs.nixlore.dev>
-In-Reply-To: <47898@nixpkgs.nixlore.dev>
-References: <47898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] woeusb: add p7zip to runtime deps enable extra feature
+Date: Sat, 06 Oct 2018 20:51:09 +0000
+Message-ID: <47982.rc223193451@nixpkgs.nixlore.dev>
+In-Reply-To: <47982.patch.fd3e4112feba@nixpkgs.nixlore.dev>
+References: <47982@nixpkgs.nixlore.dev> <47982.patch.fd3e4112feba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47898#issuecomment-427605134
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47982#discussion_r223193451
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right. Based on the definition it seems it will run on every login. I’m just not sure why we need the concept of a user activation script when a one shot user unit works just the same.
+> diff --git a/pkgs/tools/misc/woeusb/default.nix b/pkgs/tools/misc/woeusb/default.nix
+> @@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+>      # should be patched with a less useless default PATH, but for now
+>      # we add everything we need manually.
+>      wrapProgram "$out/bin/woeusb" \
+> -      --set PATH '${stdenv.lib.makeBinPath [ coreutils dosfstools findutils gawk gnugrep grub2_light ncurses ntfs3g parted utillinux wget ]}'
+> +      --set PATH '${stdenv.lib.makeBinPath [ coreutils dosfstools findutils gawk gnugrep grub2_light ncurses ntfs3g parted utillinux wget p7zip ]}'
 
-This is in contrast to system activation scripts which aren’t typically implementable as systemd units.
+I would prefer it if you make it clear in the expression that `p7zip` is an optional dependency. I don't mind it being enabled by default.
 
-> On Oct 6, 2018, at 10:29 AM, Vladimír Čunát <notifications@github.com> wrote:
->
-> The system activation script is ran once and with system privileges. This is to be ran for each (active) user with their privileges.
->
-> —
-> You are receiving this because you commented.
-> Reply to this email directly, view it on GitHub, or mute the thread.
+That would mean an `withWin7EfiSupport ? true` or something like that argument and using `++ lib.optionals withWin7EfiSupport [ p7zip ]` together with a comment explaining what you did in the PR message (what 7z is needed for) here.
