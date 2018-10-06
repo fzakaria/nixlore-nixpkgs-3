@@ -1,37 +1,41 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/70] [cpan2nix] perlPackages.PerlOSType: removed built-in
-Date: Sat, 06 Oct 2018 10:51:45 +0000
-Message-ID: <47964.patch.93795465a02f@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/70] [cpan2nix] perlPackages.PodUsage: removed built-in
+Date: Sat, 06 Oct 2018 10:51:46 +0000
+Message-ID: <47964.patch.85f063dacc95@nixpkgs.nixlore.dev>
 In-Reply-To: <47964@nixpkgs.nixlore.dev>
 References: <47964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/93795465a02f753c7803c57ba6e972bb1cb8c5c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/85f063dacc951d88c863fa2f6a5b39d769f88b8f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ pkgs/top-level/perl-packages.nix | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 893d65f76ec0..35e642a05869 100644
+index 35e642a05869..3f09588e6387 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -12099,13 +12099,7 @@ let
-     doCheck = false;
+@@ -12884,17 +12884,7 @@ let
+      };
    };
  
--  PerlOSType = buildPerlPackage rec {
--    name = "Perl-OSType-1.010";
+-  PodUsage = buildPerlPackage {
+-    name = "Pod-Usage-1.69";
 -    src = fetchurl {
--      url = "mirror://cpan/authors/id/D/DA/DAGOLDEN/${name}.tar.gz";
--      sha256 = "1ch36kfjwm229xicb9k7b9fhisy58ihdr16vm8iwniymnna4kvg7";
+-      url = mirror://cpan/authors/id/M/MA/MAREKR/Pod-Usage-1.69.tar.gz;
+-      sha256 = "1a920c067b3c905b72291a76efcdf1935ba5423ab0187b9a5a63cfc930965132";
+-    };
+-    propagatedBuildInputs = [ podlators ];
+-    meta = {
+-      description = "Pod::Usage extracts POD documentation and shows usage information";
 -    };
 -  };
-+  PerlOSType = null; # part of Perl 5.26
++  PodUsage = null; # part of Perl 5.26
  
-   PerlTidy = buildPerlPackage rec {
-     name = "Perl-Tidy-20180220";
+   PodWeaver = buildPerlPackage rec {
+     name = "Pod-Weaver-4.015";
