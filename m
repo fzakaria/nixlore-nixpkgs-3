@@ -1,35 +1,29 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefox: provide clang configure flags on i686
-Date: Sat, 06 Oct 2018 09:01:35 +0000
-Message-ID: <47957.patch.98e6fa37385c@nixpkgs.nixlore.dev>
-In-Reply-To: <47957@nixpkgs.nixlore.dev>
-References: <47957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Trezor GPG agent
+Date: Sat, 06 Oct 2018 09:04:32 +0000
+Message-ID: <47891.rc223176830@nixpkgs.nixlore.dev>
+In-Reply-To: <47891.rc222924850@nixpkgs.nixlore.dev>
+References: <47891@nixpkgs.nixlore.dev> <47891.rc222924850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47957/commits/98e6fa37385cf833fc2815594549dade19e4a22c
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47891#discussion_r223176830
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the upgrade to firefox 62 clang flags are now required on i686.
+> diff --git a/pkgs/tools/security/trezor-agent/default.nix b/pkgs/tools/security/trezor-agent/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +      --prefix PATH : ${lib.makeBinPath [ pinentry ]}
+> +  '';
+> +
+> +  meta = with stdenv; {
+> +    description = "Using Trezor as hardware SSH agent";
+> +    homepage = https://github.com/romanz/trezor-agent;
+> +    license = licenses.gpl3;
+> +    maintainers = with maintainers; [ jb55 np ];
 
-(cherry picked from commit acf4a4eff315a52d8f9c944a167ecb373bc1fdf9)
----
- pkgs/applications/networking/browsers/firefox/common.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Just to clarify, this is probably because you never tested the meta attributes locally. OfBorg does this very strictly (for exactly that reason, normally we don't evaluate these attributes when we simply build a package)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index bfdb5fcc0103..7ce7d18c7e5f 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -187,8 +187,7 @@ stdenv.mkDerivation (rec {
-   ]
-   ++ lib.optional (stdenv.isDarwin && lib.versionAtLeast version "61") "--disable-xcode-checks"
-   ++ lib.optional (lib.versionOlder version "61") "--enable-system-hunspell"
--  ++ lib.optionals (lib.versionAtLeast version "56" && !stdenv.hostPlatform.isi686) [
--    # on i686-linux: --with-libclang-path is not available in this configuration
-+  ++ lib.optionals (lib.versionAtLeast version "56") [
-     "--with-libclang-path=${llvmPackages.libclang}/lib"
-     "--with-clang-path=${llvmPackages.clang}/bin/clang"
-   ]
+So no worries, catching this in OfBorg is completely normal. :)
