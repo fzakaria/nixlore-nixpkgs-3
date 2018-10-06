@@ -1,30 +1,41 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/70] [cpan2nix] perlPackages.ArchiveExtract: cleanup
-Date: Sat, 06 Oct 2018 10:51:30 +0000
-Message-ID: <47964.patch.8621415289be@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/70] [cpan2nix] perlPackages.AttributeHandlers: removed built-in
+Date: Sat, 06 Oct 2018 10:51:31 +0000
+Message-ID: <47964.patch.b139a94587ae@nixpkgs.nixlore.dev>
 In-Reply-To: <47964@nixpkgs.nixlore.dev>
 References: <47964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/8621415289becc0ef8ab4aee2e4d07894702007d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/b139a94587ae589dd4d92517a9e82daf252a014f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/top-level/perl-packages.nix | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 18ca62c02b04..2d4490731327 100644
+index 2d4490731327..18fc60073140 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -493,7 +493,6 @@ let
-       url = "mirror://cpan/authors/id/B/BI/BINGOS/${name}.tar.gz";
-       sha256 = "25cbc2d5626c14d39a0b5e4fe8383941e085c9a7e0aa873d86e81b6e709025f4";
+@@ -407,17 +407,7 @@ let
      };
--    propagatedBuildInputs = [ ModuleLoadConditional ];
-     meta = {
-       description = "Generic archive extracting mechanism";
-       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+   };
+ 
+-  AttributeHandlers = buildPerlPackage {
+-    name = "Attribute-Handlers-0.99";
+-    src = fetchurl {
+-      url = mirror://cpan/authors/id/R/RJ/RJBS/Attribute-Handlers-0.99.tar.gz;
+-      sha256 = "937ea3ebfc9b14f4a4148bf3c32803709edbd12a387137a26370b38ee1fc9835";
+-    };
+-    meta = {
+-      description = "Simpler definition of attribute handlers";
+-      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+-    };
+-  };
++  AttributeHandlers = null; # part of Perl 5.26
+ 
+   AttributeParamsValidate = buildPerlPackage {
+     name = "Attribute-Params-Validate-1.21";
