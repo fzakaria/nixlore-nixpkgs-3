@@ -1,61 +1,17 @@
-From: "Jonathan Queiroz" <dev@johnjq.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.sslib: init at 0.2.0
-Date: Sat, 06 Oct 2018 21:09:27 +0000
-Message-ID: <47985.patch.756b7722cc5b@nixpkgs.nixlore.dev>
-In-Reply-To: <47985@nixpkgs.nixlore.dev>
-References: <47985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slurm: add lz4 dependency
+Date: Sat, 06 Oct 2018 21:11:16 +0000
+Message-ID: <47922.c427606602@nixpkgs.nixlore.dev>
+In-Reply-To: <47922@nixpkgs.nixlore.dev>
+References: <47922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47985/commits/756b7722cc5b2a47883a9dab2b9d280ce38693dd
-X-GitHub-Login: jqueiroz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47922#issuecomment-427606602
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sslib/default.nix          | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/sslib/default.nix
+> What feature does adding lz4 activate (other than compression for sbcast)?
 
-diff --git a/pkgs/development/python-modules/sslib/default.nix b/pkgs/development/python-modules/sslib/default.nix
-new file mode 100644
-index 000000000000..3e5be211d42b
---- /dev/null
-+++ b/pkgs/development/python-modules/sslib/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchPypi, buildPythonPackage, isPy3k }:
-+
-+buildPythonPackage rec {
-+  pname = "sslib";
-+  version = "0.2.0";
-+  disabled = !isPy3k;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0b5zrjkvx4klmv57pzhcmvbkdlyn745mn02k7hp811hvjrhbz417";
-+  };
-+
-+  # No tests available
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/jqueiroz/python-sslib;
-+    description = "A Python3 library for sharing secrets";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jqueiroz ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8f04a0e710d5..7158da4c88d5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -580,6 +580,8 @@ in {
- 
-   spglib = callPackage ../development/python-modules/spglib { };
- 
-+  sslib = callPackage ../development/python-modules/sslib { };
-+
-   statistics = callPackage ../development/python-modules/statistics { };
- 
-   sumo = callPackage ../development/python-modules/sumo { };
+That's the only one I can see, but I'll admit I have an ulterior motive: I'm trying to compile this pkg on RedHat without sandboxes, and without specifying the NixPkg `lz4` it's finding the system one and getting itself confused half-way through the build.  Strangely it succeeded with a mix of system and nix lz4's when I added the configure flag and didn't have `lz4.dev`, but I've now also built it successfully at home on NixOS.
