@@ -1,33 +1,35 @@
-From: "Milan Svoboda" <milan.svoboda@centrum.cz>
+From: "Will Dietz" <github@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/70] boost: fix fiber header (#47540)
-Date: Sat, 06 Oct 2018 10:51:28 +0000
-Message-ID: <47964.patch.da4813072f3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/70] lz4: 1.8.2 -> 1.8.3 (#47547)
+Date: Sat, 06 Oct 2018 10:51:29 +0000
+Message-ID: <47964.patch.55b6cad53761@nixpkgs.nixlore.dev>
 In-Reply-To: <47964@nixpkgs.nixlore.dev>
 References: <47964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/da4813072f3cab88cff1ee71be9f877c3ed774a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/55b6cad5376186affaebc2d990515ad5f1cef1c1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-include/boost/fiber/detail/context_spmc_queue.hpp:1:1: error: stray ‘\357’ in program
-caused by a leftover UTF-8 Byte Order Mark
 ---
- pkgs/development/libraries/boost/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/compression/lz4/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-index 4131e5f7a27c..1ab0718e7960 100644
---- a/pkgs/development/libraries/boost/generic.nix
-+++ b/pkgs/development/libraries/boost/generic.nix
-@@ -171,7 +171,7 @@ stdenv.mkDerivation {
-   postFixup = ''
-     # Make boost header paths relative so that they are not runtime dependencies
-     cd "$dev" && find include \( -name '*.hpp' -or -name '*.h' -or -name '*.ipp' \) \
--      -exec sed '1i#line 1 "{}"' -i '{}' \;
-+      -exec sed '1s/^\xef\xbb\xbf//;1i#line 1 "{}"' -i '{}' \;
-   '' + optionalString (stdenv.hostPlatform.libc == "msvcrt") ''
-     $RANLIB "$out/lib/"*.a
-   '';
+diff --git a/pkgs/tools/compression/lz4/default.nix b/pkgs/tools/compression/lz4/default.nix
+index 7e29ee2b856a..1cd4c30a3886 100644
+--- a/pkgs/tools/compression/lz4/default.nix
++++ b/pkgs/tools/compression/lz4/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "lz4-${version}";
+-  version = "1.8.2";
++  version = "1.8.3";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "0xbjbjrvgzypk8dnldakir06gb8m946d064lxx0qc4ky6m8n9hn2";
++    sha256 = "0lq00yi7alr9aip6dw0flykzi8yv7z43aay177n86spn9qms7s3g";
+     rev = "v${version}";
+     repo = "lz4";
+     owner = "lz4";
