@@ -1,33 +1,15 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/70] Revert "stdenv: partial revert of f2bb59e"
-Date: Sat, 06 Oct 2018 10:51:16 +0000
-Message-ID: <47964.patch.361521f5b006@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/70] Merge pull request #47395 from obsidiansystems/paxctl-darwin
+Date: Sat, 06 Oct 2018 10:51:17 +0000
+Message-ID: <47964.patch.219a48f1ca1e@nixpkgs.nixlore.dev>
 In-Reply-To: <47964@nixpkgs.nixlore.dev>
 References: <47964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/361521f5b0062d396dabe72b3f0ca0cdd31b8bf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/219a48f1ca1e52fc1b0b65cebe9b39a0cd9c59ac
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 607063f61be3b19a2da054776b360d9c5b03038a.
----
- pkgs/stdenv/cross/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
-index d1efa3602374..daa9f66615c9 100644
---- a/pkgs/stdenv/cross/default.nix
-+++ b/pkgs/stdenv/cross/default.nix
-@@ -53,6 +53,9 @@ in lib.init bootStages ++ [
-            else buildPackages.gcc;
- 
-       extraNativeBuildInputs = old.extraNativeBuildInputs
-+        ++ lib.optionals
-+             (hostPlatform.isLinux && !buildPlatform.isLinux)
-+             [ buildPackages.patchelf buildPackages.paxctl ]
-         ++ lib.optional
-              (let f = p: !p.isx86 || p.libc == "musl"; in f hostPlatform && !(f buildPlatform))
-              buildPackages.updateAutotoolsGnuConfigScriptsHook
+[nixlore: commit 219a48f1ca1e52fc1b0b65cebe9b39a0cd9c59ac is a merge and has no patch of its own.]
