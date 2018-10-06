@@ -1,41 +1,37 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/70] [cpan2nix] perlPackages.XSLoader: removed built-in
-Date: Sat, 06 Oct 2018 10:51:52 +0000
-Message-ID: <47964.patch.dde3ebf38970@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/70] [cpan2nix] perlPackages.base: removed built-in
+Date: Sat, 06 Oct 2018 10:51:53 +0000
+Message-ID: <47964.patch.dd4a0700edfc@nixpkgs.nixlore.dev>
 In-Reply-To: <47964@nixpkgs.nixlore.dev>
 References: <47964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/dde3ebf389708c1ea318cc3480fa94527d5e5b76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/dd4a0700edfcb910583b027a7dd37671765c9071
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 12 +-----------
- 1 file changed, 1 insertion(+), 11 deletions(-)
+ pkgs/top-level/perl-packages.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index eee5b64a3b56..d00170e48d5b 100644
+index d00170e48d5b..c691c36d6ab1 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -17707,17 +17707,7 @@ let
+@@ -709,13 +709,7 @@ let
      };
    };
  
--  XSLoader = buildPerlPackage {
--    name = "XSLoader-0.24";
+-  base = buildPerlPackage {
+-    name = "base-2.23";
 -    src = fetchurl {
--      url = mirror://cpan/authors/id/S/SA/SAPER/XSLoader-0.24.tar.gz;
--      sha256 = "0pyqr12jsqagna75fm2gijfzw06wy1hrh5chn9hwnmcfddda66g8";
--    };
--    meta = {
--      description = "Dynamically load C libraries into Perl code";
--      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+-      url = mirror://cpan/authors/id/R/RJ/RJBS/base-2.23.tar.gz;
+-      sha256 = "40f55841299a9fe6fab03cd098f94e9221fb516978e9ef40fd8ff2cbd6625dde";
 -    };
 -  };
-+  XSLoader = null; # part of Perl 5.26
++  base = null; # part of Perl 5.26
  
-   XSObjectMagic = buildPerlPackage rec {
-     name = "XS-Object-Magic-0.04";
+   BC = buildPerlPackage rec {
+     name = "B-C-1.55";
