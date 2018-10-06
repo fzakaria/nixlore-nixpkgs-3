@@ -1,30 +1,31 @@
-From: "Muhammad Herdiansyah" <herdiansyah@netc.eu>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bubblewrap: remove maintainership
-Date: Sat, 06 Oct 2018 13:38:15 +0000
-Message-ID: <47970.patch.76a75fa48587@nixpkgs.nixlore.dev>
-In-Reply-To: <47970@nixpkgs.nixlore.dev>
-References: <47970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sewer: init at 0.6.0
+Date: Sat, 06 Oct 2018 13:41:57 +0000
+Message-ID: <47969.c427574856@nixpkgs.nixlore.dev>
+In-Reply-To: <47969@nixpkgs.nixlore.dev>
+References: <47969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47970/commits/76a75fa48587c4667f8f5cb6a9e39390b7fb498a
-X-GitHub-Login: konimex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47969#issuecomment-427574856
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/bubblewrap/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47969&attempt_id=f420dafa-7c77-444c-a811-3017f8e06160)
 
-diff --git a/pkgs/tools/admin/bubblewrap/default.nix b/pkgs/tools/admin/bubblewrap/default.nix
-index c0c1e416b80f..ba07f75bb36d 100644
---- a/pkgs/tools/admin/bubblewrap/default.nix
-+++ b/pkgs/tools/admin/bubblewrap/default.nix
-@@ -15,6 +15,6 @@ stdenv.mkDerivation rec {
-     description = "Unprivileged sandboxing tool";
-     homepage = https://github.com/projectatomic/bubblewrap;
-     license = licenses.lgpl2Plus;
--    maintainers = with maintainers; [ konimex ];
-+    maintainers = with maintainers; [ ];
-   };
- }
+Attempted: sewer
+
+Partial log (click to expand)
+```
+writing top-level names to sewer.egg-info/top_level.txt
+reading manifest file 'sewer.egg-info/SOURCES.txt'
+writing manifest file 'sewer.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/nmsg3li2d0mx8f5fvkjhlqxqa1lanbj5-sewer-0.6.0
+```
