@@ -1,30 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/70] [cpan2nix] perlPackages.SubInfo: cleanup
-Date: Sat, 06 Oct 2018 10:51:56 +0000
-Message-ID: <47964.patch.1da70e726f84@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/70] [cpan2nix] perlPackages.CryptOpenSSLRSA: 0.30 -> 0.31
+Date: Sat, 06 Oct 2018 10:51:57 +0000
+Message-ID: <47964.patch.fb70dbb2827b@nixpkgs.nixlore.dev>
 In-Reply-To: <47964@nixpkgs.nixlore.dev>
 References: <47964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/1da70e726f84be07fb0afed990160c705b3df2e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/fb70dbb2827b9e2af22cc771ccd691ac1891732f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 82754f700baa..d4ae96a3ec53 100644
+index d4ae96a3ec53..61b43c021457 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -14041,7 +14041,6 @@ let
-       url = "mirror://cpan/authors/id/E/EX/EXODIST/${name}.tar.gz";
-       sha256 = "ea3056d696bdeff21a99d340d5570887d39a8cc47bff23adfc82df6758cdd0ea";
+@@ -3051,10 +3051,10 @@ let
+   };
+ 
+   CryptOpenSSLRSA = buildPerlPackage rec {
+-    name = "Crypt-OpenSSL-RSA-0.30";
++    name = "Crypt-OpenSSL-RSA-0.31";
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/T/TO/TODDR/Crypt-OpenSSL-RSA-0.30.tar.gz;
+-      sha256 = "23e13531397af102db4fd24bcf70137add7c85c23cca697c43aa71c2959a29ac";
++      url = mirror://cpan/authors/id/T/TO/TODDR/Crypt-OpenSSL-RSA-0.31.tar.gz;
++      sha256 = "4173403ad4cf76732192099f833fbfbf3cd8104e0246b3844187ae384d2c5436";
      };
--    buildInputs = [ TestSimple13 ];
-     propagatedBuildInputs = [ Importer ];
-     meta = {
-       description = "Tool for inspecting subroutines";
+     propagatedBuildInputs = [ CryptOpenSSLRandom ];
+     NIX_CFLAGS_COMPILE = "-I${pkgs.openssl.dev}/include";
