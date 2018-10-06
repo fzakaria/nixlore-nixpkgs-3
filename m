@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heptio-ark: 0.9.4 -> 0.9.6
-Date: Sat, 06 Oct 2018 17:41:07 +0000
-Message-ID: <47609.c427592965@nixpkgs.nixlore.dev>
-In-Reply-To: <47609@nixpkgs.nixlore.dev>
-References: <47609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resilio-sync: 2.6.0 -> 2.6.1
+Date: Sat, 06 Oct 2018 17:41:18 +0000
+Message-ID: <47973.c427592979@nixpkgs.nixlore.dev>
+In-Reply-To: <47973@nixpkgs.nixlore.dev>
+References: <47973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47609#issuecomment-427592965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47973#issuecomment-427592979
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47609&attempt_id=420d0df4-9e8b-4d4a-98d5-2d5d0e750175)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47973&attempt_id=6fe547c7-58c2-427e-9b20-714c03e5a97d)
 
-Attempted: heptio-ark
+The following builds were skipped because they don't evaluate on x86_64-darwin: resilio-sync
 
 Partial log (click to expand)
 ```
-t7111-reset-table.sh ............................... ok
-t7112-reset-submodule.sh ........................... ok
-t7201-co.sh ........................................ ok
-t7300-clean.sh ..................................... ok
-t7301-clean-interactive.sh ......................... ok
-building of '/nix/store/bvskg1mlz6hxgp7xs8xdsxa3amvivgmk-git-2.19.1.drv' timed out after 1800 seconds
-cannot build derivation '/nix/store/5203jkfib3b8fbc6jqcxyls1z8smszkv-go-1.11.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/y5nvcyy4niljgbd5w9izfxv6qxm0fznd-govers-20150109-3b5f175.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/i3bvvcx7czb23zds1lg645l81mbh690c-heptio-ark-0.9.6.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/i3bvvcx7czb23zds1lg645l81mbh690c-heptio-ark-0.9.6.drv' failed
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
