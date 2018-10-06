@@ -1,17 +1,31 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] slurm: add lz4 dependency
-Date: Sat, 06 Oct 2018 21:11:16 +0000
-Message-ID: <47922.c427606602@nixpkgs.nixlore.dev>
+Date: Sat, 06 Oct 2018 21:17:35 +0000
+Message-ID: <47922.c427606969@nixpkgs.nixlore.dev>
 In-Reply-To: <47922@nixpkgs.nixlore.dev>
 References: <47922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47922#issuecomment-427606602
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47922#issuecomment-427606969
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What feature does adding lz4 activate (other than compression for sbcast)?
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47922&attempt_id=9c207ebc-da74-47eb-99c6-47460de4295c)
 
-That's the only one I can see, but I'll admit I have an ulterior motive: I'm trying to compile this pkg on RedHat without sandboxes, and without specifying the NixPkg `lz4` it's finding the system one and getting itself confused half-way through the build.  Strangely it succeeded with a mix of system and nix lz4's when I added the configure flag and didn't have `lz4.dev`, but I've now also built it successfully at home on NixOS.
+Attempted: tests.slurm
+
+Partial log (click to expand)
+```
+test script finished in 59.29s
+cleaning up
+killing node3 (pid 597)
+killing node1 (pid 609)
+killing node2 (pid 621)
+killing control (pid 633)
+killing submit (pid 645)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/aspd2gyq5nwr7p81y1yxynq23y7qrnvs-vm-test-run-slurm
+```
