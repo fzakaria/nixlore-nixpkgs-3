@@ -1,15 +1,16 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] black: 18.6b4 -> 18.9b0
-Date: Sat, 06 Oct 2018 13:09:30 +0000
-Message-ID: <47914.c427572459@nixpkgs.nixlore.dev>
-In-Reply-To: <47914@nixpkgs.nixlore.dev>
-References: <47914@nixpkgs.nixlore.dev>
+Subject: Re: steam: glXChooseVisual failed
+Date: Sat, 06 Oct 2018 13:10:22 +0000
+Message-ID: <47932.c427572516@nixpkgs.nixlore.dev>
+In-Reply-To: <47932@nixpkgs.nixlore.dev>
+References: <47932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47914#issuecomment-427572459
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47932#issuecomment-427572516
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python36Packages.black python36Packages.pyls-black
+My bad I should have mentioned I'm using an AMD card too.
+It's an RX 560, which should be using the AMDGPU driver.
