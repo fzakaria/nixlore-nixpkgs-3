@@ -1,32 +1,39 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/70] Staging next
-Date: Sat, 06 Oct 2018 10:51:09 +0000
-Message-ID: <47964@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/70] cairo: 1.15.12 -> 1.15.14
+Date: Sat, 06 Oct 2018 10:51:10 +0000
+Message-ID: <47964.patch.b4323269f57b@nixpkgs.nixlore.dev>
+In-Reply-To: <47964@nixpkgs.nixlore.dev>
+References: <47964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/b4323269f57ba5b92d478b72bf7776115ba1437f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/cairo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47964
-base-commit: 5176389f1d931e2862a87205d478eff2586f1df2
+diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
+index db46412ceb55..7c0664533b8f 100644
+--- a/pkgs/development/libraries/cairo/default.nix
++++ b/pkgs/development/libraries/cairo/default.nix
+@@ -10,14 +10,14 @@
+ assert glSupport -> libGL != null;
+ 
+ let
+-  version = "1.15.12";
++  version = "1.15.14";
+   inherit (stdenv.lib) optional optionals;
+ in stdenv.mkDerivation rec {
+   name = "cairo-${version}";
+ 
+   src = fetchurl {
+     url = "https://cairographics.org/${if stdenv.lib.mod (builtins.fromJSON (stdenv.lib.versions.minor version)) 2 == 0 then "releases" else "snapshots"}/${name}.tar.xz";
+-    sha256 = "1jcl0mnqq6j2xip8p506g2cj54sfycm339rrd3p4g2jljhdhh8vn";
++    sha256 = "1399jfdpdhn4hf812hxlj1gyi3bznxwzhp2rnyq1nxjs05n6nmhn";
+   };
+ 
+   outputs = [ "out" "dev" "devdoc" ];
