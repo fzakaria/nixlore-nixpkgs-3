@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/70] [cpan2nix] perlPackages.Moose: cleanup
-Date: Sat, 06 Oct 2018 10:52:12 +0000
-Message-ID: <47964.patch.4b4522d4d652@nixpkgs.nixlore.dev>
+Subject: [PATCH 64/70] [cpan2nix] perlPackages.TestRoutine: cleanup
+Date: Sat, 06 Oct 2018 10:52:13 +0000
+Message-ID: <47964.patch.005f851d8577@nixpkgs.nixlore.dev>
 In-Reply-To: <47964@nixpkgs.nixlore.dev>
 References: <47964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/4b4522d4d6528367c9cabacda5c6a5633cbf8197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/005f851d8577c4d84d3de06989c235714500d96e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f235696a2c27..618b509ac13a 100644
+index 618b509ac13a..83e2cb684f19 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9980,7 +9980,7 @@ let
-       sha256 = "973d0a35d9f39bf93bbc5206c25f5ec3651f96356f082d31873c0ac9a5c1cd82";
+@@ -15521,7 +15521,7 @@ let
+       sha256 = "0n6k310v2py787lkvhzrn8vndws9icdf8mighgl472k0x890xm5s";
      };
-     buildInputs = [ CPANMetaCheck TestCleanNamespaces TestFatal TestRequires ];
--    propagatedBuildInputs = [ ClassLoadXS DevelGlobalDestruction DevelOverloadInfo DevelStackTrace EvalClosure ModuleRuntimeConflicts PackageDeprecationManager PackageStashXS ScalarListUtils SubExporter ];
-+    propagatedBuildInputs = [ ClassLoadXS DevelGlobalDestruction DevelOverloadInfo DevelStackTrace EvalClosure ModuleRuntimeConflicts PackageDeprecationManager PackageStashXS SubExporter ];
-     preConfigure = ''
-       export LD=$CC
-     '';
+     buildInputs = [ TestAbortable TestFatal ];
+-    propagatedBuildInputs = [ Moose TestSimple13 namespaceautoclean ];
++    propagatedBuildInputs = [ Moose namespaceautoclean ];
+     meta = {
+       homepage = https://github.com/rjbs/Test-Routine;
+       description = "Composable units of assertion";
