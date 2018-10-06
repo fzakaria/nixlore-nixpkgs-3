@@ -1,23 +1,19 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update macOS frameworks to 10.12
-Date: Sat, 06 Oct 2018 18:50:01 +0000
-Message-ID: <47678.rc223190662@nixpkgs.nixlore.dev>
-In-Reply-To: <47678.rc222088088@nixpkgs.nixlore.dev>
-References: <47678@nixpkgs.nixlore.dev> <47678.rc222088088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Rust build-support: enabling cross-compilation of Rust code
+Date: Sat, 06 Oct 2018 18:52:56 +0000
+Message-ID: <47976.c427597853@nixpkgs.nixlore.dev>
+In-Reply-To: <47976@nixpkgs.nixlore.dev>
+References: <47976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47678#discussion_r223190662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47976#issuecomment-427597853
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_kernel_symbols b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_kernel_symbols
-> @@ -790,6 +790,8 @@ _removexattr
->  _rename
->  _rename_ext
->  _renameat
-> +_renamex_np
-> +_renameatx_np
+Looks okay to me! I had this commit that might be helpful:
 
-Ok I just cherry-picked these and am doing a mass rebuild. We'll see how it works...
+https://github.com/NixOS/nixpkgs/pull/47386/commits/c66e3de3f5eb0d211e9519abe164f0830d3642b7
+
+Feel free to cherry-pick it if it's helpful. I don't have enough familiarity with rust to do much.
