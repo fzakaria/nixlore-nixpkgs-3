@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resilio-sync: 2.6.0 -> 2.6.1
-Date: Sat, 06 Oct 2018 17:41:18 +0000
-Message-ID: <47973.c427592979@nixpkgs.nixlore.dev>
-In-Reply-To: <47973@nixpkgs.nixlore.dev>
-References: <47973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heptio-ark: 0.9.4 -> 0.9.6
+Date: Sat, 06 Oct 2018 17:54:43 +0000
+Message-ID: <47609.c427593837@nixpkgs.nixlore.dev>
+In-Reply-To: <47609@nixpkgs.nixlore.dev>
+References: <47609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47973#issuecomment-427592979
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47609#issuecomment-427593837
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47973&attempt_id=6fe547c7-58c2-427e-9b20-714c03e5a97d)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: resilio-sync
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+There are some reports (https://github.com/golang/go/issues/23613, https://github.com/cloudfoundry/garden/issues/52) with the same error online, but with a quick look I couldn't find a solution. Probably either ofborg is under load and go can't handle it somehow or go has an issue with the sandbox. Since I don't know much about go I can't tell. Since it *probably* is not an issue with the package itself, I'll merge for now. I hope that won't break anything for anyone. It'll be interesting to see if hydra succeeds.
