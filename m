@@ -1,27 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] percona-toolkit: 3.0.11 -> 3.0.12
-Date: Sat, 06 Oct 2018 13:50:06 +0000
-Message-ID: <47963.rc223182764@nixpkgs.nixlore.dev>
-In-Reply-To: <47963.rc223181724@nixpkgs.nixlore.dev>
-References: <47963@nixpkgs.nixlore.dev> <47963.rc223181724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guake: 3.3.2 -> 3.4.0
+Date: Sat, 06 Oct 2018 13:52:24 +0000
+Message-ID: <47795.merged.1538833944@nixpkgs.nixlore.dev>
+In-Reply-To: <47795@nixpkgs.nixlore.dev>
+References: <47795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47963#discussion_r223182764
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47795
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -12116,12 +12116,12 @@ let
-> [...]
-> -    name = "Percona-Toolkit-3.0.11";
-> +    name = "Percona-Toolkit-3.0.12";
->      src = fetchFromGitHub {
->        owner = "percona";
->        repo = "percona-toolkit";
-> -      rev = "6e5c5c5e6db0a32c6951c8f798c4547539cdab87";
-> -      sha256 = "18wxvp7psqrx0zdvg47azrals572hv9fx1s3p0q65s87lnk3q63l";
-> +      rev = "e3a693afcf30f43bdacd381c9aba191772f62b96";
-
-Not worked. If rev = "3.0.11" downloaded latest version - 3.0.12
+Merged into master as 310df54aa4456e79b30ffbe4c2678952feca0d6e.
