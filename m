@@ -1,38 +1,39 @@
-From: "Gleb Peregud" <gleber.p@gmail.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] woeusb: add p7zip to runtime deps enable extra feature
-Date: Sat, 06 Oct 2018 19:41:50 +0000
-Message-ID: <47982.patch.ce68e9b438ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] woeusb: split native build inputs
+Date: Sat, 06 Oct 2018 19:41:51 +0000
+Message-ID: <47982.patch.fd3e4112feba@nixpkgs.nixlore.dev>
 In-Reply-To: <47982@nixpkgs.nixlore.dev>
 References: <47982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47982/commits/ce68e9b438ae4ce64bf772b9c0c71625277438c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47982/commits/fd3e4112febae7a9d962dd021d7eb0eb8d4783e1
 X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-WoeUSB depends on presence of '7z` binary in the path to execute an extra step.
-As Windows 7's installation media doesn't place the required EFI bootloaders
-in the right location, WoeUSB extracts them from the system image manually
-using '7z' binary which it checks with 'command -v 7z'.
-
-See related code at:
-https://github.com/slacka/WoeUSB/blob/aea4f91783d60fe092605cf26b996d1ba593f976/src/woeusb#L1530
 ---
- pkgs/tools/misc/woeusb/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/misc/woeusb/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/misc/woeusb/default.nix b/pkgs/tools/misc/woeusb/default.nix
-index 0f0455fe0fe3..2219baa81561 100644
+index 2219baa81561..fb554fd3d5d5 100644
 --- a/pkgs/tools/misc/woeusb/default.nix
 +++ b/pkgs/tools/misc/woeusb/default.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-     # should be patched with a less useless default PATH, but for now
-     # we add everything we need manually.
-     wrapProgram "$out/bin/woeusb" \
--      --set PATH '${stdenv.lib.makeBinPath [ coreutils dosfstools findutils gawk gnugrep grub2_light ncurses ntfs3g parted utillinux wget ]}'
-+      --set PATH '${stdenv.lib.makeBinPath [ coreutils dosfstools findutils gawk gnugrep grub2_light ncurses ntfs3g parted utillinux wget p7zip ]}'
-   '';
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, autoreconfHook, makeWrapper
+-, coreutils, dosfstools, findutils, gawk, gnugrep, grub2_light, ncurses, ntfs3g, parted, utillinux, wget
++, coreutils, dosfstools, findutils, gawk, gnugrep, grub2_light, ncurses, ntfs3g, parted, p7zip, utillinux, wget
+ , wxGTK30 }:
  
-   doInstallCheck = true;
+ stdenv.mkDerivation rec {
+@@ -13,7 +13,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1h2msp45slcd2s5jgw7ma9r7pl7schrvifw3kp53skxfpyax4j35";
+   };
+ 
+-  buildInputs = [ wxGTK30 autoreconfHook makeWrapper ];
++  nativeBuildInputs = [ autoreconfHook makeWrapper ];
++  buildInputs = [ wxGTK30 ];
+ 
+   postPatch = ''
+     # Emulate version smudge filter (see .gitattributes, .gitconfig).
