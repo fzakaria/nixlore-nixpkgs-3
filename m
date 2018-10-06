@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireless-regdb: 2018.05.31 -> 2018.09.07
-Date: Sat, 06 Oct 2018 03:39:16 +0000
-Message-ID: <46942.merged.1538797156@nixpkgs.nixlore.dev>
-In-Reply-To: <46942@nixpkgs.nixlore.dev>
-References: <46942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorriso: 1.4.8 -> 1.5.0
+Date: Sat, 06 Oct 2018 03:39:41 +0000
+Message-ID: <46927.merged.1538797181@nixpkgs.nixlore.dev>
+In-Reply-To: <46927@nixpkgs.nixlore.dev>
+References: <46927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46927
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8957b5a363fdd801e3f812e9b03231697bf1fdf.
+Merged into master as 3e349294b4cac5b843f39352730d168f8e2306e2.
