@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-lib: fix assertValueOneOf
-Date: Sat, 06 Oct 2018 04:00:41 +0000
-Message-ID: <46964.merged.1538798441@nixpkgs.nixlore.dev>
-In-Reply-To: <46964@nixpkgs.nixlore.dev>
-References: <46964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shutter: 0.94 -> 0.94.2
+Date: Sat, 06 Oct 2018 07:17:05 +0000
+Message-ID: <46958.c427552738@nixpkgs.nixlore.dev>
+In-Reply-To: <46958@nixpkgs.nixlore.dev>
+References: <46958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46964
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46958#issuecomment-427552738
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd3c84030150ad874cfc1bcdf7b0e6dfd096f7f6.
+@matthewbauer IIRC this is Perl project, so issues would only show themselves at runtime.
