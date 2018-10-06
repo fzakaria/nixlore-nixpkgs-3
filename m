@@ -1,31 +1,44 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heptio-ark: 0.9.4 -> 0.9.6
-Date: Sat, 06 Oct 2018 17:27:40 +0000
-Message-ID: <47609.c427591918@nixpkgs.nixlore.dev>
-In-Reply-To: <47609@nixpkgs.nixlore.dev>
-References: <47609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnupg1compat: fix compatibility with gnupg20
+Date: Sat, 06 Oct 2018 17:29:35 +0000
+Message-ID: <47977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47609#issuecomment-427591918
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47977
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47609&attempt_id=88931778-f66d-48df-ab0f-0c8b475551aa)
+###### Motivation for this change
 
-Attempted: heptio-ark
+Presently, gnupg1compat only works with gnupg22. Without this change, the error
+```
+error: attribute 'version' missing, at .../nixpkgs/pkgs/tools/security/gnupg/1compat.nix:4:26
+```
+is emitted when evaluating
+```
+pkgs.gnupg1compat.override { gnupg = pkgs.gnupg20; }'
+```
+Even with that done, `1compat` after e34ce9d1c551fb43742aada6bb43ccb1a52e64a1 no longer actually created `gpg->gpg2` or `gpgv->gpgv2` symlinks at all, making it effectively a noop (and thus ineffective for the `gnupg20` package, which -- unlike `gnupg22` -- was not modified in the aforementioned commit to create `gpg` binaries itself).
 
-Partial log (click to expand)
-```
-github.com/heptio/ark/vendor/github.com/sirupsen/logrus
-github.com/heptio/ark/vendor/github.com/golang/protobuf/ptypes
-github.com/heptio/ark/vendor/github.com/googleapis/gnostic/extensions
-github.com/heptio/ark/vendor/k8s.io/apimachinery/pkg/util/yaml
-github.com/heptio/ark/vendor/k8s.io/apimachinery/pkg/runtime/schema
-github.com/heptio/ark/vendor/k8s.io/apimachinery/pkg/util/intstr
-github.com/heptio/ark/vendor/github.com/googleapis/gnostic/compiler
-github.com/heptio/ark/vendor/github.com/googleapis/gnostic/OpenAPIv2
-builder for '/nix/store/7s5916wfxf47zfdx253yn0zxvx3p061a-heptio-ark-0.9.6.drv' failed with exit code 53
-error: build of '/nix/store/7s5916wfxf47zfdx253yn0zxvx3p061a-heptio-ark-0.9.6.drv' failed
-```
+The symlink-creation behavior is thus reintroduced, but if-and-only-if actually needed.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47977
+base-commit: 4af5457ebb10fe2fb1c10498b0ca307cf6298d92
