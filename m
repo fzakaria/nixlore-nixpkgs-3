@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eolie: 0.9.37 -> 0.9.41
-Date: Sat, 06 Oct 2018 00:23:19 +0000
-Message-ID: <47942.c427530909@nixpkgs.nixlore.dev>
-In-Reply-To: <47942@nixpkgs.nixlore.dev>
-References: <47942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: 9.24 -> 9.25
+Date: Sat, 06 Oct 2018 00:23:35 +0000
+Message-ID: <47948.c427530937@nixpkgs.nixlore.dev>
+In-Reply-To: <47948@nixpkgs.nixlore.dev>
+References: <47948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47942#issuecomment-427530909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47948#issuecomment-427530937
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47942&attempt_id=8046dfa6-2699-4ca1-9cc2-7cde4987a9e3)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47948&attempt_id=3e4cb21c-ece9-4091-9881-e340cc430e1e)
 
-Attempted: eolie
+Attempted: ghostscript
 
 Partial log (click to expand)
 ```
-Wrapping program /nix/store/6xzw5ljnbyyay5m9gnrcv4wwlmc0hj1h-eolie-0.9.41/bin/eolie
-Wrapping program /nix/store/6xzw5ljnbyyay5m9gnrcv4wwlmc0hj1h-eolie-0.9.41/libexec/eolie-sp
-shrinking RPATHs of ELF executables and libraries in /nix/store/6xzw5ljnbyyay5m9gnrcv4wwlmc0hj1h-eolie-0.9.41
-shrinking /nix/store/6xzw5ljnbyyay5m9gnrcv4wwlmc0hj1h-eolie-0.9.41/lib/eolie/webkitextension/libpythonloader.so
-strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6xzw5ljnbyyay5m9gnrcv4wwlmc0hj1h-eolie-0.9.41/lib  /nix/store/6xzw5ljnbyyay5m9gnrcv4wwlmc0hj1h-eolie-0.9.41/libexec  /nix/store/6xzw5ljnbyyay5m9gnrcv4wwlmc0hj1h-eolie-0.9.41/bin
-patching script interpreter paths in /nix/store/6xzw5ljnbyyay5m9gnrcv4wwlmc0hj1h-eolie-0.9.41
-checking for references to /build in /nix/store/6xzw5ljnbyyay5m9gnrcv4wwlmc0hj1h-eolie-0.9.41...
-wrapping `/nix/store/6xzw5ljnbyyay5m9gnrcv4wwlmc0hj1h-eolie-0.9.41/bin/.eolie-wrapped'...
-/nix/store/6xzw5ljnbyyay5m9gnrcv4wwlmc0hj1h-eolie-0.9.41
+shrinking RPATHs of ELF executables and libraries in /nix/store/jw17fv6rx0qzkvdimvijh73cn2dxb704-ghostscript-9.25-man
+gzipping man pages under /nix/store/jw17fv6rx0qzkvdimvijh73cn2dxb704-ghostscript-9.25-man/share/man/
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/jw17fv6rx0qzkvdimvijh73cn2dxb704-ghostscript-9.25-man
+checking for references to /build in /nix/store/jw17fv6rx0qzkvdimvijh73cn2dxb704-ghostscript-9.25-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/hqqyj6q2kj57c044qd64y8wb59hgjd2a-ghostscript-9.25-doc
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/hqqyj6q2kj57c044qd64y8wb59hgjd2a-ghostscript-9.25-doc
+checking for references to /build in /nix/store/hqqyj6q2kj57c044qd64y8wb59hgjd2a-ghostscript-9.25-doc...
+/nix/store/113hnj9nlbir8lhx1s4fw81073mlfyqh-ghostscript-9.25
 ```
