@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slurm: add lz4 dependency
-Date: Sat, 06 Oct 2018 21:24:02 +0000
-Message-ID: <47922.c427607347@nixpkgs.nixlore.dev>
-In-Reply-To: <47922@nixpkgs.nixlore.dev>
-References: <47922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] borgbackup: patch bug that allowed for exceeding quotas
+Date: Sat, 06 Oct 2018 21:57:40 +0000
+Message-ID: <47986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47922#issuecomment-427607347
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47986
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47922&attempt_id=36b6386e-da03-4e7c-a8b6-5287b6887bd2)
+See also https://github.com/borgbackup/borg/issues/4093 for this.
 
-Attempted: slurm
+Should get backported to `nixos-18.09` imo.
 
-Partial log (click to expand)
-```
-gzipping man pages under /nix/store/669yw8krb2nhk0r7w5n33063plmnwiys-slurm-18.08.0-1/share/man/
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/669yw8krb2nhk0r7w5n33063plmnwiys-slurm-18.08.0-1/lib  /nix/store/669yw8krb2nhk0r7w5n33063plmnwiys-slurm-18.08.0-1/bin  /nix/store/669yw8krb2nhk0r7w5n33063plmnwiys-slurm-18.08.0-1/sbin
-patching script interpreter paths in /nix/store/669yw8krb2nhk0r7w5n33063plmnwiys-slurm-18.08.0-1
-checking for references to /build in /nix/store/669yw8krb2nhk0r7w5n33063plmnwiys-slurm-18.08.0-1...
-moving /nix/store/669yw8krb2nhk0r7w5n33063plmnwiys-slurm-18.08.0-1/sbin/* to /nix/store/669yw8krb2nhk0r7w5n33063plmnwiys-slurm-18.08.0-1/bin
-shrinking RPATHs of ELF executables and libraries in /nix/store/iyab16wbvhyydic6s2vr1mbp5radvmrv-slurm-18.08.0-1-dev
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/iyab16wbvhyydic6s2vr1mbp5radvmrv-slurm-18.08.0-1-dev
-checking for references to /build in /nix/store/iyab16wbvhyydic6s2vr1mbp5radvmrv-slurm-18.08.0-1-dev...
-```
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47986
+base-commit: 683c413118c18df7654207831d75286bb067d9f9
