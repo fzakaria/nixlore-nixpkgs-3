@@ -1,34 +1,48 @@
-From: "Hodapp87" <Hodapp87@users.noreply.github.com>
+From: "Chris Hodapp" <hodapp87@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdal: add libxml2 to build
-Date: Sat, 06 Oct 2018 15:15:14 +0000
-Message-ID: <47972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdal: Add libxml2 to build
+Date: Sat, 06 Oct 2018 15:15:15 +0000
+Message-ID: <47972.patch.4af38a251652@nixpkgs.nixlore.dev>
+In-Reply-To: <47972@nixpkgs.nixlore.dev>
+References: <47972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47972/commits/4af38a251652a4ed67b1a98836230ce7fdbf6d56
 X-GitHub-Login: Hodapp87
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-gdal appears to already pull in libxml2 as a transitive dependency (via libspatialite), but it is never enabled in the build. This leads to certain functionality being disabled, like the ability to read OpenStreetMap XML files.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gdal/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47972
-base-commit: 171752daee9aa2b4049d70a7cebe6a72d2838f90
+diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+index 1fe3bcf6cede..642063220b2c 100644
+--- a/pkgs/development/libraries/gdal/default.nix
++++ b/pkgs/development/libraries/gdal/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, fetchpatch, unzip, libjpeg, libtiff, zlib
+ , postgresql, mysql, libgeotiff, pythonPackages, proj, geos, openssl
+ , libpng, sqlite, libspatialite, poppler, hdf4, qhull, giflib, expat
+-, libiconv
++, libiconv, libxml2
+ , netcdfSupport ? true, netcdf, hdf5, curl
+ }:
+ 
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   buildInputs = [ unzip libjpeg libtiff libpng proj openssl sqlite
+-    libspatialite poppler hdf4 qhull giflib expat ]
++    libspatialite poppler hdf4 qhull giflib expat libxml2 ]
+   ++ (with pythonPackages; [ python numpy wrapPython ])
+   ++ stdenv.lib.optional stdenv.isDarwin libiconv
+   ++ stdenv.lib.optionals netcdfSupport [ netcdf hdf5 curl ];
+@@ -38,6 +38,7 @@ stdenv.mkDerivation rec {
+     "--with-proj=${proj}" # optional
+     "--with-geos=${geos}/bin/geos-config"# optional
+     "--with-hdf4=${hdf4.dev}" # optional
++    "--with-xml2=${libxml2.dev}/bin/xml2-config" # optional
+     (if netcdfSupport then "--with-netcdf=${netcdf}" else "")
+   ];
+ 
