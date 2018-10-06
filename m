@@ -1,19 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Rust build-support: enabling cross-compilation of Rust code
-Date: Sat, 06 Oct 2018 18:52:56 +0000
-Message-ID: <47976.c427597853@nixpkgs.nixlore.dev>
-In-Reply-To: <47976@nixpkgs.nixlore.dev>
-References: <47976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsonnet: fix on darwin
+Date: Sat, 06 Oct 2018 18:56:16 +0000
+Message-ID: <47939.c427598086@nixpkgs.nixlore.dev>
+In-Reply-To: <47939@nixpkgs.nixlore.dev>
+References: <47939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47976#issuecomment-427597853
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47939#issuecomment-427598086
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks okay to me! I had this commit that might be helpful:
-
-https://github.com/NixOS/nixpkgs/pull/47386/commits/c66e3de3f5eb0d211e9519abe164f0830d3642b7
-
-Feel free to cherry-pick it if it's helpful. I don't have enough familiarity with rust to do much.
+Honestly I think the only thing that the emscripten/javascript build of jsonnet gets used for is its own documentation, and we might be better off not building by default.
