@@ -1,27 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/70] Staging next
-Date: Sat, 06 Oct 2018 11:08:42 +0000
-Message-ID: <47964.c427565436@nixpkgs.nixlore.dev>
+Date: Sat, 06 Oct 2018 11:09:00 +0000
+Message-ID: <47964.c427565459@nixpkgs.nixlore.dev>
 In-Reply-To: <47964@nixpkgs.nixlore.dev>
 References: <47964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964#issuecomment-427565436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964#issuecomment-427565459
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47964&attempt_id=14805b3b-7ab9-4ab6-bc26-8da4c3d99efb)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47964&attempt_id=f25c0a5c-0877-4f82-bc49-312a78f3ea45)
 
 Attempted: bison, boost, cairo, lz4, p11-kit, paxctl
 
 Partial log (click to expand)
 ```
-/nix/store/c1kjwrjfhl6dx50r3vp744z7irpykn87-bison-3.1
-/nix/store/y7cm1jkg68a91cnv9lgldm2l7yzap91d-boost-1.67_0
-/nix/store/8589if6lslcvnhhddq5902akc0mddrzl-cairo-1.15.14
-/nix/store/a05pa9n714yf9wdwynhyl05gnl46y59d-lz4-1.8.3
-/nix/store/w9i29syk0bf2kpy5gm7sk1b5i0r8j6fs-p11-kit-0.23.14
-/nix/store/wvz8gp7bhwp572jy2w1n48n1rn8wdrw3-paxctl-0.9
+strip is /nix/store/53nysl8bqwxihwzs1pgwka20nf8mbvlp-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/jqfay2b4mvaqi5hia9ymyqyxdsbf85wv-paxctl-0.9/sbin
+patching script interpreter paths in /nix/store/jqfay2b4mvaqi5hia9ymyqyxdsbf85wv-paxctl-0.9
+moving /nix/store/jqfay2b4mvaqi5hia9ymyqyxdsbf85wv-paxctl-0.9/sbin/* to /nix/store/jqfay2b4mvaqi5hia9ymyqyxdsbf85wv-paxctl-0.9/bin
+/nix/store/k7x7qhaf4b53msrqnyzhlaqa9ayf56mw-bison-3.1
+/nix/store/cg1i0sn83459rp7hcyfl7qmyyv7kirp5-boost-1.67_0
+/nix/store/2iz3b2r1vcanlisljp5zydrajxn3ldyc-cairo-1.15.14
+/nix/store/v9382qmn9z7l39bxjx4rg3ay9l6s2hys-lz4-1.8.3
+/nix/store/27kn3bhnd2gir7fy29c6n8pc73m46va2-p11-kit-0.23.14
+/nix/store/jqfay2b4mvaqi5hia9ymyqyxdsbf85wv-paxctl-0.9
 ```
