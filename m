@@ -1,15 +1,15 @@
-From: "binarin" <binarin@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitlab: fix module and corresponding test
-Date: Thu, 04 Oct 2018 09:11:47 +0000
-Message-ID: <43844.c426944100@nixpkgs.nixlore.dev>
-In-Reply-To: <43844@nixpkgs.nixlore.dev>
-References: <43844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport of #43811 jdk updates (help needed)
+Date: Sat, 06 Oct 2018 04:03:38 +0000
+Message-ID: <43842.c427543903@nixpkgs.nixlore.dev>
+In-Reply-To: <43842@nixpkgs.nixlore.dev>
+References: <43842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43844#issuecomment-426944100
-X-GitHub-Login: binarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43842#issuecomment-427543903
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli I hope I'll be able to get back to this issue within a few weeks.
+@andir any opinions here? I think it's still important to get this into 18.03 before it's EOL'd completely.
