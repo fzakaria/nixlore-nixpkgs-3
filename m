@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/70] [cpan2nix] perlPackages.PodUsage: removed built-in
-Date: Sat, 06 Oct 2018 10:51:46 +0000
-Message-ID: <47964.patch.85f063dacc95@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/70] [cpan2nix] perlPackages.TermANSIColor: removed built-in
+Date: Sat, 06 Oct 2018 10:51:47 +0000
+Message-ID: <47964.patch.fef6077d6c45@nixpkgs.nixlore.dev>
 In-Reply-To: <47964@nixpkgs.nixlore.dev>
 References: <47964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/85f063dacc951d88c863fa2f6a5b39d769f88b8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/fef6077d6c45eb9a2909c5734f8489af2ffa42ba
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,25 +17,25 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 11 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 35e642a05869..3f09588e6387 100644
+index 3f09588e6387..1be0a336c941 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -12884,17 +12884,7 @@ let
-      };
+@@ -14472,17 +14472,7 @@ let
+     };
    };
  
--  PodUsage = buildPerlPackage {
--    name = "Pod-Usage-1.69";
+-  TermANSIColor = buildPerlPackage {
+-    name = "Term-ANSIColor-4.06";
 -    src = fetchurl {
--      url = mirror://cpan/authors/id/M/MA/MAREKR/Pod-Usage-1.69.tar.gz;
--      sha256 = "1a920c067b3c905b72291a76efcdf1935ba5423ab0187b9a5a63cfc930965132";
+-      url = mirror://cpan/authors/id/R/RR/RRA/Term-ANSIColor-4.06.tar.gz;
+-      sha256 = "8161c7434b1984bde588d75f22c786c46cb6d35d264d58111db0b82537de4bad";
 -    };
--    propagatedBuildInputs = [ podlators ];
 -    meta = {
--      description = "Pod::Usage extracts POD documentation and shows usage information";
+-      description = "Color output using ANSI escape sequences";
+-      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 -    };
 -  };
-+  PodUsage = null; # part of Perl 5.26
++  TermANSIColor = null; # part of Perl 5.26
  
-   PodWeaver = buildPerlPackage rec {
-     name = "Pod-Weaver-4.015";
+   TermCap = let version = "1.17"; in buildPerlPackage {
+     name = "Term-Cap-${version}";
