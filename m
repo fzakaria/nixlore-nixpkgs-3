@@ -1,37 +1,30 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/70] [cpan2nix] perlPackages.LocaleMaketext: removed built-in
-Date: Sat, 06 Oct 2018 10:51:39 +0000
-Message-ID: <47964.patch.4b370f45c203@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/70] [cpan2nix] perlPackages.MathBigRat: cleanup
+Date: Sat, 06 Oct 2018 10:51:40 +0000
+Message-ID: <47964.patch.5bd2bb1e0db9@nixpkgs.nixlore.dev>
 In-Reply-To: <47964@nixpkgs.nixlore.dev>
 References: <47964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/4b370f45c2033c64671b64e044fc7d84e8dc2448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47964/commits/5bd2bb1e0db9a14bf90a74ce71240f6a880cc3a9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ pkgs/top-level/perl-packages.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a497dced0014..db669dcfd2a4 100644
+index db669dcfd2a4..8b78f28ffc85 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8530,13 +8530,7 @@ let
-      };
-   };
- 
--  LocaleMaketext = buildPerlPackage {
--    name = "Locale-Maketext-1.28";
--    src = fetchurl {
--      url = mirror://cpan/authors/id/T/TO/TODDR/Locale-Maketext-1.28.tar.gz;
--      sha256 = "1sgpcnh9kqdnsizpwxzsyfv44id7gxsgkd9bmnhmj4g8hfs9712p";
--    };
--  };
-+  LocaleMaketext = null; # part of Perl 5.26
- 
-   LocaleMaketextFuzzy = buildPerlPackage {
-     name = "Locale-Maketext-Fuzzy-0.11";
+@@ -9198,7 +9198,6 @@ let
+       url = "mirror://cpan/authors/id/P/PJ/PJACKLAM/${name}.tar.gz";
+       sha256 = "cea6c20afc6c10a3dc3b62a71df3f842dce13898443bd827242ff3f09f1f3d59";
+     };
+-    propagatedBuildInputs = [ MathBigInt ];
+     meta = {
+       description = "Arbitrary big rational numbers";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
