@@ -1,15 +1,15 @@
-From: "schneefux" <schneefux@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.webtorrent-cli: add node-gyp dependency, fixes build
-Date: Sat, 06 Oct 2018 14:26:19 +0000
-Message-ID: <47869.c427577801@nixpkgs.nixlore.dev>
-In-Reply-To: <47869@nixpkgs.nixlore.dev>
-References: <47869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos system-activation: support activation scripts run in a user context
+Date: Sat, 06 Oct 2018 14:28:56 +0000
+Message-ID: <47898.c427577999@nixpkgs.nixlore.dev>
+In-Reply-To: <47898@nixpkgs.nixlore.dev>
+References: <47898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47869#issuecomment-427577801
-X-GitHub-Login: schneefux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47898#issuecomment-427577999
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 18.03 doesn't have the package, but 18.09 and it doesn't build there so yes.
+The system activation script is ran once and with system privileges.  This is to be ran for each (active) user with their privileges.
