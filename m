@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ivan: 053 -> 054
-Date: Sat, 06 Oct 2018 14:07:42 +0000
-Message-ID: <47950.c427576470@nixpkgs.nixlore.dev>
-In-Reply-To: <47950@nixpkgs.nixlore.dev>
-References: <47950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos system-activation: support activation scripts run in a user context
+Date: Sat, 06 Oct 2018 14:08:37 +0000
+Message-ID: <47898.c427576523@nixpkgs.nixlore.dev>
+In-Reply-To: <47898@nixpkgs.nixlore.dev>
+References: <47898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47950#issuecomment-427576470
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47898#issuecomment-427576523
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47950&attempt_id=9b393620-937d-43a2-b133-8a4d255a6b7c)
+No, I wonder why have an “activation script” not part of the “activate” script, instead of just having these modules create their own use case specific systemd unit.
 
-Attempted: ivan
-
-Partial log (click to expand)
-```
--- Installing: /nix/store/nld6vf1gikm68ds0zlwyxw18kvr5cvcs-ivan-054/share/ivan/Sound/Magic Bubbles 2.wav
--- Installing: /nix/store/nld6vf1gikm68ds0zlwyxw18kvr5cvcs-ivan-054/share/ivan/Sound/Magic Bubbles 1.wav
--- Installing: /nix/store/nld6vf1gikm68ds0zlwyxw18kvr5cvcs-ivan-054/bin/ivan
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/nld6vf1gikm68ds0zlwyxw18kvr5cvcs-ivan-054
-shrinking /nix/store/nld6vf1gikm68ds0zlwyxw18kvr5cvcs-ivan-054/bin/ivan
-strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/nld6vf1gikm68ds0zlwyxw18kvr5cvcs-ivan-054/bin
-patching script interpreter paths in /nix/store/nld6vf1gikm68ds0zlwyxw18kvr5cvcs-ivan-054
-checking for references to /build in /nix/store/nld6vf1gikm68ds0zlwyxw18kvr5cvcs-ivan-054...
-```
+> On Oct 6, 2018, at 8:41 AM, Vladimír Čunát <notifications@github.com> wrote:
+>
+> @vcunat commented on this pull request.
+>
+> In nixos/modules/services/x11/desktop-managers/plasma5.nix:
+>
+> > @@ -225,11 +225,8 @@ in
+>        security.pam.services.sddm.enableKwallet = true;
+>        security.pam.services.slim.enableKwallet = true;
+>
+> -      # Update the start menu for each user that has `isNormalUser` set.
+> -      system.activationScripts.plasmaSetup = stringAfter [ "users" "groups" ]
+> -        (concatStringsSep "\n"
+> -          (mapAttrsToList (name: value: "${pkgs.su}/bin/su ${name} -c ${pkgs.libsForQt5.kservice}/bin/kbuildsycoca5")
+> -            (filterAttrs (n: v: v.isNormalUser) config.users.users)));
+> +      # Update the start menu for each user that is currently logged in
+> +      system.userActivationScripts.plasmaSetup = "${pkgs.libsForQt5.kservice}/bin/kbuildsycoca5";
+> You missed that system.userActivationScripts is implemented via a systemd unit?
+>
+> —
+> You are receiving this because you commented.
+> Reply to this email directly, view it on GitHub, or mute the thread.
