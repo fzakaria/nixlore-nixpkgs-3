@@ -1,24 +1,34 @@
-From: "bfortz" <bfortz@users.noreply.github.com>
+From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [RFC] Adding a /opt symlink for easier installation of non-free, closed-source packages
-Date: Sun, 07 Oct 2018 11:18:20 +0000
-Message-ID: <47997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] NDISWrapper
+Date: Sun, 07 Oct 2018 11:21:36 +0000
+Message-ID: <47998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47997
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47998
+X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Many unfree, closed-source packages are installed in /opt on other linux distributions, and assume all the files lie there with some paths hard coded. Although wrappers and substitutions can help in fixing this, sometimes it is very difficult or impossible to make changes because the paths are hard-encoded in binary files. I got into such problems with the closed-source driver for my printer (Brother DCP-J152W). On my system, I fixed the problem by:
-- adding /opt to pathToLinks in my configuration.nix
-- manually making a symlink from /run/current-system/sw/opt to /opt
+NDISWrapper was updated to support newer kernels, located at https://github.com/pigiri/ndiswrapper.
 
-I was wondering if we should not have this as a default, or at least have a config option to do that automatically. This would reduce the cost of porting non-free apps to nixos imo, without breaking too much of reproducibility.
+###### Things done
 
-(Sorry if this has been discussed elsewhere, I could not find anything)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/47997
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47998
+base-commit: 36ff6dcbb2cb5d168030984303772028e0efcdb3
