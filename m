@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "joncojonathan" <joncojonathan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uhub: re-enable sqlite plugin / fix aarch64 build
-Date: Sun, 07 Oct 2018 21:44:04 +0000
-Message-ID: <48021.c427689605@nixpkgs.nixlore.dev>
-In-Reply-To: <48021@nixpkgs.nixlore.dev>
-References: <48021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gramps: add support for recommended packages, add joncojonathan to maintainers
+Date: Sun, 07 Oct 2018 21:46:58 +0000
+Message-ID: <48010.c427689796@nixpkgs.nixlore.dev>
+In-Reply-To: <48010@nixpkgs.nixlore.dev>
+References: <48010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48021#issuecomment-427689605
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48010#issuecomment-427689796
+X-GitHub-Login: joncojonathan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48021&attempt_id=3c1b16e6-771d-4d0a-9bc5-edf84bb83a6d)
+Understood, I'll make sure I don't submit with those in future.  Does the
+full stop break a process somewhere?
 
-Attempted: uhub
+I'm assuming you don't need me to edit these commit messages?
 
-Partial log (click to expand)
-```
-shrinking /nix/store/w4y05bzmwpdrjjsc7dlqhc916c5ldrpc-uhub-0.5.0-mod_topic/mod_topic.so
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/w4y05bzmwpdrjjsc7dlqhc916c5ldrpc-uhub-0.5.0-mod_topic
-checking for references to /build in /nix/store/w4y05bzmwpdrjjsc7dlqhc916c5ldrpc-uhub-0.5.0-mod_topic...
-shrinking RPATHs of ELF executables and libraries in /nix/store/phvic0adhjsl51yda6a1hhhd6i1xbayr-uhub-0.5.0-mod_no_guest_downloads
-shrinking /nix/store/phvic0adhjsl51yda6a1hhhd6i1xbayr-uhub-0.5.0-mod_no_guest_downloads/mod_no_guest_downloads.so
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/phvic0adhjsl51yda6a1hhhd6i1xbayr-uhub-0.5.0-mod_no_guest_downloads
-checking for references to /build in /nix/store/phvic0adhjsl51yda6a1hhhd6i1xbayr-uhub-0.5.0-mod_no_guest_downloads...
-/nix/store/fg4bqcdl6s7dbn4mq7wsz6fd1bz5prj3-uhub-0.5.0
-```
+On Sun, 7 Oct 2018, 22:12 Timo Kaufmann, <notifications@github.com> wrote:
+
+> Yeah for small changes like these which depend on each other it makes
+> sense to combine them in one PR.
+>
+> Also please remove the dot at the end of the commit messages.
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/48010#issuecomment-427687474>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AK4rtn_YrPz1WNopmyM4a8qB_BbD2sxTks5uim44gaJpZM4XL7cr>
+> .
+>
