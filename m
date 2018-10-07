@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nek0" <nek0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-googlecloudprint: init at 20160502
-Date: Sun, 07 Oct 2018 14:17:47 +0000
-Message-ID: <48002.c427656866@nixpkgs.nixlore.dev>
-In-Reply-To: <48002@nixpkgs.nixlore.dev>
-References: <48002@nixpkgs.nixlore.dev>
+Subject: Blank window when starting mumble-1.2.19
+Date: Sun, 07 Oct 2018 14:25:04 +0000
+Message-ID: <48004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48002#issuecomment-427656866
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48004
+X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48002&attempt_id=5531ad1c-4e5b-4051-9b11-8b9fb9ab9331)
+## Issue description
 
-Attempted: cups-googlecloudprint
+When starting mumble 1.2.19 after a fresh install of the package, I get presented with a blank window and nothing else happens. When started from console nothing appears out of order.
 
-Partial log (click to expand)
-```
-/nix/store/rjsmphnh3i847anzr8djhiyabzd2icpn-cups-googlecloudprint-20160502/share/cloudprint-cups/deleteaccount.py: interpreter directive changed from " /bin/sh" to "/nix/store/nii7pk6pv4x4as7vsxbvwyzjn67vax6r-bash-4.4-p23/bin/sh"
-/nix/store/rjsmphnh3i847anzr8djhiyabzd2icpn-cups-googlecloudprint-20160502/share/cloudprint-cups/dynamicppd.py: interpreter directive changed from " /bin/sh" to "/nix/store/nii7pk6pv4x4as7vsxbvwyzjn67vax6r-bash-4.4-p23/bin/sh"
-/nix/store/rjsmphnh3i847anzr8djhiyabzd2icpn-cups-googlecloudprint-20160502/share/cloudprint-cups/testing/remove-test.sh: interpreter directive changed from " /bin/bash" to "/nix/store/nii7pk6pv4x4as7vsxbvwyzjn67vax6r-bash-4.4-p23/bin/bash"
-/nix/store/rjsmphnh3i847anzr8djhiyabzd2icpn-cups-googlecloudprint-20160502/share/cloudprint-cups/testing/full-test.sh: interpreter directive changed from " /bin/bash" to "/nix/store/nii7pk6pv4x4as7vsxbvwyzjn67vax6r-bash-4.4-p23/bin/bash"
-/nix/store/rjsmphnh3i847anzr8djhiyabzd2icpn-cups-googlecloudprint-20160502/share/cloudprint-cups/testing/listdrivefiles.py: interpreter directive changed from " /bin/sh" to "/nix/store/nii7pk6pv4x4as7vsxbvwyzjn67vax6r-bash-4.4-p23/bin/sh"
-/nix/store/rjsmphnh3i847anzr8djhiyabzd2icpn-cups-googlecloudprint-20160502/share/cloudprint-cups/backend.py: interpreter directive changed from " /bin/sh" to "/nix/store/nii7pk6pv4x4as7vsxbvwyzjn67vax6r-bash-4.4-p23/bin/sh"
-/nix/store/rjsmphnh3i847anzr8djhiyabzd2icpn-cups-googlecloudprint-20160502/lib/cups/driver/.cupscloudprint-wrapped: interpreter directive changed from " /bin/sh" to "/nix/store/nii7pk6pv4x4as7vsxbvwyzjn67vax6r-bash-4.4-p23/bin/sh"
-/nix/store/rjsmphnh3i847anzr8djhiyabzd2icpn-cups-googlecloudprint-20160502/lib/cups/backend/.gcp-wrapped: interpreter directive changed from " /bin/sh" to "/nix/store/nii7pk6pv4x4as7vsxbvwyzjn67vax6r-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/rjsmphnh3i847anzr8djhiyabzd2icpn-cups-googlecloudprint-20160502...
-/nix/store/rjsmphnh3i847anzr8djhiyabzd2icpn-cups-googlecloudprint-20160502
-```
+### Steps to reproduce
+
+* install mumble
+* start mumble
+* ????
+* non-profit
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.74, NixOS, 19.03pre154715.d29947c36a7 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-19.03pre154487.0a7e258012b, nixpkgs-19.03pre154715.d29947c36a7"`
+ - channels(nek0): `""`
+ - nixpkgs: `/root/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48004
