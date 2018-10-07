@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] backport tor-browser-bundle-bin minor update
-Date: Sun, 07 Oct 2018 18:03:41 +0000
-Message-ID: <48014.c427673576@nixpkgs.nixlore.dev>
+Date: Sun, 07 Oct 2018 18:03:45 +0000
+Message-ID: <48014.c427673584@nixpkgs.nixlore.dev>
 In-Reply-To: <48014@nixpkgs.nixlore.dev>
 References: <48014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48014#issuecomment-427673576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48014#issuecomment-427673584
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48014&attempt_id=61282417-4770-4f8d-98ff-412837728644)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48014&attempt_id=d6855860-0aaa-4b85-9756-fbc3a11fd7da)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: torbrowser
+The following builds were skipped because they don't evaluate on aarch64-linux: torbrowser
 
 Partial log (click to expand)
 ```
