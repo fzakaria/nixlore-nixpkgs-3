@@ -1,15 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pscircle: 1.0.0 -> 1.1.0
-Date: Sat, 06 Oct 2018 23:43:46 +0000
-Message-ID: <47733.merged.1538869426@nixpkgs.nixlore.dev>
-In-Reply-To: <47733@nixpkgs.nixlore.dev>
-References: <47733@nixpkgs.nixlore.dev>
+Subject: Re: `services.xserver.displayManager.job.execCmd' is defined multiple times
+Date: Sun, 07 Oct 2018 00:09:59 +0000
+Message-ID: <47945.c427615251@nixpkgs.nixlore.dev>
+In-Reply-To: <47945@nixpkgs.nixlore.dev>
+References: <47945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47733
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47945#issuecomment-427615251
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 839b76ae216e9f5dd6ab26926b9fa4a68fe98cb3.
+Ah, sorry should've specified that I was referring to your system configuration file: `/etc/nixos/configuration.nix`.
+
+If both `gdm` and `sddm` is enabled in your config, simply remove the one you don't want (`gdm` is typically used by `gnome` and `sddm` by plasma/kde). If that's not the case we're dealing with a bug (probably triggered by enabling the `plasma5` and `gnome3` desktop managers). 
+
+Stuff to try out if the above doesn't work or apply would be to explicitly set the display manager to your preference (eg. `gdm` if you're using gnome and `sddm` if you're using plasma). If that doesn't work try to also disable the display manager you're not using, eg. `services.xserver.displayManager.sddm.enable = false`. That should hopefully fix it until we can fix the problem properly.
