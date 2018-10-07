@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] uhub: re-enable sqlite plugin / fix aarch64 build
-Date: Sun, 07 Oct 2018 21:43:45 +0000
-Message-ID: <48021.c427689585@nixpkgs.nixlore.dev>
+Date: Sun, 07 Oct 2018 21:44:04 +0000
+Message-ID: <48021.c427689605@nixpkgs.nixlore.dev>
 In-Reply-To: <48021@nixpkgs.nixlore.dev>
 References: <48021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48021#issuecomment-427689585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48021#issuecomment-427689605
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48021&attempt_id=a8c098f4-700d-49d1-be2b-d615390604e1)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48021&attempt_id=3c1b16e6-771d-4d0a-9bc5-edf84bb83a6d)
 
 Attempted: uhub
 
 Partial log (click to expand)
 ```
-                 from /build/uhub-0.5.0/src/uhub.h:28,
-                 from /build/uhub-0.5.0/autotest/test_commands.tcc:1,
-                 from /build/uhub-0.5.0/autotest/test.c:47:
-/nix/store/sfn26s5v25ij5dpm25wai61kzn1qib3d-glibc-2.27-dev/include/string.h:136:12: note: in a call to function 'strcmp' declared here
- extern int strcmp (const char *__s1, const char *__s2)
-            ^~~~~~
-make[1]: *** [CMakeFiles/Makefile2:224: CMakeFiles/test.dir/all] Error 2
-make: *** [Makefile:130: all] Error 2
-builder for '/nix/store/3qg30r1n0spprdvipnm8si0grd7v2wca-uhub-0.5.0.drv' failed with exit code 2
-error: build of '/nix/store/3qg30r1n0spprdvipnm8si0grd7v2wca-uhub-0.5.0.drv' failed
+shrinking /nix/store/w4y05bzmwpdrjjsc7dlqhc916c5ldrpc-uhub-0.5.0-mod_topic/mod_topic.so
+strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/w4y05bzmwpdrjjsc7dlqhc916c5ldrpc-uhub-0.5.0-mod_topic
+checking for references to /build in /nix/store/w4y05bzmwpdrjjsc7dlqhc916c5ldrpc-uhub-0.5.0-mod_topic...
+shrinking RPATHs of ELF executables and libraries in /nix/store/phvic0adhjsl51yda6a1hhhd6i1xbayr-uhub-0.5.0-mod_no_guest_downloads
+shrinking /nix/store/phvic0adhjsl51yda6a1hhhd6i1xbayr-uhub-0.5.0-mod_no_guest_downloads/mod_no_guest_downloads.so
+strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/phvic0adhjsl51yda6a1hhhd6i1xbayr-uhub-0.5.0-mod_no_guest_downloads
+checking for references to /build in /nix/store/phvic0adhjsl51yda6a1hhhd6i1xbayr-uhub-0.5.0-mod_no_guest_downloads...
+/nix/store/fg4bqcdl6s7dbn4mq7wsz6fd1bz5prj3-uhub-0.5.0
 ```
