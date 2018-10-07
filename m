@@ -1,31 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.dpath: init at 1.4.2
-Date: Sun, 07 Oct 2018 15:28:53 +0000
-Message-ID: <47887.c427661911@nixpkgs.nixlore.dev>
-In-Reply-To: <47887@nixpkgs.nixlore.dev>
-References: <47887@nixpkgs.nixlore.dev>
+Date: Sun, 07 Oct 2018 15:29:08 +0000
+Message-ID: <47887.rc223217634@nixpkgs.nixlore.dev>
+In-Reply-To: <47887.patch.09ade5d28135@nixpkgs.nixlore.dev>
+References: <47887@nixpkgs.nixlore.dev> <47887.patch.09ade5d28135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47887#issuecomment-427661911
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47887#discussion_r223217634
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47887&attempt_id=37a973c7-efc6-4a05-9b42-415a9f959f55)
+> diff --git a/pkgs/development/python-modules/dpath/default.nix b/pkgs/development/python-modules/dpath/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://github.com/akesterson/dpath-python;
+> +    license = licenses.mit;
+> +    description = "A python library for accessing and searching dictionaries via /slashed/paths ala xpath";
+> +
+> +    maintainers = maintainers.mmlb;
 
-Attempted: python2Packages.dpath, python3Packages.dpath
+It looks like the meta eval is failing CI; `license` and `maintainers` are list types, since there can be mulitple in a package.  Also, let's delete the blank line on line 23.
 
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/5glxv269v9klqs44ncs80vr5wdgjp649-python3.6-dpath-1.4.2
-checking for references to /build in /nix/store/5glxv269v9klqs44ncs80vr5wdgjp649-python3.6-dpath-1.4.2...
-running install tests
-.................................................
-----------------------------------------------------------------------
-Ran 49 tests in 0.148s
-
-OK
-/nix/store/iqkjix2psipqyk451f9bczgs5lx3cby8-python2.7-dpath-1.4.2
-/nix/store/5glxv269v9klqs44ncs80vr5wdgjp649-python3.6-dpath-1.4.2
-```
+Otherwise LGTM.
