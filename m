@@ -1,37 +1,31 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/prometheus-snmp-exporter: fix command line argument format
-Date: Sun, 07 Oct 2018 02:46:20 +0000
-Message-ID: <47990.patch.c477d6658c47@nixpkgs.nixlore.dev>
-In-Reply-To: <47990@nixpkgs.nixlore.dev>
-References: <47990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Small fixes
+Date: Sun, 07 Oct 2018 02:57:10 +0000
+Message-ID: <47989.c427621644@nixpkgs.nixlore.dev>
+In-Reply-To: <47989@nixpkgs.nixlore.dev>
+References: <47989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47990/commits/c477d6658c47fcd62b897819d9ae1aa535071ad0
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47989#issuecomment-427621644
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/monitoring/prometheus/exporters/snmp.nix     | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47989&attempt_id=2fe0165b-0a27-486c-b92a-69e95cd97c81)
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/snmp.nix b/nixos/modules/services/monitoring/prometheus/exporters/snmp.nix
-index 404cd0a1896b..0d9194124325 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/snmp.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/snmp.nix
-@@ -60,10 +60,10 @@ in
-       DynamicUser = true;
-       ExecStart = ''
-         ${pkgs.prometheus-snmp-exporter.bin}/bin/snmp_exporter \
--          -config.file ${configFile} \
--          -log.format ${cfg.logFormat} \
--          -log.level ${cfg.logLevel} \
--          -web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
-+          --config.file=${configFile} \
-+          --log.format=${cfg.logFormat} \
-+          --log.level=${cfg.logLevel} \
-+          --web.listen-address=${cfg.listenAddress}:${toString cfg.port} \
-           ${concatStringsSep " \\\n  " cfg.extraFlags}
-       '';
-     };
+Attempted: guile-reader, higan, libtap, pekwm
+
+Partial log (click to expand)
+```
+copying path '/nix/store/snjh1f89aysrp9yqr1ms81wrvbpk4qrf-gtksourceview-2.10.5' from 'https://cache.nixos.org'...
+copying path '/nix/store/d8clll8nkkysjfjpp693cd7r1c8kpc5f-libGLU-combined' from 'https://cache.nixos.org'...
+copying path '/nix/store/cpcb4gw4raib6xa1wj09j69cryzf3dfc-openal-soft-1.18.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/8jm0jr8fa885v23pkf0pbx9krrkqjbr8-guile-2.2.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/h7kq6a2mm5lwf7x77vbl4y4k2bf3piz1-higan-106' from 'https://cache.nixos.org'...
+copying path '/nix/store/4ir3091030iqwacs9asbfzdlfd188z3x-guile-reader-0.6.2' from 'https://cache.nixos.org'...
+/nix/store/4ir3091030iqwacs9asbfzdlfd188z3x-guile-reader-0.6.2
+/nix/store/h7kq6a2mm5lwf7x77vbl4y4k2bf3piz1-higan-106
+/nix/store/3xwr0ppczdwryjdc3zpciffgyln3jfdi-libtap-1.12.0
+/nix/store/qcw31in58kgwkfc0lsvlw1qmn792zylq-pekwm-0.1.17
+```
