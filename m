@@ -1,31 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "waynr" <waynr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nano: 3.0 -> 3.1
-Date: Sun, 07 Oct 2018 03:49:24 +0000
-Message-ID: <47991.c427623608@nixpkgs.nixlore.dev>
-In-Reply-To: <47991@nixpkgs.nixlore.dev>
-References: <47991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Upgrade FreeCAD to qt5, maybe fix seg fault
+Date: Sun, 07 Oct 2018 03:59:42 +0000
+Message-ID: <47992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47991#issuecomment-427623608
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47992
+X-GitHub-Login: waynr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47991&attempt_id=8b78ef96-20c7-4046-a895-371d4cac1838)
+See #42790
 
-Attempted: nano
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Partial log (click to expand)
-```
-shrinking /nix/store/7fh0m5rvq309z855b6c2kcibb4ch2gh1-nano-3.1/bin/nano
-gzipping man pages under /nix/store/7fh0m5rvq309z855b6c2kcibb4ch2gh1-nano-3.1/share/man/
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7fh0m5rvq309z855b6c2kcibb4ch2gh1-nano-3.1/bin
-patching script interpreter paths in /nix/store/7fh0m5rvq309z855b6c2kcibb4ch2gh1-nano-3.1
-checking for references to /build in /nix/store/7fh0m5rvq309z855b6c2kcibb4ch2gh1-nano-3.1...
-shrinking RPATHs of ELF executables and libraries in /nix/store/hvypwpbqv4d8a6pr1jficsn596m76nab-nano-3.1-info
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/hvypwpbqv4d8a6pr1jficsn596m76nab-nano-3.1-info
-checking for references to /build in /nix/store/hvypwpbqv4d8a6pr1jficsn596m76nab-nano-3.1-info...
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47992
+base-commit: 839b76ae216e9f5dd6ab26926b9fa4a68fe98cb3
