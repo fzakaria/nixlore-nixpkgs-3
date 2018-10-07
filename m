@@ -1,32 +1,31 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] Oroborus: small fixes
-Date: Sun, 07 Oct 2018 02:41:59 +0000
-Message-ID: <47989.patch.c2c534e8ce89@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pekwm: small fixes
+Date: Sun, 07 Oct 2018 02:42:00 +0000
+Message-ID: <47989.patch.3807a94545d9@nixpkgs.nixlore.dev>
 In-Reply-To: <47989@nixpkgs.nixlore.dev>
 References: <47989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47989/commits/c2c534e8ce894a335467f18b25f2aa23eff71c51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47989/commits/3807a94545d9016b9d53e3bb9c5acaba05d27f2d
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/oroborus/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/window-managers/pekwm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/window-managers/oroborus/default.nix b/pkgs/applications/window-managers/oroborus/default.nix
-index 13eef1c045a4..2681d31ccb1e 100644
---- a/pkgs/applications/window-managers/oroborus/default.nix
-+++ b/pkgs/applications/window-managers/oroborus/default.nix
-@@ -11,7 +11,8 @@ stdenv.mkDerivation rec {
-   version = "2.0.20";
- 
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ freetype fribidi libSM libICE libXt libXaw libXmu libXext libXft libXpm libXrandr libXrender xextproto libXinerama ];
-+  buildInputs = [ freetype fribidi libSM libICE libXt libXaw libXmu libXext
-+                  libXft libXpm libXrandr libXrender xextproto libXinerama ];
- 
-   src = fetchurl {
-     url = "http://ftp.debian.org/debian/pool/main/o/oroborus/oroborus_${version}.tar.gz";
+diff --git a/pkgs/applications/window-managers/pekwm/default.nix b/pkgs/applications/window-managers/pekwm/default.nix
+index bdf914fbd751..b2677218e856 100644
+--- a/pkgs/applications/window-managers/pekwm/default.nix
++++ b/pkgs/applications/window-managers/pekwm/default.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+         appear as they should when starting applications.
+       - Chainable Keygrabber, usability for everyone.
+     '';
+-      homepage = https://www.pekwm.org;
++      homepage = http://www.pekwm.org;
+       license = licenses.gpl2;
+       maintainers = [ maintainers.AndersonTorres ];
+       platforms = platforms.linux;
