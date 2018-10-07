@@ -1,31 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] uhub: re-enable sqlite plugin / fix aarch64 build
-Date: Sun, 07 Oct 2018 23:11:35 +0000
-Message-ID: <48021.c427695263@nixpkgs.nixlore.dev>
+Date: Sun, 07 Oct 2018 23:11:40 +0000
+Message-ID: <48021.c427695273@nixpkgs.nixlore.dev>
 In-Reply-To: <48021@nixpkgs.nixlore.dev>
 References: <48021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48021#issuecomment-427695263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48021#issuecomment-427695273
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48021&attempt_id=3fd08ace-9601-42a4-95d8-2b2fa9c7d1a0)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48021&attempt_id=ee2b86cc-1ae9-4129-b84f-f2624060169d)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: uhub
+Attempted: uhub
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+/nix/store/8dv3dsidm7i3sc2zazqd5hf456m9463b-uhub-0.5.0
 ```
