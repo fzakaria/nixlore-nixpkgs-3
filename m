@@ -1,49 +1,47 @@
-From: "hcmeyer" <hcmeyer@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `services.xserver.displayManager.job.execCmd' is defined multiple times
-Date: Sun, 07 Oct 2018 17:37:00 +0000
-Message-ID: <47945.c427671526@nixpkgs.nixlore.dev>
-In-Reply-To: <47945@nixpkgs.nixlore.dev>
-References: <47945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] backport tor-browser-bundle-bin minor update
+Date: Sun, 07 Oct 2018 17:38:22 +0000
+Message-ID: <48014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47945#issuecomment-427671526
-X-GitHub-Login: hcmeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48014
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I had added gnome3 with 17.09, where I started. I hacked about to get
-Nix installed from flash and ethernet, and added gnome to get network
-manager for wireless. And bluetooth for a trackball I use.
+tor-browser-bundle-bin: 8.0.1 -> 8.0.2
 
-With 18.09. gnome desktop now works, with and without Xorg. I don't know
-which desktop I will use.
+Update to latest version due to security updates and 8.0.1 not being
+available on the mirrors anymore.
 
-The purpose of this system was to have something besides fedora, and to
-experiment with Haskell.
-The computer is an Acer Asipre, with a touch screen and Amd hardware.
-I picked it up cheap as refurbished. It is rather idiosyncratic.
+Release notes: https://blog.torproject.org/new-release-tor-browser-802
 
-Carl
+(cherry picked from commit 248ed3575c41866c657d0aa2f4a70ebb7a2c079a)
 
-On Sun, Oct 7, 2018 at 12:06 PM Tor Hedin Brønner <notifications@github.com>
-wrote:
+###### Motivation for this change
 
-> Glad it worked. You should be able to replace ...gnome3.enable = true
-> with networking.networkmanager.enable = true
-> <https://nixos.org/nixos/options.html#networkmanager.enable>, that way
-> you'll avoid pulling in a bunch of stuff you don't necessarily want. I'm
-> guessing this happened when trying to upgrade to 18.09? Else I can't quite
-> understand how gnome3 would pull in gdm.
->
-> A display manager is simply used to log into a desktop manager/environment
-> like xfce.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/47945#issuecomment-427664724>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/ACi3ePKi5t_yk3LcXzqod3xs2NV8xLbuks5uiiZ4gaJpZM4XLDMv>
-> .
->
+reason: The binary dist-file of tor-browser-bundle-bin-8.0.2 is gone
+from the mirrors, making the derivation for v8.0.1 fail.
+This is just a minor version bump.
+
+###### Things done
+
+cherry-picked version-bump commit from master
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48014
+base-commit: 5cc757117d63c6017dfee746d5b9877d846fd813
