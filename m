@@ -1,15 +1,15 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "alexherbo2" <alexherbo2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: glXChooseVisual failed
-Date: Sun, 07 Oct 2018 09:01:50 +0000
-Message-ID: <47932.c427637270@nixpkgs.nixlore.dev>
-In-Reply-To: <47932@nixpkgs.nixlore.dev>
-References: <47932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cool-retro-term: Fix link to home page
+Date: Sun, 07 Oct 2018 09:23:39 +0000
+Message-ID: <47994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47932#issuecomment-427637270
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47994
+X-GitHub-Login: alexherbo2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue with an Intel card.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47994
+base-commit: e84a46a169be77abf0578e36a4e6fb00f330f4bc
