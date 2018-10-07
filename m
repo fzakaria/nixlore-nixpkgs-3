@@ -1,31 +1,31 @@
-From: "schneefux" <schneefux@users.noreply.github.com>
+From: "schneefux" <schneefux+commit@schneefux.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Add licenses
-Date: Sun, 07 Oct 2018 17:06:46 +0000
-Message-ID: <48013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] zimreader: add license
+Date: Sun, 07 Oct 2018 17:06:47 +0000
+Message-ID: <48013.patch.cd71e1036b87@nixpkgs.nixlore.dev>
+In-Reply-To: <48013@nixpkgs.nixlore.dev>
+References: <48013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48013/commits/cd71e1036b874e6c132ee008a4fea356dc10a245
 X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Added licenses for some of the packages mentioned in #43716
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See https://phabricator.wikimedia.org/source/openzim/browse/master/zimreader/COPYING
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/48013
-base-commit: 938a0ddf4a05137907ac019a793c26a29b13a1b9
+ pkgs/tools/text/zimreader/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/text/zimreader/default.nix b/pkgs/tools/text/zimreader/default.nix
+index 4271bf095a14..fbd9bc3fa20a 100644
+--- a/pkgs/tools/text/zimreader/default.nix
++++ b/pkgs/tools/text/zimreader/default.nix
+@@ -31,6 +31,7 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "A tool to serve ZIM files using HTTP";
+     homepage = http://git.wikimedia.org/log/openzim;
++    license = stdenv.lib.licenses.gpl2;
+     maintainers = with stdenv.lib.maintainers; [ robbinch juliendehos ];
+     platforms = [ "x86_64-linux" ];
+   };
