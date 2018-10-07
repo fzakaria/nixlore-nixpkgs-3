@@ -1,56 +1,34 @@
-From: "pvgoran" <pvgoran@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tunnel device forwarding (-w) broken in openssh 7.7p1, major issue for NixOps
-Date: Sun, 07 Oct 2018 18:19:12 +0000
-Message-ID: <48016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix `nload` output corrupting a few seconds after starting
+Date: Sun, 07 Oct 2018 18:22:38 +0000
+Message-ID: <48017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48016
-X-GitHub-Login: pvgoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48017
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+See https://github.com/rolandriegel/nload/issues/3
 
-In openssh 7.7p1 (which is currently a part of 18.09), the tunnel device forwarding feature is broken:
-
-```
-> ssh -i /root/.ssh/id_charon_vpn -x -o StrictHostKeyChecking=no -o PermitLocalCommand=yes -o ServerAliveInterval=20 -w any:any webserver-unencrypted -p 22
-Tunnel device open failed.
-Could not request tunnel forwarding.
-```
-
-The above command is a shortened version of what NixOps does to establish encrypted connections between machines in the network. So, after I upgraded to 18.09, all encrypted connections stopped working.
-
-There is an upstream bug: https://bugzilla.mindrot.org/show_bug.cgi?id=2855
-
-It's fixed by https://github.com/openssh/openssh-portable/commit/b81b2d120e9c8a83489e241620843687758925ad (which is a part of the V_7_7 branch), so probably this can be fixed in nixpkgs by switching the package source to the latest commit of the V_7_7 branch.
-
-Alternatively, openssh can be upgraded to 8.8p1, which doesn't have this bug, or downgraded to 7.6p1.
-
-### Steps to reproduce
-
-Create a network in NixOps, use `deployment.encryptedLinksTo` to connect machines, see it fails.
-
-Or just ssh somewhere where tunneling is enabled with the `-w` option, using `root` on both ends:
-
-```
-sudo ssh -w any:any root@somehost
-```
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.74, NixOS, 18.09.783.299814b385d (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.1`
- - channels(paul): `""`
- - channels(root): `"nixos-18.09.783.299814b385d, nixos-unstable-19.03pre154487.0a7e258012b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/48016
+
+I'll let CI test the build for me (since I use this in an overlay).
+
+I have tested the effectiveness of the patch itself on NixOS.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48017
+base-commit: 938a0ddf4a05137907ac019a793c26a29b13a1b9
