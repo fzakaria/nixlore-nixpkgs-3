@@ -1,39 +1,31 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fix broken packages from #47709
-Date: Sun, 07 Oct 2018 10:54:24 +0000
-Message-ID: <47995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vdirsyncer: fix build due to #47709
+Date: Sun, 07 Oct 2018 10:54:25 +0000
+Message-ID: <47995.patch.a9a88b0942c0@nixpkgs.nixlore.dev>
+In-Reply-To: <47995@nixpkgs.nixlore.dev>
+References: <47995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47995/commits/a9a88b0942c0bbc0b1dc6db22e2608e75c8446c7
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-I had a quick look at a [Hydra evaluation](https://hydra.nixos.org/eval/1482163) of #47709 and fixed two packages that were broken by it:
-
-- `vdirsyncer`
-- `ja2-stracciatella`
-
-This goes to `staging`, as IIRC the commits of #47709 are still there.
-
-This should be backported to `release-18.09`, as the commits in question are already there.
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/vdirsyncer/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/47995
-base-commit: 1aff3da14e85e1bd6617a8a7edb6e1f4cd51b300
+diff --git a/pkgs/tools/misc/vdirsyncer/default.nix b/pkgs/tools/misc/vdirsyncer/default.nix
+index 0655264cc542..c273ef879682 100644
+--- a/pkgs/tools/misc/vdirsyncer/default.nix
++++ b/pkgs/tools/misc/vdirsyncer/default.nix
+@@ -41,7 +41,7 @@ in pythonPackages.buildPythonApplication rec {
+ 
+   preBuild = ''
+     mkdir -p rust/target/release
+-    ln -s ${native}/bin/libvdirsyncer_rustext* rust/target/release/
++    ln -s ${native}/lib/libvdirsyncer_rustext* rust/target/release/
+   '';
+ 
+   LC_ALL = "en_US.utf8";
