@@ -1,36 +1,31 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nano: 3.0 -> 3.1
-Date: Sun, 07 Oct 2018 03:33:53 +0000
-Message-ID: <47991.patch.65eb3e38e884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nano: 3.0 -> 3.1
+Date: Sun, 07 Oct 2018 03:48:47 +0000
+Message-ID: <47991.c427623589@nixpkgs.nixlore.dev>
 In-Reply-To: <47991@nixpkgs.nixlore.dev>
 References: <47991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47991/commits/65eb3e38e8842d1110a531ade7b09e890429367c
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47991#issuecomment-427623589
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/nano/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47991&attempt_id=c5377fa3-9771-4276-a427-bd6802429b6e)
 
-diff --git a/pkgs/applications/editors/nano/default.nix b/pkgs/applications/editors/nano/default.nix
-index 9c50d8e8b78e..36c400a74faa 100644
---- a/pkgs/applications/editors/nano/default.nix
-+++ b/pkgs/applications/editors/nano/default.nix
-@@ -20,11 +20,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   name = "nano-${version}";
--  version = "3.0";
-+  version = "3.1";
- 
-   src = fetchurl {
-     url = "mirror://gnu/nano/${name}.tar.xz";
--    sha256 = "1868hg9s584fwjrh0fzdrixmxc2qhw520z4q5iv68kjiajivr9g0";
-+    sha256 = "17kinzyv6vwgyx2d0ym1kp65qbf7kxzwpyg21ic1rijv1aj2rh0l";
-   };
- 
-   nativeBuildInputs = [ texinfo ] ++ optional enableNls gettext;
+Attempted: nano
+
+Partial log (click to expand)
+```
+shrinking /nix/store/l0m9vc7pkpifgjymw5283lm7s97hhriz-nano-3.1/bin/nano
+gzipping man pages under /nix/store/l0m9vc7pkpifgjymw5283lm7s97hhriz-nano-3.1/share/man/
+strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/l0m9vc7pkpifgjymw5283lm7s97hhriz-nano-3.1/bin
+patching script interpreter paths in /nix/store/l0m9vc7pkpifgjymw5283lm7s97hhriz-nano-3.1
+checking for references to /build in /nix/store/l0m9vc7pkpifgjymw5283lm7s97hhriz-nano-3.1...
+shrinking RPATHs of ELF executables and libraries in /nix/store/9a1k94s5i81a0554pmix8n27h1wxqj95-nano-3.1-info
+strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/9a1k94s5i81a0554pmix8n27h1wxqj95-nano-3.1-info
+checking for references to /build in /nix/store/9a1k94s5i81a0554pmix8n27h1wxqj95-nano-3.1-info...
+```
