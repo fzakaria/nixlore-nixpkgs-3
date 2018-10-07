@@ -1,41 +1,31 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] higan: small fixes
-Date: Sun, 07 Oct 2018 02:42:02 +0000
-Message-ID: <47989.patch.f65adf629291@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] guile-reader: small fixes
+Date: Sun, 07 Oct 2018 02:42:03 +0000
+Message-ID: <47989.patch.adf095d222c9@nixpkgs.nixlore.dev>
 In-Reply-To: <47989@nixpkgs.nixlore.dev>
 References: <47989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47989/commits/f65adf629291127b9877763201b9e5207754e550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47989/commits/adf095d222c982c0167b91e12ecb3d68114e1f0e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/higan/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/guile-modules/guile-reader/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/misc/emulators/higan/default.nix b/pkgs/misc/emulators/higan/default.nix
-index fbe44c6540b3..18db78d82ad5 100644
---- a/pkgs/misc/emulators/higan/default.nix
-+++ b/pkgs/misc/emulators/higan/default.nix
-@@ -23,7 +23,8 @@ stdenv.mkDerivation rec {
-   postPatch = "sed '1i#include <cmath>' -i higan/fc/ppu/ppu.cpp";
- 
-   buildInputs =
--  [ p7zip pkgconfig libX11 libXv udev libGLU_combined SDL libao openal libpulseaudio gtk2 gtksourceview ];
-+  [ p7zip pkgconfig libX11 libXv udev libGLU_combined
-+    SDL libao openal libpulseaudio gtk2 gtksourceview ];
- 
-   unpackPhase = ''
-     7z x $src
-@@ -75,7 +76,7 @@ stdenv.mkDerivation rec {
-         - NEC's PC Engine, SuperGrafx;
-         - Bandai's WonderSwan, WonderSwan Color.
+diff --git a/pkgs/development/guile-modules/guile-reader/default.nix b/pkgs/development/guile-modules/guile-reader/default.nix
+index 010c523507fd..35bcd7bfc2f3 100644
+--- a/pkgs/development/guile-modules/guile-reader/default.nix
++++ b/pkgs/development/guile-modules/guile-reader/default.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+        "token readers" of a standard Scheme readers. For example, it
+        is used to implement Skribilo's R5RS-derived document syntax.
      '';
--    homepage = https://byuu.org/higan/;
-+    homepage = https://byuu.org/emulation/higan/;
-     license = licenses.gpl3Plus;
+-    homepage = https://www.gnu.org/software/guile-reader;
++    homepage = https://www.nongnu.org/guile-reader/;
+     license = licenses.lgpl3Plus;
      maintainers = with maintainers; [ AndersonTorres ];
-     platforms = with platforms; unix;
+     platforms = platforms.gnu;
