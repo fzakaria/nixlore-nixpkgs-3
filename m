@@ -1,19 +1,34 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `services.xserver.displayManager.job.execCmd' is defined multiple times
-Date: Sun, 07 Oct 2018 00:09:59 +0000
-Message-ID: <47945.c427615251@nixpkgs.nixlore.dev>
-In-Reply-To: <47945@nixpkgs.nixlore.dev>
-References: <47945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Small fixes
+Date: Sun, 07 Oct 2018 02:41:58 +0000
+Message-ID: <47989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47945#issuecomment-427615251
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47989
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, sorry should've specified that I was referring to your system configuration file: `/etc/nixos/configuration.nix`.
+###### Motivation for this change
 
-If both `gdm` and `sddm` is enabled in your config, simply remove the one you don't want (`gdm` is typically used by `gnome` and `sddm` by plasma/kde). If that's not the case we're dealing with a bug (probably triggered by enabling the `plasma5` and `gnome3` desktop managers). 
+Small fixes in order to make Repology happy :)
 
-Stuff to try out if the above doesn't work or apply would be to explicitly set the display manager to your preference (eg. `gdm` if you're using gnome and `sddm` if you're using plasma). If that doesn't work try to also disable the display manager you're not using, eg. `services.xserver.displayManager.sddm.enable = false`. That should hopefully fix it until we can fix the problem properly.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/47989
+base-commit: 839b76ae216e9f5dd6ab26926b9fa4a68fe98cb3
