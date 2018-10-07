@@ -1,32 +1,36 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] update Kokkinizita packages
-Date: Sun, 07 Oct 2018 15:43:51 +0000
-Message-ID: <48007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] aeolus: 0.9.5 -> 0.9.7
+Date: Sun, 07 Oct 2018 15:43:52 +0000
+Message-ID: <48007.patch.250485cb60ef@nixpkgs.nixlore.dev>
+In-Reply-To: <48007@nixpkgs.nixlore.dev>
+References: <48007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48007/commits/250485cb60ef1de0727ab2c20d4d5815f4ed72db
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/aeolus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48007
-base-commit: 938a0ddf4a05137907ac019a793c26a29b13a1b9
+diff --git a/pkgs/applications/audio/aeolus/default.nix b/pkgs/applications/audio/aeolus/default.nix
+index 68a9bb63e2e0..7b80b32331bc 100644
+--- a/pkgs/applications/audio/aeolus/default.nix
++++ b/pkgs/applications/audio/aeolus/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "aeolus-${version}";
+-  version = "0.9.5";
++  version = "0.9.7";
+ 
+   src = fetchurl {
+     url = "https://kokkinizita.linuxaudio.org/linuxaudio/downloads/${name}.tar.bz2";
+-    sha256 = "0wfp8ihldyq2dhdyy7ld7z0zzfvnwam1dvbxnpd9d6xgc4k3j4nv";
++    sha256 = "0lhbr95hmbfj8ynbcpawn7jzjbpvrkm6k2yda39yhqk1bzg38v2k";
+   };
+ 
+   buildInputs = [
