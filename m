@@ -1,53 +1,34 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Rmilter should not be enabled with Rspamd by default
-Date: Sun, 07 Oct 2018 16:48:59 +0000
-Message-ID: <48011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redmine: add selectable plugin support at the cost of reproducibility. (FYI only, NOT for merging)
+Date: Sun, 07 Oct 2018 17:02:15 +0000
+Message-ID: <48012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48011
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48012
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Installing Redmine with plugins. However I don't think it's reasonably doable to let the users select the wanted plugins and still ensuring reproducibility by fixing a `gemset.nix`, that would amount to roughly `2^|plugins|` `gemset.nix` files.
+I'm just sharing this attempt as an experiment that should not be merged, but might inspire others who know Nix better than I do. In the end, I myself am not sure to need Redmine, and the configuration of the main plugin I wanted is too difficult: I was unable to understand why `redmine_git_hosting` was sometimes issuing a working SSH connection to the `gitolite` user, and sometimes not (acting like there were a need to accept the server's key by having its connection postponed by `sshd`). So I'll stick to simple Gitolite and maybe Discourse. Anyway, hope this helps.
 
-Rmilter is implicitly enabled ([here](https://github.com/NixOS/nixpkgs/blob/release-18.09/nixos/modules/services/mail/rmilter.nix#L55)) with Rspamd despite the former being deprecated.
+###### Things done
 
-This triggers a deprecation warning since `release-18.09` which was hard to trace:
-
-> warning: `config.services.rmilter' is deprecated, `rmilter' deprecated and unsupported by upstream, and will be removed from next releases. Use built-in rspamd milter instead.
-
-Rmilter should instead either be completely disabled by default, or conditionally disabled (with `versionAtLeast config.system.stateVersion "18.09"`).
-
-CC package maintainers: @avnik @fpletz 
-
-### Steps to reproduce
-
-Set
-
-```
-  services.rspamd.enable = true;
-```
-
-And obtain said warning about Rmilter.
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.70, NixOS, 18.03.133280.862fb5215f0 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.09"`
- - channels(kea): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/48011
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48012
+base-commit: 938a0ddf4a05137907ac019a793c26a29b13a1b9
