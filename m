@@ -1,41 +1,45 @@
 From: "schneefux" <schneefux+commit@schneefux.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] i3minator: use fetchFromGitHub instead of fetchurl
-Date: Mon, 08 Oct 2018 12:52:58 +0000
-Message-ID: <48044.patch.fc1aaf861399@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] moonlight-embedded: use fetchFromGitHub instead of fetchgit
+Date: Mon, 08 Oct 2018 12:52:59 +0000
+Message-ID: <48044.patch.8d4c3a08e36b@nixpkgs.nixlore.dev>
 In-Reply-To: <48044@nixpkgs.nixlore.dev>
 References: <48044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48044/commits/fc1aaf86139930f4313a0475d080875bbd5378f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48044/commits/8d4c3a08e36b981ba3cf67c3aed43e642e969a55
 X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/i3minator/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/moonlight-embedded/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/misc/i3minator/default.nix b/pkgs/tools/misc/i3minator/default.nix
-index 7ffab069779c..898ecd9df4a8 100644
---- a/pkgs/tools/misc/i3minator/default.nix
-+++ b/pkgs/tools/misc/i3minator/default.nix
-@@ -1,12 +1,14 @@
--{ stdenv, fetchurl, pythonPackages, glibcLocales }:
-+{ stdenv, fetchFromGitHub, pythonPackages, glibcLocales }:
+diff --git a/pkgs/applications/misc/moonlight-embedded/default.nix b/pkgs/applications/misc/moonlight-embedded/default.nix
+index 5aaaa7a0e37b..9f34d4266c64 100644
+--- a/pkgs/applications/misc/moonlight-embedded/default.nix
++++ b/pkgs/applications/misc/moonlight-embedded/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchgit, cmake, perl
++{ stdenv, fetchFromGitHub, cmake, perl
+ , alsaLib, libevdev, libopus, udev, SDL2
+ , ffmpeg, pkgconfig, xorg, libvdpau, libpulseaudio, libcec
+ , curl, expat, avahi, enet, libuuid
+@@ -8,11 +8,12 @@ stdenv.mkDerivation rec {
+   name = "moonlight-embedded-${version}";
+   version = "2.4.6";
  
- pythonPackages.buildPythonApplication rec {
-   name = "i3minator-${version}";
-   version = "0.0.4";
- 
--  src = fetchurl {
--    url = "https://github.com/carlesso/i3minator/archive/${version}.tar.gz";
--    sha256 = "11dn062788kwfs8k2ry4v8zr2gn40r6lsw770s9g2gvhl5n469dw";
+-  # fetchgit used to ensure submodules are available
+-  src = fetchgit {
+-    url = "git://github.com/irtimmer/moonlight-embedded";
+-    rev = "refs/tags/v${version}";
 +  src = fetchFromGitHub {
-+    owner = "carlesso";
-+    repo = "i3minator";
-+    rev = version;
-+    sha256 = "07dic5d2m0zw0psginpl43xn0mpxw7wilj49d02knz69f7c416lm";
++    owner = "irtimmer";
++    repo = "moonlight-embedded";
++    rev = "v${version}";
+     sha256 = "0vs6rjmz8058s9lscagiif6pcizwfrvfpk9rxxgacfi0xisfgmf1";
++    fetchSubmodules = true;
    };
  
-   LC_ALL = "en_US.UTF-8";
+   outputs = [ "out" "man" ];
