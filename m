@@ -1,33 +1,40 @@
-From: "schneefux" <schneefux@users.noreply.github.com>
+From: "schneefux" <schneefux+commit@schneefux.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] treewide: Use fetchFromGitHub instead of fetchurl
-Date: Mon, 08 Oct 2018 12:52:53 +0000
-Message-ID: <48044@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] reptyr: use fetchFromGitHub instead of fetchurl
+Date: Mon, 08 Oct 2018 12:52:54 +0000
+Message-ID: <48044.patch.a6dd310a6786@nixpkgs.nixlore.dev>
+In-Reply-To: <48044@nixpkgs.nixlore.dev>
+References: <48044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48044/commits/a6dd310a67868c66795a81dd9e0812585fa342b9
 X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-As per #32997, replaced a few calls of `fetchurl` by `fetchFromGitHub`.
-Replaced `fetchgit` by `fetchFromGitHub` where, according to the comments, submodule support was needed but not present. See also https://github.com/NixOS/nixpkgs/pull/27327#issuecomment-314874995 for a discussion whether to prefer `fetchgit` for GitHub.
-Also updated the affected packages sutils, bootchart, moonlight-embedded, neopg and nitrokey-app to the latest version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/48044
-base-commit: e6a33e7697e1bebc9a4d76226f6f635cd370ecdd
+ pkgs/os-specific/linux/reptyr/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/reptyr/default.nix b/pkgs/os-specific/linux/reptyr/default.nix
+index 4b83e478dd1c..d8880542e518 100644
+--- a/pkgs/os-specific/linux/reptyr/default.nix
++++ b/pkgs/os-specific/linux/reptyr/default.nix
+@@ -1,11 +1,13 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchFromGitHub }:
+ 
+ stdenv.mkDerivation rec {
+   version = "0.6.2";
+   name = "reptyr-${version}";
+-  src = fetchurl {
+-    url = "https://github.com/nelhage/reptyr/archive/reptyr-${version}.tar.gz";
+-    sha256 = "07pfl0rkgm8m3f3jy8r9l2yvnhf8lgllpsk3mh57mhzdxq8fagf7";
++  src = fetchFromGitHub {
++    owner = "nelhage";
++    repo = "reptyr";
++    rev = "reptyr-${version}";
++    sha256 = "0yfy1p0mz05xg5gzp52vilfz0yl1sjjsvwn0z073mnr4wyam7fg8";
+   };
+ 
+   # Avoid a glibc >= 2.25 deprecation warning that gets fatal via -Werror.
