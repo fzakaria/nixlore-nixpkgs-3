@@ -1,15 +1,15 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xsecurelock: add extra derivation parameter and NixOS module
-Date: Mon, 08 Oct 2018 06:20:25 +0000
-Message-ID: <47263.closed.1538979625@nixpkgs.nixlore.dev>
-In-Reply-To: <47263@nixpkgs.nixlore.dev>
-References: <47263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-env: init at 0.4
+Date: Mon, 08 Oct 2018 09:52:42 +0000
+Message-ID: <47414.c427777697@nixpkgs.nixlore.dev>
+In-Reply-To: <47414@nixpkgs.nixlore.dev>
+References: <47414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47263
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47414#issuecomment-427777697
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thank you. :)
