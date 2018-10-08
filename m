@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] murmur: mention mumble in description
-Date: Mon, 08 Oct 2018 10:10:09 +0000
-Message-ID: <48039.c427781989@nixpkgs.nixlore.dev>
-In-Reply-To: <48039@nixpkgs.nixlore.dev>
-References: <48039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] anbox: init at 2018-10-07
+Date: Mon, 08 Oct 2018 10:17:24 +0000
+Message-ID: <48040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48039#issuecomment-427781989
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48040
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48039&attempt_id=6c49251d-c5db-4491-858d-c1f2d8f1f346)
+###### Motivation for this change
 
-Attempted: murmur
+"Android in a box" for NixOS.
 
-Partial log (click to expand)
-```
-  /nix/store/n53dwm1lw2ksqcj2pgayh8qzp2sd6653-libmng-2.0.3
-  /nix/store/v1ls03msfzh3sw520hw5ni2lf9sg8sig-qt-4.8.7
-  /nix/store/vvb7yy1zqydpc2s8sycharp12b8afh23-avahi-0.7
-copying path '/nix/store/vvb7yy1zqydpc2s8sycharp12b8afh23-avahi-0.7' from 'https://cache.nixos.org'...
-copying path '/nix/store/n53dwm1lw2ksqcj2pgayh8qzp2sd6653-libmng-2.0.3' from 'https://cache.nixos.org'...
-copying path '/nix/store/kynr4yqwwfmd9wss363ihaw5mrqk2sls-mcpp-2.7.2' from 'https://cache.nixos.org'...
-copying path '/nix/store/v1ls03msfzh3sw520hw5ni2lf9sg8sig-qt-4.8.7' from 'https://cache.nixos.org'...
-copying path '/nix/store/2wapbvba5r5bvq2vzd4bjmx51sva3vdc-zeroc-ice-3.6.3' from 'https://cache.nixos.org'...
-copying path '/nix/store/41dqsadh10spibbbjlz28m7rqa386xcn-murmur-1.2.19' from 'https://cache.nixos.org'...
-/nix/store/41dqsadh10spibbbjlz28m7rqa386xcn-murmur-1.2.19
-```
+Status:
+
+- Launches activities, i.e. runs installed apks
+- Able to install apks using `adb install`
+- Current image cannot route to the default gateway set, i.e. not a real failure of the module but the image.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48040
+base-commit: 32340793aafec24dcef95fee46a21e634dd63457
