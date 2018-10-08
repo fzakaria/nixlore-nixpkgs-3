@@ -1,15 +1,15 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tinc: 1.0.34 -> 1.0.35, 1.1pre16 -> 1.1pre17 (security update)
-Date: Mon, 08 Oct 2018 15:08:36 +0000
-Message-ID: <48050.merged.1539011316@nixpkgs.nixlore.dev>
+Date: Mon, 08 Oct 2018 15:08:39 +0000
+Message-ID: <48050.c427871534@nixpkgs.nixlore.dev>
 In-Reply-To: <48050@nixpkgs.nixlore.dev>
 References: <48050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48050#issuecomment-427871534
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cefd0f7e86b27791ef75f9e506e8489c2b7476f0.
+Thank you @pacien :+1:
