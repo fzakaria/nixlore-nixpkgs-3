@@ -1,32 +1,17 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam: add libxcb to steamrt overrides
-Date: Mon, 08 Oct 2018 23:05:38 +0000
-Message-ID: <48084.patch.c7fa58f6b391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: add libxcb to steamrt overrides
+Date: Mon, 08 Oct 2018 23:09:33 +0000
+Message-ID: <48084.c428007722@nixpkgs.nixlore.dev>
 In-Reply-To: <48084@nixpkgs.nixlore.dev>
 References: <48084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48084/commits/c7fa58f6b391625171c1aec7d636d89d7e280360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48084#issuecomment-428007722
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes 'glXChooseVisual failed' when starting steam on mesa after
-the libxcb 1.12 -> 1.13 upgrade.
----
- pkgs/games/steam/runtime-wrapped.nix | 1 +
- 1 file changed, 1 insertion(+)
+Steam was broken by 155e017390b0d75991cf1697adff7a9b86adae00.
 
-diff --git a/pkgs/games/steam/runtime-wrapped.nix b/pkgs/games/steam/runtime-wrapped.nix
-index a0ed5aaf210c..1cde38058e7c 100644
---- a/pkgs/games/steam/runtime-wrapped.nix
-+++ b/pkgs/games/steam/runtime-wrapped.nix
-@@ -14,6 +14,7 @@ let
-     gcc.cc
-     nss
-     nspr
-+    xorg.libxcb
-   ]);
- 
-   allPkgs = overridePkgs ++ [ steam-runtime ];
+I believe the problem was that libGLX (from /run/opengl-drivers-32) is built against libxcb 1.13, but an incompatible version was being loaded from steamrt.
