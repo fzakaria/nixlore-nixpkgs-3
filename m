@@ -1,17 +1,22 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wxmac fails to build due to missing CF functions
-Date: Mon, 08 Oct 2018 19:32:46 +0000
-Message-ID: <48065.c427953174@nixpkgs.nixlore.dev>
-In-Reply-To: <48065@nixpkgs.nixlore.dev>
-References: <48065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrow-cpp: 0.10.0 -> 0.11.0
+Date: Mon, 08 Oct 2018 19:41:38 +0000
+Message-ID: <48059.c427955660@nixpkgs.nixlore.dev>
+In-Reply-To: <48059@nixpkgs.nixlore.dev>
+References: <48059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48065#issuecomment-427953174
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48059#issuecomment-427955660
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's very annoying! There has been a recent update of CF by @copumpkin that uses CF from https://github.com/apple/swift-corelibs-foundation. Apparently they don't implement these deprecated APIs.  We should be able to patch it to fix these references and use updated APIs.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48059&attempt_id=89466c9e-037a-4297-b891-b6bf3cafbd3d)
 
-For now though you will probably be stuck on 18.03 or 18.09 if you need wxmac.
+Attempted: arrow-cpp
+
+Partial log (click to expand)
+```
+/nix/store/c62ib4lmwkmqjfsg4a16v5qwz6rrxgls-arrow-cpp-0.11.0
+```
