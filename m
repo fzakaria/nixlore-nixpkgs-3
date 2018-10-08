@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] FIL-plugins: init at 0.3.0
-Date: Mon, 08 Oct 2018 19:18:52 +0000
-Message-ID: <47889.c427949539@nixpkgs.nixlore.dev>
-In-Reply-To: <47889@nixpkgs.nixlore.dev>
-References: <47889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] build GTK icon caches for some packages
+Date: Mon, 08 Oct 2018 19:30:42 +0000
+Message-ID: <47690.c427952583@nixpkgs.nixlore.dev>
+In-Reply-To: <47690@nixpkgs.nixlore.dev>
+References: <47690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47889#issuecomment-427949539
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47690#issuecomment-427952583
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47889&attempt_id=87bf9b33-1ad6-4f8e-8193-6eff3d865ac0)
+Currently for most icon theme packages the icon cache is created when the package is built. The exception is the `hicolor` icon theme, whose cache is built by `nixpkgs/nixos/modules/config/system-path.nix`. Some icon themes though  are missing a cache. The goal of this PR is to provide the cache for some of them.
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: FIL-plugins
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+As far as I know no other infra-structure is currently provided to build icon caches.
