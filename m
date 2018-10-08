@@ -1,37 +1,58 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] konqueror: init at 18.08
-Date: Mon, 08 Oct 2018 05:16:39 +0000
-Message-ID: <48033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] konqueror: init at 18.08
+Date: Mon, 08 Oct 2018 05:16:40 +0000
+Message-ID: <48033.patch.056c03aeb38c@nixpkgs.nixlore.dev>
+In-Reply-To: <48033@nixpkgs.nixlore.dev>
+References: <48033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48033/commits/056c03aeb38cf474240d8b10fcb00a4c84d20695
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It looks like `konqueror` isn't packaged?
-
-NOTE: I need some help testing this. It doesn't seem to always have the correct DPI, and is missing icons, but that may just be because of other local changes or my DE/WM setup at the moment. (I'm changing things up and not sure Qt apps are working correctly right now).
-
-So if someone else can test and let me know, that would be helpful.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [sorta] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/kde/default.nix   |  1 +
+ pkgs/applications/kde/konqueror.nix | 20 ++++++++++++++++++++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/applications/kde/konqueror.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48033
-base-commit: 4b1f2fb0b3cecef4666a861516b0f0fc4e530522
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index 072b66e55638..16c3a47431c9 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -129,6 +129,7 @@ let
+       kontact = callPackage ./kontact.nix {};
+       kontactinterface = callPackage ./kontactinterface.nix {};
+       konquest = callPackage ./konquest.nix {};
++      konqueror = callPackage ./konqueror.nix {};
+       korganizer = callPackage ./korganizer.nix {};
+       kpimtextedit = callPackage ./kpimtextedit.nix {};
+       ksmtp = callPackage ./ksmtp {};
+diff --git a/pkgs/applications/kde/konqueror.nix b/pkgs/applications/kde/konqueror.nix
+new file mode 100644
+index 000000000000..e6442fea2f9d
+--- /dev/null
++++ b/pkgs/applications/kde/konqueror.nix
+@@ -0,0 +1,20 @@
++{ lib
++, mkDerivation
++, extra-cmake-modules, kdoctools
++, kdelibs4support, kcmutils, khtml, kdesu
++, qtwebkit, qtwebengine, qtx11extras, qtscript, qtwayland
++}:
++
++mkDerivation {
++  name = "konqueror";
++  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
++  buildInputs = [
++    kdelibs4support kcmutils khtml kdesu
++    qtwebkit qtwebengine qtx11extras qtscript qtwayland
++  ];
++  meta = {
++    license = with lib.licenses; [ gpl2 ];
++    maintainers = with lib.maintainers; [ ];
++  };
++}
++
