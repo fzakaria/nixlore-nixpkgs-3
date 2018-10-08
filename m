@@ -1,34 +1,31 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/fish: use 'escapeShellArg' for shell aliases
-Date: Mon, 08 Oct 2018 00:44:27 +0000
-Message-ID: <48026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/fish: use 'escapeShellArg' for shell aliases
+Date: Mon, 08 Oct 2018 00:44:28 +0000
+Message-ID: <48026.patch.fb0b3ac7217d@nixpkgs.nixlore.dev>
+In-Reply-To: <48026@nixpkgs.nixlore.dev>
+References: <48026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48026/commits/fb0b3ac7217d2f71536cd726cf089d8011178c4d
 X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Follow #47471 and #47984.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/fish.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48026
-base-commit: 641cb61ef78c63222a6543e54dd9edb476529044
+diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
+index c3f742acde2e..5948fe11f92b 100644
+--- a/nixos/modules/programs/fish.nix
++++ b/nixos/modules/programs/fish.nix
+@@ -9,7 +9,7 @@ let
+   cfg = config.programs.fish;
+ 
+   fishAliases = concatStringsSep "\n" (
+-    mapAttrsFlatten (k: v: "alias ${k} '${v}'") cfg.shellAliases
++    mapAttrsFlatten (k: v: "alias ${k} ${escapeShellArg v}") cfg.shellAliases
+   );
+ 
+ in
