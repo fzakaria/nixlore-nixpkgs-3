@@ -1,22 +1,17 @@
-From: "jvican" <jvican@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Screen tearing with DRI3 enabled on Intel
-Date: Mon, 01 Oct 2018 15:48:11 +0000
-Message-ID: <19231.c425957982@nixpkgs.nixlore.dev>
-In-Reply-To: <19231@nixpkgs.nixlore.dev>
-References: <19231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] HylaFAX+: init at 5.5.8
+Date: Mon, 08 Oct 2018 16:22:43 +0000
+Message-ID: <19392.c427896481@nixpkgs.nixlore.dev>
+In-Reply-To: <19392@nixpkgs.nixlore.dev>
+References: <19392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19231#issuecomment-425957982
-X-GitHub-Login: jvican
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19392#issuecomment-427896481
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following worked for me too (thanks to https://wiki.archlinux.org/index.php/intel_graphics#DRI3_issues and @Mic92's suggestion):
-```
-  videoDrivers = [ "intel" ];                                                                                                                                                                        
-  deviceSection = ''                                                                            
-    Option "DRI" "2"                                                                            
-    Option "TearFree" "true"                                                                    
-  '';
-```
+Closing this since #44496 was merged and now provides fax-sending from NixOS.
+
+Thanks @RamKromberg for laying the groundwork on this.
