@@ -1,34 +1,103 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "lassulus" <lassulus@lassul.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dwarf-fortress: fix build error
-Date: Mon, 08 Oct 2018 20:22:34 +0000
-Message-ID: <48074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dwarf-fortress: fix build error
+Date: Mon, 08 Oct 2018 20:22:35 +0000
+Message-ID: <48074.patch.0d57159eca8f@nixpkgs.nixlore.dev>
+In-Reply-To: <48074@nixpkgs.nixlore.dev>
+References: <48074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48074/commits/0d57159eca8f3bfc2d009da57a253298d127d0e4
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fix https://github.com/NixOS/nixpkgs/issues/46914
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/dwarf-fortress/wrapper/default.nix | 65 +++++++++----------
+ 1 file changed, 31 insertions(+), 34 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48074
-base-commit: cbf93ba7e2f32087a0357b3b8ebf2666e2452847
+diff --git a/pkgs/games/dwarf-fortress/wrapper/default.nix b/pkgs/games/dwarf-fortress/wrapper/default.nix
+index 8d9f06ffe143..058bb5f72ae6 100644
+--- a/pkgs/games/dwarf-fortress/wrapper/default.nix
++++ b/pkgs/games/dwarf-fortress/wrapper/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, buildEnv, substituteAll
++{ stdenv, lib, buildEnv, substituteAll, runCommand
+ , dwarf-fortress, dwarf-fortress-unfuck
+ , dwarf-therapist
+ , enableDFHack ? false, dfhack
+@@ -33,44 +33,41 @@ let
+          ++ lib.optional enableTWBT twbt.art
+          ++ [ dwarf-fortress ];
+ 
++  fixup = lib.singleton (runCommand "fixup" {} ''
++    mkdir -p $out/data/init
++    cp ${dwarf-fortress}/data/init/init.txt $out/data/init/init.txt
++  '' + lib.optionalString enableDFHack ''
++    mkdir -p $out/hack
++
++    # Patch the MD5
++    orig_md5=$(cat "${dwarf-fortress}/hash.md5.orig")
++    patched_md5=$(cat "${dwarf-fortress}/hash.md5")
++    input_file="${dfhack_}/hack/symbols.xml"
++    output_file="$out/hack/symbols.xml"
++
++    echo "[DFHack Wrapper] Fixing Dwarf Fortress MD5:"
++    echo "  Input:   $input_file"
++    echo "  Search:  $orig_md5"
++    echo "  Output:  $output_file"
++    echo "  Replace: $patched_md5"
++
++    substitute "$input_file" "$output_file" --replace "$orig_md5" "$patched_md5"
++  '' + lib.optionalString enableTWBT ''
++    substituteInPlace $out/data/init/init.txt \
++      --replace '[PRINT_MODE:2D]' '[PRINT_MODE:TWBT]'
++  '' + ''
++    substituteInPlace $out/data/init/init.txt \
++      --replace '[INTRO:YES]' '[INTRO:${unBool enableIntro}]' \
++      --replace '[TRUETYPE:YES]' '[TRUETYPE:${unBool enableTruetype}]' \
++      --replace '[FPS:NO]' '[FPS:${unBool enableFPS}]'
++  '');
++
+   env = buildEnv {
+     name = "dwarf-fortress-env-${dwarf-fortress.dfVersion}";
+ 
+-    paths = themePkg ++ pkgs;
++    paths = fixup ++ themePkg ++ pkgs;
+     pathsToLink = [ "/" "/hack" "/hack/scripts" ];
+ 
+-    postBuild = ''
+-      # De-symlink init.txt
+-      cp $out/data/init/init.txt init.txt
+-      rm -f $out/data/init/init.txt
+-      mv init.txt $out/data/init/init.txt
+-    '' + lib.optionalString enableDFHack ''
+-      # De-symlink symbols.xml
+-      rm $out/hack/symbols.xml
+-
+-      # Patch the MD5
+-      orig_md5=$(cat "${dwarf-fortress}/hash.md5.orig")
+-      patched_md5=$(cat "${dwarf-fortress}/hash.md5")
+-      input_file="${dfhack_}/hack/symbols.xml"
+-      output_file="$out/hack/symbols.xml"
+-
+-      echo "[DFHack Wrapper] Fixing Dwarf Fortress MD5:"
+-      echo "  Input:   $input_file"
+-      echo "  Search:  $orig_md5"
+-      echo "  Output:  $output_file"
+-      echo "  Replace: $patched_md5"
+-
+-      substitute "$input_file" "$output_file" --replace "$orig_md5" "$patched_md5"
+-    '' + lib.optionalString enableTWBT ''
+-      substituteInPlace $out/data/init/init.txt \
+-        --replace '[PRINT_MODE:2D]' '[PRINT_MODE:TWBT]'
+-    '' + ''
+-      substituteInPlace $out/data/init/init.txt \
+-        --replace '[INTRO:YES]' '[INTRO:${unBool enableIntro}]' \
+-        --replace '[TRUETYPE:YES]' '[TRUETYPE:${unBool enableTruetype}]' \
+-        --replace '[FPS:NO]' '[FPS:${unBool enableFPS}]'
+-    '';
+-
+     ignoreCollisions = true;
+   };
+ in
