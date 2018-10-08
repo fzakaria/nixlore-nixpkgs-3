@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nheko: 0.6.1 -> 0.6.2
-Date: Mon, 08 Oct 2018 01:40:58 +0000
-Message-ID: <48027.c427704789@nixpkgs.nixlore.dev>
-In-Reply-To: <48027@nixpkgs.nixlore.dev>
-References: <48027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] linux_rpi, rasperrypifw, raspberrypi-tools: update to latest versions
+Date: Mon, 08 Oct 2018 01:59:30 +0000
+Message-ID: <48028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48027#issuecomment-427704789
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48028
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48027&attempt_id=984bf277-c3ff-4184-830c-4ff5364557fc)
+###### Motivation for this change
 
-Attempted: nheko
+I ran into a hardware video encoding regression with the update to raspberrypifw 1.20180817. I updated these packages to the latest versions in the hopes that it would fix it. Unfortunately it did not, but I thought I might as well submit these updates upstream anyway.
 
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/hsmck87vnscmkabl31cj1gi468ldwl10-nheko-0.6.2
-shrinking /nix/store/hsmck87vnscmkabl31cj1gi468ldwl10-nheko-0.6.2/bin/nheko
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hsmck87vnscmkabl31cj1gi468ldwl10-nheko-0.6.2/bin
-patching script interpreter paths in /nix/store/hsmck87vnscmkabl31cj1gi468ldwl10-nheko-0.6.2
-checking for references to /build in /nix/store/hsmck87vnscmkabl31cj1gi468ldwl10-nheko-0.6.2...
-postPatchMkspecs
-/nix/store/hsmck87vnscmkabl31cj1gi468ldwl10-nheko-0.6.2
-```
+I have tested these updates on a Raspberry Pi 3.
+
+cc @dezgeg
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48028
+base-commit: 641cb61ef78c63222a6543e54dd9edb476529044
