@@ -1,42 +1,35 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "joncojonathan" <joncojonathan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests: fix non-determinism for good
-Date: Mon, 08 Oct 2018 20:27:19 +0000
-Message-ID: <48075.patch.d100e53777f0@nixpkgs.nixlore.dev>
-In-Reply-To: <48075@nixpkgs.nixlore.dev>
-References: <48075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] CONTRIBUTING.md: add clarification on periods in commit messages
+Date: Mon, 08 Oct 2018 20:29:48 +0000
+Message-ID: <48076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48075/commits/d100e53777f057c5f6767795eb9620aa03f1c3ac
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48076
+X-GitHub-Login: joncojonathan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/codimd.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Adds clarification for how to phrase the commit message.
 
-diff --git a/nixos/tests/codimd.nix b/nixos/tests/codimd.nix
-index 9dedac96844a..562f6f24f999 100644
---- a/nixos/tests/codimd.nix
-+++ b/nixos/tests/codimd.nix
-@@ -40,8 +40,7 @@ import ./make-test.nix ({ pkgs, lib, ... }:
-     subtest "CodiMD sqlite", sub {
-       $codimdSqlite->waitForUnit("codimd.service");
-       $codimdSqlite->waitForOpenPort(3000);
--      $codimdSqlite->sleep(10); # avoid 503 during startup
--      $codimdSqlite->succeed("curl -sSf http://localhost:3000/new");
-+      $codimdSqlite->waitUntilSucceeds("curl -sSf http://localhost:3000/new");
-     };
- 
-     subtest "CodiMD postgres", sub {
-@@ -49,8 +48,7 @@ import ./make-test.nix ({ pkgs, lib, ... }:
-       $codimdPostgres->waitForUnit("codimd.service");
-       $codimdPostgres->waitForOpenPort(5432);
-       $codimdPostgres->waitForOpenPort(3000);
--      $codimdPostgres->sleep(10); # avoid 503 during startup
--      $codimdPostgres->succeed("curl -sSf http://localhost:3000/new");
-+      $codimdPostgres->waitUntilSucceeds("curl -sSf http://localhost:3000/new");
-     };
-   '';
- })
+###### Things done
+
+Documentation change only.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48076
+base-commit: cbf93ba7e2f32087a0357b3b8ebf2666e2452847
