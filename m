@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opensm: 3.3.20 -> 3.3.21
-Date: Mon, 08 Oct 2018 19:57:13 +0000
-Message-ID: <47732.c427959938@nixpkgs.nixlore.dev>
+Date: Mon, 08 Oct 2018 19:59:55 +0000
+Message-ID: <47732.c427960691@nixpkgs.nixlore.dev>
 In-Reply-To: <47732@nixpkgs.nixlore.dev>
 References: <47732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47732#issuecomment-427959938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47732#issuecomment-427960691
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47732&attempt_id=e5439033-5f4f-4341-98f1-1f1fe68d498f)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47732&attempt_id=8ac2a6db-5ab0-45b5-b67f-033ff9da9d83)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: opensm
+Attempted: opensm
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking /nix/store/304m5agfr9971g1zp69kkgz1sjkk0yx9-opensm-3.3.21/sbin/opensm
+shrinking /nix/store/304m5agfr9971g1zp69kkgz1sjkk0yx9-opensm-3.3.21/sbin/osmtest
+gzipping man pages under /nix/store/304m5agfr9971g1zp69kkgz1sjkk0yx9-opensm-3.3.21/share/man/
+strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/304m5agfr9971g1zp69kkgz1sjkk0yx9-opensm-3.3.21/lib  /nix/store/304m5agfr9971g1zp69kkgz1sjkk0yx9-opensm-3.3.21/sbin
+patching script interpreter paths in /nix/store/304m5agfr9971g1zp69kkgz1sjkk0yx9-opensm-3.3.21
+/nix/store/304m5agfr9971g1zp69kkgz1sjkk0yx9-opensm-3.3.21/etc/init.d/opensmd: interpreter directive changed from "/bin/bash" to "/nix/store/nii7pk6pv4x4as7vsxbvwyzjn67vax6r-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/304m5agfr9971g1zp69kkgz1sjkk0yx9-opensm-3.3.21...
+moving /nix/store/304m5agfr9971g1zp69kkgz1sjkk0yx9-opensm-3.3.21/sbin/* to /nix/store/304m5agfr9971g1zp69kkgz1sjkk0yx9-opensm-3.3.21/bin
+/nix/store/304m5agfr9971g1zp69kkgz1sjkk0yx9-opensm-3.3.21
 ```
