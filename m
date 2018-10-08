@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-cpp: 0.10.0 -> 0.11.0
-Date: Mon, 08 Oct 2018 16:37:29 +0000
-Message-ID: <48059.c427900970@nixpkgs.nixlore.dev>
-In-Reply-To: <48059@nixpkgs.nixlore.dev>
-References: <48059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.merlin: 3.1.0 -> 3.2.1
+Date: Mon, 08 Oct 2018 16:39:03 +0000
+Message-ID: <48061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48059#issuecomment-427900970
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48061
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48059&attempt_id=f1be664e-9cd9-4104-b06c-45dd9cfb13e9)
+###### Motivation for this change
 
-Attempted: arrow-cpp, python2Packages.pyarrow, python3Packages.pyarrow
+#47875.
 
-Partial log (click to expand)
-```
+###### Things done
 
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
--- Configuring incomplete, errors occurred!
-See also "/build/apache-arrow-0.11.0/cpp/build/CMakeFiles/CMakeOutput.log".
-See also "/build/apache-arrow-0.11.0/cpp/build/CMakeFiles/CMakeError.log".
-builder for '/nix/store/3ib6x8ripgw2jf0s3ga4i03lpj40misk-arrow-cpp-0.11.0.drv' failed with exit code 1
-cannot build derivation '/nix/store/lhbnpqkzc34r373y33jp1hji6d823izz-python3.6-pyarrow-0.11.0.drv': 1 dependencies couldn't be built
-builder for '/nix/store/5sh2k1g40d70lgbp84bn1flb7bl15jiz-arrow-cpp-0.11.0.drv' failed with exit code 1
-cannot build derivation '/nix/store/a5qvnk5xghgsrzc44w5nxyjh34p6v4mm-python2.7-pyarrow-0.11.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/5sh2k1g40d70lgbp84bn1flb7bl15jiz-arrow-cpp-0.11.0.drv', '/nix/store/a5qvnk5xghgsrzc44w5nxyjh34p6v4mm-python2.7-pyarrow-0.11.0.drv', '/nix/store/lhbnpqkzc34r373y33jp1hji6d823izz-python3.6-pyarrow-0.11.0.drv' failed
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48061
+base-commit: fefe91d6bfe4c492d79a2235a358b482e0fe4e7c
