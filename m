@@ -1,34 +1,64 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fbv: init at 1.0b
-Date: Mon, 08 Oct 2018 09:15:24 +0000
-Message-ID: <48037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fbv: init at 1.0b
+Date: Mon, 08 Oct 2018 09:15:25 +0000
+Message-ID: <48037.patch.0932acc62227@nixpkgs.nixlore.dev>
+In-Reply-To: <48037@nixpkgs.nixlore.dev>
+References: <48037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48037/commits/0932acc62227045ffafc770dc2e0b231a9f3dfe2
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-We use this to show a logo on appliances.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/graphics/fbv/default.nix | 25 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/graphics/fbv/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48037
-base-commit: b669a45868eaf31ad3fffe5389c5dec8827a564c
+diff --git a/pkgs/tools/graphics/fbv/default.nix b/pkgs/tools/graphics/fbv/default.nix
+new file mode 100644
+index 000000000000..c7fab1710672
+--- /dev/null
++++ b/pkgs/tools/graphics/fbv/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchurl, getopt, libjpeg, libpng12, libungif }:
++
++stdenv.mkDerivation rec {
++  name = "fbv-1.0b";
++
++  src = fetchurl {
++    url = "http://s-tech.elsat.net.pl/fbv/${name}.tar.gz";
++    sha256 = "0g5b550vk11l639y8p5sx1v1i6ihgqk0x1hd0ri1bc2yzpdbjmcv";
++  };
++
++  buildInputs = [ getopt libjpeg libpng12 libungif ];
++
++  enableParallelBuilding = true;
++
++  preInstall = ''
++    mkdir -p $out/{bin,man/man1}
++  '';
++
++  meta = with stdenv.lib; {
++    description = "View pictures on a linux framebuffer device";
++    homepage = http://s-tech.elsat.net.pl/fbv/;
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ peterhoeg ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e808b70fb41e..f88bd87392a3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2588,6 +2588,8 @@ with pkgs;
+ 
+   feedgnuplot = callPackage ../tools/graphics/feedgnuplot { };
+ 
++  fbv = callPackage ../tools/graphics/fbv { };
++
+   fim = callPackage ../tools/graphics/fim { };
+ 
+   flac123 = callPackage ../applications/audio/flac123 { };
