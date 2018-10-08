@@ -1,31 +1,47 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mikesperber" <mikesperber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-cpp: 0.10.0 -> 0.11.0
-Date: Mon, 08 Oct 2018 18:09:43 +0000
-Message-ID: <48059.c427928962@nixpkgs.nixlore.dev>
-In-Reply-To: <48059@nixpkgs.nixlore.dev>
-References: <48059@nixpkgs.nixlore.dev>
+Subject: wxmac fails to build due to missing CF functions
+Date: Mon, 08 Oct 2018 18:28:19 +0000
+Message-ID: <48065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48059#issuecomment-427928962
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48065
+X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48059&attempt_id=f213274d-be12-4f5f-ba3f-0b7b76960490)
+## Issue description
 
-Attempted: arrow-cpp, python2Packages.pyarrow, python3Packages.pyarrow
+The current wxmac port fails to build.
 
-Partial log (click to expand)
+### Steps to reproduce
+
+Build wxmac from latest git.
+
 ```
-  /nix/store/3pwdm1xqvyqj2y9hb0rvszj4jqjpdr2f-python3.6-pandas-0.23.4/lib/python3.6/site-packages/pandas/core/internals.py:312: FutureWarning: Using a non-tuple sequence for multidimensional indexing is deprecated; use `arr[tuple(seq)]` instead of `arr[seq]`. In the future this will be interpreted as an array index, `arr[np.array(seq)]`, which will result either in an error or a different result.
-    return self.values[slicer]
-  /nix/store/3pwdm1xqvyqj2y9hb0rvszj4jqjpdr2f-python3.6-pandas-0.23.4/lib/python3.6/site-packages/pandas/core/indexes/datetimelike.py:428: FutureWarning: Using a non-tuple sequence for multidimensional indexing is deprecated; use `arr[tuple(seq)]` instead of `arr[seq]`. In the future this will be interpreted as an array index, `arr[np.array(seq)]`, which will result either in an error or a different result.
-    result = getitem(key)
-
--- Docs: https://docs.pytest.org/en/latest/warnings.html
- 5 failed, 16897 passed, 1027 skipped, 11896 deselected, 37 xfailed, 2 xpassed, 10 warnings in 592.52 seconds
-builder for '/nix/store/62v3rqb77cqxjrx6r7ln3fl3ii8yz885-python3.6-pandas-0.23.4.drv' failed with exit code 1
-cannot build derivation '/nix/store/2nyg4k335k3ml7y8xf6y8fap7fr30r03-python3.6-pyarrow-0.11.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/2nyg4k335k3ml7y8xf6y8fap7fr30r03-python3.6-pyarrow-0.11.0.drv', '/nix/store/xgvn5v3dq2x05kr3b6nz54dmqd15sy3b-python2.7-pyarrow-0.11.0.drv' failed
+Undefined symbols for architecture x86_64:
+  "_CFURLCreateFromFSRef", referenced from:
+      wxMacFSRefToPath(FSRef const*, __CFString const*) in basedll_filefn.o
+  "_CFURLGetFSRef", referenced from:
+      wxMacPathToFSRef(wxString const&, FSRef*) in basedll_filefn.o
 ```
+
+## Technical details
+
+wxWidgets uses some deprecated CoreFoundation functions, which are no longer there.
+
+Upstream version 3.0.4 still uses these functions.
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 18.0.0, macOS 10.14`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.1.2`
+ - channels(sperber): `"nixpkgs-16.03pre70724.d4bebcb"`
+ - nixpkgs: `/afs/deinprogramm.de/home/sperber/build/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48065
