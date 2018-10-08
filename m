@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: extend documentation on nginx
-Date: Mon, 08 Oct 2018 17:44:47 +0000
-Message-ID: <48041.rc223446138@nixpkgs.nixlore.dev>
-In-Reply-To: <48041.patch.32a0686d23ac@nixpkgs.nixlore.dev>
-References: <48041@nixpkgs.nixlore.dev> <48041.patch.32a0686d23ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp-hocon: 0.1.7 -> 0.2.0
+Date: Mon, 08 Oct 2018 17:45:15 +0000
+Message-ID: <47812.merged.1539020715@nixpkgs.nixlore.dev>
+In-Reply-To: <47812@nixpkgs.nixlore.dev>
+References: <47812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48041#discussion_r223446138
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47812
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -70,7 +70,15 @@ in {
-> [...]
-> -    nginx.enable = mkEnableOption "nginx vhost management";
-> +    nginx.enable = mkOption {
-> +      type = types.bool;
-> +      default = false;
-> +      description = ''
-> +        Enable nginx vhost management.
-> +        Further nginx configuration can be done by adapting <literal>nginx.virtualHosts.&lt;name&gt;</literal>.
-> +        See <link xlink:href="https://nixos.org/nixos/options.html#nginx.virtualhosts.%3Cname%3E"/> for further information.
-
-@grahamc do you know how one can link to local manual options instead?
+Merged into master as 347499926b5a9ffcc8d9ec4dbdc3ba93333c6b7c.
