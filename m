@@ -1,58 +1,31 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinc: 1.0.34 -> 1.0.35, 1.1pre16 -> 1.1pre17
-Date: Mon, 08 Oct 2018 14:54:02 +0000
-Message-ID: <48050.patch.15a190eb2716@nixpkgs.nixlore.dev>
-In-Reply-To: <48050@nixpkgs.nixlore.dev>
-References: <48050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapidcheck: init at unstable-2018-09-27
+Date: Mon, 08 Oct 2018 14:55:10 +0000
+Message-ID: <48048.c427866721@nixpkgs.nixlore.dev>
+In-Reply-To: <48048@nixpkgs.nixlore.dev>
+References: <48048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48050/commits/15a190eb27167c1817e0d5154394d0b3d768a56c
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48048#issuecomment-427866721
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Critical security update (CVE-2018-16737, CVE-2018-16738, CVE-2018-16758)
----
- pkgs/tools/networking/tinc/default.nix | 4 ++--
- pkgs/tools/networking/tinc/pre.nix     | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48048&attempt_id=8c6d3815-e0a6-4a7b-8d99-467e8b6d9d9b)
 
-diff --git a/pkgs/tools/networking/tinc/default.nix b/pkgs/tools/networking/tinc/default.nix
-index bf039b653cc6..a17f382557ac 100644
---- a/pkgs/tools/networking/tinc/default.nix
-+++ b/pkgs/tools/networking/tinc/default.nix
-@@ -1,12 +1,12 @@
- {stdenv, fetchurl, lzo, openssl, zlib}:
- 
- stdenv.mkDerivation rec {
--  version = "1.0.34";
-+  version = "1.0.35";
-   name = "tinc-${version}";
- 
-   src = fetchurl {
-     url = "https://www.tinc-vpn.org/packages/tinc-${version}.tar.gz";
--    sha256 = "1nngdp2x5kykrgh13q5wjry8m82vahqv53csvlb22ifxvrhrnfn0";
-+    sha256 = "0pl92sdwrkiwgll78x0ww06hfljd07mkwm62g8x17qn3gha3pj0q";
-   };
- 
-   buildInputs = [ lzo openssl zlib ];
-diff --git a/pkgs/tools/networking/tinc/pre.nix b/pkgs/tools/networking/tinc/pre.nix
-index 09c737c048ae..0cc1fb99455a 100644
---- a/pkgs/tools/networking/tinc/pre.nix
-+++ b/pkgs/tools/networking/tinc/pre.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   name = "tinc-${version}";
--  version = "1.1pre16";
-+  version = "1.1pre17";
- 
-   src = fetchgit {
-     rev = "refs/tags/release-${version}";
-     url = "git://tinc-vpn.org/tinc";
--    sha256 = "03dsm1kxagq8srskzg649xyhbdqbbqxc84pdwrz7yakpa9m6225c";
-+    sha256 = "12abmx9qglchgn94a1qwgzldf2kaz77p8705ylpggzyncxv6bw2q";
-   };
- 
-   outputs = [ "out" "man" "info" ];
+Attempted: rapidcheck
+
+Partial log (click to expand)
+```
+-- Installing: /nix/store/rgmdmxn3x70qz9zg9y26q3qp7i554qbh-rapidcheck-git-20180927/include/rapidcheck/Assertions.h
+-- Installing: /nix/store/rgmdmxn3x70qz9zg9y26q3qp7i554qbh-rapidcheck-git-20180927/include/rapidcheck.h
+-- Installing: /nix/store/rgmdmxn3x70qz9zg9y26q3qp7i554qbh-rapidcheck-git-20180927/share/rapidcheck/cmake/rapidcheckConfig.cmake
+-- Installing: /nix/store/rgmdmxn3x70qz9zg9y26q3qp7i554qbh-rapidcheck-git-20180927/share/rapidcheck/cmake/rapidcheckConfig-release.cmake
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/rgmdmxn3x70qz9zg9y26q3qp7i554qbh-rapidcheck-git-20180927
+strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rgmdmxn3x70qz9zg9y26q3qp7i554qbh-rapidcheck-git-20180927/lib
+patching script interpreter paths in /nix/store/rgmdmxn3x70qz9zg9y26q3qp7i554qbh-rapidcheck-git-20180927
+checking for references to /build in /nix/store/rgmdmxn3x70qz9zg9y26q3qp7i554qbh-rapidcheck-git-20180927...
+```
