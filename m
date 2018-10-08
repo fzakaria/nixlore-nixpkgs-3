@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcalcli: use python3 i/o python2 so we can drop our overrides
-Date: Mon, 08 Oct 2018 05:03:38 +0000
-Message-ID: <48032.c427722592@nixpkgs.nixlore.dev>
-In-Reply-To: <48032@nixpkgs.nixlore.dev>
-References: <48032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] konqueror: init at 18.08
+Date: Mon, 08 Oct 2018 05:16:39 +0000
+Message-ID: <48033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48032#issuecomment-427722592
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48033
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48032&attempt_id=5463569e-9737-446c-bac4-6baf4c919303)
+###### Motivation for this change
+It looks like `konqueror` isn't packaged?
 
-Attempted: gcalcli
+NOTE: I need some help testing this. It doesn't seem to always have the correct DPI, and is missing icons, but that may just be because of other local changes or my DE/WM setup at the moment. (I'm changing things up and not sure Qt apps are working correctly right now).
 
-Partial log (click to expand)
-```
-Successfully installed gcalcli-4.0.0a4
-/build/source
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/ffscscxrziiifspspcmbn08ikl0ylb2f-gcalcli-4.0.0a4
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ffscscxrziiifspspcmbn08ikl0ylb2f-gcalcli-4.0.0a4/lib  /nix/store/ffscscxrziiifspspcmbn08ikl0ylb2f-gcalcli-4.0.0a4/bin
-patching script interpreter paths in /nix/store/ffscscxrziiifspspcmbn08ikl0ylb2f-gcalcli-4.0.0a4
-checking for references to /build in /nix/store/ffscscxrziiifspspcmbn08ikl0ylb2f-gcalcli-4.0.0a4...
-wrapping `/nix/store/ffscscxrziiifspspcmbn08ikl0ylb2f-gcalcli-4.0.0a4/bin/gcalcli'...
-/nix/store/ffscscxrziiifspspcmbn08ikl0ylb2f-gcalcli-4.0.0a4
-```
+So if someone else can test and let me know, that would be helpful.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [sorta] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48033
+base-commit: 4b1f2fb0b3cecef4666a861516b0f0fc4e530522
