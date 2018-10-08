@@ -1,34 +1,33 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] murmur: mention mumble in description
-Date: Mon, 08 Oct 2018 09:56:23 +0000
-Message-ID: <48039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/murmur: mention mumble in description
+Date: Mon, 08 Oct 2018 09:56:24 +0000
+Message-ID: <48039.patch.68a2fceed56d@nixpkgs.nixlore.dev>
+In-Reply-To: <48039@nixpkgs.nixlore.dev>
+References: <48039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48039/commits/68a2fceed56d525fbb3bbe4859c44fa6906668d5
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 This makes the option easier to find with the options search or in the
 manpage.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/murmur.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48039
-base-commit: 3f719b0fad6044ccf8f22ebe22a582f56b447715
+diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
+index fcc813e6898f..a6e90feff7ea 100644
+--- a/nixos/modules/services/networking/murmur.nix
++++ b/nixos/modules/services/networking/murmur.nix
+@@ -50,7 +50,7 @@ in
+       enable = mkOption {
+         type = types.bool;
+         default = false;
+-        description = "If enabled, start the Murmur Service.";
++        description = "If enabled, start the Murmur Mumble server.";
+       };
+ 
+       autobanAttempts = mkOption {
