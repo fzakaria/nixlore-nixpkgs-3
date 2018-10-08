@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpdf: Drop CVE-2018-9918.patch
-Date: Mon, 08 Oct 2018 06:45:19 +0000
-Message-ID: <47935.c427734674@nixpkgs.nixlore.dev>
-In-Reply-To: <47935@nixpkgs.nixlore.dev>
-References: <47935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcalcli: use python3 i/o python2 so we can drop our overrides
+Date: Mon, 08 Oct 2018 07:12:47 +0000
+Message-ID: <48032.c427739213@nixpkgs.nixlore.dev>
+In-Reply-To: <48032@nixpkgs.nixlore.dev>
+References: <48032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47935#issuecomment-427734674
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48032#issuecomment-427739213
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported in 2fdba72c058
+Cc @nocoolnametom
