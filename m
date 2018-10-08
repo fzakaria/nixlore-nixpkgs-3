@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3lock-fancy: unstable-2017-12-14 -> unstable-2018-08-27
-Date: Mon, 08 Oct 2018 10:05:36 +0000
-Message-ID: <47974.c427780944@nixpkgs.nixlore.dev>
-In-Reply-To: <47974@nixpkgs.nixlore.dev>
-References: <47974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] murmur: mention mumble in description
+Date: Mon, 08 Oct 2018 10:09:43 +0000
+Message-ID: <48039.c427781897@nixpkgs.nixlore.dev>
+In-Reply-To: <48039@nixpkgs.nixlore.dev>
+References: <48039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47974#issuecomment-427780944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48039#issuecomment-427781897
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47974&attempt_id=7927e40d-0b67-4a3e-8e76-453b5433bc75)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48039&attempt_id=c5e40bb8-2143-4d5e-8b89-835749431f81)
 
-Attempted: i3lock-fancy
+Attempted: murmur
 
 Partial log (click to expand)
 ```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/66z7s5az4mfb1sjznwkghh8gzavgdlwx-i3lock-fancy-unstable-2018-08-27_revf2e9bdd
-gzipping man pages under /nix/store/66z7s5az4mfb1sjznwkghh8gzavgdlwx-i3lock-fancy-unstable-2018-08-27_revf2e9bdd/share/man/
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/66z7s5az4mfb1sjznwkghh8gzavgdlwx-i3lock-fancy-unstable-2018-08-27_revf2e9bdd/bin
-patching script interpreter paths in /nix/store/66z7s5az4mfb1sjznwkghh8gzavgdlwx-i3lock-fancy-unstable-2018-08-27_revf2e9bdd
-/nix/store/66z7s5az4mfb1sjznwkghh8gzavgdlwx-i3lock-fancy-unstable-2018-08-27_revf2e9bdd/bin/i3lock-fancy: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/nii7pk6pv4x4as7vsxbvwyzjn67vax6r-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/66z7s5az4mfb1sjznwkghh8gzavgdlwx-i3lock-fancy-unstable-2018-08-27_revf2e9bdd...
-/nix/store/66z7s5az4mfb1sjznwkghh8gzavgdlwx-i3lock-fancy-unstable-2018-08-27_revf2e9bdd
+copying path '/nix/store/28ax9hc2pvgldg2wz6b59hhyfwz2a7bc-dbus-1.12.10-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/7g10cxg3rqr0ys85ny0fn8m1jdl9wffs-pango-1.42.4' from 'https://cache.nixos.org'...
+copying path '/nix/store/fr8s19pv4jiz8m05fxbhz1f5drvb7282-avahi-0.7' from 'https://cache.nixos.org'...
+copying path '/nix/store/x36g5nnx4bwr267m1ymwsyjkfzy4nsy0-avahi-0.7' from 'https://cache.nixos.org'...
+copying path '/nix/store/qcpl42sqbzx41kyd20x2z4p90mmp6k8q-gst-plugins-base-0.10.36' from 'https://cache.nixos.org'...
+copying path '/nix/store/3m7mxxi5ssiwjjfp3jfrrcdyzx3xsnlm-cups-2.2.6-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/jx3zd70dg1s45k5y9ga2vxnrajhvpm34-gtk+-2.24.32' from 'https://cache.nixos.org'...
+copying path '/nix/store/hh3j3kiaq7rsfljid9q8blr4jfr25k83-qt-4.8.7' from 'https://cache.nixos.org'...
+copying path '/nix/store/cigb1ayfll4pgbn0dgzsv8cydz1r2q7l-murmur-1.2.19' from 'https://cache.nixos.org'...
+/nix/store/cigb1ayfll4pgbn0dgzsv8cydz1r2q7l-murmur-1.2.19
 ```
