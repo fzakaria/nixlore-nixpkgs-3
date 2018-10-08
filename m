@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boehmgc: 7.6.6 -> 7.6.8
-Date: Mon, 08 Oct 2018 18:31:04 +0000
-Message-ID: <45708.c427935596@nixpkgs.nixlore.dev>
-In-Reply-To: <45708@nixpkgs.nixlore.dev>
-References: <45708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos docs: system restart to apply containers nat
+Date: Mon, 08 Oct 2018 18:48:15 +0000
+Message-ID: <45978.merged.1539024495@nixpkgs.nixlore.dev>
+In-Reply-To: <45978@nixpkgs.nixlore.dev>
+References: <45978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45708#issuecomment-427935596
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45978
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good point, I only checked if there was a newer release. Applied in `master`. Thanks for the link.
+Merged into master as 52ed0526fe468c8315c4a4f18c16c306edb9a8b9.
