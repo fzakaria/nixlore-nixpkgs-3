@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] midisheetmusic: init at 2.6
-Date: Mon, 08 Oct 2018 19:41:17 +0000
-Message-ID: <47978.c427955572@nixpkgs.nixlore.dev>
-In-Reply-To: <47978@nixpkgs.nixlore.dev>
-References: <47978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] build GTK icon caches for some packages
+Date: Mon, 08 Oct 2018 19:41:22 +0000
+Message-ID: <47690.c427955590@nixpkgs.nixlore.dev>
+In-Reply-To: <47690@nixpkgs.nixlore.dev>
+References: <47690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47978#issuecomment-427955572
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47690#issuecomment-427955590
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47978&attempt_id=76e0bcfe-4e90-4c6e-9d19-ee2eb9acab48)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: midisheetmusic
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+This solution is commented on https://github.com/NixOS/nixpkgs/pull/27458, for instance.
