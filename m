@@ -1,54 +1,31 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.merlin: 3.1.0 -> 3.2.1
-Date: Mon, 08 Oct 2018 16:39:04 +0000
-Message-ID: <48061.patch.7d38a50a38ba@nixpkgs.nixlore.dev>
-In-Reply-To: <48061@nixpkgs.nixlore.dev>
-References: <48061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrow-cpp: 0.10.0 -> 0.11.0
+Date: Mon, 08 Oct 2018 16:48:37 +0000
+Message-ID: <48059.c427904377@nixpkgs.nixlore.dev>
+In-Reply-To: <48059@nixpkgs.nixlore.dev>
+References: <48059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48061/commits/7d38a50a38ba9b7f67cc85f705b23c6a3911c28d
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48059#issuecomment-427904377
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/merlin/default.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48059&attempt_id=04d6c86a-7e3b-4558-9358-c30427dd2231)
 
-diff --git a/pkgs/development/tools/ocaml/merlin/default.nix b/pkgs/development/tools/ocaml/merlin/default.nix
-index 4ad1bfb3234d..d74b480c9c5a 100644
---- a/pkgs/development/tools/ocaml/merlin/default.nix
-+++ b/pkgs/development/tools/ocaml/merlin/default.nix
-@@ -1,10 +1,9 @@
--{ stdenv, fetchzip, ocaml, findlib, yojson
--, withEmacsMode ? false, emacs }:
-+{ stdenv, fetchzip, ocaml, findlib, dune, yojson }:
- 
- assert stdenv.lib.versionAtLeast ocaml.version "4.02";
- 
- let
--  version = "3.1.0";
-+  version = "3.2.1";
- in
- 
- stdenv.mkDerivation {
-@@ -13,15 +12,12 @@ stdenv.mkDerivation {
- 
-   src = fetchzip {
-     url = "https://github.com/ocaml/merlin/archive/v${version}.tar.gz";
--    sha256 = "1vf0c2mmflp94r8hshb44lsvnfdy03ld6mld2n79cdxr3zl24ci2";
-+    sha256 = "1szv2b7d12ll5n6pvnhlv3a6vnlyrkpya4l9fiyyiwyvgd4xzxwf";
-   };
- 
--  buildInputs = [ ocaml findlib yojson ]
--    ++ stdenv.lib.optional withEmacsMode emacs;
-+  buildInputs = [ ocaml findlib dune yojson ];
- 
--  preConfigure = "mkdir -p $out/bin";
--  prefixKey = "--prefix ";
--  configureFlags = stdenv.lib.optional withEmacsMode "--enable-compiled-emacs-mode";
-+  inherit (dune) installPhase;
- 
-   meta = with stdenv.lib; {
-     description = "An editor-independent tool to ease the development of programs in OCaml";
+Attempted: arrow-cpp, python2Packages.pyarrow, python3Packages.pyarrow
+
+Partial log (click to expand)
+```
+  /nix/store/3pwdm1xqvyqj2y9hb0rvszj4jqjpdr2f-python3.6-pandas-0.23.4/lib/python3.6/site-packages/pandas/core/internals.py:312: FutureWarning: Using a non-tuple sequence for multidimensional indexing is deprecated; use `arr[tuple(seq)]` instead of `arr[seq]`. In the future this will be interpreted as an array index, `arr[np.array(seq)]`, which will result either in an error or a different result.
+    return self.values[slicer]
+  /nix/store/3pwdm1xqvyqj2y9hb0rvszj4jqjpdr2f-python3.6-pandas-0.23.4/lib/python3.6/site-packages/pandas/core/indexes/datetimelike.py:428: FutureWarning: Using a non-tuple sequence for multidimensional indexing is deprecated; use `arr[tuple(seq)]` instead of `arr[seq]`. In the future this will be interpreted as an array index, `arr[np.array(seq)]`, which will result either in an error or a different result.
+    result = getitem(key)
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+ 5 failed, 16897 passed, 1027 skipped, 11896 deselected, 37 xfailed, 2 xpassed, 10 warnings in 590.44 seconds
+builder for '/nix/store/62v3rqb77cqxjrx6r7ln3fl3ii8yz885-python3.6-pandas-0.23.4.drv' failed with exit code 1
+cannot build derivation '/nix/store/0as3v3w4ramvg0sygxcyyjkqs0r5s77f-python3.6-pyarrow-0.11.0.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/0as3v3w4ramvg0sygxcyyjkqs0r5s77f-python3.6-pyarrow-0.11.0.drv', '/nix/store/7jn6hihfz8rpp9w91qvy83cbiwsi9gzk-python2.7-pyarrow-0.11.0.drv', '/nix/store/wyzq41ckqr1aw8qhfl0hqrgwk3bssw3j-arrow-cpp-0.11.0.drv' failed
+```
