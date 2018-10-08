@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Remove old OCaml versions.
-Date: Mon, 08 Oct 2018 15:10:30 +0000
-Message-ID: <48053.c427872226@nixpkgs.nixlore.dev>
-In-Reply-To: <48053@nixpkgs.nixlore.dev>
-References: <48053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinc: 1.0.34 -> 1.0.35, 1.1pre16 -> 1.1pre17 (security update)
+Date: Mon, 08 Oct 2018 15:14:04 +0000
+Message-ID: <48050.c427873477@nixpkgs.nixlore.dev>
+In-Reply-To: <48050@nixpkgs.nixlore.dev>
+References: <48050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48053#issuecomment-427872226
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48050#issuecomment-427873477
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be also interesting how many 4.0x versions we need. But I have not enough inside knowledge to decide that.
+Backported in 859a4d3 & 21293d2
