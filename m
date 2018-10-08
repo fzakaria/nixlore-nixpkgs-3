@@ -1,28 +1,38 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.mutter: fix crash on startup with nvidia drivers
-Date: Mon, 08 Oct 2018 14:20:06 +0000
-Message-ID: <48047.c427853310@nixpkgs.nixlore.dev>
-In-Reply-To: <48047@nixpkgs.nixlore.dev>
-References: <48047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rapidcheck: init at unstable-2018-09-27
+Date: Mon, 08 Oct 2018 14:22:15 +0000
+Message-ID: <48048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48047#issuecomment-427853310
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48048
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I'm definitely hitting this:
+rapidcheck is a C++ property-based testing framework inspired by QuickCheck
 
-```
-Thread 1 (Thread 0x7ff8edadac00 (LWP 5963)):
-#0  0x00007ff8eb15911d in meta_gpu_kms_new () from /nix/store/30qdys8akxm9ka1ayd9ws26kn7radjqk-mutter-3.28.3/lib/libmutter-2.so.0
-#1  0x00007ff8eb15a9ba in meta_monitor_manager_kms_initable_init ()
-   from /nix/store/30qdys8akxm9ka1ayd9ws26kn7radjqk-mutter-3.28.3/lib/libmutter-2.so.0
-#2  0x00007ff8ed17c367 in g_initable_new_valist () from /nix/store/wgki8qb0h5q963pm890i0i3kpf15mmd8-glib-2.56.0/lib/libgio-2.0.so.0
-#3  0x00007ff8ed17c419 in g_initable_new () from /nix/store/wgki8qb0h5q963pm890i0i3kpf15mmd8-glib-2.56.0/lib/libgio-2.0.so.0
-#4  0x00007ff8eb0b9e91 in meta_backend_initable_init () from /nix/store/30qdys8akxm9ka1ayd9ws26kn7radjqk-mutter-3.28.3/lib/libmutter-2.so.0
-#5  0x00007ff8eb0ba8b4 in meta_init_backend () from /nix/store/30qdys8akxm9ka1ayd9ws26kn7radjqk-mutter-3.28.3/lib/libmutter-2.so.0
-#6  0x00007ff8eb101d3f in meta_init () from /nix/store/30qdys8akxm9ka1ayd9ws26kn7radjqk-mutter-3.28.3/lib/libmutter-2.so.0
-#7  0x0000000000402d5a in main ()
-```
+Signed-off-by: William Casarin <jb55@jb55.com>
+
+###### Motivation for this change
+
+Needed it for testing property based tests recently added to Bitcoin
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48048
+base-commit: 7ff2a87b8ef0448999129e79f87c6b15122a0244
