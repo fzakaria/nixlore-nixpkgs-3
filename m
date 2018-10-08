@@ -1,34 +1,31 @@
-From: "Vskilet" <Vskilet@users.noreply.github.com>
+From: "Victor SENE" <victor@sene.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/emby : use the dataDir option
-Date: Mon, 08 Oct 2018 12:13:40 +0000
-Message-ID: <48043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/emby : use the dataDir option
+Date: Mon, 08 Oct 2018 12:13:41 +0000
+Message-ID: <48043.patch.7d43e2a86144@nixpkgs.nixlore.dev>
+In-Reply-To: <48043@nixpkgs.nixlore.dev>
+References: <48043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48043/commits/7d43e2a86144d1834019e4917aad60a35d1e68ca
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-After a big failed in #47910, I re-suggest this shift to use the dataDir option for emby.
-Sorry for this.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/emby.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48043
-base-commit: e6a33e7697e1bebc9a4d76226f6f635cd370ecdd
+diff --git a/nixos/modules/services/misc/emby.nix b/nixos/modules/services/misc/emby.nix
+index 151edd0e761a..0ad4a3f7376f 100644
+--- a/nixos/modules/services/misc/emby.nix
++++ b/nixos/modules/services/misc/emby.nix
+@@ -55,7 +55,7 @@ in
+         User = cfg.user;
+         Group = cfg.group;
+         PermissionsStartOnly = "true";
+-        ExecStart = "${pkgs.emby}/bin/emby";
++        ExecStart = "${pkgs.emby}/bin/emby -programdata ${cfg.dataDir}";
+         Restart = "on-failure";
+       };
+     };
