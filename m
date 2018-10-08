@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limesuite: 18.06.0->18.10.0
-Date: Mon, 08 Oct 2018 18:59:38 +0000
-Message-ID: <48067.c427944165@nixpkgs.nixlore.dev>
-In-Reply-To: <48067@nixpkgs.nixlore.dev>
-References: <48067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] v4l2loopback: 0.11 -> 0.12
+Date: Mon, 08 Oct 2018 19:00:47 +0000
+Message-ID: <48069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48067#issuecomment-427944165
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48069
+X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48067&attempt_id=f6468e77-dc4b-476d-8c16-2b1115d6715b)
+###### Motivation for this change
 
-Attempted: limesuite
+###### Things done
 
-Partial log (click to expand)
-```
-copying path '/nix/store/d28gw3la3xbbxigi6i6y1j44980vv39s-libXt-1.1.5-dev' from 'https://nix-cache.s3.amazonaws.com'...
-copying path '/nix/store/bkwjzxxhml9wb60626i0465rxdmbdvqc-libXft-2.3.2-dev' from 'https://nix-cache.s3.amazonaws.com'...
-copying path '/nix/store/9qb409zf17kr9kjlk440qwnw68a8zmqi-mesa-noglu-18.2.1-dev' from 'https://nix-cache.s3.amazonaws.com'...
-copying path '/nix/store/nvsvhwsfhgld8b61a9xkcwv79911anyj-xlibs-wrapper' from 'https://nix-cache.s3.amazonaws.com'...
-copying path '/nix/store/55yf5fbjsd2zbz2nfbkqhzwp30904l5d-libGL-1.0.0-dev' from 'https://nix-cache.s3.amazonaws.com'...
-copying path '/nix/store/4w1fva01r7295085h2ba6wglvdpg5kyf-glu-9.0.0-dev' from 'https://nix-cache.s3.amazonaws.com'...
-copying path '/nix/store/x464qfk6ppyrjk99m0sfbpg65vxiwfzb-libGLU-combined' from 'https://nix-cache.s3.amazonaws.com'...
-copying path '/nix/store/zsla5hf2wp3gdh37sgjz58jhh9amw8gj-fltk-1.3.4' from 'https://nix-cache.s3.amazonaws.com'...
-cannot build derivation '/nix/store/6bgr5br3fzf44shz33aq1j6wjwihgw9j-limesuite-18.10.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/6bgr5br3fzf44shz33aq1j6wjwihgw9j-limesuite-18.10.0.drv' failed
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - N/A macOS
+   - N/A other Linux distributions
+- N/A Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- N/A Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- N/A Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48069
+base-commit: 3d188ee320333983a9ca2c4f4a1482277c25ef26
