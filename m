@@ -1,47 +1,31 @@
-From: "mikesperber" <mikesperber@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wxmac fails to build due to missing CF functions
-Date: Mon, 08 Oct 2018 18:28:19 +0000
-Message-ID: <48065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrow-cpp: 0.10.0 -> 0.11.0
+Date: Mon, 08 Oct 2018 18:33:15 +0000
+Message-ID: <48059.c427936316@nixpkgs.nixlore.dev>
+In-Reply-To: <48059@nixpkgs.nixlore.dev>
+References: <48059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48065
-X-GitHub-Login: mikesperber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48059#issuecomment-427936316
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48059&attempt_id=e135c8e5-f083-416d-a310-bdbc80005911)
 
-The current wxmac port fails to build.
+Attempted: arrow-cpp, python2Packages.pyarrow, python3Packages.pyarrow
 
-### Steps to reproduce
-
-Build wxmac from latest git.
-
+Partial log (click to expand)
 ```
-Undefined symbols for architecture x86_64:
-  "_CFURLCreateFromFSRef", referenced from:
-      wxMacFSRefToPath(FSRef const*, __CFString const*) in basedll_filefn.o
-  "_CFURLGetFSRef", referenced from:
-      wxMacPathToFSRef(wxString const&, FSRef*) in basedll_filefn.o
+    suites = [self.loadTestsFromName(name, module) for name in names]
+  File "/nix/store/rpyns4fjgvdwc2v81xjkyv6d0mz3q6ay-python3-3.6.6/lib/python3.6/unittest/loader.py", line 219, in <listcomp>
+    suites = [self.loadTestsFromName(name, module) for name in names]
+  File "/nix/store/rpyns4fjgvdwc2v81xjkyv6d0mz3q6ay-python3-3.6.6/lib/python3.6/unittest/loader.py", line 153, in loadTestsFromName
+    module = __import__(module_name)
+  File "/private/tmp/nix-build-python3.6-pyarrow-0.11.0.drv-0/apache-arrow-0.11.0/python/pyarrow/__init__.py", line 45, in <module>
+    import pyarrow.compat as compat
+AttributeError: module 'pyarrow' has no attribute 'compat'
+builder for '/nix/store/79iravzwimfnrjwc6za5fx8lvgrp6a6i-python3.6-pyarrow-0.11.0.drv' failed with exit code 1
+error: build of '/nix/store/3snx2bkxz7igjyvaj8b0i93z51dak1cg-python2.7-pyarrow-0.11.0.drv', '/nix/store/79iravzwimfnrjwc6za5fx8lvgrp6a6i-python3.6-pyarrow-0.11.0.drv' failed
 ```
-
-## Technical details
-
-wxWidgets uses some deprecated CoreFoundation functions, which are no longer there.
-
-Upstream version 3.0.4 still uses these functions.
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-darwin"`
- - host os: `Darwin 18.0.0, macOS 10.14`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.1.2`
- - channels(sperber): `"nixpkgs-16.03pre70724.d4bebcb"`
- - nixpkgs: `/afs/deinprogramm.de/home/sperber/build/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/48065
