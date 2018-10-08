@@ -1,38 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nheko: 0.6.1 -> 0.6.2
-Date: Mon, 08 Oct 2018 01:24:01 +0000
-Message-ID: <48027.patch.9a904b3a0880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nheko: 0.6.1 -> 0.6.2
+Date: Mon, 08 Oct 2018 01:36:39 +0000
+Message-ID: <48027.c427704481@nixpkgs.nixlore.dev>
 In-Reply-To: <48027@nixpkgs.nixlore.dev>
 References: <48027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48027/commits/9a904b3a0880e73eb351d3214d1a3f6d09c75600
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48027#issuecomment-427704481
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/nheko/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48027&attempt_id=acbba43d-1d49-4f9e-9c61-86b0f04bda6c)
 
-diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-index 810720baa7ca..0d34a0a43628 100644
---- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-@@ -20,13 +20,13 @@ let
- in
- stdenv.mkDerivation rec {
-   name = "nheko-${version}";
--  version = "0.6.1";
-+  version = "0.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "mujx";
-     repo = "nheko";
-     rev = "v${version}";
--    sha256 = "00jigca7kcqwm57qalz7ifz9p6v7p3pnamjvpkxjjix2rm9wmg2q";
-+    sha256 = "014k68mmw3ys7ldgj96kkr1i1lyv2nk89wndkqznsizcr3097fn5";
-   };
- 
-   # If, on Darwin, you encounter the error
+The following builds were skipped because they don't evaluate on x86_64-darwin: nheko
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
