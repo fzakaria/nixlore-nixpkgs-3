@@ -1,126 +1,34 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc: Actually fix partitioning instructions.
-Date: Mon, 08 Oct 2018 00:17:52 +0000
-Message-ID: <48025.patch.467bec34bb24@nixpkgs.nixlore.dev>
-In-Reply-To: <48025@nixpkgs.nixlore.dev>
-References: <48025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/fish: use 'escapeShellArg' for shell aliases
+Date: Mon, 08 Oct 2018 00:44:27 +0000
+Message-ID: <48026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48025/commits/467bec34bb24d59c1178247935d92ac3195bac78
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48026
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous tentative to the fix got the order mixed up a bit. This
-new fix has been re-verified to get them in the good order as per the
-instructions in the following chapters.
----
- nixos/doc/manual/installation/installing.xml | 54 ++++++++++----------
- 1 file changed, 27 insertions(+), 27 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
-index 2b68def95b70..8e94f946c5ee 100644
---- a/nixos/doc/manual/installation/installing.xml
-+++ b/nixos/doc/manual/installation/installing.xml
-@@ -115,10 +115,17 @@
-      </listitem>
-      <listitem>
-       <para>
--       Add a <emphasis>swap</emphasis> partition. The size required will vary
--       according to needs, here a 8GiB one is created. The space left in front
--       (512MiB) will be used by the boot partition.
--<screen language="commands"># parted /dev/sda -- mkpart primary linux-swap 512MiB 8.5GiB</screen>
-+       Add the <emphasis>root</emphasis> partition. This will fill the disk
-+       except for the end part, where the swap will live, and the space left in
-+       front (512MiB) which will be used by the boot partition.
-+<screen language="commands"># parted /dev/sda -- mkpart primary 512MiB -8GiB</screen>
-+      </para>
-+     </listitem>
-+     <listitem>
-+      <para>
-+       Next, add a <emphasis>swap</emphasis> partition. The size required will
-+       vary according to needs, here a 8GiB one is created.
-+<screen language="commands"># parted /dev/sda -- mkpart primary linux-swap -8GiB 100%</screen>
-        <note>
-         <para>
-          The swap partition size rules are no different than for other Linux
-@@ -127,20 +134,13 @@
-        </note>
-       </para>
-      </listitem>
--     <listitem>
--      <para>
--       Next, add the <emphasis>root</emphasis> partition. This will fill the
--       remainder ending part of the disk.
--<screen language="commands"># parted /dev/sda -- mkpart primary 8.5GiB -1MiB</screen>
--      </para>
--     </listitem>
-      <listitem>
-       <para>
-        Finally, the <emphasis>boot</emphasis> partition. NixOS by default uses
-        the ESP (EFI system partition) as its <emphasis>/boot</emphasis>
-        partition. It uses the initially reserved 512MiB at the start of the
-        disk.
--<screen language="commands"># parted /dev/sda -- mkpart ESP fat32 1M 512MiB
-+<screen language="commands"># parted /dev/sda -- mkpart ESP fat32 1MiB 512MiB
- # parted /dev/sda -- set 3 boot on</screen>
-       </para>
-      </listitem>
-@@ -177,9 +177,16 @@
-      </listitem>
-      <listitem>
-       <para>
--       Add a <emphasis>swap</emphasis> partition. The size required will vary
--       according to needs, here a 8GiB one is created.
--<screen language="commands"># parted /dev/sda -- mkpart primary linux-swap 1M 8GiB</screen>
-+       Add the <emphasis>root</emphasis> partition. This will fill the the disk
-+       except for the end part, where the swap will live.
-+<screen language="commands"># parted /dev/sda -- mkpart primary 1MiB -8GiB</screen>
-+      </para>
-+     </listitem>
-+     <listitem>
-+      <para>
-+       Finally, add a <emphasis>swap</emphasis> partition. The size required
-+       will vary according to needs, here a 8GiB one is created.
-+<screen language="commands"># parted /dev/sda -- mkpart primary linux-swap -8GiB 100%</screen>
-        <note>
-         <para>
-          The swap partition size rules are no different than for other Linux
-@@ -188,13 +195,6 @@
-        </note>
-       </para>
-      </listitem>
--     <listitem>
--      <para>
--       Finally, add the <emphasis>root</emphasis> partition. This will fill the
--       remainder of the disk.
--<screen language="commands"># parted /dev/sda -- mkpart primary 8GiB -1s</screen>
--      </para>
--     </listitem>
-     </orderedlist>
-    </para>
- 
-@@ -486,17 +486,17 @@ $ nix-env -i w3m</screen>
-    <title>Example partition schemes for NixOS on <filename>/dev/sda</filename> (MBR)</title>
- <screen language="commands">
- # parted /dev/sda -- mklabel msdos
--# parted /dev/sda -- mkpart primary linux-swap 1M 8GiB
--# parted /dev/sda -- mkpart primary 8GiB -1s</screen>
-+# parted /dev/sda -- mkpart primary 1MiB -8GiB
-+# parted /dev/sda -- mkpart primary linux-swap -8GiB 100%</screen>
-   </example>
- 
-   <example xml:id="ex-partition-scheme-UEFI">
-    <title>Example partition schemes for NixOS on <filename>/dev/sda</filename> (UEFI)</title>
- <screen language="commands">
- # parted /dev/sda -- mklabel gpt
--# parted /dev/sda -- mkpart primary linux-swap 512MiB 8.5GiB
--# parted /dev/sda -- mkpart primary 8.5GiB -1MiB
--# parted /dev/sda -- mkpart ESP fat32 1M 512MiB
-+# parted /dev/sda -- mkpart primary 512MiB -8GiB
-+# parted /dev/sda -- mkpart primary linux-swap -8GiB 100%
-+# parted /dev/sda -- mkpart ESP fat32 1MiB 512MiB
- # parted /dev/sda -- set 3 boot on</screen>
-   </example>
- 
+Follow #47471 and #47984.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48026
+base-commit: 641cb61ef78c63222a6543e54dd9edb476529044
