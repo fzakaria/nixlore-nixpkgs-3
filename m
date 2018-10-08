@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] codimd: update patch and fix test
-Date: Mon, 08 Oct 2018 21:11:51 +0000
-Message-ID: <48075.c427980675@nixpkgs.nixlore.dev>
-In-Reply-To: <48075@nixpkgs.nixlore.dev>
-References: <48075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Add licenses
+Date: Mon, 08 Oct 2018 21:12:30 +0000
+Message-ID: <48081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48075#issuecomment-427980675
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48081
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48075&attempt_id=8d16ca84-0986-453c-aabf-283ddeda8c62)
+###### Motivation for this change
+Another round for  https://github.com/NixOS/nixpkgs/issues/43716
+###### Things done
 
-Attempted: tests.codimd
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Partial log (click to expand)
-```
-codimdSqlite: running command: sync
-codimdSqlite: exit status 0
-2 out of 2 tests succeeded
-test script finished in 27.34s
-cleaning up
-killing codimdPostgres (pid 600)
-killing codimdSqlite (pid 612)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/k6j6ijvkvdjxx28c7axx59swv6557lvl-vm-test-run-codimd
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48081
+base-commit: c40ba6355e244ffc120eea12b440bed9c96fb6b4
