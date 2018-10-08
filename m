@@ -1,32 +1,31 @@
-From: "lassulus" <lassulus@lassul.us>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gnome3: don't autoenable gdm
-Date: Mon, 08 Oct 2018 21:06:42 +0000
-Message-ID: <48080.patch.5a752ad8797f@nixpkgs.nixlore.dev>
-In-Reply-To: <48080@nixpkgs.nixlore.dev>
-References: <48080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codimd: update patch and fix test
+Date: Mon, 08 Oct 2018 21:11:51 +0000
+Message-ID: <48075.c427980675@nixpkgs.nixlore.dev>
+In-Reply-To: <48075@nixpkgs.nixlore.dev>
+References: <48075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48080/commits/5a752ad8797f27e87490894a862b001560ab3c14
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48075#issuecomment-427980675
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to cause problems if people have other display-managers
-enabled
----
- nixos/modules/services/x11/desktop-managers/gnome3.nix | 1 -
- 1 file changed, 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48075&attempt_id=8d16ca84-0986-453c-aabf-283ddeda8c62)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index eb86f7b53bb6..0d5b860d4617 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-@@ -133,7 +133,6 @@ in {
- 
-     fonts.fonts = [ pkgs.dejavu_fonts pkgs.cantarell-fonts ];
- 
--    services.xserver.displayManager.gdm.enable = mkDefault true;
-     services.xserver.displayManager.extraSessionFilePackages = [ pkgs.gnome3.gnome-session ];
- 
-     services.xserver.displayManager.sessionCommands = ''
+Attempted: tests.codimd
+
+Partial log (click to expand)
+```
+codimdSqlite: running command: sync
+codimdSqlite: exit status 0
+2 out of 2 tests succeeded
+test script finished in 27.34s
+cleaning up
+killing codimdPostgres (pid 600)
+killing codimdSqlite (pid 612)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/k6j6ijvkvdjxx28c7axx59swv6557lvl-vm-test-run-codimd
+```
