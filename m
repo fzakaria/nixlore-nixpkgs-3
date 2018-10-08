@@ -1,37 +1,55 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] limesuite: 18.06.0->18.10.0
-Date: Mon, 08 Oct 2018 18:44:30 +0000
-Message-ID: <48067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] limesuite: 18.06.0->18.10.0
+Date: Mon, 08 Oct 2018 18:44:31 +0000
+Message-ID: <48067.patch.df63fd1627e2@nixpkgs.nixlore.dev>
+In-Reply-To: <48067@nixpkgs.nixlore.dev>
+References: <48067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48067/commits/df63fd1627e2906991a71e984a70990105acbaeb
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update and do some cleanup.
-
-###### Things done
-
-* update
-* remove example binaries from  output
-* enable parallel building
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/limesuite/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48067
-base-commit: 15aa8caf57c31b8d8c817dce13209f7d4378d1da
+diff --git a/pkgs/applications/misc/limesuite/default.nix b/pkgs/applications/misc/limesuite/default.nix
+index 070073ea3e2c..e1cdc4a0f863 100644
+--- a/pkgs/applications/misc/limesuite/default.nix
++++ b/pkgs/applications/misc/limesuite/default.nix
+@@ -4,7 +4,7 @@
+ } :
+ 
+ let
+-  version = "18.06.0";
++  version = "18.10.0";
+ 
+ in stdenv.mkDerivation {
+   name = "limesuite-${version}";
+@@ -13,9 +13,11 @@ in stdenv.mkDerivation {
+     owner = "myriadrf";
+     repo = "LimeSuite";
+     rev = "v${version}";
+-    sha256 = "0j6mxlvij2k6ib1d9jwzvilmqgm1h0q7wy9sf8a6bvidwlphvy25";
++    sha256 = "0nbyvcdwvfvln1wic9qwb7y221v3jv454gp5v6ms9112a41zj46h";
+   };
+ 
++  enableParallelBuilding = true;
++
+   nativeBuildInputs = [ cmake ];
+ 
+   buildInputs = [
+@@ -36,10 +38,6 @@ in stdenv.mkDerivation {
+ 
+     mkdir -p $out/share/limesuite
+     cp bin/Release/lms7suite_mcu/* $out/share/limesuite
+-
+-    cp bin/dualRXTX $out/bin
+-    cp bin/basicRX $out/bin
+-    cp bin/singleRX $out/bin
+   '';
+ 
+   meta = with stdenv.lib; {
