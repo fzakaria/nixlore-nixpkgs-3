@@ -1,32 +1,65 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Add licenses
-Date: Mon, 08 Oct 2018 21:12:30 +0000
-Message-ID: <48081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] dbus-sharp-[glib]: add license
+Date: Mon, 08 Oct 2018 21:12:31 +0000
+Message-ID: <48081.patch.e2407c1e057c@nixpkgs.nixlore.dev>
+In-Reply-To: <48081@nixpkgs.nixlore.dev>
+References: <48081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48081/commits/e2407c1e057c46c65db8ff71979292b7b1f4bb5e
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Another round for  https://github.com/NixOS/nixpkgs/issues/43716
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/dbus-sharp-glib/dbus-sharp-glib-1.0.nix            | 1 +
+ pkgs/development/libraries/dbus-sharp-glib/default.nix           | 1 +
+ pkgs/development/libraries/dbus-sharp/dbus-sharp-1.0.nix         | 1 +
+ pkgs/development/libraries/dbus-sharp/default.nix                | 1 +
+ 4 files changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48081
-base-commit: c40ba6355e244ffc120eea12b440bed9c96fb6b4
+diff --git a/pkgs/development/libraries/dbus-sharp-glib/dbus-sharp-glib-1.0.nix b/pkgs/development/libraries/dbus-sharp-glib/dbus-sharp-glib-1.0.nix
+index 208288bfca1d..0f897d97467f 100644
+--- a/pkgs/development/libraries/dbus-sharp-glib/dbus-sharp-glib-1.0.nix
++++ b/pkgs/development/libraries/dbus-sharp-glib/dbus-sharp-glib-1.0.nix
+@@ -20,5 +20,6 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "D-Bus for .NET: GLib integration module";
+     platforms = platforms.linux;
++    license = licenses.mit;
+   };
+ }
+diff --git a/pkgs/development/libraries/dbus-sharp-glib/default.nix b/pkgs/development/libraries/dbus-sharp-glib/default.nix
+index ef1ddd9bfff5..cd020317f4c2 100644
+--- a/pkgs/development/libraries/dbus-sharp-glib/default.nix
++++ b/pkgs/development/libraries/dbus-sharp-glib/default.nix
+@@ -20,5 +20,6 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "D-Bus for .NET: GLib integration module";
+     platforms = platforms.linux;
++    license = licenses.mit;
+   };
+ }
+diff --git a/pkgs/development/libraries/dbus-sharp/dbus-sharp-1.0.nix b/pkgs/development/libraries/dbus-sharp/dbus-sharp-1.0.nix
+index 013913e52972..18ea3ad3ecb7 100644
+--- a/pkgs/development/libraries/dbus-sharp/dbus-sharp-1.0.nix
++++ b/pkgs/development/libraries/dbus-sharp/dbus-sharp-1.0.nix
+@@ -20,5 +20,6 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "D-Bus for .NET";
+     platforms = platforms.linux;
++    license = licenses.mit;
+   };
+ }
+diff --git a/pkgs/development/libraries/dbus-sharp/default.nix b/pkgs/development/libraries/dbus-sharp/default.nix
+index 855dd9f3832e..2704ef2de9fd 100644
+--- a/pkgs/development/libraries/dbus-sharp/default.nix
++++ b/pkgs/development/libraries/dbus-sharp/default.nix
+@@ -23,5 +23,6 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "D-Bus for .NET";
+     platforms = platforms.linux;
++    license = licenses.mit;
+   };
+ }
