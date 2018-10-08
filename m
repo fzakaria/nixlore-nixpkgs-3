@@ -1,16 +1,15 @@
-From: "brainrake" <brainrake@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [WebkitGTK/NVIDIA] Epiphany sometimes doesn't display websites
-Date: Sat, 06 Oct 2018 02:02:53 +0000
-Message-ID: <32580.c427537835@nixpkgs.nixlore.dev>
-In-Reply-To: <32580@nixpkgs.nixlore.dev>
-References: <32580@nixpkgs.nixlore.dev>
+Subject: Re: networkmanagerapplet doesn't find icons as user package
+Date: Mon, 08 Oct 2018 02:06:54 +0000
+Message-ID: <32730.c427706797@nixpkgs.nixlore.dev>
+In-Reply-To: <32730@nixpkgs.nixlore.dev>
+References: <32730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32580#issuecomment-427537835
-X-GitHub-Login: brainrake
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32730#issuecomment-427706797
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see what you mean, thanks. I meant there is an upstream issue for the bug (making this a duplicate), and there is a workaround.
-Can we improve the situation by setting `WEBKIT_DISABLE_COMPOSITING_MODE=1` in the affected packages, when running on nvidia, until it's fixed upstream? I'd be happy to prepare a PR.
+I had this problem also, but `nm-applet` issued warnings about missing hicolor icons when run from a terminal, and installing `hicolor-icon-theme` fixed it.
