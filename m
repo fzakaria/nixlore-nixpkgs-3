@@ -1,15 +1,31 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] arrow-cpp: 0.10.0 -> 0.11.0
-Date: Mon, 08 Oct 2018 16:35:59 +0000
-Message-ID: <48059.c427900480@nixpkgs.nixlore.dev>
+Date: Mon, 08 Oct 2018 16:36:05 +0000
+Message-ID: <48059.c427900511@nixpkgs.nixlore.dev>
 In-Reply-To: <48059@nixpkgs.nixlore.dev>
 References: <48059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48059#issuecomment-427900480
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48059#issuecomment-427900511
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build arrow-cpp python2Packages.pyarrow python3Packages.pyarrow
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48059&attempt_id=243e8590-82a8-481a-8790-a4006bb06df8)
+
+Attempted: arrow-cpp, python2Packages.pyarrow, python3Packages.pyarrow
+
+Partial log (click to expand)
+```
+    suites = [self.loadTestsFromName(name, module) for name in names]
+  File "/nix/store/rpyns4fjgvdwc2v81xjkyv6d0mz3q6ay-python3-3.6.6/lib/python3.6/unittest/loader.py", line 219, in <listcomp>
+    suites = [self.loadTestsFromName(name, module) for name in names]
+  File "/nix/store/rpyns4fjgvdwc2v81xjkyv6d0mz3q6ay-python3-3.6.6/lib/python3.6/unittest/loader.py", line 153, in loadTestsFromName
+    module = __import__(module_name)
+  File "/private/tmp/nix-build-python3.6-pyarrow-0.11.0.drv-0/apache-arrow-0.11.0/python/pyarrow/__init__.py", line 45, in <module>
+    import pyarrow.compat as compat
+AttributeError: module 'pyarrow' has no attribute 'compat'
+builder for '/nix/store/74w0wn1qh4axdjwxdx5knvr850xm2fwg-python3.6-pyarrow-0.11.0.drv' failed with exit code 1
+error: build of '/nix/store/74w0wn1qh4axdjwxdx5knvr850xm2fwg-python3.6-pyarrow-0.11.0.drv', '/nix/store/jc54siy2qkw185xbq5s4dka22aj3bkd1-python2.7-pyarrow-0.11.0.drv' failed
+```
