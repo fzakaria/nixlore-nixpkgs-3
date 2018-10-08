@@ -1,27 +1,33 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Vskilet" <Vskilet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: Actually fix partitioning instructions.
-Date: Mon, 08 Oct 2018 14:38:14 +0000
-Message-ID: <48025.rc223387679@nixpkgs.nixlore.dev>
-In-Reply-To: <48025.patch.467bec34bb24@nixpkgs.nixlore.dev>
-References: <48025@nixpkgs.nixlore.dev> <48025.patch.467bec34bb24@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/roundcube: add roundcube module
+Date: Mon, 08 Oct 2018 14:39:16 +0000
+Message-ID: <48049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48025#discussion_r223387679
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48049
+X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
-> @@ -115,10 +115,17 @@
-> [...]
-> +<screen language="commands"># parted /dev/sda -- mkpart primary 512MiB -8GiB</screen>
-> +      </para>
-> +     </listitem>
-> +     <listitem>
-> +      <para>
-> +       Next, add a <emphasis>swap</emphasis> partition. The size required will
-> +       vary according to needs, here a 8GiB one is created.
-> +<screen language="commands"># parted /dev/sda -- mkpart primary linux-swap -8GiB -1MiB</screen>
+###### Motivation for this change
+After failing me on my local repo, I suggest this module for roundcube, and I closed the #47655. I try to take in account @globin remarks.
 
-Instead of -1 we could use 100%
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48049
+base-commit: 82c7dea54a114a20b4401df42a6e1a1e1f3f34b7
