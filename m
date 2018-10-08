@@ -1,24 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v4l2loopback: 0.11 -> 0.12
-Date: Mon, 08 Oct 2018 19:44:39 +0000
-Message-ID: <48069.c427956554@nixpkgs.nixlore.dev>
-In-Reply-To: <48069@nixpkgs.nixlore.dev>
-References: <48069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limesuite: 18.06.0->18.10.0
+Date: Mon, 08 Oct 2018 19:44:55 +0000
+Message-ID: <48067.rc223477246@nixpkgs.nixlore.dev>
+In-Reply-To: <48067.patch.df63fd1627e2@nixpkgs.nixlore.dev>
+References: <48067@nixpkgs.nixlore.dev> <48067.patch.df63fd1627e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48069#issuecomment-427956554
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48067#discussion_r223477246
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48069&attempt_id=1b8b1123-2e4a-42b0-80ef-f61064045585)
+> diff --git a/pkgs/applications/misc/limesuite/default.nix b/pkgs/applications/misc/limesuite/default.nix
+> @@ -36,10 +38,6 @@ in stdenv.mkDerivation {
+>  
+>      mkdir -p $out/share/limesuite
+>      cp bin/Release/lms7suite_mcu/* $out/share/limesuite
+> -
+> -    cp bin/dualRXTX $out/bin
+> -    cp bin/basicRX $out/bin
+> -    cp bin/singleRX $out/bin
 
-The following builds were skipped because they don't evaluate on x86_64-linux: v4l2loopback
-
-Partial log (click to expand)
-```
-Cannot nix-instantiate `v4l2loopback' because:
-error: attribute 'v4l2loopback' in selection path 'v4l2loopback' not found
-
-```
+Why did you remove these?
