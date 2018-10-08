@@ -1,17 +1,17 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] abi-compliance-checker: init at 2.3
-Date: Sun, 07 Oct 2018 21:46:05 +0000
-Message-ID: <47408.r162306028@nixpkgs.nixlore.dev>
-In-Reply-To: <47408@nixpkgs.nixlore.dev>
-References: <47408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Updating plan9port
+Date: Mon, 08 Oct 2018 01:48:42 +0000
+Message-ID: <47067.c427705411@nixpkgs.nixlore.dev>
+In-Reply-To: <47067@nixpkgs.nixlore.dev>
+References: <47067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47408#pullrequestreview-162306028
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47067#issuecomment-427705411
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@GrahamcOfBorg build plan9port
 
-Reviewed-by: jb55 <jb55@users.noreply.github.com>
+I want to see the CI output for darwin.
