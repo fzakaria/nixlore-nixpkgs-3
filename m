@@ -1,36 +1,34 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] farstream: add license
-Date: Mon, 08 Oct 2018 21:12:34 +0000
-Message-ID: <48081.patch.abbc68a7560a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] libungif: add license + description
+Date: Mon, 08 Oct 2018 21:12:35 +0000
+Message-ID: <48081.patch.b04da30d6554@nixpkgs.nixlore.dev>
 In-Reply-To: <48081@nixpkgs.nixlore.dev>
 References: <48081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48081/commits/abbc68a7560a085637e68cc26b7bee1594457d55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48081/commits/b04da30d6554063e3483c45b2728dc86fd1935e5
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/farstream/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/giflib/libungif.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/farstream/default.nix b/pkgs/development/libraries/farstream/default.nix
-index 020d04542864..924fb52b0900 100644
---- a/pkgs/development/libraries/farstream/default.nix
-+++ b/pkgs/development/libraries/farstream/default.nix
-@@ -24,10 +24,10 @@ in stdenv.mkDerivation rec {
-     gst-plugins-good gst-plugins-bad gst-libav
-   ];
+diff --git a/pkgs/development/libraries/giflib/libungif.nix b/pkgs/development/libraries/giflib/libungif.nix
+index 357ca751ccf1..6336d30aebad 100644
+--- a/pkgs/development/libraries/giflib/libungif.nix
++++ b/pkgs/development/libraries/giflib/libungif.nix
+@@ -9,7 +9,9 @@ stdenv.mkDerivation {
+ 
+   hardeningDisable = [ "format" ];
  
 -  meta = {
+-    platforms = stdenv.lib.platforms.unix;
 +  meta = with stdenv.lib; {
-     homepage = https://www.freedesktop.org/wiki/Software/Farstream;
-     description = "Audio/Video Communications Framework formely known as farsight";
--    maintainers = [ ];
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = platforms.linux;
-+    license = licenses.lgpl21;
++    description = "Library and utilities for processing GIFs";
++    platforms = platforms.unix;
++    license = licenses.mit;
    };
  }
