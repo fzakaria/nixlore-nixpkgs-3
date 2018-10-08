@@ -1,36 +1,17 @@
-From: "sjau" <github.com@sjau.ch>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Flexget: 2.14.21 -> 2.15.1
-Date: Mon, 08 Oct 2018 07:21:31 +0000
-Message-ID: <48035.patch.43c603bf0a13@nixpkgs.nixlore.dev>
-In-Reply-To: <48035@nixpkgs.nixlore.dev>
-References: <48035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] konqueror: init at 18.08
+Date: Mon, 08 Oct 2018 07:58:42 +0000
+Message-ID: <48033.c427748963@nixpkgs.nixlore.dev>
+In-Reply-To: <48033@nixpkgs.nixlore.dev>
+References: <48033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48035/commits/43c603bf0a13833114dbfab7ddebd867add84ac5
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48033#issuecomment-427748963
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/flexget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Seems to be packaged here: https://github.com/NixOS/nixpkgs/blob/14f57b1e64d4a91d4acf147bec1c4b94606408a9/pkgs/applications/kde/srcs.nix#L1013
 
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index 70639e364c3e..d10043751599 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -36,11 +36,11 @@ with python'.pkgs;
- 
- buildPythonApplication rec {
-   pname = "FlexGet";
--  version = "2.14.21";
-+  version = "2.15.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "08z0pf1g5xp3760da48v9h9hja2j8cgrwkgim156drk259bf5vm2";
-+    sha256 = "0c0qyafm01j94m9vky6x4k6j6g3nygzhgm79fb25brc2fyydkm3c";
-   };
- 
-   postPatch = ''
+Edit: never mind, I was wrong :)
