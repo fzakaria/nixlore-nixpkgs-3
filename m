@@ -1,29 +1,19 @@
-From: "mkaito" <mkaito@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] plex: use buildFHSUserEnv
-Date: Thu, 04 Oct 2018 16:22:04 +0000
-Message-ID: <38767.c427081801@nixpkgs.nixlore.dev>
+Date: Mon, 08 Oct 2018 04:57:59 +0000
+Message-ID: <38767.c427722074@nixpkgs.nixlore.dev>
 In-Reply-To: <38767@nixpkgs.nixlore.dev>
 References: <38767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38767#issuecomment-427081801
-X-GitHub-Login: mkaito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38767#issuecomment-427722074
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, not that I'm aware of. Upgrade should be fine. We're concerned mostly about avoiding people losing data when updating their systems.
+I've just been flipping back and forth between `channels/nixos-unstable` and [`colemickens/nixpkgs@plex`](https://github.com/colemickens/nixpkgs/tree/plex)  and Plex doesn't seem to miss a beat. I reloaded Firefox once but otherwise it just all seemed to work fine.
 
-El 4 de octubre de 2018 0:25:09 GMT+01:00, Cole Mickens <notifications@github.com> escribió:
->Are we concerned about downgrading as well? I didn't have to
->reconfigure when using this PR, so upgrading doesn't seem to damage the
->library. I can drop this and reconfirm locally, I just want to make
->sure we don't also need to worry about downgrade.
->
->--
->You are receiving this because you were mentioned.
->Reply to this email directly or view it on GitHub:
->https://github.com/NixOS/nixpkgs/pull/38767#issuecomment-426835860
+Note, I can't speak to every permutation. I've been running this module for a while. It's possible that a big version jump for older users might have different behaviors. But as far as I can tell, and from what I remember when I started using this PR... it's fine.
 
---
-Enviado desde mi dispositivo Android con K-9 Mail. Por favor, disculpa mi brevedad.
+I confirmed by checking `systemctl cat plex` when flipping back and forth to ensure it was a different systemd unit (hence with and without the module rewrite).
