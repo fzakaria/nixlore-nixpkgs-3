@@ -1,22 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-cpp: 0.10.0 -> 0.11.0
+Subject: [PATCH 0/1] limesuite: 18.06.0->18.10.0
 Date: Mon, 08 Oct 2018 18:44:30 +0000
-Message-ID: <48059.c427939856@nixpkgs.nixlore.dev>
-In-Reply-To: <48059@nixpkgs.nixlore.dev>
-References: <48059@nixpkgs.nixlore.dev>
+Message-ID: <48067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48059#issuecomment-427939856
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48067
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48059&attempt_id=c144cacb-f3ac-4175-84c5-c41d50d231a1)
+###### Motivation for this change
+Update and do some cleanup.
 
-Attempted: arrow-cpp
+###### Things done
 
-Partial log (click to expand)
-```
-/nix/store/z9wx4ndc0aza98j54k7hxhynwmjs84if-arrow-cpp-0.11.0
-```
+* update
+* remove example binaries from  output
+* enable parallel building
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48067
+base-commit: 15aa8caf57c31b8d8c817dce13209f7d4378d1da
