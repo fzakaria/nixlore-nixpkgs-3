@@ -1,55 +1,22 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "hugues31" <hugues31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] limesuite: 18.06.0->18.10.0
-Date: Mon, 08 Oct 2018 18:44:31 +0000
-Message-ID: <48067.patch.df63fd1627e2@nixpkgs.nixlore.dev>
-In-Reply-To: <48067@nixpkgs.nixlore.dev>
-References: <48067@nixpkgs.nixlore.dev>
+Subject: Update Qt Creator from 4.6.2 to 4.7.1
+Date: Mon, 08 Oct 2018 18:47:06 +0000
+Message-ID: <48068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48067/commits/df63fd1627e2906991a71e984a70990105acbaeb
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48068
+X-GitHub-Login: hugues31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/limesuite/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+## Issue description
+Hello,
+In the repository of NixOS, I found the Qt Creator in version 4.6.2. However I'd like to install the latest stable version (4.7.1). What are my options to install the latest Qt Creator (and Qt libs also...) please ?
 
-diff --git a/pkgs/applications/misc/limesuite/default.nix b/pkgs/applications/misc/limesuite/default.nix
-index 070073ea3e2c..e1cdc4a0f863 100644
---- a/pkgs/applications/misc/limesuite/default.nix
-+++ b/pkgs/applications/misc/limesuite/default.nix
-@@ -4,7 +4,7 @@
- } :
- 
- let
--  version = "18.06.0";
-+  version = "18.10.0";
- 
- in stdenv.mkDerivation {
-   name = "limesuite-${version}";
-@@ -13,9 +13,11 @@ in stdenv.mkDerivation {
-     owner = "myriadrf";
-     repo = "LimeSuite";
-     rev = "v${version}";
--    sha256 = "0j6mxlvij2k6ib1d9jwzvilmqgm1h0q7wy9sf8a6bvidwlphvy25";
-+    sha256 = "0nbyvcdwvfvln1wic9qwb7y221v3jv454gp5v6ms9112a41zj46h";
-   };
- 
-+  enableParallelBuilding = true;
-+
-   nativeBuildInputs = [ cmake ];
- 
-   buildInputs = [
-@@ -36,10 +38,6 @@ in stdenv.mkDerivation {
- 
-     mkdir -p $out/share/limesuite
-     cp bin/Release/lms7suite_mcu/* $out/share/limesuite
--
--    cp bin/dualRXTX $out/bin
--    cp bin/basicRX $out/bin
--    cp bin/singleRX $out/bin
-   '';
- 
-   meta = with stdenv.lib; {
+I am new to NixOS but I heard that I can change this file : https://github.com/NixOS/nixpkgs/blob/617607e0437ff0ad34687498746e8970aae6d9bc/pkgs/development/tools/qtcreator/default.nix and set the number version here (and change the SHA256 obviously). Is it all ? How can I test this change locally before sending a pull request ?
+
+Thanks in advance :)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48068
