@@ -1,32 +1,38 @@
-From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
+From: "Ryan Trinkle" <ryan.trinkle@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] v4l2loopback: 0.11 -> 0.12
-Date: Mon, 08 Oct 2018 19:00:47 +0000
-Message-ID: <48069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] v42lloopback: 0.11 -> 0.12
+Date: Mon, 08 Oct 2018 19:00:48 +0000
+Message-ID: <48069.patch.3ae9bf6d0e71@nixpkgs.nixlore.dev>
+In-Reply-To: <48069@nixpkgs.nixlore.dev>
+References: <48069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48069/commits/3ae9bf6d0e715be438a2f321784c55cd858d5af0
 X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - N/A macOS
-   - N/A other Linux distributions
-- N/A Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- N/A Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- N/A Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/v4l2loopback/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48069
-base-commit: 3d188ee320333983a9ca2c4f4a1482277c25ef26
+diff --git a/pkgs/os-specific/linux/v4l2loopback/default.nix b/pkgs/os-specific/linux/v4l2loopback/default.nix
+index 3db2814a0878..2e22b99a95f3 100644
+--- a/pkgs/os-specific/linux/v4l2loopback/default.nix
++++ b/pkgs/os-specific/linux/v4l2loopback/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "v4l2loopback-${version}-${kernel.version}";
+-  version = "0.11.0";
++  version = "0.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "umlaeute";
+     repo = "v4l2loopback";
+     rev = "v${version}";
+-    sha256 = "1wb5qmy13w8rl4279bwp69s4sb1x5hk5d2n563p1yk8yi567p2az";
++    sha256 = "1rf8dvabksxb2sj14j32h7n7pw7byqfnpqs4m4afj3398y9y23c4";
+   };
+ 
+   hardeningDisable = [ "format" "pic" ];
