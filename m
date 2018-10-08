@@ -1,37 +1,40 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "fooblahblah" <fooblahblah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnuplot: 5.2.4 -> 5.2.5
-Date: Mon, 08 Oct 2018 15:39:57 +0000
-Message-ID: <48056.patch.ee56a8bba523@nixpkgs.nixlore.dev>
-In-Reply-To: <48056@nixpkgs.nixlore.dev>
-References: <48056@nixpkgs.nixlore.dev>
+Subject: Slack 3.2.1 fails with "error while loading shared libraries: libgtk-x11-2.0.so.0: cannot open shared object file: No such file or directory"
+Date: Mon, 08 Oct 2018 15:43:50 +0000
+Message-ID: <48057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48056/commits/ee56a8bba52366a3f3572eeba3e7dc2e2242fe6e
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48057
+X-GitHub-Login: fooblahblah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://www.gnuplot.info/ReleaseNotes_5_2_5.html
----
- pkgs/tools/graphics/gnuplot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
+I upgraded to NixOS 18.09 and have slack defined as a package. It's upgraded to 3.2.1, but fails with the error:
+`/nix/store/vk69f66qzl6m3vjd9x977rr4267zymk1-slack-3.2.1/lib/slack/slack: error while loading shared libraries: libgtk-x11-2.0.so.0: cannot open shared object file: No such file or directory`
 
-diff --git a/pkgs/tools/graphics/gnuplot/default.nix b/pkgs/tools/graphics/gnuplot/default.nix
-index f2be9fafc605..8de7ca3262cf 100644
---- a/pkgs/tools/graphics/gnuplot/default.nix
-+++ b/pkgs/tools/graphics/gnuplot/default.nix
-@@ -19,11 +19,11 @@ let
-   withX = libX11 != null && !aquaterm && !stdenv.isDarwin;
- in
- stdenv.mkDerivation rec {
--  name = "gnuplot-5.2.4";
-+  name = "gnuplot-5.2.5";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/gnuplot/${name}.tar.gz";
--    sha256 = "1jvh8xmd2cvrhlsg88kxwh55wkwx31sg50v1n59slfippl0g058m";
-+    sha256 = "1ajw8xcb1kg2vy8n3rhrz71knjr2yivfavv9lqqzvp1dwv6b5783";
-   };
- 
-   nativeBuildInputs = [ makeWrapper pkgconfig texinfo ] ++ lib.optional withQt qttools;
+### Steps to reproduce
+1. Install slack via configuration.nix.
+1. Run slack
+
+## Technical details
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+```
+nix-shell -p nix-info --run "nix-info -m"
+these paths will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/qw3x8gfjpllamb3g39z8739ljjvzqgbx-nix-info
+copying path '/nix/store/qw3x8gfjpllamb3g39z8739ljjvzqgbx-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.18.12, NixOS, 18.09.797.617607e0437 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.1`
+ - channels(root): `"nixos-18.09"`
+ - channels(jsimpson): `"nixos-19.03pre153673.a70d3bab72d"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/jsimpson/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48057
