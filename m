@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eteroj.lv2: init at 0.4.0
-Date: Mon, 08 Oct 2018 19:41:11 +0000
-Message-ID: <47890.c427955536@nixpkgs.nixlore.dev>
-In-Reply-To: <47890@nixpkgs.nixlore.dev>
-References: <47890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] midisheetmusic: init at 2.6
+Date: Mon, 08 Oct 2018 19:41:17 +0000
+Message-ID: <47978.c427955572@nixpkgs.nixlore.dev>
+In-Reply-To: <47978@nixpkgs.nixlore.dev>
+References: <47978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47890#issuecomment-427955536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47978#issuecomment-427955572
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47890&attempt_id=a41d6a71-b297-4bb8-81b9-c0534ed7557b)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47978&attempt_id=76e0bcfe-4e90-4c6e-9d19-ee2eb9acab48)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: eteroj.lv2
+The following builds were skipped because they don't evaluate on x86_64-darwin: midisheetmusic
 
 Partial log (click to expand)
 ```
