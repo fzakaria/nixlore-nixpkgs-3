@@ -1,23 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapidcheck: init at unstable-2018-09-27
-Date: Mon, 08 Oct 2018 17:43:33 +0000
-Message-ID: <48048.rc223445813@nixpkgs.nixlore.dev>
-In-Reply-To: <48048.patch.de2f79467d20@nixpkgs.nixlore.dev>
-References: <48048@nixpkgs.nixlore.dev> <48048.patch.de2f79467d20@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: extend documentation on nginx
+Date: Mon, 08 Oct 2018 17:44:47 +0000
+Message-ID: <48041.rc223446138@nixpkgs.nixlore.dev>
+In-Reply-To: <48041.patch.32a0686d23ac@nixpkgs.nixlore.dev>
+References: <48041@nixpkgs.nixlore.dev> <48041.patch.32a0686d23ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48048#discussion_r223445813
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48041#discussion_r223446138
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rapidcheck/default.nix b/pkgs/development/libraries/rapidcheck/default.nix
-> @@ -0,0 +1,27 @@
-> +{ stdenv, cmake, fetchFromGitHub }:
-> +
-> +stdenv.mkDerivation rec{
-> +  name = "rapidcheck-${version}";
-> +  version = "git-20180927";
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -70,7 +70,15 @@ in {
+> [...]
+> -    nginx.enable = mkEnableOption "nginx vhost management";
+> +    nginx.enable = mkOption {
+> +      type = types.bool;
+> +      default = false;
+> +      description = ''
+> +        Enable nginx vhost management.
+> +        Further nginx configuration can be done by adapting <literal>nginx.virtualHosts.&lt;name&gt;</literal>.
+> +        See <link xlink:href="https://nixos.org/nixos/options.html#nginx.virtualhosts.%3Cname%3E"/> for further information.
 
-On package naming [the manual](https://nixos.org/nixpkgs/manual/#sec-package-naming) would rather suggest **rapidcheck-unstable-2018-09-27**
+@grahamc do you know how one can link to local manual options instead?
