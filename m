@@ -1,17 +1,31 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] build GTK icon caches for some packages
-Date: Mon, 08 Oct 2018 19:30:42 +0000
-Message-ID: <47690.c427952583@nixpkgs.nixlore.dev>
-In-Reply-To: <47690@nixpkgs.nixlore.dev>
-References: <47690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opensm: 3.3.20 -> 3.3.21
+Date: Mon, 08 Oct 2018 19:32:55 +0000
+Message-ID: <47732.c427953213@nixpkgs.nixlore.dev>
+In-Reply-To: <47732@nixpkgs.nixlore.dev>
+References: <47732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47690#issuecomment-427952583
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47732#issuecomment-427953213
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently for most icon theme packages the icon cache is created when the package is built. The exception is the `hicolor` icon theme, whose cache is built by `nixpkgs/nixos/modules/config/system-path.nix`. Some icon themes though  are missing a cache. The goal of this PR is to provide the cache for some of them.
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47732&attempt_id=4eb74b9c-afbd-431b-9a59-050a4f8b7fc9)
 
-As far as I know no other infra-structure is currently provided to build icon caches.
+The following builds were skipped because they don't evaluate on aarch64-linux: opensm
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
