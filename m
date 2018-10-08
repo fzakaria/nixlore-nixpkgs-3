@@ -1,178 +1,18 @@
-From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/anbox: init module
-Date: Mon, 08 Oct 2018 10:17:29 +0000
-Message-ID: <48040.patch.fbaf35745504@nixpkgs.nixlore.dev>
-In-Reply-To: <48040@nixpkgs.nixlore.dev>
-References: <48040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] howl: init at 0.5.3
+Date: Mon, 08 Oct 2018 10:25:46 +0000
+Message-ID: <47979.c427785500@nixpkgs.nixlore.dev>
+In-Reply-To: <47979@nixpkgs.nixlore.dev>
+References: <47979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48040/commits/fbaf3574550440a140db19a9a336ba2270012de0
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47979#issuecomment-427785500
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Luke Adams <luke.adams@belljar.io>
-Co-authored-by: Volth <volth@webmaster.ms>
-Co-authored-by: Jörg Thalheim <Mic92@users.noreply.github.com>
----
- nixos/modules/module-list.nix          |   1 +
- nixos/modules/virtualisation/anbox.nix | 137 +++++++++++++++++++++++++
- 2 files changed, 138 insertions(+)
- create mode 100644 nixos/modules/virtualisation/anbox.nix
+Thank you for your review!
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 37e90232da2a..9a80facb9abe 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -828,6 +828,7 @@
-   ./tasks/trackpoint.nix
-   ./tasks/powertop.nix
-   ./testing/service-runner.nix
-+  ./virtualisation/anbox.nix
-   ./virtualisation/container-config.nix
-   ./virtualisation/containers.nix
-   ./virtualisation/docker.nix
-diff --git a/nixos/modules/virtualisation/anbox.nix b/nixos/modules/virtualisation/anbox.nix
-new file mode 100644
-index 000000000000..ee056f0f1a4f
---- /dev/null
-+++ b/nixos/modules/virtualisation/anbox.nix
-@@ -0,0 +1,137 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+
-+  cfg = config.virtualisation.anbox;
-+  kernelPackages = config.boot.kernelPackages;
-+  addrOpts = v: addr: pref: name: {
-+    address = mkOption {
-+      default = addr;
-+      type = types.str;
-+      description = ''
-+        IPv${toString v} ${name} address.
-+      '';
-+    };
-+
-+    prefixLength = mkOption {
-+      default = pref;
-+      type = types.addCheck types.int (n: n >= 0 && n <= (if v == 4 then 32 else 128));
-+      description = ''
-+        Subnet mask of the ${name} address, specified as the number of
-+        bits in the prefix (<literal>${if v == 4 then "24" else "64"}</literal>).
-+      '';
-+    };
-+  };
-+
-+in
-+
-+{
-+
-+  options.virtualisation.anbox = {
-+
-+    enable = mkEnableOption "Anbox";
-+
-+    image = mkOption {
-+      default = pkgs.anbox.image;
-+      example = literalExample "pkgs.anbox.image";
-+      type = types.package;
-+      description = ''
-+        Base android image for Anbox.
-+      '';
-+    };
-+
-+    extraInit = mkOption {
-+      type = types.lines;
-+      default = "";
-+      description = ''
-+        Extra shell commands to be run inside the container image during init.
-+      '';
-+    };
-+
-+    ipv4 = {
-+      container = addrOpts 4 "192.168.250.2" 24 "Container";
-+      gateway = addrOpts 4 "192.168.250.1" 24 "Host";
-+
-+      dns = mkOption {
-+        default = "1.1.1.1";
-+        type = types.string;
-+        description = ''
-+          Container DNS server.
-+        '';
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+
-+    assertions = singleton {
-+      assertion = versionAtLeast (getVersion config.boot.kernelPackages.kernel) "4.18";
-+      message = "Anbox needs user namespace support to work properly";
-+    };
-+
-+    environment.systemPackages = with pkgs; [ anbox ];
-+
-+    boot.kernelModules = [ "ashmem_linux" "binder_linux" ];
-+    boot.extraModulePackages = [ kernelPackages.anbox ];
-+
-+    services.udev.extraRules = ''
-+      KERNEL=="ashmem", NAME="%k", MODE="0666"
-+      KERNEL=="binder*", NAME="%k", MODE="0666"
-+    '';
-+
-+    virtualisation.lxc.enable = true;
-+    networking.bridges.anbox0.interfaces = [];
-+    networking.interfaces.anbox0.ipv4.addresses = [ cfg.ipv4.gateway ];
-+
-+    systemd.services.anbox-container-manager = let
-+      anboxloc = "/var/lib/anbox";
-+    in {
-+      description = "Anbox Container Management Daemon";
-+
-+      environment.XDG_RUNTIME_DIR="${anboxloc}";
-+
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "systemd-udev-settle.service" ];
-+      preStart = let
-+        initsh = let
-+          ip = cfg.ipv4.container.address;
-+          gw = cfg.ipv4.gateway.address;
-+          dns = cfg.ipv4.dns;
-+        in
-+        pkgs.writeText "nixos-init" (''
-+          #!/system/bin/sh
-+          setprop nixos.version ${config.system.nixos.version}
-+          # we don't have radio
-+          setprop ro.radio.noril yes
-+          stop ril-daemon
-+          setprop net.eth0.gw ${gw}
-+          setprop net.eth0.dns1 ${dns}
-+        '' + cfg.extraInit);
-+        initshloc = "${anboxloc}/rootfs-overlay/system/etc/init.goldfish.sh";
-+      in ''
-+        mkdir -p ${anboxloc}
-+        mkdir -p $(dirname ${initshloc})
-+        [ -f ${initshloc} ] && rm ${initshloc}
-+        cp ${initsh} ${initshloc}
-+        chown 100000:100000 ${initshloc}
-+        chmod +x ${initshloc}
-+      '';
-+
-+      serviceConfig = {
-+        ExecStart = ''
-+          ${pkgs.anbox}/bin/anbox container-manager \
-+            --data-path=${anboxloc} \
-+            --android-image=${cfg.image} \
-+            --container-network-address=${cfg.ipv4.container.address} \
-+            --container-network-gateway=${cfg.ipv4.gateway.address} \
-+            --container-network-dns-servers=${cfg.ipv4.dns} \
-+            --use-rootfs-overlay \
-+            --privileged
-+        '';
-+      };
-+    };
-+  };
-+
-+}
+Would it be possible to back-port this to `release-18.09` too?
+I'm not familiar with the back-porting policy, but the introduction of a new package should not break anything.
