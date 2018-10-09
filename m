@@ -1,20 +1,27 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] helm: build from source
-Date: Tue, 09 Oct 2018 06:58:28 +0000
-Message-ID: <48092.r162736772@nixpkgs.nixlore.dev>
-In-Reply-To: <48092@nixpkgs.nixlore.dev>
-References: <48092@nixpkgs.nixlore.dev>
+Date: Tue, 09 Oct 2018 07:22:51 +0000
+Message-ID: <48092.rc223584416@nixpkgs.nixlore.dev>
+In-Reply-To: <48092.patch.c292638b401d@nixpkgs.nixlore.dev>
+References: <48092@nixpkgs.nixlore.dev> <48092.patch.c292638b401d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48092#pullrequestreview-162736772
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48092#discussion_r223584416
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+> @@ -1,39 +1,39 @@
+> [...]
+> +    # want DeepCopyObject() "k8s.io/apimachinery/pkg/runtime".Object
+> +    rm -rf $NIX_BUILD_TOP/go/src/k8s.io/kubernetes/vendor
+> +    rm -rf $NIX_BUILD_TOP/go/src/k8s.io/apiextensions-apiserver/vendor
+>  
+> -  buildPhase = ''
+> -    mkdir -p $out/bin
+> +    # this is part two of the hack to get buildGoPackage to output to the standard $out folder
+> +    export bin=$out
 
-Could you also rebase this branch with one commit to add yourself in the maintainers list and another one that contains helm changes. Generally, we try to prefix the commit message with the package name. Something such as 
-```
-helm: build from sources
-```
+Is there a reason where are not using `$bin` for everything here?
