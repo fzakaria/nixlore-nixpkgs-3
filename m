@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] any-nix-shell: init at 1.1.0
-Date: Mon, 08 Oct 2018 19:41:30 +0000
-Message-ID: <46743.c427955622@nixpkgs.nixlore.dev>
-In-Reply-To: <46743@nixpkgs.nixlore.dev>
-References: <46743@nixpkgs.nixlore.dev>
+Subject: Re: i18n.defaultLocale is not respected in many programs
+Date: Tue, 09 Oct 2018 12:32:57 +0000
+Message-ID: <46569.c428173831@nixpkgs.nixlore.dev>
+In-Reply-To: <46569@nixpkgs.nixlore.dev>
+References: <46569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46743#issuecomment-427955622
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46569#issuecomment-428173831
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46743&attempt_id=5f3253d7-51f1-4714-927e-4d570a7f1b9f)
-
-Attempted: any-nix-shell
-
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-strip is /nix/store/9xjkb4xz0b5lmizij9ppxy7lkxdxhx6b-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fwnjppny28ryfql8rmg4746x47jg5z94-any-nix-shell-1.1.0/bin
-patching script interpreter paths in /nix/store/fwnjppny28ryfql8rmg4746x47jg5z94-any-nix-shell-1.1.0
-/nix/store/fwnjppny28ryfql8rmg4746x47jg5z94-any-nix-shell-1.1.0/bin/.any-nix-run-wrapper: interpreter directive changed from "/bin/sh" to "/nix/store/f2lp21azk4w88f17zgf4mji64agb18ga-bash-4.4-p23/bin/sh"
-/nix/store/fwnjppny28ryfql8rmg4746x47jg5z94-any-nix-shell-1.1.0/bin/.any-nix-shell-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/f2lp21azk4w88f17zgf4mji64agb18ga-bash-4.4-p23/bin/sh"
-/nix/store/fwnjppny28ryfql8rmg4746x47jg5z94-any-nix-shell-1.1.0/bin/.any-nix-shell-wrapper: interpreter directive changed from "/bin/sh" to "/nix/store/f2lp21azk4w88f17zgf4mji64agb18ga-bash-4.4-p23/bin/sh"
-/nix/store/fwnjppny28ryfql8rmg4746x47jg5z94-any-nix-shell-1.1.0/bin/nix-shell-info: interpreter directive changed from "/bin/sh" to "/nix/store/f2lp21azk4w88f17zgf4mji64agb18ga-bash-4.4-p23/bin/sh"
-/nix/store/fwnjppny28ryfql8rmg4746x47jg5z94-any-nix-shell-1.1.0
-```
+@turion 
+I've been wrestling with Mozilla locale settings the last weeks .. maybe my observations can help you:
+Firefox and Thunderbird learned a new pref recently (in about:prefs or in `prefs.js` file, as part of this Quantum initiative I guess): `intl.locale.requested`. It seems to default to "en-US". If it is changed to an empty string, Firefox/Thunderbird look for the `LANG` variable and use its value. However, this requires that the appropriate language pack addon is installed.
