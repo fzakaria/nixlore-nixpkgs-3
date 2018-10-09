@@ -1,59 +1,32 @@
-From: "Ingolf Wagner" <palo@pepe>
+From: "Qubasa" <Qubasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/modules: services.syncthing use types.str instead of types.string
-Date: Tue, 09 Oct 2018 20:16:01 +0000
-Message-ID: <48119.patch.d2e1dd7fc715@nixpkgs.nixlore.dev>
-In-Reply-To: <48119@nixpkgs.nixlore.dev>
-References: <48119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rmount: init at 1.0.1
+Date: Tue, 09 Oct 2018 20:27:25 +0000
+Message-ID: <48120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48119/commits/d2e1dd7fc715c675f2ba774a5b6174860d2a2b41
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48120
+X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As Infinisil mentioned in https://github.com/NixOS/nixpkgs/pull/48119#discussion_r224974201
----
- nixos/modules/services/networking/syncthing.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-index cf21aa9eb70f..fd31b2a67687 100644
---- a/nixos/modules/services/networking/syncthing.nix
-+++ b/nixos/modules/services/networking/syncthing.nix
-@@ -17,7 +17,7 @@ in {
-       '';
- 
-       guiAddress = mkOption {
--        type = types.string;
-+        type = types.str;
-         default = "127.0.0.1:8384";
-         description = ''
-           Address to serve the GUI.
-@@ -31,7 +31,7 @@ in {
-       };
- 
-       user = mkOption {
--        type = types.string;
-+        type = types.str;
-         default = defaultUser;
-         description = ''
-           Syncthing will be run under this user (user will be created if it doesn't exist.
-@@ -40,7 +40,7 @@ in {
-       };
- 
-       group = mkOption {
--        type = types.string;
-+        type = types.str;
-         default = "nogroup";
-         description = ''
-           Syncthing will be run under this group (group will not be created if it doesn't exist.
-@@ -49,7 +49,7 @@ in {
-       };
- 
-       all_proxy = mkOption {
--        type = types.nullOr types.string;
-+        type = with types; nullOr str;
-         default = null;
-         example = "socks5://address.com:1234";
-         description = ''
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+-  [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48120
+base-commit: 88c3183581c1ff9af6ab020352aa12bdeffc9602
