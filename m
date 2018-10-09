@@ -1,27 +1,38 @@
-From: "edude03" <edude03@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] helm: build from source
-Date: Tue, 09 Oct 2018 08:26:22 +0000
-Message-ID: <48092.rc223602376@nixpkgs.nixlore.dev>
-In-Reply-To: <48092.rc223578471@nixpkgs.nixlore.dev>
-References: <48092@nixpkgs.nixlore.dev> <48092.rc223578471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-optimise: do not run in container
+Date: Tue, 09 Oct 2018 08:29:07 +0000
+Message-ID: <48098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48092#discussion_r223602376
-X-GitHub-Login: edude03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48098
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-> @@ -1,39 +1,39 @@
-> [...]
-> +  goDeps = ./deps.nix;
->  
-> -  buildInputs = [ ];
-> +  # this is to get buildGoPackage to output to the standard $out folder
-> +  outputs = [ "out" ];
->  
-> -  propagatedBuildInputs = [ kubectl ];
-> +  preBuild = ''
+###### Motivation for this change
 
-OK, it seems to build so I guess it's fine. Not sure what those flags do so I can't verify that it works though.
+There is no point in running nix-optimise inside a nixos-container. It should be on the host instead.
+
+Been running with this in production for months - this is part of "let's upstream to avoid having to carry a ton of patches around which make upgrading painful".
+
+Cc: @volth
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48098
+base-commit: 2f94acd9aeea0d0a128967fc0c2dc088983beb41
