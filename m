@@ -1,34 +1,31 @@
-From: "sengaya" <sengaya@users.noreply.github.com>
+From: "Thilo Uttendorfer" <thilo.uttendorfer@allianz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginxMainline: 1.15.3 -> 1.15.5
-Date: Tue, 09 Oct 2018 21:44:34 +0000
-Message-ID: <48127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginxMainline: 1.15.3 -> 1.15.5
+Date: Tue, 09 Oct 2018 21:44:35 +0000
+Message-ID: <48127.patch.b110a1381932@nixpkgs.nixlore.dev>
+In-Reply-To: <48127@nixpkgs.nixlore.dev>
+References: <48127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48127/commits/b110a1381932e584aac3ed53340a84d933372b3d
 X-GitHub-Login: sengaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://nginx.org/en/CHANGES
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/http/nginx/mainline.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48127
-base-commit: dd58c35332eaabf5f48613f6bc34fbbbb189cfa0
+diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
+index 49f212a8fe57..f830f0acee35 100644
+--- a/pkgs/servers/http/nginx/mainline.nix
++++ b/pkgs/servers/http/nginx/mainline.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... }@args:
+ 
+ callPackage ./generic.nix (args // {
+-  version = "1.15.3";
+-  sha256 = "11dysslkz76cdzhshc6w5qivdplk10pjpb73li0d1sz2qf8zp4ck";
++  version = "1.15.5";
++  sha256 = "0vxfbnc1794al60d9mhjw1w72x5jslfwq51vvs38568liyd8hfhs";
+ })
