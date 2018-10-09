@@ -1,32 +1,33 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atom: 1.31.0 -> 1.31.2
-Date: Tue, 09 Oct 2018 17:43:51 +0000
-Message-ID: <48111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atom: 1.31.0 -> 1.31.2
+Date: Tue, 09 Oct 2018 17:43:52 +0000
+Message-ID: <48111.patch.6e78a0037619@nixpkgs.nixlore.dev>
+In-Reply-To: <48111@nixpkgs.nixlore.dev>
+References: <48111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48111/commits/6e78a003761971d5b8fc903c634fcf3a8f6bbebf
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/atom/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48111
-base-commit: 9b0505abb7e9f4b1777549a89f3cfdd2fd39e216
+diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
+index 25b5cad34dd2..6cfba39ed4b3 100644
+--- a/pkgs/applications/editors/atom/default.nix
++++ b/pkgs/applications/editors/atom/default.nix
+@@ -73,8 +73,8 @@ let
+   };
+ in stdenv.lib.mapAttrs common {
+   atom = {
+-    version = "1.31.0";
+-    sha256 = "184vsj7qcpzwiq2v5kh8i21wfzhinhybxmr71y41sjqp78s2gy57";
++    version = "1.31.2";
++    sha256 = "1szx9p2nz1qzjpig0l8h4hj5mqwpjvkcynn8crh21drply4bpfr0";
+   };
+ 
+   atom-beta = {
