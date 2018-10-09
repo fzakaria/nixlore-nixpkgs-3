@@ -1,10 +1,12 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] f2fs-tools: fetch src from HTTPS instead of SSH
-Date: Tue, 09 Oct 2018 16:48:18 +0000
-Message-ID: <48110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] f2fs-tools: fetch src from HTTPS instead of SSH
+Date: Tue, 09 Oct 2018 16:48:19 +0000
+Message-ID: <48110.patch.65bd30bafc3d@nixpkgs.nixlore.dev>
+In-Reply-To: <48110@nixpkgs.nixlore.dev>
+References: <48110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48110/commits/65bd30bafc3db6832d52727250b508eed951d65e
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,24 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 All users can use HTTPS, but some enterprise users may not be able to access
 external SSH endpoints behind corporate firewalls.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/f2fs-tools/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48110
-base-commit: 9fcfcf529d1116db10b54fdcd3e638f96c9d64e1
+diff --git a/pkgs/tools/filesystems/f2fs-tools/default.nix b/pkgs/tools/filesystems/f2fs-tools/default.nix
+index 20e1853a3af6..a1428a257742 100644
+--- a/pkgs/tools/filesystems/f2fs-tools/default.nix
++++ b/pkgs/tools/filesystems/f2fs-tools/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+   version = "1.11.0";
+ 
+   src = fetchgit {
+-    url = "git://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git";
++    url = "https://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git";
+     rev = "refs/tags/v${version}";
+     sha256 = "188yv77ga466wpzbirsx6vspym8idaschgi7cx92z4jwqpnkk5gv";
+   };
