@@ -1,27 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] helm: build from source
-Date: Tue, 09 Oct 2018 07:24:42 +0000
-Message-ID: <48092.rc223584869@nixpkgs.nixlore.dev>
-In-Reply-To: <48092.rc223577687@nixpkgs.nixlore.dev>
-References: <48092@nixpkgs.nixlore.dev> <48092.rc223577687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [RDY] apvlv: add .desktop file
+Date: Tue, 09 Oct 2018 07:54:12 +0000
+Message-ID: <48095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48092#discussion_r223584869
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48095
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-> @@ -1,39 +1,39 @@
-> [...]
-> +  goPackagePath = "k8s.io/helm";
-> +  subPackages = [ "cmd/helm" "cmd/tiller" "cmd/rudder" ];
-> +
-> +  goDeps = ./deps.nix;
->  
-> -  buildInputs = [ ];
-> +  # this is to get buildGoPackage to output to the standard $out folder
-> +  outputs = [ "out" ];
+###### Motivation for this change
 
-`$out` used to contain go source code. I think we are no longer doing this. but changing the defaults should be something we should do treewide.
+While waiting for zathura synctex fixes to be in nixos-unstable, I switched to apvlv but as there is no .desktop, I had no default pdf applications.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48095
+base-commit: f9002b83fd1998a6cc6fb8d66b8c9752b42c7fcd
