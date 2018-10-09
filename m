@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "edude03" <edude03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] helix-cli: init at 2018.1.1705517
-Date: Tue, 09 Oct 2018 05:11:56 +0000
-Message-ID: <48091.c428062015@nixpkgs.nixlore.dev>
-In-Reply-To: <48091@nixpkgs.nixlore.dev>
-References: <48091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] helm: build from source
+Date: Tue, 09 Oct 2018 06:17:02 +0000
+Message-ID: <48092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48091#issuecomment-428062015
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48092
+X-GitHub-Login: edude03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48091&attempt_id=68f3421c-c76d-4c8a-8eee-68a389201311)
+###### Motivation for this change
+By building helm from source we can support more platforms. As well, this enables building of the `tiller` and `rudder` commands.
 
-The following builds were skipped because they don't evaluate on aarch64-linux: helix-cli
+###### Things done
 
-Partial log (click to expand)
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
+---
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48092
+base-commit: 2f94acd9aeea0d0a128967fc0c2dc088983beb41
