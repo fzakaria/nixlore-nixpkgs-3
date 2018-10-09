@@ -1,15 +1,15 @@
-From: "kimburgess" <kimburgess@users.noreply.github.com>
+From: "jmackie" <jmackie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Teleconsole
-Date: Tue, 09 Oct 2018 14:46:23 +0000
-Message-ID: <36897.c428221451@nixpkgs.nixlore.dev>
-In-Reply-To: <36897@nixpkgs.nixlore.dev>
-References: <36897@nixpkgs.nixlore.dev>
+Subject: Re: package request: flutter
+Date: Tue, 09 Oct 2018 22:15:48 +0000
+Message-ID: <36759.c428372017@nixpkgs.nixlore.dev>
+In-Reply-To: <36759@nixpkgs.nixlore.dev>
+References: <36759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36897#issuecomment-428221451
-X-GitHub-Login: kimburgess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36759#issuecomment-428372017
+X-GitHub-Login: jmackie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New PR up at https://github.com/NixOS/nixpkgs/pull/48108.
+I'm keen to help on this one - what needs to happen @andir @babariviere ?
