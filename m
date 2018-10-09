@@ -1,53 +1,34 @@
-From: "Alexei Robyn" <shados@shados.net>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pidgin-opensteamworks: 1.6.1 -> unstable-2018-08-02
-Date: Tue, 09 Oct 2018 10:12:02 +0000
-Message-ID: <48102.patch.8dd8360ad7ab@nixpkgs.nixlore.dev>
-In-Reply-To: <48102@nixpkgs.nixlore.dev>
-References: <48102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes: 1.12.0 -> 1.12.1
+Date: Tue, 09 Oct 2018 10:45:13 +0000
+Message-ID: <48103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48102/commits/8dd8360ad7ab8b034ca8172692be39d20958c6d3
-X-GitHub-Login: Shados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48103
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pidgin-opensteamworks/default.nix           | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-opensteamworks/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-opensteamworks/default.nix
-index 457e76d0a82c..b8d6cf6aee39 100644
---- a/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-opensteamworks/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-opensteamworks/default.nix
-@@ -2,22 +2,21 @@
- 
- stdenv.mkDerivation rec {
-   name = "pidgin-opensteamworks-${version}";
--  version = "1.6.1";
-+  version = "unstable-2018-08-02";
- 
-   src = fetchFromGitHub {
-     owner = "EionRobb";
-     repo = "pidgin-opensteamworks";
--    rev = "${version}";
--    sha256 = "6ab27831e454ad3b440e4f06b52e0b3671a4f8417ba4da3ab6f56c56d82cc29b";
-+    rev = "b16a636d177f4a8862abdfbdb2c0994712ea0cd3";
-+    sha256 = "0qyxfrfzsm43f1gmbg350znwxld1fqr9a9yziqs322bx2vglzgfh";
-   };
- 
-   preConfigure = "cd steam-mobile";
--  postInstall = ''
--    mkdir -p $out/lib/purple-2
--    mkdir -p $out/share/pixmaps/pidgin/protocols/
--    cp libsteam.so $out/lib/purple-2/
--    unzip releases/icons.zip -d $out/share/pixmaps/pidgin/protocols/
--  '';
-+  installFlags = [
-+    "DESTDIR=$(out)"
-+    "PLUGIN_DIR_PURPLE=/lib/purple-2"
-+    "DATA_ROOT_DIR_PURPLE=/share"
-+  ];
- 
-   buildInputs = [ pidgin unzip glib json-glib nss nspr libgnome-keyring ];
- 
+Bump kubernetes to v1.12.1
+
+@GrahamcOfBorg test kubernetes.rbac.singlenode kubernetes.dns.singlenode kubernetes.rbac.multinode kubernetes.dns.multinode
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48103
+base-commit: 6c7a5c38aa6e399058a1e51ff9c9bb7a43c57156
