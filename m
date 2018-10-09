@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] accountsservice: 0.6.50 -> 0.6.54
-Date: Tue, 09 Oct 2018 21:42:41 +0000
-Message-ID: <48112.c428363193@nixpkgs.nixlore.dev>
+Date: Tue, 09 Oct 2018 21:43:02 +0000
+Message-ID: <48112.c428363282@nixpkgs.nixlore.dev>
 In-Reply-To: <48112@nixpkgs.nixlore.dev>
 References: <48112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48112#issuecomment-428363193
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48112#issuecomment-428363282
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test gnome3
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48112&attempt_id=18fbe5de-e04a-422b-9a29-c30986137635)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: tests.gnome3
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
