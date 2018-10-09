@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 39 (release-17.09)
-Date: Mon, 08 Oct 2018 14:55:09 +0000
-Message-ID: <38996.closed.1539010509@nixpkgs.nixlore.dev>
-In-Reply-To: <38996@nixpkgs.nixlore.dev>
-References: <38996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plex: use buildFHSUserEnv
+Date: Tue, 09 Oct 2018 06:52:03 +0000
+Message-ID: <38767.c428080463@nixpkgs.nixlore.dev>
+In-Reply-To: <38767@nixpkgs.nixlore.dev>
+References: <38767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38996
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38767#issuecomment-428080463
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Here's a branch, rebased, with the latest Plex package. https://github.com/colemickens/nixpkgs/commits/plex
