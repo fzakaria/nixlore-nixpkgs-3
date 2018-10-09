@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "sengaya" <sengaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arrow-cpp: 0.10.0 -> 0.11.0
-Date: Tue, 09 Oct 2018 20:54:46 +0000
-Message-ID: <48066.c428348152@nixpkgs.nixlore.dev>
-In-Reply-To: <48066@nixpkgs.nixlore.dev>
-References: <48066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus-alertmanager: 0.15.1 -> 0.15.2
+Date: Tue, 09 Oct 2018 21:11:46 +0000
+Message-ID: <48121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48066#issuecomment-428348152
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48121
+X-GitHub-Login: sengaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48066&attempt_id=9db50d0a-af1f-4022-bc2f-a2a96543f5d5)
+###### Motivation for this change
 
-Attempted: arrow-cpp
+https://github.com/prometheus/alertmanager/releases/tag/v0.15.2
 
-Partial log (click to expand)
-```
-57: /private/tmp/nix-build-arrow-cpp-0.11.0.drv-0/apache-arrow-0.11.0/cpp/build/src/parquet/util
-56/56 Test #57: parquet-memory-test ................   Passed    0.15 sec
+###### Things done
 
-100% tests passed, 0 tests failed out of 56
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Label Time Summary:
-parquet     =  16.75 sec*proc (18 tests)
-unittest    = 119.49 sec*proc (56 tests)
+---
 
-Total Test time (real) = 119.57 sec
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48121
+base-commit: 11c0d07761f692e2bc1285d7f45a57e99a9cf0c7
