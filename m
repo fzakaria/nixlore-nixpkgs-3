@@ -1,46 +1,33 @@
-From: "Florian Jacob" <projects+git@florianjacob.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitea: 1.5.1 -> 1.5.2
-Date: Tue, 09 Oct 2018 22:01:53 +0000
-Message-ID: <48128.patch.0a5c7cf512fc@nixpkgs.nixlore.dev>
-In-Reply-To: <48128@nixpkgs.nixlore.dev>
-References: <48128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.09] net_snmp: fix CVE-2018-18065
+Date: Tue, 09 Oct 2018 22:03:27 +0000
+Message-ID: <48125.c428368753@nixpkgs.nixlore.dev>
+In-Reply-To: <48125@nixpkgs.nixlore.dev>
+References: <48125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48128/commits/0a5c7cf512fcefb4b337186f0aee69ae8dd1df2c
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48125#issuecomment-428368753
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/gitea/default.nix             | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48125&attempt_id=17b32ffa-423e-4e03-b777-70b0a6ac26d0)
 
-diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index c6eb563155f6..58cfa1862604 100644
---- a/pkgs/applications/version-management/gitea/default.nix
-+++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -7,13 +7,21 @@ with stdenv.lib;
- 
- buildGoPackage rec {
-   name = "gitea-${version}";
--  version = "1.5.1";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "go-gitea";
-     repo = "gitea";
-     rev = "v${version}";
--    sha256 = "06h6v9py35mm0xk9l8xrq02vvr5vzl15gfbw9qqvpn8kiamkn53r";
-+    sha256 = "168pbndlh7c148p8wzkd39kd7idiba9zw7v0alp9zqcqzzayaydj";
-+    # Required to generate the same checksum on MacOS due to unicode encoding differences
-+    # More information: https://github.com/NixOS/nixpkgs/pull/48128
-+    extraPostFetch = ''
-+      rm -rf $out/integrations
-+      rm -rf $out/vendor/github.com/Unknown/cae/tz/testdata
-+      rm -rf $out/vendor/github.com/Unknown/cae/zip/testdata
-+      rm -rf $out/vendor/gopkg.in/macaron.v1/fixtures
-+    '';
-   };
- 
-   patches = [ ./static-root-path.patch ];
+Attempted: sbt, tinc, vdirsyncer
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: net_snmp, nixos-container
+
+Partial log (click to expand)
+```
+
+
+error: aborting due to previous error
+
+error: Could not compile `vdirsyncer-rustext`.
+
+To learn more, run the command again with --verbose.
+builder for '/nix/store/dwgkxizf17kmyl22abi0v5l1b4nldld1-vdirsyncer-0.17.0a3-native.drv' failed with exit code 101
+cannot build derivation '/nix/store/bnhkihld6czaq1faw3d69sad06x5xi8z-vdirsyncer-0.17.0a3.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/bnhkihld6czaq1faw3d69sad06x5xi8z-vdirsyncer-0.17.0a3.drv' failed
+```
