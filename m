@@ -1,13 +1,13 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gnupg1compat: fix compatibility with gnupg20
-Date: Tue, 09 Oct 2018 12:16:54 +0000
-Message-ID: <47977.rc223674821@nixpkgs.nixlore.dev>
-In-Reply-To: <47977.patch.1e2371429647@nixpkgs.nixlore.dev>
-References: <47977@nixpkgs.nixlore.dev> <47977.patch.1e2371429647@nixpkgs.nixlore.dev>
+Date: Tue, 09 Oct 2018 12:34:35 +0000
+Message-ID: <47977.rc223680240@nixpkgs.nixlore.dev>
+In-Reply-To: <47977.rc223674821@nixpkgs.nixlore.dev>
+References: <47977@nixpkgs.nixlore.dev> <47977.rc223674821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47977#discussion_r223674821
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47977#discussion_r223680240
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +      ln -s -- "''${f##*/}" "''${f%2}"
 > +    done
 
-Do you expect other binaries to be symlinked other than `gpg` and `gpgv`?
+I don't have particular reason to expect others, but the intent is rolling with whatever changes take place in the upstream packages without needing to maintain code that explicitly tests for individual binaries; if a new executable with a `2` suffix shows up in a gnupg package we could potentially be instructed to wrap in the future, with my user hat on, I would expect that to be symlinked as well.
 
-If no, symlinking them explicitly could be a more convenient to read I think, but what you propose is valid too.
+(But then, as a counterargument, the gpg 1.x series is no longer undergoing development, so there shouldn't be new binaries added there, so the set of links potentially needed for *compatibility* is bounded, and could well be hardcoded).
+
+So... I can see two sides here. If as a reviewer you want to direct a rewrite with more explicit code, I'm happy to do that.
