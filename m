@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hwloc: 1.11.1 -> 2.0.2
-Date: Tue, 09 Oct 2018 23:01:46 +0000
-Message-ID: <48105.c428382149@nixpkgs.nixlore.dev>
-In-Reply-To: <48105@nixpkgs.nixlore.dev>
-References: <48105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: suggest poolConfig option
+Date: Tue, 09 Oct 2018 23:04:30 +0000
+Message-ID: <48094.c428382650@nixpkgs.nixlore.dev>
+In-Reply-To: <48094@nixpkgs.nixlore.dev>
+References: <48094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48105#issuecomment-428382149
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48094#issuecomment-428382650
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48105&attempt_id=2bcfa817-3d3f-4093-8b4a-6e4cdc673d4d)
+Note that you can use `services.phpfpm.pools.nextcloud.extraConfig` like this: https://github.com/eqyiel/dotfiles/blob/dff548627e65fd06a318de4d38f892768eaec1b0/nix/.config/nixpkgs/nixops/realms/maher.fyi/config/nextcloud.nix#L65-L68
 
-Attempted: slurm, hpx
-
-Partial log (click to expand)
-```
-[ 46%] Building CXX object src/components/component_storage/CMakeFiles/component_storage_component.dir/component_storage.cpp.o
-[ 46%] Building CXX object src/components/component_storage/CMakeFiles/component_storage_component.dir/server/component_storage_server.cpp.o
-[ 46%] Linking CXX shared library ../../../lib/libhpx_component_storage.so
-[ 46%] Built target component_storage_component
-Scanning dependencies of target partitioned_vector_component
-[ 46%] Building CXX object src/components/containers/partitioned_vector/CMakeFiles/partitioned_vector_component.dir/partitioned_vector_component.cpp.o
-[ 46%] Building CXX object src/components/containers/partitioned_vector/CMakeFiles/partitioned_vector_component.dir/partitioned_vector_component_double.cpp.o
-[ 46%] Building CXX object src/components/containers/partitioned_vector/CMakeFiles/partitioned_vector_component.dir/partitioned_vector_component_int.cpp.o
-building of '/nix/store/95z2ip6zglq0kdg0k4fm7zw9s1587q3m-hpx-1.1.0.drv' timed out after 3600 seconds
-error: build of '/nix/store/95z2ip6zglq0kdg0k4fm7zw9s1587q3m-hpx-1.1.0.drv' failed
-```
+I can see how it might be useful to override the default completely though.
