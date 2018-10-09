@@ -1,33 +1,30 @@
-From: "edude03" <edude03@users.noreply.github.com>
+From: "edude03" <edude03@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cfssl: allow building on all platforms
-Date: Tue, 09 Oct 2018 06:42:30 +0000
-Message-ID: <48093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cfssl: allow building on all platforms
+Date: Tue, 09 Oct 2018 06:42:31 +0000
+Message-ID: <48093.patch.bb2e3e2c21af@nixpkgs.nixlore.dev>
+In-Reply-To: <48093@nixpkgs.nixlore.dev>
+References: <48093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48093/commits/bb2e3e2c21af3df3e0e880366505984d2f94a366
 X-GitHub-Login: edude03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-CFSSL is a go package, and thus can be built on all platforms go supports, not just linux. I use this patch locally to use cfssl on OSX.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/cfssl/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48093
-base-commit: 2f94acd9aeea0d0a128967fc0c2dc088983beb41
+diff --git a/pkgs/tools/security/cfssl/default.nix b/pkgs/tools/security/cfssl/default.nix
+index 2391ea1b859b..75d5830b3b64 100644
+--- a/pkgs/tools/security/cfssl/default.nix
++++ b/pkgs/tools/security/cfssl/default.nix
+@@ -27,7 +27,6 @@ buildGoPackage rec {
+   meta = with stdenv.lib; {
+     homepage = https://cfssl.org/;
+     description = "Cloudflare's PKI and TLS toolkit";
+-    platforms = platforms.linux;
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ mbrgm ];
+   };
