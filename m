@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxMainline: 1.15.3 -> 1.15.5
-Date: Tue, 09 Oct 2018 22:12:34 +0000
-Message-ID: <48127.c428371196@nixpkgs.nixlore.dev>
-In-Reply-To: <48127@nixpkgs.nixlore.dev>
-References: <48127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus_2: 2.3.2 -> 2.4.3
+Date: Tue, 09 Oct 2018 22:13:07 +0000
+Message-ID: <48118.c428371330@nixpkgs.nixlore.dev>
+In-Reply-To: <48118@nixpkgs.nixlore.dev>
+References: <48118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48127#issuecomment-428371196
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48118#issuecomment-428371330
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nginxMainline
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48118&attempt_id=323cb132-7670-420b-ae2c-5ef970eb5864)
+
+Attempted: prometheus_2
+
+Partial log (click to expand)
+```
+shrinking /nix/store/hk1amza8smd846gs5sdy2zmx9k0snr5m-prometheus-2.4.3-bin/bin/prometheus
+strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/hk1amza8smd846gs5sdy2zmx9k0snr5m-prometheus-2.4.3-bin/bin
+patching script interpreter paths in /nix/store/hk1amza8smd846gs5sdy2zmx9k0snr5m-prometheus-2.4.3-bin
+checking for references to /build in /nix/store/hk1amza8smd846gs5sdy2zmx9k0snr5m-prometheus-2.4.3-bin...
+shrinking RPATHs of ELF executables and libraries in /nix/store/p25qwdbv1hcc0qc4krxmxpw1r0i93h8v-prometheus-2.4.3
+strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/p25qwdbv1hcc0qc4krxmxpw1r0i93h8v-prometheus-2.4.3
+checking for references to /build in /nix/store/p25qwdbv1hcc0qc4krxmxpw1r0i93h8v-prometheus-2.4.3...
+/nix/store/hk1amza8smd846gs5sdy2zmx9k0snr5m-prometheus-2.4.3-bin
+```
