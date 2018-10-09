@@ -1,15 +1,15 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: glXChooseVisual failed
-Date: Tue, 09 Oct 2018 08:52:39 +0000
-Message-ID: <47932.c428113519@nixpkgs.nixlore.dev>
-In-Reply-To: <47932@nixpkgs.nixlore.dev>
-References: <47932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/emby : use the dataDir option
+Date: Tue, 09 Oct 2018 08:54:08 +0000
+Message-ID: <48043.merged.1539075248@nixpkgs.nixlore.dev>
+In-Reply-To: <48043@nixpkgs.nixlore.dev>
+References: <48043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47932#issuecomment-428113519
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48043
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@corngood I can confirm that it works after applying your change. Nice!
+Merged into master as 5fc62fa49cd05cee265c8014369610dff1613dfb.
