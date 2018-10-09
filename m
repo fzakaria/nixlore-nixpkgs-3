@@ -1,34 +1,32 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [RDY] apvlv: add .desktop file
-Date: Tue, 09 Oct 2018 07:54:12 +0000
-Message-ID: <48095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apvlv: add .desktop file
+Date: Tue, 09 Oct 2018 07:54:13 +0000
+Message-ID: <48095.patch.7d20acdbcd63@nixpkgs.nixlore.dev>
+In-Reply-To: <48095@nixpkgs.nixlore.dev>
+References: <48095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48095/commits/7d20acdbcd6311d4ec86b8665b535320b409fa57
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-While waiting for zathura synctex fixes to be in nixos-unstable, I switched to apvlv but as there is no .desktop, I had no default pdf applications.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/apvlv/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48095
-base-commit: f9002b83fd1998a6cc6fb8d66b8c9752b42c7fcd
+diff --git a/pkgs/applications/misc/apvlv/default.nix b/pkgs/applications/misc/apvlv/default.nix
+index eb35eb9cf73b..2d9ea5e3574b 100644
+--- a/pkgs/applications/misc/apvlv/default.nix
++++ b/pkgs/applications/misc/apvlv/default.nix
+@@ -52,6 +52,9 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/share/doc/apvlv/
+     cp ../Startup.pdf $out/share/doc/apvlv/Startup.pdf
+     cp ../main_menubar.glade $out/share/doc/apvlv/main_menubar.glade
++  ''
++  + stdenv.lib.optionalString (!stdenv.isDarwin) ''
++    install -D ../apvlv.desktop $out/share/applications/apvlv.desktop
+   '';
+ 
+   meta = with stdenv.lib; {
