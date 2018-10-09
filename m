@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aubio: 0.4.6 -> 0.4.7
-Date: Tue, 09 Oct 2018 08:59:27 +0000
-Message-ID: <47844.merged.1539075567@nixpkgs.nixlore.dev>
-In-Reply-To: <47844@nixpkgs.nixlore.dev>
-References: <47844@nixpkgs.nixlore.dev>
+Subject: Re: steam: glXChooseVisual failed
+Date: Tue, 09 Oct 2018 09:05:12 +0000
+Message-ID: <47932.c428117388@nixpkgs.nixlore.dev>
+In-Reply-To: <47932@nixpkgs.nixlore.dev>
+References: <47932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47844
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47932#issuecomment-428117388
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa9f0bbdfb7ef0d4555ee0af268adebc2ea26ea5.
+`~/.local/share/Steam` shouldn't matter; it's more likely about _nixpkgs_ versions of the steam package and the NixOS.
