@@ -1,26 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nathyong" <nathyong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome3: don't autoenable gdm
-Date: Tue, 09 Oct 2018 02:23:51 +0000
-Message-ID: <48080.c428038064@nixpkgs.nixlore.dev>
-In-Reply-To: <48080@nixpkgs.nixlore.dev>
-References: <48080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] helix-cli: init at 2018.1.1705517
+Date: Tue, 09 Oct 2018 03:10:29 +0000
+Message-ID: <48091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48080#issuecomment-428038064
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48091
+X-GitHub-Login: nathyong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the concensus on desktop-managers auto-enabling display-managers mapped to where it would make sense?
+###### Motivation for this change
 
-Your commit msg at fc035da4a4a39d860e0edea0c95c6ca2de79e889 says
-> If plasma5 is used as desktop-manager use sdddm.
- >  If gnome3 is used as desktop-manager use gdm.
+While the Perforce Visual Client (p4v) has already been packaged under that name, this change packages the accompanying command-line tools (p4).
 
-However if i do `services.xserver.desktopManager.plasma5.enable = true;`
-it's lightdm not sddm.
+The package name matches the convention that Perforce use for their own deb and rpm distributions (https://www.perforce.com/perforce/doc.current/manuals/p4sag/Content/P4SAG/install.linux.packages.install.html).
 
-I think this "auto-enabling" would make sense to have as long as it never interferes with someone enabling a different display-manager or enabling multiple desktop-managers.
+###### Things done
 
-Since this "auto-enabling" is only for gnome3 and it interferes with peoples use in an obtrusive way I think it's fine to remove this here.
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48091
+base-commit: ed697cde581ba63e6e9e2f5603b2564a576aff65
