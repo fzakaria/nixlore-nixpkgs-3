@@ -1,27 +1,34 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Vskilet" <Vskilet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] helm: build from source
-Date: Tue, 09 Oct 2018 06:54:51 +0000
-Message-ID: <48092.rc223578471@nixpkgs.nixlore.dev>
-In-Reply-To: <48092.patch.c292638b401d@nixpkgs.nixlore.dev>
-References: <48092@nixpkgs.nixlore.dev> <48092.patch.c292638b401d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/nextcloud: suggest poolConfig option
+Date: Tue, 09 Oct 2018 06:55:33 +0000
+Message-ID: <48094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48092#discussion_r223578471
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48094
+X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-> @@ -1,39 +1,39 @@
-> [...]
-> +  goDeps = ./deps.nix;
->  
-> -  buildInputs = [ ];
-> +  # this is to get buildGoPackage to output to the standard $out folder
-> +  outputs = [ "out" ];
->  
-> -  propagatedBuildInputs = [ kubectl ];
-> +  preBuild = ''
+###### Motivation for this change
+I suggest to add options for the poolConfig because on my server, default config is really slow and it's missing `pm.max_requests`
+Do you think it's usefull ?
 
-It would better to use the `buildFlagsArray` attribute such as in https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/skopeo/default.nix#L33 for instance.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48094
+base-commit: 2f94acd9aeea0d0a128967fc0c2dc088983beb41
