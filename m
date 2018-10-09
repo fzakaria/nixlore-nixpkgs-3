@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.12.0 -> 1.12.1
-Date: Tue, 09 Oct 2018 11:14:25 +0000
-Message-ID: <48103.c428153548@nixpkgs.nixlore.dev>
-In-Reply-To: <48103@nixpkgs.nixlore.dev>
-References: <48103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gutenberg: 0.4.1 -> 0.4.2
+Date: Tue, 09 Oct 2018 11:15:54 +0000
+Message-ID: <48104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48103#issuecomment-428153548
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48104
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48103&attempt_id=2e870d1a-4378-40ee-8fc4-13efa71cb808)
+###### Motivation for this change
 
-Attempted: kubernetes
+Minor update, Changelog according to source:
+0.4.2 (2018-09-03)
 
-Partial log (click to expand)
-```
-strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/qh17i0lhmrz1hckljbripkr7a059k92m-kubernetes-1.12.1-man
-checking for references to /build in /nix/store/qh17i0lhmrz1hckljbripkr7a059k92m-kubernetes-1.12.1-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/l8wwh9gdcxs6ng6crjkysr0xpy1j485p-kubernetes-1.12.1-pause
-shrinking /nix/store/l8wwh9gdcxs6ng6crjkysr0xpy1j485p-kubernetes-1.12.1-pause/bin/pause
-strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/l8wwh9gdcxs6ng6crjkysr0xpy1j485p-kubernetes-1.12.1-pause/bin
-patching script interpreter paths in /nix/store/l8wwh9gdcxs6ng6crjkysr0xpy1j485p-kubernetes-1.12.1-pause
-checking for references to /build in /nix/store/l8wwh9gdcxs6ng6crjkysr0xpy1j485p-kubernetes-1.12.1-pause...
-/nix/store/nnda531pbzynwjc9q3ixl8h82jgy1sx5-kubernetes-1.12.1
-```
+    Add assets to section indexes
+    Allow users to add custom highlighting syntaxes
+    Add Swift, MiniZinc syntaxes and update others
+    Handle post summaries better: no more cutting references
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48104
+base-commit: 6c7a5c38aa6e399058a1e51ff9c9bb7a43c57156
