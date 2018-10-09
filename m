@@ -1,15 +1,22 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pidgin-opensteamworks: 1.6.1 -> git-2018-08-02
-Date: Tue, 09 Oct 2018 16:53:51 +0000
-Message-ID: <48102.r162993172@nixpkgs.nixlore.dev>
-In-Reply-To: <48102@nixpkgs.nixlore.dev>
-References: <48102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] f2fs-tools: fetch src from HTTPS instead of SSH
+Date: Tue, 09 Oct 2018 17:02:40 +0000
+Message-ID: <48110.c428271300@nixpkgs.nixlore.dev>
+In-Reply-To: <48110@nixpkgs.nixlore.dev>
+References: <48110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48102#pullrequestreview-162993172
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48110#issuecomment-428271300
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48110&attempt_id=0ba34016-e883-400b-a97a-491b4d9f6970)
+
+Attempted: f2fs-tools
+
+Partial log (click to expand)
+```
+/nix/store/124zbqykjp7q2hk78r40x7zw2sq62fpz-f2fs-tools-1.11.0
+```
