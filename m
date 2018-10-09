@@ -1,39 +1,72 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "Vincent Ambo" <mail@tazj.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] journaldriver: 1.0.0 -> 1.1.0
-Date: Tue, 09 Oct 2018 12:09:10 +0000
-Message-ID: <48106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] journaldriver: 1.0.0 -> 1.1.0
+Date: Tue, 09 Oct 2018 12:09:11 +0000
+Message-ID: <48106.patch.d761c9bd85fa@nixpkgs.nixlore.dev>
+In-Reply-To: <48106@nixpkgs.nixlore.dev>
+References: <48106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48106/commits/d761c9bd85fabaf70403db551aabdacdaa620051
 X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Included changes:
 
-* new upstream release
 * upstream repository has moved, URLs changed accordingly
+* journaldriver bumped to new upstream release
 
-The [new release](https://github.com/tazjin/journaldriver/releases/tag/v1.1.0) includes an important workaround/fix for [an issue](https://github.com/tazjin/journaldriver/issues/2) that could cause log-forwarding to fail after service restarts due to invalid journal cursors being persisted.
-
-Journaldriver was included in 18.09 - is it possible to get this version bump backported for that fix?
-
----------
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The new release includes an important workaround for an issue that
+could cause log-forwarding to fail after service restarts due to
+invalid journal cursors being persisted.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/48106
-base-commit: 27a24680ea76283f01a0318ff7d8b1d2e1dcd60e
+ nixos/modules/services/logging/journaldriver.nix |  2 +-
+ pkgs/tools/misc/journaldriver/default.nix        | 10 +++++-----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/logging/journaldriver.nix b/nixos/modules/services/logging/journaldriver.nix
+index 74ac3d4c2365..9bd581e9ec0e 100644
+--- a/nixos/modules/services/logging/journaldriver.nix
++++ b/nixos/modules/services/logging/journaldriver.nix
+@@ -7,7 +7,7 @@
+ # to be set.
+ #
+ # For further information please consult the documentation in the
+-# upstream repository at: https://github.com/aprilabank/journaldriver/
++# upstream repository at: https://github.com/tazjin/journaldriver/
+ 
+ { config, lib, pkgs, ...}:
+ 
+diff --git a/pkgs/tools/misc/journaldriver/default.nix b/pkgs/tools/misc/journaldriver/default.nix
+index 58c9ee770b7f..e97f4048f0ff 100644
+--- a/pkgs/tools/misc/journaldriver/default.nix
++++ b/pkgs/tools/misc/journaldriver/default.nix
+@@ -2,14 +2,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   name        = "journaldriver-${version}";
+-  version     = "1.0.0";
+-  cargoSha256 = "04llhriwsrjqnkbjgd22nhci6zmhadclnd8r2bw5092gwdamf49k";
++  version     = "1.1.0";
++  cargoSha256 = "03rq96hzv97wh2gbzi8sz796bqgh6pbpvdn0zy6zgq2f2sgkavsl";
+ 
+   src = fetchFromGitHub {
+-    owner  = "aprilabank";
++    owner  = "tazjin";
+     repo   = "journaldriver";
+     rev    = "v${version}";
+-    sha256 = "1163ghf7dxxchyawdaa7zdi8ly2pxmc005c2k549larbirjjbmgc";
++    sha256 = "0672iq6s9klb1p37hciyl7snbjgjw98kwrbfkypv07lplc5qcnrf";
+   };
+ 
+   buildInputs       = [ openssl systemd ];
+@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   meta = with lib; {
+     description = "Log forwarder from journald to Stackdriver Logging";
+-    homepage    = "https://github.com/aprilabank/journaldriver";
++    homepage    = "https://github.com/tazjin/journaldriver";
+     license     = licenses.gpl3;
+     maintainers = [ maintainers.tazjin ];
+     platforms   = platforms.linux;
