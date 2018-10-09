@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] slic3r-prusa3d: 1.40.1 -> 1.41.0
-Date: Tue, 09 Oct 2018 15:08:21 +0000
-Message-ID: <44077.c428230292@nixpkgs.nixlore.dev>
+Date: Tue, 09 Oct 2018 15:19:50 +0000
+Message-ID: <44077.c428234684@nixpkgs.nixlore.dev>
 In-Reply-To: <44077@nixpkgs.nixlore.dev>
 References: <44077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44077#issuecomment-428230292
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44077#issuecomment-428234684
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44077&attempt_id=795d0f93-eacf-43f1-99cb-4b3d9003acd6)
+Thank you, looks good! The aarch64 support probably isn't so essential that you must spent much time on it if you don't want to.
 
-Attempted: slic3r-prusa3d
+> would advocate for merging this PR in the meantime, as 1.41.0 is the first version that supports the Prusa MMU 2.0.
 
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/dbxa9wbqdr0ckfzd0qh89kgv6pvw8fc5-slic3r-prusa-edition-1.41.0
-shrinking /nix/store/dbxa9wbqdr0ckfzd0qh89kgv6pvw8fc5-slic3r-prusa-edition-1.41.0/lib/slic3r-prusa3d/auto/Slic3r/XS/XS.so
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/dbxa9wbqdr0ckfzd0qh89kgv6pvw8fc5-slic3r-prusa-edition-1.41.0/lib  /nix/store/dbxa9wbqdr0ckfzd0qh89kgv6pvw8fc5-slic3r-prusa-edition-1.41.0/bin
-patching script interpreter paths in /nix/store/dbxa9wbqdr0ckfzd0qh89kgv6pvw8fc5-slic3r-prusa-edition-1.41.0
-/nix/store/dbxa9wbqdr0ckfzd0qh89kgv6pvw8fc5-slic3r-prusa-edition-1.41.0/bin/.slic3r-prusa3d-wrapped: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/hjn5kq7yq18z31ajq7lfd6imjwz21lh6-perl-5.28.0/bin/perl"
-checking for references to /build in /nix/store/dbxa9wbqdr0ckfzd0qh89kgv6pvw8fc5-slic3r-prusa-edition-1.41.0...
-/nix/store/dbxa9wbqdr0ckfzd0qh89kgv6pvw8fc5-slic3r-prusa-edition-1.41.0
-```
+The policy is to backport bug fixes and maybe additions, but not simply features. The reason for that is that every new feature has the potential to break something and the releases are supposed to be as stable as possible. You can however easily have a system based on the stable release and still install the latest version of some software from the unstable channel. [The wiki](https://nixos.wiki/wiki/FAQ#How_can_I_install_a_package_from_unstable_while_remaining_on_the_stable_channel.3F) has more info on that.
