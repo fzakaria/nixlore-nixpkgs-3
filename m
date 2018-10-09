@@ -1,17 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kimburgess" <kimburgess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-optimise: do not run in container
-Date: Tue, 09 Oct 2018 14:31:42 +0000
-Message-ID: <48098.c428215584@nixpkgs.nixlore.dev>
-In-Reply-To: <48098@nixpkgs.nixlore.dev>
-References: <48098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Teleconsole
+Date: Tue, 09 Oct 2018 14:45:18 +0000
+Message-ID: <48108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48098#issuecomment-428215584
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48108
+X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My operational practice is to auto-optimize iff the store is on a SSD.  (and no other optimize)
+###### Motivation for this change
 
-On a rotating drive the savings tend not to be worth the price, regardless of doing the dedup online or offline, and on an SSD the price of auto-optimize seems negligible.
+Adds support for [Teleconsole](https://www.teleconsole.com/).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48108
+base-commit: b6d5930c24b05a063d69111b2b737383bbb4749d
