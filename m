@@ -1,36 +1,15 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] valgrind: 3.13.0 -> 3.14.0
-Date: Wed, 10 Oct 2018 19:43:02 +0000
-Message-ID: <48173.patch.8b1f26e262df@nixpkgs.nixlore.dev>
-In-Reply-To: <48173@nixpkgs.nixlore.dev>
-References: <48173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove .dir-locals.el
+Date: Wed, 10 Oct 2018 19:55:00 +0000
+Message-ID: <48157.c428708629@nixpkgs.nixlore.dev>
+In-Reply-To: <48157@nixpkgs.nixlore.dev>
+References: <48157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48173/commits/8b1f26e262df2fd40f1cb3cf1aacd8bcf0230777
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48157#issuecomment-428708629
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/valgrind/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
-index ccc2cf9b4ab5..a371bc2e0022 100644
---- a/pkgs/development/tools/analysis/valgrind/default.nix
-+++ b/pkgs/development/tools/analysis/valgrind/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, perl, gdb, llvm, cctools, xnu, bootstrap_cmds }:
- 
- stdenv.mkDerivation rec {
--  name = "valgrind-3.13.0";
-+  name = "valgrind-3.14.0";
- 
-   src = fetchurl {
-     url = "https://sourceware.org/pub/valgrind/${name}.tar.bz2";
--    sha256 = "0fqc3684grrbxwsic1rc5ryxzxmigzjx9p5vf3lxa37h0gpq0rnp";
-+    sha256 = "19ds42jwd89zrsjb94g7gizkkzipn8xik3xykrpcqxylxyzi2z03";
-   };
- 
-   outputs = [ "out" "dev" "man" "doc" ];
+Oh so there will be no prompting with emacs 26, even if I've never purposefully saved the locals? If that's the case, perhaps we can add this back after giving 18.09 some time for adoption. I'm still on 18.03 (emacs 25).
