@@ -1,17 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.27.2 -> 1.28.0
-Date: Wed, 10 Oct 2018 17:13:52 +0000
-Message-ID: <48070.c428655021@nixpkgs.nixlore.dev>
-In-Reply-To: <48070@nixpkgs.nixlore.dev>
-References: <48070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.merlin: 3.1.0 -> 3.2.1
+Date: Wed, 10 Oct 2018 17:15:46 +0000
+Message-ID: <48061.merged.1539191746@nixpkgs.nixlore.dev>
+In-Reply-To: <48061@nixpkgs.nixlore.dev>
+References: <48061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48070#issuecomment-428655021
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48061
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also think it make sense for user-facing applications like firefox and vscode to backport.
-Especially since the plugin ecosystem probably expects users to upgrade.
-@NeQuissimus @bkchr Opinions?
+Merged into master as 1c7c1be1a8a3324dfdc4f01945661a0246d92331.
