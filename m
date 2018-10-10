@@ -1,15 +1,21 @@
-From: "pikajude" <pikajude@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Why can't Linux be built remotely?
-Date: Wed, 10 Oct 2018 15:49:46 +0000
-Message-ID: <16263.closed.1539186586@nixpkgs.nixlore.dev>
+Date: Wed, 10 Oct 2018 17:01:21 +0000
+Message-ID: <16263.c428651090@nixpkgs.nixlore.dev>
 In-Reply-To: <16263@nixpkgs.nixlore.dev>
 References: <16263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16263
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16263#issuecomment-428651090
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+See above:
+
+> Should we extract action items and close the issue?
+
+> The action item would be to add a `preferredSystemFeatures` attribute for Hydra and/or build-remote.pl.
+
+That action item should be filed somewhere if we close this issue.
