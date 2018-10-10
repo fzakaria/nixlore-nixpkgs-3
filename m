@@ -1,73 +1,67 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.pyannotate: init at 1.0.6
-Date: Wed, 10 Oct 2018 23:33:22 +0000
-Message-ID: <48185.patch.53b8a2ed6bd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.pytest-annotate: init at 1.0.2
+Date: Wed, 10 Oct 2018 23:33:23 +0000
+Message-ID: <48185.patch.daf2ee129487@nixpkgs.nixlore.dev>
 In-Reply-To: <48185@nixpkgs.nixlore.dev>
 References: <48185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48185/commits/53b8a2ed6bd48e7ac74befbc0101f22e5691178f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48185/commits/daf2ee1294876aebd93377c515e2fcf363660ed6
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyannotate/default.nix     | 34 +++++++++++++++++++
+ .../pytest-annotate/default.nix               | 28 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyannotate/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-annotate/default.nix
 
-diff --git a/pkgs/development/python-modules/pyannotate/default.nix b/pkgs/development/python-modules/pyannotate/default.nix
+diff --git a/pkgs/development/python-modules/pytest-annotate/default.nix b/pkgs/development/python-modules/pytest-annotate/default.nix
 new file mode 100644
-index 000000000000..5bcf07f10157
+index 000000000000..581de7beeebc
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyannotate/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/pytest-annotate/default.nix
+@@ -0,0 +1,28 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pythonOlder
-+, six
-+, mypy_extensions
-+, typing
++, pyannotate
 +, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.0.6";
-+  pname = "pyannotate";
++  version = "1.0.2";
++  pname = "pytest-annotate";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "dbdc2a26cbf45490a650e976ba45f99abe9ddbf0af5746307914e5ef419e325e";
++    sha256 = "03e4dece2d1aa91666034f1b2e8bb7a7b8c6be11baf3cf2929b26eea5c6e86f3";
 +  };
 +
-+  checkInputs = [ pytest ];
-+  propagatedBuildInputs = [ six mypy_extensions ]
-+    ++ stdenv.lib.optionals (pythonOlder "3.5") [ typing ];
++  propagatedBuildInputs = [ pyannotate pytest ];
 +
-+  checkPhase = ''
-+    py.test
-+  '';
++  # not testing for a testing module...
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/dropbox/pyannotate;
-+    description = "Auto-generate PEP-484 annotations";
-+    license = licenses.mit;
++    homepage = https://github.com/kensho-technologies/pytest-annotate;
++    description = "Generate PyAnnotate annotations from your pytest tests";
++    license = licenses.asl20;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6f7445c6d8bb..c64c37fba24d 100644
+index c64c37fba24d..021f423beb03 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -412,6 +412,8 @@ in {
-     inherit (pkgs) arrow-cpp cmake pkgconfig;
-   };
+@@ -1907,6 +1907,8 @@ in {
  
-+  pyannotate = callPackage ../development/python-modules/pyannotate { };
+   pytest-asyncio = callPackage ../development/python-modules/pytest-asyncio { };
+ 
++  pytest-annotate = callPackage ../development/python-modules/pytest-annotate { };
 +
-   pyatspi = callPackage ../development/python-modules/pyatspi { };
+   pytest-aiohttp = callPackage ../development/python-modules/pytest-aiohttp { };
  
-   pyaxmlparser = callPackage ../development/python-modules/pyaxmlparser { };
+   pytest-benchmark = callPackage ../development/python-modules/pytest-benchmark { };
