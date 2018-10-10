@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nek0" <nek0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] openra: 20180307 -> 20180923
-Date: Wed, 10 Oct 2018 16:40:39 +0000
-Message-ID: <47545.rc224154838@nixpkgs.nixlore.dev>
-In-Reply-To: <47545.patch.dc77bf76189c@nixpkgs.nixlore.dev>
-References: <47545@nixpkgs.nixlore.dev> <47545.patch.dc77bf76189c@nixpkgs.nixlore.dev>
+Date: Wed, 10 Oct 2018 16:46:41 +0000
+Message-ID: <47545.rc224156959@nixpkgs.nixlore.dev>
+In-Reply-To: <47545.rc224154838@nixpkgs.nixlore.dev>
+References: <47545@nixpkgs.nixlore.dev> <47545.rc224154838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47545#discussion_r224154838
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47545#discussion_r224156959
+X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,8 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        --prefix LD_LIBRARY_PATH : "${runtime}"
 > +      --set TERM "xterm"
 
-```diff
--     --prefix LD_LIBRARY_PATH : "${runtime}"
-+     --prefix LD_LIBRARY_PATH : "${runtime}" \
-      --set TERM "xterm"
-```
+done
