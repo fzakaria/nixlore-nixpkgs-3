@@ -1,60 +1,53 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] pythonPackages.azure: refactor move to python-modules
-Date: Wed, 10 Oct 2018 16:37:28 +0000
-Message-ID: <48161.patch.965c0b632aed@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] pythonPackages.azure-common: refactor move to python-modules
+Date: Wed, 10 Oct 2018 16:37:29 +0000
+Message-ID: <48161.patch.cebbf5c33a03@nixpkgs.nixlore.dev>
 In-Reply-To: <48161@nixpkgs.nixlore.dev>
 References: <48161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48161/commits/965c0b632aed6106f0e01019d0c5aa18e1325fcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48161/commits/cebbf5c33a0317784491eac46f62345f50151303
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure/default.nix          | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +---------
- 2 files changed, 41 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/azure/default.nix
+ .../python-modules/azure-common/default.nix   | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 ++-----------
+ 2 files changed, 34 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/azure-common/default.nix
 
-diff --git a/pkgs/development/python-modules/azure/default.nix b/pkgs/development/python-modules/azure/default.nix
+diff --git a/pkgs/development/python-modules/azure-common/default.nix b/pkgs/development/python-modules/azure-common/default.nix
 new file mode 100644
-index 000000000000..c021e483d943
+index 000000000000..00cc67d34bd9
 --- /dev/null
-+++ b/pkgs/development/python-modules/azure/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/azure-common/default.nix
+@@ -0,0 +1,32 @@
 +{ pkgs
 +, buildPythonPackage
 +, fetchPypi
-+, dateutil
-+, futures
-+, pyopenssl
-+, requests
-+, pythonOlder
-+, isPy3k
++, azure-nspkg
++, isPyPy
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.11.0";
-+  pname = "azure";
++  version = "1.0.0";
++  pname = "azure-common";
++  disabled = isPyPy;
 +
 +  src = fetchPypi {
 +    inherit pname version;
 +    extension = "zip";
-+    sha256 = "89c20b2efaaed3c6f56345d55c32a8d4e7d2a16c032d0acb92f8f490c508fe24";
++    sha256 = "074rwwy8zzs7zw3nww5q2wg5lxgdc4rmypp2gfc9mwsz0gb70491";
 +  };
 +
-+  propagatedBuildInputs = [ dateutil pyopenssl requests ]
-+                            ++ pkgs.lib.optionals (!isPy3k) [ futures ];
++  propagatedBuildInputs = [ azure-nspkg ];
 +
-+  # depends on futures for python 3 (not necissary)
-+  patchPhase = if (!isPy3k) then "" else ''
-+    sed -i -e "s/'futures'//" setup.py
++  postInstall = ''
++    echo "__import__('pkg_resources').declare_namespace(__name__)" >> "$out/lib/${python.libPrefix}"/site-packages/azure/__init__.py
 +  '';
-+
-+  # tests are not packaged in pypi release
-+  doCheck = false;
 +
 +  meta = with pkgs.lib; {
 +    description = "Microsoft Azure SDK for Python";
@@ -64,34 +57,34 @@ index 000000000000..c021e483d943
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6f7445c6d8bb..b3eceb098cae 100644
+index b3eceb098cae..db1f5d5eabb7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -214,6 +214,8 @@ in {
+@@ -216,6 +216,8 @@ in {
  
-   ansiconv = callPackage ../development/python-modules/ansiconv { };
+   azure = callPackage ../development/python-modules/azure { };
  
-+  azure = callPackage ../development/python-modules/azure { };
++  azure-common = callPackage ../development/python-modules/azure-common { };
 +
    backports_csv = callPackage ../development/python-modules/backports_csv {};
  
    backports-shutil-which = callPackage ../development/python-modules/backports-shutil-which {};
-@@ -760,25 +762,6 @@ in {
+@@ -778,26 +780,6 @@ in {
+     };
+   };
  
-   noise = callPackage ../development/python-modules/noise {};
- 
--  azure = buildPythonPackage rec {
--    version = "0.11.0";
--    name = "azure-${version}";
--    disabled = pythonOlder "2.7";
--
+-  azure-common = buildPythonPackage rec {
+-    version = "1.0.0";
+-    name = "azure-common-${version}";
+-    disabled = isPyPy;
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/a/azure/${name}.zip";
--      sha256 = "89c20b2efaaed3c6f56345d55c32a8d4e7d2a16c032d0acb92f8f490c508fe24";
+-      url = mirror://pypi/a/azure-common/azure-common-1.0.0.zip;
+-      sha256 = "074rwwy8zzs7zw3nww5q2wg5lxgdc4rmypp2gfc9mwsz0gb70491";
 -    };
--
--    propagatedBuildInputs = with self; [ dateutil futures pyopenssl requests ];
--
+-    propagatedBuildInputs = with self; [ azure-nspkg ];
+-    postInstall = ''
+-      echo "__import__('pkg_resources').declare_namespace(__name__)" >> "$out/lib/${python.libPrefix}"/site-packages/azure/__init__.py
+-    '';
 -    meta = {
 -      description = "Microsoft Azure SDK for Python";
 -      homepage = "https://azure.microsoft.com/en-us/develop/python/";
@@ -99,6 +92,7 @@ index 6f7445c6d8bb..b3eceb098cae 100644
 -      maintainers = with maintainers; [ olcai ];
 -    };
 -  };
- 
-   azure-nspkg = buildPythonPackage rec {
-     version = "1.0.0";
+-
+   azure-mgmt-common = buildPythonPackage rec {
+     version = "0.20.0";
+     name = "azure-mgmt-common-${version}";
