@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] HylaFAX+: init at 5.5.8
-Date: Mon, 08 Oct 2018 16:22:48 +0000
-Message-ID: <19392.closed.1539015768@nixpkgs.nixlore.dev>
-In-Reply-To: <19392@nixpkgs.nixlore.dev>
-References: <19392@nixpkgs.nixlore.dev>
+Subject: Re: GCC cannot print its configuration options
+Date: Wed, 10 Oct 2018 05:13:19 +0000
+Message-ID: <19151.c428440336@nixpkgs.nixlore.dev>
+In-Reply-To: <19151@nixpkgs.nixlore.dev>
+References: <19151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19392
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19151#issuecomment-428440336
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+(triage) Not fixed, but we should consider closing due to age
