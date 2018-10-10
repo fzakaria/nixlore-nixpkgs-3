@@ -1,20 +1,32 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opensm: 3.3.20 -> 3.3.21
-Date: Wed, 10 Oct 2018 15:47:38 +0000
-Message-ID: <47732.rc224135804@nixpkgs.nixlore.dev>
-In-Reply-To: <47732.rc223468109@nixpkgs.nixlore.dev>
-References: <47732@nixpkgs.nixlore.dev> <47732.rc223468109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cozy-audiobooks: init at 0.6.3
+Date: Wed, 10 Oct 2018 16:12:01 +0000
+Message-ID: <47631.rc224144863@nixpkgs.nixlore.dev>
+In-Reply-To: <47631.rc223928404@nixpkgs.nixlore.dev>
+References: <47631@nixpkgs.nixlore.dev> <47631.rc223928404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47732#discussion_r224135804
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47631#discussion_r224144863
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/opensm/default.nix b/pkgs/tools/networking/opensm/default.nix
-> @@ -16,6 +17,8 @@ stdenv.mkDerivation rec {
->  
->    preConfigure = "bash ./autogen.sh";
+> diff --git a/pkgs/applications/audio/cozy-audiobooks/default.nix b/pkgs/applications/audio/cozy-audiobooks/default.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +, file
+> +, cairo
+> +, sqlite
+> +, gettext
+> +, gnome3
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-There is the nix magic! Thanks for digging into it.
+`buildPythonApplication` takes a parameter `format` which should be set to `other` in this case
+
+https://github.com/NixOS/nixpkgs/blob/29d0eec15faa315b45bbae08f43ac40e7cb2b4aa/pkgs/desktops/gnome-3/apps/gnome-music/default.nix#L11
+
+
+This defaults to "setuptools" which is for when there's a `setup.py`
