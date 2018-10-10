@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_ghcjs_haddock_doesn=E2=80=99t_build_linked_source?=
-Date: Wed, 10 Oct 2018 01:46:12 +0000
-Message-ID: <21376.closed.1539135972@nixpkgs.nixlore.dev>
-In-Reply-To: <21376@nixpkgs.nixlore.dev>
-References: <21376@nixpkgs.nixlore.dev>
+Subject: Re: cjdns should use nixpkgs's nodejs for building, rather than its own copy in source.
+Date: Wed, 10 Oct 2018 05:18:18 +0000
+Message-ID: <21421.c428441051@nixpkgs.nixlore.dev>
+In-Reply-To: <21421@nixpkgs.nixlore.dev>
+References: <21421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21376
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21421#issuecomment-428441051
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+close as old?
