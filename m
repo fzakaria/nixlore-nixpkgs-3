@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [haskellPackages] pandoc-crossref updated to v0.3.3.0, when it shouldn't be
-Date: Wed, 10 Oct 2018 00:22:22 +0000
-Message-ID: <47872.closed.1539130942@nixpkgs.nixlore.dev>
-In-Reply-To: <47872@nixpkgs.nixlore.dev>
-References: <47872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/systems: use correct config for armv7l-hf-multiplatform
+Date: Wed, 10 Oct 2018 00:59:42 +0000
+Message-ID: <47980.c428402212@nixpkgs.nixlore.dev>
+In-Reply-To: <47980@nixpkgs.nixlore.dev>
+References: <47980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47872
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47980#issuecomment-428402212
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Alright this seems good enough for now.
