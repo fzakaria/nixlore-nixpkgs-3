@@ -1,91 +1,31 @@
-From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pythonPackages.Fabric: 1.13.2 -> 2.4.0 refactor move to python-modules
-Date: Wed, 10 Oct 2018 18:29:54 +0000
-Message-ID: <48170.patch.e531a3ccca11@nixpkgs.nixlore.dev>
-In-Reply-To: <48170@nixpkgs.nixlore.dev>
-References: <48170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang: temporarily disable wxSupport on darwin
+Date: Wed, 10 Oct 2018 18:35:18 +0000
+Message-ID: <48169.c428683331@nixpkgs.nixlore.dev>
+In-Reply-To: <48169@nixpkgs.nixlore.dev>
+References: <48169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48170/commits/e531a3ccca1125e126d928f3f09555de17e9cfba
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48169#issuecomment-428683331
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/Fabric/default.nix         | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +---------
- 2 files changed, 37 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/Fabric/default.nix
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48169&attempt_id=2668b563-f39d-482f-8c24-2beeaa0bb471)
 
-diff --git a/pkgs/development/python-modules/Fabric/default.nix b/pkgs/development/python-modules/Fabric/default.nix
-new file mode 100644
-index 000000000000..ed89c26943f8
---- /dev/null
-+++ b/pkgs/development/python-modules/Fabric/default.nix
-@@ -0,0 +1,36 @@
-+{ pkgs
-+, buildPythonPackage
-+, fetchPypi
-+, invoke
-+, paramiko
-+, cryptography
-+, pytest
-+, mock
-+, pytest-relaxed
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "fabric";
-+  version = "2.4.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "93684ceaac92e0b78faae551297e29c48370cede12ff0f853cdebf67d4b87068";
-+  };
-+
-+  propagatedBuildInputs = [ invoke paramiko cryptography ];
-+  checkInputs = [ pytest mock pytest-relaxed ];
-+
-+  # ignore subprocess main errors (1) due to hardcoded /bin/bash
-+  checkPhase = ''
-+    rm tests/main.py
-+    pytest tests
-+  '';
-+
-+  meta = with pkgs.lib; {
-+    description = "Pythonic remote execution";
-+    homepage    = https://www.fabfile.org/;
-+    license     = licenses.bsd2;
-+    maintainers = [ maintainers.costrouc ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3aaf48446b72..0ad30322357c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2431,23 +2431,7 @@ in {
-     };
-   };
- 
--  Fabric = buildPythonPackage rec {
--    name = "Fabric-${version}";
--    version = "1.13.2";
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/F/Fabric/${name}.tar.gz";
--      sha256 = "0k944dxr41whw7ib6380q9x15wyskx7fqni656icdn8rzshn9bwq";
--    };
--    disabled = isPy3k;
--    doCheck = (!isPyPy);  # https://github.com/fabric/fabric/issues/11891
--    propagatedBuildInputs = with self; [ paramiko pycrypto ];
--    buildInputs = with self; [ fudge_9 nose ];
--    meta = {
--      description = "Pythonic remote execution";
--      homepage    = https://www.fabfile.org/;
--      license     = licenses.bsd2;
--    };
--  };
-+  Fabric = callPackage ../development/python-modules/Fabric { };
- 
-   faulthandler = if ! isPy3k
-     then callPackage ../development/python-modules/faulthandler {}
+Attempted: erlang
+
+Partial log (click to expand)
+```
+  /nix/store/v2frj75k5ra85v2ap6f54xa516fagmsm-orc-0.4.28
+  /nix/store/w3ivp557hp2sgavi91l8hmg109j8klm4-libtheora-1.1.1
+copying path '/nix/store/rnbkfgdxl8ycqxfyypq34ya3vxjp1hvx-cdparanoia-III-10.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/fv1v35zvc1cqai7bw4bplf34nmk126f0-gstreamer-0.10.36' from 'https://cache.nixos.org'...
+copying path '/nix/store/w3ivp557hp2sgavi91l8hmg109j8klm4-libtheora-1.1.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/v2frj75k5ra85v2ap6f54xa516fagmsm-orc-0.4.28' from 'https://cache.nixos.org'...
+copying path '/nix/store/qcpl42sqbzx41kyd20x2z4p90mmp6k8q-gst-plugins-base-0.10.36' from 'https://cache.nixos.org'...
+copying path '/nix/store/9wxpvpjx9xzxhaj30qmzsklcqhnw2pfv-wxwidgets-3.0.4' from 'https://cache.nixos.org'...
+copying path '/nix/store/b4kqx9k7hfzcv52dx5ld2iyhilxdidrz-erlang-20.3.8.9' from 'https://cache.nixos.org'...
+/nix/store/b4kqx9k7hfzcv52dx5ld2iyhilxdidrz-erlang-20.3.8.9
+```
