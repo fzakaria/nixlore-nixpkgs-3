@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scummvm: add several ScummVM supported games
-Date: Wed, 10 Oct 2018 09:38:23 +0000
-Message-ID: <48148.c428506356@nixpkgs.nixlore.dev>
-In-Reply-To: <48148@nixpkgs.nixlore.dev>
-References: <48148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/virtualbox-demo: Reduce baseImageSize
+Date: Wed, 10 Oct 2018 09:54:02 +0000
+Message-ID: <48149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48148#issuecomment-428506356
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48149
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48148&attempt_id=f8b02b04-e4c5-4428-a7c5-df99c2389f2a)
+###### Motivation for this change
 
-Attempted: scummvm
+https://hydra.nixos.org/build/82516491
 
-Partial log (click to expand)
-```
-copying path '/nix/store/zlm876qill7z37a53hhlbaaj4ldav4hb-speexdsp-1.2rc3' from 'https://cache.nixos.org'...
-copying path '/nix/store/28ax9hc2pvgldg2wz6b59hhyfwz2a7bc-dbus-1.12.10-lib' from 'https://cache.nixos.org'...
-copying path '/nix/store/wj63r3c89pn77gmiml3bjq9cxms7zxyl-libxkbcommon-0.8.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/kwip6j1wihxddh4s3dk7g4rd4y6rl007-libjack2-1.9.12' from 'https://cache.nixos.org'...
-copying path '/nix/store/7zrwnnprwwqkk3cyaarwv1a0gnwzm6y9-dconf-0.28.0-lib' from 'https://cache.nixos.org'...
-copying path '/nix/store/i2lyv6vpw15g7i3g8s2pp7zfpwq1vyrn-libpulseaudio-12.2' from 'https://cache.nixos.org'...
-copying path '/nix/store/flxkwnnwvxa93dwvhjzf2sscz92wrwmk-SDL2-2.0.8' from 'https://cache.nixos.org'...
-copying path '/nix/store/z73zbn6jvdmab3s4n4wi9hl2az9lk7px-fluidsynth-1.1.10' from 'https://cache.nixos.org'...
-copying path '/nix/store/b2j6fwvaxz98akfm857jjx90jbxhkb95-scummvm-2.0.0' from 'https://cache.nixos.org'...
-/nix/store/b2j6fwvaxz98akfm857jjx90jbxhkb95-scummvm-2.0.0
-```
+After #46649 `nixos.ova.x86_64-linux` has been unable to finish in time on Hydra. There may be a way to utilize the sparseness so that cptofs doesn't take forever, but this PR simply pushes a smaller diskSize to virtualbox-demo, allowing the build on Hydra to complete in decent time. Users of the infrastructure will still get the 100GB default when building their own images, as long as they don't rely on -demo itself.
+
+cc @Enzime
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48149
+base-commit: c616d1a89a3e45952c842831612a73f4fb7bd193
