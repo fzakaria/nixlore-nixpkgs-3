@@ -1,15 +1,15 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python PyFilesystem `fs` should be updated from 0.5.4 to PyFilesystem 2
-Date: Wed, 10 Oct 2018 21:07:32 +0000
-Message-ID: <48034.c428732221@nixpkgs.nixlore.dev>
-In-Reply-To: <48034@nixpkgs.nixlore.dev>
-References: <48034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/display-managers/startx: init
+Date: Wed, 10 Oct 2018 21:07:45 +0000
+Message-ID: <47773.merged.1539205665@nixpkgs.nixlore.dev>
+In-Reply-To: <47773@nixpkgs.nixlore.dev>
+References: <47773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48034#issuecomment-428732221
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47773
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@CMCDragonkai  do you have a suggestion as to what the old version of fs should be called? I am considering `fs_0_5_4`.
+Merged into master as af6e2464bba2d178b278c66d822f8c95378e6f58.
