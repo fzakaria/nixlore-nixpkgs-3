@@ -1,15 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnupg1compat: fix compatibility with gnupg20
-Date: Wed, 10 Oct 2018 13:04:28 +0000
-Message-ID: <47977.merged.1539176668@nixpkgs.nixlore.dev>
-In-Reply-To: <47977@nixpkgs.nixlore.dev>
-References: <47977@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 48 (release-18.03)
+Date: Wed, 10 Oct 2018 13:09:56 +0000
+Message-ID: <48054.c428564972@nixpkgs.nixlore.dev>
+In-Reply-To: <48054@nixpkgs.nixlore.dev>
+References: <48054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47977
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48054#issuecomment-428564972
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20249caf14e38ff1b93245821341184dbc50ca36.
+I doubt anyone is inclined fixing tetex...
