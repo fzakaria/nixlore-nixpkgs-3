@@ -1,27 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Increase Virtualbox disk image size
-Date: Wed, 10 Oct 2018 18:41:54 +0000
-Message-ID: <46649.c428685712@nixpkgs.nixlore.dev>
+Date: Wed, 10 Oct 2018 18:58:46 +0000
+Message-ID: <46649.c428691481@nixpkgs.nixlore.dev>
 In-Reply-To: <46649@nixpkgs.nixlore.dev>
 References: <46649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46649#issuecomment-428685712
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46649#issuecomment-428691481
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if there might be a way to ship a VBox OVA with a native VDI disk... At least it would be easier to extend it afterwards.
-
-@obadz I think I understand the motivation behind commit 80660f8 but what do you think would be the consequences _now_ of converting the raw disk to VDI **given that** the raw disk is later deleted?
-
-Or to put it in code :
-```fish
-echo "creating VirtualBox pass-through disk wrapper (no copying invovled)..."
-VBoxManage convertfromraw $diskImage disk.vdi --format VDI
-[...]
-rm -v $diskImage
+You can set max-silent-time to reproduce this. For instance:
 ```
-
-Using the [native commands](https://www.virtualbox.org/manual/ch08.html#idm5701) of VBox.
+nix-build -A ova '<nixpkgs/nixos/release.nix>' --option max-silent-time 7200
+```
+It actually looks like it is able to make the .vdmk file. It just fails somewhere else down the line. Perhaps there's a verbose option to one of these commands that will solve it?
