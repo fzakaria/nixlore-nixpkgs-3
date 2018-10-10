@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luigi: init at 2.7.9
-Date: Wed, 10 Oct 2018 14:47:17 +0000
-Message-ID: <47893.r163396390@nixpkgs.nixlore.dev>
-In-Reply-To: <47893@nixpkgs.nixlore.dev>
-References: <47893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [WIP] gnuradio: 3.7.14.3 -> 3.8.0.0
+Date: Wed, 10 Oct 2018 15:00:12 +0000
+Message-ID: <47707.c428606564@nixpkgs.nixlore.dev>
+In-Reply-To: <47707@nixpkgs.nixlore.dev>
+References: <47707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47893#pullrequestreview-163396390
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47707#issuecomment-428606564
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Sure, i don't have tagging/labeling rights.
