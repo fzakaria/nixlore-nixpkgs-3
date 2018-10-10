@@ -1,36 +1,55 @@
 From: "pandaman64" <kointosudesuyo@infoseek.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ibmquantumexperience: 2.0.2 -> 2.0.3
-Date: Wed, 10 Oct 2018 11:06:27 +0000
-Message-ID: <48152.patch.11c17034b6bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] qiskit: 0.5.7 -> 0.6.1
+Date: Wed, 10 Oct 2018 11:06:28 +0000
+Message-ID: <48152.patch.c7ac364278a5@nixpkgs.nixlore.dev>
 In-Reply-To: <48152@nixpkgs.nixlore.dev>
 References: <48152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48152/commits/11c17034b6bb89aff62eed3ab285fa420e6c3ecb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48152/commits/c7ac364278a571b4cdd2056a72dd6b74b04af9eb
 X-GitHub-Login: pandaman64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ibmquantumexperience/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/qiskit/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ibmquantumexperience/default.nix b/pkgs/development/python-modules/ibmquantumexperience/default.nix
-index 82f6cb144ac7..22b809c46c20 100644
---- a/pkgs/development/python-modules/ibmquantumexperience/default.nix
-+++ b/pkgs/development/python-modules/ibmquantumexperience/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/qiskit/default.nix b/pkgs/development/python-modules/qiskit/default.nix
+index 0f02560c81f8..1938cb37c75a 100644
+--- a/pkgs/development/python-modules/qiskit/default.nix
++++ b/pkgs/development/python-modules/qiskit/default.nix
+@@ -13,19 +13,21 @@
+ , requests
+ , requests_ntlm
+ , IBMQuantumExperience
++, jsonschema
++, psutil
+ , cmake
+ , llvmPackages 
+ }:
  
  buildPythonPackage rec {
-   pname = "IBMQuantumExperience";
--  version = "2.0.2";
-+  version = "2.0.3";
+   pname = "qiskit";
+-  version = "0.5.7";
++  version = "0.6.1";
+ 
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f2a5662d7457c297af0751985979e64a88569beb07cfedad0ce1dfa5a7237842";
-+    sha256 = "c5dbcc140344c7bdf545ad59db87f31a90ca35107c40d6cae1489bb997a47ba9";
+-    sha256 = "a5a2c6c074f8479dc83d1d599dfebf2363402a182835b8fa5742804055148b17";
++    sha256 = "601e8db4db470593b94a32495c6e90e2db11a9382817a34584520573a7b8cc38";
    };
  
-   propagatedBuildInputs = [
+   buildInputs = [ cmake ]
+@@ -43,6 +45,8 @@ buildPythonPackage rec {
+     requests
+     requests_ntlm
+     IBMQuantumExperience
++    jsonschema
++    psutil
+   ];
+ 
+   # Pypi's tarball doesn't contain tests
