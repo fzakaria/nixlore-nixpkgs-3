@@ -1,66 +1,72 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.imutils: init at 0.5.1
-Date: Wed, 10 Oct 2018 05:01:06 +0000
-Message-ID: <48141.patch.ad7b14637602@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.vidstab: init at 0.1.5
+Date: Wed, 10 Oct 2018 05:01:07 +0000
+Message-ID: <48141.patch.6d2b1685c0c2@nixpkgs.nixlore.dev>
 In-Reply-To: <48141@nixpkgs.nixlore.dev>
 References: <48141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48141/commits/ad7b14637602efd8ad99bf398ef37bd89867a5e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48141/commits/6d2b1685c0c29ca5ec3b19cc0b2d56d82ac7e065
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/imutils/default.nix        | 27 +++++++++++++++++++
+ .../python-modules/vidstab/default.nix        | 33 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/imutils/default.nix
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/vidstab/default.nix
 
-diff --git a/pkgs/development/python-modules/imutils/default.nix b/pkgs/development/python-modules/imutils/default.nix
+diff --git a/pkgs/development/python-modules/vidstab/default.nix b/pkgs/development/python-modules/vidstab/default.nix
 new file mode 100644
-index 000000000000..4afdb1a1dc9c
+index 000000000000..8697d5dc4427
 --- /dev/null
-+++ b/pkgs/development/python-modules/imutils/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/vidstab/default.nix
+@@ -0,0 +1,33 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, opencv3
++, numpy
++, pandas
++, imutils
++, progress
++, matplotlib
++, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.5.1";
-+  pname = "imutils";
++  version = "0.1.5";
++  pname = "vidstab";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "37d17adc9e71386c59b28f4ef5972ef6fe0023714fa1a652b8edc83f7ce0654c";
++    sha256 = "b775652cc4f41812de04bc443ad522c1bdaef456a00c74857e9ebc5d2066e362";
 +  };
 +
-+  propagatedBuildInputs = [ opencv3 ];
++  checkInputs = [ pytest ];
++  propagatedBuildInputs = [ numpy pandas imutils progress matplotlib ];
 +
-+  # no tests
++  # tests not packaged with pypi
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/jrosebr1/imutils;
-+    description = "A series of convenience functions to make basic image processing functions";
++    homepage = https://github.com/AdamSpannbauer/python_video_stab;
++    description = "Video Stabilization using OpenCV";
 +    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 35cafea505bc..f05d3d640ff9 100644
+index f05d3d640ff9..4341a6d2ff41 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -328,6 +328,8 @@ in {
+@@ -606,6 +606,8 @@ in {
  
-   i3ipc = callPackage ../development/python-modules/i3ipc { };
+   unifi = callPackage ../development/python-modules/unifi { };
  
-+  imutils = callPackage ../development/python-modules/imutils { };
++  vidstab = callPackage ../development/python-modules/vidstab { };
 +
-   intelhex = callPackage ../development/python-modules/intelhex { };
+   pyunbound = callPackage ../tools/networking/unbound/python.nix { };
  
-   jira = callPackage ../development/python-modules/jira { };
+   # packages defined here
