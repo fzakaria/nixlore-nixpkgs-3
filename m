@@ -1,31 +1,18 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] helm: build from source
-Date: Wed, 10 Oct 2018 10:43:02 +0000
-Message-ID: <48092.c428525800@nixpkgs.nixlore.dev>
-In-Reply-To: <48092@nixpkgs.nixlore.dev>
-References: <48092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "Increase Virtualbox disk image size"
+Date: Wed, 10 Oct 2018 10:46:56 +0000
+Message-ID: <48151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48092#issuecomment-428525800
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48151
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48092&attempt_id=89b40888-4206-4606-a72f-7f9f874ab050)
+Reverts NixOS/nixpkgs#46649
+and unbreak the build of `nixos.ova.x86_64-linux` ( https://hydra.nixos.org/build/82516491 )
 
-Attempted: kubernetes-helm
-
-Partial log (click to expand)
-```
-find: '/nix/store/2agvr2lsfmijyasl2k6f4r49kdbbf52q-helm-2.11.0': No such file or directory
-find: '/nix/store/2agvr2lsfmijyasl2k6f4r49kdbbf52q-helm-2.11.0': No such file or directory
-find: '/nix/store/2agvr2lsfmijyasl2k6f4r49kdbbf52q-helm-2.11.0': No such file or directory
-find: '/nix/store/2agvr2lsfmijyasl2k6f4r49kdbbf52q-helm-2.11.0': No such file or directory
-find: '/nix/store/2agvr2lsfmijyasl2k6f4r49kdbbf52q-helm-2.11.0': No such file or directory
-find: '/nix/store/2agvr2lsfmijyasl2k6f4r49kdbbf52q-helm-2.11.0': No such file or directory
-find: '/nix/store/2agvr2lsfmijyasl2k6f4r49kdbbf52q-helm-2.11.0': No such file or directory
-find: '/nix/store/2agvr2lsfmijyasl2k6f4r49kdbbf52q-helm-2.11.0': No such file or directory
-find: '/nix/store/2agvr2lsfmijyasl2k6f4r49kdbbf52q-helm-2.11.0': No such file or directory
-/nix/store/jyv6m1jp7ynw2jkg1f08n8f7gp7lzi4d-helm-2.11.0-bin
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48151
+base-commit: c616d1a89a3e45952c842831612a73f4fb7bd193
