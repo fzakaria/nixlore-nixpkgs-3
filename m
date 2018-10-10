@@ -1,16 +1,15 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: It doesn't seem to be documented that arguments of stdenv.mkDerivation are passed to build scripts as Bash variables
-Date: Wed, 10 Oct 2018 21:02:56 +0000
-Message-ID: <48178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb.connector-c: 2.3.6 -> 2.3.7
+Date: Wed, 10 Oct 2018 21:03:01 +0000
+Message-ID: <48078.c428730852@nixpkgs.nixlore.dev>
+In-Reply-To: <48078@nixpkgs.nixlore.dev>
+References: <48078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48178
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48078#issuecomment-428730852
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The arguments of `stdenv.mkDerivation` (more precisely, the attributes of the attribute set it takes as argument) are passed into build scripts as Bash variables, right? I've looked through [the documentation for `stdenv.mkDerivation`](https://nixos.org/nixpkgs/manual/#chap-stdenv) and I don't see this documented.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/48178
+Mass rebuild, please rebase on `staging`.
