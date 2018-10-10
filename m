@@ -1,28 +1,31 @@
-From: "aij" <aij@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opensm: 3.3.20 -> 3.3.21
-Date: Wed, 10 Oct 2018 15:42:53 +0000
-Message-ID: <47732.rc224133872@nixpkgs.nixlore.dev>
-In-Reply-To: <47732.rc223468109@nixpkgs.nixlore.dev>
-References: <47732@nixpkgs.nixlore.dev> <47732.rc223468109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luigi: init at 2.7.9
+Date: Wed, 10 Oct 2018 15:44:16 +0000
+Message-ID: <47893.c428623978@nixpkgs.nixlore.dev>
+In-Reply-To: <47893@nixpkgs.nixlore.dev>
+References: <47893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47732#discussion_r224133872
-X-GitHub-Login: aij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47893#issuecomment-428623978
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/opensm/default.nix b/pkgs/tools/networking/opensm/default.nix
-> @@ -16,6 +17,8 @@ stdenv.mkDerivation rec {
->  
->    preConfigure = "bash ./autogen.sh";
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47893&attempt_id=0ab70f04-8d54-47d7-a4ca-d1e654b9c39a)
 
-Aha
+Attempted: luigi
 
-> # This setup hook causes the fixup phase to rewrite all script
-> [...]
-> `newPath="$(command -v "$(basename "$oldPath")" || true)"
-
-So, as is, it should be fine to use for patching build scripts.
-
-When executed during the fixup phase (in the target env), it will patch to use the target env, but when executed during preConfigure (in the build env), it will actually patch to use the build env.
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/aqz53a2r402gklpkq8xlcxnviid5376x-luigi-2.7.9/lib  /nix/store/aqz53a2r402gklpkq8xlcxnviid5376x-luigi-2.7.9/bin
+patching script interpreter paths in /nix/store/aqz53a2r402gklpkq8xlcxnviid5376x-luigi-2.7.9
+/nix/store/n698z0pvmzdzxc166ly7sf2afa5piyyy-patch-shebangs.sh: line 22: warning: command substitution: ignored null byte in input
+checking for references to /build in /nix/store/aqz53a2r402gklpkq8xlcxnviid5376x-luigi-2.7.9...
+wrapping `/nix/store/aqz53a2r402gklpkq8xlcxnviid5376x-luigi-2.7.9/bin/luigid'...
+wrapping `/nix/store/aqz53a2r402gklpkq8xlcxnviid5376x-luigi-2.7.9/bin/luigi-grep'...
+wrapping `/nix/store/aqz53a2r402gklpkq8xlcxnviid5376x-luigi-2.7.9/bin/luigi-deps-tree'...
+wrapping `/nix/store/aqz53a2r402gklpkq8xlcxnviid5376x-luigi-2.7.9/bin/luigi-deps'...
+wrapping `/nix/store/aqz53a2r402gklpkq8xlcxnviid5376x-luigi-2.7.9/bin/luigi'...
+/nix/store/aqz53a2r402gklpkq8xlcxnviid5376x-luigi-2.7.9
+```
