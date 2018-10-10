@@ -1,66 +1,80 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.pytest-annotate: init at 1.0.2
-Date: Wed, 10 Oct 2018 23:33:23 +0000
-Message-ID: <48185.patch.daf2ee129487@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.pytest-ansible: init at 2.0.1
+Date: Wed, 10 Oct 2018 23:33:24 +0000
+Message-ID: <48185.patch.2b496fb2dc58@nixpkgs.nixlore.dev>
 In-Reply-To: <48185@nixpkgs.nixlore.dev>
 References: <48185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48185/commits/daf2ee1294876aebd93377c515e2fcf363660ed6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48185/commits/2b496fb2dc584917e4f1a207915dfcfdf751651e
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-annotate/default.nix               | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-annotate/default.nix
+ .../python-modules/pytest-ansible/default.nix | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-ansible/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-annotate/default.nix b/pkgs/development/python-modules/pytest-annotate/default.nix
+diff --git a/pkgs/development/python-modules/pytest-ansible/default.nix b/pkgs/development/python-modules/pytest-ansible/default.nix
 new file mode 100644
-index 000000000000..581de7beeebc
+index 000000000000..09d8aa40e197
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-annotate/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/pytest-ansible/default.nix
+@@ -0,0 +1,42 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pyannotate
++, ansible
 +, pytest
++, mock
++, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.0.2";
-+  pname = "pytest-annotate";
++  version = "2.0.1";
++  pname = "pytest-ansible";
++  disabled = isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "03e4dece2d1aa91666034f1b2e8bb7a7b8c6be11baf3cf2929b26eea5c6e86f3";
++    sha256 = "553f2bc9e64f8c871ad29b7d5c100f6e549fe85db26bd1ff5dda8b769bb38a3e";
 +  };
 +
-+  propagatedBuildInputs = [ pyannotate pytest ];
++  patchPhase = ''
++    sed -i "s/'setuptools-markdown'//g" setup.py
++  '';
 +
-+  # not testing for a testing module...
++  # requires pandoc < 2.0
++  # buildInputs = [ setuptools-markdown ];
++  checkInputs =  [ mock ];
++  propagatedBuildInputs = [ ansible pytest ];
++
++  # tests not included with release
 +  doCheck = false;
 +
++  checkPhase = ''
++    pytest tests
++  '';
++
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/kensho-technologies/pytest-annotate;
-+    description = "Generate PyAnnotate annotations from your pytest tests";
-+    license = licenses.asl20;
++    homepage = http://github.com/jlaska/pytest-ansible;
++    description = "Plugin for py.test to simplify calling ansible modules from tests or fixtures";
++    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c64c37fba24d..021f423beb03 100644
+index 021f423beb03..7bf60fd08ece 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1907,6 +1907,8 @@ in {
+@@ -1909,6 +1909,8 @@ in {
  
-   pytest-asyncio = callPackage ../development/python-modules/pytest-asyncio { };
+   pytest-annotate = callPackage ../development/python-modules/pytest-annotate { };
  
-+  pytest-annotate = callPackage ../development/python-modules/pytest-annotate { };
++  pytest-ansible = callPackage ../development/python-modules/pytest-ansible { };
 +
    pytest-aiohttp = callPackage ../development/python-modules/pytest-aiohttp { };
  
