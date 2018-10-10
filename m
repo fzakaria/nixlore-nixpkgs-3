@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quickserve: init at 2018
-Date: Tue, 09 Oct 2018 23:40:22 +0000
-Message-ID: <48083.c428389508@nixpkgs.nixlore.dev>
-In-Reply-To: <48083@nixpkgs.nixlore.dev>
-References: <48083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python: update documentation
+Date: Wed, 10 Oct 2018 00:45:08 +0000
+Message-ID: <48132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48083#issuecomment-428389508
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48132
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48083&attempt_id=4fddd6a0-d196-4e04-b025-b70431000a95)
+This touches up a handful of places in the python documentation to try to make
+the current best-practices more obvious. In particular, I often find the
+function signatures (what to pass, what not to pass) confusing and have added
+them to the docs.
 
-Attempted: quickserve
+Also updated the metas to be more consistent with the most frequently used
+modern style.
 
-Partial log (click to expand)
-```
-building
-no Makefile, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/d8559cxss0lrs24vpqiha3lrc1v3yhyw-quickserve
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/d8559cxss0lrs24vpqiha3lrc1v3yhyw-quickserve/bin
-patching script interpreter paths in /nix/store/d8559cxss0lrs24vpqiha3lrc1v3yhyw-quickserve
-checking for references to /build in /nix/store/d8559cxss0lrs24vpqiha3lrc1v3yhyw-quickserve...
-/nix/store/d8559cxss0lrs24vpqiha3lrc1v3yhyw-quickserve
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48132
+base-commit: acc2bd15e12f302e9f3e51d09db816c540682e2d
