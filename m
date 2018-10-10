@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powershell: 6.0.4 -> 6.1.0
-Date: Wed, 10 Oct 2018 20:51:26 +0000
-Message-ID: <48130.c428727189@nixpkgs.nixlore.dev>
-In-Reply-To: <48130@nixpkgs.nixlore.dev>
-References: <48130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [18.09] nixos/emby: use the dataDir option
+Date: Wed, 10 Oct 2018 20:51:27 +0000
+Message-ID: <48150.c428727193@nixpkgs.nixlore.dev>
+In-Reply-To: <48150@nixpkgs.nixlore.dev>
+References: <48150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48130#issuecomment-428727189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48150#issuecomment-428727193
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48130&attempt_id=ebc59689-c8c7-401e-a0c1-2a3a18574b9b)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48150&attempt_id=89ed340f-5df1-4c80-be3d-ac91497f2517)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: powershell
+The following builds were skipped because they don't evaluate on aarch64-linux: emby
 
 Partial log (click to expand)
 ```
