@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-contacts: fix compile failure due to clutter-gtk change
-Date: Wed, 10 Oct 2018 03:02:09 +0000
-Message-ID: <48135.c428421953@nixpkgs.nixlore.dev>
-In-Reply-To: <48135@nixpkgs.nixlore.dev>
-References: <48135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] guacamole: init at 0.9.14
+Date: Wed, 10 Oct 2018 03:06:44 +0000
+Message-ID: <48140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48135#issuecomment-428421953
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48140
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48135&attempt_id=967e11d3-afb9-4617-9663-563bc9e83a04)
+###### Motivation for this change
+#17879 showed that there is a bit of interest.
 
-Attempted: gnome3.gnome-contacts
+###### Things done
+Combined work from @Shados and previous attempts. Tomcat provides some complexity, I'd appreciate someone taking a look. I don't want to require the Postgres auth backend, but it seems very nice to have as an option. Not sure the right way to provide the DB initialization, user creation, etc.
 
-Partial log (click to expand)
-```
-Wrapping program /nix/store/yl6ajkzfdkw6g4a2bkbpysagczbpd21i-gnome-contacts-3.28.2/libexec/gnome-contacts-search-provider
-shrinking RPATHs of ELF executables and libraries in /nix/store/yl6ajkzfdkw6g4a2bkbpysagczbpd21i-gnome-contacts-3.28.2
-shrinking /nix/store/yl6ajkzfdkw6g4a2bkbpysagczbpd21i-gnome-contacts-3.28.2/libexec/.gnome-contacts-search-provider-wrapped
-shrinking /nix/store/yl6ajkzfdkw6g4a2bkbpysagczbpd21i-gnome-contacts-3.28.2/bin/.gnome-contacts-wrapped
-gzipping man pages under /nix/store/yl6ajkzfdkw6g4a2bkbpysagczbpd21i-gnome-contacts-3.28.2/share/man/
-strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/yl6ajkzfdkw6g4a2bkbpysagczbpd21i-gnome-contacts-3.28.2/libexec  /nix/store/yl6ajkzfdkw6g4a2bkbpysagczbpd21i-gnome-contacts-3.28.2/bin
-patching script interpreter paths in /nix/store/yl6ajkzfdkw6g4a2bkbpysagczbpd21i-gnome-contacts-3.28.2
-checking for references to /build in /nix/store/yl6ajkzfdkw6g4a2bkbpysagczbpd21i-gnome-contacts-3.28.2...
-/nix/store/yl6ajkzfdkw6g4a2bkbpysagczbpd21i-gnome-contacts-3.28.2
-```
+Assistance from @equalunique @jraygauthier @Shados ?
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48140
+base-commit: 7bb8ef318ed15c2b4b03ebbdf7d924889ca6d1f5
