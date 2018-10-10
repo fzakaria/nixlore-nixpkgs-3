@@ -1,19 +1,31 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk/icons: (re)build icon theme caches
-Date: Wed, 10 Oct 2018 02:41:02 +0000
-Message-ID: <48116.c428418619@nixpkgs.nixlore.dev>
-In-Reply-To: <48116@nixpkgs.nixlore.dev>
-References: <48116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subtitles-rs: init at 20180611
+Date: Wed, 10 Oct 2018 02:47:23 +0000
+Message-ID: <48139.c428419642@nixpkgs.nixlore.dev>
+In-Reply-To: <48139@nixpkgs.nixlore.dev>
+References: <48139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48116#issuecomment-428418619
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48139#issuecomment-428419642
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that most themes have all icons installed by only one package. On my system there are 71 themes installed. Only 3 of them have icons installed from more than one package.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48139&attempt_id=e8453f3b-362a-46dc-914a-20641378cff9)
 
-If the main package of the theme provides a cache, presumably most of its icons will be available to applications without running a service. Only  additional icons offered by other packages will not be available. Therefore I think that it is good that the main theme package installs a cache (although it does not completely fixes the situation for packages installed with `nix-env`).
+Attempted: subtitles-rs
 
-The service solution presented here keeps the cache when there is only one package contributing with icons to the theme. Otherwise it rebuilds the cache taking all the icons into account.
+Partial log (click to expand)
+```
+shrinking /nix/store/qydihppjfr1qqls1mxq19xhshf4bbnfg-subtitles-rs/bin/subtitles2srt
+shrinking /nix/store/qydihppjfr1qqls1mxq19xhshf4bbnfg-subtitles-rs/bin/vobsub2png
+shrinking /nix/store/qydihppjfr1qqls1mxq19xhshf4bbnfg-subtitles-rs/bin/opusraw2txt
+shrinking /nix/store/qydihppjfr1qqls1mxq19xhshf4bbnfg-subtitles-rs/bin/substudy-backend
+shrinking /nix/store/qydihppjfr1qqls1mxq19xhshf4bbnfg-subtitles-rs/bin/substudy
+strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/qydihppjfr1qqls1mxq19xhshf4bbnfg-subtitles-rs/bin
+patching script interpreter paths in /nix/store/qydihppjfr1qqls1mxq19xhshf4bbnfg-subtitles-rs
+checking for references to /build in /nix/store/qydihppjfr1qqls1mxq19xhshf4bbnfg-subtitles-rs...
+/nix/store/qydihppjfr1qqls1mxq19xhshf4bbnfg-subtitles-rs
+```
