@@ -1,63 +1,66 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.numericalunits: init at 1.16
-Date: Wed, 10 Oct 2018 22:15:52 +0000
-Message-ID: <48183.patch.0cf2c6fcfe20@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.DataModelDict: init at 0.9.4
+Date: Wed, 10 Oct 2018 22:15:53 +0000
+Message-ID: <48183.patch.7dd7190a576b@nixpkgs.nixlore.dev>
 In-Reply-To: <48183@nixpkgs.nixlore.dev>
 References: <48183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48183/commits/0cf2c6fcfe2055a255b0f20eb122ebecc68dbf4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48183/commits/7dd7190a576bdb8c5f504370f0ea0c3160562e59
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/numericalunits/default.nix | 24 +++++++++++++++++++
+ .../python-modules/datamodeldict/default.nix  | 27 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/numericalunits/default.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/datamodeldict/default.nix
 
-diff --git a/pkgs/development/python-modules/numericalunits/default.nix b/pkgs/development/python-modules/numericalunits/default.nix
+diff --git a/pkgs/development/python-modules/datamodeldict/default.nix b/pkgs/development/python-modules/datamodeldict/default.nix
 new file mode 100644
-index 000000000000..1212bf0039c9
+index 000000000000..9aac803ccae1
 --- /dev/null
-+++ b/pkgs/development/python-modules/numericalunits/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/datamodeldict/default.nix
+@@ -0,0 +1,27 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, xmltodict
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.16";
-+  pname = "numericalunits";
++  version = "0.9.4";
++  pname = "DataModelDict";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "71ae8e236c7a223bccefffb670dca68be476dd63b7b9009641fc64099455da25";
++    sha256 = "97d8e999e000cf69c48e57b1a72eb45a27d83576a38c6cd8550c230b018be7af";
 +  };
++
++  propagatedBuildInputs = [ xmltodict ];
 +
 +  # no tests
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://pypi.python.org/pypi/numericalunits;
-+    description = "A package that lets you define quantities with unit";
++    homepage = https://github.com/usnistgov/DataModelDict/;
++    description = "Class allowing for data models equivalently represented as Python dictionaries, JSON, and XML";
 +    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b2cff4940c13..c292c06fc3a7 100644
+index c292c06fc3a7..dcddc42d1771 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -428,6 +428,8 @@ in {
+@@ -284,6 +284,8 @@ in {
  
-   nvchecker = callPackage ../development/python-modules/nvchecker { };
+   btchip = callPackage ../development/python-modules/btchip { };
  
-+  numericalunits = callPackage ../development/python-modules/numericalunits { };
++  datamodeldict = callPackage ../development/python-modules/datamodeldict { };
 +
-   oauthenticator = callPackage ../development/python-modules/oauthenticator { };
+   dbf = callPackage ../development/python-modules/dbf { };
  
-   ordered-set = callPackage ../development/python-modules/ordered-set { };
+   dbfread = callPackage ../development/python-modules/dbfread { };
