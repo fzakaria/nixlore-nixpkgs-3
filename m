@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retdec: 3.0 -> 3.2
-Date: Wed, 10 Oct 2018 21:56:19 +0000
-Message-ID: <48180.c428747557@nixpkgs.nixlore.dev>
-In-Reply-To: <48180@nixpkgs.nixlore.dev>
-References: <48180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages.atomman: init at 1.2.3
+Date: Wed, 10 Oct 2018 22:15:51 +0000
+Message-ID: <48183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48180#issuecomment-428747557
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48183
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48180&attempt_id=d3392306-75c3-43c6-b4ec-edd4014f93a7)
+###### Motivation for this change
 
-Attempted: retdec
+Material science python packages for molecular dynamics.
 
-Partial log (click to expand)
-```
-[  FAILED  ] ByteValueStorageTests.Get10ByteWorks (0 ms)
-[  PASSED  ] 349 tests.
-[  FAILED  ] 1 test, listed below:
-[  FAILED  ] ByteValueStorageTests.Get10ByteWorks
- 1 FAILED TEST
-FAILED (return code 1)
+###### Things done
 
-warning: module 'colorama' (https://pypi.python.org/pypi/colorama) not found, running without color support
-builder for '/nix/store/dvpfhgk4mh1sd6jvivc1q0rm9jav7sy3-retdec-3.2.drv' failed with exit code 1
-error: build of '/nix/store/dvpfhgk4mh1sd6jvivc1q0rm9jav7sy3-retdec-3.2.drv' failed
-```
+pythonPackages.numericalunits: init at 1.16
+
+pythonPackages.DataModelDict: init at 0.9.4
+
+pythonPackages.atomman: init at 1.2.3
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48183
+base-commit: f129ed25a04090e5427efd3200101ca47c1b002d
