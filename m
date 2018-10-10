@@ -1,16 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos-option: don't abort with shell failures if options are not existant
-Date: Wed, 10 Oct 2018 11:45:05 +0000
-Message-ID: <48153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos-option: don't abort with shell failures if options are not existant
+Date: Wed, 10 Oct 2018 11:45:06 +0000
+Message-ID: <48153.patch.76cc15a36409@nixpkgs.nixlore.dev>
+In-Reply-To: <48153@nixpkgs.nixlore.dev>
+References: <48153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48153/commits/76cc15a3640940aa5866a3fc573e8089f6b336c9
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 `nixos-option` basically handles two cases: the given option is either a
 valid option defined using `mkOption` or an attribute set which contains
@@ -31,22 +31,28 @@ attribute set?) and otherwise returning a warning and asking if $option
 exists fixes the problem.
 
 Fixes #48060
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/installer/tools/nixos-option.sh | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48153
-base-commit: d3b79965df495f09d37fa5216a7dd271d000589b
+diff --git a/nixos/modules/installer/tools/nixos-option.sh b/nixos/modules/installer/tools/nixos-option.sh
+index 327e3e6989f7..76db778da27a 100644
+--- a/nixos/modules/installer/tools/nixos-option.sh
++++ b/nixos/modules/installer/tools/nixos-option.sh
+@@ -314,13 +314,13 @@ else
+   # echo 1>&2 "Warning: This value is not an option."
+ 
+   result=$(evalCfg "")
+-  if names=$(attrNames "$result" 2> /dev/null); then
++  if [ ! -z "$result" ]; then
++    names=$(attrNames "$result" 2> /dev/null)
+     echo 1>&2 "This attribute set contains:"
+     escapeQuotes () { eval echo "$1"; }
+     nixMap escapeQuotes "$names"
+   else
+-    echo 1>&2 "An error occurred while looking for attribute names."
+-    echo $result
++    echo 1>&2 "An error occurred while looking for attribute names. Are you sure that \`$option' exists?"
+   fi
+ fi
+ 
