@@ -1,123 +1,91 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.paramiko: 2.1.1 -> 2.4.2 refactor move to python-modules
-Date: Wed, 10 Oct 2018 18:29:53 +0000
-Message-ID: <48170.patch.2010bbba2898@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.Fabric: 1.13.2 -> 2.4.0 refactor move to python-modules
+Date: Wed, 10 Oct 2018 18:29:54 +0000
+Message-ID: <48170.patch.e531a3ccca11@nixpkgs.nixlore.dev>
 In-Reply-To: <48170@nixpkgs.nixlore.dev>
 References: <48170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48170/commits/2010bbba2898aaa73707c6e592fe43803605912f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48170/commits/e531a3ccca1125e126d928f3f09555de17e9cfba
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/paramiko/default.nix       | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 38 +--------------
- 2 files changed, 49 insertions(+), 37 deletions(-)
- create mode 100644 pkgs/development/python-modules/paramiko/default.nix
+ .../python-modules/Fabric/default.nix         | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +---------
+ 2 files changed, 37 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/Fabric/default.nix
 
-diff --git a/pkgs/development/python-modules/paramiko/default.nix b/pkgs/development/python-modules/paramiko/default.nix
+diff --git a/pkgs/development/python-modules/Fabric/default.nix b/pkgs/development/python-modules/Fabric/default.nix
 new file mode 100644
-index 000000000000..e41ec9689d28
+index 000000000000..ed89c26943f8
 --- /dev/null
-+++ b/pkgs/development/python-modules/paramiko/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/Fabric/default.nix
+@@ -0,0 +1,36 @@
 +{ pkgs
 +, buildPythonPackage
 +, fetchPypi
++, invoke
++, paramiko
 +, cryptography
-+, bcrypt
-+, pynacl
-+, pyasn1
-+, python
 +, pytest
-+, pytest-relaxed
 +, mock
-+, isPyPy
-+, isPy33
++, pytest-relaxed
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "paramiko";
-+  version = "2.4.2";
++  pname = "fabric";
++  version = "2.4.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "a8975a7df3560c9f1e2b43dc54ebd40fd00a7017392ca5445ce7df409f900fcb";
++    sha256 = "93684ceaac92e0b78faae551297e29c48370cede12ff0f853cdebf67d4b87068";
 +  };
 +
++  propagatedBuildInputs = [ invoke paramiko cryptography ];
 +  checkInputs = [ pytest mock pytest-relaxed ];
-+  propagatedBuildInputs = [ bcrypt cryptography pynacl pyasn1 ];
 +
-+  __darwinAllowLocalNetworking = true;
-+
-+  # 2 sftp tests fail (skip for now)
++  # ignore subprocess main errors (1) due to hardcoded /bin/bash
 +  checkPhase = ''
-+    pytest tests --ignore=tests/test_sftp.py
++    rm tests/main.py
++    pytest tests
 +  '';
 +
 +  meta = with pkgs.lib; {
-+    homepage = "https://github.com/paramiko/paramiko/";
-+    description = "Native Python SSHv2 protocol library";
-+    license = licenses.lgpl21Plus;
-+    maintainers = with maintainers; [ aszlig ];
-+
-+    longDescription = ''
-+      This is a library for making SSH2 connections (client or server).
-+      Emphasis is on using SSH2 as an alternative to SSL for making secure
-+      connections between python scripts. All major ciphers and hash methods
-+      are supported. SFTP client and server mode are both supported too.
-+    '';
++    description = "Pythonic remote execution";
++    homepage    = https://www.fabfile.org/;
++    license     = licenses.bsd2;
++    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f6e8937953e8..3aaf48446b72 100644
+index 3aaf48446b72..0ad30322357c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9158,43 +9158,7 @@ in {
+@@ -2431,23 +2431,7 @@ in {
      };
    };
  
--  paramiko = buildPythonPackage rec {
--    pname = "paramiko";
--    version = "2.1.1";
--    name = "${pname}-${version}";
--
--    src = fetchPypi {
--      inherit pname version;
--      sha256 = "0xdmamqgx2ymhdm46q8flpj4fncj4wv2dqxzz0bc2dh7mnkss7fm";
+-  Fabric = buildPythonPackage rec {
+-    name = "Fabric-${version}";
+-    version = "1.13.2";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/F/Fabric/${name}.tar.gz";
+-      sha256 = "0k944dxr41whw7ib6380q9x15wyskx7fqni656icdn8rzshn9bwq";
 -    };
--
--    propagatedBuildInputs = with self; [ cryptography pyasn1 ];
--
--    __darwinAllowLocalNetworking = true;
--
--    # https://github.com/paramiko/paramiko/issues/449
--    doCheck = !(isPyPy || isPy33);
--    checkPhase = ''
--      # test_util needs to resolve an hostname, thus failing when the fw blocks it
--      sed '/UtilTest/d' -i test.py
--
--      ${python}/bin/${python.executable} test.py --no-sftp --no-big-file
--    '';
--
+-    disabled = isPy3k;
+-    doCheck = (!isPyPy);  # https://github.com/fabric/fabric/issues/11891
+-    propagatedBuildInputs = with self; [ paramiko pycrypto ];
+-    buildInputs = with self; [ fudge_9 nose ];
 -    meta = {
--      homepage = "https://github.com/paramiko/paramiko/";
--      description = "Native Python SSHv2 protocol library";
--      license = licenses.lgpl21Plus;
--      maintainers = with maintainers; [ aszlig ];
--
--      longDescription = ''
--        This is a library for making SSH2 connections (client or server).
--        Emphasis is on using SSH2 as an alternative to SSL for making secure
--        connections between python scripts. All major ciphers and hash methods
--        are supported. SFTP client and server mode are both supported too.
--      '';
+-      description = "Pythonic remote execution";
+-      homepage    = https://www.fabfile.org/;
+-      license     = licenses.bsd2;
 -    };
 -  };
-+  paramiko = callPackage ../development/python-modules/paramiko { };
++  Fabric = callPackage ../development/python-modules/Fabric { };
  
-   parameterized = callPackage ../development/python-modules/parameterized { };
- 
+   faulthandler = if ! isPy3k
+     then callPackage ../development/python-modules/faulthandler {}
