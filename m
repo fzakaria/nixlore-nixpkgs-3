@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gitlab: 11.2.3 -> 11.3.4, fix gitlab-ee
-Date: Wed, 10 Oct 2018 19:04:41 +0000
-Message-ID: <48096.c428693594@nixpkgs.nixlore.dev>
-In-Reply-To: <48096@nixpkgs.nixlore.dev>
-References: <48096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] net_snmp: fix CVE-2018-18065
+Date: Wed, 10 Oct 2018 19:05:01 +0000
+Message-ID: <48123.merged.1539198301@nixpkgs.nixlore.dev>
+In-Reply-To: <48123@nixpkgs.nixlore.dev>
+References: <48123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48096#issuecomment-428693594
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48123
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have been backporting all versions to release branches so far as it is too much work currently to let them diverge, if someone wants to step up to maintain security patch releases, I'll be happy to merge them, otherwise we'll continue with the current practice.
+Merged into master as 020a3ff09b5c467b93db5a871338d5acdff3c9f6.
