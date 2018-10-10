@@ -1,15 +1,30 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove .dir-locals.el
-Date: Wed, 10 Oct 2018 19:55:00 +0000
-Message-ID: <48157.c428708629@nixpkgs.nixlore.dev>
-In-Reply-To: <48157@nixpkgs.nixlore.dev>
-References: <48157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libSM: 1.2.2 -> 1.2.3
+Date: Wed, 10 Oct 2018 19:55:36 +0000
+Message-ID: <48174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48157#issuecomment-428708629
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48174
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh so there will be no prompting with emacs 26, even if I've never purposefully saved the locals? If that's the case, perhaps we can add this back after giving 18.09 some time for adoption. I'm still on 18.03 (emacs 25).
+https://www.spinics.net/lists/xorg/msg59081.html
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48174
+base-commit: c1272a966cd1d96505619bd71130d5a4eb3703ad
