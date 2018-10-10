@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python: can not use imperatively installed packages as libraries
-Date: Thu, 02 Aug 2018 15:58:43 +0000
-Message-ID: <10597.c409977734@nixpkgs.nixlore.dev>
-In-Reply-To: <10597@nixpkgs.nixlore.dev>
-References: <10597@nixpkgs.nixlore.dev>
+Subject: Re: Incorrect Home Directory Permissions
+Date: Wed, 10 Oct 2018 04:50:44 +0000
+Message-ID: <10888.c428437075@nixpkgs.nixlore.dev>
+In-Reply-To: <10888@nixpkgs.nixlore.dev>
+References: <10888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10597#issuecomment-409977734
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10888#issuecomment-428437075
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@coretemp added a section to Wiki (https://wiki.nixos.org/wiki/Python#Emulating_virtualenv_with_nix-shell). I don't know whether others use this same technique, but it is definitely copypasted somewhere from internet.
+close?
