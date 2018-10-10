@@ -1,15 +1,15 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Restarts of accountservice crashes gnome3
-Date: Tue, 09 Oct 2018 17:51:25 +0000
-Message-ID: <47475.c428287189@nixpkgs.nixlore.dev>
-In-Reply-To: <47475@nixpkgs.nixlore.dev>
-References: <47475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boohu: init at 0.10.0
+Date: Wed, 10 Oct 2018 00:06:07 +0000
+Message-ID: <47381.merged.1539129967@nixpkgs.nixlore.dev>
+In-Reply-To: <47381@nixpkgs.nixlore.dev>
+References: <47381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47475#issuecomment-428287189
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47381
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Filed bug upstream: https://gitlab.freedesktop.org/accountsservice/accountsservice/issues/55
+Merged into master as 504953ed083905991a9aec38901f5b1f0f7b2d5f.
