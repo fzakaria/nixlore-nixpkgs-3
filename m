@@ -1,72 +1,32 @@
-From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pythonPackages.vidstab: init at 0.1.5
-Date: Wed, 10 Oct 2018 05:01:07 +0000
-Message-ID: <48141.patch.6d2b1685c0c2@nixpkgs.nixlore.dev>
-In-Reply-To: <48141@nixpkgs.nixlore.dev>
-References: <48141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.gsd: init at 1.5.2
+Date: Wed, 10 Oct 2018 05:12:38 +0000
+Message-ID: <48142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48141/commits/6d2b1685c0c29ca5ec3b19cc0b2d56d82ac7e065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48142
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/vidstab/default.nix        | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/vidstab/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/vidstab/default.nix b/pkgs/development/python-modules/vidstab/default.nix
-new file mode 100644
-index 000000000000..8697d5dc4427
---- /dev/null
-+++ b/pkgs/development/python-modules/vidstab/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, numpy
-+, pandas
-+, imutils
-+, progress
-+, matplotlib
-+, pytest
-+}:
-+
-+buildPythonPackage rec {
-+  version = "0.1.5";
-+  pname = "vidstab";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "b775652cc4f41812de04bc443ad522c1bdaef456a00c74857e9ebc5d2066e362";
-+  };
-+
-+  checkInputs = [ pytest ];
-+  propagatedBuildInputs = [ numpy pandas imutils progress matplotlib ];
-+
-+  # tests not packaged with pypi
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/AdamSpannbauer/python_video_stab;
-+    description = "Video Stabilization using OpenCV";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.costrouc ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f05d3d640ff9..4341a6d2ff41 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -606,6 +606,8 @@ in {
- 
-   unifi = callPackage ../development/python-modules/unifi { };
- 
-+  vidstab = callPackage ../development/python-modules/vidstab { };
-+
-   pyunbound = callPackage ../tools/networking/unbound/python.nix { };
- 
-   # packages defined here
+###### Things
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48142
+base-commit: c3c4a9249dc8e62492034326ad63ae740cb6e82f
