@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib/trivial: add assertMsg and assertMsgOneOf
-Date: Tue, 09 Oct 2018 16:37:00 +0000
-Message-ID: <44136.c428262879@nixpkgs.nixlore.dev>
-In-Reply-To: <44136@nixpkgs.nixlore.dev>
-References: <44136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: remove deprecation warning for nixpkgsVersion
+Date: Wed, 10 Oct 2018 18:04:17 +0000
+Message-ID: <44165.c428672250@nixpkgs.nixlore.dev>
+In-Reply-To: <44165@nixpkgs.nixlore.dev>
+References: <44165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44136#issuecomment-428262879
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44165#issuecomment-428672250
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I don't see the `lib/asserts.nix` file over on [release-18.09](https://github.com/NixOS/nixpkgs/tree/release-18.09/lib) branch.
+This isn't relevant anymore.
