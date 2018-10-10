@@ -1,36 +1,73 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pythonPackages.pytest-* init 2 new pytest packages
-Date: Wed, 10 Oct 2018 23:33:21 +0000
-Message-ID: <48185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.pyannotate: init at 1.0.6
+Date: Wed, 10 Oct 2018 23:33:22 +0000
+Message-ID: <48185.patch.53b8a2ed6bd4@nixpkgs.nixlore.dev>
+In-Reply-To: <48185@nixpkgs.nixlore.dev>
+References: <48185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48185/commits/53b8a2ed6bd48e7ac74befbc0101f22e5691178f
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-pythonPackages.pyannotate: init at 1.0.6
-
-pythonPackages.pytest-annotate: init at 1.0.2
-
-pythonPackages.pytest-ansible: init at 2.0.1
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyannotate/default.nix     | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyannotate/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48185
-base-commit: c45a6fa041d798755c87cc0092fdb3f0bb775f02
+diff --git a/pkgs/development/python-modules/pyannotate/default.nix b/pkgs/development/python-modules/pyannotate/default.nix
+new file mode 100644
+index 000000000000..5bcf07f10157
+--- /dev/null
++++ b/pkgs/development/python-modules/pyannotate/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, six
++, mypy_extensions
++, typing
++, pytest
++}:
++
++buildPythonPackage rec {
++  version = "1.0.6";
++  pname = "pyannotate";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "dbdc2a26cbf45490a650e976ba45f99abe9ddbf0af5746307914e5ef419e325e";
++  };
++
++  checkInputs = [ pytest ];
++  propagatedBuildInputs = [ six mypy_extensions ]
++    ++ stdenv.lib.optionals (pythonOlder "3.5") [ typing ];
++
++  checkPhase = ''
++    py.test
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/dropbox/pyannotate;
++    description = "Auto-generate PEP-484 annotations";
++    license = licenses.mit;
++    maintainers = [ maintainers.costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6f7445c6d8bb..c64c37fba24d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -412,6 +412,8 @@ in {
+     inherit (pkgs) arrow-cpp cmake pkgconfig;
+   };
+ 
++  pyannotate = callPackage ../development/python-modules/pyannotate { };
++
+   pyatspi = callPackage ../development/python-modules/pyatspi { };
+ 
+   pyaxmlparser = callPackage ../development/python-modules/pyaxmlparser { };
