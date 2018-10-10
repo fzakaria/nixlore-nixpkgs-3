@@ -1,32 +1,31 @@
-From: "Victor SENE" <victor@sene.ovh>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] nixos/emby : delete programData hardcode in pkg
-Date: Wed, 10 Oct 2018 10:39:00 +0000
-Message-ID: <48150.patch.2c5f94b83671@nixpkgs.nixlore.dev>
-In-Reply-To: <48150@nixpkgs.nixlore.dev>
-References: <48150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] helm: build from source
+Date: Wed, 10 Oct 2018 10:40:57 +0000
+Message-ID: <48092.c428525320@nixpkgs.nixlore.dev>
+In-Reply-To: <48092@nixpkgs.nixlore.dev>
+References: <48092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48150/commits/2c5f94b83671bcaa85bc96fb6411a1aec6224471
-X-GitHub-Login: Vskilet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48092#issuecomment-428525320
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 751c64754fd289a6bef611979de671519d4745d0)
----
- pkgs/servers/emby/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48092&attempt_id=6de002a5-c1ac-4f70-b383-dce0a2bfe8b0)
 
-diff --git a/pkgs/servers/emby/default.nix b/pkgs/servers/emby/default.nix
-index 932d070577e6..12b0dde0c9b4 100644
---- a/pkgs/servers/emby/default.nix
-+++ b/pkgs/servers/emby/default.nix
-@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
-       --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [
-         sqlite
-       ]}" \
--      --add-flags "$out/opt/emby-server/EmbyServer.dll -programdata /var/lib/emby/ProgramData-Server -ffmpeg ${ffmpeg}/bin/ffmpeg -ffprobe ${ffmpeg}/bin/ffprobe"
-+      --add-flags "$out/opt/emby-server/EmbyServer.dll -ffmpeg ${ffmpeg}/bin/ffmpeg -ffprobe ${ffmpeg}/bin/ffprobe"
-   '';
- 
-   meta =  with stdenv.lib; {
+Attempted: kubernetes-helm
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/hkz5zf0xwf04rpnb306ypywic9ajxj05-helm-2.11.0-bin
+shrinking /nix/store/hkz5zf0xwf04rpnb306ypywic9ajxj05-helm-2.11.0-bin/bin/tiller
+shrinking /nix/store/hkz5zf0xwf04rpnb306ypywic9ajxj05-helm-2.11.0-bin/bin/rudder
+shrinking /nix/store/hkz5zf0xwf04rpnb306ypywic9ajxj05-helm-2.11.0-bin/bin/helm
+strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/hkz5zf0xwf04rpnb306ypywic9ajxj05-helm-2.11.0-bin/bin
+patching script interpreter paths in /nix/store/hkz5zf0xwf04rpnb306ypywic9ajxj05-helm-2.11.0-bin
+checking for references to /build in /nix/store/hkz5zf0xwf04rpnb306ypywic9ajxj05-helm-2.11.0-bin...
+strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
+```
