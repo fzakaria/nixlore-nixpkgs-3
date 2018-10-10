@@ -1,25 +1,15 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webkitgtk222x: init at 2.22.2
-Date: Tue, 09 Oct 2018 22:31:00 +0000
-Message-ID: <47949.rc223885287@nixpkgs.nixlore.dev>
-In-Reply-To: <47949.rc223835291@nixpkgs.nixlore.dev>
-References: <47949@nixpkgs.nixlore.dev> <47949.rc223835291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slurm: add lz4 dependency
+Date: Wed, 10 Oct 2018 00:08:54 +0000
+Message-ID: <47922.c428394297@nixpkgs.nixlore.dev>
+In-Reply-To: <47922@nixpkgs.nixlore.dev>
+References: <47922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47949#discussion_r223885287
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47922#issuecomment-428394297
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12541,6 +12541,13 @@ with pkgs;
->      stdenv = overrideCC stdenv gcc6;
->    };
->  
-> +  webkitgtk222x = callPackage ../development/libraries/webkitgtk/2.22.nix {
-> +    harfbuzz = harfbuzzFull;
-> +    inherit (gst_all_1) gst-plugins-base gst-plugins-bad;
-> +    stdenv = overrideCC stdenv gcc6;
-
-I tried after you asked and yes, it fails on my machine, too
+Ping @Mic92 mind taking another look?  I think this is ready to be merged.
