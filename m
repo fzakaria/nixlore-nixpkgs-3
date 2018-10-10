@@ -1,15 +1,27 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove .dir-locals.el
-Date: Wed, 10 Oct 2018 13:32:29 +0000
-Message-ID: <48157.c428572631@nixpkgs.nixlore.dev>
-In-Reply-To: <48157@nixpkgs.nixlore.dev>
-References: <48157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python: update documentation
+Date: Wed, 10 Oct 2018 14:42:42 +0000
+Message-ID: <48132.rc224106958@nixpkgs.nixlore.dev>
+In-Reply-To: <48132.rc223907912@nixpkgs.nixlore.dev>
+References: <48132@nixpkgs.nixlore.dev> <48132.rc223907912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48157#issuecomment-428572631
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48132#discussion_r224106958
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @matthewbauer who added this in July
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -549,31 +548,31 @@ The `buildPythonPackage` function is implemented in
+> [...]
+> +  version = "3.3.1";
+>  
+>    src = fetchPypi {
+>      inherit pname version;
+>      sha256 = "cf8436dc59d8695346fcd3ab296de46425ecab00d64096cebe79fb51ecb2eb93";
+>    };
+>  
+> +  preCheck = ''
+
+postPatch so that patches can still be used
