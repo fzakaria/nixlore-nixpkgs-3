@@ -1,40 +1,63 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pythonPackages.atomman: init at 1.2.3
-Date: Wed, 10 Oct 2018 22:15:51 +0000
-Message-ID: <48183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.numericalunits: init at 1.16
+Date: Wed, 10 Oct 2018 22:15:52 +0000
+Message-ID: <48183.patch.0cf2c6fcfe20@nixpkgs.nixlore.dev>
+In-Reply-To: <48183@nixpkgs.nixlore.dev>
+References: <48183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48183/commits/0cf2c6fcfe2055a255b0f20eb122ebecc68dbf4a
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Material science python packages for molecular dynamics.
-
-###### Things done
-
-pythonPackages.numericalunits: init at 1.16
-
-pythonPackages.DataModelDict: init at 0.9.4
-
-pythonPackages.atomman: init at 1.2.3
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/numericalunits/default.nix | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/numericalunits/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48183
-base-commit: f129ed25a04090e5427efd3200101ca47c1b002d
+diff --git a/pkgs/development/python-modules/numericalunits/default.nix b/pkgs/development/python-modules/numericalunits/default.nix
+new file mode 100644
+index 000000000000..1212bf0039c9
+--- /dev/null
++++ b/pkgs/development/python-modules/numericalunits/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  version = "1.16";
++  pname = "numericalunits";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "71ae8e236c7a223bccefffb670dca68be476dd63b7b9009641fc64099455da25";
++  };
++
++  # no tests
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    homepage = http://pypi.python.org/pypi/numericalunits;
++    description = "A package that lets you define quantities with unit";
++    license = licenses.mit;
++    maintainers = [ maintainers.costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b2cff4940c13..c292c06fc3a7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -428,6 +428,8 @@ in {
+ 
+   nvchecker = callPackage ../development/python-modules/nvchecker { };
+ 
++  numericalunits = callPackage ../development/python-modules/numericalunits { };
++
+   oauthenticator = callPackage ../development/python-modules/oauthenticator { };
+ 
+   ordered-set = callPackage ../development/python-modules/ordered-set { };
