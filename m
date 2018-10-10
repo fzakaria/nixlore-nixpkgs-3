@@ -1,50 +1,50 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] pythonPackages.azure-mgmt-compute: refactor move to python-modules
-Date: Wed, 10 Oct 2018 16:37:31 +0000
-Message-ID: <48161.patch.438d5bebfb70@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] pythonPackages.azure-mgmt-network: refactor move to python-modules
+Date: Wed, 10 Oct 2018 16:37:32 +0000
+Message-ID: <48161.patch.42fca52976fc@nixpkgs.nixlore.dev>
 In-Reply-To: <48161@nixpkgs.nixlore.dev>
 References: <48161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48161/commits/438d5bebfb70ae89fda66988216d74942514b30a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48161/commits/42fca52976fcdd9b456453dce6efd3d6abd13bd4
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../azure-mgmt-compute/default.nix            | 37 +++++++++++++++++++
+ .../azure-mgmt-network/default.nix            | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            | 27 +-------------
  2 files changed, 39 insertions(+), 25 deletions(-)
- create mode 100644 pkgs/development/python-modules/azure-mgmt-compute/default.nix
+ create mode 100644 pkgs/development/python-modules/azure-mgmt-network/default.nix
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-compute/default.nix b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
+diff --git a/pkgs/development/python-modules/azure-mgmt-network/default.nix b/pkgs/development/python-modules/azure-mgmt-network/default.nix
 new file mode 100644
-index 000000000000..4ea60f2f29a5
+index 000000000000..fd47f8895fd4
 --- /dev/null
-+++ b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-network/default.nix
 @@ -0,0 +1,37 @@
 +{ pkgs
 +, buildPythonPackage
 +, fetchPypi
-+, python
 +, azure-mgmt-common
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.20.0";
-+  pname = "azure-mgmt-compute";
++  version = "0.20.1";
++  pname = "azure-mgmt-network";
 +
 +  src = fetchPypi {
 +    inherit pname version;
 +    extension = "zip";
-+    sha256 = "12hr5vxdg2sk2fzr608a37f4i8nbchca7dgdmly2w5fc7x88jx2v";
++    sha256 = "10vj22h6nxpw0qpvib5x2g6qs5j8z31142icvh4qk8k40fcrs9hx";
 +  };
 +
 +  preConfigure = ''
 +    # Patch to make this package work on requests >= 2.11.x
 +    # CAN BE REMOVED ON NEXT PACKAGE UPDATE
-+    sed -i 's|len(request_content)|str(len(request_content))|' azure/mgmt/compute/computemanagement.py
++    sed -i 's|len(request_content)|str(len(request_content))|' azure/mgmt/network/networkresourceprovider.py
 +  '';
 +
 +  postInstall = ''
@@ -62,33 +62,33 @@ index 000000000000..4ea60f2f29a5
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e0a2d5b7d0a1..d379575ea578 100644
+index d379575ea578..94bf3130d159 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -220,6 +220,8 @@ in {
+@@ -222,6 +222,8 @@ in {
  
-   azure-mgmt-common = callPackage ../development/python-modules/azure-mgmt-common { };
+   azure-mgmt-compute = callPackage ../development/python-modules/azure-mgmt-compute { };
  
-+  azure-mgmt-compute = callPackage ../development/python-modules/azure-mgmt-compute { };
++  azure-mgmt-network = callPackage ../development/python-modules/azure-mgmt-network { };
 +
    backports_csv = callPackage ../development/python-modules/backports_csv {};
  
    backports-shutil-which = callPackage ../development/python-modules/backports-shutil-which {};
-@@ -782,31 +784,6 @@ in {
+@@ -784,31 +786,6 @@ in {
      };
    };
  
--  azure-mgmt-compute = buildPythonPackage rec {
--    version = "0.20.0";
--    name = "azure-mgmt-compute-${version}";
+-  azure-mgmt-network = buildPythonPackage rec {
+-    version = "0.20.1";
+-    name = "azure-mgmt-network-${version}";
 -    src = pkgs.fetchurl {
--      url = mirror://pypi/a/azure-mgmt-compute/azure-mgmt-compute-0.20.0.zip;
--      sha256 = "12hr5vxdg2sk2fzr608a37f4i8nbchca7dgdmly2w5fc7x88jx2v";
+-      url = mirror://pypi/a/azure-mgmt-network/azure-mgmt-network-0.20.1.zip;
+-      sha256 = "10vj22h6nxpw0qpvib5x2g6qs5j8z31142icvh4qk8k40fcrs9hx";
 -    };
 -    preConfigure = ''
 -      # Patch to make this package work on requests >= 2.11.x
 -      # CAN BE REMOVED ON NEXT PACKAGE UPDATE
--      sed -i 's|len(request_content)|str(len(request_content))|' azure/mgmt/compute/computemanagement.py
+-      sed -i 's|len(request_content)|str(len(request_content))|' azure/mgmt/network/networkresourceprovider.py
 -    '';
 -    postInstall = ''
 -      echo "__import__('pkg_resources').declare_namespace(__name__)" >> "$out/lib/${python.libPrefix}"/site-packages/azure/__init__.py
@@ -103,6 +103,6 @@ index e0a2d5b7d0a1..d379575ea578 100644
 -    };
 -  };
 -
-   azure-mgmt-network = buildPythonPackage rec {
-     version = "0.20.1";
-     name = "azure-mgmt-network-${version}";
+   azure-mgmt-nspkg = buildPythonPackage rec {
+     version = "1.0.0";
+     name = "azure-mgmt-nspkg-${version}";
