@@ -1,15 +1,15 @@
-From: "simendsjo" <simendsjo@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mu doesn't contain the binaries msg2pdf or mug
-Date: Wed, 10 Oct 2018 19:13:41 +0000
-Message-ID: <48005.c428696512@nixpkgs.nixlore.dev>
-In-Reply-To: <48005@nixpkgs.nixlore.dev>
-References: <48005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liquidsoap: 1.1.1 -> 1.3.4
+Date: Wed, 10 Oct 2018 20:32:44 +0000
+Message-ID: <48038.c428720665@nixpkgs.nixlore.dev>
+In-Reply-To: <48038@nixpkgs.nixlore.dev>
+References: <48038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48005#issuecomment-428696512
-X-GitHub-Login: simendsjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48038#issuecomment-428720665
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Trying it now. Seems it have to build webkit from scratch, so this will probably take a couple of hours.
+@GrahamcOfBorg build liquidsoap
