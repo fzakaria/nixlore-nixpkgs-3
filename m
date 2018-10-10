@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-optimise: do not run in container
-Date: Wed, 10 Oct 2018 12:57:11 +0000
-Message-ID: <48098.merged.1539176231@nixpkgs.nixlore.dev>
-In-Reply-To: <48098@nixpkgs.nixlore.dev>
-References: <48098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codimd: update patch and fix test
+Date: Wed, 10 Oct 2018 12:57:35 +0000
+Message-ID: <48075.c428560975@nixpkgs.nixlore.dev>
+In-Reply-To: <48075@nixpkgs.nixlore.dev>
+References: <48075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48098
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48075#issuecomment-428560975
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98649aea0f9b9b047c3937ed2bc05908b0e226a5.
+Since it's merged it's fine like this.
