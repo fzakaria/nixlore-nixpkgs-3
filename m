@@ -1,27 +1,21 @@
-From: "Vskilet" <Vskilet@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/roundcube: add roundcube module
-Date: Wed, 10 Oct 2018 18:07:52 +0000
-Message-ID: <48049.rc224184445@nixpkgs.nixlore.dev>
-In-Reply-To: <48049.rc223444578@nixpkgs.nixlore.dev>
-References: <48049@nixpkgs.nixlore.dev> <48049.rc223444578@nixpkgs.nixlore.dev>
+Subject: Re: nerdfonts not installing
+Date: Wed, 10 Oct 2018 18:10:55 +0000
+Message-ID: <47921.c428674613@nixpkgs.nixlore.dev>
+In-Reply-To: <47921@nixpkgs.nixlore.dev>
+References: <47921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48049#discussion_r224184445
-X-GitHub-Login: Vskilet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47921#issuecomment-428674613
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +
-> +    extraConfig = mkOption {
-> +      type = types.str;
-> +      default = ''
-> +        <?php
-> +
-> +        $config = array();
-> +        $config['db_dsnw'] = 'pgsql://roundcube:pass@localhost/roundcubemail';
+relevant section is 
+```
+with pkgs;
+fonts.fonts = [ nerdfonts powerline-fonts ];
+```
 
-But Can I have help on the test file ?
+every other font installs and is usuable just fine this way except for nerdfonts.
