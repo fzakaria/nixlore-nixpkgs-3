@@ -1,10 +1,12 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dia: fix on darwin
-Date: Wed, 10 Oct 2018 20:57:50 +0000
-Message-ID: <48176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dia: fix on darwin
+Date: Wed, 10 Oct 2018 20:57:51 +0000
+Message-ID: <48176.patch.cf96160e12df@nixpkgs.nixlore.dev>
+In-Reply-To: <48176@nixpkgs.nixlore.dev>
+References: <48176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48176/commits/cf96160e12df83bc9a899e64e9092195ee45d24f
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,24 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 Fixes runtime error:
   GTK+ 2.x symbols detected. Using GTK+ 2.x and GTK+ 3 in the same process is not supported
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/dia/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48176
-base-commit: cbda94201cc72384e5128be27c8b5b0d690144de
+diff --git a/pkgs/applications/graphics/dia/default.nix b/pkgs/applications/graphics/dia/default.nix
+index a1f26f7bc09f..222328d2b917 100644
+--- a/pkgs/applications/graphics/dia/default.nix
++++ b/pkgs/applications/graphics/dia/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchgit, autoconf, automake, libtool, gtk2, pkgconfig, perl,
+ perlXMLParser, libxml2, gettext, python, libxml2Python, docbook5, docbook_xsl,
+ libxslt, intltool, libart_lgpl, withGNOME ? false, libgnomeui, hicolor-icon-theme,
+-gtk-mac-integration }:
++gtk-mac-integration-gtk2 }:
+ 
+ stdenv.mkDerivation rec {
+   name = "dia-${version}";
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     [ gtk2 perlXMLParser libxml2 gettext python libxml2Python docbook5
+       libxslt docbook_xsl libart_lgpl hicolor-icon-theme ]
+       ++ stdenv.lib.optional withGNOME libgnomeui
+-      ++ stdenv.lib.optional stdenv.isDarwin gtk-mac-integration;
++      ++ stdenv.lib.optional stdenv.isDarwin gtk-mac-integration-gtk2;
+ 
+   nativeBuildInputs = [ autoconf automake libtool pkgconfig intltool perl ];
+ 
