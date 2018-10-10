@@ -1,175 +1,137 @@
 From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@univ-paris-diderot.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ulex: remove version 0.8
-Date: Wed, 10 Oct 2018 15:32:32 +0000
-Message-ID: <48159.patch.eaf0de5985ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] camlp5_transitional: remove in favor of camlp5 (strict)
+Date: Wed, 10 Oct 2018 15:32:33 +0000
+Message-ID: <48159.patch.2fdd38ed2df0@nixpkgs.nixlore.dev>
 In-Reply-To: <48159@nixpkgs.nixlore.dev>
 References: <48159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48159/commits/eaf0de5985ef1316323c7da4026ed268399a3589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48159/commits/2fdd38ed2df0f6df08154a8982c87d77b9ca7b18
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/ulex/0.8/camlp5.patch       | 72 -------------------
- .../ocaml-modules/ulex/0.8/default.nix        | 36 ----------
- .../ocaml-modules/ulex/0.8/meta_version.patch | 10 ---
- pkgs/top-level/ocaml-packages.nix             |  4 --
- 4 files changed, 122 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/ulex/0.8/camlp5.patch
- delete mode 100644 pkgs/development/ocaml-modules/ulex/0.8/default.nix
- delete mode 100644 pkgs/development/ocaml-modules/ulex/0.8/meta_version.patch
+ pkgs/applications/science/logic/coq/default.nix |  7 +++----
+ pkgs/development/ocaml-modules/elpi/default.nix |  4 ++--
+ pkgs/top-level/all-packages.nix                 |  4 +---
+ pkgs/top-level/coq-packages.nix                 |  3 +--
+ pkgs/top-level/ocaml-packages.nix               | 16 ++++------------
+ 5 files changed, 11 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ulex/0.8/camlp5.patch b/pkgs/development/ocaml-modules/ulex/0.8/camlp5.patch
-deleted file mode 100644
-index 2fa92527035e..000000000000
---- a/pkgs/development/ocaml-modules/ulex/0.8/camlp5.patch
-+++ /dev/null
-@@ -1,72 +0,0 @@
--Author: Stefano Zacchiroli <zack@debian.org>
--Description: build (and install) using camlp5 instead of camlp4
----- ulex0.8.orig/META
--+++ ulex0.8/META
--@@ -1,5 +1,5 @@
-- version = "0.8"
---requires = "camlp4"
--+requires = "camlp5"
-- description = "Runtime support for ulex"
-- archive(byte) = "ulexing.cma"
-- archive(native) = "ulexing.cmxa"
----- ulex0.8.orig/Makefile
--+++ ulex0.8/Makefile
--@@ -20,7 +20,7 @@
-- 	ocamlopt -a -o ulexing.cmxa $(ULEXING)
-- 
-- pa_ulex.cma: $(ULEX)
---	ocamlc -a -o pa_ulex.cma -pp 'camlp4o pa_extend.cmo q_MLast.cmo' -I +camlp4 $(ULEX)
--+	ocamlc -a -o pa_ulex.cma -pp 'camlp5o pa_extend.cmo q_MLast.cmo' -I `camlp5 -where` $(ULEX)
-- 
-- pa_ulex.ml: pa_ulex.ml.src
-- 	ocaml mk_pa_ulex.ml
--@@ -29,14 +29,14 @@
-- 	rm -f *.cm* *~ test custom_ulexing *.o *.a *.html *.css pa_ulex.ml
-- 
-- view_test: pa_ulex.cma
---	camlp4o ./pa_ulex.cma pr_o.cmo -sep "\n" test.ml
--+	camlp5o ./pa_ulex.cma pr_o.cmo -sep "\n" test.ml
-- 
-- run_test: ulexing.cma pa_ulex.cma
---	ocamlc -o test -pp 'camlp4o ./pa_ulex.cma' ulexing.cma test.ml
--+	ocamlc -o test -pp 'camlp5o ./pa_ulex.cma' ulexing.cma test.ml
-- 	./test
-- 
-- custom_ulexing: ulexing.cma pa_ulex.cma
---	ocamlc -o custom_ulexing -pp 'camlp4o ./pa_ulex.cma' ulexing.cma custom_ulexing.ml
--+	ocamlc -o custom_ulexing -pp 'camlp5o ./pa_ulex.cma' ulexing.cma custom_ulexing.ml
-- 
-- 
-- doc:
----- ulex0.8.orig/README
--+++ ulex0.8/README
--@@ -142,7 +142,7 @@
-- 
-- Compilation of OCaml files with lexer specifications:
-- 
---  ocamlfind ocamlc -c -package ulex -syntax camlp4o my_file.ml
--+  ocamlfind ocamlc -c -package ulex -syntax camlp5o my_file.ml
-- 
-- When linking, you must also include the ulex package:
--   ocamlfind ocamlc -o my_prog -linkpkg -package ulex my_file.cmo
----- ulex0.8.orig/mk_pa_ulex.ml
--+++ ulex0.8/mk_pa_ulex.ml
--@@ -1,10 +1,4 @@
-- let s = float_of_string (String.sub (Sys.ocaml_version) 0 4) in
---if (s < 3.09) then (
--   print_endline "Old camlp4 (loc)";
--   Sys.command "sed s/_loc/loc/ < pa_ulex.ml.src > pa_ulex.ml"
---)
---else  (
---  print_endline "New camlp4 (_loc)";
---  Sys.command "cp pa_ulex.ml.src pa_ulex.ml"
---)
-- 
----- ulex0.8.orig/pa_ulex.ml.src
--+++ ulex0.8/pa_ulex.ml.src
--@@ -1,4 +1,4 @@
---let _loc = (Lexing.dummy_pos,Lexing.dummy_pos)
--+let _loc = Stdpp.dummy_loc
-- 
-- (* Named regexp *)
-- 
-diff --git a/pkgs/development/ocaml-modules/ulex/0.8/default.nix b/pkgs/development/ocaml-modules/ulex/0.8/default.nix
-deleted file mode 100644
-index 6c0cf9214f29..000000000000
---- a/pkgs/development/ocaml-modules/ulex/0.8/default.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{stdenv, fetchurl, ocaml, findlib, camlp5 }:
--
--let
--  pname = "ulex";
--in
--
--if stdenv.lib.versionAtLeast ocaml.version "4.06"
--then throw "ulex-0.8 is not available for OCaml ${ocaml.version}"
--else
--
--stdenv.mkDerivation rec {
--  name = "${pname}-${version}";
--  version = "0.8";
--
--  src = fetchurl {
--    url = "http://www.cduce.org/download/old/${pname}-${version}.tar.gz";
--    sha256 = "19faabg8hzz155xlzmjwsl59d7slahb5m1l9zh1fqvvpp81r26cp";
+diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+index 0ede4230aa6d..23f1ff85edf0 100644
+--- a/pkgs/applications/science/logic/coq/default.nix
++++ b/pkgs/applications/science/logic/coq/default.nix
+@@ -27,7 +27,6 @@ let
+    "8.8.2" = "1lip3xja924dm6qblisk1bk0x8ai24s5xxqxphbdxj6djglj68fd";
+   }."${version}";
+   coq-version = builtins.substring 0 3 version;
+-  camlp5 = ocamlPackages.camlp5_strict;
+   ideFlags = if buildIde then "-lablgtkdir ${ocamlPackages.lablgtk}/lib/ocaml/*/site-lib/lablgtk2 -coqide opt" else "";
+   csdpPatch = if csdp != null then ''
+     substituteInPlace plugins/micromega/sos.ml --replace "; csdp" "; ${csdp}/bin/csdp"
+@@ -37,8 +36,8 @@ self = stdenv.mkDerivation {
+   name = "coq-${version}";
+ 
+   passthru = {
+-    inherit coq-version camlp5;
+-    inherit (ocamlPackages) ocaml findlib num;
++    inherit coq-version;
++    inherit (ocamlPackages) ocaml camlp5 findlib num;
+     emacsBufferSetup = pkgs: ''
+       ; Propagate coq paths to children
+       (inherit-local-permanent coq-prog-name "${self}/bin/coqtop")
+@@ -93,7 +92,7 @@ self = stdenv.mkDerivation {
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ ocamlPackages.ocaml ocamlPackages.findlib camlp5 ncurses ocamlPackages.num ]
++  buildInputs = [ ncurses ] ++ (with ocamlPackages; [ ocaml findlib camlp5 num ])
+   ++ stdenv.lib.optional buildIde ocamlPackages.lablgtk;
+ 
+   postPatch = ''
+diff --git a/pkgs/development/ocaml-modules/elpi/default.nix b/pkgs/development/ocaml-modules/elpi/default.nix
+index db188a720b88..3eecb9b45b7d 100644
+--- a/pkgs/development/ocaml-modules/elpi/default.nix
++++ b/pkgs/development/ocaml-modules/elpi/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, ocaml, findlib, camlp5_strict
++{ stdenv, fetchFromGitHub, ocaml, findlib, camlp5
+ , ppx_tools_versioned, ppx_deriving, re
+ }:
+ 
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ ocaml findlib ppx_tools_versioned ];
+ 
+-  propagatedBuildInputs = [ camlp5_strict ppx_deriving re ];
++  propagatedBuildInputs = [ camlp5 ppx_deriving re ];
+ 
+   createFindlibDestdir = true;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7596a49bae29..f6db3528430e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21277,9 +21277,7 @@ with pkgs;
+ 
+   libpoly = callPackage ../applications/science/logic/poly {};
+ 
+-  prooftree = ocamlPackages.callPackage  ../applications/science/logic/prooftree {
+-    camlp5 = ocamlPackages.camlp5_strict;
 -  };
--
--  buildInputs = [ocaml findlib camlp5];
--
--  createFindlibDestdir = true;
--
--  patches = [ ./meta_version.patch ./camlp5.patch ];
--
--  propagatedBuildInputs = [ camlp5 ];
--
--  buildFlags = "all all.opt";
--
--  meta = {
--    homepage = http://www.cduce.org/download.html;
--    description = "A lexer generator for Unicode and OCaml";
--    license = stdenv.lib.licenses.mit;
--    maintainers = [ stdenv.lib.maintainers.roconnor ];
--  };
--}
-diff --git a/pkgs/development/ocaml-modules/ulex/0.8/meta_version.patch b/pkgs/development/ocaml-modules/ulex/0.8/meta_version.patch
-deleted file mode 100644
-index 7a39510cf0b4..000000000000
---- a/pkgs/development/ocaml-modules/ulex/0.8/meta_version.patch
-+++ /dev/null
-@@ -1,10 +0,0 @@
--Author: Stefano Zacchiroli <zack@debian.org>
--Description: fix a typo in the findlib package version number specified in META
----- ulex0.8.orig/META
--+++ ulex0.8/META
--@@ -1,4 +1,4 @@
---version = "0.7"
--+version = "0.8"
-- requires = "camlp4"
-- description = "Runtime support for ulex"
-- archive(byte) = "ulexing.cma"
++  prooftree = ocamlPackages.callPackage  ../applications/science/logic/prooftree { };
+ 
+   prover9 = callPackage ../applications/science/logic/prover9 { };
+ 
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index 305d9ba351ba..ca367aeb0d1a 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -56,8 +56,7 @@ in rec {
+     filterCoqPackages coq self;
+ 
+   coq_8_4 = callPackage ../applications/science/logic/coq/8.4.nix {
+-    inherit (ocamlPackages_4_02) ocaml findlib lablgtk;
+-    camlp5 = ocamlPackages_4_02.camlp5_transitional;
++    inherit (ocamlPackages_4_02) ocaml findlib lablgtk camlp5;
+   };
+   coq_8_5 = callPackage ../applications/science/logic/coq {
+     ocamlPackages = ocamlPackages_4_05;
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 5f6d6fc9bc1d..0840aa66100b 100644
+index 0840aa66100b..c9df0f908ee2 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -592,10 +592,6 @@ let
+@@ -88,15 +88,10 @@ let
+       then callPackage ../development/tools/ocaml/camlp4 { }
+       else null;
  
-     ulex = callPackage ../development/ocaml-modules/ulex { };
+-    camlp5_6_strict = callPackage ../development/tools/ocaml/camlp5 { };
++    camlp5 = callPackage ../development/tools/ocaml/camlp5 { };
  
--    ulex08 = callPackage ../development/ocaml-modules/ulex/0.8 {
--      camlp5 = camlp5_transitional;
+-    camlp5_6_transitional = callPackage ../development/tools/ocaml/camlp5 {
+-      transitional = true;
 -    };
 -
-     textutils_p4 = callPackage ../development/ocaml-modules/textutils { };
+-    camlp5_strict = camlp5_6_strict;
+-
+-    camlp5_transitional = camlp5_6_transitional;
++    # Compatibility alias
++    camlp5_strict = camlp5;
  
-     tls = callPackage ../development/ocaml-modules/tls {
+     camlpdf = callPackage ../development/ocaml-modules/camlpdf { };
+ 
+@@ -1042,10 +1037,7 @@ let
+       enableX11 = config.unison.enableX11 or true;
+     };
+ 
+-    hol_light = callPackage ../applications/science/logic/hol_light {
+-      inherit num;
+-      camlp5 = camlp5_strict;
+-    };
++    hol_light = callPackage ../applications/science/logic/hol_light { };
+ 
+   };
+     in (ocamlPackages.janeStreet // ocamlPackages);
