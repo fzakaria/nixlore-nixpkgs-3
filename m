@@ -1,68 +1,66 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.progress: init at 1.4
-Date: Wed, 10 Oct 2018 05:01:05 +0000
-Message-ID: <48141.patch.dfd6dfba534e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.imutils: init at 0.5.1
+Date: Wed, 10 Oct 2018 05:01:06 +0000
+Message-ID: <48141.patch.ad7b14637602@nixpkgs.nixlore.dev>
 In-Reply-To: <48141@nixpkgs.nixlore.dev>
 References: <48141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48141/commits/dfd6dfba534e5d5d65a0174ab16c75d2ed089579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48141/commits/ad7b14637602efd8ad99bf398ef37bd89867a5e0
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/progress/default.nix       | 29 +++++++++++++++++++
+ .../python-modules/imutils/default.nix        | 27 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/progress/default.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/imutils/default.nix
 
-diff --git a/pkgs/development/python-modules/progress/default.nix b/pkgs/development/python-modules/progress/default.nix
+diff --git a/pkgs/development/python-modules/imutils/default.nix b/pkgs/development/python-modules/imutils/default.nix
 new file mode 100644
-index 000000000000..4b8269136ad2
+index 000000000000..4afdb1a1dc9c
 --- /dev/null
-+++ b/pkgs/development/python-modules/progress/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/imutils/default.nix
+@@ -0,0 +1,27 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, python
++, opencv3
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.4";
-+  pname = "progress";
++  version = "0.5.1";
++  pname = "imutils";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "5e2f9da88ed8236a76fffbee3ceefd259589cf42dfbc2cec2877102189fae58a";
++    sha256 = "37d17adc9e71386c59b28f4ef5972ef6fe0023714fa1a652b8edc83f7ce0654c";
 +  };
 +
-+  # tests not packaged with pypi release
++  propagatedBuildInputs = [ opencv3 ];
++
++  # no tests
 +  doCheck = false;
 +
-+  checkPhase = ''
-+    ${python.interpreter} test_progress.py
-+  '';
-+
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/verigak/progress/;
-+    description = "Easy to use progress bars";
++    homepage = https://github.com/jrosebr1/imutils;
++    description = "A series of convenience functions to make basic image processing functions";
 +    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bb512c0bd619..35cafea505bc 100644
+index 35cafea505bc..f05d3d640ff9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -392,6 +392,8 @@ in {
+@@ -328,6 +328,8 @@ in {
  
-   plantuml = callPackage ../tools/misc/plantuml { };
+   i3ipc = callPackage ../development/python-modules/i3ipc { };
  
-+  progress = callPackage ../development/python-modules/progress { };
++  imutils = callPackage ../development/python-modules/imutils { };
 +
-   pymysql = callPackage ../development/python-modules/pymysql { };
+   intelhex = callPackage ../development/python-modules/intelhex { };
  
-   Pmw = callPackage ../development/python-modules/Pmw { };
+   jira = callPackage ../development/python-modules/jira { };
