@@ -1,15 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v8_6_x: 6.2.414.27 -> 6.9.427.14
-Date: Mon, 08 Oct 2018 18:49:03 +0000
-Message-ID: <46113.merged.1539024543@nixpkgs.nixlore.dev>
-In-Reply-To: <46113@nixpkgs.nixlore.dev>
-References: <46113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gpgme: enable python3 support
+Date: Wed, 10 Oct 2018 04:32:02 +0000
+Message-ID: <46304.c428434452@nixpkgs.nixlore.dev>
+In-Reply-To: <46304@nixpkgs.nixlore.dev>
+References: <46304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46113
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46304#issuecomment-428434452
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 514bfd7b8ead5294eb1bf699efd353d5febfca12.
+LGTM! I actually did largely the same thing to get gpgme working w/py3 for use with recent `alot`:
+
+https://github.com/dtzWill/nixpkgs/commit/70c4b8fff75e9d9c5c7e0a042af91742bcf37cfa
+
+(commit not intended for upstream inclusion as-is, but even so it's what I've been using and works for me--yours looks the same but better ;))
