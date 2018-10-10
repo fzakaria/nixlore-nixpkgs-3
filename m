@@ -1,15 +1,27 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/darwin: integrate a new CoreFoundation
-Date: Wed, 10 Oct 2018 12:50:19 +0000
-Message-ID: <46704.c428558751@nixpkgs.nixlore.dev>
-In-Reply-To: <46704@nixpkgs.nixlore.dev>
-References: <46704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Increase Virtualbox disk image size
+Date: Wed, 10 Oct 2018 18:41:54 +0000
+Message-ID: <46649.c428685712@nixpkgs.nixlore.dev>
+In-Reply-To: <46649@nixpkgs.nixlore.dev>
+References: <46649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46704#issuecomment-428558751
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46649#issuecomment-428685712
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've seen it but haven't done anything about it. If absolutely necessary, we could probably manually resurrect the shitty `*FSRef` stuff by manually transplanting and adjusting the code from the old CF releases into the new swift one, but I'd really prefer not to if we can avoid it. Apple doesn't want to support it, and I certainly don't if they don't 😄
+I wonder if there might be a way to ship a VBox OVA with a native VDI disk... At least it would be easier to extend it afterwards.
+
+@obadz I think I understand the motivation behind commit 80660f8 but what do you think would be the consequences _now_ of converting the raw disk to VDI **given that** the raw disk is later deleted?
+
+Or to put it in code :
+```fish
+echo "creating VirtualBox pass-through disk wrapper (no copying invovled)..."
+VBoxManage convertfromraw $diskImage disk.vdi --format VDI
+[...]
+rm -v $diskImage
+```
+
+Using the [native commands](https://www.virtualbox.org/manual/ch08.html#idm5701) of VBox.
