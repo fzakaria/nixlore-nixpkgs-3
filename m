@@ -1,31 +1,15 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.pycrypto: deprecate in favor of pycryptodome
-Date: Tue, 02 Oct 2018 13:27:00 +0000
-Message-ID: <21671.c426272923@nixpkgs.nixlore.dev>
-In-Reply-To: <21671@nixpkgs.nixlore.dev>
-References: <21671@nixpkgs.nixlore.dev>
+Subject: Re: Python: do not use pip to install wheels in buildPythonPackage
+Date: Wed, 10 Oct 2018 00:30:23 +0000
+Message-ID: <21736.c428397763@nixpkgs.nixlore.dev>
+In-Reply-To: <21736@nixpkgs.nixlore.dev>
+References: <21736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21671#issuecomment-426272923
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21736#issuecomment-428397763
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, this is possible with an override, too. For potr I use something like
-
-    nixpkgs.config.packageOverrides = pkgs: {
-      python3Packages = pkgs.python3Packages.override {
-        overrides = self: super: {
-          pycrypto-original = self.callPackage ./pycrypto.nix { };
-          potr = super.potr.overridePythonAttrs {
-            pycrypto = self.pycrypto-original;
-            propagatedBuildInputs = [ self.pycrypto-original ];
-          };
-        };
-      };
-    };
-
-with pycrypto.nix from https://raw.githubusercontent.com/mayflower/nixpkgs/master/pkgs/development/python-modules/pycrypto-original/default.nix
-
-Although I think all this is temporary and should be solved in another, better way,.
+(triage) Needs closing? :)
