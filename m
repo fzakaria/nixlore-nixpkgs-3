@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-contacts: fix compile failure due to clutter-gtk change
-Date: Wed, 10 Oct 2018 20:12:53 +0000
-Message-ID: <48135.c428714083@nixpkgs.nixlore.dev>
-In-Reply-To: <48135@nixpkgs.nixlore.dev>
-References: <48135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valgrind: 3.13.0 -> 3.14.0
+Date: Wed, 10 Oct 2018 20:18:16 +0000
+Message-ID: <48173.c428715910@nixpkgs.nixlore.dev>
+In-Reply-To: <48173@nixpkgs.nixlore.dev>
+References: <48173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48135#issuecomment-428714083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48173#issuecomment-428715910
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48135&attempt_id=18e15783-62d1-4db9-8592-5a794600cfe4)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48173&attempt_id=ca47ff5a-db34-4dc0-9bae-e9c0e514d76a)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: tests.gnome3
+Attempted: valgrind
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+gzipping man pages under /nix/store/ia6g760pvm7gm969hm9ny8d67wghjqnh-valgrind-3.14.0-man/share/man/
+patching script interpreter paths in /nix/store/ia6g760pvm7gm969hm9ny8d67wghjqnh-valgrind-3.14.0-man
+checking for references to /build in /nix/store/ia6g760pvm7gm969hm9ny8d67wghjqnh-valgrind-3.14.0-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/7s6k8b2m9h135sbzrq4qd6yq2idm2j94-valgrind-3.14.0-doc
+patching script interpreter paths in /nix/store/7s6k8b2m9h135sbzrq4qd6yq2idm2j94-valgrind-3.14.0-doc
+checking for references to /build in /nix/store/7s6k8b2m9h135sbzrq4qd6yq2idm2j94-valgrind-3.14.0-doc...
+shrinking RPATHs of ELF executables and libraries in /nix/store/vdhldc50r7ma8a8vgmi8inrrjfrlngm7-valgrind-3.14.0-debug
+patching script interpreter paths in /nix/store/vdhldc50r7ma8a8vgmi8inrrjfrlngm7-valgrind-3.14.0-debug
+checking for references to /build in /nix/store/vdhldc50r7ma8a8vgmi8inrrjfrlngm7-valgrind-3.14.0-debug...
+/nix/store/qwrffg73l0wyblhgxmg0hcrrdxaqblhz-valgrind-3.14.0
 ```
