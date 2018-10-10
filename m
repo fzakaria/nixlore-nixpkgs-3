@@ -1,15 +1,16 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-idris-package: add ipkgName
-Date: Tue, 09 Oct 2018 11:29:41 +0000
-Message-ID: <43735.merged.1539084581@nixpkgs.nixlore.dev>
-In-Reply-To: <43735@nixpkgs.nixlore.dev>
-References: <43735@nixpkgs.nixlore.dev>
+Subject: Re: Add missing licenses
+Date: Wed, 10 Oct 2018 21:23:48 +0000
+Message-ID: <43716.c428737089@nixpkgs.nixlore.dev>
+In-Reply-To: <43716@nixpkgs.nixlore.dev>
+References: <43716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43735
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43716#issuecomment-428737089
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5176389f1d931e2862a87205d478eff2586f1df2.
+We are down to ~386 locations without a license tag:
+https://gist.github.com/markuskowa/73f7402a113fe01e70b4c045cc5a8f70
