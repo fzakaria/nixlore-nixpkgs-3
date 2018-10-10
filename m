@@ -1,33 +1,47 @@
-From: "Vskilet" <Vskilet@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] [18.09] nixos/emby: use the dataDir option
-Date: Wed, 10 Oct 2018 10:38:51 +0000
-Message-ID: <48150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] nixos/emby: ensure plugins are writeable
+Date: Wed, 10 Oct 2018 10:38:52 +0000
+Message-ID: <48150.patch.cfd6ace6bfcf@nixpkgs.nixlore.dev>
+In-Reply-To: <48150@nixpkgs.nixlore.dev>
+References: <48150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48150/commits/cfd6ace6bfcff94a0be8cabb37d719039384c81b
 X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
- In #48043 @joachifm suggest to add the pull request to the release. I added other commits to assure compatibility.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit a16c6d85a1291beede624cdc14833247610eb706)
 ---
+ nixos/modules/services/misc/emby.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48150
-base-commit: 320499ca338b1bc72c219ed6870f8e7ffa023745
+diff --git a/nixos/modules/services/misc/emby.nix b/nixos/modules/services/misc/emby.nix
+index 64cc9c610ac3..ff68b850cd91 100644
+--- a/nixos/modules/services/misc/emby.nix
++++ b/nixos/modules/services/misc/emby.nix
+@@ -36,11 +36,18 @@ in
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+       preStart = ''
+-        test -d ${cfg.dataDir} || {
+-          echo "Creating initial Emby data directory in ${cfg.dataDir}"
+-          mkdir -p ${cfg.dataDir}
+-          chown -R ${cfg.user}:${cfg.group} ${cfg.dataDir}
+-          }
++        if [ -d ${cfg.dataDir} ]
++        then
++            for plugin in ${cfg.dataDir}/plugins/*
++            do
++                echo "Correcting permissions of plugin: $plugin"
++                chmod u+w $plugin
++            done
++        else
++            echo "Creating initial Emby data directory in ${cfg.dataDir}"
++            mkdir -p ${cfg.dataDir}
++            chown -R ${cfg.user}:${cfg.group} ${cfg.dataDir}
++        fi
+       '';
+ 
+       serviceConfig = {
