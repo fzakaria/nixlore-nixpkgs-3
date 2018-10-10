@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Apache Guacamole
-Date: Tue, 09 Oct 2018 18:03:28 +0000
-Message-ID: <17879.c428291395@nixpkgs.nixlore.dev>
-In-Reply-To: <17879@nixpkgs.nixlore.dev>
-References: <17879@nixpkgs.nixlore.dev>
+Subject: Re: dockerized Haskell app crashes: getProtocolByName: does not exist (no such protocol name: udp)
+Date: Wed, 10 Oct 2018 00:58:48 +0000
+Message-ID: <18038.closed.1539133128@nixpkgs.nixlore.dev>
+In-Reply-To: <18038@nixpkgs.nixlore.dev>
+References: <18038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17879#issuecomment-428291395
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18038
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-well... it's possible i got this working again... still needs some cleanup, but i combined @Shados 's work and it's up and running.
+Closed.
