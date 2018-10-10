@@ -1,52 +1,48 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] pythonPackages.azure-storage: refactor move to python-modules
-Date: Wed, 10 Oct 2018 16:37:36 +0000
-Message-ID: <48161.patch.0931e5e5953c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] pythonPackages.azure-servicemanagement-lagacy: refactor move to python-modules
+Date: Wed, 10 Oct 2018 16:37:37 +0000
+Message-ID: <48161.patch.d224a4e1801c@nixpkgs.nixlore.dev>
 In-Reply-To: <48161@nixpkgs.nixlore.dev>
 References: <48161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48161/commits/0931e5e5953c4d7e3262bef394f1173e0dd015b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48161/commits/d224a4e1801c85da7bc17c790d1b887f7ddb9975
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-storage/default.nix  | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 ++---------
- 2 files changed, 37 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/azure-storage/default.nix
+ .../default.nix                               | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 ++-----------
+ 2 files changed, 33 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/azure-servicemanagement-legacy/default.nix
 
-diff --git a/pkgs/development/python-modules/azure-storage/default.nix b/pkgs/development/python-modules/azure-storage/default.nix
+diff --git a/pkgs/development/python-modules/azure-servicemanagement-legacy/default.nix b/pkgs/development/python-modules/azure-servicemanagement-legacy/default.nix
 new file mode 100644
-index 000000000000..6693a7464d43
+index 000000000000..8fb27be0e51f
 --- /dev/null
-+++ b/pkgs/development/python-modules/azure-storage/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/azure-servicemanagement-legacy/default.nix
+@@ -0,0 +1,31 @@
 +{ pkgs
 +, buildPythonPackage
 +, fetchPypi
-+, python
 +, azure-common
-+, futures
-+, dateutil
 +, requests
-+, isPy3k
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.20.3";
-+  pname = "azure-storage";
++  version = "0.20.1";
++  pname = "azure-servicemanagement-legacy";
 +
 +  src = fetchPypi {
 +    inherit pname version;
 +    extension = "zip";
-+    sha256 = "06bmw6k2000kln5jwk5r9bgcalqbyvqirmdh9gq4s6nb4fv3c0jb";
++    sha256 = "17dwrp99sx5x9cm4vldkaxhki9gbd6dlafa0lpr2n92xhh2838zs";
 +  };
 +
-+  propagatedBuildInputs = [ azure-common dateutil requests ]
-+                            ++ pkgs.lib.optionals (!isPy3k) [ futures ];
++  propagatedBuildInputs = [ azure-common requests ];
 +
 +  postInstall = ''
 +    echo "__import__('pkg_resources').declare_namespace(__name__)" >> "$out/lib/${python.libPrefix}"/site-packages/azure/__init__.py
@@ -60,30 +56,30 @@ index 000000000000..6693a7464d43
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index de21a83c0ca7..bd8b771afab9 100644
+index bd8b771afab9..6eac3e8d6cdf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -232,6 +232,8 @@ in {
+@@ -234,6 +234,8 @@ in {
  
-   azure-mgmt-storage = callPackage ../development/python-modules/azure-mgmt-storage { };
+   azure-storage = callPackage ../development/python-modules/azure-storage { };
  
-+  azure-storage = callPackage ../development/python-modules/azure-storage { };
++  azure-servicemanagement-legacy = callPackage ../development/python-modules/azure-servicemanagement-legacy { };
 +
    backports_csv = callPackage ../development/python-modules/backports_csv {};
  
    backports-shutil-which = callPackage ../development/python-modules/backports-shutil-which {};
-@@ -778,25 +780,6 @@ in {
+@@ -780,25 +782,6 @@ in {
  
    noise = callPackage ../development/python-modules/noise {};
  
--  azure-storage = buildPythonPackage rec {
--    version = "0.20.3";
--    name = "azure-storage-${version}";
+-  azure-servicemanagement-legacy = buildPythonPackage rec {
+-    version = "0.20.1";
+-    name = "azure-servicemanagement-legacy-${version}";
 -    src = pkgs.fetchurl {
--      url = mirror://pypi/a/azure-storage/azure-storage-0.20.3.zip;
--      sha256 = "06bmw6k2000kln5jwk5r9bgcalqbyvqirmdh9gq4s6nb4fv3c0jb";
+-      url = mirror://pypi/a/azure-servicemanagement-legacy/azure-servicemanagement-legacy-0.20.1.zip;
+-      sha256 = "17dwrp99sx5x9cm4vldkaxhki9gbd6dlafa0lpr2n92xhh2838zs";
 -    };
--    propagatedBuildInputs = with self; [ azure-common futures dateutil requests ];
+-    propagatedBuildInputs = with self; [ azure-common requests ];
 -    postInstall = ''
 -      echo "__import__('pkg_resources').declare_namespace(__name__)" >> "$out/lib/${python.libPrefix}"/site-packages/azure/__init__.py
 -    '';
@@ -95,6 +91,6 @@ index de21a83c0ca7..bd8b771afab9 100644
 -    };
 -  };
 -
-   azure-servicemanagement-legacy = buildPythonPackage rec {
-     version = "0.20.1";
-     name = "azure-servicemanagement-legacy-${version}";
+   backcall = callPackage ../development/python-modules/backcall { };
+ 
+   backports_abc = callPackage ../development/python-modules/backports_abc { };
