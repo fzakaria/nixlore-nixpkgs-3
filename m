@@ -1,27 +1,23 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python: update documentation
-Date: Wed, 10 Oct 2018 14:42:42 +0000
-Message-ID: <48132.rc224106958@nixpkgs.nixlore.dev>
-In-Reply-To: <48132.rc223907912@nixpkgs.nixlore.dev>
-References: <48132@nixpkgs.nixlore.dev> <48132.rc223907912@nixpkgs.nixlore.dev>
+Date: Wed, 10 Oct 2018 14:43:17 +0000
+Message-ID: <48132.rc224107229@nixpkgs.nixlore.dev>
+In-Reply-To: <48132.rc223907725@nixpkgs.nixlore.dev>
+References: <48132@nixpkgs.nixlore.dev> <48132.rc223907725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48132#discussion_r224106958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48132#discussion_r224107229
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -549,31 +548,31 @@ The `buildPythonPackage` function is implemented in
-> [...]
-> +  version = "3.3.1";
+> @@ -655,6 +654,9 @@ Another difference is that `buildPythonPackage` by default prefixes the names of
+>  the packages with the version of the interpreter. Because this is irrelevant for
+>  applications, the prefix is omitted.
 >  
->    src = fetchPypi {
->      inherit pname version;
->      sha256 = "cf8436dc59d8695346fcd3ab296de46425ecab00d64096cebe79fb51ecb2eb93";
->    };
->  
-> +  preCheck = ''
+> +When packaging a python application with `buildPythonApplication`, it should be
+> +invoked with `callPackage` and passed `python` or `pythonPackages`.
 
-postPatch so that patches can still be used
+invoked with -> called with
