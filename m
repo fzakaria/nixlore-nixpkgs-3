@@ -1,31 +1,34 @@
-From: "Nicolas Dudebout" <nicolas.dudebout@gmail.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix typo in overrideScope deprecation warning
-Date: Wed, 10 Oct 2018 01:10:37 +0000
-Message-ID: <48134.patch.40b574ac8518@nixpkgs.nixlore.dev>
-In-Reply-To: <48134@nixpkgs.nixlore.dev>
-References: <48134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome3.gnome-contacts: fix compile failure due to clutter-gtk change
+Date: Wed, 10 Oct 2018 01:20:44 +0000
+Message-ID: <48135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48134/commits/40b574ac8518870ef68ae6a530585c930d731d09
-X-GitHub-Login: dudebout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48135
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/customisation.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index df9d977e9ec7..68062dd0daf0 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -196,7 +196,7 @@ rec {
-           newScope = scope: newScope (self // scope);
-           callPackage = self.newScope {};
-           overrideScope = g: lib.warn
--            "`overrideScope` (from `lib.makeScope`) is deprecated. Do `overrideScope' (self: self: { … })` instead of `overrideScope (super: self: { … })`. All other overrides have the parameters in that order, including other definitions of `overrideScope`. This was the only definition violating the pattern."
-+            "`overrideScope` (from `lib.makeScope`) is deprecated. Do `overrideScope' (self: super: { … })` instead of `overrideScope (super: self: { … })`. All other overrides have the parameters in that order, including other definitions of `overrideScope`. This was the only definition violating the pattern."
-             (makeScope newScope (lib.fixedPoints.extends (lib.flip g) f));
-           overrideScope' = g: makeScope newScope (lib.fixedPoints.extends g f);
-           packages = f;
+clutter-gtk moved to multiple outputs in 8abfa4084b5e9b81710e2a0a0d40c08a1531f4e8, and gnome-contacts requires a workaround that references clutter's headers directly.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48135
+base-commit: dd428b8f5f5a4790f16aa2377a38a72297ed3249
