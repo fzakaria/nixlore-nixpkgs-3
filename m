@@ -1,90 +1,94 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pythonPackages.lockfile: init at 0.12.2
-Date: Thu, 11 Oct 2018 01:24:36 +0000
-Message-ID: <48190.patch.b7991d89c7d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pythonPackages.scikit-bio: init at 0.5.4
+Date: Thu, 11 Oct 2018 01:24:37 +0000
+Message-ID: <48190.patch.27a6536ca119@nixpkgs.nixlore.dev>
 In-Reply-To: <48190@nixpkgs.nixlore.dev>
 References: <48190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48190/commits/b7991d89c7d3a4591e3999a9232b52ecc468d5e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48190/commits/27a6536ca119fc37cb13abf961b0993dbeb66e6a
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lockfile/default.nix       | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 24 +--------------
- 2 files changed, 30 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/development/python-modules/lockfile/default.nix
+ .../python-modules/scikit-bio/default.nix     | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/scikit-bio/default.nix
 
-diff --git a/pkgs/development/python-modules/lockfile/default.nix b/pkgs/development/python-modules/lockfile/default.nix
+diff --git a/pkgs/development/python-modules/scikit-bio/default.nix b/pkgs/development/python-modules/scikit-bio/default.nix
 new file mode 100644
-index 000000000000..15cfee67f84a
+index 000000000000..7a2ab097a71e
 --- /dev/null
-+++ b/pkgs/development/python-modules/lockfile/default.nix
-@@ -0,0 +1,29 @@
-+{ lib
++++ b/pkgs/development/python-modules/scikit-bio/default.nix
+@@ -0,0 +1,55 @@
++{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pbr
-+, nose
++, cython
++, lockfile
++, cachecontrol
++, decorator
++, ipython
++, matplotlib
++, natsort
++, numpy
++, pandas
++, scipy
++, hdmedians
++, scikitlearn
++, pytest
++, coverage
++, python
++, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "lockfile";
-+  version = "0.12.2";
++  version = "0.5.4";
++  pname = "scikit-bio";
++  disabled = !isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "6aed02de03cba24efabcd600b30540140634fc06cfa603822d508d5361e9f799";
++    sha256 = "3243f1995ef24643c09ff4d9391a79528aadd8232e5aa5d66c38d7b2e0c92f24";
 +  };
 +
-+  buildInputs = [ pbr ];
-+  checkInputs = [ nose ];
++  buildInputs = [ cython ];
++  checkInputs = [ coverage ];
++  propagatedBuildInputs = [ lockfile cachecontrol decorator ipython matplotlib natsort numpy pandas scipy hdmedians scikitlearn ];
 +
-+  checkPhase = ''
-+    nosetests
++  # remove on when version > 0.5.4
++  postPatch = ''
++    sed -i "s/numpy >= 1.9.2, < 1.14.0/numpy/" setup.py
++    sed -i "s/pandas >= 0.19.2, < 0.23.0/pandas/" setup.py
 +  '';
 +
-+  meta = with lib; {
-+    homepage = https://launchpad.net/pylockfile;
-+    description = "Platform-independent advisory file locking capability for Python applications";
-+    license = licenses.asl20;
++  # cython package not included for tests
++  doCheck = false;
++
++  checkPhase = ''
++    ${python.interpreter} -m skbio.test
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = http://scikit-bio.org/;
++    description = "Data structures, algorithms and educational resources for bioinformatics";
++    license = licenses.bsd3;
++    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ee2d164dbed8..16ef7c72ee98 100644
+index 16ef7c72ee98..e2b3b0d8b8b6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6606,29 +6606,7 @@ in {
+@@ -11709,6 +11709,8 @@ in {
+     inherit (pkgs) gfortran glibcLocales;
+   };
  
-   llvmlite = callPackage ../development/python-modules/llvmlite { llvm = pkgs.llvm_6; };
++  scikit-bio = callPackage ../development/python-modules/scikit-bio { };
++
+   scp = callPackage ../development/python-modules/scp {};
  
--  lockfile = buildPythonPackage rec {
--    pname = "lockfile";
--    version = "0.12.2";
--    name = "${pname}-${version}";
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/${builtins.substring 0 1 pname}/${pname}/${name}.tar.gz";
--      sha256 = "6aed02de03cba24efabcd600b30540140634fc06cfa603822d508d5361e9f799";
--    };
--
--    buildInputs = with self; [
--      pbr nose
--    ];
--
--    checkPhase = ''
--      nosetests
--    '';
--
--    meta = {
--      homepage = https://launchpad.net/pylockfile;
--      description = "Platform-independent advisory file locking capability for Python applications";
--      license = licenses.asl20;
--    };
--  };
-+  lockfile = callPackage ../development/python-modules/lockfile { };
- 
-   logilab_common = callPackage ../development/python-modules/logilab/common.nix {};
- 
+   scripttest = buildPythonPackage rec {
