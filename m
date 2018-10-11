@@ -1,31 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia: 1.0.0 -> 1.0.1
-Date: Thu, 11 Oct 2018 12:52:50 +0000
-Message-ID: <48191.c428943420@nixpkgs.nixlore.dev>
-In-Reply-To: <48191@nixpkgs.nixlore.dev>
-References: <48191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retdec: 3.0 -> 3.2
+Date: Thu, 11 Oct 2018 12:53:46 +0000
+Message-ID: <48180.rc224435290@nixpkgs.nixlore.dev>
+In-Reply-To: <48180.patch.a33dec8cd584@nixpkgs.nixlore.dev>
+References: <48180@nixpkgs.nixlore.dev> <48180.patch.a33dec8cd584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48191#issuecomment-428943420
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48180#discussion_r224435290
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48191&attempt_id=22e6ea7c-dcf3-4256-b0e4-6069c609c243)
+> diff --git a/pkgs/development/tools/analysis/retdec/default.nix b/pkgs/development/tools/analysis/retdec/default.nix
+> @@ -1,121 +1,220 @@
+> [...]
+> -  buildInputs = [ ncurses libffi libxml2 zlib ];
+> +  buildInputs = [
+> +    openssl
+> +    ncurses
+> +    libffi
+> +    libxml2
+> +    zlib
+> +  ];
 
-The following builds were skipped because they don't evaluate on aarch64-linux: julia_10
+Well I haven't done a great job maintaining this (thank you for the update!!) so I think stylistically whatever works best for you sounds good to me.  Don't have strong preference on style change here other than avoiding changing style unnecessarily.  But since you're changing most of the file anyway this works for me :).
 
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+(same goes for my earlier comment about the arguments)
