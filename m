@@ -1,49 +1,19 @@
-From: "gesturbjarkason" <gesturbjarkason@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unable to use avr-gcc
-Date: Thu, 11 Oct 2018 10:44:32 +0000
-Message-ID: <48205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild: init as package
+Date: Thu, 11 Oct 2018 10:47:53 +0000
+Message-ID: <48122.c428909764@nixpkgs.nixlore.dev>
+In-Reply-To: <48122@nixpkgs.nixlore.dev>
+References: <48122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48205
-X-GitHub-Login: gesturbjarkason
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48122#issuecomment-428909764
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm unable to build the following trivial AVR example:
-```
-## main.c
-#include <avr/sleep.h>
+Seems like it's popular so I moved all the other tools.
 
-int main()
-{
-    sleep_mode();
-}
-```
-On other Linux distros, after installing the AVR dependencies (e.g. `apt-get install build-essential gcc-avr binutils-avr avr-libc`), the source can simply be built with `avr-gcc -mmcu=atmega8 main.c`.
+There is a new `<nixpkgs/.codeName>` file so it's accessible from the pkgs side. I think we should introduce a `<nixpkgs/version.nix>` that holds the structured data but wanted to avoid breaking backward-compatibility.
 
-On NixOS, the following fails because of missing include and library paths:
-```
-nix-shell -p avrgcc avrlibc --run 'avr-gcc -mmcu=atmega8 main.c'
-```
-After manually setting the extra paths,
-```
-nix-shell -p avrgcc avrlibc --run '
-  libc=$(nix-build --no-out-link "<nixpkgs>" -A avrlibc)
-  avr-gcc -mmcu=atmega8 -I ${libc}/avr/include -L${libc}/avr/lib/avr4 main.c
-'
-```
-I'm still getting an error:
-```
-/nix/store/22ds38v5pj07wg21gargk3pbrm02zicy-avr-binutils-2.31.1/bin/avr-ld: cannot find crtatmega8.o: No such file or directory
-```
-Note that `crtatmega8.o` exists in the libpath: `ls ${libc}/avr/lib/avr4/crtatmega8.o`
-
-How can I build this example?
-Would it be possible to make the NixOS build process as painless as in other distros?
-
-## Environment
-I'm using version `18.09.git.8cfce96` (the current 18.09 channel version)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/48205
+`nixos-rebuild-vms` depends on `<nixpkgs/nixos/modules/installer/tools/nixos-build-vms/build-vms.nix>` which is not ideal in terms of data locality but I wanted to avoid breaking backward-compatibility here.
