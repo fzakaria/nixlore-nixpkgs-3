@@ -1,15 +1,15 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python PyFilesystem `fs` should be updated from 0.5.4 to PyFilesystem 2
-Date: Thu, 11 Oct 2018 12:34:02 +0000
-Message-ID: <48034.c428937870@nixpkgs.nixlore.dev>
-In-Reply-To: <48034@nixpkgs.nixlore.dev>
-References: <48034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix `nload` output corrupting a few seconds after starting
+Date: Thu, 11 Oct 2018 12:37:37 +0000
+Message-ID: <48017.c428938930@nixpkgs.nixlore.dev>
+In-Reply-To: <48017@nixpkgs.nixlore.dev>
+References: <48017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48034#issuecomment-428937870
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48017#issuecomment-428938930
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have removed `fs_0_5_4` from the PR. Now there is only one package `fs`. Should be ready for check and merge
+The last tagged release is from 2012 but the upstream repo contains a number of bugfixes from 2018 (one of these is applied in this PR). We should consider upgrading the package to the latest git revision.
