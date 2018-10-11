@@ -1,31 +1,30 @@
-From: "Bas van Dijk" <v.dijk.bas@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib: fix wording of the `overrideScope` warning
-Date: Thu, 11 Oct 2018 15:27:57 +0000
-Message-ID: <48216.patch.fceab3ec621e@nixpkgs.nixlore.dev>
-In-Reply-To: <48216@nixpkgs.nixlore.dev>
-References: <48216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libdrm: 2.4.94 -> 2.4.95
+Date: Thu, 11 Oct 2018 15:29:44 +0000
+Message-ID: <48217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48216/commits/fceab3ec621e13b6317af77c7177c7ebd2c1dd64
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48217
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/customisation.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://lists.x.org/archives/xorg-announce/2018-October/002920.html
 
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index df9d977e9ec7..68062dd0daf0 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -196,7 +196,7 @@ rec {
-           newScope = scope: newScope (self // scope);
-           callPackage = self.newScope {};
-           overrideScope = g: lib.warn
--            "`overrideScope` (from `lib.makeScope`) is deprecated. Do `overrideScope' (self: self: { … })` instead of `overrideScope (super: self: { … })`. All other overrides have the parameters in that order, including other definitions of `overrideScope`. This was the only definition violating the pattern."
-+            "`overrideScope` (from `lib.makeScope`) is deprecated. Do `overrideScope' (self: super: { … })` instead of `overrideScope (super: self: { … })`. All other overrides have the parameters in that order, including other definitions of `overrideScope`. This was the only definition violating the pattern."
-             (makeScope newScope (lib.fixedPoints.extends (lib.flip g) f));
-           overrideScope' = g: makeScope newScope (lib.fixedPoints.extends g f);
-           packages = f;
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48217
+base-commit: d429573ddbded1ff453745ef42ed006ae952a2e9
