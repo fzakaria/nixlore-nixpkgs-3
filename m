@@ -1,27 +1,15 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.filterpy: init at 1.4.5
-Date: Thu, 11 Oct 2018 19:15:56 +0000
-Message-ID: <48192.rc224571641@nixpkgs.nixlore.dev>
-In-Reply-To: <48192.patch.9fc4f0681070@nixpkgs.nixlore.dev>
-References: <48192@nixpkgs.nixlore.dev> <48192.patch.9fc4f0681070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cfssl: allow building on all platforms
+Date: Thu, 11 Oct 2018 19:19:04 +0000
+Message-ID: <48093.c429085100@nixpkgs.nixlore.dev>
+In-Reply-To: <48093@nixpkgs.nixlore.dev>
+References: <48093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48192#discussion_r224571641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48093#issuecomment-429085100
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/filterpy/default.nix b/pkgs/development/python-modules/filterpy/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    extension = "zip";
-> +    sha256 = "4f2a4d39e4ea601b9ab42b2db08b5918a9538c168cff1c6895ae26646f3d73b1";
-> +  };
-> +
-> +  checkInputs = [ pytest ];
-> +  propagatedBuildInputs = [ numpy scipy matplotlib ];
-> +
-> +  # single test fails
-
-Why does it fail?
+@GrahamcOfBorg build cfssl
