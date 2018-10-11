@@ -1,26 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php: 7.1.22 -> 7.1.23, 7.2.10 -> 7.2.11
-Date: Thu, 11 Oct 2018 21:17:27 +0000
-Message-ID: <48228.c429121791@nixpkgs.nixlore.dev>
-In-Reply-To: <48228@nixpkgs.nixlore.dev>
-References: <48228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [18.09] apacheHttpd: 2.4.34 -> 2.4.35
+Date: Thu, 11 Oct 2018 21:19:16 +0000
+Message-ID: <48237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48228#issuecomment-429121791
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48237
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48228&attempt_id=682fdd17-03ee-4f5d-a84f-b5bf695adcfa)
+###### Motivation for this change
 
-Attempted: php71, php72
+Picked from master since it fixes CVE-2018-11763 which allows a remote
+DoS against a server with HTTP/2 enabled.
 
-Partial log (click to expand)
-```
-these derivations will be built:
-  /nix/store/yxfkcnjhfn4hbp39bsi2pc1wkbyhvcx6-php-7.2.8.drv
-waiting for locks or build slots...
-/nix/store/196n3f37xad8hh2swf9csbn20k9s8504-php-7.1.23
-/nix/store/kkjmq9j2jlj2rqazchr7kv00vk6zgf1q-php-7.2.8
-```
+Reference: https://lists.apache.org/thread.html/d435b0267a76501b9e06c552b20c887171064cde38e46d678da4d3dd@%3Cannounce.httpd.apache.org%3E
+
+(cherry picked from commit 524c2120f92581791fea8bc98e1ea6e745b4db52)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48237
+base-commit: b97b32cf1d72261cfc23aacffcc14db981a8d4f0
