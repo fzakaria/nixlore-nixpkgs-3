@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix NetworkManager patches with fetchpatch and updated hashes
-Date: Thu, 11 Oct 2018 20:29:46 +0000
-Message-ID: <48023.c429107298@nixpkgs.nixlore.dev>
-In-Reply-To: <48023@nixpkgs.nixlore.dev>
-References: <48023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uhub: re-enable sqlite plugin / fix aarch64 build
+Date: Thu, 11 Oct 2018 20:36:47 +0000
+Message-ID: <48021.c429109462@nixpkgs.nixlore.dev>
+In-Reply-To: <48021@nixpkgs.nixlore.dev>
+References: <48021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48023#issuecomment-429107298
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48021#issuecomment-429109462
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil done.
+i've removed the patch file and instead pull it from the github PR i've opened
