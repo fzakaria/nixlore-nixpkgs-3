@@ -1,29 +1,30 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] environment.shellAliases: change default behavior
-Date: Thu, 11 Oct 2018 19:43:33 +0000
-Message-ID: <44441.rc224580308@nixpkgs.nixlore.dev>
-In-Reply-To: <44441.patch.e4e160cc3990@nixpkgs.nixlore.dev>
-References: <44441@nixpkgs.nixlore.dev> <44441.patch.e4e160cc3990@nixpkgs.nixlore.dev>
+Date: Thu, 11 Oct 2018 19:47:40 +0000
+Message-ID: <44441.rc224581466@nixpkgs.nixlore.dev>
+In-Reply-To: <44441.patch.c941577dcb68@nixpkgs.nixlore.dev>
+References: <44441@nixpkgs.nixlore.dev> <44441.patch.c941577dcb68@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44441#discussion_r224580308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44441#discussion_r224581466
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/shell.nix b/nixos/modules/programs/shell.nix
-> @@ -8,12 +8,6 @@ with lib;
-> [...]
->    config = {
+> diff --git a/nixos/modules/programs/bash/bash.nix b/nixos/modules/programs/bash/bash.nix
+> @@ -33,7 +33,7 @@ let
+>    '';
 >  
-> -    environment.shellAliases =
-> -      { ls = "ls --color=tty";
-> -        ll = "ls -l";
-> -        l  = "ls -alh";
-> -      };
-> -
+>    bashAliases = concatStringsSep "\n" (
+> -    mapAttrsFlatten (k: v: "alias ${k}=${escapeShellArg v}") cfg.shellAliases
+> +    mapAttrsFlatten (k: v: "alias ${k}=${escapeShellArg v}") (cfge.shellAliases // cfg.shellAliases)
 
-Not entirely sure about removing those, they have been there for a long time. I don't personally use them, but maybe some people do. Do other distros have any default aliases?
+I think a better way to implement this is to have
+```nix
+{
+  config.programs.bash.shellAliases = mapAttrs (name: mkDefault) cfge.shellAliases;
+}
+```
 
-Also, the cost of keeping these around with the changes in this PR isn't very high, so we might as well just leave them in for the sake of not annoying anybody.
+This should then have the `//` override behavior automatically through the module system. Also this allows the user to query all bash aliases by evaluating the option.
