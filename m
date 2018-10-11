@@ -1,27 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] redmine: refactor, cleanup, bug fix, and add functionality
-Date: Thu, 11 Oct 2018 10:04:04 +0000
-Message-ID: <48189.rc224389637@nixpkgs.nixlore.dev>
-In-Reply-To: <48189.rc224337732@nixpkgs.nixlore.dev>
-References: <48189@nixpkgs.nixlore.dev> <48189.rc224337732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty: 0.2.0 -> 0.2.1
+Date: Thu, 11 Oct 2018 10:06:12 +0000
+Message-ID: <48203.c428898213@nixpkgs.nixlore.dev>
+In-Reply-To: <48203@nixpkgs.nixlore.dev>
+References: <48203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48189#discussion_r224389637
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48203#issuecomment-428898213
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/redmine.nix b/nixos/modules/services/misc/redmine.nix
-> @@ -151,43 +224,80 @@ in
-> [...]
-> +          mkdir -p ${cfg.stateDir}/public/$i
-> +          ln -fs ${cfg.stateDir}/public/$i /run/redmine/public/
-> +        done
-> +
-> +
-> +        # start with a fresh config directory
-> +        # the config directory is copied instead of linked as some mutable data is stored in there
-> +        rm -rf ${cfg.stateDir}/config/*
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48203&attempt_id=9f0bdf21-586c-4fa6-b665-367454e5cea8)
 
-Very good point! I'll correct shortly. Thanks!
+The following builds were skipped because they don't evaluate on aarch64-linux: alacritty
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
