@@ -1,34 +1,34 @@
-From: "brendan-hall" <brendan-hall@users.noreply.github.com>
+From: "Brendan Hall" <brendan.j.hall@bath.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] now-cli: init at 11.4.6
-Date: Thu, 11 Oct 2018 01:59:07 +0000
-Message-ID: <48193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Maintainers: Add Brendan Hall (me) as maintainer
+Date: Thu, 11 Oct 2018 01:59:08 +0000
+Message-ID: <48193.patch.bccf6af31084@nixpkgs.nixlore.dev>
+In-Reply-To: <48193@nixpkgs.nixlore.dev>
+References: <48193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48193/commits/bccf6af31084a122bad89592dead265150c67cd3
 X-GitHub-Login: brendan-hall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds Zeit's now-cli, per #36395 (sorry @giodamelio)
-Uses the binary distribution, which presented some challenges as it's essentially an archive of a nodejs, and all the js files, with hardcoded offsets to said files.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] ~~Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))~~
-- [ ] ~~Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`~~
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48193
-base-commit: 6a5e62e5e63675204e67346cbf68098647a59100
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a77df8e8cc27..d5a2874b38e5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -520,6 +520,11 @@
+     github = "bgamari";
+     name = "Ben Gamari";
+   };
++  bhall = {
++    email = "brendan.j.hall@bath.edu";
++    github = "brendan-hall";
++    name = "Brendan Hall";
++  };
+   bhipple = {
+     email = "bhipple@protonmail.com";
+     github = "bhipple";
