@@ -1,83 +1,90 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pythonPackages.hdmedians: init at 0.13
-Date: Thu, 11 Oct 2018 01:24:35 +0000
-Message-ID: <48190.patch.105d3500c8ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pythonPackages.lockfile: init at 0.12.2
+Date: Thu, 11 Oct 2018 01:24:36 +0000
+Message-ID: <48190.patch.b7991d89c7d3@nixpkgs.nixlore.dev>
 In-Reply-To: <48190@nixpkgs.nixlore.dev>
 References: <48190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48190/commits/105d3500c8add81987261c201cbade07eb94d371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48190/commits/b7991d89c7d3a4591e3999a9232b52ecc468d5e0
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/hdmedians/default.nix      | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++-
- 2 files changed, 38 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/hdmedians/default.nix
+ .../python-modules/lockfile/default.nix       | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 24 +--------------
+ 2 files changed, 30 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/lockfile/default.nix
 
-diff --git a/pkgs/development/python-modules/hdmedians/default.nix b/pkgs/development/python-modules/hdmedians/default.nix
+diff --git a/pkgs/development/python-modules/lockfile/default.nix b/pkgs/development/python-modules/lockfile/default.nix
 new file mode 100644
-index 000000000000..5dbf6215574a
+index 000000000000..15cfee67f84a
 --- /dev/null
-+++ b/pkgs/development/python-modules/hdmedians/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv
++++ b/pkgs/development/python-modules/lockfile/default.nix
+@@ -0,0 +1,29 @@
++{ lib
 +, buildPythonPackage
 +, fetchPypi
++, pbr
 +, nose
-+, cython
-+, numpy
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.13";
-+  pname = "hdmedians";
++  pname = "lockfile";
++  version = "0.12.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "230f80e064d905c49a1941af1b7e806e2f22b3c9a90ad5c21fd17d72636ea277";
++    sha256 = "6aed02de03cba24efabcd600b30540140634fc06cfa603822d508d5361e9f799";
 +  };
 +
-+  buildInputs = [ cython ];
++  buildInputs = [ pbr ];
 +  checkInputs = [ nose ];
-+  propagatedBuildInputs = [ numpy ];
-+
-+  # cannot resolve path for packages in tests
-+  doCheck = false;
 +
 +  checkPhase = ''
 +    nosetests
 +  '';
 +
-+  meta = with stdenv.lib; {
-+    homepage = http://github.com/daleroberts/hdmedians;
-+    description = "High-dimensional medians";
-+    license = licenses.gpl3;
-+    maintainers = [ maintainers.costrouc ];
++  meta = with lib; {
++    homepage = https://launchpad.net/pylockfile;
++    description = "Platform-independent advisory file locking capability for Python applications";
++    license = licenses.asl20;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 012ca5d69e89..ee2d164dbed8 100644
+index ee2d164dbed8..16ef7c72ee98 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -364,6 +364,8 @@ in {
+@@ -6606,29 +6606,7 @@ in {
  
-   histbook = callPackage ../development/python-modules/histbook { };
+   llvmlite = callPackage ../development/python-modules/llvmlite { llvm = pkgs.llvm_6; };
  
-+  hdmedians = callPackage ../development/python-modules/hdmedians { };
-+
-   httpsig = callPackage ../development/python-modules/httpsig { };
+-  lockfile = buildPythonPackage rec {
+-    pname = "lockfile";
+-    version = "0.12.2";
+-    name = "${pname}-${version}";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/${builtins.substring 0 1 pname}/${pname}/${name}.tar.gz";
+-      sha256 = "6aed02de03cba24efabcd600b30540140634fc06cfa603822d508d5361e9f799";
+-    };
+-
+-    buildInputs = with self; [
+-      pbr nose
+-    ];
+-
+-    checkPhase = ''
+-      nosetests
+-    '';
+-
+-    meta = {
+-      homepage = https://launchpad.net/pylockfile;
+-      description = "Platform-independent advisory file locking capability for Python applications";
+-      license = licenses.asl20;
+-    };
+-  };
++  lockfile = callPackage ../development/python-modules/lockfile { };
  
-   i3ipc = callPackage ../development/python-modules/i3ipc { };
-@@ -561,7 +563,7 @@ in {
-     slurm = pkgs.slurm;
-   };
- 
--  pystache = callPackage ../development/python-modules/pystache { }; 
-+  pystache = callPackage ../development/python-modules/pystache { };
- 
-   pytest-tornado = callPackage ../development/python-modules/pytest-tornado { };
+   logilab_common = callPackage ../development/python-modules/logilab/common.nix {};
  
