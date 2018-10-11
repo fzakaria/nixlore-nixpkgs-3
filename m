@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nftables: check ruleset syntax during build
-Date: Thu, 11 Oct 2018 09:59:06 +0000
-Message-ID: <48201.rc224388148@nixpkgs.nixlore.dev>
-In-Reply-To: <48201.patch.dee022333174@nixpkgs.nixlore.dev>
-References: <48201@nixpkgs.nixlore.dev> <48201.patch.dee022333174@nixpkgs.nixlore.dev>
+Date: Thu, 11 Oct 2018 10:00:30 +0000
+Message-ID: <48201.rc224388526@nixpkgs.nixlore.dev>
+In-Reply-To: <48201.rc224388148@nixpkgs.nixlore.dev>
+References: <48201@nixpkgs.nixlore.dev> <48201.rc224388148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48201#discussion_r224388148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48201#discussion_r224388526
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +          { src = cfg.rulesetFile; }
 > +          ''${pkgs.nftables}/bin/nft -c -f "$src" && cp $src $out'';
 
-Does this check attempt to resolve hostnames or network interfaces? This will not work inside sandboxes.
+Also loading port/service names from /etc/protocol or /etc/services would be a problem.
