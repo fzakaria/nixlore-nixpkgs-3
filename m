@@ -1,39 +1,32 @@
-From: "ft" <git@f-t.me>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] julia: removed the failing tests
-Date: Thu, 11 Oct 2018 01:31:00 +0000
-Message-ID: <48191.patch.4ccf1b620b48@nixpkgs.nixlore.dev>
-In-Reply-To: <48191@nixpkgs.nixlore.dev>
-References: <48191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.filterpy: init at 1.4.5
+Date: Thu, 11 Oct 2018 01:45:47 +0000
+Message-ID: <48192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48191/commits/4ccf1b620b4838958b11a595d63bf33729e492cf
-X-GitHub-Login: f--t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48192
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/julia/shared.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Things done
 
-diff --git a/pkgs/development/compilers/julia/shared.nix b/pkgs/development/compilers/julia/shared.nix
-index 9e7d0dc790fc..70ff40cd7ec5 100644
---- a/pkgs/development/compilers/julia/shared.nix
-+++ b/pkgs/development/compilers/julia/shared.nix
-@@ -104,6 +104,7 @@ stdenv.mkDerivation rec {
-       touch test/$i.jl
-     done
-     rm stdlib/Sockets/test/runtests.jl && touch stdlib/Sockets/test/runtests.jl
-+    rm stdlib/Distributed/test/runtests.jl && touch stdlib/Distributed/test/runtests.jl
-     sed -e 's/Invalid Content-Type:/invalid Content-Type:/g' -i ./stdlib/LibGit2/test/libgit2.jl
-     sed -e 's/Failed to resolve /failed to resolve /g' -i ./stdlib/LibGit2/test/libgit2.jl
-   '';
-@@ -177,7 +178,7 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  doCheck = false;
-+  doCheck = !stdenv.isDarwin;
-   checkTarget = "testall";
-   # Julia's tests require read/write access to $HOME
-   preCheck = ''
+pythonPackages.filterpy: init at 1.4.5
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48192
+base-commit: c881a04a5d5f3d8a4f812e36d142434702da7b8b
