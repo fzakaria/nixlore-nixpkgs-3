@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox, nss: enable SSLKEYLOGFILE option
-Date: Thu, 11 Oct 2018 13:46:36 +0000
-Message-ID: <48204.c428961492@nixpkgs.nixlore.dev>
-In-Reply-To: <48204@nixpkgs.nixlore.dev>
-References: <48204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] profiles/hardened: Do not limit user namespaces if Nix's sandbox builds are enabled
+Date: Thu, 11 Oct 2018 13:51:40 +0000
+Message-ID: <48207.r163826015@nixpkgs.nixlore.dev>
+In-Reply-To: <48207@nixpkgs.nixlore.dev>
+References: <48207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48204#issuecomment-428961492
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48207#pullrequestreview-163826015
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I understand. But we also struggle with firefox build timeouts on Hydra, so adding another firefox build doesn't sound great either.
+Either this or disable sandbox builds in the hardened profile. I'd prefer this solution though.
