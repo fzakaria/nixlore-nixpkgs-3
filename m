@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-manager: 0.7.0 -> 1.0.0
-Date: Thu, 11 Oct 2018 21:08:19 +0000
-Message-ID: <48231.c429119147@nixpkgs.nixlore.dev>
-In-Reply-To: <48231@nixpkgs.nixlore.dev>
-References: <48231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: 7.1.22 -> 7.1.23, 7.2.10 -> 7.2.11
+Date: Thu, 11 Oct 2018 21:08:52 +0000
+Message-ID: <48228.c429119315@nixpkgs.nixlore.dev>
+In-Reply-To: <48228@nixpkgs.nixlore.dev>
+References: <48228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48231#issuecomment-429119147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48228#issuecomment-429119315
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48231&attempt_id=f1971365-570f-4bbf-821c-9e186649d132)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48228&attempt_id=65a999c4-e111-4242-a052-848afa6be3e1)
 
-Attempted: yubikey-manager
+Attempted: php71, php72
 
 Partial log (click to expand)
 ```
-Successfully installed yubikey-manager-1.0.0
-/build/yubikey-manager-1.0.0
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/6izamfvzsjn06l6sp2rgxl9iq6r7s036-python2.7-yubikey-manager-1.0.0
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6izamfvzsjn06l6sp2rgxl9iq6r7s036-python2.7-yubikey-manager-1.0.0/lib  /nix/store/6izamfvzsjn06l6sp2rgxl9iq6r7s036-python2.7-yubikey-manager-1.0.0/bin
-patching script interpreter paths in /nix/store/6izamfvzsjn06l6sp2rgxl9iq6r7s036-python2.7-yubikey-manager-1.0.0
-checking for references to /build in /nix/store/6izamfvzsjn06l6sp2rgxl9iq6r7s036-python2.7-yubikey-manager-1.0.0...
-wrapping `/nix/store/6izamfvzsjn06l6sp2rgxl9iq6r7s036-python2.7-yubikey-manager-1.0.0/bin/ykman'...
-/nix/store/6izamfvzsjn06l6sp2rgxl9iq6r7s036-python2.7-yubikey-manager-1.0.0
+Hunk #2 FAILED at 69.
+Hunk #3 FAILED at 80.
+3 out of 3 hunks FAILED -- saving rejects to file Zend/configure.ac.rej
+patching file configure.ac
+Hunk #1 FAILED at 68.
+Hunk #2 FAILED at 77.
+Hunk #3 FAILED at 88.
+3 out of 3 hunks FAILED -- saving rejects to file configure.ac.rej
+builder for '/nix/store/r5n5v66vprpqsmasw8qaq8z89271pjmr-php-7.2.8.drv' failed with exit code 1
+error: build of '/nix/store/2cskgks54ksapdpny4fnlj21p9i9c7ln-php-7.1.23.drv', '/nix/store/r5n5v66vprpqsmasw8qaq8z89271pjmr-php-7.2.8.drv' failed
 ```
