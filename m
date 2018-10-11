@@ -1,36 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libdrm: cleanup commented-out darwin bits
-Date: Thu, 11 Oct 2018 15:40:05 +0000
-Message-ID: <48218.patch.590e75e67c1f@nixpkgs.nixlore.dev>
-In-Reply-To: <48218@nixpkgs.nixlore.dev>
-References: <48218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdrm: 2.4.94 -> 2.4.95
+Date: Thu, 11 Oct 2018 15:42:15 +0000
+Message-ID: <48217.c429005246@nixpkgs.nixlore.dev>
+In-Reply-To: <48217@nixpkgs.nixlore.dev>
+References: <48217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48218/commits/590e75e67c1ff2553b6b468005314cc67ccf29b1
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48217#issuecomment-429005246
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libdrm/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48217&attempt_id=2aba2996-daa5-447e-8afb-20ca70779673)
 
-diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
-index ab3ecc3ee93a..c72b3aa37c9b 100644
---- a/pkgs/development/libraries/libdrm/default.nix
-+++ b/pkgs/development/libraries/libdrm/default.nix
-@@ -22,13 +22,9 @@ stdenv.mkDerivation rec {
-     done
-   '';
- 
--#  preConfigure = stdenv.lib.optionalString stdenv.isDarwin
--#    "echo : \\\${ac_cv_func_clock_gettime=\'yes\'} > config.cache";
--#
-   mesonFlags = [ "-Dinstall-test-programs=true" ]
-     ++ stdenv.lib.optionals (stdenv.isAarch32 || stdenv.isAarch64)
-       [ "-Dtegra=true" "-Detnaviv=true" ]
--    #++ stdenv.lib.optional stdenv.isDarwin "-C"
-     ++ stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "-Dintel=false"
-     ;
- 
+The following builds were skipped because they don't evaluate on x86_64-darwin: libdrm
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
