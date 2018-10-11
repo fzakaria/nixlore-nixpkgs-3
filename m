@@ -1,41 +1,35 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-daemon service: Ensure `ssh` is on PATH. Fixes #46038.
-Date: Thu, 11 Oct 2018 20:02:22 +0000
-Message-ID: <48227.patch.6e2c08b68c01@nixpkgs.nixlore.dev>
-In-Reply-To: <48227@nixpkgs.nixlore.dev>
-References: <48227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] php: 7.1.22 -> 7.1.23, 7.2.10 -> 7.2.11
+Date: Thu, 11 Oct 2018 20:06:30 +0000
+Message-ID: <48228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48227/commits/6e2c08b68c0198747b10c7c2eb3fdf9265b16bb5
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48228
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a regression introduced in commit
-  700e21d6dac4683ef40f20127a6eb2a74b9bd8c6
+###### Motivation for this change
+Let's hope that they have fixed the macOS build this time around. Otherwise I'll roll back macOS again to at least keep the linux users up-to-date.
 
-nix needs ssh on path for the SSH substituter functionality,
-not only the distributed builds functionality.
+###### Things done
 
-Signed-off-by: Niklas Hambüchen <mail@nh2.me>
-(cherry picked from commit 31919bce6ba59e7fb117b34bd2b1f460ef208053)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/misc/nix-daemon.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-index 24379ec27354..5e171c08d893 100644
---- a/nixos/modules/services/misc/nix-daemon.nix
-+++ b/nixos/modules/services/misc/nix-daemon.nix
-@@ -399,8 +399,8 @@ in
-     systemd.sockets.nix-daemon.wantedBy = [ "sockets.target" ];
- 
-     systemd.services.nix-daemon =
--      { path = [ nix pkgs.utillinux ]
--          ++ optionals cfg.distributedBuilds [ config.programs.ssh.package pkgs.gzip ]
-+      { path = [ nix pkgs.utillinux config.programs.ssh.package ]
-+          ++ optionals cfg.distributedBuilds [ pkgs.gzip ]
-           ++ optionals (!isNix20) [ pkgs.openssl.bin ];
- 
-         environment = cfg.envVars
+cc @xeji
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48228
+base-commit: 276b99a847e012cac4182a61ecf4d3ceda096f26
