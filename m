@@ -1,22 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add licenses
-Date: Thu, 11 Oct 2018 13:06:38 +0000
-Message-ID: <48209.rc224439768@nixpkgs.nixlore.dev>
-In-Reply-To: <48209.patch.cb4e4dca01d7@nixpkgs.nixlore.dev>
-References: <48209@nixpkgs.nixlore.dev> <48209.patch.cb4e4dca01d7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retdec: 3.0 -> 3.2
+Date: Thu, 11 Oct 2018 13:06:46 +0000
+Message-ID: <48180.rc224439816@nixpkgs.nixlore.dev>
+In-Reply-To: <48180.rc224436953@nixpkgs.nixlore.dev>
+References: <48180@nixpkgs.nixlore.dev> <48180.rc224436953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48209#discussion_r224439768
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48180#discussion_r224439816
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libwacom/default.nix b/pkgs/development/libraries/libwacom/default.nix
-> @@ -16,5 +16,6 @@ stdenv.mkDerivation rec {
->      platforms = platforms.linux;
->      homepage = https://sourceforge.net/projects/linuxwacom/;
->      description = "Libraries, configuration, and diagnostic tools for Wacom tablets running under Linux";
-> +    license = licenses.gpl2Plus;
+> diff --git a/pkgs/development/tools/analysis/retdec/yaracpp.nix b/pkgs/development/tools/analysis/retdec/yaracpp.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  postPatch = ''
+> +      # check if our version of yara is the same version that upstream expects
+> +      echo "Checking version of yara"
+> +      expected_rev="$( sed -n -e 's|.*URL https://github.com/.*/archive/\(.*\)\.zip.*|\1|p' "deps/CMakeLists.txt" )"
+> +      if [ "$expected_rev" != '${yara.rev}' ]; then
+> +        echo "The yara dependency has the wrong version: ${yara.rev} while $expected_rev is expected."
+> +        exit 1
+> +      fi
 
-The Git repo is now hosted on GitHub and the license looks like a slightly modified (includes Red Hat) MIT license: https://github.com/linuxwacom/libwacom/blob/master/COPYING
+It seems strange to compare strings in different quoting styles (single quotes around `yara.rev`)? Kinda surprised it works, but since it seems to... :).
