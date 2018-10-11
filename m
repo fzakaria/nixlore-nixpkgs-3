@@ -1,10 +1,12 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rfc-bibtex: init at 2.2.1
-Date: Thu, 11 Oct 2018 07:19:05 +0000
-Message-ID: <48198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rfc-bibtex: init at 2.2.1
+Date: Thu, 11 Oct 2018 07:19:06 +0000
+Message-ID: <48198.patch.714c0781c3bd@nixpkgs.nixlore.dev>
+In-Reply-To: <48198@nixpkgs.nixlore.dev>
+References: <48198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48198/commits/714c0781c3bd9956b26becccc05d2f997afd4aa3
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -40,24 +42,48 @@ $ rfcbibtex RFC5246 draft-ietf-tls-tls13-21
   url = {http://www.ietf.org/internet-drafts/draft-ietf-tls-tls13-21.txt},
   note = {\url{http://www.ietf.org/internet-drafts/draft-ietf-tls-tls13-21.txt}},
 }
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/rfc-bibtex/default.nix     | 20 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rfc-bibtex/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48198
-base-commit: a1f57f0feb055c85f49090e4d20740f779d783a3
+diff --git a/pkgs/development/python-modules/rfc-bibtex/default.nix b/pkgs/development/python-modules/rfc-bibtex/default.nix
+new file mode 100644
+index 000000000000..a1626d6b65c3
+--- /dev/null
++++ b/pkgs/development/python-modules/rfc-bibtex/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, buildPythonApplication, fetchPypi, isPy3k }:
++
++buildPythonApplication rec {
++  pname = "rfc-bibtex";
++  version = "0.2.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1p8xjgq4rig1jgqy5jqh34mbifxgxsyyxh8sizwz2wyixf8by8lq";
++  };
++
++  disabled = !isPy3k;
++
++  meta = with stdenv.lib; {
++    homepage = ttps://github.com/iluxonchik/rfc-bibtex/;
++    description = "Generate Bibtex entries for IETF RFCs and Internet-Drafts";
++    license = licenses.mit;
++    maintainers = with maintainers; [ teto ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e808b70fb41e..a33d1bd0ccaa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22033,6 +22033,8 @@ with pkgs;
+ 
+   retrofe = callPackage ../misc/emulators/retrofe { };
+ 
++  rfc-bibtex = python3Packages.callPackage ../development/python-modules/rfc-bibtex { };
++
+   rpl = callPackage ../tools/text/rpl {
+     pythonPackages = python3Packages;
+   };
