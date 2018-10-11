@@ -1,42 +1,38 @@
-From: "Sebastien Maret" <sebastien.maret@univ-grenoble-alpes.fr>
+From: "lschuermann" <lschuermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gildas: 20181001_a -> 20181001_b
-Date: Thu, 11 Oct 2018 08:51:29 +0000
-Message-ID: <48200.patch.648c1f8e83fc@nixpkgs.nixlore.dev>
-In-Reply-To: <48200@nixpkgs.nixlore.dev>
-References: <48200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nftables: check ruleset syntax during build
+Date: Thu, 11 Oct 2018 09:14:55 +0000
+Message-ID: <48201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48200/commits/648c1f8e83fcb86848d5c94251cb7753328a2fbe
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48201
+X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/astronomy/gildas/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+The nftables ruleset syntax should be verified during build to avoid misconfiguration.
 
-diff --git a/pkgs/applications/science/astronomy/gildas/default.nix b/pkgs/applications/science/astronomy/gildas/default.nix
-index dcb76320a9b5..802f558731a8 100644
---- a/pkgs/applications/science/astronomy/gildas/default.nix
-+++ b/pkgs/applications/science/astronomy/gildas/default.nix
-@@ -7,8 +7,8 @@ let
- in
- 
- stdenv.mkDerivation rec {
--  srcVersion = "oct18a";
--  version = "20181001_a";
-+  srcVersion = "oct18b";
-+  version = "20181001_b";
-   name = "gildas-${version}";
- 
-   src = fetchurl {
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     # source code of the previous release to a different directory
-     urls = [ "http://www.iram.fr/~gildas/dist/gildas-src-${srcVersion}.tar.gz"
-       "http://www.iram.fr/~gildas/dist/archive/gildas/gildas-src-${srcVersion}.tar.gz" ];
--    sha256 = "091941a74kaw3xqsmqda7bj972cafi8ppj2c5xq0mca2c075dyfx";
-+    sha256 = "1q54q7y4zdax9vr28pvmy5g34kyr92jr3v1rkpjw7lxjafyqwy27";
-   };
- 
-   enableParallelBuilding = true;
+~If the file is not syntactically valid, currently, the ruleset would be flushed without the new (incorrect) rules being applied, leaving the firewall in its default configuration (accept everything).~
+Apparently, `nft` has become clever enough to not overwrite the old ruleset in case of a syntax error. However, the system configuration is still built and applied.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+There are now two files with similar names: `nftables-rules-checked` and `nftables-check`. In my opinion, the `nftables-check` file (which is actually the service start script) has a pretty bad name. This could be changed to something more meaningful to avoid confusion.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48201
+base-commit: 3dec3de2d3a89ea212154aaaca4621fb62a16af6
