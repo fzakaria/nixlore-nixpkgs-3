@@ -1,37 +1,17 @@
-From: "shreyanshk" <shreyanshk@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: VirtualBox host extension broken on NixOS 18.09
-Date: Thu, 11 Oct 2018 09:45:11 +0000
-Message-ID: <48202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glava: 1.5.1 -> 1.5.5
+Date: Thu, 11 Oct 2018 09:53:14 +0000
+Message-ID: <48086.c428894244@nixpkgs.nixlore.dev>
+In-Reply-To: <48086@nixpkgs.nixlore.dev>
+References: <48086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48202
-X-GitHub-Login: shreyanshk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48086#issuecomment-428894244
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-VirtualBox host extensions are not installed (as visible in VBox's preferences > extension) even after having
-```
-virtualisation.virtualbox.host.enable = true;
-nixpkgs.config.virtualbox.enableExtensionPack = true;
-```
-in configuration.nix file.
-It used to work on NixOS 18.03
+> With versions 1.5.4+, the glad submodule isn't needed anymore, though I'll just use the hash generated from --fetch-submodules then.
 
-### Steps to reproduce
-Install NixOS 18.03 and then switch to NixOS 18.09
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.74, NixOS, 18.09.810.59fe4c7f17a (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.1`
- - channels(root): `"nixos-18.09.810.59fe4c7f17a"`
- - channels(shreyansh): `"nixuns-19.03pre154487.0a7e258012b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/48202
+That's fine for now. We generally prefer `fetchFromGitHub` (which does not fetch submodules by default) for fetching from Github repos. I suggest you change that with the next update.
