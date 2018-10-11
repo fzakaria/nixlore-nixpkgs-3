@@ -1,15 +1,17 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oraclejdk: deprecate oraclejdk 10
-Date: Thu, 11 Oct 2018 22:02:30 +0000
-Message-ID: <47321.merged.1539295350@nixpkgs.nixlore.dev>
-In-Reply-To: <47321@nixpkgs.nixlore.dev>
-References: <47321@nixpkgs.nixlore.dev>
+Subject: Re: Question: why does /var/log/messages exist when running NixOS tests?
+Date: Thu, 11 Oct 2018 23:03:13 +0000
+Message-ID: <47522.c429150215@nixpkgs.nixlore.dev>
+In-Reply-To: <47522@nixpkgs.nixlore.dev>
+References: <47522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47522#issuecomment-429150215
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 628fa1d50f242f231bd39c954bbf02b30a2b2a72.
+`/var/log/messages` does not generally exist in NixOS test VMs as far as I can see from running other tests.
+
+Note that if you use the driver manually, the state of the machines will be kept in `/tmp/vm-state-<name>`. This might just be left there from your earlier invocations of the VM driver when rsyslogd/syslog-nd created this file.
