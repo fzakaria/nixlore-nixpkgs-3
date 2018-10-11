@@ -1,17 +1,27 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] redmine: refactor, cleanup, bug fix, and add functionality
-Date: Thu, 11 Oct 2018 10:03:11 +0000
-Message-ID: <48189.c428897353@nixpkgs.nixlore.dev>
-In-Reply-To: <48189@nixpkgs.nixlore.dev>
-References: <48189@nixpkgs.nixlore.dev>
+Date: Thu, 11 Oct 2018 10:04:04 +0000
+Message-ID: <48189.rc224389637@nixpkgs.nixlore.dev>
+In-Reply-To: <48189.rc224337732@nixpkgs.nixlore.dev>
+References: <48189@nixpkgs.nixlore.dev> <48189.rc224337732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48189#issuecomment-428897353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48189#discussion_r224389637
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c Would you recommend I ship those 2 external files with the test?
+> diff --git a/nixos/modules/services/misc/redmine.nix b/nixos/modules/services/misc/redmine.nix
+> @@ -151,43 +224,80 @@ in
+> [...]
+> +          mkdir -p ${cfg.stateDir}/public/$i
+> +          ln -fs ${cfg.stateDir}/public/$i /run/redmine/public/
+> +        done
+> +
+> +
+> +        # start with a fresh config directory
+> +        # the config directory is copied instead of linked as some mutable data is stored in there
+> +        rm -rf ${cfg.stateDir}/config/*
 
-For my understanding... does the test not build because no network access in sandbox mode, or another reason? I checked off "tested using sandboxing" because I read 18.09 turn that value to on by default. Was I correct go check off that point?
+Very good point! I'll correct shortly. Thanks!
