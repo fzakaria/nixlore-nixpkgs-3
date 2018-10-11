@@ -1,17 +1,28 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Teleconsole
-Date: Thu, 11 Oct 2018 18:15:06 +0000
-Message-ID: <48108.r163948318@nixpkgs.nixlore.dev>
-In-Reply-To: <48108@nixpkgs.nixlore.dev>
-References: <48108@nixpkgs.nixlore.dev>
+Subject: AMI release for 18.09
+Date: Thu, 11 Oct 2018 18:36:06 +0000
+Message-ID: <48222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48108#pullrequestreview-163948318
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48222
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
 
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+We don't seem to have AMIs for NixOS 18.09. Have these been released?
+
+ - [x] Upload AMIs
+ - [x] Add AMI's to master branch `nixos/modules/virtualisation/ec2-amis.nix`
+ - [x] Backport to release-18.09
+
+### Steps to reproduce
+
+Have a look at [nixpkgs master](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/ec2-amis.nix#L260)
+
+This solves out of memory errors during copy-closure during deployment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48222
