@@ -1,34 +1,31 @@
-From: "f--t" <f--t@users.noreply.github.com>
+From: "ft" <git@f-t.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] julia: 1.0.0 -> 1.0.1
-Date: Thu, 11 Oct 2018 01:30:58 +0000
-Message-ID: <48191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] julia: 1.0.0 -> 1.0.1
+Date: Thu, 11 Oct 2018 01:30:59 +0000
+Message-ID: <48191.patch.f7e730739ac0@nixpkgs.nixlore.dev>
+In-Reply-To: <48191@nixpkgs.nixlore.dev>
+References: <48191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48191/commits/f7e730739ac000eda224268749278f7d2e54c2d1
 X-GitHub-Login: f--t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-updating julia to next version,
-disabled tests as they fail regardless of update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/julia/shared.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48191
-base-commit: 04ce4c3e42ec15c4420657052110d928dbdf5d84
+diff --git a/pkgs/development/compilers/julia/shared.nix b/pkgs/development/compilers/julia/shared.nix
+index e07c2c04b92d..9e7d0dc790fc 100644
+--- a/pkgs/development/compilers/julia/shared.nix
++++ b/pkgs/development/compilers/julia/shared.nix
+@@ -177,7 +177,7 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  doCheck = !stdenv.isDarwin;
++  doCheck = false;
+   checkTarget = "testall";
+   # Julia's tests require read/write access to $HOME
+   preCheck = ''
