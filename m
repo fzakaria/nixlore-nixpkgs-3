@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsctools: 1.4.25 -> 1.5.3
-Date: Thu, 11 Oct 2018 21:38:26 +0000
-Message-ID: <48235.c429127839@nixpkgs.nixlore.dev>
-In-Reply-To: <48235@nixpkgs.nixlore.dev>
-References: <48235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.09] apacheHttpd: 2.4.34 -> 2.4.35
+Date: Thu, 11 Oct 2018 21:46:40 +0000
+Message-ID: <48237.c429130134@nixpkgs.nixlore.dev>
+In-Reply-To: <48237@nixpkgs.nixlore.dev>
+References: <48237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48235#issuecomment-429127839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48237#issuecomment-429130134
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48235&attempt_id=f90da256-d82a-466f-8cf1-5f9cc7cabe55)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48237&attempt_id=5f5879d2-5344-4a75-96ae-b0f2c04c46ce)
 
-Attempted: pcsctools
+Attempted: apacheHttpd
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/8fw0s9w4h1whh3nnjgnj4i2hrqhbai4r-pcsc-tools-1.5.3/bin/.pcsc_scan-wrapped
-gzipping man pages under /nix/store/8fw0s9w4h1whh3nnjgnj4i2hrqhbai4r-pcsc-tools-1.5.3/share/man/
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8fw0s9w4h1whh3nnjgnj4i2hrqhbai4r-pcsc-tools-1.5.3/bin
-patching script interpreter paths in /nix/store/8fw0s9w4h1whh3nnjgnj4i2hrqhbai4r-pcsc-tools-1.5.3
-/nix/store/8fw0s9w4h1whh3nnjgnj4i2hrqhbai4r-pcsc-tools-1.5.3/bin/.ATR_analysis-wrapped: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/hjn5kq7yq18z31ajq7lfd6imjwz21lh6-perl-5.28.0/bin/perl"
-/nix/store/8fw0s9w4h1whh3nnjgnj4i2hrqhbai4r-pcsc-tools-1.5.3/bin/.gscriptor-wrapped: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/hjn5kq7yq18z31ajq7lfd6imjwz21lh6-perl-5.28.0/bin/perl"
-/nix/store/8fw0s9w4h1whh3nnjgnj4i2hrqhbai4r-pcsc-tools-1.5.3/bin/.scriptor-wrapped: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/hjn5kq7yq18z31ajq7lfd6imjwz21lh6-perl-5.28.0/bin/perl"
-checking for references to /build in /nix/store/8fw0s9w4h1whh3nnjgnj4i2hrqhbai4r-pcsc-tools-1.5.3...
-/nix/store/8fw0s9w4h1whh3nnjgnj4i2hrqhbai4r-pcsc-tools-1.5.3
+shrinking RPATHs of ELF executables and libraries in /nix/store/zyb8a08ffg99ifrvagbh357qls50dbw5-apache-httpd-2.4.35-man
+gzipping man pages under /nix/store/zyb8a08ffg99ifrvagbh357qls50dbw5-apache-httpd-2.4.35-man/share/man/
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/zyb8a08ffg99ifrvagbh357qls50dbw5-apache-httpd-2.4.35-man
+checking for references to /build in /nix/store/zyb8a08ffg99ifrvagbh357qls50dbw5-apache-httpd-2.4.35-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/v3i3nh8pg93vqc4g3v6bx0c0cjla3h53-apache-httpd-2.4.35-doc
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/v3i3nh8pg93vqc4g3v6bx0c0cjla3h53-apache-httpd-2.4.35-doc
+checking for references to /build in /nix/store/v3i3nh8pg93vqc4g3v6bx0c0cjla3h53-apache-httpd-2.4.35-doc...
+/nix/store/rlbixdsb1ba5h2fdyrn6wlmg96zgl9jb-apache-httpd-2.4.35
 ```
