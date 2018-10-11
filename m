@@ -1,31 +1,41 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "DIzFer" <DIzFer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.5.1 -> 1.5.2
-Date: Thu, 11 Oct 2018 11:12:32 +0000
-Message-ID: <48206.c428915993@nixpkgs.nixlore.dev>
-In-Reply-To: <48206@nixpkgs.nixlore.dev>
-References: <48206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] profiles/hardened: Do not limit user namespaces if Nix's sandbox builds are enabled
+Date: Thu, 11 Oct 2018 11:13:22 +0000
+Message-ID: <48207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48206#issuecomment-428915993
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48207
+X-GitHub-Login: DIzFer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48206&attempt_id=2a59c95a-8a20-47ae-8344-238cc76cac44)
+###### Motivation for this change
+This is one of those small niche fixes I've been too lazy to commit for a while...
 
-Attempted: gitea
+Nix apparently uses user namespaces when configured to build in a sandbox. This causes it to error out with an ENOSPC whenever you try to build after enabling the hardened profile, which cannot be circumvented in any other way than setting the user namespace count to a number high enough for the build to finish.
 
-Partial log (click to expand)
-```
+This commit gives priority to the `nix.useSandbox` setting: If it is enabled, it won't change the user namespace limit (so as to let it be whatever the kernel default is).
 
-trying https://github.com/go-gitea/gitea/archive/v1.5.2.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   122    0   122    0     0    238      0 --:--:-- --:--:-- --:--:--   237
-100 17.9M    0 17.9M    0     0  4784k      0 --:--:--  0:00:03 --:--:-- 7148k
-unpacking source archive /private/tmp/nix-build-source.drv-0/v1.5.2.tar.gz
-fixed-output derivation produced path '/nix/store/4gydlwklm9v77jk8zj3n03f7csmkq18z-source' with sha256 hash '1dr7pxb60y215625nndmisxl6n5zlq1aicaswsg3xfzlk7a93k7k' instead of the expected hash '049f4gs1lw14l0ybz6rx6sibwpqdihqrx1qgvs6ghy6asrc2blif'
-cannot build derivation '/nix/store/jsm9n5l3qsr8n7filwzmcbxvkvpgf3xa-gitea-1.5.2.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/jsm9n5l3qsr8n7filwzmcbxvkvpgf3xa-gitea-1.5.2.drv' failed
-```
+As I said, I've been sitting on this for a while, and I am unaware if this has been fixed some other way. I can't seem to find any issues, open or closed, related to this particular symptom.
+
+An alternative fix I can think of is to have the nix-daemon (which AFAICS runs as root) or nixos-rebuild (which definitely does) to raise the limit itself before attempting a rebuild. This would require a way to tell how much does the number need to be raised (since setting it to 1 will let the first rebuild happen, but not the next one). I assume there is some way of getting the necessary info and implementing it, I've just not looked at it further.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48207
+base-commit: b6d5930c24b05a063d69111b2b737383bbb4749d
