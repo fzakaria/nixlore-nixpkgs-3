@@ -1,27 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] redmine: refactor, cleanup, bug fix, and add functionality
-Date: Thu, 11 Oct 2018 12:45:20 +0000
-Message-ID: <48189.rc224432652@nixpkgs.nixlore.dev>
-In-Reply-To: <48189.rc224423429@nixpkgs.nixlore.dev>
-References: <48189@nixpkgs.nixlore.dev> <48189.rc224423429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retdec: 3.0 -> 3.2
+Date: Thu, 11 Oct 2018 12:45:37 +0000
+Message-ID: <48180.rc224432751@nixpkgs.nixlore.dev>
+In-Reply-To: <48180.patch.a33dec8cd584@nixpkgs.nixlore.dev>
+References: <48180@nixpkgs.nixlore.dev> <48180.patch.a33dec8cd584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48189#discussion_r224432652
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48180#discussion_r224432751
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/redmine.nix b/nixos/tests/redmine.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/development/tools/analysis/retdec/default.nix b/pkgs/development/tools/analysis/retdec/default.nix
+> @@ -1,121 +1,220 @@
 > [...]
-> +          ensurePermissions = { "redmine.*" = "ALL PRIVILEGES"; };
-> +        }
-> +      ];
-> +
-> +      services.redmine.enable = true;
-> +      services.redmine.database.socket = "/run/mysqld/mysqld.sock";
-> +      services.redmine.plugins = {
-> +        redmine_env_auth = builtins.fetchurl {
+> +, python3
+> +, time
+> +, upx
+> +, ncurses
+> +, libffi
+> +, libxml2
+> +, zlib
+> +, withPEPatterns ? false
 
-The builtin version works during evaluation time, the package version works as one of the build steps.
+Did the arguments here change? I see python -> python3-- if that's all or if they're mostly the same I'd slightly prefer leaving the comments/grouping as it was.
