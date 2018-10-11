@@ -1,128 +1,45 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] quoting stateDir path in case it includes spaces
-Date: Thu, 11 Oct 2018 01:12:38 +0000
-Message-ID: <48189.patch.975f476cd27c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] switched from builtins.fetchurl to pkgs.fetchurl
+Date: Thu, 11 Oct 2018 01:12:39 +0000
+Message-ID: <48189.patch.9ea9d86126b8@nixpkgs.nixlore.dev>
 In-Reply-To: <48189@nixpkgs.nixlore.dev>
 References: <48189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48189/commits/975f476cd27c6a8a3ea11aac746396573845b091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48189/commits/9ea9d86126b8fefbe0930e809313a34317c47ac7
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/redmine.nix | 42 ++++++++++++-------------
- 1 file changed, 21 insertions(+), 21 deletions(-)
+ nixos/tests/redmine.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/misc/redmine.nix b/nixos/modules/services/misc/redmine.nix
-index c25901708e01..8d25ac5cb76f 100644
---- a/nixos/modules/services/misc/redmine.nix
-+++ b/nixos/modules/services/misc/redmine.nix
-@@ -225,68 +225,68 @@ in
-       ];
-       preStart = ''
-         # ensure cache directory exists for db:migrate command
--        mkdir -p ${cfg.stateDir}/cache
-+        mkdir -p "${cfg.stateDir}/cache"
- 
-         # create the basic directory layout the redmine package expects
-         mkdir -p /run/redmine/public
- 
-         for i in config files log plugins tmp; do
--          mkdir -p ${cfg.stateDir}/$i
--          ln -fs ${cfg.stateDir}/$i /run/redmine/
-+          mkdir -p "${cfg.stateDir}/$i"
-+          ln -fs "${cfg.stateDir}/$i" /run/redmine/
-         done
- 
-         for i in plugin_assets themes; do
--          mkdir -p ${cfg.stateDir}/public/$i
--          ln -fs ${cfg.stateDir}/public/$i /run/redmine/public/
-+          mkdir -p "${cfg.stateDir}/public/$i"
-+          ln -fs "${cfg.stateDir}/public/$i" /run/redmine/public/
-         done
- 
- 
-         # start with a fresh config directory
-         # the config directory is copied instead of linked as some mutable data is stored in there
--        rm -rf ${cfg.stateDir}/config/*
--        cp -r ${cfg.package}/share/redmine/config.dist/* ${cfg.stateDir}/config/
-+        rm -rf "${cfg.stateDir}/config/"*
-+        cp -r ${cfg.package}/share/redmine/config.dist/* "${cfg.stateDir}/config/"
- 
-         # link in the application configuration
--        ln -fs ${configurationYml} ${cfg.stateDir}/config/configuration.yml
-+        ln -fs ${configurationYml} "${cfg.stateDir}/config/configuration.yml"
- 
- 
-         # link in all user specified themes
--        rm -rf ${cfg.stateDir}/public/themes/*
-+        rm -rf "${cfg.stateDir}/public/themes/"*
-         for theme in ${concatStringsSep " " (mapAttrsToList unpackTheme cfg.themes)}; do
--          ln -fs $theme/* ${cfg.stateDir}/public/themes/
-+          ln -fs $theme/* "${cfg.stateDir}/public/themes"
-         done
- 
-         # link in redmine provided themes
--        ln -sf ${cfg.package}/share/redmine/public/themes.dist/* ${cfg.stateDir}/public/themes/
-+        ln -sf ${cfg.package}/share/redmine/public/themes.dist/* "${cfg.stateDir}/public/themes/"
- 
- 
-         # link in all user specified plugins
--        rm -rf ${cfg.stateDir}/plugins/*
-+        rm -rf "${cfg.stateDir}/plugins/"*
-         for plugin in ${concatStringsSep " " (mapAttrsToList unpackPlugin cfg.plugins)}; do
--          ln -fs $plugin/* ${cfg.stateDir}/plugins/''${plugin##*-redmine-plugin-}
-+          ln -fs $plugin/* "${cfg.stateDir}/plugins/''${plugin##*-redmine-plugin-}"
-         done
- 
- 
-         # ensure correct permissions for most files
--        chmod -R ug+rwX,o-rwx+x ${cfg.stateDir}/
-+        chmod -R ug+rwX,o-rwx+x "${cfg.stateDir}/"
- 
- 
-         # handle database.passwordFile & permissions
-         DBPASS=$(head -n1 ${cfg.database.passwordFile})
--        cp -f ${databaseYml} ${cfg.stateDir}/config/database.yml
--        sed -e "s,#dbpass#,$DBPASS,g" -i ${cfg.stateDir}/config/database.yml
--        chmod 440 ${cfg.stateDir}/config/database.yml
-+        cp -f ${databaseYml} "${cfg.stateDir}/config/database.yml"
-+        sed -e "s,#dbpass#,$DBPASS,g" -i "${cfg.stateDir}/config/database.yml"
-+        chmod 440 "${cfg.stateDir}/config/database.yml"
- 
- 
-         # generate a secret token if required
-         if ! test -e "${cfg.stateDir}/config/initializers/secret_token.rb"; then
-           ${bundle} exec rake generate_secret_token
--          chmod 440 ${cfg.stateDir}/config/initializers/secret_token.rb
-+          chmod 440 "${cfg.stateDir}/config/initializers/secret_token.rb"
-         fi
- 
- 
-         # ensure everything is owned by ${cfg.user}
--        chown -R ${cfg.user}:${cfg.group} ${cfg.stateDir}
-+        chown -R ${cfg.user}:${cfg.group} "${cfg.stateDir}"
- 
- 
-         # execute redmine required commands prior to starting the application
-@@ -297,7 +297,7 @@ in
- 
-         # log files don't exist until after first command has been executed
-         # correct ownership of files generated by calling exec rake ...
--        chown -R ${cfg.user}:${cfg.group} ${cfg.stateDir}/log
-+        chown -R ${cfg.user}:${cfg.group} "${cfg.stateDir}/log"
-       '';
- 
-       serviceConfig = {
-@@ -307,7 +307,7 @@ in
-         Group = cfg.group;
-         TimeoutSec = "300";
-         WorkingDirectory = "${cfg.package}/share/redmine";
--        ExecStart="${bundle} exec rails server webrick -e production -p ${toString cfg.port} -P ${cfg.stateDir}/redmine.pid";
-+        ExecStart="${bundle} exec rails server webrick -e production -p ${toString cfg.port} -P '${cfg.stateDir}/redmine.pid'";
+diff --git a/nixos/tests/redmine.nix b/nixos/tests/redmine.nix
+index c1cb15f8288f..330f72854cac 100644
+--- a/nixos/tests/redmine.nix
++++ b/nixos/tests/redmine.nix
+@@ -17,13 +17,13 @@ import ./make-test.nix ({ pkgs, lib, ... }:
+       services.redmine.enable = true;
+       services.redmine.database.socket = "/run/mysqld/mysqld.sock";
+       services.redmine.plugins = {
+-        redmine_env_auth = builtins.fetchurl {
++        redmine_env_auth = pkgs.fetchurl {
+           url = https://github.com/Intera/redmine_env_auth/archive/0.6.zip;
+           sha256 = "0yyr1yjd8gvvh832wdc8m3xfnhhxzk2pk3gm2psg5w9jdvd6skak";
+         };
        };
- 
-     };
+       services.redmine.themes = {
+-        dkuk-redmine_alex_skin = builtins.fetchurl {
++        dkuk-redmine_alex_skin = pkgs.fetchurl {
+           url = https://bitbucket.org/dkuk/redmine_alex_skin/get/1842ef675ef3.zip;
+           sha256 = "0hrin9lzyi50k4w2bd2b30vrf1i4fi1c0gyas5801wn8i7kpm9yl";
+         };
+@@ -37,4 +37,4 @@ import ./make-test.nix ({ pkgs, lib, ... }:
+     $machine->waitForOpenPort('3000');
+     $machine->succeed("curl --fail http://localhost:3000/");
+   '';
+-})
+\ No newline at end of file
++})
