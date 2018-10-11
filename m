@@ -1,25 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nftables: check ruleset syntax during build
-Date: Thu, 11 Oct 2018 10:00:30 +0000
-Message-ID: <48201.rc224388526@nixpkgs.nixlore.dev>
-In-Reply-To: <48201.rc224388148@nixpkgs.nixlore.dev>
-References: <48201@nixpkgs.nixlore.dev> <48201.rc224388148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] redmine: refactor, cleanup, bug fix, and add functionality
+Date: Thu, 11 Oct 2018 10:03:11 +0000
+Message-ID: <48189.c428897353@nixpkgs.nixlore.dev>
+In-Reply-To: <48189@nixpkgs.nixlore.dev>
+References: <48189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48201#discussion_r224388526
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48189#issuecomment-428897353
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
-> @@ -110,10 +110,15 @@ in
->        wantedBy = [ "multi-user.target" ];
->        reloadIfChanged = true;
->        serviceConfig = let
-> +        # Check whether the file is syntactically valid
-> +        checkedRulesetFile = pkgs.runCommand "nftables-rules-checked"
-> +          { src = cfg.rulesetFile; }
-> +          ''${pkgs.nftables}/bin/nft -c -f "$src" && cp $src $out'';
+@7c6f434c Would you recommend I ship those 2 external files with the test?
 
-Also loading port/service names from /etc/protocol or /etc/services would be a problem.
+For my understanding... does the test not build because no network access in sandbox mode, or another reason? I checked off "tested using sandboxing" because I read 18.09 turn that value to on by default. Was I correct go check off that point?
