@@ -1,32 +1,41 @@
-From: "cocreature" <cocreature@users.noreply.github.com>
+From: "Moritz Kiefer" <moritz.kiefer@purelyfunctional.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-index: 0.1.1 -> 0.1.2
-Date: Thu, 11 Oct 2018 19:43:31 +0000
-Message-ID: <48226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-index: 0.1.1 -> 0.1.2
+Date: Thu, 11 Oct 2018 19:43:32 +0000
+Message-ID: <48226.patch.bd4301a2ae26@nixpkgs.nixlore.dev>
+In-Reply-To: <48226@nixpkgs.nixlore.dev>
+References: <48226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48226/commits/bd4301a2ae264f88acf99296183c8295660e6a24
 X-GitHub-Login: cocreature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/package-management/nix-index/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48226
-base-commit: c881a04a5d5f3d8a4f812e36d142434702da7b8b
+diff --git a/pkgs/tools/package-management/nix-index/default.nix b/pkgs/tools/package-management/nix-index/default.nix
+index b5d66bec5cca..0b336d47fe4c 100644
+--- a/pkgs/tools/package-management/nix-index/default.nix
++++ b/pkgs/tools/package-management/nix-index/default.nix
+@@ -4,15 +4,15 @@ with rustPlatform;
+ 
+ buildRustPackage rec {
+   name = "nix-index-${version}";
+-  version = "0.1.1";
++  version = "0.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "bennofs";
+     repo = "nix-index";
+     rev = "v${version}";
+-    sha256 = "17pms3cq3i3jan1irxgqfr3nrjy6zb21y07pwqp9v08hyrjpfqin";
++    sha256 = "05fqfwz34n4ijw7ydw2n6bh4bv64rhks85cn720sy5r7bmhfmfa8";
+   };
+-  cargoSha256 = "0b7xwcgjds80g08sx91lqip8syb52n458si4q4xycvvsand5fa10";
++  cargoSha256 = "045qm7cyg3sdvf22i8b9cz8gsvggs5bn9xz8k1pvn5gxb7zj24cx";
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ openssl curl];
+ 
