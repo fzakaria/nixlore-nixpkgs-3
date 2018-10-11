@@ -1,27 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retdec: 3.0 -> 3.2
-Date: Thu, 11 Oct 2018 21:51:55 +0000
-Message-ID: <48180.rc224615720@nixpkgs.nixlore.dev>
-In-Reply-To: <48180.rc224437652@nixpkgs.nixlore.dev>
-References: <48180@nixpkgs.nixlore.dev> <48180.rc224437652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: 7.1.22 -> 7.1.23, 7.2.10 -> 7.2.11
+Date: Thu, 11 Oct 2018 21:52:14 +0000
+Message-ID: <48228.c429131590@nixpkgs.nixlore.dev>
+In-Reply-To: <48228@nixpkgs.nixlore.dev>
+References: <48228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48180#discussion_r224615720
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48228#issuecomment-429131590
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/retdec/default.nix b/pkgs/development/tools/analysis/retdec/default.nix
-> @@ -1,121 +1,220 @@
-> [...]
-> -      xargs -0 sed -i -e 's|GIT_REPOSITORY.*|URL ${jsoncpp}|'
-> -    find . -wholename "*/deps/googletest/CMakeLists.txt" -print0 | \
-> -      xargs -0 sed -i -e 's|GIT_REPOSITORY.*|URL ${googletest}|'
-> -    find . -wholename "*/deps/tinyxml2/CMakeLists.txt" -print0 | \
-> -      xargs -0 sed -i -e 's|GIT_REPOSITORY.*|URL ${tinyxml2}|'
-> +  cmakeFlags = [
-> +    "-DRETDEC_TESTS=ON" # build tests
-> +  ];
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48228&attempt_id=fa1953e8-a73d-4810-bce6-4d838db67729)
 
-Because the dependencies (at one point anyway?) all referenced one another -- so there were a number of places to patch and that seemed easiest way to find them.  It wasn't the best O:).
+Attempted: php71, php72
+
+Partial log (click to expand)
+```
+/nix/store/1cpq6gsl3wnxyxhfs6p32bvlc49x33lg-php-7.1.23/bin/phpize: interpreter directive changed from "/bin/sh" to "/nix/store/nii7pk6pv4x4as7vsxbvwyzjn67vax6r-bash-4.4-p23/bin/sh"
+/nix/store/1cpq6gsl3wnxyxhfs6p32bvlc49x33lg-php-7.1.23/bin/php-config: interpreter directive changed from " /bin/sh" to "/nix/store/nii7pk6pv4x4as7vsxbvwyzjn67vax6r-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/1cpq6gsl3wnxyxhfs6p32bvlc49x33lg-php-7.1.23...
+moving /nix/store/1cpq6gsl3wnxyxhfs6p32bvlc49x33lg-php-7.1.23/sbin/* to /nix/store/1cpq6gsl3wnxyxhfs6p32bvlc49x33lg-php-7.1.23/bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/khkq85lzln6zn2jpcr9q7rdfjy2m5nxb-php-7.1.23-dev
+strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/khkq85lzln6zn2jpcr9q7rdfjy2m5nxb-php-7.1.23-dev
+checking for references to /build in /nix/store/khkq85lzln6zn2jpcr9q7rdfjy2m5nxb-php-7.1.23-dev...
+/nix/store/1cpq6gsl3wnxyxhfs6p32bvlc49x33lg-php-7.1.23
+/nix/store/j40rdr1yx2fhiy36d515vaiy3znabd8l-php-7.2.8
+```
