@@ -1,32 +1,19 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "rawtaz" <rawtaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: open-vm-tools: Shared folders not working
-Date: Thu, 11 Oct 2018 20:36:47 +0000
-Message-ID: <46529.c429109463@nixpkgs.nixlore.dev>
+Date: Thu, 11 Oct 2018 22:28:11 +0000
+Message-ID: <46529.c429141116@nixpkgs.nixlore.dev>
 In-Reply-To: <46529@nixpkgs.nixlore.dev>
 References: <46529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46529#issuecomment-429109463
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46529#issuecomment-429141116
+X-GitHub-Login: rawtaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same problem.
-Mounting with vmhgfs-fuse command works:
-`vmhgfs-fuse .host:/ /mnt`
+I spent quite a lot of time trying to understand and debug this problem. There's multiple factors involved and after touching base with some more skilled NixOS people, I've come to realize it's not straight forward to fix this :/
 
-But using the mount command doesn't work (see [here](https://pubs.vmware.com/workstation-9/index.jsp?topic=%2Fcom.vmware.ws.using.doc%2FGUID-AB5C80FE-9B8A-4899-8186-3DB8201B1758.html))
-```
-$ mount -t vmhgfs-fuse .host:/ /mnt
-/bin/sh: vmhgfs-fuse: command not found
-```
+Unfortunately I ran out of time so for me it's currently on ice. Copy/paste works, shared folders work to mount manually, so it's not critical (for me at least). Not sure when I will revisit, but at least we got the latest `open-vm-tools` into NixOS 18.09.
 
-and adding it to fstab doesn't work either
-
-```
-$ cat /etc/fstab
-.host:/ /mnt fuse.vmhgfs-fuse allow_other,uid=1000,gid=1000,auto_unmount,defaults 0 0
-$ mount /mnt
-/bin/sh: vmhgfs-fuse: command not found
-```
+I also never got a reply to https://github.com/vmware/open-vm-tools/issues/199#issuecomment-423489787 which is unfortunate.
