@@ -1,27 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retdec: 3.0 -> 3.2
-Date: Thu, 11 Oct 2018 21:50:52 +0000
-Message-ID: <48180.rc224615489@nixpkgs.nixlore.dev>
-In-Reply-To: <48180.rc224436953@nixpkgs.nixlore.dev>
-References: <48180@nixpkgs.nixlore.dev> <48180.rc224436953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.09] apacheHttpd: 2.4.34 -> 2.4.35
+Date: Thu, 11 Oct 2018 21:51:30 +0000
+Message-ID: <48237.merged.1539294690@nixpkgs.nixlore.dev>
+In-Reply-To: <48237@nixpkgs.nixlore.dev>
+References: <48237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48180#discussion_r224615489
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48237
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/retdec/yaracpp.nix b/pkgs/development/tools/analysis/retdec/yaracpp.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  postPatch = ''
-> +      # check if our version of yara is the same version that upstream expects
-> +      echo "Checking version of yara"
-> +      expected_rev="$( sed -n -e 's|.*URL https://github.com/.*/archive/\(.*\)\.zip.*|\1|p' "deps/CMakeLists.txt" )"
-> +      if [ "$expected_rev" != '${yara.rev}' ]; then
-> +        echo "The yara dependency has the wrong version: ${yara.rev} while $expected_rev is expected."
-> +        exit 1
-> +      fi
-
-Alright, sounds good then! Just stood out during a spot-check, so a)it works b)you have reasons.. sounds good to me! :)
+Merged into release-18.09 as e6630c9f904b172a6438570d90571a2f0ad08837.
