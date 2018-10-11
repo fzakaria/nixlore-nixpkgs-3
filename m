@@ -1,34 +1,32 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <stick@gk2.sk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotify: fix icon
-Date: Thu, 11 Oct 2018 12:41:46 +0000
-Message-ID: <48208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spotify: fix icon
+Date: Thu, 11 Oct 2018 12:41:47 +0000
+Message-ID: <48208.patch.33171befdbbd@nixpkgs.nixlore.dev>
+In-Reply-To: <48208@nixpkgs.nixlore.dev>
+References: <48208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48208/commits/33171befdbbd4370343d2250fdc82309125fb2ac
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Spotify has broken path to icon in the desktop file. This commit fixes that.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/spotify/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48208
-base-commit: 8362673d4bcedb4fd1c554282df57e72f24530d7
+diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
+index 81cda4edaedb..cbcf5220564b 100644
+--- a/pkgs/applications/audio/spotify/default.nix
++++ b/pkgs/applications/audio/spotify/default.nix
+@@ -126,6 +126,9 @@ stdenv.mkDerivation {
+         --prefix LD_LIBRARY_PATH : "$librarypath" \
+         --prefix PATH : "${gnome3.zenity}/bin"
+ 
++      # fix Icon line in the desktop file (#48062)
++      sed -i "s:^Icon=.*:Icon=spotify-client:" "$out/share/spotify/spotify.desktop"
++
+       # Desktop file
+       mkdir -p "$out/share/applications/"
+       cp "$out/share/spotify/spotify.desktop" "$out/share/applications/"
