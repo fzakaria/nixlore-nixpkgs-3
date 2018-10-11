@@ -1,27 +1,34 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "akru" <akru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retdec: 3.0 -> 3.2
-Date: Thu, 11 Oct 2018 13:04:44 +0000
-Message-ID: <48180.rc224439109@nixpkgs.nixlore.dev>
-In-Reply-To: <48180.rc224432751@nixpkgs.nixlore.dev>
-References: <48180@nixpkgs.nixlore.dev> <48180.rc224432751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] solc: 0.4.24 -> 0.4.25
+Date: Thu, 11 Oct 2018 13:05:41 +0000
+Message-ID: <48210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48180#discussion_r224439109
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48210
+X-GitHub-Login: akru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/retdec/default.nix b/pkgs/development/tools/analysis/retdec/default.nix
-> @@ -1,121 +1,220 @@
-> [...]
-> +, python3
-> +, time
-> +, upx
-> +, ncurses
-> +, libffi
-> +, libxml2
-> +, zlib
-> +, withPEPatterns ? false
+###### Motivation for this change
 
-(the style change is okay if it makes things easier, this is a beast of an expression regardless :))
+* https://github.com/ethereum/solidity/releases/tag/v0.4.25
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48210
+base-commit: 7969b9ed3ce1b1792e7a59845364e2f3c2134bbb
