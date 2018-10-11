@@ -1,27 +1,27 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php: 7.1.22 -> 7.1.23, 7.2.10 -> 7.2.11
-Date: Thu, 11 Oct 2018 21:35:43 +0000
-Message-ID: <48228.rc224612009@nixpkgs.nixlore.dev>
-In-Reply-To: <48228.patch.b9773bd12ed0@nixpkgs.nixlore.dev>
-References: <48228@nixpkgs.nixlore.dev> <48228.patch.b9773bd12ed0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retdec: 3.0 -> 3.2
+Date: Thu, 11 Oct 2018 21:37:34 +0000
+Message-ID: <48180.rc224612440@nixpkgs.nixlore.dev>
+In-Reply-To: <48180.rc224432751@nixpkgs.nixlore.dev>
+References: <48180@nixpkgs.nixlore.dev> <48180.rc224432751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48228#discussion_r224612009
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48180#discussion_r224612440
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-> @@ -227,31 +230,15 @@ in {
+> diff --git a/pkgs/development/tools/analysis/retdec/default.nix b/pkgs/development/tools/analysis/retdec/default.nix
+> @@ -1,121 +1,220 @@
 > [...]
-> -    else
-> -      {
-> -        version = "7.2.10";
-> -        sha256 = "17fsvdi6ihjghjsz9kk2li2rwrknm2ccb6ys0xmn789116d15dh1";
-> -      }
-> -  );
-> +  php72 = generic {
-> +    version = "7.2.8";
+> +, python3
+> +, time
+> +, upx
+> +, ncurses
+> +, libffi
+> +, libxml2
+> +, zlib
+> +, withPEPatterns ? false
 
-Why downgrade everything to 7.2.8 ? Or are you still testing?
+Sounds good to me! :)
