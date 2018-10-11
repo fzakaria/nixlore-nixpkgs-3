@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty: 0.2.0 -> 0.2.1
-Date: Thu, 11 Oct 2018 09:58:22 +0000
-Message-ID: <48203.c428895836@nixpkgs.nixlore.dev>
-In-Reply-To: <48203@nixpkgs.nixlore.dev>
-References: <48203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nftables: check ruleset syntax during build
+Date: Thu, 11 Oct 2018 09:59:06 +0000
+Message-ID: <48201.rc224388148@nixpkgs.nixlore.dev>
+In-Reply-To: <48201.patch.dee022333174@nixpkgs.nixlore.dev>
+References: <48201@nixpkgs.nixlore.dev> <48201.patch.dee022333174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48203#issuecomment-428895836
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48201#discussion_r224388148
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48203&attempt_id=d0afadef-e58e-45aa-89bf-1a039a5fa1e2)
+> diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
+> @@ -110,10 +110,15 @@ in
+>        wantedBy = [ "multi-user.target" ];
+>        reloadIfChanged = true;
+>        serviceConfig = let
+> +        # Check whether the file is syntactically valid
+> +        checkedRulesetFile = pkgs.runCommand "nftables-rules-checked"
+> +          { src = cfg.rulesetFile; }
+> +          ''${pkgs.nftables}/bin/nft -c -f "$src" && cp $src $out'';
 
-The following builds were skipped because they don't evaluate on aarch64-linux: alacritty
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Does this check attempt to resolve hostnames or network interfaces? This will not work inside sandboxes.
