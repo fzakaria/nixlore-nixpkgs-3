@@ -1,16 +1,29 @@
-From: "jasoncarr0" <jasoncarr0@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mlton: refactor and adds mlton20180207Binary mlton20180207 mltonHEAD
-Date: Thu, 11 Oct 2018 17:47:54 +0000
-Message-ID: <44386.c429053188@nixpkgs.nixlore.dev>
-In-Reply-To: <44386@nixpkgs.nixlore.dev>
-References: <44386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] environment.shellAliases: change default behavior
+Date: Thu, 11 Oct 2018 19:43:33 +0000
+Message-ID: <44441.rc224580308@nixpkgs.nixlore.dev>
+In-Reply-To: <44441.patch.e4e160cc3990@nixpkgs.nixlore.dev>
+References: <44441@nixpkgs.nixlore.dev> <44441.patch.e4e160cc3990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44386#issuecomment-429053188
-X-GitHub-Login: jasoncarr0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44441#discussion_r224580308
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you still working on fixing this? The /usr/bin/env bash lines should be able to be fixed by the same
-`find . -type f | grep -v -e '\.tgz''$' | xargs sed -i "s@/usr/bin/env bash@$(type -p bash)@"` line that was in the older version. For the timeout, do you think it would be a good idea to skip tests? Or is anyone aware of a way to set the timeout higher?
+> diff --git a/nixos/modules/programs/shell.nix b/nixos/modules/programs/shell.nix
+> @@ -8,12 +8,6 @@ with lib;
+> [...]
+>    config = {
+>  
+> -    environment.shellAliases =
+> -      { ls = "ls --color=tty";
+> -        ll = "ls -l";
+> -        l  = "ls -alh";
+> -      };
+> -
+
+Not entirely sure about removing those, they have been there for a long time. I don't personally use them, but maybe some people do. Do other distros have any default aliases?
+
+Also, the cost of keeping these around with the changes in this PR isn't very high, so we might as well just leave them in for the sake of not annoying anybody.
