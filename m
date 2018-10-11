@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] okteta: 0.25.3 -> 0.25.4
-Date: Thu, 11 Oct 2018 07:14:29 +0000
-Message-ID: <48196.merged.1539242069@nixpkgs.nixlore.dev>
-In-Reply-To: <48196@nixpkgs.nixlore.dev>
-References: <48196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] redmine: refactor, cleanup, bug fix, and add functionality
+Date: Thu, 11 Oct 2018 07:14:47 +0000
+Message-ID: <48189.c428846803@nixpkgs.nixlore.dev>
+In-Reply-To: <48189@nixpkgs.nixlore.dev>
+References: <48189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48196
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48189#issuecomment-428846803
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1f57f0feb055c85f49090e4d20740f779d783a3.
+@GrahamcOfBorg test redmine
