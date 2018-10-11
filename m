@@ -1,24 +1,56 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "sballert" <sballert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add licenses
-Date: Thu, 11 Oct 2018 14:42:11 +0000
-Message-ID: <48209.rc224475707@nixpkgs.nixlore.dev>
-In-Reply-To: <48209.rc224439768@nixpkgs.nixlore.dev>
-References: <48209@nixpkgs.nixlore.dev> <48209.rc224439768@nixpkgs.nixlore.dev>
+Subject: 404 error with `fetchFromGitLab`
+Date: Thu, 11 Oct 2018 14:54:48 +0000
+Message-ID: <48215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48209#discussion_r224475707
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48215
+X-GitHub-Login: sballert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libwacom/default.nix b/pkgs/development/libraries/libwacom/default.nix
-> @@ -16,5 +16,6 @@ stdenv.mkDerivation rec {
->      platforms = platforms.linux;
->      homepage = https://sourceforge.net/projects/linuxwacom/;
->      description = "Libraries, configuration, and diagnostic tools for Wacom tablets running under Linux";
-> +    license = licenses.gpl2Plus;
+## Issue description
+I try to install emacs with the `shrink-path` package from melpa, which uses `fetchFromGitLab` to get the source, but it results in the following error:
 
-Yeah, I also looked at that site before claiming it looks like MIT. :smile:  I think that `licenses.mit` should be safe here. Thanks!
+`curl: (22) The requested URL returned error: 404 Not Found`
+`error: cannot download source from any mirror`
 
-You can either update the library in this PR or open a new PR, doesn't matter IMHO. It should be a separate commit though. :+1:
+When I use another emacs melpa package that uses `fetchFromGitLab` (e.g. `csv`), it results in the same error.
+
+### Steps to reproduce
+I use the following nix expression:
+```
+{ pkgs ? import <nixpkgs> {} }:
+
+let
+  myEmacs = pkgs.emacs;
+  emacsWithPackages = (pkgs.emacsPackagesNgGen myEmacs).emacsWithPackages;
+in
+  emacsWithPackages (epkgs: (with epkgs.melpaPackages; [
+    shrink-path
+  ]))
+```
+`https://gitlab.com/api/v4/projects/bennya%2Fshrink-path.el/repository/archive.tar.gz?sha=a94c80743280fe317cf56cd4d4cd6385ce9e3dfb` is the used source url of the package.
+
+`curl https://gitlab.com/api/v4/projects/bennya%2Fshrink-path.el/repository/archive.tar.gz?sha=a94c80743280fe317cf56cd4d4cd6385ce9e3dfb` results also in a 404 error.
+
+## Technical details
+
+This is the expression that generates the url in `fetchFromGitLab`. Maybe this is wrong, but I don't know how to fix it.
+
+`url = "https://${domain}/api/v4/projects/${lib.optionalString (group != null) "${group}%2F"}${owner}%2F${repo}/repository/archive.tar.gz?sha=${rev}";`
+
+Output of `nix-shell -p nix-info --run "nix-info -m"`:
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.74, NixOS, 19.03pre154487.0a7e258012b (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-19.03pre154487.0a7e258012b"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48215
