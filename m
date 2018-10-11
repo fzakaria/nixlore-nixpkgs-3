@@ -1,31 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-bindgen: 0.40.0 -> 0.42.2
-Date: Thu, 11 Oct 2018 21:47:33 +0000
-Message-ID: <48236.c429130383@nixpkgs.nixlore.dev>
-In-Reply-To: <48236@nixpkgs.nixlore.dev>
-References: <48236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retdec: 3.0 -> 3.2
+Date: Thu, 11 Oct 2018 21:48:32 +0000
+Message-ID: <48180.rc224614984@nixpkgs.nixlore.dev>
+In-Reply-To: <48180.rc224436087@nixpkgs.nixlore.dev>
+References: <48180@nixpkgs.nixlore.dev> <48180.rc224436087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48236#issuecomment-429130383
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48180#discussion_r224614984
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48236&attempt_id=dea319f2-d318-434d-83a4-154f208500bd)
+> diff --git a/pkgs/development/tools/analysis/retdec/default.nix b/pkgs/development/tools/analysis/retdec/default.nix
+> @@ -1,121 +1,220 @@
+> [...]
+> +    (keystone // { dep_name = "keystone"; })
+> +    (libdwarf // { dep_name = "libdwarf"; })
+> +    (llvm // { dep_name = "llvm"; })
+> +    (pelib // { dep_name = "pelib"; })
+> +    (rapidjson // { dep_name = "rapidjson"; })
+> +    (tinyxml2 // { dep_name = "tinyxml2"; })
+> +    (yaracpp // { dep_name = "yaracpp"; })
+> +    (yaramod // { dep_name = "yaramod"; })
 
-Attempted: rust-bindgen
-
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/fijd19kmxkc2hyy2ikfinvdscjpdh8i7-rust-bindgen-0.42.2
-shrinking /nix/store/fijd19kmxkc2hyy2ikfinvdscjpdh8i7-rust-bindgen-0.42.2/bin/.bindgen-wrapped
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fijd19kmxkc2hyy2ikfinvdscjpdh8i7-rust-bindgen-0.42.2/bin
-patching script interpreter paths in /nix/store/fijd19kmxkc2hyy2ikfinvdscjpdh8i7-rust-bindgen-0.42.2
-/nix/store/fijd19kmxkc2hyy2ikfinvdscjpdh8i7-rust-bindgen-0.42.2/bin/bindgen: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/nii7pk6pv4x4as7vsxbvwyzjn67vax6r-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/fijd19kmxkc2hyy2ikfinvdscjpdh8i7-rust-bindgen-0.42.2...
-/nix/store/fijd19kmxkc2hyy2ikfinvdscjpdh8i7-rust-bindgen-0.42.2
-```
+Something like: `builtins.mapAttrs (n: v: v // { dep_name = n; }) { inherit rapidjson yaracpp ...; }`.
+Shrug I'm not sure that's anything other than less clear ;). NVM.
