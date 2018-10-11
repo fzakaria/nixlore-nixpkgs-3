@@ -1,31 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cfssl: allow building on all platforms
-Date: Thu, 11 Oct 2018 19:23:44 +0000
-Message-ID: <48093.c429086491@nixpkgs.nixlore.dev>
-In-Reply-To: <48093@nixpkgs.nixlore.dev>
-References: <48093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retdec: 3.0 -> 3.2
+Date: Thu, 11 Oct 2018 19:25:14 +0000
+Message-ID: <48180.rc224574608@nixpkgs.nixlore.dev>
+In-Reply-To: <48180.rc224432751@nixpkgs.nixlore.dev>
+References: <48180@nixpkgs.nixlore.dev> <48180.rc224432751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48093#issuecomment-429086491
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48180#discussion_r224574608
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48093&attempt_id=8cbfa483-6ae0-42fc-8e42-6ddaa1e2d881)
+> diff --git a/pkgs/development/tools/analysis/retdec/default.nix b/pkgs/development/tools/analysis/retdec/default.nix
+> @@ -1,121 +1,220 @@
+> [...]
+> +, python3
+> +, time
+> +, upx
+> +, ncurses
+> +, libffi
+> +, libxml2
+> +, zlib
+> +, withPEPatterns ? false
 
-Attempted: cfssl
+I also removed `fetchurl` and added `lib`. I agree that the style change isn't quite in scope for this change. I think (without having numbers on this) that the leading comma style is more common in nixpkgs and I followed a logic you laid out in another comment -- I'm basically changing most of the file anyways. (I really, really wish we just had a style guide)
 
-Partial log (click to expand)
-```
-find: '/nix/store/v5h7bn7hvqvaqcwsshy1hn99gz8agbgi-cfssl-1.3.2': No such file or directory
-find: '/nix/store/v5h7bn7hvqvaqcwsshy1hn99gz8agbgi-cfssl-1.3.2': No such file or directory
-find: '/nix/store/v5h7bn7hvqvaqcwsshy1hn99gz8agbgi-cfssl-1.3.2': No such file or directory
-find: '/nix/store/v5h7bn7hvqvaqcwsshy1hn99gz8agbgi-cfssl-1.3.2': No such file or directory
-find: '/nix/store/v5h7bn7hvqvaqcwsshy1hn99gz8agbgi-cfssl-1.3.2': No such file or directory
-find: '/nix/store/v5h7bn7hvqvaqcwsshy1hn99gz8agbgi-cfssl-1.3.2': No such file or directory
-find: '/nix/store/v5h7bn7hvqvaqcwsshy1hn99gz8agbgi-cfssl-1.3.2': No such file or directory
-find: '/nix/store/v5h7bn7hvqvaqcwsshy1hn99gz8agbgi-cfssl-1.3.2': No such file or directory
-find: '/nix/store/v5h7bn7hvqvaqcwsshy1hn99gz8agbgi-cfssl-1.3.2': No such file or directory
-/nix/store/ckydx6zqpgmv9x3wxrk1mp357lgvizbs-cfssl-1.3.2-bin
-```
+If you like I can change it back, I don't feel very strongly either way. I just have a preference for one-line-per-dependency, which it already was before.
