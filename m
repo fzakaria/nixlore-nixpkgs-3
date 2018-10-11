@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix NetworkManager patches with fetchpatch and updated hashes
-Date: Thu, 11 Oct 2018 19:37:32 +0000
-Message-ID: <48023.c429090749@nixpkgs.nixlore.dev>
-In-Reply-To: <48023@nixpkgs.nixlore.dev>
-References: <48023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpplint: init at 1.3.0
+Date: Thu, 11 Oct 2018 19:59:29 +0000
+Message-ID: <47836.c429097661@nixpkgs.nixlore.dev>
+In-Reply-To: <47836@nixpkgs.nixlore.dev>
+References: <47836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48023#issuecomment-429090749
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47836#issuecomment-429097661
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done. Can I get a reviewer?
+Aha, thanks!
