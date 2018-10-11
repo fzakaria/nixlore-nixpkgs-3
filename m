@@ -1,27 +1,32 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "cocreature" <cocreature@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retdec: 3.0 -> 3.2
-Date: Thu, 11 Oct 2018 19:39:49 +0000
-Message-ID: <48180.rc224579225@nixpkgs.nixlore.dev>
-In-Reply-To: <48180.rc224435290@nixpkgs.nixlore.dev>
-References: <48180@nixpkgs.nixlore.dev> <48180.rc224435290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-index: 0.1.1 -> 0.1.2
+Date: Thu, 11 Oct 2018 19:43:31 +0000
+Message-ID: <48226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48180#discussion_r224579225
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48226
+X-GitHub-Login: cocreature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/retdec/default.nix b/pkgs/development/tools/analysis/retdec/default.nix
-> @@ -1,121 +1,220 @@
-> [...]
-> -  buildInputs = [ ncurses libffi libxml2 zlib ];
-> +  buildInputs = [
-> +    openssl
-> +    ncurses
-> +    libffi
-> +    libxml2
-> +    zlib
-> +  ];
+###### Motivation for this change
 
-I don't blame you for the lack of maintenance, if I could I would stop myself from starting this update in the first place. Not the most pleasant experience and took way more time than expected. Hopefully they will change their dependencies less in the future or make the whole build system a little more packaging friendly.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48226
+base-commit: c881a04a5d5f3d8a4f812e36d142434702da7b8b
