@@ -1,15 +1,17 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python amqplib outdated
-Date: Wed, 10 Oct 2018 21:36:23 +0000
-Message-ID: <39299.c428741182@nixpkgs.nixlore.dev>
-In-Reply-To: <39299@nixpkgs.nixlore.dev>
-References: <39299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dit: 0.4 -> 0.5
+Date: Thu, 11 Oct 2018 13:19:39 +0000
+Message-ID: <39505.c428952157@nixpkgs.nixlore.dev>
+In-Reply-To: <39505@nixpkgs.nixlore.dev>
+References: <39505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39299#issuecomment-428741182
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39505#issuecomment-428952157
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Late but I have just opened a pull request that has version 1.0.2.
+(triage) The merge conflict is just due to the removed unused `lib` argument.
+
+Suggestion: revert the change trying to make this work on darwin, as this update works on linux and does bring in an update. Work for darwin port later on.
