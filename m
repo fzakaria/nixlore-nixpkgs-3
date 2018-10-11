@@ -1,25 +1,31 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add licenses
-Date: Thu, 11 Oct 2018 13:28:54 +0000
-Message-ID: <48209.rc224447560@nixpkgs.nixlore.dev>
-In-Reply-To: <48209.rc224439768@nixpkgs.nixlore.dev>
-References: <48209@nixpkgs.nixlore.dev> <48209.rc224439768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] redmine: refactor, cleanup, bug fix, and add functionality
+Date: Thu, 11 Oct 2018 13:37:24 +0000
+Message-ID: <48189.c428958241@nixpkgs.nixlore.dev>
+In-Reply-To: <48189@nixpkgs.nixlore.dev>
+References: <48189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48209#discussion_r224447560
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48189#issuecomment-428958241
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libwacom/default.nix b/pkgs/development/libraries/libwacom/default.nix
-> @@ -16,5 +16,6 @@ stdenv.mkDerivation rec {
->      platforms = platforms.linux;
->      homepage = https://sourceforge.net/projects/linuxwacom/;
->      description = "Libraries, configuration, and diagnostic tools for Wacom tablets running under Linux";
-> +    license = licenses.gpl2Plus;
+Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48189&attempt_id=8899b659-6e93-4fb4-8683-a5f16eaf19ed)
 
-Okay, I'll change that. Do you think its a good idea to update the library in this PR as well?
+Attempted: tests.redmine
 
-Regarding the license, [this site](https://fedoraproject.org/wiki/Licensing:MIT) has a list of MIT variants. The one used in `libwacom` seems to be some kind of mixture of some of these, especially the "old style" ones.
-I think that they are probably functionally identical. Is it safe to use `licenses.mit` here?
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/h72c98qwzifg9qi18fbjx35b2w70zdvk-unit-redmine.service.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/0na68pngr6dps7fa6flyxpxm2fp48zlq-system-units.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/zbfw0is8xmg4yc9hb3w5i8h2idhr0h11-etc.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/fhpw2f9cx607r036jnxkvpkf0hgxjqxp-nixos-system-machine-19.03.git.604f565.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/xwqc4rdr9wfjclq0p8pr5piwq9wmwmx4-closure-info.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/k42s17vm2kkpsa5djzfvlp1ixlfq5bmn-run-nixos-vm.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/qhsika3av2kwm52w29iv6x3a00wjph37-nixos-vm.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/b24608wmmilbsgvdaglpslyxga02dd5c-nixos-test-driver-redmine.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/k2zv7x5kivvzkagjkvvv01aw4zv37llr-vm-test-run-redmine.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/k2zv7x5kivvzkagjkvvv01aw4zv37llr-vm-test-run-redmine.drv' failed
+```
