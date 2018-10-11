@@ -1,33 +1,41 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [18.09] nix-daemon service: Ensure `ssh` is on PATH. Fixes #46038.
-Date: Thu, 11 Oct 2018 20:02:21 +0000
-Message-ID: <48227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-daemon service: Ensure `ssh` is on PATH. Fixes #46038.
+Date: Thu, 11 Oct 2018 20:02:22 +0000
+Message-ID: <48227.patch.6e2c08b68c01@nixpkgs.nixlore.dev>
+In-Reply-To: <48227@nixpkgs.nixlore.dev>
+References: <48227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48227/commits/6e2c08b68c0198747b10c7c2eb3fdf9265b16bb5
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport of #46041
+This fixes a regression introduced in commit
+  700e21d6dac4683ef40f20127a6eb2a74b9bd8c6
 
-###### Things done
+nix needs ssh on path for the SSH substituter functionality,
+not only the distributed builds functionality.
 
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Niklas Hambüchen <mail@nh2.me>
+(cherry picked from commit 31919bce6ba59e7fb117b34bd2b1f460ef208053)
 ---
+ nixos/modules/services/misc/nix-daemon.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48227
-base-commit: b91cb0607dff5e9dddd8124972e20c5bbed4e554
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index 24379ec27354..5e171c08d893 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -399,8 +399,8 @@ in
+     systemd.sockets.nix-daemon.wantedBy = [ "sockets.target" ];
+ 
+     systemd.services.nix-daemon =
+-      { path = [ nix pkgs.utillinux ]
+-          ++ optionals cfg.distributedBuilds [ config.programs.ssh.package pkgs.gzip ]
++      { path = [ nix pkgs.utillinux config.programs.ssh.package ]
++          ++ optionals cfg.distributedBuilds [ pkgs.gzip ]
+           ++ optionals (!isNix20) [ pkgs.openssl.bin ];
+ 
+         environment = cfg.envVars
