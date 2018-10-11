@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alacritty: 0.2.0 -> 0.2.1
-Date: Thu, 11 Oct 2018 10:15:48 +0000
-Message-ID: <48203.c428901112@nixpkgs.nixlore.dev>
+Date: Thu, 11 Oct 2018 10:16:08 +0000
+Message-ID: <48203.c428901217@nixpkgs.nixlore.dev>
 In-Reply-To: <48203@nixpkgs.nixlore.dev>
 References: <48203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48203#issuecomment-428901112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48203#issuecomment-428901217
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48203&attempt_id=cfcc3238-c904-4b0e-863c-435501f6c855)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48203&attempt_id=d9bbf069-e8ba-4bcf-8f2e-87d3c4ef6882)
 
 Attempted: alacritty
 
