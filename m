@@ -2,14 +2,14 @@ From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terraform-provider-gandi: init at 0.0.1
 Date: Thu, 11 Oct 2018 18:50:36 +0000
-Message-ID: <47246.c429076416@nixpkgs.nixlore.dev>
+Message-ID: <47246.closed.1539283836@nixpkgs.nixlore.dev>
 In-Reply-To: <47246@nixpkgs.nixlore.dev>
 References: <47246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47246#issuecomment-429076416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47246
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had to rebase the branch, replacing this PR by #48223
+Closed without merging.
