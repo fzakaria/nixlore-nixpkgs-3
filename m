@@ -1,36 +1,31 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] okteta: 0.25.3 -> 0.25.4
-Date: Thu, 11 Oct 2018 04:14:16 +0000
-Message-ID: <48196.patch.b823983d106c@nixpkgs.nixlore.dev>
-In-Reply-To: <48196@nixpkgs.nixlore.dev>
-References: <48196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iio-sensor-proxy: 2.4 -> 2.5
+Date: Thu, 11 Oct 2018 04:28:23 +0000
+Message-ID: <48195.c428816787@nixpkgs.nixlore.dev>
+In-Reply-To: <48195@nixpkgs.nixlore.dev>
+References: <48195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48196/commits/b823983d106c1978f36eb3e35454ee4cbac4317b
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48195#issuecomment-428816787
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/okteta/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48195&attempt_id=ef49e4da-6b05-40c2-9847-044ec686c644)
 
-diff --git a/pkgs/applications/editors/okteta/default.nix b/pkgs/applications/editors/okteta/default.nix
-index a2337483bf1f..b14065429152 100644
---- a/pkgs/applications/editors/okteta/default.nix
-+++ b/pkgs/applications/editors/okteta/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "okteta-${version}";
--  version = "0.25.3";
-+  version = "0.25.4";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/okteta/${version}/src/${name}.tar.xz";
--    sha256 = "0mm6pmk7k9c581b12a3wl0ayhadvyymfzmscy9x32b391qy9inai";
-+    sha256 = "0liar1xbns6mr6j320nyxqfii82i4ysp62hf3j6jg1112v874amf";
-   };
- 
-   nativeBuildInputs = [ qtscript extra-cmake-modules kdoctools ];
+Attempted: iio-sensor-proxy
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/8ii6m9ij0161884fx04w3gkhi48hsd7h-iio-sensor-proxy-2.5
+shrinking /nix/store/8ii6m9ij0161884fx04w3gkhi48hsd7h-iio-sensor-proxy-2.5/sbin/iio-sensor-proxy
+shrinking /nix/store/8ii6m9ij0161884fx04w3gkhi48hsd7h-iio-sensor-proxy-2.5/bin/monitor-sensor
+strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8ii6m9ij0161884fx04w3gkhi48hsd7h-iio-sensor-proxy-2.5/lib  /nix/store/8ii6m9ij0161884fx04w3gkhi48hsd7h-iio-sensor-proxy-2.5/bin  /nix/store/8ii6m9ij0161884fx04w3gkhi48hsd7h-iio-sensor-proxy-2.5/sbin
+patching script interpreter paths in /nix/store/8ii6m9ij0161884fx04w3gkhi48hsd7h-iio-sensor-proxy-2.5
+checking for references to /build in /nix/store/8ii6m9ij0161884fx04w3gkhi48hsd7h-iio-sensor-proxy-2.5...
+moving /nix/store/8ii6m9ij0161884fx04w3gkhi48hsd7h-iio-sensor-proxy-2.5/sbin/* to /nix/store/8ii6m9ij0161884fx04w3gkhi48hsd7h-iio-sensor-proxy-2.5/bin
+/nix/store/8ii6m9ij0161884fx04w3gkhi48hsd7h-iio-sensor-proxy-2.5
+```
