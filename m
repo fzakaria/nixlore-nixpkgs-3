@@ -1,22 +1,57 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty: 0.2.0 -> 0.2.1
-Date: Thu, 11 Oct 2018 10:06:40 +0000
-Message-ID: <48203.c428898367@nixpkgs.nixlore.dev>
-In-Reply-To: <48203@nixpkgs.nixlore.dev>
-References: <48203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nftables: check ruleset syntax during build
+Date: Thu, 11 Oct 2018 10:09:34 +0000
+Message-ID: <48201.rc224391182@nixpkgs.nixlore.dev>
+In-Reply-To: <48201.rc224388148@nixpkgs.nixlore.dev>
+References: <48201@nixpkgs.nixlore.dev> <48201.rc224388148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48203#issuecomment-428898367
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48201#discussion_r224391182
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48203&attempt_id=f3daa119-a787-4cec-9741-c2070419ebe6)
+> diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
+> @@ -110,10 +110,15 @@ in
+>        wantedBy = [ "multi-user.target" ];
+>        reloadIfChanged = true;
+>        serviceConfig = let
+> +        # Check whether the file is syntactically valid
+> +        checkedRulesetFile = pkgs.runCommand "nftables-rules-checked"
+> +          { src = cfg.rulesetFile; }
+> +          ''${pkgs.nftables}/bin/nft -c -f "$src" && cp $src $out'';
 
-Attempted: alacritty
+It also requires root because it open a netlink connection.
 
-Partial log (click to expand)
 ```
-/nix/store/6vwiv2zir8gvcdbwmkkrn5xrm3vwb9d0-alacritty-unstable-0.2.1
+$ cat foo.nft
+  table inet filter {
+    chain input {
+      type filter hook input priority 0;
+      ct state established,related accept
+      iif lo accept
+      # ssh
+      tcp dport {22, 22022} accept
+    }
+  }
+$ nft -c -f foo.nft
+foo.nft:1:1-2: Error: Could not process rule: Operation not permitted
+table inet filter {
+^^
+foo.nft:2:9-13: Error: Could not process rule: Operation not permitted
+  chain input {
+        ^^^^^
+foo.nft:7:15-25: Error: Could not process rule: Operation not permitted
+    tcp dport {22, 22022} accept
+              ^^^^^^^^^^^
+foo.nft:4:5-39: Error: Could not process rule: Operation not permitted
+    ct state established,related accept
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+foo.nft:5:5-17: Error: Could not process rule: Operation not permitted
+    iif lo accept
+    ^^^^^^^^^^^^^
+foo.nft:7:5-32: Error: Could not process rule: Operation not permitted
+    tcp dport {22, 22022} accept
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ```
