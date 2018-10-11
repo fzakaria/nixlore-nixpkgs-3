@@ -1,28 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retdec: 3.0 -> 3.2
-Date: Thu, 11 Oct 2018 21:48:32 +0000
-Message-ID: <48180.rc224614984@nixpkgs.nixlore.dev>
-In-Reply-To: <48180.rc224436087@nixpkgs.nixlore.dev>
-References: <48180@nixpkgs.nixlore.dev> <48180.rc224436087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.03] apacheHttpd: 2.4.33 -> 2.4.35
+Date: Thu, 11 Oct 2018 21:50:10 +0000
+Message-ID: <48238.c429131044@nixpkgs.nixlore.dev>
+In-Reply-To: <48238@nixpkgs.nixlore.dev>
+References: <48238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48180#discussion_r224614984
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48238#issuecomment-429131044
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/retdec/default.nix b/pkgs/development/tools/analysis/retdec/default.nix
-> @@ -1,121 +1,220 @@
-> [...]
-> +    (keystone // { dep_name = "keystone"; })
-> +    (libdwarf // { dep_name = "libdwarf"; })
-> +    (llvm // { dep_name = "llvm"; })
-> +    (pelib // { dep_name = "pelib"; })
-> +    (rapidjson // { dep_name = "rapidjson"; })
-> +    (tinyxml2 // { dep_name = "tinyxml2"; })
-> +    (yaracpp // { dep_name = "yaracpp"; })
-> +    (yaramod // { dep_name = "yaramod"; })
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48238&attempt_id=85d68619-847d-49b3-8f1a-dbb88acc6c28)
 
-Something like: `builtins.mapAttrs (n: v: v // { dep_name = n; }) { inherit rapidjson yaracpp ...; }`.
-Shrug I'm not sure that's anything other than less clear ;). NVM.
+Attempted: apacheHttpd
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/46j2m5a4cgz2c4m5434y5nzzvxcjnp2r-apache-httpd-2.4.35-man
+gzipping man pages under /nix/store/46j2m5a4cgz2c4m5434y5nzzvxcjnp2r-apache-httpd-2.4.35-man/share/man/
+strip is /nix/store/hy39vplmzpwckvzxgyhr54dwz0mnfv2p-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/46j2m5a4cgz2c4m5434y5nzzvxcjnp2r-apache-httpd-2.4.35-man
+checking for references to /build in /nix/store/46j2m5a4cgz2c4m5434y5nzzvxcjnp2r-apache-httpd-2.4.35-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/k75nkwimnjd61cmla0jgwd5q1b2gysg2-apache-httpd-2.4.35-doc
+strip is /nix/store/hy39vplmzpwckvzxgyhr54dwz0mnfv2p-binutils-2.28.1/bin/strip
+patching script interpreter paths in /nix/store/k75nkwimnjd61cmla0jgwd5q1b2gysg2-apache-httpd-2.4.35-doc
+checking for references to /build in /nix/store/k75nkwimnjd61cmla0jgwd5q1b2gysg2-apache-httpd-2.4.35-doc...
+/nix/store/zgdljrdzv8vdgxra78s5y396r8axzrsz-apache-httpd-2.4.35
+```
