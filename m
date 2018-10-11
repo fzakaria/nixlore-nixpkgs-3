@@ -1,12 +1,12 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] retdec: 3.0 -> 3.2
-Date: Thu, 11 Oct 2018 19:30:18 +0000
-Message-ID: <48180.rc224576408@nixpkgs.nixlore.dev>
-In-Reply-To: <48180.rc224435290@nixpkgs.nixlore.dev>
-References: <48180@nixpkgs.nixlore.dev> <48180.rc224435290@nixpkgs.nixlore.dev>
+Date: Thu, 11 Oct 2018 19:32:04 +0000
+Message-ID: <48180.rc224576941@nixpkgs.nixlore.dev>
+In-Reply-To: <48180.rc224436087@nixpkgs.nixlore.dev>
+References: <48180@nixpkgs.nixlore.dev> <48180.rc224436087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48180#discussion_r224576408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48180#discussion_r224576941
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/analysis/retdec/default.nix b/pkgs/development/tools/analysis/retdec/default.nix
 > @@ -1,121 +1,220 @@
 > [...]
-> -  buildInputs = [ ncurses libffi libxml2 zlib ];
-> +  buildInputs = [
-> +    openssl
-> +    ncurses
-> +    libffi
-> +    libxml2
-> +    zlib
-> +  ];
+> +    (keystone // { dep_name = "keystone"; })
+> +    (libdwarf // { dep_name = "libdwarf"; })
+> +    (llvm // { dep_name = "llvm"; })
+> +    (pelib // { dep_name = "pelib"; })
+> +    (rapidjson // { dep_name = "rapidjson"; })
+> +    (tinyxml2 // { dep_name = "tinyxml2"; })
+> +    (yaracpp // { dep_name = "yaracpp"; })
+> +    (yaramod // { dep_name = "yaramod"; })
 
-I prefer one line per dep. because it is more scalable and nicer on diffs and merges. I usually change that when I make a change in a line, since that line will then show up in the dep anyways and figuring out what exactly changed will be a bit of a problem either way. If you prefer the other style, I can change it back.
+If we want to keep the checking code (which I do since it hopefully will make updates easier or at least half-updates harder), I don't know how. I could only think of doing this in a bash script like `for dir in deps/*`, but then we couldn't access the `${dep.rev}`. Any idea?
