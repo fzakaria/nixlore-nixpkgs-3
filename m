@@ -1,48 +1,36 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iio-sensor-proxy: 2.4 -> 2.5
-Date: Thu, 11 Oct 2018 04:13:50 +0000
-Message-ID: <48195.patch.3d05c1d5e041@nixpkgs.nixlore.dev>
-In-Reply-To: <48195@nixpkgs.nixlore.dev>
-References: <48195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] okteta: 0.25.3 -> 0.25.4
+Date: Thu, 11 Oct 2018 04:14:15 +0000
+Message-ID: <48196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48195/commits/3d05c1d5e0414092344ee38bc70021872eb0eec5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48196
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/iio-sensor-proxy/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/iio-sensor-proxy/default.nix b/pkgs/os-specific/linux/iio-sensor-proxy/default.nix
-index 0ccc8acfdca9..dcd5b4763ff1 100644
---- a/pkgs/os-specific/linux/iio-sensor-proxy/default.nix
-+++ b/pkgs/os-specific/linux/iio-sensor-proxy/default.nix
-@@ -3,19 +3,23 @@
- 
- stdenv.mkDerivation rec {
-   name = "iio-sensor-proxy-${version}";
--  version = "2.4";
-+  version = "2.5";
- 
-   src = fetchFromGitHub {
-     owner  = "hadess";
-     repo   = "iio-sensor-proxy";
-     rev    = version;
--    sha256 = "1c8izq73c00gvv0jc6zby5hcircs4cb16a1d3ivp1i1iflknj46n";
-+    sha256 = "06x1vvslsa44bgw8s5rr17q9i2ssbw0x04l75zsy3rql9r3y2jzg";
-   };
- 
-   configurePhase = ''
-+    runHook preConfigure
-+
-     ./autogen.sh --prefix=$out \
-       --with-udevrulesdir=$out/lib/udev/rules.d \
-       --with-systemdsystemunitdir=$out/lib/systemd/system
-+
-+    runHook postConfigure
-   '';
- 
-   buildInputs = [
+Bump
+
+CC: @bkchr
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48196
+base-commit: 726b4da18941439cdeb1a348b351cf56a2a879ac
