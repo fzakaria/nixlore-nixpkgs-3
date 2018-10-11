@@ -1,19 +1,15 @@
-From: "ookhoi" <ookhoi@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Wayland Support
-Date: Sun, 07 Oct 2018 17:23:22 +0000
-Message-ID: <5071.c427670491@nixpkgs.nixlore.dev>
-In-Reply-To: <5071@nixpkgs.nixlore.dev>
-References: <5071@nixpkgs.nixlore.dev>
+Subject: Re: ALSA permission errors after update
+Date: Thu, 11 Oct 2018 13:02:43 +0000
+Message-ID: <5408.c428946521@nixpkgs.nixlore.dev>
+In-Reply-To: <5408@nixpkgs.nixlore.dev>
+References: <5408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5071#issuecomment-427670491
-X-GitHub-Login: ookhoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5408#issuecomment-428946521
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-imv works :-)
-
-I actually have nothing special for wayland in my nix config. it Just Works(tm). I start `way-cooler` from the console, and start `alaccritty` and `firefox`.
-My `~/.config/way-cooler/init.lua` (remove the `.txt` part):
-[init.lua.txt](https://github.com/NixOS/nixpkgs/files/2454132/init.lua.txt)
+(triage) More than 2 years since last occurrence and 4 months since the last explicit ping-for-occurence, I guess this problem is likely solved and can be closed.
