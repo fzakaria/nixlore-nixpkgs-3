@@ -1,12 +1,12 @@
 From: "lschuermann" <lschuermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nftables: check ruleset syntax during build
-Date: Thu, 11 Oct 2018 11:28:28 +0000
-Message-ID: <48201.rc224411493@nixpkgs.nixlore.dev>
+Date: Thu, 11 Oct 2018 11:31:35 +0000
+Message-ID: <48201.rc224412261@nixpkgs.nixlore.dev>
 In-Reply-To: <48201.rc224388148@nixpkgs.nixlore.dev>
 References: <48201@nixpkgs.nixlore.dev> <48201.rc224388148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48201#discussion_r224411493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48201#discussion_r224412261
 X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,8 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +          { src = cfg.rulesetFile; }
 > +          ''${pkgs.nftables}/bin/nft -c -f "$src" && cp $src $out'';
 
-> Does this check attempt to resolve hostnames or network interfaces? This will not work inside sandboxes.
+> Okay, that really seems to be a deal-breaker.
 
-> Also loading port/service names from /etc/protocol or /etc/services would be a problem.
+It is. I could look into creating some `nft -c` alternative, that doesn't resolve protocols, domains and require a netlink connection, but this will have to wait for a few months. I'll reopen this PR as soon as I've figured something out.
 
-I'd say that this isn't really an issue, as long as we would provide an option to disable the checks. Many people probably don't use these features.
+Please excuse the broken PR. :(
