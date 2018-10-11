@@ -1,15 +1,16 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fish: use 'escapeShellArg' for shell aliases
-Date: Thu, 11 Oct 2018 17:17:17 +0000
-Message-ID: <48026.c429041773@nixpkgs.nixlore.dev>
-In-Reply-To: <48026@nixpkgs.nixlore.dev>
-References: <48026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpplint: init at 1.3.0
+Date: Thu, 11 Oct 2018 17:34:12 +0000
+Message-ID: <47836.c429047882@nixpkgs.nixlore.dev>
+In-Reply-To: <47836@nixpkgs.nixlore.dev>
+References: <47836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48026#issuecomment-429041773
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47836#issuecomment-429047882
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to be sure: you've verified that the escaping makes sense for fish syntax? (I have no clue, sorry if this is a dumb question).
+@bhipple this license text is actually the [BSD 3-clause](https://spdx.org/licenses/BSD-3-Clause.html#licenseText) wording.
+So you should rather set `licenses.bsd3`
