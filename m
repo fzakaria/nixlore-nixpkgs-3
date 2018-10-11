@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How are you supposed to use fetchpatch?
-Date: Thu, 11 Oct 2018 20:18:52 +0000
-Message-ID: <41401.c429103734@nixpkgs.nixlore.dev>
-In-Reply-To: <41401@nixpkgs.nixlore.dev>
-References: <41401@nixpkgs.nixlore.dev>
+Subject: Re: Move from GitHub long-term
+Date: Thu, 11 Oct 2018 20:21:23 +0000
+Message-ID: <41448.c429104520@nixpkgs.nixlore.dev>
+In-Reply-To: <41448@nixpkgs.nixlore.dev>
+References: <41448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41401#issuecomment-429103734
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41448#issuecomment-429104520
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qolii well, that is how fixed-output derivations are supposed to work – the hash of the derivation is based solely on the value of its `sha256` attribute. The only way we could ensure the hash matches the expression would be to build (download) the expression during every evaluation, which would defeat the purpose of fixed-output derivations.
+@Ekleog my comment about access levels was an explanation why GitHub has access control for some kinds of export operations, not a point about our hosting platform requirements.
