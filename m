@@ -1,40 +1,34 @@
-From: "Jon Banafato" <jon@jonafato.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keybase: 2.5.0 -> 2.7.3
-Date: Thu, 11 Oct 2018 20:49:02 +0000
-Message-ID: <48232.patch.468d41db465b@nixpkgs.nixlore.dev>
-In-Reply-To: <48232@nixpkgs.nixlore.dev>
-References: <48232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kbfs: 2.5.0 -> 2.6.0
+Date: Thu, 11 Oct 2018 20:49:43 +0000
+Message-ID: <48233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48232/commits/468d41db465bd5a825a7419bc6047402f88a5032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48233
 X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/keybase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
-index beea202a9562..555244bc38cd 100644
---- a/pkgs/tools/security/keybase/default.nix
-+++ b/pkgs/tools/security/keybase/default.nix
-@@ -4,7 +4,7 @@
- 
- buildGoPackage rec {
-   name = "keybase-${version}";
--  version = "2.5.0";
-+  version = "2.7.3";
- 
-   goPackagePath = "github.com/keybase/client";
-   subPackages = [ "go/keybase" ];
-@@ -15,7 +15,7 @@ buildGoPackage rec {
-     owner  = "keybase";
-     repo   = "client";
-     rev    = "v${version}";
--    sha256 = "0fa55nizld8q0szhlpsf75ifb53js3crh98xmf8mn4bvms7d0x09";
-+    sha256 = "1sw6v3vf544vp8grw8p287cx078mr9v0v1wffcj6f9p9shlwj7ic";
-   };
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ AVFoundation AudioToolbox ImageIO CoreMedia Foundation CoreGraphics MediaToolbox ];
+kbfs has a new release.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48233
+base-commit: c166d0502594295e13045e2ef4b2698f65c5d2d4
