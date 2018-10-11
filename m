@@ -1,19 +1,17 @@
-From: "DIzFer" <DIzFer@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] profiles/hardened: Do not limit user namespaces if Nix's sandbox builds are enabled
-Date: Thu, 11 Oct 2018 22:55:27 +0000
-Message-ID: <48207.c429148272@nixpkgs.nixlore.dev>
+Date: Thu, 11 Oct 2018 23:18:39 +0000
+Message-ID: <48207.c429153335@nixpkgs.nixlore.dev>
 In-Reply-To: <48207@nixpkgs.nixlore.dev>
 References: <48207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48207#issuecomment-429148272
-X-GitHub-Login: DIzFer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48207#issuecomment-429153335
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, regarding the first point, I guess printing an error pointing the user to either disable sandbox builds or re-enable userns would be sort-of acceptable. Except I'm pretty sure the sandbox builds are the default now, so then a vanilla config in which you only enable the hardened profile errors out... Which is not good user experience IMO.
+@DIzFer IMHO you could just add an assertion about the state of both options and print a message that either user namespaces should be enabled or nix sandboxing has to be disabled. It would probably be good to be a bit verbose about it and mention in the message which options to set.
 
-I'm thinking, what about keeping the "if sandbox = true then userns stays enabled" but _then_ also print a warning (instead of an error) telling the user to disable sandbox or manually lower the userns limit? This way a build is not stopped, and the user still gets notified that the combination of these two options is probably not what they want.
-
-I type all that because I haven't the slightest idea what you mean in your second message, so I don't really know if there's a better solution there :(
+@joachifm has a point here, implicitly enabling user namespaces might be a bad for current users of the hardened profile. For instance, if you use nixops to deploy your machines, the target machines won't ever have to run a nix build so sandboxing could've still been enabled without running into trouble. Enabling user namespaces for those users without notifying them is probably not a good idea and a warning can easily be overlooked. (Happened to me a few times.)
