@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cozy-audiobooks: init at 0.6.3
-Date: Thu, 11 Oct 2018 05:32:12 +0000
-Message-ID: <47631.c428826118@nixpkgs.nixlore.dev>
-In-Reply-To: <47631@nixpkgs.nixlore.dev>
-References: <47631@nixpkgs.nixlore.dev>
+Subject: Re: Python PyFilesystem `fs` should be updated from 0.5.4 to PyFilesystem 2
+Date: Thu, 11 Oct 2018 05:43:25 +0000
+Message-ID: <48034.c428827898@nixpkgs.nixlore.dev>
+In-Reply-To: <48034@nixpkgs.nixlore.dev>
+References: <48034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47631#issuecomment-428826118
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48034#issuecomment-428827898
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make sure to also change the directory from `pkgs/applications/audio/cozy-audiobooks` -> `pkgs/applications/audio/cozy`.
-
-Also the attribute name in the commit message.
+Its Pyfilesystem 1. Then fs_1 is fine.
