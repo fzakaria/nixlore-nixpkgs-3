@@ -1,27 +1,19 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] retdec: 3.0 -> 3.2
-Date: Thu, 11 Oct 2018 13:00:26 +0000
-Message-ID: <48180.rc224437652@nixpkgs.nixlore.dev>
-In-Reply-To: <48180.patch.a33dec8cd584@nixpkgs.nixlore.dev>
-References: <48180@nixpkgs.nixlore.dev> <48180.patch.a33dec8cd584@nixpkgs.nixlore.dev>
+Date: Thu, 11 Oct 2018 13:03:37 +0000
+Message-ID: <48180.r163795666@nixpkgs.nixlore.dev>
+In-Reply-To: <48180@nixpkgs.nixlore.dev>
+References: <48180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48180#discussion_r224437652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48180#pullrequestreview-163795666
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/retdec/default.nix b/pkgs/development/tools/analysis/retdec/default.nix
-> @@ -1,121 +1,220 @@
-> [...]
-> -      xargs -0 sed -i -e 's|GIT_REPOSITORY.*|URL ${jsoncpp}|'
-> -    find . -wholename "*/deps/googletest/CMakeLists.txt" -print0 | \
-> -      xargs -0 sed -i -e 's|GIT_REPOSITORY.*|URL ${googletest}|'
-> -    find . -wholename "*/deps/tinyxml2/CMakeLists.txt" -print0 | \
-> -      xargs -0 sed -i -e 's|GIT_REPOSITORY.*|URL ${tinyxml2}|'
-> +  cmakeFlags = [
-> +    "-DRETDEC_TESTS=ON" # build tests
-> +  ];
+It builds for me!!! Haha for something like this that itself is quite the victory :).
 
-Tests?! Woohoo!  And I am very glad to see those `find` invocations gone... :+1:.
+Various minor comments but overall looks good! Just small cleanup I think.
+
+I haven't tested the variant with PE patterns, I admit :innocent:.
