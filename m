@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] now-cli: init at 11.4.6
-Date: Thu, 11 Oct 2018 18:12:37 +0000
-Message-ID: <48193.c429062616@nixpkgs.nixlore.dev>
-In-Reply-To: <48193@nixpkgs.nixlore.dev>
-References: <48193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] libdrm: 2.4.94 -> 2.4.95, use meson
+Date: Thu, 11 Oct 2018 18:12:39 +0000
+Message-ID: <48218.c429062629@nixpkgs.nixlore.dev>
+In-Reply-To: <48218@nixpkgs.nixlore.dev>
+References: <48218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48193#issuecomment-429062616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48218#issuecomment-429062629
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48193&attempt_id=bca8f284-3d2c-4d36-8dde-2e4f142382db)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48218&attempt_id=6888a4a9-ee78-4488-bc93-6869efc95f79)
 
-Attempted: now-cli
+Attempted: libdrm
 
 Partial log (click to expand)
 ```
-8+0 records out
-8 bytes copied, 6.638e-05 s, 121 kB/s
-8+0 records in
-8+0 records out
-8 bytes copied, 5.774e-05 s, 139 kB/s
-shrinking RPATHs of ELF executables and libraries in /nix/store/7c67q0zg3qcsf9ssg4sf2a5696s3f3bb-now-cli-11.4.6
-shrinking /nix/store/7c67q0zg3qcsf9ssg4sf2a5696s3f3bb-now-cli-11.4.6/bin/now
-patching script interpreter paths in /nix/store/7c67q0zg3qcsf9ssg4sf2a5696s3f3bb-now-cli-11.4.6
-checking for references to /build in /nix/store/7c67q0zg3qcsf9ssg4sf2a5696s3f3bb-now-cli-11.4.6...
-/nix/store/7c67q0zg3qcsf9ssg4sf2a5696s3f3bb-now-cli-11.4.6
+shrinking /nix/store/knkdbcl2xma29qj6s3dyya5q3m1dd5d2-libdrm-2.4.95-bin/bin/modetest
+shrinking /nix/store/knkdbcl2xma29qj6s3dyya5q3m1dd5d2-libdrm-2.4.95-bin/bin/proptest
+shrinking /nix/store/knkdbcl2xma29qj6s3dyya5q3m1dd5d2-libdrm-2.4.95-bin/bin/modeprint
+shrinking /nix/store/knkdbcl2xma29qj6s3dyya5q3m1dd5d2-libdrm-2.4.95-bin/bin/kms-universal-planes
+shrinking /nix/store/knkdbcl2xma29qj6s3dyya5q3m1dd5d2-libdrm-2.4.95-bin/bin/kms-steal-crtc
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/knkdbcl2xma29qj6s3dyya5q3m1dd5d2-libdrm-2.4.95-bin/bin
+patching script interpreter paths in /nix/store/knkdbcl2xma29qj6s3dyya5q3m1dd5d2-libdrm-2.4.95-bin
+checking for references to /build in /nix/store/knkdbcl2xma29qj6s3dyya5q3m1dd5d2-libdrm-2.4.95-bin...
+/nix/store/bl9vx4bjzyvpvx8gsxam3qx4xy80k6cx-libdrm-2.4.95
 ```
