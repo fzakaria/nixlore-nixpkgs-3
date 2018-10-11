@@ -1,17 +1,31 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rmilter should not be enabled with Rspamd by default
-Date: Thu, 11 Oct 2018 16:11:32 +0000
-Message-ID: <48011.c429017188@nixpkgs.nixlore.dev>
-In-Reply-To: <48011@nixpkgs.nixlore.dev>
-References: <48011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uhub: re-enable sqlite plugin / fix aarch64 build
+Date: Thu, 11 Oct 2018 16:12:31 +0000
+Message-ID: <48021.c429017532@nixpkgs.nixlore.dev>
+In-Reply-To: <48021@nixpkgs.nixlore.dev>
+References: <48021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48011#issuecomment-429017188
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48021#issuecomment-429017532
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least master haven't any references from rspamd to rmilter.
-We definelly had have code, which enable rmilter, when rspamd enabled. But it removed now.
-I looking into it (because it a bug, but I also want decomission rmilter as well ;)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48021&attempt_id=e4b32d63-6f57-4c78-8978-51f7a6651c7e)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: uhub
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
