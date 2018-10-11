@@ -1,18 +1,15 @@
-From: "The-Compiler" <The-Compiler@users.noreply.github.com>
+From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: patch scripts
-Date: Fri, 05 Oct 2018 13:45:39 +0000
-Message-ID: <37316.c427371241@nixpkgs.nixlore.dev>
-In-Reply-To: <37316@nixpkgs.nixlore.dev>
-References: <37316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Rewrite meta-check.nix type checking logic.
+Date: Thu, 11 Oct 2018 14:27:14 +0000
+Message-ID: <37252.c428976225@nixpkgs.nixlore.dev>
+In-Reply-To: <37252@nixpkgs.nixlore.dev>
+References: <37252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37316#issuecomment-427371241
-X-GitHub-Login: The-Compiler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37252#issuecomment-428976225
+X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's not coming from one of qutebrowser's scripts, it's coming from [tldextract](https://pypi.org/project/tldextract/) - see e.g. 
-https://github.com/john-kurkowski/tldextract/issues/149. It's just a warning though.
-
-From a quick look at its source, it seems to be possible to set `TLDEXTRACT_CACHE` in the environment to a different path.
+Wow, this is great work ! I really like having the typeckecking logic separate from the merging logic. Is there a plan to make nixos types use this for typechecking under the hood ?
