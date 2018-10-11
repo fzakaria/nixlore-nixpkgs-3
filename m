@@ -1,15 +1,17 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoinarmory: build correctly from source, using *our* libs
-Date: Fri, 05 Oct 2018 01:24:02 +0000
-Message-ID: <29977.c427218422@nixpkgs.nixlore.dev>
-In-Reply-To: <29977@nixpkgs.nixlore.dev>
-References: <29977@nixpkgs.nixlore.dev>
+Subject: Re: Packaging up CLING (or dealing with multiple external sources in a single package)
+Date: Thu, 11 Oct 2018 11:35:08 +0000
+Message-ID: <29661.c428922076@nixpkgs.nixlore.dev>
+In-Reply-To: <29661@nixpkgs.nixlore.dev>
+References: <29661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29977#issuecomment-427218422
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29661#issuecomment-428922076
+X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah this can be closed
+Maybe this blog could give you some pointers on how to make it work?
+
+http://sandervanderburg.blogspot.com/2014/07/
