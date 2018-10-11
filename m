@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.09] apacheHttpd: 2.4.34 -> 2.4.35
-Date: Thu, 11 Oct 2018 21:47:00 +0000
-Message-ID: <48237.c429130234@nixpkgs.nixlore.dev>
-In-Reply-To: <48237@nixpkgs.nixlore.dev>
-References: <48237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-bindgen: 0.40.0 -> 0.42.2
+Date: Thu, 11 Oct 2018 21:47:33 +0000
+Message-ID: <48236.c429130383@nixpkgs.nixlore.dev>
+In-Reply-To: <48236@nixpkgs.nixlore.dev>
+References: <48236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48237#issuecomment-429130234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48236#issuecomment-429130383
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48237&attempt_id=de62daf4-6493-4256-91f9-7c834e12fb5a)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48236&attempt_id=dea319f2-d318-434d-83a4-154f208500bd)
 
-Attempted: apacheHttpd
+Attempted: rust-bindgen
 
 Partial log (click to expand)
 ```
-patching script interpreter paths in /nix/store/4kxmnlqv365dsrcwci68k2sifsd3a88m-apache-httpd-2.4.35-dev
-/nix/store/4kxmnlqv365dsrcwci68k2sifsd3a88m-apache-httpd-2.4.35-dev/share/build/config.nice: interpreter directive changed from " /bin/sh" to "/nix/store/cblfnvb5rmhd2z231mqasn0brzh1hhv4-bash-4.4-p23/bin/sh"
-/nix/store/4kxmnlqv365dsrcwci68k2sifsd3a88m-apache-httpd-2.4.35-dev/share/build/instdso.sh: interpreter directive changed from "/bin/sh" to "/nix/store/cblfnvb5rmhd2z231mqasn0brzh1hhv4-bash-4.4-p23/bin/sh"
-/nix/store/4kxmnlqv365dsrcwci68k2sifsd3a88m-apache-httpd-2.4.35-dev/share/build/mkdir.sh: interpreter directive changed from "/bin/sh" to "/nix/store/cblfnvb5rmhd2z231mqasn0brzh1hhv4-bash-4.4-p23/bin/sh"
-gzipping man pages under /nix/store/dqyvlq0r05nrx2sw2ccdymnl56fkli4f-apache-httpd-2.4.35-man/share/man/
-strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/dqyvlq0r05nrx2sw2ccdymnl56fkli4f-apache-httpd-2.4.35-man
-strip is /nix/store/df6k4mgdjxciy0f637lryp7c9ln7n1m3-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/ma9lb5w83lpra6z0bkbml1a5ixa61pz9-apache-httpd-2.4.35-doc
-/nix/store/55b4bmlnc5pscv58rln4crp038zc1qb1-apache-httpd-2.4.35
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/fijd19kmxkc2hyy2ikfinvdscjpdh8i7-rust-bindgen-0.42.2
+shrinking /nix/store/fijd19kmxkc2hyy2ikfinvdscjpdh8i7-rust-bindgen-0.42.2/bin/.bindgen-wrapped
+strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fijd19kmxkc2hyy2ikfinvdscjpdh8i7-rust-bindgen-0.42.2/bin
+patching script interpreter paths in /nix/store/fijd19kmxkc2hyy2ikfinvdscjpdh8i7-rust-bindgen-0.42.2
+/nix/store/fijd19kmxkc2hyy2ikfinvdscjpdh8i7-rust-bindgen-0.42.2/bin/bindgen: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/nii7pk6pv4x4as7vsxbvwyzjn67vax6r-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/fijd19kmxkc2hyy2ikfinvdscjpdh8i7-rust-bindgen-0.42.2...
+/nix/store/fijd19kmxkc2hyy2ikfinvdscjpdh8i7-rust-bindgen-0.42.2
 ```
