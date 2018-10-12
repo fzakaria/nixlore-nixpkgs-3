@@ -1,17 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NDISWrapper
-Date: Fri, 12 Oct 2018 13:18:54 +0000
-Message-ID: <47998.r164236093@nixpkgs.nixlore.dev>
-In-Reply-To: <47998@nixpkgs.nixlore.dev>
-References: <47998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uhub: re-enable sqlite plugin / fix aarch64 build
+Date: Fri, 12 Oct 2018 13:52:56 +0000
+Message-ID: <48021.c429333152@nixpkgs.nixlore.dev>
+In-Reply-To: <48021@nixpkgs.nixlore.dev>
+References: <48021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47998#pullrequestreview-164236093
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48021#issuecomment-429333152
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@makefu I don't know, sorry, it's sent through the same mechanism as all github comments theoretically :/ maybe in your spam folder?
 
-Along with the platform thing, please squash all commits into a single one and change the commit message to `linuxPackages.ndiswrapper: 1.59 -> 1.62-pre, fix build`
+Anyway, I think that's ready to be merged, thanks! :)
