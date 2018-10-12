@@ -1,35 +1,31 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] id3lib: add meta data
-Date: Fri, 12 Oct 2018 21:42:20 +0000
-Message-ID: <48291.patch.8f4eb29584e5@nixpkgs.nixlore.dev>
-In-Reply-To: <48291@nixpkgs.nixlore.dev>
-References: <48291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcppt: 2.5.0 -> 2.9.0
+Date: Fri, 12 Oct 2018 21:44:29 +0000
+Message-ID: <48257.c429471235@nixpkgs.nixlore.dev>
+In-Reply-To: <48257@nixpkgs.nixlore.dev>
+References: <48257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48291/commits/8f4eb29584e5f328f9bcc5809187b244a23f9e89
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48257#issuecomment-429471235
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/id3lib/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48257&attempt_id=a2fdbbf0-a495-4a5f-915d-56dafafd676d)
 
-diff --git a/pkgs/development/libraries/id3lib/default.nix b/pkgs/development/libraries/id3lib/default.nix
-index dda1435c1dac..ddce76b10f72 100644
---- a/pkgs/development/libraries/id3lib/default.nix
-+++ b/pkgs/development/libraries/id3lib/default.nix
-@@ -17,7 +17,10 @@ stdenv.mkDerivation {
- 
-   doCheck = false; # fails to compile
- 
--  meta = {
--    platforms = stdenv.lib.platforms.unix;
-+  meta = with stdenv.lib; {
-+    description = "Library for reading, writing, and manipulating ID3v1 and ID3v2 tags";
-+    homepage = http://id3lib.sourceforge.net;
-+    platforms = platforms.unix;
-+    license = licenses.lgpl2;
-   };
- }
+Attempted: fcppt
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/sk3npks72l09wcy8kqri35zs8xb64h02-fcppt-2.9.0
+shrinking /nix/store/sk3npks72l09wcy8kqri35zs8xb64h02-fcppt-2.9.0/lib/libfcppt_log.so.2.9
+shrinking /nix/store/sk3npks72l09wcy8kqri35zs8xb64h02-fcppt-2.9.0/lib/libfcppt_filesystem.so.2.9
+shrinking /nix/store/sk3npks72l09wcy8kqri35zs8xb64h02-fcppt-2.9.0/lib/libfcppt_system.so.2.9
+shrinking /nix/store/sk3npks72l09wcy8kqri35zs8xb64h02-fcppt-2.9.0/lib/libfcppt_core.so.2.9
+shrinking /nix/store/sk3npks72l09wcy8kqri35zs8xb64h02-fcppt-2.9.0/lib/libfcppt_options.so.2.9
+strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/sk3npks72l09wcy8kqri35zs8xb64h02-fcppt-2.9.0/lib
+patching script interpreter paths in /nix/store/sk3npks72l09wcy8kqri35zs8xb64h02-fcppt-2.9.0
+checking for references to /build in /nix/store/sk3npks72l09wcy8kqri35zs8xb64h02-fcppt-2.9.0...
+```
