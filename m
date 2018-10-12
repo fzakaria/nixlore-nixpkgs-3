@@ -1,16 +1,15 @@
-From: "Twey" <Twey@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.plyplus: init at 0.7.5
-Date: Fri, 12 Oct 2018 13:04:01 +0000
-Message-ID: <46845.c429318233@nixpkgs.nixlore.dev>
-In-Reply-To: <46845@nixpkgs.nixlore.dev>
-References: <46845@nixpkgs.nixlore.dev>
+Subject: Re: Can we get rid of qt4?
+Date: Fri, 12 Oct 2018 14:47:11 +0000
+Message-ID: <46719.c429351252@nixpkgs.nixlore.dev>
+In-Reply-To: <46719@nixpkgs.nixlore.dev>
+References: <46719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46845#issuecomment-429318233
-X-GitHub-Login: Twey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46719#issuecomment-429351252
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done!
-Is this the correct normalized form?  Do we normalize to `plyplus`, `plyPlus`, `ply-plus`, or something else?  Is this documented somewhere?
+I added patches that made it work on Darwin again, so this is less pressing, but still should be a goal IMO.
