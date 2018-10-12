@@ -1,20 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 238 -> 239
-Date: Thu, 11 Oct 2018 20:51:22 +0000
-Message-ID: <44451.c429114031@nixpkgs.nixlore.dev>
-In-Reply-To: <44451@nixpkgs.nixlore.dev>
-References: <44451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] environment.shellAliases: change default behavior
+Date: Fri, 12 Oct 2018 03:50:41 +0000
+Message-ID: <44441.rc224664485@nixpkgs.nixlore.dev>
+In-Reply-To: <44441.rc224580308@nixpkgs.nixlore.dev>
+References: <44441@nixpkgs.nixlore.dev> <44441.rc224580308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44451#issuecomment-429114031
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44441#discussion_r224664485
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44451&attempt_id=d09dd2ff-99b2-4a53-a1aa-84b541aa83c4)
+> diff --git a/nixos/modules/programs/shell.nix b/nixos/modules/programs/shell.nix
+> @@ -8,12 +8,6 @@ with lib;
+> [...]
+>    config = {
+>  
+> -    environment.shellAliases =
+> -      { ls = "ls --color=tty";
+> -        ll = "ls -l";
+> -        l  = "ls -alh";
+> -      };
+> -
 
-Partial log (click to expand)
-```
-Merge failed
-```
+Okay. Moved them to the default of `environment.shellAliases`.
