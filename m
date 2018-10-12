@@ -1,35 +1,29 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to use avr-gcc
-Date: Fri, 12 Oct 2018 05:52:09 +0000
-Message-ID: <48205.c429212091@nixpkgs.nixlore.dev>
-In-Reply-To: <48205@nixpkgs.nixlore.dev>
-References: <48205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: 7.1.22 -> 7.1.23, 7.2.10 -> 7.2.11
+Date: Fri, 12 Oct 2018 06:14:40 +0000
+Message-ID: <48228.rc224679765@nixpkgs.nixlore.dev>
+In-Reply-To: <48228.rc224612009@nixpkgs.nixlore.dev>
+References: <48228@nixpkgs.nixlore.dev> <48228.rc224612009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48205#issuecomment-429212091
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48228#discussion_r224679765
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know if this does enough, but you could try adding something like,
+> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+> @@ -227,31 +230,15 @@ in {
+> [...]
+> -    else
+> -      {
+> -        version = "7.2.10";
+> -        sha256 = "17fsvdi6ihjghjsz9kk2li2rwrknm2ccb6ys0xmn789116d15dh1";
+> -      }
+> -  );
+> +  php72 = generic {
+> +    version = "7.2.8";
 
-```nix
-avrgcc-wrapper = pkgs.stdenv.mkDerivation rec {
-      name = "avrgcc-wrapper-${version}";
-      version = pkgs.stdenv.lib.strings.getVersion pkgs.avrgcc.name;
-      nativeBuildInputs = [ pkgs.makeWrapper ];
-      builder = pkgs.writeText "builder.sh" ''
-        source $stdenv/setup
-        mkdir -p $out/bin $out/lib
-        for exe in gcc g++; do
-          makeWrapper "${pkgs.avrgcc}/bin/avr-$exe" "$out/bin/avr-$exe" --add-flags "-B${pkgs.avrlibc}/avr/lib -isystem ${pkgs.avrlibc}/avr/include"
-        done
-        ln -s ${pkgs.avrgcc}/lib/* $out/lib/
-      '';
-    };
-```
+Yeah, that's kinda why I went to bed I think :smile: 
 
-to your `config.nix`. If I do that, I can compile your test program but I haven't tried running it.
-
-If this does work, we should add it to `nixpkgs` as I agree with your assessment that the status quo seems incomplete.
+I will pick this up again tonight (about 10-11 hours from now).
