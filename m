@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpgtk: init at 5.7.4
-Date: Fri, 12 Oct 2018 15:05:07 +0000
-Message-ID: <48270.rc224816634@nixpkgs.nixlore.dev>
-In-Reply-To: <48270.rc224816113@nixpkgs.nixlore.dev>
-References: <48270@nixpkgs.nixlore.dev> <48270.rc224816113@nixpkgs.nixlore.dev>
+Subject: Re: gnome3 loses contents of "default" profile
+Date: Fri, 12 Oct 2018 15:09:03 +0000
+Message-ID: <48255.c429358765@nixpkgs.nixlore.dev>
+In-Reply-To: <48255@nixpkgs.nixlore.dev>
+References: <48255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48270#discussion_r224816634
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48255#issuecomment-429358765
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/wpgtk/default.nix b/pkgs/tools/X11/wpgtk/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "deviantfero";
-> +    repo = "wpgtk";
-> +    rev = "${version}";
-> +    sha256 = "0c0kmc18lbr7nk3hh44hai9z06lfsgwxnjdv02hpjwrxg40zh726";
-> +  };
-> +
-> +  pythonEnv = python3.withPackages(ps: with ps; [ pygobject3 pillow pip]);
+I don't see how #45784 could have broken something in such a non-deterministic way that reboots would help. That would be truly mysterious.
 
-Also, since this package uses `buildPythonApplication`, adding the libraries to `buildInputs` or `pythonPath` attribute should be enough.
+But assuming it did, does reverting it help in a deterministic way?
