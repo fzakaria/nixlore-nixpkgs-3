@@ -1,31 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: do not wrap with `go get` tools
-Date: Fri, 12 Oct 2018 20:16:06 +0000
-Message-ID: <48284.c429449815@nixpkgs.nixlore.dev>
-In-Reply-To: <48284@nixpkgs.nixlore.dev>
-References: <48284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qemu: enable smartcard support
+Date: Fri, 12 Oct 2018 20:18:24 +0000
+Message-ID: <48282.rc224903809@nixpkgs.nixlore.dev>
+In-Reply-To: <48282.patch.1ae8d8b79340@nixpkgs.nixlore.dev>
+References: <48282@nixpkgs.nixlore.dev> <48282.patch.1ae8d8b79340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48284#issuecomment-429449815
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48282#discussion_r224903809
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48284&attempt_id=4c2d6dc0-7f69-4853-9d08-354ffdf0c344)
+> diff --git a/pkgs/development/libraries/libcacard/default.nix b/pkgs/development/libraries/libcacard/default.nix
+> @@ -0,0 +1,14 @@
+> [...]
+> +  src = fetchurl {
+> +    url = "https://www.spice-space.org/download/libcacard/${name}.tar.xz";
+> +    sha256 = "1w6y0kiakhg7dgyf8yqpm4jj6jiv17zhy9lp3d7z32q1pniccxk2";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkgconfig ];
+> +  buildInputs = [ glib nss ];
+> +}
 
-Attempted: go
-
-Partial log (click to expand)
-```
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-/nix/store/s506rh65m9khlr7hic0zcck19k2pabcb-go-1.11
-```
+Since this is exposed in `all-packages.nix` it should have the usual `meta` info.
+As an alternative, you could make it local to `spice` if it's unlikely to have other uses.
