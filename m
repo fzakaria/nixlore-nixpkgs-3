@@ -1,19 +1,24 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: do not wrap with `go get` tools
-Date: Fri, 12 Oct 2018 20:06:15 +0000
-Message-ID: <48284.r164390827@nixpkgs.nixlore.dev>
-In-Reply-To: <48284@nixpkgs.nixlore.dev>
-References: <48284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qemu: enable smartcard support
+Date: Fri, 12 Oct 2018 20:09:25 +0000
+Message-ID: <48282.c429448161@nixpkgs.nixlore.dev>
+In-Reply-To: <48282@nixpkgs.nixlore.dev>
+References: <48282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48284#pullrequestreview-164390827
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48282#issuecomment-429448161
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Here are docs:
+- https://gitlab.freedesktop.org/spice/libcacard/blob/master/docs/libcacard.txt
+- https://www.spice-space.org/smartcard-usage.html
+- https://wiki.qemu.org/Features/Smartcard
 
-LGTM. People using `go` imperatively would have to make sure the required SCM tools are installed and in PATH. It's mostly git anyway, which is usually installed. I think that's fine and the reduction in closure size is worth a minor inconvenience.
+This seems to be able to store keys on the host (instead of smartcard) while only exposing virtual smartcard interface to the guest, thus not leaking any secrets to it.
 
-Reviewed-by: xeji <xeji@users.noreply.github.com>
+Also, I imagine this will work with both guest and host using the same physical smartcard at the same time, unlike USB redirection.
+
+But then, primary reason I'm sending this pull request is because GNOME Boxes expects smartcard support.
