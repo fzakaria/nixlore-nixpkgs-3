@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: network-manager-applet fails at importing .ovpn file
-Date: Thu, 11 Oct 2018 21:10:18 +0000
-Message-ID: <46729.closed.1539292218@nixpkgs.nixlore.dev>
-In-Reply-To: <46729@nixpkgs.nixlore.dev>
-References: <46729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dde-api: init at 3.1.30 [WIP]
+Date: Fri, 12 Oct 2018 11:14:19 +0000
+Message-ID: <46833.closed.1539342859@nixpkgs.nixlore.dev>
+In-Reply-To: <46833@nixpkgs.nixlore.dev>
+References: <46833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46729
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46833
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
