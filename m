@@ -1,15 +1,18 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "Hinidu" <Hinidu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to use avr-gcc
-Date: Fri, 12 Oct 2018 18:03:20 +0000
-Message-ID: <48205.c429410746@nixpkgs.nixlore.dev>
-In-Reply-To: <48205@nixpkgs.nixlore.dev>
-References: <48205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] now-cli: init at 11.4.6
+Date: Fri, 12 Oct 2018 18:06:11 +0000
+Message-ID: <48193.c429411533@nixpkgs.nixlore.dev>
+In-Reply-To: <48193@nixpkgs.nixlore.dev>
+References: <48193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48205#issuecomment-429410746
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48193#issuecomment-429411533
+X-GitHub-Login: Hinidu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The little bits of ceremony of having a file for `builder` (rather than a string) and sourcing `$stdenv/setup` to get `coreutils` on `$PATH` are needed (I think) when building as part of `nixpkgs`.
+Guys this is awesome - you've just saved my weekend!
+I had exactly the same problem with packaging new version of Unity https://github.com/NixOS/nixpkgs/issues/34399
+I've just copied your `zeit/pkg` fix and it finally works now!
+It can't be a coincidence :smile:
