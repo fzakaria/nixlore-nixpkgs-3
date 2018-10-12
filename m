@@ -1,17 +1,26 @@
-From: "pukkamustard" <pukkamustard@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GC Warning: Bad initial heap size 100000 - ignoring it.
-Date: Fri, 12 Oct 2018 18:35:06 +0000
-Message-ID: <43339.c429419594@nixpkgs.nixlore.dev>
-In-Reply-To: <43339@nixpkgs.nixlore.dev>
-References: <43339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gsignond: init at 1.0.7
+Date: Fri, 12 Oct 2018 20:10:07 +0000
+Message-ID: <43133.rc224902011@nixpkgs.nixlore.dev>
+In-Reply-To: <43133@nixpkgs.nixlore.dev>
+References: <43133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43339#issuecomment-429419594
-X-GitHub-Login: pukkamustard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#discussion_r224902011
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get the same warning running on a Rasberry Pi 3 (aarch64).
+> diff --git a/pkgs/development/libraries/signond/default.nix b/pkgs/development/libraries/signond/default.nix
+> @@ -0,0 +1,38 @@
+> +{ stdenv, fetchFromGitLab, pkgconfig, qmake, qtbase, qttools, libproxy, doxygen, graphviz }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "signond";
+> +  version = "8.60";
+> +
+> +  name = "${pname}-${version}";
+> +
 
-Warning is coming from `libgc` (https://github.com/ivmai/bdwgc/blob/c50de12ab045b57953e152545836c23f76e7bc24/misc.c#L1289) and seems to be caused by this option: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/profiles/installation-device.nix#L66
+outputs?
