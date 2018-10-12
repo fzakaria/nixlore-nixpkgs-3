@@ -1,15 +1,18 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plex: use buildFHSUserEnv
-Date: Thu, 11 Oct 2018 19:42:15 +0000
-Message-ID: <38767.c429092178@nixpkgs.nixlore.dev>
-In-Reply-To: <38767@nixpkgs.nixlore.dev>
-References: <38767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatbuffers: 1.8.0 -> 1.9.0
+Date: Fri, 12 Oct 2018 14:38:21 +0000
+Message-ID: <38731.c429348342@nixpkgs.nixlore.dev>
+In-Reply-To: <38731@nixpkgs.nixlore.dev>
+References: <38731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38767#issuecomment-429092178
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38731#issuecomment-429348342
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I do know that Plex (particularly in NixOS) has had issues in the past when it's home directory didn't exist ahead of time. Also, the other change looks like a syntax-only change as well.)
+Closing since upstream released v1.10 already.
+
+Moreover arrow needs to be bumped beforehand or it will break
+Related: #48066
