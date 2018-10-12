@@ -1,26 +1,21 @@
-From: "gesturbjarkason" <gesturbjarkason@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] avrgcc: rename to avrgcc-unwrapped; add wrappers
-Date: Fri, 12 Oct 2018 19:20:33 +0000
-Message-ID: <48278.rc224890769@nixpkgs.nixlore.dev>
-In-Reply-To: <48278.patch.b9ec5c34411e@nixpkgs.nixlore.dev>
-References: <48278@nixpkgs.nixlore.dev> <48278.patch.b9ec5c34411e@nixpkgs.nixlore.dev>
+Date: Fri, 12 Oct 2018 19:21:05 +0000
+Message-ID: <48278.c429434065@nixpkgs.nixlore.dev>
+In-Reply-To: <48278@nixpkgs.nixlore.dev>
+References: <48278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48278#discussion_r224890769
-X-GitHub-Login: gesturbjarkason
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48278#issuecomment-429434065
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/misc/avr/gcc/wrapper.nix b/pkgs/development/misc/avr/gcc/wrapper.nix
-> @@ -5,13 +5,12 @@ stdenv.mkDerivation rec {
->    version = stdenv.lib.strings.getVersion avrgcc-unwrapped.name;
->    nativeBuildInputs = [ makeWrapper ];
->    buildInputs = [ avrgcc-unwrapped avrlibc ];
-> -  builder = writeText "builder.sh" ''
-> -    source $stdenv/setup
-> -    mkdir -p $out/bin $out/lib
-> +  buildCommand = ''
-> +    mkdir -p $out/bin $out
+I started out trying to do this with `cc-wrapper`, but it was proving non-trivial while the typical usage with this target is pretty trivial.
 
-The extra `$out` is not needed. (But a bit of extra pedantry never hurts :wink:)
+We can leave this hard-to-use until someone writes a `cc-wrapper` solution if that's what people prefer.
+
+ETA:
+
+I should expand a bit. `cc-wrapper` has things like [these asserts](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/cc-wrapper/default.nix#L65) that weren't obvious to me how to get around for this tool chain.
