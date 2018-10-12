@@ -1,15 +1,16 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-index: fix darwin build
-Date: Fri, 12 Oct 2018 17:40:52 +0000
-Message-ID: <48276.merged.1539366052@nixpkgs.nixlore.dev>
-In-Reply-To: <48276@nixpkgs.nixlore.dev>
-References: <48276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arrow-cpp: 0.10.0 -> 0.11.0
+Date: Fri, 12 Oct 2018 17:43:07 +0000
+Message-ID: <48066.c429404925@nixpkgs.nixlore.dev>
+In-Reply-To: <48066@nixpkgs.nixlore.dev>
+References: <48066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48276
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48066#issuecomment-429404925
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2d857a33240fc21635b376e5bddda3bd58b2396.
+Well this is ready for merging IMHO.
+Let's keep the alias for potential out-of-tree usage. At the very least it will be a pointer to the new arrow-cpp lib for someone using parquet-cpp out of the nixpkgs tree and encountering build errors.
