@@ -1,95 +1,31 @@
-From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/dnscrypt-proxy2: init
-Date: Fri, 12 Oct 2018 21:41:13 +0000
-Message-ID: <48289.patch.1864f6b30031@nixpkgs.nixlore.dev>
-In-Reply-To: <48289@nixpkgs.nixlore.dev>
-References: <48289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcppt: 2.5.0 -> 2.9.0
+Date: Fri, 12 Oct 2018 21:41:26 +0000
+Message-ID: <48257.c429470550@nixpkgs.nixlore.dev>
+In-Reply-To: <48257@nixpkgs.nixlore.dev>
+References: <48257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48289/commits/1864f6b30031a277a1843c8b1873881f2123a7e5
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48257#issuecomment-429470550
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix                 |  1 +
- .../services/networking/dnscrypt-proxy2.nix   | 57 +++++++++++++++++++
- 2 files changed, 58 insertions(+)
- create mode 100644 nixos/modules/services/networking/dnscrypt-proxy2.nix
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48257&attempt_id=07aff5e5-403b-4f5a-bf2e-c58f3644447e)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index f55c32fa511d..fa67a2249a17 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -498,6 +498,7 @@
-   ./services/networking/dnscache.nix
-   ./services/networking/dnschain.nix
-   ./services/networking/dnscrypt-proxy.nix
-+  ./services/networking/dnscrypt-proxy2.nix
-   ./services/networking/dnscrypt-wrapper.nix
-   ./services/networking/dnsdist.nix
-   ./services/networking/dnsmasq.nix
-diff --git a/nixos/modules/services/networking/dnscrypt-proxy2.nix b/nixos/modules/services/networking/dnscrypt-proxy2.nix
-new file mode 100644
-index 000000000000..d71d97c214ff
---- /dev/null
-+++ b/nixos/modules/services/networking/dnscrypt-proxy2.nix
-@@ -0,0 +1,57 @@
-+{ config, lib, pkgs, ... }: with lib;
-+
-+let
-+  cfg = config.services.dnscrypt-proxy2;
-+
-+  json = pkgs.writeText "dnscrypt-proxy.json" (builtins.toJSON cfg.config);
-+
-+  toml = pkgs.runCommand "dnscrypt-proxy.toml" {} ''
-+    ${pkgs.remarshal}/bin/json2toml < ${json} > $out
-+  '';
-+in
-+
-+{
-+  options.services.dnscrypt-proxy2 = {
-+    enable = mkEnableOption "dnscrypt-proxy";
-+
-+    config = mkOption {
-+      description = ''
-+        Attrset that is converted and passed as TOML config file.
-+        For available params, see: https://git.io/fxBne
-+      '';
-+      example = literalExample ''
-+        {
-+          sources.public-resolvers = {
-+            urls = [ "https://download.dnscrypt.info/resolvers-list/v2/public-resolvers.md" ];
-+            cache_file = "public-resolvers.md";
-+            minisign_key = "RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3";
-+            refresh_delay = 72;
-+          };
-+        }
-+      '';
-+      type = types.attrs;
-+    };
-+
-+    package = mkOption {
-+      default = pkgs.dnscrypt-proxy2;
-+      description = ''
-+        dnscrypt-proxy2 package to use.
-+      '';
-+      type = types.package;
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    networking.nameservers = lib.mkDefault [ "127.0.0.1" ];
-+
-+    systemd.services.dnscrypt-proxy2 = {
-+      after = [ "network.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        AmbientCapabilities = "CAP_NET_BIND_SERVICE";
-+        DynamicUser = true;
-+        ExecStart = "${cfg.package}/bin/dnscrypt-proxy -config ${toml}";
-+      };
-+    };
-+  };
-+}
+The following builds were skipped because they don't evaluate on x86_64-darwin: fcppt
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
