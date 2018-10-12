@@ -1,15 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nheko: mark as insecure
-Date: Fri, 12 Oct 2018 19:59:45 +0000
-Message-ID: <48281.c429445737@nixpkgs.nixlore.dev>
-In-Reply-To: <48281@nixpkgs.nixlore.dev>
-References: <48281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: do not wrap with `go get` tools
+Date: Fri, 12 Oct 2018 20:02:24 +0000
+Message-ID: <48284.c429446430@nixpkgs.nixlore.dev>
+In-Reply-To: <48284@nixpkgs.nixlore.dev>
+References: <48284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48281#issuecomment-429445737
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48284#issuecomment-429446430
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you point to any further information about the security / crashes? I see it marked no longer maintained which is a bummer but curious about the rest so I can understand if I need to stop using it or what :).
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48284&attempt_id=feab5937-45ef-4987-86d4-5f7a0c697f66)
+
+Attempted: go
+
+Partial log (click to expand)
+```
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+cannot find section .dynamic
+cannot find section .dynamic
+cannot find section .dynamic
+/nix/store/qbfg78zpj82fhcxpa7mhnw01m7pc9qn4-go-1.11
+```
