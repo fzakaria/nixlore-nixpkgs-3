@@ -1,46 +1,49 @@
 From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] qemu: enable smartcard support
-Date: Fri, 12 Oct 2018 19:02:20 +0000
-Message-ID: <48282.patch.475da25b40e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] spice: enable smartcard support
+Date: Fri, 12 Oct 2018 19:02:21 +0000
+Message-ID: <48282.patch.02602b2c15ea@nixpkgs.nixlore.dev>
 In-Reply-To: <48282@nixpkgs.nixlore.dev>
 References: <48282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48282/commits/475da25b40e91d1030d96559b596e42125e4c617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48282/commits/02602b2c15eaccf80490168591cf289ac81cc9d5
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/qemu/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/libraries/spice/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 596bc9dd9e09..d9495bd984ef 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -10,6 +10,7 @@
- , sdlSupport ? !stdenv.isDarwin, SDL2
- , gtkSupport ? !stdenv.isDarwin && !xenSupport, gtk3, gettext, gnome3
- , vncSupport ? true, libjpeg, libpng
-+, smartcardSupport ? true, libcacard
- , spiceSupport ? !stdenv.isDarwin, spice, spice-protocol
- , usbredirSupport ? spiceSupport, usbredir
- , xenSupport ? false, xen
-@@ -58,6 +59,7 @@ stdenv.mkDerivation rec {
-     ++ optionals sdlSupport [ SDL2 ]
-     ++ optionals gtkSupport [ gtk3 gettext gnome3.vte ]
-     ++ optionals vncSupport [ libjpeg libpng ]
-+    ++ optionals smartcardSupport [ libcacard ]
-     ++ optionals spiceSupport [ spice-protocol spice ]
-     ++ optionals usbredirSupport [ usbredir ]
-     ++ optionals stdenv.isLinux [ alsaLib libaio libcap_ng libcap attr ]
-@@ -108,6 +110,7 @@ stdenv.mkDerivation rec {
-     ++ optional stdenv.isDarwin "--cpu=x86_64"
-     ++ optional numaSupport "--enable-numa"
-     ++ optional seccompSupport "--enable-seccomp"
-+    ++ optional smartcardSupport "--enable-smartcard"
-     ++ optional spiceSupport "--enable-spice"
-     ++ optional usbredirSupport "--enable-usb-redir"
-     ++ optional hostCpuOnly "--target-list=${hostCpuTargets}"
+diff --git a/pkgs/development/libraries/spice/default.nix b/pkgs/development/libraries/spice/default.nix
+index ba3791a8a8bd..e9b12d169849 100644
+--- a/pkgs/development/libraries/spice/default.nix
++++ b/pkgs/development/libraries/spice/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, pkgconfig, pixman, celt, alsaLib
+ , openssl, libXrandr, libXfixes, libXext, libXrender, libXinerama
+ , libjpeg, zlib, spice-protocol, python, pyparsing, glib, cyrus_sasl
+-, lz4 }:
++, libcacard, lz4 }:
+ 
+ with stdenv.lib;
+ 
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ pixman celt alsaLib openssl libjpeg zlib
+                   libXrandr libXfixes libXrender libXext libXinerama
+-                  python pyparsing glib cyrus_sasl lz4 ];
++                  python pyparsing glib cyrus_sasl libcacard lz4 ];
+ 
+   nativeBuildInputs = [ pkgconfig spice-protocol ];
+ 
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = [
+     "--with-sasl"
+-    "--disable-smartcard"
++    "--enable-smartcard"
+     "--enable-client"
+     "--enable-lz4"
+   ];
