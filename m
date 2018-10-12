@@ -1,24 +1,35 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/types: enhances separatedString's description.
-Date: Fri, 12 Oct 2018 14:41:14 +0000
-Message-ID: <48251.rc224808055@nixpkgs.nixlore.dev>
-In-Reply-To: <48251.rc224661500@nixpkgs.nixlore.dev>
-References: <48251@nixpkgs.nixlore.dev> <48251.rc224661500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/rmilter: don't enable by default, if rspamd enabled
+Date: Fri, 12 Oct 2018 14:41:32 +0000
+Message-ID: <48272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48251#discussion_r224808055
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48272
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -194,7 +194,10 @@ rec {
->      # separator between the values).
->      separatedString = sep: mkOptionType rec {
->        name = "separatedString";
-> -      description = "string";
-> +      description = if sep == ""
-> +        then "string" # for types.string.
+###### Motivation for this change
 
-What about "Concatenated string (deprecated)"?
+We already deprecated rmilter, but it triggered on by activation rspamd.
+Fixes #48011
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48272
+base-commit: 992b13bd72788860705317bf06447cc27f418754
