@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] NDISWrapper
-Date: Fri, 12 Oct 2018 13:11:34 +0000
-Message-ID: <47998.c429320446@nixpkgs.nixlore.dev>
-In-Reply-To: <47998@nixpkgs.nixlore.dev>
-References: <47998@nixpkgs.nixlore.dev>
+Date: Fri, 12 Oct 2018 13:17:27 +0000
+Message-ID: <47998.rc224779880@nixpkgs.nixlore.dev>
+In-Reply-To: <47998.patch.d593c4d4c9e2@nixpkgs.nixlore.dev>
+References: <47998@nixpkgs.nixlore.dev> <47998.patch.d593c4d4c9e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47998#issuecomment-429320446
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47998#discussion_r224779880
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47998&attempt_id=5e761c8d-a9b1-4e99-b71e-87066f9564a1)
+> diff --git a/pkgs/os-specific/linux/ndiswrapper/default.nix b/pkgs/os-specific/linux/ndiswrapper/default.nix
+> @@ -26,18 +30,19 @@ stdenv.mkDerivation {
+> [...]
+> +  buildInputs = [ perl libelf ];
+>  
+> -  meta = { 
+> +  meta = {
+>      description = "Ndis driver wrapper for the Linux kernel";
+>      homepage = https://sourceforge.net/projects/ndiswrapper;
+>      license = "GPL";
+> -    broken = true;
 
-Attempted: linuxPackages.ndiswrapper
+Add `platforms = [ "x86_64-linux" ];`, from the logs on aarch: 
 
-Partial log (click to expand)
 ```
-wrong ELF type
-shrinking /nix/store/h57fi8985lgk3kwlznmfh6r9vq6f48gv-ndiswrapper-1.62-pre-4.14.75/sbin/loadndisdriver
-gzipping man pages under /nix/store/h57fi8985lgk3kwlznmfh6r9vq6f48gv-ndiswrapper-1.62-pre-4.14.75/share/man/
-strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/h57fi8985lgk3kwlznmfh6r9vq6f48gv-ndiswrapper-1.62-pre-4.14.75/lib  /nix/store/h57fi8985lgk3kwlznmfh6r9vq6f48gv-ndiswrapper-1.62-pre-4.14.75/sbin
-patching script interpreter paths in /nix/store/h57fi8985lgk3kwlznmfh6r9vq6f48gv-ndiswrapper-1.62-pre-4.14.75
-checking for references to /build in /nix/store/h57fi8985lgk3kwlznmfh6r9vq6f48gv-ndiswrapper-1.62-pre-4.14.75...
-wrong ELF type
-moving /nix/store/h57fi8985lgk3kwlznmfh6r9vq6f48gv-ndiswrapper-1.62-pre-4.14.75/sbin/* to /nix/store/h57fi8985lgk3kwlznmfh6r9vq6f48gv-ndiswrapper-1.62-pre-4.14.75/bin
-/nix/store/h57fi8985lgk3kwlznmfh6r9vq6f48gv-ndiswrapper-1.62-pre-4.14.75
+/build/source/ndiswrapper/driver/ntoskernel.h:53:2: error: #error "this module is for x86 or x86_64 architectures only"
+ #error "this module is for x86 or x86_64 architectures only"
 ```
