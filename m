@@ -1,15 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome3 loses contents of "default" profile
-Date: Fri, 12 Oct 2018 15:26:06 +0000
-Message-ID: <48255.c429364364@nixpkgs.nixlore.dev>
-In-Reply-To: <48255@nixpkgs.nixlore.dev>
-References: <48255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solc: 0.4.24 -> 0.4.25
+Date: Fri, 12 Oct 2018 15:31:10 +0000
+Message-ID: <48210.c429366017@nixpkgs.nixlore.dev>
+In-Reply-To: <48210@nixpkgs.nixlore.dev>
+References: <48210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48255#issuecomment-429364364
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48210#issuecomment-429366017
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not think the PR broke that, I encountered the issue when restarting DM long before it was merged. I would suspect GDM did not launch the profile script in some cases.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48210&attempt_id=e6cf398f-c385-44c8-a901-a9fb8871d8fc)
+
+Attempted: solc
+
+Partial log (click to expand)
+```
+shrinking /nix/store/mwhh612sqbwa239pgc29zpzyj2386v2q-solc-0.4.25/bin/lllc
+strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/mwhh612sqbwa239pgc29zpzyj2386v2q-solc-0.4.25/lib  /nix/store/mwhh612sqbwa239pgc29zpzyj2386v2q-solc-0.4.25/bin
+patching script interpreter paths in /nix/store/mwhh612sqbwa239pgc29zpzyj2386v2q-solc-0.4.25
+checking for references to /build in /nix/store/mwhh612sqbwa239pgc29zpzyj2386v2q-solc-0.4.25...
+shrinking RPATHs of ELF executables and libraries in /nix/store/77r3mv7b4q3mn38v3ljb3zw3n633j59z-solc-0.4.25-dev
+strip is /nix/store/dxf1m7dhc4qb655bdljc1fsd74v1nag3-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/77r3mv7b4q3mn38v3ljb3zw3n633j59z-solc-0.4.25-dev
+checking for references to /build in /nix/store/77r3mv7b4q3mn38v3ljb3zw3n633j59z-solc-0.4.25-dev...
+/nix/store/mwhh612sqbwa239pgc29zpzyj2386v2q-solc-0.4.25
+```
