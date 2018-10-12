@@ -1,63 +1,53 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] systems/parse.nix: support weird system configs
-Date: Fri, 12 Oct 2018 20:12:27 +0000
-Message-ID: <48286.patch.52dbd3380e0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] release-cross: add new targets
+Date: Fri, 12 Oct 2018 20:12:28 +0000
+Message-ID: <48286.patch.946598d071af@nixpkgs.nixlore.dev>
 In-Reply-To: <48286@nixpkgs.nixlore.dev>
 References: <48286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48286/commits/52dbd3380e0e9328d69c4abaae2d28b3e7e76bce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48286/commits/946598d071af5e3265a3fad72afe620944976835
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are some weird ones out there that don’t follow any pattern:
+adds:
 
-- arm-none-eabi
-- powerpc-none-eabi
-- aarch64-none-elf
+- arm-embedded
+- avr
+- aarch64-embedded
+- powerpc-embedded
 ---
- lib/systems/parse.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/top-level/release-cross.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-index 058d4bed9085..a390a098c60f 100644
---- a/lib/systems/parse.nix
-+++ b/lib/systems/parse.nix
-@@ -119,6 +119,7 @@ rec {
-     apple = {};
-     pc = {};
+diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
+index 89a8af6794f6..3dec10ad0dbf 100644
+--- a/pkgs/top-level/release-cross.nix
++++ b/pkgs/top-level/release-cross.nix
+@@ -12,6 +12,12 @@ with import ./release-lib.nix { inherit supportedSystems scrubJobs; };
+ let
+   nativePlatforms = all;
  
-+    none = {};
-     unknown = {};
-   };
++  embedded = {
++    buildPackages.binutils = nativePlatforms;
++    buildPackages.gcc = nativePlatforms;
++    libcCross = nativePlatforms;
++  };
++
+   common = {
+     buildPackages.binutils = nativePlatforms;
+     gmp = nativePlatforms;
+@@ -134,6 +140,11 @@ in
+   android64 = mapTestOnCross lib.systems.examples.aarch64-android-prebuilt (linuxCommon // {
+   });
  
-@@ -202,6 +203,7 @@ rec {
-     cygnus       = {};
-     msvc         = {};
-     eabi         = {};
-+    elf         = {};
- 
-     androideabi  = {};
-     android      = {
-@@ -263,6 +265,8 @@ rec {
-     "2" = # We only do 2-part hacks for things Nix already supports
-       if elemAt l 1 == "cygwin"
-         then { cpu = elemAt l 0;                      kernel = "windows";  abi = "cygnus";   }
-+      else if (elemAt l 1 == "eabi")
-+        then { cpu = elemAt l 0; vendor = "none"; kernel = "none"; abi = elemAt l 1; }
-       else   { cpu = elemAt l 0;                      kernel = elemAt l 1;                   };
-     "3" = # Awkwards hacks, beware!
-       if elemAt l 1 == "apple"
-@@ -273,6 +277,10 @@ rec {
-         then { cpu = elemAt l 0; vendor = elemAt l 1; kernel = "windows";  abi = "gnu"; }
-       else if hasPrefix "netbsd" (elemAt l 2)
-         then { cpu = elemAt l 0; vendor = elemAt l 1;    kernel = elemAt l 2;                }
-+      else if (elemAt l 2 == "eabi")
-+        then { cpu = elemAt l 0; vendor = elemAt l 1; kernel = "none"; abi = elemAt l 2; }
-+      else if (elemAt l 2 == "elf")
-+        then { cpu = elemAt l 0; vendor = elemAt l 1; kernel = "none"; abi = elemAt l 2; }
-       else throw "Target specification with 3 components is ambiguous";
-     "4" =    { cpu = elemAt l 0; vendor = elemAt l 1; kernel = elemAt l 2; abi = elemAt l 3; };
-   }.${toString (length l)}
++  avr = mapTestOnCross lib.systems.examples.avr embedded;
++  arm-embedded = mapTestOnCross lib.systems.examples.arm-embedded embedded;
++  powerpc-embedded = mapTestOnCross lib.systems.examples.powerpc-embedded embedded;
++  aarch64-embedded = mapTestOnCross lib.systems.examples.aarch64-embedded embedded;
++
+   /* Cross-built bootstrap tools for every supported platform */
+   bootstrapTools = let
+     tools = import ../stdenv/linux/make-bootstrap-tools-cross.nix { system = "x86_64-linux"; };
