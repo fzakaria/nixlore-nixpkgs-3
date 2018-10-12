@@ -1,125 +1,49 @@
-From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
+From: "livnev" <livnev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go: do not wrap with `go get` tools
-Date: Fri, 12 Oct 2018 19:43:01 +0000
-Message-ID: <48284.patch.f969e6e4744f@nixpkgs.nixlore.dev>
-In-Reply-To: <48284@nixpkgs.nixlore.dev>
-References: <48284@nixpkgs.nixlore.dev>
+Subject: conkeror doesn't work
+Date: Fri, 12 Oct 2018 19:45:22 +0000
+Message-ID: <48285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48284/commits/f969e6e4744f998454dafad2c69f2ccfbbb16da3
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48285
+X-GitHub-Login: livnev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See: https://github.com/NixOS/nixpkgs/issues/46603
+## Issue description
 
-These tools are not required for `buildGoPackage`, while
-significantly affecting closure size and build time.
+On running `conkeror` I get:
 
-This essentially reverts 458895db332d394bfadc05404a020ea0b4b1ee7f.
+```
+1539373159135	addons.xpi	WARN	List of valid built-in add-ons could not be parsed.: [Exception... "Component returned failure code: 0x80520012 (NS_ERROR_FILE_NOT_FOUND) [nsIXPCComponents_Utils.readUTF8URI]"  nsresult: "0x80520012 (NS_ERROR_FILE_NOT_FOUND)"  location: "JS frame :: resource://gre/modules/addons/XPIProvider.jsm :: _readAddons :: line 6411"  data: no] Stack trace: _readAddons()@resource://gre/modules/addons/XPIProvider.jsm:6411
+getAddonLocations()@resource://gre/modules/addons/XPIProvider.jsm:6072
+getInstallState()@resource://gre/modules/addons/XPIProvider.jsm:1592
+checkForChanges()@resource://gre/modules/addons/XPIProvider.jsm:3228
+startup()@resource://gre/modules/addons/XPIProvider.jsm:2194
+callProvider()@resource://gre/modules/AddonManager.jsm:253
+_startProvider()@resource://gre/modules/AddonManager.jsm:728
+startup()@resource://gre/modules/AddonManager.jsm:892
+startup()@resource://gre/modules/AddonManager.jsm:2976
+observe()@jar:file:///nix/store/4gh765kyzs7yany5hvr2q1c84klzvmj9-firefox-esr-unwrapped-60.2.2esr/lib/firefox/omni.ja!/components/addonManager.js:63
+JavaScript error: file:///nix/store/c0d051c4m718n4q8wnj3d74ns572dmqi-conkeror-1.0.4/libexec/conkeror/components/application.js, line 164: SyntaxError: missing ) after catch
+JavaScript error: file:///nix/store/c0d051c4m718n4q8wnj3d74ns572dmqi-conkeror-1.0.4/libexec/conkeror/components/command-line.js, line 21: NS_ERROR_XPC_GS_RETURNED_FAILURE: Component returned failure code: 0x80570016 (NS_ERROR_XPC_GS_RETURNED_FAILURE) [nsIJSCID.getService]
+JavaScript strict warning: resource://gre/modules/ProfileAge.jsm, line 201: ReferenceError: reference to undefined property "reset"
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+```
+
+### Steps to reproduce
+
+Add `nixpkgs.conkeror` to `environment.systemPackages` and run`conkeror`.
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.17.18, NixOS, 18.09.821.4dd9cd3f69e (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.1`
+ - channels(lev): `""`
+ - channels(root): `"nixos-18.09"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
 ---
- pkgs/development/compilers/go/1.10.nix | 10 ++--------
- pkgs/development/compilers/go/1.11.nix | 10 ++--------
- pkgs/development/compilers/go/1.9.nix  | 10 ++--------
- 3 files changed, 6 insertions(+), 24 deletions(-)
-
-diff --git a/pkgs/development/compilers/go/1.10.nix b/pkgs/development/compilers/go/1.10.nix
-index fa4b4abafdee..163577935839 100644
---- a/pkgs/development/compilers/go/1.10.nix
-+++ b/pkgs/development/compilers/go/1.10.nix
-@@ -1,8 +1,5 @@
- { stdenv, fetchFromGitHub, tzdata, iana-etc, go_bootstrap, runCommand, writeScriptBin
--, perl, which, pkgconfig, patch, procps
--, pcre, cacert, llvm
--, Security, Foundation
--, makeWrapper, git, subversion, mercurial, bazaar }:
-+, perl, which, pkgconfig, patch, procps, pcre, cacert, llvm, Security, Foundation }:
- 
- let
- 
-@@ -37,7 +34,7 @@ stdenv.mkDerivation rec {
-   GOCACHE = "off";
- 
-   # perl is used for testing go vet
--  nativeBuildInputs = [ perl which pkgconfig patch makeWrapper procps ];
-+  nativeBuildInputs = [ perl which pkgconfig patch procps ];
-   buildInputs = [ cacert pcre ]
-     ++ optionals stdenv.isLinux [ stdenv.cc.libc.out ]
-     ++ optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
-@@ -165,9 +162,6 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     cp -r . $GOROOT
-     ( cd $GOROOT/src && ./all.bash )
--
--    # (https://github.com/golang/go/wiki/GoGetTools)
--    wrapProgram $out/share/go/bin/go --prefix PATH ":" "${stdenv.lib.makeBinPath [ git subversion mercurial bazaar ]}"
-   '';
- 
-   preFixup = ''
-diff --git a/pkgs/development/compilers/go/1.11.nix b/pkgs/development/compilers/go/1.11.nix
-index 56d363f1015f..f58e0801030e 100644
---- a/pkgs/development/compilers/go/1.11.nix
-+++ b/pkgs/development/compilers/go/1.11.nix
-@@ -1,8 +1,5 @@
- { stdenv, fetchFromGitHub, tzdata, iana-etc, go_bootstrap, runCommand, writeScriptBin
--, perl, which, pkgconfig, patch, procps
--, pcre, cacert, llvm
--, Security, Foundation
--, makeWrapper, git, subversion, mercurial, bazaar }:
-+, perl, which, pkgconfig, patch, procps, pcre, cacert, llvm, Security, Foundation }:
- 
- let
- 
-@@ -37,7 +34,7 @@ stdenv.mkDerivation rec {
-   GOCACHE = "off";
- 
-   # perl is used for testing go vet
--  nativeBuildInputs = [ perl which pkgconfig patch makeWrapper procps ];
-+  nativeBuildInputs = [ perl which pkgconfig patch procps ];
-   buildInputs = [ cacert pcre ]
-     ++ optionals stdenv.isLinux [ stdenv.cc.libc.out ]
-     ++ optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
-@@ -171,9 +168,6 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     cp -r . $GOROOT
-     ( cd $GOROOT/src && ./all.bash )
--
--    # (https://github.com/golang/go/wiki/GoGetTools)
--    wrapProgram $out/share/go/bin/go --prefix PATH ":" "${stdenv.lib.makeBinPath [ git subversion mercurial bazaar ]}"
-   '';
- 
-   preFixup = ''
-diff --git a/pkgs/development/compilers/go/1.9.nix b/pkgs/development/compilers/go/1.9.nix
-index 48f16c3ffa5a..d6ae163813f3 100644
---- a/pkgs/development/compilers/go/1.9.nix
-+++ b/pkgs/development/compilers/go/1.9.nix
-@@ -1,8 +1,5 @@
- { stdenv, fetchFromGitHub, tzdata, iana-etc, go_bootstrap, runCommand, writeScriptBin
--, perl, which, pkgconfig, patch, procps
--, pcre, cacert, llvm
--, Security, Foundation
--, makeWrapper, git, subversion, mercurial, bazaar }:
-+, perl, which, pkgconfig, patch, procps, pcre, cacert, llvm, Security, Foundation }:
- 
- let
- 
-@@ -35,7 +32,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   # perl is used for testing go vet
--  nativeBuildInputs = [ perl which pkgconfig patch makeWrapper procps ];
-+  nativeBuildInputs = [ perl which pkgconfig patch procps ];
-   buildInputs = [ cacert pcre ]
-     ++ optionals stdenv.isLinux [ stdenv.cc.libc.out ]
-     ++ optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
-@@ -165,9 +162,6 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     cp -r . $GOROOT
-     ( cd $GOROOT/src && ./all.bash )
--
--    # (https://github.com/golang/go/wiki/GoGetTools)
--    wrapProgram $out/share/go/bin/go --prefix PATH ":" "${stdenv.lib.makeBinPath [ git subversion mercurial bazaar ]}"
-   '';
- 
-   preFixup = ''
+GitHub: https://github.com/NixOS/nixpkgs/issues/48285
