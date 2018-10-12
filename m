@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] gsignond: init at 1.0.7
-Date: Fri, 12 Oct 2018 21:55:34 +0000
-Message-ID: <43133.rc224925185@nixpkgs.nixlore.dev>
+Date: Fri, 12 Oct 2018 22:39:28 +0000
+Message-ID: <43133.rc224931824@nixpkgs.nixlore.dev>
 In-Reply-To: <43133.rc224902011@nixpkgs.nixlore.dev>
 References: <43133@nixpkgs.nixlore.dev> <43133.rc224902011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#discussion_r224925185
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#discussion_r224931824
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +  name = "${pname}-${version}";
 > +
 
-¿Qué?
+hah el español
+
+How about, which appropriate outputs for a split package?
