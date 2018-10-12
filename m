@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] buildbot: Python 3 support and other improvements
-Date: Fri, 12 Oct 2018 12:06:42 +0000
-Message-ID: <45890.merged.1539346002@nixpkgs.nixlore.dev>
-In-Reply-To: <45890@nixpkgs.nixlore.dev>
-References: <45890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sphinx-jinja: 0.2.1 -> 1.1.0, Python 3 support
+Date: Fri, 12 Oct 2018 13:18:17 +0000
+Message-ID: <45763.c429322551@nixpkgs.nixlore.dev>
+In-Reply-To: <45763@nixpkgs.nixlore.dev>
+References: <45763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45890
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45763#issuecomment-429322551
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c26d6001eda50cec98e4d92e994b5538437d4da3.
+Superseded by #45890
