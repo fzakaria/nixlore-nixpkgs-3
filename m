@@ -1,15 +1,27 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openxcom: 1.0.0.2018.01.28 -> 1.0.0.2018.10.08
-Date: Fri, 12 Oct 2018 22:03:45 +0000
-Message-ID: <48290.merged.1539381825@nixpkgs.nixlore.dev>
-In-Reply-To: <48290@nixpkgs.nixlore.dev>
-References: <48290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Add licenses
+Date: Fri, 12 Oct 2018 22:04:43 +0000
+Message-ID: <48291.rc224926694@nixpkgs.nixlore.dev>
+In-Reply-To: <48291.patch.59e9c12db3bc@nixpkgs.nixlore.dev>
+References: <48291@nixpkgs.nixlore.dev> <48291.patch.59e9c12db3bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48291#discussion_r224926694
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 340c76263d88bf47119c638164093c63d5292f8b.
+> diff --git a/pkgs/development/libraries/gtkspell/default.nix b/pkgs/development/libraries/gtkspell/default.nix
+> @@ -2,16 +2,19 @@
+> [...]
+>    nativeBuildInputs = [ pkgconfig ];
+>    buildInputs = [aspell gtk2 enchant intltool];
+>  
+> -  meta = {
+> -    platforms = stdenv.lib.platforms.unix;
+> +  meta = with stdenv.lib; {
+> +    description = "Word-processor-style highlighting and replacement of misspelled words";
+> +    hompepage = http://gtkspell.sourceforge.net;
+
+eval error because of typo: s/hompepage/homepage
