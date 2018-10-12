@@ -1,45 +1,33 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "GallagherCommaJack" <GallagherCommaJack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Collision of mimeinfo.cache
-Date: Fri, 12 Oct 2018 22:41:01 +0000
-Message-ID: <48295@nixpkgs.nixlore.dev>
+Subject: zeromq4-haskell fails tests, fails to install on 18.09
+Date: Fri, 12 Oct 2018 22:43:56 +0000
+Message-ID: <48296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48295
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48296
+X-GitHub-Login: GallagherCommaJack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-
-Whenever I try to install both `baobab` and `gnome3.file-roller` I get a collision error because both derivations contain `/share/applications/mimeinfo.cache`:
-```
-collision between `/nix/store/khvh78ia5b60ify3xl3v5i1dqq05qj7b-file-roller-3.28.1/share/applications/mimeinfo.cache' and `/nix/store/i4xhrpbsqk3hmwn8p16yf
-zvrilqn0amd-baobab-3.28.0/share/applications/mimeinfo.cache'
-```
-Do `mimeinfo.cache` files need to be in the packages?
+Tried to install ihaskell, it reliably fails to build due to zeromq4-haskell failing tests.
+I was able to install on a machine running 18.03, but on my 18.09 machine it fails.
+Output from the attempt [here](https://gist.github.com/GallagherCommaJack/0df39a26dba7331086ecc70c81baa74a)
 
 ### Steps to reproduce
+`nix-shell -p haskellPackages.zeromq4-haskell`
 
-The same problem can be reproduced by building a environment where both `baobab` and `gnome3.file-roller` are in:
-```
-nix build '(with (import <nixpkgs> {}); (buildEnv { name = "example"; paths = [ baobab gnome3.file-roller ];
- }))'
-builder for '/nix/store/c1dr7r7sy00972lxrz7qazd79wy9hh1c-koek.drv' failed with exit code 25; last 1 log lines:
-  collision between `/nix/store/khvh78ia5b60ify3xl3v5i1dqq05qj7b-file-roller-3.28.1/share/applications/mimeinfo.cache' and `/nix/store/i4xhrpbsqk3hmwn8p16yf
-zvrilqn0amd-baobab-3.28.0/share/applications/mimeinfo.cache'
-```
 ## Technical details
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.67, NixOS, 18.09.821.4dd9cd3f69e (Jellyfish)`
+
+nix-info results:
+- system: `"x86_64-linux"`
+ - host os: `Linux 4.14.74, NixOS, 18.09.809.de37b4c18c0 (Jellyfish)`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.1pre6377_954d1f4d`
- - channels(bob): `"nixos-18.09.821.4dd9cd3f69e"`
- - channels(root): `"nixos-18.09.821.4dd9cd3f69e"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
+ - version: `nix-env (Nix) 2.1.1`
+ - channels(jack): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/48295
+GitHub: https://github.com/NixOS/nixpkgs/issues/48296
