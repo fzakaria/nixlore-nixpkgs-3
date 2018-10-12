@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: update to 69.0.3497.100 (and others), ran update.sh
-Date: Fri, 12 Oct 2018 13:02:37 +0000
-Message-ID: <47492.closed.1539349357@nixpkgs.nixlore.dev>
-In-Reply-To: <47492@nixpkgs.nixlore.dev>
-References: <47492@nixpkgs.nixlore.dev>
+Subject: Re: Restarts of accountservice crashes gnome3
+Date: Fri, 12 Oct 2018 14:29:00 +0000
+Message-ID: <47475.c429345231@nixpkgs.nixlore.dev>
+In-Reply-To: <47475@nixpkgs.nixlore.dev>
+References: <47475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47492
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47475#issuecomment-429345231
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+For those looking to work around this, it should be sufficient to remove any `services.xserver.displayManager.gdm.autoLogin` config. (Untested).
