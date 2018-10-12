@@ -1,33 +1,15 @@
-From: "gesturbjarkason" <gesturbjarkason@users.noreply.github.com>
+From: "sballert" <sballert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to use avr-gcc
-Date: Fri, 12 Oct 2018 09:40:26 +0000
-Message-ID: <48205.c429267879@nixpkgs.nixlore.dev>
-In-Reply-To: <48205@nixpkgs.nixlore.dev>
-References: <48205@nixpkgs.nixlore.dev>
+Subject: Re: 404 error with `fetchFromGitLab`
+Date: Fri, 12 Oct 2018 09:48:39 +0000
+Message-ID: <48215.c429270217@nixpkgs.nixlore.dev>
+In-Reply-To: <48215@nixpkgs.nixlore.dev>
+References: <48215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48205#issuecomment-429267879
-X-GitHub-Login: gesturbjarkason
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48215#issuecomment-429270217
+X-GitHub-Login: sballert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot, by adding `-B${pkgs.avrlibc}/avr/lib` the build now succeeds!
-
-You wrapper derivation can probably be simplified to:
-```nix
-avrgcc-wrapper = pkgs.stdenv.mkDerivation rec {
-  name = "avrgcc-wrapper-${version}";
-  version = pkgs.stdenv.lib.strings.getVersion pkgs.avrgcc.name;
-  nativeBuildInputs = [ pkgs.makeWrapper ];
-  buildCommand = ''
-    mkdir -p $out/bin
-    for exe in gcc g++; do
-      makeWrapper "${pkgs.avrgcc}/bin/avr-$exe" "$out/bin/avr-$exe" --add-flags "-B${pkgs.avrlibc}/avr/lib -isystem ${pkgs.avrlibc}/avr/include"
-    done
-    ln -s ${pkgs.avrgcc}/lib $out
-  '';
-};
-```
-
-But I don't feel competent to add it to nixpkgs, so I'm leaving this issue open for now.
+The Problem is the dot in the repository name. There is already an existing issue https://gitlab.com/gitlab-org/gitlab-ce/issues/38537. I think this issue can be closed then.
