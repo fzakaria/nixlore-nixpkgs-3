@@ -1,16 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.version: change from "pre-" to "post-"
-Date: Fri, 12 Oct 2018 18:36:27 +0000
-Message-ID: <48279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.version: change from "pre-" to "post-"
+Date: Fri, 12 Oct 2018 18:36:28 +0000
+Message-ID: <48279.patch.f1097e576230@nixpkgs.nixlore.dev>
+In-Reply-To: <48279@nixpkgs.nixlore.dev>
+References: <48279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48279/commits/f1097e576230b21f800ec522daaa2ba51d690a0a
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Now that the release is out, I think the nixpkgs tree should identify
 itself as 18.09post-git instad of 18.09pre-git.
 
@@ -29,22 +30,20 @@ After:
   false
 
 (It also fixes the opposite test, lib.versionAtLeast.)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/trivial.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48279
-base-commit: 320499ca338b1bc72c219ed6870f8e7ffa023745
+diff --git a/lib/trivial.nix b/lib/trivial.nix
+index 8da2b0c1fbe8..9c7aa26e3e7c 100644
+--- a/lib/trivial.nix
++++ b/lib/trivial.nix
+@@ -103,7 +103,7 @@ rec {
+     let suffixFile = ../.version-suffix;
+     in if pathExists suffixFile
+     then lib.strings.fileContents suffixFile
+-    else "pre-git";
++    else "post-git";
+ 
+   # Attempt to get the revision nixpkgs is from
+   revisionWithDefault = default:
