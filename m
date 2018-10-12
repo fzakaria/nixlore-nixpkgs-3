@@ -1,15 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "gesturbjarkason" <gesturbjarkason@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warmux: 11.04.1 -> unstable-2017-10-20
-Date: Fri, 12 Oct 2018 18:26:14 +0000
-Message-ID: <48277.c429416973@nixpkgs.nixlore.dev>
-In-Reply-To: <48277@nixpkgs.nixlore.dev>
-References: <48277@nixpkgs.nixlore.dev>
+Subject: Re: Unable to use avr-gcc
+Date: Fri, 12 Oct 2018 18:36:23 +0000
+Message-ID: <48205.c429419972@nixpkgs.nixlore.dev>
+In-Reply-To: <48205@nixpkgs.nixlore.dev>
+References: <48205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48277#issuecomment-429416973
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48205#issuecomment-429419972
+X-GitHub-Login: gesturbjarkason
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I thought it'd be a proper clone.
+Great, thanks for the patch!
+`buildCommand` is a shorthand for running a custom command in a `stdenv`  environment, it perfectly fits your use case.
+Another nit: Why are you linking the contents of `$avrgcc/lib` and not the lib dir itself?
