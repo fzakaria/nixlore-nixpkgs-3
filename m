@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcppt: 2.5.0 -> 2.9.0
-Date: Fri, 12 Oct 2018 21:41:55 +0000
-Message-ID: <48257.c429470639@nixpkgs.nixlore.dev>
-In-Reply-To: <48257@nixpkgs.nixlore.dev>
-References: <48257@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] Add licenses
+Date: Fri, 12 Oct 2018 21:42:10 +0000
+Message-ID: <48291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48257#issuecomment-429470639
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48291
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48257&attempt_id=0c7693a8-860b-4d0a-9a8d-5aa08fd1b09b)
+###### Motivation for this change
+Another round for  https://github.com/NixOS/nixpkgs/issues/43716
 
-Attempted: fcppt
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/3sjxan4v5j8xg4h414d9swgvny35biki-fcppt-2.9.0
-shrinking /nix/store/3sjxan4v5j8xg4h414d9swgvny35biki-fcppt-2.9.0/lib/libfcppt_options.so.2.9
-shrinking /nix/store/3sjxan4v5j8xg4h414d9swgvny35biki-fcppt-2.9.0/lib/libfcppt_log.so.2.9
-shrinking /nix/store/3sjxan4v5j8xg4h414d9swgvny35biki-fcppt-2.9.0/lib/libfcppt_core.so.2.9
-shrinking /nix/store/3sjxan4v5j8xg4h414d9swgvny35biki-fcppt-2.9.0/lib/libfcppt_filesystem.so.2.9
-shrinking /nix/store/3sjxan4v5j8xg4h414d9swgvny35biki-fcppt-2.9.0/lib/libfcppt_system.so.2.9
-strip is /nix/store/428gs2z4b8f9byvghzlpbjwjb3a7jwxx-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/3sjxan4v5j8xg4h414d9swgvny35biki-fcppt-2.9.0/lib
-patching script interpreter paths in /nix/store/3sjxan4v5j8xg4h414d9swgvny35biki-fcppt-2.9.0
-checking for references to /build in /nix/store/3sjxan4v5j8xg4h414d9swgvny35biki-fcppt-2.9.0...
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48291
+base-commit: 340c76263d88bf47119c638164093c63d5292f8b
