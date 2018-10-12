@@ -1,27 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ljli" <ljli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpgtk: init at 5.7.4
-Date: Fri, 12 Oct 2018 15:03:21 +0000
-Message-ID: <48270.rc224816113@nixpkgs.nixlore.dev>
-In-Reply-To: <48270.patch.5d53675c2fa5@nixpkgs.nixlore.dev>
-References: <48270@nixpkgs.nixlore.dev> <48270.patch.5d53675c2fa5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildRustPackage: introduce --no-merge-sources
+Date: Fri, 12 Oct 2018 15:03:42 +0000
+Message-ID: <48274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48270#discussion_r224816113
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48274
+X-GitHub-Login: ljli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/wpgtk/default.nix b/pkgs/tools/X11/wpgtk/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "deviantfero";
-> +    repo = "wpgtk";
-> +    rev = "${version}";
-> +    sha256 = "0c0kmc18lbr7nk3hh44hai9z06lfsgwxnjdv02hpjwrxg40zh726";
-> +  };
-> +
-> +  pythonEnv = python3.withPackages(ps: with ps; [ pygobject3 pillow pip]);
+The update for cargo-vendor is needed to get access to the `--no-merge-sources` flag.
+The other commit just exposes the flag for the builder, with the necessary changes to make it work.
+Should close #30742.
 
-You should not use both `python` and `pythonPackages` in a single package – it can lead to issues when user overrides one but not the other.
+The core problem in my understanding is that in the rust packaging world a crate can be referenced
+by it's source, name and version. Sources are for example, the `crates.io` registry or a git repository containing a rust crate. `cargo-vendor` downloads a dependency closure for a crate to a local directory and while doing so tries to merge it into a single source. Since different sources can contain a crate with the same name and version and need not agree about what it is, this can not always work. This is the source of the `found duplicate version` error some people encounter when trying to package a crate. `--no-merge-sources` just keeps crates apart depending on the source. For backwards compatibility reasons (i think) this isn't the default in `cargo-vendor` and unless we want to fix the hashes for all rust packages using `buildRustPackage` in `nixpkgs` we probably do not want to make it the default either.
+
+I choose the names like `cargoVendorNoMergeSources` rather mechanical and am not opinionated about them.
+
+Can be used like this:
+```nix
+rustPlatform.buildRustPackage {
+  # ...
+  cargoVendorNoMergeSources = true;
+  # ...
+}
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48274
+base-commit: 7969b9ed3ce1b1792e7a59845364e2f3c2134bbb
