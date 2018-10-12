@@ -1,19 +1,17 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "sveitser" <sveitser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv: SHELL being prepended to makeFlags everytime buildPhase is called
-Date: Thu, 27 Sep 2018 16:05:56 +0000
-Message-ID: <27533.c425150084@nixpkgs.nixlore.dev>
-In-Reply-To: <27533@nixpkgs.nixlore.dev>
-References: <27533@nixpkgs.nixlore.dev>
+Subject: Re: TexLive is outdated
+Date: Fri, 12 Oct 2018 02:29:27 +0000
+Message-ID: <27086.c429183388@nixpkgs.nixlore.dev>
+In-Reply-To: <27086@nixpkgs.nixlore.dev>
+References: <27086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27533#issuecomment-425150084
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27086#issuecomment-429183388
+X-GitHub-Login: sveitser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) If I understand correctly, globally everyone here agrees that abstracting the call to `make` would be a good thing. And @Infinisil has two implementations of such an abstracted call to `make`.
+> @NickHu, @7c6f434c: this patch seems good usable [7aa1404](https://github.com/NixOS/nixpkgs/commit/7aa140488aa3e3c3557cafa1bda0ad8f3bad5aef) – can you test `repstopdf` in your use cases, to be surer?
 
-So the only thing missing would be picking one of the two, and then PR'ing it into `staging`.
-
-If there is a need of an opinion in favor of one, I'm personally in favor of the non-indirect-expansion version, because it feels “more pure”: with the indirect-expansion version, the action performed by `makePhase` depends on arguments that are not visibly passed to it. Sure, it's bash, so environment variables will always introduce side effects, but it sounds (to me) legitimate to try reducing them. :)
+The `repstopdf` created this way worked on our end. However the check for `epstopdf` being a symlink seems to fail.
