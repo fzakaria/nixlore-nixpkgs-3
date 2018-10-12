@@ -1,71 +1,95 @@
 From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dnscrypt-proxy2: 2.0.15 -> 2.0.17
-Date: Fri, 12 Oct 2018 21:41:12 +0000
-Message-ID: <48289.patch.7606c28e8dad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/dnscrypt-proxy2: init
+Date: Fri, 12 Oct 2018 21:41:13 +0000
+Message-ID: <48289.patch.1864f6b30031@nixpkgs.nixlore.dev>
 In-Reply-To: <48289@nixpkgs.nixlore.dev>
 References: <48289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48289/commits/7606c28e8dadf2093f16fd7e2f3b751e0ed8dde2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48289/commits/1864f6b30031a277a1843c8b1873881f2123a7e5
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/dnscrypt-proxy/2.x/default.nix | 21 +++++++------------
- pkgs/top-level/all-packages.nix               |  4 +---
- 2 files changed, 9 insertions(+), 16 deletions(-)
+ nixos/modules/module-list.nix                 |  1 +
+ .../services/networking/dnscrypt-proxy2.nix   | 57 +++++++++++++++++++
+ 2 files changed, 58 insertions(+)
+ create mode 100644 nixos/modules/services/networking/dnscrypt-proxy2.nix
 
-diff --git a/pkgs/tools/networking/dnscrypt-proxy/2.x/default.nix b/pkgs/tools/networking/dnscrypt-proxy/2.x/default.nix
-index cdf9c778838f..57873e8f97c8 100644
---- a/pkgs/tools/networking/dnscrypt-proxy/2.x/default.nix
-+++ b/pkgs/tools/networking/dnscrypt-proxy/2.x/default.nix
-@@ -1,24 +1,19 @@
--{ stdenv, buildGoPackage, fetchFromGitHub }:
-+{ stdenv, buildGoPackage, fetchzip }:
- 
- buildGoPackage rec {
--  name = "dnscrypt-proxy2-${version}";
--  version = "2.0.15";
-+  name = "dnscrypt-proxy-${version}";
-+  version = "2.0.17";
- 
-   goPackagePath = "github.com/jedisct1/dnscrypt-proxy";
- 
--  src = fetchFromGitHub {
--    owner = "jedisct1";
--    repo = "dnscrypt-proxy";
--    rev = "${version}";
--    sha256 = "0iwvndk1h550zmwhwablb0smv9n2l51hqbmzj354mcgi6frnx819";
-+  src = fetchzip {
-+    url = "https://${goPackagePath}/archive/${version}.tar.gz";
-+    sha256 = "12mg1jbla2hyq44wq9009sqb0mzwq16wi8shafabwk0zf9s2944d";
-   };
- 
-   meta = with stdenv.lib; {
--    description = "A tool that provides secure DNS resolution";
--
-+    description = "DNS over HTTPS and DNSCrypt proxy";
-     license = licenses.isc;
--    homepage = https://dnscrypt.info/;
--    maintainers = with maintainers; [ waynr ];
--    platforms = with platforms; unix;
-+    maintainers = with maintainers; [ waynr yegortimoshenko ];
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0cc5fb80c254..39cab0ae873b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2168,9 +2168,7 @@ with pkgs;
- 
-   dnscrypt-proxy = callPackage ../tools/networking/dnscrypt-proxy/1.x { };
- 
--  dnscrypt-proxy2 = callPackage ../tools/networking/dnscrypt-proxy/2.x {
--    buildGoPackage = buildGo110Package;
--  };
-+  dnscrypt-proxy2 = callPackage ../tools/networking/dnscrypt-proxy/2.x { };
- 
-   dnscrypt-wrapper = callPackage ../tools/networking/dnscrypt-wrapper { };
- 
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index f55c32fa511d..fa67a2249a17 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -498,6 +498,7 @@
+   ./services/networking/dnscache.nix
+   ./services/networking/dnschain.nix
+   ./services/networking/dnscrypt-proxy.nix
++  ./services/networking/dnscrypt-proxy2.nix
+   ./services/networking/dnscrypt-wrapper.nix
+   ./services/networking/dnsdist.nix
+   ./services/networking/dnsmasq.nix
+diff --git a/nixos/modules/services/networking/dnscrypt-proxy2.nix b/nixos/modules/services/networking/dnscrypt-proxy2.nix
+new file mode 100644
+index 000000000000..d71d97c214ff
+--- /dev/null
++++ b/nixos/modules/services/networking/dnscrypt-proxy2.nix
+@@ -0,0 +1,57 @@
++{ config, lib, pkgs, ... }: with lib;
++
++let
++  cfg = config.services.dnscrypt-proxy2;
++
++  json = pkgs.writeText "dnscrypt-proxy.json" (builtins.toJSON cfg.config);
++
++  toml = pkgs.runCommand "dnscrypt-proxy.toml" {} ''
++    ${pkgs.remarshal}/bin/json2toml < ${json} > $out
++  '';
++in
++
++{
++  options.services.dnscrypt-proxy2 = {
++    enable = mkEnableOption "dnscrypt-proxy";
++
++    config = mkOption {
++      description = ''
++        Attrset that is converted and passed as TOML config file.
++        For available params, see: https://git.io/fxBne
++      '';
++      example = literalExample ''
++        {
++          sources.public-resolvers = {
++            urls = [ "https://download.dnscrypt.info/resolvers-list/v2/public-resolvers.md" ];
++            cache_file = "public-resolvers.md";
++            minisign_key = "RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3";
++            refresh_delay = 72;
++          };
++        }
++      '';
++      type = types.attrs;
++    };
++
++    package = mkOption {
++      default = pkgs.dnscrypt-proxy2;
++      description = ''
++        dnscrypt-proxy2 package to use.
++      '';
++      type = types.package;
++    };
++  };
++
++  config = mkIf cfg.enable {
++    networking.nameservers = lib.mkDefault [ "127.0.0.1" ];
++
++    systemd.services.dnscrypt-proxy2 = {
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        AmbientCapabilities = "CAP_NET_BIND_SERVICE";
++        DynamicUser = true;
++        ExecStart = "${cfg.package}/bin/dnscrypt-proxy -config ${toml}";
++      };
++    };
++  };
++}
