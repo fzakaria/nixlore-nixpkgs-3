@@ -1,10 +1,12 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nheko: mark as insecure
-Date: Fri, 12 Oct 2018 18:38:00 +0000
-Message-ID: <48280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nheko: mark as insecure
+Date: Fri, 12 Oct 2018 18:38:01 +0000
+Message-ID: <48280.patch.158dd08c1b3c@nixpkgs.nixlore.dev>
+In-Reply-To: <48280@nixpkgs.nixlore.dev>
+References: <48280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48280/commits/158dd08c1b3ced31d2749bf664f2adf933063d6a
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,26 +18,18 @@ and not fixed in the version present in nixpkgs. They don't look too bad
 judging from the trigger vectors mentioned in the changelog, but with
 the project going unmaintained one of them becoming a security
 vulnerability would likely not be noticed.
-
-Backport of https://github.com/NixOS/nixpkgs/pull/48281
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../applications/networking/instant-messengers/nheko/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48280
-base-commit: d308e698f90634446a46acc2bcd369b81565d3a6
+diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+index 6716305df8b5..55db35598931 100644
+--- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
++++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+@@ -70,5 +70,6 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ ekleog fpletz ];
+     platforms = platforms.unix;
+     license = licenses.gpl3Plus;
++    knownVulnerabilities = [ "No longer maintained" ];
+   };
+ }
