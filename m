@@ -1,18 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnome3 loses contents of "default" profile
-Date: Fri, 12 Oct 2018 07:48:02 +0000
-Message-ID: <48255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-index: 0.1.1 -> 0.1.2
+Date: Fri, 12 Oct 2018 07:50:45 +0000
+Message-ID: <48226.merged.1539330645@nixpkgs.nixlore.dev>
+In-Reply-To: <48226@nixpkgs.nixlore.dev>
+References: <48226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48255
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48226
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My NixOS system has plenty of packages installed in `/nix/var/nix/profiles/default`. This used to work fine, i.e. the GNOME3 desktop always found those applications. After the recent switch to gdm, however, I regularly log in and all those applications have disappeared from the applications menu. At that point, the only thing that appears to help is to reboot the machine. Once the machine has restarted, all applications from that profile are visible again.
-
-I use a current version of `nixos-unstable` @ 0a7e258012b.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/48255
+Merged into master as e53b1dd06a4f53e22f95638635d0fe78959c15da.
