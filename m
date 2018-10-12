@@ -1,17 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uhub: re-enable sqlite plugin / fix aarch64 build
-Date: Fri, 12 Oct 2018 13:52:56 +0000
-Message-ID: <48021.c429333152@nixpkgs.nixlore.dev>
-In-Reply-To: <48021@nixpkgs.nixlore.dev>
-References: <48021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wavebox: 3.14.10 -> 4.3.0
+Date: Fri, 12 Oct 2018 14:23:01 +0000
+Message-ID: <47701.merged.1539354181@nixpkgs.nixlore.dev>
+In-Reply-To: <47701@nixpkgs.nixlore.dev>
+References: <47701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48021#issuecomment-429333152
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47701
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@makefu I don't know, sorry, it's sent through the same mechanism as all github comments theoretically :/ maybe in your spam folder?
-
-Anyway, I think that's ready to be merged, thanks! :)
+Merged into master as 992b13bd72788860705317bf06447cc27f418754.
