@@ -1,36 +1,71 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dnscrypt-proxy2: 2.0.15 -> 2.0.17, add NixOS module
-Date: Fri, 12 Oct 2018 21:41:11 +0000
-Message-ID: <48289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dnscrypt-proxy2: 2.0.15 -> 2.0.17
+Date: Fri, 12 Oct 2018 21:41:12 +0000
+Message-ID: <48289.patch.7606c28e8dad@nixpkgs.nixlore.dev>
+In-Reply-To: <48289@nixpkgs.nixlore.dev>
+References: <48289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48289/commits/7606c28e8dadf2093f16fd7e2f3b751e0ed8dde2
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Resolves https://github.com/NixOS/nixpkgs/issues/43298.
-
-cc @joachifm @Shados
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/dnscrypt-proxy/2.x/default.nix | 21 +++++++------------
+ pkgs/top-level/all-packages.nix               |  4 +---
+ 2 files changed, 9 insertions(+), 16 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48289
-base-commit: 1bde5ec7e036501ae1e0fbd91e4e01af1dcd3a8b
+diff --git a/pkgs/tools/networking/dnscrypt-proxy/2.x/default.nix b/pkgs/tools/networking/dnscrypt-proxy/2.x/default.nix
+index cdf9c778838f..57873e8f97c8 100644
+--- a/pkgs/tools/networking/dnscrypt-proxy/2.x/default.nix
++++ b/pkgs/tools/networking/dnscrypt-proxy/2.x/default.nix
+@@ -1,24 +1,19 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub }:
++{ stdenv, buildGoPackage, fetchzip }:
+ 
+ buildGoPackage rec {
+-  name = "dnscrypt-proxy2-${version}";
+-  version = "2.0.15";
++  name = "dnscrypt-proxy-${version}";
++  version = "2.0.17";
+ 
+   goPackagePath = "github.com/jedisct1/dnscrypt-proxy";
+ 
+-  src = fetchFromGitHub {
+-    owner = "jedisct1";
+-    repo = "dnscrypt-proxy";
+-    rev = "${version}";
+-    sha256 = "0iwvndk1h550zmwhwablb0smv9n2l51hqbmzj354mcgi6frnx819";
++  src = fetchzip {
++    url = "https://${goPackagePath}/archive/${version}.tar.gz";
++    sha256 = "12mg1jbla2hyq44wq9009sqb0mzwq16wi8shafabwk0zf9s2944d";
+   };
+ 
+   meta = with stdenv.lib; {
+-    description = "A tool that provides secure DNS resolution";
+-
++    description = "DNS over HTTPS and DNSCrypt proxy";
+     license = licenses.isc;
+-    homepage = https://dnscrypt.info/;
+-    maintainers = with maintainers; [ waynr ];
+-    platforms = with platforms; unix;
++    maintainers = with maintainers; [ waynr yegortimoshenko ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0cc5fb80c254..39cab0ae873b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2168,9 +2168,7 @@ with pkgs;
+ 
+   dnscrypt-proxy = callPackage ../tools/networking/dnscrypt-proxy/1.x { };
+ 
+-  dnscrypt-proxy2 = callPackage ../tools/networking/dnscrypt-proxy/2.x {
+-    buildGoPackage = buildGo110Package;
+-  };
++  dnscrypt-proxy2 = callPackage ../tools/networking/dnscrypt-proxy/2.x { };
+ 
+   dnscrypt-wrapper = callPackage ../tools/networking/dnscrypt-wrapper { };
+ 
