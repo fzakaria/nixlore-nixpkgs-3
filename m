@@ -1,35 +1,31 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/rmilter: don't enable by default, if rspamd enabled
-Date: Fri, 12 Oct 2018 14:41:32 +0000
-Message-ID: <48272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/rmilter: don't enable by default, if rspamd enabled
+Date: Fri, 12 Oct 2018 14:41:33 +0000
+Message-ID: <48272.patch.b61dd2bcb7e0@nixpkgs.nixlore.dev>
+In-Reply-To: <48272@nixpkgs.nixlore.dev>
+References: <48272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48272/commits/b61dd2bcb7e0c88fcc53f48f8430d352b87b3388
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-We already deprecated rmilter, but it triggered on by activation rspamd.
-Fixes #48011
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/mail/rmilter.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48272
-base-commit: 992b13bd72788860705317bf06447cc27f418754
+diff --git a/nixos/modules/services/mail/rmilter.nix b/nixos/modules/services/mail/rmilter.nix
+index 0d91b247cd34..492c64583219 100644
+--- a/nixos/modules/services/mail/rmilter.nix
++++ b/nixos/modules/services/mail/rmilter.nix
+@@ -52,7 +52,7 @@ in
+ 
+       enable = mkOption {
+         type = types.bool;
+-        default = cfg.rspamd.enable;
++        default = false;
+         description = "Whether to run the rmilter daemon.";
+       };
+ 
