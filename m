@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] gsignond: init at 1.0.7
-Date: Fri, 12 Oct 2018 20:10:07 +0000
-Message-ID: <43133.rc224902011@nixpkgs.nixlore.dev>
-In-Reply-To: <43133@nixpkgs.nixlore.dev>
-References: <43133@nixpkgs.nixlore.dev>
+Date: Fri, 12 Oct 2018 21:55:34 +0000
+Message-ID: <43133.rc224925185@nixpkgs.nixlore.dev>
+In-Reply-To: <43133.rc224902011@nixpkgs.nixlore.dev>
+References: <43133@nixpkgs.nixlore.dev> <43133.rc224902011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#discussion_r224902011
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#discussion_r224925185
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  name = "${pname}-${version}";
 > +
 
-outputs?
+¿Qué?
