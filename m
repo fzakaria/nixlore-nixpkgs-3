@@ -1,51 +1,78 @@
 From: "Matthew Pickering" <matthewtpickering@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] agdaIowaStdlib: 18734 -> 1.4.0
-Date: Fri, 12 Oct 2018 21:30:16 +0000
-Message-ID: <48288.patch.561fcf4c820c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] cedille: init at 1.0.0
+Date: Fri, 12 Oct 2018 21:30:17 +0000
+Message-ID: <48288.patch.43ae33728bac@nixpkgs.nixlore.dev>
 In-Reply-To: <48288@nixpkgs.nixlore.dev>
 References: <48288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48288/commits/561fcf4c820c6db65b0efeba675680c54f9f2e41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48288/commits/43ae33728bace6deb31042ab61efb196c1b8e2b0
 X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/agda/agda-iowa-stdlib/default.nix   | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ .../science/logic/cedille/default.nix         | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/applications/science/logic/cedille/default.nix
 
-diff --git a/pkgs/development/libraries/agda/agda-iowa-stdlib/default.nix b/pkgs/development/libraries/agda/agda-iowa-stdlib/default.nix
-index ce25521ad2e5..3ab4ed3e9623 100644
---- a/pkgs/development/libraries/agda/agda-iowa-stdlib/default.nix
-+++ b/pkgs/development/libraries/agda/agda-iowa-stdlib/default.nix
-@@ -1,13 +1,14 @@
--{ stdenv, agda, fetchsvn }:
-+{ stdenv, agda, fetchFromGitHub }:
- 
- agda.mkDerivation (self: rec {
--  version = "18734";
-+  version = "1.4.0";
-   name = "agda-iowa-stdlib-${version}";
- 
--  src = fetchsvn {
--    url = "https://svn.divms.uiowa.edu/repos/clc/projects/agda/lib";
--    rev = version;
--    sha256 = "0aqib88m5n6aqb5lmns9nl62x40yqhg6zpj0zjxibbn4s4qjw9ky";
+diff --git a/pkgs/applications/science/logic/cedille/default.nix b/pkgs/applications/science/logic/cedille/default.nix
+new file mode 100644
+index 000000000000..5b99a47bb415
+--- /dev/null
++++ b/pkgs/applications/science/logic/cedille/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, lib, fetchFromGitHub, alex, happy, Agda, agdaIowaStdlib,
++  buildPlatform, buildPackages, ghcWithPackages }:
++stdenv.mkDerivation rec {
++  version = "1.0.0";
++  name = "cedille-${version}";
 +  src = fetchFromGitHub {
 +    owner = "cedille";
-+    repo  = "ial";
++    repo = "cedille";
 +    rev = "v${version}";
-+    sha256 = "1gwxpybxwdj5ipbb3gapm7r5hfl3g6sj9kp13954pdmx8d5b0gma";
-   };
++    sha256 = "08c2vgg8i6l3ws7hd5gsj89mki36lxm7x7s8hi1qa5gllq04a832";
++  };
++  buildInputs = [ alex happy Agda (ghcWithPackages (ps: [ps.ieee])) ];
++
++  LANG = "en_US.UTF-8";
++  LOCALE_ARCHIVE =
++    lib.optionalString (buildPlatform.libc == "glibc")
++      "${buildPackages.glibcLocales}/lib/locale/locale-archive";
++
++  postPatch = ''
++    patchShebangs create-libraries.sh
++    cp -r ${agdaIowaStdlib.src} ial
++    chmod -R 755 ial
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin
++    mv cedille $out/bin/cedille
++  '';
++
++  meta = {
++    description = "An interactive theorem-prover and dependently typed programming language, based on extrinsic (aka Curry-style) type theory.";
++    homepage = https://cedille.github.io/;
++    license = stdenv.lib.licenses.mit;
++    maintainers = [ stdenv.lib.maintainers.mpickering ];
++    platforms = stdenv.lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8daf69f64f65..256e11ada728 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1091,6 +1091,10 @@ with pkgs;
  
-   sourceDirectories = [ "./." ];
-@@ -22,7 +23,5 @@ agda.mkDerivation (self: rec {
-     license = stdenv.lib.licenses.free;
-     platforms = stdenv.lib.platforms.unix;
-     maintainers = with stdenv.lib.maintainers; [ fuuzetsu ];
--
--    broken = true;
-   };
- })
+   cddl = callPackage ../development/tools/cddl { };
+ 
++  cedille = callPackage ../applications/science/logic/cedille
++                          { inherit (haskellPackages) alex happy Agda ghcWithPackages;
++                          };
++
+   cfdyndns = callPackage ../applications/networking/dyndns/cfdyndns { };
+ 
+   ckbcomp = callPackage ../tools/X11/ckbcomp { };
