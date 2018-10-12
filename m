@@ -1,25 +1,33 @@
-From: "sballert" <sballert@users.noreply.github.com>
+From: "gesturbjarkason" <gesturbjarkason@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 404 error with `fetchFromGitLab`
-Date: Fri, 12 Oct 2018 09:26:10 +0000
-Message-ID: <48215.c429263837@nixpkgs.nixlore.dev>
-In-Reply-To: <48215@nixpkgs.nixlore.dev>
-References: <48215@nixpkgs.nixlore.dev>
+Subject: Re: Unable to use avr-gcc
+Date: Fri, 12 Oct 2018 09:40:26 +0000
+Message-ID: <48205.c429267879@nixpkgs.nixlore.dev>
+In-Reply-To: <48205@nixpkgs.nixlore.dev>
+References: <48205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48215#issuecomment-429263837
-X-GitHub-Login: sballert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48205#issuecomment-429267879
+X-GitHub-Login: gesturbjarkason
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also think this is a GitLab issue. This error doesn't appear for all repositories.
+Thanks a lot, by adding `-B${pkgs.avrlibc}/avr/lib` the build now succeeds!
 
-`curl --output archive.tar.gz https://gitlab.com/api/v4/projects/gitlab-org%2Fgitlab-ce/repository/archive.tar.gz` 
+You wrapper derivation can probably be simplified to:
+```nix
+avrgcc-wrapper = pkgs.stdenv.mkDerivation rec {
+  name = "avrgcc-wrapper-${version}";
+  version = pkgs.stdenv.lib.strings.getVersion pkgs.avrgcc.name;
+  nativeBuildInputs = [ pkgs.makeWrapper ];
+  buildCommand = ''
+    mkdir -p $out/bin
+    for exe in gcc g++; do
+      makeWrapper "${pkgs.avrgcc}/bin/avr-$exe" "$out/bin/avr-$exe" --add-flags "-B${pkgs.avrlibc}/avr/lib -isystem ${pkgs.avrlibc}/avr/include"
+    done
+    ln -s ${pkgs.avrgcc}/lib $out
+  '';
+};
+```
 
-This works.
-
-`curl --output archive.tar.gz https://gitlab.com/api/v4/projects/bennya%2Fshrink-path.el/repository/archive.tar.gz`
-
-This produces the 404 error. But both repositories are public.
-
-I opened a new Issue in the GitLab Support Tracker (https://gitlab.com/gitlab-com/support-forum/issues/4015).
+But I don't feel competent to add it to nixpkgs, so I'm leaving this issue open for now.
