@@ -1,12 +1,12 @@
 From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kind: init at 2ae73f8e
-Date: Fri, 12 Oct 2018 09:22:46 +0000
-Message-ID: <47967.rc224723532@nixpkgs.nixlore.dev>
+Date: Fri, 12 Oct 2018 09:24:28 +0000
+Message-ID: <47967.rc224724044@nixpkgs.nixlore.dev>
 In-Reply-To: <47967.patch.6124447a544f@nixpkgs.nixlore.dev>
 References: <47967@nixpkgs.nixlore.dev> <47967.patch.6124447a544f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47967#discussion_r224723532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47967#discussion_r224724044
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,12 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/tools/kind/default.nix b/pkgs/development/tools/kind/default.nix
 > @@ -0,0 +1,28 @@
-> +{ stdenv, lib, buildGoPackage, fetchFromGitHub }:
+> [...]
+> +  excludedPackages = "images/base/entrypoint";
 > +
-> +with stdenv.lib;
+> +  outputs = [ "bin" "out" ];
 > +
-> +buildGoPackage rec {
-> +  name = "kind-${version}";
-> +  version = "20181003-${stdenv.lib.strings.substring 0 7 rev}";
+> +  meta = {
+> +    description = "Kubernetes IN Docker - local clusters for testing Kubernetes";
+> +    homepage = https://github.com/kubernetes-sigs/kind;
+> +    maintainers = with stdenv.lib.maintainers; [ offline ];
 
-According to the manual, the date format is `YYYY-MM-DD`.
+Could be shortened to `with maintainers...`
