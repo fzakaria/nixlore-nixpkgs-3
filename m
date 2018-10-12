@@ -1,15 +1,27 @@
 From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kind: init at 2ae73f8e
-Date: Fri, 12 Oct 2018 09:24:50 +0000
-Message-ID: <47967.r164162561@nixpkgs.nixlore.dev>
-In-Reply-To: <47967@nixpkgs.nixlore.dev>
-References: <47967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.eradicate: init at 0.2.1
+Date: Fri, 12 Oct 2018 09:27:11 +0000
+Message-ID: <47894.rc224724831@nixpkgs.nixlore.dev>
+In-Reply-To: <47894.patch.6c3f99973299@nixpkgs.nixlore.dev>
+References: <47894@nixpkgs.nixlore.dev> <47894.patch.6c3f99973299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47967#pullrequestreview-164162561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47894#discussion_r224724831
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/eradicate/default.nix b/pkgs/development/python-modules/eradicate/default.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "092zmck919bn6sl31ixrzhn88g9nvhwzmwzpq8dzgn6c8k2h3bzr";
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "eradicate removes commented-out code from Python files.";
+
+Please capitalize the first letter and remove the last `.`.
