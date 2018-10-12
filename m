@@ -1,21 +1,31 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] avrgcc: rename to avrgcc-unwrapped; add wrappers
-Date: Fri, 12 Oct 2018 19:21:05 +0000
-Message-ID: <48278.c429434065@nixpkgs.nixlore.dev>
-In-Reply-To: <48278@nixpkgs.nixlore.dev>
-References: <48278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reattach-to-user-namespace: 2.6 -> 2.7
+Date: Fri, 12 Oct 2018 19:27:34 +0000
+Message-ID: <48283.c429436136@nixpkgs.nixlore.dev>
+In-Reply-To: <48283@nixpkgs.nixlore.dev>
+References: <48283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48278#issuecomment-429434065
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48283#issuecomment-429436136
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I started out trying to do this with `cc-wrapper`, but it was proving non-trivial while the typical usage with this target is pretty trivial.
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48283&attempt_id=19a69c89-48c7-4525-90c4-d6db318f4726)
 
-We can leave this hard-to-use until someone writes a `cc-wrapper` solution if that's what people prefer.
+The following builds were skipped because they don't evaluate on x86_64-linux: reattach-to-user-namespace
 
-ETA:
+Partial log (click to expand)
+```
 
-I should expand a bit. `cc-wrapper` has things like [these asserts](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/cc-wrapper/default.nix#L65) that weren't obvious to me how to get around for this tool chain.
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
