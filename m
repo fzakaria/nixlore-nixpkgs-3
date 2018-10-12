@@ -1,29 +1,29 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: do not wrap with `go get` tools
-Date: Fri, 12 Oct 2018 22:21:44 +0000
-Message-ID: <48284.r164426912@nixpkgs.nixlore.dev>
-In-Reply-To: <48284@nixpkgs.nixlore.dev>
-References: <48284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dnscrypt-proxy2: 2.0.15 -> 2.0.17, add NixOS module
+Date: Fri, 12 Oct 2018 22:24:45 +0000
+Message-ID: <48289.rc224929841@nixpkgs.nixlore.dev>
+In-Reply-To: <48289.rc224925186@nixpkgs.nixlore.dev>
+References: <48289@nixpkgs.nixlore.dev> <48289.rc224925186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48284#pullrequestreview-164426912
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48289#discussion_r224929841
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/dnscrypt-proxy2.nix b/nixos/modules/services/networking/dnscrypt-proxy2.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +
+> +let
+> +  cfg = config.services.dnscrypt-proxy2;
+> +
+> +  json = pkgs.writeText "dnscrypt-proxy.json" (builtins.toJSON cfg.config);
+> +
+> +  toml = pkgs.runCommand "dnscrypt-proxy.toml" {} ''
+> +    ${pkgs.json-to-toml}/bin/json-to-toml < ${json} > $out
 
-Seeing the difference in the dependecy tree and the resulting decreased closure size, I definitely agree with @xeji and think it's worth this minor inconvenience :+1:
+I know about `remarshal`, but concerned about build time and closure size. One of my targets for this service is a 1GHz single-core `armv7l`.
 
-```shell
-# before
-$ nix path-info -r /nix/store/6p2nyb3kvamrjd3xkc8dym3f9l9pqfcw-go-1.10.3 | wc -l
-95
-
-# after
-$ nix path-info -r /nix/store/yijwdk569c4fj361vg8f9788i1n8mv7m-go-1.10.3 | wc -l
-12
-```
-
-Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>
+If I add more conversion types to that tool, will it perhaps be more appropriate?
