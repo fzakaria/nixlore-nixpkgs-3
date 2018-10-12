@@ -1,31 +1,17 @@
-From: "Alexander V. Nikolaev" <avn@avnik.info>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/rmilter: don't enable by default, if rspamd enabled
-Date: Fri, 12 Oct 2018 14:41:33 +0000
-Message-ID: <48272.patch.b61dd2bcb7e0@nixpkgs.nixlore.dev>
-In-Reply-To: <48272@nixpkgs.nixlore.dev>
-References: <48272@nixpkgs.nixlore.dev>
+Subject: Re: gnome3 loses contents of "default" profile
+Date: Fri, 12 Oct 2018 14:48:38 +0000
+Message-ID: <48255.c429351718@nixpkgs.nixlore.dev>
+In-Reply-To: <48255@nixpkgs.nixlore.dev>
+References: <48255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48272/commits/b61dd2bcb7e0c88fcc53f48f8430d352b87b3388
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48255#issuecomment-429351718
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/mail/rmilter.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I would say that has something to do with the way environment variables are set. I think I experience the same issue after restarting `display-manager.service`. 
 
-diff --git a/nixos/modules/services/mail/rmilter.nix b/nixos/modules/services/mail/rmilter.nix
-index 0d91b247cd34..492c64583219 100644
---- a/nixos/modules/services/mail/rmilter.nix
-+++ b/nixos/modules/services/mail/rmilter.nix
-@@ -52,7 +52,7 @@ in
- 
-       enable = mkOption {
-         type = types.bool;
--        default = cfg.rspamd.enable;
-+        default = false;
-         description = "Whether to run the rmilter daemon.";
-       };
- 
+cc @hedning, @oxij who touched that code in https://github.com/NixOS/nixpkgs/pull/45784
