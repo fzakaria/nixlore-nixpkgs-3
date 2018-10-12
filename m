@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suggestion: Waffle.io for project kanban?
-Date: Fri, 12 Oct 2018 16:11:14 +0000
-Message-ID: <48254.c429378672@nixpkgs.nixlore.dev>
-In-Reply-To: <48254@nixpkgs.nixlore.dev>
-References: <48254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox, nss: enable SSLKEYLOGFILE option
+Date: Fri, 12 Oct 2018 16:27:18 +0000
+Message-ID: <48204.c429383418@nixpkgs.nixlore.dev>
+In-Reply-To: <48204@nixpkgs.nixlore.dev>
+References: <48204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48254#issuecomment-429378672
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48204#issuecomment-429383418
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know if they changed their implementation, but they used to track the issue's status using labels and on GitHub only collaborators can add/change labels on issues, so only the NixOS/nixpkgs maintainers with access to the repository will benefit from this.
+@Mic92 I agree, but the fact that other attacks are possible shouldn't stop us from minimizing the attack surface. This basically adds an easily accessible backdoor to NSS, which I don't think is a necessary feature since there are good alternatives for debugging TLS connections.
