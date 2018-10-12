@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcouchbase: 2.9.4 -> 2.9.5
-Date: Fri, 12 Oct 2018 20:49:21 +0000
-Message-ID: <47772.merged.1539377361@nixpkgs.nixlore.dev>
-In-Reply-To: <47772@nixpkgs.nixlore.dev>
-References: <47772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update macOS frameworks to 10.12
+Date: Fri, 12 Oct 2018 20:49:23 +0000
+Message-ID: <47678.c429458015@nixpkgs.nixlore.dev>
+In-Reply-To: <47678@nixpkgs.nixlore.dev>
+References: <47678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47772
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47678#issuecomment-429458015
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e85226ee890881595ddb4d2403698a8d7a0f9b4.
+This shouldn't go to staging before we run a wip jobset, I want to have an idea of the impact before polluting staging with potentially problematic changes.
