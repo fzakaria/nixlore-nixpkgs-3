@@ -1,20 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hasktags: remove dontCheck
-Date: Fri, 12 Oct 2018 12:57:32 +0000
-Message-ID: <47111.c429316352@nixpkgs.nixlore.dev>
-In-Reply-To: <47111@nixpkgs.nixlore.dev>
-References: <47111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: update to 69.0.3497.100 (and others), ran update.sh
+Date: Fri, 12 Oct 2018 13:02:37 +0000
+Message-ID: <47492.c429317832@nixpkgs.nixlore.dev>
+In-Reply-To: <47492@nixpkgs.nixlore.dev>
+References: <47492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47111#issuecomment-429316352
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47492#issuecomment-429317832
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will build fine with current haskell-updates, for reference, assuming your upstream is named upstream, this is how to update this branch:
-```bash
-git fetch upstream
-git reset --hard upstream/haskell-updates
-git cherry-pick 231a2b3eba214d037538e2eccd367f3cc1fbfe47
-```
+updated
+https://github.com/NixOS/nixpkgs/commit/ce6db5e36e1d01576d042b219b5208508696dab3
+https://github.com/NixOS/nixpkgs/commit/b72998bbfc9f0540798d614cbd87d1e09f1d1243
