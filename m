@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: do not wrap with `go get` tools
-Date: Fri, 12 Oct 2018 20:21:25 +0000
-Message-ID: <48284.c429451161@nixpkgs.nixlore.dev>
-In-Reply-To: <48284@nixpkgs.nixlore.dev>
-References: <48284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qemu: enable smartcard support
+Date: Fri, 12 Oct 2018 20:22:23 +0000
+Message-ID: <48282.c429451402@nixpkgs.nixlore.dev>
+In-Reply-To: <48282@nixpkgs.nixlore.dev>
+References: <48282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48284#issuecomment-429451161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48282#issuecomment-429451402
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48284&attempt_id=501df712-21d1-4531-a9f5-483b168d900c)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48282&attempt_id=67101c3c-d30f-46e1-9755-ba4c97a897ca)
 
-Attempted: go
+Attempted: libcacard, qemu, spice
 
 Partial log (click to expand)
 ```
-
-ALL TESTS PASSED
----
-Installed Go for darwin/amd64 in /nix/store/05pbhfmh6xpy4mgr5qsxr3w98j5n0j02-go-1.11/share/go
-Installed commands in /nix/store/05pbhfmh6xpy4mgr5qsxr3w98j5n0j02-go-1.11/share/go/bin
-post-installation fixup
-strip is /nix/store/9xjkb4xz0b5lmizij9ppxy7lkxdxhx6b-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/05pbhfmh6xpy4mgr5qsxr3w98j5n0j02-go-1.11/bin
-patching script interpreter paths in /nix/store/05pbhfmh6xpy4mgr5qsxr3w98j5n0j02-go-1.11
-/nix/store/05pbhfmh6xpy4mgr5qsxr3w98j5n0j02-go-1.11
+  CC      mips64el-softmmu/hw/9pfs/virtio-9p-device.o
+  CC      mips64el-softmmu/hw/block/virtio-blk.o
+  CC      mips64el-softmmu/hw/block/vhost-user-blk.o
+  CC      mips64el-softmmu/hw/block/dataplane/virtio-blk.o
+  CC      mips64el-softmmu/hw/char/virtio-serial-bus.o
+  CC      mips64el-softmmu/hw/core/generic-loader.o
+  CC      mips64el-softmmu/hw/core/null-machine.o
+  CC      mips64el-softmmu/hw/display/vga.o
+building of '/nix/store/ivvyrwikjv234h9c8hwaxg7i1k8irx5y-qemu-3.0.0.drv' timed out after 3600 seconds
+error: build of '/nix/store/ivvyrwikjv234h9c8hwaxg7i1k8irx5y-qemu-3.0.0.drv' failed
 ```
