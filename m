@@ -1,34 +1,38 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] reattach-to-user-namespace: 2.6 -> 2.7
-Date: Fri, 12 Oct 2018 19:15:01 +0000
-Message-ID: <48283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reattach-to-user-namespace: 2.6 -> 2.7
+Date: Fri, 12 Oct 2018 19:15:02 +0000
+Message-ID: <48283.patch.42088e08b39c@nixpkgs.nixlore.dev>
+In-Reply-To: <48283@nixpkgs.nixlore.dev>
+References: <48283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48283/commits/42088e08b39cfc40b23fd7bb427fd3cf7521c2d8
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Adds macOS Mojave (10.14) support.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../darwin/reattach-to-user-namespace/default.nix           | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48283
-base-commit: e2d857a33240fc21635b376e5bddda3bd58b2396
+diff --git a/pkgs/os-specific/darwin/reattach-to-user-namespace/default.nix b/pkgs/os-specific/darwin/reattach-to-user-namespace/default.nix
+index b14008e11f10..631c59523e2a 100644
+--- a/pkgs/os-specific/darwin/reattach-to-user-namespace/default.nix
++++ b/pkgs/os-specific/darwin/reattach-to-user-namespace/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "reattach-to-user-namespace-${version}";
+-  version = "2.6";
++  version = "2.7";
+ 
+   src = fetchurl {
+-    url = "https://github.com/ChrisJohnsen/tmux-MacOSX-pasteboard/archive/v2.6.tar.gz";
+-    sha256 = "1d8ynzkdlxyyky9f88f7z50g9lwdydkpb2n7gkw3jgl2ac569xc0";
++    url = "https://github.com/ChrisJohnsen/tmux-MacOSX-pasteboard/archive/v${version}.tar.gz";
++    sha256 = "00mjyj8yicrpnlm46rlbkvxgl5381l8xawh7rmjk10p3zrm56jbv";
+   };
+ 
+   buildFlags = "ARCHES=x86_64";
