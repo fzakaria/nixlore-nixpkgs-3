@@ -1,42 +1,46 @@
-From: "lufia" <lufia@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix command shouldn't print escape sequence if $TERM is set to dumb
-Date: Fri, 12 Oct 2018 01:50:03 +0000
-Message-ID: <48250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/types: enhances separatedString's description.
+Date: Fri, 12 Oct 2018 01:53:29 +0000
+Message-ID: <48251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48250
-X-GitHub-Login: lufia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48251
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+The previous description "string" is misleading in the full options
+manual pages; they are actually concatenated strings, with a specific
+character.
 
-Typically, if *TERM* environment variable is set to **dumb**, then some commands should not print escape sequence such as `ESC[31m`, `ESC[0m`.
-`nix search` prints escape sequence even if set `TERM=dumb`.
+The string `""` has been documented to stay coherent with the previously
+deprecated "types.string".
 
-### Steps to reproduce
 
-```console
-$ export TERM=dumb
-$ nix search ansible
-* ESC[0;1mnixpkgs.ESC[31;1mansibleESC[0;1mESC[0m (ESC[0;2mpython2.7-ESC[31;1mansibleESC[0;2mESC[0m)
-  A simple automation tool
+###### Motivation for this change
 
-* ESC[0;1mnixpkgs.ESC[31;1mansibleESC[0;1m-lintESC[0m (ESC[0;2mpython2.7-
-ESC[31;1mansibleESC[0;2m-lintESC[0m)
-  Best practices checker for ESC[31;1mAnsibleESC[0m
-```
+This is for [nixos-homepage/pull/246](https://github.com/NixOS/nixos-homepage/pull/246), where @ryantm [was curious about listing the type descriptions on the options page](https://logs.nix.samueldr.com/nixos/2018-10-11#1638655;). The particular type desired had to be fixed to be more useful (I think).
 
-## Technical details
+To be useful for nixos-homepage, it would need to be backported to 18.09.
 
- - system: `"x86_64-darwin"`
- - host os: `Darwin 18.0.0, macOS 10.14`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.1.3`
- - channels(kadota): `"nixpkgs-19.03pre154968.20249caf14e"`
- - nixpkgs: `/Users/kadota/.nix-defexpr/channels/nixpkgs`
+
+###### Things done
+
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+   - ⬜ macOS
+   - ⬜ other Linux distributions
+- ⬜ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- ⬜ Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- ⬜ Tested execution of all binary files (usually in `./result/bin/`)
+- ⬜ Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+- ✔️ Built the docs
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/48250
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48251
+base-commit: ce5da3b1e9659f38482fcac6fa2018ab2e06590b
