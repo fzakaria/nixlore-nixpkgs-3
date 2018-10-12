@@ -1,17 +1,22 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/znc: More flexible module, cleanups
-Date: Fri, 12 Oct 2018 17:42:04 +0000
-Message-ID: <45470.r164343160@nixpkgs.nixlore.dev>
+Date: Fri, 12 Oct 2018 19:04:54 +0000
+Message-ID: <45470.rc224887005@nixpkgs.nixlore.dev>
 In-Reply-To: <45470@nixpkgs.nixlore.dev>
 References: <45470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45470#pullrequestreview-164343160
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45470#discussion_r224887005
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/doc/manual/release-notes/rl-1809.xml b/nixos/doc/manual/release-notes/rl-1809.xml
+> @@ -200,6 +200,14 @@ $ nix-instantiate -E '(import &lt;nixpkgsunstable&gt; {}).gitFull'
+>        from your config without any issues.
+>      </para>
+>     </listitem>
+> +   <listitem>
 
-Reviewed-by: dhess <dhess@users.noreply.github.com>
+Don't forget to move this to 19.03
