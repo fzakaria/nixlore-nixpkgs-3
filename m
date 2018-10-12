@@ -1,15 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uhub: re-enable sqlite plugin / fix aarch64 build
-Date: Fri, 12 Oct 2018 19:50:46 +0000
-Message-ID: <48021.c429443264@nixpkgs.nixlore.dev>
-In-Reply-To: <48021@nixpkgs.nixlore.dev>
-References: <48021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: 2.3.3 -> 2.3.4
+Date: Fri, 12 Oct 2018 20:43:16 +0000
+Message-ID: <47705.merged.1539376996@nixpkgs.nixlore.dev>
+In-Reply-To: <47705@nixpkgs.nixlore.dev>
+References: <47705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48021#issuecomment-429443264
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47705
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah you mean *these* mails :D yes, i get them but i was busy doing daily work
+Merged into master as 541e5b890004a17e3c868cc2b202934d229407d0.
