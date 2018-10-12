@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nheko: mark as insecure
-Date: Fri, 12 Oct 2018 18:55:22 +0000
-Message-ID: <48281.c429425820@nixpkgs.nixlore.dev>
-In-Reply-To: <48281@nixpkgs.nixlore.dev>
-References: <48281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] avrgcc: rename to avrgcc-unwrapped; add wrappers
+Date: Fri, 12 Oct 2018 18:55:41 +0000
+Message-ID: <48278.c429425918@nixpkgs.nixlore.dev>
+In-Reply-To: <48278@nixpkgs.nixlore.dev>
+References: <48278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48281#issuecomment-429425820
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48278#issuecomment-429425918
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48281&attempt_id=85110238-e08c-46e6-a12f-b3e95352a16d)
-
-The following builds were skipped because they don't evaluate on x86_64-linux: nheko
-
-Partial log (click to expand)
+:-1: from me on this. We want everyone to use the cc-wrapper for cross compilation. It should be possible to do something like:
 ```
-~/.config/nixpkgs/config.nix, like so:
-
-     {
-       permittedInsecurePackages = [
-         "nheko-0.6.2"
-       ];
-     }
-
-
-
+nix-build '<nixpkgs>' -A hello --arg crossSystem '{ config = "avr"; }'
 ```
+That way we can cross compile the entire Nixpkgs.
