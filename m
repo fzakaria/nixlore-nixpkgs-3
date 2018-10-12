@@ -1,19 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] now-cli: init at 11.4.6
-Date: Fri, 12 Oct 2018 12:04:21 +0000
-Message-ID: <48193.r164211825@nixpkgs.nixlore.dev>
-In-Reply-To: <48193@nixpkgs.nixlore.dev>
-References: <48193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envdir: init at 1.0.0
+Date: Fri, 12 Oct 2018 12:09:18 +0000
+Message-ID: <48097.merged.1539346158@nixpkgs.nixlore.dev>
+In-Reply-To: <48097@nixpkgs.nixlore.dev>
+References: <48097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48193#pullrequestreview-164211825
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48097
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-One thing left to do for the future is to add macOS support too. This is looking good as it is now. when you squash the last commit I'll merge this.
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+Merged into master as c4afb45af52ab976e2ee18fb1cf06531e0fd35e1.
