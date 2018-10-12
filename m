@@ -1,26 +1,17 @@
 From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] guacamole: init at 0.9.14
-Date: Fri, 12 Oct 2018 11:41:33 +0000
-Message-ID: <48140.rc224756414@nixpkgs.nixlore.dev>
-In-Reply-To: <48140.rc224704193@nixpkgs.nixlore.dev>
-References: <48140@nixpkgs.nixlore.dev> <48140.rc224704193@nixpkgs.nixlore.dev>
+Date: Fri, 12 Oct 2018 11:59:18 +0000
+Message-ID: <48140.c429301931@nixpkgs.nixlore.dev>
+In-Reply-To: <48140@nixpkgs.nixlore.dev>
+References: <48140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48140#discussion_r224756414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48140#issuecomment-429301931
 X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/guacamole.nix b/nixos/modules/services/web-apps/guacamole.nix
-> @@ -0,0 +1,138 @@
-> +{ config, pkgs, lib, ... }:
-> +
-> +with lib;
-> +
-> +let
-> +  cfg = config.services.guacamole;
-> +  uid = 54201;
-> +  gid = 54201;
+@Shados : yes, indeed, \# 1 is what I labelled "structured config". That was a quick first pass to allow incrementally building this (there is quite a lot of settings in the doc), leaving `propertiesExtraText` and an eventual/similar per `connection` entry for the user mapping for yet unsupported settings.
 
-Indeed, should do.
+\# 2: Nice idea for the passwords. I was wondering how to do just that without leaking into the store. And what nice is that we get the path itself as a easily grep-able / sed-able unique key to leave in the to-be-processed file.
