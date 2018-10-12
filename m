@@ -1,17 +1,25 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "sballert" <sballert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minikube: bump version 0.29.0 -> 0.30.0
-Date: Fri, 12 Oct 2018 08:54:54 +0000
-Message-ID: <48256.c429254808@nixpkgs.nixlore.dev>
-In-Reply-To: <48256@nixpkgs.nixlore.dev>
-References: <48256@nixpkgs.nixlore.dev>
+Subject: Re: 404 error with `fetchFromGitLab`
+Date: Fri, 12 Oct 2018 09:26:10 +0000
+Message-ID: <48215.c429263837@nixpkgs.nixlore.dev>
+In-Reply-To: <48215@nixpkgs.nixlore.dev>
+References: <48215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48256#issuecomment-429254808
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48215#issuecomment-429263837
+X-GitHub-Login: sballert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@periklis Nope, already done. Thanks though :)
+I also think this is a GitLab issue. This error doesn't appear for all repositories.
 
-https://github.com/NixOS/nixpkgs/commit/c0c867ddb739079d422a2e07a374f43fc8dcb1a4
+`curl --output archive.tar.gz https://gitlab.com/api/v4/projects/gitlab-org%2Fgitlab-ce/repository/archive.tar.gz` 
+
+This works.
+
+`curl --output archive.tar.gz https://gitlab.com/api/v4/projects/bennya%2Fshrink-path.el/repository/archive.tar.gz`
+
+This produces the 404 error. But both repositories are public.
+
+I opened a new Issue in the GitLab Support Tracker (https://gitlab.com/gitlab-com/support-forum/issues/4015).
