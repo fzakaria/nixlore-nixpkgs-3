@@ -1,78 +1,69 @@
 From: "Matthew Pickering" <matthewtpickering@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cedille: init at 1.0.0
-Date: Fri, 12 Oct 2018 21:30:17 +0000
-Message-ID: <48288.patch.43ae33728bac@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] emacsPackages.cedille: init at 1.0.0
+Date: Fri, 12 Oct 2018 21:30:18 +0000
+Message-ID: <48288.patch.9e348b4613c7@nixpkgs.nixlore.dev>
 In-Reply-To: <48288@nixpkgs.nixlore.dev>
 References: <48288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48288/commits/43ae33728bace6deb31042ab61efb196c1b8e2b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48288/commits/9e348b4613c734d114e85ec40b72119a3c5ffd4f
 X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/logic/cedille/default.nix         | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/applications/science/logic/cedille/default.nix
+ .../editors/emacs-modes/cedille/default.nix   | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/editors/emacs-modes/cedille/default.nix
 
-diff --git a/pkgs/applications/science/logic/cedille/default.nix b/pkgs/applications/science/logic/cedille/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/cedille/default.nix b/pkgs/applications/editors/emacs-modes/cedille/default.nix
 new file mode 100644
-index 000000000000..5b99a47bb415
+index 000000000000..2d1cbb75981e
 --- /dev/null
-+++ b/pkgs/applications/science/logic/cedille/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv, lib, fetchFromGitHub, alex, happy, Agda, agdaIowaStdlib,
-+  buildPlatform, buildPackages, ghcWithPackages }:
++++ b/pkgs/applications/editors/emacs-modes/cedille/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, cedille, emacs }:
++
 +stdenv.mkDerivation rec {
-+  version = "1.0.0";
-+  name = "cedille-${version}";
-+  src = fetchFromGitHub {
-+    owner = "cedille";
-+    repo = "cedille";
-+    rev = "v${version}";
-+    sha256 = "08c2vgg8i6l3ws7hd5gsj89mki36lxm7x7s8hi1qa5gllq04a832";
-+  };
-+  buildInputs = [ alex happy Agda (ghcWithPackages (ps: [ps.ieee])) ];
++  name    = "cedille-mode-${version}";
++  version = cedille.version;
 +
-+  LANG = "en_US.UTF-8";
-+  LOCALE_ARCHIVE =
-+    lib.optionalString (buildPlatform.libc == "glibc")
-+      "${buildPackages.glibcLocales}/lib/locale/locale-archive";
++  src = cedille.src;
 +
-+  postPatch = ''
-+    patchShebangs create-libraries.sh
-+    cp -r ${agdaIowaStdlib.src} ial
-+    chmod -R 755 ial
-+  '';
++  buildInputs = [ emacs ];
++
++  buildPhase = ":";
 +
 +  installPhase = ''
-+    mkdir -p $out/bin
-+    mv cedille $out/bin/cedille
++    install -d $out/share/emacs/site-lisp
++    install se-mode/*.el se-mode/*.elc $out/share/emacs/site-lisp
++    install cedille-mode/*.el cedille-mode/*.elc $out/share/emacs/site-lisp
++    install *.el *.elc $out/share/emacs/site-lisp
++    substituteInPlace $out/share/emacs/site-lisp/cedille-mode.el \
++      --replace /usr/bin/cedille ${cedille}/bin/cedille \
++
 +  '';
 +
 +  meta = {
-+    description = "An interactive theorem-prover and dependently typed programming language, based on extrinsic (aka Curry-style) type theory.";
-+    homepage = https://cedille.github.io/;
-+    license = stdenv.lib.licenses.mit;
-+    maintainers = [ stdenv.lib.maintainers.mpickering ];
-+    platforms = stdenv.lib.platforms.unix;
++    description = "Emacs major mode for Cedille";
++    homepage    = cedille.meta.homepage;
++    license     = cedille.meta.license ;
++    platforms   = cedille.meta.platforms;
++    maintainers = cedille.meta.maintainers;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8daf69f64f65..256e11ada728 100644
+index 256e11ada728..43c5dfb36f0b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1091,6 +1091,10 @@ with pkgs;
+@@ -16236,6 +16236,8 @@ with pkgs;
  
-   cddl = callPackage ../development/tools/cddl { };
+     calfw = callPackage ../applications/editors/emacs-modes/calfw { };
  
-+  cedille = callPackage ../applications/science/logic/cedille
-+                          { inherit (haskellPackages) alex happy Agda ghcWithPackages;
-+                          };
++    cedille = callPackage ../applications/editors/emacs-modes/cedille { cedille = pkgs.cedille; };
 +
-   cfdyndns = callPackage ../applications/networking/dyndns/cfdyndns { };
+     coffee = callPackage ../applications/editors/emacs-modes/coffee { };
  
-   ckbcomp = callPackage ../tools/X11/ckbcomp { };
+     colorTheme = callPackage ../applications/editors/emacs-modes/color-theme { };
