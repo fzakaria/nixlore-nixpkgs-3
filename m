@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qemu: enable smartcard support
-Date: Fri, 12 Oct 2018 21:25:24 +0000
-Message-ID: <48282.c429466949@nixpkgs.nixlore.dev>
-In-Reply-To: <48282@nixpkgs.nixlore.dev>
-References: <48282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cedille: init at v1.0.0
+Date: Fri, 12 Oct 2018 21:30:15 +0000
+Message-ID: <48288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48282#issuecomment-429466949
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48288
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48282&attempt_id=0563b3d6-8bbb-4207-934d-89ace5ee0e7c)
+###### Motivation for this change
 
-Attempted: libcacard, qemu, spice
+###### Things done
 
-Partial log (click to expand)
-```
-  CC      sparc64-softmmu/hw/vfio/spapr.o
-  CC      tricore-softmmu/memory_mapping.o
-  CC      sparc64-softmmu/hw/virtio/virtio.o
-  CC      tricore-softmmu/dump.o
-  CC      tricore-softmmu/migration/ram.o
-  CC      sparc64-softmmu/hw/virtio/virtio-balloon.o
-  CC      sparc64-softmmu/hw/virtio/virtio-crypto.o
-  CC      tricore-softmmu/accel/accel.o
-building of '/nix/store/ivvyrwikjv234h9c8hwaxg7i1k8irx5y-qemu-3.0.0.drv' timed out after 1800 seconds
-error: build of '/nix/store/ivvyrwikjv234h9c8hwaxg7i1k8irx5y-qemu-3.0.0.drv' failed
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48288
+base-commit: 1d512468aafcdc65ab96adf6a0578a23d6a79646
