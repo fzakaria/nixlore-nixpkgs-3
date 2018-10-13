@@ -1,15 +1,31 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alt-ergo: 1.30->2.2.0, ocplib-simplex: 0.3->0.4
-Date: Sat, 13 Oct 2018 15:08:16 +0000
-Message-ID: <48175.c429549398@nixpkgs.nixlore.dev>
+Date: Sat, 13 Oct 2018 15:08:24 +0000
+Message-ID: <48175.c429549406@nixpkgs.nixlore.dev>
 In-Reply-To: <48175@nixpkgs.nixlore.dev>
 References: <48175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48175#issuecomment-429549398
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48175#issuecomment-429549406
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build alt-ergo
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48175&attempt_id=15e3cac3-9c6f-4158-90e6-83850cb12bd2)
+
+The following builds were skipped because they don't evaluate on x86_64-linux: alt-ergo
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
