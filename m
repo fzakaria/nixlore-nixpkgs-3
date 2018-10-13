@@ -1,30 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gmailieer: 0.9 -> 0.10
-Date: Sat, 13 Oct 2018 19:09:25 +0000
-Message-ID: <48331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gmailieer: 0.9 -> 0.10
+Date: Sat, 13 Oct 2018 19:09:26 +0000
+Message-ID: <48331.patch.7bffaa8efa2b@nixpkgs.nixlore.dev>
+In-Reply-To: <48331@nixpkgs.nixlore.dev>
+References: <48331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48331/commits/7bffaa8efa2b2b191ec8595dbb7fe409f943459e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gauteh/gmailieer/compare/v0.9...v0.10
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/gmailieer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48331
-base-commit: ea6fc49f0f02300742708ad1a202d8c0745507f9
+diff --git a/pkgs/applications/networking/gmailieer/default.nix b/pkgs/applications/networking/gmailieer/default.nix
+index 6d134708a5eb..fdd8e004c8b2 100644
+--- a/pkgs/applications/networking/gmailieer/default.nix
++++ b/pkgs/applications/networking/gmailieer/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "gmailieer-${version}";
+-  version = "0.9";
++  version = "0.10";
+ 
+   src = fetchFromGitHub {
+     owner = "gauteh";
+     repo = "gmailieer";
+     rev = "v${version}";
+-    sha256 = "1ixs5hip37hzcxwi2gsxp34r914f1wrl4r3swxqmzln3a15kngsk";
++    sha256 = "0qv74marzdv99xc2jbzzcwx3b2hm6byjl734h9x42g4mcg5pq9yf";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
