@@ -1,15 +1,31 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-tor-exporter: init at 0.3
-Date: Sat, 13 Oct 2018 14:59:34 +0000
-Message-ID: <48307.c429548715@nixpkgs.nixlore.dev>
-In-Reply-To: <48307@nixpkgs.nixlore.dev>
-References: <48307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: add SSL_CERT_FILE
+Date: Sat, 13 Oct 2018 15:04:56 +0000
+Message-ID: <48317.c429549142@nixpkgs.nixlore.dev>
+In-Reply-To: <48317@nixpkgs.nixlore.dev>
+References: <48317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48307#issuecomment-429548715
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48317#issuecomment-429549142
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks and welcome! ;)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48317&attempt_id=4faf65f8-cee8-48c8-a277-395b27a081a4)
+
+Attempted: gnutls
+
+Partial log (click to expand)
+```
+gzipping man pages under /nix/store/9xy64blm2fyfgzp64kr5fp1c2sgbjbx4-gnutls-3.6.2-man/share/man/
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/9xy64blm2fyfgzp64kr5fp1c2sgbjbx4-gnutls-3.6.2-man
+checking for references to /build in /nix/store/9xy64blm2fyfgzp64kr5fp1c2sgbjbx4-gnutls-3.6.2-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/cij67z7g5w1qisp0jyq19l2xlzqyr1x7-gnutls-3.6.2-devdoc
+gzipping man pages under /nix/store/cij67z7g5w1qisp0jyq19l2xlzqyr1x7-gnutls-3.6.2-devdoc/share/man/
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/cij67z7g5w1qisp0jyq19l2xlzqyr1x7-gnutls-3.6.2-devdoc
+checking for references to /build in /nix/store/cij67z7g5w1qisp0jyq19l2xlzqyr1x7-gnutls-3.6.2-devdoc...
+/nix/store/a6n182qk9vnifknhjz2crbv9r02w8j8v-gnutls-3.6.2-bin
+```
