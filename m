@@ -1,25 +1,30 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: add SSL_CERT_FILE
-Date: Sat, 13 Oct 2018 19:03:29 +0000
-Message-ID: <48317.rc224969165@nixpkgs.nixlore.dev>
-In-Reply-To: <48317.rc224960246@nixpkgs.nixlore.dev>
-References: <48317@nixpkgs.nixlore.dev> <48317.rc224960246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gmailieer: 0.9 -> 0.10
+Date: Sat, 13 Oct 2018 19:09:25 +0000
+Message-ID: <48331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48317#discussion_r224969165
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48331
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gnutls/generic.nix b/pkgs/development/libraries/gnutls/generic.nix
-> @@ -30,7 +30,7 @@ stdenv.mkDerivation {
->  
->    preConfigure = "patchShebangs .";
->    configureFlags =
-> -    lib.optional stdenv.isLinux "--with-default-trust-store-file=/etc/ssl/certs/ca-certificates.crt"
-> +    lib.optional stdenv.isLinux "--with-default-trust-store-file=${cacert}/etc/ssl/certs/ca-bundle.crt"
+https://github.com/gauteh/gmailieer/compare/v0.9...v0.10
 
-I don't feel comfortable with this solution. Yes, it's guaranteed to work on any system. But it kills any flexibility to add custom certs and makes GnuTLS unusable in environments that require them (unless you want to override `cacert`).
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Unless we want to patch GnuTLS, I would suggest to leave it as is and document that GnuTLS  expects the certs in `/etc/ssl/certs/ca-certificates-crt`, so on non-NixOS systems the user should copy or symlink the cert bundle there. Of course that requires root access...
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48331
+base-commit: ea6fc49f0f02300742708ad1a202d8c0745507f9
