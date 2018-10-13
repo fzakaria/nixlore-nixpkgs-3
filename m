@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatbuffers: 1.8.0 -> 1.9.0
-Date: Fri, 12 Oct 2018 14:38:21 +0000
-Message-ID: <38731.closed.1539355101@nixpkgs.nixlore.dev>
-In-Reply-To: <38731@nixpkgs.nixlore.dev>
-References: <38731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plex: use buildFHSUserEnv
+Date: Sat, 13 Oct 2018 00:43:05 +0000
+Message-ID: <38767.c429497056@nixpkgs.nixlore.dev>
+In-Reply-To: <38767@nixpkgs.nixlore.dev>
+References: <38767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38731
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/38767#issuecomment-429497056
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I think it was probably a rebase gone bad at some point. :+1:
