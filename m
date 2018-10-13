@@ -1,48 +1,31 @@
 From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vulkan-loader: lock rev, update sha256 after bump
-Date: Sat, 13 Oct 2018 18:00:52 +0000
-Message-ID: <48329.patch.4d9366805219@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vulkan-headers: lock rev
+Date: Sat, 13 Oct 2018 18:00:53 +0000
+Message-ID: <48329.patch.d21881ca5af8@nixpkgs.nixlore.dev>
 In-Reply-To: <48329@nixpkgs.nixlore.dev>
 References: <48329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48329/commits/4d9366805219775e98d1b1da7587d56986168195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48329/commits/d21881ca5af8769c1694fb93262f92cd181fa241
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See: https://git.io/fxRIA
 ---
- .../libraries/vulkan-loader/default.nix            | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/vulkan-headers/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
-index ad110817fea1..6f720857f7cf 100644
---- a/pkgs/development/libraries/vulkan-loader/default.nix
-+++ b/pkgs/development/libraries/vulkan-loader/default.nix
-@@ -1,6 +1,10 @@
--{ stdenv, fetchFromGitHub, cmake, python3, vulkan-headers, pkgconfig,
--  xlibsWrapper, libxcb, libXrandr, libXext, wayland, libGL_driver }:
--let version = "1.1.85"; in
-+{ stdenv, fetchFromGitHub, cmake, python3, vulkan-headers, pkgconfig
-+, xlibsWrapper, libxcb, libXrandr, libXext, wayland, libGL_driver }:
-+
-+let
-+  version = "1.1.85";
-+in
-+
- assert version == vulkan-headers.version;
- stdenv.mkDerivation rec {
-   name = "vulkan-loader-${version}";
-@@ -9,8 +13,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/vulkan-headers/default.nix b/pkgs/development/libraries/vulkan-headers/default.nix
+index dd3f14f91928..c93ba1b12909 100644
+--- a/pkgs/development/libraries/vulkan-headers/default.nix
++++ b/pkgs/development/libraries/vulkan-headers/default.nix
+@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
    src = fetchFromGitHub {
      owner = "KhronosGroup";
-     repo = "Vulkan-Loader";
+     repo = "Vulkan-Headers";
 -    rev = "sdk-${version}";
--    sha256 = "16i4s1adfh822ahj3ywp279lv6szwd2sn2q5pmvpg2kk6mbh410d";
-+    rev = "b02f64293680c484e1d7ff6ecb88f89277c0dc8c";
-+    sha256 = "1n4vjyxlmi2ygx34srwbvalc5gz95gcsrmdw0k10353xja755gmj";
++    rev = "2fd5a24ec4a6df303b2155b3f85b6b8c1d56f6c0";
+     sha256 = "0cj4bd396qddh3nxvr7grnpfz89g3sbvm21cx4k3ga52sp1rslpb";
    };
  
-   nativeBuildInputs = [ pkgconfig ];
