@@ -1,57 +1,35 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: autoPatchelfHook skips position-independent executables
-Date: Sat, 13 Oct 2018 18:17:58 +0000
-Message-ID: <48330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl: warn on rev archives, resolves #32999
+Date: Sat, 13 Oct 2018 18:18:38 +0000
+Message-ID: <48325.rc224967857@nixpkgs.nixlore.dev>
+In-Reply-To: <48325.rc224965332@nixpkgs.nixlore.dev>
+References: <48325@nixpkgs.nixlore.dev> <48325.rc224965332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48330
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48325#discussion_r224967857
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
+> @@ -128,6 +127,11 @@ set -o noglob
+>  
+>  success=
+>  for url in $urls; do
+> +    if [[ -z "$postFetch" ]] &&
+> +       [[ "$url" == https://github.com/*/archive/* ||
+> +          "$url" == https://gitlab.com/*/-/archive/* ]]; then
+> +        echo "warning: rev archives should use fetchzip instead"
 
-`autoPatchelfHook` determines which executables it should patch via:
+It isn't generic to /archive/* though, so we can't give that generic advice: not all URLs with `/archive/` will offer a .zip. The message right now is also too generic: I don't what a rev archive is without looking at the source code of where the error came from. Since we do only warn on specific cases, we should offer specific feedback.
 
-```sh
-isExecutable() {
-    readelf -h "$1" 2> /dev/null | grep -q '^ *Type: *EXEC\>'
-}
-```
+I would make the error message:
 
-However, PIEs have a type of `DYN`, as in:
+> warning: Archives from GitHub revisions should use fetchFromGitHub.
 
-```
-$ readelf -h result/build-tools/28.0.3/zipalign
-ELF Header:
-  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
-  Class:                             ELF64
-  Data:                              2's complement, little endian
-  Version:                           1 (current)
-  OS/ABI:                            UNIX - System V
-  ABI Version:                       0
-  Type:                              DYN (Shared object file)
-  Machine:                           Advanced Micro Devices X86-64
-  Version:                           0x1
-  Entry point address:               0x5350
-  Start of program headers:          241664 (bytes into file)
-  Start of section headers:          198080 (bytes into file)
-  Flags:                             0x0
-  Size of this header:               64 (bytes)
-  Size of program headers:           56 (bytes)
-  Number of program headers:         10
-  Size of section headers:           64 (bytes)
-  Number of section headers:         32
-  Section header string table index: 27
-```
+and:
 
-Questions:
+> warning: Archives from GitLab revisions should use fetchFromGitLab.
 
-- Should `autoPatchelfHook` also patch PIEs? An alternative is to just call `autoPatchelfFile` manually, but I'm having trouble finding out how to run it in the correct phase.
-- Is there even a reliable way to distinguish between shared libraries and PIEs? I know _in general_, shared libs don't have an `.interp` section, but is this a reliable enough assumption?
-
-cc @aszlig
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/48330
+and print the appropriate error depending upon which one is being fetched from.
