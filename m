@@ -1,31 +1,57 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vulkan-{headers,loader}: lock revs, update sha256 after bump
-Date: Sat, 13 Oct 2018 18:17:42 +0000
-Message-ID: <48329.c429563770@nixpkgs.nixlore.dev>
-In-Reply-To: <48329@nixpkgs.nixlore.dev>
-References: <48329@nixpkgs.nixlore.dev>
+Subject: autoPatchelfHook skips position-independent executables
+Date: Sat, 13 Oct 2018 18:17:58 +0000
+Message-ID: <48330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48329#issuecomment-429563770
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48330
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48329&attempt_id=fd83a3f3-7e8d-4cd0-b43a-84e63076ba04)
+## Issue description
 
-Attempted: vulkan-headers, vulkan-loader
+`autoPatchelfHook` determines which executables it should patch via:
 
-Partial log (click to expand)
+```sh
+isExecutable() {
+    readelf -h "$1" 2> /dev/null | grep -q '^ *Type: *EXEC\>'
+}
 ```
-stripping (with command strip and flags -S) in /nix/store/pqlr5xlm1dnn2vhngnpy2wg3ilhg3xyd-vulkan-loader-1.1.85/lib
-patching script interpreter paths in /nix/store/pqlr5xlm1dnn2vhngnpy2wg3ilhg3xyd-vulkan-loader-1.1.85
-checking for references to /build in /nix/store/pqlr5xlm1dnn2vhngnpy2wg3ilhg3xyd-vulkan-loader-1.1.85...
-shrinking RPATHs of ELF executables and libraries in /nix/store/95ib00ssi9frhrl7p2sijjmsfd9nk4ly-vulkan-loader-1.1.85-dev
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/95ib00ssi9frhrl7p2sijjmsfd9nk4ly-vulkan-loader-1.1.85-dev/lib
-patching script interpreter paths in /nix/store/95ib00ssi9frhrl7p2sijjmsfd9nk4ly-vulkan-loader-1.1.85-dev
-checking for references to /build in /nix/store/95ib00ssi9frhrl7p2sijjmsfd9nk4ly-vulkan-loader-1.1.85-dev...
-/nix/store/82b2k5ij7y6pibibb5gjgmn760bj30lp-vulkan-headers-1.1.85
-/nix/store/pqlr5xlm1dnn2vhngnpy2wg3ilhg3xyd-vulkan-loader-1.1.85
+
+However, PIEs have a type of `DYN`, as in:
+
 ```
+$ readelf -h result/build-tools/28.0.3/zipalign
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           Advanced Micro Devices X86-64
+  Version:                           0x1
+  Entry point address:               0x5350
+  Start of program headers:          241664 (bytes into file)
+  Start of section headers:          198080 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         10
+  Size of section headers:           64 (bytes)
+  Number of section headers:         32
+  Section header string table index: 27
+```
+
+Questions:
+
+- Should `autoPatchelfHook` also patch PIEs? An alternative is to just call `autoPatchelfFile` manually, but I'm having trouble finding out how to run it in the correct phase.
+- Is there even a reliable way to distinguish between shared libraries and PIEs? I know _in general_, shared libs don't have an `.interp` section, but is this a reliable enough assumption?
+
+cc @aszlig
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48330
