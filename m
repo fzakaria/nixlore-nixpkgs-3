@@ -1,34 +1,63 @@
-From: "cryptix" <cryptix@users.noreply.github.com>
+From: "Henry" <cryptix@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-junit-report: init at 2018-06-14 (385fac0ce9a)
-Date: Sat, 13 Oct 2018 12:50:05 +0000
-Message-ID: <48318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-junit-report: init at 2018-06-14 (385fac0ce9a)
+Date: Sat, 13 Oct 2018 12:50:06 +0000
+Message-ID: <48318.patch.219c77bf9b25@nixpkgs.nixlore.dev>
+In-Reply-To: <48318@nixpkgs.nixlore.dev>
+References: <48318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48318/commits/219c77bf9b2578c6dd9849841e1d3604ac1143b9
 X-GitHub-Login: cryptix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-tl;dr: pipe `go test` results into this and get enkins reports.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/go-junit-report/default.nix         | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/tools/go-junit-report/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48318
-base-commit: 4b6958173722075ec5c294936e1ab9e1376cb443
+diff --git a/pkgs/development/tools/go-junit-report/default.nix b/pkgs/development/tools/go-junit-report/default.nix
+new file mode 100644
+index 000000000000..5e1a69a16929
+--- /dev/null
++++ b/pkgs/development/tools/go-junit-report/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, buildGoPackage, fetchFromGitHub }:
++
++buildGoPackage rec {
++  name = "go-junit-report-unstable-${version}";
++  version = "2018-06-14";
++  rev = "385fac0ced9acaae6dc5b39144194008ded00697";
++
++  goPackagePath = "github.com/jstemmer/go-junit-report";
++
++  src = fetchFromGitHub {
++    inherit rev;
++    owner = "jstemmer";
++    repo = "go-junit-report";
++    sha256 = "109zs8wpdmc2ijc2khyqija8imay88ka6v50xvrpnnwnd3ywckxi";
++  };
++
++  meta = with stdenv.lib; {
++    description = "Converts go test output to an xml report, suitable for applications that expect junit xml reports (e.g. Jenkins)";
++    homepage    = "https://${goPackagePath}";
++    maintainers = with maintainers; [ cryptix ];
++    license     = licenses.mit;
++    platforms   = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 16f1b80eef77..5db4b204a2cb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6918,6 +6918,8 @@ with pkgs;
+ 
+   go-repo-root = callPackage ../development/tools/go-repo-root { };
+ 
++  go-junit-report = callPackage ../development/tools/go-junit-report { };
++
+   gox = callPackage ../development/tools/gox { };
+ 
+   gprolog = callPackage ../development/compilers/gprolog { };
