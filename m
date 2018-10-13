@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] goxel: 0.8.0 -> 0.8.1
-Date: Sat, 13 Oct 2018 14:34:20 +0000
-Message-ID: <47789.c429547015@nixpkgs.nixlore.dev>
+Date: Sat, 13 Oct 2018 14:37:57 +0000
+Message-ID: <47789.c429547241@nixpkgs.nixlore.dev>
 In-Reply-To: <47789@nixpkgs.nixlore.dev>
 References: <47789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47789#issuecomment-429547015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47789#issuecomment-429547241
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47789&attempt_id=aa2eaa06-7619-478a-bd06-3a5d05be68d1)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47789&attempt_id=48b64dd7-4812-47fd-a933-166f07ba45eb)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: goxel
+Attempted: goxel
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+glibPreFixupPhase
+post-installation fixup
+Wrapping program /nix/store/7i0aajgnli2pw486vfzl0cs965sbnqx5-goxel-0.8.1/bin/goxel
+shrinking RPATHs of ELF executables and libraries in /nix/store/7i0aajgnli2pw486vfzl0cs965sbnqx5-goxel-0.8.1
+shrinking /nix/store/7i0aajgnli2pw486vfzl0cs965sbnqx5-goxel-0.8.1/bin/.goxel-wrapped
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7i0aajgnli2pw486vfzl0cs965sbnqx5-goxel-0.8.1/bin
+patching script interpreter paths in /nix/store/7i0aajgnli2pw486vfzl0cs965sbnqx5-goxel-0.8.1
+checking for references to /build in /nix/store/7i0aajgnli2pw486vfzl0cs965sbnqx5-goxel-0.8.1...
+/nix/store/7i0aajgnli2pw486vfzl0cs965sbnqx5-goxel-0.8.1
 ```
