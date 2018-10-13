@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox takes 30+ seconds to start if networking.hostName is not in DNS resolution
-Date: Fri, 12 Oct 2018 20:18:01 +0000
-Message-ID: <45671.c429450326@nixpkgs.nixlore.dev>
-In-Reply-To: <45671@nixpkgs.nixlore.dev>
-References: <45671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild: use `nix build` and `nix copy`
+Date: Sat, 13 Oct 2018 14:06:02 +0000
+Message-ID: <45919.c429544937@nixpkgs.nixlore.dev>
+In-Reply-To: <45919@nixpkgs.nixlore.dev>
+References: <45919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45671#issuecomment-429450326
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45919#issuecomment-429544937
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be solved by #47241.
+I agree with @xeji, it seems to be too early to make that switch.
