@@ -1,30 +1,50 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] notmuch: 0.27 -> 0.28
-Date: Sat, 13 Oct 2018 05:10:16 +0000
-Message-ID: <48303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] notmuch: 0.27 -> 0.28
+Date: Sat, 13 Oct 2018 05:10:17 +0000
+Message-ID: <48303.patch.a838003c323c@nixpkgs.nixlore.dev>
+In-Reply-To: <48303@nixpkgs.nixlore.dev>
+References: <48303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48303/commits/a838003c323c8910f479a75d070b880695d9a294
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://notmuchmail.org/pipermail/notmuch/2018/027128.html
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../applications/networking/mailreaders/notmuch/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48303
-base-commit: 9179c1449db7b868504551cff9972acf6c1ce4f9
+diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+index 2d1b6ee15301..9db9782e2ed6 100644
+--- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
++++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+@@ -12,7 +12,7 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.27";
++  version = "0.28";
+   name = "notmuch-${version}";
+ 
+   passthru = {
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://notmuchmail.org/releases/${name}.tar.gz";
+-    sha256 = "0xh8vq2sa7r07xb3n13drc6gdiqhcgl0pj0za5xj43qkiwpikls0";
++    sha256 = "0dqarmjc8544m2w7bqrqmvsfy55fw82707z3lz9cql8nr777bjmc";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+     doxygen perl  # (optional) api docs
+     pythonPackages.sphinx pythonPackages.python  # (optional) documentation -> doc/INSTALL
+     bash-completion  # (optional) dependency to install bash completion
+-    emacs  # (optional) to byte compile emacs code
++    emacs  # (optional) to byte compile emacs code, also needed for tests
+     ruby  # (optional) ruby bindings
+     which dtach openssl bash  # test dependencies
+   ]
