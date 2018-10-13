@@ -1,36 +1,60 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liblinear: 2.20 -> 2.21
-Date: Sat, 13 Oct 2018 07:04:44 +0000
-Message-ID: <48304.patch.ae101de0535c@nixpkgs.nixlore.dev>
-In-Reply-To: <48304@nixpkgs.nixlore.dev>
-References: <48304@nixpkgs.nixlore.dev>
+Subject: wings package broken
+Date: Sat, 13 Oct 2018 07:27:12 +0000
+Message-ID: <48305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48304/commits/ae101de0535cdd17acc8b7dbb4efecf36a3623ab
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48305
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/liblinear/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/libraries/liblinear/default.nix b/pkgs/development/libraries/liblinear/default.nix
-index ea05df45169f..5f295009b994 100644
---- a/pkgs/development/libraries/liblinear/default.nix
-+++ b/pkgs/development/libraries/liblinear/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "liblinear-${version}";
--  version = "2.20";
-+  version = "2.21";
- 
-   src = fetchurl {
-     url = "https://www.csie.ntu.edu.tw/~cjlin/liblinear/liblinear-${version}.tar.gz";
--    sha256 = "13q48azqy9pd8jyhk0c2hzj5xav1snbdrj8pp38vwrv2wwhfz7rz";
-+    sha256 = "0jp0z3s32czf748i6dnlabs1psqx1dcn9w96c56m24xq5l789chs";
-   };
- 
-   buildPhase = ''
+Fails to run.
+```
+Erlang/OTP 18 [erts-7.3.1.4] [source] [64-bit] [async-threads:10] [hipe] [kernel-poll:false]
+
+Eshell V7.3.1.4  (abort with ^G)
+1> 
+=ERROR REPORT==== 13-Oct-2018::09:23:38 ===
+beam/beam_load.c(1189): Error loading module sdl:
+  mandatory chunk of type 'Atom' not found
+
+
+
+=ERROR REPORT==== 13-Oct-2018::09:23:38 ===
+Loading of /nix/store/qalvdrzjqqm3a8nsavjbhfiv1pzhw82k-esdl-1.3.1/lib/erlang/lib/esdl-1.3.1/ebin/sdl.beam failed: badfile
+
+=ERROR REPORT==== 13-Oct-2018::09:23:38 ===
+Error in process <0.35.0> with exit value:
+{undef,[{sdl,init,[1048608],[]},
+        {wings_init,init,0,[{file,"wings_init.erl"},{line,28}]},
+        {wings,init,1,[{file,"wings.erl"},{line,105}]}]}
+
+
+Fatal internal error - log written to /home/milan/wings_crash.dump
+```
+### Steps to reproduce
+```
+> nix-shell -p wings
+> wings
+```
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.18.13, NixOS, 19.03.git.2004343 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(milan): `"nixos-17.03pre96925.1c50bdd"`
+ - channels(root): `""`
+ - nixpkgs: `/etc/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48305
