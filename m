@@ -1,12 +1,12 @@
 From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go-sct: 20160529 -> 20180605
-Date: Sat, 13 Oct 2018 10:11:21 +0000
-Message-ID: <48309.rc224955915@nixpkgs.nixlore.dev>
+Date: Sat, 13 Oct 2018 10:12:02 +0000
+Message-ID: <48309.rc224955932@nixpkgs.nixlore.dev>
 In-Reply-To: <48309.rc224954010@nixpkgs.nixlore.dev>
 References: <48309@nixpkgs.nixlore.dev> <48309.rc224954010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48309#discussion_r224955915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48309#discussion_r224955932
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with maintainers; [ rvolosatovs cstrahan ];
 > +    platforms = platforms.linux ++ platforms.windows;
 
-You can install Nix to Cygwin. It didn't work very well the last time I tried, though :-(
+Also, Go packages have default `meta.platforms`, so it might make sense to remove it entirely: https://github.com/NixOS/nixpkgs/blob/7d238e6da8a2146ab3c76d52b5ec2fd6dd59444e/pkgs/development/go-modules/generic/default.nix#L224
