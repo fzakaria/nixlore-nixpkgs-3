@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alt-ergo: 1.30->2.2.0, ocplib-simplex: 0.3->0.4
-Date: Sat, 13 Oct 2018 15:08:35 +0000
-Message-ID: <48175.c429549417@nixpkgs.nixlore.dev>
-In-Reply-To: <48175@nixpkgs.nixlore.dev>
-References: <48175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-cairo: 1.4.1 -> 1.10.0
+Date: Sat, 13 Oct 2018 15:12:30 +0000
+Message-ID: <48321.r164466265@nixpkgs.nixlore.dev>
+In-Reply-To: <48321@nixpkgs.nixlore.dev>
+References: <48321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48175#issuecomment-429549417
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48321#pullrequestreview-164466265
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48175&attempt_id=c73065c4-cec0-478b-92b6-373461ca2326)
+Approved.
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: alt-ergo
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Reviewed-by: rasendubi <rasendubi@users.noreply.github.com>
