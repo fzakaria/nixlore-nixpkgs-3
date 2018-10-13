@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: helpers/content.go: call rst2html directly to render content
-Date: Sat, 13 Oct 2018 21:16:51 +0000
-Message-ID: <47600.merged.1539465411@nixpkgs.nixlore.dev>
-In-Reply-To: <47600@nixpkgs.nixlore.dev>
-References: <47600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scribusUnstable: init at 2018-10-13
+Date: Sat, 13 Oct 2018 21:29:36 +0000
+Message-ID: <47987.rc224972592@nixpkgs.nixlore.dev>
+In-Reply-To: <47987.rc224952048@nixpkgs.nixlore.dev>
+References: <47987@nixpkgs.nixlore.dev> <47987.rc224952048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47600
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47987#discussion_r224972592
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2993047f4aa07db4aa62217c5961d3d2ad6d0df3.
+> diff --git a/pkgs/applications/office/scribus/unstable.nix b/pkgs/applications/office/scribus/unstable.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +podofo, poppler, poppler_data, python2, harfbuzz, qtimageformats, qttools }:
+> +
+> +let
+> +  pythonEnv = python2.withPackages(ps: [ps.tkinter ps.pillow]);
+> +  revision = "22716";
+> +in 
+> +stdenv.mkDerivation rec {
+> +  name = "scribus-${version}";
+
+I see. should I also change the attribute name or can it stay at `scribusUnstable`?
