@@ -1,57 +1,48 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/32] alacritty: 0.2.0 -> 0.2.1
-Date: Sat, 13 Oct 2018 07:50:00 +0000
-Message-ID: <48306.patch.d429573ddbde@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/32] networkmanager: Fix patches with fetchpatch and updated hashes
+Date: Sat, 13 Oct 2018 07:50:01 +0000
+Message-ID: <48306.patch.0e0577e2e293@nixpkgs.nixlore.dev>
 In-Reply-To: <48306@nixpkgs.nixlore.dev>
 References: <48306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48306/commits/d429573ddbded1ff453745ef42ed006ae952a2e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48306/commits/0e0577e2e29320570be4cbceb1cd31f881de02b8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/alacritty/default.nix | 20 +++++++++-----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+ pkgs/tools/networking/network-manager/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/misc/alacritty/default.nix b/pkgs/applications/misc/alacritty/default.nix
-index 34e46e9fa0f0..e4dffa98f39a 100644
---- a/pkgs/applications/misc/alacritty/default.nix
-+++ b/pkgs/applications/misc/alacritty/default.nix
-@@ -1,6 +1,6 @@
- { stdenv,
-   lib,
--  fetchgit,
-+  fetchFromGitHub,
-   rustPlatform,
-   cmake,
-   makeWrapper,
-@@ -51,18 +51,16 @@ let
-   ];
- in buildRustPackage rec {
-   name = "alacritty-unstable-${version}";
--  version = "0.2.0";
--
--  # At the moment we cannot handle git dependencies in buildRustPackage.
--  # This fork only replaces rust-fontconfig/libfontconfig with a git submodules.
--  src = fetchgit {
--    url = https://github.com/Mic92/alacritty.git;
--    rev = "rev-${version}";
--    sha256 = "1c9izflacm693rwkxwakxgnpkvxwc8mqasr5p7x0ys6xg91h9sxn";
--    fetchSubmodules = true;
-+  version = "0.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "jwilm";
-+    repo = "alacritty";
-+    rev = "v${version}";
-+    sha256 = "1402axwjz70gg6ylhhm82f1rl6xvxkr1qy0jx3r4r32vzfap1l67";
-   };
+diff --git a/pkgs/tools/networking/network-manager/default.nix b/pkgs/tools/networking/network-manager/default.nix
+index 01b979c3c5bf..66d9434a470a 100644
+--- a/pkgs/tools/networking/network-manager/default.nix
++++ b/pkgs/tools/networking/network-manager/default.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, fetchurl, substituteAll, intltool, pkgconfig, dbus-glib, gnome3
+-, systemd, libuuid, polkit, gnutls, ppp, dhcp, iptables
++{ stdenv, fetchurl, fetchpatch, substituteAll, intltool, pkgconfig, dbus-glib
++, gnome3, systemd, libuuid, polkit, gnutls, ppp, dhcp, iptables
+ , libgcrypt, dnsmasq, bluez5, readline
+ , gobjectIntrospection, modemmanager, openresolv, libndp, newt, libsoup
+ , ethtool, gnused, coreutils, file, inetutils, kmod, jansson, libxslt
+@@ -67,13 +67,13 @@ in stdenv.mkDerivation rec {
  
--  cargoSha256 = "1ijgkwv9ij4haig1h6n2b9xbhp5vahy9vp1sx72wxaaj9476msjx";
-+  cargoSha256 = "0slcyn77svj0686g1vk7kgndzirpkba9jwwybgsdl755r53dswk0";
- 
-   nativeBuildInputs = [
-     cmake
+   patches = [
+     # https://bugzilla.gnome.org/show_bug.cgi?id=796751
+-    (fetchurl {
++    (fetchpatch {
+       url = https://bugzilla.gnome.org/attachment.cgi?id=372953;
+-      sha256 = "1crjplyiiipkhjjlifrv6hhvxinlcxd6irp9ijbc7jij31g44i0a";
++      sha256 = "0xg7bzs6dvkbv2qp67i7mi1c5yrmfd471xgmlkn15b33pqkzy3mc";
+     })
+-    (fetchurl {
++    (fetchpatch {
+       url = https://gitlab.freedesktop.org/NetworkManager/NetworkManager/commit/0a3755c1799d3a4dc1875d4c59c7c568a64c8456.patch;
+-      sha256 = "af1717f7c6fdd6dadb4082dd847f4bbc42cf1574833299f3e47024e785533f2e";
++      sha256 = "0r7338q3za7mf419a244vi65b1q497rg84avijybmv6w4x6p1ksd";
+     })
+     (substituteAll {
+       src = ./fix-paths.patch;
