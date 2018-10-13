@@ -1,23 +1,33 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: add SSL_CERT_FILE
-Date: Sat, 13 Oct 2018 21:15:23 +0000
-Message-ID: <48317.rc224972296@nixpkgs.nixlore.dev>
-In-Reply-To: <48317.rc224960246@nixpkgs.nixlore.dev>
-References: <48317@nixpkgs.nixlore.dev> <48317.rc224960246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] deepin-wallpapers: init at 1.7.5; deepin-desktop-schemas: init at 3.2.18.7
+Date: Sat, 13 Oct 2018 21:15:39 +0000
+Message-ID: <48334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48317#discussion_r224972296
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48334
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gnutls/generic.nix b/pkgs/development/libraries/gnutls/generic.nix
-> @@ -30,7 +30,7 @@ stdenv.mkDerivation {
->  
->    preConfigure = "patchShebangs .";
->    configureFlags =
-> -    lib.optional stdenv.isLinux "--with-default-trust-store-file=/etc/ssl/certs/ca-certificates.crt"
-> +    lib.optional stdenv.isLinux "--with-default-trust-store-file=${cacert}/etc/ssl/certs/ca-bundle.crt"
+###### Motivation for this change
 
-Agree, I will patch GnuTLS then.
+- Add [deepin-wallpapers](https://github.com/linuxdeepin/deepin-wallpapers)
+- Add [deepin-desktop-schemas](https://github.com/linuxdeepin/deepin-desktop-schemas),
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48334
+base-commit: 14a971d60950ab11c605675aa26789effc2bfa8f
