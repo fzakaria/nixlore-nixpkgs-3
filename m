@@ -1,35 +1,25 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchurl: warn on rev archives, resolves #32999
-Date: Sat, 13 Oct 2018 18:18:38 +0000
-Message-ID: <48325.rc224967857@nixpkgs.nixlore.dev>
-In-Reply-To: <48325.rc224965332@nixpkgs.nixlore.dev>
-References: <48325@nixpkgs.nixlore.dev> <48325.rc224965332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: add SSL_CERT_FILE
+Date: Sat, 13 Oct 2018 19:03:29 +0000
+Message-ID: <48317.rc224969165@nixpkgs.nixlore.dev>
+In-Reply-To: <48317.rc224960246@nixpkgs.nixlore.dev>
+References: <48317@nixpkgs.nixlore.dev> <48317.rc224960246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48325#discussion_r224967857
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48317#discussion_r224969165
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
-> @@ -128,6 +127,11 @@ set -o noglob
+> diff --git a/pkgs/development/libraries/gnutls/generic.nix b/pkgs/development/libraries/gnutls/generic.nix
+> @@ -30,7 +30,7 @@ stdenv.mkDerivation {
 >  
->  success=
->  for url in $urls; do
-> +    if [[ -z "$postFetch" ]] &&
-> +       [[ "$url" == https://github.com/*/archive/* ||
-> +          "$url" == https://gitlab.com/*/-/archive/* ]]; then
-> +        echo "warning: rev archives should use fetchzip instead"
+>    preConfigure = "patchShebangs .";
+>    configureFlags =
+> -    lib.optional stdenv.isLinux "--with-default-trust-store-file=/etc/ssl/certs/ca-certificates.crt"
+> +    lib.optional stdenv.isLinux "--with-default-trust-store-file=${cacert}/etc/ssl/certs/ca-bundle.crt"
 
-It isn't generic to /archive/* though, so we can't give that generic advice: not all URLs with `/archive/` will offer a .zip. The message right now is also too generic: I don't what a rev archive is without looking at the source code of where the error came from. Since we do only warn on specific cases, we should offer specific feedback.
+I don't feel comfortable with this solution. Yes, it's guaranteed to work on any system. But it kills any flexibility to add custom certs and makes GnuTLS unusable in environments that require them (unless you want to override `cacert`).
 
-I would make the error message:
-
-> warning: Archives from GitHub revisions should use fetchFromGitHub.
-
-and:
-
-> warning: Archives from GitLab revisions should use fetchFromGitLab.
-
-and print the appropriate error depending upon which one is being fetched from.
+Unless we want to patch GnuTLS, I would suggest to leave it as is and document that GnuTLS  expects the certs in `/etc/ssl/certs/ca-certificates-crt`, so on non-NixOS systems the user should copy or symlink the cert bundle there. Of course that requires root access...
