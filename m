@@ -1,35 +1,54 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Update Monero for upcoming hard fork
-Date: Sat, 13 Oct 2018 01:05:21 +0000
-Message-ID: <48301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] monero: 0.12.3.0 -> 0.13.0.2
+Date: Sat, 13 Oct 2018 01:05:22 +0000
+Message-ID: <48301.patch.028164ef0571@nixpkgs.nixlore.dev>
+In-Reply-To: <48301@nixpkgs.nixlore.dev>
+References: <48301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48301/commits/028164ef057119ee37c99bcb98224672441d2d81
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix #48294 
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change
-- [x] Tested compilation of all pkgs that depend on this change (none)
-- [x] Tested execution of all binary files
-- [ ] Determined the impact on package closure size
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/altcoins/monero/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-This should also be backported to stable.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48301
-base-commit: 1bde5ec7e036501ae1e0fbd91e4e01af1dcd3a8b
+diff --git a/pkgs/applications/altcoins/monero/default.nix b/pkgs/applications/altcoins/monero/default.nix
+index a4a884707a98..2b396c4b938d 100644
+--- a/pkgs/applications/altcoins/monero/default.nix
++++ b/pkgs/applications/altcoins/monero/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchgit
+ , cmake, pkgconfig, git
+ , boost, miniupnpc, openssl, unbound, cppzmq
+-, zeromq, pcsclite, readline
++, zeromq, pcsclite, readline, libsodium
+ , CoreData, IOKit, PCSC
+ }:
+ 
+@@ -11,12 +11,12 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name    = "monero-${version}";
+-  version = "0.12.3.0";
++  version = "0.13.0.2";
+ 
+   src = fetchgit {
+     url    = "https://github.com/monero-project/monero.git";
+     rev    = "v${version}";
+-    sha256 = "1609k1qn9xx37a92ai36rajds9cmdjlkqyka95hks5xjr3l5ca8i";
++    sha256 = "078iw76ajvaj08rgnx3c13pnq8fxah1z9wwyz54fcnj2349sjbf5";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig git ];
+@@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     boost miniupnpc openssl unbound
+     cppzmq zeromq pcsclite readline
++    libsodium
+   ] ++ optionals stdenv.isDarwin [ IOKit CoreData PCSC ];
+ 
+   cmakeFlags = [
