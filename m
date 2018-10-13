@@ -1,23 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/modules: services.syncthing add guiAddress parameter
-Date: Sat, 13 Oct 2018 15:55:17 +0000
-Message-ID: <48119.rc224963725@nixpkgs.nixlore.dev>
-In-Reply-To: <48119.patch.d2e1dd7fc715@nixpkgs.nixlore.dev>
-References: <48119@nixpkgs.nixlore.dev> <48119.patch.d2e1dd7fc715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] COPYING: move notice to README.md
+Date: Sat, 13 Oct 2018 15:57:01 +0000
+Message-ID: <48320.c429552829@nixpkgs.nixlore.dev>
+In-Reply-To: <48320@nixpkgs.nixlore.dev>
+References: <48320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48119#discussion_r224963725
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48320#issuecomment-429552829
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-> @@ -16,6 +16,14 @@ in {
->          available on http://127.0.0.1:8384/.
->        '';
->  
-> +      guiAddress = mkOption {
-> +        type = types.string;
-
-Use `types.str` instead
+@Infinisil It's because it was not in HEAD. I've pushed it to `master` and it's been recognized: https://github.com/transumption/nixpkgs/blob/master/COPYING
