@@ -1,27 +1,36 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dnscrypt-proxy2: 2.0.15 -> 2.0.17, add NixOS module
-Date: Sat, 13 Oct 2018 08:56:58 +0000
-Message-ID: <48289.rc224954162@nixpkgs.nixlore.dev>
-In-Reply-To: <48289.rc224953260@nixpkgs.nixlore.dev>
-References: <48289@nixpkgs.nixlore.dev> <48289.rc224953260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.buildEnv: new argument `makeWrapperArgs`
+Date: Sat, 13 Oct 2018 08:58:40 +0000
+Message-ID: <48310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48289#discussion_r224954162
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48310
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/dnscrypt-proxy/2.x/default.nix b/pkgs/tools/networking/dnscrypt-proxy/2.x/default.nix
-> @@ -1,24 +1,19 @@
-> [...]
->    goPackagePath = "github.com/jedisct1/dnscrypt-proxy";
->  
-> -  src = fetchFromGitHub {
-> -    owner = "jedisct1";
-> -    repo = "dnscrypt-proxy";
-> -    rev = "${version}";
-> -    sha256 = "0iwvndk1h550zmwhwablb0smv9n2l51hqbmzj354mcgi6frnx819";
-> +  src = fetchzip {
+`python.buildEnv` would already wrap executables exporting `PYTHONHOME`.
+With this change, it is possible to pass in additional arguments to the
+underlying `makeWrapper`.
 
-Not much, wanted to reuse `goPackagePath`.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48310
+base-commit: 66f5f1a75b81b43d07ef0ba41b9c096bf6a1e003
