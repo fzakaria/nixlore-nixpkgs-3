@@ -1,15 +1,25 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: redshift doesn't work with geoclue location provider
-Date: Sat, 13 Oct 2018 15:23:25 +0000
-Message-ID: <45994.c429550423@nixpkgs.nixlore.dev>
-In-Reply-To: <45994@nixpkgs.nixlore.dev>
-References: <45994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uefitool: init at 0.25.1
+Date: Sat, 13 Oct 2018 16:09:22 +0000
+Message-ID: <45963.rc224964144@nixpkgs.nixlore.dev>
+In-Reply-To: <45963.patch.2e44b3ffc90b@nixpkgs.nixlore.dev>
+References: <45963@nixpkgs.nixlore.dev> <45963.patch.2e44b3ffc90b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45994#issuecomment-429550423
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45963#discussion_r224964144
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@michaelpj The [issue](https://gitlab.freedesktop.org/geoclue/geoclue/issues/76) seems to have been fixed, but I guess what's left to do is whitelisting redshift in `geoclue.conf`?
+> diff --git a/pkgs/applications/misc/uefitool/default.nix b/pkgs/applications/misc/uefitool/default.nix
+> @@ -0,0 +1,47 @@
+> +{ stdenv, fetchurl, qmake, zip }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "UEFITool-${version}";
+> +  version = "0.25.1";
+> +
+> +  src = fetchurl {
+
+This should be a `fetchzip`.
