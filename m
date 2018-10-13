@@ -1,15 +1,27 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.arbtt: jailbreak
-Date: Sat, 13 Oct 2018 10:51:07 +0000
-Message-ID: <48000.merged.1539427867@nixpkgs.nixlore.dev>
-In-Reply-To: <48000@nixpkgs.nixlore.dev>
-References: <48000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.eradicate: init at 0.2.1
+Date: Sat, 13 Oct 2018 10:51:27 +0000
+Message-ID: <47894.rc224956706@nixpkgs.nixlore.dev>
+In-Reply-To: <47894.rc224724831@nixpkgs.nixlore.dev>
+References: <47894@nixpkgs.nixlore.dev> <47894.rc224724831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48000
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47894#discussion_r224956706
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff8d252c2dee4ba828d8a508e5eac441e025c88c.
+> diff --git a/pkgs/development/python-modules/eradicate/default.nix b/pkgs/development/python-modules/eradicate/default.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "092zmck919bn6sl31ixrzhn88g9nvhwzmwzpq8dzgn6c8k2h3bzr";
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "eradicate removes commented-out code from Python files.";
+
+Good one, I missed it.
