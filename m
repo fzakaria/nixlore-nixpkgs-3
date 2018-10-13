@@ -1,15 +1,17 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strongswan: 5.6.3 -> 5.7.1
-Date: Sat, 13 Oct 2018 12:56:07 +0000
-Message-ID: <47721.merged.1539435367@nixpkgs.nixlore.dev>
-In-Reply-To: <47721@nixpkgs.nixlore.dev>
-References: <47721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-headers: 1.1.82.0 -> 1.1.85
+Date: Sat, 13 Oct 2018 12:59:54 +0000
+Message-ID: <47702.c429539993@nixpkgs.nixlore.dev>
+In-Reply-To: <47702@nixpkgs.nixlore.dev>
+References: <47702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47721
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47702#issuecomment-429539993
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39daa05493a00097104ec618dd9ce99486206eb2.
+@fpletz sorry about that. I appreciate your feedback and will try to be more careful in the future.
+
+In this particular case I don't see what I should have done differently. ofborg said no other packages are affected (probably because it doesn't catch eval errors), so there was no indication this could break stuff.
