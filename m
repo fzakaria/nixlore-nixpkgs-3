@@ -1,27 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.eradicate: init at 0.2.1
-Date: Sat, 13 Oct 2018 10:51:27 +0000
-Message-ID: <47894.rc224956706@nixpkgs.nixlore.dev>
-In-Reply-To: <47894.rc224724831@nixpkgs.nixlore.dev>
-References: <47894@nixpkgs.nixlore.dev> <47894.rc224724831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-cli: init v3.2.0
+Date: Sat, 13 Oct 2018 11:16:27 +0000
+Message-ID: <48030.rc224957194@nixpkgs.nixlore.dev>
+In-Reply-To: <48030.patch.54d305cb7c95@nixpkgs.nixlore.dev>
+References: <48030@nixpkgs.nixlore.dev> <48030.patch.54d305cb7c95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47894#discussion_r224956706
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48030#discussion_r224957194
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/eradicate/default.nix b/pkgs/development/python-modules/eradicate/default.nix
-> @@ -0,0 +1,19 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "092zmck919bn6sl31ixrzhn88g9nvhwzmwzpq8dzgn6c8k2h3bzr";
-> +  };
-> +
-> +  meta = with lib; {
-> +    description = "eradicate removes commented-out code from Python files.";
+> diff --git a/pkgs/development/node-packages/node-packages-v8.nix b/pkgs/development/node-packages/node-packages-v8.nix
+> @@ -4392,7 +4401,7 @@ let
+>        packageName = "bl";
+>        version = "0.8.2";
+>        src = fetchurl {
+> -        url = "https://registry.npmjs.org/bl/-/bl-0.8.2.tgz";
+> +        url = "http://registry.npmjs.org/bl/-/bl-0.8.2.tgz";
 
-Good one, I missed it.
+and here
