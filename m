@@ -1,32 +1,32 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/32] Staging next
-Date: Sat, 13 Oct 2018 07:49:35 +0000
-Message-ID: <48306@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/32] coreutils: remove optionalString in postPatch
+Date: Sat, 13 Oct 2018 07:49:36 +0000
+Message-ID: <48306.patch.ff0568380baf@nixpkgs.nixlore.dev>
+In-Reply-To: <48306@nixpkgs.nixlore.dev>
+References: <48306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48306/commits/ff0568380baf59e053ab1098f268b38be8bf22db
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+no reason to make this part conditional
 ---
+ pkgs/tools/misc/coreutils/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48306
-base-commit: 1ba50fe163b03b4e1083c8baaa112c827f5197ab
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index 582f8d8f05f9..e94f255f7224 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+   patches = optional stdenv.hostPlatform.isCygwin ./coreutils-8.23-4.cygwin.patch;
+ 
+   # The test tends to fail on btrfs and maybe other unusual filesystems.
+-  postPatch = optionalString (!stdenv.hostPlatform.isDarwin) ''
++  postPatch = ''
+     sed '2i echo Skipping dd sparse test && exit 0' -i ./tests/dd/sparse.sh
+     sed '2i echo Skipping cp sparse test && exit 0' -i ./tests/cp/sparse.sh
+     sed '2i echo Skipping rm deep-2 test && exit 0' -i ./tests/rm/deep-2.sh
