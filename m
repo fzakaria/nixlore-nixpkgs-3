@@ -1,19 +1,23 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.dopy: refactor move to python-modules
-Date: Sat, 13 Oct 2018 13:29:03 +0000
-Message-ID: <48164.rc224960228@nixpkgs.nixlore.dev>
-In-Reply-To: <48164.rc224953080@nixpkgs.nixlore.dev>
-References: <48164@nixpkgs.nixlore.dev> <48164.rc224953080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: add SSL_CERT_FILE
+Date: Sat, 13 Oct 2018 13:29:53 +0000
+Message-ID: <48317.rc224960246@nixpkgs.nixlore.dev>
+In-Reply-To: <48317.patch.ee30482be193@nixpkgs.nixlore.dev>
+References: <48317@nixpkgs.nixlore.dev> <48317.patch.ee30482be193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48164#discussion_r224960228
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48317#discussion_r224960246
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dopy/default.nix b/pkgs/development/python-modules/dopy/default.nix
-> @@ -0,0 +1,27 @@
-> +{ pkgs
+> diff --git a/pkgs/development/libraries/gnutls/generic.nix b/pkgs/development/libraries/gnutls/generic.nix
+> @@ -30,7 +30,7 @@ stdenv.mkDerivation {
+>  
+>    preConfigure = "patchShebangs .";
+>    configureFlags =
+> -    lib.optional stdenv.isLinux "--with-default-trust-store-file=/etc/ssl/certs/ca-certificates.crt"
+> +    lib.optional stdenv.isLinux "--with-default-trust-store-file=${cacert}/etc/ssl/certs/ca-bundle.crt"
 
-Glad to know this is the preferred attribute to pass. I will use that from now on. Thanks!
+Does this still allows to override the certificate store?
