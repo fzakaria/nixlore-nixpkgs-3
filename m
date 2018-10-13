@@ -1,15 +1,20 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/modules: services.syncthing add guiAddress parameter
-Date: Sat, 13 Oct 2018 15:57:48 +0000
-Message-ID: <48119.r164467457@nixpkgs.nixlore.dev>
-In-Reply-To: <48119@nixpkgs.nixlore.dev>
-References: <48119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] COPYING: move notice to README.md
+Date: Sat, 13 Oct 2018 15:58:56 +0000
+Message-ID: <48320.r164467579@nixpkgs.nixlore.dev>
+In-Reply-To: <48320@nixpkgs.nixlore.dev>
+References: <48320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48119#pullrequestreview-164467457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48320#pullrequestreview-164467579
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Ah I see, neat! It also shows on the main page btw: https://github.com/transumption/nixpkgs
+(MIT on the top right)
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
