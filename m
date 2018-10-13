@@ -1,36 +1,48 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vulkan-{headers,loader}: lock revs, update sha256 after bump
-Date: Sat, 13 Oct 2018 18:00:51 +0000
-Message-ID: <48329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vulkan-loader: lock rev, update sha256 after bump
+Date: Sat, 13 Oct 2018 18:00:52 +0000
+Message-ID: <48329.patch.4d9366805219@nixpkgs.nixlore.dev>
+In-Reply-To: <48329@nixpkgs.nixlore.dev>
+References: <48329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48329/commits/4d9366805219775e98d1b1da7587d56986168195
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 See: https://git.io/fxRIA
-
-cc @ikervagyok @Ralith
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/vulkan-loader/default.nix            | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48329
-base-commit: 0ba1f0aa727bb76aa4ebc76a42ee3fb78844b932
+diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
+index ad110817fea1..6f720857f7cf 100644
+--- a/pkgs/development/libraries/vulkan-loader/default.nix
++++ b/pkgs/development/libraries/vulkan-loader/default.nix
+@@ -1,6 +1,10 @@
+-{ stdenv, fetchFromGitHub, cmake, python3, vulkan-headers, pkgconfig,
+-  xlibsWrapper, libxcb, libXrandr, libXext, wayland, libGL_driver }:
+-let version = "1.1.85"; in
++{ stdenv, fetchFromGitHub, cmake, python3, vulkan-headers, pkgconfig
++, xlibsWrapper, libxcb, libXrandr, libXext, wayland, libGL_driver }:
++
++let
++  version = "1.1.85";
++in
++
+ assert version == vulkan-headers.version;
+ stdenv.mkDerivation rec {
+   name = "vulkan-loader-${version}";
+@@ -9,8 +13,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "Vulkan-Loader";
+-    rev = "sdk-${version}";
+-    sha256 = "16i4s1adfh822ahj3ywp279lv6szwd2sn2q5pmvpg2kk6mbh410d";
++    rev = "b02f64293680c484e1d7ff6ecb88f89277c0dc8c";
++    sha256 = "1n4vjyxlmi2ygx34srwbvalc5gz95gcsrmdw0k10353xja755gmj";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
