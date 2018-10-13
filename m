@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: do not use pip to install wheels in buildPythonPackage
-Date: Wed, 10 Oct 2018 00:30:23 +0000
-Message-ID: <21736.c428397763@nixpkgs.nixlore.dev>
-In-Reply-To: <21736@nixpkgs.nixlore.dev>
-References: <21736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmTools: add Ubuntu 16.10 and Debian 9pre
+Date: Sat, 13 Oct 2018 22:10:14 +0000
+Message-ID: <22009.c429579387@nixpkgs.nixlore.dev>
+In-Reply-To: <22009@nixpkgs.nixlore.dev>
+References: <22009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21736#issuecomment-428397763
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22009#issuecomment-429579387
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) Needs closing? :)
+Debian9 was then added in c811c35b9cd6a8a0832baa009f900c88fa0c350a
