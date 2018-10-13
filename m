@@ -1,36 +1,51 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] generators: make toPretty handle floats correctly
-Date: Sat, 13 Oct 2018 17:56:08 +0000
-Message-ID: <48328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] generators: make toPretty handle floats correctly
+Date: Sat, 13 Oct 2018 17:56:09 +0000
+Message-ID: <48328.patch.f2da1b09c40f@nixpkgs.nixlore.dev>
+In-Reply-To: <48328@nixpkgs.nixlore.dev>
+References: <48328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48328/commits/f2da1b09c40f9783240f6487c3c8742786959666
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Tested via the `lib/tests/misc.nix` “test runner”.
-
-Please consider backporting to 18.09 :)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/generators.nix | 1 +
+ lib/tests/misc.nix | 2 ++
+ 2 files changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48328
-base-commit: 562866e64fd3357e24ee5f56921f38c74ecb2001
+diff --git a/lib/generators.nix b/lib/generators.nix
+index f5faf7007860..863ba847423e 100644
+--- a/lib/generators.nix
++++ b/lib/generators.nix
+@@ -143,6 +143,7 @@ rec {
+   }@args: v: with builtins;
+     let     isPath   = v: typeOf v == "path";
+     in if   isInt      v then toString v
++    else if isFloat    v then "~${toString v}"
+     else if isString   v then ''"${libStr.escape [''"''] v}"''
+     else if true  ==   v then "true"
+     else if false ==   v then "false"
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index d89bcfde4819..853d911cdc81 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -369,6 +369,7 @@ runTests {
+   testToPretty = {
+     expr = mapAttrs (const (generators.toPretty {})) rec {
+       int = 42;
++      float = 0.1337;
+       bool = true;
+       string = ''fno"rd'';
+       path = /. + "/foo";
+@@ -381,6 +382,7 @@ runTests {
+     };
+     expected = rec {
+       int = "42";
++      float = "~0.133700";
+       bool = "true";
+       string = ''"fno\"rd"'';
+       path = "/foo";
