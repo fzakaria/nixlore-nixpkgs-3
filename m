@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamspeak_server: 3.3.0 -> 3.4.0
-Date: Sat, 13 Oct 2018 12:21:18 +0000
-Message-ID: <48313.c429537429@nixpkgs.nixlore.dev>
-In-Reply-To: <48313@nixpkgs.nixlore.dev>
-References: <48313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wireguard: 0.0.20180925 -> 0.0.20181006
+Date: Sat, 13 Oct 2018 12:27:23 +0000
+Message-ID: <48315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48313#issuecomment-429537429
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48315
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48313&attempt_id=d6082fe7-8f8e-4ad2-9056-4aa784cd99b4)
+###### Motivation for this change
 
-The following builds were skipped because they don't evaluate on x86_64-linux: teamspeak_server
+Bump WireGuard (including userspace Go implementation). cc @Mic92 @zx2c4
 
-Partial log (click to expand)
-```
+###### Things done
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
+---
 
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48315
+base-commit: 63c116bc6f24e18dfd28dffd82ccbf9ebdbd15c3
