@@ -1,15 +1,15 @@
 From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] prometheus-tor-exporter: init at 0.3
-Date: Sat, 13 Oct 2018 14:58:27 +0000
-Message-ID: <48307.reopened.1539442707@nixpkgs.nixlore.dev>
+Date: Sat, 13 Oct 2018 14:58:32 +0000
+Message-ID: <48307.c429548631@nixpkgs.nixlore.dev>
 In-Reply-To: <48307@nixpkgs.nixlore.dev>
 References: <48307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48307#issuecomment-429548631
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+(Misclick, sorry.)
