@@ -1,33 +1,79 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] deepin-wallpapers: init at 1.7.5; deepin-desktop-schemas: init at 3.2.18.7
-Date: Sat, 13 Oct 2018 21:15:39 +0000
-Message-ID: <48334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] deepin-wallpapers: init at 1.7.5
+Date: Sat, 13 Oct 2018 21:15:40 +0000
+Message-ID: <48334.patch.ffa6c12b29ea@nixpkgs.nixlore.dev>
+In-Reply-To: <48334@nixpkgs.nixlore.dev>
+References: <48334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48334/commits/ffa6c12b29eab05364f2778a250d3060d45cf056
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Add [deepin-wallpapers](https://github.com/linuxdeepin/deepin-wallpapers)
-- Add [deepin-desktop-schemas](https://github.com/linuxdeepin/deepin-desktop-schemas),
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/48334
-base-commit: 14a971d60950ab11c605675aa26789effc2bfa8f
+ .../deepin/deepin-wallpapers/default.nix      | 41 +++++++++++++++++++
+ pkgs/desktops/deepin/default.nix              |  1 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/deepin-wallpapers/default.nix
+
+diff --git a/pkgs/desktops/deepin/deepin-wallpapers/default.nix b/pkgs/desktops/deepin/deepin-wallpapers/default.nix
+new file mode 100644
+index 000000000000..ed2c795fd9cb
+--- /dev/null
++++ b/pkgs/desktops/deepin/deepin-wallpapers/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv, fetchFromGitHub, dde-api }:
++
++stdenv.mkDerivation rec {
++  name = "deepin-wallpapers-${version}";
++  version = "1.7.5";
++
++  src = fetchFromGitHub {
++    owner = "linuxdeepin";
++    repo = "deepin-wallpapers";
++    rev = version;
++    sha256 = "0mfjkh81ci0gjwmgycrh32by7v9b73nyvyjbqd29ccpb8bpyyakn";
++  };
++
++  nativeBuildInputs = [ dde-api.bin ];
++
++  postPatch = ''
++    sed -i -e "s:/usr/lib/deepin-api:${dde-api.bin}/lib/deepin-api:" Makefile
++    sed -i -e "s:/usr/share/wallpapers:$out/share/wallpapers:" Makefile
++  '';
++
++  installPhase = ''
++    mkdir -p $out/share/wallpapers/deepin
++    cp -a deepin/* deepin-community/* deepin-private/* $out/share/wallpapers/deepin
++    mkdir -p $out/var/cache
++    cp -a image-blur $out/var/cache
++    
++    # Suggested by upstream
++    mkdir -p $out/share/backgrounds/deepin
++    ln -s ../../wallpapers/deepin/Hummingbird_by_Shu_Le.jpg $out/share/backgrounds/deepin/desktop.jpg
++    ln -s $(echo -n $out/share/wallpapers/deepin/Hummingbird_by_Shu_Le.jpg | md5sum | cut -d " " -f 1).jpg \
++      $out/var/cache/image-blur/$(echo -n $out/share/backgrounds/deepin/desktop.jpg | md5sum | cut -d " " -f 1).jpg
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Wallpapers for Deepin Desktop Environment";
++    homepage = https://github.com/linuxdeepin/deepin-wallpapers;
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.romildo ];
++  };
++}
+diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+index 1ef7177e94d4..225de83a3a5f 100644
+--- a/pkgs/desktops/deepin/default.nix
++++ b/pkgs/desktops/deepin/default.nix
+@@ -19,6 +19,7 @@ let
+       inherit (pkgs.gnome3) libgee vte;
+       wnck = pkgs.libwnck3;
+     };
++    deepin-wallpapers = callPackage ./deepin-wallpapers { };
+     dtkcore = callPackage ./dtkcore { };
+     dtkwm = callPackage ./dtkwm { };
+     dtkwidget = callPackage ./dtkwidget { };
