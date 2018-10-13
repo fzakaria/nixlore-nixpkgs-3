@@ -1,15 +1,27 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] gsignond: init at 1.0.7
-Date: Fri, 12 Oct 2018 23:08:25 +0000
-Message-ID: <43133.c429486106@nixpkgs.nixlore.dev>
-In-Reply-To: <43133@nixpkgs.nixlore.dev>
-References: <43133@nixpkgs.nixlore.dev>
+Date: Sat, 13 Oct 2018 04:13:54 +0000
+Message-ID: <43133.rc224949040@nixpkgs.nixlore.dev>
+In-Reply-To: <43133.rc210913447@nixpkgs.nixlore.dev>
+References: <43133@nixpkgs.nixlore.dev> <43133.rc210913447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#issuecomment-429486106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#discussion_r224949040
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, I have no idea how Signond comes into play here :rofl:
+> diff --git a/pkgs/development/libraries/gsignond/plugins/oauth.nix b/pkgs/development/libraries/gsignond/plugins/oauth.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    owner = "accounts-sso";
+> +    repo = "gsignond-plugin-oa";
+> +    rev = "43fee492ef84533ea2282a161b2695e0a95eb186";
+> +    sha256 = "00khg6fh2gmi8iz068dmdzj7mfg4jzay628r1z46iqbzhkq8ny7w";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    check
+
+I've tried this and ninja just stalls.
