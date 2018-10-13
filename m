@@ -1,23 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-cli: init v3.2.0
-Date: Sat, 13 Oct 2018 11:16:39 +0000
-Message-ID: <48030.rc224957196@nixpkgs.nixlore.dev>
-In-Reply-To: <48030.patch.54d305cb7c95@nixpkgs.nixlore.dev>
-References: <48030@nixpkgs.nixlore.dev> <48030.patch.54d305cb7c95@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-headers: 1.1.82.0 -> 1.1.85
+Date: Sat, 13 Oct 2018 12:08:50 +0000
+Message-ID: <47702.c429536752@nixpkgs.nixlore.dev>
+In-Reply-To: <47702@nixpkgs.nixlore.dev>
+References: <47702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48030#discussion_r224957196
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47702#issuecomment-429536752
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/node-packages-v8.nix b/pkgs/development/node-packages/node-packages-v8.nix
-> @@ -4401,7 +4410,7 @@ let
->        packageName = "bl";
->        version = "1.0.3";
->        src = fetchurl {
-> -        url = "https://registry.npmjs.org/bl/-/bl-1.0.3.tgz";
-> +        url = "http://registry.npmjs.org/bl/-/bl-1.0.3.tgz";
-
-and here... (and a number after this too.)
+@xeji Please don't merge automated updates without doing at least some checking. In particular, @r-ryantm does not check if dependent packages still build. I've had to fix NixOS modules in the past because arguments changed and the package bump was blindly merged. Furthermore, changelogs should also be read to check if this release fixes any security vulnerabilities that need to be backported etc.
