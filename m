@@ -1,39 +1,37 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openjdk: 10.0.2 -> 11.0.1
-Date: Sat, 13 Oct 2018 17:27:03 +0000
-Message-ID: <48326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jdk: give more detail when bootstrap jdks are missing
+Date: Sat, 13 Oct 2018 17:27:04 +0000
+Message-ID: <48326.patch.8b5a75975925@nixpkgs.nixlore.dev>
+In-Reply-To: <48326@nixpkgs.nixlore.dev>
+References: <48326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48326/commits/8b5a7597592550614b2de79c31abb090afcb3a5f
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Major TODOs:
-
-- [x] JRE is deprecated, they recommend using `jmod`
-- [x] ARM doesn't build openjdk but uses oraclejdk
-   - ~get them building~
-      - ~need bootstrap jdk for ARM~
-   - ~update oraclejdk to 11 too~
-   - [x] realize that 10 wasn't working on ARM anyway (#48649)
-- [ ] Consider reusing some of the AdoptOpenJDK build scripts? https://github.com/AdoptOpenJDK/openjdk-build
-- [x] Update darwin
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/48326
-base-commit: c7f4c0350c6ae5d043be6e3a39ae9cd7fe69db58
+ pkgs/development/compilers/openjdk/bootstrap.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/bootstrap.nix b/pkgs/development/compilers/openjdk/bootstrap.nix
+index 612f0db05821..1b20ca6cc606 100644
+--- a/pkgs/development/compilers/openjdk/bootstrap.nix
++++ b/pkgs/development/compilers/openjdk/bootstrap.nix
+@@ -16,12 +16,12 @@ let
+   src = if stdenv.hostPlatform.system == "x86_64-linux" then
+     (if version == "10"    then fetchboot "10" "x86_64" "08085fsxc1qhqiv3yi38w8lrg3vm7s0m2yvnwr1c92v019806yq2"
+     else if version == "8" then fetchboot "8"  "x86_64" "18zqx6jhm3lizn9hh6ryyqc9dz3i96pwaz8f6nxfllk70qi5gvks"
+-    else throw "No bootstrap for version")
++    else throw "No bootstrap jdk for version ${version}")
+   else if stdenv.hostPlatform.system == "i686-linux" then
+     (if version == "10"    then fetchboot "10" "i686" "1blb9gyzp8gfyggxvggqgpcgfcyi00ndnnskipwgdm031qva94p7"
+     else if version == "8" then fetchboot "8"  "i686" "1yx04xh8bqz7amg12d13rw5vwa008rav59mxjw1b9s6ynkvfgqq9"
+     else throw "No bootstrap for version")
+-  else throw "No bootstrap for system";
++  else throw "No bootstrap jdk for system ${stdenv.hostPlatform.system}";
+ 
+   bootstrap = runCommand "openjdk-bootstrap" {
+     passthru.home = "${bootstrap}/lib/openjdk";
