@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus: disable tests
-Date: Fri, 12 Oct 2018 19:27:25 +0000
-Message-ID: <44864.closed.1539372445@nixpkgs.nixlore.dev>
-In-Reply-To: <44864@nixpkgs.nixlore.dev>
-References: <44864@nixpkgs.nixlore.dev>
+Subject: Re: dwarf-fortress-full package is mentioned in dwarf-fortress/default.nix but doesn't appear to be available
+Date: Sat, 13 Oct 2018 22:10:09 +0000
+Message-ID: <44944.c429579382@nixpkgs.nixlore.dev>
+In-Reply-To: <44944@nixpkgs.nixlore.dev>
+References: <44944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44864
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44944#issuecomment-429579382
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Docs are improved; check master :-)
