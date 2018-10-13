@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libraw: 0.18.12 -> 0.19.0
-Date: Sat, 13 Oct 2018 20:26:44 +0000
-Message-ID: <42988.c429572659@nixpkgs.nixlore.dev>
+Date: Sat, 13 Oct 2018 21:17:49 +0000
+Message-ID: <42988.r164476904@nixpkgs.nixlore.dev>
 In-Reply-To: <42988@nixpkgs.nixlore.dev>
 References: <42988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42988#issuecomment-429572659
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42988#pullrequestreview-164476904
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42988&attempt_id=50844275-37be-4896-ac1d-85e46c15f0bb)
+Approved.
 
-Attempted: krita
+One platform is good enough for me (the chance of it failing on the other is near zero)
 
-Partial log (click to expand)
-```
-[ 23%] Building CXX object libs/image/CMakeFiles/kritaimage.dir/kis_update_selection_job.cpp.o
-[ 23%] Building CXX object libs/image/CMakeFiles/kritaimage.dir/kis_serializable_configuration.cc.o
-[ 23%] Building CXX object libs/image/CMakeFiles/kritaimage.dir/kis_transaction_data.cpp.o
-[ 23%] Building CXX object libs/image/CMakeFiles/kritaimage.dir/kis_transform_worker.cc.o
-[ 23%] Building CXX object libs/image/CMakeFiles/kritaimage.dir/kis_perspectivetransform_worker.cpp.o
-[ 23%] Building CXX object libs/image/CMakeFiles/kritaimage.dir/bsplines/kis_bspline_1d.cpp.o
-[ 24%] Building CXX object libs/image/CMakeFiles/kritaimage.dir/bsplines/kis_bspline_2d.cpp.o
-[ 24%] Building CXX object libs/image/CMakeFiles/kritaimage.dir/bsplines/kis_nu_bspline_2d.cpp.o
-building of '/nix/store/c0bp6akzqxrrpwrhcwaglhqbkabma2hb-krita-4.1.3.drv' timed out after 3600 seconds
-error: build of '/nix/store/c0bp6akzqxrrpwrhcwaglhqbkabma2hb-krita-4.1.3.drv' failed
-```
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
