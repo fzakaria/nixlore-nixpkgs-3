@@ -1,36 +1,15 @@
-From: "Ben Challenor" <ben@challenor.org>
+From: "bchallenor" <bchallenor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jenkins: 2.138.1 -> 2.138.2
-Date: Sat, 13 Oct 2018 09:38:48 +0000
-Message-ID: <48312.patch.88e7d7b350c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jenkins: 2.138.1 -> 2.138.2
+Date: Sat, 13 Oct 2018 09:40:38 +0000
+Message-ID: <48312.c429526418@nixpkgs.nixlore.dev>
 In-Reply-To: <48312@nixpkgs.nixlore.dev>
 References: <48312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48312/commits/88e7d7b350c4012f413c0a308e7248f15a6524ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48312#issuecomment-429526418
 X-GitHub-Login: bchallenor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-index a6a6e9a11054..0f7fc4804906 100644
---- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
-+++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "jenkins-${version}";
--  version = "2.138.1";
-+  version = "2.138.2";
- 
-   src = fetchurl {
-     url = "http://mirrors.jenkins.io/war-stable/${version}/jenkins.war";
--    sha256 = "09svkqii9lv1br0al6wjn1l0fsqf6s7fdrfc0awmfsg8fmjlpf7c";
-+    sha256 = "10qyr8izngnhlr1b03a9vdnbmwprbqsjnd55hjdalmxy6dq5mvfq";
-   };
- 
-   buildCommand = ''
+@coconnor @fpletz @earldouglas
