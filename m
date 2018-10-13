@@ -1,38 +1,36 @@
-From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wireguard-go: 0.0.20180613 -> 0.0.20181001
-Date: Sat, 13 Oct 2018 12:27:25 +0000
-Message-ID: <48315.patch.fed0a4ec94ca@nixpkgs.nixlore.dev>
-In-Reply-To: <48315@nixpkgs.nixlore.dev>
-References: <48315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] security-tool: --prefix instead of --set w/ DYLD_INSERT_LIBRARIES
+Date: Sat, 13 Oct 2018 12:32:53 +0000
+Message-ID: <48316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48315/commits/fed0a4ec94cacca2ebec9b6f2929d65bac0e60cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48316
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/wireguard-go/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/wireguard-go/default.nix b/pkgs/tools/networking/wireguard-go/default.nix
-index c6b8cb242fdc..a6a32ccf12ad 100644
---- a/pkgs/tools/networking/wireguard-go/default.nix
-+++ b/pkgs/tools/networking/wireguard-go/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   name = "wireguard-go-${version}";
--  version = "0.0.20180613";
-+  version = "0.0.20181001";
- 
-   goPackagePath = "git.zx2c4.com/wireguard-go";
- 
-   src = fetchzip {
-     url = "https://git.zx2c4.com/wireguard-go/snapshot/wireguard-go-${version}.tar.xz";
--    sha256 = "0pvg7s1kyn48az54lsnyn1ryhjk0flmpz5dx520rc94g6xn88fic";
-+    sha256 = "0yh9f58xn8kcq3wgx2s8j19k2h1vbmg70fn5gvw9k98f5mzynls3";
-   };
- 
-   goDeps = ./deps.nix;
+Do not overwrite `DYLD_INSERT_LIBRARIES`, it might contain other libraries that securitytool depends on (e.g. if /nix/store has been bundled with macOS application).
+
+However, I'm not entirely sure if it should be there in the first place. It seems to be better to use pure SQLite instead. cc @matthewbauer @pikajude
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48316
+base-commit: 63c116bc6f24e18dfd28dffd82ccbf9ebdbd15c3
