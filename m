@@ -1,19 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] COPYING: move notice to README.md
-Date: Sat, 13 Oct 2018 21:16:28 +0000
-Message-ID: <48320.r164476871@nixpkgs.nixlore.dev>
-In-Reply-To: <48320@nixpkgs.nixlore.dev>
-References: <48320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deepin-wallpapers: init at 1.7.5; deepin-desktop-schemas: init at 3.2.18.7
+Date: Sat, 13 Oct 2018 21:17:26 +0000
+Message-ID: <48334.c429576002@nixpkgs.nixlore.dev>
+In-Reply-To: <48334@nixpkgs.nixlore.dev>
+References: <48334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48320#pullrequestreview-164476871
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48334#issuecomment-429576002
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Not a lawyer but as previously discussed, I support this. Making licenses easier for humans/non-lawyers to process is a Good Thing IMO, and if this gets GitHub to present easy human-readable data to potential contributors, that's a win.
-
-Reviewed-by: copumpkin <copumpkin@users.noreply.github.com>
+@GrahamcOfBorg build deepin.deepin-wallpapers deepin.deepin-desktop-schemas
