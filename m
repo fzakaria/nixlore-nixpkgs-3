@@ -1,36 +1,31 @@
-From: "Leon Schuermann" <leon.git@is.currently.online>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud: 14.0.1 -> 14.0.3
-Date: Sat, 13 Oct 2018 12:53:53 +0000
-Message-ID: <48319.patch.c1ae2b31aed6@nixpkgs.nixlore.dev>
-In-Reply-To: <48319@nixpkgs.nixlore.dev>
-References: <48319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wireguard: 0.0.20180925 -> 0.0.20181006
+Date: Sat, 13 Oct 2018 12:55:22 +0000
+Message-ID: <48315.c429539722@nixpkgs.nixlore.dev>
+In-Reply-To: <48315@nixpkgs.nixlore.dev>
+References: <48315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48319/commits/c1ae2b31aed62db0f1c6770ed06da74e026dd67b
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48315#issuecomment-429539722
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nextcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48315&attempt_id=832a10c8-e50d-45e2-be09-c72ac83aae2d)
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 3b5e46cdb2a8..3f6fed1e0a03 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "nextcloud-${version}";
--  version = "14.0.1";
-+  version = "14.0.3";
- 
-   src = fetchurl {
-     url = "https://download.nextcloud.com/server/releases/${name}.tar.bz2";
--    sha256 = "14ymc6fr91735yyc2gqh7c89mbbwsgamhhysf6crp9kp27l83z5a";
-+    sha256 = "1vykmvkqds1mjz9hl0xapi70s5s66xd8ysw0sczgavir7092gl6p";
-   };
- 
-   patches = [ (fetchpatch {
+Attempted: wireguard-go
+
+Partial log (click to expand)
+```
+find: '/nix/store/bys5vwzdq5wl3klxg1s3hl5mr8p10cad-wireguard-go-0.0.20181001': No such file or directory
+find: '/nix/store/bys5vwzdq5wl3klxg1s3hl5mr8p10cad-wireguard-go-0.0.20181001': No such file or directory
+find: '/nix/store/bys5vwzdq5wl3klxg1s3hl5mr8p10cad-wireguard-go-0.0.20181001': No such file or directory
+find: '/nix/store/bys5vwzdq5wl3klxg1s3hl5mr8p10cad-wireguard-go-0.0.20181001': No such file or directory
+find: '/nix/store/bys5vwzdq5wl3klxg1s3hl5mr8p10cad-wireguard-go-0.0.20181001': No such file or directory
+find: '/nix/store/bys5vwzdq5wl3klxg1s3hl5mr8p10cad-wireguard-go-0.0.20181001': No such file or directory
+find: '/nix/store/bys5vwzdq5wl3klxg1s3hl5mr8p10cad-wireguard-go-0.0.20181001': No such file or directory
+find: '/nix/store/bys5vwzdq5wl3klxg1s3hl5mr8p10cad-wireguard-go-0.0.20181001': No such file or directory
+find: '/nix/store/bys5vwzdq5wl3klxg1s3hl5mr8p10cad-wireguard-go-0.0.20181001': No such file or directory
+/nix/store/lkl1bgvf70w7xzbwz2pf1prc02q9i4sf-wireguard-go-0.0.20181001-bin
+```
