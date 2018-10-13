@@ -1,105 +1,104 @@
 From: "nagato.pain" <iuns@outlook.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.mwclient: 0.8.3 -> 0.9.1 | move to a seperate file
-Date: Sat, 13 Oct 2018 17:36:45 +0000
-Message-ID: <48327.patch.206f9ce2e008@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.pystache: move to a seperate file
+Date: Sat, 13 Oct 2018 17:36:46 +0000
+Message-ID: <48327.patch.1d1748c3c0b8@nixpkgs.nixlore.dev>
 In-Reply-To: <48327@nixpkgs.nixlore.dev>
 References: <48327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48327/commits/206f9ce2e008ac85e58fcfbf731e60ab2847e5d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48327/commits/1d1748c3c0b8b3c972451ec7aafbc5ea97e8a2ef
 X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mwclient/default.nix       | 30 +++++++++++++++++++
+ .../python-modules/pystache/default.nix       | 29 ++++++++++++++++++
  pkgs/top-level/python-packages.nix            | 30 ++-----------------
- 2 files changed, 32 insertions(+), 28 deletions(-)
- create mode 100644 pkgs/development/python-modules/mwclient/default.nix
+ 2 files changed, 31 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pystache/default.nix
 
-diff --git a/pkgs/development/python-modules/mwclient/default.nix b/pkgs/development/python-modules/mwclient/default.nix
+diff --git a/pkgs/development/python-modules/pystache/default.nix b/pkgs/development/python-modules/pystache/default.nix
 new file mode 100644
-index 000000000000..186bc26f002f
+index 000000000000..ee57c4995481
 --- /dev/null
-+++ b/pkgs/development/python-modules/mwclient/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, buildPythonPackage, fetchFromGitHub, requests, requests_oauthlib
-+, responses, mock, pytestcov, pytest, pytestcache, pytestpep8, coverage, six }:
++++ b/pkgs/development/python-modules/pystache/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, buildPythonPackage, python, fetchPypi, isPy3k, glibcLocales }:
 +
 +buildPythonPackage rec {
-+  version = "0.9.1";
-+  pname = "mwclient";
-+  name = "${pname}-${version}";
++  pname = "pystache-${version}";
++  version = "0.5.4";
 +
-+  src = fetchFromGitHub {
-+    owner = "mwclient";
-+    repo = "mwclient";
-+    rev = "v${version}";
-+    sha256 = "0l7l5j7znlyn2yqvdfxr4dq23wyp6d8z49pnkjqy2kan11nrjzym";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "f7bbc265fb957b4d6c7c042b336563179444ab313fb93a719759111eabd3b85a";
 +  };
 +
-+  buildInputs = [ mock responses pytestcov pytest pytestcache pytestpep8 coverage ];
++  LC_ALL = "en_US.UTF-8";
 +
-+  propagatedBuildInputs = [ six requests requests_oauthlib ];
++  buildInputs = [ glibcLocales ];
 +
 +  checkPhase = ''
-+    py.test
++    ${python.interpreter} -m unittest discover
 +  '';
 +
++  # SyntaxError Python 3
++  # https://github.com/defunkt/pystache/issues/181
++  doCheck = !isPy3k;
++
 +  meta = with stdenv.lib; {
-+    description = "Python client library to the MediaWiki API";
-+    maintainers = with maintainers; [ ];
++    description = "A framework-agnostic, logic-free templating system inspired by ctemplate and et";
++    homepage = https://github.com/defunkt/pystache;
 +    license = licenses.mit;
-+    homepage = https://github.com/mwclient/mwclient;
 +  };
 +}
 \ No newline at end of file
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3ab1af6c32a9..30c9de1c445a 100644
+index 30c9de1c445a..dfd6437550bc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -390,6 +390,8 @@ in {
-     mpi = pkgs.openmpi;
+@@ -559,6 +559,8 @@ in {
+     slurm = pkgs.slurm;
    };
  
-+  mwclient = callPackage ../development/python-modules/mwclient { };
++  pystache = callPackage ../development/python-modules/pystache { }; 
 +
-   mwoauth = callPackage ../development/python-modules/mwoauth { };
+   pytest-tornado = callPackage ../development/python-modules/pytest-tornado { };
  
-   nest-asyncio = callPackage ../development/python-modules/nest-asyncio { };
-@@ -7479,34 +7481,6 @@ in {
+   python-binance = callPackage ../development/python-modules/python-binance { };
+@@ -10333,34 +10335,6 @@ in {
+     };
+   };
  
-   mypy-protobuf = callPackage ../development/python-modules/mypy-protobuf { };
- 
--  mwclient = buildPythonPackage rec {
--    version = "0.8.3";
--    pname = "mwclient";
--    name = "${pname}-${version}";
+-  pystache = buildPythonPackage rec {
+-    name = "pystache-${version}";
+-    version = "0.5.4";
 -
--    src = pkgs.fetchFromGitHub {
--      owner = "mwclient";
--      repo = "mwclient";
--      rev = "v${version}";
--      sha256 = "0kl1yp9z5f1wl6lkm0vix87zkrbl9wcmkrrj1x5c35xvf95laf53";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/pystache/${name}.tar.gz";
+-      sha256 = "f7bbc265fb957b4d6c7c042b336563179444ab313fb93a719759111eabd3b85a";
 -    };
 -
--    buildInputs = with self; [ mock responses pytestcov pytest pytestcache pytestpep8 coverage ];
+-    LC_ALL = "en_US.UTF-8";
 -
--    propagatedBuildInputs = with self; [ six requests requests_oauthlib ];
+-    buildInputs = [ pkgs.glibcLocales ];
 -
 -    checkPhase = ''
--      py.test
+-      ${python.interpreter} -m unittest discover
 -    '';
 -
+-    # SyntaxError Python 3
+-    # https://github.com/defunkt/pystache/issues/181
+-    doCheck = !isPy3k;
+-
 -    meta = {
--      description = "Python client library to the MediaWiki API";
--      maintainers = with maintainers; [ ];
+-      description = "A framework-agnostic, logic-free templating system inspired by ctemplate and et";
+-      homepage = https://github.com/defunkt/pystache;
 -      license = licenses.mit;
--      homepage = https://github.com/mwclient/mwclient;
 -    };
 -  };
 -
-   neuronpy = buildPythonPackage rec {
-     name = "neuronpy-${version}";
-     version = "0.1.6";
+   PyStemmer = callPackage ../development/python-modules/pystemmer {};
+ 
+   Pyro = callPackage ../development/python-modules/pyro { };
