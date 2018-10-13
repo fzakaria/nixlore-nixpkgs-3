@@ -1,51 +1,36 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] generators: make toPretty handle floats correctly
-Date: Sat, 13 Oct 2018 17:56:09 +0000
-Message-ID: <48328.patch.f2da1b09c40f@nixpkgs.nixlore.dev>
-In-Reply-To: <48328@nixpkgs.nixlore.dev>
-References: <48328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vulkan-{headers,loader}: lock revs, update sha256 after bump
+Date: Sat, 13 Oct 2018 18:00:51 +0000
+Message-ID: <48329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48328/commits/f2da1b09c40f9783240f6487c3c8742786959666
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48329
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/generators.nix | 1 +
- lib/tests/misc.nix | 2 ++
- 2 files changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/lib/generators.nix b/lib/generators.nix
-index f5faf7007860..863ba847423e 100644
---- a/lib/generators.nix
-+++ b/lib/generators.nix
-@@ -143,6 +143,7 @@ rec {
-   }@args: v: with builtins;
-     let     isPath   = v: typeOf v == "path";
-     in if   isInt      v then toString v
-+    else if isFloat    v then "~${toString v}"
-     else if isString   v then ''"${libStr.escape [''"''] v}"''
-     else if true  ==   v then "true"
-     else if false ==   v then "false"
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index d89bcfde4819..853d911cdc81 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -369,6 +369,7 @@ runTests {
-   testToPretty = {
-     expr = mapAttrs (const (generators.toPretty {})) rec {
-       int = 42;
-+      float = 0.1337;
-       bool = true;
-       string = ''fno"rd'';
-       path = /. + "/foo";
-@@ -381,6 +382,7 @@ runTests {
-     };
-     expected = rec {
-       int = "42";
-+      float = "~0.133700";
-       bool = "true";
-       string = ''"fno\"rd"'';
-       path = "/foo";
+See: https://git.io/fxRIA
+
+cc @ikervagyok @Ralith
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48329
+base-commit: 0ba1f0aa727bb76aa4ebc76a42ee3fb78844b932
