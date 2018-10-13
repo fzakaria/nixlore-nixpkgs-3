@@ -1,15 +1,21 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matomo: introduce services.matomo.package option
-Date: Sat, 13 Oct 2018 15:27:00 +0000
-Message-ID: <47691.merged.1539444420@nixpkgs.nixlore.dev>
-In-Reply-To: <47691@nixpkgs.nixlore.dev>
-References: <47691@nixpkgs.nixlore.dev>
+Subject: Re: Paprefs does not work
+Date: Sat, 13 Oct 2018 15:29:06 +0000
+Message-ID: <47947.c429550822@nixpkgs.nixlore.dev>
+In-Reply-To: <47947@nixpkgs.nixlore.dev>
+References: <47947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47691
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47947#issuecomment-429550822
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e4d0c4a8aee7ccce78fc89baac35c616721d474.
+Same here. I used this as a workaround:
+```
+programs.dconf.enable = true
+environment.systemPackages = [
+  gnome3.dconf
+  ...
+];
