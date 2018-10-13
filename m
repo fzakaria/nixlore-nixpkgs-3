@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jenkins: 2.138.1 -> 2.138.2
-Date: Sat, 13 Oct 2018 12:11:47 +0000
-Message-ID: <48312.merged.1539432707@nixpkgs.nixlore.dev>
-In-Reply-To: <48312@nixpkgs.nixlore.dev>
-References: <48312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamspeak_server: 3.3.0 -> 3.4.0
+Date: Sat, 13 Oct 2018 12:20:05 +0000
+Message-ID: <48313.c429537364@nixpkgs.nixlore.dev>
+In-Reply-To: <48313@nixpkgs.nixlore.dev>
+References: <48313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48312
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48313#issuecomment-429537364
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63c116bc6f24e18dfd28dffd82ccbf9ebdbd15c3.
+@GrahamcOfBorg build teamspeak_server
