@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geoclue2: 2.4.12 -> 2.5.1
-Date: Sun, 14 Oct 2018 23:04:54 +0000
-Message-ID: <48438.c429671038@nixpkgs.nixlore.dev>
-In-Reply-To: <48438@nixpkgs.nixlore.dev>
-References: <48438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riot-web: 0.16.2 -> 0.16.5
+Date: Sun, 14 Oct 2018 23:10:57 +0000
+Message-ID: <48359.c429671390@nixpkgs.nixlore.dev>
+In-Reply-To: <48359@nixpkgs.nixlore.dev>
+References: <48359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48438#issuecomment-429671038
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48359#issuecomment-429671390
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48438&attempt_id=d642409e-7dd5-4bde-befa-af392a065023)
-
-Attempted: geoclue2
-
-Partial log (click to expand)
-```
-Build dir: /build/source/build
-Build type: native build
-WARNING: Unknown command line options: "auto_features"
-This will become a hard error in a future Meson release.
-
-meson.build:1:0: ERROR:  Meson version is 0.46.1 but project requires >= 0.47.2.
-
-A full log can be found at /build/source/build/meson-logs/meson-log.txt
-builder for '/nix/store/cj9s4272nq01wg4z0kryzdv0yipc3c11-geoclue-2.5.0.drv' failed with exit code 1
-error: build of '/nix/store/cj9s4272nq01wg4z0kryzdv0yipc3c11-geoclue-2.5.0.drv' failed
-```
+@7c6f434c Probably! We have an issue tracking this feature improvement: https://github.com/ryantm/nixpkgs-update/issues/59
