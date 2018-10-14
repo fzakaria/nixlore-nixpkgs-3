@@ -1,27 +1,31 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] Port switch-to-configuration script to Python
-Date: Sun, 14 Oct 2018 18:07:22 +0000
-Message-ID: <48378.rc225002590@nixpkgs.nixlore.dev>
-In-Reply-To: <48378.patch.40c866e763e3@nixpkgs.nixlore.dev>
-References: <48378@nixpkgs.nixlore.dev> <48378.patch.40c866e763e3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: Fix daemon config not being found
+Date: Sun, 14 Oct 2018 18:10:09 +0000
+Message-ID: <48427.c429648543@nixpkgs.nixlore.dev>
+In-Reply-To: <48427@nixpkgs.nixlore.dev>
+References: <48427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#discussion_r225002590
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48427#issuecomment-429648543
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/switch-to-configuration.py b/nixos/modules/system/activation/switch-to-configuration.py
-> @@ -0,0 +1,611 @@
-> [...]
-> +            units = read_if_exists(fname, "").split('\n')
-> +            return { UnitName(unit) for unit in units }
-> +
-> +        self.to_stop = set()
-> +        self.to_skip = set()
-> +        self.to_start = read_unit_list(start_list_file)
-> +        self.to_restart = read_unit_list(restart_list_file)
-> +        self.to_reload = read_unit_list(reload_list_file)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48427&attempt_id=680e818b-0699-4e91-8f8e-ef6b9255ae52)
 
-Shouldn't it be START_UNIT_FILE (line 16) and so on ?
+The following builds were skipped because they don't evaluate on x86_64-darwin: fwupd
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
