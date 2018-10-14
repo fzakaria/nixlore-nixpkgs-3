@@ -2,19 +2,19 @@ From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rambox: 0.5.17 -> 0.6.1
 Date: Sun, 14 Oct 2018 12:46:04 +0000
-Message-ID: <48397.c429623587@nixpkgs.nixlore.dev>
+Message-ID: <48397.c429623589@nixpkgs.nixlore.dev>
 In-Reply-To: <48397@nixpkgs.nixlore.dev>
 References: <48397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48397#issuecomment-429623587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48397#issuecomment-429623589
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48397&attempt_id=9c4d3bda-559b-4d19-a865-cdec364f9528)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48397&attempt_id=cce1e244-9a7f-41b5-bbec-19c4ff18295b)
 
-The following builds were skipped because they don't evaluate on x86_64-linux: rambox
+The following builds were skipped because they don't evaluate on aarch64-linux: rambox
 
 Partial log (click to expand)
 ```
