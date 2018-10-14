@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.shell-conduit: fix build
-Date: Sun, 14 Oct 2018 21:09:20 +0000
-Message-ID: <48015.c429662798@nixpkgs.nixlore.dev>
-In-Reply-To: <48015@nixpkgs.nixlore.dev>
-References: <48015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cozy-audiobooks: init at 0.6.3
+Date: Sun, 14 Oct 2018 21:37:09 +0000
+Message-ID: <47631.c429665331@nixpkgs.nixlore.dev>
+In-Reply-To: <47631@nixpkgs.nixlore.dev>
+References: <47631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48015#issuecomment-429662798
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47631#issuecomment-429665331
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, right away.
+@makefu Thanks for your contribution :sparkle: :fireworks:
