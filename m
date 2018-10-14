@@ -1,71 +1,31 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.nvchecker: init at 1.1
-Date: Sun, 14 Oct 2018 17:57:58 +0000
-Message-ID: <48429.patch.d03f4390addc@nixpkgs.nixlore.dev>
-In-Reply-To: <48429@nixpkgs.nixlore.dev>
-References: <48429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matcha: 2018-09-14 -> 2018-10-12
+Date: Sun, 14 Oct 2018 17:58:02 +0000
+Message-ID: <48426.c429647504@nixpkgs.nixlore.dev>
+In-Reply-To: <48426@nixpkgs.nixlore.dev>
+References: <48426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48429/commits/d03f4390addccc727033102f7e773d1b6a12a00f
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48426#issuecomment-429647504
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/nvchecker/default.nix      | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/nvchecker/default.nix
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48426&attempt_id=e5fa126f-0ff1-4ab7-b602-1b43dbe47c37)
 
-diff --git a/pkgs/development/python-modules/nvchecker/default.nix b/pkgs/development/python-modules/nvchecker/default.nix
-new file mode 100644
-index 000000000000..6e70f90e3705
---- /dev/null
-+++ b/pkgs/development/python-modules/nvchecker/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pythonOlder, pytest, setuptools, structlog, pytest-asyncio, pytest_xdist, flaky, tornado }:
-+
-+buildPythonPackage rec {
-+  pname = "nvchecker";
-+  version = "1.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1nk9ff26s5r6v5v7w4l9110qi5kmhllvwk5kh20zyyhdvxv72m3i";
-+  };
-+
-+  # tornado is not present in the tarball setup.py but is required by the executable
-+  propagatedBuildInputs = [ setuptools structlog tornado ];
-+  checkInputs = [ pytest pytest-asyncio pytest_xdist flaky ];
-+
-+  # Disable tests for now, because our version of pytest seems to be too new
-+  # https://github.com/lilydjwg/nvchecker/commit/42a02efec84824a073601e1c2de30339d251e4c7
-+  doCheck = false;
-+
-+  checkPhase = ''
-+    py.test
-+  '';
-+
-+  disabled = pythonOlder "3.5";
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/lilydjwg/nvchecker;
-+    description = "New version checker for software";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ marsam ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a2935c111943..116226428239 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -418,6 +418,8 @@ in {
- 
-   ntlm-auth = callPackage ../development/python-modules/ntlm-auth { };
- 
-+  nvchecker = callPackage ../development/python-modules/nvchecker { };
-+
-   oauthenticator = callPackage ../development/python-modules/oauthenticator { };
- 
-   ordered-set = callPackage ../development/python-modules/ordered-set { };
+Attempted: matcha
+
+Partial log (click to expand)
+```
+   Installing Matcha-dark-sea ...
+   Installing Matcha-dark-aliz ...
+   Installing Matcha-dark-azul ...
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/q1yvah14k7i7jlccpj5p6scrga2q4bwk-matcha-2018-10-12
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/q1yvah14k7i7jlccpj5p6scrga2q4bwk-matcha-2018-10-12
+checking for references to /build in /nix/store/q1yvah14k7i7jlccpj5p6scrga2q4bwk-matcha-2018-10-12...
+/nix/store/q1yvah14k7i7jlccpj5p6scrga2q4bwk-matcha-2018-10-12
+```
