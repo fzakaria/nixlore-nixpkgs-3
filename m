@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] [WIP] Port switch-to-configuration script to Python
-Date: Sun, 14 Oct 2018 07:37:15 +0000
-Message-ID: <48378.rc224982886@nixpkgs.nixlore.dev>
-In-Reply-To: <48378.patch.40c866e763e3@nixpkgs.nixlore.dev>
-References: <48378@nixpkgs.nixlore.dev> <48378.patch.40c866e763e3@nixpkgs.nixlore.dev>
+Date: Sun, 14 Oct 2018 07:39:49 +0000
+Message-ID: <48378.rc224982966@nixpkgs.nixlore.dev>
+In-Reply-To: <48378.rc224982886@nixpkgs.nixlore.dev>
+References: <48378@nixpkgs.nixlore.dev> <48378.rc224982886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#discussion_r224982886
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#discussion_r224982966
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +def die_with_usage():
 
-Would you mind to type annotations, then changing this file becomes easier for type checking with mypy.
-I can also add them if you want.
+I was very tempted to add type annotations when I started but wasn't quite sure whether we would want to retain Python 2 support so (mostly) refrained. I would be happy to add them.
