@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zstd: 1.3.5 -> 1.3.6
-Date: Sun, 14 Oct 2018 08:40:22 +0000
-Message-ID: <47965.c429607143@nixpkgs.nixlore.dev>
-In-Reply-To: <47965@nixpkgs.nixlore.dev>
-References: <47965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kind: init at 2ae73f8e
+Date: Sun, 14 Oct 2018 08:50:44 +0000
+Message-ID: <47967.rc224984925@nixpkgs.nixlore.dev>
+In-Reply-To: <47967.rc224723532@nixpkgs.nixlore.dev>
+References: <47967@nixpkgs.nixlore.dev> <47967.rc224723532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47965#issuecomment-429607143
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47967#discussion_r224984925
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47965&attempt_id=3cf8e96b-b64c-40f5-ae8f-afe5de5b9513)
+> diff --git a/pkgs/development/tools/kind/default.nix b/pkgs/development/tools/kind/default.nix
+> @@ -0,0 +1,28 @@
+> +{ stdenv, lib, buildGoPackage, fetchFromGitHub }:
+> +
+> +with stdenv.lib;
+> +
+> +buildGoPackage rec {
+> +  name = "kind-${version}";
+> +  version = "20181003-${stdenv.lib.strings.substring 0 7 rev}";
 
-Attempted: zstd
-
-Partial log (click to expand)
-```
-shrinking /nix/store/s0cmb15k11r3j33jnfw23a3llgmxikka-zstd-1.3.6/bin/zstd
-shrinking /nix/store/s0cmb15k11r3j33jnfw23a3llgmxikka-zstd-1.3.6/lib/libzstd.so.1.3.6
-gzipping man pages under /nix/store/s0cmb15k11r3j33jnfw23a3llgmxikka-zstd-1.3.6/share/man/
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/s0cmb15k11r3j33jnfw23a3llgmxikka-zstd-1.3.6/lib  /nix/store/s0cmb15k11r3j33jnfw23a3llgmxikka-zstd-1.3.6/bin
-patching script interpreter paths in /nix/store/s0cmb15k11r3j33jnfw23a3llgmxikka-zstd-1.3.6
-/nix/store/s0cmb15k11r3j33jnfw23a3llgmxikka-zstd-1.3.6/bin/zstdgrep: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
-/nix/store/s0cmb15k11r3j33jnfw23a3llgmxikka-zstd-1.3.6/bin/zstdless: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/s0cmb15k11r3j33jnfw23a3llgmxikka-zstd-1.3.6...
-/nix/store/s0cmb15k11r3j33jnfw23a3llgmxikka-zstd-1.3.6
-```
+So it is 20181003 = 2018 October 3, the day of referenced commit
