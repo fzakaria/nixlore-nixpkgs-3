@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: 14.0.1 -> 14.0.3
-Date: Sun, 14 Oct 2018 10:37:21 +0000
-Message-ID: <48319.c429615495@nixpkgs.nixlore.dev>
-In-Reply-To: <48319@nixpkgs.nixlore.dev>
-References: <48319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanoflann: 1.2.3 -> 1.3.0
+Date: Sun, 14 Oct 2018 10:37:36 +0000
+Message-ID: <48384.c429615516@nixpkgs.nixlore.dev>
+In-Reply-To: <48384@nixpkgs.nixlore.dev>
+References: <48384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48319#issuecomment-429615495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48384#issuecomment-429615516
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48319&attempt_id=76e82d4c-347c-4f93-bb0d-0539ed055b33)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48384&attempt_id=4757169f-d0fc-4a5b-9d12-0f090100b7ff)
 
-Attempted: tests.nextcloud.basic
+Attempted: nanoflann
 
 Partial log (click to expand)
 ```
-client: exit status 0
-nextcloud: running command: sync
-nextcloud: exit status 0
-test script finished in 73.57s
-cleaning up
-killing client (pid 631)
-killing nextcloud (pid 643)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/8llkdhyzqbj8d6m9ffhydnis7fvh0njw-vm-test-run-nextcloud-basic
+-- Installing: /nix/store/44kyifad9yj3m198p8hrsvbq92402wk2-nanoflann-1.3.0/lib/cmake/nanoflann/nanoflannConfig.cmake
+-- Installing: /nix/store/44kyifad9yj3m198p8hrsvbq92402wk2-nanoflann-1.3.0/lib/cmake/nanoflann/nanoflannConfigVersion.cmake
+-- Installing: /nix/store/44kyifad9yj3m198p8hrsvbq92402wk2-nanoflann-1.3.0/include/nanoflann.hpp
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/44kyifad9yj3m198p8hrsvbq92402wk2-nanoflann-1.3.0
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/44kyifad9yj3m198p8hrsvbq92402wk2-nanoflann-1.3.0/lib
+patching script interpreter paths in /nix/store/44kyifad9yj3m198p8hrsvbq92402wk2-nanoflann-1.3.0
+checking for references to /build in /nix/store/44kyifad9yj3m198p8hrsvbq92402wk2-nanoflann-1.3.0...
+/nix/store/44kyifad9yj3m198p8hrsvbq92402wk2-nanoflann-1.3.0
 ```
