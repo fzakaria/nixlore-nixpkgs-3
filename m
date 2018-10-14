@@ -1,31 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nalimilan" <nalimilan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] Port switch-to-configuration script to Python
-Date: Sun, 14 Oct 2018 20:11:18 +0000
-Message-ID: <48378.rc225006994@nixpkgs.nixlore.dev>
-In-Reply-To: <48378.rc225006811@nixpkgs.nixlore.dev>
-References: <48378@nixpkgs.nixlore.dev> <48378.rc225006811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia: 1.0.0 -> 1.0.1
+Date: Sun, 14 Oct 2018 20:11:31 +0000
+Message-ID: <48191.c429658345@nixpkgs.nixlore.dev>
+In-Reply-To: <48191@nixpkgs.nixlore.dev>
+References: <48191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#discussion_r225006994
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48191#issuecomment-429658345
+X-GitHub-Login: nalimilan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/switch-to-configuration.py b/nixos/modules/system/activation/switch-to-configuration.py
-> @@ -0,0 +1,611 @@
-> [...]
-> +        print_err("the following new units were started: ", ", ".join(sorted(new)))
-> +
-> +    if len(failed) > 0:
-> +        print_err("warning: the following units failed: ", ", ".join(sorted(failed)))
-> +        for unit in failed:
-> +            print_err('')
-> +            cmd = "COLUMNS=1000 @systemd@/bin/systemctl status --no-pager '{unit}' >&2".format(unit=unit)
-> +            subprocess.check_call(cmd, shell=True)
+> As it currently stands, there needs to be a lot of manual tweaking to get Julia work on Nixos. For instance, lots of .jl packages depend on Arpack.jl which in turned depend on libarpack. The .so bundled upstream doesn't work on nixos, so one needs to copy the libarpack.so's from nix store manually into the package's directory.
 
-It should be also possible to avoid the shell:
-
-```
-subprocess.run(["@systemd@/bin/systemctl", "status", "--no-pager", unit], env=dict(COLUMNS="1000"), stdout=sys.stderr)
-```
+That's due to using an LP64 rather than an ILP64 BLAS. To fix that, you need to pass `USE_BLAS64=1` Unfortunately, OpenBLAS packages are generally LP64, so you either need to build a custom OpenBLAS for Julia, or add an ILP64 package. This is what Fedora does for a few years. If you do that, also adding the `64_` suffix is a good idea to avoid conflicts between symbols if both libraries are loaded at the same time (then you can build Julia with `OPENBLAS_SYMBOLSUFFIX=64_`).
