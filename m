@@ -1,16 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.shell-conduit: fix build
-Date: Sun, 14 Oct 2018 20:34:52 +0000
-Message-ID: <48015.c429660111@nixpkgs.nixlore.dev>
-In-Reply-To: <48015@nixpkgs.nixlore.dev>
-References: <48015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omegat: init at 4.1.5.2
+Date: Sun, 14 Oct 2018 20:38:18 +0000
+Message-ID: <47559.rc225007857@nixpkgs.nixlore.dev>
+In-Reply-To: <47559.patch.983563105004@nixpkgs.nixlore.dev>
+References: <47559@nixpkgs.nixlore.dev> <47559.patch.983563105004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48015#issuecomment-429660111
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47559#discussion_r225007857
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! 
-@Infinisil can you cherry pick this into 18.09?
+> diff --git a/pkgs/applications/misc/omegat.nix b/pkgs/applications/misc/omegat.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp -r lib docs images plugins scripts *.txt *.html OmegaT.jar $out/
+> +
+> +    cat > $out/bin/omegat <<EOF
+> +    #! $SHELL -e
+> +    CLASSPATH="$out/lib"
+> +    exec ${jdk}/bin/java -jar -Xmx1024M $out/OmegaT.jar "$@"
+
+The `"$@"` needs to be escaped, because like this it will be the args from the package builder. Use `\"\$@\"`
