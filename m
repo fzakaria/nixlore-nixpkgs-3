@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: 2.6.3 -> 2.6.4
-Date: Sun, 14 Oct 2018 00:13:59 +0000
-Message-ID: <48345.c429585789@nixpkgs.nixlore.dev>
-In-Reply-To: <48345@nixpkgs.nixlore.dev>
-References: <48345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmr-stak: 2.4.7 -> 2.5.0
+Date: Sun, 14 Oct 2018 00:14:22 +0000
+Message-ID: <48346.c429585810@nixpkgs.nixlore.dev>
+In-Reply-To: <48346@nixpkgs.nixlore.dev>
+References: <48346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48345#issuecomment-429585789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48346#issuecomment-429585810
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48345&attempt_id=0bf820a4-adae-4e44-8673-dc1f9419e3e4)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48346&attempt_id=6f6468f3-d439-4e9f-b3e7-70ef3704910c)
 
-Attempted: wireshark
+Attempted: xmr-stak
 
 Partial log (click to expand)
 ```
-/nix/store/mx0nvd29arixv28grjyhqsz5y41vklg2-wireshark-qt-2.6.4/lib/libwsutil.9.0.0.dylib: fixing dylib
-/nix/store/mx0nvd29arixv28grjyhqsz5y41vklg2-wireshark-qt-2.6.4/Applications/Wireshark.app/Contents/Frameworks/libwireshark.11.1.4.dylib: fixing dylib
-/nix/store/mx0nvd29arixv28grjyhqsz5y41vklg2-wireshark-qt-2.6.4/Applications/Wireshark.app/Contents/Frameworks/libwiretap.8.0.4.dylib: fixing dylib
-/nix/store/mx0nvd29arixv28grjyhqsz5y41vklg2-wireshark-qt-2.6.4/Applications/Wireshark.app/Contents/Frameworks/libwscodecs.2.0.0.dylib: fixing dylib
-/nix/store/mx0nvd29arixv28grjyhqsz5y41vklg2-wireshark-qt-2.6.4/Applications/Wireshark.app/Contents/Frameworks/libwsutil.9.0.0.dylib: fixing dylib
-/nix/store/mx0nvd29arixv28grjyhqsz5y41vklg2-wireshark-qt-2.6.4/lib/libwireshark.11.1.4.dylib: fixing dylib
-/nix/store/mx0nvd29arixv28grjyhqsz5y41vklg2-wireshark-qt-2.6.4/lib/libwiretap.8.0.4.dylib: fixing dylib
-/nix/store/mx0nvd29arixv28grjyhqsz5y41vklg2-wireshark-qt-2.6.4/lib/libwscodecs.2.0.0.dylib: fixing dylib
-/nix/store/mx0nvd29arixv28grjyhqsz5y41vklg2-wireshark-qt-2.6.4/lib/libwsutil.9.0.0.dylib: fixing dylib
-postPatchMkspecs
+-- Installing: /nix/store/mcp740gy83khanqj3x6hj9cfhigcdd92-xmr-stak-2.5.0/bin/libxmrstak_opencl_backend.so
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/mcp740gy83khanqj3x6hj9cfhigcdd92-xmr-stak-2.5.0
+shrinking /nix/store/mcp740gy83khanqj3x6hj9cfhigcdd92-xmr-stak-2.5.0/bin/xmr-stak
+shrinking /nix/store/mcp740gy83khanqj3x6hj9cfhigcdd92-xmr-stak-2.5.0/bin/libxmrstak_opencl_backend.so
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/mcp740gy83khanqj3x6hj9cfhigcdd92-xmr-stak-2.5.0/bin
+patching script interpreter paths in /nix/store/mcp740gy83khanqj3x6hj9cfhigcdd92-xmr-stak-2.5.0
+checking for references to /build in /nix/store/mcp740gy83khanqj3x6hj9cfhigcdd92-xmr-stak-2.5.0...
+/nix/store/mcp740gy83khanqj3x6hj9cfhigcdd92-xmr-stak-2.5.0
 ```
