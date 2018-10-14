@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memcached: 1.5.10 -> 1.5.11
-Date: Sun, 14 Oct 2018 13:00:59 +0000
-Message-ID: <48400.c429624638@nixpkgs.nixlore.dev>
-In-Reply-To: <48400@nixpkgs.nixlore.dev>
-References: <48400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clisp: Mark as broken for aarch64
+Date: Sun, 14 Oct 2018 13:05:15 +0000
+Message-ID: <48401.c429624919@nixpkgs.nixlore.dev>
+In-Reply-To: <48401@nixpkgs.nixlore.dev>
+References: <48401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48400#issuecomment-429624638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48401#issuecomment-429624919
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48400&attempt_id=f9aa3376-8266-44ad-8c2a-d86018a36140)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48401&attempt_id=6b22d8e5-e144-4a87-b438-a5e935b90766)
 
-Attempted: memcached
+The following builds were skipped because they don't evaluate on x86_64-darwin: clisp
 
 Partial log (click to expand)
 ```
-make[1]: Leaving directory '/build/memcached-1.5.11'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/yc4mahh1iy04mwsm7rnlw51dih4bajqz-memcached-1.5.11
-shrinking /nix/store/yc4mahh1iy04mwsm7rnlw51dih4bajqz-memcached-1.5.11/bin/memcached
-gzipping man pages under /nix/store/yc4mahh1iy04mwsm7rnlw51dih4bajqz-memcached-1.5.11/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/yc4mahh1iy04mwsm7rnlw51dih4bajqz-memcached-1.5.11/bin
-patching script interpreter paths in /nix/store/yc4mahh1iy04mwsm7rnlw51dih4bajqz-memcached-1.5.11
-checking for references to /build in /nix/store/yc4mahh1iy04mwsm7rnlw51dih4bajqz-memcached-1.5.11...
-/nix/store/yc4mahh1iy04mwsm7rnlw51dih4bajqz-memcached-1.5.11
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
