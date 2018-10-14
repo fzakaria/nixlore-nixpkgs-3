@@ -1,15 +1,19 @@
-From: "jqueiroz" <jqueiroz@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3lock-fancy: unstable-2017-12-14 -> unstable-2018-08-27
-Date: Sun, 14 Oct 2018 16:14:00 +0000
-Message-ID: <47974.c429639283@nixpkgs.nixlore.dev>
-In-Reply-To: <47974@nixpkgs.nixlore.dev>
-References: <47974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.shell-conduit: fix build
+Date: Sun, 14 Oct 2018 19:13:01 +0000
+Message-ID: <48015.c429653523@nixpkgs.nixlore.dev>
+In-Reply-To: <48015@nixpkgs.nixlore.dev>
+References: <48015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47974#issuecomment-429639283
-X-GitHub-Login: jqueiroz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48015#issuecomment-429653523
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just noticed that 'postInstall' was not getting invoked as 'installPhase' is specified, so I replaced it with 'postFixup'.
+I was able to build this on both linux and darwin with three GHC releases, so it looks good to me.
+
+```
+$ nix build -f https://github.com/NixOS/nixpkgs/archive/096be6d9418e6ead24db1a56738d8a3086c298c5.tar.gz haskell.packages.{ghc843,ghc822,ghc802}.shell-conduit
+```
