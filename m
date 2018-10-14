@@ -1,49 +1,21 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fwupd: Daemon configuration not found
-Date: Sun, 14 Oct 2018 17:15:22 +0000
-Message-ID: <48425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [WIP] Port switch-to-configuration script to Python
+Date: Sun, 14 Oct 2018 17:17:58 +0000
+Message-ID: <48378.rc225000848@nixpkgs.nixlore.dev>
+In-Reply-To: <48378.rc224995239@nixpkgs.nixlore.dev>
+References: <48378@nixpkgs.nixlore.dev> <48378.rc224995239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48425
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#discussion_r225000848
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+> @@ -47,10 +47,10 @@ python3Packages.buildPythonApplication rec {
+>  
+>    crossFile = writeTextDir "cross-file.conf" ''
+>      [binaries]
 
-`fwupd` tries to find the `daemon.conf` in the wrong path
-
-```
-Oct 14 19:13:02 ryzen .fwupd-wrapped[31046]: Daemon configuration /nix/store/r7xyjbgqzvzhd5m4i6mz0zdmh60vz4kp-fwupd-1.1.1/etc/fwupd/daemon.conf not found
-^C
-```
-
-### Steps to reproduce
-```
-services.fwupd.enable  = true;
-```
-
-Type
-```
-sudo fwupdmgr get-devices
-```
-First time it works, second time it times out.
-
-`fwupd` now starts spamming that it can't find the daemon config to the logs
-
-## Technical details
-
-```[arian@ryzen:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 4.18.12, NixOS, 18.09.884.d96c7a35638 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.1`
- - channels(root): `"nixos-18.09.884.d96c7a35638"`
- - channels(arian): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/48425
+This is in my branch for testing; currently the tree is broken without it. See #48239.
