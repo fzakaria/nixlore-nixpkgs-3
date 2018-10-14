@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dyld: Symbol not found: ___CFObjCIsCollectable
-Date: Tue, 09 Oct 2018 18:38:57 +0000
-Message-ID: <45042.c428303638@nixpkgs.nixlore.dev>
-In-Reply-To: <45042@nixpkgs.nixlore.dev>
-References: <45042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11_beta: reinit at 410.57
+Date: Sun, 14 Oct 2018 15:17:43 +0000
+Message-ID: <45030.c429634762@nixpkgs.nixlore.dev>
+In-Reply-To: <45030@nixpkgs.nixlore.dev>
+References: <45030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45042#issuecomment-428303638
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45030#issuecomment-429634762
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar no objections
+(maintainer) @vcunat ping
