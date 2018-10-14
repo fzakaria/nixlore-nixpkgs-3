@@ -1,23 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webassemblyjs tool suite: init at 1.7.8
-Date: Sun, 14 Oct 2018 18:52:30 +0000
-Message-ID: <45225.rc225004168@nixpkgs.nixlore.dev>
-In-Reply-To: <45225.patch.ff937fd06c5f@nixpkgs.nixlore.dev>
-References: <45225@nixpkgs.nixlore.dev> <45225.patch.ff937fd06c5f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: Use 8.2.2 binary for boot, no parallel builds on aarch64.
+Date: Sun, 14 Oct 2018 19:41:48 +0000
+Message-ID: <45313.c429655922@nixpkgs.nixlore.dev>
+In-Reply-To: <45313@nixpkgs.nixlore.dev>
+References: <45313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45225#discussion_r225004168
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45313#issuecomment-429655922
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/node-packages-v10.nix b/pkgs/development/node-packages/node-packages-v10.nix
-> @@ -1872,7 +1872,7 @@ let
->        packageName = "strip-ansi";
->        version = "3.0.1";
->        src = fetchurl {
-> -        url = "https://registry.npmjs.org/strip-ansi/-/strip-ansi-3.0.1.tgz";
-> +        url = "http://registry.npmjs.org/strip-ansi/-/strip-ansi-3.0.1.tgz";
-
-Oh actually, this is weird, why did it switch to http? Can you maybe run ./generate.sh again with the latest master version?
+@TravisWhitaker can you rebase just your last commit onto master or haskell-updates? Also, we should leave the aarch64 parallel building issue to #44482 and ignore it in this PR.
