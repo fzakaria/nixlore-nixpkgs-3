@@ -1,32 +1,88 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.gidgethub: init at 2.5.0
-Date: Sun, 14 Oct 2018 14:37:58 +0000
-Message-ID: <48415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.gidgethub: init at 2.5.0
+Date: Sun, 14 Oct 2018 14:37:59 +0000
+Message-ID: <48415.patch.fefadd519c4e@nixpkgs.nixlore.dev>
+In-Reply-To: <48415@nixpkgs.nixlore.dev>
+References: <48415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48415/commits/fefadd519c4e97102633201ce931770e8295dbd2
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-pythonPackages.gidgethub: init at 2.5.0
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/gidgethub/default.nix      | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 +-
+ 2 files changed, 43 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/gidgethub/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48415
-base-commit: 562866e64fd3357e24ee5f56921f38c74ecb2001
+diff --git a/pkgs/development/python-modules/gidgethub/default.nix b/pkgs/development/python-modules/gidgethub/default.nix
+new file mode 100644
+index 000000000000..2a06ae1cb6df
+--- /dev/null
++++ b/pkgs/development/python-modules/gidgethub/default.nix
+@@ -0,0 +1,40 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, setuptools
++, pytestrunner
++, pytest
++, pytest-asyncio
++, twisted
++, treq
++, tornado
++, aiohttp
++, uritemplate
++}:
++
++buildPythonPackage rec {
++  pname = "gidgethub";
++  version = "2.5.0";
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "d37fdfd149bc0efa21d3899c737d9b5c7ff6348a9b3f03bf3aa0e9f8ca345483";
++  };
++
++  buildInputs = [ setuptools pytestrunner ];
++  checkInputs = [ pytest pytest-asyncio twisted treq tornado aiohttp ];
++  propagatedBuildInputs = [ uritemplate ];
++
++  # requires network (reqests github.com)
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "An async GitHub API library";
++    homepage = https://github.com/brettcannon/gidgethub;
++    license = licenses.asl20;
++    maintainers = [ maintainers.costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index bb032f3634f3..2fc396cd76a5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -338,6 +338,8 @@ in {
+ 
+   genanki = callPackage ../development/python-modules/genanki { };
+ 
++  gidgethub = callPackage ../development/python-modules/gidgethub { };
++
+   globus-sdk = callPackage ../development/python-modules/globus-sdk { };
+ 
+   goocalendar = callPackage ../development/python-modules/goocalendar { };
+@@ -559,7 +561,7 @@ in {
+     slurm = pkgs.slurm;
+   };
+ 
+-  pystache = callPackage ../development/python-modules/pystache { }; 
++  pystache = callPackage ../development/python-modules/pystache { };
+ 
+   pytest-tornado = callPackage ../development/python-modules/pytest-tornado { };
+ 
