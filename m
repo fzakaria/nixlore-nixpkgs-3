@@ -1,24 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpd: add lynx binary path to apachectl
-Date: Sun, 14 Oct 2018 12:20:25 +0000
-Message-ID: <48249.rc224990641@nixpkgs.nixlore.dev>
-In-Reply-To: <48249.rc224921511@nixpkgs.nixlore.dev>
-References: <48249@nixpkgs.nixlore.dev> <48249.rc224921511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt-glib: 1.0.0 -> 2.0.0
+Date: Sun, 14 Oct 2018 12:20:47 +0000
+Message-ID: <48394.c429621939@nixpkgs.nixlore.dev>
+In-Reply-To: <48394@nixpkgs.nixlore.dev>
+References: <48394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48249#discussion_r224990641
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48394#issuecomment-429621939
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
-> @@ -38,6 +38,7 @@ stdenv.mkDerivation rec {
->  
->    prePatch = ''
->      sed -i config.layout -e "s|installbuilddir:.*|installbuilddir: $dev/share/build|"
-> +    sed -i support/apachectl.in -e 's|@LYNX_PATH@|${lynx}/bin/lynx|'
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48394&attempt_id=be9aedd6-8736-4051-8324-1751f779b53a)
 
-Ah, yeah I see.
+Attempted: libvirt-glib
 
-Thanks for the merge!
+Partial log (click to expand)
+```
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fx5432mfzp9a3h9xb3anax36b7inlrx9-libvirt-glib-2.0.0/lib
+patching script interpreter paths in /nix/store/fx5432mfzp9a3h9xb3anax36b7inlrx9-libvirt-glib-2.0.0
+checking for references to /build in /nix/store/fx5432mfzp9a3h9xb3anax36b7inlrx9-libvirt-glib-2.0.0...
+shrinking RPATHs of ELF executables and libraries in /nix/store/r17l83gyxnrb8lbkppyysgl24ksjc0xx-libvirt-glib-2.0.0-dev
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/r17l83gyxnrb8lbkppyysgl24ksjc0xx-libvirt-glib-2.0.0-dev/lib
+patching script interpreter paths in /nix/store/r17l83gyxnrb8lbkppyysgl24ksjc0xx-libvirt-glib-2.0.0-dev
+checking for references to /build in /nix/store/r17l83gyxnrb8lbkppyysgl24ksjc0xx-libvirt-glib-2.0.0-dev...
+/nix/store/fx5432mfzp9a3h9xb3anax36b7inlrx9-libvirt-glib-2.0.0
+```
