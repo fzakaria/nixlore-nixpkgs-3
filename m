@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cedille: init at v1.0.0
-Date: Sun, 14 Oct 2018 17:57:15 +0000
-Message-ID: <48288.c429647443@nixpkgs.nixlore.dev>
-In-Reply-To: <48288@nixpkgs.nixlore.dev>
-References: <48288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matcha: 2018-09-14 -> 2018-10-12
+Date: Sun, 14 Oct 2018 17:57:43 +0000
+Message-ID: <48426.c429647483@nixpkgs.nixlore.dev>
+In-Reply-To: <48426@nixpkgs.nixlore.dev>
+References: <48426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48288#issuecomment-429647443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48426#issuecomment-429647483
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48288&attempt_id=39bb5606-e4a8-4227-886d-409e60f0e89a)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48426&attempt_id=fa6676a1-43b7-41b5-89db-c422e08a3ab2)
 
-Attempted: cedille
+The following builds were skipped because they don't evaluate on x86_64-darwin: matcha
 
 Partial log (click to expand)
 ```
-copying path '/nix/store/sxmgwq3dj5lfxifjsynz62hr9bxw4hzz-Agda-2.5.4.1' from 'https://cache.nixos.org'...
 
-trying https://github.com/cedille/ial/archive/v1.4.0.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   119    0   119    0     0    252      0 --:--:-- --:--:-- --:--:--   251
-100 57443    0 57443    0     0  48312      0 --:--:--  0:00:01 --:--:-- 3015k
-unpacking source archive /private/tmp/nix-build-source.drv-1/v1.4.0.tar.gz
-cannot build derivation '/nix/store/d2f78hp4z3ydysyhgpqg46iw5g88nbgx-cedille-1.0.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/d2f78hp4z3ydysyhgpqg46iw5g88nbgx-cedille-1.0.0.drv' failed
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
