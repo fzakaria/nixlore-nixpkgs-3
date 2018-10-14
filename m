@@ -1,35 +1,32 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clisp: Mark as broken for aarch64
-Date: Sun, 14 Oct 2018 12:44:05 +0000
-Message-ID: <48401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clisp: Mark as broken for aarch64
+Date: Sun, 14 Oct 2018 12:44:06 +0000
+Message-ID: <48401.patch.1b4e48ab2b90@nixpkgs.nixlore.dev>
+In-Reply-To: <48401@nixpkgs.nixlore.dev>
+References: <48401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48401/commits/1b4e48ab2b905eb6b9f34118023ee5847cb6d38d
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Has never built successfully on aarch64 and after looking into it for a bit I can't find the reason
-
-[Hydra job](https://hydra.nixos.org/job/nixpkgs/trunk/clisp.aarch64-linux)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/clisp/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48401
-base-commit: 0ea64098dc1b1f8cb797e61486b0985f8cc44700
+diff --git a/pkgs/development/interpreters/clisp/default.nix b/pkgs/development/interpreters/clisp/default.nix
+index 0a54a916ba73..e6112c5a3343 100644
+--- a/pkgs/development/interpreters/clisp/default.nix
++++ b/pkgs/development/interpreters/clisp/default.nix
+@@ -96,7 +96,8 @@ stdenv.mkDerivation rec {
+     description = "ANSI Common Lisp Implementation";
+     homepage = http://clisp.cons.org;
+     maintainers = with stdenv.lib.maintainers; [raskin tohl];
++    platforms = stdenv.lib.platforms.unix;
+     # problems on Darwin: https://github.com/NixOS/nixpkgs/issues/20062
+-    platforms = stdenv.lib.platforms.linux;
++    broken = stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isAarch64;
+   };
+ }
