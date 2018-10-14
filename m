@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librealsense: 2.15.0 -> 2.16.1
-Date: Sun, 14 Oct 2018 14:37:25 +0000
-Message-ID: <48411.c429631584@nixpkgs.nixlore.dev>
-In-Reply-To: <48411@nixpkgs.nixlore.dev>
-References: <48411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.gidgethub: init at 2.5.0
+Date: Sun, 14 Oct 2018 14:37:58 +0000
+Message-ID: <48415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48411#issuecomment-429631584
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48415
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48411&attempt_id=bbbfa1f4-dd89-4bc0-b6be-d102dd3f0892)
+###### Things done
 
-Attempted: librealsense
+pythonPackages.gidgethub: init at 2.5.0
 
-Partial log (click to expand)
-```
-ldconfig: Can't create temporary cache file /nix/store/g2yk54hifqlsjiha3szr4q3ccmdzyrdv-glibc-2.27/etc/ld.so.cache~: Permission denied
--- Installing: /nix/store/v4pry7qaqjia4syfhrcm4lbgc0vpxfms-librealsense-2.16.1/lib/librealsense-file.a
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/v4pry7qaqjia4syfhrcm4lbgc0vpxfms-librealsense-2.16.1
-shrinking /nix/store/v4pry7qaqjia4syfhrcm4lbgc0vpxfms-librealsense-2.16.1/lib/librealsense2.so.2.16.1
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/v4pry7qaqjia4syfhrcm4lbgc0vpxfms-librealsense-2.16.1/lib
-patching script interpreter paths in /nix/store/v4pry7qaqjia4syfhrcm4lbgc0vpxfms-librealsense-2.16.1
-checking for references to /build in /nix/store/v4pry7qaqjia4syfhrcm4lbgc0vpxfms-librealsense-2.16.1...
-/nix/store/v4pry7qaqjia4syfhrcm4lbgc0vpxfms-librealsense-2.16.1
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48415
+base-commit: 562866e64fd3357e24ee5f56921f38c74ecb2001
