@@ -1,15 +1,19 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zathura: keep wrapper's WM_CLASS consistent with unwrapped binary
-Date: Sun, 14 Oct 2018 06:03:06 +0000
-Message-ID: <44909.c429599257@nixpkgs.nixlore.dev>
-In-Reply-To: <44909@nixpkgs.nixlore.dev>
-References: <44909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm: rename unofficial package into proglodyte-wasm
+Date: Sun, 14 Oct 2018 11:34:06 +0000
+Message-ID: <44962.c429619042@nixpkgs.nixlore.dev>
+In-Reply-To: <44962@nixpkgs.nixlore.dev>
+References: <44962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44909#issuecomment-429599257
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44962#issuecomment-429619042
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In `share/applications/org.pwmt.zathura.desktop`, they set `Name=Zathura` and `Exec=zathura`. In `main.c`, they call `g_option_context_parse()`: https://git.pwmt.org/pwmt/zathura/blob/master/zathura/main.c#L170-176. Is it not sufficient?
+@matthewbauer Up. Does that sound good to you? (we already missed the 18.09 branch-off)
+
+ *  Alias `wasm` to `proglodyte-wasm`
+ *  After 19.03 branch-off, remove the `wasm` alias
+ *  After 19.09 branch-off, add a `wasm` alias to `ocamlPackages.wasm`
