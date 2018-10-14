@@ -1,15 +1,15 @@
 From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lammps: update, hoomd-blue, dl_poly: init
-Date: Sun, 14 Oct 2018 12:33:57 +0000
-Message-ID: <46667.c429622779@nixpkgs.nixlore.dev>
-In-Reply-To: <46667@nixpkgs.nixlore.dev>
-References: <46667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ovito: init at 3.0.0
+Date: Sun, 14 Oct 2018 13:50:00 +0000
+Message-ID: <46846.c429628047@nixpkgs.nixlore.dev>
+In-Reply-To: <46846@nixpkgs.nixlore.dev>
+References: <46846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46667#issuecomment-429622779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46846#issuecomment-429628047
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased. @markuskowa with your approval this is ready for a merge. We will need to test rebuilding of `python36Packages.hoomd-blue` and `python36Packages.hoomd-blue-mpi`. I have verified that both build on my machine with sandbox. Hoomd tests were turned off but I can vouch that the program does run (with and without mpi) and was able to run several examples without errors.
+Fixed and ready to merge. I have tested that the qt5 application works in NixOS. The QT5 documentation on nixpkgs was invaluable for fixing the issue.
