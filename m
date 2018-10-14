@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spectmorph: init at 0.4.1
-Date: Sun, 14 Oct 2018 22:42:36 +0000
-Message-ID: <48362.c429669700@nixpkgs.nixlore.dev>
-In-Reply-To: <48362@nixpkgs.nixlore.dev>
-References: <48362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] geoclue2: 2.4.12 -> 2.5.1
+Date: Sun, 14 Oct 2018 22:49:51 +0000
+Message-ID: <48438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48362#issuecomment-429669700
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48438
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48362&attempt_id=545be723-9ed6-444f-8594-cd529df00ba2)
+###### Motivation for this change
+An update.
 
-Attempted: spectmorph
+Needs newer meson in #45950
 
-Partial log (click to expand)
-```
-shrinking /nix/store/820538ihvgq9a46c34bz2gfbmhj4nv69-spectmorph-0.4.1/bin/smsfimport
-shrinking /nix/store/820538ihvgq9a46c34bz2gfbmhj4nv69-spectmorph-0.4.1/bin/smfiledialog
-shrinking /nix/store/820538ihvgq9a46c34bz2gfbmhj4nv69-spectmorph-0.4.1/bin/smsampleedit
-gzipping man pages under /nix/store/820538ihvgq9a46c34bz2gfbmhj4nv69-spectmorph-0.4.1/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/820538ihvgq9a46c34bz2gfbmhj4nv69-spectmorph-0.4.1/lib  /nix/store/820538ihvgq9a46c34bz2gfbmhj4nv69-spectmorph-0.4.1/bin
-patching script interpreter paths in /nix/store/820538ihvgq9a46c34bz2gfbmhj4nv69-spectmorph-0.4.1
-checking for references to /build in /nix/store/820538ihvgq9a46c34bz2gfbmhj4nv69-spectmorph-0.4.1...
-postPatchMkspecs
-/nix/store/820538ihvgq9a46c34bz2gfbmhj4nv69-spectmorph-0.4.1
-```
+I have tested that it builds with that branch.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48438
+base-commit: 2eccd56c5a8a99585bd5d58086d16113b6c35e58
