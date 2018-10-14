@@ -1,27 +1,19 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "lschuermann" <lschuermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] Port switch-to-configuration script to Python
-Date: Sun, 14 Oct 2018 08:37:27 +0000
-Message-ID: <48378.rc224984561@nixpkgs.nixlore.dev>
-In-Reply-To: <48378.rc224982702@nixpkgs.nixlore.dev>
-References: <48378@nixpkgs.nixlore.dev> <48378.rc224982702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: 14.0.1 -> 14.0.3
+Date: Sun, 14 Oct 2018 08:38:31 +0000
+Message-ID: <48319.c429607055@nixpkgs.nixlore.dev>
+In-Reply-To: <48319@nixpkgs.nixlore.dev>
+References: <48319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#discussion_r224984561
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48319#issuecomment-429607055
+X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/switch-to-configuration.py b/nixos/modules/system/activation/switch-to-configuration.py
-> @@ -0,0 +1,604 @@
-> [...]
-> +
-> +# Ignore SIGHUP so that we're not killed if we're running on (say)
-> +# virtual console 1 and we restart the "tty1" unit.
-> +import signal
-> +signal.signal(signal.SIGPIPE, signal.SIG_IGN)
-> +
-> +def get_active_units():
-> +    import dbus
+> Does that mean this is work in progress?
 
-I was somewhat intentionally leaving this here to allow for the possibility of disabling the dbus logic for ease of cross-compilation. However, `dbus-python` is pretty easy to cross so it seems this was unnecessary.
+Technically, this PR should work just fine. However, when using Nextcloud, it displays a warning about the code integrity checks failing. This can be disabled in the config, but isn't recommended.
+
+Maybe @flokli has figured out another solution. I would like someone else who is actually using Nextcloud (@eqyiel) to confirm this patch. CC: @schneefux @bachp @globin @fpletz
