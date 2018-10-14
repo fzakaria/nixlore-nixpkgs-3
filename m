@@ -1,15 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add licenses
-Date: Sun, 14 Oct 2018 10:26:31 +0000
-Message-ID: <48209.merged.1539512791@nixpkgs.nixlore.dev>
-In-Reply-To: <48209@nixpkgs.nixlore.dev>
-References: <48209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: 14.0.1 -> 14.0.3
+Date: Sun, 14 Oct 2018 10:28:40 +0000
+Message-ID: <48383.closed.1539512920@nixpkgs.nixlore.dev>
+In-Reply-To: <48383@nixpkgs.nixlore.dev>
+References: <48383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48383
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d64e910424f78fbef18438eed9ffe6c86f29fcd7.
+Closed without merging.
