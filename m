@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] invoke: 1.1.1 -> 1.2.0
-Date: Sun, 14 Oct 2018 15:34:56 +0000
-Message-ID: <48408.c429636169@nixpkgs.nixlore.dev>
-In-Reply-To: <48408@nixpkgs.nixlore.dev>
-References: <48408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] global-platform-pro: 0.3.10-rc11 -> 18.09.14
+Date: Sun, 14 Oct 2018 15:37:16 +0000
+Message-ID: <48421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48408#issuecomment-429636169
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48421
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48408&attempt_id=64b98b54-7255-4d18-b468-1761cf4e7c4f)
+###### Motivation for this change
 
-Attempted: python27Packages.invoke, python36Packages.invoke, pipenv
+###### Things done
 
-Partial log (click to expand)
-```
-Successfully installed pipenv-2018.10.9
-/build/pipenv-2018.10.9
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/kc88wvh084ky0wbc2zzj4xj0ac8s5i74-pipenv-2018.10.9
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/kc88wvh084ky0wbc2zzj4xj0ac8s5i74-pipenv-2018.10.9/lib  /nix/store/kc88wvh084ky0wbc2zzj4xj0ac8s5i74-pipenv-2018.10.9/bin
-patching script interpreter paths in /nix/store/kc88wvh084ky0wbc2zzj4xj0ac8s5i74-pipenv-2018.10.9
-checking for references to /build in /nix/store/kc88wvh084ky0wbc2zzj4xj0ac8s5i74-pipenv-2018.10.9...
-wrapping `/nix/store/kc88wvh084ky0wbc2zzj4xj0ac8s5i74-pipenv-2018.10.9/bin/pipenv-resolver'...
-wrapping `/nix/store/kc88wvh084ky0wbc2zzj4xj0ac8s5i74-pipenv-2018.10.9/bin/pipenv'...
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48421
+base-commit: cce05bfb08be15d168eccdcc8cabb44df8f4a1ac
