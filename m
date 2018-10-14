@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "f--t" <f--t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] Port switch-to-configuration script to Python
-Date: Sun, 14 Oct 2018 20:03:18 +0000
-Message-ID: <48378.rc225006624@nixpkgs.nixlore.dev>
-In-Reply-To: <48378.rc225006606@nixpkgs.nixlore.dev>
-References: <48378@nixpkgs.nixlore.dev> <48378.rc225006606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia: 1.0.0 -> 1.0.1
+Date: Sun, 14 Oct 2018 20:05:08 +0000
+Message-ID: <48191.c429657880@nixpkgs.nixlore.dev>
+In-Reply-To: <48191@nixpkgs.nixlore.dev>
+References: <48191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#discussion_r225006624
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48191#issuecomment-429657880
+X-GitHub-Login: f--t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/etc/setup-etc.py b/nixos/modules/system/etc/setup-etc.py
-> @@ -0,0 +1,177 @@
-> [...]
-> +    tmp.unlink()
-> +    tmp.symlink_to(source)
-> +    tmp.rename(target)
-> +
-> +def atomic_symlink_or_warn(source: Path, target: Path) -> None:
-> +    try:
-> +        atomic_symlink(source, target)
-> +    except IOError as exc:
-
-https://docs.python.org/3/library/exceptions.html#OSError
+As it currently stands, there needs to be a lot of manual tweaking to get Julia work on Nixos. For instance, lots of .jl packages depend on Arpack.jl which in turned depend on libarpack. The .so bundled upstream doesn't work on nixos, so one needs to copy the libarpack.so's from nix store manually into the package's directory.
