@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbc: 1.3 -> 1.4
-Date: Sun, 14 Oct 2018 01:59:13 +0000
-Message-ID: <48361.c429589882@nixpkgs.nixlore.dev>
-In-Reply-To: <48361@nixpkgs.nixlore.dev>
-References: <48361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sil-fonts: added charis, doulos, and andika
+Date: Sun, 14 Oct 2018 01:59:17 +0000
+Message-ID: <48348.c429589887@nixpkgs.nixlore.dev>
+In-Reply-To: <48348@nixpkgs.nixlore.dev>
+References: <48348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48361#issuecomment-429589882
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48348#issuecomment-429589887
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48361&attempt_id=1fe75af5-0282-476d-943f-375154452630)
+Almost all good! It builds fine locally. Only one thing left from my original comment:
 
-Attempted: sbc
+> You will need to [add yourself to `maintainers/maintainer-list.nix`]. (This is why the CI barked.)
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/5if0xwfig7059gafnkkv5g1ips0hbll9-sbc-1.4
-shrinking /nix/store/5if0xwfig7059gafnkkv5g1ips0hbll9-sbc-1.4/bin/sbcdec
-shrinking /nix/store/5if0xwfig7059gafnkkv5g1ips0hbll9-sbc-1.4/bin/sbcenc
-shrinking /nix/store/5if0xwfig7059gafnkkv5g1ips0hbll9-sbc-1.4/bin/sbcinfo
-shrinking /nix/store/5if0xwfig7059gafnkkv5g1ips0hbll9-sbc-1.4/lib/libsbc.so.1.2.2
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5if0xwfig7059gafnkkv5g1ips0hbll9-sbc-1.4/lib  /nix/store/5if0xwfig7059gafnkkv5g1ips0hbll9-sbc-1.4/bin
-patching script interpreter paths in /nix/store/5if0xwfig7059gafnkkv5g1ips0hbll9-sbc-1.4
-checking for references to /build in /nix/store/5if0xwfig7059gafnkkv5g1ips0hbll9-sbc-1.4...
-/nix/store/5if0xwfig7059gafnkkv5g1ips0hbll9-sbc-1.4
-```
+[From the nixpkgs manual, Standard meta-attributes](https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes)
+> `maintainers`
+> A list of names and e-mail addresses of the maintainers of this Nix expression. If you would like to be a maintainer of a package, you may want to add yourself to `maintainers/maintainer-list.nix` and write something like `[ stdenv.lib.maintainers.alice stdenv.lib.maintainers.bob ]`.
+
+As there is no entry for `f--t` in the maintainers list, the current maintainer attribute on your three packages does not evaluate. You're in luck, since `-` is valid in identifiers you can use it there!
+
+After you add yourself, may ask of you to squash your commits?
+
+I missed that all the fonts were added in one commit. Not a big deal, and we can live with that, but in the future [it is preferred to have one commit per package](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches).
