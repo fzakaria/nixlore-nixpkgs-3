@@ -1,31 +1,44 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP][18.09] fwupd: Fix daemon config not being found
-Date: Sun, 14 Oct 2018 18:24:43 +0000
-Message-ID: <48430.c429649728@nixpkgs.nixlore.dev>
-In-Reply-To: <48430@nixpkgs.nixlore.dev>
-References: <48430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nginx: if root is in Nix store, use path's hash as ETag
+Date: Sun, 14 Oct 2018 18:26:24 +0000
+Message-ID: <48337.c429649890@nixpkgs.nixlore.dev>
+In-Reply-To: <48337@nixpkgs.nixlore.dev>
+References: <48337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48430#issuecomment-429649728
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48337#issuecomment-429649890
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48430&attempt_id=daf22346-9fa3-4d75-a3c3-d788f4c8b629)
+I believe The etag header has some semantics about how browsers should treat the value. Does this patch follow those rules?
 
-Attempted: fwupd
+Sent from my iPhone
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/xkrmvvbky2xzmkxf0whypkvplqpfsdyz-fwupd-1.1.1-installedTests
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/xkrmvvbky2xzmkxf0whypkvplqpfsdyz-fwupd-1.1.1-installedTests
-checking for references to /build in /nix/store/xkrmvvbky2xzmkxf0whypkvplqpfsdyz-fwupd-1.1.1-installedTests...
-Wrapping program /nix/store/8kr8sy337m9xd9d1vxvz7r2y6gnbf65x-fwupd-1.1.1/bin/fwupdmgr
-Wrapping program /nix/store/8kr8sy337m9xd9d1vxvz7r2y6gnbf65x-fwupd-1.1.1/bin/dfu-tool
-Wrapping program /nix/store/8kr8sy337m9xd9d1vxvz7r2y6gnbf65x-fwupd-1.1.1/libexec/fwupd/fwupd
-Wrapping program /nix/store/8kr8sy337m9xd9d1vxvz7r2y6gnbf65x-fwupd-1.1.1/libexec/fwupd/fwupdate
-Wrapping program /nix/store/8kr8sy337m9xd9d1vxvz7r2y6gnbf65x-fwupd-1.1.1/libexec/fwupd/fwupdtool
-/nix/store/8kr8sy337m9xd9d1vxvz7r2y6gnbf65x-fwupd-1.1.1
-```
+> On Oct 14, 2018, at 2:23 PM, Graham Christensen <notifications@github.com> wrote:
+>
+> +1 let’s include it right in nixpkgs.
+>
+> Sent from my iPhone
+>
+> > On Oct 14, 2018, at 10:09 AM, Yegor Timoshenko <notifications@github.com> wrote:
+> >
+> > @yegortimoshenko commented on this pull request.
+> >
+> > In pkgs/servers/http/nginx/generic.nix:
+> >
+> > > @@ -17,6 +17,12 @@ stdenv.mkDerivation {
+> > inherit sha256;
+> > };
+> >
+> > + patches = [
+> > + (fetchpatch {
+> > Maybe. @grahamc, what do you think?
+> >
+> > —
+> > You are receiving this because you were mentioned.
+> > Reply to this email directly, view it on GitHub, or mute the thread.
+> —
+> You are receiving this because you are subscribed to this thread.
+> Reply to this email directly, view it on GitHub, or mute the thread.
