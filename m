@@ -1,35 +1,31 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ddclient: WARNING: file /run/ddclient/ddclient.conf: file /run/ddclient/ddclient.conf must be accessible only by its owner.
-Date: Sun, 14 Oct 2018 19:25:37 +0000
-Message-ID: <48433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nginx: if root is in Nix store, use path's hash as ETag
+Date: Sun, 14 Oct 2018 19:25:39 +0000
+Message-ID: <48337.c429654566@nixpkgs.nixlore.dev>
+In-Reply-To: <48337@nixpkgs.nixlore.dev>
+References: <48337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48433
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48337#issuecomment-429654566
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The NixOS module for ddclient installs the config file world-readable, since commit 642c8a8d8dae5047d5020578d36558a3dea465ce. This results in the following warning from ddclient:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48337&attempt_id=97b6133d-e089-43cb-b553-49a786ca329a)
 
+Attempted: nginx
+
+Partial log (click to expand)
 ```
-WARNING:  file /run/ddclient/ddclient.conf: file /run/ddclient/ddclient.conf must be accessible only by its owner.
+test -d '/nix/store/cc32dm6gg32a5wcy9lhbv6r9fvr9wmn7-nginx-1.14.0/logs' \
+        || mkdir -p '/nix/store/cc32dm6gg32a5wcy9lhbv6r9fvr9wmn7-nginx-1.14.0/logs'
+make[1]: Leaving directory '/build/nginx-1.14.0'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/cc32dm6gg32a5wcy9lhbv6r9fvr9wmn7-nginx-1.14.0
+shrinking /nix/store/cc32dm6gg32a5wcy9lhbv6r9fvr9wmn7-nginx-1.14.0/bin/nginx
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/cc32dm6gg32a5wcy9lhbv6r9fvr9wmn7-nginx-1.14.0/bin
+patching script interpreter paths in /nix/store/cc32dm6gg32a5wcy9lhbv6r9fvr9wmn7-nginx-1.14.0
+checking for references to /build in /nix/store/cc32dm6gg32a5wcy9lhbv6r9fvr9wmn7-nginx-1.14.0...
 ```
-
-### Steps to reproduce
-* Enable the NixOS ddclient module: ```services.ddclient = { enable = true; configFile = "/path/to/ddclient.conf"; }```
-* When ddclient runs, /path/to/ddclient.conf will appear world-readable as /run/ddclient/ddclient.conf.
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.74, NixOS, 18.09.821.4dd9cd3f69e (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.1`
- - channels(bfo): `""`
- - channels(root): `"nixos-18.09.821.4dd9cd3f69e"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/48433
