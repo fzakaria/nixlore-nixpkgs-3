@@ -1,32 +1,42 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.nvchecker: init at 1.1
-Date: Sun, 14 Oct 2018 17:57:56 +0000
-Message-ID: <48429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.structlog: add six to propagatedBuildInputs
+Date: Sun, 14 Oct 2018 17:57:57 +0000
+Message-ID: <48429.patch.82f3fc0c83a7@nixpkgs.nixlore.dev>
+In-Reply-To: <48429@nixpkgs.nixlore.dev>
+References: <48429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48429/commits/82f3fc0c83a7953c66b0e9331b3f633f62913f3f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Move simplejson to checkInputs
 ---
+ pkgs/development/python-modules/structlog/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48429
-base-commit: 4207f01f27fb6f3ba22c4720d529812601ad87f1
+diff --git a/pkgs/development/python-modules/structlog/default.nix b/pkgs/development/python-modules/structlog/default.nix
+index 4dc9c3c79bc9..f667f17f77df 100644
+--- a/pkgs/development/python-modules/structlog/default.nix
++++ b/pkgs/development/python-modules/structlog/default.nix
+@@ -6,6 +6,7 @@
+ , pretend
+ , freezegun
+ , simplejson
++, six
+ }:
+ 
+ buildPythonPackage rec {
+@@ -25,8 +26,8 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-  checkInputs = [ pytest pretend freezegun ];
+-  propagatedBuildInputs = [ simplejson ];
++  checkInputs = [ pytest pretend freezegun simplejson ];
++  propagatedBuildInputs = [ six ];
+ 
+   checkPhase = ''
+     rm tests/test_twisted.py*
