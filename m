@@ -1,95 +1,31 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] global-platform-pro: 0.3.10-rc11 -> 18.09.14
-Date: Sun, 14 Oct 2018 15:37:17 +0000
-Message-ID: <48421.patch.a55eb78a0d56@nixpkgs.nixlore.dev>
-In-Reply-To: <48421@nixpkgs.nixlore.dev>
-References: <48421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd_clientlib: 2.15 -> 2.16
+Date: Sun, 14 Oct 2018 15:37:35 +0000
+Message-ID: <48412.c429636399@nixpkgs.nixlore.dev>
+In-Reply-To: <48412@nixpkgs.nixlore.dev>
+References: <48412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48421/commits/a55eb78a0d56c7971e8b5e0d6ee2496fbe33508a
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48412#issuecomment-429636399
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/global-platform-pro/default.nix     | 43 +++----------------
- 1 file changed, 6 insertions(+), 37 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48412&attempt_id=94751ec3-45fd-47ff-a8bc-0473860583dc)
 
-diff --git a/pkgs/development/tools/global-platform-pro/default.nix b/pkgs/development/tools/global-platform-pro/default.nix
-index 7c697bc5e576..ab32216de80d 100644
---- a/pkgs/development/tools/global-platform-pro/default.nix
-+++ b/pkgs/development/tools/global-platform-pro/default.nix
-@@ -3,50 +3,20 @@
- # TODO: This is quite a bit of duplicated logic with gephi. Factor it out?
- stdenv.mkDerivation rec {
-   pname = "global-platform-pro";
--  version = "0.3.10-rc11"; # Waiting for release https://github.com/martinpaljak/GlobalPlatformPro/issues/128
--  describeVersion = "v0.3.10-rc11-0-g8923747"; # git describe --tags --always --long --dirty
-+  version = "18.09.14";
-+  GPPRO_VERSION = "18.09.14-0-gb439b52"; # git describe --tags --always --long --dirty
-   name = "${pname}-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "martinpaljak";
-     repo = "GlobalPlatformPro";
--    rev = "v${version}";
--    sha256 = "0rk81x2y7vx1caxm6wa59fjrfxmjn7s8yxaxm764p8m2qxk3m4y2";
-+    rev = "${version}";
-+    sha256 = "1vws6cbgm3mrwc2xz9j1y262vw21x3hjc9m7rqc4hn3m7gjpwsvg";
-   };
- 
--  # This patch hardcodes the return of a git command the build system tries to
--  # run. As `fetchFromGitHub` doesn't fetch a full-fledged git repository,
--  # this command can only fail at build-time. As a consequence, we include the
--  # `describeVersion` variable defined above here.
--  #
--  # See upstream issue https://github.com/martinpaljak/GlobalPlatformPro/issues/129
--  patches = [ (writeText "${name}-version.patch" ''
--    diff --git a/pom.xml b/pom.xml
--    index 1e5a82d..1aa01fe 100644
--    --- a/pom.xml
--    +++ b/pom.xml
--    @@ -121,14 +121,10 @@
--                         </execution>
--                     </executions>
--                     <configuration>
--    -                    <executable>git</executable>
--    +                    <executable>echo</executable>
--                         <outputFile>target/generated-resources/pro/javacard/gp/pro_version.txt</outputFile>
--                         <arguments>
--    -                        <argument>describe</argument>
--    -                        <argument>--tags</argument>
--    -                        <argument>--always</argument>
--    -                        <argument>--long</argument>
--    -                        <argument>--dirty</argument>
--    +                        <argument>${describeVersion}</argument>
--                         </arguments>
--                     </configuration>
--                 </plugin>
--  '') ];
--
-   deps = stdenv.mkDerivation {
-     name = "${name}-deps";
--    inherit src patches;
-+    inherit src;
-     nativeBuildInputs = [ jdk maven ];
-     installPhase = ''
-       # Download the dependencies
-@@ -62,7 +32,7 @@ stdenv.mkDerivation rec {
-     '';
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
--    outputHash = "15bbi7z9v601all9vr2azh8nk8rpz2vd91yvvw8id6birnbhn3if";
-+    outputHash = "1qwgvz6l5wia8q5824c9f3iwyapfskljhqf1z09fw6jjj1jy3b15";
-   };
- 
-   nativeBuildInputs = [ jdk maven makeWrapper ];
-@@ -75,7 +45,6 @@ stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     mkdir -p "$out/lib/java" "$out/share/java"
--    cp -R target/apidocs "$out/doc"
-     cp target/gp.jar "$out/share/java"
-     makeWrapper "${jre_headless}/bin/java" "$out/bin/gp" \
-       --add-flags "-jar '$out/share/java/gp.jar'" \
+Attempted: ario, mpc_cli, mpd, mpdcron, mpdscribble, ncmpc, ncmpcpp, vimpc, ympd
+
+Partial log (click to expand)
+```
+checking for references to /build in /nix/store/hlzib987mjvzqxzggfnaikdpgkrlfian-ncmpcpp-0.8.2...
+/nix/store/6c6lgrd4jcw2m8mmr98gsw1fhlhhfpn3-ario-1.5.1
+/nix/store/472039dc06gqqvr9km6mych25704ih15-mpc-0.28
+/nix/store/jnnsxfhl2q67cnlmdfj0872dc394agca-mpd-0.20.21
+/nix/store/5jmf0cwwd6shcr3jya8yhr7y9j4qi06y-mpdcron-20130809
+/nix/store/kd7ypnyk8cwy3016m84q37dkkrycfi2f-mpdscribble-0.22
+/nix/store/10j8z2ixahakrx5942s6k19jfpq1dbi8-ncmpc-0.31
+/nix/store/hlzib987mjvzqxzggfnaikdpgkrlfian-ncmpcpp-0.8.2
+/nix/store/dfs4svcy2qx65lymsxibfx85s1lmncs8-vimpc-0.09.1
+/nix/store/wi1r61i7r5va6vp78xvz9rvzf965zp80-ympd-1.3.0
+```
