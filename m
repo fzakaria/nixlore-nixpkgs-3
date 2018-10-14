@@ -1,32 +1,32 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "Tycho Grouwstra" <tychogrouwstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] skypeforlinux: 8.28.0.41 -> 8.32.0.44
-Date: Sun, 14 Oct 2018 11:22:16 +0000
-Message-ID: <48391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] skypeforlinux: 8.28.0.41 -> 8.32.0.44
+Date: Sun, 14 Oct 2018 11:22:17 +0000
+Message-ID: <48391.patch.3dbc4401e812@nixpkgs.nixlore.dev>
+In-Reply-To: <48391@nixpkgs.nixlore.dev>
+References: <48391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48391/commits/3dbc4401e812f0fb5ec484b39153e7103cf936a1
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fixes 404 on https://repo.skype.com/deb/pool/main/s/skypeforlinux/skypeforlinux_8.28.0.41_amd64.deb, as only [more recent versions](https://repo.skype.com/deb/pool/main/s/skypeforlinux/) are still available, as previously noted at #31047. Avoiding `x.y.76.z` releases as per the comment.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/48391
-base-commit: 45c7d0930490d542f96e4ec795b0b629dd400c49
+ .../networking/instant-messengers/skypeforlinux/default.nix     | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
+index eaa9103a7b64..2b3050c94e64 100644
+--- a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
++++ b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
+@@ -6,7 +6,7 @@ let
+ 
+   # Please keep the version x.y.0.z and do not update to x.y.76.z because the
+   # source of the latter disappears much faster.
+-  version = "8.28.0.41";
++  version = "8.32.0.44";
+ 
+   rpath = stdenv.lib.makeLibraryPath [
+     alsaLib
