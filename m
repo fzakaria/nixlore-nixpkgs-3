@@ -1,22 +1,27 @@
 From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.atomman: init at 1.2.3
-Date: Sun, 14 Oct 2018 13:56:21 +0000
-Message-ID: <48183.rc224993693@nixpkgs.nixlore.dev>
-In-Reply-To: <48183.rc224952910@nixpkgs.nixlore.dev>
-References: <48183@nixpkgs.nixlore.dev> <48183.rc224952910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.scikit-bio: init at 0.5.4
+Date: Sun, 14 Oct 2018 14:00:34 +0000
+Message-ID: <48190.rc224993816@nixpkgs.nixlore.dev>
+In-Reply-To: <48190.rc224952853@nixpkgs.nixlore.dev>
+References: <48190@nixpkgs.nixlore.dev> <48190.rc224952853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48183#discussion_r224993693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48190#discussion_r224993816
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -252,6 +254,8 @@ in {
->  
->    btchip = callPackage ../development/python-modules/btchip { };
->  
-> +  DataModelDict = callPackage ../development/python-modules/DataModelDict { };
+> diff --git a/pkgs/development/python-modules/hdmedians/default.nix b/pkgs/development/python-modules/hdmedians/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  pname = "hdmedians";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "230f80e064d905c49a1941af1b7e806e2f22b3c9a90ad5c21fd17d72636ea277";
+> +  };
+> +
+> +  buildInputs = [ nose cython ];
 
-Fixed.
+fixed.
