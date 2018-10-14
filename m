@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] khal: 0.9.9 -> 0.9.10
-Date: Sun, 14 Oct 2018 05:01:46 +0000
-Message-ID: <48373.c429596912@nixpkgs.nixlore.dev>
-In-Reply-To: <48373@nixpkgs.nixlore.dev>
-References: <48373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] adoptopenjdk-bin: init at 11
+Date: Sun, 14 Oct 2018 05:41:07 +0000
+Message-ID: <48322.rc224980226@nixpkgs.nixlore.dev>
+In-Reply-To: <48322.patch.5a50b1f6de0e@nixpkgs.nixlore.dev>
+References: <48322@nixpkgs.nixlore.dev> <48322.patch.5a50b1f6de0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48373#issuecomment-429596912
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48322#discussion_r224980226
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48373&attempt_id=d3e42729-dae0-497f-b0ad-fcf5e7defe2b)
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -309,6 +309,12 @@ lib.mapAttrs (n: v: v // { shortName = n; }) rec {
+>      fullName = "GNU General Public License v2.0 only";
+>    };
+>  
+> +  gpl2Classpath = {
+> +    spdxId = "GPL-2.0 WITH Classpath-exception-2.0";
 
-Attempted: khal
-
-Partial log (click to expand)
-```
-
-        new_etag = vdir.get_etag_from_file(fpath)
-
->       assert old_etag != new_etag
-E       AssertionError: assert '1539493303133004544.000000000' != '1539493303133004544.000000000'
-
-tests/vdir_test.py:69: AssertionError
-=============== 1 failed, 272 passed, 2 xfailed in 38.41 seconds ===============
-builder for '/nix/store/v0gydaai7kpmsr84b5n77j4w332w357f-khal-0.9.10.drv' failed with exit code 1
-error: build of '/nix/store/v0gydaai7kpmsr84b5n77j4w332w357f-khal-0.9.10.drv' failed
-```
+Identifier should be GPL-2.0-with-classpath-exception
