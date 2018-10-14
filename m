@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openimageio: 1.8.14 -> 1.8.15
-Date: Sun, 14 Oct 2018 11:19:09 +0000
-Message-ID: <48389.c429618157@nixpkgs.nixlore.dev>
-In-Reply-To: <48389@nixpkgs.nixlore.dev>
-References: <48389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] skypeforlinux: 8.28.0.41 -> 8.32.0.44
+Date: Sun, 14 Oct 2018 11:22:16 +0000
+Message-ID: <48391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48389#issuecomment-429618157
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48391
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48389&attempt_id=ae4efc77-73e2-429a-a977-b18539677647)
+###### Motivation for this change
 
-Attempted: openimageio
+Fixes 404 on https://repo.skype.com/deb/pool/main/s/skypeforlinux/skypeforlinux_8.28.0.41_amd64.deb, as only [more recent versions](https://repo.skype.com/deb/pool/main/s/skypeforlinux/) are still available, as previously noted at #31047. Avoiding `x.y.76.z` releases as per the comment.
 
-Partial log (click to expand)
-```
-checking for references to /build in /nix/store/ra06phr7bmml54g7bpizszz614gbdb4f-openimageio-1.8.15...
-shrinking RPATHs of ELF executables and libraries in /nix/store/xh47alawgxaxrblfd8qhf615iwmprp03-openimageio-1.8.15-dev
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/xh47alawgxaxrblfd8qhf615iwmprp03-openimageio-1.8.15-dev
-checking for references to /build in /nix/store/xh47alawgxaxrblfd8qhf615iwmprp03-openimageio-1.8.15-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/n81cv2c1785c7ghxkc8chxddm0ai68z6-openimageio-1.8.15-doc
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/n81cv2c1785c7ghxkc8chxddm0ai68z6-openimageio-1.8.15-doc
-checking for references to /build in /nix/store/n81cv2c1785c7ghxkc8chxddm0ai68z6-openimageio-1.8.15-doc...
-/nix/store/jzmx32079bc6qriwr29s20acyzajc5pl-openimageio-1.8.15-bin
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48391
+base-commit: 45c7d0930490d542f96e4ec795b0b629dd400c49
