@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: 3.13.0 -> 3.14.0
-Date: Sun, 14 Oct 2018 01:07:33 +0000
-Message-ID: <48354.c429587917@nixpkgs.nixlore.dev>
-In-Reply-To: <48354@nixpkgs.nixlore.dev>
-References: <48354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update Monero for upcoming hard fork
+Date: Sun, 14 Oct 2018 01:07:44 +0000
+Message-ID: <48301.c429587925@nixpkgs.nixlore.dev>
+In-Reply-To: <48301@nixpkgs.nixlore.dev>
+References: <48301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48354#issuecomment-429587917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48301#issuecomment-429587925
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48354&attempt_id=1da5d0db-64aa-4b7b-a320-80a9560935e1)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48301&attempt_id=4abb331a-d300-4383-8320-32b345145729)
 
-Attempted: valgrind
+Attempted: monero, monero-gui
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: xmr-stak
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/kyif636cmkr6drhz632bqm47hcg8zj8d-valgrind-3.14.0-man
-gzipping man pages under /nix/store/kyif636cmkr6drhz632bqm47hcg8zj8d-valgrind-3.14.0-man/share/man/
-patching script interpreter paths in /nix/store/kyif636cmkr6drhz632bqm47hcg8zj8d-valgrind-3.14.0-man
-checking for references to /build in /nix/store/kyif636cmkr6drhz632bqm47hcg8zj8d-valgrind-3.14.0-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/f0sd2ymdpcsbqhwgpj07h322mbcb5y4i-valgrind-3.14.0-doc
-patching script interpreter paths in /nix/store/f0sd2ymdpcsbqhwgpj07h322mbcb5y4i-valgrind-3.14.0-doc
-checking for references to /build in /nix/store/f0sd2ymdpcsbqhwgpj07h322mbcb5y4i-valgrind-3.14.0-doc...
-shrinking RPATHs of ELF executables and libraries in /nix/store/p8mrlplq2di41g16pj7pa33dp5ynav9c-valgrind-3.14.0-debug
-patching script interpreter paths in /nix/store/p8mrlplq2di41g16pj7pa33dp5ynav9c-valgrind-3.14.0-debug
-checking for references to /build in /nix/store/p8mrlplq2di41g16pj7pa33dp5ynav9c-valgrind-3.14.0-debug...
+clang++ -c -pipe -stdlib=libc++ -fPIC -fstack-protector -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=1 -Wformat -Wformat-security -O2 -std=gnu++11 -pthread -Wall -W -fPIC -D_THREAD_SAFE -DQT_NO_DEBUG -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -I/private/tmp/nix-build-monero-gui-0.13.0.2.drv-0/source/monero/include -Isrc/libwalletqt -Isrc/QR-Code-generator -Isrc -I/private/tmp/nix-build-monero-gui-0.13.0.2.drv-0/source/monero/src -isystem /nix/store/qh4075fr9gskckhvz3n50b2ck4pgjp4p-pcsclite-1.8.23-dev/include/PCSC -isystem /nix/store/vmnvdn6cfsdpn7rcf9awy3i11c1ff9nj-qtdeclarative-5.11.1-dev/include/QtQuick -isystem /nix/store/ifjwfwh1iq3xnn33pv2j2d6253sazjxv-qtbase-5.11.1-dev/include/QtWidgets -isystem /nix/store/ifjwfwh1iq3xnn33pv2j2d6253sazjxv-qtbase-5.11.1-dev/include/QtGui -isystem /nix/store/vmnvdn6cfsdpn7rcf9awy3i11c1ff9nj-qtdeclarative-5.11.1-dev/include/QtQml -isystem /nix/store/ifjwfwh1iq3xnn33pv2j2d6253sazjxv-qtbase-5.11.1-dev/include/QtNetwork -isystem /nix/store/ifjwfwh1iq3xnn33pv2j2d6253sazjxv-qtbase-5.11.1-dev/include/QtCore -I. -I/nix/store/3g4wzhjfib648wn8hhvlg3dp3y2f5i1r-apple-framework-OpenGL/Library/Frameworks/OpenGL.framework/Headers -I/nix/store/l2vb6nxpax83ksnzgp0x01vrz3c504z0-apple-framework-AGL/Library/Frameworks/AGL.framework/Headers -I/nix/store/ifjwfwh1iq3xnn33pv2j2d6253sazjxv-qtbase-5.11.1-dev/mkspecs/macx-clang -o moc_MainApp.o moc_MainApp.cpp
+clang++ -c -pipe -stdlib=libc++ -fPIC -fstack-protector -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=1 -Wformat -Wformat-security -O2 -std=gnu++11 -pthread -Wall -W -fPIC -D_THREAD_SAFE -DQT_NO_DEBUG -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -I/private/tmp/nix-build-monero-gui-0.13.0.2.drv-0/source/monero/include -Isrc/libwalletqt -Isrc/QR-Code-generator -Isrc -I/private/tmp/nix-build-monero-gui-0.13.0.2.drv-0/source/monero/src -isystem /nix/store/qh4075fr9gskckhvz3n50b2ck4pgjp4p-pcsclite-1.8.23-dev/include/PCSC -isystem /nix/store/vmnvdn6cfsdpn7rcf9awy3i11c1ff9nj-qtdeclarative-5.11.1-dev/include/QtQuick -isystem /nix/store/ifjwfwh1iq3xnn33pv2j2d6253sazjxv-qtbase-5.11.1-dev/include/QtWidgets -isystem /nix/store/ifjwfwh1iq3xnn33pv2j2d6253sazjxv-qtbase-5.11.1-dev/include/QtGui -isystem /nix/store/vmnvdn6cfsdpn7rcf9awy3i11c1ff9nj-qtdeclarative-5.11.1-dev/include/QtQml -isystem /nix/store/ifjwfwh1iq3xnn33pv2j2d6253sazjxv-qtbase-5.11.1-dev/include/QtNetwork -isystem /nix/store/ifjwfwh1iq3xnn33pv2j2d6253sazjxv-qtbase-5.11.1-dev/include/QtCore -I. -I/nix/store/3g4wzhjfib648wn8hhvlg3dp3y2f5i1r-apple-framework-OpenGL/Library/Frameworks/OpenGL.framework/Headers -I/nix/store/l2vb6nxpax83ksnzgp0x01vrz3c504z0-apple-framework-AGL/Library/Frameworks/AGL.framework/Headers -I/nix/store/ifjwfwh1iq3xnn33pv2j2d6253sazjxv-qtbase-5.11.1-dev/mkspecs/macx-clang -o moc_DaemonManager.o moc_DaemonManager.cpp
+clang++ -stdlib=libc++ -fstack-protector -fstack-protector-strong -pie -o release/bin/monero-wallet-gui.app/Contents/MacOS/monero-wallet-gui main.o filter.o clipboardAdapter.o oscursor.o WalletManager.o Wallet.o PendingTransaction.o TransactionHistory.o TransactionInfo.o QRCodeImageProvider.o oshelper.o TranslationManager.o TransactionHistoryModel.o TransactionHistorySortFilterModel.o BitBuffer.o QrCode.o QrSegment.o AddressBookModel.o AddressBook.o SubaddressModel.o Subaddress.o zxcvbn.o UnsignedTransaction.o Logger.o MainApp.o DaemonManager.o qrc_translations.o qrc_qml_qmlcache.o RightPanel_qml.o LeftPanel_qml.o version_js.o MiddlePanel_qml.o main_qml.o wizard_WizardConfigure_qml.o wizard_WizardDaemonSettings_qml.o wizard_WizardCreateViewOnlyWallet_qml.o wizard_WizardPassword_qml.o wizard_WizardPasswordInput_qml.o wizard_WizardMain_qml.o wizard_WizardRecoveryWallet_qml.o wizard_WizardOptions_qml.o wizard_WizardCreateWalletFromDevice_qml.o wizard_WizardManageWalletUI_qml.o wizard_WizardMemoTextInput_qml.o wizard_utils_js.o wizard_WizardWelcome_qml.o wizard_WizardCreateWallet_qml.o wizard_WizardFinish_qml.o wizard_WizardDonation_qml.o wizard_WizardPasswordUI_qml.o tabs_Twitter_qml.o tabs_tweetSearch_js.o tabs_TweetsModel_qml.o components_TipItem_qml.o components_PrivacyLevelSmall_qml.o components_DaemonConsole_qml.o components_RadioButton_qml.o components_InlineButton_qml.o components_DaemonManagerDialog_qml.o components_TickDelegate_qml.o components_TitleBar_qml.o components_NetworkStatusItem_qml.o components_LabelButton_qml.o components_MobileHeader_qml.o components_NewPasswordDialog_qml.o components_PasswordDialog_qml.o components_Scroll_qml.o components_TableDropdown_qml.o components_CheckBox_qml.o components_StandardDialog_qml.o components_PrivacyLevel_qml.o components_Style_qml.o components_LabelSubheader_qml.o components_WarningBox_qml.o components_TableHeader_qml.o components_InputDialog_qml.o components_IconButton_qml.o components_LineEdit_qml.o components_DashboardTable_qml.o components_HistoryTableInnerColumn_qml.o components_Label_qml.o components_DatePicker_qml.o components_StandardDropdown_qml.o components_HistoryTable_qml.o components_SearchInput_qml.o components_InputMulti_qml.o components_ProcessingSplash_qml.o components_RemoteNodeEdit_qml.o components_TextBlock_qml.o components_StandardButton_qml.o components_Notifier_qml.o components_AddressBookTable_qml.o components_HistoryTableMobile_qml.o components_ProgressBar_qml.o components_MenuButton_qml.o components_LineEditMulti_qml.o components_CheckBox2_qml.o components_QRCodeScanner_qml.o components_Input_qml.o js_Windows_js.o js_Utils_js.o js_TxUtils_js.o pages_Transfer_qml.o pages_Mining_qml.o pages_Sign_qml.o pages_AddressBook_qml.o pages_Dashboard_qml.o pages_Keys_qml.o pages_History_qml.o pages_SharedRingDB_qml.o pages_Receive_qml.o pages_TxKey_qml.o pages_settings_SettingsInfo_qml.o pages_settings_Navbar_qml.o pages_settings_Settings_qml.o pages_settings_SettingsLog_qml.o pages_settings_SettingsLayout_qml.o pages_settings_SettingsWallet_qml.o pages_settings_SettingsNode_qml.o qmlcache_loader.o moc_filter.o moc_clipboardAdapter.o moc_oscursor.o moc_WalletManager.o moc_Wallet.o moc_PendingTransaction.o moc_TransactionHistory.o moc_TransactionInfo.o moc_Transfer.o moc_NetworkType.o moc_oshelper.o moc_TranslationManager.o moc_TransactionHistoryModel.o moc_TransactionHistorySortFilterModel.o moc_AddressBookModel.o moc_AddressBook.o moc_SubaddressModel.o moc_Subaddress.o moc_UnsignedTransaction.o moc_MainApp.o moc_DaemonManager.o   -L/private/tmp/nix-build-monero-gui-0.13.0.2.drv-0/source/monero/lib -lwallet_merged -llmdb -lepee -lunbound -leasylogging -L/usr/local/lib -L/usr/local/opt/openssl/lib -L/usr/local/opt/boost/lib -lboost_serialization -lboost_thread-mt -lboost_system -lboost_date_time -lboost_filesystem -lboost_regex -lboost_chrono -lboost_program_options -lssl -lsodium -lcrypto -ldl -framework PCSC -L/nix/store/sllhh7fk6nj1lqj2zh5r02c2dlzjfk05-pcsclite-1.8.23/lib -lpcsclite -lQt5Quick -L/lib -framework DiskArbitration -framework IOKit -lQt5Widgets -lQt5Gui -lQt5Qml -lQt5Network -lQt5Core -framework OpenGL -framework AGL
+clang-5.0: warning: argument unused during compilation: '-pie' [-Wunused-command-line-argument]
+ld: warning: directory not found for option '-L/private/tmp/nix-build-monero-gui-0.13.0.2.drv-0/source/monero/lib'
+ld: library not found for -lboost_thread-mt
+clang-5.0: error: linker command failed with exit code 1 (use -v to see invocation)
+make: *** [Makefile:512: release/bin/monero-wallet-gui.app/Contents/MacOS/monero-wallet-gui] Error 1
+builder for '/nix/store/8gxvk13hhxvi73jkbv798w05g1jpyhjl-monero-gui-0.13.0.2.drv' failed with exit code 2
+error: build of '/nix/store/8gxvk13hhxvi73jkbv798w05g1jpyhjl-monero-gui-0.13.0.2.drv' failed
 ```
