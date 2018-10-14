@@ -1,19 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cedille: init at v1.0.0
-Date: Sun, 14 Oct 2018 15:12:42 +0000
-Message-ID: <48288.r164502352@nixpkgs.nixlore.dev>
-In-Reply-To: <48288@nixpkgs.nixlore.dev>
-References: <48288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwinfo: 21.57 -> 21.58
+Date: Sun, 14 Oct 2018 15:13:05 +0000
+Message-ID: <48416.c429634400@nixpkgs.nixlore.dev>
+In-Reply-To: <48416@nixpkgs.nixlore.dev>
+References: <48416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48288#pullrequestreview-164502352
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48416#issuecomment-429634400
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48416&attempt_id=01513195-8490-49b9-9563-7628b8d3716d)
 
-Would be nice to have the emacs mode patched so that it finds the cedille binary by default, see https://github.com/cedille/cedille/blob/0cac62eef32b49af77c475f1b3f4d271f83a0b4b/cedille-mode.el#L32
+The following builds were skipped because they don't evaluate on x86_64-darwin: hwinfo
 
-Also, eval error needs to be fixed, not sure what's up with that
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
