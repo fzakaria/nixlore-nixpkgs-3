@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kind: init at 2ae73f8e
-Date: Sun, 14 Oct 2018 09:04:10 +0000
-Message-ID: <47967.c429608469@nixpkgs.nixlore.dev>
-In-Reply-To: <47967@nixpkgs.nixlore.dev>
-References: <47967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotifywm-unstable: init at 2016-11-28
+Date: Sun, 14 Oct 2018 09:21:06 +0000
+Message-ID: <47955.r164491355@nixpkgs.nixlore.dev>
+In-Reply-To: <47955@nixpkgs.nixlore.dev>
+References: <47955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47967#issuecomment-429608469
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47955#pullrequestreview-164491355
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47967&attempt_id=abe94ca8-e93b-436e-875b-20ab4b654487)
+Approved.
 
-Attempted: kind
+built and tested locally, thanks a lot for adding this :+1:
 
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/bch01xw3i08xzi4p79midvzqlm0pzi5z-kind-20181003-2ae73f8-bin
-shrinking /nix/store/bch01xw3i08xzi4p79midvzqlm0pzi5z-kind-20181003-2ae73f8-bin/bin/kind
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/bch01xw3i08xzi4p79midvzqlm0pzi5z-kind-20181003-2ae73f8-bin/bin
-patching script interpreter paths in /nix/store/bch01xw3i08xzi4p79midvzqlm0pzi5z-kind-20181003-2ae73f8-bin
-checking for references to /build in /nix/store/bch01xw3i08xzi4p79midvzqlm0pzi5z-kind-20181003-2ae73f8-bin...
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-/nix/store/bch01xw3i08xzi4p79midvzqlm0pzi5z-kind-20181003-2ae73f8-bin
-```
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
