@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rspamd: 1.7.9 -> 1.8.0
-Date: Sun, 14 Oct 2018 08:33:02 +0000
-Message-ID: <48363.c429606726@nixpkgs.nixlore.dev>
-In-Reply-To: <48363@nixpkgs.nixlore.dev>
-References: <48363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [WIP] Port switch-to-configuration script to Python
+Date: Sun, 14 Oct 2018 08:36:19 +0000
+Message-ID: <48378.c429606918@nixpkgs.nixlore.dev>
+In-Reply-To: <48378@nixpkgs.nixlore.dev>
+References: <48378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48363#issuecomment-429606726
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#issuecomment-429606918
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on my server.
+What about using [Jeepney](https://jeepney.readthedocs.io/en/latest/) for DBus? It is a pure Python library.
