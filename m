@@ -1,15 +1,32 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] generators: make toPretty handle floats correctly
-Date: Sun, 14 Oct 2018 12:26:42 +0000
-Message-ID: <48328.c429622293@nixpkgs.nixlore.dev>
-In-Reply-To: <48328@nixpkgs.nixlore.dev>
-References: <48328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rambox: 0.5.17 -> 0.6.1
+Date: Sun, 14 Oct 2018 12:30:44 +0000
+Message-ID: <48397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48328#issuecomment-429622293
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48397
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, anyway when you `toPretty` a string with `"` in it it returns a value that doesn't parse as nix code (because the `"` isn't escaped), so I'd think it's really done only for user-facing output and it's better to display something than just crash? :) (also, you forgot the `toString` in your example here)
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48397
+base-commit: 0ea64098dc1b1f8cb797e61486b0985f8cc44700
