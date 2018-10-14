@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgis: 2.4.5 -> 2.5.0
-Date: Sun, 14 Oct 2018 04:48:14 +0000
-Message-ID: <48374.c429596425@nixpkgs.nixlore.dev>
-In-Reply-To: <48374@nixpkgs.nixlore.dev>
-References: <48374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/modules: services.syncthing add guiAddress parameter
+Date: Sun, 14 Oct 2018 04:49:24 +0000
+Message-ID: <48119.rc224979436@nixpkgs.nixlore.dev>
+In-Reply-To: <48119.rc224963725@nixpkgs.nixlore.dev>
+References: <48119@nixpkgs.nixlore.dev> <48119.rc224963725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48374#issuecomment-429596425
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48119#discussion_r224979436
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48374&attempt_id=09534c3d-9c57-4a71-a452-1b7ffc8ebe91)
+> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+> @@ -16,6 +16,14 @@ in {
+>          available on http://127.0.0.1:8384/.
+>        '';
+>  
+> +      guiAddress = mkOption {
+> +        type = types.string;
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: postgis
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Done
