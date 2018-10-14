@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: 3.13.0 -> 3.14.0
-Date: Sun, 14 Oct 2018 01:08:07 +0000
-Message-ID: <48354.c429587941@nixpkgs.nixlore.dev>
-In-Reply-To: <48354@nixpkgs.nixlore.dev>
-References: <48354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tvheadend: 4.2.6 -> 4.2.7
+Date: Sun, 14 Oct 2018 01:08:16 +0000
+Message-ID: <48353.c429587952@nixpkgs.nixlore.dev>
+In-Reply-To: <48353@nixpkgs.nixlore.dev>
+References: <48353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48354#issuecomment-429587941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48353#issuecomment-429587952
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48354&attempt_id=8f6a94ab-4f49-41ee-bb27-cafffd642483)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48353&attempt_id=e45030da-c56b-4e67-9c76-b0e3bd146106)
 
-Attempted: valgrind
+Attempted: tvheadend
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/2krlhqpxkxkwkcrzd9r5nljcg3kd77gz-valgrind-3.14.0-man
-gzipping man pages under /nix/store/2krlhqpxkxkwkcrzd9r5nljcg3kd77gz-valgrind-3.14.0-man/share/man/
-patching script interpreter paths in /nix/store/2krlhqpxkxkwkcrzd9r5nljcg3kd77gz-valgrind-3.14.0-man
-checking for references to /build in /nix/store/2krlhqpxkxkwkcrzd9r5nljcg3kd77gz-valgrind-3.14.0-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/ks56riz8lfi19h9hki7n3l64ydvfzw9k-valgrind-3.14.0-doc
-patching script interpreter paths in /nix/store/ks56riz8lfi19h9hki7n3l64ydvfzw9k-valgrind-3.14.0-doc
-checking for references to /build in /nix/store/ks56riz8lfi19h9hki7n3l64ydvfzw9k-valgrind-3.14.0-doc...
-shrinking RPATHs of ELF executables and libraries in /nix/store/qacx676xqka876pi7704f6rl6h3lvk6s-valgrind-3.14.0-debug
-patching script interpreter paths in /nix/store/qacx676xqka876pi7704f6rl6h3lvk6s-valgrind-3.14.0-debug
-checking for references to /build in /nix/store/qacx676xqka876pi7704f6rl6h3lvk6s-valgrind-3.14.0-debug...
+Building src/webui/static/intl/tvh.zh-Hans.js.gz
+WEBUI std finished
+make[2]: Leaving directory '/private/tmp/nix-build-tvheadend-4.2.7.drv-0/source'
+make -f Makefile.webui WEBUI=debug compile-debug
+make[2]: Entering directory '/private/tmp/nix-build-tvheadend-4.2.7.drv-0/source'
+WEBUI debug finished
+make[2]: Leaving directory '/private/tmp/nix-build-tvheadend-4.2.7.drv-0/source'
+make[1]: Leaving directory '/private/tmp/nix-build-tvheadend-4.2.7.drv-0/source'
+builder for '/nix/store/ngghv267623rkcibggm3g23sjczhllml-tvheadend-4.2.7.drv' failed with exit code 2
+error: build of '/nix/store/ngghv267623rkcibggm3g23sjczhllml-tvheadend-4.2.7.drv' failed
 ```
