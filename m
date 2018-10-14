@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.libopenshot: 0.2.1 -> 0.2.2
-Date: Sun, 14 Oct 2018 14:29:57 +0000
-Message-ID: <48410.c429631024@nixpkgs.nixlore.dev>
-In-Reply-To: <48410@nixpkgs.nixlore.dev>
-References: <48410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librealsense: 2.15.0 -> 2.16.1
+Date: Sun, 14 Oct 2018 14:30:44 +0000
+Message-ID: <48411.c429631090@nixpkgs.nixlore.dev>
+In-Reply-To: <48411@nixpkgs.nixlore.dev>
+References: <48411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48410#issuecomment-429631024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48411#issuecomment-429631090
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48410&attempt_id=5a8b5a32-d142-4f46-aac2-62eaa7f4e6c5)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48411&attempt_id=aa5c2ecd-92f0-4e03-a678-7875adfeffe9)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: libsForQt5.libopenshot
+The following builds were skipped because they don't evaluate on aarch64-linux: librealsense
 
 Partial log (click to expand)
 ```
