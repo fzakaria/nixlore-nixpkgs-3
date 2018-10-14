@@ -1,31 +1,61 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spectre-meltdown-checker: 0.39 -> 0.40
+Subject: [PATCH 1/1] spectmorph: init at 0.4.1
 Date: Sun, 14 Oct 2018 01:51:54 +0000
-Message-ID: <48360.c429589581@nixpkgs.nixlore.dev>
-In-Reply-To: <48360@nixpkgs.nixlore.dev>
-References: <48360@nixpkgs.nixlore.dev>
+Message-ID: <48362.patch.2f7d6ad3e1ef@nixpkgs.nixlore.dev>
+In-Reply-To: <48362@nixpkgs.nixlore.dev>
+References: <48362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48360#issuecomment-429589581
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48362/commits/2f7d6ad3e1ef5d5413ba04936a1c236ce91746ed
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48360&attempt_id=819dfca5-0b8e-4468-8d8c-60b4eb6310f0)
+---
+ .../applications/audio/spectmorph/default.nix | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/applications/audio/spectmorph/default.nix
 
-Attempted: spectre-meltdown-checker
-
-Partial log (click to expand)
-```
-no Makefile, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/lfri3izpm3g142pfzxlss4nfiagrh23l-spectre-meltdown-checker-0.40
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/lfri3izpm3g142pfzxlss4nfiagrh23l-spectre-meltdown-checker-0.40/bin
-patching script interpreter paths in /nix/store/lfri3izpm3g142pfzxlss4nfiagrh23l-spectre-meltdown-checker-0.40
-/nix/store/lfri3izpm3g142pfzxlss4nfiagrh23l-spectre-meltdown-checker-0.40/bin/.spectre-meltdown-checker-wrapped: interpreter directive changed from " /bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/lfri3izpm3g142pfzxlss4nfiagrh23l-spectre-meltdown-checker-0.40...
-/nix/store/lfri3izpm3g142pfzxlss4nfiagrh23l-spectre-meltdown-checker-0.40
-```
+diff --git a/pkgs/applications/audio/spectmorph/default.nix b/pkgs/applications/audio/spectmorph/default.nix
+new file mode 100644
+index 000000000000..9557770418e8
+--- /dev/null
++++ b/pkgs/applications/audio/spectmorph/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, fetchurl, pkgconfig, libjack2, lv2, glib, qt5, libao, cairo, libsndfile, fftwFloat }:
++
++stdenv.mkDerivation rec {
++  name = "spectmorph-${version}";
++  version = "0.4.1";
++  src = fetchurl {
++    url = "http://spectmorph.org/files/releases/${name}.tar.bz2";
++    sha256 = "0z00yvv3jl8qsx6bz9msmg09mdnj5r5d4ws5bmnylwxk182whbrv";
++  };
++
++  buildInputs = [  libjack2 lv2 glib qt5.qtbase libao cairo libsndfile fftwFloat ];
++
++  nativeBuildInputs = [ pkgconfig ];
++
++  meta = with stdenv.lib; {
++    description = "Allows to analyze samples of musical instruments, and to combine them (morphing) to construct hybrid sounds";
++    homepage = http://spectmorph.org;
++    license = licenses.gpl3;
++    platforms = [ "x86_64-linux" "i686-linux" ];
++    maintainers = [ maintainers.magnetophon ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8f5659ccb864..830e0830ea1f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17101,6 +17101,8 @@ with pkgs;
+ 
+   singularity = callPackage ../applications/virtualization/singularity { };
+ 
++  spectmorph = callPackage ../applications/audio/spectmorph { };
++
+   spectrwm = callPackage ../applications/window-managers/spectrwm { };
+ 
+   spectral = qt5.callPackage ../applications/networking/instant-messengers/spectral { };
