@@ -1,32 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cython: patch to fix w/3.7 from upstream
-Date: Sun, 14 Oct 2018 08:23:10 +0000
-Message-ID: <48379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cython: patch to fix w/3.7 from upstream
+Date: Sun, 14 Oct 2018 08:23:11 +0000
+Message-ID: <48379.patch.d4220ced4b50@nixpkgs.nixlore.dev>
+In-Reply-To: <48379@nixpkgs.nixlore.dev>
+References: <48379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48379/commits/d4220ced4b502e6bd558c27ef9f596581bccd634
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream fix so tests pass w/python 3.7!
-
-https://github.com/cython/cython/issues/2454
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/Cython/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48379
-base-commit: f65dfb3caf8f4cff1e5a1c3f63c564b860eeae1f
+diff --git a/pkgs/development/python-modules/Cython/default.nix b/pkgs/development/python-modules/Cython/default.nix
+index 53e9ec270acf..627cfe04fc71 100644
+--- a/pkgs/development/python-modules/Cython/default.nix
++++ b/pkgs/development/python-modules/Cython/default.nix
+@@ -50,6 +50,13 @@ in buildPythonPackage rec {
+ 
+   doCheck = !stdenv.isDarwin;
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/cython/cython/commit/eae37760bfbe19e7469aa41269480b84ce12b6cd.patch";
++      sha256 = "0irk53psrs05kzzlvbfv7s3q02x5lsnk5qrv0zd1ra3mw2sfyym6";
++    })
++  ];
++
+   meta = {
+     description = "An optimising static compiler for both the Python programming language and the extended Cython programming language";
+     homepage = http://cython.org;
