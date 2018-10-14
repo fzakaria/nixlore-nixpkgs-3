@@ -1,161 +1,80 @@
 From: "Charles Duffy" <charles@dyfis.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/modules: services.bees init
-Date: Sun, 14 Oct 2018 16:05:54 +0000
-Message-ID: <48423.patch.86db2f394cdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos.tests.bees: init
+Date: Sun, 14 Oct 2018 16:05:55 +0000
+Message-ID: <48423.patch.f50bfe267a31@nixpkgs.nixlore.dev>
 In-Reply-To: <48423@nixpkgs.nixlore.dev>
 References: <48423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48423/commits/86db2f394cdc8d96f84c50f92da0e5bb96843b52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48423/commits/f50bfe267a312515d88e86c12ae002c4feefcc1f
 X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix        |   1 +
- nixos/modules/services/misc/bees.nix | 123 +++++++++++++++++++++++++++
- 2 files changed, 124 insertions(+)
- create mode 100644 nixos/modules/services/misc/bees.nix
+ nixos/tests/bees.nix | 55 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 nixos/tests/bees.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index ae5084ca2a2a..5074976fafa4 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -336,6 +336,7 @@
-   ./services/misc/apache-kafka.nix
-   ./services/misc/autofs.nix
-   ./services/misc/autorandr.nix
-+  ./services/misc/bees.nix
-   ./services/misc/bepasty.nix
-   ./services/misc/canto-daemon.nix
-   ./services/misc/calibre-server.nix
-diff --git a/nixos/modules/services/misc/bees.nix b/nixos/modules/services/misc/bees.nix
+diff --git a/nixos/tests/bees.nix b/nixos/tests/bees.nix
 new file mode 100644
-index 000000000000..b0ed2d5c2862
+index 000000000000..6f68c2f834f1
 --- /dev/null
-+++ b/nixos/modules/services/misc/bees.nix
-@@ -0,0 +1,123 @@
-+{ config, lib, pkgs, ... }:
++++ b/nixos/tests/bees.nix
+@@ -0,0 +1,55 @@
++import ./make-test.nix ({ lib, ... }:
++{
++  name = "bees";
 +
-+with lib;
-+
-+let
-+
-+  cfg = config.services.beesd;
-+
-+  logLevels = { emerg = 0; alert = 1; crit = 2; err = 3; warning = 4; notice = 5; info = 6; debug = 7; };
-+
-+  fsOptions = with types; {
-+    options.spec = mkOption {
-+      type = str;
-+      description = ''
-+        Description of how to identify the filesystem to be duplicated by this
-+        instance of bees. Note that deduplication crosses subvolumes; one must
-+        not configure multiple instances for subvolumes of the same filesystem
-+        (or block devices which are part of the same filesystem), but only for
-+        completely independent btrfs filesystems.
-+        </para>
-+        <para>
-+        This must be in a format usable by findmnt; that could be a key=value
-+        pair, or a bare path to a mount point.
-+      '';
-+      example = "LABEL=MyBulkDataDrive";
-+    };
-+    options.hashTableSizeMB = mkOption {
-+      type = types.addCheck types.int (n: mod n 16 == 0);
-+      default = 1024; # 1GB; default from upstream beesd script
-+      description = ''
-+        Hash table size in MB; must be a multiple of 16.
-+        </para>
-+        <para>
-+        A larger ratio of index size to storage size means smaller blocks of
-+        duplicate content are recognized.
-+        </para>
-+        <para>
-+        If you have 1TB of data, a 4GB hash table (which is to say, a value of
-+        4096) will permit 4KB extents (the smallest possible size) to be
-+        recognized, whereas a value of 1024 -- creating a 1GB hash table --
-+        will recognize only aligned duplicate blocks of 16KB.
-+      '';
-+    };
-+    options.verbosity = mkOption {
-+      type = types.enum (attrNames logLevels ++ attrValues logLevels);
-+      apply = v: if isString v then logLevels.${v} else v;
-+      default = "info";
-+      description = "Log verbosity (syslog keyword/level).";
-+    };
-+    options.workDir = mkOption {
-+      type = str;
-+      default = ".beeshome";
-+      description = ''
-+        Name (relative to the root of the filesystem) of the subvolume where
-+        the hash table will be stored.
-+      '';
-+    };
-+    options.extraOptions = mkOption {
-+      type = listOf str;
-+      default = [];
-+      description = ''
-+        Extra command-line options passed to the daemon. See upstream bees documentation.
-+      '';
-+      example = literalExample ''
-+        [ "--thread-count" "4" ]
-+      '';
-+    };
-+  };
-+
-+in {
-+
-+  options.services.beesd = {
-+    filesystems = mkOption {
-+      type = with types; attrsOf (submodule fsOptions);
-+      description = "BTRFS filesystems to run block-level deduplication on.";
-+      default = { };
-+      example = literalExample ''
-+        {
-+          root = {
-+            spec = "LABEL=root";
-+            hashTableSizeMB = 2048;
-+            verbosity = "crit";
-+            extraOptions = [ "--loadavg-target" "5.0" ];
-+          };
-+        }
-+      '';
-+    };
-+  };
-+  config = {
-+    systemd.services = mapAttrs' (name: fs: nameValuePair "beesd@${name}" {
-+      description = "Block-level BTRFS deduplication for %i";
-+      after = [ "sysinit.target" ];
-+
-+      serviceConfig = let
-+        configOpts = [
-+          fs.spec
-+          "verbosity=${toString fs.verbosity}"
-+          "idxSizeMB=${toString fs.hashTableSizeMB}"
-+          "workDir=${fs.workDir}"
-+        ];
-+        configOptsStr = escapeShellArgs configOpts;
-+      in {
-+        # Values from https://github.com/Zygo/bees/blob/v0.6.1/scripts/beesd%40.service.in
-+        ExecStart = "${pkgs.bees}/bin/bees-service-wrapper run ${configOptsStr} -- --no-timestamps ${escapeShellArgs fs.extraOptions}";
-+        ExecStopPost = "${pkgs.bees}/bin/bees-service-wrapper cleanup ${configOptsStr}";
-+        CPUAccounting = true;
-+        CPUWeight = 12;
-+        IOSchedulingClass = "idle";
-+        IOSchedulingPriority = 7;
-+        IOWeight = 10;
-+        KillMode = "control-group";
-+        KillSignal = "SIGTERM";
-+        MemoryAccounting = true;
-+        Nice = 19;
-+        Restart = "on-abnormal";
-+        StartupCPUWeight = 25;
-+        StartupIOWeight = 25;
-+        SyslogIdentifier = "bees"; # would otherwise be "bees-service-wrapper"
++  machine = { config, pkgs, ... }: {
++    boot.initrd.postDeviceCommands = ''
++      ${pkgs.btrfs-progs}/bin/mkfs.btrfs -f -L aux1 /dev/vdb
++      ${pkgs.btrfs-progs}/bin/mkfs.btrfs -f -L aux2 /dev/vdc
++    '';
++    virtualisation.emptyDiskImages = [ 4096 4096 ];
++    fileSystems = lib.mkVMOverride {
++      "/aux1" = { # filesystem configured to be deduplicated
++        device = "/dev/disk/by-label/aux1";
++        fsType = "btrfs";
 +      };
-+      wantedBy = ["multi-user.target"];
-+    }) cfg.filesystems;
++      "/aux2" = { # filesystem not configured to be deduplicated
++        device = "/dev/disk/by-label/aux2";
++        fsType = "btrfs";
++      };
++    };
++    services.beesd.filesystems = {
++      aux1 = {
++        spec = "LABEL=aux1";
++        hashTableSizeMB = 16;
++        verbosity = "debug";
++      };
++    };
 +  };
-+}
++
++  testScript =
++  let
++    withRetry = content: maxTests: sleepTime: ''
++      max_tests=${lib.escapeShellArg maxTests}; sleep_time=${lib.escapeShellArg sleepTime}; for ((i=0; i<max_tests; i++)); do ${content} && exit 0; sleep "$sleep_time"; done; exit 1;
++    '';
++    someContentIsShared = loc: ''[[ $(btrfs fi du -s --raw ${lib.escapeShellArg loc}/dedup-me-{1,2} | awk 'BEGIN { count=0; } NR>1 && $3 == 0 { count++ } END { print count }') -eq 0 ]]'';
++  in ''
++    # shut down the instance started by systemd at boot, so we can test our test procedure
++    $machine->succeed("systemctl stop beesd\@aux1.service");
++
++    $machine->succeed("dd if=/dev/urandom of=/aux1/dedup-me-1 bs=1M count=8");
++    $machine->succeed("cp --reflink=never /aux1/dedup-me-1 /aux1/dedup-me-2");
++    $machine->succeed("cp --reflink=never /aux1/* /aux2/");
++    $machine->succeed("sync");
++    $machine->fail(q(${someContentIsShared "/aux1"}));
++    $machine->fail(q(${someContentIsShared "/aux2"}));
++    $machine->succeed("systemctl start beesd\@aux1.service");
++
++    # assert that "Set Shared" column is nonzero
++    $machine->succeed(q(${withRetry (someContentIsShared "/aux1") 20 2}));
++    $machine->fail(q(${someContentIsShared "/aux2"}));
++
++    # assert that 16MB hash table size requested was honored
++    $machine->succeed(q([[ $(stat -c %s /aux1/.beeshome/beeshash.dat) = $(( 16 * 1024 * 1024)) ]]))
++  '';
++})
