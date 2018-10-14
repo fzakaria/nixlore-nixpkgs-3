@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt-glib: 1.0.0 -> 2.0.0
-Date: Sun, 14 Oct 2018 12:19:37 +0000
-Message-ID: <48394.c429621866@nixpkgs.nixlore.dev>
-In-Reply-To: <48394@nixpkgs.nixlore.dev>
-References: <48394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpd: add lynx binary path to apachectl
+Date: Sun, 14 Oct 2018 12:20:25 +0000
+Message-ID: <48249.rc224990641@nixpkgs.nixlore.dev>
+In-Reply-To: <48249.rc224921511@nixpkgs.nixlore.dev>
+References: <48249@nixpkgs.nixlore.dev> <48249.rc224921511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48394#issuecomment-429621866
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48249#discussion_r224990641
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48394&attempt_id=05639dde-7247-44a8-aa4e-42a708636883)
+> diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
+> @@ -38,6 +38,7 @@ stdenv.mkDerivation rec {
+>  
+>    prePatch = ''
+>      sed -i config.layout -e "s|installbuilddir:.*|installbuilddir: $dev/share/build|"
+> +    sed -i support/apachectl.in -e 's|@LYNX_PATH@|${lynx}/bin/lynx|'
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: libvirt-glib
+Ah, yeah I see.
 
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Thanks for the merge!
