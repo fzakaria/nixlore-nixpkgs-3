@@ -1,19 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gsignond: init at 1.0.7
-Date: Sat, 13 Oct 2018 17:47:31 +0000
-Message-ID: <43133.c429561418@nixpkgs.nixlore.dev>
-In-Reply-To: <43133@nixpkgs.nixlore.dev>
-References: <43133@nixpkgs.nixlore.dev>
+Subject: Re: gthumb does not play videos
+Date: Sun, 14 Oct 2018 18:44:39 +0000
+Message-ID: <43551.c429651282@nixpkgs.nixlore.dev>
+In-Reply-To: <43551@nixpkgs.nixlore.dev>
+References: <43551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#issuecomment-429561418
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43551#issuecomment-429651282
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found a reported build failure for the plugins [oauth](https://gitlab.com/accounts-sso/gsignond-plugin-oa/issues/8) and [sasl](https://gitlab.com/accounts-sso/gsignond-plugin-sasl/issues/1) that i can reproduce with the gnome-3-30 branch.
-
-Edit:
-
-Opened https://gitlab.com/accounts-sso/gsignond-plugin-oa/merge_requests/12 and https://gitlab.com/accounts-sso/gsignond-plugin-sasl/merge_requests/6 to fix failure.
+(triage) @bjornfor, did you try asking upstream? Also, can you upload a test video somewhere (or link to one already uploaded) that triggers the issue so that other people could easily reproduce?
