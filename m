@@ -1,17 +1,22 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "lschuermann" <lschuermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] Port switch-to-configuration script to Python
-Date: Sun, 14 Oct 2018 08:39:33 +0000
-Message-ID: <48378.c429607106@nixpkgs.nixlore.dev>
-In-Reply-To: <48378@nixpkgs.nixlore.dev>
-References: <48378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add licenses
+Date: Sun, 14 Oct 2018 08:40:54 +0000
+Message-ID: <48209.rc224984659@nixpkgs.nixlore.dev>
+In-Reply-To: <48209.rc224439768@nixpkgs.nixlore.dev>
+References: <48209@nixpkgs.nixlore.dev> <48209.rc224439768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#issuecomment-429607106
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48209#discussion_r224984659
+X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What about using [Jeepney](https://jeepney.readthedocs.io/en/latest/) for DBus? It is a pure Python library.
+> diff --git a/pkgs/development/libraries/libwacom/default.nix b/pkgs/development/libraries/libwacom/default.nix
+> @@ -16,5 +16,6 @@ stdenv.mkDerivation rec {
+>      platforms = platforms.linux;
+>      homepage = https://sourceforge.net/projects/linuxwacom/;
+>      description = "Libraries, configuration, and diagnostic tools for Wacom tablets running under Linux";
+> +    license = licenses.gpl2Plus;
 
-I considered it but decided against it for now for concerns of correctness and verbosity. I'd be happy to go this direction if others think it best, however.
+I think it's probably cleaner to put the update and repository-change inside another PR. I'll change the license to be `mit`.
