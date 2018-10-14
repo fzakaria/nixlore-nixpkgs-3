@@ -1,19 +1,23 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nvidia_x11_beta: reinit at 410.57
-Date: Sun, 14 Oct 2018 19:29:11 +0000
-Message-ID: <45030.c429654869@nixpkgs.nixlore.dev>
-In-Reply-To: <45030@nixpkgs.nixlore.dev>
-References: <45030@nixpkgs.nixlore.dev>
+Date: Sun, 14 Oct 2018 23:36:56 +0000
+Message-ID: <45030.rc225014530@nixpkgs.nixlore.dev>
+In-Reply-To: <45030.rc224996722@nixpkgs.nixlore.dev>
+References: <45030@nixpkgs.nixlore.dev> <45030.rc224996722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45030#issuecomment-429654869
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45030#discussion_r225014530
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> other then hardware.opengl.driSupport32Bit = true; in your configuration.nix, there is nothing special required for 32bit libs.
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+> @@ -23,35 +23,42 @@
+>  with stdenv.lib;
+>  
+>  assert (!libsOnly) -> kernel != null;
+> +assert (versionOlder version "391") -> sha256_32bit != null;
+> +assert !(versionOlder version "391") -> stdenv.hostPlatform.system == "x86_64-linux";
 
-Oh, that was it indeed, enabling that makes steam work. But it's a bit odd to now require this setting, because steam worked without it before.
-
-Anyways, other than the minor things I mentioned above, this PR looks good to me. The only other thing is to fixup the commits a bit by squashing/renaming.
+If I'm interpreting this correctly, it means remove lines 26, 27?
