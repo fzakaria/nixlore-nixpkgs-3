@@ -1,15 +1,31 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: 14.0.1 -> 14.0.3
-Date: Sun, 14 Oct 2018 10:19:11 +0000
-Message-ID: <48383.c429612843@nixpkgs.nixlore.dev>
-In-Reply-To: <48383@nixpkgs.nixlore.dev>
-References: <48383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osinfo-db: 20180920 -> 20181011
+Date: Sun, 14 Oct 2018 10:21:10 +0000
+Message-ID: <48382.c429612961@nixpkgs.nixlore.dev>
+In-Reply-To: <48382@nixpkgs.nixlore.dev>
+References: <48382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48383#issuecomment-429612843
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48382#issuecomment-429612961
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate PRs https://github.com/NixOS/nixpkgs/pull/48319
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48382&attempt_id=38ea19bb-9aea-4302-8857-5898a2554c4c)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: osinfo-db
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
