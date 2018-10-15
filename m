@@ -1,75 +1,93 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] pythonPackages.functools32: refactor move to python-modules
-Date: Mon, 15 Oct 2018 17:14:38 +0000
-Message-ID: <48471.patch.59a952e14fdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] pythonPackages.gateone: refactor move to python-modules
+Date: Mon, 15 Oct 2018 17:14:39 +0000
+Message-ID: <48471.patch.2b9be356386c@nixpkgs.nixlore.dev>
 In-Reply-To: <48471@nixpkgs.nixlore.dev>
 References: <48471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/59a952e14fdb19458e4fce01bede64e6b2c7461c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/2b9be356386c71cf169a67b4eb21f62a748dddaf
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/functools32/default.nix    | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 16 +-------------
- 2 files changed, 23 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/functools32/default.nix
+ .../python-modules/gateone/default.nix        | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +----------
+ 2 files changed, 36 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/gateone/default.nix
 
-diff --git a/pkgs/development/python-modules/functools32/default.nix b/pkgs/development/python-modules/functools32/default.nix
+diff --git a/pkgs/development/python-modules/gateone/default.nix b/pkgs/development/python-modules/gateone/default.nix
 new file mode 100644
-index 000000000000..fea79db3d05b
+index 000000000000..136c089ee4b6
 --- /dev/null
-+++ b/pkgs/development/python-modules/functools32/default.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/development/python-modules/gateone/default.nix
+@@ -0,0 +1,35 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
++, tornado
++, futures
++, html5lib
++, pkgs
 +, isPy3k
 +}:
 +
-+if isPy3k then null else buildPythonPackage rec {
-+  pname = "functools32";
-+  version = "3.2.3-2";
++buildPythonPackage rec {
++  name = "gateone-1.2-0d57c3";
++  disabled = isPy3k;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0v8ya0b58x47wp216n1zamimv4iw57cxz3xxhzix52jkw3xks9gn";
++  src = pkgs.fetchFromGitHub {
++    rev = "1d0e8037fbfb7c270f3710ce24154e24b7031bea";
++    owner= "liftoff";
++    repo = "GateOne";
++    sha256 = "1ghrawlqwv7wnck6alqpbwy9mpv0y21cw2jirrvsxaracmvgk6vv";
 +  };
 +
++  propagatedBuildInputs = [tornado futures html5lib pkgs.openssl pkgs.cacert pkgs.openssh];
++
++  postInstall=''
++    cp -R "$out/gateone/"* $out/lib/python2.7/site-packages/gateone
++  '';
++
 +  meta = with stdenv.lib; {
-+    description = "This is a backport of the functools standard library module from";
-+    homepage = "https://github.com/MiCHiLU/python-functools32";
-+    license = licenses.psfl;
++    homepage = https://liftoffsoftware.com/;
++    description = "GateOne is a web-based terminal emulator and SSH client";
++    maintainers = with maintainers; [ tomberek ];
++    license = licenses.gpl3;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 78991a228cc9..d846e9b99ec4 100644
+index d846e9b99ec4..4828b6679113 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1800,21 +1800,7 @@ in {
+@@ -1802,26 +1802,7 @@ in {
  
-   fastcache = callPackage ../development/python-modules/fastcache { };
+   functools32 = callPackage ../development/python-modules/functools32 { };
  
--  functools32 = if isPy3k then null else buildPythonPackage rec {
--    name = "functools32-${version}";
--    version = "3.2.3-2";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/f/functools32/functools32-${version}.tar.gz";
--      sha256 = "0v8ya0b58x47wp216n1zamimv4iw57cxz3xxhzix52jkw3xks9gn";
+-  gateone = buildPythonPackage rec {
+-    name = "gateone-1.2-0d57c3";
+-    disabled = ! isPy27;
+-    src = pkgs.fetchFromGitHub {
+-      rev = "1d0e8037fbfb7c270f3710ce24154e24b7031bea";
+-      owner= "liftoff";
+-      repo = "GateOne";
+-      sha256 = "1ghrawlqwv7wnck6alqpbwy9mpv0y21cw2jirrvsxaracmvgk6vv";
 -    };
+-    propagatedBuildInputs = with self; [tornado futures html5lib pkgs.openssl pkgs.cacert pkgs.openssh];
+-    meta = {
+-      homepage = https://liftoffsoftware.com/;
+-      description = "GateOne is a web-based terminal emulator and SSH client";
+-      maintainers = with maintainers; [ tomberek ];
 -
--
--    meta = with stdenv.lib; {
--      description = "This is a backport of the functools standard library module from";
--      homepage = "https://github.com/MiCHiLU/python-functools32";
 -    };
+-    postInstall=''
+-    cp -R "$out/gateone/"* $out/lib/python2.7/site-packages/gateone
+-    '';
 -  };
-+  functools32 = callPackage ../development/python-modules/functools32 { };
++  gateone = callPackage ../development/python-modules/gateone { };
  
-   gateone = buildPythonPackage rec {
-     name = "gateone-1.2-0d57c3";
+   gcutil = buildPythonPackage rec {
+     name = "gcutil-1.16.1";
