@@ -1,42 +1,69 @@
-From: =?utf-8?q?Merlin_G=C3=B6ttlinger?= <megoettlinger@gmail.com>
+From: "hhomar" <hhomar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] tikzit: Parallel building and qualification
-Date: Mon, 15 Oct 2018 18:50:05 +0000
-Message-ID: <48479.patch.b6fe3e9988ce@nixpkgs.nixlore.dev>
-In-Reply-To: <48479@nixpkgs.nixlore.dev>
-References: <48479@nixpkgs.nixlore.dev>
+Subject: gnupg: No passphrase prompt with pinentry-tty
+Date: Mon, 15 Oct 2018 18:55:13 +0000
+Message-ID: <48480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48479/commits/b6fe3e9988ce22eaf27c42b9ff5e0337c5881502
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48480
+X-GitHub-Login: hhomar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tikzit/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/tools/typesetting/tikzit/default.nix b/pkgs/tools/typesetting/tikzit/default.nix
-index 426f9dc886cf..23d8093606be 100644
---- a/pkgs/tools/typesetting/tikzit/default.nix
-+++ b/pkgs/tools/typesetting/tikzit/default.nix
-@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ qmake qttools flex bison ];
-   buildInputs = [ qtbase ];
- 
-+  enableParallelBuilding = true;
-+
-   meta = with stdenv.lib; {
-     description = "A graphical tool for rapidly creating graphs and diagrams using PGF/TikZ";
-     longDescription = ''
-@@ -22,8 +24,8 @@ stdenv.mkDerivation rec {
-       can be included directly in papers typeset using LaTeX.
-     '';
-     homepage = https://tikzit.github.io/;
--    license = stdenv.lib.licenses.gpl3Plus;
--    platforms = stdenv.lib.platforms.all;
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.all;
-     maintainers = [ maintainers.iblech maintainers.mgttlinger ];
-   };
- }
+Since upgrading to 18.09, I have been unable to use pinentry-tty/pinentry-curses to
+enter my passphrase for encrypted files. pinentry-gtk2 works fine.
+
+The GPG_TTY environment that determines what terminal to use to display the passphrase is set to:
+```bash
+$ echo $GPG_TTY
+not a tty
+```
+
+I did a git bisect and traced the problem back to the following commit:
+
+commit 0cf3e0ba00fa6e6a5a8d434f1c1e4ab27ea37887
+nixos/shells: avoid overriding the environment for child shells
+
+The environment variable GPG_TTY is set using:
+```
+export GPG_TTY=$(tty)
+```
+
+Initially this will result in the variable being set to "not a tty". As child shells no longer
+source system.build.setEnvironment, GPG_TTY is never set to a correct value such as /dev/pts/0.
+
+I think the fix is to change [gnupg.nix](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/gnupg.nix#L80) to not set GPG_TTY in environment.extraInit but in environment.interactiveShellInit.
+
+I've tested it locally and it seems to work fine. I can submit a patch if this looks ok.
+
+### Steps to reproduce
+
+```bash
+programs.gnupg.agent.enable = true;
+```
+
+Set pinentry-program in ~/.gnupg/gpg-agent.conf to pinentry-tty e.g.
+```bash
+pinentry-program /nix/store/vw7g3fs3rybdfijqap5zssiylskrvziz-pinentry-1.1.0/bin/pinentry-tty
+```
+
+Attempt to decrypt something that requires a passphrase e.g.
+```bash
+gpg2 -d ~/test.gpg
+```
+
+There is no prompt to enter the passphrase.
+
+## Technical details
+
+- system: `"x86_64-linux"`
+- host os: `Linux 4.18.13, NixOS, 18.09.git.ce2715b (Jellyfish)`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.1.1`
+- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48480
