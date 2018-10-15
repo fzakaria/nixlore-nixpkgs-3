@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] gsignond: init at 1.0.7
-Date: Mon, 15 Oct 2018 02:28:00 +0000
-Message-ID: <43133.rc225024792@nixpkgs.nixlore.dev>
+Date: Mon, 15 Oct 2018 02:55:12 +0000
+Message-ID: <43133.rc225027315@nixpkgs.nixlore.dev>
 In-Reply-To: <43133.rc225016693@nixpkgs.nixlore.dev>
 References: <43133@nixpkgs.nixlore.dev> <43133.rc225016693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#discussion_r225024792
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#discussion_r225027315
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  checkPhase = ''
 
-Weird, `meson test` should just run `ninja test` under the hood: https://github.com/mesonbuild/meson/blob/5715284177cbfdea7e1190d5b6652a2d9292ad2a/docs/markdown/Unit-tests.md#testing-tool
+I'm noticing other weirdness here when using `checkInputs`. 
+So I'm going to opt to not use it to lessen complexity.
