@@ -1,21 +1,26 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome3 loses contents of "default" profile
-Date: Mon, 15 Oct 2018 08:18:18 +0000
-Message-ID: <48255.c429750590@nixpkgs.nixlore.dev>
-In-Reply-To: <48255@nixpkgs.nixlore.dev>
-References: <48255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] protobuf3: support cross compilation
+Date: Mon, 15 Oct 2018 08:19:45 +0000
+Message-ID: <48450.rc225074917@nixpkgs.nixlore.dev>
+In-Reply-To: <48450.patch.1f9188b708da@nixpkgs.nixlore.dev>
+References: <48450@nixpkgs.nixlore.dev> <48450.patch.1f9188b708da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48255#issuecomment-429750590
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48450#discussion_r225074917
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The easiest fix might be to patch gdm to reset `__NIXOS_SET_ENVIRONMENT_DONE` when setting up the base environment for a new session. This has the benefit of redoing the environment in case the system have been rebuilt compared to eg. just fixing PATH. (I have a working patch for this).
+> diff --git a/pkgs/development/libraries/protobuf/3.1.nix b/pkgs/development/libraries/protobuf/3.1.nix
+> @@ -1,6 +1,8 @@
+> -{ callPackage, ... }:
+> +{ callPackage, externalProtoc, buildProtobuf, ... }:
+>  
+>  callPackage ./generic-v3.nix {
+>    version = "3.1.0";
+>    sha256 = "0qlvpsmqgh9nw0k4zrxlxf75pafi3p0ahz99v6761b903y8qyv4i";
+> +  externalProtoc = externalProtoc;
+> +  buildProtobuf = buildProtobuf;
 
-An alternative would be to run `/etc/set-environment` manually in `xsession-wrapper`, but that will just force us to patch `gnome-session` when adding wayland support, so I don't quite see the point.
-
-Reworking #45784 is possible, but might get kinda ugly. It would probably require us to force a reset of the environment when setting up login shells. That was the direction I took when making the shell environment fix in the first place, but the whole thing got quite complicated resulting the simpler fix.
-
-Any preferences?
+You could use `inherit externalProtoc buildProtobuf;` instead here.
