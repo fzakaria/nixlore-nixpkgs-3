@@ -1,53 +1,33 @@
-From: "Hodapp87" <Hodapp87@users.noreply.github.com>
+From: "raphbacher" <raphbacher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Dead URL for postman-6.25 on 18.09
-Date: Mon, 15 Oct 2018 14:49:23 +0000
-Message-ID: <48466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] szip: fix url (previous ftp is now private)
+Date: Mon, 15 Oct 2018 14:51:39 +0000
+Message-ID: <48467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48466
-X-GitHub-Login: Hodapp87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48467
+X-GitHub-Login: raphbacher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Fix the source url for the szip package. The previous ftp url has become private.
 
-Trying to install `postman` yields an error like this on 18.09:
+###### Things done
 
-```
-installing 'postman-6.2.5'
-these derivations will be built:
-  /nix/store/6jqig7lnby1fms0v7ipbxmbcgk3y9j8m-postman-6.2.5.tar.gz.drv
-  /nix/store/6iwyi7bccgcvrv67gfp6gzhpdf8hlfi5-postman-6.2.5.drv
-building '/nix/store/6jqig7lnby1fms0v7ipbxmbcgk3y9j8m-postman-6.2.5.tar.gz.drv'...
-
-trying https://dl.pstmn.io/download/version/6.2.5/linux64
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404
-error: cannot download postman-6.2.5.tar.gz from any mirror
-builder for '/nix/store/6jqig7lnby1fms0v7ipbxmbcgk3y9j8m-postman-6.2.5.tar.gz.drv' failed with exit code 1
-cannot build derivation '/nix/store/6iwyi7bccgcvrv67gfp6gzhpdf8hlfi5-postman-6.2.5.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/6iwyi7bccgcvrv67gfp6gzhpdf8hlfi5-postman-6.2.5.drv' failed
-```
-
-The issue doesn't appear on current Nixpkgs master, which uses 6.3.0 rather than 6.2.5, and the https://dl.pstmn.io/download/version/6.3.0/linux64 link is still valid.
-
-### Steps to reproduce
-
-`nix-env -i postman`
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.74, NixOS, 18.09.821.4dd9cd3f69e (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.1`
- - channels(root): `"nixos-18.09"`
- - channels(hodapp): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/48466
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48467
+base-commit: 94c6f1ba0ee02b5e322911420bef426618deec0a
