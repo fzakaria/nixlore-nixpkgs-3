@@ -1,93 +1,97 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] pythonPackages.editorconfig: refactor move to python-modules
-Date: Mon, 15 Oct 2018 17:14:28 +0000
-Message-ID: <48471.patch.1f508b313ec3@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] pythonPackages.etcd: refactor move to python-modules
+Date: Mon, 15 Oct 2018 17:14:29 +0000
+Message-ID: <48471.patch.5d1637f3fdc0@nixpkgs.nixlore.dev>
 In-Reply-To: <48471@nixpkgs.nixlore.dev>
 References: <48471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/1f508b313ec3fc239b7d3b1f5feb98b7ea73e0c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/5d1637f3fdc08af840b19ba6ba31fae26a5536e7
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/editorconfig/default.nix   | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 25 +--------------
- 2 files changed, 32 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/development/python-modules/editorconfig/default.nix
+ .../python-modules/etcd/default.nix           | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 26 +-------------
+ 2 files changed, 35 insertions(+), 25 deletions(-)
+ create mode 100644 pkgs/development/python-modules/etcd/default.nix
 
-diff --git a/pkgs/development/python-modules/editorconfig/default.nix b/pkgs/development/python-modules/editorconfig/default.nix
+diff --git a/pkgs/development/python-modules/etcd/default.nix b/pkgs/development/python-modules/etcd/default.nix
 new file mode 100644
-index 000000000000..82338bbcc8fa
+index 000000000000..1e6e1e70944d
 --- /dev/null
-+++ b/pkgs/development/python-modules/editorconfig/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/etcd/default.nix
+@@ -0,0 +1,34 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchgit
-+, cmake
++, fetchurl
++, simplejson
++, pytz
++, requests
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "EditorConfig";
-+  version = "0.12.0";
++  pname = "etcd";
++  version = "2.0.8";
 +
-+  # fetchgit used to ensure test submodule is available
-+  src = fetchgit {
-+    url = "https://github.com/editorconfig/editorconfig-core-py";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "0svk7id7ncygj2rnxhm7602xizljyidk4xgrl6i0xgq3829cz4bl";
++  # PyPI package is incomplete
++  src = fetchurl {
++    url = "https://github.com/dsoprea/PythonEtcdClient/archive/${version}.tar.gz";
++    sha256 = "0fi6rxa1yxvz7nwrc7dw6fax3041d6bj3iyhywjgbkg7nadi9i8v";
 +  };
 +
-+  buildInputs = [ cmake ];
-+  checkPhase = ''
-+    cmake .
-+    # utf_8_char fails with python3
-+    ctest -E "utf_8_char" .
++  patchPhase = ''
++    sed -i -e '13,14d;37d' setup.py
 +  '';
 +
++  propagatedBuildInputs = [ simplejson pytz requests ];
++
++  # No proper tests are available
++  doCheck = false;
++
 +  meta = with stdenv.lib; {
-+    homepage = https://editorconfig.org;
-+    description = "EditorConfig File Locator and Interpreter for Python";
-+    license = licenses.psfl;
++    description = "A Python etcd client that just works";
++    homepage = https://github.com/dsoprea/PythonEtcdClient;
++    license = licenses.gpl2;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6b5605b3cf79..e32e89fe7589 100644
+index e32e89fe7589..4578dd170078 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1712,30 +1712,7 @@ in {
-       pythonPackages = self;
-     }));
+@@ -1730,31 +1730,7 @@ in {
  
--  EditorConfig = buildPythonPackage rec {
--    name = "EditorConfig-${version}";
--    version = "0.12.0";
+   escapism = callPackage ../development/python-modules/escapism { };
+ 
+-  etcd = buildPythonPackage rec {
+-    name = "etcd-${version}";
+-    version = "2.0.8";
 -
--    # fetchgit used to ensure test submodule is available
--    src = pkgs.fetchgit {
--      url = "https://github.com/editorconfig/editorconfig-core-py";
--      rev = "refs/tags/v${version}";
--      sha256 = "0svk7id7ncygj2rnxhm7602xizljyidk4xgrl6i0xgq3829cz4bl";
+-    # PyPI package is incomplete
+-    src = pkgs.fetchurl {
+-      url = "https://github.com/dsoprea/PythonEtcdClient/archive/${version}.tar.gz";
+-      sha256 = "0fi6rxa1yxvz7nwrc7dw6fax3041d6bj3iyhywjgbkg7nadi9i8v";
 -    };
 -
--    buildInputs = [ pkgs.cmake ];
--    checkPhase = ''
--      cmake .
--      # utf_8_char fails with python3
--      ctest -E "utf_8_char" .
+-    patchPhase = ''
+-      sed -i -e '13,14d;37d' setup.py
 -    '';
 -
+-    propagatedBuildInputs = with self; [ simplejson pytz requests ];
+-
+-    # No proper tests are available
+-    doCheck = false;
+-
 -    meta = {
--      homepage = https://editorconfig.org;
--      description = "EditorConfig File Locator and Interpreter for Python";
--      license = stdenv.lib.licenses.psfl;
+-      description = "A Python etcd client that just works";
+-      homepage = https://github.com/dsoprea/PythonEtcdClient;
+-      license = licenses.gpl2;
 -    };
 -  };
-+  EditorConfig = callPackage ../development/python-modules/editorconfig { };
++  etcd = callPackage ../development/python-modules/etcd { };
  
-   edward = callPackage ../development/python-modules/edward { };
+   evdev = callPackage ../development/python-modules/evdev {};
  
