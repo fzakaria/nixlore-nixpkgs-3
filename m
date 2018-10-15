@@ -1,94 +1,78 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] pythonPackages.jsonpath_rw: refactor move to python-modules
-Date: Mon, 15 Oct 2018 17:14:49 +0000
-Message-ID: <48471.patch.161658b60871@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] pythonPackages.kerberos: refactor move to python-modules
+Date: Mon, 15 Oct 2018 17:14:50 +0000
+Message-ID: <48471.patch.c18fffa23c87@nixpkgs.nixlore.dev>
 In-Reply-To: <48471@nixpkgs.nixlore.dev>
 References: <48471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/161658b6087193b22b7fd34a3904bd13d86fcab8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/c18fffa23c874e01388a94116ec2d039e065183c
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jsonpath_rw/default.nix    | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 26 +---------------
- 2 files changed, 32 insertions(+), 25 deletions(-)
- create mode 100644 pkgs/development/python-modules/jsonpath_rw/default.nix
+ .../python-modules/kerberos/default.nix       | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 17 +------------
+ 2 files changed, 25 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/kerberos/default.nix
 
-diff --git a/pkgs/development/python-modules/jsonpath_rw/default.nix b/pkgs/development/python-modules/jsonpath_rw/default.nix
+diff --git a/pkgs/development/python-modules/kerberos/default.nix b/pkgs/development/python-modules/kerberos/default.nix
 new file mode 100644
-index 000000000000..a109404c06f5
+index 000000000000..fdaec0d817df
 --- /dev/null
-+++ b/pkgs/development/python-modules/jsonpath_rw/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/kerberos/default.nix
+@@ -0,0 +1,24 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, isPyPy
-+, ply
-+, six
-+, decorator
++, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "jsonpath-rw";
-+  version = "1.4.0";
-+  disabled = isPyPy;
++  pname = "kerberos";
++  version = "1.2.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "05c471281c45ae113f6103d1268ec7a4831a2e96aa80de45edc89b11fac4fbec";
++    sha256 = "11q9jhzdl88jh8jgn7cycq034m36g2ncxds7mr3vqkngpcirkx6n";
 +  };
 +
-+  propagatedBuildInputs = [ ply six decorator ];
-+
-+  # ImportError: No module named tests
-+  doCheck = false;
++  buildInputs = [ pkgs.kerberos ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/kennknowles/python-jsonpath-rw;
-+    description = "A robust and significantly extended implementation of JSONPath for Python, with a clear AST for metaprogramming";
++    description = "Kerberos high-level interface";
++    homepage = https://pypi.python.org/pypi/kerberos;
 +    license = licenses.asl20;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 16bead6f0747..7cc7e750762d 100644
+index 7cc7e750762d..d894222bf1e6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5641,31 +5641,7 @@ in {
+@@ -5643,22 +5643,7 @@ in {
  
-   jupyterhub-ldapauthenticator = callPackage ../development/python-modules/jupyterhub-ldapauthenticator { };
+   jsonpath_rw = callPackage ../development/python-modules/jsonpath_rw { };
  
--  jsonpath_rw = buildPythonPackage rec {
--    name = "jsonpath-rw-${version}";
--    version = "1.4.0";
--    disabled = isPyPy;
+-  kerberos = buildPythonPackage rec {
+-    name = "kerberos-1.2.4";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/j/jsonpath-rw/${name}.tar.gz";
--      sha256 = "05c471281c45ae113f6103d1268ec7a4831a2e96aa80de45edc89b11fac4fbec";
+-      url = "https://pypi.python.org/packages/source/k/kerberos/${name}.tar.gz";
+-      sha256 = "11q9jhzdl88jh8jgn7cycq034m36g2ncxds7mr3vqkngpcirkx6n";
 -    };
 -
--    propagatedBuildInputs = with self; [
--      ply
--      six
--      decorator
--    ];
--
--    # ImportError: No module named tests
--    doCheck = false;
+-    buildInputs = [ pkgs.kerberos ];
 -
 -    meta = {
--      homepage = https://github.com/kennknowles/python-jsonpath-rw;
--      description = "A robust and significantly extended implementation of JSONPath for Python, with a clear AST for metaprogramming";
+-      description = "Kerberos high-level interface";
+-      homepage = https://pypi.python.org/pypi/kerberos;
 -      license = licenses.asl20;
 -    };
 -  };
-+  jsonpath_rw = callPackage ../development/python-modules/jsonpath_rw { };
++  kerberos = callPackage ../development/python-modules/kerberos { };
  
-   kerberos = buildPythonPackage rec {
-     name = "kerberos-1.2.4";
+   keyring = callPackage ../development/python-modules/keyring { };
+ 
