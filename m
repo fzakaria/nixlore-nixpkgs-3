@@ -1,33 +1,33 @@
-From: "raphbacher" <raphbacher@users.noreply.github.com>
+From: "RAPHAEL BACHER raphael.bacher@univ-grenoble-alpes.fr" <bacherap@luke.u-ga.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] szip: fix url (previous ftp is now private)
-Date: Mon, 15 Oct 2018 14:51:39 +0000
-Message-ID: <48467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] szip: fix url (previous ftp is now private)
+Date: Mon, 15 Oct 2018 14:51:40 +0000
+Message-ID: <48467.patch.46427a1b0bba@nixpkgs.nixlore.dev>
+In-Reply-To: <48467@nixpkgs.nixlore.dev>
+References: <48467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48467/commits/46427a1b0bbafdcb3911495fde4e45454193cbac
 X-GitHub-Login: raphbacher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix the source url for the szip package. The previous ftp url has become private.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/szip/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48467
-base-commit: 94c6f1ba0ee02b5e322911420bef426618deec0a
+diff --git a/pkgs/development/libraries/szip/default.nix b/pkgs/development/libraries/szip/default.nix
+index b74c58a2e38c..6577ebeae28e 100644
+--- a/pkgs/development/libraries/szip/default.nix
++++ b/pkgs/development/libraries/szip/default.nix
+@@ -4,8 +4,8 @@ stdenv.mkDerivation rec {
+   name = "szip-${version}";
+   version = "2.1.1";
+   src = fetchurl {
+-    url = "ftp://ftp.hdfgroup.org/lib-external/szip/${version}/src/szip-${version}.tar.gz";
+-    sha256 = "1a8415a7xifagb22aq9dmy7b2s5l0y6diany3b4qigylw6adlzc9";
++    url = "https://support.hdfgroup.org/ftp/lib-external/szip/${version}/src/szip-${version}.tar.gz";
++    sha256 = "04nlhkzzf1gihvrfbzc6rq4kc13p92ly39dzrb4y4jrd9y5rbvi1";
+   };
+ 
+   meta = {
