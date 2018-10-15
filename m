@@ -1,80 +1,103 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] pythonPackages.CDDB: refactor move to python-modules
-Date: Mon, 15 Oct 2018 17:14:18 +0000
-Message-ID: <48471.patch.96d5fa72142a@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] pythonPackages.cntk: refactor move to python-modules
+Date: Mon, 15 Oct 2018 17:14:19 +0000
+Message-ID: <48471.patch.22768e77cb12@nixpkgs.nixlore.dev>
 In-Reply-To: <48471@nixpkgs.nixlore.dev>
 References: <48471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/96d5fa72142a4fb23a215a043effa8867b26e466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/22768e77cb12732e341124535739be829414c5be
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cddb/default.nix           | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +--------------
- 2 files changed, 25 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/cddb/default.nix
+ .../python-modules/cntk/default.nix           | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 28 +-------------
+ 2 files changed, 39 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/development/python-modules/cntk/default.nix
 
-diff --git a/pkgs/development/python-modules/cddb/default.nix b/pkgs/development/python-modules/cddb/default.nix
+diff --git a/pkgs/development/python-modules/cntk/default.nix b/pkgs/development/python-modules/cntk/default.nix
 new file mode 100644
-index 000000000000..f40ff08fcf42
+index 000000000000..2bcb7165ca1c
 --- /dev/null
-+++ b/pkgs/development/python-modules/cddb/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/cntk/default.nix
+@@ -0,0 +1,38 @@
 +{ stdenv
 +, buildPythonPackage
 +, pkgs
-+, isPy3k
++, numpy
++, scipy
++, enum34
++, protobuf
++, pip
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  name = "CDDB-1.4";
-+  disabled = isPy3k;
++  inherit (pkgs.cntk) name version src meta;
 +
-+  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ pkgs.darwin.apple_sdk.frameworks.IOKit ];
++  buildInputs = [ pkgs.cntk pkgs.swig pkgs.openmpi ];
++  propagatedBuildInputs = [ numpy scipy enum34 protobuf pip ];
 +
-+  src = pkgs.fetchurl {
-+    url = "http://cddb-py.sourceforge.net/${name}.tar.gz";
-+    sha256 = "098xhd575ibvdx7i3dny3lwi851yxhjg2hn5jbbgrwj833rg5l5w";
-+  };
++  CNTK_LIB_PATH = "${pkgs.cntk}/lib";
++  CNTK_COMPONENT_VERSION = pkgs.cntk.version;
 +
-+  meta = with stdenv.lib; {
-+    homepage = http://cddb-py.sourceforge.net/;
-+    description = "CDDB and FreeDB audio CD track info access";
-+    license = licenses.gpl2Plus;
-+  };
++  postPatch = ''
++    cd bindings/python
++    sed -i 's,"libmpi.so.12","${pkgs.openmpi}/lib/libmpi.so",g' cntk/train/distributed.py
++  '';
 +
++  postInstall = ''
++    rm -rf $out/${python.sitePackages}/cntk/libs
++    ln -s ${pkgs.cntk}/lib $out/${python.sitePackages}/cntk/libs
++    # It's not installed for some reason.
++    cp cntk/cntk_py.py $out/${python.sitePackages}/cntk
++  '';
++
++  # Actual tests are broken.
++  checkPhase = ''
++    cd $NIX_BUILD_TOP
++    ${python.interpreter} -c "import cntk"
++  '';
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5d5e5481694a..57bea81da688 100644
+index 57bea81da688..27815318c962 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1272,24 +1272,7 @@ in {
+@@ -1274,33 +1274,7 @@ in {
  
-   cccolutils = callPackage ../development/python-modules/cccolutils {};
+   CDDB = callPackage ../development/python-modules/cddb { };
  
--  CDDB = buildPythonPackage rec {
--    name = "CDDB-1.4";
+-  cntk = buildPythonPackage rec {
+-    inherit (pkgs.cntk) name version src meta;
 -
--    disabled = !isPy27;
+-    buildInputs = [ pkgs.cntk pkgs.swig pkgs.openmpi ];
+-    propagatedBuildInputs = with self; [ numpy scipy enum34 protobuf pip ];
 -
--    buildInputs = optionals stdenv.isDarwin [ pkgs.darwin.apple_sdk.frameworks.IOKit ];
+-    CNTK_LIB_PATH = "${pkgs.cntk}/lib";
+-    CNTK_COMPONENT_VERSION = pkgs.cntk.version;
 -
--    src = pkgs.fetchurl {
--      url = "http://cddb-py.sourceforge.net/${name}.tar.gz";
--      sha256 = "098xhd575ibvdx7i3dny3lwi851yxhjg2hn5jbbgrwj833rg5l5w";
--    };
+-    postPatch = ''
+-      cd bindings/python
+-      sed -i 's,"libmpi.so.12","${pkgs.openmpi}/lib/libmpi.so",g' cntk/train/distributed.py
+-    '';
 -
--    meta = {
--      homepage = http://cddb-py.sourceforge.net/;
--      description = "CDDB and FreeDB audio CD track info access";
--      license = licenses.gpl2Plus;
--    };
+-    postInstall = ''
+-      rm -rf $out/${python.sitePackages}/cntk/libs
+-      ln -s ${pkgs.cntk}/lib $out/${python.sitePackages}/cntk/libs
+-      # It's not installed for some reason.
+-      cp cntk/cntk_py.py $out/${python.sitePackages}/cntk
+-    '';
+-
+-    # Actual tests are broken.
+-    checkPhase = ''
+-      cd $NIX_BUILD_TOP
+-      ${python.interpreter} -c "import cntk"
+-    '';
 -  };
-+  CDDB = callPackage ../development/python-modules/cddb { };
++  cntk = callPackage ../development/python-modules/cntk { };
  
-   cntk = buildPythonPackage rec {
-     inherit (pkgs.cntk) name version src meta;
+   celery = callPackage ../development/python-modules/celery { };
+ 
