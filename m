@@ -1,99 +1,80 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] pythonPackages.j2cli: refactor move to python-modules
-Date: Mon, 15 Oct 2018 17:14:46 +0000
-Message-ID: <48471.patch.575223813582@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] pythonPackages.jinja2_time: refactor move to python-modules
+Date: Mon, 15 Oct 2018 17:14:47 +0000
+Message-ID: <48471.patch.fc25061f6535@nixpkgs.nixlore.dev>
 In-Reply-To: <48471@nixpkgs.nixlore.dev>
 References: <48471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/5752238135820edd70576dfffec282eaccabc6fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/fc25061f6535f8cf0601b1fefdd615919fa3365e
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/j2cli/default.nix          | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 28 +--------------
- 2 files changed, 35 insertions(+), 27 deletions(-)
- create mode 100644 pkgs/development/python-modules/j2cli/default.nix
+ .../python-modules/jinja2_time/default.nix    | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +------------
+ 2 files changed, 26 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/jinja2_time/default.nix
 
-diff --git a/pkgs/development/python-modules/j2cli/default.nix b/pkgs/development/python-modules/j2cli/default.nix
+diff --git a/pkgs/development/python-modules/jinja2_time/default.nix b/pkgs/development/python-modules/jinja2_time/default.nix
 new file mode 100644
-index 000000000000..d8da0d8f1291
+index 000000000000..69fbffa92b2f
 --- /dev/null
-+++ b/pkgs/development/python-modules/j2cli/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/jinja2_time/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, isPy3k
-+, nose
++, arrow
 +, jinja2
-+, pyyaml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "j2cli";
-+  version = "0.3.1-0";
-+  disabled = isPy3k;
++  version = "0.2.0";
++  pname = "jinja2-time";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0y3w1x9935qzx8w6m2r6g4ghyjmxn33wryiif6xb56q7cj9w1433";
++    sha256 = "0h0dr7cfpjnjj8bgl2vk9063a53649pn37wnlkd8hxjy656slkni";
 +  };
 +
-+  buildInputs = [ nose ];
-+  propagatedBuildInputs = [ jinja2 pyyaml ];
++  propagatedBuildInputs = [ arrow jinja2 ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/kolypto/j2cli;
-+    description = "Jinja2 Command-Line Tool";
-+    license = licenses.bsd3;
-+    longDescription = ''
-+      J2Cli is a command-line tool for templating in shell-scripts,
-+      leveraging the Jinja2 library.
-+    '';
-+    maintainers = with maintainers; [ rushmorem ];
++    homepage = https://github.com/hackebrot/jinja2-time;
++    description = "Jinja2 Extension for Dates and Times";
++    license = licenses.mit;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9a5b151ac228..4ca5b8cd45b2 100644
+index 4ca5b8cd45b2..6df28e5bcf1f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5611,33 +5611,7 @@ in {
- 
-   jellyfish = callPackage ../development/python-modules/jellyfish { };
- 
--  j2cli = buildPythonPackage rec {
--    name = "j2cli-${version}";
--    version = "0.3.1-0";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/j/j2cli/${name}.tar.gz";
--      sha256 = "0y3w1x9935qzx8w6m2r6g4ghyjmxn33wryiif6xb56q7cj9w1433";
--    };
--
--    disabled = !isPy27;
--
--    buildInputs = [ self.nose ];
--
--    propagatedBuildInputs = with self; [ jinja2 pyyaml ];
--
--    meta = {
--      homepage = https://github.com/kolypto/j2cli;
--      description = "Jinja2 Command-Line Tool";
--      license = licenses.bsd3;
--      longDescription = ''
--        J2Cli is a command-line tool for templating in shell-scripts,
--        leveraging the Jinja2 library.
--      '';
--      platforms = platforms.all;
--      maintainers = with maintainers; [ rushmorem ];
--    };
--  };
-+  j2cli = callPackage ../development/python-modules/j2cli { };
+@@ -5615,23 +5615,7 @@ in {
  
    jinja2 = callPackage ../development/python-modules/jinja2 { };
+ 
+-  jinja2_time = buildPythonPackage rec {
+-    version = "0.2.0";
+-    name = "jinja2-time-${version}";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/j/jinja2-time/${name}.tar.gz";
+-      sha256 = "0h0dr7cfpjnjj8bgl2vk9063a53649pn37wnlkd8hxjy656slkni";
+-    };
+-
+-    propagatedBuildInputs = with self; [ arrow jinja2 ];
+-
+-    meta = {
+-      homepage = https://github.com/hackebrot/jinja2-time;
+-      description = "Jinja2 Extension for Dates and Times";
+-      license = licenses.mit;
+-    };
+-  };
++  jinja2_time = callPackage ../development/python-modules/jinja2_time { };
+ 
+   jinja2_pluralize = callPackage ../development/python-modules/jinja2_pluralize { };
  
