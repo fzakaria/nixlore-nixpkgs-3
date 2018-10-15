@@ -1,36 +1,90 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.paho-mqtt: 1.1 -> 1.4.0
-Date: Mon, 15 Oct 2018 17:41:07 +0000
-Message-ID: <48473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.paho-mqtt: 1.1 -> 1.4.0
+Date: Mon, 15 Oct 2018 17:41:08 +0000
+Message-ID: <48473.patch.f0e084938727@nixpkgs.nixlore.dev>
+In-Reply-To: <48473@nixpkgs.nixlore.dev>
+References: <48473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48473/commits/f0e084938727a40a405789d63f6cdc47fb644a30
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updated to the latest stable release.
-
-cc @mogorman
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/paho-mqtt/default.nix      | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +----------
+ 2 files changed, 35 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/paho-mqtt/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48473
-base-commit: 989123fbec2f46d013908e820ba659136cd03116
+diff --git a/pkgs/development/python-modules/paho-mqtt/default.nix b/pkgs/development/python-modules/paho-mqtt/default.nix
+new file mode 100644
+index 000000000000..9bbbe3c76665
+--- /dev/null
++++ b/pkgs/development/python-modules/paho-mqtt/default.nix
+@@ -0,0 +1,34 @@
++{ buildPythonPackage
++, lib
++, isPyPy
++, isPy27
++, fetchFromGitHub
++, pylama
++, pytest
++, pytestrunner
++, mock
++}:
++buildPythonPackage rec {
++  name = "paho-mqtt-${version}";
++  version = "1.4.0";
++
++  disabled = isPyPy;
++
++  # fetch from GitHub so we can run the tests
++  src = fetchFromGitHub {
++    owner = "eclipse";
++    repo = "paho.mqtt.python";
++    rev = "v${version}";
++    sha256 = "1xg9ppz2lqacd9prsrx93q2wfkjjyla03xlfw74aj1alz9ki5hrs";
++  };
++
++  buildInputs = [ pylama ];
++  checkInputs = [ pytest pytestrunner ] ++ lib.optional isPy27 mock;
++
++  meta = with lib; {
++    homepage = "https://eclipse.org/paho/";
++    description = "mqtt library for machine to machine and internet of things";
++    license = licenses.epl10;
++    maintainers = with maintainers; [ mog ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4c66fd52d43b..6ec5ff31362d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8844,24 +8844,7 @@ in {
+ 
+   bottleneck = callPackage ../development/python-modules/bottleneck { };
+ 
+-  paho-mqtt = buildPythonPackage rec {
+-    name = "paho-mqtt-${version}";
+-    version = "1.1";
+-
+-    disabled = isPyPy;
+-
+-    src = pkgs.fetchurl {
+-        url = "mirror://pypi/p/paho-mqtt/${name}.tar.gz";
+-        sha256 = "07i6k9mw66kgbvjgsrcsd2sjji9ckym50dcxnmhjqfkfzsg64yhg";
+-    };
+-
+-    meta = {
+-      homepage = "https://eclipse.org/paho/";
+-      description = "mqtt library for machine to machine and internet of things";
+-      license = licenses.epl10;
+-      maintainers = with maintainers; [ mog ];
+-    };
+-  };
++  paho-mqtt = callPackage ../development/python-modules/paho-mqtt { };
+ 
+   pamqp = buildPythonPackage rec {
+     version = "1.6.1";
