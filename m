@@ -1,103 +1,84 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] pythonPackages.capstone: refactor move to python-modules
-Date: Mon, 15 Oct 2018 17:14:11 +0000
-Message-ID: <48471.patch.98c8c2e7b4b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] pythonPackages.venusian: 1.0 -> 1.1.0
+Date: Mon, 15 Oct 2018 17:14:12 +0000
+Message-ID: <48471.patch.b36012391082@nixpkgs.nixlore.dev>
 In-Reply-To: <48471@nixpkgs.nixlore.dev>
 References: <48471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/98c8c2e7b4b56172afcb3101d2624dc645016b04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/b36012391082485dab288ad4f1d43fc9482993fe
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Added tests and refactored moved to python-modules
 ---
- .../python-modules/capstone/default.nix       | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 28 +-------------
- 2 files changed, 39 insertions(+), 27 deletions(-)
- create mode 100644 pkgs/development/python-modules/capstone/default.nix
+ .../python-modules/venusian/default.nix       | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +-----------
+ 2 files changed, 29 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/venusian/default.nix
 
-diff --git a/pkgs/development/python-modules/capstone/default.nix b/pkgs/development/python-modules/capstone/default.nix
+diff --git a/pkgs/development/python-modules/venusian/default.nix b/pkgs/development/python-modules/venusian/default.nix
 new file mode 100644
-index 000000000000..91e00ed7e43c
+index 000000000000..14d678be892d
 --- /dev/null
-+++ b/pkgs/development/python-modules/capstone/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/venusian/default.nix
+@@ -0,0 +1,28 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, fetchpatch
++, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "capstone";
-+  version = "3.0.4";
++  pname = "venusian";
++  version = "1.1.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "945d3b8c3646a1c3914824c416439e2cf2df8969dd722c8979cdcc23b40ad225";
++    sha256 = "9902e492c71a89a241a18b2f9950bea7e41d025cc8f3af1ea8d8201346f8577d";
 +  };
 +
-+  patches = [
-+    (fetchpatch {
-+      stripLen = 2;
-+      url = "https://patch-diff.githubusercontent.com/raw/aquynh/capstone/pull/783/commits/23fe9f36622573c747e2bab6119ff245437bf276.patch";
-+      sha256 = "0yizqrdlxqxn16873593kdx2vrr7gvvilhgcf9xy6hr0603d3m5r";
-+    })
-+  ];
++  checkInputs = [ pytest ];
 +
-+  postPatch = ''
-+    patchShebangs src/make.sh
-+  '';
-+
-+  preCheck = ''
-+    mv src/libcapstone.so capstone
++  checkPhase = ''
++    pytest
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = "http://www.capstone-engine.org/";
-+    license = licenses.bsdOriginal;
-+    description = "Capstone disassembly engine";
-+    maintainers = with maintainers; [ bennofs ];
++    description = "A library for deferring decorator actions";
++    homepage = http://pylonsproject.org/;
++    license = licenses.bsd0;
++    maintainers = with maintainers; [ garbas domenkozar ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0c894af384d1..3f54712ddc98 100644
+index 3f54712ddc98..8bb4ef2f76c3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1070,33 +1070,7 @@ in {
-     numpy = self.numpy;
-   };
+@@ -4255,23 +4255,7 @@ in {
  
--  capstone = buildPythonPackage rec {
--    name = "capstone-3.0.4";
+   vcrpy = callPackage ../development/python-modules/vcrpy { };
+ 
+-  venusian = buildPythonPackage rec {
+-    name = "venusian-1.0";
+-
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/c/capstone/${name}.tar.gz";
--      sha256 = "945d3b8c3646a1c3914824c416439e2cf2df8969dd722c8979cdcc23b40ad225";
+-      url = "mirror://pypi/v/venusian/${name}.tar.gz";
+-      sha256 = "1720cff2ca9c369c840c1d685a7c7a21da1afa687bfe62edd93cae4bf429ca5a";
 -    };
--    patches = [
--      (pkgs.fetchpatch {
--        stripLen = 2;
--        url = "https://patch-diff.githubusercontent.com/raw/aquynh/capstone/pull/783/commits/23fe9f36622573c747e2bab6119ff245437bf276.patch";
--        sha256 = "0yizqrdlxqxn16873593kdx2vrr7gvvilhgcf9xy6hr0603d3m5r";
--      })
--    ];
--    postPatch = ''
--      patchShebangs src/make.sh
--    '';
--    propagatedBuildInputs = [ ];
--    preCheck = ''
--      mv src/libcapstone.so capstone
--    '';
--    meta = with pkgs.stdenv.lib; {
--      homepage = "http://www.capstone-engine.org/";
--      license = licenses.bsdOriginal;
--      description = "Capstone disassembly engine";
--      maintainers = with maintainers; [ bennofs ];
+-
+-    # TODO: https://github.com/Pylons/venusian/issues/23
+-    doCheck = false;
+-
+-    meta = {
+-      maintainers = with maintainers; [ garbas domenkozar ];
+-      platforms = platforms.all;
 -    };
 -  };
-+  capstone = callPackage ../development/python-modules/capstone { };
+-
++  venusian = callPackage ../development/python-modules/venusian { };
  
-   cement = callPackage ../development/python-modules/cement {};
- 
+   chameleon = buildPythonPackage rec {
+     name = "Chameleon-2.25";
