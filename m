@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [18.09] fix dwarf fortress package
-Date: Mon, 15 Oct 2018 15:50:07 +0000
-Message-ID: <48469.c429908996@nixpkgs.nixlore.dev>
-In-Reply-To: <48469@nixpkgs.nixlore.dev>
-References: <48469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [WIP] Port switch-to-configuration script to Python
+Date: Mon, 15 Oct 2018 15:56:11 +0000
+Message-ID: <48378.rc225221296@nixpkgs.nixlore.dev>
+In-Reply-To: <48378.rc225002590@nixpkgs.nixlore.dev>
+References: <48378@nixpkgs.nixlore.dev> <48378.rc225002590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48469#issuecomment-429908996
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#discussion_r225221296
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48469&attempt_id=a1a84ece-9d9d-432a-bc9f-f75fc62c8485)
+> diff --git a/nixos/modules/system/activation/switch-to-configuration.py b/nixos/modules/system/activation/switch-to-configuration.py
+> @@ -0,0 +1,611 @@
+> [...]
+> +            units = read_if_exists(fname, "").split('\n')
+> +            return { UnitName(unit) for unit in units }
+> +
+> +        self.to_stop = set()
+> +        self.to_skip = set()
+> +        self.to_start = read_unit_list(start_list_file)
+> +        self.to_restart = read_unit_list(restart_list_file)
+> +        self.to_reload = read_unit_list(reload_list_file)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: dwarf-fortress
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Quite right. Looks like I missed a type annotation as well.
