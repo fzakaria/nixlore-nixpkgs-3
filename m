@@ -1,15 +1,15 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.5.1 -> 1.5.2
-Date: Mon, 15 Oct 2018 19:53:15 +0000
-Message-ID: <48128.c429990303@nixpkgs.nixlore.dev>
-In-Reply-To: <48128@nixpkgs.nixlore.dev>
-References: <48128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] szip: fix url (previous ftp is now private)
+Date: Mon, 15 Oct 2018 19:56:44 +0000
+Message-ID: <48467.c429991307@nixpkgs.nixlore.dev>
+In-Reply-To: <48467@nixpkgs.nixlore.dev>
+References: <48467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48128#issuecomment-429990303
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48467#issuecomment-429991307
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! :smiley:
+Maybe the have re-compressed the archive?
