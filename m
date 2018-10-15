@@ -1,15 +1,31 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lammps: update, hoomd-blue, dl_poly: init
-Date: Mon, 15 Oct 2018 19:29:43 +0000
-Message-ID: <46667.c429983329@nixpkgs.nixlore.dev>
+Date: Mon, 15 Oct 2018 19:30:00 +0000
+Message-ID: <46667.c429983423@nixpkgs.nixlore.dev>
 In-Reply-To: <46667@nixpkgs.nixlore.dev>
 References: <46667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46667#issuecomment-429983329
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46667#issuecomment-429983423
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python36Packages.hoomd-blue
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46667&attempt_id=2d0f788f-f65a-4e60-98c5-5c1a70d1d1b8)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: python36Packages.hoomd-blue
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
