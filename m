@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.shell-conduit: fix build
-Date: Mon, 15 Oct 2018 06:22:12 +0000
-Message-ID: <48437.c429722093@nixpkgs.nixlore.dev>
-In-Reply-To: <48437@nixpkgs.nixlore.dev>
-References: <48437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: 0.24.4 -> 0.25.0
+Date: Mon, 15 Oct 2018 06:27:15 +0000
+Message-ID: <48449.c429723063@nixpkgs.nixlore.dev>
+In-Reply-To: <48449@nixpkgs.nixlore.dev>
+References: <48449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48437#issuecomment-429722093
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48449#issuecomment-429723063
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you do a cherry-pick as described [in the manual](https://nixos.org/nixpkgs/manual/#submitting-changes-stable-release-branches)? (cherry-pick from 096be6d9418e6ead24db1a56738d8a3086c298c5)
+Darwin failure is a regression (current version builds), please have a look.
