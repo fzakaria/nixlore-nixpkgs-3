@@ -1,75 +1,95 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] pythonPackages.imagesize: refactor move to python-modules
-Date: Mon, 15 Oct 2018 17:15:15 +0000
-Message-ID: <48471.patch.e51ba470e926@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] pythonPackages.imread: refactor move to python-modules
+Date: Mon, 15 Oct 2018 17:15:16 +0000
+Message-ID: <48471.patch.2ab778df60eb@nixpkgs.nixlore.dev>
 In-Reply-To: <48471@nixpkgs.nixlore.dev>
 References: <48471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/e51ba470e926272cb6a67a13ca035315afd3d219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/2ab778df60ebe8cfb8ba1cc717262cd20379ebb7
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/imagesize/default.nix      | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +--------------
- 2 files changed, 22 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/imagesize/default.nix
+ .../python-modules/imread/default.nix         | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 28 +----------------
+ 2 files changed, 31 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/development/python-modules/imread/default.nix
 
-diff --git a/pkgs/development/python-modules/imagesize/default.nix b/pkgs/development/python-modules/imagesize/default.nix
+diff --git a/pkgs/development/python-modules/imread/default.nix b/pkgs/development/python-modules/imread/default.nix
 new file mode 100644
-index 000000000000..32a8310334ae
+index 000000000000..9a67568d9e52
 --- /dev/null
-+++ b/pkgs/development/python-modules/imagesize/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/development/python-modules/imread/default.nix
+@@ -0,0 +1,30 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
++, fetchurl
++, nose
++, pkgs
++, numpy
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "imagesize";
-+  version = "0.7.0";
++  pname = "python-imread";
++  version = "0.6";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0msgz4ncp2nb5nbsxnf8kvxsl6nhwvc3b46ik097fvznl3y10gdv";
++  src = pkgs.fetchurl {
++    url = "https://github.com/luispedro/imread/archive/release-${version}.tar.gz";
++    sha256 = "0i14bc67200zhzxc41g5dfp2m0pr1zaa2gv59p2va1xw0ji2dc0f";
 +  };
 +
++  nativeBuildInputs = [ pkgs.pkgconfig ];
++  buildInputs = [ nose pkgs.libjpeg pkgs.libpng pkgs.libtiff pkgs.libwebp ];
++  propagatedBuildInputs = [ numpy ];
++
 +  meta = with stdenv.lib; {
-+    description = "Getting image size from png/jpeg/jpeg2000/gif file";
-+    homepage = https://github.com/shibukawa/imagesize_py;
-+    license = with licenses; [ mit ];
++    description = "Python package to load images as numpy arrays";
++    homepage = https://imread.readthedocs.io/en/latest/;
++    maintainers = with maintainers; [ luispedro ];
++    license = licenses.mit;
++    platforms = platforms.linux;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7e443419c410..1d7fcc8c62a6 100644
+index 1d7fcc8c62a6..f20e1bbeecaa 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1884,22 +1884,7 @@ in {
+@@ -1892,33 +1892,7 @@ in {
  
-   ijson = callPackage ../development/python-modules/ijson {};
+   immutables = callPackage ../development/python-modules/immutables {};
  
--  imagesize = buildPythonPackage rec {
--    name = "imagesize-${version}";
--    version = "0.7.0";
+-  imread = buildPythonPackage rec {
+-    name = "python-imread-${version}";
+-    version = "0.6";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/i/imagesize/${name}.tar.gz";
--      sha256 = "0msgz4ncp2nb5nbsxnf8kvxsl6nhwvc3b46ik097fvznl3y10gdv";
+-      url = "https://github.com/luispedro/imread/archive/release-${version}.tar.gz";
+-      sha256 = "0i14bc67200zhzxc41g5dfp2m0pr1zaa2gv59p2va1xw0ji2dc0f";
 -    };
 -
--    meta = {
--      description = "Getting image size from png/jpeg/jpeg2000/gif file";
--      homepage = https://github.com/shibukawa/imagesize_py;
--      license = with licenses; [ mit ];
--    };
+-    nativeBuildInputs = [ pkgs.pkgconfig ];
+-    buildInputs = with self; [
+-      nose
+-      pkgs.libjpeg
+-      pkgs.libpng
+-      pkgs.libtiff
+-      pkgs.libwebp
+-    ];
+-    propagatedBuildInputs = with self; [ numpy ];
 -
+-    meta = with stdenv.lib; {
+-      description = "Python package to load images as numpy arrays";
+-      homepage = https://imread.readthedocs.io/en/latest/;
+-      maintainers = with maintainers; [ luispedro ];
+-      license = licenses.mit;
+-      platforms = platforms.linux;
+-    };
 -  };
-+  imagesize = callPackage ../development/python-modules/imagesize { };
++  imread = callPackage ../development/python-modules/imread { };
  
-   image-match = callPackage ../development/python-modules/image-match { };
+   imaplib2 = callPackage ../development/python-modules/imaplib2 { };
  
