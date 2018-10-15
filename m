@@ -1,24 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.BoltzTraP2: init at 18.9.1
-Date: Mon, 15 Oct 2018 19:14:07 +0000
-Message-ID: <48182.c429978710@nixpkgs.nixlore.dev>
-In-Reply-To: <48182@nixpkgs.nixlore.dev>
-References: <48182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin-metacity: init at 3.22.22
+Date: Mon, 15 Oct 2018 19:14:24 +0000
+Message-ID: <48481.c429978802@nixpkgs.nixlore.dev>
+In-Reply-To: <48481@nixpkgs.nixlore.dev>
+References: <48481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48182#issuecomment-429978710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48481#issuecomment-429978802
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48182&attempt_id=fa1140c9-2521-4e26-93cf-2a1d2078c1bd)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48481&attempt_id=6a914675-3ae7-47d6-8b93-7305dc0d594d)
 
-The following builds were skipped because they don't evaluate on x86_64-linux: python2Packages.atomman
+The following builds were skipped because they don't evaluate on x86_64-darwin: deepin.deepin-metacity
 
 Partial log (click to expand)
 ```
-Cannot nix-instantiate `python2Packages.atomman' because:
-error: attribute 'atomman' in selection path 'python2Packages.atomman' not found
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
 
 ```
