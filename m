@@ -1,27 +1,31 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fmt: init at 5.2.1
-Date: Mon, 15 Oct 2018 07:05:59 +0000
-Message-ID: <48428.rc225056335@nixpkgs.nixlore.dev>
-In-Reply-To: <48428.patch.2f6097b783f2@nixpkgs.nixlore.dev>
-References: <48428@nixpkgs.nixlore.dev> <48428.patch.2f6097b783f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: Fix daemon config not being found
+Date: Mon, 15 Oct 2018 07:06:01 +0000
+Message-ID: <48427.c429731382@nixpkgs.nixlore.dev>
+In-Reply-To: <48427@nixpkgs.nixlore.dev>
+References: <48427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48428#discussion_r225056335
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48427#issuecomment-429731382
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/fmt/default.nix b/pkgs/development/libraries/fmt/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +let
-> +  version = "5.2.1";
-> +in
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "fmt-${version}";
-> +  src = fetchurl {
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48427&attempt_id=ee6556c7-ecfc-47c2-beb3-d27eb7ed3d62)
 
-We prefer to use fetchFromGithub (it only downloads a tar file)
+The following builds were skipped because they don't evaluate on x86_64-darwin: fwupd
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
