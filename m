@@ -1,19 +1,23 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Dwarf Fortress refactors
-Date: Mon, 15 Oct 2018 20:00:56 +0000
-Message-ID: <43085.rc225297396@nixpkgs.nixlore.dev>
-In-Reply-To: <43085.rc225281109@nixpkgs.nixlore.dev>
-References: <43085@nixpkgs.nixlore.dev> <43085.rc225281109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gsignond: init at 1.0.7
+Date: Mon, 15 Oct 2018 20:06:20 +0000
+Message-ID: <43133.c429994163@nixpkgs.nixlore.dev>
+In-Reply-To: <43133@nixpkgs.nixlore.dev>
+References: <43133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43085#discussion_r225297396
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#issuecomment-429994163
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/dwarf-fortress/game.json b/pkgs/games/dwarf-fortress/game.json
-> @@ -0,0 +1,86 @@
-> +{
+> I can't reproduce it but I'll apply your suggestion so you can test.
 
-We can probably delete some... Last 1-2 are usually compatible with all of the tools. Sometimes people play on older ones because new versions break save files.
+Weird, I can reproduce it every time with `-j8 -l8`. Here is the fix: https://gitlab.com/accounts-sso/libsignon-glib/merge_requests/20
+
+> > Also do we need libgsignon-glib when elementary is abandoning it?
+> 
+> Yes. the gsignond plugins need it for now at least.
+
+Which ones? I do not see it used in nixpkgs.
