@@ -1,27 +1,21 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] Port switch-to-configuration script to Python
-Date: Mon, 15 Oct 2018 15:39:00 +0000
-Message-ID: <48378.rc225214888@nixpkgs.nixlore.dev>
-In-Reply-To: <48378.rc225002213@nixpkgs.nixlore.dev>
-References: <48378@nixpkgs.nixlore.dev> <48378.rc225002213@nixpkgs.nixlore.dev>
+Subject: Re: dockerTools.buildLayeredImage creates skewed sized layers
+Date: Mon, 15 Oct 2018 15:40:28 +0000
+Message-ID: <48462.c429905567@nixpkgs.nixlore.dev>
+In-Reply-To: <48462@nixpkgs.nixlore.dev>
+References: <48462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#discussion_r225214888
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48462#issuecomment-429905567
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/switch-to-configuration.py b/nixos/modules/system/activation/switch-to-configuration.py
-> @@ -0,0 +1,611 @@
-> [...]
-> +            incompatible with the current configuration.  The new configuration
-> +            won\'t take effect until you reboot the system.
-> +        """)
-> +        sys.exit(100)
-> +
-> +    # Ignore SIGHUP so that we're not killed if we're running on (say)
-> +    # virtual console 1 and we restart the "tty1" unit.
-> +    signal.signal(signal.SIGPIPE, signal.SIG_IGN)
+Not sure if I am pushing it if I also ask this question here: 
 
-That is a good question; unfortunately this inconsistency was also present in the Perl implementation. I suspect we would want SIGHUP here.
+When trying to build nixops inside a docker container (`nix build -f release.nix build.x86_64-linux`): 
+
+```
+warning: the group 'nixbld' specified in 'build-users-group' does not exist
+```
