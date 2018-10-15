@@ -1,114 +1,108 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] pythonPackages.eyeD3: refactor move to python-modules
-Date: Mon, 15 Oct 2018 17:14:31 +0000
-Message-ID: <48471.patch.80f7662c2276@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] pythonPackages.execnet: refactor move to python-modules
+Date: Mon, 15 Oct 2018 17:14:32 +0000
+Message-ID: <48471.patch.09f233a1f127@nixpkgs.nixlore.dev>
 In-Reply-To: <48471@nixpkgs.nixlore.dev>
 References: <48471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/80f7662c2276afc53e760fff31d0c7cc2ef241f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/09f233a1f12771da9ec662a60d6c208199d2dd0d
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/eyed3/default.nix          | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 35 +---------------
- 2 files changed, 43 insertions(+), 34 deletions(-)
- create mode 100644 pkgs/development/python-modules/eyed3/default.nix
+ .../python-modules/execnet/default.nix        | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 29 +------------
+ 2 files changed, 43 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/development/python-modules/execnet/default.nix
 
-diff --git a/pkgs/development/python-modules/eyed3/default.nix b/pkgs/development/python-modules/eyed3/default.nix
+diff --git a/pkgs/development/python-modules/execnet/default.nix b/pkgs/development/python-modules/execnet/default.nix
 new file mode 100644
-index 000000000000..e42d7956dd56
+index 000000000000..8c2ff6d82f41
 --- /dev/null
-+++ b/pkgs/development/python-modules/eyed3/default.nix
++++ b/pkgs/development/python-modules/execnet/default.nix
 @@ -0,0 +1,42 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchurl
-+, paver
-+, python
-+, isPyPy
++, fetchPypi
++, pytest
++, setuptools_scm
++, apipkg
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.7.8";
-+  pname    = "eyeD3";
-+  disabled = isPyPy;
++  pname = "execnet";
++  version = "1.4.1";
 +
-+  src = fetchurl {
-+    url = "http://eyed3.nicfit.net/releases/${pname}-${version}.tar.gz";
-+    sha256 = "1nv7nhfn1d0qm7rgkzksbccgqisng8klf97np0nwaqwd5dbmdf86";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1rpk1vyclhg911p3hql0m0nrpq7q7mysxnaaw6vs29cpa6kx8vgn";
 +  };
 +
-+  buildInputs = [ paver ];
++  buildInputs = [ pytest setuptools_scm ];
++  propagatedBuildInputs = [ apipkg ];
 +
-+  postInstall = ''
-+    for prog in "$out/bin/"*; do
-+      wrapProgram "$prog" --prefix PYTHONPATH : "$PYTHONPATH" \
-+                          --prefix PATH : ${python}/bin
-+    done
++  # remove vbox tests
++  postPatch = ''
++    rm -v testing/test_termination.py
++    rm -v testing/test_channel.py
++    rm -v testing/test_xspec.py
++    rm -v testing/test_gateway.py
 +  '';
 +
++  checkPhase = ''
++    py.test testing
++  '';
++
++  __darwinAllowLocalNetworking = true;
++
 +  meta = with stdenv.lib; {
-+    description = "A Python module and command line program for processing ID3 tags";
-+    homepage    = http://eyed3.nicfit.net/;
-+    license     = licenses.gpl2;
-+    maintainers = with maintainers; [ lovek323 ];
-+    platforms   = platforms.unix;
-+    longDescription = ''
-+      eyeD3 is a Python module and command line program for processing ID3
-+      tags. Information about mp3 files (i.e bit rate, sample frequency, play
-+      time, etc.) is also provided. The formats supported are ID3 v1.0/v1.1
-+      and v2.3/v2.4.
-+    '';
++    description = "Rapid multi-Python deployment";
++    license = licenses.gpl2;
++    homepage = "http://codespeak.net/execnet";
++    maintainers = with maintainers; [ nand0p ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b9bc8db9b8ec..345dfa6892ff 100644
+index 345dfa6892ff..208a2e4cc0f8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1740,40 +1740,7 @@ in {
+@@ -1742,34 +1742,7 @@ in {
  
-   events = callPackage ../development/python-modules/events { };
+   eyeD3 = callPackage ../development/python-modules/eyed3 { };
  
--  eyeD3 = buildPythonPackage rec {
--    version = "0.7.8";
--    name    = "eyeD3-${version}";
--    disabled = isPyPy;
--
+-  execnet = buildPythonPackage rec {
+-    name = "${pname}-${version}";
+-    pname = "execnet";
+-    version = "1.4.1";
 -    src = pkgs.fetchurl {
--      url = "http://eyed3.nicfit.net/releases/${name}.tar.gz";
--      sha256 = "1nv7nhfn1d0qm7rgkzksbccgqisng8klf97np0nwaqwd5dbmdf86";
+-      url = "mirror://pypi/e/${pname}/${name}.tar.gz";
+-      sha256 = "1rpk1vyclhg911p3hql0m0nrpq7q7mysxnaaw6vs29cpa6kx8vgn";
 -    };
--
--    buildInputs = with self; [ paver ];
--
--    postInstall = ''
--      for prog in "$out/bin/"*; do
--        wrapProgram "$prog" --prefix PYTHONPATH : "$PYTHONPATH" \
--                            --prefix PATH : ${python}/bin
--      done
+-    buildInputs = with self; [ pytest setuptools_scm ];
+-    propagatedBuildInputs = with self; [ apipkg ];
+-    # remove vbox tests
+-    postPatch = ''
+-      rm -v testing/test_termination.py
+-      rm -v testing/test_channel.py
+-      rm -v testing/test_xspec.py
+-      rm -v testing/test_gateway.py
 -    '';
--
+-    checkPhase = ''
+-      py.test testing
+-    '';
+-    __darwinAllowLocalNetworking = true;
 -    meta = {
--      description = "A Python module and command line program for processing ID3 tags";
--      homepage    = http://eyed3.nicfit.net/;
--      license     = licenses.gpl2;
--      maintainers = with maintainers; [ lovek323 ];
--      platforms   = platforms.unix;
--
--      longDescription = ''
--        eyeD3 is a Python module and command line program for processing ID3
--        tags. Information about mp3 files (i.e bit rate, sample frequency, play
--        time, etc.) is also provided. The formats supported are ID3 v1.0/v1.1
--        and v2.3/v2.4.
--      '';
+-      description = "Rapid multi-Python deployment";
+-      license = licenses.gpl2;
+-      homepage = "http://codespeak.net/execnet";
+-      maintainers = with maintainers; [ nand0p ];
 -    };
 -  };
-+  eyeD3 = callPackage ../development/python-modules/eyed3 { };
++  execnet = callPackage ../development/python-modules/execnet { };
  
-   execnet = buildPythonPackage rec {
-     name = "${pname}-${version}";
+   ezdxf = callPackage ../development/python-modules/ezdxf {};
+ 
