@@ -1,82 +1,106 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] pythonPackages.cornice: 1.2.1 -> 3.4.1
-Date: Mon, 15 Oct 2018 17:14:13 +0000
-Message-ID: <48471.patch.39a663a2c102@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] pythonPackages.bsddb3: 6.1.1 -> 6.2.6
+Date: Mon, 15 Oct 2018 17:14:14 +0000
+Message-ID: <48471.patch.551e242387db@nixpkgs.nixlore.dev>
 In-Reply-To: <48471@nixpkgs.nixlore.dev>
 References: <48471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/39a663a2c10210df10bd67a1e2fdc9a7e91125b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/551e242387db55520bf2d60031d4cbd2724d522f
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+refactor move to python-modules.
 ---
- .../python-modules/cornice/default.nix        | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 14 +--------
- 2 files changed, 32 insertions(+), 13 deletions(-)
- create mode 100644 pkgs/development/python-modules/cornice/default.nix
+ .../python-modules/bsddb3/default.nix         | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 30 +--------------
+ 2 files changed, 39 insertions(+), 29 deletions(-)
+ create mode 100644 pkgs/development/python-modules/bsddb3/default.nix
 
-diff --git a/pkgs/development/python-modules/cornice/default.nix b/pkgs/development/python-modules/cornice/default.nix
+diff --git a/pkgs/development/python-modules/bsddb3/default.nix b/pkgs/development/python-modules/bsddb3/default.nix
 new file mode 100644
-index 000000000000..dc7c9c334d3c
+index 000000000000..971aac70ad8e
 --- /dev/null
-+++ b/pkgs/development/python-modules/cornice/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/bsddb3/default.nix
+@@ -0,0 +1,38 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pyramid
-+, simplejson
-+, six
-+, venusian
++, pkgs
++, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "cornice";
-+  version = "3.4.1";
++  pname = "bsddb3";
++  version = "6.2.6";
++  disabled = isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "a7f8db903ba06c2584c7db4474459de3565d90b5e4ae4b97c687840e11d5b7fd";
++    sha256 = "42d621f4037425afcb16b67d5600c4556271a071a9a7f7f2c2b1ba65bc582d05";
 +  };
 +
-+  propagatedBuildInputs = [ pyramid simplejson six venusian ];
++  buildInputs = [ pkgs.db ];
 +
-+  # tests not packaged with pypi release
-+  doCheck = false;
++  # Judging from SyntaxError in test
++  doCheck = false; # test suite breaks python3 compatibility
++
++  # Path to database need to be set.
++  # Somehow the setup.py flag is not propagated.
++  #setupPyBuildFlags = [ "--berkeley-db=${pkgs.db}" ];
++  # We can also use a variable
++  preConfigure = ''
++    export BERKELEYDB_DIR=${pkgs.db.dev};
++  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/mozilla-services/cornice;
-+    description = "Build Web Services with Pyramid";
-+    license = licenses.mpl20;
++    description = "Python bindings for Oracle Berkeley DB";
++    homepage = https://www.jcea.es/programacion/pybsddb.htm;
++    license = with licenses; [ agpl3 ]; # License changed from bsd3 to agpl3 since 6.x
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8bb4ef2f76c3..7ef02f63bcb9 100644
+index 7ef02f63bcb9..a65583a413b8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1098,19 +1098,7 @@ in {
+@@ -1182,35 +1182,7 @@ in {
  
-   constantly = callPackage ../development/python-modules/constantly { };
+   bpython = callPackage ../development/python-modules/bpython {};
  
--  cornice = buildPythonPackage rec {
--    name = "cornice-${version}";
--    version = "1.2.1";
--    src = pkgs.fetchgit {
--      url = https://github.com/mozilla-services/cornice.git;
--      rev = "refs/tags/${version}";
--      sha256 = "0688vrkl324jmpi8jkjh1s8nsyjinw149g3x8qlis8vz6j6a01wv";
+-  bsddb3 = buildPythonPackage rec {
+-    name = "bsddb3-${version}";
+-    version = "6.1.1";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/b/bsddb3/${name}.tar.gz";
+-      sha256 = "6f21b0252125c07798d784c164ef135ad153d226c01b290258ee1c5b9e7c4dd3";
 -    };
 -
--    propagatedBuildInputs = with self; [ pyramid simplejson ];
+-    buildInputs = [ pkgs.db ];
 -
--    doCheck = false; # lazy packager
+-    # Judging from SyntaxError in test
+-#    disabled = isPy3k;
+-    doCheck = false; # test suite breaks python3 compatibility
+-
+-    # Path to database need to be set.
+-    # Somehow the setup.py flag is not propagated.
+-    #setupPyBuildFlags = [ "--berkeley-db=${pkgs.db}" ];
+-    # We can also use a variable
+-    preConfigure = ''
+-      export BERKELEYDB_DIR=${pkgs.db.dev};
+-    '';
+-
+-    meta = {
+-      description = "Python bindings for Oracle Berkeley DB";
+-      homepage = https://www.jcea.es/programacion/pybsddb.htm;
+-      license = with licenses; [ agpl3 ]; # License changed from bsd3 to agpl3 since 6.x
+-    };
 -  };
-+  cornice = callPackage ../development/python-modules/cornice { };
++  bsddb3 = callPackage ../development/python-modules/bsddb3 { };
  
-   cram = callPackage ../development/python-modules/cram { };
+   bkcharts = callPackage ../development/python-modules/bkcharts { };
  
