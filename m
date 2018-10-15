@@ -1,34 +1,29 @@
-From: "ilikeavocadoes" <ilikeavocadoes@users.noreply.github.com>
+From: "Lassi Haasio" <iloveavocadoes@hush.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Azure functions core tools
-Date: Mon, 15 Oct 2018 09:02:20 +0000
-Message-ID: <48453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages: add azure-functions-core-tools
+Date: Mon, 15 Oct 2018 09:02:21 +0000
+Message-ID: <48453.patch.9ba8cdb7806e@nixpkgs.nixlore.dev>
+In-Reply-To: <48453@nixpkgs.nixlore.dev>
+References: <48453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48453/commits/9ba8cdb7806ed88c8b5fef39af7820505a85ece8
 X-GitHub-Login: ilikeavocadoes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add Azure functions core tools to set up local Azure functions development environment using Nix.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../node-packages/node-packages-v10.nix       |   99 +-
+ .../node-packages/node-packages-v6.nix        |   99 +-
+ .../node-packages/node-packages-v8.json       |    1 +
+ .../node-packages/node-packages-v8.nix        | 4059 +++++++++--------
+ 4 files changed, 2236 insertions(+), 2022 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48453
-base-commit: 4056c436c983763ed848d0e35ffafc7509d07b73
+[nixlore: this patch is 377656 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/node-packages/node-packages-v10.nix b/pkgs/development/node-packages/node-packages-v10.nix
+diff --git a/pkgs/development/node-packages/node-packages-v6.nix b/pkgs/development/node-packages/node-packages-v6.nix
+diff --git a/pkgs/development/node-packages/node-packages-v8.json b/pkgs/development/node-packages/node-packages-v8.json
+diff --git a/pkgs/development/node-packages/node-packages-v8.nix b/pkgs/development/node-packages/node-packages-v8.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/9ba8cdb7806ed88c8b5fef39af7820505a85ece8.patch
