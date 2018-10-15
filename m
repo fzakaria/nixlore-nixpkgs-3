@@ -1,19 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gsignond: init at 1.0.7
-Date: Mon, 15 Oct 2018 04:30:51 +0000
-Message-ID: <43133.c429705412@nixpkgs.nixlore.dev>
-In-Reply-To: <43133@nixpkgs.nixlore.dev>
-References: <43133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dwarf-fortress: Refactor, round 2: let the user pick which version of the lazy pack to install
+Date: Mon, 15 Oct 2018 16:50:11 +0000
+Message-ID: <43470.rc225239411@nixpkgs.nixlore.dev>
+In-Reply-To: <43470.patch.213b5457fc0a@nixpkgs.nixlore.dev>
+References: <43470@nixpkgs.nixlore.dev> <43470.patch.213b5457fc0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#issuecomment-429705412
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43470#discussion_r225239411
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also `libsignon-glib` no longer depends on `signond` at build time. I think they just use the D-Bus interface.
+> diff --git a/pkgs/games/dwarf-fortress/themes/default.nix b/pkgs/games/dwarf-fortress/themes/default.nix
+> @@ -1,4 +1,4 @@
+> -{lib, fetchFromGitHub}:
+> +{lib, fetchFromGitHub, ...}:
 
-I am not really sure what elementary wants signond for, now that the library is decoupled.
-
-Also do we need `libgsignon-glib` when elementary is abandoning it?
+Why the `...`
