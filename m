@@ -1,18 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RDY] apvlv: add .desktop file
-Date: Mon, 15 Oct 2018 09:03:38 +0000
-Message-ID: <48095.c429764795@nixpkgs.nixlore.dev>
-In-Reply-To: <48095@nixpkgs.nixlore.dev>
-References: <48095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] helix-cli: init at 2018.1.1705517
+Date: Mon, 15 Oct 2018 09:07:35 +0000
+Message-ID: <48091.rc225089570@nixpkgs.nixlore.dev>
+In-Reply-To: <48091.rc224951820@nixpkgs.nixlore.dev>
+References: <48091@nixpkgs.nixlore.dev> <48091.rc224951820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48095#issuecomment-429764795
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48091#discussion_r225089570
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's [RDY]?
+> diff --git a/pkgs/applications/version-management/helix-cli/default.nix b/pkgs/applications/version-management/helix-cli/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  buildCommand = ''
+> +    mkdir -p $out/bin/
+> +    cp $src $out/bin/p4
+> +    chmod +x $out/bin/p4
+> +
+> +    chmod +w $out/bin/p4
+> +
+> +    patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
 
-It's a convention used by some projects, for instance neovim has a bot that classifes PRs based on this targ https://github.com/neovim/neovim/pulls . RDY => ready, RFC\> request for comment, WIP=work in progress.
-I believe nixpkgs could use this convention to help with PR triage.
+@nathyong Have you tried actually building this? patchelf doesn't have a `--interpreter` option, you probably meant `--set-interpreter`?
