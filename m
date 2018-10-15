@@ -1,32 +1,54 @@
 From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] package-notes: line wrap by auto-cleanup
-Date: Mon, 15 Oct 2018 13:55:24 +0000
-Message-ID: <48463.patch.02e8e56500b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos manual: automatic reflow
+Date: Mon, 15 Oct 2018 13:55:25 +0000
+Message-ID: <48463.patch.861b70f4839b@nixpkgs.nixlore.dev>
 In-Reply-To: <48463@nixpkgs.nixlore.dev>
 References: <48463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48463/commits/02e8e56500b95159f892804a81178b636a8534f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48463/commits/861b70f4839be610f16fbfdf58a9670a3f8f3296
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/package-notes.xml | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../manual/administration/container-networking.xml   |  1 +
+ nixos/doc/manual/release-notes/rl-1903.xml           | 12 ++++++------
+ 2 files changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/doc/package-notes.xml b/doc/package-notes.xml
-index 0543e06a05d4..dad28d3ec8b2 100644
---- a/doc/package-notes.xml
-+++ b/doc/package-notes.xml
-@@ -413,7 +413,8 @@ packageOverrides = pkgs: {
-     in your <filename>/etc/nixos/configuration.nix</filename>. You'll also need
- <programlisting>hardware.pulseaudio.support32Bit = true;</programlisting>
-     if you are using PulseAudio - this will enable 32bit ALSA apps integration.
--    To use the Steam controller or other Steam supported controllers such as the DualShock 4 or Nintendo Switch Pro, you need to add
-+    To use the Steam controller or other Steam supported controllers such as
-+    the DualShock 4 or Nintendo Switch Pro, you need to add
- <programlisting>hardware.steam-hardware.enable = true;</programlisting>
-     to your configuration.
-    </para>
+diff --git a/nixos/doc/manual/administration/container-networking.xml b/nixos/doc/manual/administration/container-networking.xml
+index 8aca329c8f1f..2ee8bfdd50f1 100644
+--- a/nixos/doc/manual/administration/container-networking.xml
++++ b/nixos/doc/manual/administration/container-networking.xml
+@@ -52,6 +52,7 @@ $ ping -c1 10.233.4.2
+ networking.networkmanager.unmanaged = [ "interface-name:ve-*" ];
+ </programlisting>
+  </para>
++
+  <para>
+   You may need to restart your system for the changes to take effect.
+  </para>
+diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
+index 9cb5b93f27cb..8b2eba9c10d6 100644
+--- a/nixos/doc/manual/release-notes/rl-1903.xml
++++ b/nixos/doc/manual/release-notes/rl-1903.xml
+@@ -106,12 +106,12 @@
+     </para>
+    </listitem>
+    <listitem>
+-     <para>
+-       The <literal>light</literal> module no longer uses setuid binaries, but
+-       udev rules. As a consequence users of that module have to belong to the
+-       <literal>video</literal> group in order to use the executable
+-       (i.e. <literal>users.users.yourusername.extraGroups = ["video"];</literal>).
+-     </para>
++    <para>
++     The <literal>light</literal> module no longer uses setuid binaries, but
++     udev rules. As a consequence users of that module have to belong to the
++     <literal>video</literal> group in order to use the executable (i.e.
++     <literal>users.users.yourusername.extraGroups = ["video"];</literal>).
++    </para>
+    </listitem>
+   </itemizedlist>
+  </section>
