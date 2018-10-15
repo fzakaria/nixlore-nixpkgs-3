@@ -1,15 +1,24 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin-metacity: init at 3.22.22
-Date: Mon, 15 Oct 2018 19:14:04 +0000
-Message-ID: <48481.c429978691@nixpkgs.nixlore.dev>
-In-Reply-To: <48481@nixpkgs.nixlore.dev>
-References: <48481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.BoltzTraP2: init at 18.9.1
+Date: Mon, 15 Oct 2018 19:14:07 +0000
+Message-ID: <48182.c429978710@nixpkgs.nixlore.dev>
+In-Reply-To: <48182@nixpkgs.nixlore.dev>
+References: <48182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48481#issuecomment-429978691
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48182#issuecomment-429978710
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build deepin.deepin-metacity
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48182&attempt_id=fa1140c9-2521-4e26-93cf-2a1d2078c1bd)
+
+The following builds were skipped because they don't evaluate on x86_64-linux: python2Packages.atomman
+
+Partial log (click to expand)
+```
+Cannot nix-instantiate `python2Packages.atomman' because:
+error: attribute 'atomman' in selection path 'python2Packages.atomman' not found
+
+```
