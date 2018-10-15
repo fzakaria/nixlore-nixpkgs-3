@@ -1,15 +1,15 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `signal-desktop` unstable version has expired
-Date: Mon, 15 Oct 2018 20:37:19 +0000
-Message-ID: <48436.c430004158@nixpkgs.nixlore.dev>
-In-Reply-To: <48436@nixpkgs.nixlore.dev>
-References: <48436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: Fix daemon config not being found
+Date: Mon, 15 Oct 2018 20:37:59 +0000
+Message-ID: <48427.c430004389@nixpkgs.nixlore.dev>
+In-Reply-To: <48427@nixpkgs.nixlore.dev>
+References: <48427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48436#issuecomment-430004158
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48427#issuecomment-430004389
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get `/nix/store/nrc6psprb64nfvqmjkl84hz26v5mrkpx-signal-desktop-1.16.2/libexec/signal-desktop`.
+Oops, wrong issue.
