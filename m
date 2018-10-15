@@ -1,15 +1,19 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Uninformative error "operation is only supported by LocalStore" after 17.09->18.09 upgrade
-Date: Mon, 15 Oct 2018 16:43:33 +0000
-Message-ID: <48470.c429927363@nixpkgs.nixlore.dev>
-In-Reply-To: <48470@nixpkgs.nixlore.dev>
-References: <48470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: enable ldap support by default
+Date: Mon, 15 Oct 2018 16:44:39 +0000
+Message-ID: <48458.r164796046@nixpkgs.nixlore.dev>
+In-Reply-To: <48458@nixpkgs.nixlore.dev>
+References: <48458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48470#issuecomment-429927363
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48458#pullrequestreview-164796046
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops, actually, adding myself as a trusted user didn't work (I confused myself by redirecting the error output to a file). So I don't know how to get nix-env working now.
+Approved.
+
+Sounds reasonable to me. We probably already have openldap in most system closures anyway. :+1:
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
