@@ -1,48 +1,34 @@
-From: "Charles Duffy" <charles@dyfis.net>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ssh: add StreamLocalBindUnlink option
-Date: Mon, 15 Oct 2018 05:04:49 +0000
-Message-ID: <48447.patch.79a1708deb46@nixpkgs.nixlore.dev>
-In-Reply-To: <48447@nixpkgs.nixlore.dev>
-References: <48447@nixpkgs.nixlore.dev>
+Subject: FreeCAD narrowly misses the path of its help database
+Date: Mon, 15 Oct 2018 05:34:20 +0000
+Message-ID: <48448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48447/commits/79a1708deb4661ab43fd80f148596b70588dd183
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48448
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed on the server side for forwarding GnuPG agent connections over ssh to behave properly.
----
- nixos/modules/services/networking/ssh/sshd.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+## Issue description
 
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index c16fbe8a52fa..9ede83d6fbcf 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -110,6 +110,15 @@ in
-         '';
-       };
- 
-+      streamLocalBindUnlink = mkOption {
-+        type = types.enum ["yes" "no"];
-+        default = "no";
-+        description = ''
-+          Whether to remove an existing Unix-domain socket before creating a
-+          new one. Only relevant when port-forwarding to a UNIX domain socket.
-+        '';
-+      };
-+
-       permitRootLogin = mkOption {
-         default = "prohibit-password";
-         type = types.enum ["yes" "without-password" "prohibit-password" "forced-commands-only" "no"];
-@@ -446,6 +455,8 @@ in
-           X11Forwarding no
-         ''}
- 
-+        StreamLocalBindUnlink ${cfg.streamLocalBindUnlink}
-+
-         ${optionalString cfg.allowSFTP ''
-           Subsystem sftp ${cfgc.package}/libexec/sftp-server ${concatStringsSep " " cfg.sftpFlags}
-         ''}
+FreeCAD can't find its "help files", which it expects to be at the path `/nix/store/…-freecad-0.17/doc/freecad.qhc`. However, there is an SQLite database at the path `/nix/store/…-freecad-0.17/share/doc/freecad.qhc`, which I assume is the file FreeCAD wants.
+
+(Edit: The correct path is `…/share/doc/freecad.qhc`, not `…/store/doc/freecad.qhc`.)
+
+### Steps to reproduce
+
+In FreeCAD, open the "Help" menu and select "Help". A message box should appear, saying "FreeCAD help files not found [...]".
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.59, NixOS, 19.03pre155123.32bcd72bf28 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-19.03pre155123.32bcd72bf28"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48448
