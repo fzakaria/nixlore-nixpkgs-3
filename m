@@ -1,103 +1,94 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] pythonPackages.cntk: refactor move to python-modules
-Date: Mon, 15 Oct 2018 17:14:19 +0000
-Message-ID: <48471.patch.22768e77cb12@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] pythonPackages.closure-linter: refactor move to python-modules
+Date: Mon, 15 Oct 2018 17:14:20 +0000
+Message-ID: <48471.patch.41a4e3bb5f15@nixpkgs.nixlore.dev>
 In-Reply-To: <48471@nixpkgs.nixlore.dev>
 References: <48471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/22768e77cb12732e341124535739be829414c5be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/41a4e3bb5f1560e9352b913f9ca4c7cab677ef0b
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cntk/default.nix           | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 28 +-------------
- 2 files changed, 39 insertions(+), 27 deletions(-)
- create mode 100644 pkgs/development/python-modules/cntk/default.nix
+ .../python-modules/closure-linter/default.nix | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 24 +-------------
+ 2 files changed, 34 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/closure-linter/default.nix
 
-diff --git a/pkgs/development/python-modules/cntk/default.nix b/pkgs/development/python-modules/cntk/default.nix
+diff --git a/pkgs/development/python-modules/closure-linter/default.nix b/pkgs/development/python-modules/closure-linter/default.nix
 new file mode 100644
-index 000000000000..2bcb7165ca1c
+index 000000000000..f6c94ace1fad
 --- /dev/null
-+++ b/pkgs/development/python-modules/cntk/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/closure-linter/default.nix
+@@ -0,0 +1,33 @@
 +{ stdenv
 +, buildPythonPackage
-+, pkgs
-+, numpy
-+, scipy
-+, enum34
-+, protobuf
-+, pip
-+, python
++, fetchgit
++, isPy3k
++, gflags
 +}:
 +
++/* There is a project called "closure-linter" on PyPI that is the
++   same as this, but it does not appear to be owned by Google.
++   So we're pulling from Google's GitHub repo instead. */
 +buildPythonPackage rec {
-+  inherit (pkgs.cntk) name version src meta;
++  pname = "closure-linter";
++  version = "2.3.19";
 +
-+  buildInputs = [ pkgs.cntk pkgs.swig pkgs.openmpi ];
-+  propagatedBuildInputs = [ numpy scipy enum34 protobuf pip ];
++  /* This project has no Python 3 support, as noted by
++     https://github.com/google/closure-linter/issues/81 */
++  disabled = isPy3k;
 +
-+  CNTK_LIB_PATH = "${pkgs.cntk}/lib";
-+  CNTK_COMPONENT_VERSION = pkgs.cntk.version;
++  src = fetchgit {
++    url = "https://github.com/google/closure-linter";
++    rev = "5c27529075bb88bdc45e73008f496dec8438d658";
++    sha256 = "076c7q7pr7akfvq5y8lxr1ab81wwps07gw00igdkcxnc5k9dzxwc";
++  };
 +
-+  postPatch = ''
-+    cd bindings/python
-+    sed -i 's,"libmpi.so.12","${pkgs.openmpi}/lib/libmpi.so",g' cntk/train/distributed.py
-+  '';
++  propagatedBuildInputs = [ gflags ];
 +
-+  postInstall = ''
-+    rm -rf $out/${python.sitePackages}/cntk/libs
-+    ln -s ${pkgs.cntk}/lib $out/${python.sitePackages}/cntk/libs
-+    # It's not installed for some reason.
-+    cp cntk/cntk_py.py $out/${python.sitePackages}/cntk
-+  '';
++  meta = with stdenv.lib; {
++    description = "Checks JavaScript files against Google's style guide.";
++    homepage = "https://developers.google.com/closure/utilities/";
++    license = with licenses; [ asl20 ];
++  };
 +
-+  # Actual tests are broken.
-+  checkPhase = ''
-+    cd $NIX_BUILD_TOP
-+    ${python.interpreter} -c "import cntk"
-+  '';
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 57bea81da688..27815318c962 100644
+index 27815318c962..481b8d5ed5eb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1274,33 +1274,7 @@ in {
+@@ -1312,29 +1312,7 @@ in {
  
-   CDDB = callPackage ../development/python-modules/cddb { };
+   cligj = callPackage ../development/python-modules/cligj { };
  
--  cntk = buildPythonPackage rec {
--    inherit (pkgs.cntk) name version src meta;
+-  /* There is a project called "closure-linter" on PyPI that is the
+-     same as this, but it does not appear to be owned by Google.
+-     So we're pulling from Google's GitHub repo instead. */
+-  closure-linter = buildPythonPackage rec {
+-    name = "closure-linter-${version}";
+-    version = "2.3.19";
 -
--    buildInputs = [ pkgs.cntk pkgs.swig pkgs.openmpi ];
--    propagatedBuildInputs = with self; [ numpy scipy enum34 protobuf pip ];
+-    /* This project has no Python 3 support, as noted by
+-       https://github.com/google/closure-linter/issues/81 */
+-    disabled = isPy3k;
 -
--    CNTK_LIB_PATH = "${pkgs.cntk}/lib";
--    CNTK_COMPONENT_VERSION = pkgs.cntk.version;
--
--    postPatch = ''
--      cd bindings/python
--      sed -i 's,"libmpi.so.12","${pkgs.openmpi}/lib/libmpi.so",g' cntk/train/distributed.py
--    '';
--
--    postInstall = ''
--      rm -rf $out/${python.sitePackages}/cntk/libs
--      ln -s ${pkgs.cntk}/lib $out/${python.sitePackages}/cntk/libs
--      # It's not installed for some reason.
--      cp cntk/cntk_py.py $out/${python.sitePackages}/cntk
--    '';
--
--    # Actual tests are broken.
--    checkPhase = ''
--      cd $NIX_BUILD_TOP
--      ${python.interpreter} -c "import cntk"
--    '';
+-    propagatedBuildInputs = with self; [ gflags ];
+-    src = pkgs.fetchgit {
+-      url = "https://github.com/google/closure-linter";
+-      rev = "5c27529075bb88bdc45e73008f496dec8438d658";
+-      sha256 = "076c7q7pr7akfvq5y8lxr1ab81wwps07gw00igdkcxnc5k9dzxwc";
+-    };
+-    meta = {
+-      description = "Checks JavaScript files against Google's style guide.";
+-      homepage = "https://developers.google.com/closure/utilities/";
+-      license = with licenses; [ asl20 ];
+-    };
 -  };
-+  cntk = callPackage ../development/python-modules/cntk { };
++  closure-linter = callPackage ../development/python-modules/closure-linter { };
  
-   celery = callPackage ../development/python-modules/celery { };
+   cloudpickle = callPackage ../development/python-modules/cloudpickle { };
  
