@@ -1,48 +1,38 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "Drew Hess" <src@drewhess.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.cryptonite: fix for aarch64 and re-enable tests
-Date: Mon, 15 Oct 2018 21:23:50 +0000
-Message-ID: <48485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.cryptonite: re-enable tests.
+Date: Mon, 15 Oct 2018 21:23:51 +0000
+Message-ID: <48485.patch.c8a59e845369@nixpkgs.nixlore.dev>
+In-Reply-To: <48485@nixpkgs.nixlore.dev>
+References: <48485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48485/commits/c8a59e845369f24eb9518d6c5d1d4df105647aa7
 X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`cryptonite` has been `dontCheck` for nearly 3 years:
-
-https://github.com/NixOS/nixpkgs/commit/358db2a22c03570e14bde625b9067c6ac36e95e3
-
-but the test failures that led to that nixpkgs commit were fixed upstream around the same time:
+This has been fixed since cryptonite-0.7:
 
 https://github.com/haskell-crypto/cryptonite/issues/28
 
-The first patch in this series re-enables tests for `cryptonite`.
-
-Meanwhile, `cryptonite-0.25` has a bug on `aarch64` that was not caught because the tests are disabled. It only manifested in test failures on that arch in `tls`. The fix for this issue has been committed upstream, but no release has been made since, so the second patch in this series cherry-picks the commit from `cryptonite` upstream for `aarch64`. The fix is guarded by a check for that architecture, so it does not impact other architectures.
-
-As an aside, a package like `cryptonite` seems like a very dangerous one to leave `dontCheck` for so long. Probably there should be some way to revisit, from time to time, packages whose tests have been disabled. One idea would be to run an occasional Hydra build where `dontCheck` is a no-op.
-
-/cc @srhb
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+cryptonite is also no longer listed in expected-test-failures in
+Stackage.
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48485
-base-commit: a2294088021a836b26be0a0916098ea0e4a02088
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 6f654c32dbb2..29f776bb4af8 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -676,9 +676,6 @@ self: super: {
+   # https://github.com/goldfirere/singletons/issues/122
+   singletons = dontCheck super.singletons;
+ 
+-  # https://github.com/fpco/stackage/issues/838
+-  cryptonite = dontCheck super.cryptonite;
+-
+   # We cannot build this package w/o the C library from <http://www.phash.org/>.
+   phash = markBroken super.phash;
+ 
