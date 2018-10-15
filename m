@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "t184256" <t184256@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: re-enable aarch64, but disable parallel builds on that arch.
-Date: Mon, 15 Oct 2018 03:14:06 +0000
-Message-ID: <47901.c429695832@nixpkgs.nixlore.dev>
-In-Reply-To: <47901@nixpkgs.nixlore.dev>
-References: <47901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omegat: init at 4.1.5.2
+Date: Mon, 15 Oct 2018 03:16:33 +0000
+Message-ID: <47559.c429696159@nixpkgs.nixlore.dev>
+In-Reply-To: <47559@nixpkgs.nixlore.dev>
+References: <47559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47901#issuecomment-429695832
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47559#issuecomment-429696159
+X-GitHub-Login: t184256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yea I forgot that it does a `ghc --make` during the setup of some internal build process tool (`ghc-cabal` I think). I don't know for sure that it does `-jN` in that process, but it sounds like it does. I'm guessing the `-j`'s near the end are probably the test suite.
+Why is it still marked as 'requested changes'?
