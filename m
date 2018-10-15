@@ -1,25 +1,32 @@
-From: "graham-at-target" <graham-at-target@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools.buildLayeredImage creates skewed sized layers
-Date: Mon, 15 Oct 2018 14:00:29 +0000
-Message-ID: <48462.c429863656@nixpkgs.nixlore.dev>
-In-Reply-To: <48462@nixpkgs.nixlore.dev>
-References: <48462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deepin-wm: init at 1.9.32
+Date: Mon, 15 Oct 2018 14:00:36 +0000
+Message-ID: <48465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48462#issuecomment-429863656
-X-GitHub-Login: graham-at-target
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48465
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can add a passwd file, like this:
+###### Motivation for this change
 
-```
-        userSetup = self.runCommand "user-setup" { } ''
-          mkdir -p $out/etc/
+Add [deepin-wm](https://github.com/linuxdeepin/deepin-wm), the default window manager for Deepin.
 
-          echo "root:x:0:0:root user:/root:${pkgs.bash}/bin/bash" >> $out/etc/passwd
-        '';
-```
+###### Things done
 
-and then add userSetup to the `contents` list. Edit the shell and home paths as needed :)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48465
+base-commit: a8a3928a34146b3f6ad6152cf41e936ffb3ec625
