@@ -1,102 +1,91 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] pythonPackages.fudge: refactor move to python-modules
-Date: Mon, 15 Oct 2018 17:14:36 +0000
-Message-ID: <48471.patch.3bf72707a447@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] pythonPackages.funcparserlib: refactor move to python-modules
+Date: Mon, 15 Oct 2018 17:14:37 +0000
+Message-ID: <48471.patch.f2978467f4c5@nixpkgs.nixlore.dev>
 In-Reply-To: <48471@nixpkgs.nixlore.dev>
 References: <48471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/3bf72707a4471e0d667d8cb69131ee0010b7bc77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/f2978467f4c558743f4f16a516d7f8d7e89e4ee4
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fudge/default.nix          | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 27 ++++-----------
- 2 files changed, 41 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/fudge/default.nix
+ .../python-modules/funcparserlib/default.nix  | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 23 +-------------
+ 2 files changed, 32 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/funcparserlib/default.nix
 
-diff --git a/pkgs/development/python-modules/fudge/default.nix b/pkgs/development/python-modules/fudge/default.nix
+diff --git a/pkgs/development/python-modules/funcparserlib/default.nix b/pkgs/development/python-modules/funcparserlib/default.nix
 new file mode 100644
-index 000000000000..0f6d10c3c523
+index 000000000000..6c3f5f6d0186
 --- /dev/null
-+++ b/pkgs/development/python-modules/fudge/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/funcparserlib/default.nix
+@@ -0,0 +1,31 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, nose
-+, nosejs
-+, sphinx
++, python
 +, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "fudge";
-+  version = "1.1.0";
-+  disabled = isPy3k;
++  pname = "funcparserlib";
++  version = "0.3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "eba59a926fa1df1ab6dddd69a7a8af21865b16cad800cb4d1af75070b0f52afb";
++    sha256 = "b7992eac1a3eb97b3d91faa342bfda0729e990bd8a43774c1592c091e563c91d";
 +  };
 +
-+  buildInputs = [ nose nosejs ];
-+  propagatedBuildInputs = [ sphinx ];
-+
 +  checkPhase = ''
-+    nosetests -v
++    ${python.interpreter} -m unittest discover
 +  '';
 +
++  # Tests are Python 2.x only judging from SyntaxError
++  doCheck = !(isPy3k);
++
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/fudge-py/fudge;
-+    description = "Replace real objects with fakes (mocks, stubs, etc) while testing";
++    description = "Recursive descent parsing library based on functional combinators";
++    homepage = https://code.google.com/p/funcparserlib/;
 +    license = licenses.mit;
-+    maintainers = [ maintainers.costrouc ];
++    platforms = platforms.unix;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 107d5d58b98b..4b46925285b0 100644
+index 4b46925285b0..78991a228cc9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1784,30 +1784,17 @@ in {
- 
-   ftputil = callPackage ../development/python-modules/ftputil { };
- 
--  fudge = buildPythonPackage rec {
--    name = "fudge-1.1.0";
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/f/fudge/${name}.tar.gz";
--      sha256 = "eba59a926fa1df1ab6dddd69a7a8af21865b16cad800cb4d1af75070b0f52afb";
--    };
--    buildInputs = with self; [ nose nosejs ];
--    propagatedBuildInputs = with self; [ sphinx ];
-+  fudge = callPackage ../development/python-modules/fudge { };
- 
--    disabled = isPy3k;
-+  fudge_9 = self.fudge.overridePythonAttrs (old: rec {
-+     version = "0.9.6";
- 
--    checkPhase = ''
--      nosetests -v
--    '';
--  };
--
--  fudge_9 = self.fudge.override rec {
--    name = "fudge-0.9.6";
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/f/fudge/${name}.tar.gz";
-+     src = fetchPypi {
-+      pname = "fudge";
-+      inherit version;
-       sha256 = "34690c4692e8717f4d6a2ab7d841070c93c8d0ea0d2615b47064e291f750b1a0";
+@@ -1796,28 +1796,7 @@ in {
      };
--  };
--
-+  });
+   });
  
-   funcparserlib = buildPythonPackage rec {
-     name = "funcparserlib-0.3.6";
+-  funcparserlib = buildPythonPackage rec {
+-    name = "funcparserlib-0.3.6";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/f/funcparserlib/${name}.tar.gz";
+-      sha256 = "b7992eac1a3eb97b3d91faa342bfda0729e990bd8a43774c1592c091e563c91d";
+-    };
+-
+-    checkPhase = ''
+-      ${python.interpreter} -m unittest discover
+-    '';
+-
+-    # Tests are Python 2.x only judging from SyntaxError
+-    doCheck = !(isPy3k);
+-
+-    meta = {
+-      description = "Recursive descent parsing library based on functional combinators";
+-      homepage = https://code.google.com/p/funcparserlib/;
+-      license = licenses.mit;
+-      platforms = platforms.unix;
+-    };
+-  };
++  funcparserlib = callPackage ../development/python-modules/funcparserlib { };
+ 
+   fastcache = callPackage ../development/python-modules/fastcache { };
+ 
