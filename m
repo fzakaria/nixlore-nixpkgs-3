@@ -1,39 +1,42 @@
-From: "Ingo Blechschmidt" <iblech@web.de>
+From: =?utf-8?q?Merlin_G=C3=B6ttlinger?= <megoettlinger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] tikzit: 2.0-rc3 -> 2.0
-Date: Mon, 15 Oct 2018 18:50:04 +0000
-Message-ID: <48479.patch.efc3f996f680@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] tikzit: Parallel building and qualification
+Date: Mon, 15 Oct 2018 18:50:05 +0000
+Message-ID: <48479.patch.b6fe3e9988ce@nixpkgs.nixlore.dev>
 In-Reply-To: <48479@nixpkgs.nixlore.dev>
 References: <48479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48479/commits/efc3f996f680d9f74f53f31c3ac4403ab0d1c468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48479/commits/b6fe3e9988ce22eaf27c42b9ff5e0337c5881502
 X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/tikzit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/typesetting/tikzit/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/typesetting/tikzit/default.nix b/pkgs/tools/typesetting/tikzit/default.nix
-index 94e62f3e8353..426f9dc886cf 100644
+index 426f9dc886cf..23d8093606be 100644
 --- a/pkgs/tools/typesetting/tikzit/default.nix
 +++ b/pkgs/tools/typesetting/tikzit/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "tikzit-${version}";
--  version = "2.0-rc3";
-+  version = "2.0";
- 
-   src = fetchFromGitHub {
-     owner = "tikzit";
-     repo = "tikzit";
--    rev = "d005c0ab40b98a5d91a85e288715d948d25c2274";
--    sha256 = "1qbh1y9fgh947h27gifl3lz391sajdimaqadrf52m42b855b8qx3";
-+    rev = "v${version}";
-+    sha256 = "0fwxr9rc9vmw2jzpj084rygzyhp4xm3vm737668az600ln2scyad";
-   };
- 
+@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
    nativeBuildInputs = [ qmake qttools flex bison ];
+   buildInputs = [ qtbase ];
+ 
++  enableParallelBuilding = true;
++
+   meta = with stdenv.lib; {
+     description = "A graphical tool for rapidly creating graphs and diagrams using PGF/TikZ";
+     longDescription = ''
+@@ -22,8 +24,8 @@ stdenv.mkDerivation rec {
+       can be included directly in papers typeset using LaTeX.
+     '';
+     homepage = https://tikzit.github.io/;
+-    license = stdenv.lib.licenses.gpl3Plus;
+-    platforms = stdenv.lib.platforms.all;
++    license = licenses.gpl3Plus;
++    platforms = platforms.all;
+     maintainers = [ maintainers.iblech maintainers.mgttlinger ];
+   };
+ }
