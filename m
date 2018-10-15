@@ -1,54 +1,31 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolphin-emu: fix metadata (GPLv2 -> GPLv2+, http -> https)
-Date: Mon, 15 Oct 2018 01:34:26 +0000
-Message-ID: <48445.patch.259cf8812b15@nixpkgs.nixlore.dev>
-In-Reply-To: <48445@nixpkgs.nixlore.dev>
-References: <48445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termdown: 1.11.0 -> 1.14.1
+Date: Mon, 15 Oct 2018 01:39:14 +0000
+Message-ID: <48443.c429683328@nixpkgs.nixlore.dev>
+In-Reply-To: <48443@nixpkgs.nixlore.dev>
+References: <48443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48445/commits/259cf8812b152d6f5db61821441d51bb446e3b01
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48443#issuecomment-429683328
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dolphin has been GPLv2+ since 2015.
----
- pkgs/misc/emulators/dolphin-emu/default.nix | 6 +++---
- pkgs/misc/emulators/dolphin-emu/master.nix  | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48443&attempt_id=e20f6f27-e045-446a-adcc-282d19b3afff)
 
-diff --git a/pkgs/misc/emulators/dolphin-emu/default.nix b/pkgs/misc/emulators/dolphin-emu/default.nix
-index 01e1847973c7..392f5618b6e5 100644
---- a/pkgs/misc/emulators/dolphin-emu/default.nix
-+++ b/pkgs/misc/emulators/dolphin-emu/default.nix
-@@ -37,9 +37,9 @@ stdenv.mkDerivation rec {
-                   wxGTK30 soundtouch miniupnpc mbedtls curl lzo sfml ];
- 
-   meta = {
--    homepage = http://dolphin-emu.org/;
--    description = "Gamecube/Wii/Triforce emulator for x86_64 and ARM";
--    license = stdenv.lib.licenses.gpl2;
-+    homepage = https://dolphin-emu.org/;
-+    description = "Gamecube/Wii/Triforce emulator for x86_64 and ARMv8";
-+    license = stdenv.lib.licenses.gpl2Plus;
-     maintainers = with stdenv.lib.maintainers; [ MP2E ];
-     # x86_32 is an unsupported platform.
-     # Enable generic build if you really want a JIT-less binary.
-diff --git a/pkgs/misc/emulators/dolphin-emu/master.nix b/pkgs/misc/emulators/dolphin-emu/master.nix
-index 8717d9355d2b..68176ff427e3 100644
---- a/pkgs/misc/emulators/dolphin-emu/master.nix
-+++ b/pkgs/misc/emulators/dolphin-emu/master.nix
-@@ -71,9 +71,9 @@ in stdenv.mkDerivation rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    homepage = "http://dolphin-emu.org";
--    description = "Gamecube/Wii/Triforce emulator for x86_64 and ARM";
--    license = licenses.gpl2;
-+    homepage = "https://dolphin-emu.org";
-+    description = "Gamecube/Wii/Triforce emulator for x86_64 and ARMv8";
-+    license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ MP2E ];
-     branch = "master";
-     # x86_32 is an unsupported platform.
+Attempted: termdown
+
+Partial log (click to expand)
+```
+writing entry points to termdown.egg-info/entry_points.txt
+reading manifest file 'termdown.egg-info/SOURCES.txt'
+writing manifest file 'termdown.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/ahwvi2188ajgb11lybwlxan2bmqdbkd8-termdown-1.14.1
+```
