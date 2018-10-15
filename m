@@ -1,15 +1,16 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] release-notes/18-09: add licenses marked as unfree
-Date: Mon, 15 Oct 2018 15:09:57 +0000
-Message-ID: <48463.c429892923@nixpkgs.nixlore.dev>
-In-Reply-To: <48463@nixpkgs.nixlore.dev>
-References: <48463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb.connector-c: 2.3.6 -> 2.3.7
+Date: Mon, 15 Oct 2018 15:10:15 +0000
+Message-ID: <48078.c429893039@nixpkgs.nixlore.dev>
+In-Reply-To: <48078@nixpkgs.nixlore.dev>
+References: <48078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48463#issuecomment-429892923
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48078#issuecomment-429893039
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc Done :) https://github.com/NixOS/nixpkgs/pull/48468
+@xeji sorry, and thank you for teaching me what staging is for.
+Rebased and switched PR to go to `staging`, Is this correct now? (Could not find much information on `staging` vs. `staging-next` and `staging-19.03`)
