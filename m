@@ -1,15 +1,18 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "lschuermann" <lschuermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwupd: Fix daemon config not being found
-Date: Mon, 15 Oct 2018 06:31:33 +0000
-Message-ID: <48427.c429723991@nixpkgs.nixlore.dev>
-In-Reply-To: <48427@nixpkgs.nixlore.dev>
-References: <48427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libusb-compat: 0.1.5 -> 0.1.7 && change libusb source to GitHub
+Date: Mon, 15 Oct 2018 06:33:45 +0000
+Message-ID: <48434.c429724459@nixpkgs.nixlore.dev>
+In-Reply-To: <48434@nixpkgs.nixlore.dev>
+References: <48434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48427#issuecomment-429723991
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48434#issuecomment-429724459
+X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Um, could you please send the file directly instead of a diff of it (or commit it directly)? I can't apply it because git apply/patch isn't happy with it being a diff of a diff :P
+> Actually, that's a whole lotta rebuilds, this should go to staging. I doubt ofborg can build this without timeouting
+
+My understanding of what `@GrahamcOfBorg build libusb` does might not be correct, but I always thought that it only builds all dependencies of `libusb`, not those depending on `libusb`. That shouldn't be too much, right?
+I'm guessing that Hydra will have a hard time rebuilding 501+ packages.
