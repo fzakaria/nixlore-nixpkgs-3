@@ -1,15 +1,23 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VLC segfaults on opening of a file
-Date: Sun, 14 Oct 2018 19:50:24 +0000
-Message-ID: <45508.c429656641@nixpkgs.nixlore.dev>
-In-Reply-To: <45508@nixpkgs.nixlore.dev>
-References: <45508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webassemblyjs tool suite: init at 1.7.8
+Date: Mon, 15 Oct 2018 14:56:35 +0000
+Message-ID: <45225.rc225197836@nixpkgs.nixlore.dev>
+In-Reply-To: <45225.rc225004168@nixpkgs.nixlore.dev>
+References: <45225@nixpkgs.nixlore.dev> <45225.rc225004168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45508#issuecomment-429656641
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45225#discussion_r225197836
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the segfault was due to conflicting libraries in my system and user profile. Uninstalled vlc ("nix-env -e vlc") and used the one in my system profile and now it works (on nixos 18.09.821.4dd9cd3f69e).
+> diff --git a/pkgs/development/node-packages/node-packages-v10.nix b/pkgs/development/node-packages/node-packages-v10.nix
+> @@ -1872,7 +1872,7 @@ let
+>        packageName = "strip-ansi";
+>        version = "3.0.1";
+>        src = fetchurl {
+> -        url = "https://registry.npmjs.org/strip-ansi/-/strip-ansi-3.0.1.tgz";
+> +        url = "http://registry.npmjs.org/strip-ansi/-/strip-ansi-3.0.1.tgz";
+
+Not coming back :'( It did get two updates though, so I did a push -f
