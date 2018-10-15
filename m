@@ -1,34 +1,37 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] [18.03] Backport Signal-Desktop
-Date: Mon, 15 Oct 2018 20:38:53 +0000
-Message-ID: <48484@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] signal-desktop: 1.14.1 -> 1.14.2
+Date: Mon, 15 Oct 2018 20:38:54 +0000
+Message-ID: <48484.patch.6aa8bc7d62e3@nixpkgs.nixlore.dev>
+In-Reply-To: <48484@nixpkgs.nixlore.dev>
+References: <48484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48484/commits/6aa8bc7d62e3ce30d86f017bd907a8ac0a07d789
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Reason: Signal-Desktop displayed the following message: "This version of Signal Desktop has expired. Please upgrade to the latest version to continue messaging." (see #48436).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 4fd9ca3a51b2eefad9ed12e57483b69199d6497e)
 ---
+ .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48484
-base-commit: 8ccf5b63b5786fbf1fdda05132df30e78260139b
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index fcdc16101346..d0b7ccfbff76 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -40,11 +40,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   name = "signal-desktop-${version}";
+-  version = "1.14.1";
++  version = "1.14.2";
+ 
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-    sha256 = "1f54azqdfqa2yrzlp9b7pz7nswl5n3pgln38yxcvb3y5k6x0ljqp";
++    sha256 = "0szc7ynl26hqvvwk3sx02ym4abyz78akx0sp6cvif3bb4m8brz1c";
+   };
+ 
+   phases = [ "unpackPhase" "installPhase" ];
