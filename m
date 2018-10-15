@@ -1,17 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `signal-desktop` unstable version has expired
-Date: Mon, 15 Oct 2018 20:59:46 +0000
-Message-ID: <48436.c430011267@nixpkgs.nixlore.dev>
-In-Reply-To: <48436@nixpkgs.nixlore.dev>
-References: <48436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin-metacity: init at 3.22.22
+Date: Mon, 15 Oct 2018 21:06:48 +0000
+Message-ID: <48481.merged.1539637608@nixpkgs.nixlore.dev>
+In-Reply-To: <48481@nixpkgs.nixlore.dev>
+References: <48481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48436#issuecomment-430011267
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48481
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthew-piziak No problem and thanks for your report, I've backported 1.16.2 to `18.03` so it was still very helpful :)
-
-Edit: And thanks for your fast replies :)
+Merged into master as a3d440bcb2a301ecc2326189ddb1cd1926dc18a4.
