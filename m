@@ -1,96 +1,102 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] pythonPackages.lightblue: refactor move to python-modules
-Date: Mon, 15 Oct 2018 17:15:25 +0000
-Message-ID: <48471.patch.899355709f37@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] pythonPackages.lightning: refactor move to python-modules
+Date: Mon, 15 Oct 2018 17:15:26 +0000
+Message-ID: <48471.patch.2bd9cd2399c5@nixpkgs.nixlore.dev>
 In-Reply-To: <48471@nixpkgs.nixlore.dev>
 References: <48471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/899355709f37f1efb5708dcfdebf62ccbcb36df9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/2bd9cd2399c57d28ac0e2fb2eb5c5845f3089509
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lightblue/default.nix      | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 25 +----------------
- 2 files changed, 28 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/development/python-modules/lightblue/default.nix
+ .../python-modules/lightning/default.nix      | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 26 +---------------
+ 2 files changed, 31 insertions(+), 25 deletions(-)
+ create mode 100644 pkgs/development/python-modules/lightning/default.nix
 
-diff --git a/pkgs/development/python-modules/lightblue/default.nix b/pkgs/development/python-modules/lightblue/default.nix
+diff --git a/pkgs/development/python-modules/lightning/default.nix b/pkgs/development/python-modules/lightning/default.nix
 new file mode 100644
-index 000000000000..f826bbecb0a3
+index 000000000000..d0e1a10ae008
 --- /dev/null
-+++ b/pkgs/development/python-modules/lightblue/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/lightning/default.nix
+@@ -0,0 +1,30 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchurl
-+, pkgs
-+, isPy3k
++, fetchPypi
++, pytest
++, jinja2
++, matplotlib
++, numpy
++, requests
++, six
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "lightblue";
-+  version = "0.4";
-+  disabled = isPy3k; # build fails, 2018-04-11
++  version = "1.2.1";
++  pname = "lightning-python";
 +
-+  src = fetchurl {
-+    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
-+    sha256 = "016h1mlhpqxjj25lcvl4fqc19k8ifmsv6df7rhr12fyfcrp5i14d";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "3987d7d4a634bdb6db9bcf212cf4d2f72bab5bc039f4f6cbc02c9d01c4ade792";
 +  };
 +
-+  buildInputs = [ pkgs.bluez pkgs.openobex ];
++  buildInputs = [ pytest ];
++  propagatedBuildInputs = [ jinja2 matplotlib numpy requests six ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://lightblue.sourceforge.net;
-+    description = "Cross-platform Bluetooth API for Python";
-+    maintainers = with maintainers; [ leenaars ];
-+    license = licenses.gpl3;
++    description = "A Python client library for the Lightning data visualization server";
++    homepage = http://lightning-viz.org;
++    license = licenses.mit;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6b2907d3a2c5..554b110173a3 100644
+index 554b110173a3..27a3988497fc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1942,30 +1942,6 @@ in {
+@@ -1942,33 +1942,8 @@ in {
  
    libsoundtouch = callPackage ../development/python-modules/libsoundtouch { };
  
--  lightblue = buildPythonPackage rec {
--    pname = "lightblue";
--    version = "0.4";
--    name = "${pname}-${version}";
--    disabled = isPy3k; # build fails, 2018-04-11
+-  lightning = buildPythonPackage rec {
+-    version = "1.2.1";
+-    name = "lightning-python-${version}";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://sourceforge/${pname}/${name}.tar.gz";
--      sha256 = "016h1mlhpqxjj25lcvl4fqc19k8ifmsv6df7rhr12fyfcrp5i14d";
+-      url = "mirror://pypi/l/lightning-python/${name}.tar.gz";
+-      sha256 = "3987d7d4a634bdb6db9bcf212cf4d2f72bab5bc039f4f6cbc02c9d01c4ade792";
 -    };
+   libthumbor = callPackage ../development/python-modules/libthumbor { };
+ 
+-    buildInputs = with self; [ pytest ];
 -
--    buildInputs = [ pkgs.bluez pkgs.openobex ];
--
+-    propagatedBuildInputs = with self; [
+-      jinja2
+-      matplotlib
+-      numpy
+-      requests
+-      six
+-    ];
 -
 -    meta = {
--      homepage = http://lightblue.sourceforge.net;
--      description = "Cross-platform Bluetooth API for Python";
--      maintainers = with maintainers; [ leenaars ];
--      license = licenses.gpl3;
--      platforms = platforms.all;
+-      description = "A Python client library for the Lightning data visualization server";
+-      homepage = http://lightning-viz.org;
+-      license = licenses.mit;
 -    };
 -  };
 -
--
-   lightning = buildPythonPackage rec {
-     version = "1.2.1";
-     name = "lightning-python-${version}";
-@@ -2001,6 +1977,7 @@ in {
-       url = "mirror://pypi/j/jupyter/${name}.tar.gz";
-       sha256 = "d9dc4b3318f310e34c82951ea5d6683f67bed7def4b259fafbfe4f1beb1d8e5f";
-     };
-+  lightblue = callPackage ../development/python-modules/lightblue { };
+   jupyter = buildPythonPackage rec {
+     version = "1.0.0";
+     name = "jupyter-${version}";
+@@ -1987,6 +1962,7 @@ in {
+       ipykernel
+       ipywidgets
+     ];
++  lightning = callPackage ../development/python-modules/lightning { };
  
-     propagatedBuildInputs = with self; [
-       notebook
+     # Meta-package, no tests
+     doCheck = false;
