@@ -1,31 +1,48 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RDY] apvlv: add .desktop file
-Date: Mon, 15 Oct 2018 09:14:43 +0000
-Message-ID: <48095.c429768265@nixpkgs.nixlore.dev>
-In-Reply-To: <48095@nixpkgs.nixlore.dev>
-References: <48095@nixpkgs.nixlore.dev>
+Subject: Re: pytorch-0.4.1 fails to build
+Date: Mon, 15 Oct 2018 09:17:22 +0000
+Message-ID: <48158.c429769242@nixpkgs.nixlore.dev>
+In-Reply-To: <48158@nixpkgs.nixlore.dev>
+References: <48158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48095#issuecomment-429768265
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48158#issuecomment-429769242
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48095&attempt_id=447af935-0eaa-4151-9c5f-eac1d8a9beab)
+That doesn't help, I still get the same error with `nix --option sandbox false run "(with import <nixpkgs> {}; pkgs.python3.withPackages (ps: [ ps.pytorch ]))"`
 
-Attempted: apvlv
+However, a sample nix that just does `ls -l /sys` as its `checkPhase` also fails:
+```
+> nix build "(with import <nixpkgs> {}; callPackage ./sample.nix {})" --keep-failed 
+note: keeping build directory '/tmp/nix-build-sys-test.drv-9'
+builder for '/nix/store/8adx6qdr0a911hac8dypqaxdjq10q7if-sys-test.drv' failed with exit code 2; last 3 log lines:
+  installing
+  running tests
+  ls: cannot access '/sys': No such file or directory
+[0 built (1 failed), 0.0 MiB DL]
+error: build of '/nix/store/8adx6qdr0a911hac8dypqaxdjq10q7if-sys-test.drv' failed
+```
+`sample.nix`:
+```
+{ stdenv }:
 
-Partial log (click to expand)
+stdenv.mkDerivation {
+  name = "sys-test";
+
+  src = ./.;
+
+  phases = [ "installPhase" "checkPhase" ];
+  installPhase = ''
+    mkdir -p $out
+  '';
+
+  doCheck = true;
+  checkPhase = ''
+    ls -l /sys
+  '';
+}
 ```
-glibPreFixupPhase
-post-installation fixup
-Wrapping program /nix/store/cx1rfc4iw34slghdlx4vz9sgzbday2ks-apvlv-0.1.5/bin/apvlv
-shrinking RPATHs of ELF executables and libraries in /nix/store/cx1rfc4iw34slghdlx4vz9sgzbday2ks-apvlv-0.1.5
-shrinking /nix/store/cx1rfc4iw34slghdlx4vz9sgzbday2ks-apvlv-0.1.5/bin/.apvlv-wrapped
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/cx1rfc4iw34slghdlx4vz9sgzbday2ks-apvlv-0.1.5/bin
-patching script interpreter paths in /nix/store/cx1rfc4iw34slghdlx4vz9sgzbday2ks-apvlv-0.1.5
-checking for references to /build in /nix/store/cx1rfc4iw34slghdlx4vz9sgzbday2ks-apvlv-0.1.5...
-/nix/store/cx1rfc4iw34slghdlx4vz9sgzbday2ks-apvlv-0.1.5
-```
+Am I doing something wrong here?
