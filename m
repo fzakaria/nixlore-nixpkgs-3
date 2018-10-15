@@ -1,101 +1,105 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] pythonPackages.caldavclientlibrary-asynk: refactor move to python-modules
-Date: Mon, 15 Oct 2018 17:14:08 +0000
-Message-ID: <48471.patch.8843eb63d670@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] pythonPackages.binwalk: refactor move to python-modules
+Date: Mon, 15 Oct 2018 17:14:09 +0000
+Message-ID: <48471.patch.344b0a5e63fa@nixpkgs.nixlore.dev>
 In-Reply-To: <48471@nixpkgs.nixlore.dev>
 References: <48471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/8843eb63d67090acd5592f6630cf12ff2da3c2e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/344b0a5e63fa97eab7b1ca4e954887a959c0828f
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../caldavclientlibrary-asynk/default.nix     | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 29 +--------------
- 2 files changed, 36 insertions(+), 28 deletions(-)
- create mode 100644 pkgs/development/python-modules/caldavclientlibrary-asynk/default.nix
+ .../python-modules/binwalk/default.nix        | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 30 ++-------------
+ 2 files changed, 41 insertions(+), 26 deletions(-)
+ create mode 100644 pkgs/development/python-modules/binwalk/default.nix
 
-diff --git a/pkgs/development/python-modules/caldavclientlibrary-asynk/default.nix b/pkgs/development/python-modules/caldavclientlibrary-asynk/default.nix
+diff --git a/pkgs/development/python-modules/binwalk/default.nix b/pkgs/development/python-modules/binwalk/default.nix
 new file mode 100644
-index 000000000000..7f4857a95319
+index 000000000000..9bd7e586820d
 --- /dev/null
-+++ b/pkgs/development/python-modules/caldavclientlibrary-asynk/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/binwalk/default.nix
+@@ -0,0 +1,37 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchgit
-+, isPy3k
-+}:
++, fetchFromGitHub
++, zlib
++, xz
++, ncompress
++, gzip
++, bzip2
++, gnutar
++, p7zip
++, cabextract
++, lzma
++, pycrypto
++, pyqtgraph ? null }:
 +
++let visualizationSupport = (pyqtgraph != null);
++in
 +buildPythonPackage rec {
-+  version = "asynkdev";
-+  pname = "caldavclientlibrary-asynk";
++  name = "binwalk-${version}";
++  version = "2.1.1";
 +
-+  src = fetchgit {
-+    url = "https://github.com/skarra/CalDAVClientLibrary.git";
-+    rev = "06699b08190d50cc2636b921a654d67db0a967d1";
-+    sha256 = "157q32251ac9x3gdshgrjwsy48nq74vrzviswvph56h9wa8ksnnk";
++  src = fetchFromGitHub {
++    owner = "devttys0";
++    repo = "binwalk";
++    rev = "291a03595d17f848c73b74cb6ca508da782cd8f7";
++    sha256 = "0grid93yz6i6jb2zggrqncp5awdf7qi88j5y2k7dq0k9r6b8zydw";
 +  };
 +
-+  disabled = isPy3k;
++  propagatedBuildInputs = [ zlib xz ncompress gzip bzip2 gnutar p7zip cabextract lzma pycrypto ]
++    ++ stdenv.lib.optional visualizationSupport pyqtgraph;
 +
 +  meta = with stdenv.lib; {
-+    description = "A Python library and tool for CalDAV";
-+
-+    longDescription = ''
-+      CalDAVCLientLibrary is a Python library and tool for CalDAV.
-+
-+      This package is the unofficial CalDAVCLientLibrary Python
-+      library maintained by the author of Asynk and is needed for
-+      that package.
-+    '';
-+
-+    homepage = https://github.com/skarra/CalDAVClientLibrary/tree/asynkdev/;
-+    maintainers = with maintainers; [ pjones ];
-+    broken = true; # 2018-04-11
++    homepage = "http://binwalk.org";
++    description = "A tool for searching a given binary image for embedded files";
++    maintainers = [ maintainers.koral ];
 +  };
-+
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 607b4b610188..6a26d7652f08 100644
+index 6a26d7652f08..0adf70764b3c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1065,34 +1065,7 @@ in {
+@@ -1035,33 +1035,11 @@ in {
  
-   bitmath = callPackage ../development/python-modules/bitmath { };
+   bibtexparser = callPackage ../development/python-modules/bibtexparser { };
  
--  caldavclientlibrary-asynk = buildPythonPackage rec {
--    version = "asynkdev";
--    name = "caldavclientlibrary-asynk-${version}";
+-  binwalk_fun = { visualizationSupport ? false, pyqtgraph ? null }:
+-    assert visualizationSupport -> pyqtgraph != null;
++  binwalk = callPackage ../development/python-modules/binwalk { };
+ 
+-    buildPythonPackage rec {
+-    name = "binwalk-${version}";
+-    version = "2.1.1";
 -
--    src = pkgs.fetchgit {
--      url = "https://github.com/skarra/CalDAVClientLibrary.git";
--      rev = "06699b08190d50cc2636b921a654d67db0a967d1";
--      sha256 = "157q32251ac9x3gdshgrjwsy48nq74vrzviswvph56h9wa8ksnnk";
+-    src = pkgs.fetchFromGitHub {
+-      owner = "devttys0";
+-      repo = "binwalk";
+-      rev = "291a03595d17f848c73b74cb6ca508da782cd8f7";
+-      sha256 = "0grid93yz6i6jb2zggrqncp5awdf7qi88j5y2k7dq0k9r6b8zydw";
 -    };
 -
--    disabled = isPy3k;
+-    propagatedBuildInputs = with stdenv.lib; with pkgs; [ zlib xz ncompress gzip bzip2 gnutar p7zip cabextract lzma self.pycrypto ]
+-      ++ optional visualizationSupport pyqtgraph;
 -
--    meta = {
--      description = "A Python library and tool for CalDAV";
--
--      longDescription = ''
--        CalDAVCLientLibrary is a Python library and tool for CalDAV.
--
--        This package is the unofficial CalDAVCLientLibrary Python
--        library maintained by the author of Asynk and is needed for
--        that package.
--      '';
--
--      homepage = https://github.com/skarra/CalDAVClientLibrary/tree/asynkdev/;
--      maintainers = with maintainers; [ pjones ];
--      broken = true; # 2018-04-11
+-    meta = with stdenv.lib; {
+-      homepage = "http://binwalk.org";
+-      description = "A tool for searching a given binary image for embedded files";
+-      platforms = platforms.all;
+-      maintainers = [ maintainers.koral ];
 -    };
 -  };
-+  caldavclientlibrary-asynk = callPackage ../development/python-modules/caldavclientlibrary-asynk { };
+-
+-  binwalk = self.binwalk_fun { };
+-  binwalk-full = self.binwalk_fun { visualizationSupport = true; pyqtgraph = self.pyqtgraph; };
++  binwalk-full = appendToName "full" (self.binwalk.override {
++    pyqtgraph = self.pyqtgraph;
++  });
  
-   biopython = callPackage ../development/python-modules/biopython { };
+   bitmath = callPackage ../development/python-modules/bitmath { };
  
