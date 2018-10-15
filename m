@@ -1,93 +1,77 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] pythonPackages.gateone: refactor move to python-modules
-Date: Mon, 15 Oct 2018 17:14:39 +0000
-Message-ID: <48471.patch.2b9be356386c@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] pythonPackages.ipaddr: refactor move to python-modules
+Date: Mon, 15 Oct 2018 17:14:40 +0000
+Message-ID: <48471.patch.13659f098d2a@nixpkgs.nixlore.dev>
 In-Reply-To: <48471@nixpkgs.nixlore.dev>
 References: <48471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/2b9be356386c71cf169a67b4eb21f62a748dddaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/13659f098d2a7459ca6adabe21fe97a319c20ed3
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gateone/default.nix        | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +----------
- 2 files changed, 36 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/gateone/default.nix
+ .../python-modules/ipaddr/default.nix         | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 17 +-------------
+ 2 files changed, 24 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/ipaddr/default.nix
 
-diff --git a/pkgs/development/python-modules/gateone/default.nix b/pkgs/development/python-modules/gateone/default.nix
+diff --git a/pkgs/development/python-modules/ipaddr/default.nix b/pkgs/development/python-modules/ipaddr/default.nix
 new file mode 100644
-index 000000000000..136c089ee4b6
+index 000000000000..4325e6ea8844
 --- /dev/null
-+++ b/pkgs/development/python-modules/gateone/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/ipaddr/default.nix
+@@ -0,0 +1,23 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchFromGitHub
-+, tornado
-+, futures
-+, html5lib
-+, pkgs
++, fetchPypi
 +, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  name = "gateone-1.2-0d57c3";
++  pname = "ipaddr";
++  version = "2.1.11";
 +  disabled = isPy3k;
 +
-+  src = pkgs.fetchFromGitHub {
-+    rev = "1d0e8037fbfb7c270f3710ce24154e24b7031bea";
-+    owner= "liftoff";
-+    repo = "GateOne";
-+    sha256 = "1ghrawlqwv7wnck6alqpbwy9mpv0y21cw2jirrvsxaracmvgk6vv";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1dwq3ngsapjc93fw61rp17fvzggmab5x1drjzvd4y4q0i255nm8v";
 +  };
 +
-+  propagatedBuildInputs = [tornado futures html5lib pkgs.openssl pkgs.cacert pkgs.openssh];
-+
-+  postInstall=''
-+    cp -R "$out/gateone/"* $out/lib/python2.7/site-packages/gateone
-+  '';
-+
 +  meta = with stdenv.lib; {
-+    homepage = https://liftoffsoftware.com/;
-+    description = "GateOne is a web-based terminal emulator and SSH client";
-+    maintainers = with maintainers; [ tomberek ];
-+    license = licenses.gpl3;
++    description = "Google's IP address manipulation library";
++    homepage = http://code.google.com/p/ipaddr-py/;
++    license = licenses.asl20;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d846e9b99ec4..4828b6679113 100644
+index 4828b6679113..8eab8cd96ecf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1802,26 +1802,7 @@ in {
+@@ -5618,22 +5618,7 @@ in {
  
-   functools32 = callPackage ../development/python-modules/functools32 { };
+   ipywidgets = callPackage ../development/python-modules/ipywidgets { };
  
--  gateone = buildPythonPackage rec {
--    name = "gateone-1.2-0d57c3";
--    disabled = ! isPy27;
--    src = pkgs.fetchFromGitHub {
--      rev = "1d0e8037fbfb7c270f3710ce24154e24b7031bea";
--      owner= "liftoff";
--      repo = "GateOne";
--      sha256 = "1ghrawlqwv7wnck6alqpbwy9mpv0y21cw2jirrvsxaracmvgk6vv";
--    };
--    propagatedBuildInputs = with self; [tornado futures html5lib pkgs.openssl pkgs.cacert pkgs.openssh];
--    meta = {
--      homepage = https://liftoffsoftware.com/;
--      description = "GateOne is a web-based terminal emulator and SSH client";
--      maintainers = with maintainers; [ tomberek ];
+-  ipaddr = buildPythonPackage rec {
+-    name = "ipaddr-${version}";
+-    version = "2.1.11";
+-    disabled = isPy3k;
 -
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/i/ipaddr/${name}.tar.gz";
+-      sha256 = "1dwq3ngsapjc93fw61rp17fvzggmab5x1drjzvd4y4q0i255nm8v";
 -    };
--    postInstall=''
--    cp -R "$out/gateone/"* $out/lib/python2.7/site-packages/gateone
--    '';
+-
+-    meta = {
+-      description = "Google's IP address manipulation library";
+-      homepage = http://code.google.com/p/ipaddr-py/;
+-      license = licenses.asl20;
+-    };
 -  };
-+  gateone = callPackage ../development/python-modules/gateone { };
++  ipaddr = callPackage ../development/python-modules/ipaddr { };
  
-   gcutil = buildPythonPackage rec {
-     name = "gcutil-1.16.1";
+   ipaddress = if (pythonAtLeast "3.3") then null else buildPythonPackage rec {
+     name = "ipaddress-1.0.18";
