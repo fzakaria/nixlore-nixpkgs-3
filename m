@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libraw: 0.18.12 -> 0.19.0
-Date: Sat, 13 Oct 2018 21:18:55 +0000
-Message-ID: <42988.merged.1539465535@nixpkgs.nixlore.dev>
-In-Reply-To: <42988@nixpkgs.nixlore.dev>
-References: <42988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xserver: Implement configuration of NVIDIA Optimus via PRIME
+Date: Mon, 15 Oct 2018 01:08:57 +0000
+Message-ID: <42846.c429680082@nixpkgs.nixlore.dev>
+In-Reply-To: <42846@nixpkgs.nixlore.dev>
+References: <42846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42988
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42846#issuecomment-429680082
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf7c4fbbbf19c5a4a09394348ca1984860095070.
+I went ahead and cherry-picked it in 195a573cc8ce5722c78082d2a23c55fd44ae1599 for now. I was just hoping we could get consensus on what the "right" name for all of these Optimus/Bumblebee/Prime/etc. names was. Hopefully we can clean it up later, though. It's more bikeshedding than anything.
