@@ -1,22 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gthumb does not play videos
-Date: Sun, 14 Oct 2018 19:36:28 +0000
-Message-ID: <43551.c429655515@nixpkgs.nixlore.dev>
-In-Reply-To: <43551@nixpkgs.nixlore.dev>
-References: <43551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gsignond: init at 1.0.7
+Date: Mon, 15 Oct 2018 00:29:46 +0000
+Message-ID: <43133.rc225016693@nixpkgs.nixlore.dev>
+In-Reply-To: <43133.patch.0bcd20e3d8d1@nixpkgs.nixlore.dev>
+References: <43133@nixpkgs.nixlore.dev> <43133.patch.0bcd20e3d8d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43551#issuecomment-429655515
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#discussion_r225016693
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I haven't asked upstream. (Too little time.)
+> diff --git a/pkgs/development/libraries/gsignond/plugins/oauth.nix b/pkgs/development/libraries/gsignond/plugins/oauth.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    json-glib
+> +    libsoup
+> +  ];
+> +
+> +  checkInputs = [ check ];
+> +  doCheck = true;
+> +
+> +  checkPhase = ''
 
-To test:
-1. Download short test video: ```$ youtube-dl https://www.youtube.com/watch?v=C0DPdy98e4c```
-2. Check that video plays in totem: ```$ totem "TEST VIDEO-C0DPdy98e4c.mkv"```
-3. Check that video plays in gthumb (WILL NOT WORK): ```$ gthumb "TEST VIDEO-C0DPdy98e4c.mkv"```
-
-With the patch from https://github.com/NixOS/nixpkgs/issues/43551#issuecomment-405092213 it should play the audio, but still have no picture. (At least that's what it did on release-18.03 branch in july.)
+Why explicit declaration?
