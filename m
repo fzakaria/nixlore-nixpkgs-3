@@ -1,17 +1,48 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security/misc: init
-Date: Mon, 15 Oct 2018 10:39:39 +0000
-Message-ID: <48439.c429798585@nixpkgs.nixlore.dev>
-In-Reply-To: <48439@nixpkgs.nixlore.dev>
-References: <48439@nixpkgs.nixlore.dev>
+Subject: How to enforce ordering of programs.ssh.extraConfig ?
+Date: Mon, 15 Oct 2018 10:40:32 +0000
+Message-ID: <48456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48439#issuecomment-429798585
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48456
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I'll change it to `allowUserNamespaces`
+## Issue description
 
-Apart from that, any thoughts on having a module for this compared to just adding the assert to the profile? I'm not sure at present what else could go into this module, but I'm thinking some of the other hardened profile things could be reified as options here, to aid discovery and overriding for users of the profile. But unless that happens, I'm not sure the module is justifiable?
+The ssh-config is not a commutative monoid,   You can't combine them in
+arbitrary ways to get a valid config  
+But currently they are considered like that ,and the configs get merged to a single string if
+you define `programs.ssh.extraConfig` in multiple modules.
+(e.g. https://unix.stackexchange.com/questions/16571/multiple-host-in-ssh-config).
+
+Another example:
+
+This 
+```
+Port 22
+# merge happens here
+Host github.com
+Hostname ssh.github.com
+Port 443
+```
+
+Is very different from:
+
+```
+
+Host github.com
+Hostname ssh.github.com
+Port 443
+# merge happens here
+Port 22
+```
+
+Is there a way we can force ordering of the `extraConfig` directives, such that when merging,
+stuff from a certain modules `X` is always above stuff from another module `Y`? Are there
+other examples of config files where these priorities matter?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48456
