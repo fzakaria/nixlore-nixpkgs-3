@@ -1,34 +1,36 @@
 From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python.pkgs.pymediainfo: fix test
-Date: Mon, 15 Oct 2018 11:50:09 +0000
-Message-ID: <48457.patch.6a4967d61fb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rapid-photo-downloader: 0.9.10 -> 0.9.12
+Date: Mon, 15 Oct 2018 11:50:10 +0000
+Message-ID: <48457.patch.6032bdd532c4@nixpkgs.nixlore.dev>
 In-Reply-To: <48457@nixpkgs.nixlore.dev>
 References: <48457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48457/commits/6a4967d61fb0735bae309ae0981dc56deaf31cd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48457/commits/6032bdd532c46dc11915c77d4992101b6a91221d
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymediainfo/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/graphics/rapid-photo-downloader/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymediainfo/default.nix b/pkgs/development/python-modules/pymediainfo/default.nix
-index 3245c3d3c48f..2169f23295a7 100644
---- a/pkgs/development/python-modules/pymediainfo/default.nix
-+++ b/pkgs/development/python-modules/pymediainfo/default.nix
-@@ -22,6 +22,11 @@ buildPythonPackage rec {
-                 'CDLL("${libmediainfo}/lib/libmediainfo${stdenv.hostPlatform.extensions.sharedLibrary}")' \
-       --replace 'CDLL("libmediainfo.so.0")' \
-                 'CDLL("${libmediainfo}/lib/libmediainfo${stdenv.hostPlatform.extensions.sharedLibrary}.0")'
-+
-+    # Fix test, remove after version 2.3.0
-+    substituteInPlace tests/test_pymediainfo.py \
-+      --replace 'codec, "AVC"'    'format, "AVC"' \
-+      --replace 'codec, "AAC LC"' 'format, "AAC"'
-   '';
+diff --git a/pkgs/applications/graphics/rapid-photo-downloader/default.nix b/pkgs/applications/graphics/rapid-photo-downloader/default.nix
+index d47f08c90b9c..d4edbae1d28e 100644
+--- a/pkgs/applications/graphics/rapid-photo-downloader/default.nix
++++ b/pkgs/applications/graphics/rapid-photo-downloader/default.nix
+@@ -6,11 +6,11 @@
  
-   nativeBuildInputs = [ setuptools_scm ];
+ python3Packages.buildPythonApplication rec {
+   pname = "rapid-photo-downloader";
+-  version = "0.9.10";
++  version = "0.9.12";
+ 
+   src = fetchurl {
+     url = "https://launchpad.net/rapid/pyqt/${version}/+download/${pname}-${version}.tar.gz";
+-    sha256 = "1i0lfj9gnfya49gxx59ls364z651fqagd4krnz9jhg9m0l48ljdf";
++    sha256 = "0nzahps7hs120xv2r55k293kialf83nx44x3jg85yh349rpqrii8";
+   };
+ 
+   # Disable version check and fix install tests
