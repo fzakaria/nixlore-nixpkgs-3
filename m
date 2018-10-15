@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: enable ldap support by default
-Date: Mon, 15 Oct 2018 12:20:43 +0000
-Message-ID: <48458.c429831225@nixpkgs.nixlore.dev>
-In-Reply-To: <48458@nixpkgs.nixlore.dev>
-References: <48458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] protobuf3: support cross compilation
+Date: Mon, 15 Oct 2018 12:21:10 +0000
+Message-ID: <48450.c429831386@nixpkgs.nixlore.dev>
+In-Reply-To: <48450@nixpkgs.nixlore.dev>
+References: <48450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48458#issuecomment-429831225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48450#issuecomment-429831386
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48458&attempt_id=64711142-6330-4a54-bfa5-2e9c7fad514f)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48450&attempt_id=0c2fca56-0643-4dae-bb54-5cd8d57ffdaa)
 
-Attempted: postfix
+Attempted: pkgsCross.aarch64-multiplatform.protobuf3_6
 
 Partial log (click to expand)
 ```
+shrinking RPATHs of ELF executables and libraries in /nix/store/8s1rh9c02h3727v0y9y6lnha60pbzwqa-protobuf-3.6.1
+shrinking /nix/store/8s1rh9c02h3727v0y9y6lnha60pbzwqa-protobuf-3.6.1/bin/protoc
+shrinking /nix/store/8s1rh9c02h3727v0y9y6lnha60pbzwqa-protobuf-3.6.1/lib/libprotoc.so.17.0.0
+shrinking /nix/store/8s1rh9c02h3727v0y9y6lnha60pbzwqa-protobuf-3.6.1/lib/libprotobuf.so.17.0.0
+shrinking /nix/store/8s1rh9c02h3727v0y9y6lnha60pbzwqa-protobuf-3.6.1/lib/libprotobuf-lite.so.17.0.0
 strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/dmkz9hsxqwknrg4rl5gsfdc074i8r448-postfix-3.3.1/libexec  /nix/store/dmkz9hsxqwknrg4rl5gsfdc074i8r448-postfix-3.3.1/bin  /nix/store/dmkz9hsxqwknrg4rl5gsfdc074i8r448-postfix-3.3.1/sbin
-patching script interpreter paths in /nix/store/dmkz9hsxqwknrg4rl5gsfdc074i8r448-postfix-3.3.1
-/nix/store/dmkz9hsxqwknrg4rl5gsfdc074i8r448-postfix-3.3.1/libexec/postfix/.postfix-script-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
-/nix/store/dmkz9hsxqwknrg4rl5gsfdc074i8r448-postfix-3.3.1/libexec/postfix/.post-install-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
-/nix/store/dmkz9hsxqwknrg4rl5gsfdc074i8r448-postfix-3.3.1/libexec/postfix/postmulti-script: interpreter directive changed from " /bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
-/nix/store/dmkz9hsxqwknrg4rl5gsfdc074i8r448-postfix-3.3.1/libexec/postfix/postfix-wrapper: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
-/nix/store/dmkz9hsxqwknrg4rl5gsfdc074i8r448-postfix-3.3.1/libexec/postfix/postfix-tls-script: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/dmkz9hsxqwknrg4rl5gsfdc074i8r448-postfix-3.3.1...
-moving /nix/store/dmkz9hsxqwknrg4rl5gsfdc074i8r448-postfix-3.3.1/sbin/* to /nix/store/dmkz9hsxqwknrg4rl5gsfdc074i8r448-postfix-3.3.1/bin
+stripping (with command strip and flags -S) in /nix/store/8s1rh9c02h3727v0y9y6lnha60pbzwqa-protobuf-3.6.1/lib  /nix/store/8s1rh9c02h3727v0y9y6lnha60pbzwqa-protobuf-3.6.1/bin
+patching script interpreter paths in /nix/store/8s1rh9c02h3727v0y9y6lnha60pbzwqa-protobuf-3.6.1
+checking for references to /build in /nix/store/8s1rh9c02h3727v0y9y6lnha60pbzwqa-protobuf-3.6.1...
+/nix/store/8s1rh9c02h3727v0y9y6lnha60pbzwqa-protobuf-3.6.1
 ```
