@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fmt: init at 5.2.1
-Date: Mon, 15 Oct 2018 07:07:55 +0000
-Message-ID: <48428.r164571169@nixpkgs.nixlore.dev>
-In-Reply-To: <48428@nixpkgs.nixlore.dev>
-References: <48428@nixpkgs.nixlore.dev>
+Subject: Re: `signal-desktop` unstable version has expired
+Date: Mon, 15 Oct 2018 07:38:22 +0000
+Message-ID: <48436.c429739449@nixpkgs.nixlore.dev>
+In-Reply-To: <48436@nixpkgs.nixlore.dev>
+References: <48436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48428#pullrequestreview-164571169
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48436#issuecomment-429739449
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+cc maintainers @ixmatus @primeos
