@@ -1,90 +1,102 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] pythonPackages.flowlogs_reader: refactor move to python-modules
-Date: Mon, 15 Oct 2018 17:14:35 +0000
-Message-ID: <48471.patch.ba22ab69e017@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] pythonPackages.fudge: refactor move to python-modules
+Date: Mon, 15 Oct 2018 17:14:36 +0000
+Message-ID: <48471.patch.3bf72707a447@nixpkgs.nixlore.dev>
 In-Reply-To: <48471@nixpkgs.nixlore.dev>
 References: <48471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/ba22ab69e0172ed492b548874f2da2c437d53863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/3bf72707a4471e0d667d8cb69131ee0010b7bc77
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../flowlogs_reader/default.nix               | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 +-------------
- 2 files changed, 31 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/flowlogs_reader/default.nix
+ .../python-modules/fudge/default.nix          | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 27 ++++-----------
+ 2 files changed, 41 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/fudge/default.nix
 
-diff --git a/pkgs/development/python-modules/flowlogs_reader/default.nix b/pkgs/development/python-modules/flowlogs_reader/default.nix
+diff --git a/pkgs/development/python-modules/fudge/default.nix b/pkgs/development/python-modules/fudge/default.nix
 new file mode 100644
-index 000000000000..1f2984990bb9
+index 000000000000..0f6d10c3c523
 --- /dev/null
-+++ b/pkgs/development/python-modules/flowlogs_reader/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/fudge/default.nix
+@@ -0,0 +1,34 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, botocore
-+, boto3
-+, docutils
-+, unittest2
-+, mock
++, nose
++, nosejs
++, sphinx
++, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "flowlogs_reader";
-+  version = "1.0.0";
++  pname = "fudge";
++  version = "1.1.0";
++  disabled = isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0158aki6m3pkf98hpd60088qyhrfxkmybdf8hv3qfl8nb61vaiwf";
++    sha256 = "eba59a926fa1df1ab6dddd69a7a8af21865b16cad800cb4d1af75070b0f52afb";
 +  };
 +
-+  propagatedBuildInputs = [ botocore boto3 docutils ];
-+  buildInputs = [ unittest2 mock ];
++  buildInputs = [ nose nosejs ];
++  propagatedBuildInputs = [ sphinx ];
++
++  checkPhase = ''
++    nosetests -v
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Python library to make retrieving Amazon VPC Flow Logs from CloudWatch Logs a bit easier";
-+    homepage = "https://github.com/obsrvbl/flowlogs-reader";
-+    maintainers = with maintainers; [ cransom ];
-+    license = licenses.asl20;
++    homepage = https://github.com/fudge-py/fudge;
++    description = "Replace real objects with fakes (mocks, stubs, etc) while testing";
++    license = licenses.mit;
++    maintainers = [ maintainers.costrouc ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4b005c290a98..107d5d58b98b 100644
+index 107d5d58b98b..4b46925285b0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1768,28 +1768,7 @@ in {
+@@ -1784,30 +1784,17 @@ in {
  
-   flit = callPackage ../development/python-modules/flit { };
+   ftputil = callPackage ../development/python-modules/ftputil { };
  
--  flowlogs_reader = buildPythonPackage rec {
--    name = "flowlogs_reader-1.0.0";
--
+-  fudge = buildPythonPackage rec {
+-    name = "fudge-1.1.0";
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/f/flowlogs_reader/${name}.tar.gz";
--      sha256 = "0158aki6m3pkf98hpd60088qyhrfxkmybdf8hv3qfl8nb61vaiwf";
+-      url = "mirror://pypi/f/fudge/${name}.tar.gz";
+-      sha256 = "eba59a926fa1df1ab6dddd69a7a8af21865b16cad800cb4d1af75070b0f52afb";
 -    };
--
--    propagatedBuildInputs = with self; [
--      botocore boto3 docutils
--    ];
--    buildInputs = with self; [
--      unittest2 mock
--    ];
--
--    meta = with pkgs.stdenv.lib; {
--      description = "Python library to make retrieving Amazon VPC Flow Logs from CloudWatch Logs a bit easier";
--      homepage = "https://github.com/obsrvbl/flowlogs-reader";
--      maintainers = with maintainers; [ cransom ];
--      license = licenses.asl20;
--    };
+-    buildInputs = with self; [ nose nosejs ];
+-    propagatedBuildInputs = with self; [ sphinx ];
++  fudge = callPackage ../development/python-modules/fudge { };
+ 
+-    disabled = isPy3k;
++  fudge_9 = self.fudge.overridePythonAttrs (old: rec {
++     version = "0.9.6";
+ 
+-    checkPhase = ''
+-      nosetests -v
+-    '';
 -  };
-+  flowlogs_reader = callPackage ../development/python-modules/flowlogs_reader { };
+-
+-  fudge_9 = self.fudge.override rec {
+-    name = "fudge-0.9.6";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/f/fudge/${name}.tar.gz";
++     src = fetchPypi {
++      pname = "fudge";
++      inherit version;
+       sha256 = "34690c4692e8717f4d6a2ab7d841070c93c8d0ea0d2615b47064e291f750b1a0";
+     };
+-  };
+-
++  });
  
-   fluent-logger = callPackage ../development/python-modules/fluent-logger {};
- 
+   funcparserlib = buildPythonPackage rec {
+     name = "funcparserlib-0.3.6";
