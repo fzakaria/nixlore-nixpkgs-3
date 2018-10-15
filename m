@@ -1,50 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module request for private cache proxy
-Date: Mon, 15 Oct 2018 10:50:55 +0000
-Message-ID: <48454.c429802430@nixpkgs.nixlore.dev>
-In-Reply-To: <48454@nixpkgs.nixlore.dev>
-References: <48454@nixpkgs.nixlore.dev>
+Subject: Re: Gnome3 - Can't login google-account with online-accounts
+Date: Mon, 15 Oct 2018 11:06:29 +0000
+Message-ID: <48424.c429807471@nixpkgs.nixlore.dev>
+In-Reply-To: <48424@nixpkgs.nixlore.dev>
+References: <48424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48454#issuecomment-429802430
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48424#issuecomment-429807471
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could use the `nginx` module  and set up a `virtualHost` with that config inside.
-Due to the merging behaviour of nixos modules, this will work, even if you already defined
-nginx somewhere else. (Unless a `virtualHost` called `cache.arianvp.me`) already exists
-
-
-```
-systemd.tmpfiles.rules = [ "d /data/nginx/nar/temp" "d /data/nginx/nar/store" ];
-services.nginx = {
-  enable = true;
-  virtualHosts."cache.acme.corp" = {
-    locations = {
-      "~ ^/nix-cache-info".extraConfig = ''
-      proxy_store        on;
-      proxy_store_access user:rw group:rw all:r;
-      proxy_temp_path    /data/nginx/nix-cache-info/temp;
-      root               /data/nginx/nix-cache-info/store;
-
-      proxy_set_header Host "cache.nixos.org";
-      proxy_pass https://cache.nixos.org;
-      '';
-
-      };
-      "~ ^/nar/.+$".extraConfig = ''
-      proxy_store        on;
-      proxy_store_access user:rw group:rw all:r;
-      proxy_temp_path    /data/nginx/nar/temp;
-      root               /data/nginx/nar/store;
-
-      proxy_set_header Host "cache.nixos.org";
-      proxy_pass https://cache.nixos.org;
-      '';
-    };
-  };
-};
-
-```
+If you really want to, it is still possible: The fields are still there and you might see your mouse cursor change.  If you select all and drag it, you see the placement of the fields and buttons.
