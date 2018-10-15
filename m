@@ -1,34 +1,37 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wasm: add as temporary alias to proglodyte-wasm
-Date: Mon, 15 Oct 2018 01:29:01 +0000
-Message-ID: <48444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasm: add as temporary alias to proglodyte-wasm
+Date: Mon, 15 Oct 2018 01:29:02 +0000
+Message-ID: <48444.patch.711a0ea2ca55@nixpkgs.nixlore.dev>
+In-Reply-To: <48444@nixpkgs.nixlore.dev>
+References: <48444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48444/commits/711a0ea2ca55799ffc149c2aaecf819dddcd5f63
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Completion of https://github.com/NixOS/nixpkgs/pull/44962, esp. https://github.com/NixOS/nixpkgs/pull/44962#issuecomment-429619042
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/aliases.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48444
-base-commit: 8a3a91f29b4a517c540bee42f01701762243f808
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 8fcf0baba02d..43b682675ebf 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -318,6 +318,14 @@ mapAliases ({
+   xlibs = xorg; # added 2015-09
+   youtubeDL = youtube-dl;  # added 2014-10-26
+ 
++  # added 2018-10-16
++  # TODO(ekleog): remove after 19.03 branch-off
++  # TODO(ekleog): add ‘wasm’ alias to ‘ocamlPackages.wasm’ after 19.09
++  # branch-off
++  wasm = lib.warn
++    "‘wasm’ package has been renamed ‘proglodyte-wasm’, and will be dropped in the next release"
++    proglodyte-wasm;
++
+   # added 2017-05-27
+   wineMinimal = winePackages.minimal;
+   wineFull = winePackages.full;
