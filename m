@@ -1,24 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu: fix metadata (GPLv2 -> GPLv2+, http -> https)
-Date: Mon, 15 Oct 2018 02:29:00 +0000
-Message-ID: <48445.c429689893@nixpkgs.nixlore.dev>
-In-Reply-To: <48445@nixpkgs.nixlore.dev>
-References: <48445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.gidgethub: init at 2.5.0
+Date: Mon, 15 Oct 2018 02:30:54 +0000
+Message-ID: <48415.c429690133@nixpkgs.nixlore.dev>
+In-Reply-To: <48415@nixpkgs.nixlore.dev>
+References: <48415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48445#issuecomment-429689893
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48415#issuecomment-429690133
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48445&attempt_id=807d3e77-fff1-4739-8f10-a9bd0c1a03d8)
-
-The following builds were skipped because they don't evaluate on x86_64-linux: dolphin-emu
-
-Partial log (click to expand)
-```
-Cannot nix-instantiate `dolphin-emu' because:
-error: attribute 'dolphin-emu' in selection path 'dolphin-emu' not found
-
-```
+@GrahamcOfBorg build python2Packages.gidgethub python3Packages.gidgethub
