@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chrootenv: setuid wrappers don't work
-Date: Sat, 13 Oct 2018 16:57:20 +0000
-Message-ID: <32536.closed.1539449840@nixpkgs.nixlore.dev>
-In-Reply-To: <32536@nixpkgs.nixlore.dev>
-References: <32536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add pkgs.nixos function
+Date: Mon, 15 Oct 2018 11:57:50 +0000
+Message-ID: <32422.c429823629@nixpkgs.nixlore.dev>
+In-Reply-To: <32422@nixpkgs.nixlore.dev>
+References: <32422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32536
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32422#issuecomment-429823629
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Similar PR for [`nixosTest`](#47684)
