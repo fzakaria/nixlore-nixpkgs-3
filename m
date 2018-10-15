@@ -1,36 +1,71 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] release-notes/18-09: add licenses marked as unfree
-Date: Mon, 15 Oct 2018 13:55:22 +0000
-Message-ID: <48463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] release-notes/18-09: add licenses marked as unfree
+Date: Mon, 15 Oct 2018 13:55:23 +0000
+Message-ID: <48463.patch.2a2c99673bca@nixpkgs.nixlore.dev>
+In-Reply-To: <48463@nixpkgs.nixlore.dev>
+References: <48463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48463/commits/2a2c99673bca1d30d53c530787a10a7d1c5b1de6
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds missing backwards-incompatible change in the release notes. Needs backport to 18.09 for display on nixos.org.
-
-Docs built locally and verified.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-1809.xml | 42 ++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48463
-base-commit: a8a3928a34146b3f6ad6152cf41e936ffb3ec625
+diff --git a/nixos/doc/manual/release-notes/rl-1809.xml b/nixos/doc/manual/release-notes/rl-1809.xml
+index c5521735428b..0ddf40acbfcc 100644
+--- a/nixos/doc/manual/release-notes/rl-1809.xml
++++ b/nixos/doc/manual/release-notes/rl-1809.xml
+@@ -475,6 +475,48 @@ $ nix-instantiate -E '(import &lt;nixpkgsunstable&gt; {}).gitFull'
+   </para>
+ 
+   <itemizedlist>
++   <listitem>
++    <para>
++     Some licenses that were incorrectly not marked as unfree now are. This is
++     the case for:
++     <itemizedlist>
++      <listitem>
++       <para>
++        cc-by-nc-sa-20: Creative Commons Attribution Non Commercial Share Alike
++        2.0
++       </para>
++      </listitem>
++      <listitem>
++       <para>
++        cc-by-nc-sa-25: Creative Commons Attribution Non Commercial Share Alike
++        2.5
++       </para>
++      </listitem>
++      <listitem>
++       <para>
++        cc-by-nc-sa-30: Creative Commons Attribution Non Commercial Share Alike
++        3.0
++       </para>
++      </listitem>
++      <listitem>
++       <para>
++        cc-by-nc-sa-40: Creative Commons Attribution Non Commercial Share Alike
++        4.0
++       </para>
++      </listitem>
++      <listitem>
++       <para>
++        cc-by-nd-30: Creative Commons Attribution-No Derivative Works v3.00
++       </para>
++      </listitem>
++      <listitem>
++       <para>
++        msrla: Microsoft Research License Agreement
++       </para>
++      </listitem>
++     </itemizedlist>
++    </para>
++   </listitem>
+    <listitem>
+     <para>
+      The deprecated <varname>services.cassandra</varname> module has seen a
