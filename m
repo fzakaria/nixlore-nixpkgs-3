@@ -1,23 +1,31 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Backport #46453
-Date: Mon, 15 Oct 2018 01:42:37 +0000
-Message-ID: <48155.c429683743@nixpkgs.nixlore.dev>
-In-Reply-To: <48155@nixpkgs.nixlore.dev>
-References: <48155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm: add as temporary alias to proglodyte-wasm
+Date: Mon, 15 Oct 2018 01:43:58 +0000
+Message-ID: <48444.c429683897@nixpkgs.nixlore.dev>
+In-Reply-To: <48444@nixpkgs.nixlore.dev>
+References: <48444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48155#issuecomment-429683743
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48444#issuecomment-429683897
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samuelrivas Yea, the "chance it might break some workflows" was intended to fit within the "shouldn't" part of "shouldn't break any existing code." i.e. it is a slight change in mechanism, so it's hard to say for sure that nothing will break even though it seems unlikely that anything would break.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48444&attempt_id=8c248163-f60e-4d39-9dc1-e5e4592f0662)
 
-Basically, we've change `env` to be based on `shellFor`. `shellFor` is designed to do much the same job as `env` was originally, except to get the inputs of multiple packages instead of just one. So it's possible that in the generalization from one to many we failed to port some behavior or something along those lines. It looks to me like `shellFor` should cover everything correctly, but the fact that it's a new and different system gives me pause for backporting to a stable channel.
+Attempted: wasm
 
-My preference would be to do the backport:
-
-- This change is largely an implementation detail, so it's the kind of change that can be easily reverted if it turns out to be a bad change to shove on a stable channel.
-- It's a change that I feel fairly confident is a stable change.
-- EDIT: The change also improves some workflows. The old `env` did some things a little wrong that `shellFor` does right. So assuming I'm right that there's nothing in the inverse of that, this should be an improvement.
+Partial log (click to expand)
+```
+these paths will be fetched (18.25 MiB download, 95.39 MiB unpacked):
+  /nix/store/2v3whmcll5hiffwxdjbf68i9vamq6y9y-wasm-0.0.1
+  /nix/store/9r816i9apd5f0aqj5mbqcwqmm89c2p1v-icu4c-58.2
+  /nix/store/fyd0fji91l1j8lxw6rla7vh7fyp9gvqp-v8-5.4.232
+  /nix/store/fzdlk99zl4cnjip2zvxc1r5khycs09h4-sexpr_wasm_prototype
+copying path '/nix/store/fzdlk99zl4cnjip2zvxc1r5khycs09h4-sexpr_wasm_prototype' from 'https://cache.nixos.org'...
+copying path '/nix/store/9r816i9apd5f0aqj5mbqcwqmm89c2p1v-icu4c-58.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/fyd0fji91l1j8lxw6rla7vh7fyp9gvqp-v8-5.4.232' from 'https://cache.nixos.org'...
+copying path '/nix/store/2v3whmcll5hiffwxdjbf68i9vamq6y9y-wasm-0.0.1' from 'https://cache.nixos.org'...
+/nix/store/2v3whmcll5hiffwxdjbf68i9vamq6y9y-wasm-0.0.1
+```
