@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deepin-wallpapers: init at 1.7.5; deepin-desktop-schemas: init at 3.2.18.7
-Date: Mon, 15 Oct 2018 11:07:23 +0000
-Message-ID: <48334.merged.1539601643@nixpkgs.nixlore.dev>
-In-Reply-To: <48334@nixpkgs.nixlore.dev>
-References: <48334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ssh: expose StreamLocalBindUnlink sshd config option
+Date: Mon, 15 Oct 2018 11:28:23 +0000
+Message-ID: <48447.c429814286@nixpkgs.nixlore.dev>
+In-Reply-To: <48447@nixpkgs.nixlore.dev>
+References: <48447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48334
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48447#issuecomment-429814286
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f44a2267fdcb775e260c81e53166ea5d0513ceda.
+> While this could otherwise be manually enabled by users using config.services.openssh.extraConfig, having high-utility functionality that depends on this flag being set to a non-default value argues in favor of exposing it directly.
+
+There are reasons for not always directly exposing all options. Exposing all options adds code bloat, takes maintenance, and will typically lag the options provided by the tool. Of course, adding them does allow for (additional) validation.
