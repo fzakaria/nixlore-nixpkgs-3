@@ -1,106 +1,123 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] pythonPackages.bsddb3: 6.1.1 -> 6.2.6
-Date: Mon, 15 Oct 2018 17:14:14 +0000
-Message-ID: <48471.patch.551e242387db@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] pythonPackages.box2d: 2.3b0 -> 2.3.2
+Date: Mon, 15 Oct 2018 17:14:15 +0000
+Message-ID: <48471.patch.05aa6f96f551@nixpkgs.nixlore.dev>
 In-Reply-To: <48471@nixpkgs.nixlore.dev>
 References: <48471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/551e242387db55520bf2d60031d4cbd2724d522f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/05aa6f96f551910ffe9787e8940d1c10343fd914
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-refactor move to python-modules.
+refactor move to python-modules
 ---
- .../python-modules/bsddb3/default.nix         | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 30 +--------------
- 2 files changed, 39 insertions(+), 29 deletions(-)
- create mode 100644 pkgs/development/python-modules/bsddb3/default.nix
+ .../python-modules/box2d/default.nix          | 37 +++++++++++++++++++
+ .../python-modules/box2d/disable-test.patch   | 14 -------
+ pkgs/top-level/python-packages.nix            | 26 +------------
+ 3 files changed, 38 insertions(+), 39 deletions(-)
+ create mode 100644 pkgs/development/python-modules/box2d/default.nix
+ delete mode 100644 pkgs/development/python-modules/box2d/disable-test.patch
 
-diff --git a/pkgs/development/python-modules/bsddb3/default.nix b/pkgs/development/python-modules/bsddb3/default.nix
+diff --git a/pkgs/development/python-modules/box2d/default.nix b/pkgs/development/python-modules/box2d/default.nix
 new file mode 100644
-index 000000000000..971aac70ad8e
+index 000000000000..f1bd87126795
 --- /dev/null
-+++ b/pkgs/development/python-modules/bsddb3/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/box2d/default.nix
+@@ -0,0 +1,37 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pkgs
++, swig2
++, pkgs-box2d
 +, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "bsddb3";
-+  version = "6.2.6";
++  pname = "Box2D";
++  version = "2.3.2";
 +  disabled = isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "42d621f4037425afcb16b67d5600c4556271a071a9a7f7f2c2b1ba65bc582d05";
++    sha256 = "d1557dffdf9c1d6c796ec5df53e3d93227bb026c14b8411d22c295edaa2fb225";
 +  };
 +
-+  buildInputs = [ pkgs.db ];
-+
-+  # Judging from SyntaxError in test
-+  doCheck = false; # test suite breaks python3 compatibility
-+
-+  # Path to database need to be set.
-+  # Somehow the setup.py flag is not propagated.
-+  #setupPyBuildFlags = [ "--berkeley-db=${pkgs.db}" ];
-+  # We can also use a variable
-+  preConfigure = ''
-+    export BERKELEYDB_DIR=${pkgs.db.dev};
++  postPatch = ''
++    sed -i "s/'Box2D.tests' : 'tests'//" setup.py
 +  '';
 +
-+  meta = with stdenv.lib; {
-+    description = "Python bindings for Oracle Berkeley DB";
-+    homepage = https://www.jcea.es/programacion/pybsddb.htm;
-+    license = with licenses; [ agpl3 ]; # License changed from bsd3 to agpl3 since 6.x
-+    maintainers = [ maintainers.costrouc ];
-+  };
++  buildInputs = [ swig2 pkgs-box2d ];
 +
++  # tests not included with pypi release
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/pybox2d/pybox2d;
++    description = ''
++      A 2D game physics library for Python under
++      the very liberal zlib license
++    '';
++    license = licenses.zlib;
++    maintainers = with maintainers; [ sepi ];
++  };
 +}
+diff --git a/pkgs/development/python-modules/box2d/disable-test.patch b/pkgs/development/python-modules/box2d/disable-test.patch
+deleted file mode 100644
+index bc2897a8b100..000000000000
+--- a/pkgs/development/python-modules/box2d/disable-test.patch
++++ /dev/null
+@@ -1,14 +0,0 @@
+-Common subdirectories: Box2D-2.3b0/Box2D and Box2D-2.3b0.new/Box2D
+-Common subdirectories: Box2D-2.3b0/examples and Box2D-2.3b0.new/examples
+-Common subdirectories: Box2D-2.3b0/library and Box2D-2.3b0.new/library
+-diff -u Box2D-2.3b0/setup.py Box2D-2.3b0.new/setup.py
+---- Box2D-2.3b0/setup.py	2013-02-02 18:09:34.000000000 +0100
+-+++ Box2D-2.3b0.new/setup.py	2014-10-25 13:32:07.136922343 +0200
+-@@ -176,7 +176,6 @@
+-     package_dir      = {'Box2D': library_path, 
+-                         'Box2D.b2': os.path.join(library_path, 'b2'),
+-                         'Box2D.tests' : 'tests'},
+--    test_suite       = 'tests',
+-     options          = { 'build_ext': { 'swig_opts' : swig_arguments },
+-                          'egg_info' : { 'egg_base' : library_base },
+-                         },
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7ef02f63bcb9..a65583a413b8 100644
+index a65583a413b8..144ee205ecc7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1182,35 +1182,7 @@ in {
+@@ -1225,31 +1225,7 @@ in {
  
-   bpython = callPackage ../development/python-modules/bpython {};
+   bottle = callPackage ../development/python-modules/bottle { };
  
--  bsddb3 = buildPythonPackage rec {
--    name = "bsddb3-${version}";
--    version = "6.1.1";
+-  box2d = buildPythonPackage rec {
+-    name = "box2d-${version}";
+-    version = "2.3b0";
+-    disabled = (!isPy27);
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/b/bsddb3/${name}.tar.gz";
--      sha256 = "6f21b0252125c07798d784c164ef135ad153d226c01b290258ee1c5b9e7c4dd3";
+-      url = "mirror://pypi/B/Box2D/Box2D-2.3b0.zip";
+-      sha256 = "4519842c650b0153550eb0c9864da46b5a4ec8555c68b70f5cd2952a21c788b0";
 -    };
 -
--    buildInputs = [ pkgs.db ];
+-    patches = [ ../development/python-modules/box2d/disable-test.patch ];
 -
--    # Judging from SyntaxError in test
--#    disabled = isPy3k;
--    doCheck = false; # test suite breaks python3 compatibility
--
--    # Path to database need to be set.
--    # Somehow the setup.py flag is not propagated.
--    #setupPyBuildFlags = [ "--berkeley-db=${pkgs.db}" ];
--    # We can also use a variable
--    preConfigure = ''
--      export BERKELEYDB_DIR=${pkgs.db.dev};
--    '';
+-    propagatedBuildInputs = [ pkgs.swig2 pkgs.box2d ];
 -
 -    meta = {
--      description = "Python bindings for Oracle Berkeley DB";
--      homepage = https://www.jcea.es/programacion/pybsddb.htm;
--      license = with licenses; [ agpl3 ]; # License changed from bsd3 to agpl3 since 6.x
+-      homepage = https://code.google.com/p/pybox2d/;
+-      description = ''
+-        A 2D game physics library for Python under
+-        the very liberal zlib license
+-      '';
+-      license = licenses.zlib;
+-      platforms = platforms.all;
+-      maintainers = with maintainers; [ sepi ];
 -    };
 -  };
-+  bsddb3 = callPackage ../development/python-modules/bsddb3 { };
++  box2d = callPackage ../development/python-modules/box2d { pkgs-box2d = pkgs.box2d; };
  
-   bkcharts = callPackage ../development/python-modules/bkcharts { };
+   branca = callPackage ../development/python-modules/branca { };
  
