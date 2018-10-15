@@ -1,46 +1,101 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Refactor ~200 package from python-packages.nix -> python-modules
-Date: Mon, 15 Oct 2018 17:14:07 +0000
-Message-ID: <48471@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] pythonPackages.caldavclientlibrary-asynk: refactor move to python-modules
+Date: Mon, 15 Oct 2018 17:14:08 +0000
+Message-ID: <48471.patch.8843eb63d670@nixpkgs.nixlore.dev>
+In-Reply-To: <48471@nixpkgs.nixlore.dev>
+References: <48471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/8843eb63d67090acd5592f6630cf12ff2da3c2e1
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-Strictly moving package to `python-modules`. Did not attempt to upgrade package unless it added python 3 support or was broken. Also converted `fetch...` to `fetchPypi` to make future upgrades easier. All packages have been tested in sandbox mode to build properly.
-
-As of the last edit there are ~456 remaining packages.
-```
-grep "buildPythonPackage" python-packages.nix | wc
-    456    2322   18504
-```
-General steps taken:
- - added any missing meta information (license, description, homepage)
- - `fetch...` -> `fetchPypi`
- - `name = "something-1.0.1";` ->`version="1.0.1"; pname="something";`
- - kept `pkgs` reference (would have taken a lot of time to refactor out)
- - `!isPy27` -> `isPy3k`
- - moved disabled next to version, pname.
- - remove `platforms.all` let `buildPythonPackage` determine
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../caldavclientlibrary-asynk/default.nix     | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 29 +--------------
+ 2 files changed, 36 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/development/python-modules/caldavclientlibrary-asynk/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48471
-base-commit: 7414ec1fa0e6d41d7fcfc2ffb9405455b4239edc
+diff --git a/pkgs/development/python-modules/caldavclientlibrary-asynk/default.nix b/pkgs/development/python-modules/caldavclientlibrary-asynk/default.nix
+new file mode 100644
+index 000000000000..7f4857a95319
+--- /dev/null
++++ b/pkgs/development/python-modules/caldavclientlibrary-asynk/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv
++, buildPythonPackage
++, fetchgit
++, isPy3k
++}:
++
++buildPythonPackage rec {
++  version = "asynkdev";
++  pname = "caldavclientlibrary-asynk";
++
++  src = fetchgit {
++    url = "https://github.com/skarra/CalDAVClientLibrary.git";
++    rev = "06699b08190d50cc2636b921a654d67db0a967d1";
++    sha256 = "157q32251ac9x3gdshgrjwsy48nq74vrzviswvph56h9wa8ksnnk";
++  };
++
++  disabled = isPy3k;
++
++  meta = with stdenv.lib; {
++    description = "A Python library and tool for CalDAV";
++
++    longDescription = ''
++      CalDAVCLientLibrary is a Python library and tool for CalDAV.
++
++      This package is the unofficial CalDAVCLientLibrary Python
++      library maintained by the author of Asynk and is needed for
++      that package.
++    '';
++
++    homepage = https://github.com/skarra/CalDAVClientLibrary/tree/asynkdev/;
++    maintainers = with maintainers; [ pjones ];
++    broken = true; # 2018-04-11
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 607b4b610188..6a26d7652f08 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1065,34 +1065,7 @@ in {
+ 
+   bitmath = callPackage ../development/python-modules/bitmath { };
+ 
+-  caldavclientlibrary-asynk = buildPythonPackage rec {
+-    version = "asynkdev";
+-    name = "caldavclientlibrary-asynk-${version}";
+-
+-    src = pkgs.fetchgit {
+-      url = "https://github.com/skarra/CalDAVClientLibrary.git";
+-      rev = "06699b08190d50cc2636b921a654d67db0a967d1";
+-      sha256 = "157q32251ac9x3gdshgrjwsy48nq74vrzviswvph56h9wa8ksnnk";
+-    };
+-
+-    disabled = isPy3k;
+-
+-    meta = {
+-      description = "A Python library and tool for CalDAV";
+-
+-      longDescription = ''
+-        CalDAVCLientLibrary is a Python library and tool for CalDAV.
+-
+-        This package is the unofficial CalDAVCLientLibrary Python
+-        library maintained by the author of Asynk and is needed for
+-        that package.
+-      '';
+-
+-      homepage = https://github.com/skarra/CalDAVClientLibrary/tree/asynkdev/;
+-      maintainers = with maintainers; [ pjones ];
+-      broken = true; # 2018-04-11
+-    };
+-  };
++  caldavclientlibrary-asynk = callPackage ../development/python-modules/caldavclientlibrary-asynk { };
+ 
+   biopython = callPackage ../development/python-modules/biopython { };
+ 
