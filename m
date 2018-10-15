@@ -1,82 +1,73 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] pythonPackages.i3-py: refactor move to python-packages
-Date: Mon, 15 Oct 2018 17:15:20 +0000
-Message-ID: <48471.patch.ad4b2e1d10ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] pythonPackages.jsonpointer: refactor move to python-modules
+Date: Mon, 15 Oct 2018 17:15:21 +0000
+Message-ID: <48471.patch.728825729dcb@nixpkgs.nixlore.dev>
 In-Reply-To: <48471@nixpkgs.nixlore.dev>
 References: <48471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/ad4b2e1d10ac2e14b6c20ae9fb7f7a29c53af39d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/728825729dcb564246f6aad8b01989365a78f8c7
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/i3-py/default.nix          | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +--------------
- 2 files changed, 26 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/i3-py/default.nix
+ .../python-modules/jsonpointer/default.nix    | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 15 +------------
+ 2 files changed, 22 insertions(+), 14 deletions(-)
+ create mode 100644 pkgs/development/python-modules/jsonpointer/default.nix
 
-diff --git a/pkgs/development/python-modules/i3-py/default.nix b/pkgs/development/python-modules/i3-py/default.nix
+diff --git a/pkgs/development/python-modules/jsonpointer/default.nix b/pkgs/development/python-modules/jsonpointer/default.nix
 new file mode 100644
-index 000000000000..e433cd51c20c
+index 000000000000..c07a4bf3a358
 --- /dev/null
-+++ b/pkgs/development/python-modules/i3-py/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/jsonpointer/default.nix
+@@ -0,0 +1,21 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.6.4";
-+  pname = "i3-py";
++  pname = "jsonpointer";
++  version = "1.9";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1sgl438jrb4cdyl7hbc3ymwsf7y3zy09g1gh7ynilxpllp37jc8y";
++    sha256 = "39403b47a71aa782de6d80db3b78f8a5f68ad8dfc9e674ca3bb5b32c15ec7308";
 +  };
 +
-+  # no tests in tarball
-+  doCheck = false;
-+
 +  meta = with stdenv.lib; {
-+    description = "Tools for i3 users and developers";
-+    homepage =  "https://github.com/ziberna/i3-py";
-+    license = licenses.gpl3;
-+    platforms = platforms.linux;
++    description = "Resolve JSON Pointers in Python";
++    homepage = "https://github.com/stefankoegl/python-json-pointer";
++    license = stdenv.lib.licenses.bsd2; # "Modified BSD license, says pypi"
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d1fb19f8a7d4..0e0be30c48ab 100644
+index 0e0be30c48ab..a38509b109c7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1902,25 +1902,7 @@ in {
+@@ -1926,20 +1926,7 @@ in {
  
-   iniparse = callPackage ../development/python-modules/iniparse { };
+   jsonpickle = callPackage ../development/python-modules/jsonpickle { };
  
--  i3-py = buildPythonPackage rec {
--    version = "0.6.4";
--    name = "i3-py-${version}";
+-  jsonpointer = buildPythonPackage rec {
+-    name = "jsonpointer-1.9";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/i/i3-py/i3-py-${version}.tar.gz";
--      sha256 = "1sgl438jrb4cdyl7hbc3ymwsf7y3zy09g1gh7ynilxpllp37jc8y";
+-      url = "mirror://pypi/j/jsonpointer/${name}.tar.gz";
+-      sha256 = "39403b47a71aa782de6d80db3b78f8a5f68ad8dfc9e674ca3bb5b32c15ec7308";
 -    };
--
--    # no tests in tarball
--    doCheck = false;
 -
 -    meta = {
--      description = "Tools for i3 users and developers";
--      homepage =  "https://github.com/ziberna/i3-py";
--      license = licenses.gpl3;
--      platforms = platforms.linux;
+-      description = "Resolve JSON Pointers in Python";
+-      homepage = "https://github.com/stefankoegl/python-json-pointer";
+-      license = stdenv.lib.licenses.bsd2; # "Modified BSD license, says pypi"
 -    };
 -  };
-+  i3-py = callPackage ../development/python-modules/i3-py { };
++  jsonpointer = callPackage ../development/python-modules/jsonpointer { };
  
-   JayDeBeApi = callPackage ../development/python-modules/JayDeBeApi {};
- 
+   jsonrpclib = buildPythonPackage rec {
+     name = "jsonrpclib-${version}";
