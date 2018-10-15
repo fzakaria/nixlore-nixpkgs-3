@@ -1,27 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ejpcmac" <ejpcmac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkgs.extend for adding overlays
-Date: Mon, 15 Oct 2018 11:52:11 +0000
-Message-ID: <47430.rc225135863@nixpkgs.nixlore.dev>
-In-Reply-To: <47430.rc225107762@nixpkgs.nixlore.dev>
-References: <47430@nixpkgs.nixlore.dev> <47430.rc225107762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] erlangR21: 21.0 -> 21.1.1
+Date: Mon, 15 Oct 2018 13:02:22 +0000
+Message-ID: <47371.c429844367@nixpkgs.nixlore.dev>
+In-Reply-To: <47371@nixpkgs.nixlore.dev>
+References: <47371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47430#discussion_r225135863
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47371#issuecomment-429844367
+X-GitHub-Login: ejpcmac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-> @@ -154,6 +154,19 @@ let
-> [...]
->        };
->      };
-> +
-> +    # Extend the package set with zero or more overlays. This preserves
-> +    # preexisting overlays. Prefer to initialize with the right overlays
-> +    # in one go when calling Nixpkgs, for performance and simplicity.
-> +    appendOverlays = extraOverlays:
-> +      import ./stage.nix (args // { overlays = args.overlays ++ extraOverlays; });
-
-Doesn't that hurt performance, in case someone needs to add more than one overlay at a time?
+Let’s try again with Erlang/OTP 21.1.1.
