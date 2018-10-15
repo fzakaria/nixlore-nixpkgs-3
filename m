@@ -1,15 +1,15 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libusb-compat: 0.1.5 -> 0.1.7 && change libusb source to GitHub
-Date: Mon, 15 Oct 2018 07:01:05 +0000
-Message-ID: <48434.c429730275@nixpkgs.nixlore.dev>
-In-Reply-To: <48434@nixpkgs.nixlore.dev>
-References: <48434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security/misc: init
+Date: Mon, 15 Oct 2018 07:01:16 +0000
+Message-ID: <48439.c429730319@nixpkgs.nixlore.dev>
+In-Reply-To: <48439@nixpkgs.nixlore.dev>
+References: <48439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48434#issuecomment-429730275
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48439#issuecomment-429730319
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that the switch to staging pulled all the other commits from master over too. Should I rather rebase my commits? I've never contributed something to staging before. :cry:
+If disable is too unclear, maybe "remove" or some other wording could be used. I don't want to say `enableUserNamespaces = false` in my config, however, as long as the default is to enable them, if that makes sense.
