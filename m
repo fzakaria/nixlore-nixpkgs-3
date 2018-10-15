@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tensorflow: 1.9.0 -> 1.11.0
-Date: Mon, 15 Oct 2018 12:49:53 +0000
-Message-ID: <45709.merged.1539607793@nixpkgs.nixlore.dev>
-In-Reply-To: <45709@nixpkgs.nixlore.dev>
-References: <45709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos manual: releases workflow improvements
+Date: Mon, 15 Oct 2018 19:00:44 +0000
+Message-ID: <45957.c429974499@nixpkgs.nixlore.dev>
+In-Reply-To: <45957@nixpkgs.nixlore.dev>
+References: <45957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45709
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45957#issuecomment-429974499
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8a3928a34146b3f6ad6152cf41e936ffb3ec625.
+See #48222 → AMIs (and possibly other out-of-hydra artifacts?)
