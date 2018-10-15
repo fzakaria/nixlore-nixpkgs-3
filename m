@@ -1,17 +1,27 @@
-From: "DIzFer" <DIzFer@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security/misc: init
-Date: Mon, 15 Oct 2018 12:08:57 +0000
-Message-ID: <48439.c429827245@nixpkgs.nixlore.dev>
-In-Reply-To: <48439@nixpkgs.nixlore.dev>
-References: <48439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] protobuf3: support cross compilation
+Date: Mon, 15 Oct 2018 12:18:14 +0000
+Message-ID: <48450.rc225142904@nixpkgs.nixlore.dev>
+In-Reply-To: <48450.rc225108775@nixpkgs.nixlore.dev>
+References: <48450@nixpkgs.nixlore.dev> <48450.rc225108775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48439#issuecomment-429827245
-X-GitHub-Login: DIzFer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48450#discussion_r225142904
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ha! I was too slow. I was stuck trying to find the assertions magic. WIll test tomorrow probably :)
+> diff --git a/pkgs/development/libraries/protobuf/generic-v3.nix b/pkgs/development/libraries/protobuf/generic-v3.nix
+> @@ -1,13 +1,12 @@
+> [...]
+> -, buildProtobuf ? null
+>  , version, sha256
+>  , ...
+>  }:
+>  
+> -stdenv.mkDerivation rec {
+> +let
+> +mkProtobufDerivation = buildProtobuf: stdenv: stdenv.mkDerivation rec {
 
-While I'm here, have I been living a lie, or is  [ENOSPEC](https://github.com/NixOS/nixpkgs/pull/48439/files#diff-0dda962f1c0c1359f13f9b0c19d68587R21) a typo?
+Good call!
