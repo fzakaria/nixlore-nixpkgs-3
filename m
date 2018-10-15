@@ -1,27 +1,32 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] protobuf3: support cross compilation
-Date: Mon, 15 Oct 2018 10:10:40 +0000
-Message-ID: <48450.rc225108775@nixpkgs.nixlore.dev>
-In-Reply-To: <48450.patch.65a81afcf5ef@nixpkgs.nixlore.dev>
-References: <48450@nixpkgs.nixlore.dev> <48450.patch.65a81afcf5ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cmd2: 0.9.4 -> 0.9.6
+Date: Mon, 15 Oct 2018 10:11:56 +0000
+Message-ID: <48455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48450#discussion_r225108775
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48455
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/protobuf/generic-v3.nix b/pkgs/development/libraries/protobuf/generic-v3.nix
-> @@ -1,13 +1,12 @@
-> [...]
-> -, buildProtobuf ? null
->  , version, sha256
->  , ...
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +let
-> +mkProtobufDerivation = buildProtobuf: stdenv: stdenv.mkDerivation rec {
+###### Motivation for this change
 
-I don't think you need a function here? Can't you just do `let buildProtobuf = if stdenv.hostPlatform != stdenv.buildPlatform then buildPackages.protobuf else null; in stdenv.mkDerivation rec {…}`? I'm not sure about the exact recursion implications of that, but I think it should work.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48455
+base-commit: 069bf7aee30faf7b3ed773cfae2154d761b2d6c2
