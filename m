@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "mikesperber" <mikesperber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell.packages.ghcjs.doctest build failure
-Date: Sun, 14 Oct 2018 20:01:49 +0000
-Message-ID: <47437.c429657590@nixpkgs.nixlore.dev>
-In-Reply-To: <47437@nixpkgs.nixlore.dev>
-References: <47437@nixpkgs.nixlore.dev>
+Subject: Re: Contrib shared library not found with TensorFlow
+Date: Mon, 15 Oct 2018 07:13:47 +0000
+Message-ID: <47131.c429733156@nixpkgs.nixlore.dev>
+In-Reply-To: <47131@nixpkgs.nixlore.dev>
+References: <47131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47437#issuecomment-429657590
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47131#issuecomment-429733156
+X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should not expect to be able to use doctest with GHCJS, both because of the weirdness with the GHC API and because of the lack of `--interactive. In fact, we have `doctest = null` in reflex-platform, and `dontCheck` any derivation that uses it.
+Many thanks!
