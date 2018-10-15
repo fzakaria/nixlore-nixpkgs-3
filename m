@@ -1,31 +1,43 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lkl: 2018-03-10 -> 2018-08-22
-Date: Mon, 15 Oct 2018 17:44:03 +0000
-Message-ID: <48472.c429947720@nixpkgs.nixlore.dev>
-In-Reply-To: <48472@nixpkgs.nixlore.dev>
-References: <48472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresql-jdbc: 42.2.2 -> 42.2.5
+Date: Mon, 15 Oct 2018 17:44:23 +0000
+Message-ID: <48474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48472#issuecomment-429947720
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48474
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48472&attempt_id=38f5d746-dd71-4438-a110-de5c8f5c54ea)
+###### Motivation for this change
 
-Attempted: lkl
+Version bump mostly for bug fixing but also one **CVE** fix :
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/gkbx5nbb98ihi3bka733iv23sjhcd9qh-lkl-2018-08-22
-shrinking /nix/store/gkbx5nbb98ihi3bka733iv23sjhcd9qh-lkl-2018-08-22/bin/lklfuse
-shrinking /nix/store/gkbx5nbb98ihi3bka733iv23sjhcd9qh-lkl-2018-08-22/bin/cptofs
-shrinking /nix/store/gkbx5nbb98ihi3bka733iv23sjhcd9qh-lkl-2018-08-22/bin/fs2tar
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/gkbx5nbb98ihi3bka733iv23sjhcd9qh-lkl-2018-08-22/bin
-patching script interpreter paths in /nix/store/gkbx5nbb98ihi3bka733iv23sjhcd9qh-lkl-2018-08-22
-/nix/store/gkbx5nbb98ihi3bka733iv23sjhcd9qh-lkl-2018-08-22/bin/lkl-hijack.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/gkbx5nbb98ihi3bka733iv23sjhcd9qh-lkl-2018-08-22...
-/nix/store/y6bzsiyqirllq73k8am2gdr42xs8rq0r-lkl-2018-08-22-dev
-```
+> Security: added server hostname verification for non-default SSL factories in sslmode=verify-full (CVE-2018-10936)
+
+Regarding the licensing :
+https://github.com/pgjdbc/pgjdbc/pull/660
+https://github.com/pgjdbc/pgjdbc/blob/master/LICENSE
+https://jdbc.postgresql.org/about/license.html
+
+And I removed the underscore in the `install` rule to avoid breaking the package with #26839
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48474
+base-commit: 989123fbec2f46d013908e820ba659136cd03116
