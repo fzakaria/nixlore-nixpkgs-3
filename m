@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lkl: 2018-03-10 -> 2018-08-22
-Date: Mon, 15 Oct 2018 17:39:43 +0000
-Message-ID: <48472.c429946192@nixpkgs.nixlore.dev>
-In-Reply-To: <48472@nixpkgs.nixlore.dev>
-References: <48472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.paho-mqtt: 1.1 -> 1.4.0
+Date: Mon, 15 Oct 2018 17:41:07 +0000
+Message-ID: <48473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48472#issuecomment-429946192
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48473
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48472&attempt_id=266369fe-44d8-4ecb-a5e4-ddca4964aed3)
+###### Motivation for this change
 
-Attempted: lkl
+Updated to the latest stable release.
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/n78525w27cfzxxdv72ifb6g7zl0jdzin-lkl-2018-08-22
-shrinking /nix/store/n78525w27cfzxxdv72ifb6g7zl0jdzin-lkl-2018-08-22/bin/lklfuse
-shrinking /nix/store/n78525w27cfzxxdv72ifb6g7zl0jdzin-lkl-2018-08-22/bin/fs2tar
-shrinking /nix/store/n78525w27cfzxxdv72ifb6g7zl0jdzin-lkl-2018-08-22/bin/cptofs
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/n78525w27cfzxxdv72ifb6g7zl0jdzin-lkl-2018-08-22/bin
-patching script interpreter paths in /nix/store/n78525w27cfzxxdv72ifb6g7zl0jdzin-lkl-2018-08-22
-/nix/store/n78525w27cfzxxdv72ifb6g7zl0jdzin-lkl-2018-08-22/bin/lkl-hijack.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/n78525w27cfzxxdv72ifb6g7zl0jdzin-lkl-2018-08-22...
-/nix/store/p5g9nrvhddnqgcxwf9j9qqms8awzq0jh-lkl-2018-08-22-dev
-```
+cc @mogorman
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48473
+base-commit: 989123fbec2f46d013908e820ba659136cd03116
