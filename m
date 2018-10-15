@@ -1,15 +1,15 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Uninformative error "operation is only supported by LocalStore" after 17.09->18.09 upgrade
-Date: Mon, 15 Oct 2018 16:48:07 +0000
-Message-ID: <48470.c429928974@nixpkgs.nixlore.dev>
-In-Reply-To: <48470@nixpkgs.nixlore.dev>
-References: <48470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.5.1 -> 1.5.2
+Date: Mon, 15 Oct 2018 17:02:54 +0000
+Message-ID: <48128.c429933861@nixpkgs.nixlore.dev>
+In-Reply-To: <48128@nixpkgs.nixlore.dev>
+References: <48128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48470#issuecomment-429928974
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48128#issuecomment-429933861
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added output of `nix-info` as requested by the issue template.
+@GrahamcOfBorg build gitea
