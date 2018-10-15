@@ -1,54 +1,30 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos manual: automatic reflow
-Date: Mon, 15 Oct 2018 13:55:25 +0000
-Message-ID: <48463.patch.861b70f4839b@nixpkgs.nixlore.dev>
-In-Reply-To: <48463@nixpkgs.nixlore.dev>
-References: <48463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.elpi: 1.0.5 -> 1.1.0
+Date: Mon, 15 Oct 2018 13:57:30 +0000
+Message-ID: <48464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48463/commits/861b70f4839be610f16fbfdf58a9670a3f8f3296
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48464
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/administration/container-networking.xml   |  1 +
- nixos/doc/manual/release-notes/rl-1903.xml           | 12 ++++++------
- 2 files changed, 7 insertions(+), 6 deletions(-)
+###### Things done
 
-diff --git a/nixos/doc/manual/administration/container-networking.xml b/nixos/doc/manual/administration/container-networking.xml
-index 8aca329c8f1f..2ee8bfdd50f1 100644
---- a/nixos/doc/manual/administration/container-networking.xml
-+++ b/nixos/doc/manual/administration/container-networking.xml
-@@ -52,6 +52,7 @@ $ ping -c1 10.233.4.2
- networking.networkmanager.unmanaged = [ "interface-name:ve-*" ];
- </programlisting>
-  </para>
-+
-  <para>
-   You may need to restart your system for the changes to take effect.
-  </para>
-diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
-index 9cb5b93f27cb..8b2eba9c10d6 100644
---- a/nixos/doc/manual/release-notes/rl-1903.xml
-+++ b/nixos/doc/manual/release-notes/rl-1903.xml
-@@ -106,12 +106,12 @@
-     </para>
-    </listitem>
-    <listitem>
--     <para>
--       The <literal>light</literal> module no longer uses setuid binaries, but
--       udev rules. As a consequence users of that module have to belong to the
--       <literal>video</literal> group in order to use the executable
--       (i.e. <literal>users.users.yourusername.extraGroups = ["video"];</literal>).
--     </para>
-+    <para>
-+     The <literal>light</literal> module no longer uses setuid binaries, but
-+     udev rules. As a consequence users of that module have to belong to the
-+     <literal>video</literal> group in order to use the executable (i.e.
-+     <literal>users.users.yourusername.extraGroups = ["video"];</literal>).
-+    </para>
-    </listitem>
-   </itemizedlist>
-  </section>
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48464
+base-commit: a8a3928a34146b3f6ad6152cf41e936ffb3ec625
