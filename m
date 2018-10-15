@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [18.03] Backport Signal-Desktop
-Date: Mon, 15 Oct 2018 20:54:44 +0000
-Message-ID: <48484.merged.1539636884@nixpkgs.nixlore.dev>
-In-Reply-To: <48484@nixpkgs.nixlore.dev>
-References: <48484@nixpkgs.nixlore.dev>
+Subject: Re: `signal-desktop` unstable version has expired
+Date: Mon, 15 Oct 2018 20:54:59 +0000
+Message-ID: <48436.c430009693@nixpkgs.nixlore.dev>
+In-Reply-To: <48436@nixpkgs.nixlore.dev>
+References: <48436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48484
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48436#issuecomment-430009693
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.03 as ed819d8d4f3b3b450fd6c7f85fc5558b06ed1760.
+Whoops!! Running the binary directly works. Must be a stale shortcut in Xfce. Sorry about that! Closing now.
