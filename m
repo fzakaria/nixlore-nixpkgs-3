@@ -1,15 +1,15 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools.buildLayeredImage creates skewed sized layers
-Date: Mon, 15 Oct 2018 15:45:04 +0000
-Message-ID: <48462.c429907165@nixpkgs.nixlore.dev>
-In-Reply-To: <48462@nixpkgs.nixlore.dev>
-References: <48462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] szip: fix url (previous ftp is now private)
+Date: Mon, 15 Oct 2018 15:45:36 +0000
+Message-ID: <48467.c429907360@nixpkgs.nixlore.dev>
+In-Reply-To: <48467@nixpkgs.nixlore.dev>
+References: <48467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48462#issuecomment-429907165
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48467#issuecomment-429907360
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could use that image as a base, I suppose. I *was* using that image until I switched to your stuff. My bad.
+Do you know why the checksum changed?
