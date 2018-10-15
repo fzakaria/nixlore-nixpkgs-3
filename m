@@ -1,105 +1,112 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] pythonPackages.binwalk: refactor move to python-modules
-Date: Mon, 15 Oct 2018 17:14:09 +0000
-Message-ID: <48471.patch.344b0a5e63fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] pythonPackages.bedup: refactor move to python-modules
+Date: Mon, 15 Oct 2018 17:14:10 +0000
+Message-ID: <48471.patch.e252f3391edb@nixpkgs.nixlore.dev>
 In-Reply-To: <48471@nixpkgs.nixlore.dev>
 References: <48471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/344b0a5e63fa97eab7b1ca4e954887a959c0828f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/e252f3391edb00c4477a303904a97e099b3b720e
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/binwalk/default.nix        | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 30 ++-------------
- 2 files changed, 41 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/development/python-modules/binwalk/default.nix
+ .../python-modules/bedup/default.nix          | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 33 +--------------
+ 2 files changed, 43 insertions(+), 32 deletions(-)
+ create mode 100644 pkgs/development/python-modules/bedup/default.nix
 
-diff --git a/pkgs/development/python-modules/binwalk/default.nix b/pkgs/development/python-modules/binwalk/default.nix
+diff --git a/pkgs/development/python-modules/bedup/default.nix b/pkgs/development/python-modules/bedup/default.nix
 new file mode 100644
-index 000000000000..9bd7e586820d
+index 000000000000..13aa48f7f8f3
 --- /dev/null
-+++ b/pkgs/development/python-modules/binwalk/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/bedup/default.nix
+@@ -0,0 +1,42 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchFromGitHub
-+, zlib
-+, xz
-+, ncompress
-+, gzip
-+, bzip2
-+, gnutar
-+, p7zip
-+, cabextract
-+, lzma
-+, pycrypto
-+, pyqtgraph ? null }:
++, btrfs-progs
++, contextlib2
++, pyxdg
++, pycparser
++, alembic
++, cffi
++, pythonOlder
++, isPyPy
++}:
 +
-+let visualizationSupport = (pyqtgraph != null);
-+in
 +buildPythonPackage rec {
-+  name = "binwalk-${version}";
-+  version = "2.1.1";
++  version = "0.10.1";
++  pname = "bedup";
++  disabled = pythonOlder "3.3";
 +
 +  src = fetchFromGitHub {
-+    owner = "devttys0";
-+    repo = "binwalk";
-+    rev = "291a03595d17f848c73b74cb6ca508da782cd8f7";
-+    sha256 = "0grid93yz6i6jb2zggrqncp5awdf7qi88j5y2k7dq0k9r6b8zydw";
++    owner = "g2p";
++    repo = "bedup";
++    rev = "v${version}";
++    sha256 = "0sp8pmjkxcqq0alianfp41mwq7qj10rk1qy31pjjp9kiph1rn0x6";
 +  };
 +
-+  propagatedBuildInputs = [ zlib xz ncompress gzip bzip2 gnutar p7zip cabextract lzma pycrypto ]
-+    ++ stdenv.lib.optional visualizationSupport pyqtgraph;
++  buildInputs = [ btrfs-progs ];
++  propagatedBuildInputs = [ contextlib2 pyxdg pycparser alembic ]
++    ++ stdenv.lib.optionals (!isPyPy) [ cffi ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = "http://binwalk.org";
-+    description = "A tool for searching a given binary image for embedded files";
-+    maintainers = [ maintainers.koral ];
++    description = "Deduplication for Btrfs";
++    longDescription = ''
++      Deduplication for Btrfs. bedup looks for new and changed files,
++      making sure that multiple copies of identical files share space
++      on disk. It integrates deeply with btrfs so that scans are
++      incremental and low-impact.
++    '';
++    homepage = https://github.com/g2p/bedup;
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ bluescreen303 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6a26d7652f08..0adf70764b3c 100644
+index 0adf70764b3c..0c894af384d1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1035,33 +1035,11 @@ in {
+@@ -1047,38 +1047,7 @@ in {
  
-   bibtexparser = callPackage ../development/python-modules/bibtexparser { };
+   biopython = callPackage ../development/python-modules/biopython { };
  
--  binwalk_fun = { visualizationSupport ? false, pyqtgraph ? null }:
--    assert visualizationSupport -> pyqtgraph != null;
-+  binwalk = callPackage ../development/python-modules/binwalk { };
- 
--    buildPythonPackage rec {
--    name = "binwalk-${version}";
--    version = "2.1.1";
+-  bedup = buildPythonPackage rec {
+-    version = "0.10.1";
+-    name = "bedup-${version}";
 -
 -    src = pkgs.fetchFromGitHub {
--      owner = "devttys0";
--      repo = "binwalk";
--      rev = "291a03595d17f848c73b74cb6ca508da782cd8f7";
--      sha256 = "0grid93yz6i6jb2zggrqncp5awdf7qi88j5y2k7dq0k9r6b8zydw";
+-      owner = "g2p";
+-      repo = "bedup";
+-      rev = "v${version}";
+-      sha256 = "0sp8pmjkxcqq0alianfp41mwq7qj10rk1qy31pjjp9kiph1rn0x6";
 -    };
 -
--    propagatedBuildInputs = with stdenv.lib; with pkgs; [ zlib xz ncompress gzip bzip2 gnutar p7zip cabextract lzma self.pycrypto ]
--      ++ optional visualizationSupport pyqtgraph;
+-    buildInputs = with self; [ pkgs.btrfs-progs ];
+-    propagatedBuildInputs = with self; [ contextlib2 pyxdg pycparser alembic ]
+-      ++ optionals (!isPyPy) [ cffi ];
 -
--    meta = with stdenv.lib; {
--      homepage = "http://binwalk.org";
--      description = "A tool for searching a given binary image for embedded files";
--      platforms = platforms.all;
--      maintainers = [ maintainers.koral ];
+-    disabled = pythonOlder "3.3";
+-
+-    meta = {
+-      description = "Deduplication for Btrfs";
+-      longDescription = ''
+-        Deduplication for Btrfs. bedup looks for new and changed files, making sure that multiple
+-        copies of identical files share space on disk. It integrates deeply with btrfs so that scans
+-        are incremental and low-impact.
+-      '';
+-      homepage = https://github.com/g2p/bedup;
+-      license = licenses.gpl2;
+-
+-      platforms = platforms.linux;
+-
+-      maintainers = with maintainers; [ bluescreen303 ];
 -    };
 -  };
--
--  binwalk = self.binwalk_fun { };
--  binwalk-full = self.binwalk_fun { visualizationSupport = true; pyqtgraph = self.pyqtgraph; };
-+  binwalk-full = appendToName "full" (self.binwalk.override {
-+    pyqtgraph = self.pyqtgraph;
-+  });
++  bedup = callPackage ../development/python-modules/bedup { };
  
-   bitmath = callPackage ../development/python-modules/bitmath { };
+   blessed = callPackage ../development/python-modules/blessed {};
  
