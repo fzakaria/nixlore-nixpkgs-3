@@ -1,16 +1,15 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb.connector-c: 2.3.6 -> 2.3.7
-Date: Mon, 15 Oct 2018 15:10:15 +0000
-Message-ID: <48078.c429893039@nixpkgs.nixlore.dev>
-In-Reply-To: <48078@nixpkgs.nixlore.dev>
-References: <48078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-notes/18-09: add licenses marked as unfree
+Date: Mon, 15 Oct 2018 15:10:41 +0000
+Message-ID: <48468.c429893222@nixpkgs.nixlore.dev>
+In-Reply-To: <48468@nixpkgs.nixlore.dev>
+References: <48468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48078#issuecomment-429893039
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48468#issuecomment-429893222
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xeji sorry, and thank you for teaching me what staging is for.
-Rebased and switched PR to go to `staging`, Is this correct now? (Could not find much information on `staging` vs. `staging-next` and `staging-19.03`)
+Did you try a fresh nix-build of this one?
