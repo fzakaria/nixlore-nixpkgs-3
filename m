@@ -1,91 +1,73 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] pythonPackages.path-and-address: refactor move to python-modules
-Date: Mon, 15 Oct 2018 17:15:42 +0000
-Message-ID: <48471.patch.0c0545253c75@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] pythonPackages.peppercorn: refactor move to python-modules
+Date: Mon, 15 Oct 2018 17:15:43 +0000
+Message-ID: <48471.patch.098b40b35327@nixpkgs.nixlore.dev>
 In-Reply-To: <48471@nixpkgs.nixlore.dev>
 References: <48471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/0c0545253c755e85e62501cca5ee37c89d10678a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48471/commits/098b40b353271c6bb0659226dba545e9817208fe
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../path-and-address/default.nix              | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 +-------------
- 2 files changed, 32 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/path-and-address/default.nix
+ .../python-modules/peppercorn/default.nix     | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 14 +-----------
+ 2 files changed, 23 insertions(+), 13 deletions(-)
+ create mode 100644 pkgs/development/python-modules/peppercorn/default.nix
 
-diff --git a/pkgs/development/python-modules/path-and-address/default.nix b/pkgs/development/python-modules/path-and-address/default.nix
+diff --git a/pkgs/development/python-modules/peppercorn/default.nix b/pkgs/development/python-modules/peppercorn/default.nix
 new file mode 100644
-index 000000000000..55d7afd9fa46
+index 000000000000..5a07fc217a95
 --- /dev/null
-+++ b/pkgs/development/python-modules/path-and-address/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/peppercorn/default.nix
+@@ -0,0 +1,22 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchFromGitHub
-+, pytest
++, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  version = "2.0.1";
-+  pname = "path-and-address";
++  pname = "peppercorn";
++  version = "0.5";
 +
-+  src = fetchFromGitHub {
-+    owner = "joeyespo";
-+    repo = "path-and-address";
-+    rev = "v${version}";
-+    sha256 = "0b0afpsaim06mv3lhbpm8fmawcraggc11jhzr6h72kdj1cqjk5h6";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "921cba5d51fa211e6da0fbd2120b9a98d663422a80f5bb669ad81ffb0909774b";
 +  };
 +
-+  checkInputs = [ pytest ];
-+
-+  checkPhase = ''
-+    py.test
-+  '';
-+
 +  meta = with stdenv.lib; {
-+    description = "Functions for server CLI applications used by humans";
-+    homepage = https://github.com/joeyespo/path-and-address;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ koral];
++    description = "A library for converting a token stream into a data structure for use in web form posts";
++    homepage = https://docs.pylonsproject.org/projects/peppercorn/en/latest/;
++    maintainers = with maintainers; [ garbas domenkozar ];
++    platforms = platforms.all;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9c17bb27b319..fb4ad725a97f 100644
+index fb4ad725a97f..ba74e4708660 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2021,28 +2021,7 @@ in {
+@@ -2023,19 +2023,7 @@ in {
  
-   passlib = callPackage ../development/python-modules/passlib { };
+   path-and-address = callPackage ../development/python-modules/path-and-address { };
  
--  path-and-address = buildPythonPackage rec {
--    version = "2.0.1";
--    name = "path-and-address-${version}";
+-  peppercorn = buildPythonPackage rec {
+-    name = "peppercorn-0.5";
 -
--    buildInputs = with self; [ pytest ];
--
--    checkPhase = "py.test";
--
--    src = pkgs.fetchFromGitHub {
--      owner = "joeyespo";
--      repo = "path-and-address";
--      rev = "v${version}";
--      sha256 = "0b0afpsaim06mv3lhbpm8fmawcraggc11jhzr6h72kdj1cqjk5h6";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/peppercorn/${name}.tar.gz";
+-      sha256 = "921cba5d51fa211e6da0fbd2120b9a98d663422a80f5bb669ad81ffb0909774b";
 -    };
 -
 -    meta = {
--      description = "Functions for server CLI applications used by humans";
--      homepage = https://github.com/joeyespo/path-and-address;
--      license = licenses.mit;
--      maintainers = with maintainers; [ koral];
+-      maintainers = with maintainers; [ garbas domenkozar ];
+-      platforms = platforms.all;
 -    };
 -  };
-+  path-and-address = callPackage ../development/python-modules/path-and-address { };
++  peppercorn = callPackage ../development/python-modules/peppercorn { };
  
-   peppercorn = buildPythonPackage rec {
-     name = "peppercorn-0.5";
+   pex = buildPythonPackage rec {
+     name = "pex-${version}";
