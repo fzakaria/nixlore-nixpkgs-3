@@ -1,15 +1,31 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spectmorph: init at 0.4.1
-Date: Mon, 15 Oct 2018 00:39:13 +0000
-Message-ID: <48362.c429677580@nixpkgs.nixlore.dev>
-In-Reply-To: <48362@nixpkgs.nixlore.dev>
-References: <48362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbeaver: 5.2.1 -> 5.2.2
+Date: Mon, 15 Oct 2018 00:47:09 +0000
+Message-ID: <48441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48362#issuecomment-429677580
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48441
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I removed aarch64-linux from platforms.
+###### Motivation for this change
+
+ * [Updates dbeaver 5.2.2](https://dbeaver.io/2018/10/07/dbeaver-5-2-2/).
+
+###### Things done
+
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+- ✔️ Tested execution of all binary files (usually in `./result/bin/`)
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+> *As a side note, #34182 is still open and I will still gladly accept any help in figuring out how to build this using the source release.*
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48441
+base-commit: cb845123d413b873f2463411447e35d4ce026e74
