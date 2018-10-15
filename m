@@ -1,33 +1,41 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Drew Hess" <src@drewhess.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Backport 18.09: haskellPackages.cryptonite: fix for aarch64 and re-enable tests
-Date: Mon, 15 Oct 2018 21:53:51 +0000
-Message-ID: <48486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.cryptonite: re-enable tests.
+Date: Mon, 15 Oct 2018 21:53:52 +0000
+Message-ID: <48486.patch.fbb068dcc4f8@nixpkgs.nixlore.dev>
+In-Reply-To: <48486@nixpkgs.nixlore.dev>
+References: <48486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48486/commits/fbb068dcc4f8ad5997e33e6bc45de0e1c7a006e2
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#48485
+This has been fixed since cryptonite-0.7:
 
-###### Things done
+https://github.com/haskell-crypto/cryptonite/issues/28
 
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+cryptonite is also no longer listed in expected-test-failures in
+Stackage.
 
+(cherry picked from commit c8a59e845369f24eb9518d6c5d1d4df105647aa7)
+Backport of #48485
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48486
-base-commit: b5380ae73637194d810a1f7c4dc438c2f845a5ae
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 18b7784de441..03e22129fca1 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -675,9 +675,6 @@ self: super: {
+   # https://github.com/goldfirere/singletons/issues/122
+   singletons = dontCheck super.singletons;
+ 
+-  # https://github.com/fpco/stackage/issues/838
+-  cryptonite = dontCheck super.cryptonite;
+-
+   # We cannot build this package w/o the C library from <http://www.phash.org/>.
+   phash = markBroken super.phash;
+ 
