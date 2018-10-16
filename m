@@ -1,12 +1,12 @@
 From: "Lengyel Balazs" <ikervagyok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/76] xorg/libinput: 0.28.0 -> 0.28.1
-Date: Tue, 16 Oct 2018 10:11:59 +0000
-Message-ID: <48549.patch.b47e13abec93@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/76] xorg/libdmx: 1.1.3 -> 1.1.4
+Date: Tue, 16 Oct 2018 10:12:00 +0000
+Message-ID: <48549.patch.f3467e1d5fc2@nixpkgs.nixlore.dev>
 In-Reply-To: <48549@nixpkgs.nixlore.dev>
 References: <48549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48549/commits/b47e13abec9332e1f0258b000255bb56a88265b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48549/commits/f3467e1d5fc2bf954d7c76b4637603bceb4b78ff
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,34 +18,35 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 1ad9f2de63b1..0185e40c2f77 100644
+index 0185e40c2f77..1e6449820a86 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -1760,11 +1760,11 @@ let
-   }) // {inherit inputproto xorgserver xproto ;};
+@@ -1088,11 +1088,11 @@ let
+   }) // {inherit libX11 libXext xextproto xf86vidmodeproto xproto ;};
  
-   xf86inputlibinput = (mkDerivation "xf86inputlibinput" {
--    name = "xf86-input-libinput-0.28.0";
-+    name = "xf86-input-libinput-0.28.1";
+   libdmx = (mkDerivation "libdmx" {
+-    name = "libdmx-1.1.3";
++    name = "libdmx-1.1.4";
      builder = ./builder.sh;
      src = fetchurl {
--      url = mirror://xorg/individual/driver/xf86-input-libinput-0.28.0.tar.bz2;
--      sha256 = "189h8vl0005yizwrs4d0sng6j8lwkd3xi1zwqg8qavn2bw34v691";
-+      url = mirror://xorg/individual/driver/xf86-input-libinput-0.28.1.tar.bz2;
-+      sha256 = "12yr0yki94j2416bfhmkz5jpacffm27jkra89fl7h03c0y749nls";
+-      url = mirror://xorg/individual/lib/libdmx-1.1.3.tar.bz2;
+-      sha256 = "00djlxas38kbsrglcmwmxfbmxjdchlbj95pqwjvdg8jn5rns6zf9";
++      url = mirror://xorg/individual/lib/libdmx-1.1.4.tar.bz2;
++      sha256 = "0hvjfhrcym770cr0zpqajdy3cda30aiwbjzv16iafkqkbl090gr5";
      };
      nativeBuildInputs = [ pkgconfig ];
-     buildInputs = [ inputproto xorgserver xproto ];
+     buildInputs = [ dmxproto libX11 libXext xextproto ];
 diff --git a/pkgs/servers/x11/xorg/tarballs-7.7.list b/pkgs/servers/x11/xorg/tarballs-7.7.list
-index 7b0f7b58c7ec..1af428f0a285 100644
+index 1af428f0a285..5af5d83675bb 100644
 --- a/pkgs/servers/x11/xorg/tarballs-7.7.list
 +++ b/pkgs/servers/x11/xorg/tarballs-7.7.list
-@@ -123,7 +123,7 @@ mirror://xorg/individual/proto/xf86driproto-2.1.1.tar.bz2
- mirror://xorg/individual/driver/xf86-input-evdev-2.10.5.tar.bz2
- mirror://xorg/individual/driver/xf86-input-joystick-1.6.3.tar.bz2
- mirror://xorg/individual/driver/xf86-input-keyboard-1.9.0.tar.bz2
--mirror://xorg/individual/driver/xf86-input-libinput-0.28.0.tar.bz2
-+mirror://xorg/individual/driver/xf86-input-libinput-0.28.1.tar.bz2
- mirror://xorg/individual/driver/xf86-input-mouse-1.9.2.tar.bz2
- mirror://xorg/individual/driver/xf86-input-synaptics-1.9.0.tar.bz2
- mirror://xorg/individual/driver/xf86-input-vmmouse-13.1.0.tar.bz2
+@@ -52,8 +52,8 @@ mirror://xorg/individual/app/iceauth-1.0.7.tar.bz2
+ mirror://xorg/individual/proto/inputproto-2.3.2.tar.bz2
+ mirror://xorg/individual/proto/kbproto-1.0.7.tar.bz2
+ mirror://xorg/individual/lib/libAppleWM-1.4.1.tar.bz2
+-mirror://xorg/individual/lib/libdmx-1.1.3.tar.bz2
+ mirror://xorg/individual/lib/libxshmfence-1.2.tar.bz2
++mirror://xorg/individual/lib/libdmx-1.1.4.tar.bz2
+ mirror://xorg/individual/lib/libfontenc-1.1.3.tar.bz2
+ mirror://xorg/individual/lib/libFS-1.0.7.tar.bz2
+ mirror://xorg/individual/lib/libICE-1.0.9.tar.bz2
