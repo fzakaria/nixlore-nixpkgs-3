@@ -1,21 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boehmgc: 7.6.8 -> 8.0.0
-Date: Tue, 16 Oct 2018 22:11:49 +0000
-Message-ID: <48560.c430419344@nixpkgs.nixlore.dev>
-In-Reply-To: <48560@nixpkgs.nixlore.dev>
-References: <48560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Let folks try xi-editor (`xi-core`) and various front-ends.
+Date: Tue, 16 Oct 2018 22:19:37 +0000
+Message-ID: <48593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48560#issuecomment-430419344
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48593
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, this should go to `staging`.
+They're all WIP (as in "upstream is still working towards a release") but
+having them packaged makes it easier to get started and see what it's about.
 
-> But staging looks disabled since 2018-09-25 
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-@volth I believe that was a temporary change to avoid frequently restarting mass rebuilds on `staging` now that we have `staging-next` to stabilize the builds. Mass rebuilds should go to `staging` anyway, which is merged to `staging-next` regularly.
+---
 
-However, I think `staging` should be switched back to a regular Hydra evaluation schedule soon as suggested in https://github.com/NixOS/rfcs/pull/26 . @vcunat what is the plan here?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48593
+base-commit: 192dde6411d5f26692cf20456e813b084e2ab5b0
