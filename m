@@ -1,61 +1,38 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] group the release info
-Date: Tue, 16 Oct 2018 21:19:36 +0000
-Message-ID: <48588.patch.2a838cb6d742@nixpkgs.nixlore.dev>
-In-Reply-To: <48588@nixpkgs.nixlore.dev>
-References: <48588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Security Update: pythonPackages.moinmoin: 1.9.9 -> 1.9.10
+Date: Tue, 16 Oct 2018 21:21:17 +0000
+Message-ID: <48589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48588/commits/2a838cb6d7421a38d008c935aa76650eefb80be0
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48589
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this makes the codename globally accessible in the repo. The release is
-not only for NixOS anymore.
----
- lib/trivial.nix                | 7 +++++++
- nixos/modules/misc/version.nix | 4 +---
- 2 files changed, 8 insertions(+), 3 deletions(-)
+contains fix for CVE-2017-5934: http://moinmo.in/SecurityFixes
+Patch can be removed as it's integrated in 1.9.10:
+https://github.com/moinwiki/moin-1.9/commit/672e54a1af0d65bd81019f78de2a3671e9c3607b
 
-diff --git a/lib/trivial.nix b/lib/trivial.nix
-index e31cf73d27c4..17489311236d 100644
---- a/lib/trivial.nix
-+++ b/lib/trivial.nix
-@@ -129,6 +129,13 @@ rec {
-   /* Returns the current nixpkgs release number as string. */
-   release = lib.strings.fileContents ../.version;
- 
-+  /* Returns the current nixpkgs release code name.
-+
-+     On each release the first letter is bumped and a new animal is chosen
-+     starting with that new letter.
-+  */
-+  codeName = "Koi";
-+
-   /* Returns the current nixpkgs version suffix as string. */
-   versionSuffix =
-     let suffixFile = ../.version-suffix;
-diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
-index 6d78b7c593f8..fd77f6372720 100644
---- a/nixos/modules/misc/version.nix
-+++ b/nixos/modules/misc/version.nix
-@@ -43,6 +43,7 @@ in
-     nixos.codeName = mkOption {
-       readOnly = true;
-       type = types.str;
-+      default = lib.trivial.codeName;
-       description = "The NixOS release code name (e.g. <literal>Emu</literal>).";
-     };
- 
-@@ -79,9 +80,6 @@ in
-       version = mkDefault (cfg.release + cfg.versionSuffix);
-       revision      = mkIf (pathIsDirectory gitRepo) (mkDefault            gitCommitId);
-       versionSuffix = mkIf (pathIsDirectory gitRepo) (mkDefault (".git." + gitCommitId));
--
--      # Note: the first letter is bumped on every release.  It's an animal.
--      codeName = "Koi";
-     };
- 
-     # Generate /etc/os-release.  See
+###### Motivation for this change
+This minor release fixes a security-critical XSS attack vector and should be backported to stable.
+This release also changes some behaviour by including better defaults, I see nothing in the [Changelog](https://github.com/moinwiki/moin-1.9/blob/1.9.10/docs/CHANGES#L13) that would be a breaking change.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48589
+base-commit: f7c6e6bbe3c325d7dcb56ff4b3356c40c8866c82
