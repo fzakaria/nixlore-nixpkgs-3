@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonic-pi: 3.0.1 -> 3.1.0
-Date: Tue, 16 Oct 2018 22:02:02 +0000
-Message-ID: <48314.merged.1539727322@nixpkgs.nixlore.dev>
-In-Reply-To: <48314@nixpkgs.nixlore.dev>
-References: <48314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coturn: 4.5.0.7 -> 4.5.0.8
+Date: Tue, 16 Oct 2018 22:04:05 +0000
+Message-ID: <48525.c430417363@nixpkgs.nixlore.dev>
+In-Reply-To: <48525@nixpkgs.nixlore.dev>
+References: <48525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48314
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48525#issuecomment-430417363
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 192dde6411d5f26692cf20456e813b084e2ab5b0.
+Sure looks like an upstream bug on macos. I don't have the hardware to test a fix.
