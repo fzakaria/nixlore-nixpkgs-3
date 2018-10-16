@@ -1,29 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cquery: 2018-08-08 -> 2018-10-14 (llvm6 -> llvm7)
-Date: Tue, 16 Oct 2018 17:53:47 +0000
-Message-ID: <48580.c430334479@nixpkgs.nixlore.dev>
-In-Reply-To: <48580@nixpkgs.nixlore.dev>
-References: <48580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] z3: 4.7.1 -> 4.8.1
+Date: Tue, 16 Oct 2018 17:54:15 +0000
+Message-ID: <48579.c430334653@nixpkgs.nixlore.dev>
+In-Reply-To: <48579@nixpkgs.nixlore.dev>
+References: <48579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48580#issuecomment-430334479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48579#issuecomment-430334653
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48580&attempt_id=ee17e9d0-baef-4169-9ec2-755d733af529)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48579&attempt_id=25d030a6-7222-4296-bce9-de7da7b28596)
 
-Attempted: cquery
+Attempted: z3
 
 Partial log (click to expand)
 ```
-warning: unable to download 'https://cache.nixos.org/5z19n1422liswk17shr7cm17l6dixg4n.narinfo': HTTP error 900; retrying in 330 ms
-warning: unable to download 'https://cache.nixos.org/5z19n1422liswk17shr7cm17l6dixg4n.narinfo': HTTP error 900; retrying in 507 ms
-warning: unable to download 'https://cache.nixos.org/5z19n1422liswk17shr7cm17l6dixg4n.narinfo': HTTP error 900; retrying in 1395 ms
-warning: unable to download 'https://cache.nixos.org/5z19n1422liswk17shr7cm17l6dixg4n.narinfo': HTTP error 900; retrying in 2601 ms
-warning: unable to download 'https://cache.nixos.org/5z19n1422liswk17shr7cm17l6dixg4n.narinfo': HTTP error 900; retrying in 5109 ms
-warning: unable to download 'https://cache.nixos.org/5z19n1422liswk17shr7cm17l6dixg4n.narinfo': HTTP error 900; retrying in 10772 ms
-warning: unable to download 'https://cache.nixos.org/5z19n1422liswk17shr7cm17l6dixg4n.narinfo': HTTP error 900; retrying in 20299 ms
-error: unable to download 'https://cache.nixos.org/5z19n1422liswk17shr7cm17l6dixg4n.narinfo': HTTP error 900
+src/api/dll/mem_initializer.cpp
+src/shell/mem_initializer.cpp
+../src/util/mpz.cpp:33:10: fatal error: immintrin.h: No such file or directory
+ #include <immintrin.h>
+          ^~~~~~~~~~~~~
+compilation terminated.
+make: *** [Makefile:182: util/mpz.o] Error 1
+make: *** Waiting for unfinished jobs....
+builder for '/nix/store/i9xm40l55m1aplrp82ccndr6mfp0bwsr-z3-4.8.1.drv' failed with exit code 2
+error: build of '/nix/store/i9xm40l55m1aplrp82ccndr6mfp0bwsr-z3-4.8.1.drv' failed
 ```
