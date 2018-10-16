@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clamav: 0.100.1 -> 0.100.2
-Date: Tue, 16 Oct 2018 07:51:19 +0000
-Message-ID: <48541.c430137122@nixpkgs.nixlore.dev>
-In-Reply-To: <48541@nixpkgs.nixlore.dev>
-References: <48541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune: 1.3.0 -> 1.4.0
+Date: Tue, 16 Oct 2018 07:51:37 +0000
+Message-ID: <48540.c430137206@nixpkgs.nixlore.dev>
+In-Reply-To: <48540@nixpkgs.nixlore.dev>
+References: <48540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48541#issuecomment-430137122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48540#issuecomment-430137206
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48541&attempt_id=9805e996-76c4-438e-a0ef-287e18bd09d8)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48540&attempt_id=edf669c0-5706-4848-a1c0-784345a66bfc)
 
-Attempted: clamav
+Attempted: dune
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/fk5clawlxk7lcla7ycwwsr9h2321j4hs-clamav-0.100.2/sbin/clamd
-shrinking /nix/store/fk5clawlxk7lcla7ycwwsr9h2321j4hs-clamav-0.100.2/sbin/clamav-milter
-gzipping man pages under /nix/store/fk5clawlxk7lcla7ycwwsr9h2321j4hs-clamav-0.100.2/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fk5clawlxk7lcla7ycwwsr9h2321j4hs-clamav-0.100.2/lib  /nix/store/fk5clawlxk7lcla7ycwwsr9h2321j4hs-clamav-0.100.2/bin  /nix/store/fk5clawlxk7lcla7ycwwsr9h2321j4hs-clamav-0.100.2/sbin
-patching script interpreter paths in /nix/store/fk5clawlxk7lcla7ycwwsr9h2321j4hs-clamav-0.100.2
-/nix/store/fk5clawlxk7lcla7ycwwsr9h2321j4hs-clamav-0.100.2/bin/clamav-config: interpreter directive changed from " /bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/fk5clawlxk7lcla7ycwwsr9h2321j4hs-clamav-0.100.2...
-moving /nix/store/fk5clawlxk7lcla7ycwwsr9h2321j4hs-clamav-0.100.2/sbin/* to /nix/store/fk5clawlxk7lcla7ycwwsr9h2321j4hs-clamav-0.100.2/bin
-/nix/store/fk5clawlxk7lcla7ycwwsr9h2321j4hs-clamav-0.100.2
+shrinking /nix/store/byf8f5nbzyk08w875qymb98l3w64ccig-dune-1.4.0/lib/ocaml/4.06.1/site-lib/dune/_stdune/stdune.cmxs
+shrinking /nix/store/byf8f5nbzyk08w875qymb98l3w64ccig-dune-1.4.0/lib/ocaml/4.06.1/site-lib/dune/_ocaml_config/ocaml_config.cmxs
+shrinking /nix/store/byf8f5nbzyk08w875qymb98l3w64ccig-dune-1.4.0/lib/ocaml/4.06.1/site-lib/dune/_dune_lang/dune_lang.cmxs
+shrinking /nix/store/byf8f5nbzyk08w875qymb98l3w64ccig-dune-1.4.0/lib/ocaml/4.06.1/site-lib/dune/_caml/dune_caml.cmxs
+gzipping man pages under /nix/store/byf8f5nbzyk08w875qymb98l3w64ccig-dune-1.4.0/share/man/
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/byf8f5nbzyk08w875qymb98l3w64ccig-dune-1.4.0/lib  /nix/store/byf8f5nbzyk08w875qymb98l3w64ccig-dune-1.4.0/bin
+patching script interpreter paths in /nix/store/byf8f5nbzyk08w875qymb98l3w64ccig-dune-1.4.0
+checking for references to /build in /nix/store/byf8f5nbzyk08w875qymb98l3w64ccig-dune-1.4.0...
+/nix/store/byf8f5nbzyk08w875qymb98l3w64ccig-dune-1.4.0
 ```
