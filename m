@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mkl: init at 2019.0.117
-Date: Mon, 15 Oct 2018 20:17:57 +0000
-Message-ID: <47182.merged.1539634677@nixpkgs.nixlore.dev>
-In-Reply-To: <47182@nixpkgs.nixlore.dev>
-References: <47182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] erlangR21: 21.0 -> 21.1.1
+Date: Tue, 16 Oct 2018 06:39:11 +0000
+Message-ID: <47371.c430118804@nixpkgs.nixlore.dev>
+In-Reply-To: <47371@nixpkgs.nixlore.dev>
+References: <47371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47182
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47371#issuecomment-430118804
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b298d516a06c7c813112d4ffbddbd7ed314df31.
+@GrahamcOfBorg build erlangR21
