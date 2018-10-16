@@ -1,15 +1,19 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] gsignond: init at 1.0.7
-Date: Mon, 15 Oct 2018 21:38:17 +0000
-Message-ID: <43133.c430023302@nixpkgs.nixlore.dev>
+Date: Tue, 16 Oct 2018 13:23:00 +0000
+Message-ID: <43133.c430235302@nixpkgs.nixlore.dev>
 In-Reply-To: <43133@nixpkgs.nixlore.dev>
 References: <43133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#issuecomment-430023302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#issuecomment-430235302
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lol, these names are just confusing. It's used for nothing so I'll remove it.
+@jtojnar 
+Went ahead and removed `signond` because it didn't make sense to add it here.
+
+Btw they don't need the sasl plugin but I'm adding it because they're expanding this feature.
+So they might need it in the future just not right now.  (I think)
