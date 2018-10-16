@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boehmgc: 7.6.8 -> 8.0.0
-Date: Tue, 16 Oct 2018 12:23:37 +0000
-Message-ID: <48560.c430216593@nixpkgs.nixlore.dev>
-In-Reply-To: <48560@nixpkgs.nixlore.dev>
-References: <48560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] altcoins.bitcoin-abc: 3.6.7 -> 3.6.10
+Date: Tue, 16 Oct 2018 12:52:51 +0000
+Message-ID: <48561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48560#issuecomment-430216593
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48561
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48560&attempt_id=5f0cffab-4da7-4b2b-9290-41b00247bc98)
+###### Motivation for this change
 
-Attempted: boehmgc
+###### Things done
 
-Partial log (click to expand)
-```
-gzipping man pages under /nix/store/dbv4j6vwsikz8xzn0m22b48pzcxm70kv-boehm-gc-8.0.0/share/man/
-strip is /nix/store/53nysl8bqwxihwzs1pgwka20nf8mbvlp-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/dbv4j6vwsikz8xzn0m22b48pzcxm70kv-boehm-gc-8.0.0/lib
-patching script interpreter paths in /nix/store/dbv4j6vwsikz8xzn0m22b48pzcxm70kv-boehm-gc-8.0.0
-strip is /nix/store/53nysl8bqwxihwzs1pgwka20nf8mbvlp-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/qd4hd5s5x9gcj15gic8kskgmh23xza57-boehm-gc-8.0.0-dev/lib
-patching script interpreter paths in /nix/store/qd4hd5s5x9gcj15gic8kskgmh23xza57-boehm-gc-8.0.0-dev
-strip is /nix/store/53nysl8bqwxihwzs1pgwka20nf8mbvlp-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/d60pb5syj5x3nvv4631xrd3cx3acangr-boehm-gc-8.0.0-doc
-/nix/store/dbv4j6vwsikz8xzn0m22b48pzcxm70kv-boehm-gc-8.0.0
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48561
+base-commit: 8070a6333f3fc41ef93c2b0e07f999459615cc8d
