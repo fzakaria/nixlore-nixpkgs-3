@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-rebuild: init as package
-Date: Tue, 16 Oct 2018 09:57:38 +0000
-Message-ID: <48122.c430177167@nixpkgs.nixlore.dev>
+Date: Tue, 16 Oct 2018 09:58:00 +0000
+Message-ID: <48122.c430177291@nixpkgs.nixlore.dev>
 In-Reply-To: <48122@nixpkgs.nixlore.dev>
 References: <48122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48122#issuecomment-430177167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48122#issuecomment-430177291
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48122&attempt_id=960fedf8-f9c7-48c2-aa8a-6cfbddc9f433)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48122&attempt_id=55713417-9bdd-4a14-87d3-b7b7aab8b6da)
 
 Attempted: nixos-build-vms, nixos-enter, nixos-generate-config, nixos-install, nixos-option, nixos-rebuild, nixos-version
 
 Partial log (click to expand)
 ```
-building '/nix/store/nlv0dfs6f4an6g6ljjafh5rrzg309dbd-nixos-generate-config.drv'...
-building '/nix/store/jis1s6j0igj0i6sdjmqrf298c5aah8g8-nixos-install.drv'...
-building '/nix/store/7ybs65wkbdd7qp4sx4vihfgzw20zbwkn-nixos-rebuild.drv'...
-/nix/store/sj35sb30zwyqc94bsq6l2n0s42r8wzn4-nixos-build-vms
-/nix/store/90lv72207g0jiwjvixxgcylrx5f9pzda-nixos-enter
-/nix/store/ayrry8s855r04528swjf8f7c8zhlkfdd-nixos-generate-config
-/nix/store/g4za42hdpkh8kq2w5v2chfz7g95h99wh-nixos-install
-/nix/store/1niica3bk9l0ikn3qj1wmxp0c7ng0zvd-nixos-option
-/nix/store/n9s3cawslna0nxv5i4my561r761px38v-nixos-rebuild
-/nix/store/7ddj7pg17bjzkgrl7vkvsxz1kljwr4jd-nixos-version
+copying path '/nix/store/lvl6zx25lhdmbc5sc9kcxq90z3apsm5h-nixos-rebuild' from 'https://cache.nixos.org'...
+building '/nix/store/xxs5816zaa8jrl02jrsyqwhbj3qki7g3-nixos-build-vms.drv'...
+building '/nix/store/zk27gl8hrryw2wwv22h20644nx3zz13l-nixos-version.drv'...
+/nix/store/3pxa66im0zyrw64k2xxjmi6q6krbkqk4-nixos-build-vms
+/nix/store/qd6a5wwl4370k60ci2wdqrsi0r0pajm5-nixos-enter
+/nix/store/487ch5shz6bypi0saz6vxcwc5qgdfs1n-nixos-generate-config
+/nix/store/x0qggva1a37iyi06hd3cp0zmvam3xrxb-nixos-install
+/nix/store/0qnz2i2453znqjnd1hqf00nnzk5c2i3c-nixos-option
+/nix/store/lvl6zx25lhdmbc5sc9kcxq90z3apsm5h-nixos-rebuild
+/nix/store/fqb4m47abinn3qf88kl6hf3k4rssfgqx-nixos-version
 ```
