@@ -1,17 +1,22 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "kevroletin" <kevroletin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] x11vnc: 0.9.13 -> 0.9.15
-Date: Tue, 16 Oct 2018 08:41:08 +0000
-Message-ID: <48459.c430152219@nixpkgs.nixlore.dev>
-In-Reply-To: <48459@nixpkgs.nixlore.dev>
-References: <48459@nixpkgs.nixlore.dev>
+Subject: Re: parity-ui fails to start
+Date: Tue, 16 Oct 2018 08:42:00 +0000
+Message-ID: <48483.c430152508@nixpkgs.nixlore.dev>
+In-Reply-To: <48483@nixpkgs.nixlore.dev>
+References: <48483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48459#issuecomment-430152219
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48483#issuecomment-430152508
+X-GitHub-Login: kevroletin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I pushed something wrong, I don't know why it remerged with master and requested more reviewers…
+I've tried to install `parity-ui` from the `master` *(rev da46be3ae56)* branch like this:
+```
+git clone https://github.com/NixOS/nixpkgs.git ~/nixpkgs-unstable
+nix-env -iA nixos.firefox -f ~/nixpkgs-unstable
+```
+And got the same results.
 
-Should I start fresh, recommit and redo the PR? :confused:
+I forgot to mention that once I added `gtk3` as a runtime dependency I got not only an error message into a console but also a dialog box saying "An error occured while fetching parity." with some addition info about `parity-ui` version.
