@@ -1,44 +1,31 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.libvirt: fix plugin output
-Date: Tue, 16 Oct 2018 16:31:06 +0000
-Message-ID: <48577.patch.f3aa91656fdb@nixpkgs.nixlore.dev>
-In-Reply-To: <48577@nixpkgs.nixlore.dev>
-References: <48577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boehmgc: 7.6.8 -> 8.0.0
+Date: Tue, 16 Oct 2018 16:43:53 +0000
+Message-ID: <48560.c430310245@nixpkgs.nixlore.dev>
+In-Reply-To: <48560@nixpkgs.nixlore.dev>
+References: <48560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48577/commits/f3aa91656fdb415d1d326847336993f47119d8bf
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48560#issuecomment-430310245
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Terraform depends on this binary name format to detect the provider
-version.
----
- .../cluster/terraform-providers/libvirt/default.nix         | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48560&attempt_id=5da2d32b-da73-43b6-8faf-a2756bb29350)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix b/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
-index 2beceddc7fba..d24a5780315d 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
-@@ -3,7 +3,7 @@
- # USAGE:
- # install the following package globally or in nix-shell:
- #
--#   (terraform.withPlugins (old: [terraform-provider-libvirt]))
-+#   (terraform.withPlugins (p: [p.libvirt]))
- #
- # configuration.nix:
- #
-@@ -36,6 +36,10 @@ buildGoPackage rec {
-   # and wrapped to terraform via deecb4c1aab780047d79978c636eeb879dd68630
-   propagatedBuildInputs = [ cdrtools ];
- 
-+  # Terraform allow checking the provider versions, but this breaks
-+  # if the versions are not provided via file paths.
-+  postBuild = "mv go/bin/terraform-provider-libvirt{,_v${version}}";
-+
-   meta = with stdenv.lib; {
-     homepage = https://github.com/dmacvicar/terraform-provider-libvirt;
-     description = "Terraform provider for libvirt";
+Attempted: nix
+
+Partial log (click to expand)
+```
+running test tests/signing.sh... [PASS]
+running test tests/run.sh... [PASS]
+running test tests/brotli.sh... [PASS]
+running test tests/pure-eval.sh... [PASS]
+running test tests/check.sh... [PASS]
+running test tests/plugins.sh... [PASS]
+running test tests/search.sh... [PASS]
+running test tests/nix-copy-ssh.sh... [PASS]
+All tests succeeded
+/nix/store/435f2jydf1b6wy5fm12k1lvz9kl5qnck-nix-2.1.3
+```
