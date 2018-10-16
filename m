@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mightybyte" <mightybyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] altcoins.bitcoin-abc: 3.6.7 -> 3.6.10
-Date: Tue, 16 Oct 2018 13:14:21 +0000
-Message-ID: <48561.c430232390@nixpkgs.nixlore.dev>
-In-Reply-To: <48561@nixpkgs.nixlore.dev>
-References: <48561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add name parameter to developPackage
+Date: Tue, 16 Oct 2018 13:46:21 +0000
+Message-ID: <48564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48561#issuecomment-430232390
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48564
+X-GitHub-Login: mightybyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48561&attempt_id=35307fe4-2ca3-40dd-9a26-4ec483d77707)
+###### Motivation for this change
 
-Attempted: altcoins.bitcoin-abc
+Without this change, developPackage does not work for projects where the directory has a different name than the `.cabal` file.  You also can't do `root = builtins.filterSource...` because `builtins.baseNameOf` doesn't work on filterSource's return value.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/4s35x28ax2xjxqhbyz02yg8yc3bh7x06-bitcoin-abc-0.18.2/bin/bitcoin-seeder
-shrinking /nix/store/4s35x28ax2xjxqhbyz02yg8yc3bh7x06-bitcoin-abc-0.18.2/bin/bitcoind
-shrinking /nix/store/4s35x28ax2xjxqhbyz02yg8yc3bh7x06-bitcoin-abc-0.18.2/lib/libbitcoinconsensus.so.0.0.0
-gzipping man pages under /nix/store/4s35x28ax2xjxqhbyz02yg8yc3bh7x06-bitcoin-abc-0.18.2/share/man/
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4s35x28ax2xjxqhbyz02yg8yc3bh7x06-bitcoin-abc-0.18.2/lib  /nix/store/4s35x28ax2xjxqhbyz02yg8yc3bh7x06-bitcoin-abc-0.18.2/bin
-patching script interpreter paths in /nix/store/4s35x28ax2xjxqhbyz02yg8yc3bh7x06-bitcoin-abc-0.18.2
-checking for references to /build in /nix/store/4s35x28ax2xjxqhbyz02yg8yc3bh7x06-bitcoin-abc-0.18.2...
-postPatchMkspecs
-/nix/store/4s35x28ax2xjxqhbyz02yg8yc3bh7x06-bitcoin-abc-0.18.2
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48564
+base-commit: 8070a6333f3fc41ef93c2b0e07f999459615cc8d
