@@ -1,78 +1,35 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dpa-ext-gnomekeyring: init at 0.1.0
-Date: Tue, 16 Oct 2018 16:28:49 +0000
-Message-ID: <48576.patch.0b98193fe085@nixpkgs.nixlore.dev>
-In-Reply-To: <48576@nixpkgs.nixlore.dev>
-References: <48576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers.libvirt: fix plugin output
+Date: Tue, 16 Oct 2018 16:31:05 +0000
+Message-ID: <48577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48576/commits/0b98193fe085e702793f06a73c86a9542a0881e8
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48577
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/deepin/default.nix              |  1 +
- .../deepin/dpa-ext-gnomekeyring/default.nix   | 40 +++++++++++++++++++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/desktops/deepin/dpa-ext-gnomekeyring/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index 3ed13fa495e7..5626738a855f 100644
---- a/pkgs/desktops/deepin/default.nix
-+++ b/pkgs/desktops/deepin/default.nix
-@@ -24,6 +24,7 @@ let
-     };
-     deepin-wallpapers = callPackage ./deepin-wallpapers { };
-     deepin-wm = callPackage ./deepin-wm { };
-+    dpa-ext-gnomekeyring = callPackage ./dpa-ext-gnomekeyring { };
-     dtkcore = callPackage ./dtkcore { };
-     dtkwm = callPackage ./dtkwm { };
-     dtkwidget = callPackage ./dtkwidget { };
-diff --git a/pkgs/desktops/deepin/dpa-ext-gnomekeyring/default.nix b/pkgs/desktops/deepin/dpa-ext-gnomekeyring/default.nix
-new file mode 100644
-index 000000000000..4aeba1b4c1bc
---- /dev/null
-+++ b/pkgs/desktops/deepin/dpa-ext-gnomekeyring/default.nix
-@@ -0,0 +1,40 @@
-+{ stdenv, fetchFromGitHub, pkgconfig, qmake, qttools, gnome3, dde-polkit-agent }:
-+
-+stdenv.mkDerivation rec {
-+  name = "${pname}-${version}";
-+  pname = "dpa-ext-gnomekeyring";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "linuxdeepin";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "168j42nwyw7vcgwc0fha2pjpwwlgir70fq1hns4ia1dkdqa1nhzw";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkgconfig
-+    qmake
-+    qttools
-+  ];
-+
-+  buildInputs = [
-+    dde-polkit-agent
-+    gnome3.libgnome-keyring
-+  ];
-+
-+  postPatch = ''
-+    patchShebangs .
-+
-+    sed -i dpa-ext-gnomekeyring.pro gnomekeyringextention.cpp \
-+      -e "s,/usr,$out,"
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "GNOME keyring extension for dde-polkit-agent";
-+    homepage = https://github.com/linuxdeepin/dpa-ext-gnomekeyring;
-+    license = licenses.gpl3;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ romildo ];
-+  };
-+}
+Terraform depends on this binary name format to detect the provider
+version.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48577
+base-commit: e58816bcc6917e746cd9219b6591bfb478ecc910
