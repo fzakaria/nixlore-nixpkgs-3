@@ -1,65 +1,32 @@
-From: "tuxinaut" <tuxinaut@users.noreply.github.com>
+From: "PsyanticY" <PsyanticY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: openshot-qt usage of animated title and title isn't possible
-Date: Tue, 16 Oct 2018 21:35:53 +0000
-Message-ID: <48591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.python-packer: init at 0.1.2
+Date: Tue, 16 Oct 2018 21:58:47 +0000
+Message-ID: <48592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48591
-X-GitHub-Login: tuxinaut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48592
+X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Usage of **Animated Title** or **Title** isn't possible because of file permission errors!
+###### Things done
 
-`Openshot-qt` uses templates to create **Titles** or **Animated Titles** those templates will be on the fly copied from the application directory to the users home directory (`.openshot-qt`).
-
-The problem is the templates must have **writable** permissions which isn't the case under `nixos`. `Openshot-qt` only copies those templates with the file permissions from the installed files.
-
-**Question:** Should upstream fix it or within `nixpkgs`
-
-### Steps to reproduce
-
-1. Install `openshot-qt`
-1. Start `openshot-qt`
-1. Try to create a **Animated Title** or **Title**
-1. `openshot-qt` gets stuck 
-
-## Technical details
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.75, NixOS, 18.03.133308.e85e0c2cafd (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.03.133308.e85e0c2cafd, unstable-19.03pre155123.32bcd72bf28"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
-
-## Error message
-
-```
-...
-blender_listview:INFO btnRefresh_clicked
-  exceptions:ERROR Unhandled Exception
-Traceback (most recent call last):
-  File "/nix/store/rccadschifg42351f0jqjpmzj9ixqaqj-openshot-qt-2.4.2/lib/python3.6/site-packages/openshot_qt/windows/views/blender_listview.py", line 197, in currentChanged
-    self.init_slider_values()
-  File "/nix/store/rccadschifg42351f0jqjpmzj9ixqaqj-openshot-qt-2.4.2/lib/python3.6/site-packages/openshot_qt/windows/views/blender_listview.py", line 289, in init_slider_values
-    self.btnRefresh_clicked(None)
-  File "/nix/store/rccadschifg42351f0jqjpmzj9ixqaqj-openshot-qt-2.4.2/lib/python3.6/site-packages/openshot_qt/windows/views/blender_listview.py", line 296, in btnRefresh_clicked
-    self.Render(preview_frame_number)
-  File "/nix/store/rccadschifg42351f0jqjpmzj9ixqaqj-openshot-qt-2.4.2/lib/python3.6/site-packages/openshot_qt/windows/views/blender_listview.py", line 558, in Render
-    self.inject_params(target_script, frame)
-  File "/nix/store/rccadschifg42351f0jqjpmzj9ixqaqj-openshot-qt-2.4.2/lib/python3.6/site-packages/openshot_qt/windows/views/blender_listview.py", line 529, in inject_params
-    with codecs.open(path, "w", encoding="UTF-8") as f:
-  File "/nix/store/1c4zshbxizcsvyj46fwf5jj10h41wf6i-python3-3.6.6/lib/python3.6/codecs.py", line 897, in open
-    file = builtins.open(filename, mode, buffering)
-PermissionError: [Errno 13] Permission denied: '/home/tuxinaut/.openshot_qt/blender/8c5ea4de-d188-11e8-b42d-9cb6d0e56e2f/glare.py'
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/48591
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48592
+base-commit: ea691fc8ee9cb4b49342148bac05b73e5068323f
