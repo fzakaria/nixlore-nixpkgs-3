@@ -1,66 +1,28 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cquery: 2018-08-08 -> 2018-10-14 (llvm6 -> llvm7)
-Date: Tue, 16 Oct 2018 17:30:36 +0000
-Message-ID: <48580.patch.fc69a394fa0b@nixpkgs.nixlore.dev>
-In-Reply-To: <48580@nixpkgs.nixlore.dev>
-References: <48580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] radare2: 2.9.0 -> 3.0.0, fix to use deps we provide
+Date: Tue, 16 Oct 2018 17:32:27 +0000
+Message-ID: <48581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48580/commits/fc69a394fa0b7c3358c8bb4d81a340693f15d39e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48581
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also simplify include expression a touch
----
- pkgs/development/tools/misc/cquery/default.nix | 8 ++++----
- pkgs/top-level/all-packages.nix                | 2 +-
- 2 files changed, 5 insertions(+), 5 deletions(-)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/development/tools/misc/cquery/default.nix b/pkgs/development/tools/misc/cquery/default.nix
-index d6c8f1f33eec..f032a85173a5 100644
---- a/pkgs/development/tools/misc/cquery/default.nix
-+++ b/pkgs/development/tools/misc/cquery/default.nix
-@@ -5,8 +5,8 @@ let
-   src = fetchFromGitHub {
-     owner = "cquery-project";
-     repo = "cquery";
--    rev = "e17df5b41e5a687559a0b75dba9c0f1f399c4aea";
--    sha256 = "06z8bg73jppb4msiqvsjbpz6pawwny831k56w5kcxrjgp22v24s1";
-+    rev = "a95a6503d68a85baa25465ce147b7fc20f4a552e";
-+    sha256 = "0rxbdln7dqkdw4q8rhclssgwypq16g9flkwmaabsr8knckbszxrx";
-     fetchSubmodules = true;
-   };
- 
-@@ -15,7 +15,7 @@ let
- in
- stdenv.mkDerivation rec {
-   name    = "cquery-${version}";
--  version = "2018-08-08";
-+  version = "2018-10-14";
- 
-   inherit src;
- 
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-   postFixup = ''
-     # We need to tell cquery where to find the standard library headers.
- 
--    standard_library_includes="\\\"-isystem\\\", \\\"${if (stdenv.hostPlatform.libc == "glibc") then stdenv.cc.libc.dev else stdenv.cc.libc}/include\\\""
-+    standard_library_includes="\\\"-isystem\\\", \\\"${stdenv.lib.getDev stdenv.cc.libc}/include\\\""
-     standard_library_includes+=", \\\"-isystem\\\", \\\"${llvmPackages.libcxx}/include/c++/v1\\\""
-     export standard_library_includes
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b0ac63a3e975..4621924f6cdb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8272,7 +8272,7 @@ with pkgs;
-   cpplint = callPackage ../development/tools/analysis/cpplint { };
- 
-   cquery = callPackage ../development/tools/misc/cquery {
--    llvmPackages = llvmPackages_6;
-+    llvmPackages = llvmPackages_7;
-   };
- 
-   creduce = callPackage ../development/tools/misc/creduce {
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48581
+base-commit: eca462813d7586063deb5c9989ae9bcef29f9495
