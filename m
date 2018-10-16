@@ -1,35 +1,31 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "Andrew Dunham" <andrew@du.nham.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zfs: Hide useless errors when waiting for zpool to be ready
-Date: Tue, 16 Oct 2018 09:49:06 +0000
-Message-ID: <48546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Hide useless errors when waiting for zpool to be ready
+Date: Tue, 16 Oct 2018 09:49:07 +0000
+Message-ID: <48546.patch.c3e004799c8f@nixpkgs.nixlore.dev>
+In-Reply-To: <48546@nixpkgs.nixlore.dev>
+References: <48546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48546/commits/c3e004799c8fbc9c26d4178004accf991714cff7
 X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Without this warning, we occasionally see "no pools available to import" messages, due to a race between the device showing up and [this message](https://github.com/zfsonlinux/zfs/blob/2ef0f8c3298ef02a68180fa3b16d84aa810a464a/cmd/zpool/zpool_main.c#L3050) being printed.  It's not particularly useful, so let's just hide it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/tasks/filesystems/zfs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-r? @Baughn @Mic92
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48546
-base-commit: 45a419ab5a23c93421c18f3d9cde015ded22e712
+diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+index 2b3b09d725c7..8f8c9e23e13e 100644
+--- a/nixos/modules/tasks/filesystems/zfs.nix
++++ b/nixos/modules/tasks/filesystems/zfs.nix
+@@ -74,7 +74,7 @@ let
+   importLib = {zpoolCmd, awkCmd, cfgZfs}: ''
+     poolReady() {
+       pool="$1"
+-      state="$("${zpoolCmd}" import | "${awkCmd}" "/pool: $pool/ { found = 1 }; /state:/ { if (found == 1) { print \$2; exit } }; END { if (found == 0) { print \"MISSING\" } }")"
++      state="$("${zpoolCmd}" import 2>/dev/null | "${awkCmd}" "/pool: $pool/ { found = 1 }; /state:/ { if (found == 1) { print \$2; exit } }; END { if (found == 0) { print \"MISSING\" } }")"
+       if [[ "$state" = "ONLINE" ]]; then
+         return 0
+       else
