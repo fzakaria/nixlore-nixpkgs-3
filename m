@@ -1,199 +1,182 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] fixup line lengths, add output diffs
-Date: Tue, 16 Oct 2018 01:55:33 +0000
-Message-ID: <48497.patch.26ac0b8120a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] Document getDev, getLib, getBin
+Date: Tue, 16 Oct 2018 01:55:34 +0000
+Message-ID: <48497.patch.b07d1facf942@nixpkgs.nixlore.dev>
 In-Reply-To: <48497@nixpkgs.nixlore.dev>
 References: <48497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48497/commits/26ac0b8120a154c9a36fcfc67e9d85fdf7851973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48497/commits/b07d1facf94213fde2a22cb6f92d837b5022bfa0
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/functions/library/test.py | 114 ++++++++++++++++++++++------------
- 1 file changed, 75 insertions(+), 39 deletions(-)
+ doc/functions/library/attrsets.xml | 146 ++++++++++++++++++++++++++++-
+ 1 file changed, 145 insertions(+), 1 deletion(-)
 
-diff --git a/doc/functions/library/test.py b/doc/functions/library/test.py
-index ba0c9bc3355a..73485b88d7cd 100755
---- a/doc/functions/library/test.py
-+++ b/doc/functions/library/test.py
-@@ -1,6 +1,6 @@
- #!/usr/bin/env python3
- 
--from pprint import pprint
-+import pprint
- import xml.etree.ElementTree as ET
- import subprocess
- import json
-@@ -10,13 +10,22 @@ import itertools
- import sys
- import shlex
- import argparse
-+import difflib
+diff --git a/doc/functions/library/attrsets.xml b/doc/functions/library/attrsets.xml
+index 1db92e5d4241..20d507644af4 100644
+--- a/doc/functions/library/attrsets.xml
++++ b/doc/functions/library/attrsets.xml
+@@ -1794,7 +1794,7 @@ lib.attrsets.matchAttrs
+ </programlisting>
+     returns:
+ <programlisting role="output">
+-  true
++true
+ </programlisting>
+    </para>
+   </example>
+@@ -1950,6 +1950,150 @@ lib.attrsets.getOutput "dev" pkgs.hello
+     returns:
+ <programlisting role="output"><![CDATA[
+ "/nix/store/00000000000000000000000000000000-hello-2.10-dev"
++]]></programlisting>
++   </para>
++  </example>
++ </section>
 +
-+def debug(msg, *args, **kwargs):
-+    print(msg.format(*args, **kwargs), file=sys.stderr)
++ <section xml:id="function-library-lib.attrsets.getBin">
++  <title><function>lib.attrsets.getBin</function></title>
 +
++  <subtitle><literal>getBin :: Derivation -> Path</literal>
++  </subtitle>
 +
-+def diff(a, b):
-+    return '\n'.join(
-+        difflib.ndiff(pprint.pformat(a).splitlines(),
-+                      pprint.pformat(b).splitlines()))
- 
--def debug(msg):
--    print(msg, file=sys.stderr)
- 
- def indent(string, by):
-     return "\n".join(["{}{}".format(by, line) for line in string.split("\n")])
- 
++  <xi:include href="./locations.xml" xpointer="lib.attrsets.getBin" />
 +
- def find_examples(tree):
-     ns = {
-         'docbook': 'http://docbook.org/ns/docbook',
-@@ -30,20 +39,30 @@ def find_examples(tree):
-             debug('Skipping <example> with no <title> or xml:id')
-             continue
-         elif xml_id is None:
--            debug('Skipping <example> with title "{}" because it has no xml:id'.format(title.text))
-+            debug(
-+                'Skipping <example> with title "{}" because it has no xml:id',
-+                title.text
-+            )
-             continue
- 
-         code = example.find('.//docbook:programlisting[@role="input"]', ns)
-         if code is None:
--            debug('Skipping example {}: no <programlisting role="input">'.format(xml_id))
-+            debug(
-+                'Skipping example {}: no <programlisting role="input">',
-+                xml_id
-+            )
-             continue
- 
-         expect = example.find('.//docbook:programlisting[@role="output"]', ns)
-         if expect is None:
--            debug('Skipping example {}: no <programlisting role="output">'.format(xml_id))
-+            debug(
-+                'Skipping example {}: no <programlisting role="output">',
-+                xml_id
-+            )
-             continue
- 
--        context = example.find('.//docbook:programlisting[@role="context"]', ns)
-+        context = example.find('.//docbook:programlisting[@role="context"]',
-+                               ns)
-         if context is None:
-             context = '{}'
-         else:
-@@ -56,42 +75,57 @@ def find_examples(tree):
-             "expect": expect.text,
-         }
- 
++  <para>
++   Get a package's <literal>bin</literal> output. If no <literal>bin</literal>
++   output exists, fallback to <literal>out</literal> then to the default.
++  </para>
 +
- def print_success(example):
-     print("{}: pass".format(example['id']))
- 
++  <variablelist>
++   <varlistentry>
++    <term>
++     <varname>pkg</varname>
++    </term>
++    <listitem>
++     <para>
++      The derivation to get the <literal>bin</literal> output path from.
++     </para>
++    </listitem>
++   </varlistentry>
++  </variablelist>
 +
- def print_failure(example, full_expression, result):
--    print("--------  Doc test failure  --------")
--    print("ID: {}".format(example['id']))
--    print("Executing:")
--    print("")
--    print(full_expression)
--    print("")
--    print("Expecting:")
--    print(indent(example['expect'], "  "))
--    print("Found:")
--    print(indent(result['actual'], "  "))
--    print("----")
-+    print(f"""
-+--------  Doc test failure  --------
-+ID: {example['id']}
-+Executing:
++  <example xml:id="function-library-lib.attrsets.getBin-example">
++   <title>Getting the bin output</title>
++   <para>
++<programlisting role="context">
++{
++  pkgs.hello = {
++    outputUnspecified = true;
++    bin = "/nix/store/00000000000000000000000000000000-hello-2.10-bin";
++  };
++}
++</programlisting>
++<programlisting role="input"><![CDATA[
++lib.attrsets.getBin pkgs.hello
++]]></programlisting>
++    returns:
++<programlisting role="output"><![CDATA[
++"/nix/store/00000000000000000000000000000000-hello-2.10-bin"
++]]></programlisting>
++   </para>
++  </example>
++ </section>
 +
-+{full_expression}
++ <section xml:id="function-library-lib.attrsets.getLib">
++  <title><function>lib.attrsets.getLib</function></title>
 +
-+Expecting:
++  <subtitle><literal>getLib :: Derivation -> Path</literal>
++  </subtitle>
 +
-+{indent(example['expect'], "  ")}
++  <xi:include href="./locations.xml" xpointer="lib.attrsets.getLib" />
 +
-+Diff:
++  <para>
++   Get a package's <literal>lib</literal> output. If no <literal>lib</literal>
++   output exists, fallback to <literal>out</literal> then to the default.
++  </para>
 +
-+{indent(diff(result['actual'], result['expect']), "  ")}
-+----
-+""")
++  <variablelist>
++   <varlistentry>
++    <term>
++     <varname>pkg</varname>
++    </term>
++    <listitem>
++     <para>
++      The derivation to get the <literal>lib</literal> output path from.
++     </para>
++    </listitem>
++   </varlistentry>
++  </variablelist>
 +
- 
- def print_execution_failure(example, full_expression, exception):
--    print("--------  Doc test execution failure  --------")
--    print("ID: {}".format(example['id']))
--    print("Evaluating the Nix expression:")
--    print("")
--    print(full_expression)
--    print("")
--    print("with the following command failed with exit code {}:".format(exception.returncode))
--    print("")
--    print(indent(" ".join([shlex.quote(part) for part in exception.cmd]), "    "))
--    print("")
--    print("and the command printed:")
--    print(indent(exception.output.decode("utf-8"), "  "))
-+    print(f"""
-+--------  Doc test execution failure  --------
-+ID: {example['id']}
-+Evaluating the Nix expression:
++  <example xml:id="function-library-lib.attrsets.getLib-example">
++   <title>Getting the lib output</title>
++   <para>
++<programlisting role="context">
++{
++  pkgs.hello = {
++    outputUnspecified = true;
++    lib = "/nix/store/00000000000000000000000000000000-hello-2.10-lib";
++  };
++}
++</programlisting>
++<programlisting role="input"><![CDATA[
++lib.attrsets.getLib pkgs.hello
++]]></programlisting>
++    returns:
++<programlisting role="output"><![CDATA[
++"/nix/store/00000000000000000000000000000000-hello-2.10-lib"
++]]></programlisting>
++   </para>
++  </example>
++ </section>
 +
-+{full_expression}
++ <section xml:id="function-library-lib.attrsets.getDev">
++  <title><function>lib.attrsets.getDev</function></title>
 +
-+with the following command failed with exit code {exception.returncode}
++  <subtitle><literal>getDev :: Derivation -> Path</literal>
++  </subtitle>
 +
-+{indent(" ".join([shlex.quote(part) for part in exception.cmd]), "    ")}
++  <xi:include href="./locations.xml" xpointer="lib.attrsets.getDev" />
 +
-+and the command printed:
++  <para>
++   Get a package's <literal>dev</literal> output. If no <literal>dev</literal>
++   output exists, fallback to <literal>out</literal> then to the default.
++  </para>
 +
-+{indent(exception.output.decode("utf-8"), "  ")}
-+""")
++  <variablelist>
++   <varlistentry>
++    <term>
++     <varname>pkg</varname>
++    </term>
++    <listitem>
++     <para>
++      The derivation to get the <literal>dev</literal> output path from.
++     </para>
++    </listitem>
++   </varlistentry>
++  </variablelist>
 +
- 
- def main():
--    parser = argparse.ArgumentParser(description='Execute doc tests for the Nixpkgs manual..')
--    default_lib_dir = os.path.realpath(os.path.dirname(os.path.dirname(os.path.realpath(__file__)) + "/../../../lib/"))
--    parser.add_argument('--lib-dir', dest='library_dir', type=os.path.realpath,
--                        default=default_lib_dir,
--                        help='Source of the library to test against (default: {})'.format(default_lib_dir))
-+    parser = argparse.ArgumentParser(
-+        description='Execute doc tests for the Nixpkgs manual..')
-+    default_lib_dir = os.path.realpath(os.path.dirname(
-+        os.path.dirname(os.path.realpath(__file__)) + "/../../../lib/"))
-+    parser.add_argument(
-+        '--lib-dir', dest='library_dir', type=os.path.realpath,
-+        default=default_lib_dir,
-+        help='Library to test against (default: {})'.format(default_lib_dir))
-     parser.add_argument('ids', metavar='id', type=str, nargs='*',
-                         help='an example ID to test')
- 
-@@ -133,10 +167,11 @@ def main():
-                    indent(example['expect'], "              "))
- 
-         try:
--            results = subprocess.check_output(["nix-instantiate", "--eval", "--json",
--                                    "--strict", "-E", full_expression],
--                                    stderr=subprocess.STDOUT
--                                    )
-+            results = subprocess.check_output(
-+                ["nix-instantiate", "--eval", "--json", "--strict",
-+                 "-E", full_expression],
-+                stderr=subprocess.STDOUT
-+            )
-         except subprocess.CalledProcessError as e:
-             print_execution_failure(example, full_expression, e)
-             failed.append(example['id'])
-@@ -161,5 +196,6 @@ def main():
-             " ".join([shlex.quote(id) for id in failed])))
-         exit(1)
- 
-+
- if __name__ == "__main__":
-     main()
++  <example xml:id="function-library-lib.attrsets.getDev-example">
++   <title>Getting the dev output</title>
++   <para>
++<programlisting role="context">
++{
++  pkgs.hello = {
++    outputUnspecified = true;
++    dev = "/nix/store/00000000000000000000000000000000-hello-2.10-dev";
++  };
++}
++</programlisting>
++<programlisting role="input"><![CDATA[
++lib.attrsets.getDev pkgs.hello
++]]></programlisting>
++    returns:
++<programlisting role="output"><![CDATA[
++"/nix/store/00000000000000000000000000000000-hello-2.10-dev"
+ ]]></programlisting>
+    </para>
+   </example>
