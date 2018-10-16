@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwupd: 1.1.2 -> 1.2.1
-Date: Tue, 16 Oct 2018 06:53:19 +0000
-Message-ID: <48519.c430121924@nixpkgs.nixlore.dev>
-In-Reply-To: <48519@nixpkgs.nixlore.dev>
-References: <48519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak-builder: 1.0.0 -> 1.0.1
+Date: Tue, 16 Oct 2018 06:53:47 +0000
+Message-ID: <48514.c430122033@nixpkgs.nixlore.dev>
+In-Reply-To: <48514@nixpkgs.nixlore.dev>
+References: <48514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48519#issuecomment-430121924
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48514#issuecomment-430122033
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc #48427  (the PR mentioned above).
+https://github.com/flatpak/flatpak-builder/releases/tag/1.0.1
