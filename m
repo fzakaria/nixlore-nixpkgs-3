@@ -1,48 +1,31 @@
-From: "Lengyel Balazs" <ikervagyok@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 76/76] xorg/xorgserver: 1.19.6 -> 1.20.3
-Date: Tue, 16 Oct 2018 10:13:07 +0000
-Message-ID: <48549.patch.9c9be968b4d0@nixpkgs.nixlore.dev>
-In-Reply-To: <48549@nixpkgs.nixlore.dev>
-References: <48549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: 0.17.1 -> 0.18.0
+Date: Tue, 16 Oct 2018 10:14:24 +0000
+Message-ID: <48492.c430182259@nixpkgs.nixlore.dev>
+In-Reply-To: <48492@nixpkgs.nixlore.dev>
+References: <48492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48549/commits/9c9be968b4d0146dda57529df270fde117161392
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48492#issuecomment-430182259
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48492&attempt_id=fff10926-de17-4ad0-843b-95276b96f26c)
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 294947dfa673..26943898fe8b 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -2614,11 +2614,11 @@ lib.makeScope newScope (self: with self; {
-   }) {};
- 
-   xorgserver = callPackage ({ stdenv, pkgconfig, fetchurl, xorgproto, openssl, libX11, libXau, libXaw, libxcb, xcbutil, xcbutilwm, xcbutilimage, xcbutilkeysyms, xcbutilrenderutil, libXdmcp, libXfixes, libxkbfile, libXmu, libXpm, libXrender, libXres, libXt }: stdenv.mkDerivation {
--    name = "xorg-server-1.19.6";
-+    name = "xorg-server-1.20.3";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = mirror://xorg/individual/xserver/xorg-server-1.19.6.tar.bz2;
--      sha256 = "15y13ihgkggmly5s07vzvpn35gzx1w0hrkbnlcvcy05h3lpm0cm7";
-+      url = mirror://xorg/individual/xserver/xorg-server-1.20.3.tar.bz2;
-+      sha256 = "1ph1j8gy5cazsq05krq9kppjx5v1sl75pbdka8ibxb1cq5kf8g0v";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     nativeBuildInputs = [ pkgconfig ];
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 4dcbe79e4123..a3ec16579003 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -211,4 +211,4 @@ mirror://xorg/individual/util/lndir-1.0.3.tar.bz2
- mirror://xorg/individual/util/makedepend-1.0.5.tar.bz2
- mirror://xorg/individual/util/util-macros-1.19.2.tar.bz2
- mirror://xorg/individual/util/xorg-cf-files-1.0.6.tar.bz2
--mirror://xorg/individual/xserver/xorg-server-1.19.6.tar.bz2
-+mirror://xorg/individual/xserver/xorg-server-1.20.3.tar.bz2
+Attempted: bazel
+
+Partial log (click to expand)
+```
+//examples/java-native/src/test/java/com/example/myproject:hello         PASSED in 0.4s
+
+Executed 2 out of 2 tests: 2 tests pass.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.
+INFO: Build completed successfully, 21 total actions
+installing
+post-installation fixup
+patching script interpreter paths in /nix/store/nfmcvjngqsikj6pj5rr4qdd7vc7rpf2n-bazel-0.18.0
+checking for references to /tmp/.bazel-1000 in /nix/store/nfmcvjngqsikj6pj5rr4qdd7vc7rpf2n-bazel-0.18.0...
+/nix/store/nfmcvjngqsikj6pj5rr4qdd7vc7rpf2n-bazel-0.18.0
+```
