@@ -1,15 +1,21 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "tuxinaut" <tuxinaut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rofi: 1.4.2 -> 1.5.0
-Date: Sat, 13 Oct 2018 13:46:58 +0000
-Message-ID: <34519.closed.1539438418@nixpkgs.nixlore.dev>
-In-Reply-To: <34519@nixpkgs.nixlore.dev>
-References: <34519@nixpkgs.nixlore.dev>
+Subject: Re: Headphone audio doesn't work anymore
+Date: Tue, 16 Oct 2018 20:50:11 +0000
+Message-ID: <34460.c430395596@nixpkgs.nixlore.dev>
+In-Reply-To: <34460@nixpkgs.nixlore.dev>
+References: <34460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34519
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34460#issuecomment-430395596
+X-GitHub-Login: tuxinaut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I had the same problem yesterday.
+
+This simple command helped in the end ...
+
+```
+$ alsactl restore
+```
