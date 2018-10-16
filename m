@@ -1,52 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] radare2: fix update script to handle invocation from elsewhere
-Date: Tue, 16 Oct 2018 17:32:31 +0000
-Message-ID: <48581.patch.26dfc0c533a2@nixpkgs.nixlore.dev>
-In-Reply-To: <48581@nixpkgs.nixlore.dev>
-References: <48581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boehmgc: 7.6.8 -> 8.0.0
+Date: Tue, 16 Oct 2018 17:34:08 +0000
+Message-ID: <48560.c430327551@nixpkgs.nixlore.dev>
+In-Reply-To: <48560@nixpkgs.nixlore.dev>
+References: <48560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48581/commits/26dfc0c533a226de7bc2b0e93f6cac6009247e6e
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48560#issuecomment-430327551
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like `with Path:` is supposed to be a context-manager
-for changing directory but it doesn't seem to work and the only
-way I've found to make that work is if we made our own and annotated it.
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48560&attempt_id=c481ffb9-47a2-41ed-9efd-a0d935b92b80)
 
-Instead just use nix search path to tell the expression where
-to find the file it looks for.
+Attempted: pkgsMusl.nix
 
-Also re-use SCRIPT_DIR elsewhere instead of re-"computing" it.
----
- pkgs/development/tools/analysis/radare2/update.py | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/radare2/update.py b/pkgs/development/tools/analysis/radare2/update.py
-index 45920fd1e4bf..684d70bc0bc4 100755
---- a/pkgs/development/tools/analysis/radare2/update.py
-+++ b/pkgs/development/tools/analysis/radare2/update.py
-@@ -38,10 +38,9 @@ def get_radare2_rev() -> str:
- 
- def get_cutter_version() -> str:
-     version_expr = """
--(with import <nixpkgs> {}; (builtins.parseDrvName (qt5.callPackage ./cutter.nix {}).name).version)
-+(with import <nixpkgs> {}; (builtins.parseDrvName (qt5.callPackage <radare2/cutter.nix> {}).name).version)
- """
--    with SCRIPT_DIR:
--        return sh("nix", "eval", "--raw", version_expr.strip())
-+    return sh("nix", "eval", "--raw", version_expr.strip(), "-I", "radare2={0}".format(SCRIPT_DIR))
- 
- 
- def get_r2_cutter_rev() -> str:
-@@ -109,7 +108,7 @@ def main() -> None:
-             "https://github.com/radare/radare2",
-             ".",
-         )
--        nix_file = str(Path(__file__).parent.joinpath("default.nix"))
-+        nix_file = str(SCRIPT_DIR.joinpath("default.nix"))
- 
-         radare2_info = get_repo_info(dirname, radare2_rev)
- 
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/2jl8s4fycvsfc8c727p8p1jvjgl7q63r-gnome-doc-utils-0.20.10.drv': 10 dependencies couldn't be built
+cannot build derivation '/nix/store/fxcmc683r5pzq24s2jiszjqg6r1s5gfa-shadow-4.6.drv': 11 dependencies couldn't be built
+cannot build derivation '/nix/store/g67x71948m3gf06mdzcab9g9gni3psin-util-linux-2.32.1.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/8qk9wngfhxyzjd685qdkxsw7sz43wapa-e2fsprogs-1.44.4.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/43kc8hws1hgq8l884hpqilniclpiki7y-libarchive-3.3.2.drv': 12 dependencies couldn't be built
+cannot build derivation '/nix/store/jzgsybqpzhp1xijkmql69jdk51c3kky2-cmake-3.12.1.drv': 11 dependencies couldn't be built
+cannot build derivation '/nix/store/csns4z352ppndqp2crv030z5qvm94rlg-aws-sdk-cpp-1.5.17.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/4xiavpi68ykqs70l6rfpb9rqnavgl8db-brotli-1.0.6.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/zpsq47dazlmxpz4iyf3yay7c4cbiy4v0-nix-2.1.3.drv': 15 dependencies couldn't be built
+error: build of '/nix/store/zpsq47dazlmxpz4iyf3yay7c4cbiy4v0-nix-2.1.3.drv' failed
+```
