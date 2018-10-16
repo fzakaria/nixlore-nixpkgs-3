@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: fix regex for separating lib and bin
-Date: Tue, 16 Oct 2018 08:39:15 +0000
-Message-ID: <48020.c430151673@nixpkgs.nixlore.dev>
-In-Reply-To: <48020@nixpkgs.nixlore.dev>
-References: <48020@nixpkgs.nixlore.dev>
+Subject: Re: haskell opencv doesn't build anymore
+Date: Tue, 16 Oct 2018 11:01:14 +0000
+Message-ID: <47595.c430194660@nixpkgs.nixlore.dev>
+In-Reply-To: <47595@nixpkgs.nixlore.dev>
+References: <47595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48020#issuecomment-430151673
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47595#issuecomment-430194660
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tazjin as @xeji explained I cherry-picked this fix in to `staging-18.09`, not `release-18.09` and it may take some time to trickle through.
+I just ran into this on 18.09. @basvandijk - is https://github.com/LumiGuide/haskell-opencv/commit/cd613e200aa20887ded83256cf67d6903c207a60 relevant here?
