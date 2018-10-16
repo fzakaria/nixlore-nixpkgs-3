@@ -1,27 +1,32 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nginx: if root is in Nix store, use path's hash as ETag
-Date: Tue, 16 Oct 2018 11:34:42 +0000
-Message-ID: <48337.rc225501325@nixpkgs.nixlore.dev>
-In-Reply-To: <48337.patch.1f24685d93e9@nixpkgs.nixlore.dev>
-References: <48337@nixpkgs.nixlore.dev> <48337.patch.1f24685d93e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kde-frameworks: 5.50 -> 5.51
+Date: Tue, 16 Oct 2018 11:35:08 +0000
+Message-ID: <48555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48337#discussion_r225501325
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48555
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/nix-etag-1.15.4.patch b/pkgs/servers/http/nginx/nix-etag-1.15.4.patch
-> @@ -0,0 +1,87 @@
-> [...]
-> ++    if (!ngx_strncmp(real, NIX_STORE_DIR, NIX_STORE_LEN)
-> ++        && real[NIX_STORE_LEN] == '/'
-> ++        && real[NIX_STORE_LEN + 1] != '\0')
-> ++    {
-> ++         ptr1 = real + NIX_STORE_LEN;
-> ++        *ptr1 = '"';
-> ++
-> ++        ptr2 = (u_char *) ngx_strchr(ptr1, '-');
+###### Motivation for this change
 
-What if `real` is `/nix/store`?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48555
+base-commit: e31942c71eef88a7188acc36b00c2a916d8774e6
