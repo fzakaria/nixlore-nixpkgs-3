@@ -1,31 +1,46 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb.connector-c: 2.3.6 -> 2.3.7
-Date: Tue, 16 Oct 2018 06:41:42 +0000
-Message-ID: <48078.c430119336@nixpkgs.nixlore.dev>
-In-Reply-To: <48078@nixpkgs.nixlore.dev>
-References: <48078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teeworlds: 0.6.4 -> 0.6.5
+Date: Tue, 16 Oct 2018 06:44:38 +0000
+Message-ID: <48528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48078#issuecomment-430119336
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48528
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48078&attempt_id=0cc74b8f-22df-443b-8d0b-aab15d9eeb8d)
+This release adds support for building with cmake!
+So switch to that eagerly instead of fighting with bam.
 
-Attempted: mariadb.connector-c, unixODBCDrivers.mariadb
+(if nothing else cmake is the devil we know...)
 
-Partial log (click to expand)
-```
--- Installing: /nix/store/jy3yw172jygnlzfj0zz2371z8xz4amq8-mariadb-connector-odbc-2.0.10/./share/doc/mariadb_connector_odbc/README
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/jy3yw172jygnlzfj0zz2371z8xz4amq8-mariadb-connector-odbc-2.0.10
-shrinking /nix/store/jy3yw172jygnlzfj0zz2371z8xz4amq8-mariadb-connector-odbc-2.0.10/lib/libmaodbc.so
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/jy3yw172jygnlzfj0zz2371z8xz4amq8-mariadb-connector-odbc-2.0.10/lib
-patching script interpreter paths in /nix/store/jy3yw172jygnlzfj0zz2371z8xz4amq8-mariadb-connector-odbc-2.0.10
-checking for references to /build in /nix/store/jy3yw172jygnlzfj0zz2371z8xz4amq8-mariadb-connector-odbc-2.0.10...
-/nix/store/lq6phqlphz9247m53dq0wp1vs7amkr82-mariadb-connector-c-2.3.7
-/nix/store/jy3yw172jygnlzfj0zz2371z8xz4amq8-mariadb-connector-odbc-2.0.10
-```
+Also:
+
+* fixup 'DATA_DIR' so programs can find resources
+  (without need for wrappers)
+* install readme+license as previously done ("docs")
+* added wavpack since we have it packaged, shrug :)
+* don't install tools since not built or installed by default
+  * esp since doesn't appear to have non-adhoc method for installation
+  * other distros don't seem to include
+* dropped version portion of name used  in 'share'
+  * upstream doesn't use it when installing
+  * quick check in my ~/.nix-profile suggests it's not the norm
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48528
+base-commit: 3f0bc924606cb5c8943bc9245d29a50fa26196ab
