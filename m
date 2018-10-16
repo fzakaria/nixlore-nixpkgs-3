@@ -1,51 +1,40 @@
 From: "Lengyel Balazs" <ikervagyok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 69/76] xorg/xf86-video-neomagic: 1.2.9 -> 1.3.0
-Date: Tue, 16 Oct 2018 10:13:00 +0000
-Message-ID: <48549.patch.7d404f7e39e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 70/76] mesa: 18.2.6 -> 18.3.1
+Date: Tue, 16 Oct 2018 10:13:01 +0000
+Message-ID: <48549.patch.a16319daede7@nixpkgs.nixlore.dev>
 In-Reply-To: <48549@nixpkgs.nixlore.dev>
 References: <48549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48549/commits/7d404f7e39e04ec8ccde61fff87ac5a64fc6fc16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48549/commits/a16319daede7421657a6617892fc994ff2541913
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/mesa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 0a540a190feb..654e52f22ff9 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -2328,11 +2328,11 @@ lib.makeScope newScope (self: with self; {
-   }) {};
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index faf1261da4a5..7c425ad29958 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -67,7 +67,7 @@ let
+ in
  
-   xf86videoneomagic = callPackage ({ stdenv, pkgconfig, fetchurl, fontsproto, libpciaccess, xorgserver, xproto }: stdenv.mkDerivation {
--    name = "xf86-video-neomagic-1.2.9";
-+    name = "xf86-video-neomagic-1.3.0";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = mirror://xorg/individual/driver/xf86-video-neomagic-1.2.9.tar.bz2;
--      sha256 = "1whb2kgyqaxdjim27ya404acz50izgmafwnb6y9m89q5n6b97y3j";
-+      url = mirror://xorg/individual/driver/xf86-video-neomagic-1.3.0.tar.bz2;
-+      sha256 = "0r4h673kw8fl7afc30anwbjlbhp82mg15fvaxf470xg7z983k0wk";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     nativeBuildInputs = [ pkgconfig ];
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index f0ade414d0cd..3921e09b810b 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -99,7 +99,7 @@ mirror://xorg/individual/driver/xf86-video-i740-1.4.0.tar.bz2
- mirror://xorg/individual/driver/xf86-video-intel-2.99.917.tar.bz2
- mirror://xorg/individual/driver/xf86-video-mach64-6.9.6.tar.bz2
- mirror://xorg/individual/driver/xf86-video-mga-2.0.0.tar.bz2
--mirror://xorg/individual/driver/xf86-video-neomagic-1.2.9.tar.bz2
-+mirror://xorg/individual/driver/xf86-video-neomagic-1.3.0.tar.bz2
- mirror://xorg/individual/driver/xf86-video-newport-0.2.4.tar.bz2
- mirror://xorg/individual/driver/xf86-video-nouveau-1.0.15.tar.bz2
- mirror://xorg/individual/driver/xf86-video-nv-2.1.21.tar.bz2
+ let
+-  version = "18.2.6";
++  version = "18.3.1";
+   branch  = head (splitString "." version);
+ in
+ 
+@@ -81,7 +81,7 @@ let self = stdenv.mkDerivation {
+       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
+       "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
+     ];
+-    sha256 = "04nwxykmc80gicmal0zkk8is34rmbqawmfckirqhrps9h97zmfly";
++    sha256 = "0qyw9dj2p9n91qzc4ylck2an7ibssjvzi2bjcpv2ajk851yq47sv";
+   };
+ 
+   prePatch = "patchShebangs .";
