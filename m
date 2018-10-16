@@ -1,104 +1,38 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] a few more attrset functions
-Date: Tue, 16 Oct 2018 01:55:35 +0000
-Message-ID: <48497.patch.3dd592e323a3@nixpkgs.nixlore.dev>
-In-Reply-To: <48497@nixpkgs.nixlore.dev>
-References: <48497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.language-nix: disable tests on aarch64.
+Date: Tue, 16 Oct 2018 02:38:27 +0000
+Message-ID: <48498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48497/commits/3dd592e323a3adc313278386f44e88f4dd82e942
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48498
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/functions/library/attrsets.xml | 77 ++++++++++++++++++++++++++++++
- 1 file changed, 77 insertions(+)
+The test suite fails on aarch64 with a linker error that looks
+suspiciously like this outstanding GHC issue:
 
-diff --git a/doc/functions/library/attrsets.xml b/doc/functions/library/attrsets.xml
-index 20d507644af4..955bba4ffd05 100644
---- a/doc/functions/library/attrsets.xml
-+++ b/doc/functions/library/attrsets.xml
-@@ -2098,4 +2098,81 @@ lib.attrsets.getDev pkgs.hello
-    </para>
-   </example>
-  </section>
-+
-+ <section xml:id="function-library-lib.attrsets.chooseDevOutputs">
-+  <title><function>lib.attrsets.chooseDevOutputs</function></title>
-+
-+  <subtitle><literal>chooseDevOutputs :: [ Derivation ] -> [ Path ]</literal>
-+  </subtitle>
-+
-+  <xi:include href="./locations.xml" xpointer="lib.attrsets.chooseDevOutputs" />
-+
-+  <para>
-+   Get the <literal>dev</literal> output for a list of derivations.
-+  </para>
-+
-+  <variablelist>
-+   <varlistentry>
-+    <term>
-+     <varname>pkgs</varname>
-+    </term>
-+    <listitem>
-+     <para>
-+       A list of derivation to get the <literal>dev</literal> output
-+       path from.
-+     </para>
-+    </listitem>
-+   </varlistentry>
-+  </variablelist>
-+
-+  <example xml:id="function-library-lib.attrsets.chooseDevOutputs-example">
-+   <title>Getting the dev output</title>
-+   <para>
-+<programlisting role="context">
-+{
-+  pkgs.hello = {
-+    outputUnspecified = true;
-+    dev = "/nix/store/00000000000000000000000000000000-hello-2.10-dev";
-+  };
-+  pkgs.bash = {
-+    outputUnspecified = true;
-+    dev = "/nix/store/00000000000000000000000000000000-bash-4.4.0-dev";
-+  };
-+}
-+</programlisting>
-+<programlisting role="input"><![CDATA[
-+lib.attrsets.chooseDevOutputs [ pkgs.hello pkgs.bash ]
-+]]></programlisting>
-+    returns:
-+<programlisting role="output"><![CDATA[
-+[
-+  "/nix/store/00000000000000000000000000000000-hello-2.10-dev"
-+  "/nix/store/00000000000000000000000000000000-bash-4.4.0-dev"
-+]
-+]]></programlisting>
-+   </para>
-+  </example>
-+ </section>
-+
-+ <section xml:id="function-library-lib.attrsets.zipWithNames">
-+  <title><function>lib.attrsets.zipWithNames</function></title>
-+
-+  <xi:include href="./locations.xml" xpointer="lib.attrsets.zipWithNames" />
-+
-+  <para>
-+   Deprecated, see
-+   <xref linkend="function-library-lib.attrsets.zipAttrsWithNames" />.
-+  </para>
-+ </section>
-+
-+ <section xml:id="function-library-lib.attrsets.zip">
-+  <title><function>lib.attrsets.zip</function></title>
-+
-+  <xi:include href="./locations.xml" xpointer="lib.attrsets.zip" />
-+
-+  <para>
-+   Deprecated, see
-+   <xref linkend="function-library-lib.attrsets.zipAttrsWith" />.
-+  </para>
-+ </section>
- </section>
+https://ghc.haskell.org/trac/ghc/ticket/15275
+
+Note that this change also fixes the existing `isi686` check to
+conform to the new cross-compiling arch check.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48498
+base-commit: 8a3a91f29b4a517c540bee42f01701762243f808
