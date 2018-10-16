@@ -1,41 +1,42 @@
 From: "Adam Washington" <rprospero@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python.sasmodels: unstable -> 0.98
-Date: Tue, 16 Oct 2018 14:05:47 +0000
-Message-ID: <48565.patch.b8e6e15e0605@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sasmodels: unstable -> 4.2.0
+Date: Tue, 16 Oct 2018 14:05:48 +0000
+Message-ID: <48565.patch.6be90bf8d7fb@nixpkgs.nixlore.dev>
 In-Reply-To: <48565@nixpkgs.nixlore.dev>
 References: <48565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48565/commits/b8e6e15e0605d4479fc32a41e1e39f9b3fd987a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48565/commits/6be90bf8d7fb07c5ee80dd02fd8cbb242ca2c1af
 X-GitHub-Login: rprospero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sasmodels/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/science/misc/sasview/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sasmodels/default.nix b/pkgs/development/python-modules/sasmodels/default.nix
-index d84e83299039..88cdbf8a8fd8 100644
---- a/pkgs/development/python-modules/sasmodels/default.nix
-+++ b/pkgs/development/python-modules/sasmodels/default.nix
-@@ -3,14 +3,14 @@
- }:
+diff --git a/pkgs/applications/science/misc/sasview/default.nix b/pkgs/applications/science/misc/sasview/default.nix
+index bad29df9dc88..ed6fa3ae886b 100644
+--- a/pkgs/applications/science/misc/sasview/default.nix
++++ b/pkgs/applications/science/misc/sasview/default.nix
+@@ -17,7 +17,7 @@ in
  
- buildPythonPackage rec {
--  pname = "sasmodels-unstable";
--  version = "2018-04-27";
-+  pname = "sasmodels";
-+  version = "0.98";
+ python.pkgs.buildPythonApplication rec {
+   pname = "sasview";
+-  version = "unstable-2018-05-05";
++  version = "4.2.0";
  
+   checkInputs = with python.pkgs; [
+     pytest
+@@ -60,8 +60,8 @@ python.pkgs.buildPythonApplication rec {
    src = fetchFromGitHub {
      owner = "SasView";
-     repo = "sasmodels";
--    rev = "33969b656596e8b6cc8ce934cd1f8062f7b11cf2";
--    sha256 = "00rvhafg08qvx0k9mzn1ppdkc9i5yfn2gr3hidrf416srf8zgb85";
+     repo = "sasview";
+-    rev = "de431924d0ddf73cfb952df88bd6661181947019";
+-    sha256 = "01bk0i0g65yzyq16n1a61rgjna8rrc2i51x2ndf1z7khb1fl16vg";
 +    rev = "v${version}";
-+    sha256 = "02y4lpjwaa73pr46ylk0pw0kbill4nfzqgnfv16v5m0z9smd76ir";
++    sha256 = "0k3486h46k6406h0vla8h68fd78wh3dcaq5w6f12jh6g4cjxv9qa";
    };
  
-   buildInputs = [ opencl-headers ];
+   patches = [ ./pyparsing-fix.patch ./local_config.patch ];
