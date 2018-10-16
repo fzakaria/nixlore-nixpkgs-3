@@ -1,17 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb.connector-c: 2.3.6 -> 2.3.7
-Date: Tue, 16 Oct 2018 06:32:57 +0000
-Message-ID: <48078.c430117541@nixpkgs.nixlore.dev>
-In-Reply-To: <48078@nixpkgs.nixlore.dev>
-References: <48078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyway: 5.1.4 -> 5.2.0
+Date: Tue, 16 Oct 2018 06:33:15 +0000
+Message-ID: <48523.c430117601@nixpkgs.nixlore.dev>
+In-Reply-To: <48523@nixpkgs.nixlore.dev>
+References: <48523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48078#issuecomment-430117541
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48523#issuecomment-430117601
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, `staging` is correct, that's where mass-rebuild PRs usually go to. (`staging-next` is to fix/stabilize a snapshot of `staging` before merging to `master`. `staging-18.09` is for mass-rebuild changes to 18.09).
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48523&attempt_id=6b2639da-72d0-430e-a574-c567550faafc)
 
-@GrahamcOfBorg build mariadb.connector-c unixODBCDrivers.mariadb
+Attempted: flyway
+
+Partial log (click to expand)
+```
+unpacking source archive /nix/store/nlnqlw8aaa11myff8a5hnmpsphzf54yg-flyway-commandline-5.2.0.tar.gz
+source root is flyway-5.2.0
+setting SOURCE_DATE_EPOCH to timestamp 1538663445 of file flyway-5.2.0/lib/community/flyway-commandline-5.2.0.jar
+patching sources
+configuring
+no configure script, doing nothing
+installing
+post-installation fixup
+patching script interpreter paths in /nix/store/cp6bdvwg5f4sfry1c0brv6030pr8pb9z-flyway-5.2.0
+/nix/store/cp6bdvwg5f4sfry1c0brv6030pr8pb9z-flyway-5.2.0
+```
