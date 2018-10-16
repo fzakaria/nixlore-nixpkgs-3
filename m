@@ -1,47 +1,41 @@
 From: "Doug Beardsley" <mightybyte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Add name parameter to developPackage
-Date: Tue, 16 Oct 2018 13:46:22 +0000
-Message-ID: <48564.patch.d36c55a530e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update developPackage documentation
+Date: Tue, 16 Oct 2018 13:46:23 +0000
+Message-ID: <48564.patch.c3c82aa675bb@nixpkgs.nixlore.dev>
 In-Reply-To: <48564@nixpkgs.nixlore.dev>
 References: <48564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48564/commits/d36c55a530e31955ef9657dab745faf9f315eae8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48564/commits/c3c82aa675bb32f666d67b320a0f2a624298c0d7
 X-GitHub-Login: mightybyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/make-package-set.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../development/haskell-modules/make-package-set.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-index ef2c33c10915..400465264883 100644
+index 400465264883..5803e2946bff 100644
 --- a/pkgs/development/haskell-modules/make-package-set.nix
 +++ b/pkgs/development/haskell-modules/make-package-set.nix
-@@ -194,6 +194,7 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
-     callCabal2nix = name: src: args: self.callCabal2nixWithOptions name src "" args;
- 
-     # : { root : Path
-+    #   , name : Defaulted String
-     #   , source-overrides : Defaulted (Either Path VersionNumber)
-     #   , overrides : Defaulted (HaskellPackageOverrideSet)
+@@ -200,12 +200,12 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
      #   , modifier : Defaulted
-@@ -207,6 +208,7 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
-     # for nix-build or nix-shell to build that package.
+     #   , returnShellEnv : Defaulted
+     #   } -> NixShellAwareDerivation
+-    # Given a path to a haskell package directory whose cabal file is
+-    # named the same as the directory name, an optional set of
+-    # source overrides as appropriate for the 'packageSourceOverrides'
+-    # function, an optional set of arbitrary overrides, and an optional
+-    # haskell package modifier,  return a derivation appropriate
+-    # for nix-build or nix-shell to build that package.
++    # Given a path to a haskell package directory, an optional package name
++    # which defaults to the base name of the path, an optional set of source
++    # overrides as appropriate for the 'packageSourceOverrides' function, an
++    # optional set of arbitrary overrides, and an optional haskell package
++    # modifier, return a derivation appropriate for nix-build or nix-shell to
++    # build that package.
      developPackage =
        { root
-+      , name ? builtins.baseNameOf root
-       , source-overrides ? {}
-       , overrides ? self: super: {}
-       , modifier ? drv: drv
-@@ -216,7 +218,7 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
-            (pkgs.lib.composeExtensions
-               (self.packageSourceOverrides source-overrides)
-               overrides))
--        .callCabal2nix (builtins.baseNameOf root) root {};
-+        .callCabal2nix name root {};
-       in if returnShellEnv then (modifier drv).env else modifier drv;
- 
-     ghcWithPackages = selectFrom: withPackages (selectFrom self);
+       , name ? builtins.baseNameOf root
