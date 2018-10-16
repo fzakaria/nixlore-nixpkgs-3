@@ -1,15 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babl: 0.1.56 -> 0.1.58
-Date: Tue, 16 Oct 2018 22:00:18 +0000
-Message-ID: <48558.merged.1539727218@nixpkgs.nixlore.dev>
-In-Reply-To: <48558@nixpkgs.nixlore.dev>
-References: <48558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boehmgc: 7.6.8 -> 8.0.0
+Date: Tue, 16 Oct 2018 22:11:49 +0000
+Message-ID: <48560.c430419344@nixpkgs.nixlore.dev>
+In-Reply-To: <48560@nixpkgs.nixlore.dev>
+References: <48560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48558
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48560#issuecomment-430419344
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 043ed2ee6b172ae15f23fced1d99cc58d703044b.
+Yes, this should go to `staging`.
+
+> But staging looks disabled since 2018-09-25 
+
+@volth I believe that was a temporary change to avoid frequently restarting mass rebuilds on `staging` now that we have `staging-next` to stabilize the builds. Mass rebuilds should go to `staging` anyway, which is merged to `staging-next` regularly.
+
+However, I think `staging` should be switched back to a regular Hydra evaluation schedule soon as suggested in https://github.com/NixOS/rfcs/pull/26 . @vcunat what is the plan here?
