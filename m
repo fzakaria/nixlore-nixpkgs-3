@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttyplot: init at 1.0
-Date: Tue, 16 Oct 2018 11:12:14 +0000
-Message-ID: <48482.c430197595@nixpkgs.nixlore.dev>
-In-Reply-To: <48482@nixpkgs.nixlore.dev>
-References: <48482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nginx: if root is in Nix store, use path's hash as ETag
+Date: Tue, 16 Oct 2018 11:13:43 +0000
+Message-ID: <48337.c430197974@nixpkgs.nixlore.dev>
+In-Reply-To: <48337@nixpkgs.nixlore.dev>
+References: <48337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48482#issuecomment-430197595
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48337#issuecomment-430197974
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48482&attempt_id=41001979-e56a-480a-be61-c2a0c0350354)
-
-Attempted: ttyplot
-
-Partial log (click to expand)
-```
-/nix/store/0412hmzjaakf6jald6snyyvfqjxbqh9a-ttyplot-1.0
-```
+Why? If Nix store symlinks are handled properly, this shouldn't cause any regressions whatsoever. Since this Nginx is Nixpkgs-distributed, it seems that it would make sense for it to correctly work with Nix.
