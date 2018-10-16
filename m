@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Security Update: pythonPackages.moinmoin: 1.9.9 -> 1.9.10
-Date: Tue, 16 Oct 2018 22:48:31 +0000
-Message-ID: <48589.c430428018@nixpkgs.nixlore.dev>
-In-Reply-To: <48589@nixpkgs.nixlore.dev>
-References: <48589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.cligj: 0.4.0 -> 0.5.0
+Date: Tue, 16 Oct 2018 22:49:51 +0000
+Message-ID: <48584.c430428316@nixpkgs.nixlore.dev>
+In-Reply-To: <48584@nixpkgs.nixlore.dev>
+References: <48584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48589#issuecomment-430428018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48584#issuecomment-430428316
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48589&attempt_id=4201a4ed-592b-43d3-9b2a-23e7eb448820)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48584&attempt_id=4e22b3ac-ab41-448c-b501-dc84d2e36422)
 
-Attempted: python27Packages.moinmoin
+Attempted: python36Packages.cligj, python27Packages.cligj, python27Packages.osmnx, python36Packages.osmnx, python27Packages.fiona, python36Packages.fiona, python36Packages.geopandas, python27Packages.geopandas
 
 Partial log (click to expand)
 ```
-running build_ext
-2018-10-16 22:48:29,405 INFO MoinMoin.log:151 using logging configuration read from built-in fallback in MoinMoin.log module
-2018-10-16 22:48:29,405 INFO MoinMoin.log:157 Running MoinMoin 1.9.10 release code from /build/moin-1.9.10/MoinMoin
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-pytestcachePhase
-/nix/store/hhcr947q89dz0bhkmpyz1ydb06792s7i-python2.7-moinmoin-1.9.10
+    from fiona.ogrext import Iterator, ItemsIterator, KeysIterator
+E   ImportError: dlopen(/nix/store/fa3f3dx68922dvsr1zs26d9sm847mii5-python3.6-Fiona-1.7.13/lib/python3.6/site-packages/fiona/ogrext.cpython-36m-darwin.so, 2): Symbol not found: _GEOSArea
+E     Referenced from: /nix/store/3bi10k7irp9aazwyykb0lqddgp7d8rfn-libspatialite-4.3.0a/lib/libspatialite.7.dylib
+E     Expected in: flat namespace
+E    in /nix/store/3bi10k7irp9aazwyykb0lqddgp7d8rfn-libspatialite-4.3.0a/lib/libspatialite.7.dylib
+!!!!!!!!!!!!!!!!!!! Interrupted: 16 errors during collection !!!!!!!!!!!!!!!!!!!
+=========================== 16 error in 2.38 seconds ===========================
+builder for '/nix/store/z35c16ddws9qmwcdax0zpcv52297zvqk-python3.6-geopandas-0.4.0.drv' failed with exit code 2
+cannot build derivation '/nix/store/xkckh7y2f5qz95bygd4bvb8449cn52i0-python3.6-osmnx-0.8.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/6j5b8zqw992yfjmgkpg4sbfxdgmr5j4q-python2.7-osmnx-0.8.1.drv', '/nix/store/rcq2c0kjcyh852ai2vqci05mlpbkdf4s-python2.7-geopandas-0.4.0.drv', '/nix/store/xkckh7y2f5qz95bygd4bvb8449cn52i0-python3.6-osmnx-0.8.1.drv', '/nix/store/z35c16ddws9qmwcdax0zpcv52297zvqk-python3.6-geopandas-0.4.0.drv' failed
 ```
