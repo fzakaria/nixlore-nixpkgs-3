@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coturn: 4.5.0.7 -> 4.5.0.8
-Date: Tue, 16 Oct 2018 07:00:46 +0000
-Message-ID: <48525.c430123707@nixpkgs.nixlore.dev>
-In-Reply-To: <48525@nixpkgs.nixlore.dev>
-References: <48525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cherrytree: 0.38.5 -> 0.38.6
+Date: Tue, 16 Oct 2018 07:00:52 +0000
+Message-ID: <48526.c430123734@nixpkgs.nixlore.dev>
+In-Reply-To: <48526@nixpkgs.nixlore.dev>
+References: <48526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48525#issuecomment-430123707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48526#issuecomment-430123734
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48525&attempt_id=7a76b445-891b-4872-bd3b-e15c6a933d71)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48526&attempt_id=0f2b7ff2-4958-4cd2-8fc1-156ec44108a7)
 
-Attempted: coturn
+The following builds were skipped because they don't evaluate on x86_64-darwin: cherrytree
 
 Partial log (click to expand)
 ```
-        clock_gettime(CLOCK_REALTIME,&times);
-        ^
-src/apps/relay/mainrelay.c:1005:2: warning: this function declaration is not a prototype [-Wstrict-prototypes]
-src/apps/relay/mainrelay.c:1005:16: error: use of undeclared identifier 'CLOCK_REALTIME'
-        clock_gettime(CLOCK_REALTIME,&times);
-                      ^
-2 warnings and 1 error generated.
-make: *** [Makefile:136: bin/turnserver] Error 1
-builder for '/nix/store/9ns7isp1m5lcqqfi70x3i1jcjfxx0r43-coturn-4.5.0.8.drv' failed with exit code 2
-error: build of '/nix/store/9ns7isp1m5lcqqfi70x3i1jcjfxx0r43-coturn-4.5.0.8.drv' failed
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
