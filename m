@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dde-polkit-agent: init at 0.2.1; dpa-ext-gnomekeyring: init at 0.1.0
-Date: Tue, 16 Oct 2018 16:56:53 +0000
-Message-ID: <48576.c430314562@nixpkgs.nixlore.dev>
+Date: Tue, 16 Oct 2018 16:57:56 +0000
+Message-ID: <48576.c430314943@nixpkgs.nixlore.dev>
 In-Reply-To: <48576@nixpkgs.nixlore.dev>
 References: <48576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48576#issuecomment-430314562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48576#issuecomment-430314943
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48576&attempt_id=75e12df3-27dc-436a-aac6-0ca83448f1b5)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48576&attempt_id=77a82a36-0c9e-4dd4-8f9a-da0c8919e135)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: deepin.dde-polkit-agent, deepin.dpa-ext-gnomekeyring
+Attempted: deepin.dde-polkit-agent, deepin.dpa-ext-gnomekeyring
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/pnz2vd0l916nrbn46r99v6f036nfbr43-dpa-ext-gnomekeyring-0.1.0
+shrinking /nix/store/pnz2vd0l916nrbn46r99v6f036nfbr43-dpa-ext-gnomekeyring-0.1.0/lib/polkit-1-dde/plugins/libdpa-ext-gnomekeyring.so
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/pnz2vd0l916nrbn46r99v6f036nfbr43-dpa-ext-gnomekeyring-0.1.0/lib
+patching script interpreter paths in /nix/store/pnz2vd0l916nrbn46r99v6f036nfbr43-dpa-ext-gnomekeyring-0.1.0
+checking for references to /build in /nix/store/pnz2vd0l916nrbn46r99v6f036nfbr43-dpa-ext-gnomekeyring-0.1.0...
+postPatchMkspecs
+/nix/store/igv5xlyj414jp408f7svab8n8bq5xxlp-dde-polkit-agent-0.2.1
+/nix/store/pnz2vd0l916nrbn46r99v6f036nfbr43-dpa-ext-gnomekeyring-0.1.0
 ```
