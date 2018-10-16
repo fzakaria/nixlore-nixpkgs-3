@@ -1,41 +1,31 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nginx: if root is in Nix store, use path's hash as ETag
-Date: Tue, 16 Oct 2018 12:17:52 +0000
-Message-ID: <48337.rc225513477@nixpkgs.nixlore.dev>
-In-Reply-To: <48337.rc225500856@nixpkgs.nixlore.dev>
-References: <48337@nixpkgs.nixlore.dev> <48337.rc225500856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caf: 0.15.7 -> 0.16.0
+Date: Tue, 16 Oct 2018 12:21:29 +0000
+Message-ID: <48554.c430216008@nixpkgs.nixlore.dev>
+In-Reply-To: <48554@nixpkgs.nixlore.dev>
+References: <48554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48337#discussion_r225513477
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48554#issuecomment-430216008
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/nix-etag-1.15.4.patch b/pkgs/servers/http/nginx/nix-etag-1.15.4.patch
-> @@ -0,0 +1,87 @@
-> [...]
-> +-        return NGX_ERROR;
-> +-    }
-> ++    real = ngx_realpath(clcf->root.data, NULL);
-> ++
-> ++    #define NIX_STORE_DIR "/nix/store"
-> ++    #define NIX_STORE_LEN ngx_strlen(NIX_STORE_DIR)
-> ++
-> ++    if (!ngx_strncmp(real, NIX_STORE_DIR, NIX_STORE_LEN)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48554&attempt_id=fecbf552-5a65-4250-b243-fb597c0b22e1)
 
-It's undefined behavior. Thanks for the catch!
+Attempted: caf
 
-Yes, it will segfault on both GCC and Clang. Tested with:
+Partial log (click to expand)
 ```
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-#define STRING "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyz"
-
-int main() {
-        return strncmp(NULL, STRING, strlen(STRING));
-}
+-- Installing: /nix/store/dicygvla9w9vzq649f2s3wravv0wjvyp-actor-framework-0.16.0/share/caf/tools/caf-run.cpp
+-- Installing: /nix/store/dicygvla9w9vzq649f2s3wravv0wjvyp-actor-framework-0.16.0/share/caf/tools/caf-vec.cpp
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/dicygvla9w9vzq649f2s3wravv0wjvyp-actor-framework-0.16.0
+shrinking /nix/store/dicygvla9w9vzq649f2s3wravv0wjvyp-actor-framework-0.16.0/lib/libcaf_core.so.0.16.0
+shrinking /nix/store/dicygvla9w9vzq649f2s3wravv0wjvyp-actor-framework-0.16.0/lib/libcaf_io.so.0.16.0
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/dicygvla9w9vzq649f2s3wravv0wjvyp-actor-framework-0.16.0/lib
+patching script interpreter paths in /nix/store/dicygvla9w9vzq649f2s3wravv0wjvyp-actor-framework-0.16.0
+checking for references to /build in /nix/store/dicygvla9w9vzq649f2s3wravv0wjvyp-actor-framework-0.16.0...
 ```
-(Sorry for multiple edits, in my previous tries `strncmp` got optimized away).
