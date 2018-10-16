@@ -1,19 +1,31 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plex: use buildFHSUserEnv; update to 1.13.9.5439
-Date: Tue, 16 Oct 2018 11:47:38 +0000
-Message-ID: <48506.c430206632@nixpkgs.nixlore.dev>
-In-Reply-To: <48506@nixpkgs.nixlore.dev>
-References: <48506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caf: 0.15.7 -> 0.16.0
+Date: Tue, 16 Oct 2018 11:49:22 +0000
+Message-ID: <48554.c430207106@nixpkgs.nixlore.dev>
+In-Reply-To: <48554@nixpkgs.nixlore.dev>
+References: <48554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48506#issuecomment-430206632
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48554#issuecomment-430207106
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure I understand why the data would be affected by the module changes. There's two things I can think about:
-* the module rewrite - but it still stores data in the same place, so I don't see why it would be impacted?
-* a plex upgrade that changes the DB in a way that isn't backward compatible -- given that we don't have any testing, this could have happened in the past, or maybe will never happen. It seems separate from the module rewrite.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48554&attempt_id=66975096-e16b-4273-99f0-75d1476611cc)
 
-The database also stores the media metadata. It seemed to work with and without your changes when I tested it - forward and backward. And if there were a login/logout, maybe it was the systemd unit restart (stores cookies in mem?)? If that's the only side effect, it seems small to me.
+Attempted: caf
+
+Partial log (click to expand)
+```
+-- Installing: /nix/store/rrrkrdv1x8n87vd1nngnbxc69dg5mx9w-actor-framework-0.16.0/share/caf/tools/caf-run.cpp
+-- Installing: /nix/store/rrrkrdv1x8n87vd1nngnbxc69dg5mx9w-actor-framework-0.16.0/share/caf/tools/caf-vec.cpp
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/rrrkrdv1x8n87vd1nngnbxc69dg5mx9w-actor-framework-0.16.0
+shrinking /nix/store/rrrkrdv1x8n87vd1nngnbxc69dg5mx9w-actor-framework-0.16.0/lib/libcaf_io.so.0.16.0
+shrinking /nix/store/rrrkrdv1x8n87vd1nngnbxc69dg5mx9w-actor-framework-0.16.0/lib/libcaf_core.so.0.16.0
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rrrkrdv1x8n87vd1nngnbxc69dg5mx9w-actor-framework-0.16.0/lib
+patching script interpreter paths in /nix/store/rrrkrdv1x8n87vd1nngnbxc69dg5mx9w-actor-framework-0.16.0
+checking for references to /build in /nix/store/rrrkrdv1x8n87vd1nngnbxc69dg5mx9w-actor-framework-0.16.0...
+```
