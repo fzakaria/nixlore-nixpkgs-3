@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] z3: 4.7.1 -> 4.8.1
-Date: Tue, 16 Oct 2018 17:59:22 +0000
-Message-ID: <48579.c430336642@nixpkgs.nixlore.dev>
-In-Reply-To: <48579@nixpkgs.nixlore.dev>
-References: <48579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] radare2: 2.9.0 -> 3.0.0, fix to use deps we provide
+Date: Tue, 16 Oct 2018 18:00:11 +0000
+Message-ID: <48581.c430336969@nixpkgs.nixlore.dev>
+In-Reply-To: <48581@nixpkgs.nixlore.dev>
+References: <48581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48579#issuecomment-430336642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48581#issuecomment-430336969
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48579&attempt_id=8fa79b53-e54a-4da1-bb70-71ff05c5cfe9)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48581&attempt_id=81f403ff-fe62-4c1a-a389-4a8ea48b3600)
 
-Attempted: z3
+The following builds were skipped because they don't evaluate on x86_64-darwin: radare2
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/k0g1xr1di0q2xmss7721by8xncdydqbs-z3-4.8.1-dev
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/k0g1xr1di0q2xmss7721by8xncdydqbs-z3-4.8.1-dev
-checking for references to /build in /nix/store/k0g1xr1di0q2xmss7721by8xncdydqbs-z3-4.8.1-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/6n13icp2ak67kklhvcialjgcd2j7r7qk-z3-4.8.1-python
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6n13icp2ak67kklhvcialjgcd2j7r7qk-z3-4.8.1-python/lib
-patching script interpreter paths in /nix/store/6n13icp2ak67kklhvcialjgcd2j7r7qk-z3-4.8.1-python
-checking for references to /build in /nix/store/6n13icp2ak67kklhvcialjgcd2j7r7qk-z3-4.8.1-python...
-/nix/store/7ydd89rpb6zyy42jqa6s8c0szfgr0nav-z3-4.8.1
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
