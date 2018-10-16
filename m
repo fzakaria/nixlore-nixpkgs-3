@@ -1,42 +1,21 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nix on Mac is broken
-Date: Tue, 16 Oct 2018 14:35:27 +0000
-Message-ID: <48568@nixpkgs.nixlore.dev>
+Subject: Re: fetchpatch doesn't notice changes to other arguments
+Date: Tue, 16 Oct 2018 14:40:19 +0000
+Message-ID: <48567.c430263962@nixpkgs.nixlore.dev>
+In-Reply-To: <48567@nixpkgs.nixlore.dev>
+References: <48567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48568
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48567#issuecomment-430263962
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Note that the lack of error is just one example of how this can break down; the following workflow is also completely broken:
 
-```
-nix --version
-nix (Nix) 2.1.3
-```
-
-`nix upgrade-nix` returns:
-
-```
-error: not an absolute path: '.nix-profile-1-link'
-```
-
-The error message is also not exactly clear. 
-
-### Steps to reproduce
-Unknown, but `nix upgrade-nix` was executed twice.
-
-## Technical details
-
- - system: `"x86_64-darwin"`
- - host os: `Darwin 17.7.0, macOS 10.13.6`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixpkgs-18.09pre134915.0288f77c300"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/48568
+* Run derivation with wrong SHA, see error mentioning correct SHA
+* Copy correct SHA into derivation as
+* Do build
+* Change `includes = ["Cabal/*"];` to `includes = ["cabal-install/*"];` (this changes the patch substantially)
+* Observe nix produce same output as before!
