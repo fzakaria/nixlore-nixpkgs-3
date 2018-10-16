@@ -1,29 +1,34 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.python-ldap-test: init at 0.3.1
-Date: Tue, 16 Oct 2018 23:29:53 +0000
-Message-ID: <48590.rc225740435@nixpkgs.nixlore.dev>
-In-Reply-To: <48590.patch.5ac9af234060@nixpkgs.nixlore.dev>
-References: <48590@nixpkgs.nixlore.dev> <48590.patch.5ac9af234060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update bcachefs
+Date: Tue, 16 Oct 2018 23:33:34 +0000
+Message-ID: <48598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48590#discussion_r225740435
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48598
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-ldap-test/default.nix b/pkgs/development/python-modules/python-ldap-test/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "1qh9x3lncaldnw79fgpqbayichs8pbz8abr6pxb5qxbs7zrnyrwf";
-> +  };
-> +
-> +  propagatedBuildInputs = [ py4j ];
-> +
-> +  # Tests needs java to be present in path
-> +  doCheck = false;
+###### Motivation for this change
+Version bump.
+There were some fixes related to suspending, so please cherry pick for 19.03.
 
-would it be sufficient to add Java as checkInput and alter `$PATH` in the `checkPhase`?
+###### Things done
 
-I'm not entirely sure yet if we actually want to add `java` to the closure.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48598
+base-commit: 0c8cdb53f62a3997ab5471b0d32a85dac9231009
