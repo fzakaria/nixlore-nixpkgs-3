@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awf: 1.3.1 -> 1.4.0
-Date: Tue, 16 Oct 2018 08:02:12 +0000
-Message-ID: <48543.c430140436@nixpkgs.nixlore.dev>
-In-Reply-To: <48543@nixpkgs.nixlore.dev>
-References: <48543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebank: 5.2.1 -> 5.2.2
+Date: Tue, 16 Oct 2018 08:10:59 +0000
+Message-ID: <48502.merged.1539677459@nixpkgs.nixlore.dev>
+In-Reply-To: <48502@nixpkgs.nixlore.dev>
+References: <48502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48543#issuecomment-430140436
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48502
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48543&attempt_id=66e8d75b-437d-42ea-8f6b-bd18aaa7c865)
-
-Attempted: awf
-
-Partial log (click to expand)
-```
-make[2]: Leaving directory '/private/tmp/nix-build-awf-1.4.0.drv-0/source'
-make[1]: Leaving directory '/private/tmp/nix-build-awf-1.4.0.drv-0/source'
-glibPreFixupPhase
-post-installation fixup
-Wrapping program /nix/store/9335y51fvf6v3ja7mv2wpss4irnmvzgk-awf-1.4.0/bin/awf-gtk2
-Wrapping program /nix/store/9335y51fvf6v3ja7mv2wpss4irnmvzgk-awf-1.4.0/bin/awf-gtk3
-strip is /nix/store/53nysl8bqwxihwzs1pgwka20nf8mbvlp-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9335y51fvf6v3ja7mv2wpss4irnmvzgk-awf-1.4.0/bin
-patching script interpreter paths in /nix/store/9335y51fvf6v3ja7mv2wpss4irnmvzgk-awf-1.4.0
-/nix/store/9335y51fvf6v3ja7mv2wpss4irnmvzgk-awf-1.4.0
-```
+Merged into master as da46be3ae56e4910d837c2ba304fb5ccd902e1ba.
