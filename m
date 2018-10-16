@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.17.1 -> 0.18.0
-Date: Tue, 16 Oct 2018 10:08:34 +0000
-Message-ID: <48492.c430180558@nixpkgs.nixlore.dev>
-In-Reply-To: <48492@nixpkgs.nixlore.dev>
-References: <48492@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/76] [WIP] X11 updates and refactor
+Date: Tue, 16 Oct 2018 10:11:51 +0000
+Message-ID: <48549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48492#issuecomment-430180558
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48549
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48492&attempt_id=2624bc82-99c1-4f5c-b89b-03a249a07de8)
+###### Motivation for this change
+wanted to update xorg-server, found some mistakes and going on to fix them.
 
-Attempted: bazel
+@dtzWill: have seen your updates in the PR-queue, do you have more? otherwise i start upgrading and adding packages i find and conactenate the `*.list`-files into a sorted `tarballs.list`
 
-Partial log (click to expand)
-```
-//examples/cpp:hello-success_test                                        PASSED in 0.1s
-//examples/java-native/src/test/java/com/example/myproject:hello         PASSED in 0.3s
+also i'm no perl expert, but i'm looking into a way to add `xorgproto` instead of all of `*-proto` and make it work (without the infinite recursion i encountered before). any prior art is appreciated ;)
 
-Executed 2 out of 2 tests: 2 tests pass.
-There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.
-INFO: Build completed successfully, 19 total actions
-installing
-post-installation fixup
-patching script interpreter paths in /nix/store/hkdqpmqzigpjy4bmx0yd3xyvcrrq2gv2-bazel-0.18.0
-/nix/store/hkdqpmqzigpjy4bmx0yd3xyvcrrq2gv2-bazel-0.18.0
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48549
+base-commit: bc8f67e37f67f93569c6f4dcbd6aa1dadd01f9cb
