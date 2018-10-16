@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.17.1 -> 0.18.0
-Date: Tue, 16 Oct 2018 15:39:51 +0000
-Message-ID: <48492.c430287256@nixpkgs.nixlore.dev>
-In-Reply-To: <48492@nixpkgs.nixlore.dev>
-References: <48492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Poezio bump
+Date: Tue, 16 Oct 2018 15:51:01 +0000
+Message-ID: <48545.c430291518@nixpkgs.nixlore.dev>
+In-Reply-To: <48545@nixpkgs.nixlore.dev>
+References: <48545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48492#issuecomment-430287256
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48545#issuecomment-430291518
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @mboes
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48545&attempt_id=b1fd3d08-3589-4525-824f-185f767b2726)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: poezio
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
