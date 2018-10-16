@@ -1,15 +1,37 @@
-From: "akavel" <akavel@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.zmq: init at 20180726
-Date: Tue, 16 Oct 2018 20:00:46 +0000
-Message-ID: <48585.c430379787@nixpkgs.nixlore.dev>
-In-Reply-To: <48585@nixpkgs.nixlore.dev>
-References: <48585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] group the release info
+Date: Tue, 16 Oct 2018 21:19:35 +0000
+Message-ID: <48588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48585#issuecomment-430379787
-X-GitHub-Login: akavel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48588
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Newbie question: this mostly fits "CONTRIBUTING.md", except only having `meta.maintainers` set; whom should I put there? Should I add myself to the global list? Or add someone else here?
+###### Motivation for this change
+
+this makes the codename globally accessible in the repo. The release is
+not only for NixOS anymore.
+
+continuation on #48122
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48588
+base-commit: 38e91173e190b27b8cb91c8a9dc39a492cc564d1
