@@ -1,34 +1,84 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dde-polkit-agent: init at 0.2.1; dpa-ext-gnomekeyring: init at 0.1.0
-Date: Tue, 16 Oct 2018 16:28:47 +0000
-Message-ID: <48576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dde-polkit-agent: init at 0.2.1
+Date: Tue, 16 Oct 2018 16:28:48 +0000
+Message-ID: <48576.patch.fe41bef1427d@nixpkgs.nixlore.dev>
+In-Reply-To: <48576@nixpkgs.nixlore.dev>
+References: <48576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48576/commits/fe41bef1427d37265cbda28a8e9612b74db98e58
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Add [dde-polkit-agent](https://github.com/linuxdeepin/dde-polkit-agent) (PolicyKit agent for Deepin Desktop Environment)
-
-- Add [dpa-ext-gnomekeyring](https://github.com/linuxdeepin/dpa-ext-gnomekeyring) (GNOME keyring extension for dde-polkit-agent)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/48576
-base-commit: 13e41106500d396a7326d00abdfaf8fa725331f9
+ .../deepin/dde-polkit-agent/default.nix       | 46 +++++++++++++++++++
+ pkgs/desktops/deepin/default.nix              |  1 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/dde-polkit-agent/default.nix
+
+diff --git a/pkgs/desktops/deepin/dde-polkit-agent/default.nix b/pkgs/desktops/deepin/dde-polkit-agent/default.nix
+new file mode 100644
+index 000000000000..71f9e9b0298e
+--- /dev/null
++++ b/pkgs/desktops/deepin/dde-polkit-agent/default.nix
+@@ -0,0 +1,46 @@
++{ stdenv, fetchFromGitHub, pkgconfig, qmake, qttools, polkit-qt,
++dtkcore, dtkwidget, dde-qt-dbus-factory }:
++
++stdenv.mkDerivation rec {
++  name = "${pname}-${version}";
++  pname = "dde-polkit-agent";
++  version = "0.2.1";
++
++  src = fetchFromGitHub {
++    owner = "linuxdeepin";
++    repo = pname;
++    rev = version;
++    sha256 = "1n3hys5hhhd99ycpx4im6ihy53vl9c28z7ls7smn117h3ca4c8wc";
++  };
++
++  nativeBuildInputs = [
++    pkgconfig
++    qmake
++    qttools
++  ];
++
++  buildInputs = [
++    dde-qt-dbus-factory
++    dtkcore
++    dtkwidget
++    polkit-qt
++  ];
++
++  postPatch = ''
++    patchShebangs .
++
++    sed -i dde-polkit-agent.pro polkit-dde-authentication-agent-1.desktop \
++      -e "s,/usr,$out,"
++
++    sed -i pluginmanager.cpp \
++      -e "s,/usr/lib/polkit-1-dde/plugins,/run/current-system/sw/lib/polkit-1-dde/plugins,"
++  '';
++
++  meta = with stdenv.lib; {
++    description = "PolicyKit agent for Deepin Desktop Environment";
++    homepage = https://github.com/linuxdeepin/dde-polkit-agent;
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ romildo ];
++  };
++}
+diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+index 291aa8c11be1..3ed13fa495e7 100644
+--- a/pkgs/desktops/deepin/default.nix
++++ b/pkgs/desktops/deepin/default.nix
+@@ -6,6 +6,7 @@ let
+     dbus-factory = callPackage ./dbus-factory { };
+     dde-api = callPackage ./dde-api { };
+     dde-calendar = callPackage ./dde-calendar { };
++    dde-polkit-agent = callPackage ./dde-polkit-agent { };
+     dde-qt-dbus-factory = callPackage ./dde-qt-dbus-factory { };
+     deepin-desktop-schemas = callPackage ./deepin-desktop-schemas { };
+     deepin-gettext-tools = callPackage ./deepin-gettext-tools { };
