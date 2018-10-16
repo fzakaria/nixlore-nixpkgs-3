@@ -1,35 +1,45 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "Michael Raitza" <spacefrogg-github@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Openafs security updates
-Date: Tue, 16 Oct 2018 15:27:55 +0000
-Message-ID: <48571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] openafs: Align package name with kernel version based on modDirVersion
+Date: Tue, 16 Oct 2018 15:27:56 +0000
+Message-ID: <48571.patch.bf7600d3b568@nixpkgs.nixlore.dev>
+In-Reply-To: <48571@nixpkgs.nixlore.dev>
+References: <48571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48571/commits/bf7600d3b568963b41124699940bda6092962910
 X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New packages for openAFS fixing security bugs.
-
-The openafs-1.8.2 release also adds support for ARM64.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/openafs/1.6/module.nix | 2 +-
+ pkgs/servers/openafs/1.8/module.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48571
-base-commit: 4473d3d56b58b42839d3dab7ec971e6a9f363c4d
+diff --git a/pkgs/servers/openafs/1.6/module.nix b/pkgs/servers/openafs/1.6/module.nix
+index 7ad9199b7ace..f5b735158e9c 100644
+--- a/pkgs/servers/openafs/1.6/module.nix
++++ b/pkgs/servers/openafs/1.6/module.nix
+@@ -8,7 +8,7 @@ let
+   kernelBuildDir = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
+ 
+ in stdenv.mkDerivation rec {
+-  name = "openafs-${version}-${kernel.version}";
++  name = "openafs-${version}-${kernel.modDirVersion}";
+   inherit version src;
+ 
+   nativeBuildInputs = [ autoconf automake flex perl bison which ] ++ kernel.moduleBuildDependencies;
+diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
+index cfd9f0561e99..7167cf5dec49 100644
+--- a/pkgs/servers/openafs/1.8/module.nix
++++ b/pkgs/servers/openafs/1.8/module.nix
+@@ -8,7 +8,7 @@ let
+   kernelBuildDir = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
+ 
+ in stdenv.mkDerivation rec {
+-  name = "openafs-${version}-${kernel.version}";
++  name = "openafs-${version}-${kernel.modDirVersion}";
+   inherit version src;
+ 
+   nativeBuildInputs = [ autoconf automake flex libtool_2 perl which yacc ]
