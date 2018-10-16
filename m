@@ -1,47 +1,33 @@
 From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gvfs should hardcode references to gio
-Date: Tue, 16 Oct 2018 09:52:14 +0000
-Message-ID: <48547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gvfs: Fix-up paths to gio binary
+Date: Tue, 16 Oct 2018 09:53:25 +0000
+Message-ID: <48548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48548
 X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-All files in the bin directory are scripts that emit a warning and then call out to gio. Here is gvfs-info:
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/48547
 
-```
-#!/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh
+###### Things done
 
-replacement="gio info"
-help="gio help info"
-
->&2 echo "This tool has been deprecated, use '$replacement' instead."
->&2 echo "See '$help' for more info."
->&2 echo
-
-if [ "$1" = "--help" ] || [ "$1" = "-h" ]; then
-  exec $help "$@:2"
-else
-  exec $replacement "$@"
-fi
-```
-If `gio` is not in $PATH this fails. The gio executable is found in `${pkgs.glib.dev}/bin` and I suggest that we hardcode these references into those scripts.
-
-### Steps to reproduce
-Call gvfs-info and see it fail without gio in $PATH.
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.18.13, NixOS, 18.09.git.4272527 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.1`
- - channels(root): `"nixos-18.09beta446.ef450efb9df, nixos-unstable-19.03pre153158.7df10f388da"`
- - nixpkgs: `/nix/nixpkgs`
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/48547
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48548
+base-commit: 85a7e075920a48cccb91795849a25db1de3e8089
