@@ -1,32 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] z3: 4.7.1 -> 4.8.1
-Date: Tue, 16 Oct 2018 17:29:41 +0000
-Message-ID: <48579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] z3: 4.7.1 -> 4.8.1
+Date: Tue, 16 Oct 2018 17:29:42 +0000
+Message-ID: <48579.patch.51e511130a65@nixpkgs.nixlore.dev>
+In-Reply-To: <48579@nixpkgs.nixlore.dev>
+References: <48579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48579/commits/51e511130a6532bf25b1f3ad2f2d5cce78a578ac
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on a similar but not exact branch, should be good assuming borg doesn't encounter any surprises :).
-
-https://github.com/Z3Prover/z3/releases/tag/z3-4.8.1
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/logic/z3/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48579
-base-commit: eca462813d7586063deb5c9989ae9bcef29f9495
+diff --git a/pkgs/applications/science/logic/z3/default.nix b/pkgs/applications/science/logic/z3/default.nix
+index 1cbe914779e6..f7d67d82cbc8 100644
+--- a/pkgs/applications/science/logic/z3/default.nix
++++ b/pkgs/applications/science/logic/z3/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "z3-${version}";
+-  version = "4.7.1";
++  version = "4.8.1";
+ 
+   src = fetchFromGitHub {
+     owner  = "Z3Prover";
+     repo   = "z3";
+-    rev    = "3b1b82bef05a1b5fd69ece79c80a95fb6d72a990";
+-    sha256 = "1s850r6qifwl83zzgvrb5l0jigvmymzpv18ph71hg2bcpk7kjw3d";
++    rev    = name;
++    sha256 = "1vr57bwx40sd5riijyrhy70i2wnv9xrdihf6y5zdz56yq88rl48f";
+   };
+ 
+   buildInputs = [ python fixDarwinDylibNames ];
