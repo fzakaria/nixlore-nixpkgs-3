@@ -1,15 +1,19 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nginx: if root is in Nix store, use path's hash as ETag
-Date: Tue, 16 Oct 2018 11:52:22 +0000
-Message-ID: <48337.r165111420@nixpkgs.nixlore.dev>
-In-Reply-To: <48337@nixpkgs.nixlore.dev>
-References: <48337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plex: use buildFHSUserEnv; update to 1.13.9.5439
+Date: Tue, 16 Oct 2018 11:55:54 +0000
+Message-ID: <48506.c430208889@nixpkgs.nixlore.dev>
+In-Reply-To: <48506@nixpkgs.nixlore.dev>
+References: <48506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48337#pullrequestreview-165111420
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48506#issuecomment-430208889
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> It seemed to work with and without your changes when I tested it - forward and backward.
+
+Oh, OK, meaning I was wrong about SQLite DB. I thought it's now being stored in a different path.
+
+Let's merge then.
