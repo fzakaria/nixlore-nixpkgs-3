@@ -1,40 +1,31 @@
 From: "Lengyel Balazs" <ikervagyok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 70/76] mesa: 18.2.6 -> 18.3.1
-Date: Tue, 16 Oct 2018 10:13:01 +0000
-Message-ID: <48549.patch.a16319daede7@nixpkgs.nixlore.dev>
+Subject: [PATCH 71/76] xorg: generator script update to support tgz
+Date: Tue, 16 Oct 2018 10:13:02 +0000
+Message-ID: <48549.patch.de49f9379ed4@nixpkgs.nixlore.dev>
 In-Reply-To: <48549@nixpkgs.nixlore.dev>
 References: <48549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48549/commits/a16319daede7421657a6617892fc994ff2541913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48549/commits/de49f9379ed4f864a66b5572193b6837faa903f3
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mesa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index faf1261da4a5..7c425ad29958 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -67,7 +67,7 @@ let
- in
+diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+index 754075e4f06c..e0cb5534ec78 100755
+--- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
++++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+@@ -62,7 +62,7 @@ while (<>) {
+       #next unless $pkg eq "xcbutil";
+     }
  
- let
--  version = "18.2.6";
-+  version = "18.3.1";
-   branch  = head (splitString "." version);
- in
+-    $tarball =~ /\/([^\/]*)\.tar\.(bz2|gz|xz)$/;
++    $tarball =~ /\/([^\/]*)\.(tar\.(bz2|gz|xz)|tgz)$/;
+     my $pkgName = $1;
  
-@@ -81,7 +81,7 @@ let self = stdenv.mkDerivation {
-       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
-       "https://mesa.freedesktop.org/archive/mesa-${version}.tar.xz"
-     ];
--    sha256 = "04nwxykmc80gicmal0zkk8is34rmbqawmfckirqhrps9h97zmfly";
-+    sha256 = "0qyw9dj2p9n91qzc4ylck2an7ibssjvzi2bjcpv2ajk851yq47sv";
-   };
- 
-   prePatch = "patchShebangs .";
+     print "  $pkg $pkgName\n";
