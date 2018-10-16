@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boehmgc: 7.6.8 -> 8.0.0
-Date: Tue, 16 Oct 2018 17:17:01 +0000
-Message-ID: <48560.c430321633@nixpkgs.nixlore.dev>
-In-Reply-To: <48560@nixpkgs.nixlore.dev>
-References: <48560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skaffold: init at 0.16.0
+Date: Tue, 16 Oct 2018 17:27:44 +0000
+Message-ID: <48578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48560#issuecomment-430321633
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48578
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48560&attempt_id=daff664a-1e48-41dc-a3e1-be6af6fa84fc)
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
 
-Attempted: pkgsCross.armv7l-hf-multiplatform.nix
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-gzipping man pages under /nix/store/v7a49j2xf4jvkqkbq2s0sma25d27g83a-nix-2.1.3-armv7l-unknown-linux-gnueabihf-man/share/man/
-patching script interpreter paths in /nix/store/v7a49j2xf4jvkqkbq2s0sma25d27g83a-nix-2.1.3-armv7l-unknown-linux-gnueabihf-man
-checking for references to /build in /nix/store/v7a49j2xf4jvkqkbq2s0sma25d27g83a-nix-2.1.3-armv7l-unknown-linux-gnueabihf-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/hxn6bzzcpdx90by1h06dkcigfzrpyd3i-nix-2.1.3-armv7l-unknown-linux-gnueabihf-doc
-patching script interpreter paths in /nix/store/hxn6bzzcpdx90by1h06dkcigfzrpyd3i-nix-2.1.3-armv7l-unknown-linux-gnueabihf-doc
-checking for references to /build in /nix/store/hxn6bzzcpdx90by1h06dkcigfzrpyd3i-nix-2.1.3-armv7l-unknown-linux-gnueabihf-doc...
-shrinking RPATHs of ELF executables and libraries in /nix/store/h246gjwcsdndvbb3gmdj2f5fsz577ys6-nix-2.1.3-armv7l-unknown-linux-gnueabihf-debug
-patching script interpreter paths in /nix/store/h246gjwcsdndvbb3gmdj2f5fsz577ys6-nix-2.1.3-armv7l-unknown-linux-gnueabihf-debug
-checking for references to /build in /nix/store/h246gjwcsdndvbb3gmdj2f5fsz577ys6-nix-2.1.3-armv7l-unknown-linux-gnueabihf-debug...
-/nix/store/02mrjcqpci3j1ghrc6maq2lrff9yzybm-nix-2.1.3-armv7l-unknown-linux-gnueabihf
-```
+Add [`skaffold`](https://github.com/GoogleContainerTools/skaffold) package to nixpkgs.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48578
+base-commit: 889a654a88a7a8674db7c48ab13f70c22a3b0bd4
