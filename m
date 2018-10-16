@@ -1,38 +1,42 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fetchpatch doesn't notice changes to other arguments
-Date: Tue, 16 Oct 2018 14:32:39 +0000
-Message-ID: <48567@nixpkgs.nixlore.dev>
+Subject: Nix on Mac is broken
+Date: Tue, 16 Oct 2018 14:35:27 +0000
+Message-ID: <48568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48567
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48568
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-I wrote:
-
-```nix
-(pkgs.fetchpatch {
-  name = "5446.patch";
-  # TODO make URL stable
-  url = "https://patch-diff.githubusercontent.com/raw/haskell/cabal/pull/5446.patch";
-  sha256 = "15s612a241mn15ap5g7lcrphj1031nwbk0affyzk0q4l90rf8i25";
-  # stripLen = 2; # strips of `a/Cabal/` (the nix derivation is already built from this subdir)
-  includes = ["Cabal/*"];
-})
+```
+nix --version
+nix (Nix) 2.1.3
 ```
 
-After changing `includes = ["Cabal/*"];` to `includes = ["Cabal/asdfasdfasfd"];`, which should exclude all contents of the patch and trigger [this error](https://github.com/NixOS/nixpkgs/blob/88ae8f7d55efa457c95187011eb410d097108445/pkgs/build-support/fetchpatch/default.nix#L42), nothing happens (it doesn't rebuild the patch).
+`nix upgrade-nix` returns:
 
-I suspect that the whole (filtered) patch output is accidentally captured by the `sha256` somehow.
+```
+error: not an absolute path: '.nix-profile-1-link'
+```
+
+The error message is also not exactly clear. 
+
+### Steps to reproduce
+Unknown, but `nix upgrade-nix` was executed twice.
 
 ## Technical details
 
-* `nix-build (Nix) 2.0.4`
-* nixpkgs commit 88ae8f7d55efa457c95187011eb410d097108445
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 17.7.0, macOS 10.13.6`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixpkgs-18.09pre134915.0288f77c300"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/48567
+GitHub: https://github.com/NixOS/nixpkgs/issues/48568
