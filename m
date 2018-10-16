@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fatsort: 1.4.2.439 -> 1.5.0.456
-Date: Tue, 16 Oct 2018 05:38:50 +0000
-Message-ID: <48515.c430107413@nixpkgs.nixlore.dev>
-In-Reply-To: <48515@nixpkgs.nixlore.dev>
-References: <48515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fwupd: 1.1.2 -> 1.2.1
+Date: Tue, 16 Oct 2018 05:45:12 +0000
+Message-ID: <48519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48515#issuecomment-430107413
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48519
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48515&attempt_id=1921da71-3d04-4735-b637-fa54690fa8a3)
+https://github.com/hughsie/fwupd/blob/1.1.3/NEWS
 
-Attempted: fatsort
+Upgrade to 1.1.2 broke things but has known fix that should be landing soon--
+this bump needs same fix so test appropriately. :)
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/b13frfmylvhnz74n79d3pbiirz6hz3kn-fatsort-1.5.0.456
-shrinking /nix/store/b13frfmylvhnz74n79d3pbiirz6hz3kn-fatsort-1.5.0.456/sbin/fatsort
-gzipping man pages under /nix/store/b13frfmylvhnz74n79d3pbiirz6hz3kn-fatsort-1.5.0.456/share/man/
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/b13frfmylvhnz74n79d3pbiirz6hz3kn-fatsort-1.5.0.456/sbin
-patching script interpreter paths in /nix/store/b13frfmylvhnz74n79d3pbiirz6hz3kn-fatsort-1.5.0.456
-checking for references to /build in /nix/store/b13frfmylvhnz74n79d3pbiirz6hz3kn-fatsort-1.5.0.456...
-moving /nix/store/b13frfmylvhnz74n79d3pbiirz6hz3kn-fatsort-1.5.0.456/sbin/* to /nix/store/b13frfmylvhnz74n79d3pbiirz6hz3kn-fatsort-1.5.0.456/bin
-/nix/store/b13frfmylvhnz74n79d3pbiirz6hz3kn-fatsort-1.5.0.456
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48519
+base-commit: 47f008676fe3b77b9c8edda54db621a0dc16dd8e
