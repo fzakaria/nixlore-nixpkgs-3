@@ -1,42 +1,31 @@
-From: "Adam Washington" <rprospero@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sasmodels: unstable -> 4.2.0
-Date: Tue, 16 Oct 2018 14:05:48 +0000
-Message-ID: <48565.patch.6be90bf8d7fb@nixpkgs.nixlore.dev>
-In-Reply-To: <48565@nixpkgs.nixlore.dev>
-References: <48565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] altcoins.bitcoin-abc: 3.6.7 -> 3.6.10
+Date: Tue, 16 Oct 2018 14:10:40 +0000
+Message-ID: <48561.c430252566@nixpkgs.nixlore.dev>
+In-Reply-To: <48561@nixpkgs.nixlore.dev>
+References: <48561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48565/commits/6be90bf8d7fb07c5ee80dd02fd8cbb242ca2c1af
-X-GitHub-Login: rprospero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48561#issuecomment-430252566
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/sasview/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48561&attempt_id=42f3b505-8ef9-44ba-a165-188060ea6bb3)
 
-diff --git a/pkgs/applications/science/misc/sasview/default.nix b/pkgs/applications/science/misc/sasview/default.nix
-index bad29df9dc88..ed6fa3ae886b 100644
---- a/pkgs/applications/science/misc/sasview/default.nix
-+++ b/pkgs/applications/science/misc/sasview/default.nix
-@@ -17,7 +17,7 @@ in
- 
- python.pkgs.buildPythonApplication rec {
-   pname = "sasview";
--  version = "unstable-2018-05-05";
-+  version = "4.2.0";
- 
-   checkInputs = with python.pkgs; [
-     pytest
-@@ -60,8 +60,8 @@ python.pkgs.buildPythonApplication rec {
-   src = fetchFromGitHub {
-     owner = "SasView";
-     repo = "sasview";
--    rev = "de431924d0ddf73cfb952df88bd6661181947019";
--    sha256 = "01bk0i0g65yzyq16n1a61rgjna8rrc2i51x2ndf1z7khb1fl16vg";
-+    rev = "v${version}";
-+    sha256 = "0k3486h46k6406h0vla8h68fd78wh3dcaq5w6f12jh6g4cjxv9qa";
-   };
- 
-   patches = [ ./pyparsing-fix.patch ./local_config.patch ];
+Attempted: altcoins.bitcoin-abc
+
+Partial log (click to expand)
+```
+  CXX      test/test_bitcoin-uint256_tests.o
+  CXX      test/test_bitcoin-undo_tests.o
+  CXX      test/test_bitcoin-univalue_tests.o
+  CXX      test/test_bitcoin-util_tests.o
+  CXX      test/test_bitcoin-validation_tests.o
+  CXX      test/test_bitcoin-work_comparator_tests.o
+  CXX      wallet/test/test_test_bitcoin-wallet_test_fixture.o
+  CXX      wallet/test/test_test_bitcoin-accounting_tests.o
+building of '/nix/store/f3q406wh7wrwrm79hab81h1nqnm45wjd-bitcoin-abc-0.18.2.drv' timed out after 3600 seconds
+error: build of '/nix/store/f3q406wh7wrwrm79hab81h1nqnm45wjd-bitcoin-abc-0.18.2.drv' failed
+```
