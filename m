@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.17.1 -> 0.18.0
-Date: Tue, 16 Oct 2018 09:55:25 +0000
-Message-ID: <48492.c430176467@nixpkgs.nixlore.dev>
-In-Reply-To: <48492@nixpkgs.nixlore.dev>
-References: <48492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: Hide useless errors when waiting for zpool to be ready
+Date: Tue, 16 Oct 2018 09:56:47 +0000
+Message-ID: <48546.c430176880@nixpkgs.nixlore.dev>
+In-Reply-To: <48546@nixpkgs.nixlore.dev>
+References: <48546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48492#issuecomment-430176467
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48546#issuecomment-430176880
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48492&attempt_id=4a5d682a-1418-48b9-9e3e-55671163ede1)
+> Could we maybe set this up so that it only filters that exact message out?
 
-The following builds were skipped because they don't evaluate on aarch64-linux: bazel
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+I tried to figure out how to do this, but I am not nearly enough of a shell magician :sweat_smile: As I understand it, we're running in `ash` in stage-1, so we can't do any fancy Bash process substitution.  I guess we could try ... writing to a temp file?  Or something with FIFOs?  Suggestions appreciated!
