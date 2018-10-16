@@ -1,72 +1,32 @@
-From: "Vincent Demeester" <vincent@sbr.pm>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skaffold: init at 0.16.0
-Date: Tue, 16 Oct 2018 17:27:45 +0000
-Message-ID: <48578.patch.241230d0518c@nixpkgs.nixlore.dev>
-In-Reply-To: <48578@nixpkgs.nixlore.dev>
-References: <48578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] z3: 4.7.1 -> 4.8.1
+Date: Tue, 16 Oct 2018 17:29:41 +0000
+Message-ID: <48579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48578/commits/241230d0518c961140537d274608b28c47d4ac08
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48579
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Vincent Demeester <vincent@sbr.pm>
----
- pkgs/development/tools/skaffold/default.nix | 32 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/tools/skaffold/default.nix
+Tested on a similar but not exact branch, should be good assuming borg doesn't encounter any surprises :).
 
-diff --git a/pkgs/development/tools/skaffold/default.nix b/pkgs/development/tools/skaffold/default.nix
-new file mode 100644
-index 000000000000..56d290dd7248
---- /dev/null
-+++ b/pkgs/development/tools/skaffold/default.nix
-@@ -0,0 +1,32 @@
-+{ lib, buildGoPackage, fetchFromGitHub }:
-+
-+buildGoPackage rec {
-+  name = "skaffold-${version}";
-+  version = "0.16.0";
-+  # rev is the 0.16.0 commit, mainly for skaffold version command output
-+  rev = "78e443973ee7475ee66d227431596351cf5e2caf";
-+
-+  goPackagePath = "github.com/GoogleContainerTools/skaffold";
-+  subPackages = ["cmd/skaffold"];
-+
-+  buildFlagsArray = let t = "${goPackagePath}/pkg/skaffold"; in  ''
-+    -ldflags=
-+      -X ${t}/version.version=v${version}
-+      -X ${t}/version.gitCommit=${rev}
-+      -X ${t}/version.buildDate=unknown
-+  '';
-+
-+  src = fetchFromGitHub {
-+    owner = "GoogleContainerTools";
-+    repo = "skaffold";
-+    rev = "v${version}";
-+    sha256 = "0vpjxyqppyj4zs02n8b0k0qd8zidrrcks60x6qd5a4bbqa0c1zld";
-+  };
-+
-+  meta = {
-+    description = "Easy and Repeatable Kubernetes Development";
-+    homepage = https://github.com/GoogleContainerTools/skaffold;
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ vdemeester ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b0ac63a3e975..6e2024f0f56e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12164,6 +12164,8 @@ with pkgs;
- 
-   shibboleth-sp = callPackage ../development/libraries/shibboleth-sp { };
- 
-+  skaffold = callPackage ../development/tools/skaffold { };
-+
-   skalibs = skawarePackages.skalibs;
- 
-   skawarePackages = recurseIntoAttrs {
+https://github.com/Z3Prover/z3/releases/tag/z3-4.8.1
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48579
+base-commit: eca462813d7586063deb5c9989ae9bcef29f9495
