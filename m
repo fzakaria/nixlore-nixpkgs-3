@@ -1,50 +1,36 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] radare2: libuv and actually use deps we're providing
-Date: Tue, 16 Oct 2018 17:32:29 +0000
-Message-ID: <48581.patch.f88957d1701d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] r2-for-cutter: revert accidental change to version info
+Date: Tue, 16 Oct 2018 17:32:30 +0000
+Message-ID: <48581.patch.6fdc16556490@nixpkgs.nixlore.dev>
 In-Reply-To: <48581@nixpkgs.nixlore.dev>
 References: <48581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48581/commits/f88957d1701d08e61dc44653d34524fa930b2778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48581/commits/6fdc1655649076262a93cddd4cb389457a0287e4
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Particularly openssl and zlib.
-There are others we may wish to provide but for now
-let's at least use the ones in buildInputs :).
 ---
- pkgs/development/tools/analysis/radare2/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/tools/analysis/radare2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
-index 4a2a32bf22a4..a6dbb8e601fe 100644
+index a6dbb8e601fe..7e7f10ea7ff0 100644
 --- a/pkgs/development/tools/analysis/radare2/default.nix
 +++ b/pkgs/development/tools/analysis/radare2/default.nix
-@@ -2,6 +2,7 @@
- , callPackage
- , ninja, meson , pkgconfig
- , libusb, readline, libewf, perl, zlib, openssl
-+, libuv
- , gtk2 ? null, vte ? null, gtkdialog ? null
- , python ? null
- , ruby ? null
-@@ -62,12 +63,15 @@ let
-         "-Dr2_gittip=${gittip}"
-         # 2.8.0 expects this, but later it becomes an option with default=false.
-         "-Dcapstone_in_builddir=true"
-+
-+        "-Duse_sys_openssl=true"
-+        "-Duse_sys_zlib=true"
-       ];
- 
-       enableParallelBuilding = true;
- 
-       nativeBuildInputs = [ pkgconfig ninja meson ];
--      buildInputs = [ readline libusb libewf perl zlib openssl]
-+      buildInputs = [ readline libusb libewf perl zlib openssl libuv ]
-         ++ optional useX11 [gtkdialog vte gtk2]
-         ++ optional rubyBindings [ruby]
-         ++ optional pythonBindings [python]
+@@ -100,11 +100,11 @@ in {
+     cs_sha256 = "1czzqj8zdjgh7h2ixi26ij3mm4bgm4xw2slin6fv73nic8yaw722";
+   };
+   r2-for-cutter = generic {
+-    version_commit = "19720";
++    version_commit = "19349";
+     gittap = "2.8.0-189-gf82b28982";
+     gittip = "f82b289822825e4c7403734f3b95dfd7f5e4f725";
+     rev = "f82b289822825e4c7403734f3b95dfd7f5e4f725";
+-    version = "2018-08-13";
++    version = "2018-08-14";
+     sha256 = "0zc2a09xmwbxphxd1b0ia0zm8323wfcmxwwx6k239681jj9qwgr1";
+     cs_tip = "782ea67e17a391ca0d3faafdc365b335a1a8930a";
+     cs_sha256 = "1maww4ir78a193pm3f8lr2kdkizi7rywn68ffa65ipyr7j4pl6i4";
