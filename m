@@ -1,12 +1,12 @@
 From: "Lengyel Balazs" <ikervagyok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/76] xorg/xlsfonts: 1.0.5 -> 1.0.6
-Date: Tue, 16 Oct 2018 10:12:26 +0000
-Message-ID: <48549.patch.677fe935e44b@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/76] xorg/xrdb: 1.1.0 -> 1.1.1
+Date: Tue, 16 Oct 2018 10:12:27 +0000
+Message-ID: <48549.patch.26710ada8ba8@nixpkgs.nixlore.dev>
 In-Reply-To: <48549@nixpkgs.nixlore.dev>
 References: <48549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48549/commits/677fe935e44b06b1a42a1d340901990793608626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48549/commits/26710ada8ba89af3b406b462b437ff0af82f4968
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,34 +18,34 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 1056165df2c7..341ad1abf7c4 100644
+index 341ad1abf7c4..eddb088a4dab 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -2516,11 +2516,11 @@ let
-   }) // {inherit libxcb ;};
+@@ -2660,11 +2660,11 @@ let
+   }) // {inherit libX11 xproto libXrandr libXrender ;};
  
-   xlsfonts = (mkDerivation "xlsfonts" {
--    name = "xlsfonts-1.0.5";
-+    name = "xlsfonts-1.0.6";
+   xrdb = (mkDerivation "xrdb" {
+-    name = "xrdb-1.1.0";
++    name = "xrdb-1.1.1";
      builder = ./builder.sh;
      src = fetchurl {
--      url = mirror://xorg/individual/app/xlsfonts-1.0.5.tar.bz2;
--      sha256 = "1yi774g6r1kafsbnxbkrwyndd3i60362ck1fps9ywz076pn5naa0";
-+      url = mirror://xorg/individual/app/xlsfonts-1.0.6.tar.bz2;
-+      sha256 = "0s6kxgv78chkwsqmhw929f4pf91gq63f4yvixxnan1h00cx0pf49";
+-      url = mirror://xorg/individual/app/xrdb-1.1.0.tar.bz2;
+-      sha256 = "0nsnr90wazcdd50nc5dqswy0bmq6qcj14nnrhyi7rln9pxmpp0kk";
++      url = mirror://xorg/individual/app/xrdb-1.1.1.tar.bz2;
++      sha256 = "1dqp486nd5sagbg572kl0k839nwvpqnb7jvppyb7jj5vrpkss8rd";
      };
      nativeBuildInputs = [ pkgconfig ];
-     buildInputs = [ libX11 xproto ];
+     buildInputs = [ libX11 libXmu xproto ];
 diff --git a/pkgs/servers/x11/xorg/tarballs-7.7.list b/pkgs/servers/x11/xorg/tarballs-7.7.list
-index ec1e5ca2bab7..2b47c5c3b95e 100644
+index 2b47c5c3b95e..0f03afb10ffa 100644
 --- a/pkgs/servers/x11/xorg/tarballs-7.7.list
 +++ b/pkgs/servers/x11/xorg/tarballs-7.7.list
-@@ -182,7 +182,7 @@ mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.24.tar.bz2
- mirror://xorg/individual/app/xkill-1.0.5.tar.bz2
- mirror://xorg/individual/app/xlsatoms-1.1.2.tar.bz2
- mirror://xorg/individual/app/xlsclients-1.1.4.tar.bz2
--mirror://xorg/individual/app/xlsfonts-1.0.5.tar.bz2
-+mirror://xorg/individual/app/xlsfonts-1.0.6.tar.bz2
- mirror://xorg/individual/app/xmag-1.0.6.tar.bz2
- mirror://xorg/individual/app/xmodmap-1.0.9.tar.bz2
- mirror://xorg/individual/doc/xorg-docs-1.7.1.tar.bz2
+@@ -192,7 +192,7 @@ mirror://xorg/individual/app/xpr-1.0.5.tar.bz2
+ mirror://xorg/individual/app/xprop-1.2.3.tar.bz2
+ mirror://xorg/individual/proto/xproto-7.0.31.tar.bz2
+ mirror://xorg/individual/app/xrandr-1.5.0.tar.bz2
+-mirror://xorg/individual/app/xrdb-1.1.0.tar.bz2
++mirror://xorg/individual/app/xrdb-1.1.1.tar.bz2
+ mirror://xorg/individual/app/xrefresh-1.0.5.tar.bz2
+ mirror://xorg/individual/app/xset-1.2.3.tar.bz2
+ mirror://xorg/individual/app/xsetroot-1.1.0.tar.bz2
