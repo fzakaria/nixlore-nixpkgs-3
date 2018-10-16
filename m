@@ -1,39 +1,20 @@
-From: "lassulus" <lassulus@lassul.us>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitolite 3.6.7 -> 3.6.10
-Date: Tue, 16 Oct 2018 12:54:06 +0000
-Message-ID: <48562.patch.eeb96af116d0@nixpkgs.nixlore.dev>
-In-Reply-To: <48562@nixpkgs.nixlore.dev>
-References: <48562@nixpkgs.nixlore.dev>
+Subject: Document NixOS configuration profiles
+Date: Tue, 16 Oct 2018 13:01:02 +0000
+Message-ID: <48563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48562/commits/eeb96af116d009c5443407649e9d4fd1936c6b76
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48563
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/gitolite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Add a chapter or section in the manual covering configuration profiles.
 
-diff --git a/pkgs/applications/version-management/gitolite/default.nix b/pkgs/applications/version-management/gitolite/default.nix
-index 78b59f59e949..0150c6021da6 100644
---- a/pkgs/applications/version-management/gitolite/default.nix
-+++ b/pkgs/applications/version-management/gitolite/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "gitolite-${version}";
--  version = "3.6.7";
-+  version = "3.6.10";
- 
-   src = fetchFromGitHub {
-     owner = "sitaramc";
-     repo = "gitolite";
--    rev = "9123ae44b14b9df423a7bf1e693e05865ca320ac";
--    sha256 = "0rmyzr66lxh2ildf3h1nh3hh2ndwk21rjdin50r5vhwbdd7jg8vb";
-+    rev = "v${version}";
-+    sha256 = "0p2697mn6rwm03ndlv7q137zczai82n41aplq1g006ii7f12xy8h";
-   };
- 
-   buildInputs = [ git nettools perl ];
+See discussion at https://github.com/NixOS/nixpkgs/pull/48207 regarding the hardened profile, for example. Discoverability is poor and usage implications unclear, at least in the case of the hardened profile.
+
+A minor annoyance is that I can't just add `meta.doc` to the profile right now, so maybe that could be made to work for profiles.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48563
