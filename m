@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webassemblyjs tool suite: init at 1.7.8
-Date: Mon, 15 Oct 2018 14:57:30 +0000
-Message-ID: <45225.c429887621@nixpkgs.nixlore.dev>
-In-Reply-To: <45225@nixpkgs.nixlore.dev>
-References: <45225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mesa: restructure driver selection to be more architecture-neutral
+Date: Tue, 16 Oct 2018 01:52:23 +0000
+Message-ID: <45474.c430073074@nixpkgs.nixlore.dev>
+In-Reply-To: <45474@nixpkgs.nixlore.dev>
+References: <45474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45225#issuecomment-429887621
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45474#issuecomment-430073074
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Intuitively the HTTPS isn't *that* important, though, as it's going to (I guess) be built by hydra, which has no need for confidentiality, and it's protected by sha*sum anyway :)
+I still think this is helpful - the old way basically just had static lists for each system. We should think more in capabilities - what driver works and doesn't work with each system.
