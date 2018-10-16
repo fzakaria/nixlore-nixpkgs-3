@@ -1,20 +1,31 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Document NixOS configuration profiles
-Date: Tue, 16 Oct 2018 13:01:02 +0000
-Message-ID: <48563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] altcoins.bitcoin-abc: 3.6.7 -> 3.6.10
+Date: Tue, 16 Oct 2018 13:09:42 +0000
+Message-ID: <48561.c430230856@nixpkgs.nixlore.dev>
+In-Reply-To: <48561@nixpkgs.nixlore.dev>
+References: <48561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48563
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48561#issuecomment-430230856
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a chapter or section in the manual covering configuration profiles.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48561&attempt_id=5366ec35-be4e-4428-893a-f8134684d26b)
 
-See discussion at https://github.com/NixOS/nixpkgs/pull/48207 regarding the hardened profile, for example. Discoverability is poor and usage implications unclear, at least in the case of the hardened profile.
+The following builds were skipped because they don't evaluate on x86_64-darwin: altcoins.bitcoin-abc
 
-A minor annoyance is that I can't just add `meta.doc` to the profile right now, so maybe that could be made to work for profiles.
+Partial log (click to expand)
+```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/48563
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
