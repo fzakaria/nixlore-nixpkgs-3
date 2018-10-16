@@ -1,16 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "mgttlinger" <mgttlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AMI release for 18.09
-Date: Tue, 16 Oct 2018 08:48:14 +0000
-Message-ID: <48222.c430154454@nixpkgs.nixlore.dev>
-In-Reply-To: <48222@nixpkgs.nixlore.dev>
-References: <48222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tikzit: init at 2.0-rc2
+Date: Tue, 16 Oct 2018 08:48:25 +0000
+Message-ID: <48527.c430154513@nixpkgs.nixlore.dev>
+In-Reply-To: <48527@nixpkgs.nixlore.dev>
+References: <48527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48222#issuecomment-430154454
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48527#issuecomment-430154513
+X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth 47dfe25e1b17cd405b81052ffcdab6ca92b467fa should have taken care of this
-\+ website is up-to-date
+Closing as joined efforts with @iblech
