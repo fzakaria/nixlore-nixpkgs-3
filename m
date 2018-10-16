@@ -1,38 +1,66 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "Florian Jacob" <projects+git@florianjacob.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Security Update: pythonPackages.moinmoin: 1.9.9 -> 1.9.10
-Date: Tue, 16 Oct 2018 21:21:17 +0000
-Message-ID: <48589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moinmoin: 1.9.9 -> 1.9.10 contains fix for CVE-2017-5934 patch can be removed as it's integrated in 1.9.10: https://github.com/moinwiki/moin-1.9/commit/672e54a1af0d65bd81019f78de2a3671e9c3607b
+Date: Tue, 16 Oct 2018 21:21:18 +0000
+Message-ID: <48589.patch.651ffd1a7b37@nixpkgs.nixlore.dev>
+In-Reply-To: <48589@nixpkgs.nixlore.dev>
+References: <48589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48589/commits/651ffd1a7b3757c42e98bb6d90abbce99ec65e18
 X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-contains fix for CVE-2017-5934: http://moinmo.in/SecurityFixes
-Patch can be removed as it's integrated in 1.9.10:
-https://github.com/moinwiki/moin-1.9/commit/672e54a1af0d65bd81019f78de2a3671e9c3607b
-
-###### Motivation for this change
-This minor release fixes a security-critical XSS attack vector and should be backported to stable.
-This release also changes some behaviour by including better defaults, I see nothing in the [Changelog](https://github.com/moinwiki/moin-1.9/blob/1.9.10/docs/CHANGES#L13) that would be a breaking change.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/moinmoin/default.nix  | 11 +++--------
+ .../python-modules/moinmoin/fix_tests.patch           |  9 +++++----
+ 2 files changed, 8 insertions(+), 12 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48589
-base-commit: f7c6e6bbe3c325d7dcb56ff4b3356c40c8866c82
+diff --git a/pkgs/development/python-modules/moinmoin/default.nix b/pkgs/development/python-modules/moinmoin/default.nix
+index db0a5bcca2b3..14bf09f813d3 100644
+--- a/pkgs/development/python-modules/moinmoin/default.nix
++++ b/pkgs/development/python-modules/moinmoin/default.nix
+@@ -4,22 +4,17 @@
+ 
+ buildPythonPackage rec {
+   pname = "moinmoin";
+-  version = "1.9.9";
++  version = "1.9.10";
+ 
+-  # SyntaxError in setup.py
++  # Not yet supported, see http://moinmo.in/Python3
+   disabled = isPy3k;
+ 
+   src = fetchurl {
+     url = "http://static.moinmo.in/files/moin-${version}.tar.gz";
+-    sha256 = "197ga41qghykmir80ik17f9hjpmixslv3zjgj7bj9qvs1dvdg5s3";
++    sha256 = "0g05lnl1s8v61phi3z1g3b6lfj4g98grj9kw8nyjl246x0c489ja";
+   };
+ 
+   patches = [
+-    # Recommended to install on their download page.
+-    (fetchpatch {
+-      url = "https://bitbucket.org/thomaswaldmann/moin-1.9/commits/561b7a9c2bd91b61d26cd8a5f39aa36bf5c6159e/raw";
+-      sha256 = "1nscnl9nspnrwyf3n95ig0ihzndryinq9kkghliph6h55cncfc65";
+-    })
+     ./fix_tests.patch
+   ];
+ 
+diff --git a/pkgs/development/python-modules/moinmoin/fix_tests.patch b/pkgs/development/python-modules/moinmoin/fix_tests.patch
+index e9856eeffca6..20f318b4120b 100644
+--- a/pkgs/development/python-modules/moinmoin/fix_tests.patch
++++ b/pkgs/development/python-modules/moinmoin/fix_tests.patch
+@@ -1,7 +1,8 @@
+-diff -ru3 moin-1.9.9-old/MoinMoin/conftest.py moin-1.9.9-new/MoinMoin/conftest.py
+---- moin-1.9.9-old/MoinMoin/conftest.py	2016-10-31 23:44:02.000000000 +0300
+-+++ moin-1.9.9-new/MoinMoin/conftest.py	2018-02-18 12:13:19.551929093 +0300
+-@@ -22,10 +22,11 @@
++diff --git a/MoinMoin/conftest.py b/MoinMoin/conftest.py
++index 8a84ad39..649d13d7 100644
++--- a/MoinMoin/conftest.py
+++++ b/MoinMoin/conftest.py
++@@ -22,10 +22,11 @@ use a Config class to define the required configuration within the test class.
+  
+  import atexit
+  import sys
