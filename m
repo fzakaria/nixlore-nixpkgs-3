@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bento4: init at 1.5.1-624
-Date: Wed, 17 Oct 2018 21:11:58 +0000
-Message-ID: <47632.c430791460@nixpkgs.nixlore.dev>
-In-Reply-To: <47632@nixpkgs.nixlore.dev>
-References: <47632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos system-activation: support activation scripts run in a user context
+Date: Wed, 17 Oct 2018 23:40:26 +0000
+Message-ID: <47898.c430826228@nixpkgs.nixlore.dev>
+In-Reply-To: <47898@nixpkgs.nixlore.dev>
+References: <47898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47632#issuecomment-430791460
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47898#issuecomment-430826228
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- `meta.platforms = platforms.linux; meta.broken = stdenv.isAarch64;` should work.
+@jameysharp  - I'm not ignoring you. I know how disheartening it can be when putting in a lot of thought into something, writing it up and then to be met with silence, but time's been a little tight on this side. I want us to work on getting something solid out of this and will get back to you shortly.
