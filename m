@@ -1,24 +1,20 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Melkor333" <Melkor333@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Verify doc examples
-Date: Wed, 17 Oct 2018 05:57:05 +0000
-Message-ID: <48497.rc225788247@nixpkgs.nixlore.dev>
-In-Reply-To: <48497.patch.d035cda270fa@nixpkgs.nixlore.dev>
-References: <48497@nixpkgs.nixlore.dev> <48497.patch.d035cda270fa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpgtk: init at 5.7.4
+Date: Wed, 17 Oct 2018 05:58:48 +0000
+Message-ID: <48270.c430499759@nixpkgs.nixlore.dev>
+In-Reply-To: <48270@nixpkgs.nixlore.dev>
+References: <48270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48497#discussion_r225788247
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48270#issuecomment-430499759
+X-GitHub-Login: Melkor333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/default.nix b/doc/default.nix
-> @@ -6,7 +6,8 @@ in
->  pkgs.stdenv.mkDerivation {
->    name = "nixpkgs-manual";
->  
-> -  buildInputs = with pkgs; [ pandoc libxml2 libxslt zip jing  xmlformat ];
-> +  buildInputs = with pkgs; [ pandoc libxml2 libxslt zip jing xmlformat
-> +    python36 nix ];
-
-python3 is sufficient. Note that soon I intend to make python37 the default, and this code will still work fine then.
+Thank you very much for your good review! I have changed the package so that it should now be okay:
+- fixed typos
+- removed `python3` and use only python36Packages now
+- removed pythonEnv and added necessary libraries to pythonPath.
+Thank you very much for pointing this out. I initially only used buildInputs which didn't work and found propagatedBuildInputs being used in another package. Both work but pythonPath is obviously the proper variable to use
+- remove unnecessary `name` variable
