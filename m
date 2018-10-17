@@ -1,135 +1,113 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] pythonPackages.nuitka: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:01:42 +0000
-Message-ID: <48633.patch.741e5892e88d@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] pythonPackages.dynd: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:01:43 +0000
+Message-ID: <48633.patch.c540193daa30@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/741e5892e88d3388cae34be4b16ab892f84a5664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/c540193daa3090b89d8d0a40a39da78a73b0ad7f
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nuitka/default.nix         | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 44 +--------------
- 2 files changed, 55 insertions(+), 43 deletions(-)
- create mode 100644 pkgs/development/python-modules/nuitka/default.nix
+ .../python-modules/dynd/default.nix           | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 33 +-------------
+ 2 files changed, 44 insertions(+), 32 deletions(-)
+ create mode 100644 pkgs/development/python-modules/dynd/default.nix
 
-diff --git a/pkgs/development/python-modules/nuitka/default.nix b/pkgs/development/python-modules/nuitka/default.nix
+diff --git a/pkgs/development/python-modules/dynd/default.nix b/pkgs/development/python-modules/dynd/default.nix
 new file mode 100644
-index 000000000000..55eb4e7c97eb
+index 000000000000..8d8fbf7a7cef
 --- /dev/null
-+++ b/pkgs/development/python-modules/nuitka/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/development/python-modules/dynd/default.nix
+@@ -0,0 +1,43 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchurl
-+, vmprof
-+, pyqt4
-+, scons
++, fetchFromGitHub
 +, isPyPy
++, isPy3k
++, cython
++, numpy
 +, pkgs
 +}:
 +
-+let
-+  # scons is needed but using it requires Python 2.7
-+  # Therefore we create a separate env for it.
-+  scons = pkgs.python27.withPackages(ps: [ pkgs.scons ]);
-+in buildPythonPackage rec {
-+  version = "0.5.25";
-+  pname = "Nuitka";
++buildPythonPackage rec {
++  version = "0.7.2";
++  pname = "dynd";
++  disabled = isPyPy || !isPy3k; # tests fail on python2, 2018-04-11
 +
-+  # Latest version is not yet on PyPi
-+  src = fetchurl {
-+    url = "https://github.com/kayhayen/Nuitka/archive/${version}.tar.gz";
-+    sha256 = "11psz0pyj56adv4b3f47hl8jakvp2mc2c85s092a5rsv1la1a0aa";
++  src = pkgs.fetchFromGitHub {
++    owner = "libdynd";
++    repo = "dynd-python";
++    rev = "v${version}";
++    sha256 = "19igd6ibf9araqhq9bxmzbzdz05vp089zxvddkiik3b5gb7l17nh";
 +  };
 +
-+  buildInputs = stdenv.lib.optionals doCheck [ vmprof pyqt4 ];
-+
-+  propagatedBuildInputs = [ scons ];
-+
-+  postPatch = ''
-+    patchShebangs tests/run-tests
-+  '' + stdenv.lib.optionalString stdenv.isLinux ''
-+    substituteInPlace nuitka/plugins/standard/ImplicitImports.py --replace 'locateDLL("uuid")' '"${pkgs.utillinux.out}/lib/libuuid.so"'
++  # setup.py invokes git on build but we're fetching a tarball, so
++  # can't retrieve git version. We hardcode:
++  preConfigure = ''
++    substituteInPlace setup.py --replace "ver = check_output(['git', 'describe', '--dirty'," "ver = '${version}'"
++    substituteInPlace setup.py --replace "'--always', '--match', 'v*']).decode('ascii').strip('\n')" ""
 +  '';
 +
-+  # We do not want any wrappers here.
-+  postFixup = '''';
-+
-+  checkPhase = ''
-+    tests/run-tests
-+  '';
-+
-+  # Problem with a subprocess (parts)
-+  doCheck = false;
-+
-+  # Requires CPython
-+  disabled = isPyPy;
++  # Python 3 works but has a broken import test that I couldn't
++  # figure out.
++  doCheck = !isPy3k;
++  buildInputs = [ pkgs.cmake pkgs.libdynd.dev cython ];
++  propagatedBuildInputs = [ numpy pkgs.libdynd ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Python compiler with full language support and CPython compatibility";
-+    license = licenses.asl20;
-+    homepage = http://nuitka.net/;
++    homepage = http://libdynd.org;
++    license = licenses.bsd2;
++    description = "Python exposure of dynd";
++    maintainers = with maintainers; [ teh ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 712d9940f5de..aa1389999539 100644
+index aa1389999539..935b79ab21cd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2954,49 +2954,7 @@ in {
+@@ -2968,38 +2968,7 @@ in {
  
-   numexpr = callPackage ../development/python-modules/numexpr { };
+   nwdiag = callPackage ../development/python-modules/nwdiag { };
  
--  Nuitka = let
--    # scons is needed but using it requires Python 2.7
--    # Therefore we create a separate env for it.
--    scons = pkgs.python27.withPackages(ps: [ pkgs.scons ]);
--  in buildPythonPackage rec {
--    version = "0.5.25";
--    name = "Nuitka-${version}";
+-  dynd = buildPythonPackage rec {
+-    version = "0.7.2";
+-    name = "dynd-${version}";
+-    disabled = isPyPy || !isPy3k; # tests fail on python2, 2018-04-11
 -
--    # Latest version is not yet on PyPi
--    src = pkgs.fetchurl {
--      url = "https://github.com/kayhayen/Nuitka/archive/${version}.tar.gz";
--      sha256 = "11psz0pyj56adv4b3f47hl8jakvp2mc2c85s092a5rsv1la1a0aa";
+-    src = pkgs.fetchFromGitHub {
+-      owner = "libdynd";
+-      repo = "dynd-python";
+-      rev = "v${version}";
+-      sha256 = "19igd6ibf9araqhq9bxmzbzdz05vp089zxvddkiik3b5gb7l17nh";
 -    };
 -
--    buildInputs = with self; stdenv.lib.optionals doCheck [ vmprof pyqt4 ];
--
--    propagatedBuildInputs = [ scons ];
--
--    postPatch = ''
--      patchShebangs tests/run-tests
--    '' + stdenv.lib.optionalString stdenv.isLinux ''
--      substituteInPlace nuitka/plugins/standard/ImplicitImports.py --replace 'locateDLL("uuid")' '"${pkgs.utillinux.out}/lib/libuuid.so"'
+-    # setup.py invokes git on build but we're fetching a tarball, so
+-    # can't retrieve git version. We hardcode:
+-    preConfigure = ''
+-      substituteInPlace setup.py --replace "ver = check_output(['git', 'describe', '--dirty'," "ver = '${version}'"
+-      substituteInPlace setup.py --replace "'--always', '--match', 'v*']).decode('ascii').strip('\n')" ""
 -    '';
 -
--    # We do not want any wrappers here.
--    postFixup = '''';
--
--    checkPhase = ''
--      tests/run-tests
--    '';
--
--    # Problem with a subprocess (parts)
--    doCheck = false;
--
--    # Requires CPython
--    disabled = isPyPy;
+-    # Python 3 works but has a broken import test that I couldn't
+-    # figure out.
+-    doCheck = !isPy3k;
+-    buildInputs = with pkgs; [ cmake libdynd.dev self.cython ];
+-    propagatedBuildInputs = with self; [ numpy pkgs.libdynd ];
 -
 -    meta = {
--      description = "Python compiler with full language support and CPython compatibility";
--      license = licenses.asl20;
--      homepage = http://nuitka.net/;
+-      homepage = http://libdynd.org;
+-      license = licenses.bsd2;
+-      description = "Python exposure of dynd";
+-      maintainers = with maintainers; [ teh ];
 -    };
 -  };
-+  Nuitka = callPackage ../development/python-modules/nuitka { };
++  dynd = callPackage ../development/python-modules/dynd { };
  
-   numpy = callPackage ../development/python-modules/numpy {
-     blas = pkgs.openblasCompat;
+   langcodes = callPackage ../development/python-modules/langcodes { };
+ 
