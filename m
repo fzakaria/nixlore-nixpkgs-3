@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update Monero for upcoming hard fork [fix]
-Date: Wed, 17 Oct 2018 17:16:50 +0000
-Message-ID: <48634.c430713405@nixpkgs.nixlore.dev>
-In-Reply-To: <48634@nixpkgs.nixlore.dev>
-References: <48634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] x11vnc: 0.9.13 -> 0.9.15, adding maintainer
+Date: Wed, 17 Oct 2018 17:17:12 +0000
+Message-ID: <48613.rc226021082@nixpkgs.nixlore.dev>
+In-Reply-To: <48613.patch.07f135c7f55c@nixpkgs.nixlore.dev>
+References: <48613@nixpkgs.nixlore.dev> <48613.patch.07f135c7f55c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48634#issuecomment-430713405
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48613#discussion_r226021082
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48634&attempt_id=b740c53b-f4e2-479e-8f6a-4b9fc9b4024a)
+> diff --git a/pkgs/tools/X11/x11vnc/default.nix b/pkgs/tools/X11/x11vnc/default.nix
+> @@ -1,35 +1,45 @@
+> [...]
+> -    substituteInPlace x11vnc/unixpw.c \
+> +    substituteInPlace src/unixpw.c \
+>          --replace '"/bin/su"' '"/run/wrappers/bin/su"' \
+>          --replace '"/bin/true"' '"${coreutils}/bin/true"'
+>  
+> -    sed -i -e '/#!\/bin\/sh/a"PATH=${xorg.xdpyinfo}\/bin:${xorg.xauth}\/bin:$PATH\\n"' -e 's|/bin/su|/run/wrappers/bin/su|g' x11vnc/ssltools.h
+> +    sed -i -e '/#!\/bin\/sh/a"PATH=${xorg.xdpyinfo}\/bin:${xorg.xauth}\/bin:$PATH\\n"' -e 's|/bin/su|/run/wrappers/bin/su|g' src/ssltools.h
+> +    sed -i -e '/^\tXdummy.c\ \\$/,$d' -e 's/\tx11vnc_loop\ \\/\tx11vnc_loop/' misc/Makefile.am
 
-Attempted: monero-gui
-
-Partial log (click to expand)
-```
-clang++ -c -pipe -stdlib=libc++ -fPIC -fstack-protector -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=1 -Wformat -Wformat-security -O2 -std=gnu++11 -Wall -W -fPIC -DQT_NO_DEBUG -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -I/private/tmp/nix-build-monero-gui-0.13.0.3.drv-0/source/monero/include -Isrc/libwalletqt -Isrc/QR-Code-generator -Isrc -I/private/tmp/nix-build-monero-gui-0.13.0.3.drv-0/source/monero/src -isystem /nix/store/vmnvdn6cfsdpn7rcf9awy3i11c1ff9nj-qtdeclarative-5.11.1-dev/include/QtQuick -isystem /nix/store/ifjwfwh1iq3xnn33pv2j2d6253sazjxv-qtbase-5.11.1-dev/include/QtWidgets -isystem /nix/store/ifjwfwh1iq3xnn33pv2j2d6253sazjxv-qtbase-5.11.1-dev/include/QtGui -isystem /nix/store/vmnvdn6cfsdpn7rcf9awy3i11c1ff9nj-qtdeclarative-5.11.1-dev/include/QtQml -isystem /nix/store/ifjwfwh1iq3xnn33pv2j2d6253sazjxv-qtbase-5.11.1-dev/include/QtNetwork -isystem /nix/store/ifjwfwh1iq3xnn33pv2j2d6253sazjxv-qtbase-5.11.1-dev/include/QtCore -I. -I/nix/store/3g4wzhjfib648wn8hhvlg3dp3y2f5i1r-apple-framework-OpenGL/Library/Frameworks/OpenGL.framework/Headers -I/nix/store/l2vb6nxpax83ksnzgp0x01vrz3c504z0-apple-framework-AGL/Library/Frameworks/AGL.framework/Headers -I/nix/store/ifjwfwh1iq3xnn33pv2j2d6253sazjxv-qtbase-5.11.1-dev/mkspecs/macx-clang -o moc_MainApp.o moc_MainApp.cpp
-clang++ -c -pipe -stdlib=libc++ -fPIC -fstack-protector -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=1 -Wformat -Wformat-security -O2 -std=gnu++11 -Wall -W -fPIC -DQT_NO_DEBUG -DQT_QUICK_LIB -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_QML_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB -I. -I/private/tmp/nix-build-monero-gui-0.13.0.3.drv-0/source/monero/include -Isrc/libwalletqt -Isrc/QR-Code-generator -Isrc -I/private/tmp/nix-build-monero-gui-0.13.0.3.drv-0/source/monero/src -isystem /nix/store/vmnvdn6cfsdpn7rcf9awy3i11c1ff9nj-qtdeclarative-5.11.1-dev/include/QtQuick -isystem /nix/store/ifjwfwh1iq3xnn33pv2j2d6253sazjxv-qtbase-5.11.1-dev/include/QtWidgets -isystem /nix/store/ifjwfwh1iq3xnn33pv2j2d6253sazjxv-qtbase-5.11.1-dev/include/QtGui -isystem /nix/store/vmnvdn6cfsdpn7rcf9awy3i11c1ff9nj-qtdeclarative-5.11.1-dev/include/QtQml -isystem /nix/store/ifjwfwh1iq3xnn33pv2j2d6253sazjxv-qtbase-5.11.1-dev/include/QtNetwork -isystem /nix/store/ifjwfwh1iq3xnn33pv2j2d6253sazjxv-qtbase-5.11.1-dev/include/QtCore -I. -I/nix/store/3g4wzhjfib648wn8hhvlg3dp3y2f5i1r-apple-framework-OpenGL/Library/Frameworks/OpenGL.framework/Headers -I/nix/store/l2vb6nxpax83ksnzgp0x01vrz3c504z0-apple-framework-AGL/Library/Frameworks/AGL.framework/Headers -I/nix/store/ifjwfwh1iq3xnn33pv2j2d6253sazjxv-qtbase-5.11.1-dev/mkspecs/macx-clang -o moc_DaemonManager.o moc_DaemonManager.cpp
-clang++ -stdlib=libc++ -fstack-protector -fstack-protector-strong -pie -o release/bin/monero-wallet-gui.app/Contents/MacOS/monero-wallet-gui main.o filter.o clipboardAdapter.o oscursor.o WalletManager.o Wallet.o PendingTransaction.o TransactionHistory.o TransactionInfo.o QRCodeImageProvider.o oshelper.o TranslationManager.o TransactionHistoryModel.o TransactionHistorySortFilterModel.o BitBuffer.o QrCode.o QrSegment.o AddressBookModel.o AddressBook.o SubaddressModel.o Subaddress.o zxcvbn.o UnsignedTransaction.o Logger.o MainApp.o DaemonManager.o qrc_translations.o qrc_qml_qmlcache.o RightPanel_qml.o LeftPanel_qml.o version_js.o MiddlePanel_qml.o main_qml.o wizard_WizardConfigure_qml.o wizard_WizardDaemonSettings_qml.o wizard_WizardCreateViewOnlyWallet_qml.o wizard_WizardPassword_qml.o wizard_WizardPasswordInput_qml.o wizard_WizardMain_qml.o wizard_WizardRecoveryWallet_qml.o wizard_WizardOptions_qml.o wizard_WizardCreateWalletFromDevice_qml.o wizard_WizardManageWalletUI_qml.o wizard_WizardMemoTextInput_qml.o wizard_utils_js.o wizard_WizardWelcome_qml.o wizard_WizardCreateWallet_qml.o wizard_WizardFinish_qml.o wizard_WizardDonation_qml.o wizard_WizardPasswordUI_qml.o tabs_Twitter_qml.o tabs_tweetSearch_js.o tabs_TweetsModel_qml.o components_TipItem_qml.o components_PrivacyLevelSmall_qml.o components_DaemonConsole_qml.o components_RadioButton_qml.o components_InlineButton_qml.o components_DaemonManagerDialog_qml.o components_TickDelegate_qml.o components_TitleBar_qml.o components_NetworkStatusItem_qml.o components_LabelButton_qml.o components_MobileHeader_qml.o components_NewPasswordDialog_qml.o components_PasswordDialog_qml.o components_Scroll_qml.o components_TableDropdown_qml.o components_CheckBox_qml.o components_StandardDialog_qml.o components_PrivacyLevel_qml.o components_Style_qml.o components_LabelSubheader_qml.o components_WarningBox_qml.o components_TableHeader_qml.o components_InputDialog_qml.o components_IconButton_qml.o components_LineEdit_qml.o components_DashboardTable_qml.o components_HistoryTableInnerColumn_qml.o components_Label_qml.o components_DatePicker_qml.o components_StandardDropdown_qml.o components_HistoryTable_qml.o components_SearchInput_qml.o components_InputMulti_qml.o components_ProcessingSplash_qml.o components_RemoteNodeEdit_qml.o components_TextBlock_qml.o components_StandardButton_qml.o components_Notifier_qml.o components_AddressBookTable_qml.o components_HistoryTableMobile_qml.o components_ProgressBar_qml.o components_MenuButton_qml.o components_LineEditMulti_qml.o components_CheckBox2_qml.o components_QRCodeScanner_qml.o components_Input_qml.o js_Windows_js.o js_Utils_js.o js_TxUtils_js.o pages_Transfer_qml.o pages_Mining_qml.o pages_Sign_qml.o pages_AddressBook_qml.o pages_Dashboard_qml.o pages_Keys_qml.o pages_History_qml.o pages_SharedRingDB_qml.o pages_Receive_qml.o pages_TxKey_qml.o pages_settings_SettingsInfo_qml.o pages_settings_Navbar_qml.o pages_settings_Settings_qml.o pages_settings_SettingsLog_qml.o pages_settings_SettingsLayout_qml.o pages_settings_SettingsWallet_qml.o pages_settings_SettingsNode_qml.o qmlcache_loader.o moc_filter.o moc_clipboardAdapter.o moc_oscursor.o moc_WalletManager.o moc_Wallet.o moc_PendingTransaction.o moc_TransactionHistory.o moc_TransactionInfo.o moc_Transfer.o moc_NetworkType.o moc_oshelper.o moc_TranslationManager.o moc_TransactionHistoryModel.o moc_TransactionHistorySortFilterModel.o moc_AddressBookModel.o moc_AddressBook.o moc_SubaddressModel.o moc_Subaddress.o moc_UnsignedTransaction.o moc_MainApp.o moc_DaemonManager.o   -L/private/tmp/nix-build-monero-gui-0.13.0.3.drv-0/source/monero/lib -lwallet_merged -llmdb -lepee -lunbound -leasylogging -L/usr/local/lib -L/usr/local/opt/openssl/lib -L/usr/local/opt/boost/lib -lboost_serialization -lhidapi -lboost_thread-mt -lboost_system -lboost_date_time -lboost_filesystem -lboost_regex -lboost_chrono -lboost_program_options -lssl -lsodium -lcrypto -ldl -framework PCSC -lQt5Quick -L/lib -framework DiskArbitration -framework IOKit -lQt5Widgets -lQt5Gui -lQt5Qml -lQt5Network -lQt5Core -framework OpenGL -framework AGL
-clang-5.0: warning: argument unused during compilation: '-pie' [-Wunused-command-line-argument]
-ld: warning: directory not found for option '-L/private/tmp/nix-build-monero-gui-0.13.0.3.drv-0/source/monero/lib'
-ld: library not found for -lhidapi
-clang-5.0: error: linker command failed with exit code 1 (use -v to see invocation)
-make: *** [Makefile:512: release/bin/monero-wallet-gui.app/Contents/MacOS/monero-wallet-gui] Error 1
-builder for '/nix/store/j3m71flnd58ac2hcpsylm51kfzcgyjbx-monero-gui-0.13.0.3.drv' failed with exit code 2
-error: build of '/nix/store/j3m71flnd58ac2hcpsylm51kfzcgyjbx-monero-gui-0.13.0.3.drv' failed
-```
+That one is pretty hard to read.  Can you please put a comment in the source, stating the purpose of that fix.
