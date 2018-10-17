@@ -1,34 +1,55 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] home-assistant: 0.77.3 -> 0.80.3
-Date: Wed, 17 Oct 2018 14:45:04 +0000
-Message-ID: <48630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3.pkgs.voluptuous-serialize: 2018-03-10 -> 2.0.0
+Date: Wed, 17 Oct 2018 14:45:05 +0000
+Message-ID: <48630.patch.e964c2dda632@nixpkgs.nixlore.dev>
+In-Reply-To: <48630@nixpkgs.nixlore.dev>
+References: <48630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48630/commits/e964c2dda632381caa5971bf5579ec5d19b00620
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../voluptuous-serialize/default.nix             | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-cc @peterhoeg
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48630
-base-commit: d4080632098a3bdff28f3a9ab8ca051547974e21
+diff --git a/pkgs/development/python-modules/voluptuous-serialize/default.nix b/pkgs/development/python-modules/voluptuous-serialize/default.nix
+index e2796ee2a74e..05d372ec47df 100644
+--- a/pkgs/development/python-modules/voluptuous-serialize/default.nix
++++ b/pkgs/development/python-modules/voluptuous-serialize/default.nix
+@@ -1,17 +1,14 @@
+-{ stdenv, buildPythonPackage, isPy3k, fetchFromGitHub, voluptuous, pytest }:
++{ stdenv, buildPythonPackage, isPy3k, fetchPypi, voluptuous, pytest }:
+ 
+ buildPythonPackage rec  {
+   pname = "voluptuous-serialize";
+-  version = "2018-03-10";
++  version = "2.0.0";
+ 
+   disabled = !isPy3k;
+ 
+-  # no tests in PyPI tarball
+-  src = fetchFromGitHub {
+-    owner = "balloob";
+-    repo = pname;
+-    rev = "567f0d96f928cf6c30c9f1b8bdee729e651aac82";
+-    sha256 = "0b16f1bxlqyvi1hy8wmzp2k0rzqcycmdhs8zwsyx0swnvkgwnv50";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "44be04d87aec34bd7d31ab539341fadc505205f2299031ed9be985112c21aa41";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -26,6 +23,9 @@ buildPythonPackage rec  {
+     py.test
+   '';
+ 
++  # no tests in PyPI tarball
++  doCheck = false;
++
+   meta = with stdenv.lib; {
+     homepage = https://github.com/balloob/voluptuous-serialize;
+     license = licenses.asl20;
