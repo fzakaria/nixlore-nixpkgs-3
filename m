@@ -1,98 +1,80 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] pythonPackages.gipc: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:00:28 +0000
-Message-ID: <48633.patch.060185d32463@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] pythonPackage.git-sweep: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:00:29 +0000
+Message-ID: <48633.patch.8698a6c65ce7@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/060185d32463f47f17aa0629f2ed7afd26a855ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/8698a6c65ce74d9a3451130917f8d6981620c0e2
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gipc/default.nix           | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 26 +-------------
- 2 files changed, 36 insertions(+), 25 deletions(-)
- create mode 100644 pkgs/development/python-modules/gipc/default.nix
+ .../python-modules/git-sweep/default.nix      | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +------------
+ 2 files changed, 26 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/git-sweep/default.nix
 
-diff --git a/pkgs/development/python-modules/gipc/default.nix b/pkgs/development/python-modules/gipc/default.nix
+diff --git a/pkgs/development/python-modules/git-sweep/default.nix b/pkgs/development/python-modules/git-sweep/default.nix
 new file mode 100644
-index 000000000000..9780b46fa5a0
+index 000000000000..e2182892e851
 --- /dev/null
-+++ b/pkgs/development/python-modules/gipc/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/git-sweep/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, isPy3k
-+, gevent
++, GitPython
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "gipc";
-+  version = "0.5.0";
-+  disabled = isPy3k;
++  pname = "git-sweep";
++  version = "0.1.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    extension = "zip";
-+    sha256 = "08c35xzv7nr12d9xwlywlbyzzz2igy0yy6y52q2nrkmh5d4slbpc";
++    sha256 = "1csp0zd049d643d409rfivbswwzrayb4i6gkypp5mc27fb1z2afd";
 +  };
 +
-+  propagatedBuildInputs = [ gevent ];
++  propagatedBuildInputs = [ GitPython ];
 +
 +  meta = with stdenv.lib; {
-+    description = "gevent-cooperative child processes and IPC";
-+    longDescription = ''
-+      Usage of Python's multiprocessing package in a gevent-powered
-+      application may raise problems and most likely breaks the application
-+      in various subtle ways. gipc (pronunciation "gipsy") is developed with
-+      the motivation to solve many of these issues transparently. With gipc,
-+      multiprocessing. Process-based child processes can safely be created
-+      anywhere within your gevent-powered application.
-+    '';
-+    homepage = http://gehrcke.de/gipc;
++    description = "A command-line tool that helps you clean up Git branches";
++    homepage = https://github.com/arc90/git-sweep;
 +    license = licenses.mit;
++    maintainers = with maintainers; [ pSub ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fe9ab57c20fd..890ca2789a2d 100644
+index 890ca2789a2d..86ebe7438950 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2380,31 +2380,7 @@ in {
+@@ -2382,23 +2382,7 @@ in {
  
-   ghdiff = callPackage ../development/python-modules/ghdiff { };
+   gipc = callPackage ../development/python-modules/gipc { };
  
--  gipc = buildPythonPackage rec {
--    name = "gipc-0.5.0";
--    disabled = !isPy27;
+-  git-sweep = buildPythonPackage rec {
+-    name = "git-sweep-0.1.1";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/g/gipc/${name}.zip";
--      sha256 = "08c35xzv7nr12d9xwlywlbyzzz2igy0yy6y52q2nrkmh5d4slbpc";
+-      url = "mirror://pypi/g/git-sweep/${name}.tar.gz";
+-      sha256 = "1csp0zd049d643d409rfivbswwzrayb4i6gkypp5mc27fb1z2afd";
 -    };
 -
--    propagatedBuildInputs = with self; [ gevent ];
+-    propagatedBuildInputs = with self; [ GitPython ];
 -
 -    meta = {
--      description = "gevent-cooperative child processes and IPC";
--      longDescription = ''
--        Usage of Python's multiprocessing package in a gevent-powered
--        application may raise problems and most likely breaks the application
--        in various subtle ways. gipc (pronunciation "gipsy") is developed with
--        the motivation to solve many of these issues transparently. With gipc,
--        multiprocessing. Process-based child processes can safely be created
--        anywhere within your gevent-powered application.
--      '';
--      homepage = http://gehrcke.de/gipc;
+-      description = "A command-line tool that helps you clean up Git branches";
+-      homepage = https://github.com/arc90/git-sweep;
 -      license = licenses.mit;
+-      maintainers = with maintainers; [ pSub ];
 -    };
 -  };
-+  gipc = callPackage ../development/python-modules/gipc { };
++  git-sweep = callPackage ../development/python-modules/git-sweep { };
  
-   git-sweep = buildPythonPackage rec {
-     name = "git-sweep-0.1.1";
+   glances = callPackage ../development/python-modules/glances { };
+ 
