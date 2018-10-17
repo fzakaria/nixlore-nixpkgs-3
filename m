@@ -1,36 +1,40 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] gstreamer: 1.14.2 -> 1.14.4
-Date: Wed, 17 Oct 2018 01:48:11 +0000
-Message-ID: <48600@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] gst_all_1.gstreamer: 1.14.2 -> 1.14.4
+Date: Wed, 17 Oct 2018 01:48:12 +0000
+Message-ID: <48600.patch.7563f891c676@nixpkgs.nixlore.dev>
+In-Reply-To: <48600@nixpkgs.nixlore.dev>
+References: <48600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48600/commits/7563f891c676dadce78fd46cdfb2743cc07b553b
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update gstreamer to the latest version.
-
-###### Things done
-
-Updated all gstreamer packages and successfully built all of them.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gstreamer/core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48600
-base-commit: 98e5a0f9f45921fce867188b7942011b11be0321
+diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
+index b4a324d68d96..c1f2b2f006c3 100644
+--- a/pkgs/development/libraries/gstreamer/core/default.nix
++++ b/pkgs/development/libraries/gstreamer/core/default.nix
+@@ -7,7 +7,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gstreamer-${version}";
+-  version = "1.14.2";
++  version = "1.14.4";
+ 
+   meta = with lib ;{
+     description = "Open source multimedia framework";
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "${meta.homepage}/src/gstreamer/${name}.tar.xz";
+-    sha256 = "029fi3v0vrravysgfwhfkrb3ndg64sjmigbb0iwr7wpkk5r15mjb";
++    sha256 = "1izzhnlsy83rgr4zl3jcl1sryxqbbigrrqw3j4x3nnphqnb6ckzr";
+   };
+ 
+   patches = [
