@@ -1,129 +1,84 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] pythonPackages.nipy: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:01:28 +0000
-Message-ID: <48633.patch.149375e085db@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] pythonPackages.nixpkgs: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:01:29 +0000
+Message-ID: <48633.patch.28617e6775bf@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/149375e085db29a20151862773a3b3f2429a8a2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/28617e6775bfc030085ea22bd3bb80cc1ed3e9cc
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nipy/default.nix           | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 43 +---------------
- 2 files changed, 50 insertions(+), 42 deletions(-)
- create mode 100644 pkgs/development/python-modules/nipy/default.nix
+ .../python-modules/nixpkgs/default.nix        | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +-----------
+ 2 files changed, 30 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/nixpkgs/default.nix
 
-diff --git a/pkgs/development/python-modules/nipy/default.nix b/pkgs/development/python-modules/nipy/default.nix
+diff --git a/pkgs/development/python-modules/nixpkgs/default.nix b/pkgs/development/python-modules/nixpkgs/default.nix
 new file mode 100644
-index 000000000000..8ff7bbe24167
+index 000000000000..71c142436d9f
 --- /dev/null
-+++ b/pkgs/development/python-modules/nipy/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/nixpkgs/default.nix
+@@ -0,0 +1,29 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pythonOlder
-+, nose
-+, matplotlib
-+, nibabel
-+, numpy
-+, scipy
-+, sympy
-+, python
++, pbr
++, pythonix
++, pythonAtLeast
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.4.0";
-+  pname = "nipy";
-+  disabled = pythonOlder "2.6";
++  pname = "nixpkgs";
++  version = "0.2.2";
++  disabled = ! pythonAtLeast "3.5";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1hnbn2i4fjxflaaz082s2c57hfp59jfra1zayz1iras5p2dy21nr";
++    sha256 = "0gsrd99kkv99jsrh3hckz7ns1zwndi9vvh4465v4gnpz723dd6fj";
 +  };
 +
-+  buildInputs = stdenv.lib.optional doCheck [ nose ];
-+  propagatedBuildInputs = [ matplotlib nibabel numpy scipy sympy ];
-+
-+  checkPhase = ''    # wants to be run in a different directory
-+    mkdir nosetests
-+    cd nosetests
-+    ${python.interpreter} -c "import nipy; nipy.test()"
-+    rm -rf .
-+  '';
-+
-+  # failing test:
-+  # nipy.algorithms.statistics.models.tests.test_olsR.test_results(11.593139639404727, 11.593140144880794, 6)  # disagrees by 1 at 6th decimal place
-+  # erroring tests:
-+  # nipy.modalities.fmri.fmristat.tests.test_FIAC.test_altprotocol
-+  # nipy.modalities.fmri.fmristat.tests.test_FIAC.test_agreement
-+  # nipy.tests.test_scripts.test_nipy_4d_realign   # because `nipy_4d_realign` script isn't found at test time; works from nix-shell, so could be patched
-+  # nipy.tests.test_scripts.test_nipy_3_4d         # ditto re.: `nipy_3_4d` script
-+  doCheck = false;
++  buildInputs = [ pbr ];
++  propagatedBuildInputs = [ pythonix ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://nipy.org/nipy/;
-+    description = "Software for structural and functional neuroimaging analysis";
-+    license = licenses.bsd3;
++    description = "Allows to `from nixpkgs import` stuff in interactive Python sessions";
++    homepage = http://github.com/t184256/nixpkgs-python-importer;
++    license = licenses.mit;
++    maintainers = with maintainers; [ t184256 ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bda244f33403..1c5156eab689 100644
+index 1c5156eab689..849488a08847 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2967,48 +2967,7 @@ in {
+@@ -2973,23 +2973,7 @@ in {
+     inherit (pkgs) which;
+   };
  
-   nimfa = callPackage ../development/python-modules/nimfa {};
- 
--  nipy = buildPythonPackage rec {
--    version = "0.4.0";
--    name = "nipy-${version}";
--
--    disabled = pythonOlder "2.6";
--
--    checkPhase = ''    # wants to be run in a different directory
--      mkdir nosetests
--      cd nosetests
--      ${python.interpreter} -c "import nipy; nipy.test()"
--      rm -rf .
--    '';
--    # failing test:
--    # nipy.algorithms.statistics.models.tests.test_olsR.test_results(11.593139639404727, 11.593140144880794, 6)  # disagrees by 1 at 6th decimal place
--    # erroring tests:
--    # nipy.modalities.fmri.fmristat.tests.test_FIAC.test_altprotocol
--    # nipy.modalities.fmri.fmristat.tests.test_FIAC.test_agreement
--    # nipy.tests.test_scripts.test_nipy_4d_realign   # because `nipy_4d_realign` script isn't found at test time; works from nix-shell, so could be patched
--    # nipy.tests.test_scripts.test_nipy_3_4d         # ditto re.: `nipy_3_4d` script
--    doCheck = false;
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/n/nipy/${name}.tar.gz";
--      sha256 = "1hnbn2i4fjxflaaz082s2c57hfp59jfra1zayz1iras5p2dy21nr";
+-  nixpkgs = buildPythonPackage rec {
+-    disabled = ! pythonAtLeast "3.5";
+-    pname = "nixpkgs";
+-    version = "0.2.2";
+-    src = fetchPypi {
+-      inherit pname version;
+-      sha256 = "0gsrd99kkv99jsrh3hckz7ns1zwndi9vvh4465v4gnpz723dd6fj";
 -    };
--
--    buildInputs = stdenv.lib.optional doCheck [ self.nose ];
--
--    propagatedBuildInputs = with self; [
--      matplotlib
--      nibabel
--      numpy
--      scipy
--      sympy
--    ];
--
+-    buildInputs = with self; [ pbr ];
+-    propagatedBuildInputs = with self; [ pythonix ];
 -    meta = {
--      homepage = http://nipy.org/nipy/;
--      description = "Software for structural and functional neuroimaging analysis";
--      license = licenses.bsd3;
+-      description = "Allows to `from nixpkgs import` stuff in interactive Python sessions";
+-      homepage = http://github.com/t184256/nixpkgs-python-importer;
+-      license = licenses.mit;
+-      maintainers = with maintainers; [ t184256 ];
 -    };
 -  };
-+  nipy = callPackage ../development/python-modules/nipy { };
++  nixpkgs = callPackage ../development/python-modules/nixpkgs { };
  
-   nipype = callPackage ../development/python-modules/nipype {
-     inherit (pkgs) which;
+   nodeenv = callPackage ../development/python-modules/nodeenv { };
+ 
