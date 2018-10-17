@@ -1,31 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfs-utils: add python3 to buildInputs
-Date: Wed, 17 Oct 2018 14:24:09 +0000
-Message-ID: <48611.c430649262@nixpkgs.nixlore.dev>
-In-Reply-To: <48611@nixpkgs.nixlore.dev>
-References: <48611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bundler: 1.16.3 -> 1.16.6
+Date: Wed, 17 Oct 2018 14:29:46 +0000
+Message-ID: <48629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48611#issuecomment-430649262
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48629
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48611&attempt_id=3d1b1cd7-8cf5-406c-bb0f-7db8dd6b460c)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Attempted: tests.nfs3
+---
 
-Partial log (click to expand)
-```
-syncing
-client2: running command: sync
-client2: exit status 0
-test script finished in 1017.86s
-cleaning up
-killing server (pid 702)
-killing client2 (pid 630)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/91n5byx91xph1i1jszqxngbq6hrkvxi4-vm-test-run-nfs
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48629
+base-commit: c1a0e28ee25318aeaf5594f1f2e2be97c5f3184b
