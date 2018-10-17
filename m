@@ -1,27 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Openafs security updates
-Date: Wed, 17 Oct 2018 10:24:51 +0000
-Message-ID: <48571.rc225866752@nixpkgs.nixlore.dev>
-In-Reply-To: <48571.patch.d37bb7302fad@nixpkgs.nixlore.dev>
-References: <48571@nixpkgs.nixlore.dev> <48571.patch.d37bb7302fad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] group the release info
+Date: Wed, 17 Oct 2018 10:30:02 +0000
+Message-ID: <48588.rc225868319@nixpkgs.nixlore.dev>
+In-Reply-To: <48588.rc225830029@nixpkgs.nixlore.dev>
+References: <48588@nixpkgs.nixlore.dev> <48588.rc225830029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48571#discussion_r225866752
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48588#discussion_r225868319
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/openafs/1.8/cross-build.patch b/pkgs/servers/openafs/1.8/cross-build.patch
-> @@ -0,0 +1,223 @@
+> diff --git a/lib/trivial.nix b/lib/trivial.nix
+> @@ -92,11 +92,16 @@ rec {
 > [...]
-> + AC_PROG_LIBTOOL
-> ++AX_PROG_CC_FOR_BUILD
-> + 
-> + AC_PATH_PROGS([PATH_CPP], [cpp], [${CC-cc} -E], [$PATH:/lib:/usr/ccs/lib])
-> + AC_SUBST([PATH_CPP])
-> +diff -Nur --unidirectional-new-file openafs-1.8.2/src/cf/ax_prog_cc_for_build.m4 openafs-1.8.2.new/src/cf/ax_prog_cc_for_build.m4
-> +--- openafs-1.8.2/src/cf/ax_prog_cc_for_build.m4	1970-01-01 01:00:00.000000000 +0100
-> ++++ openafs-1.8.2.new/src/cf/ax_prog_cc_for_build.m4	2018-10-16 16:20:40.278641658 +0200
+>    version = release + versionSuffix;
+>  
+>    # The current nixpkgs version number as string.
+> -  release = lib.strings.fileContents ../.version;
+> +  release = release-info.release;
+> +
+> +  # The current nixpkgs version code name.
+> +  codeName = release-info.codename;
 
-Where is this coming from?
+In terms of data locality, the release and code name get updated at the same time so it's best to keep them together.
+
+In terms of discoverability, `lib/trivial.nix` is a misc util library. I don't have a strong opinion where the information should be except that `lib/trivial.nix` doesn't seem like the right place. I can see myself running `cat release-info.nix` on a channel or checkout to quickly figure out where I stand.
+
+In terms of parse-ability, Nix is not too hard to parse. JSON would be even easier but doesn't allow comments.
