@@ -1,80 +1,78 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] pythonPackages.mpv: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:01:07 +0000
-Message-ID: <48633.patch.962c8aebd3dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] pythonPackages.msrplib: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:01:08 +0000
+Message-ID: <48633.patch.d067269872b7@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/962c8aebd3dca5b8baf086ea73893a7541c8c0e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/d067269872b70765802f51d4fd9f0bcdaf8f5850
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mpv/default.nix            | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +------------
- 2 files changed, 26 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/mpv/default.nix
+ .../python-modules/msrplib/default.nix        | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 14 +---------
+ 2 files changed, 28 insertions(+), 13 deletions(-)
+ create mode 100644 pkgs/development/python-modules/msrplib/default.nix
 
-diff --git a/pkgs/development/python-modules/mpv/default.nix b/pkgs/development/python-modules/mpv/default.nix
+diff --git a/pkgs/development/python-modules/msrplib/default.nix b/pkgs/development/python-modules/msrplib/default.nix
 new file mode 100644
-index 000000000000..cd9ca9451b8b
+index 000000000000..32a759a6a49e
 --- /dev/null
-+++ b/pkgs/development/python-modules/mpv/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/msrplib/default.nix
+@@ -0,0 +1,27 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
-+, pkgs
++, fetchdarcs
++, eventlib
++, application
++, gnutls
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "mpv";
-+  version = "0.1";
++  pname = "python-msrplib";
++  version = "0.19";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0b9kd70mshdr713f3l1lbnz1q0vlg2y76h5d8liy1bzqm7hjcgfw";
++  src = fetchdarcs {
++    url = "http://devel.ag-projects.com/repositories/${pname}";
++    rev = "release-${version}";
++    sha256 = "0jqvvssbwzq7bwqn3wrjfnpj8zb558mynn2visnlrcma6b57yhwd";
 +  };
 +
-+  buildInputs = [ pkgs.mpv ];
-+  patchPhase = "substituteInPlace mpv.py --replace libmpv.so ${pkgs.mpv}/lib/libmpv.so";
++  propagatedBuildInputs = [ eventlib application gnutls ];
 +
 +  meta = with stdenv.lib; {
-+    description = "A python interface to the mpv media player";
-+    homepage = "https://github.com/jaseg/python-mpv";
-+    license = licenses.agpl3;
++    homepage = https://github.com/AGProjects/python-msrplib;
++    description = "Client library for MSRP protocol and its relay extension (RFC 4975 and RFC4976)";
++    license = licenses.lgpl3;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0fb41fd5aea7..517f58e2e9bd 100644
+index 517f58e2e9bd..01d3f9ae02ac 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2828,23 +2828,7 @@ in {
+@@ -2843,19 +2843,7 @@ in {
+     '';
+   };
  
-   mpd2 = callPackage ../development/python-modules/mpd2 { };
- 
--  mpv = buildPythonPackage rec {
--    name = "mpv-0.1";
+-  msrplib = buildPythonPackage rec {
+-    pname = "python-msrplib";
+-    name = "${pname}-${version}";
+-    version = "0.19";
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/m/mpv/${name}.tar.gz";
--      sha256 = "0b9kd70mshdr713f3l1lbnz1q0vlg2y76h5d8liy1bzqm7hjcgfw";
--    };
--    buildInputs = [ pkgs.mpv ];
--    patchPhase = "substituteInPlace mpv.py --replace libmpv.so ${pkgs.mpv}/lib/libmpv.so";
--
--    meta = with pkgs.stdenv.lib; {
--      description = "A python interface to the mpv media player";
--      homepage = "https://github.com/jaseg/python-mpv";
--      license = licenses.agpl3;
+-    src = pkgs.fetchdarcs {
+-      url = "http://devel.ag-projects.com/repositories/${pname}";
+-      rev = "release-${version}";
+-      sha256 = "0jqvvssbwzq7bwqn3wrjfnpj8zb558mynn2visnlrcma6b57yhwd";
 -    };
 -
+-    propagatedBuildInputs = with self; [ eventlib application gnutls ];
 -  };
-+  mpv = callPackage ../development/python-modules/mpv { };
++  msrplib = callPackage ../development/python-modules/msrplib { };
  
-   mrbob = callPackage ../development/python-modules/mrbob {};
+   multipledispatch = callPackage ../development/python-modules/multipledispatch { };
  
