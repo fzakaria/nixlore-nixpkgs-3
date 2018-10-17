@@ -1,31 +1,34 @@
-From: "Colin Rice" <colin@daedrum.net>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kernel: Turn on TCP_CONG_ADVANCED which allows TCP BBR to be a module.
-Date: Wed, 17 Oct 2018 04:16:06 +0000
-Message-ID: <48604.patch.f032510226e1@nixpkgs.nixlore.dev>
-In-Reply-To: <48604@nixpkgs.nixlore.dev>
-References: <48604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Yosys updates
+Date: Wed, 17 Oct 2018 04:16:17 +0000
+Message-ID: <48605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48604/commits/f032510226e18e0ed19ab8dfb42da0b9e3343cb3
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48605
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like TCP_CONG_ADVANCED gates the TCP BBR module.
----
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 27a615d7bb96..09897e7667e2 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -116,6 +116,7 @@ let
-       CLS_U32_MARK       = yes;
-       BPF_JIT            = when (stdenv.hostPlatform.system == "x86_64-linux") yes;
-       WAN                = yes;
-+      TCP_CONG_ADVANCED  = yes;
-       # Required by systemd per-cgroup firewalling
-       CGROUP_BPF                  = option yes;
-       CGROUP_NET_PRIO             = yes; # Required by systemd
+New yosys release and update nextpnr.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48605
+base-commit: 4a5c5b7c3141ba7e0d04a9c0e1a581ad548910bc
