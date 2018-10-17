@@ -1,84 +1,82 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] pythonPackages.musicbrainzngs: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:01:10 +0000
-Message-ID: <48633.patch.28d3954718bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] pythonPackages.mutag: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:01:11 +0000
+Message-ID: <48633.patch.ca6fdfedbac6@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/28d3954718bda630b0292450c24310c607581bbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/ca6fdfedbac6556631e11ed94d1ebf8fdd34a396
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/musicbrainzngs/default.nix | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +-------------
- 2 files changed, 28 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/musicbrainzngs/default.nix
+ .../python-modules/mutag/default.nix          | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +------------
+ 2 files changed, 28 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/mutag/default.nix
 
-diff --git a/pkgs/development/python-modules/musicbrainzngs/default.nix b/pkgs/development/python-modules/musicbrainzngs/default.nix
+diff --git a/pkgs/development/python-modules/mutag/default.nix b/pkgs/development/python-modules/mutag/default.nix
 new file mode 100644
-index 000000000000..fd8cd516a922
+index 000000000000..3fbb36a37188
 --- /dev/null
-+++ b/pkgs/development/python-modules/musicbrainzngs/default.nix
++++ b/pkgs/development/python-modules/mutag/default.nix
 @@ -0,0 +1,27 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
-+, pkgs
++, fetchgit
++, isPy3k
++, pyparsing
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "musicbrainzngs";
-+  version = "0.5";
++  name = "mutag-0.0.2-2ffa0258ca";
++  disabled = ! isPy3k;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "281388ab750d2996e9feca4580fd4215d616a698e02cd6719cb9b8562945c489";
++  src = fetchgit {
++    url = "https://github.com/aroig/mutag.git";
++    sha256 = "0axdnwdypfd74a9dnw0g25m16xx1yygyl828xy0kpj8gyqdc6gb1";
++    rev = "2ffa0258cadaf79313241f43bf2c1caaf197d9c2";
 +  };
 +
-+  buildInputs = [ pkgs.glibcLocales ];
-+
-+  LC_ALL="en_US.UTF-8";
++  propagatedBuildInputs = [ pyparsing ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://alastair/python-musicbrainz-ngs;
-+    description = "Python bindings for musicbrainz NGS webservice";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ domenkozar ];
++    homepage = https://github.com/aroig/mutag;
++    description = "A script to change email tags in a mu indexed maildir";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3415fb0ae48c..fd5df526ab68 100644
+index fd5df526ab68..69415a808cfd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2851,25 +2851,7 @@ in {
+@@ -2853,23 +2853,7 @@ in {
  
-   munkres = callPackage ../development/python-modules/munkres { };
+   musicbrainzngs = callPackage ../development/python-modules/musicbrainzngs { };
  
--  musicbrainzngs = buildPythonPackage rec {
--    name = "musicbrainzngs-0.5";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/m/musicbrainzngs/${name}.tar.gz";
--      sha256 = "281388ab750d2996e9feca4580fd4215d616a698e02cd6719cb9b8562945c489";
+-  mutag = buildPythonPackage rec {
+-    disabled = ! isPy3k;
+-    name = "mutag-0.0.2-2ffa0258ca";
+-    src = pkgs.fetchgit {
+-      url = "https://github.com/aroig/mutag.git";
+-      sha256 = "0axdnwdypfd74a9dnw0g25m16xx1yygyl828xy0kpj8gyqdc6gb1";
+-      rev = "2ffa0258cadaf79313241f43bf2c1caaf197d9c2";
 -    };
 -
--    buildInputs = [ pkgs.glibcLocales ];
--
--    LC_ALL="en_US.UTF-8";
+-    propagatedBuildInputs = with self; [ pyparsing ];
 -
 -    meta = {
--      homepage = http://alastair/python-musicbrainz-ngs;
--      description = "Python bindings for musicbrainz NGS webservice";
--      license = licenses.bsd2;
--      maintainers = with maintainers; [ domenkozar ];
+-      homepage = https://github.com/aroig/mutag;
+-      license = licenses.gpl3;
+-      maintainers = with maintainers; [ ];
 -    };
 -  };
-+  musicbrainzngs = callPackage ../development/python-modules/musicbrainzngs { };
++  mutag = callPackage ../development/python-modules/mutag { };
  
-   mutag = buildPythonPackage rec {
-     disabled = ! isPy3k;
+   mutagen = callPackage ../development/python-modules/mutagen { };
+ 
