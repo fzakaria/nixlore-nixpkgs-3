@@ -1,15 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Poezio bump
-Date: Wed, 17 Oct 2018 07:59:25 +0000
-Message-ID: <48545.c430529038@nixpkgs.nixlore.dev>
+Date: Wed, 17 Oct 2018 08:02:23 +0000
+Message-ID: <48545.c430529862@nixpkgs.nixlore.dev>
 In-Reply-To: <48545@nixpkgs.nixlore.dev>
 References: <48545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48545#issuecomment-430529038
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48545#issuecomment-430529862
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not about rebuilds, but to prevent merge conflicts.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48545&attempt_id=2336716f-c9ee-41b7-a21a-eb60ac7af7d9)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: poezio
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
