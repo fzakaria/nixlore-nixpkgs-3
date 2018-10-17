@@ -1,34 +1,39 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Yosys updates
-Date: Wed, 17 Oct 2018 04:16:17 +0000
-Message-ID: <48605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nextpnr: 2018.08.09 -> 2018.10.17
+Date: Wed, 17 Oct 2018 04:16:18 +0000
+Message-ID: <48605.patch.8f64cedf17c3@nixpkgs.nixlore.dev>
+In-Reply-To: <48605@nixpkgs.nixlore.dev>
+References: <48605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48605/commits/8f64cedf17c320150dabe92813d5016281fab7ae
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New yosys release and update nextpnr.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/nextpnr/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48605
-base-commit: 4a5c5b7c3141ba7e0d04a9c0e1a581ad548910bc
+diff --git a/pkgs/development/compilers/nextpnr/default.nix b/pkgs/development/compilers/nextpnr/default.nix
+index 5ec3b5f59d88..d6dd0601e624 100644
+--- a/pkgs/development/compilers/nextpnr/default.nix
++++ b/pkgs/development/compilers/nextpnr/default.nix
+@@ -7,13 +7,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "nextpnr-${version}";
+-  version = "2018.08.09";
++  version = "2018.10.17";
+ 
+   src = fetchFromGitHub {
+     owner  = "yosyshq";
+     repo   = "nextpnr";
+-    rev    = "2e02f2d6166c75b1fcec73d268e97e407071a372";
+-    sha256 = "1f98mkailn75gz5fvhjhnyr0gwa0r8mm3f2sbvgl0yvys8qi08wr";
++    rev    = "529a595157a2eef24f8529b0de0c504a40ed503b";
++    sha256 = "06yp89rpvb2s4zc1qkbcp76kqwkk9s8j2ckblqw547dy5ah2cl7h";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
