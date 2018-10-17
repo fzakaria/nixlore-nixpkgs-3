@@ -1,87 +1,124 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] pythonPackages.hkdf: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:00:44 +0000
-Message-ID: <48633.patch.98a5c993cbd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] pythonPackages.httpretty: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:00:45 +0000
+Message-ID: <48633.patch.91a39664ae55@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/98a5c993cbd3a61bd09db1f5bf92a8148c72650f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/91a39664ae553b6e7ded78d742f6e1ac716519a3
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/hkdf/default.nix           | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +--------------
- 2 files changed, 29 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/hkdf/default.nix
+ .../python-modules/httpretty/default.nix      | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 37 +-------------
+ 2 files changed, 51 insertions(+), 36 deletions(-)
+ create mode 100644 pkgs/development/python-modules/httpretty/default.nix
 
-diff --git a/pkgs/development/python-modules/hkdf/default.nix b/pkgs/development/python-modules/hkdf/default.nix
+diff --git a/pkgs/development/python-modules/httpretty/default.nix b/pkgs/development/python-modules/httpretty/default.nix
 new file mode 100644
-index 000000000000..3a159e6d3493
+index 000000000000..1f135255bc04
 --- /dev/null
-+++ b/pkgs/development/python-modules/hkdf/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/httpretty/default.nix
+@@ -0,0 +1,50 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, tornado
++, requests
++, httplib2
++, sure
 +, nose
++, coverage
++, certifi
++, urllib3
++, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "hkdf";
-+  version = "0.0.3";
++  pname = "httpretty";
++  version = "0.8.10";
++  doCheck = false;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1jhxk5vhxmxxjp3zj526ry521v9inzzl8jqaaf0ma65w6k332ak2";
++    sha256 = "1nmdk6d89z14x3wg4yxywlxjdip16zc8bqnfb471z1365mr74jj7";
 +  };
 +
-+  buildInputs = [ nose ];
++  buildInputs = [ tornado requests httplib2 sure nose coverage certifi ];
++  propagatedBuildInputs = [ urllib3 ];
 +
-+  checkPhase = ''
-+    nosetests
++  postPatch = ''
++    sed -i -e 's/==.*$//' *requirements.txt
++    # XXX: Drop this after version 0.8.4 is released.
++    patch httpretty/core.py <<DIFF
++    ***************
++    *** 566 ****
++    !                 'content-length': len(self.body)
++    --- 566 ----
++    !                 'content-length': str(len(self.body))
++    DIFF
++
++    # Explicit encoding flag is required with python3, unless locale is set.
++    ${if !isPy3k then "" else
++      "patch -p0 -i ${./setup.py.patch}"}
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)";
-+    homepage = "https://github.com/casebeer/python-hkdf";
-+    license = licenses.bsd2;
++    homepage = "https://falcao.it/HTTPretty/";
++    description = "HTTP client request mocking tool";
++    license = licenses.mit;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f8281dd18a0b..bec6757f0e67 100644
+index bec6757f0e67..070512a8e7d3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2470,27 +2470,7 @@ in {
+@@ -2472,42 +2472,7 @@ in {
  
-   lsi = callPackage ../development/python-modules/lsi { };
+   hkdf = callPackage ../development/python-modules/hkdf { };
  
--  hkdf = buildPythonPackage rec {
--    name = "hkdf-${version}";
--    version = "0.0.3";
+-  httpretty = buildPythonPackage rec {
+-    name = "httpretty-${version}";
+-    version = "0.8.10";
+-    doCheck = false;
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/h/hkdf/${name}.tar.gz";
--      sha256 = "1jhxk5vhxmxxjp3zj526ry521v9inzzl8jqaaf0ma65w6k332ak2";
+-      url = "mirror://pypi/h/httpretty/${name}.tar.gz";
+-      sha256 = "1nmdk6d89z14x3wg4yxywlxjdip16zc8bqnfb471z1365mr74jj7";
 -    };
 -
--    buildInputs = with self; [ nose ];
+-    buildInputs = with self; [ tornado requests httplib2 sure nose coverage certifi ];
 -
--    checkPhase = ''
--      nosetests
+-    propagatedBuildInputs = with self; [ urllib3 ];
+-
+-    postPatch = ''
+-      sed -i -e 's/==.*$//' *requirements.txt
+-      # XXX: Drop this after version 0.8.4 is released.
+-      patch httpretty/core.py <<DIFF
+-      ***************
+-      *** 566 ****
+-      !                 'content-length': len(self.body)
+-      --- 566 ----
+-      !                 'content-length': str(len(self.body))
+-      DIFF
+-
+-      # Explicit encoding flag is required with python3, unless locale is set.
+-      ${if !self.isPy3k then "" else
+-        "patch -p0 -i ${../development/python-modules/httpretty/setup.py.patch}"}
 -    '';
 -
 -    meta = {
--      description = "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)";
--      homepage = "https://github.com/casebeer/python-hkdf";
--      license = licenses.bsd2;
+-      homepage = "https://falcao.it/HTTPretty/";
+-      description = "HTTP client request mocking tool";
+-      license = licenses.mit;
 -    };
 -  };
-+  hkdf = callPackage ../development/python-modules/hkdf { };
++  httpretty = callPackage ../development/python-modules/httpretty { };
  
-   httpretty = buildPythonPackage rec {
-     name = "httpretty-${version}";
+   icalendar = buildPythonPackage rec {
+     version = "3.9.0";
