@@ -1,31 +1,38 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Konsole scrollbar width
-Date: Wed, 17 Oct 2018 08:20:28 +0000
-Message-ID: <48612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] x11vnc: 0.9.13 -> 0.9.15, adding maintainer
+Date: Wed, 17 Oct 2018 08:23:30 +0000
+Message-ID: <48613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48612
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48613
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+redoing this PR as I broke the last one by accident (#48459).
 
-Try to see the tiny scrollbar on the right. I would like to be able to see a scrollbar which is at least 3.5 times wider. 
+> See my issue/request #48263.
+> tl;dr 0.9.13 is the last release before official development seized from what I can tell. 0.9.15 is a newer community release of x11vnc.
 
-![image](https://user-images.githubusercontent.com/34454443/47072230-edb42900-d1f5-11e8-860c-75933117c0b4.png)
+I'd also adopt this package, as it's currently lacking a maintainer and I'm frequently using this application.
 
-### Steps to reproduce
-I don't recall having changed the defaults, but I use Plasma5 and this is a screenshot of Konsole.
+###### Things done
 
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.74, NixOS, 18.09.git.c06f530 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/48612
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48613
+base-commit: 35c037c2f5c7d67c5c119d69808730b0d84cd7c7
