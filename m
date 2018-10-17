@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uhub: re-enable sqlite plugin / fix aarch64 build
-Date: Wed, 17 Oct 2018 15:54:02 +0000
-Message-ID: <48021.merged.1539791642@nixpkgs.nixlore.dev>
-In-Reply-To: <48021@nixpkgs.nixlore.dev>
-References: <48021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bento4: init at 1.5.1-624
+Date: Wed, 17 Oct 2018 21:11:58 +0000
+Message-ID: <47632.c430791460@nixpkgs.nixlore.dev>
+In-Reply-To: <47632@nixpkgs.nixlore.dev>
+References: <47632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48021
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47632#issuecomment-430791460
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4473d3d56b58b42839d3dab7ec971e6a9f363c4d.
+ `meta.platforms = platforms.linux; meta.broken = stdenv.isAarch64;` should work.
