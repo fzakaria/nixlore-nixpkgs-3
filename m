@@ -1,104 +1,72 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] pythonPackages.fusepy: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:00:20 +0000
-Message-ID: <48633.patch.eb85fb01ed48@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] pythonPackages.gocovr: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:00:21 +0000
+Message-ID: <48633.patch.0bae443ec61f@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/eb85fb01ed487c050d8eef71b8b38dc7ad045c3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/0bae443ec61f632462f596d61768eeaeb8aaf138
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fusepy/default.nix         | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 30 +--------------
- 2 files changed, 38 insertions(+), 29 deletions(-)
- create mode 100644 pkgs/development/python-modules/fusepy/default.nix
+ .../python-modules/gcovr/default.nix          | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 14 +------------
+ 2 files changed, 22 insertions(+), 13 deletions(-)
+ create mode 100644 pkgs/development/python-modules/gcovr/default.nix
 
-diff --git a/pkgs/development/python-modules/fusepy/default.nix b/pkgs/development/python-modules/fusepy/default.nix
+diff --git a/pkgs/development/python-modules/gcovr/default.nix b/pkgs/development/python-modules/gcovr/default.nix
 new file mode 100644
-index 000000000000..74ab0fc01a69
+index 000000000000..4812744bfa85
 --- /dev/null
-+++ b/pkgs/development/python-modules/fusepy/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/gcovr/default.nix
+@@ -0,0 +1,21 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "fusepy";
-+  version = "2.0.4";
++  pname = "gcovr";
++  version = "2.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0v5grm4zyf58hsplwsxfbihddw95lz9w8cy3rpzbyha287swgx8h";
++    sha256 = "2c878e03c2eff2282e64035bec0a30532b2b1173aadf08486401883b79e4dab1";
 +  };
 +
-+  propagatedBuildInputs = [ pkgs.fuse ];
-+
-+  # No tests included
-+  doCheck = false;
-+
-+  patchPhase = ''
-+    substituteInPlace fuse.py --replace \
-+      "find_library('fuse')" "'${pkgs.fuse}/lib/libfuse.so'"
-+  '';
-+
 +  meta = with stdenv.lib; {
-+    description = "Simple ctypes bindings for FUSE";
-+    longDescription = ''
-+      Python module that provides a simple interface to FUSE and MacFUSE.
-+      It's just one file and is implemented using ctypes.
-+    '';
-+    homepage = https://github.com/terencehonles/fusepy;
-+    license = licenses.isc;
-+    platforms = platforms.unix;
++    description = "A Python script for summarizing gcov data";
++    license = licenses.bsd0;
++    homepage = http://gcovr.com/;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 775f7f3dfd9d..98bc670498a4 100644
+index 98bc670498a4..a67aa1c5861f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2337,35 +2337,7 @@ in {
-     };
-   };
+@@ -2352,19 +2352,7 @@ in {
  
--  fusepy = buildPythonPackage rec {
--    name = "fusepy-2.0.4";
+   futures = callPackage ../development/python-modules/futures { };
+ 
+-  gcovr = buildPythonPackage rec {
+-    name = "gcovr-2.4";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/f/fusepy/${name}.tar.gz";
--      sha256 = "0v5grm4zyf58hsplwsxfbihddw95lz9w8cy3rpzbyha287swgx8h";
+-      url = "mirror://pypi/g/gcovr/${name}.tar.gz";
+-      sha256 = "2c878e03c2eff2282e64035bec0a30532b2b1173aadf08486401883b79e4dab1";
 -    };
--
--    propagatedBuildInputs = [ pkgs.fuse ];
--
--    # No tests included
--    doCheck = false;
--
--    patchPhase = ''
--      substituteInPlace fuse.py --replace \
--        "find_library('fuse')" "'${pkgs.fuse}/lib/libfuse.so'"
--    '';
 -
 -    meta = {
--      description = "Simple ctypes bindings for FUSE";
--      longDescription = ''
--        Python module that provides a simple interface to FUSE and MacFUSE.
--        It's just one file and is implemented using ctypes.
--      '';
--      homepage = https://github.com/terencehonles/fusepy;
--      license = licenses.isc;
--      platforms = platforms.unix;
+-      description = "A Python script for summarizing gcov data";
+-      license = "BSD";
 -    };
 -  };
-+  fusepy = callPackage ../development/python-modules/fusepy { };
++  gcovr = callPackage ../development/python-modules/gcovr { };
  
-   future = callPackage ../development/python-modules/future { };
-   future15 = self.future.overridePythonAttrs (old: rec {
+   gdal = toPythonModule (pkgs.gdal.override {
+     pythonPackages = self;
