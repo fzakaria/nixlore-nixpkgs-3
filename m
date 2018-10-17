@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchpatch doesn't notice changes to other arguments
-Date: Wed, 17 Oct 2018 14:39:46 +0000
-Message-ID: <48567.c430655584@nixpkgs.nixlore.dev>
-In-Reply-To: <48567@nixpkgs.nixlore.dev>
-References: <48567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appimage-run: Fix type-1 support, used wrong directory
+Date: Wed, 17 Oct 2018 14:43:17 +0000
+Message-ID: <48559.c430656931@nixpkgs.nixlore.dev>
+In-Reply-To: <48559@nixpkgs.nixlore.dev>
+References: <48559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48567#issuecomment-430655584
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48559#issuecomment-430656931
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with you that it does more than is needed. Maybe it's better to apply the other modifications with a `runCommand` behind the scenes. The downside is then that is becomes even weirder regarding rebuilding. cc the contributors @globin and @Ericson2314
+Some Appimages will not work for users of 18.09. I don't know if that requires a backport, though it probably wouldn't hurt
