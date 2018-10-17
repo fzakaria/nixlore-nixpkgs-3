@@ -1,78 +1,63 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] pythonPackages.iptools: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:00:51 +0000
-Message-ID: <48633.patch.0f36243b7bf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] pythonPackages.django_contrib_comments: init at 1.9.0
+Date: Wed, 17 Oct 2018 16:00:52 +0000
+Message-ID: <48633.patch.953807852e32@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/0f36243b7bf1f1286d050c4e0c7032f1f5ab2e6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/953807852e32509e304cace6c6f042e7404594f3
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/iptools/default.nix        | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +------------
- 2 files changed, 25 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/iptools/default.nix
+ .../django_contrib_comments/default.nix       | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django_contrib_comments/default.nix
 
-diff --git a/pkgs/development/python-modules/iptools/default.nix b/pkgs/development/python-modules/iptools/default.nix
+diff --git a/pkgs/development/python-modules/django_contrib_comments/default.nix b/pkgs/development/python-modules/django_contrib_comments/default.nix
 new file mode 100644
-index 000000000000..e5c5d298b431
+index 000000000000..f850350ee168
 --- /dev/null
-+++ b/pkgs/development/python-modules/iptools/default.nix
++++ b/pkgs/development/python-modules/django_contrib_comments/default.nix
 @@ -0,0 +1,24 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, nose
++, django
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.6.1";
-+  pname = "iptools";
++  pname = "django-contrib-comments";
++  version = "1.9.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0f03875a5bed740ba4bf44decb6a78679cca914a1ee8a6cc468114485c4d98e3";
++    sha256 = "689f3f80ff7ea8ab9f712ae5fe17ffa2ee8babbf8d75229ee8acc7bad461dfef";
 +  };
 +
-+  buildInputs = [ nose ];
++  propagatedBuildInputs = [ django ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Utilities for manipulating IP addresses including a class that can be used to include CIDR network blocks in Django's INTERNAL_IPS setting";
-+    homepage = https://pypi.python.org/pypi/iptools;
++    homepage = https://github.com/django/django-contrib-comments;
++    description = "The code formerly known as django.contrib.comments";
 +    license = licenses.bsd0;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1c0ee4cb8772..979caf6a21ae 100644
+index 979caf6a21ae..022334913473 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2490,22 +2490,7 @@ in {
+@@ -2031,6 +2031,8 @@ in {
  
-   interruptingcow = callPackage ../development/python-modules/interruptingcow {};
+   django_compat = callPackage ../development/python-modules/django-compat { };
  
--  iptools = buildPythonPackage rec {
--    version = "0.6.1";
--    name = "iptools-${version}";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/i/iptools/iptools-${version}.tar.gz";
--      sha256 = "0f03875a5bed740ba4bf44decb6a78679cca914a1ee8a6cc468114485c4d98e3";
--    };
--
--    buildInputs = with self; [ nose ];
--
--    meta = {
--      description = "Utilities for manipulating IP addresses including a class that can be used to include CIDR network blocks in Django's INTERNAL_IPS setting";
--      homepage = https://pypi.python.org/pypi/iptools;
--    };
--  };
-+  iptools = callPackage ../development/python-modules/iptools { };
++  django_contrib_comments = callPackage ../development/python-modules/django_contrib_comments { };
++
+   django_environ = callPackage ../development/python-modules/django_environ { };
  
-   ipy = callPackage ../development/python-modules/IPy { };
- 
+   django_evolution = callPackage ../development/python-modules/django_evolution { };
