@@ -1,34 +1,41 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kvmgt module: add restart on failure
-Date: Wed, 17 Oct 2018 19:28:02 +0000
-Message-ID: <48640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kvmgt module: add service restart on failure
+Date: Wed, 17 Oct 2018 19:28:03 +0000
+Message-ID: <48640.patch.a6603fd8a8a0@nixpkgs.nixlore.dev>
+In-Reply-To: <48640@nixpkgs.nixlore.dev>
+References: <48640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48640/commits/a6603fd8a8a058e957fd5cc17302f3efb6c9b839
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-In some cases `/sys/bus/pci/devices/0000:00:02.0/mdev_supported_types` is not yet populated when this service starts, so add 5sec pause and restart policy.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/kvmgt.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48640
-base-commit: ad250c18f7b84b1dd08c471d7424f79cfaf5dea0
+diff --git a/nixos/modules/virtualisation/kvmgt.nix b/nixos/modules/virtualisation/kvmgt.nix
+index fc0bedb68bd0..132815a0ad63 100644
+--- a/nixos/modules/virtualisation/kvmgt.nix
++++ b/nixos/modules/virtualisation/kvmgt.nix
+@@ -50,11 +50,17 @@ in {
+       nameValuePair "kvmgt-${name}" {
+         description = "KVMGT VGPU ${name}";
+         serviceConfig = {
+-          Type = "oneshot";
++          Type = "forking";
+           RemainAfterExit = true;
++          Restart = "on-failure";
++          RestartSec = 5;
+           ExecStart = "${pkgs.runtimeShell} -c 'echo ${value.uuid} > /sys/bus/pci/devices/${cfg.device}/mdev_supported_types/${name}/create'";
+           ExecStop = "${pkgs.runtimeShell} -c 'echo 1 > /sys/bus/pci/devices/${cfg.device}/${value.uuid}/remove'";
+         };
++        unitConfig = {
++          StartLimitBurst = 5;
++          StartLimitIntervalSec = 30;
++        };
+         wantedBy = [ "multi-user.target" ];
+       }
+     ) cfg.vgpus;
