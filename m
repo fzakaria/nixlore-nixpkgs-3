@@ -1,83 +1,93 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] pythonPackages.monotonic: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:01:20 +0000
-Message-ID: <48633.patch.cc4dce2cc837@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] pythonPackages.MySQL_python: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:01:21 +0000
+Message-ID: <48633.patch.2a9db9f1adb4@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/cc4dce2cc837d61c49d275ed1cd6f59fc719b5f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/2a9db9f1adb4e0359882f8e4684cb5cf5d80aef0
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/monotonic/default.nix      | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +-----------
- 2 files changed, 29 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/monotonic/default.nix
+ .../python-modules/mysql_python/default.nix   | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 24 +-------------
+ 2 files changed, 33 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/mysql_python/default.nix
 
-diff --git a/pkgs/development/python-modules/monotonic/default.nix b/pkgs/development/python-modules/monotonic/default.nix
+diff --git a/pkgs/development/python-modules/mysql_python/default.nix b/pkgs/development/python-modules/mysql_python/default.nix
 new file mode 100644
-index 000000000000..b736301e5efb
+index 000000000000..a38f7e02e1cd
 --- /dev/null
-+++ b/pkgs/development/python-modules/monotonic/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/mysql_python/default.nix
+@@ -0,0 +1,32 @@
 +{ stdenv
 +, buildPythonPackage
++, isPy3k
 +, fetchPypi
++, nose
++, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "monotonic";
-+  version = "1.3";
++  pname = "MySQL-python";
++  version = "1.2.5";
++  disabled = isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "06vw7jwq96106plhlc5vz1v1xvjismdgw9wjyzvzf0ylglnrwiib";
++    extension = "zip";
++    sha256 = "0x0c2jg0bb3pp84njaqiic050qkyd7ymwhfvhipnimg58yv40441";
 +  };
 +
-+  __propagatedImpureHostDeps = stdenv.lib.optional stdenv.isDarwin "/usr/lib/libc.dylib";
++  buildInputs = [ nose ];
++  propagatedBuildInputs = [ pkgs.mysql.connector-c ];
 +
-+  patchPhase = stdenv.lib.optionalString stdenv.isLinux ''
-+    substituteInPlace monotonic.py --replace \
-+      "ctypes.util.find_library('c')" "'${stdenv.glibc.out}/lib/libc.so.6'"
-+  '';
++  # plenty of failing tests
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "An implementation of time.monotonic() for Python 2 & < 3.3";
-+    homepage = https://github.com/atdt/monotonic;
-+    license = licenses.asl20;
++    description = "MySQL database binding for Python";
++    homepage = https://sourceforge.net/projects/mysql-python;
++    license = licenses.gpl3;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0540d07f035e..2a0fcce1f9c8 100644
+index 2a0fcce1f9c8..e16a15b0b910 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2891,23 +2891,7 @@ in {
+@@ -2893,29 +2893,7 @@ in {
  
-   monosat = disabledIf (!isPy3k) (pkgs.monosat.python { inherit buildPythonPackage; inherit (self) cython; });
+   monotonic = callPackage ../development/python-modules/monotonic { };
  
--  monotonic = buildPythonPackage rec {
--    pname = "monotonic";
--    version = "1.3";
--    name = "${pname}-${version}";
+-  MySQL_python = buildPythonPackage rec {
+-    name = "MySQL-python-1.2.5";
 -
--    __propagatedImpureHostDeps = stdenv.lib.optional stdenv.isDarwin "/usr/lib/libc.dylib";
+-    disabled = isPy3k;
 -
--    src = fetchPypi {
--      inherit pname version;
--      sha256 = "06vw7jwq96106plhlc5vz1v1xvjismdgw9wjyzvzf0ylglnrwiib";
+-    # plenty of failing tests
+-    doCheck = false;
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/M/MySQL-python/${name}.zip";
+-      sha256 = "0x0c2jg0bb3pp84njaqiic050qkyd7ymwhfvhipnimg58yv40441";
 -    };
 -
--    patchPhase = optionalString stdenv.isLinux ''
--      substituteInPlace monotonic.py --replace \
--        "ctypes.util.find_library('c')" "'${stdenv.glibc.out}/lib/libc.so.6'"
--    '';
+-    buildInputs = with self; [ nose ];
+-
+-    propagatedBuildInputs = with self; [ pkgs.mysql.connector-c ];
+-
+-    meta = {
+-      description = "MySQL database binding for Python";
+-
+-      homepage = https://sourceforge.net/projects/mysql-python;
+-    };
 -  };
-+  monotonic = callPackage ../development/python-modules/monotonic { };
++  MySQL_python = callPackage ../development/python-modules/mysql_python { };
  
-   MySQL_python = buildPythonPackage rec {
-     name = "MySQL-python-1.2.5";
+   mysql-connector = callPackage ../development/python-modules/mysql-connector { };
+ 
