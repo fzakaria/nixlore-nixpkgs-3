@@ -1,99 +1,79 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] pythonPackages.geventhttpclient: refactor move to pyhton-modules
-Date: Wed, 17 Oct 2018 16:00:24 +0000
-Message-ID: <48633.patch.e4aab2ead448@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] pythonPackages.gevent-socketio: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:00:25 +0000
+Message-ID: <48633.patch.1ee0d3659417@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/e4aab2ead448b938b4cae4dce657693009ad5207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/1ee0d3659417da95e5a26f031e1c620e017ad3dd
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../geventhttpclient/default.nix              | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 26 +-------------
- 2 files changed, 37 insertions(+), 25 deletions(-)
- create mode 100644 pkgs/development/python-modules/geventhttpclient/default.nix
+ .../gevent-socketio/default.nix               | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 13 +--------
+ 2 files changed, 30 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/development/python-modules/gevent-socketio/default.nix
 
-diff --git a/pkgs/development/python-modules/geventhttpclient/default.nix b/pkgs/development/python-modules/geventhttpclient/default.nix
+diff --git a/pkgs/development/python-modules/gevent-socketio/default.nix b/pkgs/development/python-modules/gevent-socketio/default.nix
 new file mode 100644
-index 000000000000..6a78d60544db
+index 000000000000..e95519a346c5
 --- /dev/null
-+++ b/pkgs/development/python-modules/geventhttpclient/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/gevent-socketio/default.nix
+@@ -0,0 +1,29 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, versiontools
++, gevent-websocket
++, mock
 +, pytest
 +, gevent
-+, certifi
-+, six
-+, backports_ssl_match_hostname
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "geventhttpclient";
-+  version = "1.3.1";
++  pname = "gevent-socketio";
++  version = "0.3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "bd87af8854f5fb05738916c8973671f7035568aec69b7c842887d6faf9c0a01d";
++    sha256 = "1zra86hg2l1jcpl9nsnqagy3nl3akws8bvrbpgdxk15x7ywllfak";
 +  };
 +
-+  buildInputs = [ pytest ];
-+  propagatedBuildInputs = [ gevent certifi six backports_ssl_match_hostname ];
-+
-+  # Several tests fail that require network
-+  doCheck = false;
-+  checkPhase = ''
-+    py.test $out
-+  '';
++  buildInputs = [ versiontools gevent-websocket mock pytest ];
++  propagatedBuildInputs = [ gevent ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/gwik/geventhttpclient;
-+    description = "HTTP client library for gevent";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ koral ];
++    homepage = https://github.com/abourget/gevent-socketio;
++    description = "SocketIO server based on the Gevent pywsgi server, a Python network library";
++    license = licenses.bsd0;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 462b725cb3be..9e1572115a5d 100644
+index 9e1572115a5d..d772e0a334f3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2364,31 +2364,7 @@ in {
+@@ -2366,18 +2366,7 @@ in {
  
-   gevent = callPackage ../development/python-modules/gevent { };
+   geventhttpclient = callPackage ../development/python-modules/geventhttpclient { };
  
--  geventhttpclient = buildPythonPackage rec {
--    name = "geventhttpclient-${version}";
--    version = "1.3.1";
+-  gevent-socketio = buildPythonPackage rec {
+-    name = "gevent-socketio-0.3.6";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/g/geventhttpclient/${name}.tar.gz";
--      sha256 = "bd87af8854f5fb05738916c8973671f7035568aec69b7c842887d6faf9c0a01d";
+-      url = "mirror://pypi/g/gevent-socketio/${name}.tar.gz";
+-      sha256 = "1zra86hg2l1jcpl9nsnqagy3nl3akws8bvrbpgdxk15x7ywllfak";
 -    };
 -
--    buildInputs = with self; [ pytest ];
--    propagatedBuildInputs = with self; [ gevent certifi six backports_ssl_match_hostname ];
+-    buildInputs = with self; [ versiontools gevent-websocket mock pytest ];
+-    propagatedBuildInputs = with self; [ gevent ];
 -
--    # Several tests fail that require network
--    doCheck = false;
--    checkPhase = ''
--      py.test $out
--    '';
--
--    meta = {
--      homepage = https://github.com/gwik/geventhttpclient;
--      description = "HTTP client library for gevent";
--      license = licenses.mit;
--      maintainers = with maintainers; [ koral ];
--    };
 -  };
-+  geventhttpclient = callPackage ../development/python-modules/geventhttpclient { };
++  gevent-socketio = callPackage ../development/python-modules/gevent-socketio { };
  
-   gevent-socketio = buildPythonPackage rec {
-     name = "gevent-socketio-0.3.6";
+   geopandas = callPackage ../development/python-modules/geopandas { };
+ 
