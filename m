@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update bcachefs
-Date: Wed, 17 Oct 2018 01:58:12 +0000
-Message-ID: <48598.c430462122@nixpkgs.nixlore.dev>
-In-Reply-To: <48598@nixpkgs.nixlore.dev>
-References: <48598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] theme-obsidian2: 2.6 -> 2.7
+Date: Wed, 17 Oct 2018 02:38:52 +0000
+Message-ID: <48601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48598#issuecomment-430462122
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48601
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48598&attempt_id=4c715ce1-316e-4617-acaf-21782d25f2e9)
+###### Motivation for this change
 
-Attempted: linux_testing_bcachefs, bcachefs-tools
+- Update to version [2.7](https://github.com/madmaxms/theme-obsidian-2/releases)
 
-Partial log (click to expand)
-```
-  CC [M]  drivers/gpu/drm/drm_plane_helper.o
-  CC [M]  drivers/gpu/drm/drm_dp_mst_topology.o
-  CC [M]  drivers/gpu/drm/drm_atomic_helper.o
-  CC [M]  drivers/gpu/drm/drm_kms_helper_common.o
-  CC [M]  drivers/gpu/drm/drm_dp_dual_mode_helper.o
-  CC [M]  drivers/gpu/drm/drm_simple_kms_helper.o
-  CC [M]  drivers/gpu/drm/drm_modeset_helper.o
-  CC [M]  drivers/gpu/drm/drm_scdc_helper.o
-building of '/nix/store/iykjy8qdqzx9fjzbfswpjwp620cbfwcv-linux-4.18.2018.10.12.drv' timed out after 1800 seconds
-error: build of '/nix/store/iykjy8qdqzx9fjzbfswpjwp620cbfwcv-linux-4.18.2018.10.12.drv' failed
-```
+Changes:
+- added support for the new nautilus pathbar in GNOME 3.30
+- button details
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48601
+base-commit: 9a3e4186644da4029c47335db4fd1b89e7b88880
