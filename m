@@ -1,15 +1,27 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update Monero for upcoming hard fork
-Date: Wed, 17 Oct 2018 13:39:34 +0000
-Message-ID: <48301.merged.1539783574@nixpkgs.nixlore.dev>
-In-Reply-To: <48301@nixpkgs.nixlore.dev>
-References: <48301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Verify doc examples
+Date: Wed, 17 Oct 2018 13:42:28 +0000
+Message-ID: <48497.rc225933530@nixpkgs.nixlore.dev>
+In-Reply-To: <48497.rc225788009@nixpkgs.nixlore.dev>
+References: <48497@nixpkgs.nixlore.dev> <48497.rc225788009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48301
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48497#discussion_r225933530
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ed287720e0109f0de96472e0a038a0cc081c27b.
+> diff --git a/doc/functions/library/test.py b/doc/functions/library/test.py
+> @@ -0,0 +1,124 @@
+> [...]
+> +
+> +doc_root = os.path.dirname(os.path.realpath(__file__))
+> +all_doc_files = glob.glob("{}/*.xml".format(doc_root))
+> +
+> +all_docs = [ET.parse(filename) for filename in all_doc_files]
+> +all_examples = itertools.chain(*[find_examples(doc) for doc in all_docs])
+> +
+> +if len(args.ids) > 1:
+
+I don't think so, this is >1 not >0
