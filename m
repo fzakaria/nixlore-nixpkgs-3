@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mesa: restructure driver selection to be more architecture-neutral
-Date: Tue, 16 Oct 2018 01:52:23 +0000
-Message-ID: <45474.c430073074@nixpkgs.nixlore.dev>
-In-Reply-To: <45474@nixpkgs.nixlore.dev>
-References: <45474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webassemblyjs tool suite: init at 1.7.8
+Date: Wed, 17 Oct 2018 00:55:29 +0000
+Message-ID: <45225.c430451603@nixpkgs.nixlore.dev>
+In-Reply-To: <45225@nixpkgs.nixlore.dev>
+References: <45225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45474#issuecomment-430073074
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45225#issuecomment-430451603
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still think this is helpful - the old way basically just had static lists for each system. We should think more in capabilities - what driver works and doesn't work with each system.
+@Ekleog Well the hashes were probably obtained from the http URL to begin with
