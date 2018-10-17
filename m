@@ -1,79 +1,78 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] pythonPackages.nosejs: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:01:34 +0000
-Message-ID: <48633.patch.56dc71ad4bd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] pythonPackages.nose-cprof: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:01:35 +0000
+Message-ID: <48633.patch.42adbcdebd74@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/56dc71ad4bd8aad999f28f8c6309a98da12378c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/42adbcdebd74362dc433cd7c144c13e262257fe3
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nosejs/default.nix         | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 14 +---------
- 2 files changed, 29 insertions(+), 13 deletions(-)
- create mode 100644 pkgs/development/python-modules/nosejs/default.nix
+ .../python-modules/nose-cprof/default.nix     | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 16 +-----------
+ 2 files changed, 26 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/nose-cprof/default.nix
 
-diff --git a/pkgs/development/python-modules/nosejs/default.nix b/pkgs/development/python-modules/nosejs/default.nix
+diff --git a/pkgs/development/python-modules/nose-cprof/default.nix b/pkgs/development/python-modules/nose-cprof/default.nix
 new file mode 100644
-index 000000000000..82c01e8643f9
+index 000000000000..efafd6333dbb
 --- /dev/null
-+++ b/pkgs/development/python-modules/nosejs/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/nose-cprof/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
 +, nose
 +}:
 +
++
 +buildPythonPackage rec {
-+  pname = "NoseJS";
-+  version = "0.9.4";
++  pname = "nose-cprof";
++  version = "0.1.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0qrhkd3sga56qf6k0sqyhwfcladwi05gl6aqmr0xriiq1sgva5dy";
++    sha256 = "0ayy5mbjly9aa9dkgpz0l06flspnxmnj6wxdl6zr59byrrr8fqhw";
 +  };
 +
 +  buildInputs = [ nose ];
 +
-+  checkPhase = ''
-+    nosetests -v
-+  '';
-+
 +  meta = with stdenv.lib; {
-+    homepage = https://pypi.org/project/NoseJS/;
-+    description = "A Nose plugin for integrating JavaScript tests into a Python test suite";
-+    license = licenses.free;
++    description = "A python nose plugin to profile using cProfile rather than the default Hotshot profiler";
++    homepage = https://github.com/msherry/nose-cprof;
++    license = licenses.bsd0;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3527a02aead7..504e4265f2be 100644
+index 504e4265f2be..39c54901a80a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2987,19 +2987,7 @@ in {
+@@ -2989,21 +2989,7 @@ in {
  
-   nosexcover = callPackage ../development/python-modules/nosexcover { };
+   nosejs = callPackage ../development/python-modules/nosejs { };
  
--  nosejs = buildPythonPackage {
--    name = "nosejs-0.9.4";
+-  nose-cprof = buildPythonPackage rec {
+-    name = "nose-cprof-${version}";
+-    version = "0.1.4";
+-
 -    src = pkgs.fetchurl {
--      url = mirror://pypi/N/NoseJS/NoseJS-0.9.4.tar.gz;
--      sha256 = "0qrhkd3sga56qf6k0sqyhwfcladwi05gl6aqmr0xriiq1sgva5dy";
+-      url = "mirror://pypi/n/nose-cprof/${name}.tar.gz";
+-      sha256 = "0ayy5mbjly9aa9dkgpz0l06flspnxmnj6wxdl6zr59byrrr8fqhw";
 -    };
+-
+-    meta = {
+-      description = "A python nose plugin to profile using cProfile rather than the default Hotshot profiler";
+-    };
+-
 -    buildInputs = with self; [ nose ];
--
--    checkPhase = ''
--      nosetests -v
--    '';
--
 -  };
-+  nosejs = callPackage ../development/python-modules/nosejs { };
++  nose-cprof = callPackage ../development/python-modules/nose-cprof { };
  
-   nose-cprof = buildPythonPackage rec {
-     name = "nose-cprof-${version}";
+   nose_warnings_filters = callPackage ../development/python-modules/nose_warnings_filters { };
+ 
