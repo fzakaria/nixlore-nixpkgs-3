@@ -1,41 +1,31 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kvmgt module: add service restart on failure
-Date: Wed, 17 Oct 2018 19:28:03 +0000
-Message-ID: <48640.patch.a6603fd8a8a0@nixpkgs.nixlore.dev>
-In-Reply-To: <48640@nixpkgs.nixlore.dev>
-References: <48640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pulseaudio: Add extraModules config option
+Date: Wed, 17 Oct 2018 19:28:54 +0000
+Message-ID: <48639.c430758018@nixpkgs.nixlore.dev>
+In-Reply-To: <48639@nixpkgs.nixlore.dev>
+References: <48639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48640/commits/a6603fd8a8a058e957fd5cc17302f3efb6c9b839
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48639#issuecomment-430758018
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/kvmgt.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48639&attempt_id=7bc58e44-8250-4762-abf1-3e9398d90f05)
 
-diff --git a/nixos/modules/virtualisation/kvmgt.nix b/nixos/modules/virtualisation/kvmgt.nix
-index fc0bedb68bd0..132815a0ad63 100644
---- a/nixos/modules/virtualisation/kvmgt.nix
-+++ b/nixos/modules/virtualisation/kvmgt.nix
-@@ -50,11 +50,17 @@ in {
-       nameValuePair "kvmgt-${name}" {
-         description = "KVMGT VGPU ${name}";
-         serviceConfig = {
--          Type = "oneshot";
-+          Type = "forking";
-           RemainAfterExit = true;
-+          Restart = "on-failure";
-+          RestartSec = 5;
-           ExecStart = "${pkgs.runtimeShell} -c 'echo ${value.uuid} > /sys/bus/pci/devices/${cfg.device}/mdev_supported_types/${name}/create'";
-           ExecStop = "${pkgs.runtimeShell} -c 'echo 1 > /sys/bus/pci/devices/${cfg.device}/${value.uuid}/remove'";
-         };
-+        unitConfig = {
-+          StartLimitBurst = 5;
-+          StartLimitIntervalSec = 30;
-+        };
-         wantedBy = [ "multi-user.target" ];
-       }
-     ) cfg.vgpus;
+The following builds were skipped because they don't evaluate on x86_64-darwin: pulseaudio-modules-bt
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
