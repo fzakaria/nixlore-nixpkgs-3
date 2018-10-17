@@ -1,38 +1,47 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] restic: 0.9.2 -> 0.9.3
-Date: Wed, 17 Oct 2018 13:52:05 +0000
-Message-ID: <48627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] restic: 0.9.2 -> 0.9.3
+Date: Wed, 17 Oct 2018 13:52:06 +0000
+Message-ID: <48627.patch.b0b94d45c0df@nixpkgs.nixlore.dev>
+In-Reply-To: <48627@nixpkgs.nixlore.dev>
+References: <48627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48627/commits/b0b94d45c0df63f89d7b4e6acb9c25b437f6a2c8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-restic recently switched to using Go 1.11 modules: https://github.com/restic/restic/pull/1920
-I don't know any Go so tried to guess how to do that the right way in Nixpkgs. Please have a look.
-Again: I have no idea whether I'm using `GO111MODULE` and `GOCACHE` the right way.
-
-All I can say is that restic seems to run fine according to my short test.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after) **(new: 17178568, old: 16659688)**
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/backup/restic/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-cc @adisbladis @Mic92
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48627
-base-commit: f6ded23889f652c6e46736eeb721104fbb92c888
+diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
+index 453e31f5d13a..57366577d51d 100644
+--- a/pkgs/tools/backup/restic/default.nix
++++ b/pkgs/tools/backup/restic/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "restic-${version}";
+-  version = "0.9.2";
++  version = "0.9.3";
+ 
+   goPackagePath = "github.com/restic/restic";
+ 
+@@ -10,12 +10,13 @@ buildGoPackage rec {
+     owner = "restic";
+     repo = "restic";
+     rev = "v${version}";
+-    sha256 = "0kl8yk636i3y7f2kd43pydjh4pv7hhq09p5k54jlysnrbf2kjb4h";
++    sha256 = "0l35pdrq1hhcz3cb2qm267m6846mxfwbl1adk2kp748b2q55pdma";
+   };
+ 
++
+   buildPhase = ''
+     cd go/src/${goPackagePath}
+-    go run build.go
++    GO111MODULE=on GOCACHE=`mktemp -d` go run -mod=vendor build.go
+   '';
+ 
+   installPhase = ''
