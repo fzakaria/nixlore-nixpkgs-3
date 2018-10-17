@@ -1,83 +1,84 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] pythonPackages.pocket: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:00:57 +0000
-Message-ID: <48633.patch.775c5e7b5c98@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] pythonPackages.sortedcollections: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:00:58 +0000
+Message-ID: <48633.patch.dab7feb5d4d1@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/775c5e7b5c98b71c2f35a53db84c7eb78b9564ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/dab7feb5d4d144e0586f11cbe680009bdcd7d3ef
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pocket/default.nix         | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +---------------
- 2 files changed, 26 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/pocket/default.nix
+ .../sortedcollections/default.nix             | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +-------------
+ 2 files changed, 28 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/sortedcollections/default.nix
 
-diff --git a/pkgs/development/python-modules/pocket/default.nix b/pkgs/development/python-modules/pocket/default.nix
+diff --git a/pkgs/development/python-modules/sortedcollections/default.nix b/pkgs/development/python-modules/sortedcollections/default.nix
 new file mode 100644
-index 000000000000..e351d26ca481
+index 000000000000..b80e5655ff99
 --- /dev/null
-+++ b/pkgs/development/python-modules/pocket/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/sortedcollections/default.nix
+@@ -0,0 +1,27 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, requests
++, sortedcontainers
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pocket";
-+  version = "0.3.6";
++  pname = "sortedcollections";
++  version = "0.4.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1fc9vc5nyzf1kzmnrs18dmns7nn8wjfrg7br1w4c5sgs35mg2ywh";
++    sha256 = "12dlzln9gyv8smsy2k6d6dmr0ywrpwyrr1cjy649ia5h1g7xdvwa";
 +  };
 +
-+  buildInputs = [ requests ];
++  buildInputs = [ sortedcontainers ];
++
++  # wants to test all python versions with tox:
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Wrapper for the pocket API";
-+    homepage    = "https://github.com/tapanpandita/pocket";
-+    license     = licenses.bsd3;
-+    maintainers = with maintainers; [ ericsagnes ];
++    description = "Python Sorted Collections";
++    homepage = http://www.grantjenks.com/docs/sortedcollections/;
++    license = licenses.asl20;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1daae68d290a..1bf49963c5af 100644
+index 1bf49963c5af..3e5dd5d4de75 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2791,26 +2791,7 @@ in {
+@@ -2797,25 +2797,7 @@ in {
  
-   pendulum = callPackage ../development/python-modules/pendulum { };
+   brotlipy = callPackage ../development/python-modules/brotlipy { };
  
--  pocket = buildPythonPackage rec {
--    name = "pocket-${version}";
--    version = "0.3.6";
+-  sortedcollections = buildPythonPackage rec {
+-    name = "sortedcollections-${version}";
+-    version = "0.4.2";
 -
 -    src = pkgs.fetchurl {
--      url    = "mirror://pypi/p/pocket/${name}.tar.gz";
--      sha256 = "1fc9vc5nyzf1kzmnrs18dmns7nn8wjfrg7br1w4c5sgs35mg2ywh";
+-      url = "mirror://pypi/s/sortedcollections/${name}.tar.gz";
+-      sha256 = "12dlzln9gyv8smsy2k6d6dmr0ywrpwyrr1cjy649ia5h1g7xdvwa";
 -    };
+-    buildInputs = [ self.sortedcontainers ];
 -
--    buildInputs = with self; [
--      requests
--    ];
+-    # wants to test all python versions with tox:
+-    doCheck = false;
 -
 -    meta = {
--      description = "Wrapper for the pocket API";
--      homepage    = "https://github.com/tapanpandita/pocket";
--      license     = licenses.bsd3;
--      maintainers = with maintainers; [ ericsagnes ];
+-      description = "Python Sorted Collections";
+-      homepage = http://www.grantjenks.com/docs/sortedcollections/;
+-      license = licenses.asl20;
 -    };
 -  };
-+  pocket = callPackage ../development/python-modules/pocket { };
++  sortedcollections = callPackage ../development/python-modules/sortedcollections { };
  
-   mistune = callPackage ../development/python-modules/mistune { };
+   hyperframe = callPackage ../development/python-modules/hyperframe { };
  
