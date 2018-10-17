@@ -1,80 +1,95 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] pythonPackages.graphviz: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:01:17 +0000
-Message-ID: <48633.patch.d9cbc217eab9@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] pythonPackages.pympler: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:01:18 +0000
+Message-ID: <48633.patch.1039a0623522@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/d9cbc217eab9f070612eae230507c63003336686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/1039a062352217616047e0cea560ce52efe364e4
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/graphviz/default.nix       | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +------------
- 2 files changed, 26 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/graphviz/default.nix
+ .../python-modules/pympler/default.nix        | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 27 +---------------
+ 2 files changed, 32 insertions(+), 26 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pympler/default.nix
 
-diff --git a/pkgs/development/python-modules/graphviz/default.nix b/pkgs/development/python-modules/graphviz/default.nix
+diff --git a/pkgs/development/python-modules/pympler/default.nix b/pkgs/development/python-modules/pympler/default.nix
 new file mode 100644
-index 000000000000..42a698906814
+index 000000000000..1a3eb0475105
 --- /dev/null
-+++ b/pkgs/development/python-modules/graphviz/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/pympler/default.nix
+@@ -0,0 +1,31 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "graphviz";
-+  version = "0.9";
++  pname = "Pympler";
++  version = "0.4.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    extension = "zip";
-+    sha256 = "14r9brj4r31b3qy1nnn34v3l4h0n39bqxg9sn2fz4p3pp5mglnl6";
++    sha256 = "0mhyxqlkha98y8mi5zqcjg23r30mgdjdzs05lghbmqfdyvzjh1a3";
 +  };
 +
-+  propagatedBuildInputs = [ pkgs.graphviz ];
++ # Remove test asizeof.flatsize(), broken and can be missed as
++ # test is only useful on python 2.5, see https://github.com/pympler/pympler/issues/22
++ patchPhase = ''
++   substituteInPlace ./test/asizeof/test_asizeof.py --replace "n, e = test_flatsize" "#n, e = test_flatsize"
++   substituteInPlace ./test/asizeof/test_asizeof.py --replace "self.assert_(n," "#self.assert_(n,"
++   substituteInPlace ./test/asizeof/test_asizeof.py --replace "self.assert_(not e" "#self.assert_(not e"
++  '';
++
++  doCheck = stdenv.hostPlatform.isLinux;
 +
 +  meta = with stdenv.lib; {
-+    description = "Simple Python interface for Graphviz";
-+    homepage = https://github.com/xflr6/graphviz;
-+    license = licenses.mit;
++    description = "Tool to measure, monitor and analyze memory behavior";
++    homepage = https://pythonhosted.org/Pympler/;
++    license = licenses.asl20;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f1fc2e63b897..cbde624cfa1c 100644
+index cbde624cfa1c..252119b1e72a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2879,23 +2879,7 @@ in {
+@@ -2885,32 +2885,7 @@ in {
  
-   pyte = callPackage ../development/python-modules/pyte { };
+   pymc3 = callPackage ../development/python-modules/pymc3 { };
  
--  graphviz = buildPythonPackage rec {
--    name = "graphviz-${version}";
--    version = "0.9";
+-  pympler = buildPythonPackage rec {
+-    pname = "Pympler";
+-    version = "0.4.3";
+-    name = "${pname}-${version}";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/g/graphviz/${name}.zip";
--      sha256 = "14r9brj4r31b3qy1nnn34v3l4h0n39bqxg9sn2fz4p3pp5mglnl6";
+-      url = "mirror://pypi/P/${pname}/${name}.tar.gz";
+-      sha256 = "0mhyxqlkha98y8mi5zqcjg23r30mgdjdzs05lghbmqfdyvzjh1a3";
 -    };
 -
--    propagatedBuildInputs = [ pkgs.graphviz ];
+-  # Remove test asizeof.flatsize(), broken and can be missed as
+-  # test is only useful on python 2.5, see https://github.com/pympler/pympler/issues/22
+-   patchPhase = ''
+-     substituteInPlace ./test/asizeof/test_asizeof.py --replace "n, e = test_flatsize" "#n, e = test_flatsize"
+-     substituteInPlace ./test/asizeof/test_asizeof.py --replace "self.assert_(n," "#self.assert_(n,"
+-     substituteInPlace ./test/asizeof/test_asizeof.py --replace "self.assert_(not e" "#self.assert_(not e"
+-    '';
+-
+-    doCheck = stdenv.hostPlatform.isLinux;
 -
 -    meta = {
--      description = "Simple Python interface for Graphviz";
--      homepage = https://github.com/xflr6/graphviz;
--      license = licenses.mit;
+-      description = "Tool to measure, monitor and analyze memory behavior";
+-      homepage = https://pythonhosted.org/Pympler/;
+-      license = licenses.asl20;
 -    };
 -  };
-+  graphviz = callPackage ../development/python-modules/graphviz { };
++  pympler = callPackage ../development/python-modules/pympler { };
  
-   pygraphviz = callPackage ../development/python-modules/pygraphviz { };
- 
+   pymysqlsa = self.buildPythonPackage rec {
+     name = "pymysqlsa-${version}";
