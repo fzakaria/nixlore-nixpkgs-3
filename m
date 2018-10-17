@@ -1,23 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Set CMAKE_SYSTEM_* for cross compiling
-Date: Wed, 17 Oct 2018 04:40:07 +0000
-Message-ID: <48602.c430487171@nixpkgs.nixlore.dev>
-In-Reply-To: <48602@nixpkgs.nixlore.dev>
-References: <48602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Let folks try xi-editor (`xi-core`) and various front-ends.
+Date: Wed, 17 Oct 2018 04:47:50 +0000
+Message-ID: <48593.c430488285@nixpkgs.nixlore.dev>
+In-Reply-To: <48593@nixpkgs.nixlore.dev>
+References: <48593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48602#issuecomment-430487171
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48593#issuecomment-430488285
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48602&attempt_id=92d032aa-d008-45a2-ae5e-a6aabf64eb3d)
+I'm new to them all-- packaged them so I could try them myself :).  My
+impression after very brief use is that I don't know that any of them are
+ready for contending as your primary editor just yet.  Couldn't say how far
+that is, I expect the looking at the xi-mac frontend would give the best
+picture. I believe there are a few talks and videos that might shed more
+light on things, but haven't looked through them myself.
 
-Attempted: boost, sqlite
+On Tue, Oct 16, 2018, 10:24 PM Matthieu Coudron <notifications@github.com>
+wrote:
 
-Partial log (click to expand)
-```
-/nix/store/cg1i0sn83459rp7hcyfl7qmyyv7kirp5-boost-1.67_0
-/nix/store/97zmdhlal5h46p6cd4zchhc3ya9zq6za-sqlite-3.24.0-bin
-```
+> Just curious, any frontend you would recommand ? How do they fare compared
+> to neovim ones ? (like www.onivim.io for instance)
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/48593#issuecomment-430476402>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AAx4smJ9jEr5DLYRA4hRWQu28SURwfVDks5ulqLvgaJpZM4Xib4a>
+> .
+>
