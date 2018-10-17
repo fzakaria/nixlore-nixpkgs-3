@@ -1,34 +1,39 @@
-From: "codefionn" <codefionn@users.noreply.github.com>
+From: "Fionn Langhans" <fionn.langhans@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tor-browser-bundle-bin: Added download link
-Date: Wed, 17 Oct 2018 17:09:44 +0000
-Message-ID: <48635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor-browser-bundle-bin: Added download link
+Date: Wed, 17 Oct 2018 17:09:45 +0000
+Message-ID: <48635.patch.6936adcb5f98@nixpkgs.nixlore.dev>
+In-Reply-To: <48635@nixpkgs.nixlore.dev>
+References: <48635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48635/commits/6936adcb5f982ce54901a024adb9366585c7b55f
 X-GitHub-Login: codefionn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Added download link from which you would normally get the binary distribution
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/browsers/tor-browser-bundle-bin/default.nix      | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48635
-base-commit: 5179813d98baad08db90e8987107309c654c1848
+diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+index 23f0db67e66a..83b41597292e 100644
+--- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
++++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+@@ -110,6 +110,7 @@ let
+   srcs = {
+     "x86_64-linux" = fetchurl {
+       urls = [
++        "https://www.torproject.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
+         "https://github.com/TheTorProject/gettorbrowser/releases/download/v${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
+         "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
+       ];
+@@ -118,6 +119,7 @@ let
+ 
+     "i686-linux" = fetchurl {
+       urls = [
++        "https://www.torproject.org/dist/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
+         "https://github.com/TheTorProject/gettorbrowser/releases/download/v${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
+         "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
+       ];
