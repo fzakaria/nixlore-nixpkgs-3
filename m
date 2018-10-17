@@ -1,12 +1,12 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Verify doc examples
-Date: Wed, 17 Oct 2018 13:42:28 +0000
-Message-ID: <48497.rc225933530@nixpkgs.nixlore.dev>
+Date: Wed, 17 Oct 2018 13:43:46 +0000
+Message-ID: <48497.rc225933995@nixpkgs.nixlore.dev>
 In-Reply-To: <48497.rc225788009@nixpkgs.nixlore.dev>
 References: <48497@nixpkgs.nixlore.dev> <48497.rc225788009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48497#discussion_r225933530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48497#discussion_r225933995
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +if len(args.ids) > 1:
 
-I don't think so, this is >1 not >0
+... But should it be? seems like we drop a singleton list here? OK agreed with @FRidh then
