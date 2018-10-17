@@ -1,26 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add licenses
-Date: Wed, 17 Oct 2018 20:46:56 +0000
-Message-ID: <48638.rc226088439@nixpkgs.nixlore.dev>
-In-Reply-To: <48638.patch.06cb58fba77b@nixpkgs.nixlore.dev>
-References: <48638@nixpkgs.nixlore.dev> <48638.patch.06cb58fba77b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boehmgc: 7.6.8 -> 8.0.0
+Date: Wed, 17 Oct 2018 20:48:57 +0000
+Message-ID: <48560.c430784426@nixpkgs.nixlore.dev>
+In-Reply-To: <48560@nixpkgs.nixlore.dev>
+References: <48560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48638#discussion_r226088439
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48560#issuecomment-430784426
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgnome-keyring/default.nix b/pkgs/development/libraries/libgnome-keyring/default.nix
-> @@ -16,5 +16,6 @@ stdenv.mkDerivation {
->  
->    meta = {
->      inherit (glib.meta) platforms maintainers;
-> +    license = stdenv.lib.licenses.gpl2;
-
-```suggestion
-    license = stdenv.lib.licenses.lgpl2Plus;
-```
-
-for the lib [according to source files](https://github.com/GNOME/libgnome-keyring/tree/master/library)
+That would be nice but then we'd run the check twice. Not sure  it's worth the extra resources.
