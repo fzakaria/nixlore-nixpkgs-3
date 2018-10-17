@@ -1,21 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] avr: use new cross compilation infrastructure
-Date: Wed, 17 Oct 2018 03:52:57 +0000
-Message-ID: <48286.c430480565@nixpkgs.nixlore.dev>
+Date: Wed, 17 Oct 2018 03:59:02 +0000
+Message-ID: <48286.c430481418@nixpkgs.nixlore.dev>
 In-Reply-To: <48286@nixpkgs.nixlore.dev>
 References: <48286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48286#issuecomment-430480565
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48286#issuecomment-430481418
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging a few people who have used avrgcc to see what can be done to make this transition easier:
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48286&attempt_id=1bc7c71e-684a-4a85-8d10-3596bab167ba)
 
-Specifically how can we get multiple compilers to work with cc-wrapper? Without knowing ICU and MCU ahead of time we are kind of stuck...
+Attempted: pkgsCross.arduino-uno.hello
 
-- @mguentner
-- @acowley 
-- @gesturbjarkason
+Partial log (click to expand)
+```
+                   close (fd);
+                   ^~~~~
+                   fclose
+make[2]: *** [Makefile:1658: lib/localcharset.o] Error 1
+make[2]: Leaving directory '/build/hello-2.10'
+make[1]: *** [Makefile:1878: all-recursive] Error 1
+make[1]: Leaving directory '/build/hello-2.10'
+make: *** [Makefile:1413: all] Error 2
+builder for '/nix/store/sk9rxds3a6y7pfkkjynh716ibcsbw1rf-hello-2.10-avr.drv' failed with exit code 2
+error: build of '/nix/store/sk9rxds3a6y7pfkkjynh716ibcsbw1rf-hello-2.10-avr.drv' failed
+```
