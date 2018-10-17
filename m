@@ -1,77 +1,135 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] pythonPackages.ntplib: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:01:41 +0000
-Message-ID: <48633.patch.be09209b3ccd@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] pythonPackages.nuitka: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:01:42 +0000
+Message-ID: <48633.patch.741e5892e88d@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/be09209b3ccd351c0411b057d4f8a72346949a65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/741e5892e88d3388cae34be4b16ab892f84a5664
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ntplib/default.nix         | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 16 +------------
- 2 files changed, 25 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/ntplib/default.nix
+ .../python-modules/nuitka/default.nix         | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 44 +--------------
+ 2 files changed, 55 insertions(+), 43 deletions(-)
+ create mode 100644 pkgs/development/python-modules/nuitka/default.nix
 
-diff --git a/pkgs/development/python-modules/ntplib/default.nix b/pkgs/development/python-modules/ntplib/default.nix
+diff --git a/pkgs/development/python-modules/nuitka/default.nix b/pkgs/development/python-modules/nuitka/default.nix
 new file mode 100644
-index 000000000000..d6506ae4b4ad
+index 000000000000..55eb4e7c97eb
 --- /dev/null
-+++ b/pkgs/development/python-modules/ntplib/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/nuitka/default.nix
+@@ -0,0 +1,54 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
++, fetchurl
++, vmprof
++, pyqt4
++, scons
++, isPyPy
++, pkgs
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "ntplib";
-+  version = "0.3.3";
++let
++  # scons is needed but using it requires Python 2.7
++  # Therefore we create a separate env for it.
++  scons = pkgs.python27.withPackages(ps: [ pkgs.scons ]);
++in buildPythonPackage rec {
++  version = "0.5.25";
++  pname = "Nuitka";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "c4621b64d50be9461d9bd9a71ba0b4af06fbbf818bbd483752d95c1a4e273ede";
++  # Latest version is not yet on PyPi
++  src = fetchurl {
++    url = "https://github.com/kayhayen/Nuitka/archive/${version}.tar.gz";
++    sha256 = "11psz0pyj56adv4b3f47hl8jakvp2mc2c85s092a5rsv1la1a0aa";
 +  };
 +
-+  # Require networking
++  buildInputs = stdenv.lib.optionals doCheck [ vmprof pyqt4 ];
++
++  propagatedBuildInputs = [ scons ];
++
++  postPatch = ''
++    patchShebangs tests/run-tests
++  '' + stdenv.lib.optionalString stdenv.isLinux ''
++    substituteInPlace nuitka/plugins/standard/ImplicitImports.py --replace 'locateDLL("uuid")' '"${pkgs.utillinux.out}/lib/libuuid.so"'
++  '';
++
++  # We do not want any wrappers here.
++  postFixup = '''';
++
++  checkPhase = ''
++    tests/run-tests
++  '';
++
++  # Problem with a subprocess (parts)
 +  doCheck = false;
 +
++  # Requires CPython
++  disabled = isPyPy;
++
 +  meta = with stdenv.lib; {
-+    description = "Python NTP library";
-+    homepage = http://code.google.com/p/ntplib/;
-+    license = licenses.mit;
++    description = "Python compiler with full language support and CPython compatibility";
++    license = licenses.asl20;
++    homepage = http://nuitka.net/;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 62b3a8838079..712d9940f5de 100644
+index 712d9940f5de..aa1389999539 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2948,21 +2948,7 @@ in {
+@@ -2954,49 +2954,7 @@ in {
  
-   ntfy = callPackage ../development/python-modules/ntfy { };
+   numexpr = callPackage ../development/python-modules/numexpr { };
  
--  ntplib = buildPythonPackage rec {
--    name = "ntplib-0.3.3";
+-  Nuitka = let
+-    # scons is needed but using it requires Python 2.7
+-    # Therefore we create a separate env for it.
+-    scons = pkgs.python27.withPackages(ps: [ pkgs.scons ]);
+-  in buildPythonPackage rec {
+-    version = "0.5.25";
+-    name = "Nuitka-${version}";
+-
+-    # Latest version is not yet on PyPi
 -    src = pkgs.fetchurl {
--      url = mirror://pypi/n/ntplib/ntplib-0.3.3.tar.gz;
--      sha256 = "c4621b64d50be9461d9bd9a71ba0b4af06fbbf818bbd483752d95c1a4e273ede";
+-      url = "https://github.com/kayhayen/Nuitka/archive/${version}.tar.gz";
+-      sha256 = "11psz0pyj56adv4b3f47hl8jakvp2mc2c85s092a5rsv1la1a0aa";
 -    };
 -
--    # Require networking
+-    buildInputs = with self; stdenv.lib.optionals doCheck [ vmprof pyqt4 ];
+-
+-    propagatedBuildInputs = [ scons ];
+-
+-    postPatch = ''
+-      patchShebangs tests/run-tests
+-    '' + stdenv.lib.optionalString stdenv.isLinux ''
+-      substituteInPlace nuitka/plugins/standard/ImplicitImports.py --replace 'locateDLL("uuid")' '"${pkgs.utillinux.out}/lib/libuuid.so"'
+-    '';
+-
+-    # We do not want any wrappers here.
+-    postFixup = '''';
+-
+-    checkPhase = ''
+-      tests/run-tests
+-    '';
+-
+-    # Problem with a subprocess (parts)
 -    doCheck = false;
 -
+-    # Requires CPython
+-    disabled = isPyPy;
+-
 -    meta = {
--      description = "Python NTP library";
--      license = licenses.mit;
+-      description = "Python compiler with full language support and CPython compatibility";
+-      license = licenses.asl20;
+-      homepage = http://nuitka.net/;
 -    };
 -  };
-+  ntplib = callPackage ../development/python-modules/ntplib { };
++  Nuitka = callPackage ../development/python-modules/nuitka { };
  
-   numba = callPackage ../development/python-modules/numba { };
- 
+   numpy = callPackage ../development/python-modules/numpy {
+     blas = pkgs.openblasCompat;
