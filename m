@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] gsignond: init at 1.0.7
-Date: Tue, 16 Oct 2018 19:57:17 +0000
-Message-ID: <43133.rc225686853@nixpkgs.nixlore.dev>
-In-Reply-To: <43133.patch.923e2af1d497@nixpkgs.nixlore.dev>
-References: <43133@nixpkgs.nixlore.dev> <43133.patch.923e2af1d497@nixpkgs.nixlore.dev>
+Date: Wed, 17 Oct 2018 19:30:15 +0000
+Message-ID: <43133.rc226065669@nixpkgs.nixlore.dev>
+In-Reply-To: <43133.rc225686853@nixpkgs.nixlore.dev>
+References: <43133@nixpkgs.nixlore.dev> <43133.rc225686853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#discussion_r225686853
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#discussion_r226065669
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    # Add option to specify path to pygobject override directory
 > +    ./override-dir.patch
 
-Why not fetch this as well?
+Did this before I thought to MR it here https://gitlab.com/accounts-sso/libsignon-glib/merge_requests/19.
+I'll probably just update it when it gets merged. (most likely soon)
