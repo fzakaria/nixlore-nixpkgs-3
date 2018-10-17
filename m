@@ -1,31 +1,18 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: 0.77.3 -> 0.80.3
-Date: Wed, 17 Oct 2018 15:22:20 +0000
-Message-ID: <48630.c430672707@nixpkgs.nixlore.dev>
-In-Reply-To: <48630@nixpkgs.nixlore.dev>
-References: <48630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Openafs security updates
+Date: Wed, 17 Oct 2018 15:26:05 +0000
+Message-ID: <48571.c430674164@nixpkgs.nixlore.dev>
+In-Reply-To: <48571@nixpkgs.nixlore.dev>
+References: <48571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48630#issuecomment-430672707
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48571#issuecomment-430674164
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48630&attempt_id=f5fb2e62-d867-4f9c-8527-d7efbf4b720f)
+#### RFC
+In the current PR I just advanced the compatibility bound to the next kernel major version. This means the package upgrade will break at the user side when that kernel becomes the default on their machine. In the PRs before, I removed the upper compatibility check with every upgrade, so that it fails loud and early with the appearance of a new kernel, long before it becomes the default on end user machines.
 
-Attempted: home-assistant
-
-Partial log (click to expand)
-```
-tests/components/test_init.py ................                           [ 87%]
-tests/components/test_introduction.py .                                  [ 88%]
-tests/components/test_logger.py ......                                   [ 90%]
-tests/components/test_script.py .....                                    [ 91%]
-tests/components/test_shell_command.py ........                          [ 94%]
-tests/components/test_system_log.py ................                     [100%]
-
-========================= 293 passed in 14.47 seconds ==========================
-pytestcachePhase
-/nix/store/iv9wl2fy8c7ccy6vdldlimq3v6m51kri-homeassistant-0.80.1
-```
+Which is the better way to do things? Failing early can be an annoyance, too, because openafs normally needs some weeks (even months) to become compatible with the latest kernel release.
