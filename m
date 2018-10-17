@@ -1,22 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fwupd: Fix daemon config not being found
-Date: Wed, 17 Oct 2018 01:09:09 +0000
-Message-ID: <48427.rc225754583@nixpkgs.nixlore.dev>
-In-Reply-To: <48427.patch.6af44f4d9196@nixpkgs.nixlore.dev>
-References: <48427@nixpkgs.nixlore.dev> <48427.patch.6af44f4d9196@nixpkgs.nixlore.dev>
+Date: Wed, 17 Oct 2018 01:23:04 +0000
+Message-ID: <48427.c430456233@nixpkgs.nixlore.dev>
+In-Reply-To: <48427@nixpkgs.nixlore.dev>
+References: <48427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48427#discussion_r225754583
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48427#issuecomment-430456233
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-> @@ -36,6 +36,7 @@ in stdenv.mkDerivation {
->    LC_ALL = "en_US.UTF-8"; # For po/make-images
->  
->    patches = [
-> +    # https://github.com/hughsie/fwupd/issues/800
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48427&attempt_id=8ac2269e-f532-46ad-95e4-8ca2c798abf3)
 
-@jtojnar Like this?
+The following builds were skipped because they don't evaluate on x86_64-darwin: fwupd
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
