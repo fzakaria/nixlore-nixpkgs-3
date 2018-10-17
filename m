@@ -1,37 +1,37 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update Monero for upcoming hard fork [fix]
-Date: Wed, 17 Oct 2018 16:40:55 +0000
-Message-ID: <48634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] monero: 0.13.0.2 -> 0.13.0.3
+Date: Wed, 17 Oct 2018 16:40:56 +0000
+Message-ID: <48634.patch.8929e036ce2d@nixpkgs.nixlore.dev>
+In-Reply-To: <48634@nixpkgs.nixlore.dev>
+References: <48634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48634/commits/8929e036ce2d683f17a27474685a10b13c18f72f
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixing #48301 
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change`
-- [x] Tested execution of all binary files
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/altcoins/monero/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Hopefully it won't happen again.
-
-cc @samueldr
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48634
-base-commit: 6963bc351194ca902577955b9b02eff1482df02f
+diff --git a/pkgs/applications/altcoins/monero/default.nix b/pkgs/applications/altcoins/monero/default.nix
+index 2b396c4b938d..e344f4d94bab 100644
+--- a/pkgs/applications/altcoins/monero/default.nix
++++ b/pkgs/applications/altcoins/monero/default.nix
+@@ -11,12 +11,12 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name    = "monero-${version}";
+-  version = "0.13.0.2";
++  version = "0.13.0.3";
+ 
+   src = fetchgit {
+     url    = "https://github.com/monero-project/monero.git";
+     rev    = "v${version}";
+-    sha256 = "078iw76ajvaj08rgnx3c13pnq8fxah1z9wwyz54fcnj2349sjbf5";
++    sha256 = "03qx8y74zxnmabdi5r3a274pp8zvm3xhkdwi1xf5sb40vf4sfmwb";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig git ];
