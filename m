@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grafana: 5.2.4 -> 5.3.1
-Date: Wed, 17 Oct 2018 15:09:44 +0000
-Message-ID: <48631.c430667751@nixpkgs.nixlore.dev>
+Date: Wed, 17 Oct 2018 15:10:50 +0000
+Message-ID: <48631.c430668150@nixpkgs.nixlore.dev>
 In-Reply-To: <48631@nixpkgs.nixlore.dev>
 References: <48631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48631#issuecomment-430667751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48631#issuecomment-430668150
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48631&attempt_id=e2a5a975-c842-4bd7-b209-551a06307a2d)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48631&attempt_id=315f7efb-4c73-44f1-b949-024b15a61436)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: grafana
+Attempted: grafana
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking RPATHs of ELF executables and libraries in /nix/store/ha549n19gpig4w0y7i2ynly2qhi42n4l-grafana-5.3.1-bin
+shrinking /nix/store/ha549n19gpig4w0y7i2ynly2qhi42n4l-grafana-5.3.1-bin/bin/grafana-cli
+shrinking /nix/store/ha549n19gpig4w0y7i2ynly2qhi42n4l-grafana-5.3.1-bin/bin/build
+shrinking /nix/store/ha549n19gpig4w0y7i2ynly2qhi42n4l-grafana-5.3.1-bin/bin/grafana-server
+shrinking /nix/store/ha549n19gpig4w0y7i2ynly2qhi42n4l-grafana-5.3.1-bin/bin/release_publisher
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ha549n19gpig4w0y7i2ynly2qhi42n4l-grafana-5.3.1-bin/bin
+patching script interpreter paths in /nix/store/ha549n19gpig4w0y7i2ynly2qhi42n4l-grafana-5.3.1-bin
+checking for references to /build in /nix/store/ha549n19gpig4w0y7i2ynly2qhi42n4l-grafana-5.3.1-bin...
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
 ```
