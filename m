@@ -1,82 +1,80 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] pythonPackages.livestreamer-curses: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:01:45 +0000
-Message-ID: <48633.patch.8645227c46bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] pythonPackages.oauth: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:01:46 +0000
+Message-ID: <48633.patch.9a29857c5edb@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/8645227c46bd2fcb3674f07d185097919453bf7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/9a29857c5edb49fcda3a684003f4bc60b833c09f
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../livestreamer-curses/default.nix           | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +-------------
- 2 files changed, 27 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/livestreamer-curses/default.nix
+ .../python-modules/oauth/default.nix          | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +--------------
+ 2 files changed, 25 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/oauth/default.nix
 
-diff --git a/pkgs/development/python-modules/livestreamer-curses/default.nix b/pkgs/development/python-modules/livestreamer-curses/default.nix
+diff --git a/pkgs/development/python-modules/oauth/default.nix b/pkgs/development/python-modules/oauth/default.nix
 new file mode 100644
-index 000000000000..bf3b2cc1164c
+index 000000000000..a8e5c8bf53d2
 --- /dev/null
-+++ b/pkgs/development/python-modules/livestreamer-curses/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/python-modules/oauth/default.nix
+@@ -0,0 +1,24 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchurl
-+, isPyPy
-+, livestreamer
++, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.5.2";
-+  pname = "livestreamer-curses";
-+  disabled = isPyPy;
++  pname = "oauth";
++  version = "1.0.1";
 +
-+  src = fetchurl {
-+    url = "https://github.com/gapato/livestreamer-curses/archive/v${version}.tar.gz";
-+    sha256 = "1v49sym6mrci9dxy0a7cpbp4bv6fg2ijj6rwk4wzg18c2x4qzkhn";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0pdgi35hczsslil4890xqawnbpdazkgf2v1443847h5hy2gq2sg7";
 +  };
 +
-+  propagatedBuildInputs = [ livestreamer ];
++  # No tests included in archive
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/gapato/livestreamer-curses;
-+    description = "Curses frontend for livestreamer";
++    homepage = http://code.google.com/p/oauth;
++    description = "Library for OAuth version 1.0a";
 +    license = licenses.mit;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b0def3b7f7a2..9671c108133d 100644
+index 9671c108133d..3bea54f4c185 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2974,24 +2974,7 @@ in {
+@@ -2976,24 +2976,7 @@ in {
  
-   livestreamer = callPackage ../development/python-modules/livestreamer { };
+   livestreamer-curses = callPackage ../development/python-modules/livestreamer-curses { };
  
--  livestreamer-curses = buildPythonPackage rec {
--    version = "1.5.2";
--    name = "livestreamer-curses-${version}";
--    disabled = isPyPy;
+-  oauth = buildPythonPackage (rec {
+-    name = "oauth-1.0.1";
 -
 -    src = pkgs.fetchurl {
--      url = "https://github.com/gapato/livestreamer-curses/archive/v${version}.tar.gz";
--      sha256 = "1v49sym6mrci9dxy0a7cpbp4bv6fg2ijj6rwk4wzg18c2x4qzkhn";
+-      url = "mirror://pypi/o/oauth/oauth-1.0.1.tar.gz";
+-      sha256 = "0pdgi35hczsslil4890xqawnbpdazkgf2v1443847h5hy2gq2sg7";
 -    };
 -
--    propagatedBuildInputs = with self; [ livestreamer ];
+-    # No tests included in archive
+-    doCheck = false;
 -
 -    meta = {
--      homepage = https://github.com/gapato/livestreamer-curses;
--      description = "Curses frontend for livestreamer";
+-      homepage = http://code.google.com/p/oauth;
+-      description = "Library for OAuth version 1.0a";
 -      license = licenses.mit;
+-      platforms = platforms.all;
 -    };
--  };
-+  livestreamer-curses = callPackage ../development/python-modules/livestreamer-curses { };
+-  });
++  oauth = callPackage ../development/python-modules/oauth { };
  
-   oauth = buildPythonPackage (rec {
-     name = "oauth-1.0.1";
+   oauth2 = buildPythonPackage (rec {
+     name = "oauth2-${version}";
