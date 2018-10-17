@@ -1,85 +1,81 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] pythonPackages.nose-cover3: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:01:32 +0000
-Message-ID: <48633.patch.ec16a4a7db25@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] pythonPackages.nosexcover: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:01:33 +0000
+Message-ID: <48633.patch.da1ecd4d161f@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/ec16a4a7db2540dc6a7e15991cc6a4ece7ca03f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/da1ecd4d161f0872866c648c588343314d04223e
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nose-cover3/default.nix    | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +--------------
- 2 files changed, 28 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/nose-cover3/default.nix
+ .../python-modules/nosexcover/default.nix     | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +-------------
+ 2 files changed, 26 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/nosexcover/default.nix
 
-diff --git a/pkgs/development/python-modules/nose-cover3/default.nix b/pkgs/development/python-modules/nose-cover3/default.nix
+diff --git a/pkgs/development/python-modules/nosexcover/default.nix b/pkgs/development/python-modules/nosexcover/default.nix
 new file mode 100644
-index 000000000000..273c0ab042f9
+index 000000000000..aa238bce79ad
 --- /dev/null
-+++ b/pkgs/development/python-modules/nose-cover3/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/nosexcover/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, coverage
 +, nose
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "nose-cover3";
-+  version = "0.1.0";
++  pname = "nosexcover";
++  version = "1.0.10";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1la4hhc1yszjpcchvkqk5xmzlb2g1b3fgxj9wwc58qc549whlcc1";
++    sha256 = "f5b3a7c936c4f703f15418c1f325775098184b69fa572f868edb8a99f8f144a8";
 +  };
 +
-+  propagatedBuildInputs = [ nose ];
-+
-+  # No tests included
-+  doCheck = false;
++  propagatedBuildInputs = [ coverage nose ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Coverage 3.x support for Nose";
-+    homepage = https://github.com/ask/nosecover3;
-+    license = licenses.lgpl21;
++    description = "Extends nose.plugins.cover to add Cobertura-style XML reports";
++    homepage = https://github.com/cmheisel/nose-xcover/;
++    license = licenses.bsd3;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7cd3e20adde8..a83f6162cfd1 100644
+index a83f6162cfd1..3527a02aead7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2983,26 +2983,7 @@ in {
+@@ -2985,24 +2985,7 @@ in {
  
-   nose2 = callPackage ../development/python-modules/nose2 { };
+   nose-cover3 = callPackage ../development/python-modules/nose-cover3 { };
  
--  nose-cover3 = buildPythonPackage rec {
--    name = "nose-cover3-${version}";
--    version = "0.1.0";
+-  nosexcover = buildPythonPackage (rec {
+-    name = "nosexcover-1.0.10";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/n/nose-cover3/${name}.tar.gz";
--      sha256 = "1la4hhc1yszjpcchvkqk5xmzlb2g1b3fgxj9wwc58qc549whlcc1";
+-      url = "mirror://pypi/n/nosexcover/${name}.tar.gz";
+-      sha256 = "f5b3a7c936c4f703f15418c1f325775098184b69fa572f868edb8a99f8f144a8";
 -    };
 -
--    propagatedBuildInputs = with self; [ nose ];
--
--    # No tests included
--    doCheck = false;
+-    propagatedBuildInputs = with self; [ coverage nose ];
 -
 -    meta = {
--      description = "Coverage 3.x support for Nose";
--      homepage = https://github.com/ask/nosecover3;
--      license = licenses.lgpl21;
+-      description = "Extends nose.plugins.cover to add Cobertura-style XML reports";
+-
+-      homepage = https://github.com/cmheisel/nose-xcover/;
+-
+-      license = licenses.bsd3;
 -    };
--  };
-+  nose-cover3 = callPackage ../development/python-modules/nose-cover3 { };
+-  });
++  nosexcover = callPackage ../development/python-modules/nosexcover { };
  
-   nosexcover = buildPythonPackage (rec {
-     name = "nosexcover-1.0.10";
+   nosejs = buildPythonPackage {
+     name = "nosejs-0.9.4";
