@@ -1,136 +1,83 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] pythonPackages.rainbowstream: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:00:56 +0000
-Message-ID: <48633.patch.ef30aef4f9fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] pythonPackages.pocket: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:00:57 +0000
+Message-ID: <48633.patch.775c5e7b5c98@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/ef30aef4f9fda66f9e7ab92b1705ff223ce58b2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/775c5e7b5c98b71c2f35a53db84c7eb78b9564ee
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rainbowstream/default.nix  | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 45 +---------------
- 2 files changed, 55 insertions(+), 44 deletions(-)
- create mode 100644 pkgs/development/python-modules/rainbowstream/default.nix
+ .../python-modules/pocket/default.nix         | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +---------------
+ 2 files changed, 26 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pocket/default.nix
 
-diff --git a/pkgs/development/python-modules/rainbowstream/default.nix b/pkgs/development/python-modules/rainbowstream/default.nix
+diff --git a/pkgs/development/python-modules/pocket/default.nix b/pkgs/development/python-modules/pocket/default.nix
 new file mode 100644
-index 000000000000..53c0c148eea4
+index 000000000000..e351d26ca481
 --- /dev/null
-+++ b/pkgs/development/python-modules/rainbowstream/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/development/python-modules/pocket/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, python
-+, pkgs
-+, pillow
-+, twitter
-+, pyfiglet
 +, requests
-+, arrow
-+, dateutil
-+, pysocks
-+, pocket
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "rainbowstream";
-+  version = "1.3.7";
++  pname = "pocket";
++  version = "0.3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0zpi1x3b535pwx8rkq57nnrb5d5ma65vvlalar9vi6ilp124x1w2";
++    sha256 = "1fc9vc5nyzf1kzmnrs18dmns7nn8wjfrg7br1w4c5sgs35mg2ywh";
 +  };
 +
-+  patches = [ ./image.patch ];
-+
-+  postPatch = ''
-+    clib=$out/${python.sitePackages}/rainbowstream/image.so
-+    substituteInPlace rainbowstream/c_image.py \
-+      --replace @CLIB@ $clib
-+    sed -i 's/requests.*"/requests"/' setup.py
-+  '';
-+
-+  LC_ALL="en_US.UTF-8";
-+
-+  postInstall = ''
-+    mkdir -p $out/lib
-+    cc -fPIC -shared -o $clib rainbowstream/image.c
-+    for prog in "$out/bin/"*; do
-+      wrapProgram "$prog" \
-+        --prefix PYTHONPATH : "$PYTHONPATH"
-+    done
-+  '';
-+
-+  buildInputs =  [ pkgs.libjpeg pkgs.freetype pkgs.zlib pkgs.glibcLocales pillow twitter pyfiglet requests arrow dateutil pysocks pocket ];
++  buildInputs = [ requests ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Streaming command-line twitter client";
-+    homepage    = "http://www.rainbowstream.org/";
-+    license     = licenses.mit;
-+    maintainers = with maintainers; [ thoughtpolice ];
++    description = "Wrapper for the pocket API";
++    homepage    = "https://github.com/tapanpandita/pocket";
++    license     = licenses.bsd3;
++    maintainers = with maintainers; [ ericsagnes ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7b075140ee7d..1daae68d290a 100644
+index 1daae68d290a..1bf49963c5af 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2787,50 +2787,7 @@ in {
+@@ -2791,26 +2791,7 @@ in {
  
-   nototools = callPackage ../data/fonts/noto-fonts/tools.nix { };
+   pendulum = callPackage ../development/python-modules/pendulum { };
  
--  rainbowstream = buildPythonPackage rec {
--    name = "rainbowstream-${version}";
--    version = "1.3.7";
+-  pocket = buildPythonPackage rec {
+-    name = "pocket-${version}";
+-    version = "0.3.6";
 -
 -    src = pkgs.fetchurl {
--      url    = "mirror://pypi/r/rainbowstream/${name}.tar.gz";
--      sha256 = "0zpi1x3b535pwx8rkq57nnrb5d5ma65vvlalar9vi6ilp124x1w2";
+-      url    = "mirror://pypi/p/pocket/${name}.tar.gz";
+-      sha256 = "1fc9vc5nyzf1kzmnrs18dmns7nn8wjfrg7br1w4c5sgs35mg2ywh";
 -    };
 -
--    patches = [
--      ../development/python-modules/rainbowstream/image.patch
--    ];
--
--    postPatch = ''
--      clib=$out/${python.sitePackages}/rainbowstream/image.so
--      substituteInPlace rainbowstream/c_image.py \
--        --replace @CLIB@ $clib
--      sed -i 's/requests.*"/requests"/' setup.py
--    '';
--
--    LC_ALL="en_US.UTF-8";
--
--    postInstall = ''
--      mkdir -p $out/lib
--      cc -fPIC -shared -o $clib rainbowstream/image.c
--      for prog in "$out/bin/"*; do
--        wrapProgram "$prog" \
--          --prefix PYTHONPATH : "$PYTHONPATH"
--      done
--    '';
--
 -    buildInputs = with self; [
--      pkgs.libjpeg pkgs.freetype pkgs.zlib pkgs.glibcLocales
--      pillow twitter pyfiglet requests arrow dateutil pysocks
--      pocket
+-      requests
 -    ];
 -
 -    meta = {
--      description = "Streaming command-line twitter client";
--      homepage    = "http://www.rainbowstream.org/";
--      license     = licenses.mit;
--      maintainers = with maintainers; [ thoughtpolice ];
+-      description = "Wrapper for the pocket API";
+-      homepage    = "https://github.com/tapanpandita/pocket";
+-      license     = licenses.bsd3;
+-      maintainers = with maintainers; [ ericsagnes ];
 -    };
 -  };
-+  rainbowstream = callPackage ../development/python-modules/rainbowstream { };
++  pocket = callPackage ../development/python-modules/pocket { };
  
-   pendulum = callPackage ../development/python-modules/pendulum { };
+   mistune = callPackage ../development/python-modules/mistune { };
  
