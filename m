@@ -1,33 +1,41 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] Add licenses
-Date: Wed, 17 Oct 2018 19:06:14 +0000
-Message-ID: <48638@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] libHX: add licenses
+Date: Wed, 17 Oct 2018 19:06:15 +0000
+Message-ID: <48638.patch.15c5f9b1f067@nixpkgs.nixlore.dev>
+In-Reply-To: <48638@nixpkgs.nixlore.dev>
+References: <48638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48638/commits/15c5f9b1f067f98051cfe3374a2775a8ccc6ecf3
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Another round for https://github.com/NixOS/nixpkgs/issues/43716
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libHX/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48638
-base-commit: 4db9865d2f5a6b8159c2db4063be722bcfe23baa
+diff --git a/pkgs/development/libraries/libHX/default.nix b/pkgs/development/libraries/libHX/default.nix
+index 7de72ed73a65..39f493d821c3 100644
+--- a/pkgs/development/libraries/libHX/default.nix
++++ b/pkgs/development/libraries/libHX/default.nix
+@@ -16,14 +16,15 @@ stdenv.mkDerivation rec {
+     sh autogen.sh
+     '';
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = http://libhx.sourceforge.net/;
+     longDescription = ''
+       libHX is a C library (with some C++ bindings available) that provides data structures
+       and functions commonly needed, such as maps, deques, linked lists, string formatting
+       and autoresizing, option and config file parsing, type checking casts and more.
+       '';
+-    maintainers = [ stdenv.lib.maintainers.tstrobel ];
+-    platforms = stdenv.lib.platforms.linux;
++    maintainers = [ maintainers.tstrobel ];
++    platforms = platforms.linux;
++    license = with licenses; [ gpl3 lgpl21Plus wtfpl ];
+   };
+ }
