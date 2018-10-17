@@ -1,36 +1,82 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lirc: add support for Python bindings
-Date: Wed, 17 Oct 2018 03:14:59 +0000
-Message-ID: <48603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lirc: add support for Python bindings
+Date: Wed, 17 Oct 2018 03:15:00 +0000
+Message-ID: <48603.patch.3c73476e012e@nixpkgs.nixlore.dev>
+In-Reply-To: <48603@nixpkgs.nixlore.dev>
+References: <48603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48603/commits/3c73476e012ef5716850c96ddfdbcdf1b6d9e6ed
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-LIRC has Python bindings, but they are currently not supported in Nix.
-
-###### Things done
-
-This PR uses `toPythonModule` to create a Python package from lirc. It also applies a patch, which has been [submitted upstream](https://sourceforge.net/p/lirc/tickets/339/) but not yet merged, that fixes two bugs in the Python bindings.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/lirc/default.nix | 20 +++++++++++++-------
+ pkgs/top-level/python-packages.nix          |  4 ++++
+ 2 files changed, 17 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48603
-base-commit: 9a3e4186644da4029c47335db4fd1b89e7b88880
+diff --git a/pkgs/development/libraries/lirc/default.nix b/pkgs/development/libraries/lirc/default.nix
+index ad6d2df1d8bd..13fbe2b55b67 100644
+--- a/pkgs/development/libraries/lirc/default.nix
++++ b/pkgs/development/libraries/lirc/default.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, fetchurl, alsaLib, help2man, pkgconfig, xlibsWrapper, python3
+-, libxslt, systemd, libusb, libftdi1 }:
++{ stdenv, fetchurl, fetchpatch, autoreconfHook, pkgconfig, help2man, python3,
++  alsaLib, xlibsWrapper, libxslt, systemd, libusb, libftdi1 }:
+ 
+ stdenv.mkDerivation rec {
+   name = "lirc-0.10.1";
+@@ -9,6 +9,12 @@ stdenv.mkDerivation rec {
+     sha256 = "1whlyifvvc7w04ahq07nnk1h18wc8j7c6wnvlb6mszravxh3qxcb";
+   };
+ 
++  # Fix installation of Python bindings
++  patches = [ (fetchpatch {
++    url = "https://sourceforge.net/p/lirc/tickets/339/attachment/0001-Fix-Python-bindings.patch";
++    sha256 = "088a39x8c1qd81qwvbiqd6crb2lk777wmrs8rdh1ga06lglyvbly";
++  }) ];
++
+   postPatch = ''
+     patchShebangs .
+ 
+@@ -24,17 +30,17 @@ stdenv.mkDerivation rec {
+     touch lib/lirc/input_map.inc
+   '';
+ 
+-  nativeBuildInputs = [ pkgconfig help2man ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig help2man
++    (python3.withPackages (p: with p; [ pyyaml setuptools ])) ];
+ 
+-  buildInputs = [ alsaLib xlibsWrapper libxslt systemd libusb libftdi1 ]
+-  ++ (with python3.pkgs; [ python pyyaml setuptools ]);
++  buildInputs = [ alsaLib xlibsWrapper libxslt systemd libusb libftdi1 ];
+ 
+   configureFlags = [
+     "--sysconfdir=/etc"
+     "--localstatedir=/var"
+     "--with-systemdsystemunitdir=$(out)/lib/systemd/system"
+-    "--enable-uinput" # explicite activation because build env has no uinput
+-    "--enable-devinput" # explicite activation because build env has not /dev/input
++    "--enable-uinput" # explicit activation because build env has no uinput
++    "--enable-devinput" # explicit activation because build env has no /dev/input
+   ];
+ 
+   installFlags = [
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f2c0c7c1b27a..deb0817c1e51 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2927,6 +2927,10 @@ in {
+     };
+   };
+ 
++  lirc = disabledIf isPy27 (toPythonModule (pkgs.lirc.override {
++    python3 = python;
++  }));
++
+   jupyter = buildPythonPackage rec {
+     version = "1.0.0";
+     name = "jupyter-${version}";
