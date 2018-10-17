@@ -1,78 +1,77 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] pythonPackages.xdis: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:00:41 +0000
-Message-ID: <48633.patch.1372bf116778@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] pythonPackages.uncompyle6: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:00:42 +0000
+Message-ID: <48633.patch.6cc95b26f3cb@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/1372bf116778322da656c640940e6051d3a5add2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/6cc95b26f3cba1f7040ebfa9846eefc911cd762d
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/xdis/default.nix           | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 16 +-----------
- 2 files changed, 26 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/xdis/default.nix
+ .../python-modules/uncompyle6/default.nix     | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 15 +----------
+ 2 files changed, 26 insertions(+), 14 deletions(-)
+ create mode 100644 pkgs/development/python-modules/uncompyle6/default.nix
 
-diff --git a/pkgs/development/python-modules/xdis/default.nix b/pkgs/development/python-modules/xdis/default.nix
+diff --git a/pkgs/development/python-modules/uncompyle6/default.nix b/pkgs/development/python-modules/uncompyle6/default.nix
 new file mode 100644
-index 000000000000..5973414f8dc5
+index 000000000000..89edc8f184ca
 --- /dev/null
-+++ b/pkgs/development/python-modules/xdis/default.nix
++++ b/pkgs/development/python-modules/uncompyle6/default.nix
 @@ -0,0 +1,25 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, nose
-+, six
++, spark_parser
++, xdis
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "xdis";
-+  version = "3.2.4";
++  pname = "uncompyle6";
++  version = "2.8.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0g2lh70837vigcbc1i58349wp2xzrhlsg2ahc92sn8d3jwxja4dk";
++    sha256 = "0hx5sji6qjvnq1p0zhvyk5hgracpv2w6iar1j59qwllxv115ffi1";
 +  };
 +
-+  propagatedBuildInputs = [ nose six ];
++  propagatedBuildInputs = [ spark_parser xdis ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Python cross-version byte-code disassembler and marshal routines";
-+    homepage = https://github.com/rocky/python-xdis/;
++    description = "Python cross-version byte-code deparser";
++    homepage = https://github.com/rocky/python-uncompyle6/;
 +    license = licenses.mit;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index efb2a473bbc8..fe0b16298b2b 100644
+index fe0b16298b2b..e5823130a53d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2464,21 +2464,7 @@ in {
+@@ -2466,20 +2466,7 @@ in {
  
-   colored = callPackage ../development/python-modules/colored { };
+   xdis = callPackage ../development/python-modules/xdis { };
  
--  xdis = buildPythonPackage rec {
--    name = "xdis-${version}";
--    version = "3.2.4";
+-  uncompyle6 = buildPythonPackage rec {
+-    name = "uncompyle6-${version}";
+-    version = "2.8.3";
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/x/xdis/${name}.tar.gz";
--      sha256 = "0g2lh70837vigcbc1i58349wp2xzrhlsg2ahc92sn8d3jwxja4dk";
+-      url = "mirror://pypi/u/uncompyle6/${name}.tar.gz";
+-      sha256 = "0hx5sji6qjvnq1p0zhvyk5hgracpv2w6iar1j59qwllxv115ffi1";
 -    };
--    propagatedBuildInputs = with self; [ nose six ];
--
+-    propagatedBuildInputs = with self; [ spark_parser xdis ];
 -    meta = {
--      description = "Python cross-version byte-code disassembler and marshal routines";
--      homepage = https://github.com/rocky/python-xdis/;
+-      description = "Python cross-version byte-code deparser";
+-      homepage = https://github.com/rocky/python-uncompyle6/;
 -      license = licenses.mit;
 -    };
 -  };
-+  xdis = callPackage ../development/python-modules/xdis { };
++  uncompyle6 = callPackage ../development/python-modules/uncompyle6 { };
  
-   uncompyle6 = buildPythonPackage rec {
-     name = "uncompyle6-${version}";
+   lsi = buildPythonPackage rec {
+     name = "lsi-${version}";
