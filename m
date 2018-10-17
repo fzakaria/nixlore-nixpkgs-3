@@ -1,51 +1,48 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/pulseaudio: Add extraModules config option
-Date: Wed, 17 Oct 2018 19:11:57 +0000
-Message-ID: <48639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pulseaudio-modules-bt: Patched rpath takes precedence over original
+Date: Wed, 17 Oct 2018 19:11:58 +0000
+Message-ID: <48639.patch.613d3bac86ee@nixpkgs.nixlore.dev>
+In-Reply-To: <48639@nixpkgs.nixlore.dev>
+References: <48639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48639/commits/613d3bac86eebfeec082ee742b1706f2cc66c7c1
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Previously the method to use `pulseaudio-modules-bt` was very hacky.
-With this PR the mechanism to use out-of-tree PA modules becomes:
-```nix
-  hardware.pulseaudio = {
-    enable = true;
-    extraModules = [ pkgs.pulseaudio-modules-bt ];
-    package = pkgs.pulseaudioFull;
-  };
-```
-The caveats are that any derivations in `extraModules` is expected to follow the same directory structure as `pulseaudio` does internally, that is:
-```nix
-"lib/pulse-${pulseaudio.version}/modules/module.so"
-```
-and the derivation is expected to take an argument `pulseaudio` that is the package specified in `hardware.pulseaudio.package`.
-Any `extraModules` are built with the specified package as an override.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This fixes a segmentation fault when loaded via pulseaudio's dl-search-path
 ---
+ pkgs/applications/audio/pulseaudio-modules-bt/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-cc @teto @lovek323
-
-edit: Additional documentation for any archeologists.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48639
-base-commit: 1c7d38bcfbf5a27fe3df9cefa1dac5864e492075
+diff --git a/pkgs/applications/audio/pulseaudio-modules-bt/default.nix b/pkgs/applications/audio/pulseaudio-modules-bt/default.nix
+index 6bb432b3fd88..b377db65c0c9 100644
+--- a/pkgs/applications/audio/pulseaudio-modules-bt/default.nix
++++ b/pkgs/applications/audio/pulseaudio-modules-bt/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , runCommand
+ , fetchFromGitHub
+-, libpulseaudio
+ , pulseaudio
+ , pkgconfig
+ , ffmpeg_4
+@@ -44,7 +43,6 @@ in stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    libpulseaudio
+     pulseaudio
+     ffmpeg_4
+     libtool
+@@ -67,7 +65,7 @@ in stdenv.mkDerivation rec {
+     for so in $out/lib/pulse-${pulseaudio.version}/modules/*.so; do
+       orig_rpath=$(patchelf --print-rpath "$so")
+       patchelf \
+-        --set-rpath "$orig_rpath:${lib.getLib ffmpeg_4}/lib:$out/lib/pulse-${pulseaudio.version}/modules" \
++        --set-rpath "${lib.getLib ffmpeg_4}/lib:$out/lib/pulse-${pulseaudio.version}/modules:$orig_rpath" \
+         "$so"
+     done
+   '';
