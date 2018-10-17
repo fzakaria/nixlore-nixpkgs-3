@@ -1,96 +1,80 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] pythonPackages.pygal: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:01:16 +0000
-Message-ID: <48633.patch.9b1292552189@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] pythonPackages.graphviz: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:01:17 +0000
+Message-ID: <48633.patch.d9cbc217eab9@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/9b1292552189f42d20435aff0a17e1641b9e1eea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/d9cbc217eab9f070612eae230507c63003336686
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pygal/default.nix          | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 +-----------
- 2 files changed, 37 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/pygal/default.nix
+ .../python-modules/graphviz/default.nix       | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +------------
+ 2 files changed, 26 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/graphviz/default.nix
 
-diff --git a/pkgs/development/python-modules/pygal/default.nix b/pkgs/development/python-modules/pygal/default.nix
+diff --git a/pkgs/development/python-modules/graphviz/default.nix b/pkgs/development/python-modules/graphviz/default.nix
 new file mode 100644
-index 000000000000..d1a25caabbee
+index 000000000000..42a698906814
 --- /dev/null
-+++ b/pkgs/development/python-modules/pygal/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/graphviz/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, isPyPy
-+, flask
-+, pyquery
-+, pytest
-+, cairosvg
-+, tinycss
-+, cssselect
-+, lxml
++, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pygal";
-+  version = "2.3.1";
-+
-+  doCheck = !isPyPy;  # one check fails with pypy
++  pname = "graphviz";
++  version = "0.9";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "7ba5a191233d0c2d8bf4b4d26b06e42bd77483a59ba7d3e5b884d81d1a870667";
++    extension = "zip";
++    sha256 = "14r9brj4r31b3qy1nnn34v3l4h0n39bqxg9sn2fz4p3pp5mglnl6";
 +  };
 +
-+  buildInputs = [ flask pyquery pytest ];
-+  propagatedBuildInputs = [ cairosvg tinycss cssselect ]
-+    ++ stdenv.lib.optionals (!isPyPy) [ lxml ];
++  propagatedBuildInputs = [ pkgs.graphviz ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Sexy and simple python charting";
-+    homepage = http://www.pygal.org;
-+    license = licenses.lgpl3;
-+    maintainers = with maintainers; [ sjourdois ];
++    description = "Simple Python interface for Graphviz";
++    homepage = https://github.com/xflr6/graphviz;
++    license = licenses.mit;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 20f84331efcc..f1fc2e63b897 100644
+index f1fc2e63b897..cbde624cfa1c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2873,28 +2873,7 @@ in {
+@@ -2879,23 +2879,7 @@ in {
  
-   pint = callPackage ../development/python-modules/pint { };
+   pyte = callPackage ../development/python-modules/pyte { };
  
--  pygal = buildPythonPackage rec {
--    pname = "pygal";
--    version = "2.3.1";
--    name = "${pname}-${version}";
+-  graphviz = buildPythonPackage rec {
+-    name = "graphviz-${version}";
+-    version = "0.9";
 -
--    doCheck = !isPyPy;  # one check fails with pypy
--
--    src = fetchPypi {
--      inherit pname version;
--      sha256 = "7ba5a191233d0c2d8bf4b4d26b06e42bd77483a59ba7d3e5b884d81d1a870667";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/g/graphviz/${name}.zip";
+-      sha256 = "14r9brj4r31b3qy1nnn34v3l4h0n39bqxg9sn2fz4p3pp5mglnl6";
 -    };
 -
--    buildInputs = with self; [ flask pyquery pytest ];
--    propagatedBuildInputs = with self; [ cairosvg tinycss cssselect ] ++ optionals (!isPyPy) [ lxml ];
+-    propagatedBuildInputs = [ pkgs.graphviz ];
 -
 -    meta = {
--      description = "Sexy and simple python charting";
--      homepage = http://www.pygal.org;
--      license = licenses.lgpl3;
--      maintainers = with maintainers; [ sjourdois ];
+-      description = "Simple Python interface for Graphviz";
+-      homepage = https://github.com/xflr6/graphviz;
+-      license = licenses.mit;
 -    };
 -  };
-+  pygal = callPackage ../development/python-modules/pygal { };
++  graphviz = callPackage ../development/python-modules/graphviz { };
  
-   pytaglib = callPackage ../development/python-modules/pytaglib { };
+   pygraphviz = callPackage ../development/python-modules/pygraphviz { };
  
