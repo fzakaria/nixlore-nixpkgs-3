@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boehmgc: 7.6.8 -> 8.0.0
-Date: Wed, 17 Oct 2018 18:23:29 +0000
-Message-ID: <48560.c430736044@nixpkgs.nixlore.dev>
-In-Reply-To: <48560@nixpkgs.nixlore.dev>
-References: <48560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Let folks try xi-editor (`xi-core`) and various front-ends.
+Date: Wed, 17 Oct 2018 18:29:23 +0000
+Message-ID: <48593.c430738460@nixpkgs.nixlore.dev>
+In-Reply-To: <48593@nixpkgs.nixlore.dev>
+References: <48593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48560#issuecomment-430736044
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48593#issuecomment-430738460
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know of newer reference than that RFC, and I don't see a reason to split the discussion into other threads.  In any case, `staging` is still the default branch to merge to (for mass-rebuild changes).
+Hmm, okay I'll move to my nur repo instead then ^_^.
