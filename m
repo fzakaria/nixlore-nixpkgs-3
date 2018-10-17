@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] theme-obsidian2: 2.6 -> 2.7
-Date: Wed, 17 Oct 2018 02:54:21 +0000
-Message-ID: <48601.c430471590@nixpkgs.nixlore.dev>
-In-Reply-To: <48601@nixpkgs.nixlore.dev>
-References: <48601@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/17] Set CMAKE_SYSTEM_* for cross compiling
+Date: Wed, 17 Oct 2018 03:00:53 +0000
+Message-ID: <48602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48601#issuecomment-430471590
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48602
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48601&attempt_id=5a61c274-9c06-4d51-bcee-919821736263)
+###### Motivation for this change
+This sets some new variables in make-derivation for cross compiling with CMAKE. Here is the list:
 
-Attempted: theme-obsidian2
+- CMAKE_SYSTEM_NAME
+- CMAKE_SYSTEM_PROCESSOR
+- CMAKE_SYSTEM_VERSION
+- CMAKE_HOST_SYSTEM_NAME
+- CMAKE_HOST_SYSTEM_PROCESSOR
+- CMAKE_HOST_SYSTEM_VERSION
 
-Partial log (click to expand)
-```
-no configure script, doing nothing
-building
-no Makefile, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/an4i231grdf6bj50gfpwp3s1f5lbladf-theme-obsidian2-2.7
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/an4i231grdf6bj50gfpwp3s1f5lbladf-theme-obsidian2-2.7
-checking for references to /build in /nix/store/an4i231grdf6bj50gfpwp3s1f5lbladf-theme-obsidian2-2.7...
-/nix/store/an4i231grdf6bj50gfpwp3s1f5lbladf-theme-obsidian2-2.7
-```
+To do this, we need to start keeping track of uname values, respectively:
+
+- uname -s (stdenv.buildPlatform.uname.system)
+- uname -p (stdenv.buildPlatform.uname.processor)
+- uname -r (stdenv.buildPlatform.uname.release)
+
+We don't really have a way to get the last one, so leave it null for now.
+
+Also remove some old hacks setting CMAKE_SYSTEM_NAME ad-hoc. And also add some windows doubles (were strangely missing).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48602
+base-commit: 9a3e4186644da4029c47335db4fd1b89e7b88880
