@@ -1,96 +1,99 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] pythonPackages.genshi: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:00:23 +0000
-Message-ID: <48633.patch.e3b1f86830c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] pythonPackages.geventhttpclient: refactor move to pyhton-modules
+Date: Wed, 17 Oct 2018 16:00:24 +0000
+Message-ID: <48633.patch.e4aab2ead448@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/e3b1f86830c3399bf542c79da1702fa175b98891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/e4aab2ead448b938b4cae4dce657693009ad5207
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/genshi/default.nix         | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 27 +---------------
- 2 files changed, 33 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/development/python-modules/genshi/default.nix
+ .../geventhttpclient/default.nix              | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 26 +-------------
+ 2 files changed, 37 insertions(+), 25 deletions(-)
+ create mode 100644 pkgs/development/python-modules/geventhttpclient/default.nix
 
-diff --git a/pkgs/development/python-modules/genshi/default.nix b/pkgs/development/python-modules/genshi/default.nix
+diff --git a/pkgs/development/python-modules/geventhttpclient/default.nix b/pkgs/development/python-modules/geventhttpclient/default.nix
 new file mode 100644
-index 000000000000..ad6f4ee1b21e
+index 000000000000..6a78d60544db
 --- /dev/null
-+++ b/pkgs/development/python-modules/genshi/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/geventhttpclient/default.nix
+@@ -0,0 +1,36 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, setuptools
++, pytest
++, gevent
++, certifi
++, six
++, backports_ssl_match_hostname
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "Genshi";
-+  version = "0.7.1";
++  pname = "geventhttpclient";
++  version = "1.3.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0d87ae62cf2ed92133f35725da51e02d09f79bb4cb986f0d948408a0279dd3f8";
++    sha256 = "bd87af8854f5fb05738916c8973671f7035568aec69b7c842887d6faf9c0a01d";
 +  };
 +
-+  # FAIL: test_sanitize_remove_script_elem (genshi.filters.tests.html.HTMLSanitizerTestCase)
-+  # FAIL: test_sanitize_remove_src_javascript (genshi.filters.tests.html.HTMLSanitizerTestCase)
-+  doCheck = false;
++  buildInputs = [ pytest ];
++  propagatedBuildInputs = [ gevent certifi six backports_ssl_match_hostname ];
 +
-+  buildInputs = [ setuptools ];
++  # Several tests fail that require network
++  doCheck = false;
++  checkPhase = ''
++    py.test $out
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Python components for parsing HTML, XML and other textual content";
-+    longDescription = ''
-+      Python library that provides an integrated set of components for
-+      parsing, generating, and processing HTML, XML or other textual
-+      content for output generation on the web.
-+    '';
-+    homepage = https://genshi.edgewall.org/;
-+    license = licenses.bsd0;
++    homepage = https://github.com/gwik/geventhttpclient;
++    description = "HTTP client library for gevent";
++    license = licenses.mit;
++    maintainers = with maintainers; [ koral ];
 +  };
++
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4ba370abb4b0..462b725cb3be 100644
+index 462b725cb3be..9e1572115a5d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2360,32 +2360,7 @@ in {
- 
-   gdrivefs = callPackage ../development/python-modules/gdrivefs { };
- 
--  genshi = buildPythonPackage {
--    name = "genshi-0.7";
--
--    src = pkgs.fetchurl {
--      url = http://ftp.edgewall.com/pub/genshi/Genshi-0.7.tar.gz;
--      sha256 = "0lkkbp6fbwzv0zda5iqc21rr7rdldkwh3hfabfjl9i4bwq14858x";
--    };
--
--    # FAIL: test_sanitize_remove_script_elem (genshi.filters.tests.html.HTMLSanitizerTestCase)
--    # FAIL: test_sanitize_remove_src_javascript (genshi.filters.tests.html.HTMLSanitizerTestCase)
--    doCheck = false;
--
--    buildInputs = with self; [ setuptools ];
--
--    meta = {
--      description = "Python components for parsing HTML, XML and other textual content";
--
--      longDescription = ''
--        Python library that provides an integrated set of
--        components for parsing, generating, and processing HTML, XML or other
--        textual content for output generation on the web.
--      '';
--
--      license = "BSD";
--    };
--  };
-+  genshi = callPackage ../development/python-modules/genshi { };
+@@ -2364,31 +2364,7 @@ in {
  
    gevent = callPackage ../development/python-modules/gevent { };
  
+-  geventhttpclient = buildPythonPackage rec {
+-    name = "geventhttpclient-${version}";
+-    version = "1.3.1";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/g/geventhttpclient/${name}.tar.gz";
+-      sha256 = "bd87af8854f5fb05738916c8973671f7035568aec69b7c842887d6faf9c0a01d";
+-    };
+-
+-    buildInputs = with self; [ pytest ];
+-    propagatedBuildInputs = with self; [ gevent certifi six backports_ssl_match_hostname ];
+-
+-    # Several tests fail that require network
+-    doCheck = false;
+-    checkPhase = ''
+-      py.test $out
+-    '';
+-
+-    meta = {
+-      homepage = https://github.com/gwik/geventhttpclient;
+-      description = "HTTP client library for gevent";
+-      license = licenses.mit;
+-      maintainers = with maintainers; [ koral ];
+-    };
+-  };
++  geventhttpclient = callPackage ../development/python-modules/geventhttpclient { };
+ 
+   gevent-socketio = buildPythonPackage rec {
+     name = "gevent-socketio-0.3.6";
