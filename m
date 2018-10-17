@@ -1,10 +1,12 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Kernel: support shellHook when defining kernel
-Date: Wed, 17 Oct 2018 11:03:14 +0000
-Message-ID: <48616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Kernel: support shellHook when defining kernel
+Date: Wed, 17 Oct 2018 11:03:15 +0000
+Message-ID: <48616.patch.57915b00b221@nixpkgs.nixlore.dev>
+In-Reply-To: <48616@nixpkgs.nixlore.dev>
+References: <48616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48616/commits/57915b00b22155e300b5bb12b5bf14143253a9ef
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,24 +29,29 @@ So that
   };
 ```
 works for instance.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/manual-config.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48616
-base-commit: 7dea8e403e5540d1c1fe1b5f1003f81bb0971eb5
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 5e6023582082..f5c8ba31d903 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -36,6 +36,8 @@ in {
+   allowImportFromDerivation ? false,
+   # ignored
+   features ? null,
++
++  shellHook ? ""
+ }:
+ 
+ let
+@@ -269,6 +271,8 @@ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.platform kernelPatches
+ 
+   hardeningDisable = [ "bindnow" "format" "fortify" "stackprotector" "pic" ];
+ 
++  inherit shellHook;
++
+   # Absolute paths for compilers avoid any PATH-clobbering issues.
+   makeFlags = commonMakeFlags ++ [
+     "CC=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"
