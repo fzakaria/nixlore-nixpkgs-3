@@ -1,110 +1,40 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] python2.pkgs.gst-python: fix build
-Date: Wed, 17 Oct 2018 01:48:23 +0000
-Message-ID: <48600.patch.0d2f06ae3a1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] gst_all_1.gst-plugins-base: add python3 for install script
+Date: Wed, 17 Oct 2018 01:48:24 +0000
+Message-ID: <48600.patch.3a0e19352070@nixpkgs.nixlore.dev>
 In-Reply-To: <48600@nixpkgs.nixlore.dev>
 References: <48600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48600/commits/0d2f06ae3a1f8347dc09cd0dfe6d12b757368e4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48600/commits/3a0e193520708bb4890e2c3d3bd65d385ed0d602
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Meson no longer propagates it so we need to re-add it.
 ---
- .../python-modules/gst-python/default.nix     | 36 +++++++++++++------
- .../different-path-with-pygobject.patch       | 20 -----------
- 2 files changed, 25 insertions(+), 31 deletions(-)
- delete mode 100644 pkgs/development/python-modules/gst-python/different-path-with-pygobject.patch
+ pkgs/development/libraries/gstreamer/base/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
-index 057c24f79c3a..8cbc08dbbfd0 100644
---- a/pkgs/development/python-modules/gst-python/default.nix
-+++ b/pkgs/development/python-modules/gst-python/default.nix
-@@ -1,5 +1,5 @@
--{ buildPythonPackage, fetchurl, stdenv, meson, ninja, pkgconfig, python, pygobject3
--, gst-plugins-base, ncurses
-+{ buildPythonPackage, fetchurl, meson, ninja, stdenv, pkgconfig, python, pygobject3
-+, gobjectIntrospection, gst-plugins-base, isPy3k
- }:
+diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
+index 30a0f9e58d4a..c67526fb712d 100644
+--- a/pkgs/development/libraries/gstreamer/base/default.nix
++++ b/pkgs/development/libraries/gstreamer/base/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, fetchpatch, lib
+ , pkgconfig, meson, ninja, gettext, gobjectIntrospection
+-, python, gstreamer, orc, pango, libtheora
++, python3, gstreamer, orc, pango, libtheora
+ , libintl, libopus
+ , enableX11 ? stdenv.isLinux, libXv
+ , enableWayland ? stdenv.isLinux, wayland
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
  
- let
-@@ -10,6 +10,8 @@ in buildPythonPackage rec {
-   inherit pname version;
-   format = "other";
+   outputs = [ "out" "dev" ];
  
-+  outputs = [ "out" "dev" ];
-+
-   src = fetchurl {
-     urls = [
-       "${meta.homepage}/src/gst-python/${name}.tar.xz"
-@@ -18,21 +20,33 @@ in buildPythonPackage rec {
-     sha256 = "06ssx19fs6pg4d32p9ph9w4f0xwmxaw2dxfj17rqkn5njd7v5zfh";
-   };
+-  nativeBuildInputs = [ pkgconfig python gettext gobjectIntrospection ]
++  nativeBuildInputs = [ pkgconfig python3 gettext gobjectIntrospection ]
  
--  outputs = [ "out" "dev" ];
-+  patches = [
-+    # Meson build does not support Python 2 at the moment
-+    # https://bugzilla.gnome.org/show_bug.cgi?id=796092
-+    (fetchurl {
-+      name = "0002-meson-use-new-python-module.patch";
-+      url = https://bugzilla.gnome.org/attachment.cgi?id=371989;
-+      sha256 = "1k46nvw175c1wvkqnx783i9d4w9vn431spcl48jb3y224jj3va08";
-+    })
-+  ];
- 
--  nativeBuildInputs = [ meson ninja pkgconfig python ];
-+  # TODO: First python_dep in meson.build needs to be removed
-+  postPatch = ''
-+    substituteInPlace meson.build --replace python3 python${if isPy3k then "3" else "2"}
-+  '';
- 
--  # XXX: in the Libs.private field of python3.pc
--  buildInputs = [ ncurses ];
-+  nativeBuildInputs = [ meson ninja pkgconfig python gobjectIntrospection ];
- 
-   mesonFlags = [
--    "-Dpygi-overrides-dir=${python.sitePackages}/gi/overrides"
-+    "-Dpython=python${if isPy3k then "3" else "2"}"
-+    "-Dpygi-overrides-dir=${placeholder "out"}/${python.sitePackages}/gi/overrides"
-   ];
- 
--  postPatch = ''
--    chmod +x scripts/pythondetector # patchShebangs requires executable file
--    patchShebangs scripts/pythondetector
--  '';
-+  doCheck = true;
-+
-+  # TODO: Meson setup hook does not like buildPythonPackage
-+  # https://github.com/NixOS/nixpkgs/issues/47390
-+  installCheckPhase = "meson test --print-errorlogs";
- 
-   propagatedBuildInputs = [ gst-plugins-base pygobject3 ];
- 
-diff --git a/pkgs/development/python-modules/gst-python/different-path-with-pygobject.patch b/pkgs/development/python-modules/gst-python/different-path-with-pygobject.patch
-deleted file mode 100644
-index 7326b3630f70..000000000000
---- a/pkgs/development/python-modules/gst-python/different-path-with-pygobject.patch
-+++ /dev/null
-@@ -1,20 +0,0 @@
--diff -Nru gst-python-1.2.0-orig/gi/overrides/Makefile.in gst-python-1.2.0/gi/overrides/Makefile.in
----- gst-python-1.2.0-orig/gi/overrides/Makefile.in	2014-03-22 21:47:56.235364405 +0800
--+++ gst-python-1.2.0/gi/overrides/Makefile.in	2014-03-22 21:48:28.737958066 +0800
--@@ -356,7 +356,7 @@
-- 
-- # We install everything in the gi/overrides folder
-- pygioverridesdir = $(PYGI_OVERRIDES_DIR)
---pygioverrides_PYTHON = Gst.py GstPbutils.py
--+pygioverrides_PYTHON = Gst.py GstPbutils.py __init__.py
-- pygioverridesexecdir = $(PYGI_OVERRIDES_DIR)
-- EXTRA_DIST = Gst.py
-- INCLUDES = $(PYTHON_INCLUDES)
--diff -Nru gst-python-1.2.0-orig/gi/overrides/__init__.py gst-python-1.2.0/gi/overrides/__init__.py
----- gst-python-1.2.0-orig/gi/overrides/__init__.py	1970-01-01 08:00:00.000000000 +0800
--+++ gst-python-1.2.0/gi/overrides/__init__.py	2014-03-22 21:48:15.442124287 +0800
--@@ -0,0 +1,4 @@
--+from pkgutil import extend_path
--+
--+__path__ = extend_path(__path__, __name__)
--+print(__path__, __name__)
+   # Broken meson with Darwin. Should hopefully be fixed soon. Tracking
+   # in https://bugzilla.gnome.org/show_bug.cgi?id=781148.
