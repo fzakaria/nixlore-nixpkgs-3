@@ -1,90 +1,77 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] pythonPackages.ntfy: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:01:40 +0000
-Message-ID: <48633.patch.a98bb1b06fee@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] pythonPackages.ntplib: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:01:41 +0000
+Message-ID: <48633.patch.be09209b3ccd@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/a98bb1b06feeb2486160b0a3dc22490abe5795b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/be09209b3ccd351c0411b057d4f8a72346949a65
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ntfy/default.nix           | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +----------
- 2 files changed, 34 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/ntfy/default.nix
+ .../python-modules/ntplib/default.nix         | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 16 +------------
+ 2 files changed, 25 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/ntplib/default.nix
 
-diff --git a/pkgs/development/python-modules/ntfy/default.nix b/pkgs/development/python-modules/ntfy/default.nix
+diff --git a/pkgs/development/python-modules/ntplib/default.nix b/pkgs/development/python-modules/ntplib/default.nix
 new file mode 100644
-index 000000000000..5d54b0928b6f
+index 000000000000..d6506ae4b4ad
 --- /dev/null
-+++ b/pkgs/development/python-modules/ntfy/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/ntplib/default.nix
+@@ -0,0 +1,24 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchFromGitHub
-+, appdirs
-+, pyyaml
-+, requests
-+, dbus-python
-+, emoji
-+, sleekxmpp
-+, mock
++, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.2.0";
-+  pname = "ntfy";
++  pname = "ntplib";
++  version = "0.3.3";
 +
-+  src = fetchFromGitHub {
-+    owner = "dschep";
-+    repo = "ntfy";
-+    rev = "v${version}";
-+    sha256 = "0yjxwisxpxy3vpnqk9nw5k3db3xx6wyf6sk1px9m94s30glcq2cc";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "c4621b64d50be9461d9bd9a71ba0b4af06fbbf818bbd483752d95c1a4e273ede";
 +  };
 +
-+  propagatedBuildInputs = [ appdirs pyyaml requests dbus-python emoji sleekxmpp mock ];
++  # Require networking
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "A utility for sending notifications, on demand and when commands finish";
-+    homepage = http://ntfy.rtfd.org/;
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ kamilchm ];
++    description = "Python NTP library";
++    homepage = http://code.google.com/p/ntplib/;
++    license = licenses.mit;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d676ced41f62..62b3a8838079 100644
+index 62b3a8838079..712d9940f5de 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2946,25 +2946,7 @@ in {
+@@ -2948,21 +2948,7 @@ in {
  
-   emoji = callPackage ../development/python-modules/emoji { };
+   ntfy = callPackage ../development/python-modules/ntfy { };
  
--  ntfy = buildPythonPackage rec {
--    version = "1.2.0";
--    name = "ntfy-${version}";
--    src = pkgs.fetchFromGitHub {
--      owner = "dschep";
--      repo = "ntfy";
--      rev = "v${version}";
--      sha256 = "0yjxwisxpxy3vpnqk9nw5k3db3xx6wyf6sk1px9m94s30glcq2cc";
+-  ntplib = buildPythonPackage rec {
+-    name = "ntplib-0.3.3";
+-    src = pkgs.fetchurl {
+-      url = mirror://pypi/n/ntplib/ntplib-0.3.3.tar.gz;
+-      sha256 = "c4621b64d50be9461d9bd9a71ba0b4af06fbbf818bbd483752d95c1a4e273ede";
 -    };
 -
--    propagatedBuildInputs = with self; [ appdirs pyyaml requests dbus-python emoji sleekxmpp mock ];
+-    # Require networking
+-    doCheck = false;
 -
 -    meta = {
--      description = "A utility for sending notifications, on demand and when commands finish";
--      homepage = http://ntfy.rtfd.org/;
--      license = licenses.gpl3;
--      maintainers = with maintainers; [ kamilchm ];
+-      description = "Python NTP library";
+-      license = licenses.mit;
 -    };
 -  };
-+  ntfy = callPackage ../development/python-modules/ntfy { };
++  ntplib = callPackage ../development/python-modules/ntplib { };
  
-   ntplib = buildPythonPackage rec {
-     name = "ntplib-0.3.3";
+   numba = callPackage ../development/python-modules/numba { };
+ 
