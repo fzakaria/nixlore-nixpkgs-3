@@ -1,15 +1,33 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpa: 0.9.10 -> 0.10.0
-Date: Wed, 17 Oct 2018 14:49:40 +0000
-Message-ID: <48620.merged.1539787780@nixpkgs.nixlore.dev>
-In-Reply-To: <48620@nixpkgs.nixlore.dev>
-References: <48620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 5.2.4 -> 5.3.1
+Date: Wed, 17 Oct 2018 14:54:14 +0000
+Message-ID: <48631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48620
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48631
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d447f01ec6f9c69b0387f1a53c5f7bc3ca050995.
+###### Motivation for this change
+[Latest Release](https://github.com/grafana/grafana/releases) with bugfixes and a few new features.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48631
+base-commit: d447f01ec6f9c69b0387f1a53c5f7bc3ca050995
