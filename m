@@ -1,39 +1,31 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] gst_all_1.gst-plugins-bad: add python3 for install script
-Date: Wed, 17 Oct 2018 01:48:25 +0000
-Message-ID: <48600.patch.dc1963594ea7@nixpkgs.nixlore.dev>
-In-Reply-To: <48600@nixpkgs.nixlore.dev>
-References: <48600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update bcachefs
+Date: Wed, 17 Oct 2018 01:58:12 +0000
+Message-ID: <48598.c430462122@nixpkgs.nixlore.dev>
+In-Reply-To: <48598@nixpkgs.nixlore.dev>
+References: <48598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48600/commits/dc1963594ea716a27bcac1a6714b492372638c56
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48598#issuecomment-430462122
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Meson no longer propagates it so we need to re-add it.
----
- pkgs/development/libraries/gstreamer/bad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48598&attempt_id=4c715ce1-316e-4617-acaf-21782d25f2e9)
 
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index 2140351068b5..5d9c03b19190 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, fetchpatch, meson, ninja, gettext
--, pkgconfig, python, gst-plugins-base, orc
-+, pkgconfig, python3, gst-plugins-base, orc
- , faacSupport ? false, faac ? null
- , faad2, libass, libkate, libmms, librdf, ladspaH
- , libnice, webrtc-audio-processing, lilv, lv2, serd, sord, sratom
-@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "dev" ];
- 
--  nativeBuildInputs = [ meson ninja pkgconfig python gettext ];
-+  nativeBuildInputs = [ meson ninja pkgconfig python3 gettext ];
- 
-   buildInputs = [
-     gst-plugins-base orc
+Attempted: linux_testing_bcachefs, bcachefs-tools
+
+Partial log (click to expand)
+```
+  CC [M]  drivers/gpu/drm/drm_plane_helper.o
+  CC [M]  drivers/gpu/drm/drm_dp_mst_topology.o
+  CC [M]  drivers/gpu/drm/drm_atomic_helper.o
+  CC [M]  drivers/gpu/drm/drm_kms_helper_common.o
+  CC [M]  drivers/gpu/drm/drm_dp_dual_mode_helper.o
+  CC [M]  drivers/gpu/drm/drm_simple_kms_helper.o
+  CC [M]  drivers/gpu/drm/drm_modeset_helper.o
+  CC [M]  drivers/gpu/drm/drm_scdc_helper.o
+building of '/nix/store/iykjy8qdqzx9fjzbfswpjwp620cbfwcv-linux-4.18.2018.10.12.drv' timed out after 1800 seconds
+error: build of '/nix/store/iykjy8qdqzx9fjzbfswpjwp620cbfwcv-linux-4.18.2018.10.12.drv' failed
+```
