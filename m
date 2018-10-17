@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wrappers: remove outdated upgrade code
-Date: Wed, 17 Oct 2018 12:05:44 +0000
-Message-ID: <48618.c430601770@nixpkgs.nixlore.dev>
-In-Reply-To: <48618@nixpkgs.nixlore.dev>
-References: <48618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update bcachefs (cherry pick for 18.09)
+Date: Wed, 17 Oct 2018 12:08:55 +0000
+Message-ID: <48619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48618#issuecomment-430601770
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48619
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48618&attempt_id=d4421fe4-7034-4f79-b775-c8f73dec9a3b)
+###### Motivation for this change
+There were some fixes related to suspending.
+As requested by @Infinisil in #48598
 
-Attempted: tests.sudo
+###### Things done
 
-Partial log (click to expand)
-```
-syncing
-machine: running command: sync
-machine: exit status 0
-10 out of 10 tests succeeded
-test script finished in 22.42s
-cleaning up
-killing machine (pid 597)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/l0qricjm2fv7lw0ccjrhgil1yr0ra6kz-vm-test-run-sudo
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48619
+base-commit: ff7413b1603bccae508253792d05476c1616999d
