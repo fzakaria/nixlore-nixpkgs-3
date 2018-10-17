@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Poezio bump
-Date: Wed, 17 Oct 2018 08:39:46 +0000
-Message-ID: <48545.c430541124@nixpkgs.nixlore.dev>
+Date: Wed, 17 Oct 2018 08:42:13 +0000
+Message-ID: <48545.c430541866@nixpkgs.nixlore.dev>
 In-Reply-To: <48545@nixpkgs.nixlore.dev>
 References: <48545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48545#issuecomment-430541124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48545#issuecomment-430541866
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48545&attempt_id=9cf9fc8c-3272-4b8a-82b4-3567b4b6aa06)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48545&attempt_id=c92351eb-21e9-4cc3-bbec-ac3b44470c79)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: poezio
+Attempted: poezio
 
 Partial log (click to expand)
 ```
+test/test_config.py .........                                            [ 46%]
+test/test_logger.py ..                                                   [ 51%]
+test/test_poopt.py .                                                     [ 53%]
+test/test_tabs.py ........                                               [ 71%]
+test/test_theming.py ..                                                  [ 75%]
+test/test_windows.py ......                                              [ 88%]
+test/test_xhtml.py .....                                                 [100%]
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+========================== 45 passed in 1.14 seconds ===========================
+pytestcachePhase
 ```
