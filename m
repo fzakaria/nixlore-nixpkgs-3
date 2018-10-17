@@ -1,39 +1,30 @@
-From: =?utf-8?q?=E9=9A=A0=E5=B2=90=E5=A5=88?= <okinan@chiru.no>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bcachefs-tools: 2018-08-22 -> 2018-10-12
-Date: Wed, 17 Oct 2018 12:08:57 +0000
-Message-ID: <48619.patch.5f4617cfeadd@nixpkgs.nixlore.dev>
-In-Reply-To: <48619@nixpkgs.nixlore.dev>
-References: <48619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpa: 0.9.10 -> 0.10.0
+Date: Wed, 17 Oct 2018 12:12:08 +0000
+Message-ID: <48620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48619/commits/5f4617cfeadd65c7328dd6a44d70ce5f79a4cfa9
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48620
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0c4a7a86fd26a45c44c258181f7e2d977071b95a)
----
- pkgs/tools/filesystems/bcachefs-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://lists.gnupg.org/pipermail/gnupg-announce/2018q4/000430.html
 
-diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-index ee1ee2e61789..75737e2da7fc 100644
---- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
-+++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-@@ -2,12 +2,12 @@
- , liburcu, zlib, libaio, zstd, lz4 }:
- 
- stdenv.mkDerivation rec {
--  name = "bcachefs-tools-unstable-2018-08-22";
-+  name = "bcachefs-tools-unstable-2018-10-12";
- 
-   src = fetchgit {
-     url = "https://evilpiepirate.org/git/bcachefs-tools.git";
--    rev = "ebf97e8e01a8e76ff4bec23f29106430852c3081";
--    sha256 = "0f2ycin0gmi1a4fm7qln0c10zn451gljfbc2piy1fm768xqqrmld";
-+    rev = "55fbb25501330038e1714905b9ddeb25d875c11c";
-+    sha256 = "0cwzbyf133jc0fkc8nmjcvv3wmglqhyxda1hh10hgxrbq5vm39wx";
-   };
- 
-   enableParallelBuilding = true;
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48620
+base-commit: 7dea8e403e5540d1c1fe1b5f1003f81bb0971eb5
