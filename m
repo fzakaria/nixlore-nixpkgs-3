@@ -1,78 +1,82 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] pythonPackages.msrplib: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:01:08 +0000
-Message-ID: <48633.patch.d067269872b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] pythonPackage.munkres: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:01:09 +0000
+Message-ID: <48633.patch.2649160ebe40@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/d067269872b70765802f51d4fd9f0bcdaf8f5850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/2649160ebe40e33ad8d9501b2b919cc10420f4eb
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/msrplib/default.nix        | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 14 +---------
- 2 files changed, 28 insertions(+), 13 deletions(-)
- create mode 100644 pkgs/development/python-modules/msrplib/default.nix
+ .../python-modules/munkres/default.nix        | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +--------------
+ 2 files changed, 26 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/munkres/default.nix
 
-diff --git a/pkgs/development/python-modules/msrplib/default.nix b/pkgs/development/python-modules/msrplib/default.nix
+diff --git a/pkgs/development/python-modules/munkres/default.nix b/pkgs/development/python-modules/munkres/default.nix
 new file mode 100644
-index 000000000000..32a759a6a49e
+index 000000000000..af69834dd6f6
 --- /dev/null
-+++ b/pkgs/development/python-modules/msrplib/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/munkres/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchdarcs
-+, eventlib
-+, application
-+, gnutls
++, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-msrplib";
-+  version = "0.19";
++  pname = "munkres";
++  version = "1.0.6";
 +
-+  src = fetchdarcs {
-+    url = "http://devel.ag-projects.com/repositories/${pname}";
-+    rev = "release-${version}";
-+    sha256 = "0jqvvssbwzq7bwqn3wrjfnpj8zb558mynn2visnlrcma6b57yhwd";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "c78f803b9b776bfb20a25c9c7bb44adbf0f9202c2024d51aa5969d21e560208d";
 +  };
 +
-+  propagatedBuildInputs = [ eventlib application gnutls ];
++  # error: invalid command 'test'
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/AGProjects/python-msrplib;
-+    description = "Client library for MSRP protocol and its relay extension (RFC 4975 and RFC4976)";
-+    license = licenses.lgpl3;
++    homepage = http://bmc.github.com/munkres/;
++    description = "Munkres algorithm for the Assignment Problem";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ domenkozar ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 517f58e2e9bd..01d3f9ae02ac 100644
+index 01d3f9ae02ac..3415fb0ae48c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2843,19 +2843,7 @@ in {
-     '';
-   };
+@@ -2849,25 +2849,7 @@ in {
  
--  msrplib = buildPythonPackage rec {
--    pname = "python-msrplib";
--    name = "${pname}-${version}";
--    version = "0.19";
+   multiprocess = callPackage ../development/python-modules/multiprocess { };
+ 
+-  munkres = buildPythonPackage rec {
+-    name = "munkres-1.0.6";
 -
--    src = pkgs.fetchdarcs {
--      url = "http://devel.ag-projects.com/repositories/${pname}";
--      rev = "release-${version}";
--      sha256 = "0jqvvssbwzq7bwqn3wrjfnpj8zb558mynn2visnlrcma6b57yhwd";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/m/munkres/${name}.tar.gz";
+-      sha256 = "c78f803b9b776bfb20a25c9c7bb44adbf0f9202c2024d51aa5969d21e560208d";
 -    };
 -
--    propagatedBuildInputs = with self; [ eventlib application gnutls ];
+-    # error: invalid command 'test'
+-    doCheck = false;
+-
+-    meta = {
+-      homepage = http://bmc.github.com/munkres/;
+-      description = "Munkres algorithm for the Assignment Problem";
+-      license = licenses.bsd3;
+-      maintainers = with maintainers; [ domenkozar ];
+-    };
 -  };
-+  msrplib = callPackage ../development/python-modules/msrplib { };
+-
++  munkres = callPackage ../development/python-modules/munkres { };
  
-   multipledispatch = callPackage ../development/python-modules/multipledispatch { };
- 
+   musicbrainzngs = buildPythonPackage rec {
+     name = "musicbrainzngs-0.5";
