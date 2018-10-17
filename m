@@ -1,85 +1,98 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] pythonPackages.influxdb: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:00:48 +0000
-Message-ID: <48633.patch.44a41ac95913@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] pythonPackages.infoqscaper: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:00:49 +0000
+Message-ID: <48633.patch.5054199ac3d1@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/44a41ac9591363c45110b89568110e8c7cb70476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/5054199ac3d1351c6d026344fa0f95f820b90c63
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/influxdb/default.nix       | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +-----------
- 2 files changed, 30 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/influxdb/default.nix
+ .../python-modules/infoqscraper/default.nix   | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 27 +--------------
+ 2 files changed, 35 insertions(+), 26 deletions(-)
+ create mode 100644 pkgs/development/python-modules/infoqscraper/default.nix
 
-diff --git a/pkgs/development/python-modules/influxdb/default.nix b/pkgs/development/python-modules/influxdb/default.nix
+diff --git a/pkgs/development/python-modules/infoqscraper/default.nix b/pkgs/development/python-modules/infoqscraper/default.nix
 new file mode 100644
-index 000000000000..100ca5b0ff9a
+index 000000000000..f9ced7e63daf
 --- /dev/null
-+++ b/pkgs/development/python-modules/influxdb/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/infoqscraper/default.nix
+@@ -0,0 +1,34 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
-+, requests
-+, dateutil
-+, pytz
++, fetchFromGitHub
++, html5lib
 +, six
++, beautifulsoup4
++, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "influxdb";
-+  version = "4.0.0";
++  version = "0.1.0";
++  pname = "infoqscraper";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0injsml6zmb3hkgc03117fdlg573kbfgjbijpd5npf0vsy0xnpvz";
++  src = pkgs.fetchFromGitHub {
++    owner = "cykl";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "07mxp4mla7fwfc032f3mxrhjarnhkjqdxxibf9ba87c93z3dq8jj";
 +  };
 +
-+  # ImportError: No module named tests
++  # requires network
 +  doCheck = false;
-+  propagatedBuildInputs = [ requests dateutil pytz six ];
++
++  buildInputs = [ html5lib ];
++  propagatedBuildInputs = [ six beautifulsoup4 pkgs.ffmpeg pkgs.swftools pkgs.rtmpdump ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Python client for InfluxDB";
-+    homepage = https://github.com/influxdb/influxdb-python;
++    description = "Discover presentations and/or create a movie consisting of slides and audio track from an infoq url";
++    homepage = "https://github.com/cykl/infoqscraper/wiki";
 +    license = licenses.mit;
++    maintainers = with maintainers; [ edwtjo ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index be2465ca657a..fc10d29535df 100644
+index fc10d29535df..4553cbc40d07 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2482,24 +2482,7 @@ in {
+@@ -2484,32 +2484,7 @@ in {
  
-   inflection = callPackage ../development/python-modules/inflection { };
+   influxdb = callPackage ../development/python-modules/influxdb { };
  
--  influxdb = buildPythonPackage rec {
--    name = "influxdb-4.0.0";
+-  infoqscraper = buildPythonPackage rec {
+-    name = pname + "-" + version;
+-    version = "0.1.0";
+-    pname = "infoqscraper";
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/i/influxdb/${name}.tar.gz";
--      sha256 = "0injsml6zmb3hkgc03117fdlg573kbfgjbijpd5npf0vsy0xnpvz";
+-    src = pkgs.fetchFromGitHub {
+-      owner = "cykl";
+-      repo = pname;
+-      rev = "v" + version;
+-      sha256 = "07mxp4mla7fwfc032f3mxrhjarnhkjqdxxibf9ba87c93z3dq8jj";
 -    };
 -
--    # ImportError: No module named tests
+-    # requires network
 -    doCheck = false;
--    propagatedBuildInputs = with self; [ requests dateutil pytz six ];
+-
+-    buildInputs = with self; [ html5lib ];
+-    propagatedBuildInputs = (with self; [ six beautifulsoup4 ])
+-                         ++ (with pkgs; [ ffmpeg swftools rtmpdump ]);
 -
 -    meta = {
--      description = "Python client for InfluxDB";
--      homepage = https://github.com/influxdb/influxdb-python;
+-      description = "Discover presentations and/or create a movie consisting of slides and audio track from an infoq url";
+-      homepage = "https://github.com/cykl/infoqscraper/wiki";
 -      license = licenses.mit;
+-      maintainers = with maintainers; [ edwtjo ];
 -    };
 -  };
-+  influxdb = callPackage ../development/python-modules/influxdb { };
++  infoqscraper = callPackage ../development/python-modules/infoqscraper { };
  
-   infoqscraper = buildPythonPackage rec {
-     name = pname + "-" + version;
+   inifile = buildPythonPackage rec {
+     name = "inifile-0.3";
