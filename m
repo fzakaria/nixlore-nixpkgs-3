@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pvlib: 0.5.2 -> 0.6.0
-Date: Wed, 17 Oct 2018 08:25:58 +0000
-Message-ID: <47671.merged.1539764758@nixpkgs.nixlore.dev>
-In-Reply-To: <47671@nixpkgs.nixlore.dev>
-References: <47671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/darkhttpd: module to enable darkhttpd
+Date: Wed, 17 Oct 2018 08:36:00 +0000
+Message-ID: <48036.rc225828893@nixpkgs.nixlore.dev>
+In-Reply-To: <48036.rc224963997@nixpkgs.nixlore.dev>
+References: <48036@nixpkgs.nixlore.dev> <48036.rc224963997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47671
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48036#discussion_r225828893
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17f1eebb5be05c96d56754a585b4672015abb706.
+> diff --git a/nixos/modules/services/web-servers/darkhttpd.nix b/nixos/modules/services/web-servers/darkhttpd.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +    systemd.services.darkhttpd = {
+> +      description = "Dark HTTPd";
+> +      wants = [ "network.target" ];
+> +      after = [ "network.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      serviceConfig = {
+> +        DynamicUser = true;
+> +        ExecStart = "${pkgs.darkhttpd}/bin/darkhttpd ${optionsToArgs}";
+
+Probably more of a pattern.
