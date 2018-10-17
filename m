@@ -1,34 +1,49 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mytetra: support opening urls under wayland
-Date: Wed, 17 Oct 2018 19:31:25 +0000
-Message-ID: <48641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mytetra: support opening urls under wayland
+Date: Wed, 17 Oct 2018 19:31:26 +0000
+Message-ID: <48641.patch.319c5dd79b8a@nixpkgs.nixlore.dev>
+In-Reply-To: <48641@nixpkgs.nixlore.dev>
+References: <48641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48641/commits/319c5dd79b8a3e0382846375c0cdab194f9a0258
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-xdg_utils is not available in case of wayland setup, so wrap mytetra with xdg_utils in path in order to add support of opening urls under wayland
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/mytetra/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48641
-base-commit: 4db9865d2f5a6b8159c2db4063be722bcfe23baa
+diff --git a/pkgs/applications/office/mytetra/default.nix b/pkgs/applications/office/mytetra/default.nix
+index c94d79a0ced7..5dae3c9f85c0 100644
+--- a/pkgs/applications/office/mytetra/default.nix
++++ b/pkgs/applications/office/mytetra/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, qmake, qtsvg }:
++{ stdenv, fetchurl, qmake, qtsvg, makeWrapper, xdg_utils }:
+ 
+ let
+   version = "1.43.27";
+@@ -9,7 +9,7 @@ in stdenv.mkDerivation rec {
+     sha256 = "1gzr11jy1bvnp28w2ar3wmh76g55jn9nra5la5qasnal6b5pg28h";
+   };
+ 
+-  nativeBuildInputs = [ qmake ];
++  nativeBuildInputs = [ qmake makeWrapper ];
+   buildInputs = [ qtsvg ];
+ 
+   hardeningDisable = [ "format" ];
+@@ -23,6 +23,11 @@ in stdenv.mkDerivation rec {
+       --replace ":/resource/pic/logo.svg" "$out/share/icons/hicolor/48x48/apps/mytetra.png"
+   '';
+ 
++  postFixup = ''
++    wrapProgram $out/bin/mytetra \
++      --prefix PATH : ${xdg_utils}/bin
++  '';
++
+   meta = with stdenv.lib; {
+     description = "Smart manager for information collecting";
+     homepage = https://webhamster.ru/site/page/index/articles/projectcode/138;
