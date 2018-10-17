@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.category-theory: fix build
-Date: Wed, 17 Oct 2018 07:22:33 +0000
-Message-ID: <48607.c430518538@nixpkgs.nixlore.dev>
-In-Reply-To: <48607@nixpkgs.nixlore.dev>
-References: <48607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unifiStable: 5.8.30 -> 5.9.29
+Date: Wed, 17 Oct 2018 07:24:24 +0000
+Message-ID: <48608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48607#issuecomment-430518538
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48608
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48607&attempt_id=155170ca-796f-49dc-aa9d-d0a259a47589)
+###### Motivation for this change
 
-Attempted: coqPackages.category-theory
+Latest unifiTesting was promoted to unifiStable. No new unifiTesting.
 
-Partial log (click to expand)
-```
-INSTALL Theory.glob /nix/store/06pwkf4snasp5ic66yw41s8p6ql8j0rp-coq8.8-category-theory-20181016/lib/coq/8.8/user-contrib/Category/
-make[1]: Entering directory '/build/category-theory-8049479'
-make[1]: Leaving directory '/build/category-theory-8049479'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/06pwkf4snasp5ic66yw41s8p6ql8j0rp-coq8.8-category-theory-20181016
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/06pwkf4snasp5ic66yw41s8p6ql8j0rp-coq8.8-category-theory-20181016/lib
-patching script interpreter paths in /nix/store/06pwkf4snasp5ic66yw41s8p6ql8j0rp-coq8.8-category-theory-20181016
-checking for references to /build in /nix/store/06pwkf4snasp5ic66yw41s8p6ql8j0rp-coq8.8-category-theory-20181016...
-/nix/store/06pwkf4snasp5ic66yw41s8p6ql8j0rp-coq8.8-category-theory-20181016
-```
+Cc @bachp
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48608
+base-commit: 725fcdef3f675e96e591377ff9776c72edb13c60
