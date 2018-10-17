@@ -1,101 +1,75 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] pythonPackages.gyp: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:00:35 +0000
-Message-ID: <48633.patch.f3b50d95ea0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] pythonPackages.hackauthlib: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:00:36 +0000
+Message-ID: <48633.patch.18c3f197b5f0@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/f3b50d95ea0b15a58c8bd246b8c82d703d00c27c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/18c3f197b5f04c624391de4bc5e648cd0e65acc7
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gyp/default.nix            | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 30 +---------------
- 2 files changed, 35 insertions(+), 29 deletions(-)
- create mode 100644 pkgs/development/python-modules/gyp/default.nix
+ .../python-modules/hawkauthlib/default.nix    | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 12 +--------
+ 2 files changed, 27 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/development/python-modules/hawkauthlib/default.nix
 
-diff --git a/pkgs/development/python-modules/gyp/default.nix b/pkgs/development/python-modules/gyp/default.nix
+diff --git a/pkgs/development/python-modules/hawkauthlib/default.nix b/pkgs/development/python-modules/hawkauthlib/default.nix
 new file mode 100644
-index 000000000000..46b0dde636af
+index 000000000000..46e49ba6b88b
 --- /dev/null
-+++ b/pkgs/development/python-modules/gyp/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/hawkauthlib/default.nix
+@@ -0,0 +1,26 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchgit
-+, isPy3k
++, requests
++, webob
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "gyp";
-+  version = "2015-06-11";
-+  disabled = isPy3k;
++  pname = "hawkauthlib";
++  version = "0.1.1";
 +
 +  src = fetchgit {
-+    url = "https://chromium.googlesource.com/external/gyp.git";
-+    rev = "fdc7b812f99e48c00e9a487bd56751bbeae07043";
-+    sha256 = "1imgxsl4mr1662vsj2mlnpvvrbz71yk00w8p85vi5bkgmc6awgiz";
++    url = https://github.com/mozilla-services/hawkauthlib.git;
++    rev = "refs/tags/v${version}";
++    sha256 = "0mr1mpx4j9q7sch9arwfvpysnpf2p7ijy7072wilxm8pnj0bwvsi";
 +  };
 +
-+  prePatch = stdenv.lib.optionals stdenv.isDarwin ''
-+    sed -i 's/raise.*No Xcode or CLT version detected.*/version = "7.0.0"/' pylib/gyp/xcode_emulation.py
-+  '';
-+
-+  patches = stdenv.lib.optionals stdenv.isDarwin [
-+    ./no-darwin-cflags.patch
-+    ./no-xcode.patch
-+  ];
++  propagatedBuildInputs = [ requests webob ];
 +
 +  meta = with stdenv.lib; {
-+    description = "A tool to generate native build files";
-+    homepage = https://chromium.googlesource.com/external/gyp/+/master/README.md;
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ codyopel ];
++    homepage = https://github.com/mozilla-services/hawkauthlib;
++    description = "Hawk Access Authentication protocol";
++    license = licenses.mpl20;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8b18f7e1e05a..961c4e3dfb15 100644
+index 961c4e3dfb15..6c14e4ccedba 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2430,35 +2430,7 @@ in {
+@@ -2438,17 +2438,7 @@ in {
  
-   gspread = callPackage ../development/python-modules/gspread { };
+   gunicorn = callPackage ../development/python-modules/gunicorn { };
  
--  gyp = buildPythonPackage rec {
--    name = "gyp-${version}";
--    version = "2015-06-11";
--
+-  hawkauthlib = buildPythonPackage rec {
+-    name = "hawkauthlib-${version}";
+-    version = "0.1.1";
 -    src = pkgs.fetchgit {
--      url = "https://chromium.googlesource.com/external/gyp.git";
--      rev = "fdc7b812f99e48c00e9a487bd56751bbeae07043";
--      sha256 = "1imgxsl4mr1662vsj2mlnpvvrbz71yk00w8p85vi5bkgmc6awgiz";
+-      url = https://github.com/mozilla-services/hawkauthlib.git;
+-      rev = "refs/tags/v${version}";
+-      sha256 = "0mr1mpx4j9q7sch9arwfvpysnpf2p7ijy7072wilxm8pnj0bwvsi";
 -    };
 -
--    prePatch = optionals pkgs.stdenv.isDarwin ''
--      sed -i 's/raise.*No Xcode or CLT version detected.*/version = "7.0.0"/' pylib/gyp/xcode_emulation.py
--    '';
--
--    patches = optionals pkgs.stdenv.isDarwin [
--      ../development/python-modules/gyp/no-darwin-cflags.patch
--      ../development/python-modules/gyp/no-xcode.patch
--    ];
--
--    disabled = isPy3k;
--
--    meta = {
--      description = "A tool to generate native build files";
--      homepage = https://chromium.googlesource.com/external/gyp/+/master/README.md;
--      license = licenses.bsd3;
--      maintainers = with maintainers; [ codyopel ];
--      platforms = platforms.all;
--    };
+-    propagatedBuildInputs = with self; [ requests webob ];
 -  };
-+  gyp = callPackage ../development/python-modules/gyp { };
++  hawkauthlib = callPackage ../development/python-modules/hawkauthlib { };
  
-   guessit = callPackage ../development/python-modules/guessit { };
+   hdbscan = callPackage ../development/python-modules/hdbscan { };
  
