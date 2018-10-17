@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] Set CMAKE_SYSTEM_* for cross compiling
-Date: Wed, 17 Oct 2018 20:05:54 +0000
-Message-ID: <48602.c430769398@nixpkgs.nixlore.dev>
+Date: Wed, 17 Oct 2018 20:07:02 +0000
+Message-ID: <48602.c430769745@nixpkgs.nixlore.dev>
 In-Reply-To: <48602@nixpkgs.nixlore.dev>
 References: <48602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48602#issuecomment-430769398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48602#issuecomment-430769745
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48602&attempt_id=0ec013d2-6a4a-48e6-8abd-d26850451461)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48602&attempt_id=10847f68-b2e8-43b7-898e-c3d8f44b2b65)
 
 Attempted: pkgsCross.mingwW64.nix
 
 Partial log (click to expand)
 ```
-stripping (with command x86_64-pc-mingw32-strip and flags -S) in /nix/store/7g5g0gddj16jhhnn36ya1x39f45r85ql-curl-7.59.0-x86_64-pc-mingw32/lib
-patching script interpreter paths in /nix/store/7g5g0gddj16jhhnn36ya1x39f45r85ql-curl-7.59.0-x86_64-pc-mingw32
-gzipping man pages under /nix/store/h25xwv3nzz7j1nqc66k94nmmi05zin44-curl-7.59.0-x86_64-pc-mingw32-man/share/man/
-x86_64-pc-mingw32-strip is /nix/store/ml5yia4y3ib60zrzpxqqfqmnr4xiwg45-x86_64-pc-mingw32-binutils-2.30/bin/x86_64-pc-mingw32-strip
-patching script interpreter paths in /nix/store/h25xwv3nzz7j1nqc66k94nmmi05zin44-curl-7.59.0-x86_64-pc-mingw32-man
-gzipping man pages under /nix/store/5x0zbxxf69w1ma4g3vir7f7zsamq7rxi-curl-7.59.0-x86_64-pc-mingw32-devdoc/share/man/
-x86_64-pc-mingw32-strip is /nix/store/ml5yia4y3ib60zrzpxqqfqmnr4xiwg45-x86_64-pc-mingw32-binutils-2.30/bin/x86_64-pc-mingw32-strip
-patching script interpreter paths in /nix/store/5x0zbxxf69w1ma4g3vir7f7zsamq7rxi-curl-7.59.0-x86_64-pc-mingw32-devdoc
-cannot build derivation '/nix/store/1rzfrrdqfz7l9dywnik42p3y8p597miy-nix-2.1.3-x86_64-pc-mingw32.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/1rzfrrdqfz7l9dywnik42p3y8p597miy-nix-2.1.3-x86_64-pc-mingw32.drv' failed
+     : std::aligned_storage<sizeof(_Tp), std::alignment_of<_Tp>::value>
+                                  ^
+/nix/store/sjpqaijd1a93zkk4ynj58zaby938rh1y-x86_64-pc-mingw32-stage-final-gcc-debug-7.3.0/x86_64-pc-mingw32/include/c++/7.3.0/ext/aligned_buffer.h:85:34: error: invalid application of 'sizeof' to incomplete type 'std::promise<nix::DownloadResult>'
+make: *** [mk/patterns.mk:3: src/libstore/http-binary-cache-store.o] Error 1
+make: *** [mk/patterns.mk:3: src/libstore/binary-cache-store.o] Error 1
+make: *** [mk/patterns.mk:3: src/libstore/download.o] Error 1
+make: *** [mk/patterns.mk:3: src/libexpr/primops/fetchMercurial.o] Error 1
+make: *** [mk/patterns.mk:3: src/nix/sigs.o] Error 1
+builder for '/nix/store/chgwvlc4j36h5q98azigxng51yxx71lg-nix-2.1.3-x86_64-pc-mingw32.drv' failed with exit code 2
+error: build of '/nix/store/chgwvlc4j36h5q98azigxng51yxx71lg-nix-2.1.3-x86_64-pc-mingw32.drv' failed
 ```
