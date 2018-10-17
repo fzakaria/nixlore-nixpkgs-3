@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia: 1.0.0 -> 1.0.1
-Date: Wed, 17 Oct 2018 17:33:36 +0000
-Message-ID: <48191.c430719294@nixpkgs.nixlore.dev>
-In-Reply-To: <48191@nixpkgs.nixlore.dev>
-References: <48191@nixpkgs.nixlore.dev>
+Subject: Re: gvfs should hardcode references to gio
+Date: Wed, 17 Oct 2018 18:16:40 +0000
+Message-ID: <48547.c430733795@nixpkgs.nixlore.dev>
+In-Reply-To: <48547@nixpkgs.nixlore.dev>
+References: <48547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48191#issuecomment-430719294
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48547#issuecomment-430733795
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`openblasCompat` provides the LP64 version of openblas. However, `arpack` is build against `openblas` with an ILP64 interface. Could that be a problem here?
+gvfs utilities were removed in glib 2.58 (see https://github.com/NixOS/nixpkgs/pull/45950).
