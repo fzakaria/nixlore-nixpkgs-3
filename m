@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "codefionn" <codefionn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update Monero for upcoming hard fork [fix]
-Date: Wed, 17 Oct 2018 17:08:13 +0000
-Message-ID: <48634.c430710555@nixpkgs.nixlore.dev>
-In-Reply-To: <48634@nixpkgs.nixlore.dev>
-References: <48634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor-browser-bundle-bin: Added download link
+Date: Wed, 17 Oct 2018 17:09:44 +0000
+Message-ID: <48635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48634#issuecomment-430710555
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48635
+X-GitHub-Login: codefionn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48634&attempt_id=4a6b9a24-d796-4b1a-b4ae-cb7fee82cd7d)
+Added download link from which you would normally get the binary distribution
 
-Attempted: monero-gui
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/0kj7898rbw1c6pxf6m3cbcjqq1jjbr3p-monero-gui-0.13.0.3
-shrinking /nix/store/0kj7898rbw1c6pxf6m3cbcjqq1jjbr3p-monero-gui-0.13.0.3/bin/monero-wallet-gui
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/0kj7898rbw1c6pxf6m3cbcjqq1jjbr3p-monero-gui-0.13.0.3/bin
-patching script interpreter paths in /nix/store/0kj7898rbw1c6pxf6m3cbcjqq1jjbr3p-monero-gui-0.13.0.3
-checking for references to /build in /nix/store/0kj7898rbw1c6pxf6m3cbcjqq1jjbr3p-monero-gui-0.13.0.3...
-postPatchMkspecs
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/0kj7898rbw1c6pxf6m3cbcjqq1jjbr3p-monero-gui-0.13.0.3
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48635
+base-commit: 5179813d98baad08db90e8987107309c654c1848
