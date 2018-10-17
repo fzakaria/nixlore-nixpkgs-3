@@ -1,37 +1,60 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/wrappers: remove outdated upgrade code
-Date: Wed, 17 Oct 2018 12:02:58 +0000
-Message-ID: <48618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/wrappers: remove outdated upgrade code
+Date: Wed, 17 Oct 2018 12:02:59 +0000
+Message-ID: <48618.patch.843f6817fd53@nixpkgs.nixlore.dev>
+In-Reply-To: <48618@nixpkgs.nixlore.dev>
+References: <48618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48618/commits/843f6817fd53e679b8e4c52fc439ce4e2d9b13b1
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 As mentioned in the code comments themselves, this was only necessary
 for 16.09 -> 17.03 and as such is obsolete.
-
-cc @globin author of the code and corresponding comments
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/security/wrappers/default.nix | 29 ---------------------
+ 1 file changed, 29 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48618
-base-commit: 7dea8e403e5540d1c1fe1b5f1003f81bb0971eb5
+diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
+index 77e4b2a616d8..dcb9c8d4ed5f 100644
+--- a/nixos/modules/security/wrappers/default.nix
++++ b/nixos/modules/security/wrappers/default.nix
+@@ -180,35 +180,6 @@ in
+           # programs to be wrapped.
+           WRAPPER_PATH=${config.system.path}/bin:${config.system.path}/sbin
+ 
+-          # Remove the old /var/setuid-wrappers path from the system...
+-          #
+-          # TODO: this is only necessary for upgrades 16.09 => 17.x;
+-          # this conditional removal block needs to be removed after
+-          # the release.
+-          if [ -d /var/setuid-wrappers ]; then
+-            rm -rf /var/setuid-wrappers
+-            ln -s /run/wrappers/bin /var/setuid-wrappers
+-          fi
+-
+-          # Remove the old /run/setuid-wrappers-dir path from the
+-          # system as well...
+-          #
+-          # TODO: this is only necessary for upgrades 16.09 => 17.x;
+-          # this conditional removal block needs to be removed after
+-          # the release.
+-          if [ -d /run/setuid-wrapper-dirs ]; then
+-            rm -rf /run/setuid-wrapper-dirs
+-            ln -s /run/wrappers/bin /run/setuid-wrapper-dirs
+-          fi
+-
+-          # TODO: this is only necessary for upgrades 16.09 => 17.x;
+-          # this conditional removal block needs to be removed after
+-          # the release.
+-          if readlink -f /run/booted-system | grep nixos-17 > /dev/null; then
+-            rm -rf /run/setuid-wrapper-dirs
+-            rm -rf /var/setuid-wrappers
+-          fi
+-
+           # We want to place the tmpdirs for the wrappers to the parent dir.
+           wrapperDir=$(mktemp --directory --tmpdir="${parentWrapperDir}" wrappers.XXXXXXXXXX)
+           chmod a+rx $wrapperDir
