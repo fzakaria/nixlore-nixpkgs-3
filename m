@@ -1,84 +1,59 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] pythonPackages.sortedcollections: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:00:58 +0000
-Message-ID: <48633.patch.dab7feb5d4d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] pythonPackages.editorconfig: refactor join with EditorConfig attr
+Date: Wed, 17 Oct 2018 16:00:59 +0000
+Message-ID: <48633.patch.de2220816a88@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/dab7feb5d4d144e0586f11cbe680009bdcd7d3ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/de2220816a88fda3b0efd8f2cc94b430e637347b
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sortedcollections/default.nix             | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +-------------
- 2 files changed, 28 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/sortedcollections/default.nix
+ .../python-modules/editorconfig/default.nix      |  2 +-
+ pkgs/top-level/python-packages.nix               | 16 +---------------
+ 2 files changed, 2 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sortedcollections/default.nix b/pkgs/development/python-modules/sortedcollections/default.nix
-new file mode 100644
-index 000000000000..b80e5655ff99
---- /dev/null
-+++ b/pkgs/development/python-modules/sortedcollections/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, sortedcontainers
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "sortedcollections";
-+  version = "0.4.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "12dlzln9gyv8smsy2k6d6dmr0ywrpwyrr1cjy649ia5h1g7xdvwa";
-+  };
-+
-+  buildInputs = [ sortedcontainers ];
-+
-+  # wants to test all python versions with tox:
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    description = "Python Sorted Collections";
-+    homepage = http://www.grantjenks.com/docs/sortedcollections/;
-+    license = licenses.asl20;
-+  };
-+
-+}
+diff --git a/pkgs/development/python-modules/editorconfig/default.nix b/pkgs/development/python-modules/editorconfig/default.nix
+index 82338bbcc8fa..97e486a0532b 100644
+--- a/pkgs/development/python-modules/editorconfig/default.nix
++++ b/pkgs/development/python-modules/editorconfig/default.nix
+@@ -6,7 +6,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "EditorConfig";
+-  version = "0.12.0";
++  version = "0.12.1";
+ 
+   # fetchgit used to ensure test submodule is available
+   src = fetchgit {
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1bf49963c5af..3e5dd5d4de75 100644
+index 3e5dd5d4de75..6bde2d0a1fb1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2797,25 +2797,7 @@ in {
+@@ -2803,21 +2803,7 @@ in {
  
-   brotlipy = callPackage ../development/python-modules/brotlipy { };
+   h2 = callPackage ../development/python-modules/h2 { };
  
--  sortedcollections = buildPythonPackage rec {
--    name = "sortedcollections-${version}";
--    version = "0.4.2";
+-  editorconfig = buildPythonPackage rec {
+-    name = "EditorConfig-${version}";
+-    version = "0.12.1";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/s/sortedcollections/${name}.tar.gz";
--      sha256 = "12dlzln9gyv8smsy2k6d6dmr0ywrpwyrr1cjy649ia5h1g7xdvwa";
+-      url = "mirror://pypi/e/editorconfig/${name}.tar.gz";
+-      sha256 = "1qxqy9wfrpb2ldrk5nzidkpymc55lpf9lg3m8c8a5531jmbwhlwb";
 -    };
--    buildInputs = [ self.sortedcontainers ];
--
--    # wants to test all python versions with tox:
--    doCheck = false;
 -
 -    meta = {
--      description = "Python Sorted Collections";
--      homepage = http://www.grantjenks.com/docs/sortedcollections/;
--      license = licenses.asl20;
+-      description = "EditorConfig File Locator and Interpreter for Python";
+-      homepage = https://editorconfig.org/;
+-      license = licenses.psfl;
 -    };
 -  };
-+  sortedcollections = callPackage ../development/python-modules/sortedcollections { };
++  editorconfig = callPackage ../development/python-modules/editorconfig { };
  
-   hyperframe = callPackage ../development/python-modules/hyperframe { };
- 
+   mock = buildPythonPackage (rec {
+     name = "mock-2.0.0";
