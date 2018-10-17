@@ -1,20 +1,27 @@
-From: "Melkor333" <Melkor333@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpgtk: init at 5.7.4
-Date: Wed, 17 Oct 2018 05:58:48 +0000
-Message-ID: <48270.c430499759@nixpkgs.nixlore.dev>
-In-Reply-To: <48270@nixpkgs.nixlore.dev>
-References: <48270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.paho-mqtt: 1.1 -> 1.4.0
+Date: Wed, 17 Oct 2018 06:01:47 +0000
+Message-ID: <48473.rc225788900@nixpkgs.nixlore.dev>
+In-Reply-To: <48473.patch.f0e084938727@nixpkgs.nixlore.dev>
+References: <48473@nixpkgs.nixlore.dev> <48473.patch.f0e084938727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48270#issuecomment-430499759
-X-GitHub-Login: Melkor333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48473#discussion_r225788900
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much for your good review! I have changed the package so that it should now be okay:
-- fixed typos
-- removed `python3` and use only python36Packages now
-- removed pythonEnv and added necessary libraries to pythonPath.
-Thank you very much for pointing this out. I initially only used buildInputs which didn't work and found propagatedBuildInputs being used in another package. Both work but pythonPath is obviously the proper variable to use
-- remove unnecessary `name` variable
+> diff --git a/pkgs/development/python-modules/paho-mqtt/default.nix b/pkgs/development/python-modules/paho-mqtt/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "eclipse";
+> +    repo = "paho.mqtt.python";
+> +    rev = "v${version}";
+> +    sha256 = "1xg9ppz2lqacd9prsrx93q2wfkjjyla03xlfw74aj1alz9ki5hrs";
+> +  };
+> +
+> +  buildInputs = [ pylama ];
+
+I suppose this is used for tests, or not? If so, it should be in checkInputs. Also, I think we can avoid including it altogether as it doesn't really make much sense having it running in our build.
