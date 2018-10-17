@@ -1,74 +1,101 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] pythonPackages.gspread: refactored move to python-modules
-Date: Wed, 17 Oct 2018 16:00:34 +0000
-Message-ID: <48633.patch.656dd14ca9a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] pythonPackages.gyp: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:00:35 +0000
+Message-ID: <48633.patch.f3b50d95ea0b@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/656dd14ca9a7e4c5bf87a815b6969a65d2b966ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/f3b50d95ea0b15a58c8bd246b8c82d703d00c27c
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gspread/default.nix        | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 16 +-------------
- 2 files changed, 22 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/gspread/default.nix
+ .../python-modules/gyp/default.nix            | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 30 +---------------
+ 2 files changed, 35 insertions(+), 29 deletions(-)
+ create mode 100644 pkgs/development/python-modules/gyp/default.nix
 
-diff --git a/pkgs/development/python-modules/gspread/default.nix b/pkgs/development/python-modules/gspread/default.nix
+diff --git a/pkgs/development/python-modules/gyp/default.nix b/pkgs/development/python-modules/gyp/default.nix
 new file mode 100644
-index 000000000000..1a07e7ecfc06
+index 000000000000..46b0dde636af
 --- /dev/null
-+++ b/pkgs/development/python-modules/gspread/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/development/python-modules/gyp/default.nix
+@@ -0,0 +1,34 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
++, fetchgit
++, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.2.3";
-+  pname = "gspread";
++  pname = "gyp";
++  version = "2015-06-11";
++  disabled = isPy3k;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "dba45ef9e652dcd8cf561ae65569bd6ecd18fcc77b991521490698fb2d847106";
++  src = fetchgit {
++    url = "https://chromium.googlesource.com/external/gyp.git";
++    rev = "fdc7b812f99e48c00e9a487bd56751bbeae07043";
++    sha256 = "1imgxsl4mr1662vsj2mlnpvvrbz71yk00w8p85vi5bkgmc6awgiz";
 +  };
 +
++  prePatch = stdenv.lib.optionals stdenv.isDarwin ''
++    sed -i 's/raise.*No Xcode or CLT version detected.*/version = "7.0.0"/' pylib/gyp/xcode_emulation.py
++  '';
++
++  patches = stdenv.lib.optionals stdenv.isDarwin [
++    ./no-darwin-cflags.patch
++    ./no-xcode.patch
++  ];
++
 +  meta = with stdenv.lib; {
-+    description = "Google Spreadsheets client library";
-+    homepage = "https://github.com/burnash/gspread";
-+    license = licenses.mit;
++    description = "A tool to generate native build files";
++    homepage = https://chromium.googlesource.com/external/gyp/+/master/README.md;
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ codyopel ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 16410267a97a..8b18f7e1e05a 100644
+index 8b18f7e1e05a..961c4e3dfb15 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2428,21 +2428,7 @@ in {
+@@ -2430,35 +2430,7 @@ in {
  
-   grpcio-tools = callPackage ../development/python-modules/grpcio-tools { };
+   gspread = callPackage ../development/python-modules/gspread { };
  
--  gspread = buildPythonPackage rec {
--    version = "0.2.3";
--    name = "gspread-${version}";
+-  gyp = buildPythonPackage rec {
+-    name = "gyp-${version}";
+-    version = "2015-06-11";
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/g/gspread/${name}.tar.gz";
--      sha256 = "dba45ef9e652dcd8cf561ae65569bd6ecd18fcc77b991521490698fb2d847106";
+-    src = pkgs.fetchgit {
+-      url = "https://chromium.googlesource.com/external/gyp.git";
+-      rev = "fdc7b812f99e48c00e9a487bd56751bbeae07043";
+-      sha256 = "1imgxsl4mr1662vsj2mlnpvvrbz71yk00w8p85vi5bkgmc6awgiz";
 -    };
+-
+-    prePatch = optionals pkgs.stdenv.isDarwin ''
+-      sed -i 's/raise.*No Xcode or CLT version detected.*/version = "7.0.0"/' pylib/gyp/xcode_emulation.py
+-    '';
+-
+-    patches = optionals pkgs.stdenv.isDarwin [
+-      ../development/python-modules/gyp/no-darwin-cflags.patch
+-      ../development/python-modules/gyp/no-xcode.patch
+-    ];
+-
+-    disabled = isPy3k;
 -
 -    meta = {
--      description = "Google Spreadsheets client library";
--      homepage = "https://github.com/burnash/gspread";
--      license = licenses.mit;
+-      description = "A tool to generate native build files";
+-      homepage = https://chromium.googlesource.com/external/gyp/+/master/README.md;
+-      license = licenses.bsd3;
+-      maintainers = with maintainers; [ codyopel ];
+-      platforms = platforms.all;
 -    };
 -  };
-+  gspread = callPackage ../development/python-modules/gspread { };
++  gyp = callPackage ../development/python-modules/gyp { };
  
-   gyp = buildPythonPackage rec {
-     name = "gyp-${version}";
+   guessit = callPackage ../development/python-modules/guessit { };
+ 
