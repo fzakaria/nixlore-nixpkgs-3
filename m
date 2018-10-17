@@ -1,93 +1,74 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] pythonPackages.MySQL_python: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:01:21 +0000
-Message-ID: <48633.patch.2a9db9f1adb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] pythonPackages.nameparser: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:01:22 +0000
+Message-ID: <48633.patch.ab41e724899f@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/2a9db9f1adb4e0359882f8e4684cb5cf5d80aef0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/ab41e724899f36c21aa9608e623606a50ddd7cb1
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mysql_python/default.nix   | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 24 +-------------
- 2 files changed, 33 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/development/python-modules/mysql_python/default.nix
+ .../python-modules/nameparser/default.nix     | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 16 +-------------
+ 2 files changed, 22 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/nameparser/default.nix
 
-diff --git a/pkgs/development/python-modules/mysql_python/default.nix b/pkgs/development/python-modules/mysql_python/default.nix
+diff --git a/pkgs/development/python-modules/nameparser/default.nix b/pkgs/development/python-modules/nameparser/default.nix
 new file mode 100644
-index 000000000000..a38f7e02e1cd
+index 000000000000..a3e67fa7b985
 --- /dev/null
-+++ b/pkgs/development/python-modules/mysql_python/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/nameparser/default.nix
+@@ -0,0 +1,21 @@
 +{ stdenv
 +, buildPythonPackage
-+, isPy3k
 +, fetchPypi
-+, nose
-+, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "MySQL-python";
-+  version = "1.2.5";
-+  disabled = isPy3k;
++  pname = "nameparser";
++  version = "0.3.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    extension = "zip";
-+    sha256 = "0x0c2jg0bb3pp84njaqiic050qkyd7ymwhfvhipnimg58yv40441";
++    sha256 = "1zi94m99ziwwd6kkip3w2xpnl05r2cfv9iq68inz7np81c3g8vag";
 +  };
 +
-+  buildInputs = [ nose ];
-+  propagatedBuildInputs = [ pkgs.mysql.connector-c ];
-+
-+  # plenty of failing tests
-+  doCheck = false;
-+
 +  meta = with stdenv.lib; {
-+    description = "MySQL database binding for Python";
-+    homepage = https://sourceforge.net/projects/mysql-python;
-+    license = licenses.gpl3;
++    description = "A simple Python module for parsing human names into their individual components";
++    homepage = https://github.com/derek73/python-nameparser;
++    license = licenses.lgpl21Plus;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2a0fcce1f9c8..e16a15b0b910 100644
+index e16a15b0b910..d903dc78a69d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2893,29 +2893,7 @@ in {
+@@ -2939,21 +2939,7 @@ in {
+   });
  
-   monotonic = callPackage ../development/python-modules/monotonic { };
  
--  MySQL_python = buildPythonPackage rec {
--    name = "MySQL-python-1.2.5";
--
--    disabled = isPy3k;
--
--    # plenty of failing tests
--    doCheck = false;
+-  nameparser = buildPythonPackage rec {
+-    name = "nameparser-${version}";
+-    version = "0.3.4";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/M/MySQL-python/${name}.zip";
--      sha256 = "0x0c2jg0bb3pp84njaqiic050qkyd7ymwhfvhipnimg58yv40441";
+-      url = "mirror://pypi/n/nameparser/${name}.tar.gz";
+-      sha256 = "1zi94m99ziwwd6kkip3w2xpnl05r2cfv9iq68inz7np81c3g8vag";
 -    };
--
--    buildInputs = with self; [ nose ];
--
--    propagatedBuildInputs = with self; [ pkgs.mysql.connector-c ];
 -
 -    meta = {
--      description = "MySQL database binding for Python";
--
--      homepage = https://sourceforge.net/projects/mysql-python;
+-      description = "A simple Python module for parsing human names into their individual components";
+-      homepage = https://github.com/derek73/python-nameparser;
+-      license = licenses.lgpl21Plus;
 -    };
 -  };
-+  MySQL_python = callPackage ../development/python-modules/mysql_python { };
++  nameparser = callPackage ../development/python-modules/nameparser { };
  
-   mysql-connector = callPackage ../development/python-modules/mysql-connector { };
+   nbconvert = callPackage ../development/python-modules/nbconvert { };
  
