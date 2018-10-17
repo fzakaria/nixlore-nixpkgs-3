@@ -1,77 +1,85 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] elementary-icon-theme: drop
-Date: Wed, 17 Oct 2018 18:45:00 +0000
-Message-ID: <48637.patch.588926d3e700@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] gnome3.evolution-data-server: hardcode for DefaultSources gschema
+Date: Wed, 17 Oct 2018 18:45:01 +0000
+Message-ID: <48637.patch.6de386e86e09@nixpkgs.nixlore.dev>
 In-Reply-To: <48637@nixpkgs.nixlore.dev>
 References: <48637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637/commits/588926d3e700ee7daccca3a956855a5a3b6afc34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637/commits/6de386e86e09eb8ac4aaae7c51099dd2fc8cc5c4
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../icons/elementary-icon-theme/default.nix   | 38 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 2 files changed, 40 deletions(-)
- delete mode 100644 pkgs/data/icons/elementary-icon-theme/default.nix
+ .../core/evolution-data-server/default.nix    |  5 +++
+ .../hardcode-gsettings.patch                  | 36 +++++++++++++++++++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/desktops/gnome-3/core/evolution-data-server/hardcode-gsettings.patch
 
-diff --git a/pkgs/data/icons/elementary-icon-theme/default.nix b/pkgs/data/icons/elementary-icon-theme/default.nix
-deleted file mode 100644
-index 68ece44116e1..000000000000
---- a/pkgs/data/icons/elementary-icon-theme/default.nix
-+++ /dev/null
-@@ -1,38 +0,0 @@
--{ stdenv, fetchFromGitHub, meson, ninja, python3, gtk3 }:
--
--stdenv.mkDerivation rec {
--  name = "elementary-icon-theme-${version}";
--  version = "5.0.2";
--
--  src = fetchFromGitHub {
--    owner = "elementary";
--    repo = "icons";
--    rev = version;
--    sha256 = "12j582f0kggv2lp935r75xg7q26zpl0f05s11xcs4qxazhj1ly2r";
--  };
--
--  nativeBuildInputs = [ meson ninja python3 gtk3 ];
--
--  # Disable installing gimp and inkscape palette files
--  mesonFlags = [
--    "-Dpalettes=false"
--  ];
--
--  postPatch = ''
--    chmod +x meson/symlink.py
--    patchShebangs .
--    sed -i volumeicon/meson.build -e "s,'/','$out',"
--  '';
--
--  postFixup = ''
--    gtk-update-icon-cache $out/share/icons/elementary
--  '';
--
--  meta = with stdenv.lib; {
--    description = "Icons from the Elementary Project";
--    homepage = https://github.com/elementary/icons;
--    license = licenses.gpl3;
--    platforms = platforms.all;
--    maintainers = with maintainers; [ simonvandel ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3f3de38f1e1f..6f2e2f67decc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1359,8 +1359,6 @@ in
+diff --git a/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix b/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
+index 5efd50a006b0..52198d91776b 100644
+--- a/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
++++ b/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
+@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
+       src = ./fix-paths.patch;
+       inherit tzdata;
+     })
++    ./hardcode-gsettings.patch
+   ];
  
-   eggdrop = callPackage ../tools/networking/eggdrop { };
+   nativeBuildInputs = [
+@@ -41,6 +42,10 @@ stdenv.mkDerivation rec {
+     "-DINCLUDE_INSTALL_DIR=${placeholder "dev"}/include"
+   ];
  
--  elementary-icon-theme = callPackage ../data/icons/elementary-icon-theme { };
--
-   elementary-xfce-icon-theme = callPackage ../data/icons/elementary-xfce-icon-theme { };
++  postPatch = ''
++    substituteInPlace src/libedataserver/e-source-registry.c --subst-var-by ESD_GSETTINGS_PATH $out/share/gsettings-schemas/${name}/glib-2.0/schemas
++  '';
++
  
-   elm-github-install = callPackage ../tools/package-management/elm-github-install { };
+   passthru = {
+     updateScript = gnome3.updateScript {
+diff --git a/pkgs/desktops/gnome-3/core/evolution-data-server/hardcode-gsettings.patch b/pkgs/desktops/gnome-3/core/evolution-data-server/hardcode-gsettings.patch
+new file mode 100644
+index 000000000000..8b64b3df8015
+--- /dev/null
++++ b/pkgs/desktops/gnome-3/core/evolution-data-server/hardcode-gsettings.patch
+@@ -0,0 +1,36 @@
++diff --git a/src/libedataserver/e-source-registry.c b/src/libedataserver/e-source-registry.c
++index 9c166dbaf..ef368f8d4 100644
++--- a/src/libedataserver/e-source-registry.c
+++++ b/src/libedataserver/e-source-registry.c
++@@ -116,6 +116,8 @@ struct _ESourceRegistryPrivate {
++ 	GHashTable *sources;
++ 	GMutex sources_lock;
++ 
+++	GSettingsSchemaSource *schema_source;
+++	GSettingsSchema *schema;
++ 	GSettings *settings;
++ 
++ 	gboolean initialized;
++@@ -1339,7 +1341,11 @@ source_registry_dispose (GObject *object)
++ 	if (priv->settings != NULL) {
++ 		g_signal_handlers_disconnect_by_data (priv->settings, object);
++ 		g_object_unref (priv->settings);
+++		g_settings_schema_unref (priv->schema);
+++		g_settings_schema_source_unref (priv->schema_source);
++ 		priv->settings = NULL;
+++		priv->schema = NULL;
+++		priv->schema_source = NULL;
++ 	}
++ 
++ 	/* Chain up to parent's finalize() method. */
++@@ -1743,7 +1749,9 @@ e_source_registry_init (ESourceRegistry *registry)
++ 
++ 	g_mutex_init (&registry->priv->sources_lock);
++ 
++-	registry->priv->settings = g_settings_new (GSETTINGS_SCHEMA);
+++	GSettingsSchemaSource *schema_source = registry->priv->schema_source = g_settings_schema_source_new_from_directory ("@ESD_GSETTINGS_PATH@",  g_settings_schema_source_get_default (), TRUE, NULL);
+++	registry->priv->schema = g_settings_schema_source_lookup (schema_source, GSETTINGS_SCHEMA, FALSE);
+++	registry->priv->settings = g_settings_new_full (registry->priv->schema, NULL, NULL);
++ 
++ 	g_signal_connect (
++ 		registry->priv->settings, "changed",
