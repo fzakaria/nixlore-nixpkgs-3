@@ -1,73 +1,129 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] pythonPackages.hpack: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:01:27 +0000
-Message-ID: <48633.patch.241d1bae58f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] pythonPackages.nipy: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:01:28 +0000
+Message-ID: <48633.patch.149375e085db@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/241d1bae58f728e7149a6514f1c9fee58d7f8b2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/149375e085db29a20151862773a3b3f2429a8a2f
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/hpack/default.nix          | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 15 +------------
- 2 files changed, 22 insertions(+), 14 deletions(-)
- create mode 100644 pkgs/development/python-modules/hpack/default.nix
+ .../python-modules/nipy/default.nix           | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 43 +---------------
+ 2 files changed, 50 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/development/python-modules/nipy/default.nix
 
-diff --git a/pkgs/development/python-modules/hpack/default.nix b/pkgs/development/python-modules/hpack/default.nix
+diff --git a/pkgs/development/python-modules/nipy/default.nix b/pkgs/development/python-modules/nipy/default.nix
 new file mode 100644
-index 000000000000..5e85dd51e768
+index 000000000000..8ff7bbe24167
 --- /dev/null
-+++ b/pkgs/development/python-modules/hpack/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/development/python-modules/nipy/default.nix
+@@ -0,0 +1,49 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, pythonOlder
++, nose
++, matplotlib
++, nibabel
++, numpy
++, scipy
++, sympy
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "hpack";
-+  version = "2.3.0";
++  version = "0.4.0";
++  pname = "nipy";
++  disabled = pythonOlder "2.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1ad0fx4d7a52zf441qzhjc7vwy9v3qdrk1zyf06ikz8y2nl9mgai";
++    sha256 = "1hnbn2i4fjxflaaz082s2c57hfp59jfra1zayz1iras5p2dy21nr";
 +  };
 +
++  buildInputs = stdenv.lib.optional doCheck [ nose ];
++  propagatedBuildInputs = [ matplotlib nibabel numpy scipy sympy ];
++
++  checkPhase = ''    # wants to be run in a different directory
++    mkdir nosetests
++    cd nosetests
++    ${python.interpreter} -c "import nipy; nipy.test()"
++    rm -rf .
++  '';
++
++  # failing test:
++  # nipy.algorithms.statistics.models.tests.test_olsR.test_results(11.593139639404727, 11.593140144880794, 6)  # disagrees by 1 at 6th decimal place
++  # erroring tests:
++  # nipy.modalities.fmri.fmristat.tests.test_FIAC.test_altprotocol
++  # nipy.modalities.fmri.fmristat.tests.test_FIAC.test_agreement
++  # nipy.tests.test_scripts.test_nipy_4d_realign   # because `nipy_4d_realign` script isn't found at test time; works from nix-shell, so could be patched
++  # nipy.tests.test_scripts.test_nipy_3_4d         # ditto re.: `nipy_3_4d` script
++  doCheck = false;
++
 +  meta = with stdenv.lib; {
-+    description = "Pure-Python HPACK header compression";
-+    homepage = "http://hyper.rtfd.org";
-+    license = licenses.mit;
++    homepage = http://nipy.org/nipy/;
++    description = "Software for structural and functional neuroimaging analysis";
++    license = licenses.bsd3;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 08397746646a..bda244f33403 100644
+index bda244f33403..1c5156eab689 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2957,20 +2957,7 @@ in {
+@@ -2967,48 +2967,7 @@ in {
  
-   netifaces = callPackage ../development/python-modules/netifaces { };
+   nimfa = callPackage ../development/python-modules/nimfa {};
  
--  hpack = buildPythonPackage rec {
--    name = "hpack-${version}";
--    version = "2.3.0";
+-  nipy = buildPythonPackage rec {
+-    version = "0.4.0";
+-    name = "nipy-${version}";
+-
+-    disabled = pythonOlder "2.6";
+-
+-    checkPhase = ''    # wants to be run in a different directory
+-      mkdir nosetests
+-      cd nosetests
+-      ${python.interpreter} -c "import nipy; nipy.test()"
+-      rm -rf .
+-    '';
+-    # failing test:
+-    # nipy.algorithms.statistics.models.tests.test_olsR.test_results(11.593139639404727, 11.593140144880794, 6)  # disagrees by 1 at 6th decimal place
+-    # erroring tests:
+-    # nipy.modalities.fmri.fmristat.tests.test_FIAC.test_altprotocol
+-    # nipy.modalities.fmri.fmristat.tests.test_FIAC.test_agreement
+-    # nipy.tests.test_scripts.test_nipy_4d_realign   # because `nipy_4d_realign` script isn't found at test time; works from nix-shell, so could be patched
+-    # nipy.tests.test_scripts.test_nipy_3_4d         # ditto re.: `nipy_3_4d` script
+-    doCheck = false;
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/h/hpack/hpack-${version}.tar.gz";
--      sha256 = "1ad0fx4d7a52zf441qzhjc7vwy9v3qdrk1zyf06ikz8y2nl9mgai";
+-      url = "mirror://pypi/n/nipy/${name}.tar.gz";
+-      sha256 = "1hnbn2i4fjxflaaz082s2c57hfp59jfra1zayz1iras5p2dy21nr";
 -    };
 -
--    meta = with stdenv.lib; {
--      description = "========================================";
--      homepage = "http://hyper.rtfd.org";
+-    buildInputs = stdenv.lib.optional doCheck [ self.nose ];
+-
+-    propagatedBuildInputs = with self; [
+-      matplotlib
+-      nibabel
+-      numpy
+-      scipy
+-      sympy
+-    ];
+-
+-    meta = {
+-      homepage = http://nipy.org/nipy/;
+-      description = "Software for structural and functional neuroimaging analysis";
+-      license = licenses.bsd3;
 -    };
 -  };
-+  hpack = callPackage ../development/python-modules/hpack { };
++  nipy = callPackage ../development/python-modules/nipy { };
  
-   nevow = callPackage ../development/python-modules/nevow { };
- 
+   nipype = callPackage ../development/python-modules/nipype {
+     inherit (pkgs) which;
