@@ -1,78 +1,129 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] pythonPackages.nose-cprof: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:01:35 +0000
-Message-ID: <48633.patch.42adbcdebd74@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] pythonPackages.namebench: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:01:36 +0000
+Message-ID: <48633.patch.ccfa9ec6961b@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/42adbcdebd74362dc433cd7c144c13e262257fe3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/ccfa9ec6961b26e96f0e422fe2f583899106d5bb
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nose-cprof/default.nix     | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 16 +-----------
- 2 files changed, 26 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/nose-cprof/default.nix
+ .../python-modules/namebench/default.nix      | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 42 +---------------
+ 2 files changed, 51 insertions(+), 41 deletions(-)
+ create mode 100644 pkgs/development/python-modules/namebench/default.nix
 
-diff --git a/pkgs/development/python-modules/nose-cprof/default.nix b/pkgs/development/python-modules/nose-cprof/default.nix
+diff --git a/pkgs/development/python-modules/namebench/default.nix b/pkgs/development/python-modules/namebench/default.nix
 new file mode 100644
-index 000000000000..efafd6333dbb
+index 000000000000..a930f250d80c
 --- /dev/null
-+++ b/pkgs/development/python-modules/nose-cprof/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/namebench/default.nix
+@@ -0,0 +1,50 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
-+, nose
++, isPy3k
++, isPyPy
++, fetchurl
++, tkinter
 +}:
 +
-+
 +buildPythonPackage rec {
-+  pname = "nose-cprof";
-+  version = "0.1.4";
++  pname = "namebench";
++  version = "1.3.1";
++  disabled = isPy3k || isPyPy;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0ayy5mbjly9aa9dkgpz0l06flspnxmnj6wxdl6zr59byrrr8fqhw";
++  src = fetchurl {
++    url = "http://namebench.googlecode.com/files/${pname}-${version}-source.tgz";
++    sha256 = "09clbcd6wxgk4r6qw7hb78h818mvca7lijigy1mlq5y1f3lgkk1h";
 +  };
 +
-+  buildInputs = [ nose ];
++  # error: invalid command 'test'
++  doCheck = false;
++
++  propagatedBuildInputs = [ tkinter ];
++
++  # namebench expects to be run from its own source tree (it uses relative
++  # paths to various resources), make it work.
++  postInstall = ''
++    sed -i "s|import os|import os; os.chdir(\"$out/namebench\")|" "$out/bin/namebench.py"
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "A python nose plugin to profile using cProfile rather than the default Hotshot profiler";
-+    homepage = https://github.com/msherry/nose-cprof;
-+    license = licenses.bsd0;
++    homepage = http://namebench.googlecode.com/;
++    description = "Find fastest DNS servers available";
++    license = with licenses; [
++      asl20
++      # third-party program licenses (embedded in the sources)
++      "LGPL" # Crystal_Clear
++      free # dns
++      asl20 # graphy
++      "BSD" # jinja2
++    ];
++    longDescription = ''
++      It hunts down the fastest DNS servers available for your computer to
++      use. namebench runs a fair and thorough benchmark using your web
++      browser history, tcpdump output, or standardized datasets in order
++      to provide an individualized recommendation. namebench is completely
++      free and does not modify your system in any way.
++    '';
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 504e4265f2be..39c54901a80a 100644
+index 39c54901a80a..bd70364474f7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2989,21 +2989,7 @@ in {
+@@ -2897,47 +2897,7 @@ in {
  
-   nosejs = callPackage ../development/python-modules/nosejs { };
+   mysql-connector = callPackage ../development/python-modules/mysql-connector { };
  
--  nose-cprof = buildPythonPackage rec {
--    name = "nose-cprof-${version}";
--    version = "0.1.4";
+-  namebench = buildPythonPackage (rec {
+-    name = "namebench-1.3.1";
+-    disabled = isPy3k || isPyPy;
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/n/nose-cprof/${name}.tar.gz";
--      sha256 = "0ayy5mbjly9aa9dkgpz0l06flspnxmnj6wxdl6zr59byrrr8fqhw";
+-      url = "http://namebench.googlecode.com/files/${name}-source.tgz";
+-      sha256 = "09clbcd6wxgk4r6qw7hb78h818mvca7lijigy1mlq5y1f3lgkk1h";
 -    };
+-
+-    # error: invalid command 'test'
+-    doCheck = false;
+-
+-    propagatedBuildInputs = [ self.tkinter ];
+-
+-    # namebench expects to be run from its own source tree (it uses relative
+-    # paths to various resources), make it work.
+-    postInstall = ''
+-      sed -i "s|import os|import os; os.chdir(\"$out/namebench\")|" "$out/bin/namebench.py"
+-    '';
 -
 -    meta = {
--      description = "A python nose plugin to profile using cProfile rather than the default Hotshot profiler";
+-      homepage = http://namebench.googlecode.com/;
+-      description = "Find fastest DNS servers available";
+-      license = with licenses; [
+-        asl20
+-        # third-party program licenses (embedded in the sources)
+-        "LGPL" # Crystal_Clear
+-        free # dns
+-        asl20 # graphy
+-        "BSD" # jinja2
+-      ];
+-      longDescription = ''
+-        It hunts down the fastest DNS servers available for your computer to
+-        use. namebench runs a fair and thorough benchmark using your web
+-        browser history, tcpdump output, or standardized datasets in order
+-        to provide an individualized recommendation. namebench is completely
+-        free and does not modify your system in any way.
+-      '';
 -    };
+-  });
 -
--    buildInputs = with self; [ nose ];
--  };
-+  nose-cprof = callPackage ../development/python-modules/nose-cprof { };
++  namebench = callPackage ../development/python-modules/namebench { };
  
-   nose_warnings_filters = callPackage ../development/python-modules/nose_warnings_filters { };
+   nameparser = callPackage ../development/python-modules/nameparser { };
  
