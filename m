@@ -1,13 +1,13 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnutls: add SSL_CERT_FILE
-Date: Wed, 17 Oct 2018 14:18:47 +0000
-Message-ID: <48317.rc225949329@nixpkgs.nixlore.dev>
+Date: Wed, 17 Oct 2018 14:28:13 +0000
+Message-ID: <48317.rc225953734@nixpkgs.nixlore.dev>
 In-Reply-To: <48317.rc225868179@nixpkgs.nixlore.dev>
 References: <48317@nixpkgs.nixlore.dev> <48317.rc225868179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48317#discussion_r225949329
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48317#discussion_r225953734
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > ++	char *env = secure_getenv("SSL_CERT_FILE");
 
-From what I gather, upstream has been hostile to including this previously. So I have little faith for it to be included without it being explicitly enabled by a configure flag, if at all.
+Where was this proposed before?
