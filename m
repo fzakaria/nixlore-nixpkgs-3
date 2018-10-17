@@ -1,27 +1,15 @@
-From: "fx-chun" <fx-chun@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] polar-bookshelf: init at 1.0.11
-Date: Wed, 17 Oct 2018 15:22:08 +0000
-Message-ID: <48610.rc225978710@nixpkgs.nixlore.dev>
-In-Reply-To: <48610.rc225829309@nixpkgs.nixlore.dev>
-References: <48610@nixpkgs.nixlore.dev> <48610.rc225829309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundler: 1.16.3 -> 1.16.6
+Date: Wed, 17 Oct 2018 15:22:18 +0000
+Message-ID: <48629.c430672690@nixpkgs.nixlore.dev>
+In-Reply-To: <48629@nixpkgs.nixlore.dev>
+References: <48629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48610#discussion_r225978710
-X-GitHub-Login: fx-chun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48629#issuecomment-430672690
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/polar-bookshelf/default.nix b/pkgs/applications/misc/polar-bookshelf/default.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "polar-bookshelf-${version}";
-> +  version = "1.0.2";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/burtonator/polar-bookshelf/releases/download/${version}/polar-bookshelf-${version}-amd64.deb";
-
-Sure thing.
+Done :)
