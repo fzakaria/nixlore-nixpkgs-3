@@ -1,15 +1,31 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: add SSL_CERT_FILE
-Date: Wed, 17 Oct 2018 08:33:17 +0000
-Message-ID: <48317.c430539065@nixpkgs.nixlore.dev>
-In-Reply-To: <48317@nixpkgs.nixlore.dev>
-References: <48317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Poezio bump
+Date: Wed, 17 Oct 2018 08:39:46 +0000
+Message-ID: <48545.c430541124@nixpkgs.nixlore.dev>
+In-Reply-To: <48545@nixpkgs.nixlore.dev>
+References: <48545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48317#issuecomment-430539065
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48545#issuecomment-430541124
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've pushed a GnuTLS patch that adds `SSL_CERT_FILE` environment variable. cc @vcunat
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48545&attempt_id=9cf9fc8c-3272-4b8a-82b4-3567b4b6aa06)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: poezio
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
