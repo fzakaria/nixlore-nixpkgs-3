@@ -1,59 +1,92 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] pythonPackages.editorconfig: refactor join with EditorConfig attr
-Date: Wed, 17 Oct 2018 16:00:59 +0000
-Message-ID: <48633.patch.de2220816a88@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] pythonPacakges.mock: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:01:00 +0000
+Message-ID: <48633.patch.330cda7ce119@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/de2220816a88fda3b0efd8f2cc94b430e637347b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/330cda7ce1191d0051afb0697a7c6ecefcb89ffb
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/editorconfig/default.nix      |  2 +-
- pkgs/top-level/python-packages.nix               | 16 +---------------
- 2 files changed, 2 insertions(+), 16 deletions(-)
+ .../python-modules/mock/default.nix           | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +------------
+ 2 files changed, 34 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/mock/default.nix
 
-diff --git a/pkgs/development/python-modules/editorconfig/default.nix b/pkgs/development/python-modules/editorconfig/default.nix
-index 82338bbcc8fa..97e486a0532b 100644
---- a/pkgs/development/python-modules/editorconfig/default.nix
-+++ b/pkgs/development/python-modules/editorconfig/default.nix
-@@ -6,7 +6,7 @@
- 
- buildPythonPackage rec {
-   pname = "EditorConfig";
--  version = "0.12.0";
-+  version = "0.12.1";
- 
-   # fetchgit used to ensure test submodule is available
-   src = fetchgit {
+diff --git a/pkgs/development/python-modules/mock/default.nix b/pkgs/development/python-modules/mock/default.nix
+new file mode 100644
+index 000000000000..142383b8db7e
+--- /dev/null
++++ b/pkgs/development/python-modules/mock/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, unittest2
++, funcsigs
++, six
++, pbr
++, python
++}:
++
++buildPythonPackage rec {
++  pname = "mock";
++  version = "2.0.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1flbpksir5sqrvq2z0dp8sl4bzbadg21sj4d42w3klpdfvgvcn5i";
++  };
++
++  buildInputs = [ unittest2 ];
++  propagatedBuildInputs = [ funcsigs six pbr ];
++
++  checkPhase = ''
++    ${python.interpreter} -m unittest discover
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Mock objects for Python";
++    homepage = http://python-mock.sourceforge.net/;
++    license = stdenv.lib.licenses.bsd2;
++  };
++
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3e5dd5d4de75..6bde2d0a1fb1 100644
+index 6bde2d0a1fb1..7a35a2cb1bcc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2803,21 +2803,7 @@ in {
+@@ -2805,27 +2805,7 @@ in {
  
-   h2 = callPackage ../development/python-modules/h2 { };
+   editorconfig = callPackage ../development/python-modules/editorconfig { };
  
--  editorconfig = buildPythonPackage rec {
--    name = "EditorConfig-${version}";
--    version = "0.12.1";
+-  mock = buildPythonPackage (rec {
+-    name = "mock-2.0.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/e/editorconfig/${name}.tar.gz";
--      sha256 = "1qxqy9wfrpb2ldrk5nzidkpymc55lpf9lg3m8c8a5531jmbwhlwb";
+-      url = "mirror://pypi/m/mock/${name}.tar.gz";
+-      sha256 = "1flbpksir5sqrvq2z0dp8sl4bzbadg21sj4d42w3klpdfvgvcn5i";
 -    };
 -
+-    buildInputs = with self; [ unittest2 ];
+-    propagatedBuildInputs = with self; [ funcsigs six pbr ];
+-
+-    checkPhase = ''
+-      ${python.interpreter} -m unittest discover
+-    '';
+-
 -    meta = {
--      description = "EditorConfig File Locator and Interpreter for Python";
--      homepage = https://editorconfig.org/;
--      license = licenses.psfl;
+-      description = "Mock objects for Python";
+-      homepage = http://python-mock.sourceforge.net/;
+-      license = stdenv.lib.licenses.bsd2;
 -    };
--  };
-+  editorconfig = callPackage ../development/python-modules/editorconfig { };
+-  });
++  mock = callPackage ../development/python-modules/mock { };
  
-   mock = buildPythonPackage (rec {
-     name = "mock-2.0.0";
+   mock-open = callPackage ../development/python-modules/mock-open { };
+ 
