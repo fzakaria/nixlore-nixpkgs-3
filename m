@@ -1,85 +1,96 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] pythonPackages.icalendar: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:00:46 +0000
-Message-ID: <48633.patch.7aaa9696dbbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] pythonPackages.imageio: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:00:47 +0000
+Message-ID: <48633.patch.06bda9838b1f@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/7aaa9696dbbc506b8333319d39bc74ea37b321a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/06bda9838b1f7ce0c5a72b9ddf2973eafd433860
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/icalendar/default.nix      | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +------------
- 2 files changed, 29 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/icalendar/default.nix
+ .../python-modules/imageio/default.nix        | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 26 +--------------
+ 2 files changed, 34 insertions(+), 25 deletions(-)
+ create mode 100644 pkgs/development/python-modules/imageio/default.nix
 
-diff --git a/pkgs/development/python-modules/icalendar/default.nix b/pkgs/development/python-modules/icalendar/default.nix
+diff --git a/pkgs/development/python-modules/imageio/default.nix b/pkgs/development/python-modules/imageio/default.nix
 new file mode 100644
-index 000000000000..b83785211f88
+index 000000000000..cdbcfee7180f
 --- /dev/null
-+++ b/pkgs/development/python-modules/icalendar/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/imageio/default.nix
+@@ -0,0 +1,33 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
-+, setuptools
-+, dateutil
-+, pytz
++, fetchurl
++, pytest
++, numpy
 +}:
 +
 +buildPythonPackage rec {
-+  version = "3.9.0";
-+  pname = "icalendar";
++  pname = "imageio";
++  version = "1.6";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "93d0b94eab23d08f62962542309916a9681f16de3d5eca1c75497f30f1b07792";
++  src = fetchurl {
++    url = "https://github.com/imageio/imageio/archive/v${version}.tar.gz";
++    sha256 = "195snkk3fsbjqd5g1cfsd9alzs5q45gdbi2ka9ph4yxqb31ijrbv";
 +  };
 +
-+  buildInputs = [ setuptools ];
-+  propagatedBuildInputs = [ dateutil pytz ];
++  buildInputs = [ pytest ];
++  propagatedBuildInputs = [ numpy ];
++
++  checkPhase = ''
++    py.test
++  '';
++
++  # Tries to write in /var/tmp/.imageio
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "A parser/generator of iCalendar files";
-+    homepage = "http://icalendar.readthedocs.org/";
++    description = "Library for reading and writing a wide range of image, video, scientific, and volumetric data formats";
++    homepage = http://imageio.github.io/;
 +    license = licenses.bsd2;
-+    maintainers = with maintainers; [ olcai ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 070512a8e7d3..2ae3efdbcd06 100644
+index 2ae3efdbcd06..be2465ca657a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2474,25 +2474,7 @@ in {
+@@ -2476,31 +2476,7 @@ in {
  
-   httpretty = callPackage ../development/python-modules/httpretty { };
+   icalendar = callPackage ../development/python-modules/icalendar { };
  
--  icalendar = buildPythonPackage rec {
--    version = "3.9.0";
--    name = "icalendar-${version}";
+-  imageio = buildPythonPackage rec {
+-    name = "imageio-${version}";
+-    version = "1.6";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/i/icalendar/${name}.tar.gz";
--      sha256 = "93d0b94eab23d08f62962542309916a9681f16de3d5eca1c75497f30f1b07792";
+-      url = "https://github.com/imageio/imageio/archive/v${version}.tar.gz";
+-      sha256 = "195snkk3fsbjqd5g1cfsd9alzs5q45gdbi2ka9ph4yxqb31ijrbv";
 -    };
 -
--    buildInputs = with self; [ setuptools ];
--    propagatedBuildInputs = with self; [ dateutil pytz ];
+-    buildInputs = with self; [ pytest ];
+-    propagatedBuildInputs = with self; [ numpy ];
+-
+-    checkPhase = ''
+-      py.test
+-    '';
+-
+-    # Tries to write in /var/tmp/.imageio
+-    doCheck = false;
 -
 -    meta = {
--      description = "A parser/generator of iCalendar files";
--      homepage = "http://icalendar.readthedocs.org/";
+-      description = "Library for reading and writing a wide range of image, video, scientific, and volumetric data formats";
+-      homepage = http://imageio.github.io/;
 -      license = licenses.bsd2;
--      maintainers = with maintainers; [ olcai ];
 -    };
 -  };
-+  icalendar = callPackage ../development/python-modules/icalendar { };
++  imageio = callPackage ../development/python-modules/imageio { };
  
-   imageio = buildPythonPackage rec {
-     name = "imageio-${version}";
+   imgaug = callPackage ../development/python-modules/imgaug { };
+ 
