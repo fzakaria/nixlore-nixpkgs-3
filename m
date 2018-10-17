@@ -1,21 +1,21 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] weechat: seperate weechat-unwrapped from wrapper
-Date: Tue, 16 Oct 2018 21:35:20 +0000
-Message-ID: <44102.c430409491@nixpkgs.nixlore.dev>
+Date: Wed, 17 Oct 2018 06:32:52 +0000
+Message-ID: <44102.c430506513@nixpkgs.nixlore.dev>
 In-Reply-To: <44102@nixpkgs.nixlore.dev>
 References: <44102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44102#issuecomment-430409491
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44102#issuecomment-430506513
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the late response! It looks like there is a merge conflict.
+@matthewbauer I'm not sure I like the idea of not using a wrapper. It's a lot more versatile than using `.nix-profile`, allowing:
+- testing different plugin sets with `nix-shell` or `nix run` without having to mutate your profile
+- installing it in the system profile without having to extend the patch to support multiple search paths (though that is admittedly a limitation which would be nice to remove)
+- creating a systemd user service which runs it in tmux without installing it in the profile
+- using profiles other than `~/.nix-profile`
 
-One opinion I have on wrappers is that we should avoid them unless absolutely necessary. Packages in all-packages.nix should just be plain packages - no configuration should be required. Your PR probably improves the wrapper situation but I am wondering if there is a better way to do it.
-
-Could we just set WEECHAT_EXTRA_LIBDIR to $HOME/.nix-profile/lib/weechat (and maybe add some more search paths if it's allowed)? That would mean you could just install each plugin like you would through nix-env. That seems easier than just wrapping to me.
-
-I'm not a maintainer of weechat or anything, just interested in improving some of our wrapper situations.
+Conceptually, it makes the dependencies between weechat and its plugins explicit, and minimising implicit dependencies is one of the things I like so much about nix.
