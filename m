@@ -1,78 +1,95 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] pythonPackages.mox: refactor move to python-modules
-Date: Wed, 17 Oct 2018 16:01:02 +0000
-Message-ID: <48633.patch.ee7f4fec399c@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] pythonPackages.mozsvc: refactor move to python-modules
+Date: Wed, 17 Oct 2018 16:01:03 +0000
+Message-ID: <48633.patch.882eed150316@nixpkgs.nixlore.dev>
 In-Reply-To: <48633@nixpkgs.nixlore.dev>
 References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/ee7f4fec399cbba8828dcc0a1ae3356ec5fdcd4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633/commits/882eed150316d49a5b100d66467b1e7b9ef19ab2
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mox/default.nix            | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +------------
- 2 files changed, 25 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/mox/default.nix
+ .../python-modules/mozsvc/default.nix         | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 24 +------------
+ 2 files changed, 35 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/mozsvc/default.nix
 
-diff --git a/pkgs/development/python-modules/mox/default.nix b/pkgs/development/python-modules/mox/default.nix
+diff --git a/pkgs/development/python-modules/mozsvc/default.nix b/pkgs/development/python-modules/mozsvc/default.nix
 new file mode 100644
-index 000000000000..d9b5a5aa111e
+index 000000000000..b7fed9e6ad98
 --- /dev/null
-+++ b/pkgs/development/python-modules/mox/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/mozsvc/default.nix
+@@ -0,0 +1,34 @@
 +{ stdenv
 +, buildPythonPackage
++, fetchgit
 +, fetchurl
++, pyramid
++, simplejson
++, konfig
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "mox";
-+  version = "0.5.3";
++  pname = "mozsvc";
++  version = "0.8";
 +
-+  src = fetchurl {
-+    url = "http://pymox.googlecode.com/files/${pname}-${version}.tar.gz";
-+    sha256 = "4d18a4577d14da13d032be21cbdfceed302171c275b72adaa4c5997d589a5030";
++  src = fetchgit {
++    url = https://github.com/mozilla-services/mozservices.git;
++    rev = "refs/tags/${version}";
++    sha256 = "1zci2ikk83mf7va88c83dr6snfh4ddjqw0lsg3y29qk5nxf80vx2";
 +  };
 +
-+  # error: invalid command 'test'
-+  doCheck = false;
++  patches = stdenv.lib.singleton (fetchurl {
++    url = https://github.com/nbp/mozservices/commit/f86c0b0b870cd8f80ce90accde9e16ecb2e88863.diff;
++    sha256 = "1lnghx821f6dqp3pa382ka07cncdz7hq0mkrh44d0q3grvrlrp9n";
++  });
++
++  doCheck = false; # lazy packager
++  propagatedBuildInputs = [ pyramid simplejson konfig ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://code.google.com/p/pymox/;
-+    description = "A mock object framework for Python";
-+    license = licenses.asl20;
++    homepage = https://github.com/mozilla-services/mozservices;
++    description = "Various utilities for Mozilla apps";
++    license = licenses.mpl20;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5d62487c68b0..05a17f42d76a 100644
+index 05a17f42d76a..aad7c88f2e40 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2818,22 +2818,7 @@ in {
+@@ -2820,29 +2820,7 @@ in {
  
-   moto = callPackage ../development/python-modules/moto {};
+   mox = callPackage ../development/python-modules/mox { };
  
--  mox = buildPythonPackage rec {
--    name = "mox-0.5.3";
+-  mozsvc = buildPythonPackage rec {
+-    name = "mozsvc-${version}";
+-    version = "0.8";
 -
--    src = pkgs.fetchurl {
--      url = "http://pymox.googlecode.com/files/${name}.tar.gz";
--      sha256 = "4d18a4577d14da13d032be21cbdfceed302171c275b72adaa4c5997d589a5030";
+-    src = pkgs.fetchgit {
+-      url = https://github.com/mozilla-services/mozservices.git;
+-      rev = "refs/tags/${version}";
+-      sha256 = "1zci2ikk83mf7va88c83dr6snfh4ddjqw0lsg3y29qk5nxf80vx2";
 -    };
 -
--    # error: invalid command 'test'
--    doCheck = false;
+-    patches = singleton (pkgs.fetchurl {
+-      url = https://github.com/nbp/mozservices/commit/f86c0b0b870cd8f80ce90accde9e16ecb2e88863.diff;
+-      sha256 = "1lnghx821f6dqp3pa382ka07cncdz7hq0mkrh44d0q3grvrlrp9n";
+-    });
+-
+-    doCheck = false; # lazy packager
+-    propagatedBuildInputs = with self; [ pyramid simplejson konfig ];
 -
 -    meta = {
--      homepage = http://code.google.com/p/pymox/;
--      description = "A mock object framework for Python";
+-      homepage = https://github.com/mozilla-services/mozservices;
+-      description = "Various utilities for Mozilla apps";
 -    };
 -  };
-+  mox = callPackage ../development/python-modules/mox { };
++  mozsvc = callPackage ../development/python-modules/mozsvc { };
  
-   mozsvc = buildPythonPackage rec {
-     name = "mozsvc-${version}";
+   mpmath = buildPythonPackage rec {
+     name = "mpmath-0.19";
