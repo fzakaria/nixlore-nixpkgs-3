@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Set CMAKE_SYSTEM_* for cross compiling
-Date: Wed, 17 Oct 2018 04:15:54 +0000
-Message-ID: <48602.c430483850@nixpkgs.nixlore.dev>
-In-Reply-To: <48602@nixpkgs.nixlore.dev>
-References: <48602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kernel: Turn on TCP_CONG_ADVANCED which allows TCP BBR to be a module.
+Date: Wed, 17 Oct 2018 04:16:05 +0000
+Message-ID: <48604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48602#issuecomment-430483850
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48604
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48602&attempt_id=77a8d38e-7d8a-4471-a611-c62e96d96da9)
+It looks like TCP_CONG_ADVANCED gates the TCP BBR module.
 
-Attempted: pkgs.pkgsCross.mingwW64.brotli
+###### Motivation for this change
+This allows people to use the TCP BBR module by twiddling sysctl. Without this, they are required to rebuild the entire kernel. I personally want to use TCP BBR which is why I'm adding this change.
 
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/20bnilzrvsp94wwpawa4jbh531piwavx-brotli-1.0.6-x86_64-pc-mingw32
-shrinking RPATHs of ELF executables and libraries in /nix/store/z0qblp9ga2pv30lq54fjbpcwyjg3h8bm-brotli-1.0.6-x86_64-pc-mingw32-dev
-x86_64-pc-mingw32-strip is /nix/store/am08q2jfx8hjqaqn2pms1v66fka0nrq9-x86_64-pc-mingw32-binutils-2.30/bin/x86_64-pc-mingw32-strip
-stripping (with command x86_64-pc-mingw32-strip and flags -S) in /nix/store/z0qblp9ga2pv30lq54fjbpcwyjg3h8bm-brotli-1.0.6-x86_64-pc-mingw32-dev/lib
-patching script interpreter paths in /nix/store/z0qblp9ga2pv30lq54fjbpcwyjg3h8bm-brotli-1.0.6-x86_64-pc-mingw32-dev
-shrinking RPATHs of ELF executables and libraries in /nix/store/wva7jrphphv4q2bvf8v2gxqm1x6qjjhc-brotli-1.0.6-x86_64-pc-mingw32-lib
-x86_64-pc-mingw32-strip is /nix/store/am08q2jfx8hjqaqn2pms1v66fka0nrq9-x86_64-pc-mingw32-binutils-2.30/bin/x86_64-pc-mingw32-strip
-stripping (with command x86_64-pc-mingw32-strip and flags -S) in /nix/store/wva7jrphphv4q2bvf8v2gxqm1x6qjjhc-brotli-1.0.6-x86_64-pc-mingw32-lib/lib
-patching script interpreter paths in /nix/store/wva7jrphphv4q2bvf8v2gxqm1x6qjjhc-brotli-1.0.6-x86_64-pc-mingw32-lib
-/nix/store/20bnilzrvsp94wwpawa4jbh531piwavx-brotli-1.0.6-x86_64-pc-mingw32
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48604
+base-commit: 4a5c5b7c3141ba7e0d04a9c0e1a581ad548910bc
