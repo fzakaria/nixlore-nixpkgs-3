@@ -1,35 +1,32 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "anpryl" <anpryl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Let folks try xi-editor (`xi-core`) and various front-ends.
-Date: Wed, 17 Oct 2018 04:47:50 +0000
-Message-ID: <48593.c430488285@nixpkgs.nixlore.dev>
-In-Reply-To: <48593@nixpkgs.nixlore.dev>
-References: <48593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] rambox: fix incorrect sha256
+Date: Wed, 17 Oct 2018 05:20:04 +0000
+Message-ID: <48606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48593#issuecomment-430488285
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48606
+X-GitHub-Login: anpryl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm new to them all-- packaged them so I could try them myself :).  My
-impression after very brief use is that I don't know that any of them are
-ready for contending as your primary editor just yet.  Couldn't say how far
-that is, I expect the looking at the xi-mac frontend would give the best
-picture. I believe there are a few talks and videos that might shed more
-light on things, but haven't looked through them myself.
+###### Motivation for this change
 
-On Tue, Oct 16, 2018, 10:24 PM Matthieu Coudron <notifications@github.com>
-wrote:
+###### Things done
 
-> Just curious, any frontend you would recommand ? How do they fare compared
-> to neovim ones ? (like www.onivim.io for instance)
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/48593#issuecomment-430476402>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AAx4smJ9jEr5DLYRA4hRWQu28SURwfVDks5ulqLvgaJpZM4Xib4a>
-> .
->
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48606
+base-commit: 4a5c5b7c3141ba7e0d04a9c0e1a581ad548910bc
