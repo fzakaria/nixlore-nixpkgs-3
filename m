@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "elmarx" <elmarx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dde-polkit-agent: init at 0.2.1; dpa-ext-gnomekeyring: init at 0.1.0
-Date: Wed, 17 Oct 2018 21:57:59 +0000
-Message-ID: <48576.c430804342@nixpkgs.nixlore.dev>
-In-Reply-To: <48576@nixpkgs.nixlore.dev>
-References: <48576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hcloud: 1.6.1 -> 1.9.1
+Date: Wed, 17 Oct 2018 22:01:33 +0000
+Message-ID: <48645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48576#issuecomment-430804342
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48645
+X-GitHub-Login: elmarx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48576&attempt_id=10ede2fb-a67b-4108-a4ca-885d80ec8e39)
+###### Motivation for this change
 
-Attempted: deepin.dde-polkit-agent, deepin.dpa-ext-gnomekeyring
+update hcloud 1.6.1 -> 1.9.1
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/pnz2vd0l916nrbn46r99v6f036nfbr43-dpa-ext-gnomekeyring-0.1.0
-shrinking /nix/store/pnz2vd0l916nrbn46r99v6f036nfbr43-dpa-ext-gnomekeyring-0.1.0/lib/polkit-1-dde/plugins/libdpa-ext-gnomekeyring.so
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/pnz2vd0l916nrbn46r99v6f036nfbr43-dpa-ext-gnomekeyring-0.1.0/lib
-patching script interpreter paths in /nix/store/pnz2vd0l916nrbn46r99v6f036nfbr43-dpa-ext-gnomekeyring-0.1.0
-checking for references to /build in /nix/store/pnz2vd0l916nrbn46r99v6f036nfbr43-dpa-ext-gnomekeyring-0.1.0...
-postPatchMkspecs
-/nix/store/igv5xlyj414jp408f7svab8n8bq5xxlp-dde-polkit-agent-0.2.1
-/nix/store/pnz2vd0l916nrbn46r99v6f036nfbr43-dpa-ext-gnomekeyring-0.1.0
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48645
+base-commit: 13e41106500d396a7326d00abdfaf8fa725331f9
