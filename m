@@ -1,54 +1,31 @@
-From: "clefru" <clemens@endorphin.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix hostapd's place in systemd dependency tree. (#45464)
-Date: Wed, 17 Oct 2018 14:55:34 +0000
-Message-ID: <48632.patch.20ebe73f9147@nixpkgs.nixlore.dev>
-In-Reply-To: <48632@nixpkgs.nixlore.dev>
-References: <48632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 5.2.4 -> 5.3.1
+Date: Wed, 17 Oct 2018 14:57:53 +0000
+Message-ID: <48631.c430662927@nixpkgs.nixlore.dev>
+In-Reply-To: <48631@nixpkgs.nixlore.dev>
+References: <48631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48632/commits/20ebe73f9147d1918efc8806c29135d8217cce0b
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48631#issuecomment-430662927
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* nat/bind/dhcp.service:
-  Remove. Those services have nothing to do with a link-level service.
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48631&attempt_id=da7e4637-341f-4a08-8666-8cec20b43578)
 
-* sys-subsystem-net-devices-${if}.device:
-  Add as BindsTo dependency as this will make hostapd stop when the
-  device is unplugged.
+Attempted: tests.grafana
 
-* network-link-${if}.service:
-  Add hostapd as dependency for this service via requiredBy clause,
-  so that the network link is only considered to be established
-  only after hostapd has started.
-
-* network.target:
-  Remove this from wantedBy clause as this is already implied from
-  dependencies stacked above hostapd. And if it's not implied than
-  starting hostapd is not required for this particular network
-  configuration.
-
-(cherry picked from commit 725fcdef3f675e96e591377ff9776c72edb13c60)
----
- nixos/modules/services/networking/hostapd.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
-index 3af0441a89d8..9f74e4963296 100644
---- a/nixos/modules/services/networking/hostapd.nix
-+++ b/nixos/modules/services/networking/hostapd.nix
-@@ -157,9 +157,9 @@ in
-       { description = "hostapd wireless AP";
- 
-         path = [ pkgs.hostapd ];
--        wantedBy = [ "network.target" ];
--
--        after = [ "${cfg.interface}-cfg.service" "nat.service" "bind.service" "dhcpd.service" "sys-subsystem-net-devices-${cfg.interface}.device" ];
-+        after = [ "sys-subsystem-net-devices-${cfg.interface}.device" ];
-+        bindsTo = [ "sys-subsystem-net-devices-${cfg.interface}.device" ];
-+        requiredBy = [ "network-link-${cfg.interface}.service" ];
- 
-         serviceConfig =
-           { ExecStart = "${pkgs.hostapd}/bin/hostapd ${configFile}";
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/fdpl2aplqng1hjy27138c448f32hynw9-system-units.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/5fdmy96998692mnskpklv4nmaljqqq9i-user-units.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/skcr0isq480nyi2ahirfbhyq6r5pjh4j-etc.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/i269f1kbn8x05kb8rif1dz9mismx8xqd-nixos-system-machine-19.03.git.ab919ae.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/92ykik2hkjprn5dfjymiqddqfvjjxw9w-closure-info.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/gd8f5fz064byi824gy8y61d5lzc4ph9r-run-nixos-vm.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/hy11rcsd7nygp5vpqzcfsgr0h9a7j6ss-nixos-vm.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/i71fmsgq68a4b809c7ajxy5pr2xkh50v-nixos-test-driver-grafana.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/sbrnip715bjzwhqn7jn708gfn8h1znhp-vm-test-run-grafana.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/sbrnip715bjzwhqn7jn708gfn8h1znhp-vm-test-run-grafana.drv' failed
+```
