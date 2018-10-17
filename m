@@ -1,27 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] gsignond: init at 1.0.7
-Date: Wed, 17 Oct 2018 23:46:37 +0000
-Message-ID: <43133.rc226129855@nixpkgs.nixlore.dev>
-In-Reply-To: <43133.patch.4f4e20bc7934@nixpkgs.nixlore.dev>
-References: <43133@nixpkgs.nixlore.dev> <43133.patch.4f4e20bc7934@nixpkgs.nixlore.dev>
+Date: Wed, 17 Oct 2018 23:48:28 +0000
+Message-ID: <43133.rc226130157@nixpkgs.nixlore.dev>
+In-Reply-To: <43133.patch.1917c7de875b@nixpkgs.nixlore.dev>
+References: <43133@nixpkgs.nixlore.dev> <43133.patch.1917c7de875b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#discussion_r226129855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#discussion_r226130157
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/gsignond.nix b/nixos/modules/services/desktops/gsignond.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/development/libraries/gsignond/default.nix b/pkgs/development/libraries/gsignond/default.nix
+> @@ -0,0 +1,66 @@
 > [...]
-> +        default = false;
-> +        description = ''
-> +          Whether to enable gSignOn daemon, a DBus service
-> +          which performs user authentication on behalf of its clients.
-> +        '';
-> +      };
+> +  mesonFlags = [
+> +    "-Dbus_type=session"
+> +    "-Dextension=desktop"
+> +  ];
 > +
-> +      withPlugins = mkOption {
+> +  LC_ALL = "en_US.UTF-8";
+> +
+> +  patches = [ ./conf.patch ./plugin-load-env.patch ];
 
-I think the option should be named just `plugins`. No other module uses `withPlugins`.
+Could you split this into multiple lines? It will make the diffs cleaner.
