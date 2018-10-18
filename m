@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat: 0.7.1 -> 0.8.0
-Date: Thu, 18 Oct 2018 09:43:51 +0000
-Message-ID: <48656.c430945122@nixpkgs.nixlore.dev>
-In-Reply-To: <48656@nixpkgs.nixlore.dev>
-References: <48656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dde-polkit-agent: init at 0.2.1; dpa-ext-gnomekeyring: init at 0.1.0
+Date: Thu, 18 Oct 2018 10:04:49 +0000
+Message-ID: <48576.c430951572@nixpkgs.nixlore.dev>
+In-Reply-To: <48576@nixpkgs.nixlore.dev>
+References: <48576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48656#issuecomment-430945122
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48576#issuecomment-430951572
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48656&attempt_id=4de9b606-6914-4232-af9b-d7cc8722b861)
-
-Attempted: bat
-
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/7p4cyg7rj2ympdwzvhaqyhzfbh7cs1fv-bat-0.8.0
-shrinking /nix/store/7p4cyg7rj2ympdwzvhaqyhzfbh7cs1fv-bat-0.8.0/bin/bat
-gzipping man pages under /nix/store/7p4cyg7rj2ympdwzvhaqyhzfbh7cs1fv-bat-0.8.0/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7p4cyg7rj2ympdwzvhaqyhzfbh7cs1fv-bat-0.8.0/bin
-patching script interpreter paths in /nix/store/7p4cyg7rj2ympdwzvhaqyhzfbh7cs1fv-bat-0.8.0
-checking for references to /build in /nix/store/7p4cyg7rj2ympdwzvhaqyhzfbh7cs1fv-bat-0.8.0...
-/nix/store/7p4cyg7rj2ympdwzvhaqyhzfbh7cs1fv-bat-0.8.0
-```
+@xeji I think it is ok now. It seems that `grahamcofborg-eval` was failing because of `libgnome_keyring3`. After replacing it by `gnome3.libgnome-keyring` it succeeds.
