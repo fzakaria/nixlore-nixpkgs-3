@@ -1,33 +1,45 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] xorg: don't splice scope attributes into main package set
-Date: Thu, 18 Oct 2018 16:26:05 +0000
-Message-ID: <48673.patch.47bf3f3d3fac@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] xorg: Don't use deprecated item
+Date: Thu, 18 Oct 2018 16:26:06 +0000
+Message-ID: <48673.patch.88cd633ea4de@nixpkgs.nixlore.dev>
 In-Reply-To: <48673@nixpkgs.nixlore.dev>
 References: <48673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48673/commits/47bf3f3d3fac32432b182d83dbc59acc6fe54211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48673/commits/88cd633ea4dec7b9a247c0fd8ccb95f4982f5bf7
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/splice.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/servers/x11/xorg/overrides.nix | 2 +-
+ pkgs/top-level/all-packages.nix     | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
-index 82a781083e2c..ec6ed357c688 100644
---- a/pkgs/top-level/splice.nix
-+++ b/pkgs/top-level/splice.nix
-@@ -112,7 +112,9 @@ let
-     inherit (pkgs.stdenv) buildPlatform targetPlatform hostPlatform;
-   };
- 
--  splicedPackagesWithXorg = splicedPackages // splicedPackages.xorg;
-+  splicedPackagesWithXorg = splicedPackages // builtins.removeAttrs splicedPackages.xorg [
-+    "callPackage" "newScope" "overrideScope" "packages"
-+  ];
- 
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index ffee894fa60f..4cd121153cf4 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -15,7 +15,7 @@ let
+     (stdenv.hostPlatform != stdenv.buildPlatform)
+     "--enable-malloc0returnsnull";
  in
- 
+-super: self:
++self: super:
+ {
+   bdftopcf = super.bdftopcf.overrideAttrs (attrs: {
+     buildInputs = attrs.buildInputs ++ [ self.xproto self.fontsproto ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 164d1c0ac071..a2152113ae57 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13576,7 +13576,7 @@ with pkgs;
+   # so as not to have the newly bound xorg items already in scope,  which would
+   # have created a cycle.
+   xorg = recurseIntoAttrs ((lib.callPackageWith __splicedPackages ../servers/x11/xorg {
+-  }).overrideScope (lib.callPackageWith __splicedPackages ../servers/x11/xorg/overrides.nix {
++  }).overrideScope' (lib.callPackageWith __splicedPackages ../servers/x11/xorg/overrides.nix {
+     inherit (darwin) apple_sdk;
+     bootstrap_cmds = if stdenv.isDarwin then darwin.bootstrap_cmds else null;
+     python = python2; # Incompatible with Python 3x
