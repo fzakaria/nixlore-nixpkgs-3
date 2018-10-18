@@ -1,29 +1,41 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/23] libmp3splt: add license
-Date: Thu, 18 Oct 2018 19:59:28 +0000
-Message-ID: <48680.patch.21a518cd3561@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/23] libmtp: add license
+Date: Thu, 18 Oct 2018 19:59:29 +0000
+Message-ID: <48680.patch.07b14d21ecfe@nixpkgs.nixlore.dev>
 In-Reply-To: <48680@nixpkgs.nixlore.dev>
 References: <48680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48680/commits/21a518cd3561e1b0ca735b2cc5e6d372fa828451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48680/commits/07b14d21ecfeadd5193551f75b0af8bafce4e6fd
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libmp3splt/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/libmtp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libmp3splt/default.nix b/pkgs/development/libraries/libmp3splt/default.nix
-index af8297e98549..52072000115c 100644
---- a/pkgs/development/libraries/libmp3splt/default.nix
-+++ b/pkgs/development/libraries/libmp3splt/default.nix
-@@ -19,5 +19,6 @@ stdenv.mkDerivation rec {
-     description = "Utility to split mp3, ogg vorbis and FLAC files without decoding";
-     maintainers = with maintainers; [ bosu ];
-     platforms   = platforms.unix;
-+    license = licenses.gpl2;
+diff --git a/pkgs/development/libraries/libmtp/default.nix b/pkgs/development/libraries/libmtp/default.nix
+index c3061626a6ae..1d8dd7e20f14 100644
+--- a/pkgs/development/libraries/libmtp/default.nix
++++ b/pkgs/development/libraries/libmtp/default.nix
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+   # tried to install files to /lib/udev, hopefully OK
+   configureFlags = [ "--with-udev=$$bin/lib/udev" ];
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = http://libmtp.sourceforge.net;
+     description = "An implementation of Microsoft's Media Transfer Protocol";
+     longDescription = ''
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+       in the form of a library suitable primarily for POSIX compliant operating
+       systems. We implement MTP Basic, the stuff proposed for standardization.
+       '';
+-    platforms = stdenv.lib.platforms.unix;
+-    maintainers = [ ];
++    platforms = platforms.unix;
++    license = licenses.lgpl21;
    };
  }
