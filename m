@@ -1,33 +1,40 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <Izorkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] znc: add option to enable unicode support
-Date: Thu, 18 Oct 2018 19:36:54 +0000
-Message-ID: <48678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] znc: add option to enable unicode support
+Date: Thu, 18 Oct 2018 19:36:55 +0000
+Message-ID: <48678.patch.503318127acf@nixpkgs.nixlore.dev>
+In-Reply-To: <48678@nixpkgs.nixlore.dev>
+References: <48678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48678/commits/503318127acfee53e90dd4d7607efc5b5a77abaa
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add option to enable unicode support
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/znc/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48678
-base-commit: d97e5e111595831534c37b8b42557d4e8b27417f
+diff --git a/pkgs/applications/networking/znc/default.nix b/pkgs/applications/networking/znc/default.nix
+index ca5624d5b73f..861e7d24275d 100644
+--- a/pkgs/applications/networking/znc/default.nix
++++ b/pkgs/applications/networking/znc/default.nix
+@@ -3,6 +3,7 @@
+ , withPython ? false, python3
+ , withTcl ? false, tcl
+ , withCyrus ? true, cyrus_sasl
++, withUnicode ? true, icu
+ }:
+ 
+ with stdenv.lib;
+@@ -22,7 +23,8 @@ stdenv.mkDerivation rec {
+     ++ optional withPerl perl
+     ++ optional withPython python3
+     ++ optional withTcl tcl
+-    ++ optional withCyrus cyrus_sasl;
++    ++ optional withCyrus cyrus_sasl
++    ++ optional withUnicode icu;
+ 
+   configureFlags = [
+     (stdenv.lib.enableFeature withPerl "perl")
