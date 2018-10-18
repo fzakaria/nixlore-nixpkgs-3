@@ -1,35 +1,32 @@
-From: "danielrutz" <danielrutz@users.noreply.github.com>
+From: "Daniel Rutz" <info@danielrutz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add port type
-Date: Thu, 18 Oct 2018 21:56:50 +0000
-Message-ID: <48687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Add type port as an alias to u16
+Date: Thu, 18 Oct 2018 21:56:51 +0000
+Message-ID: <48687.patch.161c0765ad0e@nixpkgs.nixlore.dev>
+In-Reply-To: <48687@nixpkgs.nixlore.dev>
+References: <48687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48687/commits/161c0765ad0e40408aeef07c2db896d185e66522
 X-GitHub-Login: danielrutz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Many port values in nixos modules use types.int as a type. This allows invalid port numbers to be set. In theory, you could use types.ints.u16 instead, but types.port is more idiomatic. This change might lead to a wider usage of this type.
-
-As an example, the sshd module has been changed to use the new type for the port.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/types.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48687
-base-commit: ff17dd2e11b2862b1a1a9cd4d086e9e0cd0c865f
+diff --git a/lib/types.nix b/lib/types.nix
+index ca6794e274c3..d1ece2402ad7 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -169,6 +169,9 @@ rec {
+         # s32 = sign 32 4294967296;
+       };
+ 
++    # Alias of u16 for a port number
++    port = ints.u16;
++
+     float = mkOptionType rec {
+         name = "float";
+         description = "floating point number";
