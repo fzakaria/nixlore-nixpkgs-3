@@ -1,15 +1,39 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pytest: fix python 3.5 build
-Date: Thu, 18 Oct 2018 09:07:03 +0000
-Message-ID: <48652.merged.1539853623@nixpkgs.nixlore.dev>
-In-Reply-To: <48652@nixpkgs.nixlore.dev>
-References: <48652@nixpkgs.nixlore.dev>
+Subject: nixos-option broken on lastest ustable
+Date: Thu, 18 Oct 2018 09:07:34 +0000
+Message-ID: <48655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48652
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48655
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5143e303619dd21e134d036667d4f2316b6e8a27.
+## Issue description
+```
+nixos-option programs.ipfs
+This attribute set contains:
+error:
+syntax
+error,
+unexpected
+:,
+expecting
+
+```
+
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.74, NixOS, 19.03pre154487.0a7e258012b (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1pre6377_954d1f4d`
+ - channels(root): `"nixpkgs-19.03pre154487.0a7e258012b"`
+ - channels(pasquale): `"nixpkgs-19.03pre153701.46651b82b87"`
+ - nixpkgs: `/home/pasquale/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48655
