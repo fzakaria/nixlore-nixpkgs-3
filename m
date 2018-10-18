@@ -1,30 +1,35 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "akru" <akru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add licenses
-Date: Thu, 18 Oct 2018 11:55:03 +0000
-Message-ID: <48638.rc226274642@nixpkgs.nixlore.dev>
-In-Reply-To: <48638.rc226090835@nixpkgs.nixlore.dev>
-References: <48638@nixpkgs.nixlore.dev> <48638.rc226090835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] parity: 1.11.10 -> 2.0.8; parity-beta: 2.0.3 -> 2.1.3
+Date: Thu, 18 Oct 2018 12:05:35 +0000
+Message-ID: <48659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48638#discussion_r226274642
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48659
+X-GitHub-Login: akru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libiodbc/default.nix b/pkgs/development/libraries/libiodbc/default.nix
-> @@ -17,9 +17,10 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> -  meta = {
-> +  meta = with stdenv.lib; {
->      description = "iODBC driver manager";
->      homepage = http://www.iodbc.org;
-> -    platforms = stdenv.lib.platforms.unix;
-> +    platforms = platforms.unix;
-> +    license = licenses.bsd3;
+###### Motivation for this change
 
-The meaning of a list of licenses is not clearly defined. One could interpret it as dual licensing ("pick one") or the collection different licenses used within the package ("all apply", what it means in the majority of cases). To make it even more complicated: a lot of libraries come with a set tools and the library has for example a LGPL license and the tools have  a GPL license. 
-There is no way of telling what the list means just by looking at `meta.license` alone.
+* https://github.com/paritytech/parity-ethereum/releases/tag/v2.0.8
+* https://github.com/paritytech/parity-ethereum/releases/tag/v2.1.3
 
-The reason why I picked one was an earlier discussion with a similar dual licensing constellation: https://github.com/NixOS/nixpkgs/pull/45282#discussion_r211084863
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48659
+base-commit: b5c02d2028dbfe33f05a6134a7190af74d792b74
