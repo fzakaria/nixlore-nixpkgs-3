@@ -1,15 +1,18 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-option broken on lastest ustable
-Date: Thu, 18 Oct 2018 13:11:41 +0000
-Message-ID: <48655.c431002594@nixpkgs.nixlore.dev>
-In-Reply-To: <48655@nixpkgs.nixlore.dev>
-References: <48655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Unity3D: 5.6.1 -> 2017.4.10
+Date: Thu, 18 Oct 2018 13:21:22 +0000
+Message-ID: <48643.c431005822@nixpkgs.nixlore.dev>
+In-Reply-To: <48643@nixpkgs.nixlore.dev>
+References: <48643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48655#issuecomment-431002594
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48643#issuecomment-431005822
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might be a dup of #47722, which is fixed in de93b32f. You don't seem to be on the latest nixos-unstable in fact, try rerunning `sudo nixos-rebuild switch --upgrade`.
+Same error with sandboxing:
+```
+RPATH of binary /nix/store/s68wgn2fg3sa2k4glv46zx6gc3idww22-unity-editor-2017.4.10xf1/opt/Unity/Editor/Data/Tools/libRL.so contains a forbidden reference to /build
+```
