@@ -1,36 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nghttp2: 1.32.0 -> 1.34.0
-Date: Thu, 18 Oct 2018 14:26:24 +0000
-Message-ID: <48666.patch.c678c35a3a0e@nixpkgs.nixlore.dev>
-In-Reply-To: <48666@nixpkgs.nixlore.dev>
-References: <48666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresql_11: init at 11.0
+Date: Thu, 18 Oct 2018 14:28:47 +0000
+Message-ID: <48664.c431030857@nixpkgs.nixlore.dev>
+In-Reply-To: <48664@nixpkgs.nixlore.dev>
+References: <48664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48666/commits/c678c35a3a0e6f16f90e4219c7001e14904d0f69
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48664#issuecomment-431030857
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nghttp2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48664&attempt_id=2481491c-fb1a-4d0e-8797-9f0f1220ace4)
 
-diff --git a/pkgs/development/libraries/nghttp2/default.nix b/pkgs/development/libraries/nghttp2/default.nix
-index 68bffd4032d2..2d69ae5dd55e 100644
---- a/pkgs/development/libraries/nghttp2/default.nix
-+++ b/pkgs/development/libraries/nghttp2/default.nix
-@@ -17,11 +17,11 @@ let inherit (stdenv.lib) optional; in
- 
- stdenv.mkDerivation rec {
-   name = "nghttp2-${version}";
--  version = "1.32.0";
-+  version = "1.34.0";
- 
-   src = fetchurl {
-     url = "https://github.com/nghttp2/nghttp2/releases/download/v${version}/nghttp2-${version}.tar.bz2";
--    sha256 = "0jlndbp4bnyvdg8b59pznrzz0bvwb9nmag7zgcflg51lm1pq2q06";
-+    sha256 = "1l5rir8d73x97p3p1x4l8cawjc9m2adnippnb27fmrbcd3rfaxbl";
-   };
- 
-   outputs = [ "bin" "out" "dev" "lib" ];
+Attempted: postgresql10, postgresql11
+
+Partial log (click to expand)
+```
+checking for references to /build in /nix/store/nc8l8kjvxq3q77spggfgcbk4lkikjxgv-postgresql-11.0-lib...
+shrinking RPATHs of ELF executables and libraries in /nix/store/sahd7232kmsccd2mfhv40vgblqym3q8h-postgresql-11.0-doc
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/sahd7232kmsccd2mfhv40vgblqym3q8h-postgresql-11.0-doc
+checking for references to /build in /nix/store/sahd7232kmsccd2mfhv40vgblqym3q8h-postgresql-11.0-doc...
+shrinking RPATHs of ELF executables and libraries in /nix/store/igmrz2109kl7pna2k5f985147skvf48h-postgresql-11.0-man
+gzipping man pages under /nix/store/igmrz2109kl7pna2k5f985147skvf48h-postgresql-11.0-man/share/man/
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/igmrz2109kl7pna2k5f985147skvf48h-postgresql-11.0-man
+checking for references to /build in /nix/store/igmrz2109kl7pna2k5f985147skvf48h-postgresql-11.0-man...
+```
