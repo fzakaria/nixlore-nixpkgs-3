@@ -1,39 +1,43 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tinc: remove unnecessary networking.interfaces
-Date: Thu, 18 Oct 2018 20:38:32 +0000
-Message-ID: <48682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tinc: remove unnecessary networking.interfaces
+Date: Thu, 18 Oct 2018 20:38:33 +0000
+Message-ID: <48682.patch.5a1f0f9aa363@nixpkgs.nixlore.dev>
+In-Reply-To: <48682@nixpkgs.nixlore.dev>
+References: <48682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48682/commits/5a1f0f9aa363af6fe07926d7710c29f54b30919c
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks with both networking backends and
+This breaks with networking backends enabled and
 also creates large delays on boot when some services depends
-on the network target. It is also not required
+on the network target. It is also not really required
 because tinc does create those interfaces itself.
 
 fixes #27070
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/tinc.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48682
-base-commit: 810da21d6bc78a9886fd88f31a15735d5eb8e90a
+diff --git a/nixos/modules/services/networking/tinc.nix b/nixos/modules/services/networking/tinc.nix
+index 35cdddc590b8..3379efd1afce 100644
+--- a/nixos/modules/services/networking/tinc.nix
++++ b/nixos/modules/services/networking/tinc.nix
+@@ -148,14 +148,6 @@ in
+         }
+       ));
+ 
+-    networking.interfaces = flip mapAttrs' cfg.networks (network: data: nameValuePair
+-      ("tinc.${network}")
+-      ({
+-        virtual = true;
+-        virtualType = "${data.interfaceType}";
+-      })
+-    );
+-
+     systemd.services = flip mapAttrs' cfg.networks (network: data: nameValuePair
+       ("tinc.${network}")
+       ({
