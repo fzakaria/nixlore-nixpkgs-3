@@ -1,30 +1,17 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.cabal-macosx: Tests don't build with Cabal >= 2.2
-Date: Thu, 18 Oct 2018 23:12:56 +0000
-Message-ID: <48690.patch.a93c777c63b2@nixpkgs.nixlore.dev>
-In-Reply-To: <48690@nixpkgs.nixlore.dev>
-References: <48690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia_x11: 390.87 -> 410.66
+Date: Thu, 18 Oct 2018 23:34:13 +0000
+Message-ID: <48661.c431198065@nixpkgs.nixlore.dev>
+In-Reply-To: <48661@nixpkgs.nixlore.dev>
+References: <48661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48690/commits/a93c777c63b2bf7900209b7a2700649dd5f565e7
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48661#issuecomment-431198065
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Never really did this in my PR since I assumed most people who would use it probably lie on amd64, though the assignment in `videoDrivers` should probably be checked (at least for nvidia) and defaulted to 3xx for 32bit.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index e59e4a67269d..e05f19609ea3 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1156,4 +1156,7 @@ self: super: {
-   # https://github.com/yesodweb/yesod/issues/1563
-   yesod-core = dontCheck super.yesod-core;
- 
-+  # https://github.com/danfran/cabal-macosx/issues/13
-+  cabal-macosx = dontCheck super.cabal-macosx;
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/hardware/video/nvidia.nix#L14
