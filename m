@@ -1,28 +1,30 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 5.2.4 -> 5.3.1
-Date: Thu, 18 Oct 2018 11:53:38 +0000
-Message-ID: <48631.c430979694@nixpkgs.nixlore.dev>
-In-Reply-To: <48631@nixpkgs.nixlore.dev>
-References: <48631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add licenses
+Date: Thu, 18 Oct 2018 11:55:03 +0000
+Message-ID: <48638.rc226274642@nixpkgs.nixlore.dev>
+In-Reply-To: <48638.rc226090835@nixpkgs.nixlore.dev>
+References: <48638@nixpkgs.nixlore.dev> <48638.rc226090835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48631#issuecomment-430979694
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48638#discussion_r226274642
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-errno 11 is EAGAIN, according to `clone(2)` it returns this when "Too many processes are already running; see fork(2)." `fork(2)`:
+> diff --git a/pkgs/development/libraries/libiodbc/default.nix b/pkgs/development/libraries/libiodbc/default.nix
+> @@ -17,9 +17,10 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> -  meta = {
+> +  meta = with stdenv.lib; {
+>      description = "iODBC driver manager";
+>      homepage = http://www.iodbc.org;
+> -    platforms = stdenv.lib.platforms.unix;
+> +    platforms = platforms.unix;
+> +    license = licenses.bsd3;
 
-EAGAIN A system-imposed limit on the number of threads was encountered.  There are a number of limits that may trigger this error:
+The meaning of a list of licenses is not clearly defined. One could interpret it as dual licensing ("pick one") or the collection different licenses used within the package ("all apply", what it means in the majority of cases). To make it even more complicated: a lot of libraries come with a set tools and the library has for example a LGPL license and the tools have  a GPL license. 
+There is no way of telling what the list means just by looking at `meta.license` alone.
 
-*  the RLIMIT_NPROC soft resource limit (set via setrlimit(2)), which limits the number of processes and threads for a real user ID, was reached;
-
-*  the kernel's system-wide limit on the number of processes and threads, /proc/sys/kernel/threads-max, was reached (see proc(5));
-
-*  the maximum number of PIDs, /proc/sys/kernel/pid_max, was reached (see proc(5)); or
-
-*  the PID limit (pids.max) imposed by the cgroup "process number" (PIDs) controller was reached.
-
-
-I'm not sure which of these is the case. All these limits look pretty generous to me (including inside a nix build), except the cgroup one which I don't know how to check.
+The reason why I picked one was an earlier discussion with a similar dual licensing constellation: https://github.com/NixOS/nixpkgs/pull/45282#discussion_r211084863
