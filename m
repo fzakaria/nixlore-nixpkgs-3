@@ -1,41 +1,47 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "Herman Fries" <baracoder@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nvidia_x11: 390.87 -> 410.66
-Date: Thu, 18 Oct 2018 12:49:52 +0000
-Message-ID: <48661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nvidia_x11: 390.87 -> 410.66 for x86_64
+Date: Thu, 18 Oct 2018 12:49:53 +0000
+Message-ID: <48661.patch.52352ab959da@nixpkgs.nixlore.dev>
+In-Reply-To: <48661@nixpkgs.nixlore.dev>
+References: <48661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48661/commits/52352ab959daa05981b57257008d4739431b6968
 X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Nvidia stable branch driver was updated to [410.66](https://www.nvidia.com/object/unix.html). With the work from #45030 this change is simple.
-
-**Note:** Nvidia dropped support for x86. There are legacy versions present, but the last driver for x86 is 390.87. So maybe I should add it as a separate version like the legacy versions below?
-
-/cc @Infinisil, @eadwu, @tenten8401
-see also #44461
-
-###### Things done
-
-- [x] Added x86 switch for latest supported driver
-- [x] Removed beta
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48661
-base-commit: d620d8fa6793d54d92055d87934006278f7888e1
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index 492b268610f1..02d77000559a 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, callPackage, fetchurl }:
++{ lib, callPackage, fetchurl, stdenv }:
+ 
+ let
+   generic = args: callPackage (import ./generic.nix args) { };
+@@ -16,7 +16,17 @@ let
+ in
+ rec {
+   # Policy: use the highest stable version as the default (on our master).
+-  stable = generic {
++  stable = if stdenv.hostPlatform.system == "x86_64-linux" then stable_410 else stable_390;
++
++  stable_410 = generic {
++    version = "410.66";
++    sha256_64bit = "05xjzvj0fgmkpz36dbd7hy2vzl6xxiflzx7kml3k7ad9gy2svdlg";
++    settingsSha256 = "1nsxz1byshgjs3c03lyx6ya36dp0f2vg2l0d9pkh1i6cpzkp53kz";
++    persistencedSha256 = "0m4wdpb8w4y323d8py105p9hizwmf2ai8frkl7h77sn3ski17zw6";
++  };
++
++  # Last one supporting x86
++  stable_390 = generic {
+     version = "390.87";
+     sha256_32bit = "0rlr1f4lnpb8c4qz4w5r8xw5gdy9bzz26qww45qyl1qav3wwaaaw";
+     sha256_64bit = "07k1kq8lkgbvjyr2dnbxcz6nppcwpq17wf925w8kfq78345hla9q";
