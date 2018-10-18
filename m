@@ -1,34 +1,31 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Network shares are not always mounted by GVFS
-Date: Thu, 18 Oct 2018 14:12:21 +0000
-Message-ID: <48665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresql_11: init at 11.0
+Date: Thu, 18 Oct 2018 14:17:05 +0000
+Message-ID: <48664.c431026413@nixpkgs.nixlore.dev>
+In-Reply-To: <48664@nixpkgs.nixlore.dev>
+References: <48664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48665
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48664#issuecomment-431026413
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-When first logging into gnome and browsing an sftp file share in nautilus, that file share should be mounted under "/run/user/1000/gvfs/", but it is not.
-If I then disconnect from all network shares in nautilus and run "systemctl --user stop gvfs-daemon.service" and reconnect to a file share, the folder "/run/user/1000/gvfs/" is now populated, and GVFS works as expected.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48664&attempt_id=5fb88bec-60b0-470a-ad66-96ac4a6f12a4)
 
+Attempted: postgresql10, postgresql11
 
-### Steps to reproduce
-Log in to a Gnome session using GDM.
-Connect to an SFTP share in nautilus.
-Observe the folder "/run/user/1000/gvfs/" is empty.
-
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.76, NixOS, 18.09.892.c06f5302f63 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.1`
- - channels(root): `"nixos-18.09.892.c06f5302f63"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/48665
+Partial log (click to expand)
+```
+checking for references to /build in /nix/store/5iq2cscxvz96iij1v9h0qh05nlixb9jr-postgresql-11.0-lib...
+shrinking RPATHs of ELF executables and libraries in /nix/store/h71n0mzwfdkbc8jz3h0r01jvk0lcycn8-postgresql-11.0-doc
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/h71n0mzwfdkbc8jz3h0r01jvk0lcycn8-postgresql-11.0-doc
+checking for references to /build in /nix/store/h71n0mzwfdkbc8jz3h0r01jvk0lcycn8-postgresql-11.0-doc...
+shrinking RPATHs of ELF executables and libraries in /nix/store/mcghl26m059l4p6i0dknndxha7gjhpqi-postgresql-11.0-man
+gzipping man pages under /nix/store/mcghl26m059l4p6i0dknndxha7gjhpqi-postgresql-11.0-man/share/man/
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/mcghl26m059l4p6i0dknndxha7gjhpqi-postgresql-11.0-man
+checking for references to /build in /nix/store/mcghl26m059l4p6i0dknndxha7gjhpqi-postgresql-11.0-man...
+```
