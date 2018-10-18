@@ -1,15 +1,15 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "csbrandt" <csbrandt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trezord: 2.0.19 -> 2.0.24
-Date: Thu, 18 Oct 2018 15:08:42 +0000
-Message-ID: <48644.merged.1539875322@nixpkgs.nixlore.dev>
-In-Reply-To: <48644@nixpkgs.nixlore.dev>
-References: <48644@nixpkgs.nixlore.dev>
+Subject: Re: gitlab-runner.service not recocnized by gitlab
+Date: Thu, 18 Oct 2018 15:13:39 +0000
+Message-ID: <48668.c431048253@nixpkgs.nixlore.dev>
+In-Reply-To: <48668@nixpkgs.nixlore.dev>
+References: <48668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48644
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48668#issuecomment-431048253
+X-GitHub-Login: csbrandt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7e7e16b3eeb887e1975b5f5f12e884e1366c9d6.
+This issue is solved by running `gitlab-runner register` manually on the instance you wish to register a runner on. Essentially you need to manually provide the configuration options. This should be handled automatically as suggested in #43013
