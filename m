@@ -1,50 +1,61 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ruby_2_3: 2.3.7 -> 2.3.8
-Date: Thu, 18 Oct 2018 01:12:09 +0000
-Message-ID: <48650.patch.ee9d62241cf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ruby_2_5: 2.5.1 -> 2.5.2
+Date: Thu, 18 Oct 2018 01:12:10 +0000
+Message-ID: <48650.patch.ce0bec2baa81@nixpkgs.nixlore.dev>
 In-Reply-To: <48650@nixpkgs.nixlore.dev>
 References: <48650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48650/commits/ee9d62241cf5c6b24838c5b2f472c8ddc4e9ba08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48650/commits/ce0bec2baa81def4889a79969b379f43d9c5582f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/ruby/default.nix   | 6 +++---
- pkgs/development/interpreters/ruby/patchsets.nix | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/interpreters/ruby/default.nix   | 10 +++++-----
+ pkgs/development/interpreters/ruby/patchsets.nix |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 1aa7d5d53791..e2b4730b0d09 100644
+index e2b4730b0d09..4120124d9bae 100644
 --- a/pkgs/development/interpreters/ruby/default.nix
 +++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -202,10 +202,10 @@ let
+@@ -111,8 +111,8 @@ let
  
- in {
-   ruby_2_3 = generic {
--    version = rubyVersion "2" "3" "7" "";
-+    version = rubyVersion "2" "3" "8" "";
-     sha256 = {
--      src = "0zvx5kdp1frjs9n95n7ba7dy0alax33wi3nj8034m3ppvnf39k9m";
--      git = "11wbzw2ywwfnvlkg3qjg0as2pzk5zyk63y2iis42d91lg1l2flrk";
-+      src = "1gwsqmrhpx1wanrfvrsj3j76rv888zh7jag2si2r14qf8ihns0dm";
-+      git = "0158fg1sx6l6applbq0831kl8kzx5jacfl9lfg0shfzicmjlys3f";
-     };
+         postPatch = if isRuby25 then ''
+           sed -i configure.ac -e '/config.guess/d'
+-          cp ${config}/config.guess tool/
+-          cp ${config}/config.sub tool/
++          cp --remove-destination ${config}/config.guess tool/
++          cp --remove-destination ${config}/config.sub tool/
+         ''
+         else opString useRailsExpress ''
+           sed -i configure.in -e '/config.guess/d'
+@@ -218,10 +218,10 @@ in {
    };
  
+   ruby_2_5 = generic {
+-    version = rubyVersion "2" "5" "1" "";
++    version = rubyVersion "2" "5" "2" "";
+     sha256 = {
+-      src = "1c99k0fjaq7k09104h1b1cqx6mrk2b14ic1jjnxc6yav68i1ij6s";
+-      git = "1j0fd16aq9x98n0kq9c3kfp2sh6xcsq8q4733p0wfqjh3vz50kyj";
++      src = "0wgl1697sdiqh6ksgv40v627jp5557j1zi462krwnzhc9bk408xk";
++      git = "00xy323q2f2v102hfgsj9k20vggvvmyhd6byfhbc1qwz2vyrvc47";
+     };
+   };
+ }
 diff --git a/pkgs/development/interpreters/ruby/patchsets.nix b/pkgs/development/interpreters/ruby/patchsets.nix
-index 984dee84fa18..bf4a406e9874 100644
+index bf4a406e9874..151e9c483530 100644
 --- a/pkgs/development/interpreters/ruby/patchsets.nix
 +++ b/pkgs/development/interpreters/ruby/patchsets.nix
-@@ -1,7 +1,7 @@
- { patchSet, useRailsExpress, ops, patchLevel }:
- 
- rec {
--  "2.3.7" = ops useRailsExpress [
-+  "2.3.8" = ops useRailsExpress [
-     "${patchSet}/patches/ruby/2.3/head/railsexpress/01-skip-broken-tests.patch"
-     "${patchSet}/patches/ruby/2.3/head/railsexpress/02-improve-gc-stats.patch"
-     "${patchSet}/patches/ruby/2.3/head/railsexpress/03-display-more-detailed-stack-trace.patch"
+@@ -11,7 +11,7 @@ rec {
+     "${patchSet}/patches/ruby/2.4/head/railsexpress/02-improve-gc-stats.patch"
+     "${patchSet}/patches/ruby/2.4/head/railsexpress/03-display-more-detailed-stack-trace.patch"
+   ];
+-  "2.5.1" = ops useRailsExpress [
++  "2.5.2" = ops useRailsExpress [
+     "${patchSet}/patches/ruby/2.5/head/railsexpress/01-fix-broken-tests-caused-by-ad.patch"
+     "${patchSet}/patches/ruby/2.5/head/railsexpress/02-improve-gc-stats.patch"
+     "${patchSet}/patches/ruby/2.5/head/railsexpress/03-more-detailed-stacktrace.patch"
