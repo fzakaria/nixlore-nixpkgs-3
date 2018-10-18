@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python urllib3 build cripples metadata
-Date: Wed, 17 Oct 2018 23:00:23 +0000
-Message-ID: <46318.c430818516@nixpkgs.nixlore.dev>
-In-Reply-To: <46318@nixpkgs.nixlore.dev>
-References: <46318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gpgme: enable python3 support
+Date: Thu, 18 Oct 2018 07:12:00 +0000
+Message-ID: <46304.c430900005@nixpkgs.nixlore.dev>
+In-Reply-To: <46304@nixpkgs.nixlore.dev>
+References: <46304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46318#issuecomment-430818516
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46304#issuecomment-430900005
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Filed upsteam issue: https://github.com/urllib3/urllib3/issues/1460
+Needed to test master version of alot with python3 support @Fuuzetsu @primeos
