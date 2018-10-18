@@ -1,17 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia_x11: 390.87 -> 410.66
-Date: Thu, 18 Oct 2018 20:32:19 +0000
-Message-ID: <48661.c431151973@nixpkgs.nixlore.dev>
-In-Reply-To: <48661@nixpkgs.nixlore.dev>
-References: <48661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Add licenses
+Date: Thu, 18 Oct 2018 20:37:29 +0000
+Message-ID: <48680.rc226456801@nixpkgs.nixlore.dev>
+In-Reply-To: <48680.rc226453441@nixpkgs.nixlore.dev>
+References: <48680@nixpkgs.nixlore.dev> <48680.rc226453441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48661#issuecomment-431151973
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48680#discussion_r226456801
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So maybe I should add it as a separate version like the legacy versions below?
+> diff --git a/pkgs/development/libraries/libjson/default.nix b/pkgs/development/libraries/libjson/default.nix
+> @@ -11,10 +11,15 @@ in stdenv.mkDerivation rec {
+> [...]
+> -  meta = {
+> +
+> +  meta = with stdenv.lib; {
+>      homepage = http://libjson.sourceforge.net/;
+>      description = "A JSON reader and writer";
+> -    longDescription = "A JSON reader and writer which is super-effiecient and usually runs circles around other JSON libraries. It's highly customizable to optimize for your particular project, and very lightweight. For Windows, OSX, or Linux. Works in any language.";
+> -    platforms = stdenv.lib.platforms.unix;
+> +    longDescription = "A JSON reader and writer which is super-efficient and
 
-Yeah that sounds like a good idea
+Good point. I did overlook that.
