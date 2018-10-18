@@ -1,32 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boehmgc: 7.6.8 -> 8.0.0
-Date: Thu, 18 Oct 2018 12:34:11 +0000
-Message-ID: <48560.c430991101@nixpkgs.nixlore.dev>
-In-Reply-To: <48560@nixpkgs.nixlore.dev>
-References: <48560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parity: 1.11.10 -> 2.0.8; parity-beta: 2.0.3 -> 2.1.3
+Date: Thu, 18 Oct 2018 12:35:56 +0000
+Message-ID: <48659.c430991604@nixpkgs.nixlore.dev>
+In-Reply-To: <48659@nixpkgs.nixlore.dev>
+References: <48659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48560#issuecomment-430991101
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48659#issuecomment-430991604
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Tue, 16 Oct 2018 16:04:00 +0000 (UTC), xeji <notifications@github.com> wrote:
-> @xeji requested your review on: NixOS/nixpkgs#48560 boehmgc: 7.6.8 -> 8.0.0.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48659&attempt_id=d0b9c63b-564f-4e9b-9e59-5f45ab5c8880)
 
-LGTM in general, will give this particular commit a try in a few.
+Attempted: parity
 
-Been using 8.0.0 (w/musl and otherwise) for a while, didn't send
-upstream due to never resolving concerns I had about checking
-if it was meant for general use or a tagged development branch.
-
-And by the time it became clear I already forgot about it :D.
-
-But a good GC is one you can forget about, amiright? :grin:
-
->
-> --
-> You are receiving this because your review was requested.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/48560#event-1907265378Non-text part: text/html
+Partial log (click to expand)
+```
+    Finished release [optimized] target(s) in 13m 31s
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/7npzspzli3qxwgg6sm0gx3sak8ns1ksz-parity-2.0.8
+shrinking /nix/store/7npzspzli3qxwgg6sm0gx3sak8ns1ksz-parity-2.0.8/bin/parity
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7npzspzli3qxwgg6sm0gx3sak8ns1ksz-parity-2.0.8/bin
+patching script interpreter paths in /nix/store/7npzspzli3qxwgg6sm0gx3sak8ns1ksz-parity-2.0.8
+checking for references to /build in /nix/store/7npzspzli3qxwgg6sm0gx3sak8ns1ksz-parity-2.0.8...
+/nix/store/7npzspzli3qxwgg6sm0gx3sak8ns1ksz-parity-2.0.8
+```
