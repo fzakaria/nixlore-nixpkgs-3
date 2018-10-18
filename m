@@ -1,27 +1,39 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Add licenses
-Date: Thu, 18 Oct 2018 20:37:29 +0000
-Message-ID: <48680.rc226456801@nixpkgs.nixlore.dev>
-In-Reply-To: <48680.rc226453441@nixpkgs.nixlore.dev>
-References: <48680@nixpkgs.nixlore.dev> <48680.rc226453441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tinc: remove unnecessary networking.interfaces
+Date: Thu, 18 Oct 2018 20:38:32 +0000
+Message-ID: <48682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48680#discussion_r226456801
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48682
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libjson/default.nix b/pkgs/development/libraries/libjson/default.nix
-> @@ -11,10 +11,15 @@ in stdenv.mkDerivation rec {
-> [...]
-> -  meta = {
-> +
-> +  meta = with stdenv.lib; {
->      homepage = http://libjson.sourceforge.net/;
->      description = "A JSON reader and writer";
-> -    longDescription = "A JSON reader and writer which is super-effiecient and usually runs circles around other JSON libraries. It's highly customizable to optimize for your particular project, and very lightweight. For Windows, OSX, or Linux. Works in any language.";
-> -    platforms = stdenv.lib.platforms.unix;
-> +    longDescription = "A JSON reader and writer which is super-efficient and
+This breaks with both networking backends and
+also creates large delays on boot when some services depends
+on the network target. It is also not required
+because tinc does create those interfaces itself.
 
-Good point. I did overlook that.
+fixes #27070
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48682
+base-commit: 810da21d6bc78a9886fd88f31a15735d5eb8e90a
