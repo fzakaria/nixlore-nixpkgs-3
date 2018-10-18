@@ -1,37 +1,45 @@
-From: "qolii" <qolii@users.noreply.github.com>
+From: "Matthew Robbetts" <mrobbetts@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] eternal-terminal: 4.1.2 -> 5.1.6.
-Date: Thu, 18 Oct 2018 00:02:00 +0000
-Message-ID: <48648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] eternal-terminal: 4.1.2 -> 5.1.6.
+Date: Thu, 18 Oct 2018 00:02:01 +0000
+Message-ID: <48648.patch.70d532cf2cc6@nixpkgs.nixlore.dev>
+In-Reply-To: <48648@nixpkgs.nixlore.dev>
+References: <48648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48648/commits/70d532cf2cc60cb0d6744e5a8fca961cd2dc511a
 X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Standard update. Also remove an unneeded dependency, as highlighted in #45834.
-
-This supersedes #45834.
-
-I've tested this on a macOS->NixOS connection, and it seems to work just fine!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/eternal-terminal/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48648
-base-commit: b093113c8cfcc3c2c5e6dd0a6fa69efe61dacca1
+diff --git a/pkgs/tools/networking/eternal-terminal/default.nix b/pkgs/tools/networking/eternal-terminal/default.nix
+index 8941494e316e..dd7a43a82ae0 100644
+--- a/pkgs/tools/networking/eternal-terminal/default.nix
++++ b/pkgs/tools/networking/eternal-terminal/default.nix
+@@ -1,18 +1,18 @@
+-{ stdenv, fetchFromGitHub, cmake, gflags, glog, libsodium, protobuf }:
++{ stdenv, fetchFromGitHub, cmake, gflags, libsodium, protobuf }:
+ 
+ stdenv.mkDerivation rec {
+   name = "eternal-terminal-${version}";
+-  version = "4.1.2";
++  version = "5.1.6";
+ 
+   src = fetchFromGitHub {
+     owner = "MisterTea";
+     repo = "EternalTCP";
+     rev = "refs/tags/et-v${version}";
+-    sha256 = "1zy30ccsddgs2wqwxphnx5i00j4gf69lr68mzg9x6imqfz0sbcjz";
++    sha256 = "0df573c5hi3hxa0d3m02zf2iyh841540dklj9lmp6faik8cp39jz";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ gflags glog libsodium protobuf ];
++  buildInputs = [ gflags libsodium protobuf ];
+ 
+   enableParallelBuilding = true;
+ 
