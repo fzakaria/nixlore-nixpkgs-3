@@ -1,31 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql_11: init at 11.0
-Date: Thu, 18 Oct 2018 14:28:47 +0000
-Message-ID: <48664.c431030857@nixpkgs.nixlore.dev>
-In-Reply-To: <48664@nixpkgs.nixlore.dev>
-References: <48664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux-firmware: 2018-08-25 -> 2018-10-17
+Date: Thu, 18 Oct 2018 14:34:09 +0000
+Message-ID: <48667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48664#issuecomment-431030857
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48667
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48664&attempt_id=2481491c-fb1a-4d0e-8797-9f0f1220ace4)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Attempted: postgresql10, postgresql11
+---
 
-Partial log (click to expand)
-```
-checking for references to /build in /nix/store/nc8l8kjvxq3q77spggfgcbk4lkikjxgv-postgresql-11.0-lib...
-shrinking RPATHs of ELF executables and libraries in /nix/store/sahd7232kmsccd2mfhv40vgblqym3q8h-postgresql-11.0-doc
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/sahd7232kmsccd2mfhv40vgblqym3q8h-postgresql-11.0-doc
-checking for references to /build in /nix/store/sahd7232kmsccd2mfhv40vgblqym3q8h-postgresql-11.0-doc...
-shrinking RPATHs of ELF executables and libraries in /nix/store/igmrz2109kl7pna2k5f985147skvf48h-postgresql-11.0-man
-gzipping man pages under /nix/store/igmrz2109kl7pna2k5f985147skvf48h-postgresql-11.0-man/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/igmrz2109kl7pna2k5f985147skvf48h-postgresql-11.0-man
-checking for references to /build in /nix/store/igmrz2109kl7pna2k5f985147skvf48h-postgresql-11.0-man...
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48667
+base-commit: ef7b1284e3c68c1a75fb4dee69acb27af6a12f7c
