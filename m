@@ -1,37 +1,31 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] apfelgrid: use root5 (same as xfitter)
-Date: Thu, 18 Oct 2018 18:09:29 +0000
-Message-ID: <48675.patch.3dd924b58ef8@nixpkgs.nixlore.dev>
-In-Reply-To: <48675@nixpkgs.nixlore.dev>
-References: <48675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: 0.77.3 -> 0.80.3
+Date: Thu, 18 Oct 2018 18:13:50 +0000
+Message-ID: <48630.c431109528@nixpkgs.nixlore.dev>
+In-Reply-To: <48630@nixpkgs.nixlore.dev>
+References: <48630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48675/commits/3dd924b58ef84097f6da83ce068f1d59960b592a
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48630#issuecomment-431109528
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/physics/apfelgrid/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48630&attempt_id=0dd9f004-e5eb-4d23-8c1f-11fd36812dd8)
 
-diff --git a/pkgs/development/libraries/physics/apfelgrid/default.nix b/pkgs/development/libraries/physics/apfelgrid/default.nix
-index 6509b04f0113..983523e1f2fb 100644
---- a/pkgs/development/libraries/physics/apfelgrid/default.nix
-+++ b/pkgs/development/libraries/physics/apfelgrid/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, apfel, applgrid, lhapdf, root }:
-+{ stdenv, fetchFromGitHub, autoreconfHook, apfel, applgrid, lhapdf, root5 }:
- 
- stdenv.mkDerivation rec {
-   name = "apfelgrid-${version}";
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
--  buildInputs = [ apfel applgrid lhapdf root ];
-+  buildInputs = [ apfel applgrid lhapdf root5 ];
- 
-   enableParallelBuilding = true;
- 
+Attempted: home-assistant
+
+Partial log (click to expand)
+```
+tests/components/test_init.py ................                           [ 87%]
+tests/components/test_introduction.py .                                  [ 88%]
+tests/components/test_logger.py ......                                   [ 90%]
+tests/components/test_script.py .....                                    [ 91%]
+tests/components/test_shell_command.py ........                          [ 94%]
+tests/components/test_system_log.py ................                     [100%]
+
+========================= 293 passed in 14.55 seconds ==========================
+pytestcachePhase
+/nix/store/qjs7mabv5gncfq52nqbnw773mihqn4ix-homeassistant-0.80.3
+```
