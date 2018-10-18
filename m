@@ -1,37 +1,39 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imlib2: 1.5.0 -> 1.5.1
-Date: Thu, 18 Oct 2018 16:16:49 +0000
-Message-ID: <48671.patch.13be3ef7f584@nixpkgs.nixlore.dev>
-In-Reply-To: <48671@nixpkgs.nixlore.dev>
-References: <48671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] w3m: 20161120 -> 20180125
+Date: Thu, 18 Oct 2018 16:23:59 +0000
+Message-ID: <48672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48671/commits/13be3ef7f5840d324f7b7c1b62d72f86c1d0a589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48672
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://sourceforge.net/p/enlightenment/mailman/message/36265281/
----
- pkgs/development/libraries/imlib2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://raw.githubusercontent.com/tats/w3m/v0.5.3+git20180125/NEWS
 
-diff --git a/pkgs/development/libraries/imlib2/default.nix b/pkgs/development/libraries/imlib2/default.nix
-index 18b42ea4b4fa..2576580908a3 100644
---- a/pkgs/development/libraries/imlib2/default.nix
-+++ b/pkgs/development/libraries/imlib2/default.nix
-@@ -5,11 +5,11 @@
- with stdenv.lib;
- 
- stdenv.mkDerivation rec {
--  name = "imlib2-1.5.0";
-+  name = "imlib2-1.5.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/enlightenment/${name}.tar.bz2";
--    sha256 = "0kg28b5wp886hiy12v7abdybrvlymb7g3nvg0ysn2y8h883s5w8m";
-+    sha256 = "1bms2iwmvnvpz5jqq3r52glarqkafif47zbh1ykz8hw85d2mfkps";
-   };
- 
-   buildInputs = [ libjpeg libtiff giflib libpng bzip2 freetype libid3tag ]
+Include some CVE fixes it would appear.
+
+The patches still apply but not sure if are still desired/needed,
+in question because folks over at void seem to have dropped across
+updates leading up to and including this version.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Probably should be merged along with imlib2 update since this depends
+on imlib2 and through w3m both have similar rebuild lists I think.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48672
+base-commit: 8d8dc1fa34fe1d3b99b14f87f483f44b589009ae
