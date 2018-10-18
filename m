@@ -1,41 +1,19 @@
-From: "Matthew Robbetts" <mrobbetts@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Add ninja, remove enableParallelBuilding.
-Date: Thu, 18 Oct 2018 00:02:02 +0000
-Message-ID: <48648.patch.747377a9f8b6@nixpkgs.nixlore.dev>
-In-Reply-To: <48648@nixpkgs.nixlore.dev>
-References: <48648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Create CONTRIBUTION.md
+Date: Thu, 18 Oct 2018 00:02:43 +0000
+Message-ID: <48646.c430830253@nixpkgs.nixlore.dev>
+In-Reply-To: <48646@nixpkgs.nixlore.dev>
+References: <48646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48648/commits/747377a9f8b68daba819e409aed0840289625303
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48646#issuecomment-430830253
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/eternal-terminal/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+> Be discussed first, probably via an RFC
 
-diff --git a/pkgs/tools/networking/eternal-terminal/default.nix b/pkgs/tools/networking/eternal-terminal/default.nix
-index dd7a43a82ae0..fda5d25aa17d 100644
---- a/pkgs/tools/networking/eternal-terminal/default.nix
-+++ b/pkgs/tools/networking/eternal-terminal/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, cmake, gflags, libsodium, protobuf }:
-+{ stdenv, fetchFromGitHub, cmake, ninja, gflags, libsodium, protobuf }:
- 
- stdenv.mkDerivation rec {
-   name = "eternal-terminal-${version}";
-@@ -11,11 +11,9 @@ stdenv.mkDerivation rec {
-     sha256 = "0df573c5hi3hxa0d3m02zf2iyh841540dklj9lmp6faik8cp39jz";
-   };
- 
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [ cmake ninja ];
-   buildInputs = [ gflags libsodium protobuf ];
- 
--  enableParallelBuilding = true;
--
-   meta = with stdenv.lib; {
-     description = "Remote shell that automatically reconnects without interrupting the session";
-     license = licenses.asl20;
+:+1:. Although this means a lot more work for the author I think that altering contribution guidelines is a fundemental change where an RFC is appropriate.
+
+I think that the contributing guidelines you're adding/modifying here should mention as well that in case of **really** fundamental changes an RFC should be written first :)
