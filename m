@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.17.1 -> 0.18.0
-Date: Thu, 18 Oct 2018 08:21:15 +0000
-Message-ID: <48492.merged.1539850875@nixpkgs.nixlore.dev>
-In-Reply-To: <48492@nixpkgs.nixlore.dev>
-References: <48492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: Hide useless errors when waiting for zpool to be ready
+Date: Thu, 18 Oct 2018 08:51:25 +0000
+Message-ID: <48546.c430928765@nixpkgs.nixlore.dev>
+In-Reply-To: <48546@nixpkgs.nixlore.dev>
+References: <48546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48492
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48546#issuecomment-430928765
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c7d38bcfbf5a27fe3df9cefa1dac5864e492075.
+I like it! I don't think it looks terribly heavyweight, and it's very clear to read and extend. I'm wondering if tmp is the right place here, maybe someone else can chime in on that.
