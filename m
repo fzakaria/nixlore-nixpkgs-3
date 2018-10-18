@@ -1,17 +1,15 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trezord: 2.0.19 -> 2.0.24
-Date: Thu, 18 Oct 2018 10:13:00 +0000
-Message-ID: <48644.c430953896@nixpkgs.nixlore.dev>
-In-Reply-To: <48644@nixpkgs.nixlore.dev>
-References: <48644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boehmgc: 7.6.8 -> 8.0.0
+Date: Thu, 18 Oct 2018 10:13:21 +0000
+Message-ID: <48560.c430953979@nixpkgs.nixlore.dev>
+In-Reply-To: <48560@nixpkgs.nixlore.dev>
+References: <48560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48644#issuecomment-430953896
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48560#issuecomment-430953979
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @1000101 would you like to review?
-
-Thanks, it's all good, you beat me to it ;). There will be a small update on the udev rules though, that's why I didn't create the PR just yet. But I'll just open a separate PR, this version of the bridge will still work with the old udev rules.
+Hydra building `staging` seems a relatively less important thing in the workflow.  It's mainly a target branch for changes; real stabilization is supposed to happen in `staging-next`, without intrusion from other non-stabilizing changes.  That's what the RFC is about.  Some small pre-testing jobset is also discussed in the RFC, but we don't have it now.  I can imagine even a full darwin-less jobset, as the two Linux platforms are relatively strong on Hydra ATM.
