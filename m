@@ -1,40 +1,15 @@
-From: "Izorkin" <Izorkin@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] znc: add option to enable unicode support
-Date: Thu, 18 Oct 2018 19:36:55 +0000
-Message-ID: <48678.patch.503318127acf@nixpkgs.nixlore.dev>
-In-Reply-To: <48678@nixpkgs.nixlore.dev>
-References: <48678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] README.md: make communication section a markdown headline
+Date: Thu, 18 Oct 2018 19:36:58 +0000
+Message-ID: <48669.c431135209@nixpkgs.nixlore.dev>
+In-Reply-To: <48669@nixpkgs.nixlore.dev>
+References: <48669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48678/commits/503318127acfee53e90dd4d7607efc5b5a77abaa
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48669#issuecomment-431135209
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/znc/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/znc/default.nix b/pkgs/applications/networking/znc/default.nix
-index ca5624d5b73f..861e7d24275d 100644
---- a/pkgs/applications/networking/znc/default.nix
-+++ b/pkgs/applications/networking/znc/default.nix
-@@ -3,6 +3,7 @@
- , withPython ? false, python3
- , withTcl ? false, tcl
- , withCyrus ? true, cyrus_sasl
-+, withUnicode ? true, icu
- }:
- 
- with stdenv.lib;
-@@ -22,7 +23,8 @@ stdenv.mkDerivation rec {
-     ++ optional withPerl perl
-     ++ optional withPython python3
-     ++ optional withTcl tcl
--    ++ optional withCyrus cyrus_sasl;
-+    ++ optional withCyrus cyrus_sasl
-+    ++ optional withUnicode icu;
- 
-   configureFlags = [
-     (stdenv.lib.enableFeature withPerl "perl")
+and can you please improve the descriptiveness of your commit message? "Update X" can mean a lot even if it's just about the readme.
