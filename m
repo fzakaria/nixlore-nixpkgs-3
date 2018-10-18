@@ -1,38 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radiotray-ng: 0.2.3 -> 0.2.4
-Date: Thu, 18 Oct 2018 15:37:20 +0000
-Message-ID: <48670.patch.f639b5846660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radiotray-ng: 0.2.3 -> 0.2.4
+Date: Thu, 18 Oct 2018 15:55:19 +0000
+Message-ID: <48670.c431063768@nixpkgs.nixlore.dev>
 In-Reply-To: <48670@nixpkgs.nixlore.dev>
 References: <48670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48670/commits/f639b584666030567ae1c2b046c4145e739f4ff1
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48670#issuecomment-431063768
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/radiotray-ng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48670&attempt_id=e919e77b-7870-447d-8f83-1ed30e623944)
 
-diff --git a/pkgs/applications/audio/radiotray-ng/default.nix b/pkgs/applications/audio/radiotray-ng/default.nix
-index 82bc42143c67..6f7ce9048c4c 100644
---- a/pkgs/applications/audio/radiotray-ng/default.nix
-+++ b/pkgs/applications/audio/radiotray-ng/default.nix
-@@ -40,13 +40,13 @@ let
- in
- stdenv.mkDerivation rec {
-   name = "radiotray-ng-${version}";
--  version = "0.2.3";
-+  version = "0.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "ebruck";
-     repo = "radiotray-ng";
-     rev = "v${version}";
--    sha256 = "1sq7bc0dswv3vv56w527z268ib0pyhdxyf25388vnj1fv0c146wc";
-+    sha256 = "1jk80fv8ivwdx7waivls0mczn0rx4wv0fy7a28k77m88i5gkfgyw";
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig wrapGAppsHook makeWrapper ];
+The following builds were skipped because they don't evaluate on x86_64-darwin: radiotray-ng
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
