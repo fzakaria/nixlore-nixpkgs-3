@@ -1,34 +1,37 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] why3: 1.0.0 -> 1.1.0
-Date: Thu, 18 Oct 2018 05:51:47 +0000
-Message-ID: <48653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] why3: 1.0.0 -> 1.1.0
+Date: Thu, 18 Oct 2018 05:51:48 +0000
+Message-ID: <48653.patch.bc8d25c1ef21@nixpkgs.nixlore.dev>
+In-Reply-To: <48653@nixpkgs.nixlore.dev>
+References: <48653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48653/commits/bc8d25c1ef21f6d985141bfdfa0b354f5c885ff8
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[Release announcement](https://lists.gforge.inria.fr/pipermail/why3-club/2018-October/001800.html).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/logic/why3/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48653
-base-commit: 21f20b5f7b837b15d6918405a48586c31328c270
+diff --git a/pkgs/applications/science/logic/why3/default.nix b/pkgs/applications/science/logic/why3/default.nix
+index 1ccc365498ce..58609e856c3b 100644
+--- a/pkgs/applications/science/logic/why3/default.nix
++++ b/pkgs/applications/science/logic/why3/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name    = "why3-${version}";
+-  version = "1.0.0";
++  version = "1.1.0";
+ 
+   src = fetchurl {
+-    url    = https://gforge.inria.fr/frs/download.php/file/37604/why3-1.0.0.tar.gz;
+-    sha256 = "18h00diw1c051v7ya0lv09ns5630qi9savwffx0652mcc4b4qpxn";
++    url    = https://gforge.inria.fr/frs/download.php/file/37767/why3-1.1.0.tar.gz;
++    sha256 = "199ziq8mv3r24y3dd1n2r8k2gy09p7kdyyhkg9qn1vzfd2fxwzc1";
+   };
+ 
+   buildInputs = (with ocamlPackages; [
