@@ -1,15 +1,22 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Set CMAKE_SYSTEM_* for cross compiling
-Date: Thu, 18 Oct 2018 19:47:05 +0000
-Message-ID: <48602.merged.1539892025@nixpkgs.nixlore.dev>
-In-Reply-To: <48602@nixpkgs.nixlore.dev>
-References: <48602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] znc: add option to enable unicode support
+Date: Thu, 18 Oct 2018 19:48:08 +0000
+Message-ID: <48678.rc226441582@nixpkgs.nixlore.dev>
+In-Reply-To: <48678.rc226439810@nixpkgs.nixlore.dev>
+References: <48678@nixpkgs.nixlore.dev> <48678.rc226439810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48602
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48678#discussion_r226441582
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d97e5e111595831534c37b8b42557d4e8b27417f.
+> diff --git a/pkgs/applications/networking/znc/default.nix b/pkgs/applications/networking/znc/default.nix
+> @@ -3,6 +3,7 @@
+>  , withPython ? false, python3
+>  , withTcl ? false, tcl
+>  , withCyrus ? true, cyrus_sasl
+> +, withUnicode ? false, icu
+
+Updated
