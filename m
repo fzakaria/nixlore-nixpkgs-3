@@ -1,27 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] Port switch-to-configuration script to Python
-Date: Thu, 18 Oct 2018 11:20:41 +0000
-Message-ID: <48378.rc226266154@nixpkgs.nixlore.dev>
-In-Reply-To: <48378.rc226260484@nixpkgs.nixlore.dev>
-References: <48378@nixpkgs.nixlore.dev> <48378.rc226260484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] tikzit: init at 2.0
+Date: Thu, 18 Oct 2018 14:03:23 +0000
+Message-ID: <48479.c431021162@nixpkgs.nixlore.dev>
+In-Reply-To: <48479@nixpkgs.nixlore.dev>
+References: <48479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#discussion_r226266154
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48479#issuecomment-431021162
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/switch-to-configuration.py b/nixos/modules/system/activation/switch-to-configuration.py
-> @@ -0,0 +1,612 @@
-> [...]
-> +    args = ["/run/current-system/sw/bin/systemd-escape",
-> +            "--suffix=mount", "-p", str(path)]
-> +    output = subprocess.check_output(args)
-> +    return UnitName(output.strip())
-> +
-> +# Compare the previous and new fstab to figure out which filesystems
-> +# need a remount or need to be unmounted.  New filesystems are mounted
-> +# automatically by starting local-fs.target.  FIXME: might be nicer if
+Dear @mgttlinger, there just was [a commit](https://github.com/tikzit/tikzit/issues/32) on the TikZiT repository changing the behavior of `make install`. This might affect our Nix build.
 
-Oh, that fixme was copied from the previous code... ignore my dabbles :) We can fix that later.
+I don't have time right now to look into this, but will do so on the weekend. In case you want to go ahead right now, feel free to do so, of course.
