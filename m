@@ -1,15 +1,18 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "jasoncarr0" <jasoncarr0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell generic-builder: add doHpack (defaults to false)
-Date: Sat, 06 Oct 2018 10:39:52 +0000
-Message-ID: <40557.closed.1538822392@nixpkgs.nixlore.dev>
-In-Reply-To: <40557@nixpkgs.nixlore.dev>
-References: <40557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Carnix: 0.7.2 -> 0.8.10
+Date: Thu, 18 Oct 2018 17:36:30 +0000
+Message-ID: <40587.c431097330@nixpkgs.nixlore.dev>
+In-Reply-To: <40587@nixpkgs.nixlore.dev>
+References: <40587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40557
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40587#issuecomment-431097330
+X-GitHub-Login: jasoncarr0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This and https://github.com/NixOS/nixpkgs/pull/39317 have been sitting around for quite a while.
+Would it be possible to merge this if we fixed the conflicts, even if it may create a few larger derivations for now? Carnix is now up to 0.8.5 so we may want to include that.
+
+There are major bug fixes in both, that are necessary for building other packages (e.g. xi-editor requires the fix for local crates).
