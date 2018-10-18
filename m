@@ -1,37 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] why3: 1.0.0 -> 1.1.0
-Date: Thu, 18 Oct 2018 05:51:48 +0000
-Message-ID: <48653.patch.bc8d25c1ef21@nixpkgs.nixlore.dev>
-In-Reply-To: <48653@nixpkgs.nixlore.dev>
-References: <48653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eternal-terminal: 4.1.2 -> 5.1.6.
+Date: Thu, 18 Oct 2018 06:06:25 +0000
+Message-ID: <48648.c430886150@nixpkgs.nixlore.dev>
+In-Reply-To: <48648@nixpkgs.nixlore.dev>
+References: <48648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48653/commits/bc8d25c1ef21f6d985141bfdfa0b354f5c885ff8
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48648#issuecomment-430886150
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/why3/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/science/logic/why3/default.nix b/pkgs/applications/science/logic/why3/default.nix
-index 1ccc365498ce..58609e856c3b 100644
---- a/pkgs/applications/science/logic/why3/default.nix
-+++ b/pkgs/applications/science/logic/why3/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name    = "why3-${version}";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
-   src = fetchurl {
--    url    = https://gforge.inria.fr/frs/download.php/file/37604/why3-1.0.0.tar.gz;
--    sha256 = "18h00diw1c051v7ya0lv09ns5630qi9savwffx0652mcc4b4qpxn";
-+    url    = https://gforge.inria.fr/frs/download.php/file/37767/why3-1.1.0.tar.gz;
-+    sha256 = "199ziq8mv3r24y3dd1n2r8k2gy09p7kdyyhkg9qn1vzfd2fxwzc1";
-   };
- 
-   buildInputs = (with ocamlPackages; [
+Done!
