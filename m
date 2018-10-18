@@ -1,22 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] MCFM: init at 8.2
-Date: Thu, 18 Oct 2018 21:11:49 +0000
-Message-ID: <48674.rc226467200@nixpkgs.nixlore.dev>
-In-Reply-To: <48674.patch.493944f1a6cc@nixpkgs.nixlore.dev>
-References: <48674@nixpkgs.nixlore.dev> <48674.patch.493944f1a6cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radiotray-ng: 0.2.3 -> 0.2.4
+Date: Thu, 18 Oct 2018 21:11:58 +0000
+Message-ID: <48670.merged.1539897118@nixpkgs.nixlore.dev>
+In-Reply-To: <48670@nixpkgs.nixlore.dev>
+References: <48670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48674#discussion_r226467200
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48670
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21195,6 +21195,8 @@ with pkgs;
->  
->    ### PHYSICS
->  
-> +  mcfm = callPackage ../applications/science/physics/MCFM { stdenv = gccStdenv; };
-
-Could you add a comment explaining why this is needed and possibly report upstream that it fails with clang and link the thread here?
+Merged into master as f3de52d25c80776e982037f6e5148f1fdf0d8dfc.
