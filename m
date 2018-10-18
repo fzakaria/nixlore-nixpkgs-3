@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kbd: Renamed norwegian dvorak keymap to dvorak-no.
-Date: Thu, 18 Oct 2018 09:27:21 +0000
-Message-ID: <47878.closed.1539854841@nixpkgs.nixlore.dev>
-In-Reply-To: <47878@nixpkgs.nixlore.dev>
-References: <47878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bento4: init at 1.5.1-624
+Date: Thu, 18 Oct 2018 09:34:44 +0000
+Message-ID: <47632.merged.1539855284@nixpkgs.nixlore.dev>
+In-Reply-To: <47632@nixpkgs.nixlore.dev>
+References: <47632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47878
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47632
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 17685a40221f9170ae782819f42001b746a6924f.
