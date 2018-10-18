@@ -1,15 +1,38 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libssh: 0.7.6 -> 0.8.4
-Date: Thu, 18 Oct 2018 13:39:49 +0000
-Message-ID: <48660.c431012295@nixpkgs.nixlore.dev>
-In-Reply-To: <48660@nixpkgs.nixlore.dev>
-References: <48660@nixpkgs.nixlore.dev>
+Subject: Unable to override "disabled" attribute with overridePythonAttrs
+Date: Thu, 18 Oct 2018 13:43:39 +0000
+Message-ID: <48663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48660#issuecomment-431012295
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48663
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+## Issue description
+
+```nix
+let
+  py = python3.override {
+    packageOverrides = self: super: {
+      affinity = super.affinity.overridePythonAttrs (oldAttrs: rec {
+        disabled = false;
+        doCheck = false;
+      });
+```
+
+This fails to evaluate as ```disabled = isPy3k;``` is set in the definition for affinity.
+
+Cc @FRidh  - any thoughts?
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.18.12, NixOS, 19.03.git.3a22e3007f6M (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48663
