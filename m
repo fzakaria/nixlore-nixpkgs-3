@@ -1,19 +1,34 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Set CMAKE_SYSTEM_* for cross compiling
-Date: Thu, 18 Oct 2018 18:07:10 +0000
-Message-ID: <48602.c431107461@nixpkgs.nixlore.dev>
-In-Reply-To: <48602@nixpkgs.nixlore.dev>
-References: <48602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] xfitter: runtime fixes
+Date: Thu, 18 Oct 2018 18:09:26 +0000
+Message-ID: <48675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48602#issuecomment-431107461
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48675
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome!! Small nit, the "doubles" changes can be tested in `lib/tests/systems.nix`
+###### Motivation for this change
 
-I was about to mention `lib/systems/for-meta.nix`, too, but turns out you are just cleaning up after my sloppiness! https://github.com/NixOS/nixpkgs/commit/d9a1800239620425ef3608487f87002b1a4d1437
+Fixes xfitter. It is a UB in C++ for function to declare a return value and not provide any, a patch was added to fix that. Also qcdnum 17-01-14 deprecates some of the functions used by xfitter, so downgrade it for now.
 
-CC @aneeshusa, let's use your nix-level hook for this next! (And also merge your cmake changes that use it :) )
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48675
+base-commit: 73625f25223b47af03a372acaa2b8044b118ad3f
