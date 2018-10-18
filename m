@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] gstreamer: 1.14.2 -> 1.14.4
-Date: Thu, 18 Oct 2018 20:39:13 +0000
-Message-ID: <48600.c431154225@nixpkgs.nixlore.dev>
+Date: Thu, 18 Oct 2018 20:39:41 +0000
+Message-ID: <48600.c431154379@nixpkgs.nixlore.dev>
 In-Reply-To: <48600@nixpkgs.nixlore.dev>
 References: <48600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48600#issuecomment-431154225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48600#issuecomment-431154379
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48600&attempt_id=215ea350-68b9-4dac-afd7-c2a48114dded)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48600&attempt_id=4753406f-64eb-4e7e-a8b8-ac8257548b4b)
 
-Attempted: python2.pkgs.gst-python, python3.pkgs.gst-python
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: gst_all_1
+Attempted: gst_all_1, python2.pkgs.gst-python, python3.pkgs.gst-python
 
 Partial log (click to expand)
 ```
-  File "/nix/store/zcdwfrp3j2wcd4jqr5v3rnial3fhcy4n-python2.7-pygobject-3.26.1/lib/python2.7/site-packages/gi/module.py", line 220, in __getattr__
-    wrapper = metaclass(name, bases, dict_)
-  File "/nix/store/zcdwfrp3j2wcd4jqr5v3rnial3fhcy4n-python2.7-pygobject-3.26.1/lib/python2.7/site-packages/gi/types.py", line 234, in __init__
-    register_interface_info(cls.__info__.get_g_type())
-TypeError: must be an interface
--------
-
-Full log written to /private/tmp/nix-build-python2.7-gst-python-1.14.4.drv-0/gst-python-1.14.4/build/meson-logs/testlog.txt
-builder for '/nix/store/k8adya3nxgj3n05ky062f342fyciii3w-python2.7-gst-python-1.14.4.drv' failed with exit code 2
-error: build of '/nix/store/k8adya3nxgj3n05ky062f342fyciii3w-python2.7-gst-python-1.14.4.drv', '/nix/store/x3xxb8m4wzrsvj8gxrzzccshywnaln7f-python3.6-gst-python-1.14.4.drv' failed
+/nix/store/bkr5mxdhyv8hxyaf9drdhbh1n0xnibi7-gst-plugins-base-1.14.4
+/nix/store/akcbcnf6dqd15v11dxzd4njn7j6077id-gst-plugins-good-1.14.4
+/nix/store/gdzfwlr3h72fb91i2g3qws8mk5fm032k-gst-plugins-ugly-1.14.4
+/nix/store/ji0jzgbj9xlxhaqic62p597sxrxds59p-gst-rtsp-server-1.14.4
+/nix/store/x2zc1vy4wgnqyipw0yrhsmcywz2fply3-gst-vaapi-1.14.4
+/nix/store/nzmvmxmbr5pajjvrh9cm7kfd5p8yh28z-gst-validate-1.14.4
+/nix/store/m0z3gbq8jf56gry5rf6fglscxzixbq2d-gstreamer-1.14.4
+/nix/store/r8wxqmwzywjxc9d22n0kdhd3c8bn7vrg-gstreamermm-1.10.0
+/nix/store/ifrl2z7c24vpdrmbgmbmcq8k53i63pcs-python2.7-gst-python-1.14.4
+/nix/store/m3sh8wb03s0ijpbd3ci0vw80b7jsbbcm-python3.6-gst-python-1.14.4
 ```
