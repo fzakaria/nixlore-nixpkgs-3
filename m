@@ -1,28 +1,47 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-firmware: 2018-08-25 -> 2018-10-17
-Date: Thu, 18 Oct 2018 14:34:09 +0000
-Message-ID: <48667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-firmware: 2018-08-25 -> 2018-10-17
+Date: Thu, 18 Oct 2018 14:34:10 +0000
+Message-ID: <48667.patch.788d32420506@nixpkgs.nixlore.dev>
+In-Reply-To: <48667@nixpkgs.nixlore.dev>
+References: <48667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48667/commits/788d32420506f691f05009be2a4fe5e99a3fc499
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../linux/firmware/firmware-linux-nonfree/default.nix     | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48667
-base-commit: ef7b1284e3c68c1a75fb4dee69acb27af6a12f7c
+diff --git a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
+index 82978d3e3ca9..43747aeaf0d0 100644
+--- a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
++++ b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "firmware-linux-nonfree-${version}";
+-  version = "2018-08-25";
++  version = "2018-10-17";
+ 
+   src = fetchgit {
+     url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git";
+-    rev = "fea76a04f25fd0a217c0d566ff5ff8f23ad3e648";
+-    sha256 = "1xy1s9vd7jny4hf4f1hzhlbnm0l4pnw7xycky0v6kfwlg5nnjii5";
++    rev = "de9cefa74bba6fce3834144460868a468b8818f2";
++    sha256 = "101j4jk3ixl8r3mxbkcrr5ybhb44ij3l52js4dqfxpylpiaw2cgk";
+   };
+ 
+   installFlags = [ "DESTDIR=$(out)" ];
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+ 
+   outputHashMode = "recursive";
+   outputHashAlgo = "sha256";
+-  outputHash = "1p1dkzclj718w7di81s6486dn5zw77c4i2qn63bvp9q4vid452hn";
++  outputHash = "1ndwp9yhpmx0kzayddy9i93mpv3d8gxypqm85069ic13lrjz1gdf";
+ 
+   meta = with stdenv.lib; {
+     description = "Binary firmware collection packaged by kernel.org";
