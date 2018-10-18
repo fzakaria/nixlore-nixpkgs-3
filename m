@@ -1,27 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pantheon: init at 5.0
-Date: Thu, 18 Oct 2018 01:27:10 +0000
-Message-ID: <48637.rc226144313@nixpkgs.nixlore.dev>
-In-Reply-To: <48637.rc226135556@nixpkgs.nixlore.dev>
-References: <48637@nixpkgs.nixlore.dev> <48637.rc226135556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin-movie-reborn: init at 3.2.10
+Date: Thu, 18 Oct 2018 01:31:32 +0000
+Message-ID: <48651.c430844490@nixpkgs.nixlore.dev>
+In-Reply-To: <48651@nixpkgs.nixlore.dev>
+References: <48651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#discussion_r226144313
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48651#issuecomment-430844490
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/elementary/elementary-greeter/default.nix b/pkgs/desktops/elementary/elementary-greeter/default.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +
-> +      # dbus-launch needed in path
-> +      --prefix PATH : "${dbus}/bin"
-> +
-> +      # for `wingpanel -g`
-> +      --prefix PATH : "${wingpanel-with-indicators}/bin"
-> +
-> +      # TODO: they should be using meson for this
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48651&attempt_id=aa78f2f7-9395-4f31-a6dd-1a0fe0558fd2)
 
-I think I meant they could use meson to get an absolute path
+Attempted: deepin.deepin-movie-reborn
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/0l0xh1q1g4wjbfvh5hm338hsp1zhzs4i-deepin-movie-reborn-3.2.10
+shrinking /nix/store/0l0xh1q1g4wjbfvh5hm338hsp1zhzs4i-deepin-movie-reborn-3.2.10/lib/libdmr.so.0.1.0
+shrinking /nix/store/0l0xh1q1g4wjbfvh5hm338hsp1zhzs4i-deepin-movie-reborn-3.2.10/bin/deepin-movie
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/0l0xh1q1g4wjbfvh5hm338hsp1zhzs4i-deepin-movie-reborn-3.2.10/lib  /nix/store/0l0xh1q1g4wjbfvh5hm338hsp1zhzs4i-deepin-movie-reborn-3.2.10/bin
+patching script interpreter paths in /nix/store/0l0xh1q1g4wjbfvh5hm338hsp1zhzs4i-deepin-movie-reborn-3.2.10
+checking for references to /build in /nix/store/0l0xh1q1g4wjbfvh5hm338hsp1zhzs4i-deepin-movie-reborn-3.2.10...
+postPatchMkspecs
+postPatchMkspecs
+```
