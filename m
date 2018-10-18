@@ -1,33 +1,43 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/23] Add licenses
-Date: Thu, 18 Oct 2018 19:59:20 +0000
-Message-ID: <48680@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/23] libjson: add license + refactor longDescription
+Date: Thu, 18 Oct 2018 19:59:21 +0000
+Message-ID: <48680.patch.804e86c00439@nixpkgs.nixlore.dev>
+In-Reply-To: <48680@nixpkgs.nixlore.dev>
+References: <48680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48680/commits/804e86c00439b17bcae00f2041ece0b527df567a
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Another round for https://github.com/NixOS/nixpkgs/issues/43716 + some corrections for https://github.com/NixOS/nixpkgs/pull/48638.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libjson/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48680
-base-commit: 810da21d6bc78a9886fd88f31a15735d5eb8e90a
+diff --git a/pkgs/development/libraries/libjson/default.nix b/pkgs/development/libraries/libjson/default.nix
+index a53918fd5f77..c83143dd6b13 100644
+--- a/pkgs/development/libraries/libjson/default.nix
++++ b/pkgs/development/libraries/libjson/default.nix
+@@ -11,10 +11,17 @@ in stdenv.mkDerivation rec {
+   buildInputs = [ unzip ];
+   makeFlags = [ "prefix=$(out)" ];
+   preInstall = "mkdir -p $out/lib";
+-  meta = {
++
++  meta = with stdenv.lib; {
+     homepage = http://libjson.sourceforge.net/;
+     description = "A JSON reader and writer";
+-    longDescription = "A JSON reader and writer which is super-effiecient and usually runs circles around other JSON libraries. It's highly customizable to optimize for your particular project, and very lightweight. For Windows, OSX, or Linux. Works in any language.";
+-    platforms = stdenv.lib.platforms.unix;
++    longDescription = ''
++      A JSON reader and writer which is super-efficient and
++      usually runs circles around other JSON libraries.
++      It's highly customizable to optimize for your particular project, and
++      very lightweight. For Windows, OSX, or Linux. Works in any language.
++    '';
++    platforms = platforms.unix;
++    license = licenses.bsd2;
+   };
+ }
