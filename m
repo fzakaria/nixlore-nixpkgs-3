@@ -1,17 +1,22 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ruby: 2.3.7 -> 2.3.8, 2.4.4 -> 2.4.5, 2.5.1 -> 2.5.2
-Date: Thu, 18 Oct 2018 12:45:10 +0000
-Message-ID: <48650.r166072808@nixpkgs.nixlore.dev>
-In-Reply-To: <48650@nixpkgs.nixlore.dev>
-References: <48650@nixpkgs.nixlore.dev>
+Subject: Re: nixos-option broken on lastest ustable
+Date: Thu, 18 Oct 2018 12:46:22 +0000
+Message-ID: <48655.c430994707@nixpkgs.nixlore.dev>
+In-Reply-To: <48655@nixpkgs.nixlore.dev>
+References: <48655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48650#pullrequestreview-166072808
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48655#issuecomment-430994707
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Output on my system (`18.09.git.c06f530 (Jellyfish)`):
 
-Reviewed-by: samueldr <samueldr@users.noreply.github.com>
+```
+nixos-option programs.ipfs
+error: attribute 'ipfs' missing
+This attribute set contains:
+/run/current-system/sw/bin/nixos-option: eval: line 319: syntax error near unexpected token `newline'
+```
