@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xfitter: runtime fixes
-Date: Thu, 18 Oct 2018 19:22:44 +0000
-Message-ID: <48675.c431130991@nixpkgs.nixlore.dev>
-In-Reply-To: <48675@nixpkgs.nixlore.dev>
-References: <48675@nixpkgs.nixlore.dev>
+Subject: GNOME: gio, gvfs-open and gnome-open are all absent
+Date: Thu, 18 Oct 2018 19:32:45 +0000
+Message-ID: <48677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48675#issuecomment-431130991
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48677
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48675&attempt_id=b3ca6135-ca9f-47f4-b2f1-d53721e71e87)
+## Issue description
+I can't use some GNOME functionality, like mailto links, because all GNOME tools to process xdg-email requests are absent from my system closure.
 
-Attempted: qcdnum, xfitter
+I want to use alot (which conveniently installs a desktop file that properly integrates into GNOME and **properly** processes all mailto syntax.
 
-Partial log (click to expand)
-```
-[ 53%] Building CXX object interpreter/llvm/src/lib/CodeGen/CMakeFiles/LLVMCodeGen.dir/CallingConvLower.cpp.o
-[ 53%] Building CXX object interpreter/llvm/src/lib/CodeGen/CMakeFiles/LLVMCodeGen.dir/CodeGen.cpp.o
-[ 53%] Building CXX object interpreter/llvm/src/lib/CodeGen/CMakeFiles/LLVMCodeGen.dir/CodeGenPrepare.cpp.o
-[ 53%] Building CXX object interpreter/llvm/src/lib/CodeGen/CMakeFiles/LLVMCodeGen.dir/CountingFunctionInserter.cpp.o
-[ 53%] Building CXX object interpreter/llvm/src/lib/CodeGen/CMakeFiles/LLVMCodeGen.dir/CriticalAntiDepBreaker.cpp.o
-[ 53%] Building CXX object interpreter/llvm/src/lib/CodeGen/CMakeFiles/LLVMCodeGen.dir/DeadMachineInstructionElim.cpp.o
-building of '/nix/store/s99pnhs8f32r4c2a0426dvkgcysd1k7v-root-6.12.06.drv' timed out after 1800 seconds
-cannot build derivation '/nix/store/4h0l75cs4i5ishra4m2fn9kbkq0qj2gc-apfelgrid-1.0.1.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/ddd9qxhqlmaw296vg5125zpnvknr5xc9-xfitter-2.0.0.drv': 9 dependencies couldn't be built
-error: build of '/nix/store/d3gv26dggr21qyk7p5sjks091ppapz3v-QCDNUM-17-01-13.drv', '/nix/store/ddd9qxhqlmaw296vg5125zpnvknr5xc9-xfitter-2.0.0.drv' failed
-```
+### Steps to reproduce
+1. Install GNOME 3 system-wide
+2. `grep "(gio|gnome-open|gvfs-open)" /run/current-system/sw/bin/xdg-email`
+3. `which gio; which gvfs-open; which gnome-open`
+By now, the issue should become obvious. If you're not understanding it, try to fire up Chromium and click on [this](mailto:nobody@example.com).
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.68, NixOS, 19.03pre151837.ca2ba44cab4 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1`
+ - channels(root): `"nixos-19.03pre155123.32bcd72bf28"`
+ - channels(kisik21): `"nixos-19.03pre151837.ca2ba44cab4"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48677
