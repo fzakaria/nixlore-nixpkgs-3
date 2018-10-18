@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scribusUnstable: init at 2018-10-13
-Date: Thu, 18 Oct 2018 12:12:42 +0000
-Message-ID: <47987.c430984976@nixpkgs.nixlore.dev>
-In-Reply-To: <47987@nixpkgs.nixlore.dev>
-References: <47987@nixpkgs.nixlore.dev>
+Subject: Re: Suspend to RAM gone in 18.09?
+Date: Thu, 18 Oct 2018 12:40:59 +0000
+Message-ID: <47760.c430993087@nixpkgs.nixlore.dev>
+In-Reply-To: <47760@nixpkgs.nixlore.dev>
+References: <47760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47987#issuecomment-430984976
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47760#issuecomment-430993087
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47987&attempt_id=ac3a08bb-e2a4-4c26-ae3a-94b474805341)
+Does this help?
 
-Attempted: scribusUnstable
-
-Partial log (click to expand)
 ```
-shrinking /nix/store/2sc68x2xv6s7zwq2j5krysi1xrm50vib-scribus-unstable-2018-10-13/lib/scribus/plugins/libxpsexplugin.so
-shrinking /nix/store/2sc68x2xv6s7zwq2j5krysi1xrm50vib-scribus-unstable-2018-10-13/lib/scribus/plugins/libsvgexplugin.so
-shrinking /nix/store/2sc68x2xv6s7zwq2j5krysi1xrm50vib-scribus-unstable-2018-10-13/lib/scribus/plugins/libscribusexportpixmap.so
-shrinking /nix/store/2sc68x2xv6s7zwq2j5krysi1xrm50vib-scribus-unstable-2018-10-13/bin/scribus
-gzipping man pages under /nix/store/2sc68x2xv6s7zwq2j5krysi1xrm50vib-scribus-unstable-2018-10-13/share/man/
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2sc68x2xv6s7zwq2j5krysi1xrm50vib-scribus-unstable-2018-10-13/lib  /nix/store/2sc68x2xv6s7zwq2j5krysi1xrm50vib-scribus-unstable-2018-10-13/bin
-patching script interpreter paths in /nix/store/2sc68x2xv6s7zwq2j5krysi1xrm50vib-scribus-unstable-2018-10-13
-checking for references to /build in /nix/store/2sc68x2xv6s7zwq2j5krysi1xrm50vib-scribus-unstable-2018-10-13...
-postPatchMkspecs
+nixos-option services.upower.enable
+Value:
+true
+
+Default:
+false
+
+Example:
+
+
+Description:
+
+"Whether to enable Upower, a DBus service that provides power\nmanagement support to applications.\n"
+
+Declared by:
+  "/nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/hardware/upower.nix"
+
+Defined by:
+  "/nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/x11/desktop-managers/plasma5.nix"
 ```
