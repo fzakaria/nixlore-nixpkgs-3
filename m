@@ -1,38 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.pytest: pathlib2 is only required for python<3.6
-Date: Thu, 18 Oct 2018 02:44:23 +0000
-Message-ID: <48652.patch.0f26db59aded@nixpkgs.nixlore.dev>
-In-Reply-To: <48652@nixpkgs.nixlore.dev>
-References: <48652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ruby: 2.3.7 -> 2.3.8, 2.4.4 -> 2.4.5, 2.5.1 -> 2.5.2
+Date: Thu, 18 Oct 2018 02:44:32 +0000
+Message-ID: <48650.c430856344@nixpkgs.nixlore.dev>
+In-Reply-To: <48650@nixpkgs.nixlore.dev>
+References: <48650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48652/commits/0f26db59aded16119624dc520271390a08c2a07d
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48650#issuecomment-430856344
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
-index deb9cbdb7d0a..cdfdb8a64c95 100644
---- a/pkgs/development/python-modules/pytest/default.nix
-+++ b/pkgs/development/python-modules/pytest/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPythonPackage, fetchPypi, attrs, hypothesis, py
-+{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, attrs, hypothesis, py
- , setuptools_scm, setuptools, six, pluggy, funcsigs, isPy3k, more-itertools
- , atomicwrites, mock, writeText, pathlib2
- }:
-@@ -19,7 +19,8 @@ buildPythonPackage rec {
-   checkInputs = [ hypothesis mock ];
-   buildInputs = [ setuptools_scm ];
-   propagatedBuildInputs = [ attrs py setuptools six pluggy more-itertools atomicwrites]
--    ++ stdenv.lib.optionals (!isPy3k) [ funcsigs pathlib2 ];
-+    ++ stdenv.lib.optionals (!isPy3k) [ funcsigs ]
-+    ++ stdenv.lib.optionals (pythonOlder "3.6") [ pathlib2 ];
- 
-   checkPhase = ''
-     runHook preCheck
+@GrahamcOfBorg build ruby_2_5 ruby_2_4 ruby_2_3
