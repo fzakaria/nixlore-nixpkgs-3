@@ -1,33 +1,39 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <Izorkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] znc: add configure options
-Date: Thu, 18 Oct 2018 20:40:20 +0000
-Message-ID: <48683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] znc: add option to disable IPv6
+Date: Thu, 18 Oct 2018 20:40:21 +0000
+Message-ID: <48683.patch.6608c1b16d47@nixpkgs.nixlore.dev>
+In-Reply-To: <48683@nixpkgs.nixlore.dev>
+References: <48683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48683/commits/6608c1b16d47b2fa3a3eba204c35c05e25255073
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add options to build znc without IPv6 and enable debugging
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/znc/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48683
-base-commit: 959e326d2e17a4cc91fb2fd1b39508ed8f49d53f
+diff --git a/pkgs/applications/networking/znc/default.nix b/pkgs/applications/networking/znc/default.nix
+index 861e7d24275d..7ab76c7bd453 100644
+--- a/pkgs/applications/networking/znc/default.nix
++++ b/pkgs/applications/networking/znc/default.nix
+@@ -4,6 +4,7 @@
+ , withTcl ? false, tcl
+ , withCyrus ? true, cyrus_sasl
+ , withUnicode ? true, icu
++, withIPv6 ? true
+ }:
+ 
+ with stdenv.lib;
+@@ -32,7 +33,7 @@ stdenv.mkDerivation rec {
+     (stdenv.lib.enableFeature withTcl "tcl")
+     (stdenv.lib.withFeatureAs withTcl "tcl" "${tcl}/lib")
+     (stdenv.lib.enableFeature withCyrus "cyrus")
+-  ];
++  ] ++ optional (!withIPv6) [ "--disable-ipv6" ];
+ 
+   meta = with stdenv.lib; {
+     description = "Advanced IRC bouncer";
