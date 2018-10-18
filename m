@@ -1,32 +1,31 @@
-From: "mhusnulwardi" <mhusnulwardi@users.noreply.github.com>
+From: "M. Husnul Wardi" <mhusnulwardi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] README.md: make communication section a markdown headline
-Date: Thu, 18 Oct 2018 15:25:33 +0000
-Message-ID: <48669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update README.md
+Date: Thu, 18 Oct 2018 15:25:34 +0000
+Message-ID: <48669.patch.fd5f20426bed@nixpkgs.nixlore.dev>
+In-Reply-To: <48669@nixpkgs.nixlore.dev>
+References: <48669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48669/commits/fd5f20426bed8babafbfec3a5757826128b36c7d
 X-GitHub-Login: mhusnulwardi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48669
-base-commit: c7e7e16b3eeb887e1975b5f5f12e884e1366c9d6
+diff --git a/README.md b/README.md
+index 278ef66cf7e8..172d735525d7 100644
+--- a/README.md
++++ b/README.md
+@@ -35,7 +35,7 @@ For pull-requests, please rebase onto nixpkgs `master`.
+ * [Tests for unstable/master](https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents)
+ * [Tests for 18.09 release](https://hydra.nixos.org/job/nixos/release-18.09/tested#tabs-constituents)
+ 
+-Communication:
++# Communication:
+ 
+ * [Discourse Forum](https://discourse.nixos.org/)
+ * [IRC - #nixos on freenode.net](irc://irc.freenode.net/#nixos)
