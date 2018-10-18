@@ -1,31 +1,60 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "csbrandt" <csbrandt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nghttp2: 1.32.0 -> 1.34.0
-Date: Thu, 18 Oct 2018 14:44:15 +0000
-Message-ID: <48666.c431036730@nixpkgs.nixlore.dev>
-In-Reply-To: <48666@nixpkgs.nixlore.dev>
-References: <48666@nixpkgs.nixlore.dev>
+Subject: gitlab-runner.service not recocnized by gitlab
+Date: Thu, 18 Oct 2018 15:01:25 +0000
+Message-ID: <48668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48666#issuecomment-431036730
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48668
+X-GitHub-Login: csbrandt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48666&attempt_id=36dea8dd-0301-4df2-aa03-93eaa356c71e)
+## Issue description
+After configuring and running `nixos-rebuild switch` the service is started, i.e.
+`starting the following units: gitlab-runner.service`
 
-Attempted: nghttp2
+The runner is not recognized by gitlab under `admin/runners` shows `Runners currently online: 0`
 
-Partial log (click to expand)
+### Steps to reproduce
 ```
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/1i71q1346w24h6n0mw1gda2l1wci2kcr-nghttp2-1.34.0-dev/lib
-patching script interpreter paths in /nix/store/1i71q1346w24h6n0mw1gda2l1wci2kcr-nghttp2-1.34.0-dev
-checking for references to /build in /nix/store/1i71q1346w24h6n0mw1gda2l1wci2kcr-nghttp2-1.34.0-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/viwkzq07936yi7yjqxywy907lfkii86h-nghttp2-1.34.0-lib
-shrinking /nix/store/viwkzq07936yi7yjqxywy907lfkii86h-nghttp2-1.34.0-lib/lib/libnghttp2.so.14.17.1
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/viwkzq07936yi7yjqxywy907lfkii86h-nghttp2-1.34.0-lib/lib
-patching script interpreter paths in /nix/store/viwkzq07936yi7yjqxywy907lfkii86h-nghttp2-1.34.0-lib
-checking for references to /build in /nix/store/viwkzq07936yi7yjqxywy907lfkii86h-nghttp2-1.34.0-lib...
+  services.gitlab-runner = {
+    enable = true;
+    configOptions = {
+      concurrent = 7;
+      runners = [
+        {
+          name = "nix";
+          url = "<URL>";
+          token = "<TOKEN>";
+          executor = "docker";
+          builds_dir = "";
+          docker = {
+            host = "";
+            image = "nixos/nix";
+            privileged = true;
+            disable_cache = true;
+            cache_dir = "";
+          };
+      }];
+    };
+  };
 ```
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+```
+these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
+  /nix/store/kic17fw8wil74k04kzh3dha43izrr9j3-bash-interactive-4.4-p23-dev
+copying path '/nix/store/kic17fw8wil74k04kzh3dha43izrr9j3-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.76, NixOS, 18.09.892.c06f5302f63 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48668
