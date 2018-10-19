@@ -1,47 +1,34 @@
-From: "Bernard Fortz" <bernard.fortz@gmail.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mixxx: added opus files support
-Date: Fri, 19 Oct 2018 08:44:51 +0000
-Message-ID: <48698.patch.fa42b4698a34@nixpkgs.nixlore.dev>
-In-Reply-To: <48698@nixpkgs.nixlore.dev>
-References: <48698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.lib.buildFromSdist: Allow overrideCabal
+Date: Fri, 19 Oct 2018 08:52:03 +0000
+Message-ID: <48699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48698/commits/fa42b4698a347faddfabd3b0681c096942b5e4c6
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48699
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mixxx/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/mixxx/default.nix b/pkgs/applications/audio/mixxx/default.nix
-index 28e29850606a..a5582f908fc0 100644
---- a/pkgs/applications/audio/mixxx/default.nix
-+++ b/pkgs/applications/audio/mixxx/default.nix
-@@ -1,6 +1,7 @@
- { stdenv, fetchFromGitHub, makeWrapper, chromaprint, fetchpatch
- , fftw, flac, faad2, glibcLocales, mp4v2
- , libid3tag, libmad, libopus, libshout, libsndfile, libusb1, libvorbis
-+, opusfile
- , pkgconfig, portaudio, portmidi, protobuf, qt4, rubberband, scons, sqlite
- , taglib, upower, vampSDK
- }:
-@@ -20,7 +21,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     chromaprint fftw flac faad2 glibcLocales mp4v2 libid3tag libmad libopus libshout libsndfile
--    libusb1 libvorbis pkgconfig portaudio portmidi protobuf qt4
-+    libusb1 libvorbis opusfile pkgconfig portaudio portmidi protobuf qt4
-     rubberband scons sqlite taglib upower vampSDK
-   ];
- 
-@@ -28,6 +29,7 @@ stdenv.mkDerivation rec {
-     "build=release"
-     "qtdir=${qt4}"
-     "faad=1"
-+    "opus=1"
-   ];
- 
-   buildPhase = ''
+Fixes #45018
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48699
+base-commit: 58a36edd205fcb38959fdc6fa896a3f4d629e162
