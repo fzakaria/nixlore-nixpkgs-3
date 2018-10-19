@@ -1,15 +1,15 @@
-From: "GallagherCommaJack" <GallagherCommaJack@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zeromq4-haskell fails tests, fails to install on 18.09
-Date: Fri, 19 Oct 2018 08:03:13 +0000
-Message-ID: <48296.closed.1539936193@nixpkgs.nixlore.dev>
-In-Reply-To: <48296@nixpkgs.nixlore.dev>
-References: <48296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: Hide useless errors when waiting for zpool to be ready
+Date: Fri, 19 Oct 2018 08:07:10 +0000
+Message-ID: <48546.merged.1539936430@nixpkgs.nixlore.dev>
+In-Reply-To: <48546@nixpkgs.nixlore.dev>
+References: <48546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48296
-X-GitHub-Login: GallagherCommaJack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48546
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 58717759b3b9ed2cee9939e5a8d858eb5d7301c4.
