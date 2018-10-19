@@ -1,32 +1,44 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode: 1.28.0 -> 1.28.2
-Date: Fri, 19 Oct 2018 02:42:22 +0000
-Message-ID: <48694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode: 1.28.0 -> 1.28.2
+Date: Fri, 19 Oct 2018 02:42:23 +0000
+Message-ID: <48694.patch.8861eca0962a@nixpkgs.nixlore.dev>
+In-Reply-To: <48694@nixpkgs.nixlore.dev>
+References: <48694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48694/commits/8861eca0962a42e9982b24a1e93a6122ab754262
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vscode/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48694
-base-commit: ca67b33a2813fb4149f3dc83f64d96ef6f9ae32e
+diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
+index b8a717fc0e70..8d5dca0a3454 100644
+--- a/pkgs/applications/editors/vscode/default.nix
++++ b/pkgs/applications/editors/vscode/default.nix
+@@ -2,7 +2,7 @@
+   gtk2, wrapGAppsHook, libXScrnSaver, libxkbfile, libsecret }:
+ 
+ let
+-  version = "1.28.0";
++  version = "1.28.2";
+   channel = "stable";
+ 
+   plat = {
+@@ -12,9 +12,9 @@ let
+   }.${stdenv.hostPlatform.system};
+ 
+   sha256 = {
+-    "i686-linux" = "0f54py00lmw96x47nk823gwxxc9kr9haaa821ggi974ycr54af0y";
+-    "x86_64-linux" = "07bbzm1159k2gkajj6z7dsr0kmadd5gx721w92r252i5hcwg5sx4";
+-    "x86_64-darwin" = "019cl2rswls3gwwa8y70cllc4jnd8xj0y2m9rvg2rz695snp6rcm";
++    "i686-linux" = "13zgx80qzq1wvss3byh56rvp2bdxywc4xmhhljsqrxf17g86g2zr";
++    "x86_64-linux" = "1z50hkr9mcf76hlr1jb80nbvpxbpm2bh0l63yh9yqpalmz66xbfy";
++    "x86_64-darwin" = "0n7lavpylg1q89qa64z4z1v7pgmwb2kidc57cgpvjnhjg8idys33";
+   }.${stdenv.hostPlatform.system};
+ 
+   archive_fmt = if stdenv.hostPlatform.system == "x86_64-darwin" then "zip" else "tar.gz";
