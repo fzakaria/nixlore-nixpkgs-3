@@ -1,27 +1,51 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: extend documentation on nginx
-Date: Fri, 19 Oct 2018 08:23:48 +0000
-Message-ID: <48041.rc226568115@nixpkgs.nixlore.dev>
-In-Reply-To: <48041.rc223446138@nixpkgs.nixlore.dev>
-References: <48041@nixpkgs.nixlore.dev> <48041.rc223446138@nixpkgs.nixlore.dev>
+Subject: Re: Suspend to RAM gone in 18.09?
+Date: Fri, 19 Oct 2018 11:03:27 +0000
+Message-ID: <47760.c431327061@nixpkgs.nixlore.dev>
+In-Reply-To: <47760@nixpkgs.nixlore.dev>
+References: <47760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48041#discussion_r226568115
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47760#issuecomment-431327061
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -70,7 +70,15 @@ in {
-> [...]
-> -    nginx.enable = mkEnableOption "nginx vhost management";
-> +    nginx.enable = mkOption {
-> +      type = types.bool;
-> +      default = false;
-> +      description = ''
-> +        Enable nginx vhost management.
-> +        Further nginx configuration can be done by adapting <literal>nginx.virtualHosts.&lt;name&gt;</literal>.
-> +        See <link xlink:href="https://nixos.org/nixos/options.html#nginx.virtualhosts.%3Cname%3E"/> for further information.
+That's odd, for me it prints some stuff and just continues running:
 
-this can be achieved with `<xref linked="<id-of-chapter-to-link>" />`
+```
+QDBusArgument: read from a write-only object
+QDBusArgument: read from a write-only object
+QDBusArgument: read from a write-only object
+kf5.kauth: Tried to start an invalid action
+powerdevil: org.kde.powerdevil.discretegpuhelper.hasdualgpu failed
+powerdevil: "Tried to start an invalid action"
+powerdevil: Backend loaded, loading core
+powerdevil: Core loaded, initializing backend
+powerdevil: No outputs have backlight property
+powerdevil: Xrandr not supported, trying ddc, helper
+powerdevil: [DDCutilBrightness] compiled without DDC/CI support
+powerdevil: Falling back to helper to get brightness
+kf5.kauth: Tried to start an invalid action
+powerdevil: org.kde.powerdevil.backlighthelper.brightness failed
+powerdevil: "Tried to start an invalid action"
+powerdevil: Backend is ready, KDE Power Management system initialized
+virtual QStringList Solid::Backends::UPower::UPowerManager::allDevices()  error:  "org.freedesktop.DBus.Error.ServiceUnknown"
+powerdevil: Session path: "/org/freedesktop/login1/session/_311"
+powerdevil: ACTIVE SESSION PATH: "/org/freedesktop/login1/session/_311"
+powerdevil: Current session is now active
+powerdevil: fd passing available: true
+powerdevil: systemd powersave events handling inhibited, descriptor: 17
+powerdevil: systemd support initialized
+powerdevil: Got a valid offer for  "DPMSControl"
+powerdevil: Core is ready, registering various services on the bus...
+powerdevil: Can't contact ck
+powerdevil: We are now into activity  "00000000-0000-0000-0000-000000000000"
+powerdevil: () ()
+powerdevil: () ()
+powerdevil: No batteries found, loading AC
+powerdevil: Activity is not forcing a profile
+powerdevil: The profile  "AC" tried to activate "DimDisplay" a non-existent action. This is usually due to an installation problem, or to a configuration problem, or simply the action is not supported
+powerdevil: Handle button events action could not check for screen configuration
+```
