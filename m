@@ -1,15 +1,15 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking of projects that are migrating from GitHub (to GitLab, etc.)
-Date: Tue, 16 Oct 2018 23:03:21 +0000
-Message-ID: <41477.closed.1539731001@nixpkgs.nixlore.dev>
-In-Reply-To: <41477@nixpkgs.nixlore.dev>
-References: <41477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consul: 0.9.3 -> 1.0.6; also upgrade python-consul...
+Date: Fri, 19 Oct 2018 19:57:50 +0000
+Message-ID: <41243.c431481622@nixpkgs.nixlore.dev>
+In-Reply-To: <41243@nixpkgs.nixlore.dev>
+References: <41243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41477
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41243#issuecomment-431481622
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing in favor of #48714
