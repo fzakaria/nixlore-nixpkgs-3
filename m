@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] anki: use send2trash from nixpkgs
-Date: Fri, 19 Oct 2018 18:51:02 +0000
-Message-ID: <48718.c431462254@nixpkgs.nixlore.dev>
+Date: Fri, 19 Oct 2018 18:51:56 +0000
+Message-ID: <48718.c431462507@nixpkgs.nixlore.dev>
 In-Reply-To: <48718@nixpkgs.nixlore.dev>
 References: <48718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48718#issuecomment-431462254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48718#issuecomment-431462507
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48718&attempt_id=e0b7a9ab-f035-4467-b08f-7dac59d4e363)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48718&attempt_id=fe8ede21-5d22-47a5-8a9e-5f32a94e5fea)
 
 Attempted: anki
 
 Partial log (click to expand)
 ```
-tests/test_media.py .....                                                [ 52%]
-tests/test_models.py ..........                                          [ 61%]
-tests/test_sched.py ...............................                      [ 90%]
-tests/test_stats.py ...                                                  [ 93%]
-tests/test_undo.py ..                                                    [ 95%]
-tests/test_upgrade.py .....                                              [100%]
-
-========================= 107 passed in 19.27 seconds ==========================
-pytestcachePhase
-/nix/store/z541zjfx5v0505aswz6gan5n2rjs6prh-anki-2.0.52
+vidix/pci_dev_ids.c:9:33: warning: 'dev_lst_001a' defined but not used [-Wunused-const-variable=]
+ static const struct device_id_s dev_lst_001a[] = {
+                                 ^~~~~~~~~~~~
+vidix/pci_dev_ids.c:6:33: warning: 'dev_lst_0000' defined but not used [-Wunused-const-variable=]
+ static const struct device_id_s dev_lst_0000[] = {
+                                 ^~~~~~~~~~~~
+builder for '/nix/store/0c2d13r5ahpn2hwpxp7ag4gk701q830l-mplayer-1.3.0.drv' failed with exit code 2
+cannot build derivation '/nix/store/sal5vxfcxr4dm0mhvx9rp8mx6afaaqym-fix-paths.patch.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/4a3kj7zn5y1j03i3kvk9zq5i5n6m754c-anki-2.0.52.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/4a3kj7zn5y1j03i3kvk9zq5i5n6m754c-anki-2.0.52.drv' failed
 ```
