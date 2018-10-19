@@ -1,69 +1,91 @@
-From: "Felix Richter" <makefu@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] bento4: init at 1.5.1-624 (#47632)
-Date: Fri, 19 Oct 2018 14:30:26 +0000
-Message-ID: <48712.patch.17685a40221f@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] deepin-movie-reborn: init at 3.2.10 (#48651)
+Date: Fri, 19 Oct 2018 14:30:27 +0000
+Message-ID: <48712.patch.f12513b53e99@nixpkgs.nixlore.dev>
 In-Reply-To: <48712@nixpkgs.nixlore.dev>
 References: <48712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48712/commits/17685a40221f9170ae782819f42001b746a6924f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48712/commits/f12513b53e99dc72fac0da4a35ff34bf99e82275
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/video/bento4/default.nix | 30 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/tools/video/bento4/default.nix
+ .../deepin/deepin-movie-reborn/default.nix    | 53 +++++++++++++++++++
+ pkgs/desktops/deepin/default.nix              |  1 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/deepin-movie-reborn/default.nix
 
-diff --git a/pkgs/tools/video/bento4/default.nix b/pkgs/tools/video/bento4/default.nix
+diff --git a/pkgs/desktops/deepin/deepin-movie-reborn/default.nix b/pkgs/desktops/deepin/deepin-movie-reborn/default.nix
 new file mode 100644
-index 000000000000..687f80f1adfc
+index 000000000000..52a51c0db861
 --- /dev/null
-+++ b/pkgs/tools/video/bento4/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchFromGitHub
-+, cmake
-+}:
++++ b/pkgs/desktops/deepin/deepin-movie-reborn/default.nix
+@@ -0,0 +1,53 @@
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, qttools, qtx11extras,
++  dtkcore, dtkwidget, ffmpeg, ffmpegthumbnailer, mpv, pulseaudio,
++  libdvdnav, libdvdread, xorg }:
++
 +stdenv.mkDerivation rec {
-+  name = "bento4-${version}";
-+  version = "1.5.1-624";
++  name = "${pname}-${version}";
++  pname = "deepin-movie-reborn";
++  version = "3.2.10";
 +
 +  src = fetchFromGitHub {
-+    owner = "axiomatic-systems";
-+    repo = "Bento4";
-+    rev = "v${version}";
-+    sha256 = "1cq6vhrq3n3lc1n454slbc66qdyqam2srxgdhfpyfxbq5c4y06nf";
++    owner = "linuxdeepin";
++    repo = pname;
++    rev = version;
++    sha256 = "0lqmbvl9yyxgkiipd9r8mgmxl2sm34l3gr3hkwlc7r2l6kc32933";
 +  };
 +
-+  nativeBuildInputs = [ cmake ];
-+  installPhase = ''
-+    mkdir -p $out/{lib,bin}
-+    find -iname '*.so' -exec mv --target-directory="$out/lib" {} \;
-+    find -maxdepth 1 -executable -type f -exec mv --target-directory="$out/bin" {} \;
++  nativeBuildInputs = [
++    cmake
++    pkgconfig
++    qttools
++  ];
++
++  buildInputs = [
++    dtkcore
++    dtkwidget
++    ffmpeg
++    ffmpegthumbnailer
++    libdvdnav
++    libdvdread
++    mpv
++    pulseaudio
++    qtx11extras
++    xorg.libXdmcp
++    xorg.libXtst
++    xorg.libpthreadstubs
++    xorg.xcbproto
++  ];
++
++  NIX_LDFLAGS = "-ldvdnav";
++
++  postPatch = ''
++    sed -i src/CMakeLists.txt -e "s,/usr/lib/dtk2,${dtkcore}/lib/dtk2,"
++    sed -i src/libdmr/libdmr.pc.in -e "s,/usr,$out," -e 's,libdir=''${prefix}/,libdir=,'
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Full-featured MP4 format and MPEG DASH library and tools";
-+    homepage = http://bento4.com;
++    description = "Deepin movie player";
++    homepage = https://github.com/linuxdeepin/deepin-movie-reborn;
 +    license = licenses.gpl3;
-+    maintainers = with maintainers; [ makefu ];
-+    broken = stdenv.isAarch64;
 +    platforms = platforms.linux;
++    maintainers = with maintainers; [ romildo ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dfe6f5628d8c..105e31496d13 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1684,6 +1684,8 @@ with pkgs;
-     pythonPackages = python3Packages;
-   };
- 
-+  bento4 = callPackage ../tools/video/bento4 { };
-+
-   bepasty = callPackage ../tools/misc/bepasty { };
- 
-   bettercap = callPackage ../tools/security/bettercap { };
+diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+index 4e6530c2d18b..83a9de2d9b75 100644
+--- a/pkgs/desktops/deepin/default.nix
++++ b/pkgs/desktops/deepin/default.nix
+@@ -15,6 +15,7 @@ let
+     deepin-image-viewer = callPackage ./deepin-image-viewer { };
+     deepin-menu = callPackage ./deepin-menu { };
+     deepin-metacity = callPackage ./deepin-metacity { };
++    deepin-movie-reborn = callPackage ./deepin-movie-reborn { };
+     deepin-mutter = callPackage ./deepin-mutter { };
+     deepin-shortcut-viewer = callPackage ./deepin-shortcut-viewer { };
+     deepin-sound-theme = callPackage ./deepin-sound-theme { };
