@@ -1,17 +1,23 @@
-From: "magik6k" <magik6k@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ipfs not starting
-Date: Fri, 19 Oct 2018 15:31:38 +0000
-Message-ID: <31084.c431403278@nixpkgs.nixlore.dev>
+Date: Fri, 19 Oct 2018 15:36:41 +0000
+Message-ID: <31084.c431405092@nixpkgs.nixlore.dev>
 In-Reply-To: <31084@nixpkgs.nixlore.dev>
 References: <31084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31084#issuecomment-431403278
-X-GitHub-Login: magik6k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31084#issuecomment-431405092
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you try running `ldd` on migrations binary? (`/tmp/go-ipfs-migrate591262889/fs-repo-migrations`, assuming it's there)
+Nope, `No such file or directory`. The binary from the website wont work as this is NixOS. I used the migration tools with `nix-shell` and it worked:
 
-If it's not there, can you try getting it manually from https://dist.ipfs.io/#fs-repo-migrations?
+```
+$ nix-shell -p ipfs-migrator
+[nix-shell:~]$ sudo -u ipfs ipfs-6-to-7 -path /var/lib/ipfs/.ipfs
+[nix-shell:~]$ sudo systemctl start ipfs # works
+```
+
+Thanks for the help.
