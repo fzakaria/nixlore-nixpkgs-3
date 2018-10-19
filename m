@@ -1,45 +1,15 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] xorg: Don't use deprecated item
-Date: Fri, 19 Oct 2018 14:30:40 +0000
-Message-ID: <48712.patch.88cd633ea4de@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] Merge remote-tracking branch 'upstream/master' into xorg-override
+Date: Fri, 19 Oct 2018 14:30:41 +0000
+Message-ID: <48712.patch.1147d2ed8927@nixpkgs.nixlore.dev>
 In-Reply-To: <48712@nixpkgs.nixlore.dev>
 References: <48712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48712/commits/88cd633ea4dec7b9a247c0fd8ccb95f4982f5bf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48712/commits/1147d2ed89278f022c17dab624b85d60c22fdcd5
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/x11/xorg/overrides.nix | 2 +-
- pkgs/top-level/all-packages.nix     | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index ffee894fa60f..4cd121153cf4 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -15,7 +15,7 @@ let
-     (stdenv.hostPlatform != stdenv.buildPlatform)
-     "--enable-malloc0returnsnull";
- in
--super: self:
-+self: super:
- {
-   bdftopcf = super.bdftopcf.overrideAttrs (attrs: {
-     buildInputs = attrs.buildInputs ++ [ self.xproto self.fontsproto ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 164d1c0ac071..a2152113ae57 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13576,7 +13576,7 @@ with pkgs;
-   # so as not to have the newly bound xorg items already in scope,  which would
-   # have created a cycle.
-   xorg = recurseIntoAttrs ((lib.callPackageWith __splicedPackages ../servers/x11/xorg {
--  }).overrideScope (lib.callPackageWith __splicedPackages ../servers/x11/xorg/overrides.nix {
-+  }).overrideScope' (lib.callPackageWith __splicedPackages ../servers/x11/xorg/overrides.nix {
-     inherit (darwin) apple_sdk;
-     bootstrap_cmds = if stdenv.isDarwin then darwin.bootstrap_cmds else null;
-     python = python2; # Incompatible with Python 3x
+[nixlore: commit 1147d2ed89278f022c17dab624b85d60c22fdcd5 is a merge and has no patch of its own.]
