@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-cbindgen: 0.6.2 -> 0.6.3
-Date: Fri, 19 Oct 2018 22:08:41 +0000
-Message-ID: <48723.merged.1539986921@nixpkgs.nixlore.dev>
-In-Reply-To: <48723@nixpkgs.nixlore.dev>
-References: <48723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eolie: 0.9.41 -> 0.9.45
+Date: Fri, 19 Oct 2018 22:12:54 +0000
+Message-ID: <48719.merged.1539987174@nixpkgs.nixlore.dev>
+In-Reply-To: <48719@nixpkgs.nixlore.dev>
+References: <48719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48723
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48719
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 185c7fa99339da06a8da3ccc02494de5f31467cb.
+Merged into master as 9d49b19ea5fe36235ccc7c74b01e53387d567117.
