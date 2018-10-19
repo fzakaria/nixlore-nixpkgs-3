@@ -1,38 +1,48 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] file: 5.34 -> 5.35
-Date: Fri, 19 Oct 2018 14:44:07 +0000
-Message-ID: <48713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] file: 5.34 -> 5.35
+Date: Fri, 19 Oct 2018 14:44:08 +0000
+Message-ID: <48713.patch.9e25a5514422@nixpkgs.nixlore.dev>
+In-Reply-To: <48713@nixpkgs.nixlore.dev>
+References: <48713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48713/commits/9e25a5514422344725f674c9ab19b8d6e0a7a9c6
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-* Add FreeBSD ELF core file support (John Baldwin)
-* PR/30: Allow all parameter values to be set (don't treat 0 specially)
-* handle default annotations on the softmagic match instead at the
-  end.
-* PR/23: Recognize JSON files
-* PR/18: file --mime-encoding should not print mime-type
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/file/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48713
-base-commit: 9910cf6db45ee47e3df219ef965bf31fcc736340
+diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
+index 1e8c902a0508..cefddbd65ef5 100644
+--- a/pkgs/tools/misc/file/default.nix
++++ b/pkgs/tools/misc/file/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "file-${version}";
+-  version = "5.34";
++  version = "5.35";
+ 
+   src = fetchurl {
+     urls = [
+       "ftp://ftp.astron.com/pub/file/${name}.tar.gz"
+       "https://distfiles.macports.org/file/${name}.tar.gz"
+     ];
+-    sha256 = "02mj4g34l13facacsc0ff8rchbh93ccqw7hns45yqgx8pzdm0npi";
++    sha256 = "0ijm1fabm68ykr1zbx0bxnka5jr3n42sj8y5mbkrnxs0fj0mxi1h";
+   };
+ 
+   nativeBuildInputs = stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) file;
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+               else null;
+ 
+   meta = with stdenv.lib; {
+-    homepage = http://darwinsys.com/file;
++    homepage = https://darwinsys.com/file;
+     description = "A program that shows the type of files";
+     license = licenses.bsd2;
+     platforms = platforms.all;
