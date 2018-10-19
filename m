@@ -1,47 +1,80 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] boost: remove broken patch
-Date: Fri, 19 Oct 2018 14:29:55 +0000
-Message-ID: <48712.patch.0397453f1a81@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_022/100]_treewide:_don=E2=80=99t_set_CMAKE=5FSYSTEM=5FNA?= =?utf-8?q?ME?=
+Date: Fri, 19 Oct 2018 14:29:56 +0000
+Message-ID: <48712.patch.51e5f8af42cd@nixpkgs.nixlore.dev>
 In-Reply-To: <48712@nixpkgs.nixlore.dev>
 References: <48712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48712/commits/0397453f1a8145d68e9627ad7f2e39d57732c651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48712/commits/51e5f8af42cd51bcf3cb5c86796bca4c5af02365
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the boost url is broken - remove for now
 ---
- pkgs/development/libraries/boost/generic.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/msgpack/generic.nix       | 2 --
+ pkgs/development/libraries/nlohmann_json/default.nix | 2 --
+ pkgs/tools/compression/brotli/default.nix            | 4 ----
+ pkgs/tools/text/html-tidy/default.nix                | 3 ---
+ 4 files changed, 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-index 1ab0718e7960..609e240e0c29 100644
---- a/pkgs/development/libraries/boost/generic.nix
-+++ b/pkgs/development/libraries/boost/generic.nix
-@@ -101,21 +101,15 @@ stdenv.mkDerivation {
+diff --git a/pkgs/development/libraries/msgpack/generic.nix b/pkgs/development/libraries/msgpack/generic.nix
+index 306becf0c180..de277329961b 100644
+--- a/pkgs/development/libraries/msgpack/generic.nix
++++ b/pkgs/development/libraries/msgpack/generic.nix
+@@ -15,8 +15,6 @@ stdenv.mkDerivation rec {
+   cmakeFlags = []
+     ++ stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
+                            "-DMSGPACK_BUILD_EXAMPLES=OFF"
+-    ++ stdenv.lib.optional (stdenv.hostPlatform.libc == "msvcrt")
+-                           "-DCMAKE_SYSTEM_NAME=Windows"
+     ;
  
-   inherit src;
+   meta = with stdenv.lib; {
+diff --git a/pkgs/development/libraries/nlohmann_json/default.nix b/pkgs/development/libraries/nlohmann_json/default.nix
+index ffb735e725ae..25d4386cec2c 100644
+--- a/pkgs/development/libraries/nlohmann_json/default.nix
++++ b/pkgs/development/libraries/nlohmann_json/default.nix
+@@ -18,8 +18,6 @@ stdenv.mkDerivation rec {
  
--  patchFlags = optionalString (stdenv.hostPlatform.libc == "msvcrt") "-p0";
-   patches = patches
--    ++ optional stdenv.isDarwin ./darwin-no-system-python.patch
--    ++ optional (stdenv.hostPlatform.libc == "msvcrt") (fetchurl {
--      url = "https://svn.boost.org/trac/boost/raw-attachment/tickaet/7262/"
--          + "boost-mingw.patch";
--      sha256 = "0s32kwll66k50w6r5np1y5g907b7lcpsjhfgr7rsw7q5syhzddyj";
--    });
-+    ++ optional stdenv.isDarwin ./darwin-no-system-python.patch;
+   cmakeFlags = [
+     "-DBuildTests=${if doCheck then "ON" else "OFF"}"
+-  ] ++ stdenv.lib.optionals (stdenv.hostPlatform.libc == "msvcrt") [
+-    "-DCMAKE_SYSTEM_NAME=Windows"
+   ];
  
-   meta = {
-     homepage = http://boost.org/;
-     description = "Collection of C++ libraries";
-     license = stdenv.lib.licenses.boost;
+   doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
+diff --git a/pkgs/tools/compression/brotli/default.nix b/pkgs/tools/compression/brotli/default.nix
+index 754c0e581563..3b4d5519028b 100644
+--- a/pkgs/tools/compression/brotli/default.nix
++++ b/pkgs/tools/compression/brotli/default.nix
+@@ -15,9 +15,6 @@ stdenv.mkDerivation rec {
  
--    platforms = (if versionOlder version "1.59" then remove "aarch64-linux" else id) platforms.unix;
-+    platforms = (if versionOlder version "1.59" then remove "aarch64-linux" else id) platforms.all;
-     maintainers = with maintainers; [ peti wkennington ];
+   nativeBuildInputs = [ cmake ];
+ 
+-  cmakeFlags = stdenv.lib.optional
+-    (stdenv.hostPlatform.libc == "msvcrt") "-DCMAKE_SYSTEM_NAME=Windows";
+-
+   outputs = [ "out" "dev" "lib" ];
+ 
+   doCheck = true;
+@@ -59,4 +56,3 @@ stdenv.mkDerivation rec {
+     platforms = platforms.all;
    };
+ }
+-
+diff --git a/pkgs/tools/text/html-tidy/default.nix b/pkgs/tools/text/html-tidy/default.nix
+index 51ce4baa0beb..fcdba6cbba48 100644
+--- a/pkgs/tools/text/html-tidy/default.nix
++++ b/pkgs/tools/text/html-tidy/default.nix
+@@ -13,9 +13,6 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake libxslt/*manpage*/ ];
+ 
+-  cmakeFlags = stdenv.lib.optional
+-    (stdenv.hostPlatform.libc or null == "msvcrt") "-DCMAKE_SYSTEM_NAME=Windows";
+-
+   # ATM bin/tidy is statically linked, as upstream provides no other option yet.
+   # https://github.com/htacg/tidy-html5/issues/326#issuecomment-160322107
  
