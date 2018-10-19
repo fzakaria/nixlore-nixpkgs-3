@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awf: 1.3.1 -> 1.4.0
-Date: Fri, 19 Oct 2018 08:21:58 +0000
-Message-ID: <48543.merged.1539937318@nixpkgs.nixlore.dev>
-In-Reply-To: <48543@nixpkgs.nixlore.dev>
-References: <48543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: add SSL_CERT_FILE
+Date: Fri, 19 Oct 2018 08:27:19 +0000
+Message-ID: <48317.rc226569046@nixpkgs.nixlore.dev>
+In-Reply-To: <48317.rc225868179@nixpkgs.nixlore.dev>
+References: <48317@nixpkgs.nixlore.dev> <48317.rc225868179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48317#discussion_r226569046
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd4b8a4c829ea5575ba5005dc88a6d9f6a6f67ec.
+> diff --git a/pkgs/development/libraries/gnutls/ssl-cert-file.patch b/pkgs/development/libraries/gnutls/ssl-cert-file.patch
+> @@ -0,0 +1,36 @@
+> [...]
+> +index 53eb561d0..6adb960e3 100644
+> +--- a/lib/system/certs.c
+> ++++ b/lib/system/certs.c
+> +@@ -137,6 +137,19 @@ add_system_trust(gnutls_x509_trust_list_t list,
+> + 		r += ret;
+> + #endif
+> +
+> ++	char *env = secure_getenv("SSL_CERT_FILE");
+
+Yes having a service would defeat the motivation we had in the first place.
