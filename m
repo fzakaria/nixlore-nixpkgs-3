@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libusb-compat: 0.1.5 -> 0.1.7 && change libusb source to GitHub
-Date: Fri, 19 Oct 2018 09:22:57 +0000
-Message-ID: <48434.c431301634@nixpkgs.nixlore.dev>
+Date: Fri, 19 Oct 2018 09:22:58 +0000
+Message-ID: <48434.c431301638@nixpkgs.nixlore.dev>
 In-Reply-To: <48434@nixpkgs.nixlore.dev>
 References: <48434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48434#issuecomment-431301634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48434#issuecomment-431301638
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48434&attempt_id=3ddb49ea-0c5e-4bde-b8a7-5edbef535202)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48434&attempt_id=6486a52c-eab7-4f05-9463-1220e501c35b)
 
 Attempted: libusb
 
 Partial log (click to expand)
 ```
-stripping (with command strip and flags -S) in /nix/store/j2zdw7nvnp6igh7nn3viilg6mjddsh3l-libusb-compat-0.1.7/lib
-patching script interpreter paths in /nix/store/j2zdw7nvnp6igh7nn3viilg6mjddsh3l-libusb-compat-0.1.7
-checking for references to /build in /nix/store/j2zdw7nvnp6igh7nn3viilg6mjddsh3l-libusb-compat-0.1.7...
-shrinking RPATHs of ELF executables and libraries in /nix/store/pn48p4ha3j7iry0n468f50jjxjdig27h-libusb-compat-0.1.7-dev
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/pn48p4ha3j7iry0n468f50jjxjdig27h-libusb-compat-0.1.7-dev/lib  /nix/store/pn48p4ha3j7iry0n468f50jjxjdig27h-libusb-compat-0.1.7-dev/bin
-patching script interpreter paths in /nix/store/pn48p4ha3j7iry0n468f50jjxjdig27h-libusb-compat-0.1.7-dev
-/nix/store/pn48p4ha3j7iry0n468f50jjxjdig27h-libusb-compat-0.1.7-dev/bin/libusb-config: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/pn48p4ha3j7iry0n468f50jjxjdig27h-libusb-compat-0.1.7-dev...
-/nix/store/j2zdw7nvnp6igh7nn3viilg6mjddsh3l-libusb-compat-0.1.7
+stripping (with command strip and flags -S) in /nix/store/y2ksj9ga0yk42gq6xy7rm5ks2j8kyf1p-libusb-compat-0.1.7/lib
+patching script interpreter paths in /nix/store/y2ksj9ga0yk42gq6xy7rm5ks2j8kyf1p-libusb-compat-0.1.7
+checking for references to /build in /nix/store/y2ksj9ga0yk42gq6xy7rm5ks2j8kyf1p-libusb-compat-0.1.7...
+shrinking RPATHs of ELF executables and libraries in /nix/store/n1glr2n5flw3fgq1h650wiq95fdk990m-libusb-compat-0.1.7-dev
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/n1glr2n5flw3fgq1h650wiq95fdk990m-libusb-compat-0.1.7-dev/lib  /nix/store/n1glr2n5flw3fgq1h650wiq95fdk990m-libusb-compat-0.1.7-dev/bin
+patching script interpreter paths in /nix/store/n1glr2n5flw3fgq1h650wiq95fdk990m-libusb-compat-0.1.7-dev
+/nix/store/n1glr2n5flw3fgq1h650wiq95fdk990m-libusb-compat-0.1.7-dev/bin/libusb-config: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/n1glr2n5flw3fgq1h650wiq95fdk990m-libusb-compat-0.1.7-dev...
+/nix/store/y2ksj9ga0yk42gq6xy7rm5ks2j8kyf1p-libusb-compat-0.1.7
 ```
