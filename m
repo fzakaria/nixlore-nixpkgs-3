@@ -1,49 +1,31 @@
-From: "Jeff Slight" <jslight90@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost: 5.3.0 -> 5.4.0
-Date: Fri, 19 Oct 2018 17:15:40 +0000
-Message-ID: <48716.patch.321b3a224f54@nixpkgs.nixlore.dev>
-In-Reply-To: <48716@nixpkgs.nixlore.dev>
-References: <48716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firefoxPackages.tor-browser: 7.5.6 -> 8.0.2
+Date: Fri, 19 Oct 2018 17:27:56 +0000
+Message-ID: <48715.c431437778@nixpkgs.nixlore.dev>
+In-Reply-To: <48715@nixpkgs.nixlore.dev>
+References: <48715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48716/commits/321b3a224f5463e6654ec23baaf3a93762e7f383
-X-GitHub-Login: jslight90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48715#issuecomment-431437778
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mattermost/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48715&attempt_id=69923b89-8e96-4272-8d38-c853e66fd23e)
 
-diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
-index 91ca3219a826..2969f723b50a 100644
---- a/pkgs/servers/mattermost/default.nix
-+++ b/pkgs/servers/mattermost/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, fetchFromGitHub, buildGoPackage, buildEnv }:
- 
- let
--  version = "5.3.0";
-+  version = "5.4.0";
- 
-   mattermost-server = buildGoPackage rec {
-     name = "mattermost-server-${version}";
-@@ -10,7 +10,7 @@ let
-       owner = "mattermost";
-       repo = "mattermost-server";
-       rev = "v${version}";
--      sha256 = "0hll62ad12drlqarr7y7zvjj0b12snqm8j5k923lj0064nlpc47z";
-+      sha256 = "0sal5ydm1cwnvf3acmiy0400ghhd6v0wj64mkxqwqf8ysnbxizwq";
-     };
- 
-     goPackagePath = "github.com/mattermost/mattermost-server";
-@@ -27,7 +27,7 @@ let
- 
-     src = fetchurl {
-       url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-amd64.tar.gz";
--      sha256 = "1yzhy37frbhik6iq5z8bglpfcjlwnbgcf5iy1davkh7iqpcbxb0s";
-+      sha256 = "06dg0f6nrh3a2v3lnyn2s39nj5jpsvfkx3ypq4zjpks0srv4mgfz";
-     };
- 
-     installPhase = ''
+Attempted: firefoxPackages.tor-browser
+
+Partial log (click to expand)
+```
+ 0:07.07   File "/build/tor-browser/python/mozbuild/mozbuild/configure/__init__.py", line 1003, in wrapped
+ 0:07.07     return new_func(*args, **kwargs)
+ 0:07.07   File "/build/tor-browser/build/moz.configure/init.configure", line 580, in split_triplet
+ 0:07.08     cpu, manufacturer, os = triplet.split('-', 2)
+ 0:07.08 ValueError: need more than 2 values to unpack
+ 0:07.10 *** Fix above errors and then restart with\
+ 0:07.10                "/nix/store/fabhw7nzi5ij0ff3dljxnfnldgzrcqgv-gnumake-4.2.1/bin/make -f client.mk build"
+ 0:07.10 make: *** [client.mk:149: configure] Error 1
+builder for '/nix/store/4im5z6m9wa9hyc3jr60w7cc18cp0a8i5-tor-browser-unwrapped-8.0.2.drv' failed with exit code 2
+error: build of '/nix/store/4im5z6m9wa9hyc3jr60w7cc18cp0a8i5-tor-browser-unwrapped-8.0.2.drv' failed
+```
