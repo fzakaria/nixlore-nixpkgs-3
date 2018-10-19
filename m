@@ -1,54 +1,31 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruby: 2.5.2 -> 2.5.3
-Date: Fri, 19 Oct 2018 01:40:55 +0000
-Message-ID: <48693.patch.87407bc7e874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: 2.5.2 -> 2.5.3
+Date: Fri, 19 Oct 2018 01:57:11 +0000
+Message-ID: <48693.c431220206@nixpkgs.nixlore.dev>
 In-Reply-To: <48693@nixpkgs.nixlore.dev>
 References: <48693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48693/commits/87407bc7e8747500de56d6f0d708e5ea0c017fcd
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48693#issuecomment-431220206
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.ruby-lang.org/en/news/2018/10/18/ruby-2-5-3-released/
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48693&attempt_id=322679d4-e486-4834-bcd1-29738efd73b7)
 
-This release is just for fixing the packaging issue. This release doesn’t
-contain any additional bug fixes from 2.5.2.
----
- pkgs/development/interpreters/ruby/default.nix   | 6 +++---
- pkgs/development/interpreters/ruby/patchsets.nix | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Attempted: ruby
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 4120124d9bae..f1d48578541e 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -218,10 +218,10 @@ in {
-   };
- 
-   ruby_2_5 = generic {
--    version = rubyVersion "2" "5" "2" "";
-+    version = rubyVersion "2" "5" "3" "";
-     sha256 = {
--      src = "0wgl1697sdiqh6ksgv40v627jp5557j1zi462krwnzhc9bk408xk";
--      git = "00xy323q2f2v102hfgsj9k20vggvvmyhd6byfhbc1qwz2vyrvc47";
-+      src = "0v4442aqqlzxwc792kbkfs2k61qg97r680is6gx20z63a8wd0a4q";
-+      git = "0r9mgvqk6gj8pc9q6qmy7j2kbln7drc8wy67sb2ij8ciclcw9nn2";
-     };
-   };
- }
-diff --git a/pkgs/development/interpreters/ruby/patchsets.nix b/pkgs/development/interpreters/ruby/patchsets.nix
-index 151e9c483530..c87cb120b401 100644
---- a/pkgs/development/interpreters/ruby/patchsets.nix
-+++ b/pkgs/development/interpreters/ruby/patchsets.nix
-@@ -11,7 +11,7 @@ rec {
-     "${patchSet}/patches/ruby/2.4/head/railsexpress/02-improve-gc-stats.patch"
-     "${patchSet}/patches/ruby/2.4/head/railsexpress/03-display-more-detailed-stack-trace.patch"
-   ];
--  "2.5.2" = ops useRailsExpress [
-+  "2.5.3" = ops useRailsExpress [
-     "${patchSet}/patches/ruby/2.5/head/railsexpress/01-fix-broken-tests-caused-by-ad.patch"
-     "${patchSet}/patches/ruby/2.5/head/railsexpress/02-improve-gc-stats.patch"
-     "${patchSet}/patches/ruby/2.5/head/railsexpress/03-more-detailed-stacktrace.patch"
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/xfssaxzg03z04p23g1czyr4i6bvnik2d-openssl-1.0.2p.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/8hc3zbjhqrixwr20c5g2r35bq8ad6ill-automake-1.16.1.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/0782dybi3wk39b41j447mpc2cdfxh9ni-curl-7.61.1.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/9h4xcipbcin3wik4pplnzmpfw4lsyrri-libtool-2.4.6.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/bgyf6f185wzcd026wp688fpdzxa998jq-hook.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/pi86rzlgmmm20336add7lifcrfbgfv49-ruby-2.5.3.tar.gz.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/8nz3bz9hdx7a5dp94mysj1rhazi0ghjh-source.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/iz66102p4a4ivk64sy8ld140j8r5z6ng-ruby-2.5.3.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/01kmc1w03ll791fi9g70r4wvpfcj0jdp-ruby-2.5.3.drv': 6 dependencies couldn't be built
+error: build of '/nix/store/01kmc1w03ll791fi9g70r4wvpfcj0jdp-ruby-2.5.3.drv' failed
+```
