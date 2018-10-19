@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firefoxPackages.tor-browser: 7.5.6 -> 8.0.2
-Date: Fri, 19 Oct 2018 18:15:00 +0000
-Message-ID: <48715.c431451997@nixpkgs.nixlore.dev>
-In-Reply-To: <48715@nixpkgs.nixlore.dev>
-References: <48715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lollypop: 0.9.604 -> 0.9.605
+Date: Fri, 19 Oct 2018 18:28:48 +0000
+Message-ID: <48717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48715#issuecomment-431451997
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48717
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48715&attempt_id=1d6c9d97-c498-4a97-932a-ca912f605370)
+###### Motivation for this change
+An update.
 
-Attempted: firefoxPackages.tor-browser
+###### Things done
 
-Partial log (click to expand)
-```
- 0:13.95   File "/build/tor-browser/python/mozbuild/mozbuild/configure/__init__.py", line 1003, in wrapped
- 0:13.95     return new_func(*args, **kwargs)
- 0:13.95   File "/build/tor-browser/build/moz.configure/init.configure", line 580, in split_triplet
- 0:13.95     cpu, manufacturer, os = triplet.split('-', 2)
- 0:13.95 ValueError: need more than 2 values to unpack
- 0:14.02 *** Fix above errors and then restart with\
- 0:14.02                "/nix/store/xxs2zd4avrqlh7wid80sddss4ckdi7yj-gnumake-4.2.1/bin/make -f client.mk build"
- 0:14.02 make: *** [client.mk:149: configure] Error 1
-builder for '/nix/store/yp12hwrlwiwyyq3qsvwxlg6x6i058x84-tor-browser-unwrapped-8.0.2.drv' failed with exit code 2
-error: build of '/nix/store/yp12hwrlwiwyyq3qsvwxlg6x6i058x84-tor-browser-unwrapped-8.0.2.drv' failed
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48717
+base-commit: 382cd5463dff9971a5ca38c4cb030e026ce201bd
