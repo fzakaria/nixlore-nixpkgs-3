@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anki: use send2trash from nixpkgs
-Date: Fri, 19 Oct 2018 18:51:56 +0000
-Message-ID: <48718.c431462507@nixpkgs.nixlore.dev>
-In-Reply-To: <48718@nixpkgs.nixlore.dev>
-References: <48718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eolie: 0.9.41 -> 0.9.45
+Date: Fri, 19 Oct 2018 18:52:40 +0000
+Message-ID: <48719.c431462718@nixpkgs.nixlore.dev>
+In-Reply-To: <48719@nixpkgs.nixlore.dev>
+References: <48719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48718#issuecomment-431462507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48719#issuecomment-431462718
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48718&attempt_id=fe8ede21-5d22-47a5-8a9e-5f32a94e5fea)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48719&attempt_id=fd16eca9-51ec-4a41-bad5-8e00cdd51dd1)
 
-Attempted: anki
+Attempted: eolie
 
 Partial log (click to expand)
 ```
-vidix/pci_dev_ids.c:9:33: warning: 'dev_lst_001a' defined but not used [-Wunused-const-variable=]
- static const struct device_id_s dev_lst_001a[] = {
-                                 ^~~~~~~~~~~~
-vidix/pci_dev_ids.c:6:33: warning: 'dev_lst_0000' defined but not used [-Wunused-const-variable=]
- static const struct device_id_s dev_lst_0000[] = {
-                                 ^~~~~~~~~~~~
-builder for '/nix/store/0c2d13r5ahpn2hwpxp7ag4gk701q830l-mplayer-1.3.0.drv' failed with exit code 2
-cannot build derivation '/nix/store/sal5vxfcxr4dm0mhvx9rp8mx6afaaqym-fix-paths.patch.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/4a3kj7zn5y1j03i3kvk9zq5i5n6m754c-anki-2.0.52.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/4a3kj7zn5y1j03i3kvk9zq5i5n6m754c-anki-2.0.52.drv' failed
+Wrapping program /nix/store/rsdwyw7b13h9mzqzysm7a3wcnca7sh4m-eolie-0.9.45/bin/eolie
+Wrapping program /nix/store/rsdwyw7b13h9mzqzysm7a3wcnca7sh4m-eolie-0.9.45/libexec/eolie-sp
+shrinking RPATHs of ELF executables and libraries in /nix/store/rsdwyw7b13h9mzqzysm7a3wcnca7sh4m-eolie-0.9.45
+shrinking /nix/store/rsdwyw7b13h9mzqzysm7a3wcnca7sh4m-eolie-0.9.45/lib/eolie/webkitextension/libpythonloader.so
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rsdwyw7b13h9mzqzysm7a3wcnca7sh4m-eolie-0.9.45/lib  /nix/store/rsdwyw7b13h9mzqzysm7a3wcnca7sh4m-eolie-0.9.45/libexec  /nix/store/rsdwyw7b13h9mzqzysm7a3wcnca7sh4m-eolie-0.9.45/bin
+patching script interpreter paths in /nix/store/rsdwyw7b13h9mzqzysm7a3wcnca7sh4m-eolie-0.9.45
+checking for references to /build in /nix/store/rsdwyw7b13h9mzqzysm7a3wcnca7sh4m-eolie-0.9.45...
+wrapping `/nix/store/rsdwyw7b13h9mzqzysm7a3wcnca7sh4m-eolie-0.9.45/bin/.eolie-wrapped'...
+/nix/store/rsdwyw7b13h9mzqzysm7a3wcnca7sh4m-eolie-0.9.45
 ```
