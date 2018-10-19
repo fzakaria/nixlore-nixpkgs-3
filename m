@@ -1,39 +1,51 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Backports misc. fixes for the new ofborg eval time checks
-Date: Fri, 19 Oct 2018 01:18:08 +0000
-Message-ID: <48692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] treewide: fix allowAliases = false evaluation problems
+Date: Fri, 19 Oct 2018 01:18:09 +0000
+Message-ID: <48692.patch.b02c65ab30ed@nixpkgs.nixlore.dev>
+In-Reply-To: <48692@nixpkgs.nixlore.dev>
+References: <48692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48692/commits/b02c65ab30edbbe699402307f8f63bd024ff3076
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+(cherry picked from commit 856fbc8dba947221788841de414bba7a391de4ed)
 
-The new ofborg check (named grahamcofborg-eval-package-list-no-aliases) currently fails on release-18.09.
+ Conflicts:
+	pkgs/os-specific/linux/roccat-tools/default.nix
 
-![image](https://user-images.githubusercontent.com/132835/47192329-9a87c680-d31a-11e8-95e1-c296813df3cf.png)
-
-This PR aims to correct this.
-
-###### Things done
-
-- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - ✔️ NixOS
-   - ⬜ macOS
-   - ⬜ other Linux distributions
-- ✔️ `time env -i nix-env --query --available --json --file . --arg config '{ allowAliases = false; }'`
-- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+File isn't in release-18.09
 ---
+ pkgs/applications/editors/flpsed/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix              | 5 -----
+ 2 files changed, 1 insertion(+), 6 deletions(-)
 
-cc @ryantm
-
-in f91a79e there were changes to `pkgs/misc/vim-plugins/default.nix` which didn't seem to be needed. I have **not** backported those changes. Any explanations to help figure out whether they should have been needed?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48692
-base-commit: 9779809e0509f4e31280c986cf8c0dbc6f832737
+diff --git a/pkgs/applications/editors/flpsed/default.nix b/pkgs/applications/editors/flpsed/default.nix
+index 1c40b509bfe4..104206a14913 100644
+--- a/pkgs/applications/editors/flpsed/default.nix
++++ b/pkgs/applications/editors/flpsed/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, fltk13, ghostscript, xlibs }:
++{ stdenv, fetchurl, fltk13, ghostscript }:
+ 
+ stdenv.mkDerivation rec {
+   name = "flpsed-${version}";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac98f9daa57e..7209c08141d7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21963,11 +21963,6 @@ with pkgs;
+     callPackage ../applications/networking/cluster/terraform-providers {}
+   );
+ 
+-  terraform-provider-libvirt = callPackage ../applications/networking/cluster/terraform-provider-libvirt {};
+-
+-  terraform-provider-ibm = callPackage ../applications/networking/cluster/terraform-provider-ibm {};
+-
+-
+   terraform-inventory = callPackage ../applications/networking/cluster/terraform-inventory {};
+ 
+   terraform-landscape = callPackage ../applications/networking/cluster/terraform-landscape {};
