@@ -1,46 +1,36 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] libmilter: add license
-Date: Fri, 19 Oct 2018 14:30:57 +0000
-Message-ID: <48712.patch.f5b9a9455ff6@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] libmms: add license + description
+Date: Fri, 19 Oct 2018 14:30:58 +0000
+Message-ID: <48712.patch.b8253570a168@nixpkgs.nixlore.dev>
 In-Reply-To: <48712@nixpkgs.nixlore.dev>
 References: <48712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48712/commits/f5b9a9455ff68fb60a5b3ac64526d132005ca7a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48712/commits/b8253570a168997fce8d905642f4c87b642176ad
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/licenses.nix                                 | 5 +++++
- pkgs/development/libraries/libmilter/default.nix | 1 +
- 2 files changed, 6 insertions(+)
+ pkgs/development/libraries/libmms/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index c370af346791..611e6ddb35b7 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -585,6 +585,11 @@ lib.mapAttrs (n: v: v // { shortName = n; }) rec {
-     fullName = "Ruby License";
-   };
+diff --git a/pkgs/development/libraries/libmms/default.nix b/pkgs/development/libraries/libmms/default.nix
+index d1dd7860de4e..7f73fb09cd16 100644
+--- a/pkgs/development/libraries/libmms/default.nix
++++ b/pkgs/development/libraries/libmms/default.nix
+@@ -12,9 +12,10 @@ stdenv.mkDerivation rec {
  
-+  sendmail = spdx {
-+    spdxId = "Sendmail";
-+    fullName = "Sendmail License";
-+  };
-+
-   sgi-b-20 = spdx {
-     spdxId = "SGI-B-2.0";
-     fullName = "SGI Free Software License B v2.0";
-diff --git a/pkgs/development/libraries/libmilter/default.nix b/pkgs/development/libraries/libmilter/default.nix
-index bd0cd9fe9041..7e3c45634d9e 100644
---- a/pkgs/development/libraries/libmilter/default.nix
-+++ b/pkgs/development/libraries/libmilter/default.nix
-@@ -37,5 +37,6 @@ stdenv.mkDerivation rec {
-     description = "Sendmail Milter mail filtering API library";
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ fpletz ];
-+    license = licenses.sendmail;
+   nativeBuildInputs = [ pkgconfig ];
+ 
+-  meta = {
++  meta = with stdenv.lib; {
++    description = "Library for downloading (streaming) media files using the mmst and mmsh protocols";
+     homepage = http://libmms.sourceforge.net;
+-    maintainers = [ ];
+-    platforms = stdenv.lib.platforms.all;
++    platforms = platforms.all;
++    license = licenses.lgpl21;
    };
  }
