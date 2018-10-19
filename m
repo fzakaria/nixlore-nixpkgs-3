@@ -1,66 +1,31 @@
-From: "Stewart Mackenzie" <setori88@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ndn-cxx: fixed broken build and updated to latest release
-Date: Fri, 19 Oct 2018 12:17:06 +0000
-Message-ID: <48706.patch.2168a267b5d0@nixpkgs.nixlore.dev>
-In-Reply-To: <48706@nixpkgs.nixlore.dev>
-References: <48706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: 1.9.0 -> 2.0.0
+Date: Fri, 19 Oct 2018 12:17:24 +0000
+Message-ID: <48703.c431343646@nixpkgs.nixlore.dev>
+In-Reply-To: <48703@nixpkgs.nixlore.dev>
+References: <48703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48706/commits/2168a267b5d04d2b3d179406d82a91076096d2e8
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48703#issuecomment-431343646
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/ndn-cxx/default.nix | 25 +++++++++----------
- 1 file changed, 12 insertions(+), 13 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48703&attempt_id=1f0e3e6a-fcf3-45cb-b83d-6af9fd838ec5)
 
-diff --git a/pkgs/development/libraries/ndn-cxx/default.nix b/pkgs/development/libraries/ndn-cxx/default.nix
-index 1040cb9a9343..a8d7f654a9ff 100644
---- a/pkgs/development/libraries/ndn-cxx/default.nix
-+++ b/pkgs/development/libraries/ndn-cxx/default.nix
-@@ -1,24 +1,24 @@
--{ stdenv, fetchgit, openssl, doxygen, boost, sqlite, cryptopp, pkgconfig, python, pythonPackages }:
-+{ stdenv, fetchFromGitHub, openssl, doxygen, boost, sqlite, pkgconfig, python, pythonPackages }:
- let
--  version = "4c32e7";
-+  version = "0.6.3";
- in
- stdenv.mkDerivation {
--  name = "ndn-cxx-0.1-${version}";
--  src = fetchgit {
--    url = "https://github.com/named-data/ndn-cxx.git";
--    rev = "4c32e748863d5165cc0e3d6b54a8383f4836cdf1";
--    sha256 = "18szs3j3ig8wlcqngran0daxaj7j2qsmch0212ids6fymj1hgax4";
-+  name = "ndn-cxx-${version}";
-+  src = fetchFromGitHub {
-+    owner = "named-data";
-+    repo = "ndn-cxx";
-+    rev = "a3bf4319ed483a4a6fe2c96b79ec4491d7217f00";
-+    sha256 = "076jhrjigisqz5n8dgxwd5fhimg69zhm834m7w9yvf9afgzrr50h";
-   };
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ openssl doxygen boost sqlite cryptopp python pythonPackages.sphinx];
-+  buildInputs = [ openssl doxygen boost sqlite python pythonPackages.sphinx];
-   preConfigure = ''
-     patchShebangs waf
-     ./waf configure \
--      --with-cryptopp=${cryptopp} \
-+      --prefix=$out \
-+      --with-openssl=${openssl.dev} \
-       --boost-includes=${boost.dev}/include \
--      --boost-libs=${boost.out}/lib \
--      --with-examples \
--      --prefix=$out
-+      --boost-libs=${boost.out}/lib
-   '';
-   buildPhase = ''
-     ./waf
-@@ -45,6 +45,5 @@ stdenv.mkDerivation {
-     license = licenses.lgpl3;
-     platforms = stdenv.lib.platforms.unix;
-     maintainers = [ maintainers.sjmackenzie ];
--    broken = true; # 2018-04-11
-   };
- }
+Attempted: harfbuzz
+
+Partial log (click to expand)
+```
+checking for references to /build in /nix/store/zld2i9rwq5mbswql97kk17q6n8ca0q1g-harfbuzz-2.0.0...
+shrinking RPATHs of ELF executables and libraries in /nix/store/x5xfjnbnyamswnf6igfq2q66vgdrc3b7-harfbuzz-2.0.0-dev
+shrinking /nix/store/x5xfjnbnyamswnf6igfq2q66vgdrc3b7-harfbuzz-2.0.0-dev/bin/hb-ot-shape-closure
+shrinking /nix/store/x5xfjnbnyamswnf6igfq2q66vgdrc3b7-harfbuzz-2.0.0-dev/bin/hb-subset
+shrinking /nix/store/x5xfjnbnyamswnf6igfq2q66vgdrc3b7-harfbuzz-2.0.0-dev/bin/hb-shape
+shrinking /nix/store/x5xfjnbnyamswnf6igfq2q66vgdrc3b7-harfbuzz-2.0.0-dev/bin/hb-view
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/x5xfjnbnyamswnf6igfq2q66vgdrc3b7-harfbuzz-2.0.0-dev/lib  /nix/store/x5xfjnbnyamswnf6igfq2q66vgdrc3b7-harfbuzz-2.0.0-dev/bin
+patching script interpreter paths in /nix/store/x5xfjnbnyamswnf6igfq2q66vgdrc3b7-harfbuzz-2.0.0-dev
+checking for references to /build in /nix/store/x5xfjnbnyamswnf6igfq2q66vgdrc3b7-harfbuzz-2.0.0-dev...
+```
