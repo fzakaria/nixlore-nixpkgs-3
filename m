@@ -1,53 +1,40 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Russell O'Connor" <roconnor@blockstream.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] curl: build statically on windows
-Date: Fri, 19 Oct 2018 14:30:14 +0000
-Message-ID: <48712.patch.1660098d8425@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] trezord: 2.0.19 -> 2.0.24
+Date: Fri, 19 Oct 2018 14:30:15 +0000
+Message-ID: <48712.patch.10c56c5cfbde@nixpkgs.nixlore.dev>
 In-Reply-To: <48712@nixpkgs.nixlore.dev>
 References: <48712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48712/commits/1660098d8425a190d42d5604afb54354625392b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48712/commits/10c56c5cfbde7a2180d82e22c35887527b1e909f
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/curl/7_59.nix    | 6 +++++-
- pkgs/tools/networking/curl/default.nix | 6 +++++-
- 2 files changed, 10 insertions(+), 2 deletions(-)
+ pkgs/servers/trezord/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/curl/7_59.nix b/pkgs/tools/networking/curl/7_59.nix
-index 0482bcf52629..508b357e3fde 100644
---- a/pkgs/tools/networking/curl/7_59.nix
-+++ b/pkgs/tools/networking/curl/7_59.nix
-@@ -77,7 +77,11 @@ stdenv.mkDerivation rec {
-     ++ stdenv.lib.optional gssSupport "--with-gssapi=${kerberos.dev}"
-        # For the 'urandom', maybe it should be a cross-system option
-     ++ stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
--       "--with-random=/dev/urandom";
-+       "--with-random=/dev/urandom"
-+    ++ stdenv.lib.optionals stdenv.hostPlatform.isWindows [
-+      "--disable-shared"
-+      "--enable-static"
-+    ];
+diff --git a/pkgs/servers/trezord/default.nix b/pkgs/servers/trezord/default.nix
+index 9869da95a048..86fe1d7b008c 100644
+--- a/pkgs/servers/trezord/default.nix
++++ b/pkgs/servers/trezord/default.nix
+@@ -2,7 +2,7 @@
  
-   CXX = "${stdenv.cc.targetPrefix}c++";
-   CXXCPP = "${stdenv.cc.targetPrefix}c++ -E";
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index dda97d34d869..4af8ff75e210 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -81,7 +81,11 @@ stdenv.mkDerivation rec {
-     ++ stdenv.lib.optional gssSupport "--with-gssapi=${kerberos.dev}"
-        # For the 'urandom', maybe it should be a cross-system option
-     ++ stdenv.lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
--       "--with-random=/dev/urandom";
-+       "--with-random=/dev/urandom"
-+    ++ stdenv.lib.optionals stdenv.hostPlatform.isWindows [
-+      "--disable-shared"
-+      "--enable-static"
-+    ];
+ buildGoPackage rec {
+   name = "trezord-go-${version}";
+-  version = "2.0.19";
++  version = "2.0.24";
  
-   CXX = "${stdenv.cc.targetPrefix}c++";
-   CXXCPP = "${stdenv.cc.targetPrefix}c++ -E";
+   # Fixes Cgo related build failures (see https://github.com/NixOS/nixpkgs/issues/25959 )
+   hardeningDisable = [ "fortify" ];
+@@ -13,7 +13,7 @@ buildGoPackage rec {
+     owner  = "trezor";
+     repo   = "trezord-go";
+     rev    = "v${version}";
+-    sha256 = "19am5zs2mx36w2f8b5001i1sg6v72y1nq5cagnw6rza8qxyw83qs";
++    sha256 = "1fl2d57qqrrwl995w4b2d57rvl2cxxy6afjmcp648hhb3dnmp7c3";
+   };
+ 
+   meta = with stdenv.lib; {
