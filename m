@@ -1,60 +1,33 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@univ-paris-diderot.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] treewide: preserve hashes
-Date: Fri, 19 Oct 2018 14:30:00 +0000
-Message-ID: <48712.patch.a5de0ca96328@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] coq: add ocamlPackages in passthru
+Date: Fri, 19 Oct 2018 14:30:01 +0000
+Message-ID: <48712.patch.fa1247675544@nixpkgs.nixlore.dev>
 In-Reply-To: <48712@nixpkgs.nixlore.dev>
 References: <48712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48712/commits/a5de0ca963288ea3b227f28c9b4522f342e9faeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48712/commits/fa1247675544430e97aa0499ad5073b98cb31817
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-avoid mass rebuild from the last commits
+We might need OCaml packages that are not the one Coq is depending on
+but they still need to come from the same package set (same OCaml version).
 ---
- pkgs/development/libraries/boost/generic.nix | 2 ++
- pkgs/tools/compression/brotli/default.nix    | 2 ++
- pkgs/tools/text/html-tidy/default.nix        | 2 ++
- 3 files changed, 6 insertions(+)
+ pkgs/applications/science/logic/coq/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-index 35703c282af0..bb8dff83d321 100644
---- a/pkgs/development/libraries/boost/generic.nix
-+++ b/pkgs/development/libraries/boost/generic.nix
-@@ -101,6 +101,8 @@ stdenv.mkDerivation {
+diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+index 23f1ff85edf0..040d722f9410 100644
+--- a/pkgs/applications/science/logic/coq/default.nix
++++ b/pkgs/applications/science/logic/coq/default.nix
+@@ -37,6 +37,8 @@ self = stdenv.mkDerivation {
  
-   inherit src;
- 
-+  patchFlags = "";
-+
-   patches = patches
-     ++ optional stdenv.isDarwin ./darwin-no-system-python.patch;
- 
-diff --git a/pkgs/tools/compression/brotli/default.nix b/pkgs/tools/compression/brotli/default.nix
-index 3b4d5519028b..7047eeeefa61 100644
---- a/pkgs/tools/compression/brotli/default.nix
-+++ b/pkgs/tools/compression/brotli/default.nix
-@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ];
- 
-+  cmakeFlags = [];
-+
-   outputs = [ "out" "dev" "lib" ];
- 
-   doCheck = true;
-diff --git a/pkgs/tools/text/html-tidy/default.nix b/pkgs/tools/text/html-tidy/default.nix
-index fcdba6cbba48..1974c0aa4f36 100644
---- a/pkgs/tools/text/html-tidy/default.nix
-+++ b/pkgs/tools/text/html-tidy/default.nix
-@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake libxslt/*manpage*/ ];
- 
-+  cmakeFlags = [];
-+
-   # ATM bin/tidy is statically linked, as upstream provides no other option yet.
-   # https://github.com/htacg/tidy-html5/issues/326#issuecomment-160322107
- 
+   passthru = {
+     inherit coq-version;
++    inherit ocamlPackages;
++    # For compatibility
+     inherit (ocamlPackages) ocaml camlp5 findlib num;
+     emacsBufferSetup = pkgs: ''
+       ; Propagate coq paths to children
