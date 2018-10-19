@@ -1,30 +1,32 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] zlib: skip configure in windows
-Date: Fri, 19 Oct 2018 14:30:08 +0000
-Message-ID: <48712.patch.845a364564b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] c-ares: disable shared, enable static
+Date: Fri, 19 Oct 2018 14:30:09 +0000
+Message-ID: <48712.patch.b7e17a2efd26@nixpkgs.nixlore.dev>
 In-Reply-To: <48712@nixpkgs.nixlore.dev>
 References: <48712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48712/commits/845a364564b2829b3813d5887b85cf98049f4f72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48712/commits/b7e17a2efd26f653b8b2a1097d86931d15407689
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-configure spits out an error when running on windows
+only static will build for me
 ---
- pkgs/development/libraries/zlib/default.nix | 2 ++
+ pkgs/development/libraries/c-ares/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
-index d348f877f722..fe1c275aeda5 100644
---- a/pkgs/development/libraries/zlib/default.nix
-+++ b/pkgs/development/libraries/zlib/default.nix
-@@ -82,4 +82,6 @@ stdenv.mkDerivation (rec {
-   preConfigure = ''
-     export CHOST=${stdenv.hostPlatform.config}
-   '';
-+} // stdenv.lib.optionalAttrs (stdenv.hostPlatform.libc == "msvcrt") {
-+  configurePhase = ":";
- })
+diff --git a/pkgs/development/libraries/c-ares/default.nix b/pkgs/development/libraries/c-ares/default.nix
+index 1835356e627d..099d02c82639 100644
+--- a/pkgs/development/libraries/c-ares/default.nix
++++ b/pkgs/development/libraries/c-ares/default.nix
+@@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
+     sha256 = "0vnwmbvymw677k780kpb6sb8i3szdp89rzy8mz1fwg1657yw3ls5";
+   };
+ 
++  configureFlags = if stdenv.hostPlatform.isWindows then [ "--disable-shared" "--enable-static" ] else null;
++
+   # ares_android.h header is missing
+   # see issue https://github.com/c-ares/c-ares/issues/216
+   postPatch = if stdenv.hostPlatform.isAndroid then ''
