@@ -1,22 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pantheon: init at 5.0
-Date: Fri, 19 Oct 2018 13:20:35 +0000
-Message-ID: <48637.c431360696@nixpkgs.nixlore.dev>
-In-Reply-To: <48637@nixpkgs.nixlore.dev>
-References: <48637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtensorflow: add pkgconfig file
+Date: Fri, 19 Oct 2018 13:22:02 +0000
+Message-ID: <48704.r166519754@nixpkgs.nixlore.dev>
+In-Reply-To: <48704@nixpkgs.nixlore.dev>
+References: <48704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#issuecomment-431360696
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48704#pullrequestreview-166519754
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48637&attempt_id=bac17650-5b47-4261-87c4-6c4825b3d81d)
+Approved.
 
-Attempted: faba-icon-theme
-
-Partial log (click to expand)
-```
-/nix/store/h8w7fpbhvcs8wvpc32rqzcnyikj561lz-faba-icon-theme-4.3
-```
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
