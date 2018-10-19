@@ -1,56 +1,47 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] make-derivation: set CMAKE_SYSTEM_* when cross compiling
-Date: Fri, 19 Oct 2018 14:29:54 +0000
-Message-ID: <48712.patch.b3041b44552f@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] boost: remove broken patch
+Date: Fri, 19 Oct 2018 14:29:55 +0000
+Message-ID: <48712.patch.0397453f1a81@nixpkgs.nixlore.dev>
 In-Reply-To: <48712@nixpkgs.nixlore.dev>
 References: <48712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48712/commits/b3041b44552f50109760e7fa41a16636e4b4d5c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48712/commits/0397453f1a8145d68e9627ad7f2e39d57732c651
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uses uname data to find what to set these variables:
-
-- CMAKE_SYSTEM_NAME
-- CMAKE_SYSTEM_PROCESSOR
-- CMAKE_SYSTEM_VERSION
-- CMAKE_HOST_SYSTEM_NAME
-- CMAKE_HOST_SYSTEM_PROCESSOR
-- CMAKE_HOST_SYSTEM_VERSION
+the boost url is broken - remove for now
 ---
- pkgs/stdenv/generic/make-derivation.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/development/libraries/boost/generic.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 2db40fc43e36..e06faed30a1e 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -41,6 +41,7 @@ rec {
+diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+index 1ab0718e7960..609e240e0c29 100644
+--- a/pkgs/development/libraries/boost/generic.nix
++++ b/pkgs/development/libraries/boost/generic.nix
+@@ -101,21 +101,15 @@ stdenv.mkDerivation {
  
-     # Configure Phase
-     , configureFlags ? []
-+    , cmakeFlags ? []
-     , # Target is not included by default because most programs don't care.
-       # Including it then would cause needless mass rebuilds.
-       #
-@@ -225,6 +226,17 @@ rec {
-           inherit doCheck doInstallCheck;
+   inherit src;
  
-           inherit outputs;
-+        } // lib.optionalAttrs (stdenv.hostPlatform != stdenv.buildPlatform) {
-+          cmakeFlags =
-+            (/**/ if lib.isString cmakeFlags then [cmakeFlags]
-+             else if cmakeFlags == null      then []
-+             else                                     cmakeFlags)
-+          ++ lib.optional (stdenv.hostPlatform.uname.system != null) "-DCMAKE_SYSTEM_NAME=${stdenv.hostPlatform.uname.system}"
-+          ++ lib.optional (stdenv.hostPlatform.uname.processor != null) "-DCMAKE_SYSTEM_PROCESSOR=${stdenv.hostPlatform.uname.processor}"
-+          ++ lib.optional (stdenv.hostPlatform.uname.release != null) "-DCMAKE_SYSTEM_VERSION=${stdenv.hostPlatform.release}"
-+          ++ lib.optional (stdenv.buildPlatform.uname.system != null) "-DCMAKE_HOST_SYSTEM_NAME=${stdenv.buildPlatform.uname.system}"
-+          ++ lib.optional (stdenv.buildPlatform.uname.processor != null) "-DCMAKE_HOST_SYSTEM_PROCESSOR=${stdenv.buildPlatform.uname.processor}"
-+          ++ lib.optional (stdenv.buildPlatform.uname.release != null) "-DCMAKE_HOST_SYSTEM_VERSION=${stdenv.buildPlatform.uname.release}";
-         } // lib.optionalAttrs (attrs.enableParallelBuilding or false) {
-           enableParallelChecking = attrs.enableParallelChecking or true;
-         } // lib.optionalAttrs (hardeningDisable != [] || hardeningEnable != []) {
+-  patchFlags = optionalString (stdenv.hostPlatform.libc == "msvcrt") "-p0";
+   patches = patches
+-    ++ optional stdenv.isDarwin ./darwin-no-system-python.patch
+-    ++ optional (stdenv.hostPlatform.libc == "msvcrt") (fetchurl {
+-      url = "https://svn.boost.org/trac/boost/raw-attachment/tickaet/7262/"
+-          + "boost-mingw.patch";
+-      sha256 = "0s32kwll66k50w6r5np1y5g907b7lcpsjhfgr7rsw7q5syhzddyj";
+-    });
++    ++ optional stdenv.isDarwin ./darwin-no-system-python.patch;
+ 
+   meta = {
+     homepage = http://boost.org/;
+     description = "Collection of C++ libraries";
+     license = stdenv.lib.licenses.boost;
+ 
+-    platforms = (if versionOlder version "1.59" then remove "aarch64-linux" else id) platforms.unix;
++    platforms = (if versionOlder version "1.59" then remove "aarch64-linux" else id) platforms.all;
+     maintainers = with maintainers; [ peti wkennington ];
+   };
+ 
