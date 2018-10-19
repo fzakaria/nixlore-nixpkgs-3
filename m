@@ -1,24 +1,34 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coq: add ocamlPackages in passthru
-Date: Fri, 19 Oct 2018 08:30:20 +0000
-Message-ID: <48617.rc226569876@nixpkgs.nixlore.dev>
-In-Reply-To: <48617.rc226371824@nixpkgs.nixlore.dev>
-References: <48617@nixpkgs.nixlore.dev> <48617.rc226371824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.cabal-helper: Jailbreak restrictive bounds.
+Date: Fri, 19 Oct 2018 08:30:40 +0000
+Message-ID: <48697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48617#discussion_r226569876
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48697
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-> @@ -37,6 +37,8 @@ self = stdenv.mkDerivation {
->  
->    passthru = {
->      inherit coq-version;
-> +    inherit ocamlPackages;
-> +    # For compatibility
->      inherit (ocamlPackages) ocaml camlp5 findlib num;
+###### Motivation for this change
 
-Good point. Done.
+Fixes #45515
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48697
+base-commit: f90009cbd7cb8f75e0d9d56dc12eea14b4b175a1
