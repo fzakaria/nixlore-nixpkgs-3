@@ -1,42 +1,19 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.lib.buildFromSdist: Allow overrideCabal [Fixes #45018]
-Date: Fri, 19 Oct 2018 08:52:04 +0000
-Message-ID: <48699.patch.bc5670102026@nixpkgs.nixlore.dev>
-In-Reply-To: <48699@nixpkgs.nixlore.dev>
-References: <48699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add port type
+Date: Fri, 19 Oct 2018 08:59:26 +0000
+Message-ID: <48687.r166434444@nixpkgs.nixlore.dev>
+In-Reply-To: <48687@nixpkgs.nixlore.dev>
+References: <48687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48699/commits/bc56701020265f86ae2007f4aab2eff8e8e34896
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48687#pullrequestreview-166434444
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/lib.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
-index 6155e158e9de..f4ebe549c502 100644
---- a/pkgs/development/haskell-modules/lib.nix
-+++ b/pkgs/development/haskell-modules/lib.nix
-@@ -245,12 +245,13 @@ rec {
-      on hackage. This can be used as a test for the source distribution,
-      assuming the build fails when packaging mistakes are in the cabal file.
-    */
--  buildFromSdist = pkg: lib.overrideDerivation pkg (drv: {
--    unpackPhase = let src = sdistTarball pkg; tarname = "${pkg.pname}-${pkg.version}"; in ''
--      echo "Source tarball is at ${src}/${tarname}.tar.gz"
--      tar xf ${src}/${tarname}.tar.gz
--      cd ${pkg.pname}-*
--    '';
-+  buildFromSdist = pkg: overrideCabal pkg (drv: {
-+    src = "${sdistTarball pkg}/${pkg.pname}-${pkg.version}.tar.gz";
-+
-+    # Revising and jailbreaking the cabal file has been handled in sdistTarball
-+    revision = null;
-+    editedCabalFile = null;
-+    jailbreak = false;
-   });
- 
-   /* Build the package in a strict way to uncover potential problems.
+I like that change and can imagine several places where this can be fairly useful.
+
+But it would be great to have this properly documented as well, in `nixos/doc/manual/development/option-types.xml` you can add `types.port`. :)
