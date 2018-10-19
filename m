@@ -1,15 +1,31 @@
-From: "Hinidu" <Hinidu@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Unity3D: 5.6.1 -> 2017.4.10
-Date: Fri, 19 Oct 2018 20:11:12 +0000
-Message-ID: <48643.c431484959@nixpkgs.nixlore.dev>
-In-Reply-To: <48643@nixpkgs.nixlore.dev>
-References: <48643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-cbindgen: 0.6.2 -> 0.6.3
+Date: Fri, 19 Oct 2018 20:13:50 +0000
+Message-ID: <48723.c431485674@nixpkgs.nixlore.dev>
+In-Reply-To: <48723@nixpkgs.nixlore.dev>
+References: <48723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48643#issuecomment-431484959
-X-GitHub-Login: Hinidu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48723#issuecomment-431485674
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dywedir I think I found a better way to use `patchelf` here.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48723&attempt_id=beaa0202-6039-467b-b496-554034203512)
+
+Attempted: rust-cbindgen
+
+Partial log (click to expand)
+```
+
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/xc33793xkr2wmzccrv8yk35r217qwnqm-rust-cbindgen-0.6.3
+shrinking /nix/store/xc33793xkr2wmzccrv8yk35r217qwnqm-rust-cbindgen-0.6.3/bin/cbindgen
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/xc33793xkr2wmzccrv8yk35r217qwnqm-rust-cbindgen-0.6.3/bin
+patching script interpreter paths in /nix/store/xc33793xkr2wmzccrv8yk35r217qwnqm-rust-cbindgen-0.6.3
+checking for references to /build in /nix/store/xc33793xkr2wmzccrv8yk35r217qwnqm-rust-cbindgen-0.6.3...
+/nix/store/xc33793xkr2wmzccrv8yk35r217qwnqm-rust-cbindgen-0.6.3
+```
