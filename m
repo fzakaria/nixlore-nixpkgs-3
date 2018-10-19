@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wasm: add as temporary alias to proglodyte-wasm
-Date: Fri, 19 Oct 2018 10:03:49 +0000
-Message-ID: <48444.rc226595548@nixpkgs.nixlore.dev>
+Date: Fri, 19 Oct 2018 10:04:14 +0000
+Message-ID: <48444.rc226595647@nixpkgs.nixlore.dev>
 In-Reply-To: <48444.rc226566929@nixpkgs.nixlore.dev>
 References: <48444@nixpkgs.nixlore.dev> <48444.rc226566929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48444#discussion_r226595548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48444#discussion_r226595647
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "‘wasm’ package has been renamed ‘proglodyte-wasm’, and will be dropped in the next release"
 > +    proglodyte-wasm;
 
-mhm. Maybe this is only the case for `nixos/modules/rename.nix`
+@ryantm  do you have insights here?
