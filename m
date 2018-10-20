@@ -1,88 +1,91 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] pythonPackages.mwlib-rl: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:46 +0000
-Message-ID: <48739.patch.5e3aec5963fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] pythonPackages.ndg-httpsclient: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:47 +0000
+Message-ID: <48739.patch.d7da2d4e2b47@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/5e3aec5963fb27d316f63a49598d85666cf5bd81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/d7da2d4e2b47f0e5aed17b86566bd292e66b90d5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Downgraded to 0.14.6 -> 0.14.5 (so we can use Pypi)
 ---
- .../python-modules/mwlib-rl/default.nix       | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 +---------------
- 2 files changed, 28 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/mwlib-rl/default.nix
+ .../ndg-httpsclient/default.nix               | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 24 +--------------
+ 2 files changed, 31 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/ndg-httpsclient/default.nix
 
-diff --git a/pkgs/development/python-modules/mwlib-rl/default.nix b/pkgs/development/python-modules/mwlib-rl/default.nix
+diff --git a/pkgs/development/python-modules/ndg-httpsclient/default.nix b/pkgs/development/python-modules/ndg-httpsclient/default.nix
 new file mode 100644
-index 000000000000..21820d95c7fa
+index 000000000000..780f2c330860
 --- /dev/null
-+++ b/pkgs/development/python-modules/mwlib-rl/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/ndg-httpsclient/default.nix
+@@ -0,0 +1,30 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
-+, mwlib
-+, mwlib-ext
-+, pygments
++, fetchFromGitHub
++, pyopenssl
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.14.5";
-+  pname = "mwlib.rl";
++  version = "0.4.2";
++  pname = "ndg-httpsclient";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    extension = "zip";
-+    sha256 = "dddf9603ea0ca5aa87890217709eb5a5b16baeca547db3daad43c3ace73b6bc1";
++  propagatedBuildInputs = [ pyopenssl ];
++
++  src = fetchFromGitHub {
++    owner = "cedadev";
++    repo = "ndg_httpsclient";
++    rev = version;
++    sha256 = "1kk4knv029j0cicfiv23c1rayc1n3f1j3rhl0527gxiv0qv4jw8h";
 +  };
 +
-+  buildInputs = [ mwlib mwlib-ext pygments ];
++  # uses networking
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Generate pdfs from mediawiki markup";
-+    homepage = "http://pediapress.com/code/";
-+    license = licenses.bsd3;
++    homepage = https://github.com/cedadev/ndg_httpsclient/;
++    description = "Provide enhanced HTTPS support for httplib and urllib2 using PyOpenSSL";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6295aa27b32b..b10b1161a5f7 100644
+index b10b1161a5f7..9fdd828f47f5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1980,28 +1980,7 @@ in {
+@@ -1988,29 +1988,7 @@ in {
  
-   mwlib-ext = callPackage ../development/python-modules/mwlib-ext { };
+   logfury = callPackage ../development/python-modules/logfury { };
  
--  mwlib-rl = buildPythonPackage rec {
--    version = "0.14.6";
--    name = "mwlib.rl-${version}";
+-  ndg-httpsclient = buildPythonPackage rec {
+-    version = "0.4.2";
+-    name = "ndg-httpsclient-${version}";
 -
--    src = pkgs.fetchurl {
--      url = "http://pypi.pediapress.com/packages/mirror/${name}.zip";
--      sha256 = "7f596fd60eb24d8d3da3ab4880f095294028880eafb653810a7bdaabdb031238";
+-    propagatedBuildInputs = with self; [ pyopenssl ];
+-
+-    src = pkgs.fetchFromGitHub {
+-      owner = "cedadev";
+-      repo = "ndg_httpsclient";
+-      rev = version;
+-      sha256 = "1kk4knv029j0cicfiv23c1rayc1n3f1j3rhl0527gxiv0qv4jw8h";
 -    };
 -
--    buildInputs = with self;
--      [
--        mwlib
--        mwlib-ext
--        pygments
--      ];
+-    # uses networking
+-    doCheck = false;
 -
 -    meta = {
--      description = "Generate pdfs from mediawiki markup";
--      homepage = "http://pediapress.com/code/";
--      license = licenses.bsd3;
+-      homepage = https://github.com/cedadev/ndg_httpsclient/;
+-      description = "Provide enhanced HTTPS support for httplib and urllib2 using PyOpenSSL";
+-      license = licenses.bsd2;
+-      maintainers = with maintainers; [ ];
 -    };
 -  };
-+  mwlib-rl = callPackage ../development/python-modules/mwlib-rl { };
++  ndg-httpsclient = callPackage ../development/python-modules/ndg-httpsclient { };
  
-   natsort = callPackage ../development/python-modules/natsort { };
+   netcdf4 = callPackage ../development/python-modules/netcdf4 { };
  
