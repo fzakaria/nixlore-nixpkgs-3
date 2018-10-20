@@ -1,15 +1,27 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sierra-gtk-theme: 2018-10-01 -> 2018-10-12
-Date: Sat, 20 Oct 2018 20:34:02 +0000
-Message-ID: <48746.merged.1540067642@nixpkgs.nixlore.dev>
-In-Reply-To: <48746@nixpkgs.nixlore.dev>
-References: <48746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/eternal-terminal: init new module.
+Date: Sat, 20 Oct 2018 20:34:20 +0000
+Message-ID: <48728.rc226839421@nixpkgs.nixlore.dev>
+In-Reply-To: <48728.rc226837691@nixpkgs.nixlore.dev>
+References: <48728@nixpkgs.nixlore.dev> <48728.rc226837691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48746
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48728#discussion_r226839421
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 183310a75bf9828d0af42094a5f525b0cd3d8ff7.
+> diff --git a/nixos/modules/services/networking/eternal-terminal.nix b/nixos/modules/services/networking/eternal-terminal.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +        type = types.int;
+> +        description = ''
+> +          The verbosity level (0-9).
+> +        '';
+> +      };
+> +
+> +      silence = mkOption {
+> +        default = 0;
+
+Yep.
