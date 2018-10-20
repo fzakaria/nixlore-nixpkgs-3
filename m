@@ -1,102 +1,103 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] pythonPackages.lightning: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:36 +0000
-Message-ID: <48739.patch.af46dbb32e6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] pythonPackages.jupyter: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:37 +0000
+Message-ID: <48739.patch.6102dd1991e0@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/af46dbb32e6be1aecb2e04b9fffe6d426b9bfa96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/6102dd1991e0cd5d3fa0e04ac6934bb90c0ea438
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lightning/default.nix      | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 26 +---------------
- 2 files changed, 31 insertions(+), 25 deletions(-)
- create mode 100644 pkgs/development/python-modules/lightning/default.nix
+ .../python-modules/jupyter/default.nix        | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 28 +--------------
+ 2 files changed, 35 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/development/python-modules/jupyter/default.nix
 
-diff --git a/pkgs/development/python-modules/lightning/default.nix b/pkgs/development/python-modules/lightning/default.nix
+diff --git a/pkgs/development/python-modules/jupyter/default.nix b/pkgs/development/python-modules/jupyter/default.nix
 new file mode 100644
-index 000000000000..d0e1a10ae008
+index 000000000000..14f836725536
 --- /dev/null
-+++ b/pkgs/development/python-modules/lightning/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/jupyter/default.nix
+@@ -0,0 +1,34 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pytest
-+, jinja2
-+, matplotlib
-+, numpy
-+, requests
-+, six
++, notebook
++, qtconsole
++, jupyter_console
++, nbconvert
++, ipykernel
++, ipywidgets
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.2.1";
-+  pname = "lightning-python";
++  version = "1.0.0";
++  pname = "jupyter";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "3987d7d4a634bdb6db9bcf212cf4d2f72bab5bc039f4f6cbc02c9d01c4ade792";
++    sha256 = "d9dc4b3318f310e34c82951ea5d6683f67bed7def4b259fafbfe4f1beb1d8e5f";
 +  };
 +
-+  buildInputs = [ pytest ];
-+  propagatedBuildInputs = [ jinja2 matplotlib numpy requests six ];
++  propagatedBuildInputs = [ notebook qtconsole jupyter_console nbconvert ipykernel ipywidgets ];
++
++  # Meta-package, no tests
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "A Python client library for the Lightning data visualization server";
-+    homepage = http://lightning-viz.org;
-+    license = licenses.mit;
++    description = "Installs all the Jupyter components in one go";
++    homepage = "http://jupyter.org/";
++    license = licenses.bsd3;
++    platforms = platforms.all;
++    priority = 100; # This is a metapackage which is unimportant
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 554b110173a3..27a3988497fc 100644
+index 27a3988497fc..a781a3558fb3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1942,33 +1942,8 @@ in {
+@@ -1944,37 +1944,11 @@ in {
  
-   libsoundtouch = callPackage ../development/python-modules/libsoundtouch { };
- 
--  lightning = buildPythonPackage rec {
--    version = "1.2.1";
--    name = "lightning-python-${version}";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/l/lightning-python/${name}.tar.gz";
--      sha256 = "3987d7d4a634bdb6db9bcf212cf4d2f72bab5bc039f4f6cbc02c9d01c4ade792";
--    };
    libthumbor = callPackage ../development/python-modules/libthumbor { };
  
--    buildInputs = with self; [ pytest ];
+-  jupyter = buildPythonPackage rec {
+-    version = "1.0.0";
+-    name = "jupyter-${version}";
 -
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/j/jupyter/${name}.tar.gz";
+-      sha256 = "d9dc4b3318f310e34c82951ea5d6683f67bed7def4b259fafbfe4f1beb1d8e5f";
+-    };
+   lightblue = callPackage ../development/python-modules/lightblue { };
+ 
 -    propagatedBuildInputs = with self; [
--      jinja2
--      matplotlib
--      numpy
--      requests
--      six
+-      notebook
+-      qtconsole
+-      jupyter_console
+-      nbconvert
+-      ipykernel
+-      ipywidgets
 -    ];
+   lightning = callPackage ../development/python-modules/lightning { };
+ 
+-    # Meta-package, no tests
+-    doCheck = false;
 -
 -    meta = {
--      description = "A Python client library for the Lightning data visualization server";
--      homepage = http://lightning-viz.org;
--      license = licenses.mit;
+-      description = "Installs all the Jupyter components in one go";
+-      homepage = "http://jupyter.org/";
+-      license = licenses.bsd3;
+-      platforms = platforms.all;
+-      priority = 100; # This is a metapackage which is unimportant
 -    };
 -  };
--
-   jupyter = buildPythonPackage rec {
-     version = "1.0.0";
-     name = "jupyter-${version}";
-@@ -1987,6 +1962,7 @@ in {
-       ipykernel
-       ipywidgets
-     ];
-+  lightning = callPackage ../development/python-modules/lightning { };
++  jupyter = callPackage ../development/python-modules/jupyter { };
  
-     # Meta-package, no tests
-     doCheck = false;
+   jupyter_console = callPackage ../development/python-modules/jupyter_console { };
+ 
