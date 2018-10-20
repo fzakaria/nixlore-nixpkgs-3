@@ -1,27 +1,31 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minishift: init at 1.25.0
-Date: Sat, 20 Oct 2018 19:53:27 +0000
-Message-ID: <48736.rc226838073@nixpkgs.nixlore.dev>
-In-Reply-To: <48736.patch.c6b09766aa0f@nixpkgs.nixlore.dev>
-References: <48736@nixpkgs.nixlore.dev> <48736.patch.c6b09766aa0f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stern: 1.8.0 -> 1.10.0
+Date: Sat, 20 Oct 2018 20:02:22 +0000
+Message-ID: <48759.c431613724@nixpkgs.nixlore.dev>
+In-Reply-To: <48759@nixpkgs.nixlore.dev>
+References: <48759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48736#discussion_r226838073
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48759#issuecomment-431613724
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/minishift/default.nix b/pkgs/applications/networking/cluster/minishift/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +  buildInputs = [ glib gtk3 libappindicator-gtk3 gpgme ostree libselinux btrfs-progs lvm2 ];
-> +
-> +  goPackagePath = "github.com/minishift/minishift";
-> +  subPackages = [ "cmd/minishift" ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace vendor/github.com/containers/image/storage/storage_image.go \
-> +      --replace 'nil, diff' 'diff'
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48759&attempt_id=0f8ed635-fb09-46dc-b517-74a133fa7dbc)
 
-Is this upstram bug?
+Attempted: stern
+
+Partial log (click to expand)
+```
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/30xxyp2nm5idpmmq0rwh3p64452r37r3-stern-1.10.0-bin
+shrinking /nix/store/30xxyp2nm5idpmmq0rwh3p64452r37r3-stern-1.10.0-bin/bin/stern
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/30xxyp2nm5idpmmq0rwh3p64452r37r3-stern-1.10.0-bin/bin
+patching script interpreter paths in /nix/store/30xxyp2nm5idpmmq0rwh3p64452r37r3-stern-1.10.0-bin
+checking for references to /build in /nix/store/30xxyp2nm5idpmmq0rwh3p64452r37r3-stern-1.10.0-bin...
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+/nix/store/30xxyp2nm5idpmmq0rwh3p64452r37r3-stern-1.10.0-bin
+```
