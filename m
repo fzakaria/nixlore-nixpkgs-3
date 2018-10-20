@@ -1,74 +1,72 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] pythonPackages.multi_key_dict: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:42:16 +0000
-Message-ID: <48739.patch.1543d06a675f@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] pythonPackages.random2: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:42:17 +0000
+Message-ID: <48739.patch.c38f4d64079b@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/1543d06a675f5608aaf4e16b6454455b5d73660f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/c38f4d64079b3ec4b431a6752299316ef0c82adb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/multi_key_dict/default.nix | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 16 +-------------
- 2 files changed, 22 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/multi_key_dict/default.nix
+ .../python-modules/random2/default.nix        | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 11 +--------
+ 2 files changed, 25 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/development/python-modules/random2/default.nix
 
-diff --git a/pkgs/development/python-modules/multi_key_dict/default.nix b/pkgs/development/python-modules/multi_key_dict/default.nix
+diff --git a/pkgs/development/python-modules/random2/default.nix b/pkgs/development/python-modules/random2/default.nix
 new file mode 100644
-index 000000000000..a094b373f8f3
+index 000000000000..ecc049b34f46
 --- /dev/null
-+++ b/pkgs/development/python-modules/multi_key_dict/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/development/python-modules/random2/default.nix
+@@ -0,0 +1,24 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, isPyPy
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "multi_key_dict";
-+  version = "2.0.3";
++  pname = "random2";
++  version = "1.0.1";
++  doCheck = !isPyPy;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "17lkx4rf4waglwbhc31aak0f28c63zl3gx5k5i1iq2m3gb0xxsyy";
++    extension = "zip";
++    sha256 = "34ad30aac341039872401595df9ab2c9dc36d0b7c077db1cea9ade430ed1c007";
 +  };
 +
 +  meta = with stdenv.lib; {
-+    description = "multi_key_dict";
-+    homepage = "https://github.com/formiaczek/multi_key_dict";
-+    license = licenses.mit;
++    homepage = http://pypi.python.org/pypi/random2;
++    description = "Python 3 compatible Python 2 `random` Module";
++    license = licenses.psfl;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a0a34c114ad7..1cdd18d3777d 100644
+index 1cdd18d3777d..13134b7fc083 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2165,21 +2165,7 @@ in {
- 
-   py3status = callPackage ../development/python-modules/py3status {};
- 
--  multi_key_dict = buildPythonPackage rec {
--    name = "multi_key_dict-${version}";
--    version = "2.0.3";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/m/multi_key_dict/multi_key_dict-${version}.tar.gz";
--      sha256 = "17lkx4rf4waglwbhc31aak0f28c63zl3gx5k5i1iq2m3gb0xxsyy";
--    };
--
--    meta = with stdenv.lib; {
--      description = "multi_key_dict";
--      homepage = "https://github.com/formiaczek/multi_key_dict";
--    };
--  };
--
-+  multi_key_dict = callPackage ../development/python-modules/multi_key_dict { };
+@@ -2169,16 +2169,7 @@ in {
  
    pyrtlsdr = callPackage ../development/python-modules/pyrtlsdr { };
+ 
+-  random2 = self.buildPythonPackage rec {
+-    name = "random2-1.0.1";
+-
+-    doCheck = !isPyPy;
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/r/random2/${name}.zip";
+-      sha256 = "34ad30aac341039872401595df9ab2c9dc36d0b7c077db1cea9ade430ed1c007";
+-    };
+-  };
++  random2 = callPackage ../development/python-modules/random2 { };
+ 
+   scandir = callPackage ../development/python-modules/scandir { };
  
