@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snowman: 0.1.2 -> 0.1.3
-Date: Sat, 20 Oct 2018 02:17:21 +0000
-Message-ID: <48730.c431540937@nixpkgs.nixlore.dev>
-In-Reply-To: <48730@nixpkgs.nixlore.dev>
-References: <48730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/eternal-terminal: init new module.
+Date: Sat, 20 Oct 2018 02:20:01 +0000
+Message-ID: <48728.rc226813485@nixpkgs.nixlore.dev>
+In-Reply-To: <48728.patch.c0d90b57d68e@nixpkgs.nixlore.dev>
+References: <48728@nixpkgs.nixlore.dev> <48728.patch.c0d90b57d68e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48730#issuecomment-431540937
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48728#discussion_r226813485
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48730&attempt_id=5c51ffa7-1ff2-4ca4-b9d1-08750311cb10)
+> diff --git a/nixos/modules/services/networking/eternal-terminal.nix b/nixos/modules/services/networking/eternal-terminal.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +        '';
+> +      };
+> +
+> +      silence = mkOption {
+> +        default = 0;
+> +        type = types.int;
+> +        description = ''
+> +          Silence.
 
-Attempted: snowman
-
-Partial log (click to expand)
-```
-Install the project...
--- Install configuration: "Release"
--- Installing: /nix/store/5ichc0xqh7jc6kpz87wf4vqa02v1jxhd-snowman-0.1.3/bin/nocode
--- Installing: /nix/store/5ichc0xqh7jc6kpz87wf4vqa02v1jxhd-snowman-0.1.3/bin/snowman
-post-installation fixup
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5ichc0xqh7jc6kpz87wf4vqa02v1jxhd-snowman-0.1.3/bin
-patching script interpreter paths in /nix/store/5ichc0xqh7jc6kpz87wf4vqa02v1jxhd-snowman-0.1.3
-postPatchMkspecs
-/nix/store/5ichc0xqh7jc6kpz87wf4vqa02v1jxhd-snowman-0.1.3
-```
+It would be great if you could add a more descriptive sentence here. I mostly review nixos options when setting up a service (even before reading upstream docs), so some may actually benefit from the documentation here
