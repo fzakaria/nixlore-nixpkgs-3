@@ -1,87 +1,49 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] pythonPackages.lmdb: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:38 +0000
-Message-ID: <48739.patch.dd44ffbcbee8@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] pythonPackages.logilab_astng: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:39 +0000
+Message-ID: <48739.patch.0d22a594b284@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/dd44ffbcbee8dbc482ac28c6d0ec7b72da1b925a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/0d22a594b28427fc01fc294d62e7e3643093cc15
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lmdb/default.nix           | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +---------------
- 2 files changed, 27 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/lmdb/default.nix
+ pkgs/top-level/python-packages.nix | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lmdb/default.nix b/pkgs/development/python-modules/lmdb/default.nix
-new file mode 100644
-index 000000000000..d46b51e27d3f
---- /dev/null
-+++ b/pkgs/development/python-modules/lmdb/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, isPy3k
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "lmdb";
-+  version = "0.92";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "01nw6r08jkipx6v92kw49z34wmwikrpvc5j9xawdiyg1n2526wrx";
-+  };
-+
-+  # Some sort of mysterious failure with lmdb.tool
-+  doCheck = !isPy3k;
-+
-+  meta = with stdenv.lib; {
-+    description = "Universal Python binding for the LMDB 'Lightning' Database";
-+    homepage = "https://github.com/dw/py-lmdb";
-+    license = licenses.openldap;
-+    maintainers = with maintainers; [ copumpkin ];
-+  };
-+
-+}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a781a3558fb3..95fdad4faec2 100644
+index 95fdad4faec2..df22958c8043 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1958,29 +1958,9 @@ in {
+@@ -1958,18 +1958,8 @@ in {
  
    PyLTI = callPackage ../development/python-modules/pylti { };
  
--  lmdb = buildPythonPackage rec {
--    pname = "lmdb";
--    version = "0.92";
--    name = "${pname}-${version}";
--
--    src = self.fetchPypi {
--      inherit pname version;
--      sha256 = "01nw6r08jkipx6v92kw49z34wmwikrpvc5j9xawdiyg1n2526wrx";
+-  logilab_astng = buildPythonPackage rec {
+-    name = "logilab-astng-0.24.3";
+   lmdb = callPackage ../development/python-modules/lmdb { };
+ 
+-    src = pkgs.fetchurl {
+-      url = "http://download.logilab.org/pub/astng/${name}.tar.gz";
+-      sha256 = "0np4wpxyha7013vkkrdy54dvnil67gzi871lg60z8lap0l5h67wn";
 -    };
 -
--    # Some sort of mysterious failure with lmdb.tool
--    doCheck = !isPy3k;
--
--    meta = {
--      description = "Universal Python binding for the LMDB 'Lightning' Database";
--      homepage = "https://github.com/dw/py-lmdb";
--      license = licenses.openldap;
--      maintainers = with maintainers; [ copumpkin ];
--    };
+-    propagatedBuildInputs = with self; [ logilab_common ];
 -  };
 -
-   logilab_astng = buildPythonPackage rec {
-     name = "logilab-astng-0.24.3";
-+  lmdb = callPackage ../development/python-modules/lmdb { };
+   lpod = buildPythonPackage rec {
+     version = "1.1.7";
+     name = "python-lpod-${version}";
+@@ -1977,6 +1967,7 @@ in {
+     disabled = isPy3k;
  
-     src = pkgs.fetchurl {
-       url = "http://download.logilab.org/pub/astng/${name}.tar.gz";
+     propagatedBuildInputs = with self; [ lxml docutils pillow ];
++  logilab_astng = callPackage ../development/python-modules/logilab_astng { };
+ 
+     src = pkgs.fetchFromGitHub {
+       owner = "lpod";
