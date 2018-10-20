@@ -1,45 +1,32 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] docker-machine-kvm2: use minikube version & source
-Date: Sat, 20 Oct 2018 19:46:21 +0000
-Message-ID: <48758.patch.672ff7eb0ed1@nixpkgs.nixlore.dev>
-In-Reply-To: <48758@nixpkgs.nixlore.dev>
-References: <48758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stern: 1.8.0 -> 1.10.0
+Date: Sat, 20 Oct 2018 19:47:11 +0000
+Message-ID: <48759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48758/commits/672ff7eb0ed13656a17d6a2ac54b9acfa7586b59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48759
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/docker-machine/kvm2.nix        | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/docker-machine/kvm2.nix b/pkgs/applications/networking/cluster/docker-machine/kvm2.nix
-index fd067936efdf..41465766489e 100644
---- a/pkgs/applications/networking/cluster/docker-machine/kvm2.nix
-+++ b/pkgs/applications/networking/cluster/docker-machine/kvm2.nix
-@@ -1,19 +1,14 @@
--{ stdenv, buildGoPackage, fetchFromGitHub, libvirt, pkgconfig }:
-+{ stdenv, buildGoPackage, fetchFromGitHub, libvirt, pkgconfig, minikube }:
- 
- buildGoPackage rec {
-   pname = "docker-machine-kvm2";
-   name = "${pname}-${version}";
--  version = "0.27.0";
-+  version = minikube.version;
- 
-   goPackagePath = "k8s.io/minikube";
-   subPackages = [ "cmd/drivers/kvm" ];
- 
--  src = fetchFromGitHub {
--    owner = "kubernetes";
--    repo = "minikube";
--    rev = "v${version}";
--    sha256 = "00gj8x5p0vxwy0y0g5nnddmq049h7zxvhb73lb4gii5mghr9mkws";
--  };
-+  src = minikube.src;
- 
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ libvirt ];
+New upstream version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48759
+base-commit: c39fa89db58c91ea36be715795e863fa3e527aa7
