@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] display-manager: systemd-udev-settle serves no purpose, boot 10% faster
-Date: Fri, 19 Oct 2018 07:22:46 +0000
-Message-ID: <25311.c431269678@nixpkgs.nixlore.dev>
-In-Reply-To: <25311@nixpkgs.nixlore.dev>
-References: <25311@nixpkgs.nixlore.dev>
+Subject: Re: Subsonic service requires manual db deletion
+Date: Sat, 20 Oct 2018 04:46:15 +0000
+Message-ID: <25503.c431548411@nixpkgs.nixlore.dev>
+In-Reply-To: <25503@nixpkgs.nixlore.dev>
+References: <25503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25311#issuecomment-431269678
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25503#issuecomment-431548411
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It also sometimes fail to restart on upgrade, so we might don't want to restart it when we upgrade at all.
+(triage) No answer about whether the OP still has the issue, no one able to reproduce, I suggest closing?
