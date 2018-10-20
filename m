@@ -1,88 +1,112 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] pythonPackages.le: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:02 +0000
-Message-ID: <48739.patch.a6e601869460@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] pythonPackages.lektor: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:03 +0000
+Message-ID: <48739.patch.7e8a4f67fefa@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/a6e601869460d282d588963ecf3e14cf71d4cf48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/7e8a4f67fefadd5598cc37d0d08dba1c1a336a99
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/le/default.nix | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +------------
- 2 files changed, 31 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/le/default.nix
+ .../python-modules/lektor/default.nix         | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 29 +-----------
+ 2 files changed, 47 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/development/python-modules/lektor/default.nix
 
-diff --git a/pkgs/development/python-modules/le/default.nix b/pkgs/development/python-modules/le/default.nix
+diff --git a/pkgs/development/python-modules/lektor/default.nix b/pkgs/development/python-modules/lektor/default.nix
 new file mode 100644
-index 000000000000..cb0a8bc63481
+index 000000000000..6eb84043d784
 --- /dev/null
-+++ b/pkgs/development/python-modules/le/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/lektor/default.nix
+@@ -0,0 +1,46 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchurl
-+, isPy3k
-+, simplejson
-+, psutil
++, fetchgit
++, click
++, watchdog
++, exifread
++, requests
++, mistune
++, inifile
++, Babel
++, jinja2
++, flask
++, pyopenssl
++, ndg-httpsclient
++, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "le";
-+  version = "1.4.29";
++  pname = "lektor";
++  version = "2.3";
 +
-+  src = fetchurl {
-+    url = "https://github.com/logentries/le/archive/v${version}.tar.gz";
-+    sha256 = "d29738937cb6e714b6ec2ae74b66b1983482ffd54b4faa40767af18509521d4c";
++  src = fetchgit {
++    url = "https://github.com/lektor/lektor";
++    rev = "refs/tags/${version}";
++    sha256 = "1n0ylh1sbpvi9li3g6a7j7m28njfibn10y6s2gayjxwm6fpphqxy";
 +  };
 +
-+  disabled = isPy3k;
++  buildInputs = [ pkgs.glibcLocales ];
++  propagatedBuildInputs = [
++    click watchdog exifread requests mistune inifile Babel jinja2
++    flask pyopenssl ndg-httpsclient
++  ];
 +
++  LC_ALL="en_US.UTF-8";
++
++  # No tests included in archive
 +  doCheck = false;
 +
-+  propagatedBuildInputs = [ simplejson psutil ];
-+
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/rapid7/le;
-+    description = "Logentries agent";
-+    license = licenses.mit;
++    description = "A static content management system";
++    homepage    = "https://www.getlektor.com/";
++    license     = licenses.bsd0;
++    maintainers = with maintainers; [ vozz ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2d416e74f348..0240dfe27cd4 100644
+index 0240dfe27cd4..2ce4f5cb9848 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5678,26 +5678,7 @@ in {
+@@ -5680,34 +5680,7 @@ in {
  
-   ldaptor = callPackage ../development/python-modules/ldaptor { };
+   le = callPackage ../development/python-modules/le { };
  
--  le = buildPythonPackage rec {
--    name = "le-${version}";
--    version = "1.4.29";
+-  lektor = buildPythonPackage rec {
+-    name = "lektor-${version}";
 -
--    src = pkgs.fetchurl {
--      url = "https://github.com/logentries/le/archive/v${version}.tar.gz";
--      sha256 = "d29738937cb6e714b6ec2ae74b66b1983482ffd54b4faa40767af18509521d4c";
+-    version = "2.3";
+-
+-    src = pkgs.fetchgit {
+-      url = "https://github.com/lektor/lektor";
+-      rev = "refs/tags/${version}";
+-      sha256 = "1n0ylh1sbpvi9li3g6a7j7m28njfibn10y6s2gayjxwm6fpphqxy";
 -    };
 -
--    disabled = isPy3k;
--
--    doCheck = false;
--
--    propagatedBuildInputs = with self; [ simplejson psutil ];
+-    LC_ALL="en_US.UTF-8";
 -
 -    meta = {
--      homepage = "https://github.com/logentries/le";
--      description = "Logentries agent";
+-      description = "A static content management system";
+-      homepage    = "https://www.getlektor.com/";
+-      license     = "BSD";
+-      maintainers = with maintainers; [ vozz ];
 -    };
+-
+-    # No tests included in archive
+-    doCheck = false;
+-
+-    propagatedBuildInputs = with self; [
+-      click watchdog exifread requests mistune inifile Babel jinja2
+-      flask pyopenssl ndg-httpsclient pkgs.glibcLocales
+-    ];
 -  };
-+  le = callPackage ../development/python-modules/le { };
++  lektor = callPackage ../development/python-modules/lektor { };
  
-   lektor = buildPythonPackage rec {
-     name = "lektor-${version}";
+   python-oauth2 = callPackage ../development/python-modules/python-oauth2 { };
+ 
