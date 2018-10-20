@@ -1,86 +1,88 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] pythonPackages.pudb: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:56 +0000
-Message-ID: <48739.patch.a4ff15029a66@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] pythonPackages.pycallgraph: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:57 +0000
+Message-ID: <48739.patch.04169f4c3cb2@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/a4ff15029a66d32a115776720d46871058e98582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/04169f4c3cb27c82997c451ee03704e2ec8a4771
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pudb/default.nix           | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +------------
- 2 files changed, 30 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/pudb/default.nix
+ .../python-modules/pycallgraph/default.nix    | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 23 +--------------
+ 2 files changed, 29 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pycallgraph/default.nix
 
-diff --git a/pkgs/development/python-modules/pudb/default.nix b/pkgs/development/python-modules/pudb/default.nix
+diff --git a/pkgs/development/python-modules/pycallgraph/default.nix b/pkgs/development/python-modules/pycallgraph/default.nix
 new file mode 100644
-index 000000000000..0c76974e5d99
+index 000000000000..9a6a3f4be2e9
 --- /dev/null
-+++ b/pkgs/development/python-modules/pudb/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/pycallgraph/default.nix
+@@ -0,0 +1,28 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pygments
-+, urwid
-+, isPy3k
++, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pudb";
-+  version = "2016.2";
++  pname = "pycallgraph";
++  version = "1.0.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0njhi49d9fxbwh5p8yjx8m3jlfyzfm00b5aff6bz473pn7vxfn79";
++    sha256 = "0w8yr43scnckqcv5nbyd2dq4kpv74ai856lsdsf8iniik07jn9mi";
 +  };
 +
-+  propagatedBuildInputs = [ pygments urwid ];
++  buildInputs = [ pytest ];
 +
-+  # Tests fail on python 3 due to writes to the read-only home directory
-+  doCheck = !isPy3k;
++  # Tests do not work due to this bug: https://github.com/gak/pycallgraph/issues/118
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "A full-screen, console-based Python debugger";
-+    license = licenses.mit;
-+    platforms = platforms.all;
++    homepage = http://pycallgraph.slowchop.com;
++    description = "Call graph visualizations for Python applications";
++    maintainers = with maintainers; [ auntie ];
++    license = licenses.gpl2;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 97fb2d32fc78..47d68ba13e8c 100644
+index 47d68ba13e8c..e2ff8f0df377 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2056,25 +2056,7 @@ in {
+@@ -2062,28 +2062,7 @@ in {
  
-   prov = callPackage ../development/python-modules/prov { };
+   pybtex-docutils = callPackage ../development/python-modules/pybtex-docutils {};
  
--  pudb = buildPythonPackage rec {
--    name = "pudb-2016.2";
+-  pycallgraph = buildPythonPackage rec {
+-    name = "pycallgraph-${version}";
+-    version = "1.0.1";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pudb/${name}.tar.gz";
--      sha256 = "0njhi49d9fxbwh5p8yjx8m3jlfyzfm00b5aff6bz473pn7vxfn79";
+-      url = mirror://pypi/p/pycallgraph/pycallgraph-1.0.1.tar.gz;
+-      sha256 = "0w8yr43scnckqcv5nbyd2dq4kpv74ai856lsdsf8iniik07jn9mi";
 -    };
 -
--    propagatedBuildInputs = with self; [ pygments urwid ];
+-    buildInputs = with self; [ pytest ];
 -
--    # Tests fail on python 3 due to writes to the read-only home directory
--    doCheck = !isPy3k;
+-    # Tests do not work due to this bug: https://github.com/gak/pycallgraph/issues/118
+-    doCheck = false;
 -
 -    meta = {
--      description = "A full-screen, console-based Python debugger";
--      license = licenses.mit;
+-      homepage = http://pycallgraph.slowchop.com;
+-      description = "Call graph visualizations for Python applications";
+-      maintainers = with maintainers; [ auntie ];
+-      license = licenses.gpl2;
 -      platforms = platforms.all;
 -    };
 -  };
-+  pudb = callPackage ../development/python-modules/pudb { };
++  pycallgraph = callPackage ../development/python-modules/pycallgraph { };
  
-   pybtex = callPackage ../development/python-modules/pybtex {};
+   pycassa = callPackage ../development/python-modules/pycassa { };
  
