@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "instantepiphany" <instantepiphany@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Steam cannot connect to friends network
-Date: Sat, 20 Oct 2018 20:08:59 +0000
-Message-ID: <44254.c431614195@nixpkgs.nixlore.dev>
+Date: Sat, 20 Oct 2018 23:14:28 +0000
+Message-ID: <44254.c431625239@nixpkgs.nixlore.dev>
 In-Reply-To: <44254@nixpkgs.nixlore.dev>
 References: <44254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44254#issuecomment-431614195
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44254#issuecomment-431625239
+X-GitHub-Login: instantepiphany
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've changed the Download Region in Settings -> Downloads to US - Boston and it's fine now.
+@GreatBigWhiteWorld Knowing how to apply patches and having basic git skills will help if you want to use NixOS. 
 
-![image](https://user-images.githubusercontent.com/44326873/47260076-d0e45380-d48a-11e8-99b7-653a88d7ea1c.png)
+But look at @rthoo's response, try that and see if it helps.
