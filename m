@@ -1,87 +1,91 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] pythonPackages.magic: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:09 +0000
-Message-ID: <48739.patch.a8d1e5c4a5d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] pythonPackages.m2crypto: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:10 +0000
+Message-ID: <48739.patch.03a19a19d9b7@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/a8d1e5c4a5d1feb3d89db012e9e0267e3570a4fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/03a19a19d9b72738d7b8885759875b2387e25245
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/magic/default.nix          | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +--------------
- 2 files changed, 29 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/magic/default.nix
+ .../python-modules/m2crypto/default.nix       | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 23 +-------------
+ 2 files changed, 32 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/m2crypto/default.nix
 
-diff --git a/pkgs/development/python-modules/magic/default.nix b/pkgs/development/python-modules/magic/default.nix
+diff --git a/pkgs/development/python-modules/m2crypto/default.nix b/pkgs/development/python-modules/m2crypto/default.nix
 new file mode 100644
-index 000000000000..41c932ed1117
+index 000000000000..87a74c79f553
 --- /dev/null
-+++ b/pkgs/development/python-modules/magic/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/m2crypto/default.nix
+@@ -0,0 +1,31 @@
 +{ stdenv
 +, buildPythonPackage
++, fetchPypi
 +, pkgs
 +}:
 +
++
 +buildPythonPackage rec {
-+  name = "${pkgs.file.name}";
++  version = "0.24.0";
++  pname = "M2Crypto";
 +
-+  src = pkgs.file.src;
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1s2y0pf2zg7xf4nfwrw7zhwbk615r5a7bgi5wwkwzh6jl50n99c0";
++  };
 +
-+  patchPhase = ''
-+    substituteInPlace python/magic.py --replace "find_library('magic')" "'${pkgs.file}/lib/libmagic${stdenv.hostPlatform.extensions.sharedLibrary}'"
++  buildInputs = [ pkgs.swig2 pkgs.openssl ];
++
++  preConfigure = ''
++    substituteInPlace setup.py --replace "self.openssl = '/usr'" "self.openssl = '${pkgs.openssl.dev}'"
 +  '';
 +
-+  buildInputs = [ pkgs.file ];
-+
-+  preConfigure = "cd python";
-+
-+  # No test suite
-+  doCheck = false;
++  doCheck = false; # another test that depends on the network.
 +
 +  meta = with stdenv.lib; {
-+    description = "A Python wrapper around libmagic";
-+    homepage = http://www.darwinsys.com/file/;
-+    license = licenses.lgpl2;
++    description = "A Python crypto and SSL toolkit";
++    homepage = http://chandlerproject.org/Projects/MeTooCrypto;
++    license = licenses.mit;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c259ed984c55..85082f28490e 100644
+index 85082f28490e..34603d6d9b75 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5771,27 +5771,7 @@ in {
+@@ -5773,28 +5773,7 @@ in {
  
-   python_magic = callPackage ../development/python-modules/python-magic { };
+   magic = callPackage ../development/python-modules/magic { };
  
--  magic = buildPythonPackage rec {
--    name = "${pkgs.file.name}";
+-  m2crypto = buildPythonPackage rec {
+-    version = "0.24.0";
+-    name = "m2crypto-${version}";
 -
--    src = pkgs.file.src;
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/M/M2Crypto/M2Crypto-${version}.tar.gz";
+-      sha256 = "1s2y0pf2zg7xf4nfwrw7zhwbk615r5a7bgi5wwkwzh6jl50n99c0";
+-    };
 -
--    patchPhase = ''
--      substituteInPlace python/magic.py --replace "find_library('magic')" "'${pkgs.file}/lib/libmagic${stdenv.hostPlatform.extensions.sharedLibrary}'"
+-    buildInputs = with self; [ pkgs.swig2 pkgs.openssl ];
+-
+-    preConfigure = ''
+-      substituteInPlace setup.py --replace "self.openssl = '/usr'" "self.openssl = '${pkgs.openssl.dev}'"
 -    '';
 -
--    buildInputs = with self; [ pkgs.file ];
--
--    preConfigure = "cd python";
--
--    # No test suite
--    doCheck = false;
+-    doCheck = false; # another test that depends on the network.
 -
 -    meta = {
--      description = "A Python wrapper around libmagic";
--      homepage = http://www.darwinsys.com/file/;
+-      description = "A Python crypto and SSL toolkit";
+-      homepage = http://chandlerproject.org/Projects/MeTooCrypto;
 -    };
 -  };
-+  magic = callPackage ../development/python-modules/magic { };
++  m2crypto = callPackage ../development/python-modules/m2crypto { };
  
-   m2crypto = buildPythonPackage rec {
-     version = "0.24.0";
+   Mako = callPackage ../development/python-modules/Mako { };
+ 
