@@ -1,87 +1,87 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] pythonPackages.lxc: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:08 +0000
-Message-ID: <48739.patch.93e026ce04df@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] pythonPackages.magic: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:09 +0000
+Message-ID: <48739.patch.a8d1e5c4a5d1@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/93e026ce04df3b495ba70bcf7747a3533af5d5d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/a8d1e5c4a5d1feb3d89db012e9e0267e3570a4fa
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lxc/default.nix            | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +-------------
- 2 files changed, 30 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/lxc/default.nix
+ .../python-modules/magic/default.nix          | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +--------------
+ 2 files changed, 29 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/magic/default.nix
 
-diff --git a/pkgs/development/python-modules/lxc/default.nix b/pkgs/development/python-modules/lxc/default.nix
+diff --git a/pkgs/development/python-modules/magic/default.nix b/pkgs/development/python-modules/magic/default.nix
 new file mode 100644
-index 000000000000..a078d33a8895
+index 000000000000..41c932ed1117
 --- /dev/null
-+++ b/pkgs/development/python-modules/lxc/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/magic/default.nix
+@@ -0,0 +1,28 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchFromGitHub
-+, isPy3k
 +, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-lxc-unstable";
-+  version = "2016-08-25";
-+  disabled = isPy3k;
++  name = "${pkgs.file.name}";
 +
-+  src = fetchFromGitHub {
-+    owner = "lxc";
-+    repo = "python2-lxc";
-+    rev = "0553f05d23b56b59bf3015fa5e45bfbfab9021ef";
-+    sha256 = "0p9kb20xvq91gx2wfs3vppb7vsp8kmd90i3q95l4nl1y4aismdn4";
-+  };
++  src = pkgs.file.src;
 +
-+  buildInputs = [ pkgs.lxc ];
++  patchPhase = ''
++    substituteInPlace python/magic.py --replace "find_library('magic')" "'${pkgs.file}/lib/libmagic${stdenv.hostPlatform.extensions.sharedLibrary}'"
++  '';
++
++  buildInputs = [ pkgs.file ];
++
++  preConfigure = "cd python";
++
++  # No test suite
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Out of tree python 2.7 binding for liblxc";
-+    homepage = https://github.com/lxc/python2-lxc;
++    description = "A Python wrapper around libmagic";
++    homepage = http://www.darwinsys.com/file/;
 +    license = licenses.lgpl2;
-+    maintainers = with maintainers; [ mic92 ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8cf847a07c35..c259ed984c55 100644
+index c259ed984c55..85082f28490e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5765,26 +5765,7 @@ in {
+@@ -5771,27 +5771,7 @@ in {
  
-   lxml = callPackage ../development/python-modules/lxml {inherit (pkgs) libxml2 libxslt;};
+   python_magic = callPackage ../development/python-modules/python-magic { };
  
--  lxc = buildPythonPackage (rec {
--    name = "python-lxc-unstable-2016-08-25";
--    disabled = !isPy27;
+-  magic = buildPythonPackage rec {
+-    name = "${pkgs.file.name}";
 -
--    src = pkgs.fetchFromGitHub {
--      owner = "lxc";
--      repo = "python2-lxc";
--      rev = "0553f05d23b56b59bf3015fa5e45bfbfab9021ef";
--      sha256 = "0p9kb20xvq91gx2wfs3vppb7vsp8kmd90i3q95l4nl1y4aismdn4";
--    };
+-    src = pkgs.file.src;
 -
--    buildInputs = [ pkgs.lxc ];
+-    patchPhase = ''
+-      substituteInPlace python/magic.py --replace "find_library('magic')" "'${pkgs.file}/lib/libmagic${stdenv.hostPlatform.extensions.sharedLibrary}'"
+-    '';
+-
+-    buildInputs = with self; [ pkgs.file ];
+-
+-    preConfigure = "cd python";
+-
+-    # No test suite
+-    doCheck = false;
 -
 -    meta = {
--      description = "Out of tree python 2.7 binding for liblxc";
--      homepage = https://github.com/lxc/python2-lxc;
--      license = licenses.lgpl2;
--      maintainers = with maintainers; [ mic92 ];
+-      description = "A Python wrapper around libmagic";
+-      homepage = http://www.darwinsys.com/file/;
 -    };
--  });
-+  lxc = callPackage ../development/python-modules/lxc { };
+-  };
++  magic = callPackage ../development/python-modules/magic { };
  
-   py_scrypt = callPackage ../development/python-modules/py_scrypt { };
- 
+   m2crypto = buildPythonPackage rec {
+     version = "0.24.0";
