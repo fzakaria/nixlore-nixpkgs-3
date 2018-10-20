@@ -1,88 +1,143 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] pythonPackages.mailchimp: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:41 +0000
-Message-ID: <48739.patch.ab656c87722b@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] pythonPackages.python-mapnik: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:42 +0000
+Message-ID: <48739.patch.ed1ee313e4ba@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/ab656c87722ba1a6d84ff7f4015b08e3082ca809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/ed1ee313e4ba4159509687892211f68483e00526
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mailchimp/default.nix      | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +-------------
- 2 files changed, 30 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/mailchimp/default.nix
+ .../python-modules/python-mapnik/default.nix  | 58 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 48 +--------------
+ 2 files changed, 59 insertions(+), 47 deletions(-)
+ create mode 100644 pkgs/development/python-modules/python-mapnik/default.nix
 
-diff --git a/pkgs/development/python-modules/mailchimp/default.nix b/pkgs/development/python-modules/mailchimp/default.nix
+diff --git a/pkgs/development/python-modules/python-mapnik/default.nix b/pkgs/development/python-modules/python-mapnik/default.nix
 new file mode 100644
-index 000000000000..b9640a4ab5d5
+index 000000000000..692bbe4bcd89
 --- /dev/null
-+++ b/pkgs/development/python-modules/mailchimp/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/python-mapnik/default.nix
+@@ -0,0 +1,58 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
-+, docopt
-+, requests
++, fetchFromGitHub
++, isPyPy
++, python
++, pkgs
++, pillow
++, pycairo
 +}:
 +
 +buildPythonPackage rec {
-+  version = "2.0.9";
-+  pname = "mailchimp";
++  pname = "python-mapnik";
++  version = "3.0.16";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0351ai0jqv3dzx0xxm1138sa7mb42si6xfygl5ak8wnfc95ff770";
++  src = pkgs.fetchFromGitHub {
++    owner = "mapnik";
++    repo = "python-mapnik";
++    rev = "v${version}";
++    sha256 = "1gqs4kvmjawdgl80j0ab5r8y0va9kw0rvwix3093xsv4hwd00lcc";
 +  };
 +
-+  buildInputs = [ docopt ];
-+  propagatedBuildInputs = [ requests ];
-+  patchPhase = ''
-+    sed -i 's/==/>=/' setup.py
++  disabled = isPyPy;
++  doCheck = false; # doesn't find needed test data files
++  preBuild = let
++    pythonVersion = with stdenv.lib.versions; "${major python.version}${minor python.version}";
++  in ''
++    export BOOST_PYTHON_LIB="boost_python${pythonVersion}"
++    export BOOST_THREAD_LIB="boost_thread"
++    export BOOST_SYSTEM_LIB="boost_system"
 +  '';
++  buildInputs = with pkgs; [
++      (boost.override {
++        enablePython = true;
++        inherit python;
++      })
++      (mapnik.override {
++        inherit python;
++        boost = (boost.override { enablePython = true; inherit python; });
++      })
++      cairo
++      harfbuzz
++      icu
++      libjpeg
++      libpng
++      libtiff
++      libwebp
++      proj
++      zlib
++    ];
++  propagatedBuildInputs = [ pillow pycairo ];
 +
 +  meta = with stdenv.lib; {
-+    description = "A CLI client and Python API library for the MailChimp email platform";
-+    homepage = "http://apidocs.mailchimp.com/api/2.0/";
-+    license = licenses.mit;
++    description = "Python bindings for Mapnik";
++    homepage = http://mapnik.org;
++    license  = licenses.lgpl21;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index db4b43901276..d8580cde4ac6 100644
+index d8580cde4ac6..ee20b4cf3403 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1968,27 +1968,7 @@ in {
+@@ -1970,53 +1970,7 @@ in {
  
-   m2r = callPackage ../development/python-modules/m2r { };
+   mailchimp = callPackage ../development/python-modules/mailchimp { };
  
--  mailchimp = buildPythonPackage rec {
--    version = "2.0.9";
--    name = "mailchimp-${version}";
+-  python-mapnik = buildPythonPackage rec {
+-    name = "python-mapnik-${version}";
+-    version = "3.0.16";
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/m/mailchimp/mailchimp-${version}.tar.gz";
--      sha256 = "0351ai0jqv3dzx0xxm1138sa7mb42si6xfygl5ak8wnfc95ff770";
+-    src = pkgs.fetchFromGitHub {
+-      owner = "mapnik";
+-      repo = "python-mapnik";
+-      rev = "v${version}";
+-      sha256 = "1gqs4kvmjawdgl80j0ab5r8y0va9kw0rvwix3093xsv4hwd00lcc";
 -    };
 -
--    buildInputs = with self; [ docopt ];
--    propagatedBuildInputs = with self; [ requests ];
--    patchPhase = ''
--      sed -i 's/==/>=/' setup.py
+-    disabled = isPyPy;
+-    doCheck = false; # doesn't find needed test data files
+-    preBuild = let
+-      pythonVersion = with stdenv.lib.versions; "${major python.version}${minor python.version}";
+-    in ''
+-      export BOOST_PYTHON_LIB="boost_python${pythonVersion}"
+-      export BOOST_THREAD_LIB="boost_thread"
+-      export BOOST_SYSTEM_LIB="boost_system"
 -    '';
+-    buildInputs = with pkgs; [
+-        (boost.override {
+-          enablePython = true;
+-          inherit python;
+-        })
+-        (mapnik.override {
+-          inherit python;
+-          boost = (boost.override { enablePython = true; inherit python; });
+-        })
+-        cairo
+-        harfbuzz
+-        icu
+-        libjpeg
+-        libpng
+-        libtiff
+-        libwebp
+-        proj
+-        zlib
+-      ];
+-    propagatedBuildInputs = with self; [ pillow pycairo ];
 -
--    meta = {
--      description = "A CLI client and Python API library for the MailChimp email platform";
--      homepage = "http://apidocs.mailchimp.com/api/2.0/";
--      license = licenses.mit;
+-    meta = with stdenv.lib; {
+-      description = "Python bindings for Mapnik";
+-      homepage = http://mapnik.org;
+-      license  = licenses.lgpl21;
 -    };
 -  };
-+  mailchimp = callPackage ../development/python-modules/mailchimp { };
++  python-mapnik = callPackage ../development/python-modules/python-mapnik { };
  
-   python-mapnik = buildPythonPackage rec {
-     name = "python-mapnik-${version}";
+   misaka = callPackage ../development/python-modules/misaka {};
+ 
