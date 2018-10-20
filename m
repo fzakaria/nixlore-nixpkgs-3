@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xbps: 0.52 -> 0.53, update repo owner name (voidlinux -> void-linux)
-Date: Sat, 20 Oct 2018 03:35:26 +0000
-Message-ID: <48735.c431545098@nixpkgs.nixlore.dev>
-In-Reply-To: <48735@nixpkgs.nixlore.dev>
-References: <48735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cairo: 1.15.14 -> 1.16.0
+Date: Sat, 20 Oct 2018 03:36:27 +0000
+Message-ID: <48734.c431545138@nixpkgs.nixlore.dev>
+In-Reply-To: <48734@nixpkgs.nixlore.dev>
+References: <48734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48735#issuecomment-431545098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48734#issuecomment-431545138
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48735&attempt_id=5f422852-8cf0-41ea-bd4c-822e47dabd97)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48734&attempt_id=63818019-f6f1-4e76-9bb0-f1acba42b048)
 
-Attempted: xbps
+Attempted: cairo
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/ylz5cvk87d2vxalxs66hdfhln4q89hni-xbps-0.53/bin/xbps-pkgdb
-shrinking /nix/store/ylz5cvk87d2vxalxs66hdfhln4q89hni-xbps-0.53/bin/xbps-checkvers
-shrinking /nix/store/ylz5cvk87d2vxalxs66hdfhln4q89hni-xbps-0.53/bin/xbps-fbulk
-shrinking /nix/store/ylz5cvk87d2vxalxs66hdfhln4q89hni-xbps-0.53/bin/xbps-rindex
-shrinking /nix/store/ylz5cvk87d2vxalxs66hdfhln4q89hni-xbps-0.53/lib/libxbps.so.3.0.0
-gzipping man pages under /nix/store/ylz5cvk87d2vxalxs66hdfhln4q89hni-xbps-0.53/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ylz5cvk87d2vxalxs66hdfhln4q89hni-xbps-0.53/lib  /nix/store/ylz5cvk87d2vxalxs66hdfhln4q89hni-xbps-0.53/bin
-patching script interpreter paths in /nix/store/ylz5cvk87d2vxalxs66hdfhln4q89hni-xbps-0.53
-checking for references to /build in /nix/store/ylz5cvk87d2vxalxs66hdfhln4q89hni-xbps-0.53...
+building '/nix/store/0782dybi3wk39b41j447mpc2cdfxh9ni-curl-7.61.1.drv'...
+/nix/store/ic9jk332yd71lwvgdwsi8jh4jjmw5j63-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: retry: Resource temporarily unavailable
+/nix/store/ic9jk332yd71lwvgdwsi8jh4jjmw5j63-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: retry: Resource temporarily unavailable
+/nix/store/ic9jk332yd71lwvgdwsi8jh4jjmw5j63-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: retry: Resource temporarily unavailable
+/nix/store/ic9jk332yd71lwvgdwsi8jh4jjmw5j63-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: retry: Resource temporarily unavailable
+/nix/store/ic9jk332yd71lwvgdwsi8jh4jjmw5j63-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: Resource temporarily unavailable
+builder for '/nix/store/0782dybi3wk39b41j447mpc2cdfxh9ni-curl-7.61.1.drv' failed with exit code 254
+cannot build derivation '/nix/store/g7rz97wj7p7vv63m0zvdhnay81b4wqjj-cairo-1.16.0.tar.xz.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/fy1is1h8q17lxkqwi8swqp6zdlfimksg-cairo-1.16.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/fy1is1h8q17lxkqwi8swqp6zdlfimksg-cairo-1.16.0.drv' failed
 ```
