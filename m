@@ -1,36 +1,78 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] pythonPackages.hovercraft: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:44 +0000
-Message-ID: <48739.patch.4482edcc4588@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] pythonPackages.mwlib-ext: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:45 +0000
+Message-ID: <48739.patch.fd051c3ddef6@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/4482edcc45884e9eb2e7595e80eb3d35eec25d2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/fd051c3ddef69c0198c940f17010f972ee72d951
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/mwlib-ext/default.nix      | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 17 +------------
+ 2 files changed, 25 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/mwlib-ext/default.nix
 
+diff --git a/pkgs/development/python-modules/mwlib-ext/default.nix b/pkgs/development/python-modules/mwlib-ext/default.nix
+new file mode 100644
+index 000000000000..cfcbdc2d0ac3
+--- /dev/null
++++ b/pkgs/development/python-modules/mwlib-ext/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, isPy3k
++}:
++
++buildPythonPackage rec {
++  version = "0.13.2";
++  pname = "mwlib.ext";
++  disabled = isPy3k;
++
++  src = fetchPypi {
++    inherit pname version;
++    extension = "zip";
++    sha256 = "9229193ee719568d482192d9d913b3c4bb96af7c589d6c31ed4a62caf5054278";
++  };
++
++  meta = with stdenv.lib; {
++    description = "Dependencies for mwlib markup";
++    homepage = "http://pediapress.com/code/";
++    license = licenses.bsd3;
++  };
++
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7a628759f7f0..1c430cc33110 100644
+index 1c430cc33110..6295aa27b32b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1868,11 +1868,11 @@ in {
+@@ -1978,22 +1978,7 @@ in {
  
-   hupper = callPackage ../development/python-modules/hupper {};
+   mwlib = callPackage ../development/python-modules/mwlib { };
  
--  hovercraft = callPacakge ../development/python-modules/hovercraft { };
-+  hovercraft = callPackage ../development/python-modules/hovercraft { };
+-  mwlib-ext = buildPythonPackage rec {
+-    version = "0.13.2";
+-    name = "mwlib.ext-${version}";
+-    disabled = isPy3k;
+-
+-    src = pkgs.fetchurl {
+-      url = "http://pypi.pediapress.com/packages/mirror/${name}.zip";
+-      sha256 = "9229193ee719568d482192d9d913b3c4bb96af7c589d6c31ed4a62caf5054278";
+-    };
+-
+-    meta = {
+-      description = "Dependencies for mwlib markup";
+-      homepage = "http://pediapress.com/code/";
+-      license = licenses.bsd3;
+-    };
+-  };
++  mwlib-ext = callPackage ../development/python-modules/mwlib-ext { };
  
-   hsaudiotag = callPackage ../development/python-modules/hsaudiotag { };
- 
--  hsaudiotag3k = callPacakge ../development/python-modules/hsaudiotag3k { };
-+  hsaudiotag3k = callPackage ../development/python-modules/hsaudiotag3k { };
- 
-   htmlmin = callPackage ../development/python-modules/htmlmin {};
- 
+   mwlib-rl = buildPythonPackage rec {
+     version = "0.14.6";
