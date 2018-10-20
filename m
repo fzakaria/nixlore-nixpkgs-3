@@ -1,112 +1,82 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] pythonPackages.lektor: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:03 +0000
-Message-ID: <48739.patch.7e8a4f67fefa@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] pythonPackages.python-Levenshtein: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:04 +0000
+Message-ID: <48739.patch.599b9045bae6@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/7e8a4f67fefadd5598cc37d0d08dba1c1a336a99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/599b9045bae6deac0683610bf8f0bad86dd1ac1b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lektor/default.nix         | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 29 +-----------
- 2 files changed, 47 insertions(+), 28 deletions(-)
- create mode 100644 pkgs/development/python-modules/lektor/default.nix
+ .../python-levenshtein/default.nix            | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +--------------
+ 2 files changed, 26 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/python-levenshtein/default.nix
 
-diff --git a/pkgs/development/python-modules/lektor/default.nix b/pkgs/development/python-modules/lektor/default.nix
+diff --git a/pkgs/development/python-modules/python-levenshtein/default.nix b/pkgs/development/python-modules/python-levenshtein/default.nix
 new file mode 100644
-index 000000000000..6eb84043d784
+index 000000000000..7a16621da0a5
 --- /dev/null
-+++ b/pkgs/development/python-modules/lektor/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/python-levenshtein/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchgit
-+, click
-+, watchdog
-+, exifread
-+, requests
-+, mistune
-+, inifile
-+, Babel
-+, jinja2
-+, flask
-+, pyopenssl
-+, ndg-httpsclient
-+, pkgs
++, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "lektor";
-+  version = "2.3";
++  pname = "python-Levenshtein";
++  version = "0.12.0";
 +
-+  src = fetchgit {
-+    url = "https://github.com/lektor/lektor";
-+    rev = "refs/tags/${version}";
-+    sha256 = "1n0ylh1sbpvi9li3g6a7j7m28njfibn10y6s2gayjxwm6fpphqxy";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1c9ybqcja31nghfcc8xxbbz9h60s9qi12b9hr4jyl69xbvg12fh3";
 +  };
-+
-+  buildInputs = [ pkgs.glibcLocales ];
-+  propagatedBuildInputs = [
-+    click watchdog exifread requests mistune inifile Babel jinja2
-+    flask pyopenssl ndg-httpsclient
-+  ];
-+
-+  LC_ALL="en_US.UTF-8";
 +
 +  # No tests included in archive
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "A static content management system";
-+    homepage    = "https://www.getlektor.com/";
-+    license     = licenses.bsd0;
-+    maintainers = with maintainers; [ vozz ];
++    description = "Functions for fast computation of Levenshtein distance and string similarity";
++    homepage    = "https://github.com/ztane/python-Levenshtein";
++    license     = licenses.gpl2;
++    maintainers = with maintainers; [ aske ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0240dfe27cd4..2ce4f5cb9848 100644
+index 2ce4f5cb9848..80bb7a51a907 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5680,34 +5680,7 @@ in {
+@@ -5686,25 +5686,7 @@ in {
  
-   le = callPackage ../development/python-modules/le { };
+   python_openzwave = callPackage ../development/python-modules/python_openzwave { };
  
--  lektor = buildPythonPackage rec {
--    name = "lektor-${version}";
+-  python-Levenshtein = buildPythonPackage rec {
+-    name = "python-Levenshtein-${version}";
+-    version = "0.12.0";
 -
--    version = "2.3";
--
--    src = pkgs.fetchgit {
--      url = "https://github.com/lektor/lektor";
--      rev = "refs/tags/${version}";
--      sha256 = "1n0ylh1sbpvi9li3g6a7j7m28njfibn10y6s2gayjxwm6fpphqxy";
--    };
--
--    LC_ALL="en_US.UTF-8";
--
--    meta = {
--      description = "A static content management system";
--      homepage    = "https://www.getlektor.com/";
--      license     = "BSD";
--      maintainers = with maintainers; [ vozz ];
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/python-Levenshtein/${name}.tar.gz";
+-      sha256 = "1c9ybqcja31nghfcc8xxbbz9h60s9qi12b9hr4jyl69xbvg12fh3";
 -    };
 -
 -    # No tests included in archive
 -    doCheck = false;
 -
--    propagatedBuildInputs = with self; [
--      click watchdog exifread requests mistune inifile Babel jinja2
--      flask pyopenssl ndg-httpsclient pkgs.glibcLocales
--    ];
+-    meta = {
+-      description = "Functions for fast computation of Levenshtein distance and string similarity";
+-      homepage    = "https://github.com/ztane/python-Levenshtein";
+-      license     = licenses.gpl2;
+-      maintainers = with maintainers; [ aske ];
+-    };
 -  };
-+  lektor = callPackage ../development/python-modules/lektor { };
++  python-Levenshtein = callPackage ../development/python-modules/python-levenshtein { };
  
-   python-oauth2 = callPackage ../development/python-modules/python-oauth2 { };
- 
+   libcloud = buildPythonPackage (rec {
+     name = "libcloud-1.2.1";
