@@ -1,110 +1,132 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] pythonPackages.markdown-macros: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:14 +0000
-Message-ID: <48739.patch.6f01ed332bda@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] pythonPackages.mathics: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:15 +0000
+Message-ID: <48739.patch.5ec1bfa7fc95@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/6f01ed332bda74b937714806b26b669ccf154c68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/5ec1bfa7fc95198db0656a1b8cf95ca7d54ad8ad
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../markdown-macros/default.nix               | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 33 ---------------
- 2 files changed, 40 insertions(+), 33 deletions(-)
- create mode 100644 pkgs/development/python-modules/markdown-macros/default.nix
+ .../python-modules/mathics/default.nix        | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 44 +---------------
+ 2 files changed, 52 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/development/python-modules/mathics/default.nix
 
-diff --git a/pkgs/development/python-modules/markdown-macros/default.nix b/pkgs/development/python-modules/markdown-macros/default.nix
+diff --git a/pkgs/development/python-modules/mathics/default.nix b/pkgs/development/python-modules/mathics/default.nix
 new file mode 100644
-index 000000000000..98dce9130464
+index 000000000000..b20cc0709092
 --- /dev/null
-+++ b/pkgs/development/python-modules/markdown-macros/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/mathics/default.nix
+@@ -0,0 +1,50 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
-+, fetchpatch
-+, markdown
++, fetchFromGitHub
++, django
++, python
++, cython
++, sympy
++, ply
++, mpmath
++, dateutil
++, colorama
++, six
++, pexpect
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "markdown-macros";
-+  version = "0.1.2";
++if (stdenv.lib.versionOlder django.version "1.8") ||
++   (stdenv.lib.versionAtLeast django.version "1.9")
++   then throw "mathics only supports django-1.8.x"
++   else buildPythonPackage rec {
++  pname = "mathics";
++  version = "0.9";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1lzvrb7nci22yp21ab2qqc9p0fhkazqj29vw0wln2r4ckb2nbawv";
++  src = fetchFromGitHub {
++    owner = "mathics";
++    repo = "Mathics";
++    rev = "v${version}";
++    sha256 = "0xzz7j8xskj5y6as178mjmm0i2xbhd4q4mwmdnvghpd2aqq3qx1c";
 +  };
 +
-+  patches = [
-+    # Fixes a bug with markdown>2.4
-+    (fetchpatch {
-+      url = "https://github.com/wnielson/markdown-macros/pull/1.patch";
-+      sha256 = "17njbgq2srzkf03ar6yn92frnsbda3g45cdi529fdh0x8mmyxci0";
-+    })
-+  ];
++  buildInputs = [ pexpect ];
 +
 +  prePatch = ''
-+    substituteInPlace setup.py --replace "distribute" "setuptools"
++    substituteInPlace setup.py --replace "sympy==0.7.6" "sympy"
 +  '';
 +
-+  propagatedBuildInputs = [ markdown ];
++  postFixup = ''
++    wrapPythonProgramsIn $out/bin $out
++    patchPythonScript $out/${python.sitePackages}/mathics/manage.py
++  '';
 +
-+  doCheck = false;
++  propagatedBuildInputs = [ cython sympy django ply mpmath dateutil colorama six ];
 +
 +  meta = with stdenv.lib; {
-+    description = "An extension for python-markdown that makes writing trac-like macros easy";
-+    homepage = https://github.com/wnielson/markdown-macros;
-+    license = licenses.mit;
-+    maintainers = [ maintainers.abigailbuccaneer ];
++    description = "A general-purpose computer algebra system";
++    homepage = http://www.mathics.org;
++    license = licenses.gpl3;
++    maintainers = [ maintainers.benley ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 95314d94d356..0c4845974faa 100644
+index 0c4845974faa..af4e51df2db7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5813,39 +5813,6 @@ in {
+@@ -5813,49 +5813,9 @@ in {
  
    markdownsuperscript = callPackage ../development/python-modules/markdownsuperscript {};
  
--  markdown-macros = buildPythonPackage rec {
--    name = "markdown-macros-${version}";
--    version = "0.1.2";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/m/markdown-macros/${name}.tar.gz";
--      sha256 = "1lzvrb7nci22yp21ab2qqc9p0fhkazqj29vw0wln2r4ckb2nbawv";
+-  mathics = if (versionOlder self.django.version "1.8") ||
+-               (versionAtLeast self.django.version "1.9")
+-            then throw "mathics only supports django-1.8.x"
+-            else buildPythonPackage rec {
+-    name = "mathics-${version}";
+-    version = "0.9";
+-    src = pkgs.fetchFromGitHub {
+-      owner = "mathics";
+-      repo = "Mathics";
+-      rev = "v${version}";
+-      sha256 = "0xzz7j8xskj5y6as178mjmm0i2xbhd4q4mwmdnvghpd2aqq3qx1c";
 -    };
 -
--    patches = [
--      # Fixes a bug with markdown>2.4
--      (pkgs.fetchpatch {
--        url = "https://github.com/wnielson/markdown-macros/pull/1.patch";
--        sha256 = "17njbgq2srzkf03ar6yn92frnsbda3g45cdi529fdh0x8mmyxci0";
--      })
--    ];
+-    buildInputs = with self; [ pexpect ];
 -
 -    prePatch = ''
--      substituteInPlace setup.py --replace "distribute" "setuptools"
+-      substituteInPlace setup.py --replace "sympy==0.7.6" "sympy"
 -    '';
 -
--    propagatedBuildInputs = with self; [ markdown ];
+-    postFixup = ''
+-      wrapPythonProgramsIn $out/bin $out
+-      patchPythonScript $out/${python.sitePackages}/mathics/manage.py
+-    '';
 -
--    doCheck = false;
+-    propagatedBuildInputs = with self; [
+-      cython
+-      sympy
+-      django
+-      ply
+-      mpmath
+-      dateutil
+-      colorama
+-      six
+-    ];
 -
 -    meta = {
--      description = "An extension for python-markdown that makes writing trac-like macros easy";
--      homepage = https://github.com/wnielson/markdown-macros;
--      license = licenses.mit;
--      maintainers = [ maintainers.abigailbuccaneer ];
+-      description = "A general-purpose computer algebra system";
+-      homepage = http://www.mathics.org;
+-      license = licenses.gpl3;
+-      maintainers = [ maintainers.benley ];
 -    };
 -  };
--
-   mathics = if (versionOlder self.django.version "1.8") ||
-                (versionAtLeast self.django.version "1.9")
-             then throw "mathics only supports django-1.8.x"
++  markdown-macros = callPackage ../development/python-modules/markdown-macros { };
+ 
++  mathics = callPackage ../development/python-modules/mathics { };
+ 
+   matplotlib = callPackage ../development/python-modules/matplotlib {
+     stdenv = if stdenv.isDarwin then pkgs.clangStdenv else pkgs.stdenv;
