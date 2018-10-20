@@ -1,70 +1,72 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] python3.pkgs.phply: init at 1.2.5
-Date: Sat, 20 Oct 2018 00:10:57 +0000
-Message-ID: <48726.patch.67bbba9a463a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] python3.pkgs.akismet: init at 1.0.1
+Date: Sat, 20 Oct 2018 00:10:58 +0000
+Message-ID: <48726.patch.af36428ac2c8@nixpkgs.nixlore.dev>
 In-Reply-To: <48726@nixpkgs.nixlore.dev>
 References: <48726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48726/commits/67bbba9a463a9c39932f554ab6402c2c08db050b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48726/commits/af36428ac2c89c2573f7b1ed611f2bbba85eed3f
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/phply/default.nix          | 31 +++++++++++++++++++
+ .../python-modules/akismet/default.nix        | 33 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/phply/default.nix
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/akismet/default.nix
 
-diff --git a/pkgs/development/python-modules/phply/default.nix b/pkgs/development/python-modules/phply/default.nix
+diff --git a/pkgs/development/python-modules/akismet/default.nix b/pkgs/development/python-modules/akismet/default.nix
 new file mode 100644
-index 000000000000..a1382f9f51d0
+index 000000000000..c71bad70bb72
 --- /dev/null
-+++ b/pkgs/development/python-modules/phply/default.nix
-@@ -0,0 +1,31 @@
-+{ buildPythonPackage
++++ b/pkgs/development/python-modules/akismet/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildPythonPackage
 +, fetchPypi
-+, lib
-+, ply
-+, nose
++, requests
++, mock
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "phply";
-+  version = "1.2.5";
++  pname = "akismet";
++  version = "1.0.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0gwz4j0pp479bwg6iwk7kcdbr1s4x9fikqri0b4ddn7vi198fibx";
++    sha256 = "1a5fxy2dv4pj7bnjh9rjqk9zzygjgr00f03ry8pvddghjrc18f7h";
 +  };
 +
 +  propagatedBuildInputs = [
-+    ply
++    requests
 +  ];
 +
 +  checkInputs = [
-+    nose
++    mock
 +  ];
 +
++  doCheck = false; # requires API keys and online access
++
 +  meta = with lib; {
-+    description = "Lexer and parser for PHP source implemented using PLY";
-+    homepage = https://github.com/viraptor/phply;
-+    license = licenses.gpl2;
++    description = "Python interface to the Akismet spam-filtering API";
++    homepage = https://github.com/ubernostrum/akismet;
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ jtojnar ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d9b1c5dcbbf8..160979ad22a5 100644
+index 160979ad22a5..99a58ba26a61 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2012,6 +2012,8 @@ in {
+@@ -5159,6 +5159,8 @@ in {
  
-   phe = callPackage ../development/python-modules/phe { };
+   aiohue = callPackage ../development/python-modules/aiohue { };
  
-+  phply = callPackage ../development/python-modules/phply { };
++  akismet = callPackage ../development/python-modules/akismet { };
 +
-   phpserialize = callPackage ../development/python-modules/phpserialize { };
+   PyMVGLive = callPackage ../development/python-modules/pymvglive { };
  
-   plaid-python = callPackage ../development/python-modules/plaid-python { };
+   coinmarketcap = callPackage ../development/python-modules/coinmarketcap { };
