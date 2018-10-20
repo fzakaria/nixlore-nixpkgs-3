@@ -1,91 +1,76 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] pythonPackages.m2crypto: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:10 +0000
-Message-ID: <48739.patch.03a19a19d9b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] pythonPackages.markupsafe: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:11 +0000
+Message-ID: <48739.patch.d5fa9ee54188@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/03a19a19d9b72738d7b8885759875b2387e25245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/d5fa9ee54188727466cbf6b1b654352af31a757b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/m2crypto/default.nix       | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 +-------------
- 2 files changed, 32 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/m2crypto/default.nix
+ .../python-modules/markupsafe/default.nix     | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 17 +-------------
+ 2 files changed, 23 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/markupsafe/default.nix
 
-diff --git a/pkgs/development/python-modules/m2crypto/default.nix b/pkgs/development/python-modules/m2crypto/default.nix
+diff --git a/pkgs/development/python-modules/markupsafe/default.nix b/pkgs/development/python-modules/markupsafe/default.nix
 new file mode 100644
-index 000000000000..87a74c79f553
+index 000000000000..069b71de00d3
 --- /dev/null
-+++ b/pkgs/development/python-modules/m2crypto/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/markupsafe/default.nix
+@@ -0,0 +1,22 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pkgs
 +}:
 +
-+
 +buildPythonPackage rec {
-+  version = "0.24.0";
-+  pname = "M2Crypto";
++  pname = "MarkupSafe";
++  version = "1.0";
 +
-+  src = fetchPypi {
++ src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1s2y0pf2zg7xf4nfwrw7zhwbk615r5a7bgi5wwkwzh6jl50n99c0";
++    sha256 = "0rdn1s8x9ni7ss8rfiacj7x1085lx8mh2zdwqslnw8xc3l4nkgm6";
 +  };
 +
-+  buildInputs = [ pkgs.swig2 pkgs.openssl ];
-+
-+  preConfigure = ''
-+    substituteInPlace setup.py --replace "self.openssl = '/usr'" "self.openssl = '${pkgs.openssl.dev}'"
-+  '';
-+
-+  doCheck = false; # another test that depends on the network.
-+
 +  meta = with stdenv.lib; {
-+    description = "A Python crypto and SSL toolkit";
-+    homepage = http://chandlerproject.org/Projects/MeTooCrypto;
-+    license = licenses.mit;
++    description = "Implements a XML/HTML/XHTML Markup safe string";
++    homepage = http://dev.pocoo.org;
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ domenkozar garbas ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 85082f28490e..34603d6d9b75 100644
+index 34603d6d9b75..9be36299647f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5773,28 +5773,7 @@ in {
+@@ -5799,22 +5799,7 @@ in {
  
-   magic = callPackage ../development/python-modules/magic { };
+   marisa-trie = callPackage ../development/python-modules/marisa-trie { };
  
--  m2crypto = buildPythonPackage rec {
--    version = "0.24.0";
--    name = "m2crypto-${version}";
+-  markupsafe = buildPythonPackage rec {
+-    name = "markupsafe-${version}";
+-    version = "1.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/M/M2Crypto/M2Crypto-${version}.tar.gz";
--      sha256 = "1s2y0pf2zg7xf4nfwrw7zhwbk615r5a7bgi5wwkwzh6jl50n99c0";
+-      url = "mirror://pypi/M/MarkupSafe/MarkupSafe-${version}.tar.gz";
+-      sha256 = "0rdn1s8x9ni7ss8rfiacj7x1085lx8mh2zdwqslnw8xc3l4nkgm6";
 -    };
--
--    buildInputs = with self; [ pkgs.swig2 pkgs.openssl ];
--
--    preConfigure = ''
--      substituteInPlace setup.py --replace "self.openssl = '/usr'" "self.openssl = '${pkgs.openssl.dev}'"
--    '';
--
--    doCheck = false; # another test that depends on the network.
 -
 -    meta = {
--      description = "A Python crypto and SSL toolkit";
--      homepage = http://chandlerproject.org/Projects/MeTooCrypto;
+-      description = "Implements a XML/HTML/XHTML Markup safe string";
+-      homepage = http://dev.pocoo.org;
+-      license = licenses.bsd3;
+-      maintainers = with maintainers; [ domenkozar garbas ];
 -    };
 -  };
-+  m2crypto = callPackage ../development/python-modules/m2crypto { };
++  markupsafe = callPackage ../development/python-modules/markupsafe { };
  
-   Mako = callPackage ../development/python-modules/Mako { };
+   marshmallow = callPackage ../development/python-modules/marshmallow { };
  
