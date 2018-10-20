@@ -1,103 +1,87 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] pythonPackages.jupyter: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:37 +0000
-Message-ID: <48739.patch.6102dd1991e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] pythonPackages.lmdb: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:38 +0000
+Message-ID: <48739.patch.dd44ffbcbee8@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/6102dd1991e0cd5d3fa0e04ac6934bb90c0ea438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/dd44ffbcbee8dbc482ac28c6d0ec7b72da1b925a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jupyter/default.nix        | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 28 +--------------
- 2 files changed, 35 insertions(+), 27 deletions(-)
- create mode 100644 pkgs/development/python-modules/jupyter/default.nix
+ .../python-modules/lmdb/default.nix           | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +---------------
+ 2 files changed, 27 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/lmdb/default.nix
 
-diff --git a/pkgs/development/python-modules/jupyter/default.nix b/pkgs/development/python-modules/jupyter/default.nix
+diff --git a/pkgs/development/python-modules/lmdb/default.nix b/pkgs/development/python-modules/lmdb/default.nix
 new file mode 100644
-index 000000000000..14f836725536
+index 000000000000..d46b51e27d3f
 --- /dev/null
-+++ b/pkgs/development/python-modules/jupyter/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/lmdb/default.nix
+@@ -0,0 +1,26 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, notebook
-+, qtconsole
-+, jupyter_console
-+, nbconvert
-+, ipykernel
-+, ipywidgets
++, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.0.0";
-+  pname = "jupyter";
++  pname = "lmdb";
++  version = "0.92";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "d9dc4b3318f310e34c82951ea5d6683f67bed7def4b259fafbfe4f1beb1d8e5f";
++    sha256 = "01nw6r08jkipx6v92kw49z34wmwikrpvc5j9xawdiyg1n2526wrx";
 +  };
 +
-+  propagatedBuildInputs = [ notebook qtconsole jupyter_console nbconvert ipykernel ipywidgets ];
-+
-+  # Meta-package, no tests
-+  doCheck = false;
++  # Some sort of mysterious failure with lmdb.tool
++  doCheck = !isPy3k;
 +
 +  meta = with stdenv.lib; {
-+    description = "Installs all the Jupyter components in one go";
-+    homepage = "http://jupyter.org/";
-+    license = licenses.bsd3;
-+    platforms = platforms.all;
-+    priority = 100; # This is a metapackage which is unimportant
++    description = "Universal Python binding for the LMDB 'Lightning' Database";
++    homepage = "https://github.com/dw/py-lmdb";
++    license = licenses.openldap;
++    maintainers = with maintainers; [ copumpkin ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 27a3988497fc..a781a3558fb3 100644
+index a781a3558fb3..95fdad4faec2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1944,37 +1944,11 @@ in {
+@@ -1958,29 +1958,9 @@ in {
  
-   libthumbor = callPackage ../development/python-modules/libthumbor { };
+   PyLTI = callPackage ../development/python-modules/pylti { };
  
--  jupyter = buildPythonPackage rec {
--    version = "1.0.0";
--    name = "jupyter-${version}";
+-  lmdb = buildPythonPackage rec {
+-    pname = "lmdb";
+-    version = "0.92";
+-    name = "${pname}-${version}";
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/j/jupyter/${name}.tar.gz";
--      sha256 = "d9dc4b3318f310e34c82951ea5d6683f67bed7def4b259fafbfe4f1beb1d8e5f";
+-    src = self.fetchPypi {
+-      inherit pname version;
+-      sha256 = "01nw6r08jkipx6v92kw49z34wmwikrpvc5j9xawdiyg1n2526wrx";
 -    };
-   lightblue = callPackage ../development/python-modules/lightblue { };
- 
--    propagatedBuildInputs = with self; [
--      notebook
--      qtconsole
--      jupyter_console
--      nbconvert
--      ipykernel
--      ipywidgets
--    ];
-   lightning = callPackage ../development/python-modules/lightning { };
- 
--    # Meta-package, no tests
--    doCheck = false;
+-
+-    # Some sort of mysterious failure with lmdb.tool
+-    doCheck = !isPy3k;
 -
 -    meta = {
--      description = "Installs all the Jupyter components in one go";
--      homepage = "http://jupyter.org/";
--      license = licenses.bsd3;
--      platforms = platforms.all;
--      priority = 100; # This is a metapackage which is unimportant
+-      description = "Universal Python binding for the LMDB 'Lightning' Database";
+-      homepage = "https://github.com/dw/py-lmdb";
+-      license = licenses.openldap;
+-      maintainers = with maintainers; [ copumpkin ];
 -    };
 -  };
-+  jupyter = callPackage ../development/python-modules/jupyter { };
+-
+   logilab_astng = buildPythonPackage rec {
+     name = "logilab-astng-0.24.3";
++  lmdb = callPackage ../development/python-modules/lmdb { };
  
-   jupyter_console = callPackage ../development/python-modules/jupyter_console { };
- 
+     src = pkgs.fetchurl {
+       url = "http://download.logilab.org/pub/astng/${name}.tar.gz";
