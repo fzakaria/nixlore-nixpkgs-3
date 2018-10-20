@@ -1,78 +1,92 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] pythonPackages.kerberos: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:00 +0000
-Message-ID: <48739.patch.441bf57eca2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] pythonPackages.lazy-object-proxy: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:01 +0000
+Message-ID: <48739.patch.e5ca5a81a78e@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/441bf57eca2ca5dd2b5503fe6d259e7fd2fa3c88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/e5ca5a81a78e5e0a8d8b0e38ca4390e9ba0f7146
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/kerberos/default.nix       | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +------------
- 2 files changed, 25 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/kerberos/default.nix
+ .../lazy-object-proxy/default.nix             | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 25 +---------------
+ 2 files changed, 31 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/development/python-modules/lazy-object-proxy/default.nix
 
-diff --git a/pkgs/development/python-modules/kerberos/default.nix b/pkgs/development/python-modules/kerberos/default.nix
+diff --git a/pkgs/development/python-modules/lazy-object-proxy/default.nix b/pkgs/development/python-modules/lazy-object-proxy/default.nix
 new file mode 100644
-index 000000000000..fdaec0d817df
+index 000000000000..f72e71fd4bd6
 --- /dev/null
-+++ b/pkgs/development/python-modules/kerberos/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/lazy-object-proxy/default.nix
+@@ -0,0 +1,30 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pkgs
++, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "kerberos";
-+  version = "1.2.4";
++  pname = "lazy-object-proxy";
++  version = "1.2.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "11q9jhzdl88jh8jgn7cycq034m36g2ncxds7mr3vqkngpcirkx6n";
++    sha256 = "22ed751a2c63c6cf718674fd7461b1dfc45215bab4751ca32b6c9b8cb2734cb3";
 +  };
 +
-+  buildInputs = [ pkgs.kerberos ];
++  buildInputs = [ pytest ];
++  checkPhase = ''
++    py.test tests
++  '';
++
++  # Broken tests. Seem to be fixed upstream according to Travis.
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Kerberos high-level interface";
-+    homepage = https://pypi.python.org/pypi/kerberos;
-+    license = licenses.asl20;
++    description = "A fast and thorough lazy object proxy";
++    homepage = https://github.com/ionelmc/python-lazy-object-proxy;
++    license = with licenses; [ bsd2 ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7cc7e750762d..d894222bf1e6 100644
+index d894222bf1e6..2d416e74f348 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5643,22 +5643,7 @@ in {
+@@ -5674,30 +5674,7 @@ in {
  
-   jsonpath_rw = callPackage ../development/python-modules/jsonpath_rw { };
+   lark-parser = callPackage ../development/python-modules/lark-parser { };
  
--  kerberos = buildPythonPackage rec {
--    name = "kerberos-1.2.4";
+-  lazy-object-proxy = buildPythonPackage rec {
+-    name = "lazy-object-proxy-${version}";
+-    version = "1.2.1";
 -
 -    src = pkgs.fetchurl {
--      url = "https://pypi.python.org/packages/source/k/kerberos/${name}.tar.gz";
--      sha256 = "11q9jhzdl88jh8jgn7cycq034m36g2ncxds7mr3vqkngpcirkx6n";
+-      url = "mirror://pypi/l/lazy-object-proxy/${name}.tar.gz";
+-      sha256 = "22ed751a2c63c6cf718674fd7461b1dfc45215bab4751ca32b6c9b8cb2734cb3";
 -    };
 -
--    buildInputs = [ pkgs.kerberos ];
+-    buildInputs = with self; [ pytest ];
+-    checkPhase = ''
+-      py.test tests
+-    '';
+-
+-    # Broken tests. Seem to be fixed upstream according to Travis.
+-    doCheck = false;
 -
 -    meta = {
--      description = "Kerberos high-level interface";
--      homepage = https://pypi.python.org/pypi/kerberos;
--      license = licenses.asl20;
+-      description = "A fast and thorough lazy object proxy";
+-      homepage = https://github.com/ionelmc/python-lazy-object-proxy;
+-      license = with licenses; [ bsd2 ];
 -    };
+-
 -  };
-+  kerberos = callPackage ../development/python-modules/kerberos { };
++  lazy-object-proxy = callPackage ../development/python-modules/lazy-object-proxy { };
  
-   keyring = callPackage ../development/python-modules/keyring { };
+   ldaptor = callPackage ../development/python-modules/ldaptor { };
  
