@@ -1,77 +1,81 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] pythonPackage.meld3: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:17 +0000
-Message-ID: <48739.patch.f5a4b625dbb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] pythonPackages.memcached: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:18 +0000
+Message-ID: <48739.patch.0edde48336aa@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/f5a4b625dbb0ba3e56befbd0c1f61bda434fc8dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/0edde48336aaf204a4a48a7ea90ac67f0f51248c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/meld3/default.nix          | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +-------------
- 2 files changed, 24 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/meld3/default.nix
+ .../python-modules/memcached/default.nix      | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +------------
+ 2 files changed, 27 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/memcached/default.nix
 
-diff --git a/pkgs/development/python-modules/meld3/default.nix b/pkgs/development/python-modules/meld3/default.nix
+diff --git a/pkgs/development/python-modules/memcached/default.nix b/pkgs/development/python-modules/memcached/default.nix
 new file mode 100644
-index 000000000000..12b518484bc2
+index 000000000000..854f7440daa1
 --- /dev/null
-+++ b/pkgs/development/python-modules/meld3/default.nix
-@@ -0,0 +1,23 @@
++++ b/pkgs/development/python-modules/memcached/default.nix
+@@ -0,0 +1,26 @@
 +{ stdenv
 +, buildPythonPackage
++, fetchurl
 +, fetchPypi
++, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "meld3";
-+  version = "1.0.0";
++  pname = "memcached-1.51";
++  version = "1.51";
 +
-+  src = fetchPypi {
++  src = if isPy3k then fetchPypi {
 +    inherit pname version;
-+    sha256 = "57b41eebbb5a82d4a928608962616442e239ec6d611fe6f46343e765e36f0b2b";
++    sha256 = "0na8b369q8fivh3y0nvzbvhh3lgvxiyyv9xp93cnkvwfsr8mkgkw";
++  } else fetchurl {
++    url = "http://ftp.tummy.com/pub/python-memcached/old-releases/python-${pname}-${version}.tar.gz";
++    sha256 = "124s98m6hvxj6x90d7aynsjfz878zli771q96ns767r2mbqn7192";
 +  };
 +
-+  doCheck = false;
-+
 +  meta = with stdenv.lib; {
-+    description = "An HTML/XML templating engine used by supervisor";
-+    homepage = https://github.com/supervisor/meld3;
-+    license = licenses.free;
++    description = "Python API for communicating with the memcached distributed memory object cache daemon";
++    homepage = http://www.tummy.com/Community/software/python-memcached/;
++    license = licenses.psfl;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4882fb671af7..8f815b0c69b4 100644
+index 8f815b0c69b4..ea3c013fe13e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5833,22 +5833,7 @@ in {
+@@ -5839,23 +5839,7 @@ in {
  
-   MechanicalSoup = callPackage ../development/python-modules/MechanicalSoup { };
+   meinheld = callPackage ../development/python-modules/meinheld { };
  
--  meld3 = buildPythonPackage rec {
--    name = "meld3-1.0.0";
+-  memcached = buildPythonPackage rec {
+-    name = "memcached-1.51";
 -
--    src = pkgs.fetchurl {
--      url = mirror://pypi/m/meld3/meld3-1.0.0.tar.gz;
--      sha256 = "57b41eebbb5a82d4a928608962616442e239ec6d611fe6f46343e765e36f0b2b";
+-    src = if isPy3k then pkgs.fetchurl {
+-      url = "mirror://pypi/p/python3-memcached/python3-${name}.tar.gz";
+-      sha256 = "0na8b369q8fivh3y0nvzbvhh3lgvxiyyv9xp93cnkvwfsr8mkgkw";
+-    } else pkgs.fetchurl {
+-      url = "http://ftp.tummy.com/pub/python-memcached/old-releases/python-${name}.tar.gz";
+-      sha256 = "124s98m6hvxj6x90d7aynsjfz878zli771q96ns767r2mbqn7192";
 -    };
--
--    doCheck = false;
 -
 -    meta = {
--      description = "An HTML/XML templating engine used by supervisor";
--      homepage = https://github.com/supervisor/meld3;
--      license = licenses.free;
+-      description = "Python API for communicating with the memcached distributed memory object cache daemon";
+-      homepage = http://www.tummy.com/Community/software/python-memcached/;
 -    };
 -  };
-+  meld3 = callPackage ../development/python-modules/meld3 { };
+-
++  memcached = callPackage ../development/python-modules/memcached { };
  
-   meliae = callPackage ../development/python-modules/meliae {};
- 
+   memory_profiler = buildPythonPackage rec {
+     name = "memory_profiler-${version}";
