@@ -1,81 +1,94 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] pythonPackages.jmespath: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:40:58 +0000
-Message-ID: <48739.patch.62d972b0b149@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] pythonPackages.jsonpath_rw: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:40:59 +0000
+Message-ID: <48739.patch.63877c6a40d0@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/62d972b0b149fff805db781638491873dd798c78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/63877c6a40d0b941483ccc2064ec4b0bd603ff87
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jmespath/default.nix       | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +------------
- 2 files changed, 27 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/jmespath/default.nix
+ .../python-modules/jsonpath_rw/default.nix    | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 26 +---------------
+ 2 files changed, 32 insertions(+), 25 deletions(-)
+ create mode 100644 pkgs/development/python-modules/jsonpath_rw/default.nix
 
-diff --git a/pkgs/development/python-modules/jmespath/default.nix b/pkgs/development/python-modules/jmespath/default.nix
+diff --git a/pkgs/development/python-modules/jsonpath_rw/default.nix b/pkgs/development/python-modules/jsonpath_rw/default.nix
 new file mode 100644
-index 000000000000..c4755b45eec3
+index 000000000000..a109404c06f5
 --- /dev/null
-+++ b/pkgs/development/python-modules/jmespath/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/python-modules/jsonpath_rw/default.nix
+@@ -0,0 +1,31 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, isPyPy
 +, ply
-+, nose
++, six
++, decorator
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "jmespath";
-+  version = "0.9.0";
++  pname = "jsonpath-rw";
++  version = "1.4.0";
++  disabled = isPyPy;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0g9xvl69y7nr3w7ag4fsp6sm4fqf6vrqjw7504x2hzrrsh3ampq8";
++    sha256 = "05c471281c45ae113f6103d1268ec7a4831a2e96aa80de45edc89b11fac4fbec";
 +  };
 +
-+  buildInputs = [ nose ];
-+  propagatedBuildInputs = [ ply ];
++  propagatedBuildInputs = [ ply six decorator ];
++
++  # ImportError: No module named tests
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/boto/jmespath;
-+    description = "JMESPath allows you to declaratively specify how to extract elements from a JSON document";
-+    license = "BSD";
++    homepage = https://github.com/kennknowles/python-jsonpath-rw;
++    description = "A robust and significantly extended implementation of JSONPath for Python, with a clear AST for metaprogramming";
++    license = licenses.asl20;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6df28e5bcf1f..16bead6f0747 100644
+index 16bead6f0747..7cc7e750762d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5619,23 +5619,7 @@ in {
+@@ -5641,31 +5641,7 @@ in {
  
-   jinja2_pluralize = callPackage ../development/python-modules/jinja2_pluralize { };
+   jupyterhub-ldapauthenticator = callPackage ../development/python-modules/jupyterhub-ldapauthenticator { };
  
--  jmespath = buildPythonPackage rec {
--    name = "jmespath-0.9.0";
+-  jsonpath_rw = buildPythonPackage rec {
+-    name = "jsonpath-rw-${version}";
+-    version = "1.4.0";
+-    disabled = isPyPy;
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/j/jmespath/${name}.tar.gz";
--      sha256 = "0g9xvl69y7nr3w7ag4fsp6sm4fqf6vrqjw7504x2hzrrsh3ampq8";
+-      url = "mirror://pypi/j/jsonpath-rw/${name}.tar.gz";
+-      sha256 = "05c471281c45ae113f6103d1268ec7a4831a2e96aa80de45edc89b11fac4fbec";
 -    };
 -
--    buildInputs = with self; [ nose ];
--    propagatedBuildInputs = with self; [ ply ];
+-    propagatedBuildInputs = with self; [
+-      ply
+-      six
+-      decorator
+-    ];
+-
+-    # ImportError: No module named tests
+-    doCheck = false;
 -
 -    meta = {
--      homepage = https://github.com/boto/jmespath;
--      description = "JMESPath allows you to declaratively specify how to extract elements from a JSON document";
--      license = "BSD";
+-      homepage = https://github.com/kennknowles/python-jsonpath-rw;
+-      description = "A robust and significantly extended implementation of JSONPath for Python, with a clear AST for metaprogramming";
+-      license = licenses.asl20;
 -    };
 -  };
-+  jmespath = callPackage ../development/python-modules/jmespath { };
++  jsonpath_rw = callPackage ../development/python-modules/jsonpath_rw { };
  
-   journalwatch = callPackage ../tools/system/journalwatch {
-     inherit (self) systemd pytest;
+   kerberos = buildPythonPackage rec {
+     name = "kerberos-1.2.4";
