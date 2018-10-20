@@ -1,91 +1,74 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] pythonPackages.pex: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:54 +0000
-Message-ID: <48739.patch.d40edcb91137@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] pythonPackages.poyo: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:55 +0000
+Message-ID: <48739.patch.2d5c53ce49c6@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/d40edcb9113702c244a06079238c5f62316f57a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/2d5c53ce49c69722f80383c595a1fa2d2b576203
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pex/default.nix            | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 25 +---------------
- 2 files changed, 30 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/development/python-modules/pex/default.nix
+ .../python-modules/poyo/default.nix           | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 16 +-------------
+ 2 files changed, 22 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/poyo/default.nix
 
-diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
+diff --git a/pkgs/development/python-modules/poyo/default.nix b/pkgs/development/python-modules/poyo/default.nix
 new file mode 100644
-index 000000000000..f7efec5c70ef
+index 000000000000..5a05f2dcafa4
 --- /dev/null
-+++ b/pkgs/development/python-modules/pex/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/poyo/default.nix
+@@ -0,0 +1,21 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pex";
-+  version = "1.2.7";
++  version = "0.4.0";
++  pname = "poyo";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1m0gx9182w1dybkyjwwjyd6i87x2dzv252ks2fj8yn6avlcp5z4q";
++    sha256 = "1f48ffl0j1f2lmgabajps7v8w90ppxbp5168gh8kh27bjd8xk5ca";
 +  };
 +
-+  prePatch = ''
-+    substituteInPlace setup.py --replace 'SETUPTOOLS_REQUIREMENT,' '"setuptools"'
-+  '';
-+
-+  # A few more dependencies I don't want to handle right now...
-+  doCheck = false;
-+
 +  meta = with stdenv.lib; {
-+    description = "A library and tool for generating .pex (Python EXecutable) files";
-+    homepage = "https://github.com/pantsbuild/pex";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ copumpkin ];
++    homepage = https://github.com/hackebrot/poyo;
++    description = "A lightweight YAML Parser for Python";
++    license = licenses.mit;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ba74e4708660..cd655aa83b39 100644
+index cd655aa83b39..97fb2d32fc78 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2025,30 +2025,7 @@ in {
+@@ -2052,21 +2052,7 @@ in {
+     inherit (pkgs.libsForQt5) poppler;
+   };
  
-   peppercorn = callPackage ../development/python-modules/peppercorn { };
- 
--  pex = buildPythonPackage rec {
--    name = "pex-${version}";
--    version = "1.2.7";
+-  poyo = buildPythonPackage rec {
+-    version = "0.4.0";
+-    name = "poyo-${version}";
 -
--    src = self.fetchPypi {
--      pname  = "pex";
--      sha256 = "1m0gx9182w1dybkyjwwjyd6i87x2dzv252ks2fj8yn6avlcp5z4q";
--      inherit version;
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/poyo/${name}.tar.gz";
+-      sha256 = "1f48ffl0j1f2lmgabajps7v8w90ppxbp5168gh8kh27bjd8xk5ca";
 -    };
--
--    prePatch = ''
--      substituteInPlace setup.py --replace 'SETUPTOOLS_REQUIREMENT,' '"setuptools"'
--    '';
--
--    # A few more dependencies I don't want to handle right now...
--    doCheck = false;
 -
 -    meta = {
--      description = "A library and tool for generating .pex (Python EXecutable) files";
--      homepage = "https://github.com/pantsbuild/pex";
--      license = licenses.asl20;
--      maintainers = with maintainers; [ copumpkin ];
+-      homepage = https://github.com/hackebrot/poyo;
+-      description = "A lightweight YAML Parser for Python";
+-      license = licenses.mit;
 -    };
 -  };
-+  pex = callPackage ../development/python-modules/pex { };
++  poyo = callPackage ../development/python-modules/poyo { };
  
-   phe = callPackage ../development/python-modules/phe { };
+   prov = callPackage ../development/python-modules/prov { };
  
