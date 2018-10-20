@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby: 2.5.2 -> 2.5.3
-Date: Sat, 20 Oct 2018 07:45:25 +0000
-Message-ID: <48693.c431558102@nixpkgs.nixlore.dev>
-In-Reply-To: <48693@nixpkgs.nixlore.dev>
-References: <48693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtensorflow: add pkgconfig file
+Date: Sat, 20 Oct 2018 07:49:55 +0000
+Message-ID: <48704.merged.1540021795@nixpkgs.nixlore.dev>
+In-Reply-To: <48704@nixpkgs.nixlore.dev>
+References: <48704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48693#issuecomment-431558102
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48704
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48693&attempt_id=d94aa622-bd59-4657-bccb-5f85bbdb91f4)
-
-Attempted: ruby
-
-Partial log (click to expand)
-```
-shrinking /nix/store/51sgjlq650kkxs7iz2wcz33lx74awn57-ruby-2.5.3/lib/ruby/2.5.0/aarch64-linux/bigdecimal.so
-shrinking /nix/store/51sgjlq650kkxs7iz2wcz33lx74awn57-ruby-2.5.3/lib/ruby/2.5.0/aarch64-linux/nkf.so
-shrinking /nix/store/51sgjlq650kkxs7iz2wcz33lx74awn57-ruby-2.5.3/lib/ruby/2.5.0/aarch64-linux/date_core.so
-shrinking /nix/store/51sgjlq650kkxs7iz2wcz33lx74awn57-ruby-2.5.3/lib/ruby/2.5.0/aarch64-linux/ripper.so
-gzipping man pages under /nix/store/51sgjlq650kkxs7iz2wcz33lx74awn57-ruby-2.5.3/share/man/
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/51sgjlq650kkxs7iz2wcz33lx74awn57-ruby-2.5.3/lib  /nix/store/51sgjlq650kkxs7iz2wcz33lx74awn57-ruby-2.5.3/bin
-patching script interpreter paths in /nix/store/51sgjlq650kkxs7iz2wcz33lx74awn57-ruby-2.5.3
-checking for references to /build in /nix/store/51sgjlq650kkxs7iz2wcz33lx74awn57-ruby-2.5.3...
-/nix/store/51sgjlq650kkxs7iz2wcz33lx74awn57-ruby-2.5.3
-```
+Merged into master as 35349b17cfe5ee76b13eb38fe793bb89eee8875c.
