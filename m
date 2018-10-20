@@ -1,27 +1,28 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "wirew0rm" <wirew0rm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] MCFM: init at 8.2
-Date: Sat, 20 Oct 2018 12:29:15 +0000
-Message-ID: <48674.rc226825816@nixpkgs.nixlore.dev>
-In-Reply-To: <48674.patch.493944f1a6cc@nixpkgs.nixlore.dev>
-References: <48674@nixpkgs.nixlore.dev> <48674.patch.493944f1a6cc@nixpkgs.nixlore.dev>
+Subject: release.nix breaks option example values in options.json
+Date: Sat, 20 Oct 2018 13:26:09 +0000
+Message-ID: <48745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48674#discussion_r226825816
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48745
+X-GitHub-Login: wirew0rm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/physics/MCFM/default.nix b/pkgs/applications/science/physics/MCFM/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +
-> +  makeFlags = [
-> +    "PDFROUTINES=LHAPDF"
-> +    "LHAPDFLIB=${lhapdf}/lib"
-> +  ];
-> +
-> +  installPhase = ''
-> +    mkdir -p "$out"/bin
+## Issue description
 
-Hooks should be run here as well.
+The example options shown on https://nixos.org/nixos/options.html and generated in
+https://github.com/NixOS/nixos-homepage/blob/master/Makefile#L233-L235
+are sometimes invalid nix.
+
+### Steps to reproduce
+
+See the example config from
+https://nixos.org/nixos/options.html#samba.share
+and compare to the original nix expression.
+The quotes for the left hand side are missing.
+Indentation and newlines would also be nice.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48745
