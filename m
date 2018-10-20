@@ -1,36 +1,34 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/znc: Fix regressions introduced in #45470
-Date: Sat, 20 Oct 2018 18:39:45 +0000
-Message-ID: <48756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/znc: Fix confOptions.extraZncConf being applied to wrong section
+Date: Sat, 20 Oct 2018 18:39:46 +0000
+Message-ID: <48756.patch.039fc37f9c7e@nixpkgs.nixlore.dev>
+In-Reply-To: <48756@nixpkgs.nixlore.dev>
+References: <48756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48756/commits/039fc37f9c7eac5d7f648b7fa21227726cb39319
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These bugs were introduced in #45470
-###### Motivation for this change
-hyper_ch reported the `extraZncConf` one on IRC. I mistakenly moved the `extraZncConf` lines to the user config section, when it should have stayed in the global section.
-
-Then I noticed the `uriPrefix` one myself when double checking that I didn't miss anything in the cleanup.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This bug was introduced in https://github.com/NixOS/nixpkgs/pull/41467
 ---
+ nixos/modules/services/networking/znc/options.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48756
-base-commit: ef10c808479b33683422bc08dbdd4f46bfd2cd75
+diff --git a/nixos/modules/services/networking/znc/options.nix b/nixos/modules/services/networking/znc/options.nix
+index 505ebb3bf0ad..29d16e20318b 100644
+--- a/nixos/modules/services/networking/znc/options.nix
++++ b/nixos/modules/services/networking/znc/options.nix
+@@ -254,8 +254,9 @@ in
+             listToAttrs (map (n: nameValuePair "#${n}" (mkDefault {})) net.channels);
+           extraConfig = if net.extraConf == "" then mkDefault null else net.extraConf;
+         }) c.networks;
+-        extraConfig = [ c.passBlock ] ++ optional (c.extraZncConf != "") c.extraZncConf;
++        extraConfig = [ c.passBlock ];
+       };
++      extraConfig = optional (c.extraZncConf != "") c.extraZncConf;
+     };
+   };
+ 
