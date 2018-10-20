@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mesa: 18.2.2 -> 18.2.3
-Date: Sat, 20 Oct 2018 03:46:52 +0000
-Message-ID: <48733.c431545634@nixpkgs.nixlore.dev>
+Date: Sat, 20 Oct 2018 03:47:04 +0000
+Message-ID: <48733.c431545640@nixpkgs.nixlore.dev>
 In-Reply-To: <48733@nixpkgs.nixlore.dev>
 References: <48733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48733#issuecomment-431545634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48733#issuecomment-431545640
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48733&attempt_id=cdb7dbd7-5b87-478a-8abb-2069abefadd6)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48733&attempt_id=1ac6c169-0bcb-467c-ac10-810c627555e2)
 
 Attempted: mesa
 
 Partial log (click to expand)
 ```
-stripping (with command strip and flags -S) in /nix/store/395wmfssi392mmflp28770cia4kdpc55-mesa-noglu-18.2.3-drivers/lib
-patching script interpreter paths in /nix/store/395wmfssi392mmflp28770cia4kdpc55-mesa-noglu-18.2.3-drivers
-checking for references to /build in /nix/store/395wmfssi392mmflp28770cia4kdpc55-mesa-noglu-18.2.3-drivers...
-shrinking RPATHs of ELF executables and libraries in /nix/store/7c10yqpqailgxgj9zf1kv51qi89sw969-mesa-noglu-18.2.3-osmesa
-shrinking /nix/store/7c10yqpqailgxgj9zf1kv51qi89sw969-mesa-noglu-18.2.3-osmesa/lib/libOSMesa.so.8.0.0
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7c10yqpqailgxgj9zf1kv51qi89sw969-mesa-noglu-18.2.3-osmesa/lib
-patching script interpreter paths in /nix/store/7c10yqpqailgxgj9zf1kv51qi89sw969-mesa-noglu-18.2.3-osmesa
-checking for references to /build in /nix/store/7c10yqpqailgxgj9zf1kv51qi89sw969-mesa-noglu-18.2.3-osmesa...
-/nix/store/vf5fpham9fak45ihs0pvzd3w8wyhz58m-mesa-noglu-18.2.3
+/nix/store/x5q2hmgd2yv1z171ksls7lj7av1pyjx0-mesa-noglu-18.2.3/lib/libglapi.0.dylib: fixing dylib
+/nix/store/x5q2hmgd2yv1z171ksls7lj7av1pyjx0-mesa-noglu-18.2.3/lib/libGLESv1_CM.1.dylib: fixing dylib
+/nix/store/x5q2hmgd2yv1z171ksls7lj7av1pyjx0-mesa-noglu-18.2.3/lib/libGLESv2.2.dylib: fixing dylib
+/nix/store/x5q2hmgd2yv1z171ksls7lj7av1pyjx0-mesa-noglu-18.2.3/lib/libGLX_mesa.0.dylib: fixing dylib
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/bfb88h918mfdymhvkg7khpd2aczxh75y-mesa-noglu-18.2.3-dev/lib
+patching script interpreter paths in /nix/store/bfb88h918mfdymhvkg7khpd2aczxh75y-mesa-noglu-18.2.3-dev
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/3yb0grvhk0ln7zhnk8j4qpq155931n1g-mesa-noglu-18.2.3-drivers
+/nix/store/x5q2hmgd2yv1z171ksls7lj7av1pyjx0-mesa-noglu-18.2.3
 ```
