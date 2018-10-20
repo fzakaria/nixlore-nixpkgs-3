@@ -1,74 +1,81 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] pythonPackages.distutils_extra: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:42:27 +0000
-Message-ID: <48739.patch.83f9f1ef38e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] pythonPackages.pyxdg: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:42:28 +0000
+Message-ID: <48739.patch.ddce81ce8a1a@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/83f9f1ef38e53e8b5e35fd1e5bddd1d6dca42314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/ddce81ce8a1ade831c82e17c100bac1f40a1737e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../distutils_extra/default.nix               | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 16 +-------------
- 2 files changed, 22 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/distutils_extra/default.nix
+ .../python-modules/pyxdg/default.nix          | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +-------------
+ 2 files changed, 26 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pyxdg/default.nix
 
-diff --git a/pkgs/development/python-modules/distutils_extra/default.nix b/pkgs/development/python-modules/distutils_extra/default.nix
+diff --git a/pkgs/development/python-modules/pyxdg/default.nix b/pkgs/development/python-modules/pyxdg/default.nix
 new file mode 100644
-index 000000000000..52b3b41b02bc
+index 000000000000..31b2ff4e9883
 --- /dev/null
-+++ b/pkgs/development/python-modules/distutils_extra/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/development/python-modules/pyxdg/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchurl
++, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "distutils-extra";
-+  version = "2.39";
++  pname = "pyxdg";
++  version = "0.25";
 +
-+  src = fetchurl {
-+    url = "http://launchpad.net/python-distutils-extra/trunk/${version}/+download/python-${pname}-${version}.tar.gz";
-+    sha256 = "1bv3h2p9ffbzyddhi5sccsfwrm3i6yxzn0m06fdxkj2zsvs28gvj";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "81e883e0b9517d624e8b0499eb267b82a815c0b7146d5269f364988ae031279d";
 +  };
 +
++  # error: invalid command 'test'
++  doCheck = false;
++
 +  meta = with stdenv.lib; {
-+    homepage = https://launchpad.net/python-distutils-extra;
-+    description = "Enhancements to Python's distutils";
-+    license = licenses.gpl2;
++    homepage = http://freedesktop.org/wiki/Software/pyxdg;
++    description = "Contains implementations of freedesktop.org standards";
++    license = licenses.lgpl2;
++    maintainers = with maintainers; [ domenkozar ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 47281cf65632..91e8948d2f18 100644
+index 91e8948d2f18..ca104f8f686f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2213,21 +2213,7 @@ in {
+@@ -2215,24 +2215,7 @@ in {
  
-   descartes = callPackage ../development/python-modules/descartes { };
+   distutils_extra = callPackage ../development/python-modules/distutils_extra { };
  
--  distutils_extra = buildPythonPackage rec {
--    name = "distutils-extra-${version}";
--    version = "2.39";
+-  pyxdg = buildPythonPackage rec {
+-    name = "pyxdg-0.25";
 -
 -    src = pkgs.fetchurl {
--      url = "http://launchpad.net/python-distutils-extra/trunk/${version}/+download/python-${name}.tar.gz";
--      sha256 = "1bv3h2p9ffbzyddhi5sccsfwrm3i6yxzn0m06fdxkj2zsvs28gvj";
+-      url = "mirror://pypi/p/pyxdg/${name}.tar.gz";
+-      sha256 = "81e883e0b9517d624e8b0499eb267b82a815c0b7146d5269f364988ae031279d";
 -    };
 -
+-    # error: invalid command 'test'
+-    doCheck = false;
+-
 -    meta = {
--      homepage = https://launchpad.net/python-distutils-extra;
--      description = "Enhancements to Python's distutils";
--      license = licenses.gpl2;
+-      homepage = http://freedesktop.org/wiki/Software/pyxdg;
+-      description = "Contains implementations of freedesktop.org standards";
+-      license = licenses.lgpl2;
+-      maintainers = with maintainers; [ domenkozar ];
 -    };
 -  };
-+  distutils_extra = callPackage ../development/python-modules/distutils_extra { };
++  pyxdg = callPackage ../development/python-modules/pyxdg { };
  
-   pyxdg = buildPythonPackage rec {
-     name = "pyxdg-0.25";
+   chardet = callPackage ../development/python-modules/chardet { };
+ 
