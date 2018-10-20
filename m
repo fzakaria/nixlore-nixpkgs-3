@@ -1,72 +1,98 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] pythonPackages.ipdbplugin: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:40:54 +0000
-Message-ID: <48739.patch.85731ef51c8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] pythonPackages.pythonIRClib: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:40:55 +0000
+Message-ID: <48739.patch.d430e7ece135@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/85731ef51c8b4f7285547633f9b4eb99956a6199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/d430e7ece13564115c4cd56ff61831cfc9610d39
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ipdbplugin/default.nix     | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  9 +------
- 2 files changed, 27 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/development/python-modules/ipdbplugin/default.nix
+ .../python-modules/pythonirclib/default.nix   | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 27 +--------------
+ 2 files changed, 35 insertions(+), 26 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pythonirclib/default.nix
 
-diff --git a/pkgs/development/python-modules/ipdbplugin/default.nix b/pkgs/development/python-modules/ipdbplugin/default.nix
+diff --git a/pkgs/development/python-modules/pythonirclib/default.nix b/pkgs/development/python-modules/pythonirclib/default.nix
 new file mode 100644
-index 000000000000..1f5435461abc
+index 000000000000..35873d301be4
 --- /dev/null
-+++ b/pkgs/development/python-modules/ipdbplugin/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/python-modules/pythonirclib/default.nix
+@@ -0,0 +1,34 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
-+, nose
-+, ipython
++, fetchurl
++, paver
++, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ipdbplugin";
-+  version = "1.4";
++  pname = "irclib";
++  version = "0.4.8";
++  disabled = isPy3k;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "4778d78b5d0af1a2a6d341aed9e72eb73b1df6b179e145b4845d3a209137029c";
++  src = fetchurl {
++    url = "mirror://sourceforge/python-irclib/python-irclib-${version}.tar.gz";
++    sha256 = "1x5456y4rbxmnw4yblhb4as5791glcw394bm36px3x6l05j3mvl1";
 +  };
 +
-+  propagatedBuildInputs = [ nose ipython ];
++  patches = [(fetchurl {
++    url = "http://trac.uwc.ac.za/trac/python_tools/browser/xmpp/resources/irc-transport/irclib.py.diff?rev=387&format=raw";
++    name = "irclib.py.diff";
++    sha256 = "5fb8d95d6c95c93eaa400b38447c63e7a176b9502bc49b2f9b788c9905f4ec5e";
++  })];
++
++  patchFlags = "irclib.py";
++
++  propagatedBuildInputs = [ paver ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://github.com/flavioamieiro/nose-ipdb/tree/master;
-+    description = "Nose plugin to use iPdb instead of Pdb when tests fail";
-+    license = licenses.lgpl2;
-+    maintainers = [ maintainers.costrouc ];
++    description = "Python IRC library";
++    homepage = https://bitbucket.org/jaraco/irc;
++    license = with licenses; [ lgpl21 ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2bebd5a01fdb..bda9da7b9fa5 100644
+index bda9da7b9fa5..9a5b151ac228 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5593,14 +5593,7 @@ in {
+@@ -5595,32 +5595,7 @@ in {
  
-   ipdb = callPackage ../development/python-modules/ipdb { };
+   ipdbplugin = callPackage ../development/python-modules/ipdbplugin { };
  
--  ipdbplugin = buildPythonPackage {
--    name = "ipdbplugin-1.4";
+-  pythonIRClib = buildPythonPackage rec {
+-    name = "irclib-${version}";
+-    version = "0.4.8";
+-
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/i/ipdbplugin/ipdbplugin-1.4.tar.gz";
--      sha256 = "4778d78b5d0af1a2a6d341aed9e72eb73b1df6b179e145b4845d3a209137029c";
+-      url = "mirror://sourceforge/python-irclib/python-irclib-${version}.tar.gz";
+-      sha256 = "1x5456y4rbxmnw4yblhb4as5791glcw394bm36px3x6l05j3mvl1";
 -    };
--    propagatedBuildInputs = with self; [ self.nose self.ipython ];
+-
+-    patches = [(pkgs.fetchurl {
+-      url = "http://trac.uwc.ac.za/trac/python_tools/browser/xmpp/resources/irc-transport/irclib.py.diff?rev=387&format=raw";
+-      name = "irclib.py.diff";
+-      sha256 = "5fb8d95d6c95c93eaa400b38447c63e7a176b9502bc49b2f9b788c9905f4ec5e";
+-    })];
+-
+-    patchFlags = "irclib.py";
+-
+-    propagatedBuildInputs = with self; [ paver ];
+-
+-    disabled = isPy3k;
+-    meta = {
+-      description = "Python IRC library";
+-      homepage = https://bitbucket.org/jaraco/irc;
+-      license = with licenses; [ lgpl21 ];
+-    };
 -  };
-+  ipdbplugin = callPackage ../development/python-modules/ipdbplugin { };
++  pythonIRClib = callPackage ../development/python-modules/pythonirclib { };
  
-   pythonIRClib = buildPythonPackage rec {
-     name = "irclib-${version}";
+   iso-639 = callPackage ../development/python-modules/iso-639 {};
+ 
