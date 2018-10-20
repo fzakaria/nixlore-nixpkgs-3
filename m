@@ -1,82 +1,93 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] pythonPackages.setuptools-git: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:42:21 +0000
-Message-ID: <48739.patch.65d71d574f66@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] pythonPackages.watchdog: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:42:22 +0000
+Message-ID: <48739.patch.b37a318d4171@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/65d71d574f66e035fc9348b5250dbe9560eee41a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/b37a318d4171fbf9a88b8a3d62f528cc28ab2ad7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/setuptools-git/default.nix | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +--------------
- 2 files changed, 26 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/setuptools-git/default.nix
+ .../python-modules/watchdog/default.nix       | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 24 +-------------
+ 2 files changed, 33 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/watchdog/default.nix
 
-diff --git a/pkgs/development/python-modules/setuptools-git/default.nix b/pkgs/development/python-modules/setuptools-git/default.nix
+diff --git a/pkgs/development/python-modules/watchdog/default.nix b/pkgs/development/python-modules/watchdog/default.nix
 new file mode 100644
-index 000000000000..c68ba10a3209
+index 000000000000..1e5e5653b9d8
 --- /dev/null
-+++ b/pkgs/development/python-modules/setuptools-git/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/watchdog/default.nix
+@@ -0,0 +1,32 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, argh
++, pathtools
++, pyyaml
 +, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "setuptools-git";
-+  version = "1.1";
++  pname = "watchdog";
++  version = "0.8.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "047d7595546635edebef226bc566579d422ccc48a8a91c7d32d8bd174f68f831";
++    sha256 = "0qj1vqszxwfx6d1s66s96jmfmy2j94bywxiqdydh6ikpvcm8hrby";
 +  };
 +
-+  propagatedBuildInputs = [ pkgs.git ];
++  buildInputs = stdenv.lib.optionals stdenv.isDarwin
++    [ pkgs.darwin.apple_sdk.frameworks.CoreServices pkgs.darwin.cf-private ];
++  propagatedBuildInputs = [ argh pathtools pyyaml ];
++
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Setuptools revision control system plugin for Git";
-+    homepage = https://pypi.python.org/pypi/setuptools-git;
-+    license = licenses.bsd3;
++    description = "Python API and shell utilities to monitor file system events";
++    homepage = https://github.com/gorakhargosh/watchdog;
++    license = licenses.asl20;
++    maintainers = with maintainers; [ goibhniu ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 849e956178f3..a386448dc7f9 100644
+index a386448dc7f9..4220846ffec7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2191,25 +2191,7 @@ in {
+@@ -2193,29 +2193,7 @@ in {
  
-   repoze_sphinx_autointerface =  callPackage ../development/python-modules/repoze_sphinx_autointerface { };
+   setuptools-git = callPackage ../development/python-modules/setuptools-git { };
  
--  setuptools-git = buildPythonPackage rec {
--    name = "setuptools-git-${version}";
--    version = "1.1";
+-  watchdog = buildPythonPackage rec {
+-    name = "watchdog-${version}";
+-    version = "0.8.3";
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/s/setuptools-git/${name}.tar.gz";
--      sha256 = "047d7595546635edebef226bc566579d422ccc48a8a91c7d32d8bd174f68f831";
--    };
+-    propagatedBuildInputs = with self; [ argh pathtools pyyaml ];
 -
--    propagatedBuildInputs = [ pkgs.git ];
+-    buildInputs = stdenv.lib.optionals stdenv.isDarwin
+-      [ pkgs.darwin.apple_sdk.frameworks.CoreServices pkgs.darwin.cf-private ];
+-
 -    doCheck = false;
 -
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/w/watchdog/${name}.tar.gz";
+-      sha256 = "0qj1vqszxwfx6d1s66s96jmfmy2j94bywxiqdydh6ikpvcm8hrby";
+-    };
+-
 -    meta = {
--      description = "Setuptools revision control system plugin for Git";
--      homepage = https://pypi.python.org/pypi/setuptools-git;
--      license = licenses.bsd3;
+-      description = "Python API and shell utilities to monitor file system events";
+-      homepage = https://github.com/gorakhargosh/watchdog;
+-      license = licenses.asl20;
+-      maintainers = with maintainers; [ goibhniu ];
 -    };
 -  };
--
-+  setuptools-git = callPackage ../development/python-modules/setuptools-git { };
++  watchdog = callPackage ../development/python-modules/watchdog { };
  
-   watchdog = buildPythonPackage rec {
-     name = "watchdog-${version}";
+   pywatchman = callPackage ../development/python-modules/pywatchman { };
+ 
