@@ -1,69 +1,77 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] python3.pkgs.celery-batches: init at 0.2
-Date: Sat, 20 Oct 2018 00:10:48 +0000
-Message-ID: <48726.patch.f089815beab9@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] python3.pkgs.translate-toolkit: init at 2.3.0
+Date: Sat, 20 Oct 2018 00:10:49 +0000
+Message-ID: <48726.patch.4077b2e9febe@nixpkgs.nixlore.dev>
 In-Reply-To: <48726@nixpkgs.nixlore.dev>
 References: <48726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48726/commits/f089815beab943dac0d116709ee261c64260cfaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48726/commits/4077b2e9febeb1cca7dbfb53b31a8397cf1ac28d
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/celery-batches/default.nix | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/celery-batches/default.nix
+ .../translate-toolkit/default.nix             | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/translate-toolkit/default.nix
 
-diff --git a/pkgs/development/python-modules/celery-batches/default.nix b/pkgs/development/python-modules/celery-batches/default.nix
+diff --git a/pkgs/development/python-modules/translate-toolkit/default.nix b/pkgs/development/python-modules/translate-toolkit/default.nix
 new file mode 100644
-index 000000000000..ee0d9f9b5471
+index 000000000000..47749b70b13f
 --- /dev/null
-+++ b/pkgs/development/python-modules/celery-batches/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/translate-toolkit/default.nix
+@@ -0,0 +1,38 @@
 +{ stdenv
++, fetchPypi
 +, buildPythonPackage
-+, fetchFromGitHub
++, six
++, diff-match-patch
++, lxml
++, python-Levenshtein
++, chardet
++, pycountry
 +, pytest
-+, celery
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "celery-batches";
-+  version = "0.2";
++  pname = "translate-toolkit";
++  version = "2.3.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "percipient";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "13j4m9k4hf23118yv86999kq80i0pkz6bar4g1gp8yr6nqgy3dhi";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1jscg7mc7i22szfmg7r7b3msgk5w6cpx9fi4kr1dbwpx36j2acvn";
 +  };
 +
++  propagatedBuildInputs = [
++    six diff-match-patch lxml python-Levenshtein chardet pycountry
++  ];
 +  checkInputs = [ pytest ];
-+  propagatedBuildInputs = [ celery ];
 +
-+  checkPhase = "py.test";
++  # test_xliff_conformance requires network
++  checkPhase = ''
++    py.test -k 'not test_xliff_conformance' tests
++  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/percipient/celery-batches;
-+    description = "Celery Batches allows processing of multiple Celery task requests together";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ jtojnar ];
++    description = "Useful localization tools for building localization & translation systems";
++    homepage = https://toolkit.translatehouse.org/;
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ phile314 jtojnar ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bdb5607fe181..352c6f46d9ea 100644
+index 352c6f46d9ea..14c09806db2a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1253,6 +1253,8 @@ in {
+@@ -4589,6 +4589,8 @@ in {
  
-   celery = callPackage ../development/python-modules/celery { };
+   tracing = callPackage ../development/python-modules/tracing { };
  
-+  celery-batches = callPackage ../development/python-modules/celery-batches { };
++  translate-toolkit = callPackage ../development/python-modules/translate-toolkit { };
 +
-   cerberus = callPackage ../development/python-modules/cerberus { };
+   translationstring = callPackage ../development/python-modules/translationstring { };
  
-   certifi = callPackage ../development/python-modules/certifi { };
+   ttystatus = callPackage ../development/python-modules/ttystatus { };
