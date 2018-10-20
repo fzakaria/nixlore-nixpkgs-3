@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cairo: 1.15.14 -> 1.16.0
-Date: Sat, 20 Oct 2018 03:37:48 +0000
-Message-ID: <48734.c431545208@nixpkgs.nixlore.dev>
-In-Reply-To: <48734@nixpkgs.nixlore.dev>
-References: <48734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 18.2.2 -> 18.2.3
+Date: Sat, 20 Oct 2018 03:46:52 +0000
+Message-ID: <48733.c431545634@nixpkgs.nixlore.dev>
+In-Reply-To: <48733@nixpkgs.nixlore.dev>
+References: <48733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48734#issuecomment-431545208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48733#issuecomment-431545634
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48734&attempt_id=625c037f-d9f4-4a38-8042-9e38b5200f22)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48733&attempt_id=cdb7dbd7-5b87-478a-8abb-2069abefadd6)
 
-Attempted: cairo
+Attempted: mesa
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/vfh9j9cxzaydrgw37skrbz3ji796d3c6-cairo-1.16.0-dev/bin/cairo-sphinx
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vfh9j9cxzaydrgw37skrbz3ji796d3c6-cairo-1.16.0-dev/lib  /nix/store/vfh9j9cxzaydrgw37skrbz3ji796d3c6-cairo-1.16.0-dev/bin
-patching script interpreter paths in /nix/store/vfh9j9cxzaydrgw37skrbz3ji796d3c6-cairo-1.16.0-dev
-/nix/store/vfh9j9cxzaydrgw37skrbz3ji796d3c6-cairo-1.16.0-dev/bin/cairo-trace: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/vfh9j9cxzaydrgw37skrbz3ji796d3c6-cairo-1.16.0-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/wspq04fsb3p8cfhk58pvwwq9wcld9sq8-cairo-1.16.0-devdoc
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/wspq04fsb3p8cfhk58pvwwq9wcld9sq8-cairo-1.16.0-devdoc
-checking for references to /build in /nix/store/wspq04fsb3p8cfhk58pvwwq9wcld9sq8-cairo-1.16.0-devdoc...
+stripping (with command strip and flags -S) in /nix/store/395wmfssi392mmflp28770cia4kdpc55-mesa-noglu-18.2.3-drivers/lib
+patching script interpreter paths in /nix/store/395wmfssi392mmflp28770cia4kdpc55-mesa-noglu-18.2.3-drivers
+checking for references to /build in /nix/store/395wmfssi392mmflp28770cia4kdpc55-mesa-noglu-18.2.3-drivers...
+shrinking RPATHs of ELF executables and libraries in /nix/store/7c10yqpqailgxgj9zf1kv51qi89sw969-mesa-noglu-18.2.3-osmesa
+shrinking /nix/store/7c10yqpqailgxgj9zf1kv51qi89sw969-mesa-noglu-18.2.3-osmesa/lib/libOSMesa.so.8.0.0
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7c10yqpqailgxgj9zf1kv51qi89sw969-mesa-noglu-18.2.3-osmesa/lib
+patching script interpreter paths in /nix/store/7c10yqpqailgxgj9zf1kv51qi89sw969-mesa-noglu-18.2.3-osmesa
+checking for references to /build in /nix/store/7c10yqpqailgxgj9zf1kv51qi89sw969-mesa-noglu-18.2.3-osmesa...
+/nix/store/vf5fpham9fak45ihs0pvzd3w8wyhz58m-mesa-noglu-18.2.3
 ```
