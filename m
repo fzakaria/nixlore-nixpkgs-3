@@ -1,81 +1,87 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] pythonPackages.linode: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:07 +0000
-Message-ID: <48739.patch.3f60a4cce4dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] pythonPackages.lxc: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:08 +0000
+Message-ID: <48739.patch.93e026ce04df@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/3f60a4cce4dd29a82b4ab76fcd7ca5e775234721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/93e026ce04df3b495ba70bcf7747a3533af5d5d9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/linode/default.nix         | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +-------------
- 2 files changed, 26 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/linode/default.nix
+ .../python-modules/lxc/default.nix            | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +-------------
+ 2 files changed, 30 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/lxc/default.nix
 
-diff --git a/pkgs/development/python-modules/linode/default.nix b/pkgs/development/python-modules/linode/default.nix
+diff --git a/pkgs/development/python-modules/lxc/default.nix b/pkgs/development/python-modules/lxc/default.nix
 new file mode 100644
-index 000000000000..d0c8b0ff7943
+index 000000000000..a078d33a8895
 --- /dev/null
-+++ b/pkgs/development/python-modules/linode/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/lxc/default.nix
+@@ -0,0 +1,29 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
-+, requests
++, fetchFromGitHub
++, isPy3k
++, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "linode";
-+  version = "0.4";
++  pname = "python-lxc-unstable";
++  version = "2016-08-25";
++  disabled = isPy3k;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "db3c2a7fab8966d903a63f16c515bff241533e4ef2d746aa7aae4a49bba5e573";
++  src = fetchFromGitHub {
++    owner = "lxc";
++    repo = "python2-lxc";
++    rev = "0553f05d23b56b59bf3015fa5e45bfbfab9021ef";
++    sha256 = "0p9kb20xvq91gx2wfs3vppb7vsp8kmd90i3q95l4nl1y4aismdn4";
 +  };
 +
-+  propagatedBuildInputs = [ requests ];
++  buildInputs = [ pkgs.lxc ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = "https://github.com/ghickman/linode";
-+    description = "A thin python wrapper around Linode's API";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ nslqqq ];
++    description = "Out of tree python 2.7 binding for liblxc";
++    homepage = https://github.com/lxc/python2-lxc;
++    license = licenses.lgpl2;
++    maintainers = with maintainers; [ mic92 ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 174eed85c3be..8cf847a07c35 100644
+index 8cf847a07c35..c259ed984c55 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5721,24 +5721,7 @@ in {
+@@ -5765,26 +5765,7 @@ in {
  
-   line_profiler = callPackage ../development/python-modules/line_profiler { };
+   lxml = callPackage ../development/python-modules/lxml {inherit (pkgs) libxml2 libxslt;};
  
--  linode = buildPythonPackage rec {
--    name = "linode-${version}";
--    version = "0.4";
+-  lxc = buildPythonPackage (rec {
+-    name = "python-lxc-unstable-2016-08-25";
+-    disabled = !isPy27;
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/l/linode/linode-${version}.tar.gz";
--      sha256 = "db3c2a7fab8966d903a63f16c515bff241533e4ef2d746aa7aae4a49bba5e573";
+-    src = pkgs.fetchFromGitHub {
+-      owner = "lxc";
+-      repo = "python2-lxc";
+-      rev = "0553f05d23b56b59bf3015fa5e45bfbfab9021ef";
+-      sha256 = "0p9kb20xvq91gx2wfs3vppb7vsp8kmd90i3q95l4nl1y4aismdn4";
 -    };
 -
--    propagatedBuildInputs = with self; [ requests ];
+-    buildInputs = [ pkgs.lxc ];
 -
 -    meta = {
--      homepage = "https://github.com/ghickman/linode";
--      description = "A thin python wrapper around Linode's API";
--      license = licenses.mit;
--      maintainers = with maintainers; [ nslqqq ];
+-      description = "Out of tree python 2.7 binding for liblxc";
+-      homepage = https://github.com/lxc/python2-lxc;
+-      license = licenses.lgpl2;
+-      maintainers = with maintainers; [ mic92 ];
 -    };
--  };
-+  linode = callPackage ../development/python-modules/linode { };
+-  });
++  lxc = callPackage ../development/python-modules/lxc { };
  
-   linode-api = callPackage ../development/python-modules/linode-api { };
+   py_scrypt = callPackage ../development/python-modules/py_scrypt { };
  
