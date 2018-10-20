@@ -1,32 +1,64 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elementary-icon-theme: 4.3.1 -> 5.0
-Date: Sat, 20 Oct 2018 23:00:48 +0000
-Message-ID: <48761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elementary-icon-theme: 4.3.1 -> 5.0
+Date: Sat, 20 Oct 2018 23:00:49 +0000
+Message-ID: <48761.patch.526d2b28c912@nixpkgs.nixlore.dev>
+In-Reply-To: <48761@nixpkgs.nixlore.dev>
+References: <48761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48761/commits/526d2b28c9120f715513e8301d349ed91b699f26
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Update to version [5.0](https://github.com/elementary/icons/releases)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/48761
-base-commit: 27f51b4884390813c400028d561581703fc976b9
+ .../icons/elementary-icon-theme/default.nix   | 28 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/data/icons/elementary-icon-theme/default.nix b/pkgs/data/icons/elementary-icon-theme/default.nix
+index db4b5ea6387b..75847041ce6b 100644
+--- a/pkgs/data/icons/elementary-icon-theme/default.nix
++++ b/pkgs/data/icons/elementary-icon-theme/default.nix
+@@ -1,23 +1,31 @@
+-{ stdenv, fetchurl, cmake, gtk3 }:
++{ stdenv, fetchFromGitHub, meson, ninja, python3, gtk3 }:
+ 
+ stdenv.mkDerivation rec {
+   name = "elementary-icon-theme-${version}";
+-  version = "4.3.1";
++  version = "5.0";
+ 
+-  src = fetchurl {
+-    url = "https://launchpad.net/elementaryicons/4.x/${version}/+download/${name}.tar.xz";
+-    sha256 = "1rp22igvnx71l94j5a6px142329djhk2psm1wfgbhdxbj23hw9kb";
++  src = fetchFromGitHub {
++    owner = "elementary";
++    repo = "icons";
++    rev = version;
++    sha256 = "146s26q4bb5sag35iv42hrnbdciam2ajl7s5s5jayli5vp8bw08w";
+   };
+ 
+-  nativeBuildInputs = [ cmake gtk3 ];
++  nativeBuildInputs = [ meson ninja python3 gtk3 ];
+ 
+-  postPatch = "cat > volumeicon/CMakeLists.txt";
+-  postFixup = "gtk-update-icon-cache $out/share/icons/elementary";
++  postPatch = ''
++    chmod +x meson/symlink.py
++    patchShebangs .
++    sed -i volumeicon/meson.build -e "s,'/','$out',"
++  '';
+ 
++  postFixup = ''
++    gtk-update-icon-cache $out/share/icons/elementary
++  '';
+ 
+   meta = with stdenv.lib; {
+-    description = "Elementary icon theme";
+-    homepage = https://launchpad.net/elementaryicons;
++    description = "Icons from the Elementary Project";
++    homepage = https://github.com/elementary/icons;
+     license = licenses.gpl3;
+     platforms = platforms.all;
+     maintainers = with maintainers; [ simonvandel ];
