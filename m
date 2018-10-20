@@ -1,267 +1,75 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] pythonPackages.gtimelog: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:24 +0000
-Message-ID: <48739.patch.ce6ed524b376@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] pythonPackages.imagesize: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:25 +0000
+Message-ID: <48739.patch.80f7dc9c5572@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/ce6ed524b3763f3bcb0116e86e118067f4b24f9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/80f7dc9c5572b7561a116ebf3b1b6df5905aee23
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gtimelog/default.nix       |  44 +++++
- pkgs/top-level/python-packages.nix            | 166 +-----------------
- 2 files changed, 51 insertions(+), 159 deletions(-)
- create mode 100644 pkgs/development/python-modules/gtimelog/default.nix
+ .../python-modules/imagesize/default.nix      | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 17 +--------------
+ 2 files changed, 22 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/imagesize/default.nix
 
-diff --git a/pkgs/development/python-modules/gtimelog/default.nix b/pkgs/development/python-modules/gtimelog/default.nix
+diff --git a/pkgs/development/python-modules/imagesize/default.nix b/pkgs/development/python-modules/imagesize/default.nix
 new file mode 100644
-index 000000000000..40115f398c62
+index 000000000000..32a8310334ae
 --- /dev/null
-+++ b/pkgs/development/python-modules/gtimelog/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/imagesize/default.nix
+@@ -0,0 +1,21 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchurl
-+, pkgs
-+, python
-+, pygobject3
++, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "gtimelog";
-+  version = "0.9.1";
++  pname = "imagesize";
++  version = "0.7.0";
 +
-+  src = pkgs.fetchurl {
-+    url = "https://github.com/gtimelog/gtimelog/archive/${version}.tar.gz";
-+    sha256 = "0qk8fv8cszzqpdi3wl9vvkym1jil502ycn6sic4jrxckw5s9jsfj";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0msgz4ncp2nb5nbsxnf8kvxsl6nhwvc3b46ik097fvznl3y10gdv";
 +  };
 +
-+  buildInputs = [ pkgs.glibcLocales ];
-+
-+  LC_ALL="en_US.UTF-8";
-+
-+  # TODO: AppIndicator
-+  propagatedBuildInputs = [ pkgs.gobjectIntrospection pygobject3 pkgs.makeWrapper pkgs.gtk3 ];
-+
-+  checkPhase = ''
-+    substituteInPlace runtests --replace "/usr/bin/env python" "${python}/bin/${python.executable}"
-+    ./runtests
-+  '';
-+
-+  preFixup = ''
-+      wrapProgram $out/bin/gtimelog \
-+        --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
-+        --prefix LD_LIBRARY_PATH ":" "${pkgs.gtk3.out}/lib" \
-+  '';
-+
 +  meta = with stdenv.lib; {
-+    description = "A small Gtk+ app for keeping track of your time. It's main goal is to be as unintrusive as possible";
-+    homepage = https://mg.pov.lt/gtimelog/;
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ ocharles ];
-+    platforms = platforms.unix;
++    description = "Getting image size from png/jpeg/jpeg2000/gif file";
++    homepage = https://github.com/shibukawa/imagesize_py;
++    license = with licenses; [ mit ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1a8b564d7b84..7e443419c410 100644
+index 7e443419c410..1d7fcc8c62a6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1846,41 +1846,7 @@ in {
-     gst-plugins-base = pkgs.gst_all_1.gst-plugins-base;
-   };
+@@ -1884,22 +1884,7 @@ in {
  
--  gtimelog = buildPythonPackage rec {
--    name = "gtimelog-${version}";
--    version = "0.9.1";
+   ijson = callPackage ../development/python-modules/ijson {};
+ 
+-  imagesize = buildPythonPackage rec {
+-    name = "imagesize-${version}";
+-    version = "0.7.0";
 -
 -    src = pkgs.fetchurl {
--      url = "https://github.com/gtimelog/gtimelog/archive/${version}.tar.gz";
--      sha256 = "0qk8fv8cszzqpdi3wl9vvkym1jil502ycn6sic4jrxckw5s9jsfj";
+-      url = "mirror://pypi/i/imagesize/${name}.tar.gz";
+-      sha256 = "0msgz4ncp2nb5nbsxnf8kvxsl6nhwvc3b46ik097fvznl3y10gdv";
 -    };
--
--    buildInputs = [ pkgs.glibcLocales ];
--
--    LC_ALL="en_US.UTF-8";
--
--    # TODO: AppIndicator
--    propagatedBuildInputs = with self; [ pkgs.gobjectIntrospection pygobject3 pkgs.makeWrapper pkgs.gtk3 ];
--
--    checkPhase = ''
--      substituteInPlace runtests --replace "/usr/bin/env python" "${python}/bin/${python.executable}"
--      ./runtests
--    '';
--
--    preFixup = ''
--        wrapProgram $out/bin/gtimelog \
--          --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
--          --prefix LD_LIBRARY_PATH ":" "${pkgs.gtk3.out}/lib" \
--    '';
 -
 -    meta = {
--      description = "A small Gtk+ app for keeping track of your time. It's main goal is to be as unintrusive as possible";
--      homepage = https://mg.pov.lt/gtimelog/;
--      license = licenses.gpl2Plus;
--      maintainers = with maintainers; [ ocharles ];
--      platforms = platforms.unix;
--    };
--  };
-+  gtimelog = callPackage ../development/python-modules/gtimelog { };
- 
-   gurobipy = if stdenv.hostPlatform.system == "x86_64-darwin"
-   then callPackage ../development/python-modules/gurobipy/darwin.nix {
-@@ -1892,143 +1858,25 @@ in {
- 
-   hbmqtt = callPackage ../development/python-modules/hbmqtt { };
- 
--  helper = buildPythonPackage rec {
--    pname = "helper";
--    version = "2.4.1";
--    name = "${pname}-${version}";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/h/${pname}/${name}.tar.gz";
--      sha256 = "4e33dde42ad4df30fb7790689f93d77252cff26a565610d03ff2e434865a53a2";
--    };
--
--    buildInputs = with self; [ mock ];
--    propagatedBuildInputs = with self; [ pyyaml ];
--
--    # No tests
--    doCheck = false;
--
--    meta = {
--      description = "Development library for quickly writing configurable applications and daemons";
--      homepage = https://helper.readthedocs.org/;
--      license = licenses.bsd3;
--    };
--
--
--  };
-+  helper = callPackage ../development/python-modules/helper { };
- 
-   hiro = callPackage ../development/python-modules/hiro {};
- 
-   hglib = callPackage ../development/python-modules/hglib {};
- 
--  humanize = buildPythonPackage rec {
--    version = "0.5.1";
--    name = "humanize-${version}";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/h/humanize/${name}.tar.gz";
--      sha256 = "a43f57115831ac7c70de098e6ac46ac13be00d69abbf60bdcac251344785bb19";
--    };
--
--    buildInputs = with self; [ mock ];
--
--    doCheck = false;
--
--    meta = {
--      description = "Python humanize utilities";
--      homepage = https://github.com/jmoiron/humanize;
--      license = licenses.mit;
--      maintainers = with maintainers; [ ];
--      platforms = platforms.linux; # can only test on linux
+-      description = "Getting image size from png/jpeg/jpeg2000/gif file";
+-      homepage = https://github.com/shibukawa/imagesize_py;
+-      license = with licenses; [ mit ];
 -    };
 -
 -  };
-+  humanize = callPackage ../development/python-modules/humanize { };
++  imagesize = callPackage ../development/python-modules/imagesize { };
  
-   hupper = callPackage ../development/python-modules/hupper {};
- 
--  hovercraft = buildPythonPackage rec {
--    disabled = ! isPy3k;
--    name = "hovercraft-${version}";
--    version = "2.0";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/h/hovercraft/${name}.tar.gz";
--      sha256 = "0lqxr816lymgnywln8bbv9nrmkyahjjcjkm9kjyny9bflayz4f1g";
--    };
--
--    propagatedBuildInputs = with self; [ docutils lxml manuel pygments svg-path watchdog ];
--
--    # one test assumes we have docutils 0.12
--    # TODO: enable tests after upgrading docutils to 0.12
--    doCheck = false;
--
--    meta = {
--      description = "A tool to make impress.js presentations from reStructuredText";
--      homepage = https://github.com/regebro/hovercraft;
--      license = licenses.mit;
--      maintainers = with maintainers; [ goibhniu ];
--    };
--  };
--
--  hsaudiotag = buildPythonPackage (rec {
--    name = "hsaudiotag-1.1.1";
--    disabled = isPy3k;
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/h/hsaudiotag/${name}.tar.gz";
--      sha256 = "15hgm128p8nysfi0jb127awga3vlj0iw82l50swjpvdh01m7rda8";
--    };
--
--    # no tests
--    doCheck = false;
--
--    meta = {
--      description = "A pure Python library that lets one to read metadata from media files";
--      homepage = http://hg.hardcoded.net/hsaudiotag/;
--      license = licenses.bsd3;
--    };
--  });
--
--  hsaudiotag3k = buildPythonPackage (rec {
--    name = "hsaudiotag3k-1.1.3";
--    disabled = !isPy3k;
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/h/hsaudiotag3k/${name}.tar.gz";
--      sha256 = "0bv5k5594byr2bmhh77xv10fkdpckcmxg3w380yp30aqf83rcsx3";
--    };
-+  hovercraft = callPacakge ../development/python-modules/hovercraft { };
- 
--    # no tests
--    doCheck = false;
--
--    meta = {
--      description = "A pure Python library that lets one to read metadata from media files";
--      homepage = http://hg.hardcoded.net/hsaudiotag/;
--      license = licenses.bsd3;
--    };
--  });
-+  hsaudiotag = callPackage ../development/python-modules/hsaudiotag { };
- 
-+  hsaudiotag3k = callPacakge ../development/python-modules/hsaudiotag3k { };
- 
-   htmlmin = callPackage ../development/python-modules/htmlmin {};
- 
--  httpauth = buildPythonPackage rec {
--    version = "0.3";
--    name = "httpauth-${version}";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/h/httpauth/${name}.tar.gz";
--      sha256 = "0qas7876igyz978pgldp5r7n7pis8n4vf0v87gxr9l7p7if5lr3l";
--    };
--
--    doCheck = false;
--
--    meta = {
--      description = "WSGI HTTP Digest Authentication middleware";
--      homepage = https://github.com/jonashaag/httpauth;
--      license = licenses.bsd2;
--      maintainers = with maintainers; [ ];
--    };
--  };
-+  httpauth = callPackage ../development/python-modules/httpauth { };
- 
-   idna-ssl = callPackage ../development/python-modules/idna-ssl { };
+   image-match = callPackage ../development/python-modules/image-match { };
  
