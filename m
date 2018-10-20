@@ -1,72 +1,91 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] pythonPackages.itsdangerous: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:28 +0000
-Message-ID: <48739.patch.202f7192e32e@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] pythonPackages.iniparse: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:29 +0000
+Message-ID: <48739.patch.05887b8eede6@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/202f7192e32eebac673a426134209d41c01cd3a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/05887b8eede69e41903788dcc2dc86b5e6765c6a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/itsdangerous/default.nix   | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 14 +------------
- 2 files changed, 22 insertions(+), 13 deletions(-)
- create mode 100644 pkgs/development/python-modules/itsdangerous/default.nix
+ .../python-modules/iniparse/default.nix       | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 24 +--------------
+ 2 files changed, 31 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/iniparse/default.nix
 
-diff --git a/pkgs/development/python-modules/itsdangerous/default.nix b/pkgs/development/python-modules/itsdangerous/default.nix
+diff --git a/pkgs/development/python-modules/iniparse/default.nix b/pkgs/development/python-modules/iniparse/default.nix
 new file mode 100644
-index 000000000000..385708f436ec
+index 000000000000..e0c2fd765c98
 --- /dev/null
-+++ b/pkgs/development/python-modules/itsdangerous/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/development/python-modules/iniparse/default.nix
+@@ -0,0 +1,30 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "itsdangerous";
-+  version = "0.24";
++  pname = "iniparse";
++  version = "0.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "06856q6x675ly542ig0plbqcyab6ksfzijlyf1hzhgg3sgwgrcyb";
++    sha256 = "0m60k46vr03x68jckachzsipav0bwhhnqb8715hm1cngs89fxhdb";
 +  };
 +
++  checkPhase = ''
++    ${python.interpreter} runtests.py
++  '';
++
++  # Does not install tests
++  doCheck = false;
++
 +  meta = with stdenv.lib; {
-+    description = "Helpers to pass trusted data to untrusted environments and back";
-+    homepage = "https://pypi.python.org/pypi/itsdangerous/";
-+    license = licenses.bsd0;
++    description = "Accessing and Modifying INI files";
++    homepage = http://code.google.com/p/iniparse/;
++    license = licenses.mit;
++    maintainers = with maintainers; [ danbst ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a698970d44d5..3170da02b3f4 100644
+index 3170da02b3f4..d1fb19f8a7d4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1898,19 +1898,7 @@ in {
+@@ -1900,29 +1900,7 @@ in {
  
-   ipfsapi = callPackage ../development/python-modules/ipfsapi { };
+   itsdangerous = callPackage ../development/python-modules/itsdangerous { };
  
--  itsdangerous = buildPythonPackage rec {
--    name = "itsdangerous-0.24";
+-  iniparse = buildPythonPackage rec {
+-
+-    name = "iniparse-${version}";
+-    version = "0.4";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/i/itsdangerous/${name}.tar.gz";
--      sha256 = "06856q6x675ly542ig0plbqcyab6ksfzijlyf1hzhgg3sgwgrcyb";
+-      url = "mirror://pypi/i/iniparse/iniparse-${version}.tar.gz";
+-      sha256 = "0m60k46vr03x68jckachzsipav0bwhhnqb8715hm1cngs89fxhdb";
 -    };
 -
--    meta = {
--      description = "Helpers to pass trusted data to untrusted environments and back";
--      homepage = "https://pypi.python.org/pypi/itsdangerous/";
+-    checkPhase = ''
+-      ${python.interpreter} runtests.py
+-    '';
+-
+-    # Does not install tests
+-    doCheck = false;
+-
+-    meta = with stdenv.lib; {
+-      description = "Accessing and Modifying INI files";
+-      license = licenses.mit;
+-      maintainers = with maintainers; [ danbst ];
 -    };
 -  };
-+  itsdangerous = callPackage ../development/python-modules/itsdangerous { };
++  iniparse = callPackage ../development/python-modules/iniparse { };
  
-   iniparse = buildPythonPackage rec {
- 
+   i3-py = buildPythonPackage rec {
+     version = "0.6.4";
