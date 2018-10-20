@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factor-lang: 0.97 -> 0.98
-Date: Sat, 20 Oct 2018 16:09:46 +0000
-Message-ID: <48727.c431594925@nixpkgs.nixlore.dev>
-In-Reply-To: <48727@nixpkgs.nixlore.dev>
-References: <48727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: 5.3.0 -> 5.4.0
+Date: Sat, 20 Oct 2018 16:13:43 +0000
+Message-ID: <48716.c431595263@nixpkgs.nixlore.dev>
+In-Reply-To: <48716@nixpkgs.nixlore.dev>
+References: <48716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48727#issuecomment-431594925
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48716#issuecomment-431595263
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48727&attempt_id=cc0ce349-0fc1-435a-9e6a-5978a6cf1364)
-
-The following builds were skipped because they don't evaluate on aarch64-linux: factor-lang
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+backport: bbc3f425e365f2d7a0dbf2dd099638037709e5cd 720af0f20fb0e4e0c1c2d2a2bd267dc2218a87da
