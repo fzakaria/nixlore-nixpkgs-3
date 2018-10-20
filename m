@@ -1,94 +1,91 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] pythonPackages.paver: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:51 +0000
-Message-ID: <48739.patch.be4f6cf7117c@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] pythonPackages.path-and-address: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:52 +0000
+Message-ID: <48739.patch.c7f8cabd83e5@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/be4f6cf7117cc2731460350474c47dec836fdc72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/c7f8cabd83e51c3166d2985ff37cbbbd45d57914
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/paver/default.nix          | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 24 +-------------
- 2 files changed, 34 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/development/python-modules/paver/default.nix
+ .../path-and-address/default.nix              | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 23 +-------------
+ 2 files changed, 32 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/path-and-address/default.nix
 
-diff --git a/pkgs/development/python-modules/paver/default.nix b/pkgs/development/python-modules/paver/default.nix
+diff --git a/pkgs/development/python-modules/path-and-address/default.nix b/pkgs/development/python-modules/path-and-address/default.nix
 new file mode 100644
-index 000000000000..acdb68c0281d
+index 000000000000..55d7afd9fa46
 --- /dev/null
-+++ b/pkgs/development/python-modules/paver/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/path-and-address/default.nix
+@@ -0,0 +1,31 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
-+, nose
-+, cogapp
-+, mock
-+, virtualenv
++, fetchFromGitHub
++, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.2.2";
-+  pname   = "Paver";
++  version = "2.0.1";
++  pname = "path-and-address";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0lix9d33ndb3yk56sm1zlj80fbmxp0w60yk0d9pr2xqxiwi88sqy";
++  src = fetchFromGitHub {
++    owner = "joeyespo";
++    repo = "path-and-address";
++    rev = "v${version}";
++    sha256 = "0b0afpsaim06mv3lhbpm8fmawcraggc11jhzr6h72kdj1cqjk5h6";
 +  };
 +
-+  buildInputs = [ cogapp mock virtualenv ];
++  checkInputs = [ pytest ];
 +
-+  propagatedBuildInputs = [ nose ];
-+
-+  # the tests do not pass
-+  doCheck = false;
++  checkPhase = ''
++    py.test
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "A Python-based build/distribution/deployment scripting tool";
-+    homepage    = https://github.com/paver/paver;
-+    maintainers = with maintainers; [ lovek323 ];
-+    platforms   = platforms.unix;
++    description = "Functions for server CLI applications used by humans";
++    homepage = https://github.com/joeyespo/path-and-address;
++    license = licenses.mit;
++    maintainers = with maintainers; [ koral];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 099797867f53..9c17bb27b319 100644
+index 9c17bb27b319..fb4ad725a97f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2017,29 +2017,7 @@ in {
- 
-   pathtools = callPackage ../development/python-modules/pathtools { };
- 
--  paver = buildPythonPackage rec {
--    version = "1.2.2";
--    name    = "Paver-${version}";
--
--    src = pkgs.fetchurl {
--      url    = "mirror://pypi/P/Paver/Paver-${version}.tar.gz";
--      sha256 = "0lix9d33ndb3yk56sm1zlj80fbmxp0w60yk0d9pr2xqxiwi88sqy";
--    };
--
--    buildInputs = with self; [ cogapp mock virtualenv ];
--
--    propagatedBuildInputs = with self; [ nose ];
--
--    # the tests do not pass
--    doCheck = false;
--
--    meta = {
--      description = "A Python-based build/distribution/deployment scripting tool";
--      homepage    = https://github.com/paver/paver;
--      maintainers = with maintainers; [ lovek323 ];
--      platforms   = platforms.unix;
--    };
--  };
-+  paver = callPackage ../development/python-modules/paver { };
+@@ -2021,28 +2021,7 @@ in {
  
    passlib = callPackage ../development/python-modules/passlib { };
  
+-  path-and-address = buildPythonPackage rec {
+-    version = "2.0.1";
+-    name = "path-and-address-${version}";
+-
+-    buildInputs = with self; [ pytest ];
+-
+-    checkPhase = "py.test";
+-
+-    src = pkgs.fetchFromGitHub {
+-      owner = "joeyespo";
+-      repo = "path-and-address";
+-      rev = "v${version}";
+-      sha256 = "0b0afpsaim06mv3lhbpm8fmawcraggc11jhzr6h72kdj1cqjk5h6";
+-    };
+-
+-    meta = {
+-      description = "Functions for server CLI applications used by humans";
+-      homepage = https://github.com/joeyespo/path-and-address;
+-      license = licenses.mit;
+-      maintainers = with maintainers; [ koral];
+-    };
+-  };
++  path-and-address = callPackage ../development/python-modules/path-and-address { };
+ 
+   peppercorn = buildPythonPackage rec {
+     name = "peppercorn-0.5";
