@@ -1,76 +1,94 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] pythonPackages.pathtools: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:50 +0000
-Message-ID: <48739.patch.592e8a2ef193@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] pythonPackages.paver: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:51 +0000
+Message-ID: <48739.patch.be4f6cf7117c@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/592e8a2ef1933206d1e7e18d2f33fe7a8fc85530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/be4f6cf7117cc2731460350474c47dec836fdc72
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pathtools/default.nix      | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +-------------
- 2 files changed, 23 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/pathtools/default.nix
+ .../python-modules/paver/default.nix          | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 24 +-------------
+ 2 files changed, 34 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/paver/default.nix
 
-diff --git a/pkgs/development/python-modules/pathtools/default.nix b/pkgs/development/python-modules/pathtools/default.nix
+diff --git a/pkgs/development/python-modules/paver/default.nix b/pkgs/development/python-modules/paver/default.nix
 new file mode 100644
-index 000000000000..8709662e6a18
+index 000000000000..acdb68c0281d
 --- /dev/null
-+++ b/pkgs/development/python-modules/pathtools/default.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/development/python-modules/paver/default.nix
+@@ -0,0 +1,33 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, nose
++, cogapp
++, mock
++, virtualenv
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pathtools";
-+  version = "0.1.2";
++  version = "1.2.2";
++  pname   = "Paver";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1h7iam33vwxk8bvslfj4qlsdprdnwf8bvzhqh3jq5frr391cadbw";
++    sha256 = "0lix9d33ndb3yk56sm1zlj80fbmxp0w60yk0d9pr2xqxiwi88sqy";
 +  };
 +
++  buildInputs = [ cogapp mock virtualenv ];
++
++  propagatedBuildInputs = [ nose ];
++
++  # the tests do not pass
++  doCheck = false;
++
 +  meta = with stdenv.lib; {
-+    description = "Pattern matching and various utilities for file systems paths";
-+    homepage = https://github.com/gorakhargosh/pathtools;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ goibhniu ];
++    description = "A Python-based build/distribution/deployment scripting tool";
++    homepage    = https://github.com/paver/paver;
++    maintainers = with maintainers; [ lovek323 ];
++    platforms   = platforms.unix;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4ac629852aa2..099797867f53 100644
+index 099797867f53..9c17bb27b319 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2015,22 +2015,7 @@ in {
+@@ -2017,29 +2017,7 @@ in {
  
-   pathspec = callPackage ../development/python-modules/pathspec { };
+   pathtools = callPackage ../development/python-modules/pathtools { };
  
--  pathtools = buildPythonPackage rec {
--    name = "pathtools-${version}";
--    version = "0.1.2";
+-  paver = buildPythonPackage rec {
+-    version = "1.2.2";
+-    name    = "Paver-${version}";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pathtools/${name}.tar.gz";
--      sha256 = "1h7iam33vwxk8bvslfj4qlsdprdnwf8bvzhqh3jq5frr391cadbw";
+-      url    = "mirror://pypi/P/Paver/Paver-${version}.tar.gz";
+-      sha256 = "0lix9d33ndb3yk56sm1zlj80fbmxp0w60yk0d9pr2xqxiwi88sqy";
 -    };
 -
+-    buildInputs = with self; [ cogapp mock virtualenv ];
+-
+-    propagatedBuildInputs = with self; [ nose ];
+-
+-    # the tests do not pass
+-    doCheck = false;
+-
 -    meta = {
--      description = "Pattern matching and various utilities for file systems paths";
--      homepage = https://github.com/gorakhargosh/pathtools;
--      license = licenses.mit;
--      maintainers = with maintainers; [ goibhniu ];
+-      description = "A Python-based build/distribution/deployment scripting tool";
+-      homepage    = https://github.com/paver/paver;
+-      maintainers = with maintainers; [ lovek323 ];
+-      platforms   = platforms.unix;
 -    };
 -  };
-+  pathtools = callPackage ../development/python-modules/pathtools { };
++  paver = callPackage ../development/python-modules/paver { };
  
-   paver = buildPythonPackage rec {
-     version = "1.2.2";
+   passlib = callPackage ../development/python-modules/passlib { };
+ 
