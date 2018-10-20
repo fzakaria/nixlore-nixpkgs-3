@@ -1,31 +1,30 @@
-From: "qolii" <qoli@protonmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Address more review feedback.
-Date: Sat, 20 Oct 2018 00:52:58 +0000
-Message-ID: <48728.patch.c0d90b57d68e@nixpkgs.nixlore.dev>
-In-Reply-To: <48728@nixpkgs.nixlore.dev>
-References: <48728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snowman: 0.1.2 -> 0.1.3
+Date: Sat, 20 Oct 2018 02:00:34 +0000
+Message-ID: <48730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48728/commits/c0d90b57d68e8973c4bd94244cac0bf07a0368ff
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48730
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/eternal-terminal.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Tagged release, woohoo!
 
-diff --git a/nixos/modules/services/networking/eternal-terminal.nix b/nixos/modules/services/networking/eternal-terminal.nix
-index 1d2dc5d23b97..be7337ece7e4 100644
---- a/nixos/modules/services/networking/eternal-terminal.nix
-+++ b/nixos/modules/services/networking/eternal-terminal.nix
-@@ -77,7 +77,7 @@ in
- 
-             [Debug]
-             verbose = ${toString cfg.verbosity}
--            silent = ${if cfg.silent then "true" else "false"}
-+            silent = ${if cfg.silent then "1" else "0"}
-             logsize = ${toString cfg.logSize}
-           ''}";
-           Restart = "on-failure";
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48730
+base-commit: daa0cd73f3b5cf8180b201694e6339e6c3610628
