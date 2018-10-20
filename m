@@ -1,31 +1,64 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "uvNikita" <uvNikita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sierra-gtk-theme: 2018-10-01 -> 2018-10-12
-Date: Sat, 20 Oct 2018 14:41:55 +0000
-Message-ID: <48746.c431587646@nixpkgs.nixlore.dev>
-In-Reply-To: <48746@nixpkgs.nixlore.dev>
-References: <48746@nixpkgs.nixlore.dev>
+Subject: Containers with unified cgroup hierarchy are broken on 18.09
+Date: Sat, 20 Oct 2018 14:42:49 +0000
+Message-ID: <48749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48746#issuecomment-431587646
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48749
+X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48746&attempt_id=859ab013-4e87-4242-8362-650756117e6f)
+## Issue description
 
-Attempted: sierra-gtk-theme
+I was successfully using a unified cgroup hierarchy (cgroups v2) with declarative nixos containers on 18.03, but after upgrade to 18.09 none of my containers can boot with the following errors in the journal:
 
-Partial log (click to expand)
 ```
-Installing '/nix/store/95snqmcfl337s40ik5kbx63ahm3qzd9p-sierra-gtk-theme-2018-10-12/share/themes/Sierra-compact-dark-solid-thin'...
-
-Done.
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/95snqmcfl337s40ik5kbx63ahm3qzd9p-sierra-gtk-theme-2018-10-12
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/95snqmcfl337s40ik5kbx63ahm3qzd9p-sierra-gtk-theme-2018-10-12
-checking for references to /build in /nix/store/95snqmcfl337s40ik5kbx63ahm3qzd9p-sierra-gtk-theme-2018-10-12...
-/nix/store/95snqmcfl337s40ik5kbx63ahm3qzd9p-sierra-gtk-theme-2018-10-12
+Oct 20 16:29:41 server systemd[5592]: container@dhcpd.service: Failed to attach to cgroup /system.slice/system-container.slice/container@dhcpd.service: Device or resource busy
+Oct 20 16:29:41 server systemd[5592]: container@dhcpd.service: Failed at step CGROUP spawning /nix/store/5g66qi1k4pgc8xiyyv4yl1abigkimc0q-unit-script-container_dhcpd-post-start: Device or resource busy
 ```
+
+The cgroup folder mentioned in the message exists.
+
+### Steps to reproduce
+
+Add kernel parameter in configuration.nix and create some containers:
+```
+boot.kernelParams = [ "systemd.unified_cgroup_hierarchy=1" ];
+containers.dhcpd = {
+  autoStart = true;
+  privateNetwork = true;
+  macvlans = [ "lan" ];
+  config = {
+    networking = {
+      interfaces = {
+        mv-lan.ipv4.addresses = [ { address = 192.168.1.10; prefixLength = 24; } ];
+      };
+      firewall = {
+        enable = true;
+        allowedUDPPorts = [ 67 68 ];
+      };
+    };
+    services.dhcpd4 = {
+      enable = true;
+      interfaces = [ "lan" ];
+    };
+  };
+};
+```
+
+Removing kernel parameter fixes the issue, all containers are booting.
+
+## Technical details
+
+system: `"x86_64-linux"`
+ - host os: `Linux 4.14.76, NixOS, 18.09.932.09195057114 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.1`
+ - channels(root): `"nixos-server-18.09.932.09195057114, nixos-18.03"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos-server`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48749
