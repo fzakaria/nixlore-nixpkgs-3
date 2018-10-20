@@ -1,15 +1,27 @@
-From: "qolii" <qolii@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/eternal-terminal: init new module.
-Date: Sat, 20 Oct 2018 20:57:58 +0000
-Message-ID: <48728.c431617473@nixpkgs.nixlore.dev>
-In-Reply-To: <48728@nixpkgs.nixlore.dev>
-References: <48728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thonny: 3.0.0b3 -> 3.0.1
+Date: Sat, 20 Oct 2018 20:58:03 +0000
+Message-ID: <48755.rc226840115@nixpkgs.nixlore.dev>
+In-Reply-To: <48755.rc226835284@nixpkgs.nixlore.dev>
+References: <48755@nixpkgs.nixlore.dev> <48755.rc226835284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48728#issuecomment-431617473
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48755#discussion_r226840115
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27, I think I addressed all your comments so far. Let me know if there is anything else.
+> diff --git a/pkgs/applications/editors/thonny/default.nix b/pkgs/applications/editors/thonny/default.nix
+> @@ -4,16 +4,23 @@ with python3.pkgs;
+> [...]
+> +  propagatedBuildInputs = with python3.pkgs; [ jedi
+> +                                               pyserial
+> +					       tkinter
+> +					       docutils
+> +					       pylint
+> +					       mypy
+> +					       pyperclip
+> +					     ];
+
+Thanks
