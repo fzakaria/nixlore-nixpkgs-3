@@ -1,89 +1,72 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] pythonPackages.ipfsapi: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:27 +0000
-Message-ID: <48739.patch.2fb2f7d4e401@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] pythonPackages.itsdangerous: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:28 +0000
+Message-ID: <48739.patch.202f7192e32e@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/2fb2f7d4e401aba09481bf9af9875d0c149fa516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/202f7192e32eebac673a426134209d41c01cd3a0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ipfsapi/default.nix        | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +-------------
- 2 files changed, 31 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/ipfsapi/default.nix
+ .../python-modules/itsdangerous/default.nix   | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 14 +------------
+ 2 files changed, 22 insertions(+), 13 deletions(-)
+ create mode 100644 pkgs/development/python-modules/itsdangerous/default.nix
 
-diff --git a/pkgs/development/python-modules/ipfsapi/default.nix b/pkgs/development/python-modules/ipfsapi/default.nix
+diff --git a/pkgs/development/python-modules/itsdangerous/default.nix b/pkgs/development/python-modules/itsdangerous/default.nix
 new file mode 100644
-index 000000000000..377ed8549cff
+index 000000000000..385708f436ec
 --- /dev/null
-+++ b/pkgs/development/python-modules/ipfsapi/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/itsdangerous/default.nix
+@@ -0,0 +1,21 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchFromGitHub
-+, isPy27
-+, six
-+, requests
++, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ipfsapi";
-+  version = "0.4.2.post1";
-+  disabled = isPy27;
++  pname = "itsdangerous";
++  version = "0.24";
 +
-+  src = fetchFromGitHub {
-+    owner = "ipfs";
-+    repo = "py-ipfs-api";
-+    rev = "0c485544a114f580c65e2ffbb5782efbf7fd9f61";
-+    sha256 = "1v7f77cv95yv0v80gisdh71mj7jcq41xcfip6bqm57zfdbsa0xpn";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "06856q6x675ly542ig0plbqcyab6ksfzijlyf1hzhgg3sgwgrcyb";
 +  };
 +
-+  propagatedBuildInputs = [ six requests ];
-+
 +  meta = with stdenv.lib; {
-+    description = "A python client library for the IPFS API";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ mguentner ];
-+    homepage = "https://pypi.python.org/pypi/ipfsapi";
++    description = "Helpers to pass trusted data to untrusted environments and back";
++    homepage = "https://pypi.python.org/pypi/itsdangerous/";
++    license = licenses.bsd0;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f20e1bbeecaa..a698970d44d5 100644
+index a698970d44d5..3170da02b3f4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1896,27 +1896,7 @@ in {
+@@ -1898,19 +1898,7 @@ in {
  
-   imaplib2 = callPackage ../development/python-modules/imaplib2 { };
+   ipfsapi = callPackage ../development/python-modules/ipfsapi { };
  
--  ipfsapi = buildPythonPackage rec {
--    name = "ipfsapi-${version}";
--    version = "0.4.2.post1";
--    disabled = isPy27;
+-  itsdangerous = buildPythonPackage rec {
+-    name = "itsdangerous-0.24";
 -
--    src = pkgs.fetchFromGitHub {
--      owner = "ipfs";
--      repo = "py-ipfs-api";
--      rev = "0c485544a114f580c65e2ffbb5782efbf7fd9f61";
--      sha256 = "1v7f77cv95yv0v80gisdh71mj7jcq41xcfip6bqm57zfdbsa0xpn";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/i/itsdangerous/${name}.tar.gz";
+-      sha256 = "06856q6x675ly542ig0plbqcyab6ksfzijlyf1hzhgg3sgwgrcyb";
 -    };
--
--    propagatedBuildInputs = with self; [ six requests ];
 -
 -    meta = {
--      description = "A python client library for the IPFS API";
--      license = licenses.mit;
--      maintainers = with maintainers; [ mguentner ];
--      homepage = "https://pypi.python.org/pypi/ipfsapi";
+-      description = "Helpers to pass trusted data to untrusted environments and back";
+-      homepage = "https://pypi.python.org/pypi/itsdangerous/";
 -    };
 -  };
-+  ipfsapi = callPackage ../development/python-modules/ipfsapi { };
++  itsdangerous = callPackage ../development/python-modules/itsdangerous { };
  
-   itsdangerous = buildPythonPackage rec {
-     name = "itsdangerous-0.24";
+   iniparse = buildPythonPackage rec {
+ 
