@@ -1,84 +1,80 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] pythonPackages.django_environ: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:42:31 +0000
-Message-ID: <48739.patch.3ec02fd00401@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] pythonPackages.django_evolution: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:42:32 +0000
+Message-ID: <48739.patch.0d7a983a2767@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/3ec02fd00401e5c9266c4275dcc34b5ad9d0ca96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/0d7a983a2767feffc90abefbe8044adb606e49d7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django_environ/default.nix | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +-------------
- 2 files changed, 28 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/django_environ/default.nix
+ .../django_evolution/default.nix              | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 17 +-----------
+ 2 files changed, 27 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/django_evolution/default.nix
 
-diff --git a/pkgs/development/python-modules/django_environ/default.nix b/pkgs/development/python-modules/django_environ/default.nix
+diff --git a/pkgs/development/python-modules/django_evolution/default.nix b/pkgs/development/python-modules/django_evolution/default.nix
 new file mode 100644
-index 000000000000..15eafa6dd855
+index 000000000000..92ed3d572a1e
 --- /dev/null
-+++ b/pkgs/development/python-modules/django_environ/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/django_evolution/default.nix
+@@ -0,0 +1,26 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, isPy3k
 +, django
-+, six
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-environ";
-+  version = "0.4.0";
++  pname = "django_evolution";
++  version = "0.7.5";
++  disabled = isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0i32vsgk1xmwpi7i6f6v5hg653y9dl0fsz5qmv94skz6hwgm5kvh";
++    sha256 = "1qbcx54hq8iy3n2n6cki3bka1m9rp39np4hqddrm9knc954fb7nv";
 +  };
 +
-+  # The testsuite fails to modify the base environment
-+  doCheck = false;
-+  propagatedBuildInputs = [ django six ];
++  propagatedBuildInputs = [ django ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Utilize environment variables to configure your Django application";
-+    homepage = https://github.com/joke2k/django-environ/;
-+    license = licenses.mit;
++    description = "A database schema evolution tool for the Django web framework";
++    homepage = http://code.google.com/p/django-evolution/;
++    license = licenses.bsd0;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1b99dc33733c..67344a571a52 100644
+index 67344a571a52..3b3841afa882 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2247,25 +2247,7 @@ in {
+@@ -2249,22 +2249,7 @@ in {
  
-   django_compat = callPackage ../development/python-modules/django-compat { };
+   django_environ = callPackage ../development/python-modules/django_environ { };
  
--  django_environ = buildPythonPackage rec {
--    name = "django-environ-${version}";
--    version = "0.4.0";
+-  django_evolution = buildPythonPackage rec {
+-    name = "django_evolution-0.7.5";
+-    disabled = isPy3k;
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/d/django-environ/${name}.tar.gz";
--      sha256 = "0i32vsgk1xmwpi7i6f6v5hg653y9dl0fsz5qmv94skz6hwgm5kvh";
+-      url = "mirror://pypi/d/django_evolution/${name}.tar.gz";
+-      sha256 = "1qbcx54hq8iy3n2n6cki3bka1m9rp39np4hqddrm9knc954fb7nv";
 -    };
 -
--    # The testsuite fails to modify the base environment
--    doCheck = false;
--    propagatedBuildInputs = with self ; [ django six ];
+-    propagatedBuildInputs = with self; [ django ];
 -
 -    meta = {
--      description = "Utilize environment variables to configure your Django application";
--      homepage = https://github.com/joke2k/django-environ/;
--      license = licenses.mit;
+-      description = "A database schema evolution tool for the Django web framework";
+-      homepage = http://code.google.com/p/django-evolution/;
 -    };
 -  };
-+  django_environ = callPackage ../development/python-modules/django_environ { };
++  django_evolution = callPackage ../development/python-modules/django_evolution { };
  
-   django_evolution = buildPythonPackage rec {
-     name = "django_evolution-0.7.5";
+   django_extensions = callPackage ../development/python-modules/django-extensions { };
+ 
