@@ -1,84 +1,77 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] pythonPacakges.pyramid_jinja2: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:42:03 +0000
-Message-ID: <48739.patch.8ad4ee2c801f@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] pythonPackages.pyramid_mako: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:42:04 +0000
+Message-ID: <48739.patch.5b2e663e770b@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/8ad4ee2c801f243d07ca303bc7cd62bf16f850f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/5b2e663e770b371c4c9d6b7ed30aecfc85aa52cf
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyramid_jinja2/default.nix | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +------------
- 2 files changed, 29 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyramid_jinja2/default.nix
+ .../python-modules/pyramid_mako/default.nix   | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 13 +--------
+ 2 files changed, 28 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pyramid_mako/default.nix
 
-diff --git a/pkgs/development/python-modules/pyramid_jinja2/default.nix b/pkgs/development/python-modules/pyramid_jinja2/default.nix
+diff --git a/pkgs/development/python-modules/pyramid_mako/default.nix b/pkgs/development/python-modules/pyramid_mako/default.nix
 new file mode 100644
-index 000000000000..d211b9daf334
+index 000000000000..2752ba7641eb
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyramid_jinja2/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/pyramid_mako/default.nix
+@@ -0,0 +1,27 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
 +, webtest
-+, jinja2
 +, pyramid
++, Mako
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyramid_jinja2";
-+  version = "2.5";
++  pname = "pyramid_mako";
++  version = "0.3.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "93c86e3103b454301f4d66640191aba047f2ab85ba75647aa18667b7448396bd";
++    sha256 = "00811djmsc4rz20kpy2paam05fbx6dmrv2i5jf90f6xp6zw4isy6";
 +  };
 +
 +  buildInputs = [ webtest ];
-+  propagatedBuildInputs = [ jinja2 pyramid ];
++  propagatedBuildInputs = [ pyramid Mako ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Jinja2 template bindings for the Pyramid web framework";
-+    homepage = https://github.com/Pylons/pyramid_jinja2;
++    homepage = https://github.com/Pylons/pyramid_mako;
++    description = "Mako template bindings for the Pyramid web framework";
 +    license = licenses.bsd0;
-+    maintainers = with maintainers; [ domenkozar ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ba2a55c86fa6..ec204a1a683d 100644
+index ec204a1a683d..4d0793c42f92 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2107,24 +2107,7 @@ in {
+@@ -2109,18 +2109,7 @@ in {
  
-   pyramid_chameleon = callPackage ../development/python-modules/pyramid_chameleon { };
+   pyramid_jinja2 = callPackage ../development/python-modules/pyramid_jinja2 { };
  
--  pyramid_jinja2 = buildPythonPackage rec {
--    name = "pyramid_jinja2-${version}";
--    version = "2.5";
+-  pyramid_mako = buildPythonPackage rec {
+-    name = "pyramid_mako-0.3.1";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pyramid_jinja2/${name}.tar.gz";
--      sha256 = "93c86e3103b454301f4d66640191aba047f2ab85ba75647aa18667b7448396bd";
+-      url = "mirror://pypi/p/pyramid_mako/${name}.tar.gz";
+-      sha256 = "00811djmsc4rz20kpy2paam05fbx6dmrv2i5jf90f6xp6zw4isy6";
 -    };
 -
 -    buildInputs = with self; [ webtest ];
--    propagatedBuildInputs = with self; [ jinja2 pyramid ];
--
--    meta = {
--      maintainers = with maintainers; [ domenkozar ];
--      platforms = platforms.all;
--    };
+-    propagatedBuildInputs = with self; [ pyramid Mako ];
 -  };
 -
-+  pyramid_jinja2 = callPackage ../development/python-modules/pyramid_jinja2 { };
++  pyramid_mako = callPackage ../development/python-modules/pyramid_mako { };
  
-   pyramid_mako = buildPythonPackage rec {
-     name = "pyramid_mako-0.3.1";
+   pyramid_exclog = buildPythonPackage rec {
+     name = "pyramid_exclog-0.7";
