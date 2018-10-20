@@ -1,123 +1,88 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] pythonPackages.lpod: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:40 +0000
-Message-ID: <48739.patch.0088ac899c22@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] pythonPackages.mailchimp: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:41 +0000
+Message-ID: <48739.patch.ab656c87722b@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/0088ac899c2298ac3bd31ff62bf3ec3a26462983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/ab656c87722ba1a6d84ff7f4015b08e3082ca809
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/logilab_astng/default.nix  | 24 ++++++++++++++
- .../python-modules/lpod/default.nix           | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +------------
- 3 files changed, 56 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/logilab_astng/default.nix
- create mode 100644 pkgs/development/python-modules/lpod/default.nix
+ .../python-modules/mailchimp/default.nix      | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +-------------
+ 2 files changed, 30 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/mailchimp/default.nix
 
-diff --git a/pkgs/development/python-modules/logilab_astng/default.nix b/pkgs/development/python-modules/logilab_astng/default.nix
+diff --git a/pkgs/development/python-modules/mailchimp/default.nix b/pkgs/development/python-modules/mailchimp/default.nix
 new file mode 100644
-index 000000000000..53284d122287
+index 000000000000..b9640a4ab5d5
 --- /dev/null
-+++ b/pkgs/development/python-modules/logilab_astng/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/mailchimp/default.nix
+@@ -0,0 +1,29 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchurl
-+, logilab_common
++, fetchPypi
++, docopt
++, requests
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "logilab-astng";
-+  version = "0.24.3";
++  version = "2.0.9";
++  pname = "mailchimp";
 +
-+  src = fetchurl {
-+    url = "http://download.logilab.org/pub/astng/${pname}-${version}.tar.gz";
-+    sha256 = "0np4wpxyha7013vkkrdy54dvnil67gzi871lg60z8lap0l5h67wn";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0351ai0jqv3dzx0xxm1138sa7mb42si6xfygl5ak8wnfc95ff770";
 +  };
 +
-+  propagatedBuildInputs = [ logilab_common ];
++  buildInputs = [ docopt ];
++  propagatedBuildInputs = [ requests ];
++  patchPhase = ''
++    sed -i 's/==/>=/' setup.py
++  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://www.logilab.org/project/logilab-astng;
-+    description = "Python Abstract Syntax Tree New Generation";
-+    license = licenses.lgpl2;
-+  };
-+
-+}
-diff --git a/pkgs/development/python-modules/lpod/default.nix b/pkgs/development/python-modules/lpod/default.nix
-new file mode 100644
-index 000000000000..dd40ac851865
---- /dev/null
-+++ b/pkgs/development/python-modules/lpod/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchFromGitHub
-+, lxml
-+, docutils
-+, pillow
-+, isPy3k
-+}:
-+
-+buildPythonPackage rec {
-+  version = "1.1.7";
-+  pname = "python-lpod";
-+  # lpod library currently does not support Python 3.x
-+  disabled = isPy3k;
-+
-+  propagatedBuildInputs = [ lxml docutils pillow ];
-+
-+  src = fetchFromGitHub {
-+    owner = "lpod";
-+    repo = "lpod-python";
-+    rev = "dee32120ee582ff337b0c52a95a9a87cca71fd67";
-+    sha256 = "1mikvzp27wxkzpr2lii4wg1hhx8h610agckqynvsrdc8v3nw9ciw";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/lpod/lpod-python/;
-+    description = "Library implementing the ISO/IEC 26300 OpenDocument Format standard (ODF) ";
-+    license = licenses.gpl3;
++    description = "A CLI client and Python API library for the MailChimp email platform";
++    homepage = "http://apidocs.mailchimp.com/api/2.0/";
++    license = licenses.mit;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index df22958c8043..db4b43901276 100644
+index db4b43901276..d8580cde4ac6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1960,28 +1960,9 @@ in {
+@@ -1968,27 +1968,7 @@ in {
  
-   lmdb = callPackage ../development/python-modules/lmdb { };
+   m2r = callPackage ../development/python-modules/m2r { };
  
--  lpod = buildPythonPackage rec {
--    version = "1.1.7";
--    name = "python-lpod-${version}";
--    # lpod library currently does not support Python 3.x
--    disabled = isPy3k;
+-  mailchimp = buildPythonPackage rec {
+-    version = "2.0.9";
+-    name = "mailchimp-${version}";
 -
--    propagatedBuildInputs = with self; [ lxml docutils pillow ];
-   logilab_astng = callPackage ../development/python-modules/logilab_astng { };
- 
--    src = pkgs.fetchFromGitHub {
--      owner = "lpod";
--      repo = "lpod-python";
--      rev = "dee32120ee582ff337b0c52a95a9a87cca71fd67";
--      sha256 = "1mikvzp27wxkzpr2lii4wg1hhx8h610agckqynvsrdc8v3nw9ciw";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/m/mailchimp/mailchimp-${version}.tar.gz";
+-      sha256 = "0351ai0jqv3dzx0xxm1138sa7mb42si6xfygl5ak8wnfc95ff770";
 -    };
+-
+-    buildInputs = with self; [ docopt ];
+-    propagatedBuildInputs = with self; [ requests ];
+-    patchPhase = ''
+-      sed -i 's/==/>=/' setup.py
+-    '';
 -
 -    meta = {
--      homepage = https://github.com/lpod/lpod-python/;
--      description = "Library implementing the ISO/IEC 26300 OpenDocument Format standard (ODF) ";
--      license = licenses.gpl3;
+-      description = "A CLI client and Python API library for the MailChimp email platform";
+-      homepage = "http://apidocs.mailchimp.com/api/2.0/";
+-      license = licenses.mit;
 -    };
 -  };
-+  lpod = callPackage ../development/python-modules/lpod { };
++  mailchimp = callPackage ../development/python-modules/mailchimp { };
  
-   luftdaten = callPackage ../development/python-modules/luftdaten { };
- 
+   python-mapnik = buildPythonPackage rec {
+     name = "python-mapnik-${version}";
