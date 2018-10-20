@@ -1,80 +1,89 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] pythonPackages.manuel: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:12 +0000
-Message-ID: <48739.patch.1bbb17afe54a@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] pythonPackages.mapsplotlib: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:13 +0000
+Message-ID: <48739.patch.d70a0fc07937@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/1bbb17afe54afc8738263cbc05fb1bfc84439869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/d70a0fc07937b28843c8e552dafb63b68dda0a3c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/manuel/default.nix         | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +------------
- 2 files changed, 26 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/manuel/default.nix
+ .../python-modules/mapsplotlib/default.nix    | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +-----------
+ 2 files changed, 33 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/mapsplotlib/default.nix
 
-diff --git a/pkgs/development/python-modules/manuel/default.nix b/pkgs/development/python-modules/manuel/default.nix
+diff --git a/pkgs/development/python-modules/mapsplotlib/default.nix b/pkgs/development/python-modules/mapsplotlib/default.nix
 new file mode 100644
-index 000000000000..1030ee215562
+index 000000000000..861f3069bb02
 --- /dev/null
-+++ b/pkgs/development/python-modules/manuel/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/mapsplotlib/default.nix
+@@ -0,0 +1,32 @@
 +{ stdenv
 +, buildPythonPackage
++, isPy3k
 +, fetchPypi
-+, six
-+, zope_testing
++, matplotlib
++, scipy
++, pandas
++, requests
++, pillow
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "manuel";
-+  version = "1.8.0";
++  pname = "mapsplotlib";
++  version = "1.0.6";
++
++  disabled = isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1diyj6a8bvz2cdf9m0g2bbx9z2yjjnn3ylbg1zinpcjj6vldfx59";
++    sha256 = "09gpws3x0jd88n636baxx5izjffrpjy4j6jl8l7vj29yzvrdr2bp";
 +  };
 +
-+  propagatedBuildInputs = [ six zope_testing ];
++  propagatedBuildInputs = [ matplotlib scipy pandas requests pillow ];
 +
 +  meta = with stdenv.lib; {
-+    description = "A documentation builder";
-+    homepage = https://pypi.python.org/pypi/manuel;
-+    license = licenses.zpl20;
++    description = "Custom Python plots on a Google Maps background";
++    homepage = https://github.com/tcassou/mapsplotlib;
++    license = licenses.mit;
++    maintainers = [ maintainers.rob ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9be36299647f..94bdcf014a8d 100644
+index 94bdcf014a8d..95314d94d356 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5805,23 +5805,7 @@ in {
+@@ -5807,25 +5807,7 @@ in {
  
-   marshmallow-sqlalchemy = callPackage ../development/python-modules/marshmallow-sqlalchemy { };
+   manuel = callPackage ../development/python-modules/manuel { };
  
--  manuel = buildPythonPackage rec {
--    name = "manuel-${version}";
--    version = "1.8.0";
+-  mapsplotlib = buildPythonPackage rec {
+-    name = "mapsplotlib-${version}";
+-    version = "1.0.6";
+-
+-    disabled = isPy3k;
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/m/manuel/${name}.tar.gz";
--      sha256 = "1diyj6a8bvz2cdf9m0g2bbx9z2yjjnn3ylbg1zinpcjj6vldfx59";
+-      url = "mirror://pypi/m/mapsplotlib/${name}.tar.gz";
+-      sha256 = "09gpws3x0jd88n636baxx5izjffrpjy4j6jl8l7vj29yzvrdr2bp";
 -    };
 -
--    propagatedBuildInputs = with self; [ six zope_testing ];
+-    propagatedBuildInputs = with self; [ matplotlib scipy pandas requests pillow ];
 -
 -    meta = {
--      description = "A documentation builder";
--      homepage = https://pypi.python.org/pypi/manuel;
--      license = licenses.zpl20;
+-      description = "Custom Python plots on a Google Maps background";
+-      homepage = https://github.com/tcassou/mapsplotlib;
+-      maintainers = [ maintainers.rob ];
 -    };
 -  };
-+  manuel = callPackage ../development/python-modules/manuel { };
++  mapsplotlib = callPackage ../development/python-modules/mapsplotlib { };
  
-   mapsplotlib = buildPythonPackage rec {
-     name = "mapsplotlib-${version}";
+   markdown = callPackage ../development/python-modules/markdown { };
+ 
