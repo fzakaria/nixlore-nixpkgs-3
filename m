@@ -1,76 +1,80 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] pythonPackages.markupsafe: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:11 +0000
-Message-ID: <48739.patch.d5fa9ee54188@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] pythonPackages.manuel: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:12 +0000
+Message-ID: <48739.patch.1bbb17afe54a@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/d5fa9ee54188727466cbf6b1b654352af31a757b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/1bbb17afe54afc8738263cbc05fb1bfc84439869
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/markupsafe/default.nix     | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +-------------
- 2 files changed, 23 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/markupsafe/default.nix
+ .../python-modules/manuel/default.nix         | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +------------
+ 2 files changed, 26 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/manuel/default.nix
 
-diff --git a/pkgs/development/python-modules/markupsafe/default.nix b/pkgs/development/python-modules/markupsafe/default.nix
+diff --git a/pkgs/development/python-modules/manuel/default.nix b/pkgs/development/python-modules/manuel/default.nix
 new file mode 100644
-index 000000000000..069b71de00d3
+index 000000000000..1030ee215562
 --- /dev/null
-+++ b/pkgs/development/python-modules/markupsafe/default.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/development/python-modules/manuel/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, six
++, zope_testing
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "MarkupSafe";
-+  version = "1.0";
++  pname = "manuel";
++  version = "1.8.0";
 +
-+ src = fetchPypi {
++  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0rdn1s8x9ni7ss8rfiacj7x1085lx8mh2zdwqslnw8xc3l4nkgm6";
++    sha256 = "1diyj6a8bvz2cdf9m0g2bbx9z2yjjnn3ylbg1zinpcjj6vldfx59";
 +  };
 +
++  propagatedBuildInputs = [ six zope_testing ];
++
 +  meta = with stdenv.lib; {
-+    description = "Implements a XML/HTML/XHTML Markup safe string";
-+    homepage = http://dev.pocoo.org;
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ domenkozar garbas ];
++    description = "A documentation builder";
++    homepage = https://pypi.python.org/pypi/manuel;
++    license = licenses.zpl20;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 34603d6d9b75..9be36299647f 100644
+index 9be36299647f..94bdcf014a8d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5799,22 +5799,7 @@ in {
+@@ -5805,23 +5805,7 @@ in {
  
-   marisa-trie = callPackage ../development/python-modules/marisa-trie { };
+   marshmallow-sqlalchemy = callPackage ../development/python-modules/marshmallow-sqlalchemy { };
  
--  markupsafe = buildPythonPackage rec {
--    name = "markupsafe-${version}";
--    version = "1.0";
+-  manuel = buildPythonPackage rec {
+-    name = "manuel-${version}";
+-    version = "1.8.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/M/MarkupSafe/MarkupSafe-${version}.tar.gz";
--      sha256 = "0rdn1s8x9ni7ss8rfiacj7x1085lx8mh2zdwqslnw8xc3l4nkgm6";
+-      url = "mirror://pypi/m/manuel/${name}.tar.gz";
+-      sha256 = "1diyj6a8bvz2cdf9m0g2bbx9z2yjjnn3ylbg1zinpcjj6vldfx59";
 -    };
 -
+-    propagatedBuildInputs = with self; [ six zope_testing ];
+-
 -    meta = {
--      description = "Implements a XML/HTML/XHTML Markup safe string";
--      homepage = http://dev.pocoo.org;
--      license = licenses.bsd3;
--      maintainers = with maintainers; [ domenkozar garbas ];
+-      description = "A documentation builder";
+-      homepage = https://pypi.python.org/pypi/manuel;
+-      license = licenses.zpl20;
 -    };
 -  };
-+  markupsafe = callPackage ../development/python-modules/markupsafe { };
++  manuel = callPackage ../development/python-modules/manuel { };
  
-   marshmallow = callPackage ../development/python-modules/marshmallow { };
- 
+   mapsplotlib = buildPythonPackage rec {
+     name = "mapsplotlib-${version}";
