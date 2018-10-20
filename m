@@ -1,32 +1,77 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Merge staging-next into master
-Date: Sat, 20 Oct 2018 07:40:52 +0000
-Message-ID: <48739@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] pythonPackages.ipdb: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:40:53 +0000
+Message-ID: <48739.patch.2750333f9d11@nixpkgs.nixlore.dev>
+In-Reply-To: <48739@nixpkgs.nixlore.dev>
+References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/2750333f9d11d734926c4ace755140721f8fbb59
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/ipdb/default.nix           | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 12 +-------
+ 2 files changed, 29 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/development/python-modules/ipdb/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48739
-base-commit: ceb0ce849fe01fcbc221e3b978a0744bf3735752
+diff --git a/pkgs/development/python-modules/ipdb/default.nix b/pkgs/development/python-modules/ipdb/default.nix
+new file mode 100644
+index 000000000000..3203963b29da
+--- /dev/null
++++ b/pkgs/development/python-modules/ipdb/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, ipython
++, isPyPy
++}:
++
++buildPythonPackage rec {
++  pname = "ipdb";
++  version = "0.8.1";
++  disabled = isPyPy;  # setupterm: could not find terminfo database
++
++  src = fetchPypi {
++    inherit pname version;
++    extension = "zip";
++    sha256 = "1763d1564113f5eb89df77879a8d3213273c4d7ff93dcb37a3070cdf0c34fd7c";
++  };
++
++  propagatedBuildInputs = [ ipython ];
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/gotcha/ipdb;
++    description = "IPython-enabled pdb";
++    license = licenses.bsd0;
++    maintainers = [ maintainers.costrouc ];
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 39513bc8ee7f..2bebd5a01fdb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5591,17 +5591,7 @@ in {
+ 
+   ipaddress = callPackage ../development/python-modules/ipaddress { };
+ 
+-  ipdb = buildPythonPackage rec {
+-    name = "ipdb-${version}";
+-    version = "0.8.1";
+-
+-    disabled = isPyPy;  # setupterm: could not find terminfo database
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/i/ipdb/${name}.zip";
+-      sha256 = "1763d1564113f5eb89df77879a8d3213273c4d7ff93dcb37a3070cdf0c34fd7c";
+-    };
+-    propagatedBuildInputs = with self; [ ipython ];
+-  };
++  ipdb = callPackage ../development/python-modules/ipdb { };
+ 
+   ipdbplugin = buildPythonPackage {
+     name = "ipdbplugin-1.4";
