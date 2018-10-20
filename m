@@ -1,35 +1,33 @@
 From: "Johannes Rosenberger" <johannes.rosenberger@jorsn.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] epson-workforce-635-nx625-series: fixed build errors
-Date: Sat, 20 Oct 2018 15:00:11 +0000
-Message-ID: <48752.patch.238e9530f95d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] epson-workforce-635-nx625-series: use lib.fetchurl
+Date: Sat, 20 Oct 2018 15:00:12 +0000
+Message-ID: <48752.patch.e0809da91bae@nixpkgs.nixlore.dev>
 In-Reply-To: <48752@nixpkgs.nixlore.dev>
 References: <48752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48752/commits/238e9530f95d49fbf1d36c04ea9a0c519d6dd618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48752/commits/e0809da91bae49b8bb560eaffc2b9e906c1a69b4
 X-GitHub-Login: jorsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-variables `maintainers` and `licenses` were invisible, leading to build
-errors; fixed this.
+builtins.fetchurl (was used) cannot access uris not in `allowed-uris`
+when built in restricted mode (like ofborg does)
 ---
- .../misc/drivers/epson-workforce-635-nx625-series/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/misc/drivers/epson-workforce-635-nx625-series/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/misc/drivers/epson-workforce-635-nx625-series/default.nix b/pkgs/misc/drivers/epson-workforce-635-nx625-series/default.nix
-index 654cb5537751..9b21645c0179 100644
+index 9b21645c0179..15a7ba3cd3c4 100644
 --- a/pkgs/misc/drivers/epson-workforce-635-nx625-series/default.nix
 +++ b/pkgs/misc/drivers/epson-workforce-635-nx625-series/default.nix
-@@ -91,8 +91,8 @@ in stdenv.mkDerivation rec {
-         };
-     '';
-     downloadPage = https://download.ebz.epson.net/dsc/du/02/DriverDownloadInfo.do?LG2=EN&CN2=&DSCMI=16857&DSCCHK=4334d3487503d7f916ccf5d58071b05b7687294f;
--    license = with licenses; [ lgpl21 epson ];
--    maintainers = [ maintainers.jorsn ];
-+    license = with lib.licenses; [ lgpl21 epson ];
-+    maintainers = [ lib.maintainers.jorsn ];
-     platforms = [ "x86_64-linux" "i686-linux" ];
+@@ -12,7 +12,7 @@ in stdenv.mkDerivation rec {
+   name = "epson-inkjet-printer-workforce-635-nx625-series";
+   version = "1.0.1";
+ 
+-  src = builtins.fetchurl {
++  src = fetchurl {
+     url = "https://download.ebz.epson.net/dsc/op/stable/SRPMS/${name}-${version}-1lsb3.2.src.rpm";
+     sha256 = "19nb2h0y9rvv6rg7j262f8sqap9kjvz8kmisxnjg1w0v19zb9zf2";
    };
- }
