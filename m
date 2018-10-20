@@ -1,78 +1,88 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] pythonPackages.mwlib-ext: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:45 +0000
-Message-ID: <48739.patch.fd051c3ddef6@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] pythonPackages.mwlib-rl: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:46 +0000
+Message-ID: <48739.patch.5e3aec5963fb@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/fd051c3ddef69c0198c940f17010f972ee72d951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/5e3aec5963fb27d316f63a49598d85666cf5bd81
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Downgraded to 0.14.6 -> 0.14.5 (so we can use Pypi)
 ---
- .../python-modules/mwlib-ext/default.nix      | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +------------
- 2 files changed, 25 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/mwlib-ext/default.nix
+ .../python-modules/mwlib-rl/default.nix       | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 23 +---------------
+ 2 files changed, 28 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/mwlib-rl/default.nix
 
-diff --git a/pkgs/development/python-modules/mwlib-ext/default.nix b/pkgs/development/python-modules/mwlib-ext/default.nix
+diff --git a/pkgs/development/python-modules/mwlib-rl/default.nix b/pkgs/development/python-modules/mwlib-rl/default.nix
 new file mode 100644
-index 000000000000..cfcbdc2d0ac3
+index 000000000000..21820d95c7fa
 --- /dev/null
-+++ b/pkgs/development/python-modules/mwlib-ext/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/mwlib-rl/default.nix
+@@ -0,0 +1,27 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, isPy3k
++, mwlib
++, mwlib-ext
++, pygments
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.13.2";
-+  pname = "mwlib.ext";
-+  disabled = isPy3k;
++  version = "0.14.5";
++  pname = "mwlib.rl";
 +
 +  src = fetchPypi {
 +    inherit pname version;
 +    extension = "zip";
-+    sha256 = "9229193ee719568d482192d9d913b3c4bb96af7c589d6c31ed4a62caf5054278";
++    sha256 = "dddf9603ea0ca5aa87890217709eb5a5b16baeca547db3daad43c3ace73b6bc1";
 +  };
 +
++  buildInputs = [ mwlib mwlib-ext pygments ];
++
 +  meta = with stdenv.lib; {
-+    description = "Dependencies for mwlib markup";
++    description = "Generate pdfs from mediawiki markup";
 +    homepage = "http://pediapress.com/code/";
 +    license = licenses.bsd3;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1c430cc33110..6295aa27b32b 100644
+index 6295aa27b32b..b10b1161a5f7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1978,22 +1978,7 @@ in {
+@@ -1980,28 +1980,7 @@ in {
  
-   mwlib = callPackage ../development/python-modules/mwlib { };
+   mwlib-ext = callPackage ../development/python-modules/mwlib-ext { };
  
--  mwlib-ext = buildPythonPackage rec {
--    version = "0.13.2";
--    name = "mwlib.ext-${version}";
--    disabled = isPy3k;
+-  mwlib-rl = buildPythonPackage rec {
+-    version = "0.14.6";
+-    name = "mwlib.rl-${version}";
 -
 -    src = pkgs.fetchurl {
 -      url = "http://pypi.pediapress.com/packages/mirror/${name}.zip";
--      sha256 = "9229193ee719568d482192d9d913b3c4bb96af7c589d6c31ed4a62caf5054278";
+-      sha256 = "7f596fd60eb24d8d3da3ab4880f095294028880eafb653810a7bdaabdb031238";
 -    };
 -
+-    buildInputs = with self;
+-      [
+-        mwlib
+-        mwlib-ext
+-        pygments
+-      ];
+-
 -    meta = {
--      description = "Dependencies for mwlib markup";
+-      description = "Generate pdfs from mediawiki markup";
 -      homepage = "http://pediapress.com/code/";
 -      license = licenses.bsd3;
 -    };
 -  };
-+  mwlib-ext = callPackage ../development/python-modules/mwlib-ext { };
++  mwlib-rl = callPackage ../development/python-modules/mwlib-rl { };
  
-   mwlib-rl = buildPythonPackage rec {
-     version = "0.14.6";
+   natsort = callPackage ../development/python-modules/natsort { };
+ 
