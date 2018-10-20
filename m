@@ -1,90 +1,92 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] pythonPackages.libcloud: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:05 +0000
-Message-ID: <48739.patch.67550913a43b@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] pythonPackages.limnoria: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:06 +0000
+Message-ID: <48739.patch.61552d789385@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/67550913a43bdb2060a2d660498d65c03af36b37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/61552d789385680d5ac30f6e2afc4c82d97291b2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/libcloud/default.nix       | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +------------
- 2 files changed, 32 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/libcloud/default.nix
+ .../python-modules/limnoria/default.nix       | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 25 +---------------
+ 2 files changed, 31 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/development/python-modules/limnoria/default.nix
 
-diff --git a/pkgs/development/python-modules/libcloud/default.nix b/pkgs/development/python-modules/libcloud/default.nix
+diff --git a/pkgs/development/python-modules/limnoria/default.nix b/pkgs/development/python-modules/limnoria/default.nix
 new file mode 100644
-index 000000000000..90688d8e4ea2
+index 000000000000..96490c8f0a01
 --- /dev/null
-+++ b/pkgs/development/python-modules/libcloud/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/limnoria/default.nix
+@@ -0,0 +1,30 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, mock
-+, pycrypto
++, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "apache-libcloud";
-+  version = "1.2.1";
++  pname = "limnoria";
++  version = "2016.05.06";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0qlhyz5f32xg8i10biyzqscks8d28vklk63hvj45vzy1amw60kqz";
++    sha256 = "09kbii5559d09jjb6cryj8rva1050r54dvb67hlcvxhy8g3gr1y3";
 +  };
 +
-+  buildInputs = [ mock ];
-+  propagatedBuildInputs = [ pycrypto ];
++  patchPhase = ''
++    sed -i 's/version=version/version="${version}"/' setup.py
++  '';
++  buildInputs = [ pkgs.git ];
 +
-+  preConfigure = "cp libcloud/test/secrets.py-dist libcloud/test/secrets.py";
-+
-+  # failing tests for 26 and 27
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "A unified interface to many cloud providers";
-+    homepage = http://incubator.apache.org/libcloud/;
-+    license = licenses.asl20;
++    description = "A modified version of Supybot, an IRC bot";
++    homepage = http://supybot.fr.cr;
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ goibhniu ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 80bb7a51a907..244d534f6c33 100644
+index 244d534f6c33..174eed85c3be 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5688,27 +5688,7 @@ in {
+@@ -5717,30 +5717,7 @@ in {
  
-   python-Levenshtein = callPackage ../development/python-modules/python-levenshtein { };
+   limits = callPackage ../development/python-modules/limits { };
  
--  libcloud = buildPythonPackage (rec {
--    name = "libcloud-1.2.1";
+-  limnoria = buildPythonPackage rec {
+-    name = "limnoria-${version}";
+-    version = "2016.05.06";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/a/apache-libcloud/apache-${name}.tar.bz2";
--      sha256 = "0qlhyz5f32xg8i10biyzqscks8d28vklk63hvj45vzy1amw60kqz";
+-      url = "mirror://pypi/l/limnoria/${name}.tar.gz";
+-      sha256 = "09kbii5559d09jjb6cryj8rva1050r54dvb67hlcvxhy8g3gr1y3";
 -    };
 -
--    buildInputs = with self; [ mock ];
+-    patchPhase = ''
+-      sed -i 's/version=version/version="${version}"/' setup.py
+-    '';
+-    buildInputs = with self; [ pkgs.git ];
+-    propagatedBuildInputs = with self; [  ];
 -
--    propagatedBuildInputs = with self; [ pycrypto ];
--    preConfigure = "cp libcloud/test/secrets.py-dist libcloud/test/secrets.py";
--
--    # failing tests for 26 and 27
 -    doCheck = false;
 -
 -    meta = {
--      description = "A unified interface to many cloud providers";
--      homepage = http://incubator.apache.org/libcloud/;
+-      description = "A modified version of Supybot, an IRC bot";
+-      homepage = http://supybot.fr.cr;
+-      license = licenses.bsd3;
+-      maintainers = with maintainers; [ goibhniu ];
 -    };
--  });
-+  libcloud = callPackage ../development/python-modules/libcloud { };
+-  };
++  limnoria = callPackage ../development/python-modules/limnoria { };
  
-   libgpuarray = callPackage ../development/python-modules/libgpuarray {
-     clblas = pkgs.clblas.override { boost = self.boost; };
+   line_profiler = callPackage ../development/python-modules/line_profiler { };
+ 
