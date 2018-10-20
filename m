@@ -1,82 +1,90 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] pythonPackages.python-Levenshtein: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:04 +0000
-Message-ID: <48739.patch.599b9045bae6@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] pythonPackages.libcloud: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:05 +0000
+Message-ID: <48739.patch.67550913a43b@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/599b9045bae6deac0683610bf8f0bad86dd1ac1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/67550913a43bdb2060a2d660498d65c03af36b37
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-levenshtein/default.nix            | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +--------------
- 2 files changed, 26 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/python-levenshtein/default.nix
+ .../python-modules/libcloud/default.nix       | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +------------
+ 2 files changed, 32 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/libcloud/default.nix
 
-diff --git a/pkgs/development/python-modules/python-levenshtein/default.nix b/pkgs/development/python-modules/python-levenshtein/default.nix
+diff --git a/pkgs/development/python-modules/libcloud/default.nix b/pkgs/development/python-modules/libcloud/default.nix
 new file mode 100644
-index 000000000000..7a16621da0a5
+index 000000000000..90688d8e4ea2
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-levenshtein/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/libcloud/default.nix
+@@ -0,0 +1,31 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, mock
++, pycrypto
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-Levenshtein";
-+  version = "0.12.0";
++  pname = "apache-libcloud";
++  version = "1.2.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1c9ybqcja31nghfcc8xxbbz9h60s9qi12b9hr4jyl69xbvg12fh3";
++    sha256 = "0qlhyz5f32xg8i10biyzqscks8d28vklk63hvj45vzy1amw60kqz";
 +  };
 +
-+  # No tests included in archive
++  buildInputs = [ mock ];
++  propagatedBuildInputs = [ pycrypto ];
++
++  preConfigure = "cp libcloud/test/secrets.py-dist libcloud/test/secrets.py";
++
++  # failing tests for 26 and 27
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Functions for fast computation of Levenshtein distance and string similarity";
-+    homepage    = "https://github.com/ztane/python-Levenshtein";
-+    license     = licenses.gpl2;
-+    maintainers = with maintainers; [ aske ];
++    description = "A unified interface to many cloud providers";
++    homepage = http://incubator.apache.org/libcloud/;
++    license = licenses.asl20;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2ce4f5cb9848..80bb7a51a907 100644
+index 80bb7a51a907..244d534f6c33 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5686,25 +5686,7 @@ in {
+@@ -5688,27 +5688,7 @@ in {
  
-   python_openzwave = callPackage ../development/python-modules/python_openzwave { };
+   python-Levenshtein = callPackage ../development/python-modules/python-levenshtein { };
  
--  python-Levenshtein = buildPythonPackage rec {
--    name = "python-Levenshtein-${version}";
--    version = "0.12.0";
+-  libcloud = buildPythonPackage (rec {
+-    name = "libcloud-1.2.1";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/python-Levenshtein/${name}.tar.gz";
--      sha256 = "1c9ybqcja31nghfcc8xxbbz9h60s9qi12b9hr4jyl69xbvg12fh3";
+-      url = "mirror://pypi/a/apache-libcloud/apache-${name}.tar.bz2";
+-      sha256 = "0qlhyz5f32xg8i10biyzqscks8d28vklk63hvj45vzy1amw60kqz";
 -    };
 -
--    # No tests included in archive
+-    buildInputs = with self; [ mock ];
+-
+-    propagatedBuildInputs = with self; [ pycrypto ];
+-    preConfigure = "cp libcloud/test/secrets.py-dist libcloud/test/secrets.py";
+-
+-    # failing tests for 26 and 27
 -    doCheck = false;
 -
 -    meta = {
--      description = "Functions for fast computation of Levenshtein distance and string similarity";
--      homepage    = "https://github.com/ztane/python-Levenshtein";
--      license     = licenses.gpl2;
--      maintainers = with maintainers; [ aske ];
+-      description = "A unified interface to many cloud providers";
+-      homepage = http://incubator.apache.org/libcloud/;
 -    };
--  };
-+  python-Levenshtein = callPackage ../development/python-modules/python-levenshtein { };
+-  });
++  libcloud = callPackage ../development/python-modules/libcloud { };
  
-   libcloud = buildPythonPackage (rec {
-     name = "libcloud-1.2.1";
+   libgpuarray = callPackage ../development/python-modules/libgpuarray {
+     clblas = pkgs.clblas.override { boost = self.boost; };
