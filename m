@@ -1,77 +1,72 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] pythonPackages.validictory: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:42:24 +0000
-Message-ID: <48739.patch.92663b2aa4cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] pythonPackages.chameleon: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:42:25 +0000
+Message-ID: <48739.patch.48e807cf9f38@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/92663b2aa4cdb7b55b1f31be77566779bf8e9d24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/48e807cf9f3828720b8061411714f1c8e9687056
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/validictory/default.nix    | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +-------------
- 2 files changed, 24 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/validictory/default.nix
+ .../python-modules/chameleon/default.nix      | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 13 +----------
+ 2 files changed, 23 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/development/python-modules/chameleon/default.nix
 
-diff --git a/pkgs/development/python-modules/validictory/default.nix b/pkgs/development/python-modules/validictory/default.nix
+diff --git a/pkgs/development/python-modules/chameleon/default.nix b/pkgs/development/python-modules/chameleon/default.nix
 new file mode 100644
-index 000000000000..10808bffaab2
+index 000000000000..1a2811b50b67
 --- /dev/null
-+++ b/pkgs/development/python-modules/validictory/default.nix
-@@ -0,0 +1,23 @@
++++ b/pkgs/development/python-modules/chameleon/default.nix
+@@ -0,0 +1,22 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "validictory";
-+  version = "1.0.0a2";
++  pname = "Chameleon";
++  version = "2.25";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "c02388a70f5b854e71e2e09bd6d762a2d8c2a017557562e866d8ffafb0934b07";
++    sha256 = "0va95cml7wfjpvgj3dc9xdn8psyjh3zbk6v51b0hcqv2fzh409vb";
 +  };
 +
-+  doCheck = false;
-+
 +  meta = with stdenv.lib; {
-+    description = "Validate dicts against a schema";
-+    homepage = https://github.com/sunlightlabs/validictory;
-+    license = licenses.mit;
++    homepage = https://chameleon.readthedocs.io/;
++    description = "Fast HTML/XML Template Compiler";
++    license = licenses.bsd0;
++    maintainers = with maintainers; [ garbas domenkozar ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e95f39abbb8f..b17828366ed3 100644
+index b17828366ed3..9077587eed16 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2201,22 +2201,7 @@ in {
+@@ -2207,18 +2207,7 @@ in {
  
-   zope_deprecation = callPackage ../development/python-modules/zope_deprecation { };
+   venusian = callPackage ../development/python-modules/venusian { };
  
--  validictory = buildPythonPackage rec {
--    name = "validictory-1.0.0a2";
+-  chameleon = buildPythonPackage rec {
+-    name = "Chameleon-2.25";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/v/validictory/validictory-1.0.0a2.tar.gz";
--      sha256 = "c02388a70f5b854e71e2e09bd6d762a2d8c2a017557562e866d8ffafb0934b07";
--    };
--
--    doCheck = false;
+-      url = "mirror://pypi/C/Chameleon/${name}.tar.gz";
+-      sha256 = "0va95cml7wfjpvgj3dc9xdn8psyjh3zbk6v51b0hcqv2fzh409vb";
+-    } ;
 -
 -    meta = {
--      description = "Validate dicts against a schema";
--      homepage = https://github.com/sunlightlabs/validictory;
--      license = licenses.mit;
+-      maintainers = with maintainers; [ garbas domenkozar ];
 -    };
 -  };
-+  validictory = callPackage ../development/python-modules/validictory { };
++  chameleon = callPackage ../development/python-modules/chameleon { };
  
-   vcrpy = callPackage ../development/python-modules/vcrpy { };
- 
+   ddt = buildPythonPackage (rec {
+     name = "ddt-1.0.0";
