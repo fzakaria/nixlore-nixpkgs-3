@@ -1,98 +1,150 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python2Packages.astroid: init at 1.6.5
-Date: Sat, 20 Oct 2018 14:33:04 +0000
-Message-ID: <48748.patch.e205b045c8b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python2Packages.pylint: init at 1.9.2
+Date: Sat, 20 Oct 2018 14:33:05 +0000
+Message-ID: <48748.patch.4bbcb5498102@nixpkgs.nixlore.dev>
 In-Reply-To: <48748@nixpkgs.nixlore.dev>
 References: <48748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48748/commits/e205b045c8b382f421a6013c71b1ec03310c1c8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48748/commits/4bbcb5498102348e671a1d2e99ee81fc90571987
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Older version backported from master, as requirement for pylint 1.9.2
+Backport of pylint 1.9.2, required for older python2.7
+(2.x versions of pylint work only with python 3.4+)
 
-(cherry picked from commit 4f09e0584906a6792128330a9b44bfe6e729b94c)
+(cherry picked from commit 67ea56717a54096f499b195a4f44d11fdbbcda2b)
 ---
- .../python-modules/astroid/1.6.nix            | 39 +++++++++++++++++++
- .../python-modules/astroid/default.nix        |  4 +-
+ .../development/python-modules/pylint/1.9.nix | 49 +++++++++++++++++++
+ .../python-modules/pylint/default.nix         | 26 +++++-----
  pkgs/top-level/python-packages.nix            |  3 +-
- 3 files changed, 43 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/development/python-modules/astroid/1.6.nix
+ 3 files changed, 66 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pylint/1.9.nix
 
-diff --git a/pkgs/development/python-modules/astroid/1.6.nix b/pkgs/development/python-modules/astroid/1.6.nix
+diff --git a/pkgs/development/python-modules/pylint/1.9.nix b/pkgs/development/python-modules/pylint/1.9.nix
 new file mode 100644
-index 000000000000..ca26da5a3737
+index 000000000000..ad3140cf1572
 --- /dev/null
-+++ b/pkgs/development/python-modules/astroid/1.6.nix
-@@ -0,0 +1,39 @@
-+{ lib, fetchPypi, buildPythonPackage, pythonOlder, isPyPy
-+, lazy-object-proxy, six, wrapt, enum34, singledispatch, backports_functools_lru_cache
-+, pytest
-+}:
++++ b/pkgs/development/python-modules/pylint/1.9.nix
+@@ -0,0 +1,49 @@
++{ stdenv, lib, buildPythonPackage, fetchPypi, python, astroid, six, isort,
++  mccabe, configparser, backports_functools_lru_cache, singledispatch,
++  pytest, pytestrunner, pyenchant }:
 +
 +buildPythonPackage rec {
-+  pname = "astroid";
-+  version = "1.6.5";
++  pname = "pylint";
++  version = "1.9.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0fir4b67sm7shcacah9n61pvq313m523jb4q80sycrh3p8nmi6zw";
++    sha256 = "1cxr1j037hsm4spmvl64v2j2rdq72pc2z0gnn3iggd4np6y21wpz";
 +  };
 +
-+  # From astroid/__pkginfo__.py
-+  propagatedBuildInputs = [
-+    lazy-object-proxy
-+    six
-+    wrapt
-+    enum34
-+    singledispatch
-+    backports_functools_lru_cache
-+  ];
++  checkInputs = [ pytest pytestrunner pyenchant ];
 +
-+  checkInputs = [ pytest ];
++  propagatedBuildInputs = [ astroid six isort mccabe configparser backports_functools_lru_cache singledispatch ];
++
++  postPatch = lib.optionalString stdenv.isDarwin ''
++    # Remove broken darwin test
++    rm -vf pylint/test/test_functional.py
++  '';
 +
 +  checkPhase = ''
-+    # test_builtin_help is broken
-+    pytest -k "not test_builtin_help" astroid
++    pytest pylint/test -k "not ${lib.concatStringsSep " and not " (
++      [ # Broken test
++        "test_good_comprehension_checks"
++        # See PyCQA/pylint#2535
++        "test_libmodule" ] ++
++      # Disable broken darwin tests
++      lib.optionals stdenv.isDarwin [
++        "test_parallel_execution"
++        "test_py3k_jobs_option"
++      ]
++    )}"
++  '';
++
++  postInstall = ''
++    mkdir -p $out/share/emacs/site-lisp
++    cp "elisp/"*.el $out/share/emacs/site-lisp/
 +  '';
 +
 +  meta = with lib; {
-+    description = "An abstract syntax tree for Python with inference support";
-+    homepage = https://github.com/PyCQA/astroid;
-+    license = licenses.lgpl2;
++    homepage = https://github.com/PyCQA/pylint;
++    description = "A bug and style checker for Python";
 +    platforms = platforms.all;
++    license = licenses.gpl1Plus;
 +    maintainers = with maintainers; [ nand0p ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/astroid/default.nix b/pkgs/development/python-modules/astroid/default.nix
-index ccf6f4055269..d773c08e189a 100644
---- a/pkgs/development/python-modules/astroid/default.nix
-+++ b/pkgs/development/python-modules/astroid/default.nix
-@@ -22,8 +22,8 @@ buildPythonPackage rec {
-   checkInputs = [ pytestrunner pytest ];
+diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
+index c9a44548c142..4f4eb3cfc731 100644
+--- a/pkgs/development/python-modules/pylint/default.nix
++++ b/pkgs/development/python-modules/pylint/default.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, buildPythonPackage, fetchPypi, python, pythonOlder, astroid, isort,
+-  pytest, pytestrunner,  mccabe, pytest_xdist, pyenchant }:
++{ stdenv, lib, buildPythonPackage, fetchPypi, python, pythonOlder, astroid,
++  isort, mccabe, pytest, pytestrunner, pyenchant }:
  
-   meta = with lib; {
--    description = "A abstract syntax tree for Python with inference support";
--    homepage = https://bitbucket.org/logilab/astroid;
-+    description = "An abstract syntax tree for Python with inference support";
-+    homepage = https://github.com/PyCQA/astroid;
-     license = licenses.lgpl2;
+ buildPythonPackage rec {
+   pname = "pylint";
+@@ -12,21 +12,25 @@ buildPythonPackage rec {
+     sha256 = "31142f764d2a7cd41df5196f9933b12b7ee55e73ef12204b648ad7e556c119fb";
+   };
+ 
+-  checkInputs = [ pytest pytestrunner pytest_xdist pyenchant ];
++  checkInputs = [ pytest pytestrunner pyenchant ];
+ 
+   propagatedBuildInputs = [ astroid isort mccabe ];
+ 
+-  postPatch = ''
++  postPatch = lib.optionalString stdenv.isDarwin ''
+     # Remove broken darwin test
+     rm -vf pylint/test/test_functional.py
+   '';
+ 
+   checkPhase = ''
+-    cat pylint/test/test_self.py
+-    # Disable broken darwin tests
+-    pytest pylint/test -k "not test_parallel_execution \
+-                       and not test_py3k_jobs_option \
+-                       and not test_good_comprehension_checks"
++    pytest pylint/test -k "not ${lib.concatStringsSep " and not " (
++      # Broken test
++      [ "test_good_comprehension_checks" ] ++
++      # Disable broken darwin tests
++      lib.optionals stdenv.isDarwin [
++        "test_parallel_execution"
++        "test_py3k_jobs_option"
++      ]
++    )}"
+   '';
+ 
+   postInstall = ''
+@@ -34,8 +38,8 @@ buildPythonPackage rec {
+     cp "elisp/"*.el $out/share/emacs/site-lisp/
+   '';
+ 
+-  meta = with stdenv.lib; {
+-    homepage = https://www.logilab.org/project/pylint;
++  meta = with lib; {
++    homepage = https://github.com/PyCQA/pylint;
+     description = "A bug and style checker for Python";
      platforms = platforms.all;
-     maintainers = with maintainers; [ nand0p ];
+     license = licenses.gpl1Plus;
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 62010d2d7895..bb36b3f1548c 100644
+index bb36b3f1548c..92599e6982aa 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -712,7 +712,8 @@ in {
-   # argparse is part of stdlib in 2.7 and 3.2+
-   argparse = null;
+@@ -10363,7 +10363,8 @@ in {
  
--  astroid = callPackage ../development/python-modules/astroid { };
-+  astroid = if isPy3k then callPackage ../development/python-modules/astroid { }
-+            else callPackage ../development/python-modules/astroid/1.6.nix { };
+   pygpgme = callPackage ../development/python-modules/pygpgme { };
  
-   attrdict = callPackage ../development/python-modules/attrdict { };
+-  pylint = callPackage ../development/python-modules/pylint { };
++  pylint = if isPy3k then callPackage ../development/python-modules/pylint { }
++           else callPackage ../development/python-modules/pylint/1.9.nix { };
+ 
+   pyopencl = callPackage ../development/python-modules/pyopencl { };
  
