@@ -1,15 +1,17 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pokerth: 1.1.1 -> 1.1.2, refactor, Qt 5
-Date: Sat, 20 Oct 2018 09:11:52 +0000
-Message-ID: <46920.merged.1540026712@nixpkgs.nixlore.dev>
-In-Reply-To: <46920@nixpkgs.nixlore.dev>
-References: <46920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shutter: 0.94 -> 0.94.2
+Date: Sat, 20 Oct 2018 21:03:22 +0000
+Message-ID: <46958.r166762654@nixpkgs.nixlore.dev>
+In-Reply-To: <46958@nixpkgs.nixlore.dev>
+References: <46958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46920
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46958#pullrequestreview-166762654
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7731f70045f679f4e611bdd9211b40aab17269b5.
+Changes requested.
+
+(Just marking that there are necessary changes)
