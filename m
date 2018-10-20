@@ -1,78 +1,73 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] pythonPackages.schedule: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:42:18 +0000
-Message-ID: <48739.patch.e49ffc0434a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] pythonPackages.repoze_lru: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:42:19 +0000
+Message-ID: <48739.patch.162db7094f0a@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/e49ffc0434a963a9e005a70127756e8a0cd4b0bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/162db7094f0ad4edd5354e15afb8112b8245b536
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/schedule/default.nix       | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +------------
- 2 files changed, 25 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/schedule/default.nix
+ .../python-modules/repoze_lru/default.nix     | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 14 +-----------
+ 2 files changed, 23 insertions(+), 13 deletions(-)
+ create mode 100644 pkgs/development/python-modules/repoze_lru/default.nix
 
-diff --git a/pkgs/development/python-modules/schedule/default.nix b/pkgs/development/python-modules/schedule/default.nix
+diff --git a/pkgs/development/python-modules/repoze_lru/default.nix b/pkgs/development/python-modules/repoze_lru/default.nix
 new file mode 100644
-index 000000000000..79ad778e048a
+index 000000000000..c08120d24128
 --- /dev/null
-+++ b/pkgs/development/python-modules/schedule/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/repoze_lru/default.nix
+@@ -0,0 +1,22 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, mock
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "schedule";
-+  version = "0.3.2";
++  pname = "repoze.lru";
++  version = "0.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1h0waw4jd5ql68y5kxb9irwapkbkwfs1w0asvbl24fq5f8czdijm";
++    sha256 = "0f7a323bf716d3cb6cb3910cd4fccbee0b3d3793322738566ecce163b01bbd31";
 +  };
 +
-+  buildInputs = [ mock ];
-+
 +  meta = with stdenv.lib; {
-+    description = "Python job scheduling for humans";
-+    homepage = https://github.com/dbader/schedule;
-+    license = licenses.mit;
++    description = "A tiny LRU cache implementation and decorator";
++    homepage = http://www.repoze.org/;
++    license = licenses.bsd0;
++    maintainers = with maintainers; [ garbas domenkozar ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 13134b7fc083..0d26a4073acc 100644
+index 0d26a4073acc..d1acb8e7d33a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2173,22 +2173,7 @@ in {
+@@ -2187,19 +2187,7 @@ in {
  
-   scandir = callPackage ../development/python-modules/scandir { };
+   ratelimiter = callPackage ../development/python-modules/ratelimiter { };
  
--  schedule = buildPythonPackage rec {
--    name = "schedule-0.3.2";
+-  repoze_lru = buildPythonPackage rec {
+-    name = "repoze.lru-0.6";
 -
 -    src = pkgs.fetchurl {
--      url = "https://pypi.python.org/packages/10/96/d101fab391753ebc81fa3bb0e744df1ddcfb032c31b036d38083f8994db1/schedule-0.3.2.tar.gz";
--      sha256 = "1h0waw4jd5ql68y5kxb9irwapkbkwfs1w0asvbl24fq5f8czdijm";
+-      url = "mirror://pypi/r/repoze.lru/${name}.tar.gz";
+-      sha256 = "0f7a323bf716d3cb6cb3910cd4fccbee0b3d3793322738566ecce163b01bbd31";
 -    };
 -
--    buildInputs = with self; [ mock ];
--
--    meta = with stdenv.lib; {
--      description = "Python job scheduling for humans";
--      homepage = https://github.com/dbader/schedule;
--      license = licenses.mit;
+-    meta = {
+-      maintainers = with maintainers; [ garbas domenkozar ];
+-      platforms = platforms.all;
 -    };
 -  };
-+  schedule = callPackage ../development/python-modules/schedule { };
++  repoze_lru = callPackage ../development/python-modules/repoze_lru { };
  
-   schema = callPackage ../development/python-modules/schema {};
- 
+   repoze_sphinx_autointerface = buildPythonPackage rec {
+     name = "repoze.sphinx.autointerface-0.7.1";
