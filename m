@@ -1,33 +1,31 @@
-From: "Johannes Rosenberger" <johannes.rosenberger@jorsn.eu>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] epson-workforce-635-nx625-series: use lib.fetchurl
-Date: Sat, 20 Oct 2018 15:00:12 +0000
-Message-ID: <48752.patch.e0809da91bae@nixpkgs.nixlore.dev>
-In-Reply-To: <48752@nixpkgs.nixlore.dev>
-References: <48752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.clang_complete: fix path to libclang.so
+Date: Sat, 20 Oct 2018 15:04:26 +0000
+Message-ID: <48750.c431589354@nixpkgs.nixlore.dev>
+In-Reply-To: <48750@nixpkgs.nixlore.dev>
+References: <48750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48752/commits/e0809da91bae49b8bb560eaffc2b9e906c1a69b4
-X-GitHub-Login: jorsn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48750#issuecomment-431589354
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-builtins.fetchurl (was used) cannot access uris not in `allowed-uris`
-when built in restricted mode (like ofborg does)
----
- pkgs/misc/drivers/epson-workforce-635-nx625-series/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48750&attempt_id=0acdcefe-35a4-4e25-b689-f4dcfd445002)
 
-diff --git a/pkgs/misc/drivers/epson-workforce-635-nx625-series/default.nix b/pkgs/misc/drivers/epson-workforce-635-nx625-series/default.nix
-index 9b21645c0179..15a7ba3cd3c4 100644
---- a/pkgs/misc/drivers/epson-workforce-635-nx625-series/default.nix
-+++ b/pkgs/misc/drivers/epson-workforce-635-nx625-series/default.nix
-@@ -12,7 +12,7 @@ in stdenv.mkDerivation rec {
-   name = "epson-inkjet-printer-workforce-635-nx625-series";
-   version = "1.0.1";
- 
--  src = builtins.fetchurl {
-+  src = fetchurl {
-     url = "https://download.ebz.epson.net/dsc/op/stable/SRPMS/${name}-${version}-1lsb3.2.src.rpm";
-     sha256 = "19nb2h0y9rvv6rg7j262f8sqap9kjvz8kmisxnjg1w0v19zb9zf2";
-   };
+Attempted: vimPlugins.clang_complete
+
+Partial log (click to expand)
+```
+patching sources
+configuring
+building
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/yazf4w9k2jfh03qq5pi74g99q66i19xd-vimplugin-clang_complete-2018-09-19
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/yazf4w9k2jfh03qq5pi74g99q66i19xd-vimplugin-clang_complete-2018-09-19
+checking for references to /build in /nix/store/yazf4w9k2jfh03qq5pi74g99q66i19xd-vimplugin-clang_complete-2018-09-19...
+/nix/store/yazf4w9k2jfh03qq5pi74g99q66i19xd-vimplugin-clang_complete-2018-09-19
+```
