@@ -1,31 +1,46 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 18.2.2 -> 18.2.3
-Date: Sat, 20 Oct 2018 04:35:18 +0000
-Message-ID: <48733.c431547967@nixpkgs.nixlore.dev>
-In-Reply-To: <48733@nixpkgs.nixlore.dev>
-References: <48733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cairo: 1.15.14 -> 1.16.0
+Date: Sat, 20 Oct 2018 04:55:03 +0000
+Message-ID: <48734.c431548811@nixpkgs.nixlore.dev>
+In-Reply-To: <48734@nixpkgs.nixlore.dev>
+References: <48734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48733#issuecomment-431547967
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48734#issuecomment-431548811
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48733&attempt_id=893f8e60-94c9-4e17-9e0b-c96ad9260978)
+On Fri, 19 Oct 2018 20:36:31 -0700, GrahamC of Borg <notifications@github.com> wrote:
+>
+> Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48734&attempt_id=63818019-f6f1-4e76-9bb0-f1acba42b048)
+>
+> Attempted: cairo
+>
+> Partial log (click to expand)
 
-Attempted: mesa
+>
+> ```
+> building '/nix/store/0782dybi3wk39b41j447mpc2cdfxh9ni-curl-7.61.1.drv'...
+> /nix/store/ic9jk332yd71lwvgdwsi8jh4jjmw5j63-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: retry: Resource temporarily unavailable
+> /nix/store/ic9jk332yd71lwvgdwsi8jh4jjmw5j63-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: retry: Resource temporarily unavailable
+> /nix/store/ic9jk332yd71lwvgdwsi8jh4jjmw5j63-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: retry: Resource temporarily unavailable
+> /nix/store/ic9jk332yd71lwvgdwsi8jh4jjmw5j63-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: retry: Resource temporarily unavailable
+> /nix/store/ic9jk332yd71lwvgdwsi8jh4jjmw5j63-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: Resource temporarily unavailable
+> builder for '/nix/store/0782dybi3wk39b41j447mpc2cdfxh9ni-curl-7.61.1.drv' failed with exit code 254
+> cannot build derivation '/nix/store/g7rz97wj7p7vv63m0zvdhnay81b4wqjj-cairo-1.16.0.tar.xz.drv': 1 dependencies couldn't be built
+> cannot build derivation '/nix/store/fy1is1h8q17lxkqwi8swqp6zdlfimksg-cairo-1.16.0.drv': 1 dependencies couldn't be built
+> error: build of '/nix/store/fy1is1h8q17lxkqwi8swqp6zdlfimksg-cairo-1.16.0.drv' failed
+> ```
+>
 
-Partial log (click to expand)
-```
-  CC       util/u_transfer.lo
-  CC       util/u_transfer_helper.lo
-  CC       util/u_threaded_context.lo
-  CC       util/u_upload_mgr.lo
-  CC       util/u_vbuf.lo
-  CC       nir/tgsi_to_nir.lo
-  CC       indices/u_indices_gen.lo
-  CC       indices/u_unfilled_gen.lo
-building of '/nix/store/zh5l14rrca0459h4jv79if5g7rfsk4gl-mesa-noglu-18.2.3.drv' timed out after 3600 seconds
-error: build of '/nix/store/zh5l14rrca0459h4jv79if5g7rfsk4gl-mesa-noglu-18.2.3.drv' failed
-```
+Just noting the failure on Darwin appears to be unrelated.
+
+>
+>
+>
+> --
+> You are receiving this because you authored the thread.
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/48734#issuecomment-431545138Non-text part: text/html
