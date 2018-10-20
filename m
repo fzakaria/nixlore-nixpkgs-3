@@ -1,83 +1,85 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] pythonPackages.gnureadline: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:21 +0000
-Message-ID: <48739.patch.74472620cea2@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] pythonPackages.gnutls: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:22 +0000
+Message-ID: <48739.patch.522a8a84d2b1@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/74472620cea29ee372e81200d64117d0e14619ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/522a8a84d2b10cb3525f0552398a38754ebcc783
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gnureadline/default.nix    | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +----------
- 2 files changed, 30 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/gnureadline/default.nix
+ .../python-modules/gnutls/default.nix         | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 17 +---------
+ 2 files changed, 32 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/gnutls/default.nix
 
-diff --git a/pkgs/development/python-modules/gnureadline/default.nix b/pkgs/development/python-modules/gnureadline/default.nix
+diff --git a/pkgs/development/python-modules/gnutls/default.nix b/pkgs/development/python-modules/gnutls/default.nix
 new file mode 100644
-index 000000000000..2feab78f6a83
+index 000000000000..a58177e7544c
 --- /dev/null
-+++ b/pkgs/development/python-modules/gnureadline/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/gnutls/default.nix
+@@ -0,0 +1,31 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, isPyPy
++, isPy3k
 +, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  version = "6.3.3";
-+  pname = "gnureadline";
-+  disabled = isPyPy;
++  pname = "python-gnutls";
++  version = "3.0.0";
++
++  # https://github.com/AGProjects/python-gnutls/issues/2
++  disabled = isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1ghck2zz4xbqa3wz73brgjhrqj55p9hc1fq6c9zb09dnyhwb0nd2";
++    sha256 = "1yrdxcj5rzvz8iglircz6icvyggz5fmdcd010n6w3j60yp4p84kc";
 +  };
 +
-+  buildInputs = [ pkgs.ncurses ];
++  propagatedBuildInputs = [ pkgs.gnutls ];
 +  patchPhase = ''
-+    substituteInPlace setup.py --replace "/bin/bash" "${pkgs.bash}/bin/bash"
++    substituteInPlace gnutls/library/__init__.py --replace "/usr/local/lib" "${pkgs.gnutls.out}/lib"
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "The standard Python readline extension statically linked against the GNU readline library";
-+    homepage = http://github.com/ludwigschwardt/python-gnureadline;
-+    license = licenses.gpl3;
++    description = "Python wrapper for the GnuTLS library";
++    homepage = https://github.com/AGProjects/python-gnutls;
++    license = licenses.lgpl2;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cb53bafac473..247bf21c694a 100644
+index 247bf21c694a..589694b441dd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1814,22 +1814,7 @@ in {
+@@ -1816,22 +1816,7 @@ in {
  
-   gmusicapi = callPackage ../development/python-modules/gmusicapi { };
+   gnureadline = callPackage ../development/python-modules/gnureadline { };
  
--
--  gnureadline = buildPythonPackage rec {
--    version = "6.3.3";
--    name = "gnureadline-${version}";
--    disabled = isPyPy;
--
+-  gnutls = buildPythonPackage rec {
+-    pname = "python-gnutls";
+-    version = "3.0.0";
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/g/gnureadline/${name}.tar.gz";
--      sha256 = "1ghck2zz4xbqa3wz73brgjhrqj55p9hc1fq6c9zb09dnyhwb0nd2";
+-      url = "mirror://pypi/p/python-gnutls/${pname}-${version}.tar.gz";
+-      sha256 = "1yrdxcj5rzvz8iglircz6icvyggz5fmdcd010n6w3j60yp4p84kc";
 -    };
 -
--    buildInputs = [ pkgs.ncurses ];
+-    # https://github.com/AGProjects/python-gnutls/issues/2
+-    disabled = isPy3k;
+-
+-    propagatedBuildInputs = with self; [ pkgs.gnutls ];
 -    patchPhase = ''
--      substituteInPlace setup.py --replace "/bin/bash" "${pkgs.bash}/bin/bash"
+-      substituteInPlace gnutls/library/__init__.py --replace "/usr/local/lib" "${pkgs.gnutls.out}/lib"
 -    '';
 -  };
-+  gnureadline = callPackage ../development/python-modules/gnureadline { };
++  gnutls = callPackage ../development/python-modules/gnutls { };
  
-   gnutls = buildPythonPackage rec {
-     pname = "python-gnutls";
+   gpy = callPackage ../development/python-modules/gpy { };
+ 
