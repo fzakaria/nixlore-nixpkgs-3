@@ -1,34 +1,51 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thonny: 3.0.0b3 -> 3.0.1
-Date: Sat, 20 Oct 2018 18:03:17 +0000
-Message-ID: <48755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thonny: 3.0.0b3 -> 3.0.1
+Date: Sat, 20 Oct 2018 18:03:18 +0000
+Message-ID: <48755.patch.2fd8732ccc1f@nixpkgs.nixlore.dev>
+In-Reply-To: <48755@nixpkgs.nixlore.dev>
+References: <48755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48755/commits/2fd8732ccc1f34e9d6a47fc6cdfa8e6cf82ee285
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Move from beta to release, with some new dependencies (mypy and pyperclip)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/thonny/default.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48755
-base-commit: 2146c6d8dbc1c9a5d5fe7197877275d67838d6b0
+diff --git a/pkgs/applications/editors/thonny/default.nix b/pkgs/applications/editors/thonny/default.nix
+index a4ea354ebf69..cccf59f3e7bb 100644
+--- a/pkgs/applications/editors/thonny/default.nix
++++ b/pkgs/applications/editors/thonny/default.nix
+@@ -4,16 +4,24 @@ with python3.pkgs;
+ 
+ buildPythonApplication rec {
+   pname = "thonny";
+-  version = "3.0.0b3";
++  version = "3.0.1";
+ 
+   src = fetchFromBitbucket {
+     owner = "plas";
+     repo = pname;
+-    rev = "a511d4539c532b6dddf6d7f1586d30e1ac35bd86";
+-    sha256 = "1s3pp97r6p3j81idglnml4faxryk7saszxmv3gys1agdfj75qczr";
++    rev = "f66bd266deda11534561a01ede53cf1b71d2c3c0";
++    sha256 = "0mjskb0gyddybvlbhm10ch1rwzvmci95b018x67bh67bybdl4hm7";
+   };
+ 
+-  propagatedBuildInputs = with python3.pkgs; [ jedi pyserial tkinter docutils pylint ];
++  propagatedBuildInputs = with python3.pkgs; [
++    jedi
++    pyserial
++    tkinter
++    docutils
++    pylint
++    mypy
++    pyperclip
++  ];
+ 
+   preInstall = ''
+     export HOME=$(mktemp -d)
