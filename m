@@ -1,81 +1,92 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] pythonPackages.roman: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:42:10 +0000
-Message-ID: <48739.patch.89575266d3bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] pythonPackages.librosa: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:42:11 +0000
+Message-ID: <48739.patch.178676593499@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/89575266d3bd9992261def0529cbf886445c3b64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/1786765934994c3af3703af5a77a06d1f2c29454
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/roman/default.nix          | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +------------------
- 2 files changed, 23 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/roman/default.nix
+ .../python-modules/librosa/default.nix        | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +------------
+ 2 files changed, 34 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/librosa/default.nix
 
-diff --git a/pkgs/development/python-modules/roman/default.nix b/pkgs/development/python-modules/roman/default.nix
+diff --git a/pkgs/development/python-modules/librosa/default.nix b/pkgs/development/python-modules/librosa/default.nix
 new file mode 100644
-index 000000000000..52d45d728752
+index 000000000000..adc740fbcf00
 --- /dev/null
-+++ b/pkgs/development/python-modules/roman/default.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/development/python-modules/librosa/default.nix
+@@ -0,0 +1,33 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, joblib
++, matplotlib
++, six
++, scikitlearn
++, decorator
++, audioread
++, resampy
 +}:
 +
 +buildPythonPackage rec {
-+  version = "2.0.0";
-+  pname = "roman";
++  pname = "librosa";
++  version = "0.4.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    extension = "zip";
-+    sha256 = "90e83b512b44dd7fc83d67eb45aa5eb707df623e6fc6e66e7f273abd4b2613ae";
++    sha256 = "209626c53556ca3922e52d2fae767bf5b398948c867fcc8898f948695dacb247";
 +  };
 +
++  propagatedBuildInputs = [ joblib matplotlib six scikitlearn decorator audioread resampy ];
++
++  # No tests
++  doCheck = false;
++
 +  meta = with stdenv.lib; {
-+    description = "Integer to Roman numerals converter";
-+    homepage = "https://pypi.python.org/pypi/roman";
-+    license = licenses.psfl;
++    description = "Python module for audio and music processing";
++    homepage = http://librosa.github.io/;
++    license = licenses.isc;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d864a580b294..ec885bac3904 100644
+index ec885bac3904..79f8900f76b3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2139,27 +2139,7 @@ in {
+@@ -2141,27 +2141,7 @@ in {
  
-   rethinkdb = callPackage ../development/python-modules/rethinkdb { };
+   roman = callPackage ../development/python-modules/roman { };
  
--  roman = buildPythonPackage rec {
--    version = "2.0.0";
--    name = "roman-${version}";
--
+-  librosa = buildPythonPackage rec {
+-    pname = "librosa";
+-    name = "${pname}-${version}";
+-    version = "0.4.3";
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/r/roman/${name}.zip";
--      sha256 = "90e83b512b44dd7fc83d67eb45aa5eb707df623e6fc6e66e7f273abd4b2613ae";
+-      url = "mirror://pypi/${builtins.substring 0 1 pname}/${pname}/${name}.tar.gz";
+-      sha256 = "209626c53556ca3922e52d2fae767bf5b398948c867fcc8898f948695dacb247";
 -    };
 -
--    buildInputs = with self; with pkgs; [ ];
+-    propagatedBuildInputs = with self; [ joblib matplotlib six scikitlearn
+-      decorator audioread resampy ];
 -
--    propagatedBuildInputs = with self; [ ];
+-    # No tests
+-    doCheck = false;
 -
 -    meta = {
--      description = "Integer to Roman numerals converter";
--      homepage = "https://pypi.python.org/pypi/roman";
--      license = licenses.psfl;
+-      description = "Python module for audio and music processing";
+-      homepage = http://librosa.github.io/;
+-      license = licenses.isc;
 -    };
 -  };
--
--
-+  roman = callPackage ../development/python-modules/roman { };
++  librosa = callPackage ../development/python-modules/librosa { };
  
-   librosa = buildPythonPackage rec {
-     pname = "librosa";
+   joblib = callPackage ../development/python-modules/joblib { };
+ 
