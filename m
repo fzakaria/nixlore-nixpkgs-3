@@ -1,95 +1,89 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] pythonPackages.imread: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:26 +0000
-Message-ID: <48739.patch.8d57d4fbe818@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] pythonPackages.ipfsapi: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:27 +0000
+Message-ID: <48739.patch.2fb2f7d4e401@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/8d57d4fbe81813a26609db5398d53eb6e00f7222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/2fb2f7d4e401aba09481bf9af9875d0c149fa516
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/imread/default.nix         | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 28 +----------------
- 2 files changed, 31 insertions(+), 27 deletions(-)
- create mode 100644 pkgs/development/python-modules/imread/default.nix
+ .../python-modules/ipfsapi/default.nix        | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +-------------
+ 2 files changed, 31 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/ipfsapi/default.nix
 
-diff --git a/pkgs/development/python-modules/imread/default.nix b/pkgs/development/python-modules/imread/default.nix
+diff --git a/pkgs/development/python-modules/ipfsapi/default.nix b/pkgs/development/python-modules/ipfsapi/default.nix
 new file mode 100644
-index 000000000000..9a67568d9e52
+index 000000000000..377ed8549cff
 --- /dev/null
-+++ b/pkgs/development/python-modules/imread/default.nix
++++ b/pkgs/development/python-modules/ipfsapi/default.nix
 @@ -0,0 +1,30 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchurl
-+, nose
-+, pkgs
-+, numpy
++, fetchFromGitHub
++, isPy27
++, six
++, requests
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-imread";
-+  version = "0.6";
++  pname = "ipfsapi";
++  version = "0.4.2.post1";
++  disabled = isPy27;
 +
-+  src = pkgs.fetchurl {
-+    url = "https://github.com/luispedro/imread/archive/release-${version}.tar.gz";
-+    sha256 = "0i14bc67200zhzxc41g5dfp2m0pr1zaa2gv59p2va1xw0ji2dc0f";
++  src = fetchFromGitHub {
++    owner = "ipfs";
++    repo = "py-ipfs-api";
++    rev = "0c485544a114f580c65e2ffbb5782efbf7fd9f61";
++    sha256 = "1v7f77cv95yv0v80gisdh71mj7jcq41xcfip6bqm57zfdbsa0xpn";
 +  };
 +
-+  nativeBuildInputs = [ pkgs.pkgconfig ];
-+  buildInputs = [ nose pkgs.libjpeg pkgs.libpng pkgs.libtiff pkgs.libwebp ];
-+  propagatedBuildInputs = [ numpy ];
++  propagatedBuildInputs = [ six requests ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Python package to load images as numpy arrays";
-+    homepage = https://imread.readthedocs.io/en/latest/;
-+    maintainers = with maintainers; [ luispedro ];
++    description = "A python client library for the IPFS API";
 +    license = licenses.mit;
-+    platforms = platforms.linux;
++    maintainers = with maintainers; [ mguentner ];
++    homepage = "https://pypi.python.org/pypi/ipfsapi";
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1d7fcc8c62a6..f20e1bbeecaa 100644
+index f20e1bbeecaa..a698970d44d5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1892,33 +1892,7 @@ in {
- 
-   immutables = callPackage ../development/python-modules/immutables {};
- 
--  imread = buildPythonPackage rec {
--    name = "python-imread-${version}";
--    version = "0.6";
--
--    src = pkgs.fetchurl {
--      url = "https://github.com/luispedro/imread/archive/release-${version}.tar.gz";
--      sha256 = "0i14bc67200zhzxc41g5dfp2m0pr1zaa2gv59p2va1xw0ji2dc0f";
--    };
--
--    nativeBuildInputs = [ pkgs.pkgconfig ];
--    buildInputs = with self; [
--      nose
--      pkgs.libjpeg
--      pkgs.libpng
--      pkgs.libtiff
--      pkgs.libwebp
--    ];
--    propagatedBuildInputs = with self; [ numpy ];
--
--    meta = with stdenv.lib; {
--      description = "Python package to load images as numpy arrays";
--      homepage = https://imread.readthedocs.io/en/latest/;
--      maintainers = with maintainers; [ luispedro ];
--      license = licenses.mit;
--      platforms = platforms.linux;
--    };
--  };
-+  imread = callPackage ../development/python-modules/imread { };
+@@ -1896,27 +1896,7 @@ in {
  
    imaplib2 = callPackage ../development/python-modules/imaplib2 { };
  
+-  ipfsapi = buildPythonPackage rec {
+-    name = "ipfsapi-${version}";
+-    version = "0.4.2.post1";
+-    disabled = isPy27;
+-
+-    src = pkgs.fetchFromGitHub {
+-      owner = "ipfs";
+-      repo = "py-ipfs-api";
+-      rev = "0c485544a114f580c65e2ffbb5782efbf7fd9f61";
+-      sha256 = "1v7f77cv95yv0v80gisdh71mj7jcq41xcfip6bqm57zfdbsa0xpn";
+-    };
+-
+-    propagatedBuildInputs = with self; [ six requests ];
+-
+-    meta = {
+-      description = "A python client library for the IPFS API";
+-      license = licenses.mit;
+-      maintainers = with maintainers; [ mguentner ];
+-      homepage = "https://pypi.python.org/pypi/ipfsapi";
+-    };
+-  };
++  ipfsapi = callPackage ../development/python-modules/ipfsapi { };
+ 
+   itsdangerous = buildPythonPackage rec {
+     name = "itsdangerous-0.24";
