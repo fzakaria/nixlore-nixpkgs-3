@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: make systemd-nspawn work out of the box on a NixOS root filesystem
-Date: Tue, 16 Oct 2018 13:52:19 +0000
-Message-ID: <35364.c430245610@nixpkgs.nixlore.dev>
-In-Reply-To: <35364@nixpkgs.nixlore.dev>
-References: <35364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suitesparse: 4.4.4 -> 5.3.0
+Date: Sat, 20 Oct 2018 13:07:27 +0000
+Message-ID: <35213.merged.1540040847@nixpkgs.nixlore.dev>
+In-Reply-To: <35213@nixpkgs.nixlore.dev>
+References: <35213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35364#issuecomment-430245610
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35213
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@florianjacob Yes, sounds good!
+Merged into master as 2e4397f631c01ff17a738104bb50ba0dbd9d7a83.
