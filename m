@@ -1,100 +1,91 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] pythonPackages.nx-python: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:48 +0000
-Message-ID: <48739.patch.b1549317ac3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] pythonPackages.pamela: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:49 +0000
+Message-ID: <48739.patch.08890bd6ea96@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/b1549317ac3a95768f7f676ef01f87a8ead4fbda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/08890bd6ea963bd291018a156392051f6b7febc8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nxt-python/default.nix     | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 27 +-------------
- 2 files changed, 37 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/development/python-modules/nxt-python/default.nix
+ .../python-modules/pamela/default.nix         | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 24 +--------------
+ 2 files changed, 31 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pamela/default.nix
 
-diff --git a/pkgs/development/python-modules/nxt-python/default.nix b/pkgs/development/python-modules/nxt-python/default.nix
+diff --git a/pkgs/development/python-modules/pamela/default.nix b/pkgs/development/python-modules/pamela/default.nix
 new file mode 100644
-index 000000000000..c9b523a266b9
+index 000000000000..05254e4fd43e
 --- /dev/null
-+++ b/pkgs/development/python-modules/nxt-python/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/pamela/default.nix
+@@ -0,0 +1,30 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchgit
-+, isPy3k
-+, pyusb
-+, pybluez
-+, pyfantom
-+, git
++, fetchPypi
++, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  version = "unstable-20160819";
-+  pname = "nxt-python";
-+  disabled = isPy3k;
++  pname = "pamela";
++  version = "0.3.0";
 +
-+  src = fetchgit {
-+    url = "http://github.com/Eelviny/nxt-python";
-+    rev = "479e20b7491b28567035f4cee294c4a2af629297";
-+    sha256 = "0mcsajhgm2wy4iy2lhmyi3xibgmbixbchanzmlhsxk6qyjccn9r9";
-+    branchName= "pyusb";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0ssxbqsshrm8p642g3h6wsq20z1fsqhpdvqdm827gn6dlr38868y";
 +  };
 +
-+  propagatedBuildInputs = [ pyusb pybluez pyfantom git ];
++  postUnpack = ''
++    substituteInPlace $sourceRoot/pamela.py --replace \
++      'find_library("pam")' \
++      '"${stdenv.lib.getLib pkgs.pam}/lib/libpam.so"'
++  '';
 +
-+  # Tests fail on Mac dependency
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Python driver/interface for Lego Mindstorms NXT robot";
-+    homepage = https://github.com/Eelviny/nxt-python;
-+    license = licenses.gpl3;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ leenaars ];
++    description = "PAM interface using ctypes";
++    homepage = "https://github.com/minrk/pamela";
++    license = licenses.mit;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9fdd828f47f5..a7930408fec0 100644
+index a7930408fec0..4ac629852aa2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1996,32 +1996,7 @@ in {
+@@ -2002,29 +2002,7 @@ in {
  
-   Nikola = callPackage ../development/python-modules/Nikola { };
+   oset = callPackage ../development/python-modules/oset { };
  
--  nxt-python = buildPythonPackage rec {
--    version = "unstable-20160819";
--    pname = "nxt-python";
--    name = "${pname}-${version}";
+-  pamela = buildPythonPackage rec {
+-    name = "pamela-${version}";
+-    version = "0.3.0";
 -
--    propagatedBuildInputs = with self; [ pyusb pybluez pyfantom pkgs.git ];
--    disabled = isPy3k;
--
--    src = pkgs.fetchgit {
--      url = "http://github.com/Eelviny/nxt-python";
--      rev = "479e20b7491b28567035f4cee294c4a2af629297";
--      sha256 = "0mcsajhgm2wy4iy2lhmyi3xibgmbixbchanzmlhsxk6qyjccn9r9";
--      branchName= "pyusb";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/pamela/${name}.tar.gz";
+-      sha256 = "0ssxbqsshrm8p642g3h6wsq20z1fsqhpdvqdm827gn6dlr38868y";
 -    };
 -
--    # Tests fail on Mac dependency
+-    postUnpack = ''
+-      substituteInPlace $sourceRoot/pamela.py --replace \
+-        'find_library("pam")' \
+-        '"${getLib pkgs.pam}/lib/libpam.so"'
+-    '';
+-
 -    doCheck = false;
 -
 -    meta = {
--      description = "Python driver/interface for Lego Mindstorms NXT robot";
--      homepage = https://github.com/Eelviny/nxt-python;
--      license = licenses.gpl3;
--      platforms = platforms.linux;
--      maintainers = with maintainers; [ leenaars ];
+-      description = "PAM interface using ctypes";
+-      homepage = "https://github.com/minrk/pamela";
+-      license = licenses.mit;
 -    };
 -  };
-+  nxt-python = callPackage ../development/python-modules/nxt-python { };
++  pamela = callPackage ../development/python-modules/pamela { };
  
-   odfpy = callPackage ../development/python-modules/odfpy { };
- 
+   # These used to be here but were moved to all-packages, but I'll leave them around for a while.
+   pants = pkgs.pants;
