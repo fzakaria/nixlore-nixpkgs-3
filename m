@@ -1,98 +1,99 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] pythonPackages.pythonIRClib: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:40:55 +0000
-Message-ID: <48739.patch.d430e7ece135@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] pythonPackages.j2cli: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:40:56 +0000
+Message-ID: <48739.patch.1ff519e090bc@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/d430e7ece13564115c4cd56ff61831cfc9610d39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/1ff519e090bc2a83017d759690220a6810eef250
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pythonirclib/default.nix   | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 27 +--------------
- 2 files changed, 35 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/development/python-modules/pythonirclib/default.nix
+ .../python-modules/j2cli/default.nix          | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 28 +--------------
+ 2 files changed, 35 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/development/python-modules/j2cli/default.nix
 
-diff --git a/pkgs/development/python-modules/pythonirclib/default.nix b/pkgs/development/python-modules/pythonirclib/default.nix
+diff --git a/pkgs/development/python-modules/j2cli/default.nix b/pkgs/development/python-modules/j2cli/default.nix
 new file mode 100644
-index 000000000000..35873d301be4
+index 000000000000..d8da0d8f1291
 --- /dev/null
-+++ b/pkgs/development/python-modules/pythonirclib/default.nix
++++ b/pkgs/development/python-modules/j2cli/default.nix
 @@ -0,0 +1,34 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchurl
-+, paver
++, fetchPypi
 +, isPy3k
++, nose
++, jinja2
++, pyyaml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "irclib";
-+  version = "0.4.8";
++  pname = "j2cli";
++  version = "0.3.1-0";
 +  disabled = isPy3k;
 +
-+  src = fetchurl {
-+    url = "mirror://sourceforge/python-irclib/python-irclib-${version}.tar.gz";
-+    sha256 = "1x5456y4rbxmnw4yblhb4as5791glcw394bm36px3x6l05j3mvl1";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0y3w1x9935qzx8w6m2r6g4ghyjmxn33wryiif6xb56q7cj9w1433";
 +  };
 +
-+  patches = [(fetchurl {
-+    url = "http://trac.uwc.ac.za/trac/python_tools/browser/xmpp/resources/irc-transport/irclib.py.diff?rev=387&format=raw";
-+    name = "irclib.py.diff";
-+    sha256 = "5fb8d95d6c95c93eaa400b38447c63e7a176b9502bc49b2f9b788c9905f4ec5e";
-+  })];
-+
-+  patchFlags = "irclib.py";
-+
-+  propagatedBuildInputs = [ paver ];
++  buildInputs = [ nose ];
++  propagatedBuildInputs = [ jinja2 pyyaml ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Python IRC library";
-+    homepage = https://bitbucket.org/jaraco/irc;
-+    license = with licenses; [ lgpl21 ];
++    homepage = https://github.com/kolypto/j2cli;
++    description = "Jinja2 Command-Line Tool";
++    license = licenses.bsd3;
++    longDescription = ''
++      J2Cli is a command-line tool for templating in shell-scripts,
++      leveraging the Jinja2 library.
++    '';
++    maintainers = with maintainers; [ rushmorem ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bda9da7b9fa5..9a5b151ac228 100644
+index 9a5b151ac228..4ca5b8cd45b2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5595,32 +5595,7 @@ in {
+@@ -5611,33 +5611,7 @@ in {
  
-   ipdbplugin = callPackage ../development/python-modules/ipdbplugin { };
+   jellyfish = callPackage ../development/python-modules/jellyfish { };
  
--  pythonIRClib = buildPythonPackage rec {
--    name = "irclib-${version}";
--    version = "0.4.8";
+-  j2cli = buildPythonPackage rec {
+-    name = "j2cli-${version}";
+-    version = "0.3.1-0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://sourceforge/python-irclib/python-irclib-${version}.tar.gz";
--      sha256 = "1x5456y4rbxmnw4yblhb4as5791glcw394bm36px3x6l05j3mvl1";
+-      url = "mirror://pypi/j/j2cli/${name}.tar.gz";
+-      sha256 = "0y3w1x9935qzx8w6m2r6g4ghyjmxn33wryiif6xb56q7cj9w1433";
 -    };
 -
--    patches = [(pkgs.fetchurl {
--      url = "http://trac.uwc.ac.za/trac/python_tools/browser/xmpp/resources/irc-transport/irclib.py.diff?rev=387&format=raw";
--      name = "irclib.py.diff";
--      sha256 = "5fb8d95d6c95c93eaa400b38447c63e7a176b9502bc49b2f9b788c9905f4ec5e";
--    })];
+-    disabled = !isPy27;
 -
--    patchFlags = "irclib.py";
+-    buildInputs = [ self.nose ];
 -
--    propagatedBuildInputs = with self; [ paver ];
+-    propagatedBuildInputs = with self; [ jinja2 pyyaml ];
 -
--    disabled = isPy3k;
 -    meta = {
--      description = "Python IRC library";
--      homepage = https://bitbucket.org/jaraco/irc;
--      license = with licenses; [ lgpl21 ];
+-      homepage = https://github.com/kolypto/j2cli;
+-      description = "Jinja2 Command-Line Tool";
+-      license = licenses.bsd3;
+-      longDescription = ''
+-        J2Cli is a command-line tool for templating in shell-scripts,
+-        leveraging the Jinja2 library.
+-      '';
+-      platforms = platforms.all;
+-      maintainers = with maintainers; [ rushmorem ];
 -    };
 -  };
-+  pythonIRClib = callPackage ../development/python-modules/pythonirclib { };
++  j2cli = callPackage ../development/python-modules/j2cli { };
  
-   iso-639 = callPackage ../development/python-modules/iso-639 {};
+   jinja2 = callPackage ../development/python-modules/jinja2 { };
  
