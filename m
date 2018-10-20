@@ -1,27 +1,34 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia_x11: 390.87 -> 410.66
-Date: Sat, 20 Oct 2018 02:40:46 +0000
-Message-ID: <48661.rc226814022@nixpkgs.nixlore.dev>
-In-Reply-To: <48661.patch.67e9be799047@nixpkgs.nixlore.dev>
-References: <48661@nixpkgs.nixlore.dev> <48661.patch.67e9be799047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/prometheus: add webExternalUrl option
+Date: Sat, 20 Oct 2018 02:48:22 +0000
+Message-ID: <48732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48661#discussion_r226814022
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48732
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-> @@ -16,7 +16,19 @@ let
-> [...]
-> +
-> +  stable_410 = generic {
-> +    version = "410.66";
-> +    sha256_64bit = "05xjzvj0fgmkpz36dbd7hy2vzl6xxiflzx7kml3k7ad9gy2svdlg";
-> +    settingsSha256 = "1nsxz1byshgjs3c03lyx6ya36dp0f2vg2l0d9pkh1i6cpzkp53kz";
-> +    persistencedSha256 = "0m4wdpb8w4y323d8py105p9hizwmf2ai8frkl7h77sn3ski17zw6";
-> +
-> +    patches = lib.optional (kernel.meta.branch == "4.19") ./drm_mode_connector.patch;
+###### Motivation for this change
 
-On 4xx this patch isn't needed anymore.
+Expose one more CLI flag through service config options. Similar to the already existing `prometheus.alertmanager.webExternalUrl` option, but for Prometheus itself.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48732
+base-commit: e63a843efb8db508f9ecfce463b58c55fef3d696
