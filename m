@@ -1,96 +1,96 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] pythonPackages.libthumbor: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:34 +0000
-Message-ID: <48739.patch.9163ad5f973a@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] pythonPackages.lightblue: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:35 +0000
+Message-ID: <48739.patch.44353b0e0d58@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/9163ad5f973a873d6df484af43aa49874154ae44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/44353b0e0d5863de31b89fbd763da890d0ce19f7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/libthumbor/default.nix     | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 +--------------
- 2 files changed, 30 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/libthumbor/default.nix
+ .../python-modules/lightblue/default.nix      | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 25 +----------------
+ 2 files changed, 28 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/development/python-modules/lightblue/default.nix
 
-diff --git a/pkgs/development/python-modules/libthumbor/default.nix b/pkgs/development/python-modules/libthumbor/default.nix
+diff --git a/pkgs/development/python-modules/lightblue/default.nix b/pkgs/development/python-modules/lightblue/default.nix
 new file mode 100644
-index 000000000000..6c9987a5b8e8
+index 000000000000..f826bbecb0a3
 --- /dev/null
-+++ b/pkgs/development/python-modules/libthumbor/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/lightblue/default.nix
+@@ -0,0 +1,27 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
-+, django
-+, six
-+, pycrypto
++, fetchurl
++, pkgs
++, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "libthumbor";
-+  version = "1.3.2";
++  pname = "lightblue";
++  version = "0.4";
++  disabled = isPy3k; # build fails, 2018-04-11
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1vjhszsf8wl9k16wyg2rfjycjnawzl7z8j39bhiysbz5x4lqg91b";
++  src = fetchurl {
++    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
++    sha256 = "016h1mlhpqxjj25lcvl4fqc19k8ifmsv6df7rhr12fyfcrp5i14d";
 +  };
 +
-+  buildInputs = [ django ];
-+  propagatedBuildInputs = [ six pycrypto ];
-+
-+  doCheck = false;
++  buildInputs = [ pkgs.bluez pkgs.openobex ];
 +
 +  meta = with stdenv.lib; {
-+    description = "libthumbor is the python extension to thumbor";
-+    homepage = https://github.com/heynemann/libthumbor;
-+    license = licenses.mit;
++    homepage = http://lightblue.sourceforge.net;
++    description = "Cross-platform Bluetooth API for Python";
++    maintainers = with maintainers; [ leenaars ];
++    license = licenses.gpl3;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 325a8e83977c..6b2907d3a2c5 100644
+index 6b2907d3a2c5..554b110173a3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1942,28 +1942,6 @@ in {
+@@ -1942,30 +1942,6 @@ in {
  
    libsoundtouch = callPackage ../development/python-modules/libsoundtouch { };
  
--  libthumbor = buildPythonPackage rec {
--    name = "libthumbor-${version}";
--    version = "1.3.2";
+-  lightblue = buildPythonPackage rec {
+-    pname = "lightblue";
+-    version = "0.4";
+-    name = "${pname}-${version}";
+-    disabled = isPy3k; # build fails, 2018-04-11
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/l/libthumbor/${name}.tar.gz";
--      sha256 = "1vjhszsf8wl9k16wyg2rfjycjnawzl7z8j39bhiysbz5x4lqg91b";
+-      url = "mirror://sourceforge/${pname}/${name}.tar.gz";
+-      sha256 = "016h1mlhpqxjj25lcvl4fqc19k8ifmsv6df7rhr12fyfcrp5i14d";
 -    };
 -
--    buildInputs = with self; [ django ];
+-    buildInputs = [ pkgs.bluez pkgs.openobex ];
 -
--    propagatedBuildInputs = with self; [ six pycrypto ];
--
--    doCheck = false;
 -
 -    meta = {
--      description = "libthumbor is the python extension to thumbor";
--      homepage = https://github.com/heynemann/libthumbor;
--      license = licenses.mit;
+-      homepage = http://lightblue.sourceforge.net;
+-      description = "Cross-platform Bluetooth API for Python";
+-      maintainers = with maintainers; [ leenaars ];
+-      license = licenses.gpl3;
+-      platforms = platforms.all;
 -    };
 -  };
 -
-   lightblue = buildPythonPackage rec {
-     pname = "lightblue";
-     version = "0.4";
-@@ -1996,6 +1974,7 @@ in {
-       url = "mirror://pypi/l/lightning-python/${name}.tar.gz";
-       sha256 = "3987d7d4a634bdb6db9bcf212cf4d2f72bab5bc039f4f6cbc02c9d01c4ade792";
+-
+   lightning = buildPythonPackage rec {
+     version = "1.2.1";
+     name = "lightning-python-${version}";
+@@ -2001,6 +1977,7 @@ in {
+       url = "mirror://pypi/j/jupyter/${name}.tar.gz";
+       sha256 = "d9dc4b3318f310e34c82951ea5d6683f67bed7def4b259fafbfe4f1beb1d8e5f";
      };
-+  libthumbor = callPackage ../development/python-modules/libthumbor { };
++  lightblue = callPackage ../development/python-modules/lightblue { };
  
-     buildInputs = with self; [ pytest ];
- 
+     propagatedBuildInputs = with self; [
+       notebook
