@@ -1,38 +1,32 @@
 From: "timbertson" <timbertson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lib.isStorePath only works for strings, not paths
-Date: Sat, 20 Oct 2018 11:39:17 +0000
-Message-ID: <48743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.isStorePath: fix `false` result when given a path object
+Date: Sat, 20 Oct 2018 11:39:38 +0000
+Message-ID: <48744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48744
 X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-According to the `git log`, I believe this broke in 6da6accd303be776bb4e958da52046da86f9cb5c due to a change in how the input argument gets coerced (/cc @shlevy). The code was previously relying on the (confusing) fact that `toPath` returns a string, not a path.
+Fixes #48743
 
-### Steps to reproduce
+###### Things done
 
-On the current master and on commit 6da6accd303be776bb4e958da52046da86f9cb5c, only a string is considered a store path an actual path object isn't:
-
-```
-$ nix-instantiate --eval --expr '(import ./> {}).lib.isStorePath "/nix/store/fakedir"'
-true
-$ nix-instantiate --eval --expr '(import ./ {}).lib.isStorePath /nix/store/fakedir'
-false
-```
-
-On the previous nixpkgs commit (74083c8cd71071739712213410a6733c98f0af33), it works as expected - both the path and a string return `true`:
-
-```
-$ nix-instantiate --eval --expr '(import ./ {}).lib.isStorePath /nix/store/fakedir'
-true
-$ nix-instantiate --eval --expr '(import ./ {}).lib.isStorePath "/nix/store/fakedir"'
-true
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/48743
+GitHub: https://github.com/NixOS/nixpkgs/pull/48744
+base-commit: 7a10601dc4f818ecc24097ac8ab38e2e0050cf1d
