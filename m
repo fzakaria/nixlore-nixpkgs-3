@@ -2,14 +2,14 @@ From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [WIP] pythonPackages.numpy-mkl: refactor adding mkl support
 Date: Sat, 20 Oct 2018 09:51:31 +0000
-Message-ID: <48676.c431566266@nixpkgs.nixlore.dev>
+Message-ID: <48676.closed.1540029091@nixpkgs.nixlore.dev>
 In-Reply-To: <48676@nixpkgs.nixlore.dev>
 References: <48676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48676#issuecomment-431566266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48676
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. I've pushed 277b73ab6fecd5c8f76b8eb9cc2fc1e036aee0db to staging.
+Closed without merging.
