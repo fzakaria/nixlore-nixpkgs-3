@@ -1,32 +1,38 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "Renato Alves" <alves.rjc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freerdp: 2.0.0-rc2 -> 2.0.0-rc3
-Date: Sat, 20 Oct 2018 14:55:44 +0000
-Message-ID: <48751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freerdp: 2.0.0-rc2 -> 2.0.0-rc3
+Date: Sat, 20 Oct 2018 14:55:45 +0000
+Message-ID: <48751.patch.7cd0cec3f484@nixpkgs.nixlore.dev>
+In-Reply-To: <48751@nixpkgs.nixlore.dev>
+References: <48751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48751/commits/7cd0cec3f48431064d7c99b9a4da4d7175a15446
 X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/remote/freerdp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48751
-base-commit: 0b97a9c4755ee71e64bac9408c766f13a930999a
+diff --git a/pkgs/applications/networking/remote/freerdp/default.nix b/pkgs/applications/networking/remote/freerdp/default.nix
+index ad4a8849fac3..f80d47d36f10 100644
+--- a/pkgs/applications/networking/remote/freerdp/default.nix
++++ b/pkgs/applications/networking/remote/freerdp/default.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "freerdp-${version}";
+-  version = "2.0.0-rc2";
++  version = "2.0.0-rc3";
+ 
+   src = fetchFromGitHub {
+     owner  = "FreeRDP";
+     repo   = "FreeRDP";
+     rev    = version;
+-    sha256 = "01cm9g4xqihnnc5d2w1zs8gabkv59p7fyjwi1cwpzv6s198xwbfs";
++    sha256 = "0lpn6klwfnw69imgiibn3mff7lzli2idphgvw5lnradbfw4pr9qc";
+   };
+ 
+   # outputs = [ "bin" "out" "dev" ];
