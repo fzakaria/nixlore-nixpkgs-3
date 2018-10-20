@@ -1,28 +1,36 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "zraexy" <zraexy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debootstrap: fix up paths to {chroot,unshare}, small clean up
-Date: Sat, 20 Oct 2018 23:50:06 +0000
-Message-ID: <48754.rc226843647@nixpkgs.nixlore.dev>
-In-Reply-To: <48754.rc226843298@nixpkgs.nixlore.dev>
-References: <48754@nixpkgs.nixlore.dev> <48754.rc226843298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marble: Fix include install to dev output
+Date: Sat, 20 Oct 2018 23:55:49 +0000
+Message-ID: <48764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48754#discussion_r226843647
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48764
+X-GitHub-Login: zraexy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/debootstrap/default.nix b/pkgs/tools/misc/debootstrap/default.nix
-> @@ -13,63 +24,43 @@ stdenv.mkDerivation rec {
-> [...]
-> -    sed -i  \
-> -      -e 's@\<wget\>@${wget}/bin/wget@' \
-> -      functions
-> +    substituteInPlace debootstrap \
-> +      --replace 'CHROOT_CMD="chroot '  'CHROOT_CMD="${coreutils}/bin/chroot ' \
-> +      --replace 'CHROOT_CMD="unshare ' 'CHROOT_CMD="${utillinux}/bin/unshare ' \
-> +      --replace /usr/bin/dpkg ${dpkg}/bin/dpkg \
-> +      --replace '#!/bin/sh' '#!/bin/bash' \
+###### Motivation for this change
 
-The interpreter gets patched, yes (if that's what you meant). The issue is that the script relies on some bash-isms which is why I change `sh` to `bash` here. I left a comment on the upstream commit here that perhaps makes more sense - https://salsa.debian.org/installer-team/debootstrap/commit/15b20e644b407602288402f97fc348b00921cc54#note_48468 LMK If not!
-Sorry if I misunderstood the question and thanks for the merge! Would be nice to have some sort of a backport too. The version on the stable branch is a bit behind but not working so perhaps it would be fine to backport the package updates + this commit?
+13c1f26807140e3821262022d43378864543ebb4 added a separate `dev` output, however the includes are still installed to `out` because `INCLUDE_INSTALL_DIR` defaults to `${CMAKE_INSTALL_PREFIX}/include`. They get automatically moved to `dev` by the builder, but `INTERFACE_INCLUDE_DIRECTORIES` in the CMake package config still points to the old location in `out`. This breaks the build of `kreport`.
+
+Needs backport to `release-18.09`.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48764
+base-commit: 04ce4c3e42ec15c4420657052110d928dbdf5d84
