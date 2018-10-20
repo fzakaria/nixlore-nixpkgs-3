@@ -1,52 +1,64 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.preshed: 1.0.1 -> 2.0.1
-Date: Sat, 20 Oct 2018 11:15:04 +0000
-Message-ID: <48742.patch.5e58e979e4ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pythonPackages.thinc: 6.11.2 -> 6.12.0
+Date: Sat, 20 Oct 2018 11:15:05 +0000
+Message-ID: <48742.patch.b505418a708f@nixpkgs.nixlore.dev>
 In-Reply-To: <48742@nixpkgs.nixlore.dev>
 References: <48742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48742/commits/5e58e979e4ba04890471ec6f1a3f207a8a31ec93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48742/commits/b505418a708f70b904617ebfeab9da11181ce524
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/preshed/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ .../python-modules/thinc/default.nix          | 23 +++++--------------
+ 1 file changed, 6 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/preshed/default.nix b/pkgs/development/python-modules/preshed/default.nix
-index 14baf995e6b9..287b1294b5fe 100644
---- a/pkgs/development/python-modules/preshed/default.nix
-+++ b/pkgs/development/python-modules/preshed/default.nix
-@@ -8,21 +8,27 @@
- }:
+diff --git a/pkgs/development/python-modules/thinc/default.nix b/pkgs/development/python-modules/thinc/default.nix
+index 6217a4200574..cdf2de9e7302 100644
+--- a/pkgs/development/python-modules/thinc/default.nix
++++ b/pkgs/development/python-modules/thinc/default.nix
+@@ -26,21 +26,13 @@
+ 
  buildPythonPackage rec {
-   pname = "preshed";
--  version = "1.0.1";
-+  version = "2.0.1";
+   pname = "thinc";
+-  version = "6.11.2";
++  version = "6.12.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "7b99ace606143a922163a7ff7ad4969b296288f5b20b9c9bda328caec3b92f71";
-+    sha256 = "1rd943zp4gyspajqm5qxzndxziyh51grx0zcw23w8r9r65s1rq6s";
+-    sha256 = "028a014192e1914c151222794781d14e1c9fddf47a859aa36077f07871d0c30a";
++    sha256 = "0lfdf08v7rrj9b29z2vf8isaqa0zh16acw9im8chkqsh8bay4ykm";
    };
  
-   propagatedBuildInputs = [
-    cython
-    cymem
-   ];
-+
-   buildInputs = [
-     pytest
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "msgpack-python==" "msgpack-python>=" \
+-      --replace "msgpack-numpy==" "msgpack-numpy>=" \
+-      --replace "plac>=0.9,<1.0" "plac>=0.9" \
+-      --replace "hypothesis>=2,<3" "hypothesis>=2"
+-  '';
+-
+   buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
+     Accelerate CoreFoundation CoreGraphics CoreVideo
+   ]);
+@@ -71,13 +63,10 @@ buildPythonPackage rec {
    ];
  
-+  prePatch = ''
+   prePatch = ''
+-    substituteInPlace setup.py --replace \
+-      "'pathlib>=1.0.0,<2.0.0'," \
+-      "\"pathlib>=1.0.0,<2.0.0; python_version<'3.4'\","
+-
+-    substituteInPlace setup.py --replace \
+-      "'cytoolz>=0.8,<0.9'," \
+-      "'cytoolz>=0.8',"
 +    substituteInPlace setup.py \
++      --replace "pathlib==1.0.1" "pathlib>=1.0.0,<2.0.0" \
++      --replace "plac>=0.9.6,<1.0.0" "plac>=0.9.6" \
 +      --replace "wheel>=0.32.0,<0.33.0" "wheel>=0.31.0"
-+  '';
-+
-   checkPhase = ''
-     ${python.interpreter} setup.py test
    '';
+ 
+   # Cannot find cython modules.
