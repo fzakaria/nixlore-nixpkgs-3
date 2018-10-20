@@ -1,100 +1,96 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] pythonPackages.jsonwatch: refactor move to python-modules
-Date: Sat, 20 Oct 2018 07:41:33 +0000
-Message-ID: <48739.patch.aa03d6cfc205@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] pythonPackages.libthumbor: refactor move to python-modules
+Date: Sat, 20 Oct 2018 07:41:34 +0000
+Message-ID: <48739.patch.9163ad5f973a@nixpkgs.nixlore.dev>
 In-Reply-To: <48739@nixpkgs.nixlore.dev>
 References: <48739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/aa03d6cfc2058870ddac446da5d8607a30bcc0da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48739/commits/9163ad5f973a873d6df484af43aa49874154ae44
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jsonwatch/default.nix      | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 28 +--------------
- 2 files changed, 36 insertions(+), 27 deletions(-)
- create mode 100644 pkgs/development/python-modules/jsonwatch/default.nix
+ .../python-modules/libthumbor/default.nix     | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 23 +--------------
+ 2 files changed, 30 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/libthumbor/default.nix
 
-diff --git a/pkgs/development/python-modules/jsonwatch/default.nix b/pkgs/development/python-modules/jsonwatch/default.nix
+diff --git a/pkgs/development/python-modules/libthumbor/default.nix b/pkgs/development/python-modules/libthumbor/default.nix
 new file mode 100644
-index 000000000000..177b0d4cfee9
+index 000000000000..6c9987a5b8e8
 --- /dev/null
-+++ b/pkgs/development/python-modules/jsonwatch/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/libthumbor/default.nix
+@@ -0,0 +1,29 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchurl
++, fetchPypi
++, django
 +, six
-+, isPyPy
++, pycrypto
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "jsonwatch";
-+  version = "0.2.0";
-+  disabled = isPyPy; # doesn't find setuptools
++  pname = "libthumbor";
++  version = "1.3.2";
 +
-+  src = fetchurl {
-+    url = "https://github.com/dbohdan/jsonwatch/archive/v0.2.0.tar.gz";
-+    sha256 = "04b616ef97b9d8c3887004995420e52b72a4e0480a92dbf60aa6c50317261e06";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1vjhszsf8wl9k16wyg2rfjycjnawzl7z8j39bhiysbz5x4lqg91b";
 +  };
 +
-+  propagatedBuildInputs = [ six ];
++  buildInputs = [ django ];
++  propagatedBuildInputs = [ six pycrypto ];
++
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Like watch -d but for JSON";
-+    longDescription = ''
-+      jsonwatch is a command line utility with which you can track
-+      changes in JSON data delivered by a shell command or a web
-+      (HTTP/HTTPS) API.  jsonwatch requests data from the designated
-+      source repeatedly at a set interval and displays the
-+      differences when the data changes. It is similar in its
-+      behavior to how watch(1) with the -d switch works for
-+      plain-text data.
-+    '';
-+    homepage = "https://github.com/dbohdan/jsonwatch";
++    description = "libthumbor is the python extension to thumbor";
++    homepage = https://github.com/heynemann/libthumbor;
 +    license = licenses.mit;
-+    platforms = platforms.all;
 +  };
++
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 414ae8a1901e..325a8e83977c 100644
+index 325a8e83977c..6b2907d3a2c5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1932,33 +1932,7 @@ in {
+@@ -1942,28 +1942,6 @@ in {
  
-   jsonrpclib-pelix = callPackage ../development/python-modules/jsonrpclib-pelix {};
+   libsoundtouch = callPackage ../development/python-modules/libsoundtouch { };
  
--  jsonwatch = buildPythonPackage rec {
--    name = "jsonwatch-0.2.0";
--
--    disabled = isPyPy; # doesn't find setuptools
+-  libthumbor = buildPythonPackage rec {
+-    name = "libthumbor-${version}";
+-    version = "1.3.2";
 -
 -    src = pkgs.fetchurl {
--      url = "https://github.com/dbohdan/jsonwatch/archive/v0.2.0.tar.gz";
--      sha256 = "04b616ef97b9d8c3887004995420e52b72a4e0480a92dbf60aa6c50317261e06";
+-      url = "mirror://pypi/l/libthumbor/${name}.tar.gz";
+-      sha256 = "1vjhszsf8wl9k16wyg2rfjycjnawzl7z8j39bhiysbz5x4lqg91b";
 -    };
 -
--    propagatedBuildInputs = with self; [ six ];
+-    buildInputs = with self; [ django ];
+-
+-    propagatedBuildInputs = with self; [ six pycrypto ];
+-
+-    doCheck = false;
 -
 -    meta = {
--      description = "Like watch -d but for JSON";
--      longDescription = ''
--        jsonwatch is a command line utility with which you can track changes in
--        JSON data delivered by a shell command or a web (HTTP/HTTPS) API.
--        jsonwatch requests data from the designated source repeatedly at a set
--        interval and displays the differences when the data changes. It is
--        similar in its behavior to how watch(1) with the -d switch works
--        for plain-text data.
--      '';
--      homepage = "https://github.com/dbohdan/jsonwatch";
+-      description = "libthumbor is the python extension to thumbor";
+-      homepage = https://github.com/heynemann/libthumbor;
 -      license = licenses.mit;
--      platforms = platforms.all;
 -    };
 -  };
-+  jsonwatch = callPackage ../development/python-modules/jsonwatch { };
+-
+   lightblue = buildPythonPackage rec {
+     pname = "lightblue";
+     version = "0.4";
+@@ -1996,6 +1974,7 @@ in {
+       url = "mirror://pypi/l/lightning-python/${name}.tar.gz";
+       sha256 = "3987d7d4a634bdb6db9bcf212cf4d2f72bab5bc039f4f6cbc02c9d01c4ade792";
+     };
++  libthumbor = callPackage ../development/python-modules/libthumbor { };
  
-   latexcodec = callPackage ../development/python-modules/latexcodec {};
+     buildInputs = with self; [ pytest ];
  
