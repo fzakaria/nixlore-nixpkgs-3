@@ -1,68 +1,63 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "jasoncarr0" <jasoncarr0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] samba: remove defunct infiniband support
-Date: Sun, 21 Oct 2018 20:19:22 +0000
-Message-ID: <48794.patch.8d7870d6c536@nixpkgs.nixlore.dev>
-In-Reply-To: <48794@nixpkgs.nixlore.dev>
-References: <48794@nixpkgs.nixlore.dev>
+Subject: nvidia 390: primusrun broken on 18.09 stable X BadMatch X_GLXSwapBuffers
+Date: Sun, 21 Oct 2018 20:23:41 +0000
+Message-ID: <48795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48794/commits/8d7870d6c536ac3e5024db5749d26cb3d2890eed
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48795
+X-GitHub-Login: jasoncarr0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even if infiniband support is enabled the option
-is ignored by the configure script and no depencies
-to libibverbs.so or librdmacm.so is contained in
-the output.
----
- pkgs/servers/samba/4.x.nix      | 5 +----
- pkgs/top-level/all-packages.nix | 3 +--
- 2 files changed, 2 insertions(+), 6 deletions(-)
+## Issue description
 
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 385674c12a86..9b4c320ceb2c 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -3,10 +3,8 @@
- , docbook_xml_dtd_42, readline, talloc
- , popt, iniparser, libbsd, libarchive, libiconv, gettext
- , krb5Full, zlib, openldap, cups, pam, avahi, acl, libaio, fam, libceph, glusterfs
--, gnutls
--, ncurses, libunwind, libibverbs, librdmacm, systemd
-+, gnutls, ncurses, libunwind, systemd
- 
--, enableInfiniband ? false
- , enableLDAP ? false
- , enablePrinting ? false
- , enableMDNS ? false
-@@ -47,7 +45,6 @@ stdenv.mkDerivation rec {
-       libbsd libarchive zlib fam libiconv gettext libunwind krb5Full
-     ]
-     ++ optionals stdenv.isLinux [ libaio systemd ]
--    ++ optionals (enableInfiniband && stdenv.isLinux) [ libibverbs librdmacm ]
-     ++ optional enableLDAP openldap
-     ++ optional (enablePrinting && stdenv.isLinux) cups
-     ++ optional enableMDNS avahi
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index acf4c885fee9..91da508966d4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13648,7 +13648,6 @@ with pkgs;
-   });
- 
-   samba4Full = lowPrio (samba4.override {
--    enableInfiniband = true;
-     enableLDAP = true;
-     enablePrinting = true;
-     enableMDNS = true;
-@@ -18595,7 +18594,7 @@ with pkgs;
-   rclone = callPackage ../applications/networking/sync/rclone { };
- 
-   rclone-browser = libsForQt5.callPackage ../applications/networking/sync/rclone/browser.nix { };
--  
-+
-   rcs = callPackage ../applications/version-management/rcs { };
- 
-   rdesktop = callPackage ../applications/networking/remote/rdesktop { };
+With an older version of primus, I am able to succesfully run applications.
+Upgrading to master, or to 18.09 breaks.
+
+The only difference between working and non-working primusrun is the nvidia-x11 path. Working has /nix/store/xbc1m27m16gbbcr9ha4b86iasvg1r73s-nvidia-x11-390.77/lib for me, and non-working has /nix/store/m0idarck89062k2hywdx5fi8ppz4xhil-nvidia-x11-390.87/lib though I'm not sure if that's 32-bit or 64-bit (both versions are different).
+
+The paths for both the primus libs are identical.
+
+$ primusrun glxgears
+X Error of failed request:  BadMatch (invalid parameter attributes)
+  Major opcode of failed request:  155 (GLX)
+  Minor opcode of failed request:  11 (X_GLXSwapBuffers)
+  Serial number of failed request:  37
+  Current serial number in output stream:  38
+primus: warning: dropping a frame to avoid deadlock
+primus: warning: timeout waiting for display worker
+terminate called without an active exception
+[1]    13958 abort      primusrun glxgears
+
+I'm able to find similar issues 
+
+### Steps to reproduce
+
+Set up bumblebeed as normal with nvidia. I have
+
+hardware.bumblebee = {
+      enable = true;
+      driver = "nvidia";
+};
+
+Run:
+nix run -f channel:nixos-18.09 glxinfo primus -c primusrun glxgears
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.74, NixOS, 18.09.776.6a3f5bcb061 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.1.1`
+ - channels(root): `"nixos-18.09.932.09195057114"`
+ - channels(jason): `"bleeding-edge, lutris.tar.gz, temp-pijul-0.10, unstable-19.03pre155751.45a419ab5a2"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+filename:       /run/current-system/kernel-modules/lib/modules/4.14.74/misc/nvidia.ko
+alias:          char-major-195-*
+version:        390.87
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48795
