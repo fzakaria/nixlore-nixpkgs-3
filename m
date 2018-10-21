@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dde-session-ui: init at 4.5.1.10
-Date: Sun, 21 Oct 2018 17:06:28 +0000
-Message-ID: <48785.c431685859@nixpkgs.nixlore.dev>
-In-Reply-To: <48785@nixpkgs.nixlore.dev>
-References: <48785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/eternal-terminal: init new module.
+Date: Sun, 21 Oct 2018 17:15:57 +0000
+Message-ID: <48728.rc226870586@nixpkgs.nixlore.dev>
+In-Reply-To: <48728.patch.c0d90b57d68e@nixpkgs.nixlore.dev>
+References: <48728@nixpkgs.nixlore.dev> <48728.patch.c0d90b57d68e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48785#issuecomment-431685859
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48728#discussion_r226870586
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48785&attempt_id=e7d27f81-5cbf-4f95-9114-1fd7b72e2520)
+> diff --git a/nixos/modules/services/networking/eternal-terminal.nix b/nixos/modules/services/networking/eternal-terminal.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +            ;
+> +
+> +            [Networking]
+> +            port = ${toString cfg.port}
+> +
+> +            [Debug]
+> +            verbose = ${toString cfg.verbosity}
+> +            silent = ${if cfg.silent then "true" else "false"}
 
-Attempted: deepin.dde-session-ui
-
-Partial log (click to expand)
-```
-shrinking /nix/store/kvqlkamf5v7bg3rhd35yy4n469k7w5v8-dde-session-ui-4.5.1.10/bin/lightdm-deepin-greeter
-shrinking /nix/store/kvqlkamf5v7bg3rhd35yy4n469k7w5v8-dde-session-ui-4.5.1.10/bin/dde-switchtogreeter
-shrinking /nix/store/kvqlkamf5v7bg3rhd35yy4n469k7w5v8-dde-session-ui-4.5.1.10/bin/dmemory-warning-dialog
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/kvqlkamf5v7bg3rhd35yy4n469k7w5v8-dde-session-ui-4.5.1.10/lib  /nix/store/kvqlkamf5v7bg3rhd35yy4n469k7w5v8-dde-session-ui-4.5.1.10/bin
-patching script interpreter paths in /nix/store/kvqlkamf5v7bg3rhd35yy4n469k7w5v8-dde-session-ui-4.5.1.10
-checking for references to /build in /nix/store/kvqlkamf5v7bg3rhd35yy4n469k7w5v8-dde-session-ui-4.5.1.10...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/kvqlkamf5v7bg3rhd35yy4n469k7w5v8-dde-session-ui-4.5.1.10
-```
+shouldn't the values be 0/1?
