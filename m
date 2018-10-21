@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firefoxPackages.tor-browser: 7.5.6 -> 8.0.2
-Date: Sun, 21 Oct 2018 12:09:09 +0000
-Message-ID: <48715.c431663630@nixpkgs.nixlore.dev>
-In-Reply-To: <48715@nixpkgs.nixlore.dev>
-References: <48715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mumble: fix hang on reconfiguring audio
+Date: Sun, 21 Oct 2018 12:46:00 +0000
+Message-ID: <48774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48715#issuecomment-431663630
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48774
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48715&attempt_id=c818d868-3119-4b06-9bb4-076f77f1a536)
+###### Motivation for this change
 
-Attempted: firefoxPackages.firefox
+https://github.com/NixOS/nixpkgs/issues/48004
 
-Partial log (click to expand)
-```
-/build/firefox-62.0.3/gfx/skia/skia/src/core/SkDraw.cpp:647:17: warning: this statement may fall through [-Wimplicit-fallthrough=]
-                 }
-                 ^
-/build/firefox-62.0.3/gfx/skia/skia/src/core/SkDraw.cpp:649:13: note: here
-             case SkCanvas::kPolygon_PointMode: {
-             ^~~~
-/nix/store/10yq7kwlvbc6h658izmrlsspry1g9f3c-gcc-wrapper-7.3.0/bin/g++ -o Unified_cpp_gfx_skia20.o -c -I/build/firefox-62.0.3/obj-x86_64-pc-linux-gnu/dist/stl_wrappers -I/build/firefox-62.0.3/obj-x86_64-pc-linux-gnu/dist/system_wrappers -include /build/firefox-62.0.3/config/gcc_hidden.h -DNDEBUG=1 -DTRIMMED=1 -DSKIA_IMPLEMENTATION=1 -DSTATIC_EXPORTABLE_JS_API -DMOZ_HAS_MOZGLUE -DMOZILLA_INTERNAL_API -DIMPL_LIBXUL -I/build/firefox-62.0.3/gfx/skia -I/build/firefox-62.0.3/obj-x86_64-pc-linux-gnu/gfx/skia -I/build/firefox-62.0.3/gfx/skia/skia/include/c -I/build/firefox-62.0.3/gfx/skia/skia/include/codec -I/build/firefox-62.0.3/gfx/skia/skia/include/config -I/build/firefox-62.0.3/gfx/skia/skia/include/core -I/build/firefox-62.0.3/gfx/skia/skia/include/effects -I/build/firefox-62.0.3/gfx/skia/skia/include/encode -I/build/firefox-62.0.3/gfx/skia/skia/include/gpu -I/build/firefox-62.0.3/gfx/skia/skia/include/pathops -I/build/firefox-62.0.3/gfx/skia/skia/include/ports -I/build/firefox-62.0.3/gfx/skia/skia/include/private -I/build/firefox-62.0.3/gfx/skia/skia/include/utils -I/build/firefox-62.0.3/gfx/skia/skia/include/utils/mac -I/build/firefox-62.0.3/gfx/skia/skia/include/views -I/build/firefox-62.0.3/gfx/skia/skia/src/core -I/build/firefox-62.0.3/gfx/skia/skia/src/gpu -I/build/firefox-62.0.3/gfx/skia/skia/src/gpu/effects -I/build/firefox-62.0.3/gfx/skia/skia/src/gpu/gl -I/build/firefox-62.0.3/gfx/skia/skia/src/gpu/glsl -I/build/firefox-62.0.3/gfx/skia/skia/src/image -I/build/firefox-62.0.3/gfx/skia/skia/src/lazy -I/build/firefox-62.0.3/gfx/skia/skia/src/opts -I/build/firefox-62.0.3/gfx/skia/skia/src/sfnt -I/build/firefox-62.0.3/gfx/skia/skia/src/shaders -I/build/firefox-62.0.3/gfx/skia/skia/src/sksl -I/build/firefox-62.0.3/gfx/skia/skia/src/utils -I/build/firefox-62.0.3/gfx/skia/skia/src/utils/mac -I/build/firefox-62.0.3/gfx/skia/skia/src/utils/win -I/build/firefox-62.0.3/obj-x86_64-pc-linux-gnu/dist/include -I/nix/store/bwgz69gc4rg6qslb30hbbw33ipmf1zcn-nspr-4.20-dev/include -I/nix/store/b2lpi3kqmmnmhqq0p4d4jh27g86wcsga-nss-3.38-dev/include/nss -I/nix/store/lmv7cpljbqzbn0mxfpnk2knsm4c6bq12-pixman-0.34.0/include/pixman-1 -fPIC -DMOZILLA_CLIENT -include /build/firefox-62.0.3/obj-x86_64-pc-linux-gnu/mozilla-config.h -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -Wall -Wempty-body -Wignored-qualifiers -Woverloaded-virtual -Wpointer-arith -Wsign-compare -Wtype-limits -Wunreachable-code -Wwrite-strings -Wno-invalid-offsetof -Wc++1z-compat -Wduplicated-cond -Wimplicit-fallthrough -Wno-error=maybe-uninitialized -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wformat -Wformat-security -Wformat-overflow=2 -fno-sized-deallocation -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-exceptions -fno-strict-aliasing -fno-rtti -ffunction-sections -fdata-sections -fno-exceptions -fno-math-errno -pthread -pipe -I/nix/store/27pkx59vp8l32k8xq30fz4vbq3hspc59-icu4c-59.1-dev/include -g -freorder-blocks -O2 -fomit-frame-pointer -Wno-deprecated-declarations -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-unreachable-code -Wno-unused-function -Wno-logical-op -Wno-maybe-uninitialized -I/build/firefox-62.0.3/obj-x86_64-pc-linux-gnu/dist/include/cairo -I/nix/store/0vn4wzr8lmdzccsfrp803v93csdd0rah-freetype-2.9-dev/include/freetype2 -I/nix/store/y4gyqm1amd98xlglsv6ynfjdn2b8w1d6-fontconfig-2.12.6-dev/include -I/nix/store/x3jragbawfxnjmgaj1nki6v8b99hfwrl-expat-2.2.6-dev/include -I/nix/store/0vn4wzr8lmdzccsfrp803v93csdd0rah-freetype-2.9-dev/include/freetype2 -I/nix/store/xql1swlhkw4gry13vk1p0jvcaq48bmdy-glib-2.56.0-dev/include/glib-2.0 -I/nix/store/njs4pvn9gs1zhikh0cdn7zw4aplpmbqm-glib-2.56.0/lib/glib-2.0/include -I/nix/store/vby1h67k36libis8w6k4r4l8y96wk5jp-cairo-1.15.14-dev/include/cairo -I/nix/store/0vn4wzr8lmdzccsfrp803v93csdd0rah-freetype-2.9-dev/include/freetype2 -I/nix/store/0vn4wzr8lmdzccsfrp803v93csdd0rah-freetype-2.9-dev/include -I/nix/store/y4gyqm1amd98xlglsv6ynfjdn2b8w1d6-fontconfig-2.12.6-dev/include -I/nix/store/x3jragbawfxnjmgaj1nki6v8b99hfwrl-expat-2.2.6-dev/include -I/nix/store/0vn4wzr8lmdzccsfrp803v93csdd0rah-freetype-2.9-dev/include/freetype2 -I/nix/store/rqbqf3l71f8z1m6mlmg9j5hvjnml72nl-pango-1.42.4-dev/include/pango-1.0  -MD -MP -MF .deps/Unified_cpp_gfx_skia20.o.pp   /build/firefox-62.0.3/obj-x86_64-pc-linux-gnu/gfx/skia/Unified_cpp_gfx_skia20.cpp
-/nix/store/10yq7kwlvbc6h658izmrlsspry1g9f3c-gcc-wrapper-7.3.0/bin/g++ -o Unified_cpp_gfx_skia21.o -c -I/build/firefox-62.0.3/obj-x86_64-pc-linux-gnu/dist/stl_wrappers -I/build/firefox-62.0.3/obj-x86_64-pc-linux-gnu/dist/system_wrappers -include /build/firefox-62.0.3/config/gcc_hidden.h -DNDEBUG=1 -DTRIMMED=1 -DSKIA_IMPLEMENTATION=1 -DSTATIC_EXPORTABLE_JS_API -DMOZ_HAS_MOZGLUE -DMOZILLA_INTERNAL_API -DIMPL_LIBXUL -I/build/firefox-62.0.3/gfx/skia -I/build/firefox-62.0.3/obj-x86_64-pc-linux-gnu/gfx/skia -I/build/firefox-62.0.3/gfx/skia/skia/include/c -I/build/firefox-62.0.3/gfx/skia/skia/include/codec -I/build/firefox-62.0.3/gfx/skia/skia/include/config -I/build/firefox-62.0.3/gfx/skia/skia/include/core -I/build/firefox-62.0.3/gfx/skia/skia/include/effects -I/build/firefox-62.0.3/gfx/skia/skia/include/encode -I/build/firefox-62.0.3/gfx/skia/skia/include/gpu -I/build/firefox-62.0.3/gfx/skia/skia/include/pathops -I/build/firefox-62.0.3/gfx/skia/skia/include/ports -I/build/firefox-62.0.3/gfx/skia/skia/include/private -I/build/firefox-62.0.3/gfx/skia/skia/include/utils -I/build/firefox-62.0.3/gfx/skia/skia/include/utils/mac -I/build/firefox-62.0.3/gfx/skia/skia/include/views -I/build/firefox-62.0.3/gfx/skia/skia/src/core -I/build/firefox-62.0.3/gfx/skia/skia/src/gpu -I/build/firefox-62.0.3/gfx/skia/skia/src/gpu/effects -I/build/firefox-62.0.3/gfx/skia/skia/src/gpu/gl -I/build/firefox-62.0.3/gfx/skia/skia/src/gpu/glsl -I/build/firefox-62.0.3/gfx/skia/skia/src/image -I/build/firefox-62.0.3/gfx/skia/skia/src/lazy -I/build/firefox-62.0.3/gfx/skia/skia/src/opts -I/build/firefox-62.0.3/gfx/skia/skia/src/sfnt -I/build/firefox-62.0.3/gfx/skia/skia/src/shaders -I/build/firefox-62.0.3/gfx/skia/skia/src/sksl -I/build/firefox-62.0.3/gfx/skia/skia/src/utils -I/build/firefox-62.0.3/gfx/skia/skia/src/utils/mac -I/build/firefox-62.0.3/gfx/skia/skia/src/utils/win -I/build/firefox-62.0.3/obj-x86_64-pc-linux-gnu/dist/include -I/nix/store/bwgz69gc4rg6qslb30hbbw33ipmf1zcn-nspr-4.20-dev/include -I/nix/store/b2lpi3kqmmnmhqq0p4d4jh27g86wcsga-nss-3.38-dev/include/nss -I/nix/store/lmv7cpljbqzbn0mxfpnk2knsm4c6bq12-pixman-0.34.0/include/pixman-1 -fPIC -DMOZILLA_CLIENT -include /build/firefox-62.0.3/obj-x86_64-pc-linux-gnu/mozilla-config.h -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -Wall -Wempty-body -Wignored-qualifiers -Woverloaded-virtual -Wpointer-arith -Wsign-compare -Wtype-limits -Wunreachable-code -Wwrite-strings -Wno-invalid-offsetof -Wc++1z-compat -Wduplicated-cond -Wimplicit-fallthrough -Wno-error=maybe-uninitialized -Wno-error=deprecated-declarations -Wno-error=array-bounds -Wno-error=free-nonheap-object -Wformat -Wformat-security -Wformat-overflow=2 -fno-sized-deallocation -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -fno-exceptions -fno-strict-aliasing -fno-rtti -ffunction-sections -fdata-sections -fno-exceptions -fno-math-errno -pthread -pipe -I/nix/store/27pkx59vp8l32k8xq30fz4vbq3hspc59-icu4c-59.1-dev/include -g -freorder-blocks -O2 -fomit-frame-pointer -Wno-deprecated-declarations -Wno-overloaded-virtual -Wno-shadow -Wno-sign-compare -Wno-unreachable-code -Wno-unused-function -Wno-logical-op -Wno-maybe-uninitialized -I/build/firefox-62.0.3/obj-x86_64-pc-linux-gnu/dist/include/cairo -I/nix/store/0vn4wzr8lmdzccsfrp803v93csdd0rah-freetype-2.9-dev/include/freetype2 -I/nix/store/y4gyqm1amd98xlglsv6ynfjdn2b8w1d6-fontconfig-2.12.6-dev/include -I/nix/store/x3jragbawfxnjmgaj1nki6v8b99hfwrl-expat-2.2.6-dev/include -I/nix/store/0vn4wzr8lmdzccsfrp803v93csdd0rah-freetype-2.9-dev/include/freetype2 -I/nix/store/xql1swlhkw4gry13vk1p0jvcaq48bmdy-glib-2.56.0-dev/include/glib-2.0 -I/nix/store/njs4pvn9gs1zhikh0cdn7zw4aplpmbqm-glib-2.56.0/lib/glib-2.0/include -I/nix/store/vby1h67k36libis8w6k4r4l8y96wk5jp-cairo-1.15.14-dev/include/cairo -I/nix/store/0vn4wzr8lmdzccsfrp803v93csdd0rah-freetype-2.9-dev/include/freetype2 -I/nix/store/0vn4wzr8lmdzccsfrp803v93csdd0rah-freetype-2.9-dev/include -I/nix/store/y4gyqm1amd98xlglsv6ynfjdn2b8w1d6-fontconfig-2.12.6-dev/include -I/nix/store/x3jragbawfxnjmgaj1nki6v8b99hfwrl-expat-2.2.6-dev/include -I/nix/store/0vn4wzr8lmdzccsfrp803v93csdd0rah-freetype-2.9-dev/include/freetype2 -I/nix/store/rqbqf3l71f8z1m6mlmg9j5hvjnml72nl-pango-1.42.4-dev/include/pango-1.0  -MD -MP -MF .deps/Unified_cpp_gfx_skia21.o.pp   /build/firefox-62.0.3/obj-x86_64-pc-linux-gnu/gfx/skia/Unified_cpp_gfx_skia21.cpp
-building of '/nix/store/s3bv0m99087l1k6ihmckxxghyvgyzwrc-firefox-unwrapped-62.0.3.drv' timed out after 1800 seconds
-error: build of '/nix/store/s3bv0m99087l1k6ihmckxxghyvgyzwrc-firefox-unwrapped-62.0.3.drv' failed
-```
+Pulls in a proposed change to upstream (https://github.com/mumble-voip/mumble/pull/3418). Unfortunately it's not yet merged, and the PR has been inactive for a few months. However, it's a very small change, and makes mumble usable again.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48774
+base-commit: 4bb06d7be7050bd25ac7d551c9b011dffd0bb328
