@@ -1,32 +1,31 @@
-From: "Heitham Omar" <hhomar@gmail.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnupg: Fix, set current tty in interactive shell
-Date: Sun, 21 Oct 2018 10:15:24 +0000
-Message-ID: <48772.patch.433ea7bf3a7b@nixpkgs.nixlore.dev>
-In-Reply-To: <48772@nixpkgs.nixlore.dev>
-References: <48772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/containers: Introduce several tweaks to systemd-nspawn from upstream systemd
+Date: Sun, 21 Oct 2018 10:16:47 +0000
+Message-ID: <48771.c431656182@nixpkgs.nixlore.dev>
+In-Reply-To: <48771@nixpkgs.nixlore.dev>
+References: <48771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48772/commits/433ea7bf3a7bebe465f703c0d1b4d8abe69cb998
-X-GitHub-Login: hhomar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48771#issuecomment-431656182
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GPG_TTY was not being set to the current tty, breaking pinentry-tty/pinentry-curses.
----
- nixos/modules/programs/gnupg.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+```
+ nix-build -I nixpkgs=.  ./nixos/tests/containers-tmpfs.nix
+```
+seems to fail
 
-diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
-index addc9dcca87e..b01de9efaa5e 100644
---- a/nixos/modules/programs/gnupg.nix
-+++ b/nixos/modules/programs/gnupg.nix
-@@ -77,7 +77,7 @@ in
- 
-     systemd.packages = [ pkgs.gnupg ];
- 
--    environment.extraInit = ''
-+    environment.interactiveShellInit = ''
-       # Bind gpg-agent to this TTY if gpg commands are used.
-       export GPG_TTY=$(tty)
- 
+```
+machine: output:
+error: command `nixos-container run tmpfs -- mountpoint -q /var 2>/dev/null' did not succeed (exit code 1)
+command `nixos-container run tmpfs -- mountpoint -q /var 2>/dev/null' did not succeed (exit code 1)
+cleaning up
+killing machine (pid 597)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+builder for '/nix/store/jc14mfzb7khf000fr8c9ipcp6pxjgw3y-vm-test-run-containers-tmpfs.drv' failed with exit code 255
+error: build of '/nix/store/jc14mfzb7khf000fr8c9ipcp6pxjgw3y-vm-test-run-containers-tmpfs.drv' failed
+
+```
