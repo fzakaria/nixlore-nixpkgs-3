@@ -1,31 +1,31 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libSM: 1.2.2 -> 1.2.3
-Date: Sun, 21 Oct 2018 18:03:32 +0000
-Message-ID: <48174.c431690174@nixpkgs.nixlore.dev>
-In-Reply-To: <48174@nixpkgs.nixlore.dev>
-References: <48174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geoclue2: 2.4.12 -> 2.5.1
+Date: Sun, 21 Oct 2018 18:40:57 +0000
+Message-ID: <48438.c431693155@nixpkgs.nixlore.dev>
+In-Reply-To: <48438@nixpkgs.nixlore.dev>
+References: <48438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48174#issuecomment-431690174
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48438#issuecomment-431693155
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Sat, 20 Oct 2018 23:52:23 -0700, Frederik Rietdijk <notifications@github.com> wrote:
-> Needs a rebase.
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48438&attempt_id=42e8d4eb-e502-448d-bbcb-dd38ff5eb8cc)
 
-Thanks for letting me know, missed this.
+Attempted: geoclue2
 
-I'm temporarily don't have my normal setup,
-but this should be an easy rebase if someone doesn't mind handling it
-(thanks and sorry).
+Partial log (click to expand)
+```
+Build dir: /build/source/build
+Build type: native build
+WARNING: Unknown command line options: "auto_features"
+This will become a hard error in a future Meson release.
 
-If rebase looks bad then just start fresh and bump versions in the nix
-file and tarball list, update the sha256 :).
+meson.build:1:0: ERROR:  Meson version is 0.46.1 but project requires >= 0.47.2.
 
->
-> --
-> You are receiving this because you authored the thread.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/48174#issuecomment-431643849Non-text part: text/html
+A full log can be found at /build/source/build/meson-logs/meson-log.txt
+builder for '/nix/store/67lscv4nggziwapn34xdr4p076lcjh4q-geoclue-2.5.1.drv' failed with exit code 1
+error: build of '/nix/store/67lscv4nggziwapn34xdr4p076lcjh4q-geoclue-2.5.1.drv' failed
+```
