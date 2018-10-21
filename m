@@ -1,15 +1,33 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dde-session-ui: init at 4.5.1.10
-Date: Sun, 21 Oct 2018 21:00:56 +0000
-Message-ID: <48785.merged.1540155656@nixpkgs.nixlore.dev>
-In-Reply-To: <48785@nixpkgs.nixlore.dev>
-References: <48785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zeronet: 0.6.2 -> 0.6.4
+Date: Sun, 21 Oct 2018 21:02:48 +0000
+Message-ID: <48799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48785
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48799
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2c3b0c588b6a11d6cb028c12284cfa6adaf5543.
+###### Motivation for this change
+Version bump.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48799
+base-commit: f2c3b0c588b6a11d6cb028c12284cfa6adaf5543
