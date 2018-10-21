@@ -1,37 +1,22 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eclipse-plugin-spotbugs: 3.1.6 -> 3.1.8
-Date: Sun, 21 Oct 2018 07:48:14 +0000
-Message-ID: <48769.patch.874894b3976d@nixpkgs.nixlore.dev>
-In-Reply-To: <48769@nixpkgs.nixlore.dev>
-References: <48769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] python3 is now python37 instead of python36
+Date: Sun, 21 Oct 2018 08:02:45 +0000
+Message-ID: <48768.c431647769@nixpkgs.nixlore.dev>
+In-Reply-To: <48768@nixpkgs.nixlore.dev>
+References: <48768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48769/commits/874894b3976dad658872485702008208affab260
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48768#issuecomment-431647769
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/eclipse/plugins.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48768&attempt_id=8dd1db03-2166-4442-a6c1-2fc4105869d5)
 
-diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
-index fa83975b8d97..cbc30588434a 100644
---- a/pkgs/applications/editors/eclipse/plugins.nix
-+++ b/pkgs/applications/editors/eclipse/plugins.nix
-@@ -555,12 +555,12 @@ rec {
- 
-   spotbugs = buildEclipseUpdateSite rec {
-     name = "spotbugs-${version}";
--    version = "3.1.6";
-+    version = "3.1.8";
- 
-     src = fetchzip {
-       stripRoot = false;
-       url = "https://github.com/spotbugs/spotbugs/releases/download/${version}/eclipsePlugin.zip";
--      sha256 = "1qsams12n64slp00nfc9v943sy9bzffzm7anqqaz2hjw64iia7fh";
-+      sha256 = "0086shivxx745f69226f59xcv7l9xliwyr9kxm6zyn753c888js3";
-     };
- 
-     meta = with stdenv.lib; {
+Attempted: python
+
+Partial log (click to expand)
+```
+/nix/store/74b1xd5srd6ja54xwznvbrd5hcfl6k1n-python-2.7.15
+```
