@@ -1,63 +1,23 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Adding pkgsStatic: a fully static overlay
-Date: Sun, 21 Oct 2018 23:08:34 +0000
-Message-ID: <48803.c431712374@nixpkgs.nixlore.dev>
+Date: Sun, 21 Oct 2018 23:53:51 +0000
+Message-ID: <48803.c431715046@nixpkgs.nixlore.dev>
 In-Reply-To: <48803@nixpkgs.nixlore.dev>
 References: <48803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48803#issuecomment-431712374
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48803#issuecomment-431715046
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Sun, 21 Oct 2018 15:43:08 -0700, Matthew Bauer <notifications@github.com> wrote:
-> ###### Motivation for this change
->
-> This uses the cross compilation infrastructure to build a statically linked Musl-based package set. Some basic things seem to build okay... Working on getting things working as much as possible.
->
-> /cc @nh2 @dtzWill
-> You can view, comment on, or merge this pull request online at:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48803&attempt_id=09cf676a-5db8-4c4d-8a23-7e69f359cc5f)
 
-Big :+1: from me! At least in terms of the high-level goal.
+Attempted: ncurses, zlib
 
-Nothing against specifics :grin: but won't be able to look at them
-properly for at least a few weeks :( so can't necessarily vouch
-for them either hehe.
-
-Apologies, will look through this eagerly as soon as I'm able!
-
-:<3:
-
->
->   https://github.com/NixOS/nixpkgs/pull/48803
->
-> -- Commit Summary --
->
->   * Add crossOverlays
->   * Cleanup stdenv adapters
->   * Cleanup static overlay
->   * Use musl by default for pkgsStatic
->
-> -- File Changes --
->
->     M pkgs/stdenv/adapters.nix (10)
->     M pkgs/stdenv/cross/default.nix (17)
->     M pkgs/stdenv/darwin/default.nix (4)
->     M pkgs/stdenv/default.nix (4)
->     M pkgs/stdenv/linux/default.nix (2)
->     M pkgs/top-level/default.nix (4)
->     M pkgs/top-level/stage.nix (18)
->     A pkgs/top-level/static.nix (50)
->
-> -- Patch Links --
->
-> https://github.com/NixOS/nixpkgs/pull/48803.patch
-> https://github.com/NixOS/nixpkgs/pull/48803.diff
->
-> --
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/48803
-Non-text part: text/html
+Partial log (click to expand)
+```
+/nix/store/iirmif7qgp7pgbv80z5x1sj3hbay893d-ncurses-6.1
+/nix/store/di0d17idlw6fxf3qwpfyxciw94ywi664-zlib-1.2.11
+```
