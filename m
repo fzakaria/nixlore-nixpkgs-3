@@ -1,20 +1,22 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dragonfly-reverb: 0.9.1 -> 0.9.4
-Date: Sun, 21 Oct 2018 08:02:49 +0000
-Message-ID: <48691.rc226852410@nixpkgs.nixlore.dev>
-In-Reply-To: <48691.rc226618442@nixpkgs.nixlore.dev>
-References: <48691@nixpkgs.nixlore.dev> <48691.rc226618442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] python3 is now python37 instead of python36
+Date: Sun, 21 Oct 2018 08:03:05 +0000
+Message-ID: <48768.c431647786@nixpkgs.nixlore.dev>
+In-Reply-To: <48768@nixpkgs.nixlore.dev>
+References: <48768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48691#discussion_r226852410
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48768#issuecomment-431647786
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/dragonfly-reverb/default.nix b/pkgs/applications/audio/dragonfly-reverb/default.nix
-> @@ -5,8 +5,8 @@ stdenv.mkDerivation rec {
->  
->    src = fetchgit {
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48768&attempt_id=d59e5859-2a6c-478c-8871-c9db118b0191)
 
-Oh I see. The sub folder even dpf points to another repository.
+Attempted: python
+
+Partial log (click to expand)
+```
+/nix/store/2brlr94ahy3a9mvcjy0qbqpv8zrb7b7s-python-2.7.15
+```
