@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] [Backport 18.09] nextcloud module: init
-Date: Sun, 21 Oct 2018 13:19:33 +0000
-Message-ID: <47859.c431668166@nixpkgs.nixlore.dev>
+Date: Sun, 21 Oct 2018 13:20:18 +0000
+Message-ID: <47859.c431668218@nixpkgs.nixlore.dev>
 In-Reply-To: <47859@nixpkgs.nixlore.dev>
 References: <47859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47859#issuecomment-431668166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47859#issuecomment-431668218
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47859&attempt_id=3021cf02-b01d-4d35-917c-541bdb68d879)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47859&attempt_id=8c85488b-1380-4b00-aafd-2fea70a3fdf7)
 
 Attempted: nextcloud
 
 Partial log (click to expand)
 ```
-copying path '/nix/store/qfag24z6xsr6jkyi8gb4cv62rp945rbk-gnumake-4.2.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/95bw3cdcgc8c0rrvqwvhvc805pdv7rmx-stdenv-darwin' from 'https://cache.nixos.org'...
-building '/nix/store/h9vvmpb7jg4ivacfv5dj45ss68zsj5yv-nextcloud-14.0.3.drv'...
-/nix/store/nsi1xkmlk3dd51ln3jyv2dmgzpj9miwx-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: retry: Resource temporarily unavailable
-/nix/store/nsi1xkmlk3dd51ln3jyv2dmgzpj9miwx-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: retry: Resource temporarily unavailable
-/nix/store/nsi1xkmlk3dd51ln3jyv2dmgzpj9miwx-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: retry: Resource temporarily unavailable
-/nix/store/nsi1xkmlk3dd51ln3jyv2dmgzpj9miwx-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: retry: Resource temporarily unavailable
-/nix/store/nsi1xkmlk3dd51ln3jyv2dmgzpj9miwx-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: Resource temporarily unavailable
-builder for '/nix/store/h9vvmpb7jg4ivacfv5dj45ss68zsj5yv-nextcloud-14.0.3.drv' failed with exit code 254
-error: build of '/nix/store/h9vvmpb7jg4ivacfv5dj45ss68zsj5yv-nextcloud-14.0.3.drv' failed
+building
+no Makefile, doing nothing
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/x9i6jp7d0lmydnxhv3csbklrx93y3pci-nextcloud-14.0.3
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/x9i6jp7d0lmydnxhv3csbklrx93y3pci-nextcloud-14.0.3/lib
+patching script interpreter paths in /nix/store/x9i6jp7d0lmydnxhv3csbklrx93y3pci-nextcloud-14.0.3
+checking for references to /build in /nix/store/x9i6jp7d0lmydnxhv3csbklrx93y3pci-nextcloud-14.0.3...
+/nix/store/x9i6jp7d0lmydnxhv3csbklrx93y3pci-nextcloud-14.0.3
 ```
