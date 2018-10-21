@@ -1,15 +1,39 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wrappers: remove outdated upgrade code
-Date: Sun, 21 Oct 2018 13:12:37 +0000
-Message-ID: <48618.merged.1540127557@nixpkgs.nixlore.dev>
-In-Reply-To: <48618@nixpkgs.nixlore.dev>
-References: <48618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.clang_complete: fix path to libclang.so (backport)
+Date: Sun, 21 Oct 2018 13:15:32 +0000
+Message-ID: <48779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48618
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48779
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45981145adbf61de70f45cc369fa7e4d64a0dde4.
+###### Motivation for this change
+
+Same fix as d301d5cb74069a8b3bad22cd3966d8205c5a2aed.
+
+A traditional backport with `git cherry-pick` is impossible as the
+override approach for VIM plugins has significantly changed.
+
+/cc @Mic92
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48779
+base-commit: 4d9183342bb4c833895a6f791f3be003fce6ab6c
