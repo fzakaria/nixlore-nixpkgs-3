@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] capnproto: 0.6.1 -> 0.7.0
-Date: Sun, 21 Oct 2018 14:43:38 +0000
-Message-ID: <46299.merged.1540133018@nixpkgs.nixlore.dev>
-In-Reply-To: <46299@nixpkgs.nixlore.dev>
-References: <46299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluidsynth: 1.1.10 -> 1.1.11
+Date: Sun, 21 Oct 2018 14:48:53 +0000
+Message-ID: <46288.merged.1540133333@nixpkgs.nixlore.dev>
+In-Reply-To: <46288@nixpkgs.nixlore.dev>
+References: <46288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46299
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46288
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73f796aa62dd5ee3d44772521f2b08327e74e621.
+Merged into master as 965fa769084e19c5ed7d5e47554ffc88a74a0ac0.
