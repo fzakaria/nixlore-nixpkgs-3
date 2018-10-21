@@ -1,17 +1,27 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upower: 0.99.7 -> 0.99.8
-Date: Sun, 21 Oct 2018 08:56:53 +0000
-Message-ID: <47527.c431651111@nixpkgs.nixlore.dev>
-In-Reply-To: <47527@nixpkgs.nixlore.dev>
-References: <47527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rabbitmq module: Update documentation
+Date: Sun, 21 Oct 2018 09:11:10 +0000
+Message-ID: <47346.rc226854509@nixpkgs.nixlore.dev>
+In-Reply-To: <47346.patch.4aa30166d160@nixpkgs.nixlore.dev>
+References: <47346@nixpkgs.nixlore.dev> <47346.patch.4aa30166d160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47527#issuecomment-431651111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47346#discussion_r226854509
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On top of it, 0.99.8 has regressions with [accessing udev events](https://gitlab.freedesktop.org/upower/upower/commit/fe356951a9d45fee73036aaa72661f0319dffba3) and [keyboard backlight support](https://gitlab.freedesktop.org/upower/upower/commit/0a9d9ab4949effb20e77aa52e7b4ee07e776fc0d).
+> diff --git a/nixos/modules/services/amqp/rabbitmq.nix b/nixos/modules/services/amqp/rabbitmq.nix
+> @@ -87,20 +87,37 @@ in {
+> [...]
+> +          which is a simple key-value format that can not express nested
+> +          data structures. This is known as the <literal>rabbitmq.conf</literal> file,
+> +          although outside NixOS that filename may have Erlang syntax, particularly
+> +          prior to RabbitMQ 3.7.0.
+> +
+> +          If you do need to express nested data structures, you can use
+> +          <literal>config</literal> option. Configuration from <literal>config</literal>
+> +          will be merged into the these options by RabbitMQ at runtime to
 
-One alternative ([taken from Arch](https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/upower)) would be to `fetchgit` and `fetchpatch` from the repo clone at https://cgit.freedesktop.org/upower/
+Problem with `the these`
