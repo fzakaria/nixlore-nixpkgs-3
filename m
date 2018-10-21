@@ -1,27 +1,26 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ndn-cpp: new pkg
-Date: Sun, 21 Oct 2018 10:10:51 +0000
-Message-ID: <48760.rc226856312@nixpkgs.nixlore.dev>
-In-Reply-To: <48760.rc226850727@nixpkgs.nixlore.dev>
-References: <48760@nixpkgs.nixlore.dev> <48760.rc226850727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresql_11: init at 11.0
+Date: Sun, 21 Oct 2018 10:11:34 +0000
+Message-ID: <48664.c431655793@nixpkgs.nixlore.dev>
+In-Reply-To: <48664@nixpkgs.nixlore.dev>
+References: <48664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48760#discussion_r226856312
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48664#issuecomment-431655793
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ndn-cpp/default.nix b/pkgs/development/libraries/ndn-cpp/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  version = "0.15";
-> +in
-> +stdenv.mkDerivation {
-> +  name = "ndn-cpp-${version}";
-> +  src = fetchFromGitHub {
-> +    owner = "named-data";
-> +    repo = "ndn-cpp";
-> +    rev = "497c3765bd7aff6534e450510757850c501ff4a2";
+> I'd keep ```postgresql100```
 
-done
+But Postgresql100 points to 10.5! I don't think that's very good naming at all.
+
+> If you insist on renaming, there are 2 things to consider
+>  * old name is to be added to ```aliases.nix``` in order not to break user code which uses the old name.
+
+Happy to do this.
+
+>  * why not to rename to ```postgresql_10``` ? ```small-L``` following by ```1``` is not very readable: ![](http://i.imgur.com/HIxqkTw.png)
+
+Because that would be inconsistent with the rest of nixpkgs. This is less of an issue with nixpkgs and more of an issue with your choice of font!
