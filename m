@@ -1,33 +1,69 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] darwin/libiconv: fix static/shared logic
-Date: Sun, 21 Oct 2018 22:43:04 +0000
-Message-ID: <48803.patch.5e0629427675@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] zlib: clean up static/shared distincion
+Date: Sun, 21 Oct 2018 22:43:05 +0000
+Message-ID: <48803.patch.e999def1597d@nixpkgs.nixlore.dev>
 In-Reply-To: <48803@nixpkgs.nixlore.dev>
 References: <48803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48803/commits/5e06294276754ef063c618a1ecb12b629cde8ac3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48803/commits/e999def1597de9d03a35cfa6b62277adb0e9a7ad
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The conditional was incorrect - postInstall script should only hsppen
-when enableShared = true.
----
- .../darwin/apple-source-releases/libiconv/default.nix           | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is kind of a mess, but basically:
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix b/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix
-index ea5a59536062..0532c88b66b9 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/libiconv/default.nix
-@@ -15,7 +15,7 @@ appleDerivation {
-     (lib.enableFeature enableShared "shared")
-   ];
+- static=true, shared=true means to build statically but move it to
+  the static output
+- static=true, shared=false means to build statically and leave it in
+  the main output
+- static=false, shared=true means to not build static at all
+
+Confusingly, the old default was static=true, shared=true even though
+static=false? Still can’t figure out what was meant by that.
+---
+ pkgs/development/libraries/zlib/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+index fe1c275aeda5..3a5638b22814 100644
+--- a/pkgs/development/libraries/zlib/default.nix
++++ b/pkgs/development/libraries/zlib/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , fetchurl
+-, static ? false
++, static ? true
++, shared ? true
+ }:
  
--  postInstall = lib.optionalString (!enableStatic) ''
-+  postInstall = lib.optionalString enableShared ''
-     mv $out/lib/libiconv.dylib $out/lib/libiconv-nocharset.dylib
-     ${stdenv.cc.bintools.targetPrefix}install_name_tool -id $out/lib/libiconv-nocharset.dylib $out/lib/libiconv-nocharset.dylib
+ stdenv.mkDerivation (rec {
+@@ -24,13 +25,15 @@ stdenv.mkDerivation (rec {
+       --replace 'ARFLAGS="-o"' 'ARFLAGS="-r"'
+   '';
+ 
+-  outputs = [ "out" "dev" "static" ];
++  outputs = [ "out" "dev" ]
++    ++ stdenv.lib.optional (shared && static) "static";
+   setOutputFlags = false;
+   outputDoc = "dev"; # single tiny man3 page
+ 
+-  configureFlags = stdenv.lib.optional (!static) "--shared";
++  configureFlags = stdenv.lib.optional shared "--shared"
++                   ++ stdenv.lib.optional (static && !shared) "--static";
+ 
+-  postInstall = ''
++  postInstall = stdenv.lib.optionalString (shared && static) ''
+     moveToOutput lib/libz.a "$static"
+   ''
+     # jww (2015-01-06): Sometimes this library install as a .so, even on
+@@ -64,7 +67,7 @@ stdenv.mkDerivation (rec {
+     "PREFIX=${stdenv.cc.targetPrefix}"
+   ] ++ stdenv.lib.optionals (stdenv.hostPlatform.libc == "msvcrt") [
+     "-f" "win32/Makefile.gcc"
+-  ] ++ stdenv.lib.optionals (!static) [
++  ] ++ stdenv.lib.optionals shared [
+     "SHARED_MODE=1"
+   ];
  
