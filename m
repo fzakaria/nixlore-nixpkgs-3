@@ -1,54 +1,31 @@
-From: "voanhduy1512" <voanhduy1512@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build emacs from source
-Date: Sun, 21 Oct 2018 22:21:30 +0000
-Message-ID: <48802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba4: 4.7.9 -> 4.7.10
+Date: Sun, 21 Oct 2018 22:25:50 +0000
+Message-ID: <48787.c431709607@nixpkgs.nixlore.dev>
+In-Reply-To: <48787@nixpkgs.nixlore.dev>
+References: <48787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48802
-X-GitHub-Login: voanhduy1512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48787#issuecomment-431709607
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48787&attempt_id=140f95c3-72c4-43f4-ad4e-50ae602070fe)
 
-I try to build emacs from source using nix but autoconf is missing when i do `nix-shell '<nixpkgs>' -A emac`
+Attempted: tests.samba
 
-### Steps to reproduce
+Partial log (click to expand)
 ```
-git clone https://git.savannah.gnu.org/git/emacs.git
-cd emacs
-nix-shell '<nixpkgs>' -A emac
-./autogen.sh
+server: exit status 0
+client: running command: sync
+client: exit status 0
+test script finished in 44.98s
+cleaning up
+killing server (pid 597)
+killing client (pid 617)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/8640363j2cnvb9808jf8l3gcaz8nij5m-vm-test-run-samba
 ```
-Error
-```
-./autogen.sh
-
-Checking whether you have the necessary tools...
-(Read INSTALL.REPO for more details on building Emacs)
-Checking for autoconf (need at least version 2.65) ... missing
-
-Building Emacs from the repository requires the following specialized programs:
-autoconf (minimum version 2.65)
-
-Your system seems to be missing the following tool(s):
-autoconf (missing)
-```
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-```
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 18.0.0, macOS 10.14`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.1.3`
- - channels(anhduy): `"nixpkgs-19.03pre155614.ac7bf94f6df"`
- - nixpkgs: `/Users/anhduy/.nix-defexpr/channels/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/48802
