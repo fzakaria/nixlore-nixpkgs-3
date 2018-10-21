@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libSM: 1.2.2 -> 1.2.3
-Date: Sun, 21 Oct 2018 20:55:38 +0000
-Message-ID: <48174.c431703174@nixpkgs.nixlore.dev>
+Date: Sun, 21 Oct 2018 20:57:24 +0000
+Message-ID: <48174.c431703290@nixpkgs.nixlore.dev>
 In-Reply-To: <48174@nixpkgs.nixlore.dev>
 References: <48174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48174#issuecomment-431703174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48174#issuecomment-431703290
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48174&attempt_id=4a5cad3d-df95-4a9e-a488-74433839032c)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48174&attempt_id=68288302-761f-4e94-a82b-b5d44794f1d3)
 
 Attempted: xorg.libSM
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/bf7512yl89ql16hwssjn12frm7vi6ij9-openssl-1.0.2p.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/05xanv6g6884nwar2r38d2mzf2f8377i-xproto-7.0.31.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/kx9gjmq89fxzfgh6kc90ml4pxvsr2b6x-xtrans-1.3.5.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/zmgfh4qjzbv68zjlndfdfclkkqbh3xjz-libICE-1.0.9.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/qncj7560h36bpsjdii558ngvmsg1nyi8-libssh2-1.8.0.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/a7a1c2sqn8vvzq9qm80cxx4w9nr28z70-nghttp2-1.34.0.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/a8fbq7p98cwpqx0wqridxfysavvd0qr2-curl-7.61.1.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/p4h62k4px5nh4ikq5pa268zs947ifbhb-libSM-1.2.3.tar.bz2.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/gqam16yb3h97w7ii9dnmxv9isdmsw0ad-libSM-1.2.3.drv': 7 dependencies couldn't be built
-error: build of '/nix/store/gqam16yb3h97w7ii9dnmxv9isdmsw0ad-libSM-1.2.3.drv' failed
+shrinking RPATHs of ELF executables and libraries in /nix/store/ir5q1d88my5iy694q9hjq1pwm885495p-libSM-1.2.3-dev
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ir5q1d88my5iy694q9hjq1pwm885495p-libSM-1.2.3-dev/lib
+patching script interpreter paths in /nix/store/ir5q1d88my5iy694q9hjq1pwm885495p-libSM-1.2.3-dev
+checking for references to /build in /nix/store/ir5q1d88my5iy694q9hjq1pwm885495p-libSM-1.2.3-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/p75yc9r31mmyibjm1nqq0gf9kkwi6qvd-libSM-1.2.3-doc
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/p75yc9r31mmyibjm1nqq0gf9kkwi6qvd-libSM-1.2.3-doc
+checking for references to /build in /nix/store/p75yc9r31mmyibjm1nqq0gf9kkwi6qvd-libSM-1.2.3-doc...
+/nix/store/k88g6vx8z4gl6j8g5cdmxn83hk3xwg8v-libSM-1.2.3
 ```
