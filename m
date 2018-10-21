@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba4: 4.7.9 -> 4.7.10
-Date: Sun, 21 Oct 2018 21:11:30 +0000
-Message-ID: <48787.c431704305@nixpkgs.nixlore.dev>
-In-Reply-To: <48787@nixpkgs.nixlore.dev>
-References: <48787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corosync: update RDMA support to rdma-core
+Date: Sun, 21 Oct 2018 21:13:52 +0000
+Message-ID: <48797.c431704510@nixpkgs.nixlore.dev>
+In-Reply-To: <48797@nixpkgs.nixlore.dev>
+References: <48797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48787#issuecomment-431704305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48797#issuecomment-431704510
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48787&attempt_id=c24f65e2-103f-4bdf-9fb1-ce42e2d54ed9)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48797&attempt_id=95ea41f8-fd95-4f11-9783-08a801164602)
 
-Attempted: samba, sambaFull
+Attempted: corosync
 
 Partial log (click to expand)
 ```
-/nix/store/44k81ihnb890h5p5mvgk1xl56652hiip-samba-4.7.10/sbin/samba_upgradedns: interpreter directive changed from "/usr/bin/env python" to "/nix/store/c6mnc84yva1wa85nzjfha6mxfsk6qbg7-python-2.7.15/bin/python"
-moving /nix/store/44k81ihnb890h5p5mvgk1xl56652hiip-samba-4.7.10/sbin/* to /nix/store/44k81ihnb890h5p5mvgk1xl56652hiip-samba-4.7.10/bin
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/xyaahpm7mxpryivk84z29v89jb1jlq7d-samba-4.7.10-dev/lib
-patching script interpreter paths in /nix/store/xyaahpm7mxpryivk84z29v89jb1jlq7d-samba-4.7.10-dev
-gzipping man pages under /nix/store/7qprzm27ljx0m0aa1q0hmv4q0d6mlmf1-samba-4.7.10-man/share/man/
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/7qprzm27ljx0m0aa1q0hmv4q0d6mlmf1-samba-4.7.10-man
-/nix/store/7siv18nri1fvgpnwidlhjyi86nwz33yd-samba-4.7.10
-/nix/store/44k81ihnb890h5p5mvgk1xl56652hiip-samba-4.7.10
+/nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/ld: cannot find -lrdmacm
+/nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/ld: cannot find -libverbs
+collect2: error: ld returned 1 exit status
+make[2]: *** [Makefile:447: libtotem_pg.la] Error 1
+make[2]: Leaving directory '/build/corosync-2.4.3/exec'
+make[1]: *** [Makefile:458: all-recursive] Error 1
+make[1]: Leaving directory '/build/corosync-2.4.3'
+make: *** [Makefile:365: all] Error 2
+builder for '/nix/store/684xm1ynakav5ijwyb3bpwp34c0k8mj8-corosync-2.4.3.drv' failed with exit code 2
+error: build of '/nix/store/684xm1ynakav5ijwyb3bpwp34c0k8mj8-corosync-2.4.3.drv' failed
 ```
