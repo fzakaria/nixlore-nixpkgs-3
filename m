@@ -1,39 +1,68 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samba: remove defunct infiniband support
-Date: Sun, 21 Oct 2018 20:19:21 +0000
-Message-ID: <48794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samba: remove defunct infiniband support
+Date: Sun, 21 Oct 2018 20:19:22 +0000
+Message-ID: <48794.patch.8d7870d6c536@nixpkgs.nixlore.dev>
+In-Reply-To: <48794@nixpkgs.nixlore.dev>
+References: <48794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48794/commits/8d7870d6c536ac3e5024db5749d26cb3d2890eed
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Even if the `enableInfiniband` option is set to `true` it is ignored by the configure script and no depencies to `libibverbs.so` or `librdmacm.so` are contained in the output. Google does not yield much with respect to building samba with IB support.
-
-I did try to get it working but both variants did not result in the configure script mention the attempt to check or build with IB support:
-https://gist.github.com/markuskowa/76ef1e00df809e8aa1c3606d490d05ea
-
-Proposing to remove the defunct IB support in favor of https://github.com/NixOS/nixpkgs/issues/34314
-
-CC @wkennington
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Even if infiniband support is enabled the option
+is ignored by the configure script and no depencies
+to libibverbs.so or librdmacm.so is contained in
+the output.
 ---
+ pkgs/servers/samba/4.x.nix      | 5 +----
+ pkgs/top-level/all-packages.nix | 3 +--
+ 2 files changed, 2 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48794
-base-commit: a8e6a0c7927db1d1caee43d3e4d1d1f5fde90e88
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index 385674c12a86..9b4c320ceb2c 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -3,10 +3,8 @@
+ , docbook_xml_dtd_42, readline, talloc
+ , popt, iniparser, libbsd, libarchive, libiconv, gettext
+ , krb5Full, zlib, openldap, cups, pam, avahi, acl, libaio, fam, libceph, glusterfs
+-, gnutls
+-, ncurses, libunwind, libibverbs, librdmacm, systemd
++, gnutls, ncurses, libunwind, systemd
+ 
+-, enableInfiniband ? false
+ , enableLDAP ? false
+ , enablePrinting ? false
+ , enableMDNS ? false
+@@ -47,7 +45,6 @@ stdenv.mkDerivation rec {
+       libbsd libarchive zlib fam libiconv gettext libunwind krb5Full
+     ]
+     ++ optionals stdenv.isLinux [ libaio systemd ]
+-    ++ optionals (enableInfiniband && stdenv.isLinux) [ libibverbs librdmacm ]
+     ++ optional enableLDAP openldap
+     ++ optional (enablePrinting && stdenv.isLinux) cups
+     ++ optional enableMDNS avahi
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index acf4c885fee9..91da508966d4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13648,7 +13648,6 @@ with pkgs;
+   });
+ 
+   samba4Full = lowPrio (samba4.override {
+-    enableInfiniband = true;
+     enableLDAP = true;
+     enablePrinting = true;
+     enableMDNS = true;
+@@ -18595,7 +18594,7 @@ with pkgs;
+   rclone = callPackage ../applications/networking/sync/rclone { };
+ 
+   rclone-browser = libsForQt5.callPackage ../applications/networking/sync/rclone/browser.nix { };
+-  
++
+   rcs = callPackage ../applications/version-management/rcs { };
+ 
+   rdesktop = callPackage ../applications/networking/remote/rdesktop { };
