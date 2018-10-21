@@ -1,46 +1,25 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "zraexy" <zraexy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redis: 4.0.11 -> 5.0.0
-Date: Sun, 21 Oct 2018 14:56:57 +0000
-Message-ID: <48783.patch.f0d6b61ab568@nixpkgs.nixlore.dev>
-In-Reply-To: <48783@nixpkgs.nixlore.dev>
-References: <48783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marble: Fix include install to dev output
+Date: Sun, 21 Oct 2018 14:58:10 +0000
+Message-ID: <48764.rc226865871@nixpkgs.nixlore.dev>
+In-Reply-To: <48764.rc226854769@nixpkgs.nixlore.dev>
+References: <48764@nixpkgs.nixlore.dev> <48764.rc226854769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48783/commits/f0d6b61ab5687a7846c6f965c2be19f6e0e9dcd8
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48764#discussion_r226865871
+X-GitHub-Login: zraexy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/redis/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/kde/marble.nix b/pkgs/applications/kde/marble.nix
+> @@ -14,4 +14,7 @@ mkDerivation {
+>      qtscript qtsvg qtquickcontrols qtwebkit shared-mime-info krunner kparts
+>      knewstuff gpsd
+>    ];
+> +  preConfigure = ''
+> +    cmakeFlags+=" -DINCLUDE_INSTALL_DIR=''${!outputDev}/include"
 
-diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
-index ab2ff85939f6..afa0c6c0f938 100644
---- a/pkgs/servers/nosql/redis/default.nix
-+++ b/pkgs/servers/nosql/redis/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, lua }:
- 
- stdenv.mkDerivation rec {
--  version = "4.0.11";
-+  version = "5.0.0";
-   name = "redis-${version}";
- 
-   src = fetchurl {
-     url = "http://download.redis.io/releases/${name}.tar.gz";
--    sha256 = "1fqvxlpaxr80iykyvpf1fia8rxh4zz8paf5nnjncsssqwwxfflzw";
-+    sha256 = "194rvj3wzdil2rny93vq9g9vlqnb7gv4vnwaklybgcj00qnqpjbh";
-   };
- 
-   buildInputs = [ lua ];
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     homepage = https://redis.io;
-     description = "An open source, advanced key-value store";
--    license = stdenv.lib.licenses.bsd3;
-+    license = licenses.bsd3;
-     platforms = platforms.unix;
-     maintainers = [ maintainers.berdario ];
-   };
+I'm not saying it's a common thing but there is precedent for it in-tree:
+[untrunc](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/video/untrunc/default.nix) overrides [libav_12](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/libav/default.nix) removing `dev`
+[systemd-cryptsetup-generator](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/systemd/cryptsetup-generator.nix) overrides [systemd](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/systemd/default.nix) removing `dev`
