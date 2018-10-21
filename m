@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/munge: do not create unnecessary log dir
-Date: Sun, 21 Oct 2018 21:59:52 +0000
-Message-ID: <48791.merged.1540159192@nixpkgs.nixlore.dev>
+Date: Sun, 21 Oct 2018 22:00:07 +0000
+Message-ID: <48791.c431707982@nixpkgs.nixlore.dev>
 In-Reply-To: <48791@nixpkgs.nixlore.dev>
 References: <48791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48791#issuecomment-431707982
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a5b4fda631ff1a950a0fc47c9ceab5c0da808c2.
+I suppose this should be also backported?
