@@ -1,32 +1,27 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/munge: do not create unnecessary log dir
-Date: Sun, 21 Oct 2018 18:47:43 +0000
-Message-ID: <48791.patch.e3a86019d641@nixpkgs.nixlore.dev>
-In-Reply-To: <48791@nixpkgs.nixlore.dev>
-References: <48791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: mass rebuild complicated cleanups
+Date: Sun, 21 Oct 2018 18:48:07 +0000
+Message-ID: <48721.c431693694@nixpkgs.nixlore.dev>
+In-Reply-To: <48721@nixpkgs.nixlore.dev>
+References: <48721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48791/commits/e3a86019d6413000ed915b09cc7b23e9846d925e
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48721#issuecomment-431693694
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/var/log/munge is not used. All log messages go to syslog
----
- nixos/modules/services/security/munge.nix | 2 --
- 1 file changed, 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48721&attempt_id=f5b4227c-a7fe-4d09-9e57-a6cfa3f917b4)
 
-diff --git a/nixos/modules/services/security/munge.nix b/nixos/modules/services/security/munge.nix
-index 5bca15833544..fda864f2c30a 100644
---- a/nixos/modules/services/security/munge.nix
-+++ b/nixos/modules/services/security/munge.nix
-@@ -53,8 +53,6 @@ in
-         chmod 0700 ${cfg.password}
-         mkdir -p /var/lib/munge -m 0711
-         chown -R munge:munge /var/lib/munge
--        mkdir -p /var/log/munge -m 0700
--        chown -R munge:munge /var/log/munge
-         mkdir -p /run/munge -m 0755
-         chown -R munge:munge /run/munge
-       '';
+Attempted: llvm_5
+
+Partial log (click to expand)
+```
+these paths will be fetched (37.43 MiB download, 216.54 MiB unpacked):
+  /nix/store/8icl1pw8j94ybchwkb5lb89saklxg601-llvm-5.0.2
+  /nix/store/cavwdv9nz27nj81q1v870dl8sbng3djq-llvm-5.0.2-lib
+copying path '/nix/store/cavwdv9nz27nj81q1v870dl8sbng3djq-llvm-5.0.2-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/8icl1pw8j94ybchwkb5lb89saklxg601-llvm-5.0.2' from 'https://cache.nixos.org'...
+/nix/store/8icl1pw8j94ybchwkb5lb89saklxg601-llvm-5.0.2
+```
