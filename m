@@ -1,34 +1,46 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redis: 4.0.11 -> 5.0.0
-Date: Sun, 21 Oct 2018 14:56:56 +0000
-Message-ID: <48783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redis: 4.0.11 -> 5.0.0
+Date: Sun, 21 Oct 2018 14:56:57 +0000
+Message-ID: <48783.patch.f0d6b61ab568@nixpkgs.nixlore.dev>
+In-Reply-To: <48783@nixpkgs.nixlore.dev>
+References: <48783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48783/commits/f0d6b61ab5687a7846c6f965c2be19f6e0e9dcd8
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://raw.githubusercontent.com/antirez/redis/5.0/00-RELEASENOTES
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/nosql/redis/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48783
-base-commit: 965fa769084e19c5ed7d5e47554ffc88a74a0ac0
+diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
+index ab2ff85939f6..afa0c6c0f938 100644
+--- a/pkgs/servers/nosql/redis/default.nix
++++ b/pkgs/servers/nosql/redis/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, lua }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "4.0.11";
++  version = "5.0.0";
+   name = "redis-${version}";
+ 
+   src = fetchurl {
+     url = "http://download.redis.io/releases/${name}.tar.gz";
+-    sha256 = "1fqvxlpaxr80iykyvpf1fia8rxh4zz8paf5nnjncsssqwwxfflzw";
++    sha256 = "194rvj3wzdil2rny93vq9g9vlqnb7gv4vnwaklybgcj00qnqpjbh";
+   };
+ 
+   buildInputs = [ lua ];
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     homepage = https://redis.io;
+     description = "An open source, advanced key-value store";
+-    license = stdenv.lib.licenses.bsd3;
++    license = licenses.bsd3;
+     platforms = platforms.unix;
+     maintainers = [ maintainers.berdario ];
+   };
