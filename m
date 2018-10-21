@@ -1,29 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debootstrap: fix up paths to {chroot,unshare}, small clean up
-Date: Sun, 21 Oct 2018 17:46:02 +0000
-Message-ID: <48754.c431688818@nixpkgs.nixlore.dev>
-In-Reply-To: <48754@nixpkgs.nixlore.dev>
-References: <48754@nixpkgs.nixlore.dev>
+Subject: GNOME: nautilus asks to install glib-networking to access HTTPS resources
+Date: Sun, 21 Oct 2018 17:46:33 +0000
+Message-ID: <48789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48754#issuecomment-431688818
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48789
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport:
+## Issue description
+Added Nextcloud account to my GOA section in GNOME. Trying to access the DAV resource results in an error "HTTP Error: TLS/SSL support not available, please install glib-networking".
 
-[detached HEAD b76a8378eef] debootstrap: 1.0.107 -> 1.0.108 (#46294)
- Author: R. RyanTM <ryantm-bot@ryantm.com>
- Date: Tue Sep 11 14:38:42 2018 -0700
- 1 file changed, 2 insertions(+), 2 deletions(-)
-[detached HEAD 5b2a9767c5e] debootstrap: 1.0.108 -> 1.0.109
- Author: R. RyanTM <ryantm-bot@ryantm.com>
- Date: Thu Sep 20 16:41:18 2018 -0700
- 1 file changed, 2 insertions(+), 2 deletions(-)
-[detached HEAD 140867131c1] debootstrap: fix up paths to {chroot,unshare}, small clean up
- Author: Piotr Bogdan <ppbogdan@gmail.com>
- Date: Fri Oct 19 23:24:21 2018 +0100
- 1 file changed, 67 insertions(+), 76 deletions(-)
- rewrite pkgs/tools/misc/debootstrap/default.nix (66%)
+I tried to rebuild the Nautilus with `gnome3.glib-networking` in `buildInputs`, tried to add it in nix-shell - no results. Same error.
+
+### Steps to reproduce
+1. `nix run nixpkgs.gnome3.nautilus`
+2. Add any davs:// resource
+
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.75, NixOS, 19.03pre155751.45a419ab5a2 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-19.03pre155751.45a419ab5a2"`
+ - channels(kisik21): `"nixos-19.03pre151837.ca2ba44cab4"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48789
