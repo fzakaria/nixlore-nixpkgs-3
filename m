@@ -1,37 +1,31 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] samba4: 4.7.9 -> 4.7.10
-Date: Sun, 21 Oct 2018 17:02:58 +0000
-Message-ID: <48787.patch.949f763a6b11@nixpkgs.nixlore.dev>
-In-Reply-To: <48787@nixpkgs.nixlore.dev>
-References: <48787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dde-session-ui: init at 4.5.1.10
+Date: Sun, 21 Oct 2018 17:06:28 +0000
+Message-ID: <48785.c431685859@nixpkgs.nixlore.dev>
+In-Reply-To: <48785@nixpkgs.nixlore.dev>
+References: <48785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48787/commits/949f763a6b11de7f76c7ef60d494319dc6e2ce88
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48785#issuecomment-431685859
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://www.samba.org/samba/history/samba-4.7.10.html
----
- pkgs/servers/samba/4.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48785&attempt_id=e7d27f81-5cbf-4f95-9114-1fd7b72e2520)
 
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 385674c12a86..032d2cb0855b 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -22,11 +22,11 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   name = "samba-${version}";
--  version = "4.7.9";
-+  version = "4.7.10";
- 
-   src = fetchurl {
-     url = "mirror://samba/pub/samba/stable/${name}.tar.gz";
--    sha256 = "1v0pd2k4rfdzcqbzb3g5gjiy8rwqamppwzwy5swz4x5rxyr5567c";
-+    sha256 = "0w5y6a7kiw5ap7hd84yglzk7cjax6lxlszd0wz1sxnmqx4a6hn9l";
-   };
- 
-   outputs = [ "out" "dev" "man" ];
+Attempted: deepin.dde-session-ui
+
+Partial log (click to expand)
+```
+shrinking /nix/store/kvqlkamf5v7bg3rhd35yy4n469k7w5v8-dde-session-ui-4.5.1.10/bin/lightdm-deepin-greeter
+shrinking /nix/store/kvqlkamf5v7bg3rhd35yy4n469k7w5v8-dde-session-ui-4.5.1.10/bin/dde-switchtogreeter
+shrinking /nix/store/kvqlkamf5v7bg3rhd35yy4n469k7w5v8-dde-session-ui-4.5.1.10/bin/dmemory-warning-dialog
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/kvqlkamf5v7bg3rhd35yy4n469k7w5v8-dde-session-ui-4.5.1.10/lib  /nix/store/kvqlkamf5v7bg3rhd35yy4n469k7w5v8-dde-session-ui-4.5.1.10/bin
+patching script interpreter paths in /nix/store/kvqlkamf5v7bg3rhd35yy4n469k7w5v8-dde-session-ui-4.5.1.10
+checking for references to /build in /nix/store/kvqlkamf5v7bg3rhd35yy4n469k7w5v8-dde-session-ui-4.5.1.10...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/kvqlkamf5v7bg3rhd35yy4n469k7w5v8-dde-session-ui-4.5.1.10
+```
