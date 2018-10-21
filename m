@@ -1,26 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql_11: init at 11.0
-Date: Sun, 21 Oct 2018 10:11:34 +0000
-Message-ID: <48664.c431655793@nixpkgs.nixlore.dev>
-In-Reply-To: <48664@nixpkgs.nixlore.dev>
-References: <48664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ndn-cpp: new pkg
+Date: Sun, 21 Oct 2018 10:14:10 +0000
+Message-ID: <48760.c431655964@nixpkgs.nixlore.dev>
+In-Reply-To: <48760@nixpkgs.nixlore.dev>
+References: <48760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48664#issuecomment-431655793
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48760#issuecomment-431655964
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd keep ```postgresql100```
-
-But Postgresql100 points to 10.5! I don't think that's very good naming at all.
-
-> If you insist on renaming, there are 2 things to consider
->  * old name is to be added to ```aliases.nix``` in order not to break user code which uses the old name.
-
-Happy to do this.
-
->  * why not to rename to ```postgresql_10``` ? ```small-L``` following by ```1``` is not very readable: ![](http://i.imgur.com/HIxqkTw.png)
-
-Because that would be inconsistent with the rest of nixpkgs. This is less of an issue with nixpkgs and more of an issue with your choice of font!
+@JohnAZoidberg as nice as it would be to have those configurable, things like boost etc get annoying. This is a minimal + mandatory configuration. If others want it configurable, they're welcome to patch the code. If you find this unacceptable I'll close this patch.
