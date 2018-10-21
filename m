@@ -1,15 +1,15 @@
-From: "bchallenor" <bchallenor@users.noreply.github.com>
+From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git-annex: lost support for s3 remotes
-Date: Sun, 21 Oct 2018 00:29:31 +0000
-Message-ID: <45686.c431628538@nixpkgs.nixlore.dev>
-In-Reply-To: <45686@nixpkgs.nixlore.dev>
-References: <45686@nixpkgs.nixlore.dev>
+Subject: Re: Steam play doesn't work
+Date: Sun, 21 Oct 2018 20:36:33 +0000
+Message-ID: <45927.c431701925@nixpkgs.nixlore.dev>
+In-Reply-To: <45927@nixpkgs.nixlore.dev>
+References: <45927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45686#issuecomment-431628538
-X-GitHub-Login: bchallenor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45927#issuecomment-431701925
+X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, this commit explains why it is hard to compile git-annex with S3 support right now: https://github.com/NixOS/nixpkgs/commit/dcd037c14aabfa879a92eb15556dd7208f8ed50a
+Those patches have now been merged, and steam play appears to work decently out-of-the-box for me. I think this issue can be closed.
