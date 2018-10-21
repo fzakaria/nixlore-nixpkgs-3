@@ -1,15 +1,27 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Containers with unified cgroup hierarchy are broken on 18.09
-Date: Sun, 21 Oct 2018 09:54:01 +0000
-Message-ID: <48749.c431654662@nixpkgs.nixlore.dev>
-In-Reply-To: <48749@nixpkgs.nixlore.dev>
-References: <48749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ndn-cpp: new pkg
+Date: Sun, 21 Oct 2018 10:10:51 +0000
+Message-ID: <48760.rc226856312@nixpkgs.nixlore.dev>
+In-Reply-To: <48760.rc226850727@nixpkgs.nixlore.dev>
+References: <48760@nixpkgs.nixlore.dev> <48760.rc226850727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48749#issuecomment-431654662
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48760#discussion_r226856312
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you check whether the above PR fixes the problems for you, @uvNikita?  I'm suspecting that  nested Cgroup hierarchies are what are causing issues.
+> diff --git a/pkgs/development/libraries/ndn-cpp/default.nix b/pkgs/development/libraries/ndn-cpp/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  version = "0.15";
+> +in
+> +stdenv.mkDerivation {
+> +  name = "ndn-cpp-${version}";
+> +  src = fetchFromGitHub {
+> +    owner = "named-data";
+> +    repo = "ndn-cpp";
+> +    rev = "497c3765bd7aff6534e450510757850c501ff4a2";
+
+done
