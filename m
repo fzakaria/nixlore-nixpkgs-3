@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] polar-bookshelf: init at 1.0.11
-Date: Sun, 21 Oct 2018 22:14:59 +0000
-Message-ID: <48610.rc226880555@nixpkgs.nixlore.dev>
-In-Reply-To: <48610.patch.a7fb0744af63@nixpkgs.nixlore.dev>
-References: <48610@nixpkgs.nixlore.dev> <48610.patch.a7fb0744af63@nixpkgs.nixlore.dev>
+Date: Sun, 21 Oct 2018 22:15:30 +0000
+Message-ID: <48610.rc226880572@nixpkgs.nixlore.dev>
+In-Reply-To: <48610.rc226880555@nixpkgs.nixlore.dev>
+References: <48610@nixpkgs.nixlore.dev> <48610.rc226880555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48610#discussion_r226880555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48610#discussion_r226880572
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +             --set-rpath "$out/lib:${libPath}" \
 > +             $out/bin/polar-bookshelf
 
-Can you check if you can use `autoPatchelfHook` here? It is an automatic variant of patchelf and is a bit easier to maintain and has better checks if something is missing.
+pkgs/applications/misc/masterpdfeditor/default.nix has an example.
