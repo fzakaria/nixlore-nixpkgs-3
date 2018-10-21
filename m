@@ -1,48 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] python: txaio: 18.7.1 -> 18.8.1
-Date: Sun, 21 Oct 2018 07:06:59 +0000
-Message-ID: <48768.patch.b89a94068893@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] python.pkgs.hypothesis: 3.66.2 -> 3.79.3
+Date: Sun, 21 Oct 2018 07:07:00 +0000
+Message-ID: <48768.patch.efe58e738a45@nixpkgs.nixlore.dev>
 In-Reply-To: <48768@nixpkgs.nixlore.dev>
 References: <48768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48768/commits/b89a94068893800f0bd9f51bb49e14bac7d9ace4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48768/commits/efe58e738a450e3ad87b555c106efa8f6f16d748
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/txaio/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/hypothesis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/txaio/default.nix b/pkgs/development/python-modules/txaio/default.nix
-index 2bfdbae918a1..5536c68e2bec 100644
---- a/pkgs/development/python-modules/txaio/default.nix
-+++ b/pkgs/development/python-modules/txaio/default.nix
-@@ -1,12 +1,12 @@
--{ stdenv, buildPythonPackage, fetchPypi, pytest, mock, six, twisted }:
-+{ stdenv, buildPythonPackage, fetchPypi, pytest, mock, six, twisted,isPy37 }:
+diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
+index 5694ea92405c..71eced5c7eeb 100644
+--- a/pkgs/development/python-modules/hypothesis/default.nix
++++ b/pkgs/development/python-modules/hypothesis/default.nix
+@@ -9,7 +9,7 @@ buildPythonPackage rec {
+   # pytz fake_factory django numpy pytest
+   # If you need these, you can just add them to your environment.
  
- buildPythonPackage rec {
-   pname = "txaio";
--  version = "18.7.1";
-+  version = "18.8.1";
+-  version = "3.66.2";
++  version = "3.79.3";
+   pname = "hypothesis";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "701de939e90bb80f7e085357081552437526752199def5541dddfc34c0b0593f";
-+    sha256 = "67e360ac73b12c52058219bb5f8b3ed4105d2636707a36a7cdafb56fe06db7fe";
+   # Use github tarballs that includes tests
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "HypothesisWorks";
+     repo = "hypothesis-python";
+     rev = "hypothesis-python-${version}";
+-    sha256 = "17ywbwa76z7f0pgash0003fvm25fsj7hxdrdiprdbv99y3i8bm88";
++    sha256 = "1ay0kwh5315scv7yz9xxrr7shynyx6flgplc1qzbz3j21cyx3yn7";
    };
  
-   checkInputs = [ pytest mock ];
-@@ -17,6 +17,9 @@ buildPythonPackage rec {
-     py.test -k "not test_sdist"
-   '';
- 
-+  # Needs some fixing for 3.7
-+  doCheck = !isPy37;
-+
-   meta = with stdenv.lib; {
-     description = "Utilities to support code that runs unmodified on Twisted and asyncio.";
-     homepage    = "https://github.com/crossbario/txaio";
+   postUnpack = "sourceRoot=$sourceRoot/hypothesis-python";
