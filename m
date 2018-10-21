@@ -1,15 +1,27 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factor-lang: 0.97 -> 0.98
-Date: Sun, 21 Oct 2018 13:09:09 +0000
-Message-ID: <48727.c431667419@nixpkgs.nixlore.dev>
-In-Reply-To: <48727@nixpkgs.nixlore.dev>
-References: <48727@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 49 (release-18.03)
+Date: Sun, 21 Oct 2018 13:09:21 +0000
+Message-ID: <48777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48727#issuecomment-431667419
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48777
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timor
+Scanned nixos/release-combined.nix @ 5d19e3e. Filtered out previously reported CVEs. May contain false positives.
+
+### samba-4.7.9 ([search](https://search.nix.gsc.io/?q=samba&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=samba+in%3Apath&type=Code))
+ - [x] [CVE-2018-1050](https://nvd.nist.gov/vuln/detail/CVE-2018-1050)
+ - [x] [CVE-2018-1057](https://nvd.nist.gov/vuln/detail/CVE-2018-1057)
+
+### wpa_supplicant-2.6 ([search](https://search.nix.gsc.io/?q=wpa_supplicant&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=wpa_supplicant+in%3Apath&type=Code))
+ - [x] [CVE-2018-14526](https://nvd.nist.gov/vuln/detail/CVE-2018-14526)
+
+Cc: @joepie91, @phanimahesh, @the-kenny, @7c6f434c, @k0001, @peterhoeg, @nh2, @LnL7, @grahamc, @adisbladis, @fpletz, @vcunat, @andir, @sphalerite
+
+Contact @ckauhaus for any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48777
