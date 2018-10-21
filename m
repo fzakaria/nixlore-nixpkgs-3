@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql_11: init at 11.0
-Date: Sun, 21 Oct 2018 15:43:56 +0000
-Message-ID: <48664.c431679437@nixpkgs.nixlore.dev>
-In-Reply-To: <48664@nixpkgs.nixlore.dev>
-References: <48664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/containers: Introduce several tweaks to systemd-nspawn from upstream systemd
+Date: Sun, 21 Oct 2018 15:51:02 +0000
+Message-ID: <48771.c431680024@nixpkgs.nixlore.dev>
+In-Reply-To: <48771@nixpkgs.nixlore.dev>
+References: <48771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48664#issuecomment-431679437
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48771#issuecomment-431680024
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48664&attempt_id=48824d80-fde2-4723-b530-0b82e7c4dfd9)
-
-Attempted: postgresql10, postgresql11
-
-Partial log (click to expand)
-```
-checking for references to /build in /nix/store/99zvzgjb26jsygk9jbbz0z2470cykcvb-postgresql-11.0-lib...
-shrinking RPATHs of ELF executables and libraries in /nix/store/hqgw90f41q3acgdkjwqfdvfvhv6rfsil-postgresql-11.0-doc
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/hqgw90f41q3acgdkjwqfdvfvhv6rfsil-postgresql-11.0-doc
-checking for references to /build in /nix/store/hqgw90f41q3acgdkjwqfdvfvhv6rfsil-postgresql-11.0-doc...
-shrinking RPATHs of ELF executables and libraries in /nix/store/csaaqlgln27b6jn3pxa2fjvl2a4nq7jd-postgresql-11.0-man
-gzipping man pages under /nix/store/csaaqlgln27b6jn3pxa2fjvl2a4nq7jd-postgresql-11.0-man/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/csaaqlgln27b6jn3pxa2fjvl2a4nq7jd-postgresql-11.0-man
-checking for references to /build in /nix/store/csaaqlgln27b6jn3pxa2fjvl2a4nq7jd-postgresql-11.0-man...
-```
+Test fixed now.   Apparently `machines.target` isn't activated because there is no dependency from `multi-user.target` on `machines.target` However, I still don't get why  the `systemd` package does not include `multi-user.target.wants/machines.target` as according to the `meson.build` file, that file should be included in the systemd build artifacts.  Can someone with knowledge of the `systemd` packaging story have a look at this? Specifically at the issue described in this commit: https://github.com/NixOS/nixpkgs/pull/48771/commits/b047c514b07c9ee34fe4ee323328763af0378dd9
