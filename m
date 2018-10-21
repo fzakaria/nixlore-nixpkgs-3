@@ -1,13 +1,13 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] marble: Fix include install to dev output
-Date: Sun, 21 Oct 2018 14:52:48 +0000
-Message-ID: <48764.rc226865672@nixpkgs.nixlore.dev>
+Date: Sun, 21 Oct 2018 14:56:27 +0000
+Message-ID: <48764.rc226865803@nixpkgs.nixlore.dev>
 In-Reply-To: <48764.rc226854769@nixpkgs.nixlore.dev>
 References: <48764@nixpkgs.nixlore.dev> <48764.rc226854769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48764#discussion_r226865672
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48764#discussion_r226865803
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  preConfigure = ''
 > +    cmakeFlags+=" -DINCLUDE_INSTALL_DIR=''${!outputDev}/include"
 
-Concision is not a virtue above correctness.
-
-Perhaps we could use `placeholder` with `assert (lib.elem "dev" outputs)`.
+It will be asserted by virtue of trying to install into the dev output. When the output does not exist, the installation will fail.
