@@ -1,26 +1,32 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "hisandeepsingh" <hisandeepsingh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Containers with unified cgroup hierarchy are broken on 18.09
-Date: Sun, 21 Oct 2018 08:50:06 +0000
-Message-ID: <48749.c431650662@nixpkgs.nixlore.dev>
-In-Reply-To: <48749@nixpkgs.nixlore.dev>
-References: <48749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Darwin sandbox
+Date: Sun, 21 Oct 2018 08:58:28 +0000
+Message-ID: <48770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48749#issuecomment-431650662
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48770
+X-GitHub-Login: hisandeepsingh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, mystery solved:
-Template units (like `container@` ) implicitly get assigned a cgroup that groups together all template instances. E.g.
-```
-           │   │ ├─hello.slice
-           │   │ │ ├─hello@a.service
-           │   │ │ │ └─2154 /run/current-system/sw/bin/yes a
-           │   │ │ └─hello@b.service
-           │   │ │   └─2155 /run/current-system/sw/bin/yes b
+###### Motivation for this change
 
-```
+###### Things done
 
-**So probably has nothing to do with our problem. Alas**
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48770
+base-commit: dc6e4f9b379f36b87df0e8fa2ec19b391bccd0d5
