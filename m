@@ -1,15 +1,31 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mumble: fix hang on reconfiguring audio
-Date: Sun, 21 Oct 2018 14:17:49 +0000
-Message-ID: <48774.c431672694@nixpkgs.nixlore.dev>
+Date: Sun, 21 Oct 2018 14:18:11 +0000
+Message-ID: <48774.c431672715@nixpkgs.nixlore.dev>
 In-Reply-To: <48774@nixpkgs.nixlore.dev>
 References: <48774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48774#issuecomment-431672694
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48774#issuecomment-431672715
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mumble
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48774&attempt_id=2bb45070-1f8a-44ee-a367-a68a2b2f7301)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: mumble
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
