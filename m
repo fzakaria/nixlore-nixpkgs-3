@@ -1,40 +1,31 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Containers with unified cgroup hierarchy are broken on 18.09
-Date: Sun, 21 Oct 2018 20:13:07 +0000
-Message-ID: <48749.c431700134@nixpkgs.nixlore.dev>
-In-Reply-To: <48749@nixpkgs.nixlore.dev>
-References: <48749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firefoxPackages.tor-browser: 7.5.6 -> 8.0.2
+Date: Sun, 21 Oct 2018 20:15:27 +0000
+Message-ID: <48715.c431700307@nixpkgs.nixlore.dev>
+In-Reply-To: <48715@nixpkgs.nixlore.dev>
+References: <48715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48749#issuecomment-431700134
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48715#issuecomment-431700307
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can now reproduce without `nixos-container` using just `systemd`'s upstream  `systemd-nspawn@.service`.    This means this is an upstream issue. I will file an issue with them:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48715&attempt_id=a9b4b715-a223-4872-808a-94c0be1c6124)
 
-```
-mkdir -p /var/lib/machines
-nix-shell -p debootstrap
-sudo debootstrap jessie /var/lib/machines/jessie
-```
+Attempted: firefoxPackages.tor-browser, firefoxPackages.tor-browser-8-0
 
-Add the following line to your config:
+Partial log (click to expand)
 ```
-systemd.services."systemd-nspawn@".postStart = "echo hey";
-```
-
-Then:
-
-```
-sudo systemctl start systemd-nspawn@jessie
-sudo journalctl -xefu systemd-nspawn@jessie
-```
-
-And  it breaks:
-```
-Oct 21 22:07:11 ryzen systemd[25618]: systemd-nspawn@jessie.service: Failed to attach to cgroup /machine.slice/systemd-nspawn@jessie.service: Device or resource busy
-Oct 21 22:07:11 ryzen systemd[25618]: systemd-nspawn@jessie.service: Failed at step CGROUP spawning /nix/store/flkkv70pc1sg5zfag05hq3pc60n75yxj-unit-script-systemd-nspawn_-post-start: Device or resource busy
-
+shrinking /nix/store/5qis3i8fkhhm0bnkd22mgy8phghm3v06-tor-browser-unwrapped-8.0.2/lib/firefox/libsoftokn3.so
+shrinking /nix/store/5qis3i8fkhhm0bnkd22mgy8phghm3v06-tor-browser-unwrapped-8.0.2/lib/firefox/pingsender
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5qis3i8fkhhm0bnkd22mgy8phghm3v06-tor-browser-unwrapped-8.0.2/lib  /nix/store/5qis3i8fkhhm0bnkd22mgy8phghm3v06-tor-browser-unwrapped-8.0.2/bin
+patching script interpreter paths in /nix/store/5qis3i8fkhhm0bnkd22mgy8phghm3v06-tor-browser-unwrapped-8.0.2
+checking for references to /build in /nix/store/5qis3i8fkhhm0bnkd22mgy8phghm3v06-tor-browser-unwrapped-8.0.2...
+running install tests
+Mozilla Firefox 60.2.1
+/nix/store/5qis3i8fkhhm0bnkd22mgy8phghm3v06-tor-browser-unwrapped-8.0.2
+/nix/store/5qis3i8fkhhm0bnkd22mgy8phghm3v06-tor-browser-unwrapped-8.0.2
 ```
