@@ -1,17 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.txtorcon: 18.0.2 -> 18.3.0
-Date: Mon, 22 Oct 2018 11:50:44 +0000
-Message-ID: <47670.c431812323@nixpkgs.nixlore.dev>
-In-Reply-To: <47670@nixpkgs.nixlore.dev>
-References: <47670@nixpkgs.nixlore.dev>
+Subject: Re: Credstash not runnable as an application
+Date: Mon, 22 Oct 2018 12:21:06 +0000
+Message-ID: <47751.c431818758@nixpkgs.nixlore.dev>
+In-Reply-To: <47751@nixpkgs.nixlore.dev>
+References: <47751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47670#issuecomment-431812323
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47751#issuecomment-431818758
+X-GitHub-Login: ivanbrennan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah well there is a PR for that already! --> #48626
-
-My bad for not checking beforehand. So we just need to merge  #48626 first otherwise LGTM.
+Does that involve changing the credstash derivation or the way I'm using it? I'm not all that familiar with managing Python packages.
