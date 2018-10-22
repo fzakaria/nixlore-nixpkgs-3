@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: extend documentation on nginx
-Date: Mon, 22 Oct 2018 17:50:38 +0000
-Message-ID: <48041.merged.1540230638@nixpkgs.nixlore.dev>
-In-Reply-To: <48041@nixpkgs.nixlore.dev>
-References: <48041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pythondaemon: rename to pythonPackages.python-daemon
+Date: Mon, 22 Oct 2018 20:53:44 +0000
+Message-ID: <47897.c431981471@nixpkgs.nixlore.dev>
+In-Reply-To: <47897@nixpkgs.nixlore.dev>
+References: <47897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48041
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47897#issuecomment-431981471
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a164f598cabdc231127c6fba08eada7a3c1abc4.
+Ping @FRidh?  This should still be good to go, and I think it cleans up a little tech debt at little cost given ti's a relatively rare module.
