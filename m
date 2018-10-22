@@ -1,46 +1,27 @@
-From: "Ignat Loskutov" <ignat.loskutov@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensc: 0.18.0 -> 0.19.0
-Date: Mon, 22 Oct 2018 09:03:05 +0000
-Message-ID: <48813.patch.d2c53295f469@nixpkgs.nixlore.dev>
-In-Reply-To: <48813@nixpkgs.nixlore.dev>
-References: <48813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: 0.9.2 -> 0.9.3
+Date: Mon, 22 Oct 2018 09:21:16 +0000
+Message-ID: <48627.rc226941182@nixpkgs.nixlore.dev>
+In-Reply-To: <48627.rc226880337@nixpkgs.nixlore.dev>
+References: <48627@nixpkgs.nixlore.dev> <48627.rc226880337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48813/commits/d2c53295f469185893ccc51691128fe39f814e43
-X-GitHub-Login: loskutov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48627#discussion_r226941182
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/opensc/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
+> @@ -2,20 +2,21 @@
+> [...]
+> +    sha256 = "0l35pdrq1hhcz3cb2qm267m6846mxfwbl1adk2kp748b2q55pdma";
+>    };
+>  
+> +
+>    buildPhase = ''
+>      cd go/src/${goPackagePath}
+> -    go run build.go
+> +    GO111MODULE=on GOCACHE=`mktemp -d` go run -mod=vendor build.go
 
-diff --git a/pkgs/tools/security/opensc/default.nix b/pkgs/tools/security/opensc/default.nix
-index 70a1beb8ce7c..c23827842f23 100644
---- a/pkgs/tools/security/opensc/default.nix
-+++ b/pkgs/tools/security/opensc/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "opensc-${version}";
--  version = "0.18.0";
-+  version = "0.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "OpenSC";
-     repo = "OpenSC";
-     rev = version;
--    sha256 = "1shwx1rkmnygk2dp0q8pbvnxcg96bn570vch9yq34gs42ryskihf";
-+    sha256 = "10575gb9l38cskq7swyjp0907wlziyxg4ppq33ndz319dsx69d87";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
-@@ -37,6 +37,7 @@ stdenv.mkDerivation rec {
- 
-   installFlags = [
-     "sysconfdir=$(out)/etc"
-+    "completiondir=$(out)/etc"
-   ];
- 
-   meta = with stdenv.lib; {
+No, I'm getting either `build flag -mod=vendor only valid when using modules` or `go: cannot use modules with build cache disabled` if I I also remove `-mod=vendor`. It also doesn't work if I remove `GO111MODULE=on`.
