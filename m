@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 18.2.2 -> 18.2.3
-Date: Mon, 22 Oct 2018 19:19:26 +0000
-Message-ID: <48733.c431945744@nixpkgs.nixlore.dev>
-In-Reply-To: <48733@nixpkgs.nixlore.dev>
-References: <48733@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 49 (master)
+Date: Mon, 22 Oct 2018 19:21:06 +0000
+Message-ID: <48775.c431946342@nixpkgs.nixlore.dev>
+In-Reply-To: <48775@nixpkgs.nixlore.dev>
+References: <48775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48733#issuecomment-431945744
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48775#issuecomment-431946342
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill I can take a look tonight.  It shouldn't be difficult, because it was just adding an extra string to the key.  Just let me know if you get to it before me.
+CVE-2018-14526 fixed in a81b29ac0b622d172f5b5d1034b334331253ee96.
