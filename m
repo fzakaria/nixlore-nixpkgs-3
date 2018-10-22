@@ -1,17 +1,17 @@
 From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Uninformative error "operation is only supported by LocalStore" after 17.09->18.09 upgrade
-Date: Mon, 22 Oct 2018 00:58:25 +0000
-Message-ID: <48470.c431719519@nixpkgs.nixlore.dev>
+Date: Mon, 22 Oct 2018 01:05:02 +0000
+Message-ID: <48470.c431720195@nixpkgs.nixlore.dev>
 In-Reply-To: <48470@nixpkgs.nixlore.dev>
 References: <48470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48470#issuecomment-431719519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48470#issuecomment-431720195
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another strange symptom: if I try to remove a package (`nix-env -e homePkgs`, where `homePkgs` is defined in my `~/.nixpkgs/config.nix`), then thousands of `nix-daemon` processes get created and my system begins to slow down, until I press ctrl-C to stop `nix-env`.
+In case it helps, here's what's at line 177 of /nix/store/jq2zax1hqmv6swj6kk6cnaq9rx8az1s7-nixos-unstable-19.03pre155123.32bcd72bf28/nixos-unstable/pkgs/stdenv/generic/make-derivation.nix (referenced by the error message):
 
-The nix-daemon output (not sure if stdout or stderr) includes lots of lines like `accepted connection from pid 9438, user root`.
+    name = assert validity.handled && (separateDebugInfo -> stdenv.hostPlatform.isLinux); name + lib.optionalString
