@@ -1,15 +1,15 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Rust build-support: enabling cross-compilation of Rust code
-Date: Sun, 21 Oct 2018 16:54:16 +0000
-Message-ID: <47976.closed.1540140856@nixpkgs.nixlore.dev>
-In-Reply-To: <47976@nixpkgs.nixlore.dev>
-References: <47976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.txtorcon: 18.0.2 -> 18.3.0
+Date: Mon, 22 Oct 2018 05:38:50 +0000
+Message-ID: <47670.c431744564@nixpkgs.nixlore.dev>
+In-Reply-To: <47670@nixpkgs.nixlore.dev>
+References: <47670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47976
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47670#issuecomment-431744564
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@c0bw3b Oh, that is weird. I tried again but I'm not getting nox-review failures. I checked out this branch and ran `nox-review wip --against HEAD~1`. No failures. Could it be because of different systems (I have x86_64 system) or did you rebase/merge the branch somehow?
