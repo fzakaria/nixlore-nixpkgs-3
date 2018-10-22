@@ -1,12 +1,12 @@
 From: "Legogris" <Legogris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] msbuild: init at 15.6
-Date: Mon, 22 Oct 2018 10:23:06 +0000
-Message-ID: <43680.c431795941@nixpkgs.nixlore.dev>
+Date: Mon, 22 Oct 2018 10:43:19 +0000
+Message-ID: <43680.c431799836@nixpkgs.nixlore.dev>
 In-Reply-To: <43680@nixpkgs.nixlore.dev>
 References: <43680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43680#issuecomment-431795941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43680#issuecomment-431799836
 X-GitHub-Login: Legogris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
