@@ -1,28 +1,42 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.XMLFeedPP: init at 0.95
-Date: Mon, 22 Oct 2018 09:55:32 +0000
-Message-ID: <48816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.XMLFeedPP: init at 0.95
+Date: Mon, 22 Oct 2018 09:55:33 +0000
+Message-ID: <48816.patch.f2fce7f22674@nixpkgs.nixlore.dev>
+In-Reply-To: <48816@nixpkgs.nixlore.dev>
+References: <48816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48816/commits/f2fce7f22674b424a3df9c14e8d26f8bf9214f1e
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48816
-base-commit: 5f33fbbc7beef255c411fcbc3c4dea30fb260d6d
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index e1f90d574a35..c68e15aeb961 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -17586,6 +17586,19 @@ let
+     propagatedBuildInputs = [ XMLRegExp libxml_perl ];
+   };
+ 
++  XMLFeedPP = buildPerlPackage rec {
++    name = "XML-FeedPP-0.95";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/M/MA/MARKOV/${name}.tar.gz";
++      sha256 = "1x5806xwmbqxr1dkdhalb6d7n31s3ya776klkai7c2x6y6drbhwh";
++    };
++    propagatedBuildInputs = [ XMLTreePP ];
++    meta = {
++      description = "Parse/write/merge/edit RSS/RDF/Atom syndication feeds";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   XMLFilterBufferText = buildPerlPackage {
+     name = "XML-Filter-BufferText-1.01";
+     src = fetchurl {
