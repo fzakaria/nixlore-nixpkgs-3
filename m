@@ -1,27 +1,31 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "Vskilet" <Vskilet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourcetrail: init at 2018.3.55
-Date: Mon, 22 Oct 2018 14:53:50 +0000
-Message-ID: <47594.rc227011973@nixpkgs.nixlore.dev>
-In-Reply-To: <47594.rc227010007@nixpkgs.nixlore.dev>
-References: <47594@nixpkgs.nixlore.dev> <47594.rc227010007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: extend documentation on nginx
+Date: Mon, 22 Oct 2018 15:07:15 +0000
+Message-ID: <48041.rc227016470@nixpkgs.nixlore.dev>
+In-Reply-To: <48041.rc223446138@nixpkgs.nixlore.dev>
+References: <48041@nixpkgs.nixlore.dev> <48041.rc223446138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47594#discussion_r227011973
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48041#discussion_r227016470
+X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/sourcetrail/default.nix b/pkgs/development/tools/sourcetrail/default.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -70,7 +70,15 @@ in {
 > [...]
-> +
-> +    substituteInPlace \
-> +      $out/share/applications/sourcetrail.desktop \
-> +      --replace /usr/bin/ $out/bin/
-> +
-> +    cat <<EOF > $out/bin/sourcetrail
-> +      #! ${stdenv.shell} -e
-> +      mkdir -p ~/.config/sourcetrail
+> -    nginx.enable = mkEnableOption "nginx vhost management";
+> +    nginx.enable = mkOption {
+> +      type = types.bool;
+> +      default = false;
+> +      description = ''
+> +        Enable nginx vhost management.
+> +        Further nginx configuration can be done by adapting <literal>nginx.virtualHosts.&lt;name&gt;</literal>.
+> +        See <link xlink:href="https://nixos.org/nixos/options.html#nginx.virtualhosts.%3Cname%3E"/> for further information.
 
-It does, but it gets copied into the home directory without write permissions. I've tried setting write permissions for the original copy during `installPhase`, but then I got a "Permission denied" error.
+>
+>
+> this can be achieved with `<xref linked="<id-of-chapter-to-link>" />`
+
+How can I find the ID of chapter ?
