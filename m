@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.sievelib: init at 1.1.1
-Date: Mon, 22 Oct 2018 21:29:41 +0000
-Message-ID: <48817.c431994948@nixpkgs.nixlore.dev>
-In-Reply-To: <48817@nixpkgs.nixlore.dev>
-References: <48817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dde-daemon: init at 3.2.24.7
+Date: Mon, 22 Oct 2018 21:31:40 +0000
+Message-ID: <48839.c431995679@nixpkgs.nixlore.dev>
+In-Reply-To: <48839@nixpkgs.nixlore.dev>
+References: <48839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48817#issuecomment-431994948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48839#issuecomment-431995679
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48817&attempt_id=9186a4a8-6574-4178-acdf-a9ee1583084a)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48839&attempt_id=ca6b953c-12ca-4416-8d3b-affd368e681b)
 
-Attempted: python3Packages.sievelib, python2Packages.sievelib
+The following builds were skipped because they don't evaluate on aarch64-linux: dbus-factory, go-dbus-factory, go-lib, dde-daemon
 
 Partial log (click to expand)
 ```
-test_vacationext_with_multiline (sievelib.tests.test_parser.ValidSyntaxes) ... ok
-test_vacationext_with_single_mail_address (sievelib.tests.test_parser.ValidSyntaxes) ... ok
-test_set_command (sievelib.tests.test_parser.VariablesCommands) ... ok
 
-----------------------------------------------------------------------
-Ran 76 tests in 0.169s
+Cannot nix-instantiate `go-dbus-factory' because:
+error: attribute 'go-dbus-factory' in selection path 'go-dbus-factory' not found
 
-OK
-/nix/store/zvi771z337sk1nv9bddmx18lvqvxaw3x-python3.6-sievelib-1.1.1
-/nix/store/4xwlxdwv3gzk5dgcka6ljkmdzlfp4yhv-python2.7-sievelib-1.1.1
+Cannot nix-instantiate `go-lib' because:
+error: attribute 'go-lib' in selection path 'go-lib' not found
+
+Cannot nix-instantiate `dde-daemon' because:
+error: attribute 'dde-daemon' in selection path 'dde-daemon' not found
+
 ```
