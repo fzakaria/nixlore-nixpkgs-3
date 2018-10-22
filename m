@@ -1,29 +1,34 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] mono-zeroconf: add license
-Date: Mon, 22 Oct 2018 20:11:18 +0000
-Message-ID: <48837.patch.e180966f6b92@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] msilbc: add license + description
+Date: Mon, 22 Oct 2018 20:11:19 +0000
+Message-ID: <48837.patch.4b3349b6934f@nixpkgs.nixlore.dev>
 In-Reply-To: <48837@nixpkgs.nixlore.dev>
 References: <48837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48837/commits/e180966f6b929720f72ccb2a5f91c465451ca3fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48837/commits/4b3349b6934f094ceabc97c060a7d404fc7eb0f2
 X-GitHub-Login: lokke-me
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mono-zeroconf/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/msilbc/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/mono-zeroconf/default.nix b/pkgs/development/libraries/mono-zeroconf/default.nix
-index d96f90b4bfd6..37195d385627 100644
---- a/pkgs/development/libraries/mono-zeroconf/default.nix
-+++ b/pkgs/development/libraries/mono-zeroconf/default.nix
-@@ -20,5 +20,6 @@ stdenv.mkDerivation rec {
-     description = "A cross platform Zero Configuration Networking library for Mono and .NET";
-     homepage = http://www.mono-project.com/archived/monozeroconf/;
-     platforms = platforms.linux;
-+    license = licenses.mit;
+diff --git a/pkgs/development/libraries/msilbc/default.nix b/pkgs/development/libraries/msilbc/default.nix
+index cfb02ddbf9dd..601e70427a13 100644
+--- a/pkgs/development/libraries/msilbc/default.nix
++++ b/pkgs/development/libraries/msilbc/default.nix
+@@ -16,7 +16,9 @@ stdenv.mkDerivation rec {
+     "MEDIASTREAMER_LIBS=mediastreamer" "MEDIASTREAMER_CFLAGS=-I${mediastreamer}/include"
+   ];
+ 
+-  meta = {
+-    platforms = stdenv.lib.platforms.linux;
++  meta = with stdenv.lib; {
++    description = "Mediastreamer plugin for the iLBC audio codec";
++    platforms = platforms.linux;
++    license = licenses.gpl2;
    };
  }
