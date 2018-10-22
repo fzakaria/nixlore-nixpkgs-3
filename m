@@ -1,15 +1,15 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] tikzit: init at 2.0
-Date: Mon, 22 Oct 2018 05:30:15 +0000
-Message-ID: <48479.c431743584@nixpkgs.nixlore.dev>
-In-Reply-To: <48479@nixpkgs.nixlore.dev>
-References: <48479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia: 1.0.0 -> 1.0.1
+Date: Mon, 22 Oct 2018 06:57:46 +0000
+Message-ID: <48191.merged.1540191466@nixpkgs.nixlore.dev>
+In-Reply-To: <48191@nixpkgs.nixlore.dev>
+References: <48191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48479#issuecomment-431743584
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48191
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iblech That's great, now the build looks really clean. Should we remove the "do not merge" from the title?
+Merged into master as c7c3396e69834d621c9ddd9f0c698e61767a964c.
