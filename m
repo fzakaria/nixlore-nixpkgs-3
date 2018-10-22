@@ -1,57 +1,27 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Consider using upstream dependencies for networkd,resolved,timesyncd, machines.target, remotes.target etc
-Date: Mon, 22 Oct 2018 21:07:02 +0000
-Message-ID: <48840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add pythonPackage.wrf-python
+Date: Mon, 22 Oct 2018 21:07:05 +0000
+Message-ID: <48835.rc227138700@nixpkgs.nixlore.dev>
+In-Reply-To: <48835.patch.6dda7841bb94@nixpkgs.nixlore.dev>
+References: <48835@nixpkgs.nixlore.dev> <48835.patch.6dda7841bb94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48840
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48835#discussion_r227138700
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/development/python-modules/wrf-python/default.nix b/pkgs/development/python-modules/wrf-python/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "0maphsqfnrqpp52zz7xwcfjhw7y0fvq81mz91a9rfqvw0b2ww83m";
+> +  };
+> +  buildInputs = [ gfortran ];
+> +  propagatedBuildInputs = [
+> +            setuptools
+> +            wrapt
+> +            numpy>=1.11
 
-Currently our systemd  modules only looks for upstream `units` and `wants` inside `$out/lib/systemd`
-but there's actually also a whole bunch of them in `$out/share/factory/etc/systemd`
-```
-share/factory/etc/systemd/
-share/factory/etc/systemd/coredump.conf
-share/factory/etc/systemd/journal-remote.conf
-share/factory/etc/systemd/journald.conf
-share/factory/etc/systemd/logind.conf
-share/factory/etc/systemd/network
-share/factory/etc/systemd/resolved.conf
-share/factory/etc/systemd/system
-share/factory/etc/systemd/system/dbus-org.freedesktop.network1.service
-share/factory/etc/systemd/system/dbus-org.freedesktop.resolve1.service
-share/factory/etc/systemd/system/getty.target.wants
-share/factory/etc/systemd/system/getty.target.wants/getty@tty1.service
-share/factory/etc/systemd/system/multi-user.target.wants
-share/factory/etc/systemd/system/multi-user.target.wants/machines.target
-share/factory/etc/systemd/system/multi-user.target.wants/remote-fs.target
-share/factory/etc/systemd/system/multi-user.target.wants/systemd-networkd.service
-share/factory/etc/systemd/system/multi-user.target.wants/systemd-resolved.service
-share/factory/etc/systemd/system/network-online.target.wants
-share/factory/etc/systemd/system/network-online.target.wants/systemd-networkd-wait-online.service
-share/factory/etc/systemd/system/sockets.target.wants
-share/factory/etc/systemd/system/sockets.target.wants/systemd-networkd.socket
-share/factory/etc/systemd/system/sysinit.target.wants
-share/factory/etc/systemd/system/sysinit.target.wants/systemd-timesyncd.service
-share/factory/etc/systemd/system.conf
-share/factory/etc/systemd/timesyncd.conf
-share/factory/etc/systemd/user
-share/factory/etc/systemd/user.conf
-share/factory/etc/systemd/xdg
-share/factory/etc/systemd/xdg/systemd
-share/factory/etc/systemd/xdg/systemd/user
-```
-The original distinction is that the former correspond to units that upstream puts in `/usr/lib/systemd` (which is 'immutable') and can thus *not* be disabled by typing `systemctl disable <unit-name>` whilst the latter are put in `/etc/systemd` which is 'mutable' and _can_ be disabled by typing `systemctl disable <unit-name>`
-
-We don't really have this distinction as everything is immutable in NixOS. However, `networkd`, for example, is _not_ enabled by default and we would want to keep it that way for now.
-
-Currently, we manually set these dependencies  in the NixOS modules  for  `networkd, timesyncd` and friends. However, it's probably a bit less error prone if we just use the upstream versions.
-
-This would involve changing the `nixos/systemd` module to also look for `unit` and `wants` files inside this `$out/share/etc/factory` folder.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/48840
+In nix you cannot specify version. We try to make everything use the latest version. `numpy>=1.11` -> `numpy`
