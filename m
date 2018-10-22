@@ -1,32 +1,35 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zstd: 1.3.6 -> 1.3.7
-Date: Mon, 22 Oct 2018 22:27:57 +0000
-Message-ID: <48846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zstd: 1.3.6 -> 1.3.7
+Date: Mon, 22 Oct 2018 22:27:58 +0000
+Message-ID: <48846.patch.0b520bd26d23@nixpkgs.nixlore.dev>
+In-Reply-To: <48846@nixpkgs.nixlore.dev>
+References: <48846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48846/commits/0b520bd26d23dbc8bf0590e80f913b04edcbb035
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/compression/zstd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48846
-base-commit: 9a7bca27cc2d35e5f2726e650cda44a176974836
+diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
+index 53aaf1004906..85b2c280b8f7 100644
+--- a/pkgs/tools/compression/zstd/default.nix
++++ b/pkgs/tools/compression/zstd/default.nix
+@@ -5,10 +5,10 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "zstd-${version}";
+-  version = "1.3.6";
++  version = "1.3.7";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "1x4a8r4m68m93q52ffxvaip9nnwx9yqvd1m90v80777c11s20a4n";
++    sha256 = "04pdim2bgbbryalim6y8fflm9njpbzxh7148hi4pa828rn9p0jim";
+     rev = "v${version}";
+     repo = "zstd";
+     owner = "facebook";
