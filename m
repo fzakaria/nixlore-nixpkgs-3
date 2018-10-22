@@ -1,61 +1,41 @@
-From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
+From: "xurei" <xurei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lxd: 3.0.0 -> 3.0.2
-Date: Mon, 22 Oct 2018 10:15:36 +0000
-Message-ID: <48818.patch.ab62fe910883@nixpkgs.nixlore.dev>
-In-Reply-To: <48818@nixpkgs.nixlore.dev>
-References: <48818@nixpkgs.nixlore.dev>
+Subject: Cannot open gnome-control-center
+Date: Mon, 22 Oct 2018 10:16:16 +0000
+Message-ID: <48819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48818/commits/ab62fe910883dd6322dc75190cb86ea9a185ebd3
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48819
+X-GitHub-Login: xurei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/lxd/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+## Issue description
+After a upgrade, I cannot open the control center anymore.
 
-diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
-index 2fbfff287cb9..09c29517af40 100644
---- a/pkgs/tools/admin/lxd/default.nix
-+++ b/pkgs/tools/admin/lxd/default.nix
-@@ -1,16 +1,17 @@
- { stdenv, pkgconfig, lxc, buildGoPackage, fetchurl
- , makeWrapper, acl, rsync, gnutar, xz, btrfs-progs, gzip, dnsmasq
--, squashfsTools, iproute, iptables, ebtables
-+, squashfsTools, iproute, iptables, ebtables, libcap, dqlite
-+, sqlite-replication
- }:
- 
- buildGoPackage rec {
--  name = "lxd-3.0.0";
-+  name = "lxd-3.0.2";
- 
-   goPackagePath = "github.com/lxc/lxd";
- 
-   src = fetchurl {
-     url = "https://github.com/lxc/lxd/releases/download/${name}/${name}.tar.gz";
--    sha256 = "0m5prdf9sk8k5bws1zva4n9ycggmy76wnjr6wb423066pszz24ww";
-+    sha256 = "1ha8ijzblf15p0kcpgwshswz6s2rdd2b4qnzjw3l72ww620hr84j";
-   };
- 
-   preBuild = ''
-@@ -22,6 +23,8 @@ buildGoPackage rec {
-     popd
-   '';
- 
-+  buildFlags = [ "-tags libsqlite3" ];
-+
-   postInstall = ''
-     # binaries from test/
-     rm $bin/bin/{deps,macaroon-identity}
-@@ -32,7 +35,7 @@ buildGoPackage rec {
-   '';
- 
-   nativeBuildInputs = [ pkgconfig makeWrapper ];
--  buildInputs = [ lxc acl ];
-+  buildInputs = [ lxc acl libcap dqlite sqlite-replication ];
- 
-   meta = with stdenv.lib; {
-     description = "Daemon based on liblxc offering a REST API to manage containers";
+
+### Steps to reproduce
+```
+$ gnome-control-center
+/run/current-system/sw/bin/gnome-control-center: error while loading shared libraries: /nix/store/4wpcqa1y23rpqk5mpjl5yz86c4nc5hvg-clutter-gtk-1.8.4/lib/libclutter-gtk-1.0.so.0: invalid ELF header
+```
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.76, NixOS, 18.03.133311.5d19e3e78fb (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-18.03.133311.5d19e3e78fb, unstable-19.03pre155751.45a419ab5a2"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+Please tell me if you need any more information about this issue (gnome version etc.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48819
