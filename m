@@ -1,56 +1,77 @@
 From: "Demyan Rogozhin" <demyan.rogozhin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] particl-core: 0.16.2.0 -> 0.17.0.2
-Date: Mon, 22 Oct 2018 20:06:18 +0000
-Message-ID: <48836.patch.4ca86a844b3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] particl-core: Eabled tests and parallel build.
+Date: Mon, 22 Oct 2018 20:06:19 +0000
+Message-ID: <48836.patch.233dad81ebc1@nixpkgs.nixlore.dev>
 In-Reply-To: <48836@nixpkgs.nixlore.dev>
 References: <48836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48836/commits/4ca86a844b3abef3a040cc83696e711ac223afd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48836/commits/233dad81ebc164520fb763cbb47a16c88655888d
 X-GitHub-Login: demyanrogozhin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update version. Disabled tests and benchmartk to speed up Hydra build.
+Build now dependent on Python3 and current version of Boost
 ---
- pkgs/applications/altcoins/particl/particl-core.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/applications/altcoins/default.nix           |  2 +-
+ .../altcoins/particl/particl-core.nix            | 16 ++++++++++------
+ 2 files changed, 11 insertions(+), 7 deletions(-)
 
+diff --git a/pkgs/applications/altcoins/default.nix b/pkgs/applications/altcoins/default.nix
+index 87f5d0be68a3..b24dbb8f90a5 100644
+--- a/pkgs/applications/altcoins/default.nix
++++ b/pkgs/applications/altcoins/default.nix
+@@ -90,5 +90,5 @@ rec {
+   parity-beta = callPackage ./parity/beta.nix { };
+   parity-ui = callPackage ./parity-ui { };
+ 
+-  particl-core = callPackage ./particl/particl-core.nix { boost = boost165; miniupnpc = miniupnpc_2; };
++  particl-core = callPackage ./particl/particl-core.nix { miniupnpc = miniupnpc_2; };
+ }
 diff --git a/pkgs/applications/altcoins/particl/particl-core.nix b/pkgs/applications/altcoins/particl/particl-core.nix
-index a06f373683a9..3be2d296d393 100644
+index 3be2d296d393..d3b20ef2ea36 100644
 --- a/pkgs/applications/altcoins/particl/particl-core.nix
 +++ b/pkgs/applications/altcoins/particl/particl-core.nix
-@@ -16,11 +16,11 @@ with stdenv.lib;
+@@ -10,13 +10,14 @@
+ , zeromq
+ , zlib
+ , unixtools
++, python3
+ }:
+ 
+ with stdenv.lib;
  
  stdenv.mkDerivation rec {
    name = "particl-core-${version}";
--  version     = "0.16.2.0";
-+  version     = "0.17.0.2";
+-  version     = "0.17.0.2";
++  version = "0.17.0.2";
  
    src = fetchurl {
      url = "https://github.com/particl/particl-core/archive/v${version}.tar.gz";
--    sha256 = "1d2vvg7avlhsg0rcpd5pbzafnk1w51a2y29xjjkpafi6iqs2l617";
-+    sha256 = "0bkxdayl0jrfhgz8qzqqpwzv0yavz3nwsn6c8k003jnbcw65fkhx";
+@@ -24,17 +25,20 @@ stdenv.mkDerivation rec {
    };
  
    nativeBuildInputs = [ pkgconfig autoreconfHook ];
-@@ -29,12 +29,17 @@ stdenv.mkDerivation rec {
-     unixtools.hexdump
+-  buildInputs = [
+-    openssl db48 boost zlib miniupnpc libevent zeromq
+-    unixtools.hexdump
+-  ];
++  buildInputs = [ openssl db48 boost zlib miniupnpc libevent zeromq unixtools.hexdump python3 ];
+ 
+   configureFlags = [
+     "--disable-bench"
+-    "--enable-tests=no"
+     "--with-boost-libdir=${boost.out}/lib"
++  ] ++ optionals (!doCheck) [
++    "--enable-tests=no"
    ];
  
--  configureFlags = [ "--with-boost-libdir=${boost.out}/lib" ];
-+  configureFlags = [
-+    "--disable-bench"
-+    "--enable-tests=no"
-+    "--with-boost-libdir=${boost.out}/lib"
-+  ];
- 
++  # Always check during Hydra builds
++  doCheck = true;
++  preCheck = "patchShebangs test";
++  enableParallelBuilding = true;
++
    meta = {
      description = "Privacy-Focused Marketplace & Decentralized Application Platform";
      longDescription= ''
-       An open source, decentralized privacy platform built for global person to person eCommerce.
-+      RPC daemon and CLI client only.
-     '';
-     homepage = https://particl.io/;
-     maintainers = with maintainers; [ demyanrogozhin ];
