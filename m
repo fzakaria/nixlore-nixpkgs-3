@@ -1,22 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Linux kernel 4.19
-Date: Mon, 22 Oct 2018 13:45:52 +0000
-Message-ID: <48828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba4: 4.7.9 -> 4.7.10
+Date: Mon, 22 Oct 2018 14:01:38 +0000
+Message-ID: <48787.c431844352@nixpkgs.nixlore.dev>
+In-Reply-To: <48787@nixpkgs.nixlore.dev>
+References: <48787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48828
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48787#issuecomment-431844352
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just added the kernel version 4.19 in 2bb68c7017a105c0c1e4d6460c8a625dc7ac92cf.
-
-Since 4.19 is meant to become the next LTS kernel.
-Because of this, we should keep track of the breakage the above commit causes to kernel modules etc.
-I highly encourage testing with 4.19 and reporting back here.
-
-Edit: Just updated my [P320 ThinkStation](https://github.com/NeQuissimus/DevSetup/blob/master/p320.nix) and everything looks good.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/48828
+Agree. Backported in a7325a613e6
