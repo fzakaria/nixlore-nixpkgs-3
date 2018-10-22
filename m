@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Transparent VM-based cross-platform evaluation of nixpkgs
-Date: Wed, 29 Aug 2018 15:42:29 +0000
-Message-ID: <12039.c417000751@nixpkgs.nixlore.dev>
-In-Reply-To: <12039@nixpkgs.nixlore.dev>
-References: <12039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] refactor pam-u2f: add keysPath, verbose, fix docs about u2f_keys path
+Date: Mon, 22 Oct 2018 00:06:39 +0000
+Message-ID: <11886.c431715879@nixpkgs.nixlore.dev>
+In-Reply-To: <11886@nixpkgs.nixlore.dev>
+References: <11886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12039#issuecomment-417000751
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11886#issuecomment-431715879
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We do have an implementation nowadays: https://github.com/nix-community/linuxkit-builder
+(triage) @spinus, do you still plan to rebase this PR and have a look at whether the issue with systemd user services still happens? :)
