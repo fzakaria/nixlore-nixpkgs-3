@@ -1,60 +1,88 @@
-From: "Drew Hess" <src@drewhess.com>
+From: "Grischa Wende" <lokke@lokke.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] dovecot: dovenull user should have its own group.
-Date: Mon, 22 Oct 2018 20:10:12 +0000
-Message-ID: <48837.patch.fa388534e4a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] homely: init at 0.15.3
+Date: Mon, 22 Oct 2018 20:10:13 +0000
+Message-ID: <48837.patch.161b7cc37cff@nixpkgs.nixlore.dev>
 In-Reply-To: <48837@nixpkgs.nixlore.dev>
 References: <48837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48837/commits/fa388534e4a74f4055643e5ed85c95ee4148eda4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48837/commits/161b7cc37cffe9c45ca2d0402d56dcbc34736ac5
 X-GitHub-Login: lokke-me
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quoting from https://wiki.dovecot.org/UserIds#dovenulluser:
-
-"It should belong to its own private dovenull group where no one else
-belongs to..."
+Added package meta
 ---
- nixos/modules/misc/ids.nix              | 2 +-
- nixos/modules/services/mail/dovecot.nix | 6 +++++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix           |  5 ++++
+ pkgs/applications/misc/homely/default.nix | 33 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 3 files changed, 40 insertions(+)
+ create mode 100644 pkgs/applications/misc/homely/default.nix
 
-diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-index 0b4ed6d3b628..5c30e512a1b3 100644
---- a/nixos/modules/misc/ids.nix
-+++ b/nixos/modules/misc/ids.nix
-@@ -385,7 +385,7 @@
-       virtuoso = 44;
-       #rtkit = 45; # unused
-       dovecot2 = 46;
--      #dovenull = 47; # unused
-+      dovenull2 = 47;
-       prayer = 49;
-       mpd = 50;
-       clamav = 51;
-diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-index e6091182b2ab..30ad7d82fb80 100644
---- a/nixos/modules/services/mail/dovecot.nix
-+++ b/nixos/modules/services/mail/dovecot.nix
-@@ -311,7 +311,7 @@ in
-       { name = "dovenull";
-         uid = config.ids.uids.dovenull2;
-         description = "Dovecot user for untrusted logins";
--        group = cfg.group;
-+        group = "dovenull";
-       }
-     ] ++ optional (cfg.user == "dovecot2")
-          { name = "dovecot2";
-@@ -332,6 +332,10 @@ in
-       }
-     ++ optional (cfg.createMailUser && cfg.mailGroup != null)
-       { name = cfg.mailGroup;
-+      }
-+    ++ singleton
-+      { name = "dovenull";
-+        gid = config.ids.gids.dovenull2;
-       };
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 13fa3ba9151c..2e30efd35e89 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1819,6 +1819,11 @@
+     github = "infinisil";
+     name = "Silvan Mosberger";
+   };
++  lokke = {
++    email = "lokke@lokke.me";
++    github = "lokke-me";
++    name = "Grischa Wende";
++  };
+   ironpinguin = {
+     email = "michele@catalano.de";
+     github = "ironpinguin";
+diff --git a/pkgs/applications/misc/homely/default.nix b/pkgs/applications/misc/homely/default.nix
+new file mode 100644
+index 000000000000..e367a1e04e49
+--- /dev/null
++++ b/pkgs/applications/misc/homely/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv
++  ,pythonPackages
++}:
++
++pythonPackages.buildPythonPackage rec {
++  version = "0.15.3";
++  pname = "homely";
++
++  #preCheck = ''
++  #  # don't test bash builtins
++  #  rm testing/test_argcomplete.py
++  #'';
++
++  src = pythonPackages.fetchPypi {
++    inherit pname version;
++    sha256 = "2aa7461b583660bf8d9ad776c184fa7a1272141a5c0faaf78a76bc3e8c39db6d";
++  };
++
++  #checkInputs = [ hypothesis ];
++  buildInputs = with pythonPackages; [ attrs setuptools_scm ];
++  propagatedBuildInputs = with pythonPackages; [ requests
++                        simplejson
++                        click
++                        pythondaemon
++    ];
++
++  meta = with stdenv.lib; {
++    description = "Dotfile management utility written in python";
++    license = licenses.mit;
++    homepage = https://homely.readthedocs.io;
++    maintainers = [ maintainers.lokke ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 07075bdefcd6..63da3cca2eb3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22724,4 +22724,6 @@ with pkgs;
+   };
  
-     environment.etc."dovecot/modules".source = modulesDir;
+   tsung = callPackage ../applications/networking/tsung {};
++
++  homely = callPackage ../applications/misc/homely {};
+ }
