@@ -1,60 +1,31 @@
-From: "Drew Hess" <src@drewhess.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dovecot: dovenull user should have its own group.
-Date: Mon, 22 Oct 2018 19:22:44 +0000
-Message-ID: <48834.patch.fa388534e4a7@nixpkgs.nixlore.dev>
-In-Reply-To: <48834@nixpkgs.nixlore.dev>
-References: <48834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jackett: 0.10.304 -> 0.10.365
+Date: Mon, 22 Oct 2018 19:26:54 +0000
+Message-ID: <48821.c431948565@nixpkgs.nixlore.dev>
+In-Reply-To: <48821@nixpkgs.nixlore.dev>
+References: <48821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48834/commits/fa388534e4a74f4055643e5ed85c95ee4148eda4
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48821#issuecomment-431948565
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quoting from https://wiki.dovecot.org/UserIds#dovenulluser:
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48821&attempt_id=913a5531-5f90-4030-9bb3-2d0b619aa02c)
 
-"It should belong to its own private dovenull group where no one else
-belongs to..."
----
- nixos/modules/misc/ids.nix              | 2 +-
- nixos/modules/services/mail/dovecot.nix | 6 +++++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+Attempted: jackett
 
-diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-index 0b4ed6d3b628..5c30e512a1b3 100644
---- a/nixos/modules/misc/ids.nix
-+++ b/nixos/modules/misc/ids.nix
-@@ -385,7 +385,7 @@
-       virtuoso = 44;
-       #rtkit = 45; # unused
-       dovecot2 = 46;
--      #dovenull = 47; # unused
-+      dovenull2 = 47;
-       prayer = 49;
-       mpd = 50;
-       clamav = 51;
-diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-index e6091182b2ab..30ad7d82fb80 100644
---- a/nixos/modules/services/mail/dovecot.nix
-+++ b/nixos/modules/services/mail/dovecot.nix
-@@ -311,7 +311,7 @@ in
-       { name = "dovenull";
-         uid = config.ids.uids.dovenull2;
-         description = "Dovecot user for untrusted logins";
--        group = cfg.group;
-+        group = "dovenull";
-       }
-     ] ++ optional (cfg.user == "dovecot2")
-          { name = "dovecot2";
-@@ -332,6 +332,10 @@ in
-       }
-     ++ optional (cfg.createMailUser && cfg.mailGroup != null)
-       { name = cfg.mailGroup;
-+      }
-+    ++ singleton
-+      { name = "dovenull";
-+        gid = config.ids.gids.dovenull2;
-       };
- 
-     environment.etc."dovecot/modules".source = modulesDir;
+Partial log (click to expand)
+```
+no configure script, doing nothing
+building
+no Makefile, doing nothing
+installing
+post-installation fixup
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/lpqcy0wdkakhh3zmfslkm3dpj8nczxvs-jackett-0.10.365/bin
+patching script interpreter paths in /nix/store/lpqcy0wdkakhh3zmfslkm3dpj8nczxvs-jackett-0.10.365
+/nix/store/lpqcy0wdkakhh3zmfslkm3dpj8nczxvs-jackett-0.10.365/share/jackett-0.10.365/install_service_macos: interpreter directive changed from "/bin/bash" to "/nix/store/n9hba031gjky8hpjgx9fnlaxhidyzxbz-bash-4.4-p23/bin/bash"
+/nix/store/lpqcy0wdkakhh3zmfslkm3dpj8nczxvs-jackett-0.10.365
+```
