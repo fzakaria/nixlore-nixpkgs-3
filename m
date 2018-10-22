@@ -1,33 +1,32 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "Clemens Fruhwirth" <clemens@endorphin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gvfs: Fix-up paths to gio binary
-Date: Mon, 22 Oct 2018 13:36:38 +0000
-Message-ID: <48827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gvfs: Fix-up paths to gio binary
+Date: Mon, 22 Oct 2018 13:36:39 +0000
+Message-ID: <48827.patch.c00f5672d7ba@nixpkgs.nixlore.dev>
+In-Reply-To: <48827@nixpkgs.nixlore.dev>
+References: <48827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48827/commits/c00f5672d7ba81539a90de212da6907bd5f6a45a
 X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#48547
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gvfs/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48827
-base-commit: 140867131c12b3e93637d8f98040351fad955f2e
+diff --git a/pkgs/development/libraries/gvfs/default.nix b/pkgs/development/libraries/gvfs/default.nix
+index 86cbd01a6026..ce4fa8b064cb 100644
+--- a/pkgs/development/libraries/gvfs/default.nix
++++ b/pkgs/development/libraries/gvfs/default.nix
+@@ -82,6 +82,9 @@ stdenv.mkDerivation rec {
+   doInstallCheck = doCheck;
+ 
+   preFixup = ''
++    for f in $out/bin/*; do
++       substituteInPlace $f --replace 'exec $replacement' 'exec ${glib.dev}/bin/$replacement'
++    done
+     for f in $out/libexec/*; do
+       wrapProgram $f \
+         ${stdenv.lib.optionalString gnomeSupport "--prefix GIO_EXTRA_MODULES : \"${stdenv.lib.getLib gnome.dconf}/lib/gio/modules\""} \
