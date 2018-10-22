@@ -1,68 +1,47 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "Herman Fries" <baracoder@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] samba: remove defunct infiniband support
-Date: Mon, 22 Oct 2018 20:10:04 +0000
-Message-ID: <48837.patch.8d7870d6c536@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] nvidia_x11: 390.87 -> 410.66 for x86_64
+Date: Mon, 22 Oct 2018 20:10:05 +0000
+Message-ID: <48837.patch.52352ab959da@nixpkgs.nixlore.dev>
 In-Reply-To: <48837@nixpkgs.nixlore.dev>
 References: <48837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48837/commits/8d7870d6c536ac3e5024db5749d26cb3d2890eed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48837/commits/52352ab959daa05981b57257008d4739431b6968
 X-GitHub-Login: lokke-me
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even if infiniband support is enabled the option
-is ignored by the configure script and no depencies
-to libibverbs.so or librdmacm.so is contained in
-the output.
 ---
- pkgs/servers/samba/4.x.nix      | 5 +----
- pkgs/top-level/all-packages.nix | 3 +--
- 2 files changed, 2 insertions(+), 6 deletions(-)
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 385674c12a86..9b4c320ceb2c 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -3,10 +3,8 @@
- , docbook_xml_dtd_42, readline, talloc
- , popt, iniparser, libbsd, libarchive, libiconv, gettext
- , krb5Full, zlib, openldap, cups, pam, avahi, acl, libaio, fam, libceph, glusterfs
--, gnutls
--, ncurses, libunwind, libibverbs, librdmacm, systemd
-+, gnutls, ncurses, libunwind, systemd
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index 492b268610f1..02d77000559a 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, callPackage, fetchurl }:
++{ lib, callPackage, fetchurl, stdenv }:
  
--, enableInfiniband ? false
- , enableLDAP ? false
- , enablePrinting ? false
- , enableMDNS ? false
-@@ -47,7 +45,6 @@ stdenv.mkDerivation rec {
-       libbsd libarchive zlib fam libiconv gettext libunwind krb5Full
-     ]
-     ++ optionals stdenv.isLinux [ libaio systemd ]
--    ++ optionals (enableInfiniband && stdenv.isLinux) [ libibverbs librdmacm ]
-     ++ optional enableLDAP openldap
-     ++ optional (enablePrinting && stdenv.isLinux) cups
-     ++ optional enableMDNS avahi
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index acf4c885fee9..91da508966d4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13648,7 +13648,6 @@ with pkgs;
-   });
- 
-   samba4Full = lowPrio (samba4.override {
--    enableInfiniband = true;
-     enableLDAP = true;
-     enablePrinting = true;
-     enableMDNS = true;
-@@ -18595,7 +18594,7 @@ with pkgs;
-   rclone = callPackage ../applications/networking/sync/rclone { };
- 
-   rclone-browser = libsForQt5.callPackage ../applications/networking/sync/rclone/browser.nix { };
--  
+ let
+   generic = args: callPackage (import ./generic.nix args) { };
+@@ -16,7 +16,17 @@ let
+ in
+ rec {
+   # Policy: use the highest stable version as the default (on our master).
+-  stable = generic {
++  stable = if stdenv.hostPlatform.system == "x86_64-linux" then stable_410 else stable_390;
 +
-   rcs = callPackage ../applications/version-management/rcs { };
- 
-   rdesktop = callPackage ../applications/networking/remote/rdesktop { };
++  stable_410 = generic {
++    version = "410.66";
++    sha256_64bit = "05xjzvj0fgmkpz36dbd7hy2vzl6xxiflzx7kml3k7ad9gy2svdlg";
++    settingsSha256 = "1nsxz1byshgjs3c03lyx6ya36dp0f2vg2l0d9pkh1i6cpzkp53kz";
++    persistencedSha256 = "0m4wdpb8w4y323d8py105p9hizwmf2ai8frkl7h77sn3ski17zw6";
++  };
++
++  # Last one supporting x86
++  stable_390 = generic {
+     version = "390.87";
+     sha256_32bit = "0rlr1f4lnpb8c4qz4w5r8xw5gdy9bzz26qww45qyl1qav3wwaaaw";
+     sha256_64bit = "07k1kq8lkgbvjyr2dnbxcz6nppcwpq17wf925w8kfq78345hla9q";
