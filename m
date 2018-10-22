@@ -1,38 +1,60 @@
-From: "Herman Fries" <h.fries@nyris.io>
+From: "Drew Hess" <src@drewhess.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] nvidia_x11_beta: Set to nvidia_x11
-Date: Mon, 22 Oct 2018 20:10:11 +0000
-Message-ID: <48837.patch.67e9be799047@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] dovecot: dovenull user should have its own group.
+Date: Mon, 22 Oct 2018 20:10:12 +0000
+Message-ID: <48837.patch.fa388534e4a7@nixpkgs.nixlore.dev>
 In-Reply-To: <48837@nixpkgs.nixlore.dev>
 References: <48837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48837/commits/67e9be79904742fa16932d307c6f6a1a15ef257a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48837/commits/fa388534e4a74f4055643e5ed85c95ee4148eda4
 X-GitHub-Login: lokke-me
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is currently no beta active
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+Quoting from https://wiki.dovecot.org/UserIds#dovenulluser:
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 02d77000559a..44598588db9d 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -36,12 +36,8 @@ rec {
-     patches = lib.optional (kernel.meta.branch == "4.19") ./drm_mode_connector.patch;
-   };
+"It should belong to its own private dovenull group where no one else
+belongs to..."
+---
+ nixos/modules/misc/ids.nix              | 2 +-
+ nixos/modules/services/mail/dovecot.nix | 6 +++++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index 0b4ed6d3b628..5c30e512a1b3 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -385,7 +385,7 @@
+       virtuoso = 44;
+       #rtkit = 45; # unused
+       dovecot2 = 46;
+-      #dovenull = 47; # unused
++      dovenull2 = 47;
+       prayer = 49;
+       mpd = 50;
+       clamav = 51;
+diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+index e6091182b2ab..30ad7d82fb80 100644
+--- a/nixos/modules/services/mail/dovecot.nix
++++ b/nixos/modules/services/mail/dovecot.nix
+@@ -311,7 +311,7 @@ in
+       { name = "dovenull";
+         uid = config.ids.uids.dovenull2;
+         description = "Dovecot user for untrusted logins";
+-        group = cfg.group;
++        group = "dovenull";
+       }
+     ] ++ optional (cfg.user == "dovecot2")
+          { name = "dovecot2";
+@@ -332,6 +332,10 @@ in
+       }
+     ++ optional (cfg.createMailUser && cfg.mailGroup != null)
+       { name = cfg.mailGroup;
++      }
++    ++ singleton
++      { name = "dovenull";
++        gid = config.ids.gids.dovenull2;
+       };
  
--  beta = generic {
--    version = "410.57";
--    sha256_64bit = "08534rv3wcmzslbwq11kd3s7cxm72p48dia6540c0586xwgjwg2w";
--    settingsSha256 = "1phhhzlc8n3rqdhrn757mnlqmsp616d079a6h1qjpa6jba9z9915";
--    persistencedSha256 = "1z7c1ff0y486yp9i5w0siwh9dnprml22x2avarbjfgqwm4f652lw";
--  };
-+  # No active beta right now
-+  beta = stable;
- 
-   legacy_340 = generic {
-     version = "340.104";
+     environment.etc."dovecot/modules".source = modulesDir;
