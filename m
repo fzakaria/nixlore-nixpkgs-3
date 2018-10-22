@@ -1,36 +1,38 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "Herman Fries" <h.fries@nyris.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] jackett: 0.10.304 -> 0.10.365
-Date: Mon, 22 Oct 2018 20:10:10 +0000
-Message-ID: <48837.patch.896ae4974e68@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] nvidia_x11_beta: Set to nvidia_x11
+Date: Mon, 22 Oct 2018 20:10:11 +0000
+Message-ID: <48837.patch.67e9be799047@nixpkgs.nixlore.dev>
 In-Reply-To: <48837@nixpkgs.nixlore.dev>
 References: <48837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48837/commits/896ae4974e68f8b11b14b2a49888f2fba211b2d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48837/commits/67e9be79904742fa16932d307c6f6a1a15ef257a
 X-GitHub-Login: lokke-me
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+There is currently no beta active
 ---
- pkgs/servers/jackett/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
-index 4f9cfa46e714..100bc4709bf1 100644
---- a/pkgs/servers/jackett/default.nix
-+++ b/pkgs/servers/jackett/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "jackett-${version}";
--  version = "0.10.304";
-+  version = "0.10.365";
- 
-   src = fetchurl {
-     url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.Mono.tar.gz";
--    sha256 = "15v9xyvcdx9kbarilq7d7nm8ac8mljw641nrr3mnk8ij3gjdgb38";
-+    sha256 = "1wq4by10wxhcz72fappb7isw0850laf2yk5bgpx8nrjxigmv4ik0";
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index 02d77000559a..44598588db9d 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -36,12 +36,8 @@ rec {
+     patches = lib.optional (kernel.meta.branch == "4.19") ./drm_mode_connector.patch;
    };
  
-   buildInputs = [ makeWrapper ];
+-  beta = generic {
+-    version = "410.57";
+-    sha256_64bit = "08534rv3wcmzslbwq11kd3s7cxm72p48dia6540c0586xwgjwg2w";
+-    settingsSha256 = "1phhhzlc8n3rqdhrn757mnlqmsp616d079a6h1qjpa6jba9z9915";
+-    persistencedSha256 = "1z7c1ff0y486yp9i5w0siwh9dnprml22x2avarbjfgqwm4f652lw";
+-  };
++  # No active beta right now
++  beta = stable;
+ 
+   legacy_340 = generic {
+     version = "340.104";
