@@ -1,51 +1,47 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "Matthew Pickering" <matthewtpickering@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] openal: 1.19.0 -> 1.19.1
-Date: Mon, 22 Oct 2018 20:10:07 +0000
-Message-ID: <48837.patch.57430a1ae54e@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] cedille: Apply patch which unbreaks the options file
+Date: Mon, 22 Oct 2018 20:10:08 +0000
+Message-ID: <48837.patch.f7d4bc2c7147@nixpkgs.nixlore.dev>
 In-Reply-To: <48837@nixpkgs.nixlore.dev>
 References: <48837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48837/commits/57430a1ae54e318633da1eeaabbb2d47001c6a1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48837/commits/f7d4bc2c7147755d764c792af6f51bc2ffdb71dc
 X-GitHub-Login: lokke-me
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/kcat/openal-soft/blob/master/ChangeLog
-
-Also fetch from kcat's openal-soft official GitHub repository, since
-upstream's website http://kcat.strangesoft.net/openal.html is down.
+See https://github.com/cedille/cedille/issues/29
 ---
- pkgs/development/libraries/openal-soft/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/applications/science/logic/cedille/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/openal-soft/default.nix b/pkgs/development/libraries/openal-soft/default.nix
-index aad6911036ed..3835822673ce 100644
---- a/pkgs/development/libraries/openal-soft/default.nix
-+++ b/pkgs/development/libraries/openal-soft/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, cmake
-+{ stdenv, fetchFromGitHub, cmake
- , alsaSupport ? !stdenv.isDarwin, alsaLib ? null
- , pulseSupport ? !stdenv.isDarwin, libpulseaudio ? null
- , CoreServices, AudioUnit, AudioToolbox
-@@ -10,12 +10,14 @@ assert alsaSupport -> alsaLib != null;
- assert pulseSupport -> libpulseaudio != null;
- 
+diff --git a/pkgs/applications/science/logic/cedille/default.nix b/pkgs/applications/science/logic/cedille/default.nix
+index 5b99a47bb415..b3055688d236 100644
+--- a/pkgs/applications/science/logic/cedille/default.nix
++++ b/pkgs/applications/science/logic/cedille/default.nix
+@@ -1,5 +1,13 @@
+ { stdenv, lib, fetchFromGitHub, alex, happy, Agda, agdaIowaStdlib,
+-  buildPlatform, buildPackages, ghcWithPackages }:
++  buildPlatform, buildPackages, ghcWithPackages, fetchpatch }:
++let
++  options-patch =
++    fetchpatch {
++      url = https://github.com/cedille/cedille/commit/ee62b0fabde6c4f7299a3778868519255cc4a64f.patch;
++      name = "options.patch";
++      sha256 = "19xzn9sqpfnfqikqy1x9lb9mb6722kbgvrapl6cf8ckcw8cfj8cz";
++      };
++in
  stdenv.mkDerivation rec {
--  version = "1.19.0";
-+  version = "1.19.1";
-   name = "openal-soft-${version}";
- 
--  src = fetchurl {
--    url = "http://kcat.strangesoft.net/openal-releases/${name}.tar.bz2";
--    sha256 = "1mhf5bsb58s1xk6hvxl7ly7rd4rpl9z8h07xl1q94brywykg7bgi";
-+  src = fetchFromGitHub {
-+    owner = "kcat";
-+    repo = "openal-soft";
-+    rev = name;
-+    sha256 = "0b0g0q1c36nfb289xcaaj3cmyfpiswvvgky3qyalsf9n4dj7vnzi";
+   version = "1.0.0";
+   name = "cedille-${version}";
+@@ -11,6 +19,8 @@ stdenv.mkDerivation rec {
    };
+   buildInputs = [ alex happy Agda (ghcWithPackages (ps: [ps.ieee])) ];
  
-   nativeBuildInputs = [ cmake ];
++  patches = [options-patch];
++
+   LANG = "en_US.UTF-8";
+   LOCALE_ARCHIVE =
+     lib.optionalString (buildPlatform.libc == "glibc")
