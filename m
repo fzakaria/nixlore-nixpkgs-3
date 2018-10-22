@@ -1,34 +1,46 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "Philipp Hausmann" <phile314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [18.09] slimserver: Relax audio scan dependency (#47029)
-Date: Mon, 22 Oct 2018 17:53:42 +0000
-Message-ID: <48831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slimserver: Relax audio scan dependency (#47029)
+Date: Mon, 22 Oct 2018 17:53:43 +0000
+Message-ID: <48831.patch.e15b5baaef9e@nixpkgs.nixlore.dev>
+In-Reply-To: <48831@nixpkgs.nixlore.dev>
+References: <48831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48831/commits/e15b5baaef9e9557ec27e2680ac5152ac48f638b
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix broken slimserver service
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 09df5da98f6dfe09dba0541c3a40d5c8a570ff6a)
 ---
+ pkgs/servers/slimserver/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48831
-base-commit: a7325a613e66ad7ebf5fc55e9fcd8a9d1163eea0
+diff --git a/pkgs/servers/slimserver/default.nix b/pkgs/servers/slimserver/default.nix
+index 523292f6b0f4..cf0fddd6699b 100644
+--- a/pkgs/servers/slimserver/default.nix
++++ b/pkgs/servers/slimserver/default.nix
+@@ -10,11 +10,6 @@ buildPerlPackage rec {
+     sha256 = "0szp5zkmx2b5lncsijf97asjnl73fyijkbgbwkl1i7p8qnqrb4mp";
+   };
+ 
+-  patches = [ (fetchpatch {
+-    url = "https://github.com/Logitech/slimserver/pull/204.patch";
+-    sha256 = "0n1c8nsbvqkmwj5ivkcxh1wkqqm1lwymmfz9i47ih6ifj06hkpxk";
+-  } ) ];
+-
+   buildInputs = [
+     makeWrapper
+     perl
+@@ -72,6 +67,10 @@ buildPerlPackage rec {
+     rm -rf CPAN
+     rm -rf Bin
+     touch Makefile.PL
++
++    # relax audio scan version constraints
++    substituteInPlace lib/Audio/Scan.pm --replace "0.93" "1.01"
++    substituteInPlace modules.conf --replace "Audio::Scan 0.93 0.95" "Audio::Scan 0.93"
+     '';
+ 
+   preConfigurePhase = "";
