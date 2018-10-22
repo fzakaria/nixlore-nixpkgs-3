@@ -1,15 +1,19 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.txtorcon: 18.0.2 -> 18.3.0
-Date: Mon, 22 Oct 2018 05:50:49 +0000
-Message-ID: <47670.c431745491@nixpkgs.nixlore.dev>
-In-Reply-To: <47670@nixpkgs.nixlore.dev>
-References: <47670@nixpkgs.nixlore.dev>
+Subject: Re: Suspend to RAM gone in 18.09?
+Date: Mon, 22 Oct 2018 08:02:49 +0000
+Message-ID: <47760.c431766684@nixpkgs.nixlore.dev>
+In-Reply-To: <47760@nixpkgs.nixlore.dev>
+References: <47760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47670#issuecomment-431745491
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47760#issuecomment-431766684
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@c0bw3b Oh, that is weird. I tried again but I'm not getting nox-review failures. I checked out this branch and ran `nox-review wip --against HEAD~1`. No failures. Could it be because of different systems (I have x86_64 system) or did you rebase/merge the branch somehow?
+After a reboot and logging in to a new session of my existing user I saw a popup in the right lower corner of my screen with the message:
+```
+KDE Power Management System could not be initialized. The backend reported the following error: No valid Power Management backend plugins are available. A new installation might solve this problem.
+Please check your system configuration 
+```
