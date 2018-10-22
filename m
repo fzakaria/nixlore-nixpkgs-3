@@ -1,31 +1,57 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-cpp: disable zstd
-Date: Mon, 22 Oct 2018 21:06:27 +0000
-Message-ID: <48833.c431986372@nixpkgs.nixlore.dev>
-In-Reply-To: <48833@nixpkgs.nixlore.dev>
-References: <48833@nixpkgs.nixlore.dev>
+Subject: Consider using upstream dependencies for networkd,resolved,timesyncd, machines.target, remotes.target etc
+Date: Mon, 22 Oct 2018 21:07:02 +0000
+Message-ID: <48840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48833#issuecomment-431986372
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48840
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48833&attempt_id=20d1d9a3-a722-41b1-9f18-50db881dbfd5)
 
-Attempted: arrow-cpp
-
-Partial log (click to expand)
+Currently our systemd  modules only looks for upstream `units` and `wants` inside `$out/lib/systemd`
+but there's actually also a whole bunch of them in `$out/share/factory/etc/systemd`
 ```
-57: /private/tmp/nix-build-arrow-cpp-0.11.0.drv-0/apache-arrow-0.11.0/cpp/build/src/parquet/util
-56/56 Test #57: parquet-memory-test ................   Passed    0.14 sec
-
-100% tests passed, 0 tests failed out of 56
-
-Label Time Summary:
-parquet     =  14.83 sec*proc (18 tests)
-unittest    = 119.58 sec*proc (56 tests)
-
-Total Test time (real) = 120.25 sec
+share/factory/etc/systemd/
+share/factory/etc/systemd/coredump.conf
+share/factory/etc/systemd/journal-remote.conf
+share/factory/etc/systemd/journald.conf
+share/factory/etc/systemd/logind.conf
+share/factory/etc/systemd/network
+share/factory/etc/systemd/resolved.conf
+share/factory/etc/systemd/system
+share/factory/etc/systemd/system/dbus-org.freedesktop.network1.service
+share/factory/etc/systemd/system/dbus-org.freedesktop.resolve1.service
+share/factory/etc/systemd/system/getty.target.wants
+share/factory/etc/systemd/system/getty.target.wants/getty@tty1.service
+share/factory/etc/systemd/system/multi-user.target.wants
+share/factory/etc/systemd/system/multi-user.target.wants/machines.target
+share/factory/etc/systemd/system/multi-user.target.wants/remote-fs.target
+share/factory/etc/systemd/system/multi-user.target.wants/systemd-networkd.service
+share/factory/etc/systemd/system/multi-user.target.wants/systemd-resolved.service
+share/factory/etc/systemd/system/network-online.target.wants
+share/factory/etc/systemd/system/network-online.target.wants/systemd-networkd-wait-online.service
+share/factory/etc/systemd/system/sockets.target.wants
+share/factory/etc/systemd/system/sockets.target.wants/systemd-networkd.socket
+share/factory/etc/systemd/system/sysinit.target.wants
+share/factory/etc/systemd/system/sysinit.target.wants/systemd-timesyncd.service
+share/factory/etc/systemd/system.conf
+share/factory/etc/systemd/timesyncd.conf
+share/factory/etc/systemd/user
+share/factory/etc/systemd/user.conf
+share/factory/etc/systemd/xdg
+share/factory/etc/systemd/xdg/systemd
+share/factory/etc/systemd/xdg/systemd/user
 ```
+The original distinction is that the former correspond to units that upstream puts in `/usr/lib/systemd` (which is 'immutable') and can thus *not* be disabled by typing `systemctl disable <unit-name>` whilst the latter are put in `/etc/systemd` which is 'mutable' and _can_ be disabled by typing `systemctl disable <unit-name>`
+
+We don't really have this distinction as everything is immutable in NixOS. However, `networkd`, for example, is _not_ enabled by default and we would want to keep it that way for now.
+
+Currently, we manually set these dependencies  in the NixOS modules  for  `networkd, timesyncd` and friends. However, it's probably a bit less error prone if we just use the upstream versions.
+
+This would involve changing the `nixos/systemd` module to also look for `unit` and `wants` files inside this `$out/share/etc/factory` folder.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48840
