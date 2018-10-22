@@ -1,21 +1,36 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 18.2.2 -> 18.2.3
-Date: Mon, 22 Oct 2018 20:32:47 +0000
-Message-ID: <48733.c431973629@nixpkgs.nixlore.dev>
-In-Reply-To: <48733@nixpkgs.nixlore.dev>
-References: <48733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.cython: 0.28.5 -> 0.29
+Date: Mon, 22 Oct 2018 20:35:56 +0000
+Message-ID: <48838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48733#issuecomment-431973629
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48838
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Yeah, agreed.  Even an 8-bit collision on successive releases is unlikely, but it's just likely enough that I don't want anyone to ever have to find that problem the hard way. :)
+###### Motivation for this change
 
-@dtzWill 
+A new cython release is out and it breaks sage. So I'm including a sage patch into the upgrade commit.
 
-I pushed a fixup in case you want to squash it into your PR: https://github.com/corngood/nixpkgs/commit/fda9b5fdb42d961c468683aa2e0842a0c59be438
+@FRidh
 
-The patch applies cleanly, so I don't expect any problems.  I'm just building it locally now.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48838
+base-commit: c1272a966cd1d96505619bd71130d5a4eb3703ad
