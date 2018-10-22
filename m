@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marble: Fix include install to dev output
-Date: Mon, 22 Oct 2018 14:04:38 +0000
-Message-ID: <48764.c431845209@nixpkgs.nixlore.dev>
-In-Reply-To: <48764@nixpkgs.nixlore.dev>
-References: <48764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openal: 1.19.0 -> 1.19.1
+Date: Mon, 22 Oct 2018 14:04:47 +0000
+Message-ID: <48808.c431845236@nixpkgs.nixlore.dev>
+In-Reply-To: <48808@nixpkgs.nixlore.dev>
+References: <48808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48764#issuecomment-431845209
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48808#issuecomment-431845236
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@GrahamcOfBorg eval
