@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-cpp: disable zstd
-Date: Mon, 22 Oct 2018 21:04:31 +0000
-Message-ID: <48833.c431985624@nixpkgs.nixlore.dev>
-In-Reply-To: <48833@nixpkgs.nixlore.dev>
-References: <48833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] pythonPackages.numpy-mkl: refactor adding mkl support
+Date: Mon, 22 Oct 2018 21:05:07 +0000
+Message-ID: <48676.c431985874@nixpkgs.nixlore.dev>
+In-Reply-To: <48676@nixpkgs.nixlore.dev>
+References: <48676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48833#issuecomment-431985624
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48676#issuecomment-431985874
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48833&attempt_id=68e06ed5-3846-4ad1-b891-44958319c7aa)
+@bhipple this is a goal of mine as well. I am happy to help in any way to help theses goals.
 
-Attempted: arrow-cpp
+You may be interested that I have [a PR that will add binderhub](https://github.com/jupyter/repo2docker/pull/407) support for `nix`. This will mean that any nix repository can be turned into an interactive notebook only requiring a web browser.
 
-Partial log (click to expand)
-```
-copying path '/nix/store/1ng4k8k9wf742798k3rlwg9wcaiwbzbg-thrift-0.11.0.tar.gz' from 'https://cache.nixos.org'...
-/nix/store/29n15888jcw0siy31krv5cqm7s477c7g-stdenv-darwin/setup: fork: retry: Resource temporarily unavailable
-/nix/store/29n15888jcw0siy31krv5cqm7s477c7g-stdenv-darwin/setup: fork: retry: Resource temporarily unavailable
-copying path '/nix/store/pqhhjzi5hj2a7g43vaz8i73l6x5dnkqv-snappy-1.1.7-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/izffg5d0g0fmfj786f47fbjyrhac1s23-zope.event-4.0.3.tar.gz' from 'https://cache.nixos.org'...
-copying path '/nix/store/6cil9vpj5d08dndz7yhl8gfw7gpy94ah-zope.interface-4.5.0.tar.gz' from 'https://cache.nixos.org'...
-building '/nix/store/pv31mddhhcjvvxn7wq8a8sv7mzj4s2wf-double-conversion-3.1.1.drv'...
-/nix/store/8qai18dv0nqyw6s61g9p91n8684rnlg8-stdenv-darwin/setup: fork: retry: Resource temporarily unavailable
-error (ignored): unable to fork: Resource temporarily unavailable
-error: unable to fork: Resource temporarily unavailable
-```
+Goals for me include: 
+  - adding `mkl` support to necessary packages (scipy and scikit-learn)
+  - cleaning up the python ecosystem in `nix`
+  - add support for jupyterlab extensions lots of javascript...
+  - adding ways to benchmark different package configurations (e.g. openblas vs mkl)
