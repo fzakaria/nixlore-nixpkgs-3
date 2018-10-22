@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zstd: 1.3.6 -> 1.3.7
-Date: Mon, 22 Oct 2018 23:05:08 +0000
-Message-ID: <48846.merged.1540249508@nixpkgs.nixlore.dev>
-In-Reply-To: <48846@nixpkgs.nixlore.dev>
-References: <48846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openal: 1.19.0 -> 1.19.1
+Date: Mon, 22 Oct 2018 23:09:40 +0000
+Message-ID: <48808.c432023157@nixpkgs.nixlore.dev>
+In-Reply-To: <48808@nixpkgs.nixlore.dev>
+References: <48808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48846
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48808#issuecomment-432023157
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66760c7c5c08c9d632e5a786a88626c97299a6a4.
+@GrahamcOfBorg build love
