@@ -1,54 +1,36 @@
-From: "David Guibert" <david.guibert@gmail.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] networkd: define linkConfig.Unmanaged for unmanaged interfaces
-Date: Mon, 22 Oct 2018 08:42:23 +0000
-Message-ID: <48811.patch.66705c62cd8e@nixpkgs.nixlore.dev>
-In-Reply-To: <48811@nixpkgs.nixlore.dev>
-References: <48811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cedille bug fixes
+Date: Mon, 22 Oct 2018 08:46:17 +0000
+Message-ID: <48812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48811/commits/66705c62cd8e8f25c985fb253f54d78a37599681
-X-GitHub-Login: dguibert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48812
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Provides a solution for #18962.
----
- .../tasks/network-interfaces-systemd.nix      | 24 +++++++++++--------
- 1 file changed, 14 insertions(+), 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
-index 88a30519ffb4..c28c2467374f 100644
---- a/nixos/modules/tasks/network-interfaces-systemd.nix
-+++ b/nixos/modules/tasks/network-interfaces-systemd.nix
-@@ -72,16 +72,20 @@ in
-           };
-       in mkMerge [ {
-         enable = true;
--        networks."99-main" = (genericNetwork mkDefault) // {
--          # We keep the "broken" behaviour of applying this to all interfaces.
--          # In general we want to get rid of this workaround but there hasn't
--          # been any work on that.
--          # See the following issues for details:
--          # - https://github.com/NixOS/nixpkgs/issues/18962
--          # - https://github.com/NixOS/nixpkgs/issues/61629
--          matchConfig = mkDefault { Name = "*"; };
--        } // optionalAttrs (cfg.networkdUnmanagedInterfaces != "") {
--          name = "!${cfg.networkdUnmanagedInterfaces}";
-+        networks = {
-+         "90-unmanaged" = optionalAttrs (cfg.networkdUnmanagedInterfaces != "") {
-+            matchConfig.Name = "${cfg.networkdUnmanagedInterfaces}";
-+            linkConfig.Unmanaged = true;
-+          };
-+          "99-main" = (genericNetwork mkDefault) // {
-+            # We keep the "broken" behaviour of applying this to all interfaces.
-+            # In general we want to get rid of this workaround by setting the interface in
-+            # networkdUnmanagedInterfaces attribute.
-+            # See the following issues for details:
-+            # - https://github.com/NixOS/nixpkgs/issues/18962
-+            # - https://github.com/NixOS/nixpkgs/issues/61629
-+            matchConfig = mkDefault { Name = "*"; };
-+          };
-         };
-       }
-       (mkMerge (forEach interfaces (i: {
+Without these two patches then it isn't possible to use any libraries with cedille.
+
+cc @Infinisil
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48812
+base-commit: 5cd6c650545dbfe1d040bfbd00ad7ecc2f4f4763
