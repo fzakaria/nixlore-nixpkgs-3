@@ -1,46 +1,46 @@
-From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@sourcediver.org>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] gem-config: set libmagic for magic
-Date: Mon, 22 Oct 2018 20:10:53 +0000
-Message-ID: <48837.patch.5b1e005bb679@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] gem-config: capybara-webkit: qt48 -> qt59
+Date: Mon, 22 Oct 2018 20:10:54 +0000
+Message-ID: <48837.patch.c0ad5bc83920@nixpkgs.nixlore.dev>
 In-Reply-To: <48837@nixpkgs.nixlore.dev>
 References: <48837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48837/commits/5b1e005bb67921c1bb37068d8ea99e8c8ec05df9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48837/commits/c0ad5bc83920e987a5f1c8d8708cfd876702799f
 X-GitHub-Login: lokke-me
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> WARNING: The next major version of capybara-webkit will require at
+> least version 5.0 of Qt. You're using version 4.8.7.
+
+I went to 5.9 instead of 5.11 because 5.11 doesn't currently build on
+Darwin, whereas 5.9 can build on both Darwin and Linux, and is still
+well within the >=5.0 requirement.
 ---
- pkgs/development/ruby-modules/gem-config/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/development/ruby-modules/gem-config/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index 8640d43775dc..01644080b40c 100644
+index 01644080b40c..b5aa0933c2e8 100644
 --- a/pkgs/development/ruby-modules/gem-config/default.nix
 +++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -22,7 +22,7 @@
+@@ -21,7 +21,7 @@
+ , libiconv, postgresql, v8_3_16_14, clang, sqlite, zlib, imagemagick
  , pkgconfig , ncurses, xapian_1_2_22, gpgme, utillinux, fetchpatch, tzdata, icu, libffi
  , cmake, libssh2, openssl, mysql, darwin, git, perl, pcre, gecode_3, curl
- , msgpack, qt48, libsodium, snappy, libossp_uuid, lxc, libpcap, xorg, gtk2, buildRubyGem
--, cairo, re2, rake, gobjectIntrospection, gdk_pixbuf, zeromq, graphicsmagick, libcxx
-+, cairo, re2, rake, gobjectIntrospection, gdk_pixbuf, zeromq, graphicsmagick, libcxx, file
+-, msgpack, qt48, libsodium, snappy, libossp_uuid, lxc, libpcap, xorg, gtk2, buildRubyGem
++, msgpack, qt59, libsodium, snappy, libossp_uuid, lxc, libpcap, xorg, gtk2, buildRubyGem
+ , cairo, re2, rake, gobjectIntrospection, gdk_pixbuf, zeromq, graphicsmagick, libcxx, file
  }@args:
  
- let
-@@ -218,6 +218,14 @@ in
-     ];
+@@ -69,7 +69,7 @@ in
    };
  
-+  magic = attrs: {
-+    buildInputs = [ file ];
-+    postInstall = ''
-+      installPath=$(cat $out/nix-support/gem-meta/install-path)
-+      sed -e 's@ENV\["MAGIC_LIB"\] ||@ENV\["MAGIC_LIB"\] || "${file}/lib/libmagic.so" ||@' -i $installPath/lib/magic/api.rb
-+    '';
-+  };
-+
-   msgpack = attrs: {
-     buildInputs = [ msgpack ];
+   capybara-webkit = attrs: {
+-    buildInputs = [ qt48 ] ++ stdenv.lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Cocoa ];
++    buildInputs = [ qt59.qtbase qt59.qtwebkit ] ++ stdenv.lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Cocoa ];
+     NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
    };
+ 
