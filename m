@@ -1,17 +1,15 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "mgttlinger" <mgttlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Uninformative error "operation is only supported by LocalStore" after 17.09->18.09 upgrade
-Date: Mon, 22 Oct 2018 01:05:02 +0000
-Message-ID: <48470.c431720195@nixpkgs.nixlore.dev>
-In-Reply-To: <48470@nixpkgs.nixlore.dev>
-References: <48470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] tikzit: init at 2.0
+Date: Mon, 22 Oct 2018 05:30:15 +0000
+Message-ID: <48479.c431743584@nixpkgs.nixlore.dev>
+In-Reply-To: <48479@nixpkgs.nixlore.dev>
+References: <48479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48470#issuecomment-431720195
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48479#issuecomment-431743584
+X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case it helps, here's what's at line 177 of /nix/store/jq2zax1hqmv6swj6kk6cnaq9rx8az1s7-nixos-unstable-19.03pre155123.32bcd72bf28/nixos-unstable/pkgs/stdenv/generic/make-derivation.nix (referenced by the error message):
-
-    name = assert validity.handled && (separateDebugInfo -> stdenv.hostPlatform.isLinux); name + lib.optionalString
+@iblech That's great, now the build looks really clean. Should we remove the "do not merge" from the title?
