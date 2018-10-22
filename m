@@ -1,46 +1,74 @@
-From: "Philipp Hausmann" <phile314@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slimserver: Relax audio scan dependency (#47029)
-Date: Mon, 22 Oct 2018 17:53:43 +0000
-Message-ID: <48831.patch.e15b5baaef9e@nixpkgs.nixlore.dev>
-In-Reply-To: <48831@nixpkgs.nixlore.dev>
-References: <48831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 18.2.2 -> 18.2.3
+Date: Mon, 22 Oct 2018 17:58:27 +0000
+Message-ID: <48733.c431916086@nixpkgs.nixlore.dev>
+In-Reply-To: <48733@nixpkgs.nixlore.dev>
+References: <48733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48831/commits/e15b5baaef9e9557ec27e2680ac5152ac48f638b
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48733#issuecomment-431916086
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 09df5da98f6dfe09dba0541c3a40d5c8a570ff6a)
----
- pkgs/servers/slimserver/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+On Mon, 22 Oct 2018 08:05:08 -0700, David McFarland <notifications@github.com> wrote:
+> https://gitlab.freedesktop.org/mesa/mesa/commit/83ea8dd99bb16e5d9bb880e64cd2047abc536b70#6ab322842dcea8eb54ec156adebb56a70bf10ace_115_125
+>
+> Am I crazy, or will this just take the first byte of the sha1?  That seems like a terrible idea.  I don't even really like the idea of taking the first uint32_t, but it seems like that was the intention.
+>
 
-diff --git a/pkgs/servers/slimserver/default.nix b/pkgs/servers/slimserver/default.nix
-index 523292f6b0f4..cf0fddd6699b 100644
---- a/pkgs/servers/slimserver/default.nix
-+++ b/pkgs/servers/slimserver/default.nix
-@@ -10,11 +10,6 @@ buildPerlPackage rec {
-     sha256 = "0szp5zkmx2b5lncsijf97asjnl73fyijkbgbwkl1i7p8qnqrb4mp";
-   };
- 
--  patches = [ (fetchpatch {
--    url = "https://github.com/Logitech/slimserver/pull/204.patch";
--    sha256 = "0n1c8nsbvqkmwj5ivkcxh1wkqqm1lwymmfz9i47ih6ifj06hkpxk";
--  } ) ];
--
-   buildInputs = [
-     makeWrapper
-     perl
-@@ -72,6 +67,10 @@ buildPerlPackage rec {
-     rm -rf CPAN
-     rm -rf Bin
-     touch Makefile.PL
-+
-+    # relax audio scan version constraints
-+    substituteInPlace lib/Audio/Scan.pm --replace "0.93" "1.01"
-+    substituteInPlace modules.conf --replace "Audio::Scan 0.93 0.95" "Audio::Scan 0.93"
-     '';
- 
-   preConfigurePhase = "";
+Wow, good catch!
+
+Looks like that was unintentional, agreed.
+
+Even so, as you point out uint32_t is still worrisome...
+
+This seems to be a pattern, I wonder what the explanation is?
+The pattern I'm referring to is one I've seen elsewhere
+(such as in some places of LLVM, although it's since been
+changed although IIRC it was for some other reasons)
+where a cache key is derived from a (to me, shockingly) small
+portion of a much larger hash that's careful to be derived
+from all the relevant input parameters.
+
+It's like if we decided to delete all but the first 2 characters
+of store paths and deduplicate according to what matched :(.
+
+But honestly I've seen this in code from folks who I respect quite a bit
+so I'm rather curious what the reasoning might be.
+
+Anyone know? :)
+
+For fun, some brainstorming guesses:
+
+* "If correct behavior depended on lack of collisions, using more bits
+from the hash will only serve to avoid the bug in testing but
+your customers will find it eventually-- so might as well 'force the
+issue' by using a small prefix so testing encounters this if it matters"
+* concerns about performance of copying larger key around ?
+  * Not sure this makes sense considering you're still computing the
+    full width hash anyway... but maybe there's situations this makes
+    sense.
+* Similarly: challenges abstracting over hash technique used
+  or length of hash, use size known to surely be smaller than
+  anything used on all archs now or in the future (32bits for example).
+* "32bits is good enough for everyone"
+* Maybe it's the default approach in domains they work in,
+so it was what they reached for when implementing this.
+
+Regardless glad I made sure to get some review attention on this before
+proceeding!
+
+--------
+
+Unrelated to the hashing issue, but just wanted to report that as my
+"daily driver" this version works great (xps 9560)-- which says nothing
+about validity of hash concerns but at least confirms otherwise it's
+functional in at least one deployment :).
+
+>
+> --
+> You are receiving this because you authored the thread.
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/48733#issuecomment-431862089Non-text part: text/html
