@@ -1,42 +1,31 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.XMLFeedPP: init at 0.95
-Date: Mon, 22 Oct 2018 09:55:33 +0000
-Message-ID: <48816.patch.f2fce7f22674@nixpkgs.nixlore.dev>
-In-Reply-To: <48816@nixpkgs.nixlore.dev>
-References: <48816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: 7.7p1 -> 7.9p1
+Date: Mon, 22 Oct 2018 09:55:38 +0000
+Message-ID: <48784.c431790741@nixpkgs.nixlore.dev>
+In-Reply-To: <48784@nixpkgs.nixlore.dev>
+References: <48784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48816/commits/f2fce7f22674b424a3df9c14e8d26f8bf9214f1e
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48784#issuecomment-431790741
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48784&attempt_id=6c781644-77e5-4846-9ac3-7f592d36e66b)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index e1f90d574a35..c68e15aeb961 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -17586,6 +17586,19 @@ let
-     propagatedBuildInputs = [ XMLRegExp libxml_perl ];
-   };
- 
-+  XMLFeedPP = buildPerlPackage rec {
-+    name = "XML-FeedPP-0.95";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/M/MA/MARKOV/${name}.tar.gz";
-+      sha256 = "1x5806xwmbqxr1dkdhalb6d7n31s3ya776klkai7c2x6y6drbhwh";
-+    };
-+    propagatedBuildInputs = [ XMLTreePP ];
-+    meta = {
-+      description = "Parse/write/merge/edit RSS/RDF/Atom syndication feeds";
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   XMLFilterBufferText = buildPerlPackage {
-     name = "XML-Filter-BufferText-1.01";
-     src = fetchurl {
+Attempted: openssh_hpn, openssh_gssapi
+
+Partial log (click to expand)
+```
+shrinking /nix/store/pmligmf1sj3gadagh7m2srj80irxhdac-openssh-7.9p1/bin/sftp
+shrinking /nix/store/pmligmf1sj3gadagh7m2srj80irxhdac-openssh-7.9p1/bin/ssh-keygen
+gzipping man pages under /nix/store/pmligmf1sj3gadagh7m2srj80irxhdac-openssh-7.9p1/share/man/
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/pmligmf1sj3gadagh7m2srj80irxhdac-openssh-7.9p1/libexec  /nix/store/pmligmf1sj3gadagh7m2srj80irxhdac-openssh-7.9p1/bin
+patching script interpreter paths in /nix/store/pmligmf1sj3gadagh7m2srj80irxhdac-openssh-7.9p1
+/nix/store/pmligmf1sj3gadagh7m2srj80irxhdac-openssh-7.9p1/bin/ssh-copy-id: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/pmligmf1sj3gadagh7m2srj80irxhdac-openssh-7.9p1...
+/nix/store/0573949flahx2r2p60r8r58k721gdp01-openssh-7.8p1
+/nix/store/pmligmf1sj3gadagh7m2srj80irxhdac-openssh-7.9p1
+```
