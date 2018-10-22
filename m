@@ -1,23 +1,31 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] pythonPackages.numpy-mkl: refactor adding mkl support
-Date: Mon, 22 Oct 2018 21:05:07 +0000
-Message-ID: <48676.c431985874@nixpkgs.nixlore.dev>
-In-Reply-To: <48676@nixpkgs.nixlore.dev>
-References: <48676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrow-cpp: disable zstd
+Date: Mon, 22 Oct 2018 21:05:36 +0000
+Message-ID: <48833.c431986073@nixpkgs.nixlore.dev>
+In-Reply-To: <48833@nixpkgs.nixlore.dev>
+References: <48833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48676#issuecomment-431985874
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48833#issuecomment-431986073
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bhipple this is a goal of mine as well. I am happy to help in any way to help theses goals.
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48833&attempt_id=93716f15-4b8e-47dd-a8a5-7b5f3c0d10f4)
 
-You may be interested that I have [a PR that will add binderhub](https://github.com/jupyter/repo2docker/pull/407) support for `nix`. This will mean that any nix repository can be turned into an interactive notebook only requiring a web browser.
+Attempted: arrow-cpp
 
-Goals for me include: 
-  - adding `mkl` support to necessary packages (scipy and scikit-learn)
-  - cleaning up the python ecosystem in `nix`
-  - add support for jupyterlab extensions lots of javascript...
-  - adding ways to benchmark different package configurations (e.g. openblas vs mkl)
+Partial log (click to expand)
+```
+  See also
+
+    /build/apache-arrow-0.11.0/cpp/build/zstd_ep-prefix/src/zstd_ep-stamp/zstd_ep-download-*.log
+
+
+make[2]: *** [CMakeFiles/zstd_ep.dir/build.make:90: zstd_ep-prefix/src/zstd_ep-stamp/zstd_ep-download] Error 1
+make[1]: *** [CMakeFiles/Makefile2:449: CMakeFiles/zstd_ep.dir/all] Error 2
+make: *** [Makefile:141: all] Error 2
+builder for '/nix/store/95f4466vbpxr4gv0p0pc8kkzxkj6qd2m-arrow-cpp-0.11.0.drv' failed with exit code 2
+error: build of '/nix/store/95f4466vbpxr4gv0p0pc8kkzxkj6qd2m-arrow-cpp-0.11.0.drv' failed
+```
