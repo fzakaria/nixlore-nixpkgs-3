@@ -1,30 +1,36 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.sievelib: fix indent
-Date: Mon, 22 Oct 2018 09:55:55 +0000
-Message-ID: <48817.patch.a79b864b38e4@nixpkgs.nixlore.dev>
-In-Reply-To: <48817@nixpkgs.nixlore.dev>
-References: <48817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] lxd: 3.0.0 -> 3.0.2
+Date: Mon, 22 Oct 2018 10:15:33 +0000
+Message-ID: <48818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48817/commits/a79b864b38e46cef88f6f7514ef079fd9107144d
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48818
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sievelib/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/sievelib/default.nix b/pkgs/development/python-modules/sievelib/default.nix
-index 1741c83996f8..d579f3ef7445 100644
---- a/pkgs/development/python-modules/sievelib/default.nix
-+++ b/pkgs/development/python-modules/sievelib/default.nix
-@@ -36,6 +36,6 @@ buildPythonPackage rec {
-        * Date and Index (RFC 5260)
-        * Vacation (RFC 5230)
-        * Imap4flags (RFC 5232)
--'';
-+    '';
-   };
- }
+LXD versions 3.0.1 and 3.0.2 offer several bugfixes. The last version introduced a dependency with a distributed sqlite3 implementation, so this is also packaged.
+
+I have tested the new version with the respective service on nixos-unstable. As soon as this gets merged, I will create a backport for 18.09.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48818
+base-commit: 119d539d7242394184ee2b9823571d8f67c55eef
