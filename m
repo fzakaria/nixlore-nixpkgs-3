@@ -1,26 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 18.2.2 -> 18.2.3
-Date: Mon, 22 Oct 2018 19:37:09 +0000
-Message-ID: <48733.c431952314@nixpkgs.nixlore.dev>
-In-Reply-To: <48733@nixpkgs.nixlore.dev>
-References: <48733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add pythonPackage.wrf-python
+Date: Mon, 22 Oct 2018 19:37:11 +0000
+Message-ID: <48835.rc227109239@nixpkgs.nixlore.dev>
+In-Reply-To: <48835.patch.6dda7841bb94@nixpkgs.nixlore.dev>
+References: <48835@nixpkgs.nixlore.dev> <48835.patch.6dda7841bb94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48733#issuecomment-431952314
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48835#discussion_r227109239
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, 22 Oct 2018 19:21:18 +0000 (UTC), David McFarland <notifications@github.com> wrote:
-> @dtzWill I can take a look tonight.  It shouldn't be difficult, because it was just adding an extra string to the key.  Just let me know if you get to it before me.
+> diff --git a/pkgs/development/python-modules/wrf-python/default.nix b/pkgs/development/python-modules/wrf-python/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +  doCheck = false;
+> +
+> +  meta = {
+> +    description = "WRF postprocessing library for Python";
+> +    homepage = http://wrf-python.rtfd.org;
+> +    license = lib.licenses.asl20;
+> +    platforms = lib.platforms.all;
 
-Good to hear, and nope it's all yours (sorry and thank you!).
-
-Of course please let me/us know if it's more difficult than anticipated :).
-
->
-> --
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/48733#issuecomment-431945744Non-text part: text/html
+No need for `platforms = platforms.all` this is controlled by `buildPythonPackage`
