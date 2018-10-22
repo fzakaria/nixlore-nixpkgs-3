@@ -1,67 +1,31 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weechat: add perl.withPackages
-Date: Mon, 22 Oct 2018 09:51:32 +0000
-Message-ID: <48815.patch.6e5573821595@nixpkgs.nixlore.dev>
-In-Reply-To: <48815@nixpkgs.nixlore.dev>
-References: <48815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: 7.7p1 -> 7.9p1
+Date: Mon, 22 Oct 2018 09:53:51 +0000
+Message-ID: <48784.c431790368@nixpkgs.nixlore.dev>
+In-Reply-To: <48784@nixpkgs.nixlore.dev>
+References: <48784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48815/commits/6e5573821595480a6d4800efa205c3587f4e08d8
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48784#issuecomment-431790368
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows for adding Perl libraries in the same way as for Python. Doesn't
-really need to be a function, since there's only one perlPackages in
-nixpkgs, but I went for consistency with the python plugin.
----
- doc/package-notes.xml                                | 8 ++++----
- pkgs/applications/networking/irc/weechat/default.nix | 8 +++++++-
- 2 files changed, 11 insertions(+), 5 deletions(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48784&attempt_id=c291c86d-f884-40b9-8e30-5c247d650b4b)
 
-diff --git a/doc/package-notes.xml b/doc/package-notes.xml
-index dad28d3ec8b2..49f94f3bd5d2 100644
---- a/doc/package-notes.xml
-+++ b/doc/package-notes.xml
-@@ -681,10 +681,10 @@ overrides = self: super: rec {
-   </para>
- 
-   <para>
--   The python plugin allows the addition of extra libraries. For instance, the
--   <literal>inotify.py</literal> script in weechat-scripts requires D-Bus or
--   libnotify, and the <literal>fish.py</literal> script requires pycrypto. To
--   use these scripts, use the <literal>python</literal> plugin's
-+   The python and perl plugins allows the addition of extra libraries. For
-+   instance, the <literal>inotify.py</literal> script in weechat-scripts
-+   requires D-Bus or libnotify, and the <literal>fish.py</literal> script
-+   requires pycrypto. To use these scripts, use the plugin's
-    <literal>withPackages</literal> attribute:
- <programlisting>weechat.override { configure = {availablePlugins, ...}: {
-     plugins = with availablePlugins; [
-diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-index bf5d06423142..513407a0b710 100644
---- a/pkgs/applications/networking/irc/weechat/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/default.nix
-@@ -6,7 +6,7 @@
- , asciidoctor # manpages
- , guileSupport ? true, guile
- , luaSupport ? true, lua5
--, perlSupport ? true, perl
-+, perlSupport ? true, perl, perlPackages
- , pythonSupport ? true, pythonPackages
- , rubySupport ? true, ruby
- , tclSupport ? true, tcl
-@@ -108,6 +108,12 @@ in if configure == null then weechat else
-           extraEnv = ''
-             export PATH="${perlInterpreter}/bin:$PATH"
-           '';
-+          withPackages = pkgsFun: (perl // {
-+            extraEnv = ''
-+              ${perl.extraEnv}
-+              export PERL5LIB=${lib.makeFullPerlPath (pkgsFun perlPackages)}
-+            '';
-+          });
-         };
-         tcl = simplePlugin "tcl";
-         ruby = simplePlugin "ruby";
+Attempted: openssh_hpn, openssh_gssapi
+
+Partial log (click to expand)
+```
+/nix/store/ic9jk332yd71lwvgdwsi8jh4jjmw5j63-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: retry: Resource temporarily unavailable
+/nix/store/ic9jk332yd71lwvgdwsi8jh4jjmw5j63-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: retry: Resource temporarily unavailable
+/nix/store/ic9jk332yd71lwvgdwsi8jh4jjmw5j63-cctools-binutils-darwin-wrapper/nix-support/setup-hook: fork: Resource temporarily unavailable
+builder for '/nix/store/0782dybi3wk39b41j447mpc2cdfxh9ni-curl-7.61.1.drv' failed with exit code 254
+cannot build derivation '/nix/store/mbr1lzg0m0vfrvmmg4bcaml5gzgqgixi-hpn-KitchenSink-7_8_P1.tar.gz.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/5yhqvcs98jw8v1gi18w1wankybcvisn4-openssh-7.9p1.tar.gz.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/jni36d02bp2hk2g0jniwqkchz2kfrj0d-openssh-gssapi.patch.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/iw8w1115x8szm8cvp2qsm7w3jbs6986b-openssh-7.8p1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/x41rlcvgh4j9gxkg5c50am4m5a4znsxh-openssh-7.9p1.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/iw8w1115x8szm8cvp2qsm7w3jbs6986b-openssh-7.8p1.drv', '/nix/store/x41rlcvgh4j9gxkg5c50am4m5a4znsxh-openssh-7.9p1.drv' failed
+```
