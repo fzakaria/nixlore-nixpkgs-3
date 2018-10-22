@@ -1,34 +1,39 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libuv: 1.23.1 -> 1.23.2
-Date: Mon, 22 Oct 2018 10:30:56 +0000
-Message-ID: <48820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libuv: 1.23.1 -> 1.23.2
+Date: Mon, 22 Oct 2018 10:30:57 +0000
+Message-ID: <48820.patch.2f425dd72d5f@nixpkgs.nixlore.dev>
+In-Reply-To: <48820@nixpkgs.nixlore.dev>
+References: <48820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48820/commits/2f425dd72d5f77719f08e627e055fa4b61123195
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I was having trouble updating LXD and I thought maybe this had to do with it; it didn't. Nevertheless, I ended using this bugfix release on my systems and seems to be working.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libuv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48820
-base-commit: c1272a966cd1d96505619bd71130d5a4eb3703ad
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index e608ea300d1a..f2532cb63de9 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, lib, fetchpatch, fetchFromGitHub, autoconf, automake, libtool, pkgconfig }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.23.1";
++  version = "1.23.2";
+   name = "libuv-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "libuv";
+     repo = "libuv";
+     rev = "v${version}";
+-    sha256 = "14h8dcyx81sbckbgmqhagncyz8s6z6qzpx0fy8p79whq5hb3f4jg";
++    sha256 = "1xfggj0mbbshj7zyccnfw7wyk42qfg4ng3l4aslw014mg8gaskv7";
+   };
+ 
+   patches = [
