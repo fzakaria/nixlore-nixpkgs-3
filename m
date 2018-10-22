@@ -1,15 +1,15 @@
-From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
+From: "kierdavis" <kierdavis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Credstash not runnable as an application
-Date: Mon, 22 Oct 2018 12:21:06 +0000
-Message-ID: <47751.c431818758@nixpkgs.nixlore.dev>
-In-Reply-To: <47751@nixpkgs.nixlore.dev>
-References: <47751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ckb-next: from 0.2.9 0 -> 0.3.1
+Date: Mon, 22 Oct 2018 12:37:32 +0000
+Message-ID: <47597.c431822901@nixpkgs.nixlore.dev>
+In-Reply-To: <47597@nixpkgs.nixlore.dev>
+References: <47597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47751#issuecomment-431818758
-X-GitHub-Login: ivanbrennan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47597#issuecomment-431822901
+X-GitHub-Login: kierdavis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does that involve changing the credstash derivation or the way I'm using it? I'm not all that familiar with managing Python packages.
+Please note that #40043 already exists (although it was outdated at the time this PR was created). Are the udev rule changes required for the package upgrade, or are they a separate change?
