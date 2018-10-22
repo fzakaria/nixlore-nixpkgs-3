@@ -1,37 +1,31 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/ddclient: make RuntimeDirectory and configFile private
-Date: Mon, 22 Oct 2018 22:02:04 +0000
-Message-ID: <48844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/ddclient: make RuntimeDirectory private
+Date: Mon, 22 Oct 2018 22:02:05 +0000
+Message-ID: <48844.patch.f76a9eb52674@nixpkgs.nixlore.dev>
+In-Reply-To: <48844@nixpkgs.nixlore.dev>
+References: <48844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48844/commits/f76a9eb52674e6f8941a774954dc5ba3f1faceae
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Resolves #48433
 ddclient will raise a warning if /run/ddclient/ is world-readable
-
-cc @bjornfor for testing (I haven't tested TBH)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/ddclient.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48844
-base-commit: 9a7bca27cc2d35e5f2726e650cda44a176974836
+diff --git a/nixos/modules/services/networking/ddclient.nix b/nixos/modules/services/networking/ddclient.nix
+index 9a2e13e9553c..77a9af058c7c 100644
+--- a/nixos/modules/services/networking/ddclient.nix
++++ b/nixos/modules/services/networking/ddclient.nix
+@@ -182,6 +182,7 @@ with lib;
+       serviceConfig = rec {
+         DynamicUser = true;
+         RuntimeDirectory = StateDirectory;
++        RuntimeDirectoryMode = "0750";
+         StateDirectory = builtins.baseNameOf dataDir;
+         Type = "oneshot";
+         ExecStartPre = "!${lib.getBin pkgs.coreutils}/bin/install -m666 ${cfg.configFile} /run/${RuntimeDirectory}/ddclient.conf";
