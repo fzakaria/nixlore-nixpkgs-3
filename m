@@ -1,38 +1,73 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gocode: 2018-07-27 -> 2018-10-22
-Date: Mon, 22 Oct 2018 18:19:16 +0000
-Message-ID: <48832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gocode: 2018-07-27 -> 2018-10-22
+Date: Mon, 22 Oct 2018 18:19:17 +0000
+Message-ID: <48832.patch.fae75e31bf02@nixpkgs.nixlore.dev>
+In-Reply-To: <48832@nixpkgs.nixlore.dev>
+References: <48832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48832/commits/fae75e31bf02a547ff8a5154e956b5021f91f396
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 github.com/nsf/gocode has also been deprecated in favor of github.com/mdempsky/gocode
-
-Please backport this to 18.09 because I could not use the deoplete-go vim plugin with the current version of gocode as it panics on Go 1.11.
-
-###### Motivation for this change
-
-Fix deoplete-go vim plugin.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/gocode/default.nix | 13 ++++++++-----
+ pkgs/development/tools/gocode/deps.nix    | 11 +++++++++++
+ 2 files changed, 19 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/development/tools/gocode/deps.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48832
-base-commit: 2a164f598cabdc231127c6fba08eada7a3c1abc4
+diff --git a/pkgs/development/tools/gocode/default.nix b/pkgs/development/tools/gocode/default.nix
+index 64921ec6e10e..bb44074dfc75 100644
+--- a/pkgs/development/tools/gocode/default.nix
++++ b/pkgs/development/tools/gocode/default.nix
+@@ -1,9 +1,9 @@
+ { stdenv, buildGoPackage, fetchFromGitHub }:
+ 
+ buildGoPackage rec {
+-  name = "gocode-${version}";
+-  version = "20180727-${stdenv.lib.strings.substring 0 7 rev}";
+-  rev = "00e7f5ac290aeb20a3d8d31e737ae560a191a1d5";
++  name = "gocode-unstable-${version}";
++  version = "2018-10-22";
++  rev = "e893215113e5f7594faa3a8eb176c2700c921276";
+ 
+   goPackagePath = "github.com/mdempsky/gocode";
+ 
+@@ -13,12 +13,15 @@ buildGoPackage rec {
+   allowGoReference = true;
+ 
+   src = fetchFromGitHub {
++    inherit rev;
++
+     owner = "mdempsky";
+     repo = "gocode";
+-    inherit rev;
+-    sha256 = "0vrwjq4r90za47hm88yx5h2mvkv7y4yaj2xbx3skg62wq2drsq31";
++    sha256 = "1zsll7yghv64890k7skl0g2lg9rsaiisgrfnb8kshsxrcxi1kc2l";
+   };
+ 
++  goDeps = ./deps.nix;
++
+   preBuild = ''
+     # getting an error building the testdata because they contain invalid files
+     # on purpose as part of the testing.
+diff --git a/pkgs/development/tools/gocode/deps.nix b/pkgs/development/tools/gocode/deps.nix
+new file mode 100644
+index 000000000000..4eefdd9c6d04
+--- /dev/null
++++ b/pkgs/development/tools/gocode/deps.nix
+@@ -0,0 +1,11 @@
++[
++  {
++    goPackagePath = "golang.org/x/tools";
++    fetch = {
++      type = "git";
++      url = "https://go.googlesource.com/tools";
++      rev = "6fe81c087942f588f40c3f67b41ce284f2f70eee";
++      sha256 = "04yl7rk2lf94bxz74ja5snh7ava9gcnf2yx6y002pfkk538r6w5d";
++    };
++  }
++]
