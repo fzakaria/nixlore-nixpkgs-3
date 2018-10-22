@@ -1,29 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libgnurl: 7.54.1 -> 7.61.1.
-Date: Mon, 22 Oct 2018 15:04:25 +0000
-Message-ID: <48792.rc227015562@nixpkgs.nixlore.dev>
-In-Reply-To: <48792.patch.bf9412fe9700@nixpkgs.nixlore.dev>
-References: <48792@nixpkgs.nixlore.dev> <48792.patch.bf9412fe9700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jackett: 0.10.304 -> 0.10.365
+Date: Mon, 22 Oct 2018 15:04:28 +0000
+Message-ID: <48821.c431861964@nixpkgs.nixlore.dev>
+In-Reply-To: <48821@nixpkgs.nixlore.dev>
+References: <48821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48792#discussion_r227015562
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48821#issuecomment-431861964
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgnurl/default.nix b/pkgs/development/libraries/libgnurl/default.nix
-> @@ -1,38 +1,30 @@
-> [...]
-> -  buildInputs = [ perl gnutls gss openssl zlib libidn ];
-> -
-> -  preConfigure = ''
-> -    sed -e 's|/usr/bin|/no-such-path|g' -i.bak configure
-> -  '';
-> +  nativeBuildInputs = [ libtool groff perl pkgconfig python2 ];
-> +    
-> +  buildInputs = [ gnutls zlib libidn ];
-
-Looks like IDN support doesn't work with `libidn` anymore, see the configure log. You need `libidn2` instead (and this requires `libunistring` as well).
-
-Also I suggest to add  `nghttp2` here to enable HTTP2 support.
+Maybe the solution would be to use mono version 5.14 as this bug was fixed by https://github.com/mono/mono/commit/2c1f45f3791f274855e0f5fd2fb0af71c9a756f7
