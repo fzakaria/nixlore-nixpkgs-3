@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] refactor pam-u2f: add keysPath, verbose, fix docs about u2f_keys path
-Date: Mon, 22 Oct 2018 00:06:39 +0000
-Message-ID: <11886.c431715879@nixpkgs.nixlore.dev>
+Date: Mon, 22 Oct 2018 03:20:28 +0000
+Message-ID: <11886.c431733150@nixpkgs.nixlore.dev>
 In-Reply-To: <11886@nixpkgs.nixlore.dev>
 References: <11886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11886#issuecomment-431715879
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11886#issuecomment-431733150
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) @spinus, do you still plan to rebase this PR and have a look at whether the issue with systemd user services still happens? :)
+@fpletz please take a look
