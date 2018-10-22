@@ -1,12 +1,12 @@
 From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tomcat: add purifyOnStart option
-Date: Mon, 22 Oct 2018 00:09:44 +0000
-Message-ID: <44303.c431716094@nixpkgs.nixlore.dev>
+Date: Mon, 22 Oct 2018 00:37:25 +0000
+Message-ID: <44303.c431717812@nixpkgs.nixlore.dev>
 In-Reply-To: <44303@nixpkgs.nixlore.dev>
 References: <44303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44303#issuecomment-431716094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44303#issuecomment-431717812
 X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
