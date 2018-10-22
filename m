@@ -1,32 +1,33 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/acme: allowKeysForGroup has no effect after cert is already created
-Date: Mon, 22 Oct 2018 22:04:10 +0000
-Message-ID: <48845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] sway-beta: init at 1.0-beta1
+Date: Mon, 22 Oct 2018 22:06:18 +0000
+Message-ID: <48829.c432007408@nixpkgs.nixlore.dev>
+In-Reply-To: <48829@nixpkgs.nixlore.dev>
+References: <48829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48845
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48829#issuecomment-432007408
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48829&attempt_id=367dea74-53f9-4478-a91d-4364fdb32e89)
 
-1.  Changing `group` or `user` will not do anything till the next round of refresh
-2. Even after refresh, changes to `allowKeysForGroup` do not actually propagate. The permissions of the key are not changed. Only of the surrounding directory.
+Attempted: meson, systemd
 
-### Steps to reproduce
-1. Create a cert with
-  `security.acme.certs.<name>.group = "hello";`
-2. Now change to : `security.acme.certs.<name>.group = "world";`
-2.  Afterwards add `security.acme.certs.<name>.allowKeysForGroup =true;`
-3.  Observe that the owner is still `hello` and that there are no group read permissions yet
-4. Even after manually refreshing by calling the timer manually, the `group` did change, by the  permission bits still not allow read access to `group` even if `allowKeysForGroup` is set
+The following builds were skipped because they don't evaluate on x86_64-linux: sway-beta
 
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/48845
+Partial log (click to expand)
+```
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/kzbzk5kkz7mglq5y3bwqzc4zg48h3l2v-systemd-239-man
+checking for references to /build in /nix/store/kzbzk5kkz7mglq5y3bwqzc4zg48h3l2v-systemd-239-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/5fs449agnxzk2dr7051msip1f37kh749-systemd-239-dev
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5fs449agnxzk2dr7051msip1f37kh749-systemd-239-dev/lib
+patching script interpreter paths in /nix/store/5fs449agnxzk2dr7051msip1f37kh749-systemd-239-dev
+checking for references to /build in /nix/store/5fs449agnxzk2dr7051msip1f37kh749-systemd-239-dev...
+/nix/store/jh1iv0kwkzj2xyk8bzrky5w2w3fxxbcq-meson-0.48.1
+/nix/store/bx212xnhzmwjnbzb5vqzhmrm9aimspz8-systemd-239
+```
