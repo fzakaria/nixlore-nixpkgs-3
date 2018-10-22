@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] live555: 2018.02.28 -> 2018.10.17
-Date: Mon, 22 Oct 2018 23:48:32 +0000
-Message-ID: <48825.c432031308@nixpkgs.nixlore.dev>
-In-Reply-To: <48825@nixpkgs.nixlore.dev>
-References: <48825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] sway-beta: init at 1.0-beta1
+Date: Mon, 22 Oct 2018 23:59:09 +0000
+Message-ID: <48829.c432033270@nixpkgs.nixlore.dev>
+In-Reply-To: <48829@nixpkgs.nixlore.dev>
+References: <48829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48825#issuecomment-432031308
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48829#issuecomment-432033270
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48825&attempt_id=7d62f15d-b4a8-449c-bca4-d25ffd071927)
+@xeji  this was the wlroots change (I can't see/find the PR?) https://github.com/NixOS/nixpkgs/commit/f4615bef063265001f47ee7e8e351aa1708f773a
 
-Attempted: live555
+I'm curious if upstream is requesting that `wlroots` stays marked as broken. It seems like upstream made the decision arbitrarily, but wlroots 0.1 is at least a real release.
 
-Partial log (click to expand)
-```
-make[1]: *** [Makefile:33: Media.o] Error 127
-make[1]: *** Waiting for unfinished jobs....
-/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/bash: arm-elf-g++: command not found
-make[1]: *** [Makefile:33: MediaSource.o] Error 127
-/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/bash: arm-elf-g++: command not found
-make[1]: *** [Makefile:33: FramedSource.o] Error 127
-make[1]: Leaving directory '/build/live/liveMedia'
-make: *** [Makefile:34: all] Error 2
-builder for '/nix/store/9wvx70c2pfjbszqfxl0jsxn9jpwhdal2-live555-2018.10.17.drv' failed with exit code 2
-error: build of '/nix/store/9wvx70c2pfjbszqfxl0jsxn9jpwhdal2-live555-2018.10.17.drv' failed
-```
+edit: cc: @primeos
