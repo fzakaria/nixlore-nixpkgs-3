@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Updating the < xonsh > shell
-Date: Mon, 22 Oct 2018 18:30:02 +0000
-Message-ID: <48531.c431926586@nixpkgs.nixlore.dev>
-In-Reply-To: <48531@nixpkgs.nixlore.dev>
-References: <48531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apparmor: 2.12.0 -> 2.13.1
+Date: Mon, 22 Oct 2018 18:37:34 +0000
+Message-ID: <48550.c431929447@nixpkgs.nixlore.dev>
+In-Reply-To: <48550@nixpkgs.nixlore.dev>
+References: <48550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48531#issuecomment-431926586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48550#issuecomment-431929447
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abhi18av hm? I did not intend to indicate this should be closed.
+@GrahamcOfBorg build systemd apparmor-parser
