@@ -1,38 +1,33 @@
-From: "Matthew Pickering" <matthewtpickering@gmail.com>
+From: "loskutov" <loskutov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cedille: Make a seperate output for the base library
-Date: Mon, 22 Oct 2018 08:46:19 +0000
-Message-ID: <48812.patch.08e5ef20d806@nixpkgs.nixlore.dev>
-In-Reply-To: <48812@nixpkgs.nixlore.dev>
-References: <48812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opensc: 0.18.0 -> 0.19.0
+Date: Mon, 22 Oct 2018 09:03:04 +0000
+Message-ID: <48813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48812/commits/08e5ef20d806c9da8a2471c6417619fd34177399
-X-GitHub-Login: mpickering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48813
+X-GitHub-Login: loskutov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now, for normal usage you need to add `${cedille.lib}` to
-the `~/.cedille/options` file so that cedille will find the base
-libraries. There is no option to pass options by the command line.
----
- pkgs/applications/science/logic/cedille/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
+New upstream release
 
-diff --git a/pkgs/applications/science/logic/cedille/default.nix b/pkgs/applications/science/logic/cedille/default.nix
-index b3055688d236..0817ebe0654b 100644
---- a/pkgs/applications/science/logic/cedille/default.nix
-+++ b/pkgs/applications/science/logic/cedille/default.nix
-@@ -32,9 +32,12 @@ stdenv.mkDerivation rec {
-     chmod -R 755 ial
-   '';
- 
-+  outputs = ["out" "lib"];
-+
-   installPhase = ''
-     mkdir -p $out/bin
-     mv cedille $out/bin/cedille
-+    mv lib $lib
-   '';
- 
-   meta = {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48813
+base-commit: b71389aefbd9119ee9aaa454d2c8eae0f870b9f9
