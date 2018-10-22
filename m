@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libowfat: 0.31 -> 0.32
-Date: Mon, 22 Oct 2018 19:09:43 +0000
-Message-ID: <48414.c431942238@nixpkgs.nixlore.dev>
-In-Reply-To: <48414@nixpkgs.nixlore.dev>
-References: <48414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttyplot: init at 1.0
+Date: Mon, 22 Oct 2018 19:54:04 +0000
+Message-ID: <48482.r167080726@nixpkgs.nixlore.dev>
+In-Reply-To: <48482@nixpkgs.nixlore.dev>
+References: <48482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48414#issuecomment-431942238
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48482#pullrequestreview-167080726
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build libowfat gatling opentracker
+Approved.
+
+Reviewed-by: srhb <srhb@users.noreply.github.com>
