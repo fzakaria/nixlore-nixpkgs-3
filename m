@@ -1,10 +1,12 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "Drew Hess" <src@drewhess.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dovecot: dovenull user should have its own group.
-Date: Mon, 22 Oct 2018 19:22:43 +0000
-Message-ID: <48834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dovecot: dovenull user should have its own group.
+Date: Mon, 22 Oct 2018 19:22:44 +0000
+Message-ID: <48834.patch.fa388534e4a7@nixpkgs.nixlore.dev>
+In-Reply-To: <48834@nixpkgs.nixlore.dev>
+References: <48834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48834/commits/fa388534e4a74f4055643e5ed85c95ee4148eda4
 X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +16,45 @@ Quoting from https://wiki.dovecot.org/UserIds#dovenulluser:
 
 "It should belong to its own private dovenull group where no one else
 belongs to..."
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/misc/ids.nix              | 2 +-
+ nixos/modules/services/mail/dovecot.nix | 6 +++++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48834
-base-commit: c54c00465f37517db1fdb1be8646288934438a05
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index 0b4ed6d3b628..5c30e512a1b3 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -385,7 +385,7 @@
+       virtuoso = 44;
+       #rtkit = 45; # unused
+       dovecot2 = 46;
+-      #dovenull = 47; # unused
++      dovenull2 = 47;
+       prayer = 49;
+       mpd = 50;
+       clamav = 51;
+diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+index e6091182b2ab..30ad7d82fb80 100644
+--- a/nixos/modules/services/mail/dovecot.nix
++++ b/nixos/modules/services/mail/dovecot.nix
+@@ -311,7 +311,7 @@ in
+       { name = "dovenull";
+         uid = config.ids.uids.dovenull2;
+         description = "Dovecot user for untrusted logins";
+-        group = cfg.group;
++        group = "dovenull";
+       }
+     ] ++ optional (cfg.user == "dovecot2")
+          { name = "dovecot2";
+@@ -332,6 +332,10 @@ in
+       }
+     ++ optional (cfg.createMailUser && cfg.mailGroup != null)
+       { name = cfg.mailGroup;
++      }
++    ++ singleton
++      { name = "dovenull";
++        gid = config.ids.gids.dovenull2;
+       };
+ 
+     environment.etc."dovecot/modules".source = modulesDir;
