@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libowfat: 0.31 -> 0.32
-Date: Mon, 22 Oct 2018 20:43:11 +0000
-Message-ID: <48414.merged.1540240991@nixpkgs.nixlore.dev>
-In-Reply-To: <48414@nixpkgs.nixlore.dev>
-References: <48414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [18.09] nixos/emby: use the dataDir option
+Date: Mon, 22 Oct 2018 22:45:38 +0000
+Message-ID: <48150.merged.1540248338@nixpkgs.nixlore.dev>
+In-Reply-To: <48150@nixpkgs.nixlore.dev>
+References: <48150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48414
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48150
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7615027fadea92ca1757c6c40d2bb1c2e9ef824f.
+Merged into release-18.09 as f80504e8fd6afdd4fab9a20fac3fb2089146736c.
