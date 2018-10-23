@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "sveitser" <sveitser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smplayer: 18.9.0 -> 18.10.0
-Date: Tue, 23 Oct 2018 15:34:37 +0000
-Message-ID: <48887.c432297867@nixpkgs.nixlore.dev>
-In-Reply-To: <48887@nixpkgs.nixlore.dev>
-References: <48887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages.sh: 1.11 -> 1.12.14
+Date: Tue, 23 Oct 2018 15:34:38 +0000
+Message-ID: <48892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48887#issuecomment-432297867
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48892
+X-GitHub-Login: sveitser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48887&attempt_id=379e0be8-9aed-4e26-bf2b-95bcdce5bbac)
+###### Motivation for this change
+Package update.
 
-Attempted: smplayer
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking /nix/store/vdlsq1h7hfqcz4qbycmdgs1z6253vq7x-smplayer-18.10.0/bin/simple_web_server
-shrinking /nix/store/vdlsq1h7hfqcz4qbycmdgs1z6253vq7x-smplayer-18.10.0/bin/smplayer
-gzipping man pages under /nix/store/vdlsq1h7hfqcz4qbycmdgs1z6253vq7x-smplayer-18.10.0/share/man/
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vdlsq1h7hfqcz4qbycmdgs1z6253vq7x-smplayer-18.10.0/bin
-patching script interpreter paths in /nix/store/vdlsq1h7hfqcz4qbycmdgs1z6253vq7x-smplayer-18.10.0
-checking for references to /build in /nix/store/vdlsq1h7hfqcz4qbycmdgs1z6253vq7x-smplayer-18.10.0...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/vdlsq1h7hfqcz4qbycmdgs1z6253vq7x-smplayer-18.10.0
-```
+- "Modernize" to the best of my knowledge.
+- Enable unit tests.
+- Add MIT license.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS (python2 and 3)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48892
+base-commit: 379d036b6220a5692b5f9143fbdd596235e80859
