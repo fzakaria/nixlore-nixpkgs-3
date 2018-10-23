@@ -1,61 +1,35 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-python.python: 2018.8.0 -> 2018.9.1
-Date: Tue, 23 Oct 2018 01:23:16 +0000
-Message-ID: <48849.patch.cb2456913c92@nixpkgs.nixlore.dev>
-In-Reply-To: <48849@nixpkgs.nixlore.dev>
-References: <48849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.ms-vscode.cpptools: update build
+Date: Tue, 23 Oct 2018 01:24:14 +0000
+Message-ID: <48850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48849/commits/cb2456913c92767a8386989505a9aebea26eeaa6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48850
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix        | 8 ++++----
- pkgs/misc/vscode-extensions/python/default.nix | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
+Updated langComponents and package-events.
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 219fe341d0b6..dd1bb0ad1244 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -4,10 +4,10 @@ let
-   inherit (vscode-utils) buildVscodeMarketplaceExtension;
- in
- #
--# Unless there is a good reason not to, we attemp to use the same name as the 
-+# Unless there is a good reason not to, we attempt to use the same name as the
- # extension's unique identifier (the name the extension gets when installed
- # from vscode under `~/.vscode`) and found on the marketplace extension page.
--# So an extension's attribute name should be of the form: 
-+# So an extension's attribute name should be of the form:
- # "${mktplcRef.publisher}.${mktplcRef.name}".
- #
- rec {
-@@ -24,6 +24,6 @@ rec {
-   };
- 
-   ms-vscode.cpptools = callPackage ./cpptools {};
--  
-+
-   ms-python.python = callPackage ./python {};
--}
-\ No newline at end of file
-+}
-diff --git a/pkgs/misc/vscode-extensions/python/default.nix b/pkgs/misc/vscode-extensions/python/default.nix
-index db6826b2d7e8..a2d04edea19f 100644
---- a/pkgs/misc/vscode-extensions/python/default.nix
-+++ b/pkgs/misc/vscode-extensions/python/default.nix
-@@ -20,8 +20,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "python";
-     publisher = "ms-python";
--    version = "2018.8.0";
--    sha256 = "1x1wkqbc0d6h5w2m5qczv6gd5j6yrzhwp0c6wk49bhg2l0ibvyx6";
-+    version = "2018.9.1";
-+    sha256 = "050r1rb0xyfikfa6iq741s368xz600pqdk74w6cxszxpy8kl2hng";
-   };
- 
-   postPatch = ''
+Seems to work properly, though includePath warnings are annoying.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48850
+base-commit: 66760c7c5c08c9d632e5a786a88626c97299a6a4
