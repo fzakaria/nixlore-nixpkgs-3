@@ -1,34 +1,52 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eigen3_3: 3.3.4 -> 3.3.5
-Date: Tue, 23 Oct 2018 18:13:32 +0000
-Message-ID: <48908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eigen3_3: 3.3.4 -> 3.3.5
+Date: Tue, 23 Oct 2018 18:13:33 +0000
+Message-ID: <48908.patch.36cfb4790db5@nixpkgs.nixlore.dev>
+In-Reply-To: <48908@nixpkgs.nixlore.dev>
+References: <48908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48908/commits/36cfb4790db5afc832003522fb82fb4af959224f
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Changes: http://eigen.tuxfamily.org/index.php?title=ChangeLog#Eigen_3.3.5
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/eigen/3.3.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48908
-base-commit: 0db57307e6dcafcf1298079dc337eb82daaf279c
+diff --git a/pkgs/development/libraries/eigen/3.3.nix b/pkgs/development/libraries/eigen/3.3.nix
+index e6d13a5915a1..e3367f661ca2 100644
+--- a/pkgs/development/libraries/eigen/3.3.nix
++++ b/pkgs/development/libraries/eigen/3.3.nix
+@@ -1,7 +1,7 @@
+ {stdenv, fetchurl, fetchpatch, cmake}:
+ 
+ let
+-  version = "3.3.4";
++  version = "3.3.5";
+ in
+ stdenv.mkDerivation {
+   name = "eigen-${version}";
+@@ -9,18 +9,9 @@ stdenv.mkDerivation {
+   src = fetchurl {
+     url = "https://bitbucket.org/eigen/eigen/get/${version}.tar.gz";
+     name = "eigen-${version}.tar.gz";
+-    sha256 = "1q85bgd6hnsgn0kq73wa4jwh4qdwklfg73pgqrz4zmxvzbqyi1j2";
++    sha256 = "13p60x6k61zq2y2in7g4fy5p55cr5dbmj3zvw10zcazxraxbcm04";
+   };
+ 
+-  patches = [
+-    # Remove for > 3.3.4
+-    # Upstream commit from 6 Apr 2018 "Fix cmake scripts with no fortran compiler"
+-    (fetchpatch {
+-      url    = "https://bitbucket.org/eigen/eigen/commits/ba14974d054ae9ae4ba88e5e58012fa6c2729c32/raw";
+-      sha256 = "0fskiy9sbzvp693fcyv3pfq8kxxx3d3mgmaqvjbl5bpfjivij8l1";
+-    })
+-  ];
+-  
+   nativeBuildInputs = [ cmake ];
+ 
+   postInstall = ''
