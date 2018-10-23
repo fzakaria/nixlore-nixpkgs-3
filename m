@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] COPYING: move notice to README.md
-Date: Tue, 23 Oct 2018 14:04:03 +0000
-Message-ID: <48320.c432260248@nixpkgs.nixlore.dev>
-In-Reply-To: <48320@nixpkgs.nixlore.dev>
-References: <48320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clamav: 0.100.1 -> 0.100.2
+Date: Tue, 23 Oct 2018 14:39:41 +0000
+Message-ID: <48541.merged.1540305581@nixpkgs.nixlore.dev>
+In-Reply-To: <48541@nixpkgs.nixlore.dev>
+References: <48541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48320#issuecomment-432260248
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48541
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you 😄
+Merged into master as b326148231572361e9391d68d6ff9160537c43fa.
