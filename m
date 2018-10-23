@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkl: wrap with openmp in LD_LIBRARY_PATH
-Date: Tue, 23 Oct 2018 22:40:24 +0000
-Message-ID: <48926.c432447513@nixpkgs.nixlore.dev>
-In-Reply-To: <48926@nixpkgs.nixlore.dev>
-References: <48926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdma-core: 20 -> 20.1
+Date: Tue, 23 Oct 2018 22:40:43 +0000
+Message-ID: <48915.c432447584@nixpkgs.nixlore.dev>
+In-Reply-To: <48915@nixpkgs.nixlore.dev>
+References: <48915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48926#issuecomment-432447513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48915#issuecomment-432447584
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48926&attempt_id=0244c87c-1427-4079-89c1-4a483bd51d41)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48915&attempt_id=3877c939-282f-4f34-b25b-e00c15eb36c2)
 
-The following builds were skipped because they don't evaluate on x86_64-linux: mkl
+Attempted: tests.rxe
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+server: exit status 0
+client: running command: sync
+client: exit status 0
+test script finished in 63.94s
+cleaning up
+killing server (pid 631)
+killing client (pid 653)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/xw7sa5x5p0ffas17bpy9c42xns9r2526-vm-test-run-rxe
 ```
