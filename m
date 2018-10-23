@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] sway-beta: init at 1.0-beta1
-Date: Tue, 23 Oct 2018 10:46:07 +0000
-Message-ID: <48829.c432196639@nixpkgs.nixlore.dev>
-In-Reply-To: <48829@nixpkgs.nixlore.dev>
-References: <48829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 11.3.1 -> 11.4.0
+Date: Tue, 23 Oct 2018 10:46:11 +0000
+Message-ID: <48867.c432196665@nixpkgs.nixlore.dev>
+In-Reply-To: <48867@nixpkgs.nixlore.dev>
+References: <48867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48829#issuecomment-432196639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48867#issuecomment-432196665
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48829&attempt_id=ada1b9bd-0f5b-41af-8e73-2d77f03de994)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48867&attempt_id=6dc67384-2142-4ea4-9782-826a74148e58)
 
-Attempted: sway
+Attempted: gitlab-runner
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/jvr1hrsbw9pjrpri2yzzac7cxn81njam-sway-0.15.2/bin/swaygrab
-shrinking /nix/store/jvr1hrsbw9pjrpri2yzzac7cxn81njam-sway-0.15.2/bin/swaymsg
-shrinking /nix/store/jvr1hrsbw9pjrpri2yzzac7cxn81njam-sway-0.15.2/bin/swaybg
-shrinking /nix/store/jvr1hrsbw9pjrpri2yzzac7cxn81njam-sway-0.15.2/bin/sway
-gzipping man pages under /nix/store/jvr1hrsbw9pjrpri2yzzac7cxn81njam-sway-0.15.2/share/man/
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/jvr1hrsbw9pjrpri2yzzac7cxn81njam-sway-0.15.2/bin
-patching script interpreter paths in /nix/store/jvr1hrsbw9pjrpri2yzzac7cxn81njam-sway-0.15.2
-checking for references to /build in /nix/store/jvr1hrsbw9pjrpri2yzzac7cxn81njam-sway-0.15.2...
-/nix/store/jvr1hrsbw9pjrpri2yzzac7cxn81njam-sway-0.15.2
+runtime.main()
+        /nix/store/dx05isnz54xqw03sm2vzi35nfl0i41dp-go-1.11/share/go/src/runtime/proc.go:130 +0x54 fp=0x40000de7d0 sp=0x40000de790 pc=0x39464
+runtime.goexit()
+        /nix/store/dx05isnz54xqw03sm2vzi35nfl0i41dp-go-1.11/share/go/src/runtime/asm_arm64.s:1114 +0x4 fp=0x40000de7d0 sp=0x40000de7d0 pc=0x61f34
+gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/distribution/reference
+gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/docker/pkg/idtools
+gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/docker/api/types/reference
+gitlab.com/gitlab-org/gitlab-runner/vendor/gitlab.com/ayufan/golang-cli-helpers
+builder for '/nix/store/qsz2acxks1zv5i0hy3c5jl1i0gwa947l-gitlab-runner-11.4.0.drv' failed with exit code 27
+error: build of '/nix/store/qsz2acxks1zv5i0hy3c5jl1i0gwa947l-gitlab-runner-11.4.0.drv' failed
 ```
