@@ -1,27 +1,18 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] sway-beta: init at 1.0-beta1
-Date: Tue, 23 Oct 2018 11:19:13 +0000
-Message-ID: <48829.rc227343378@nixpkgs.nixlore.dev>
-In-Reply-To: <48829.rc227339967@nixpkgs.nixlore.dev>
-References: <48829@nixpkgs.nixlore.dev> <48829.rc227339967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] README.md: make communication section a markdown headline
+Date: Tue, 23 Oct 2018 11:19:15 +0000
+Message-ID: <48669.c432205992@nixpkgs.nixlore.dev>
+In-Reply-To: <48669@nixpkgs.nixlore.dev>
+References: <48669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48829#discussion_r227343378
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48669#issuecomment-432205992
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-> @@ -1,40 +1,62 @@
-> [...]
-> +    ] ++ stdenv.lib.optional mesonBuild [ meson ninja
-> +    ];
-> +
-> +
-> +    buildInputs = [
-> +      wayland wlc libxkbcommon pcre json_c dbus
-> +      pango cairo libinput libcap pam gdk_pixbuf libpthreadstubs
-> +      libXdmcp wlroots wayland-protocols git
+Closing for same reasons as described in https://github.com/NixOS/nixpkgs/pull/48854#issuecomment-432202479:
 
-Is it actually used at runtime, or can we put it in `nativeBuildInputs`?
+- Not a useful change, doesn't really add anything
+- Not bothered to check the contribution guidelines and check the boxes
