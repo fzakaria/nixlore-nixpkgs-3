@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [18.09] nixos/emby: use the dataDir option
-Date: Mon, 22 Oct 2018 22:45:38 +0000
-Message-ID: <48150.merged.1540248338@nixpkgs.nixlore.dev>
-In-Reply-To: <48150@nixpkgs.nixlore.dev>
-References: <48150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.paho-mqtt: 1.1 -> 1.4.0
+Date: Tue, 23 Oct 2018 06:23:28 +0000
+Message-ID: <48473.c432109538@nixpkgs.nixlore.dev>
+In-Reply-To: <48473@nixpkgs.nixlore.dev>
+References: <48473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48150
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48473#issuecomment-432109538
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as f80504e8fd6afdd4fab9a20fac3fb2089146736c.
+Closing as someone else already pushed a similar change.
