@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapcast: 0.14.0 -> 0.15.0
-Date: Tue, 23 Oct 2018 12:59:15 +0000
-Message-ID: <48856.c432236299@nixpkgs.nixlore.dev>
-In-Reply-To: <48856@nixpkgs.nixlore.dev>
-References: <48856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nginx: add custom options
+Date: Tue, 23 Oct 2018 13:00:11 +0000
+Message-ID: <48875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48856#issuecomment-432236299
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48875
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48856&attempt_id=6944bf13-6bbe-482a-ad26-5bd1db39bfde)
+###### Motivation for this change
+Add custom options:
+  - logError - Allow to change the location of the default log. For example, redirect to syslog.
+  - preStart - Allow running custom scripts. A way with "systemd.services.nginx.preStart" does not work well.
 
-Attempted: snapcast
+###### Things done
 
-Partial log (click to expand)
-```
--- Installing: /nix/store/0bv12rpz77j9kddaps1qpligj7gmm7bg-snapcast-0.15.0/bin/snapclient
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/0bv12rpz77j9kddaps1qpligj7gmm7bg-snapcast-0.15.0
-shrinking /nix/store/0bv12rpz77j9kddaps1qpligj7gmm7bg-snapcast-0.15.0/bin/snapclient
-shrinking /nix/store/0bv12rpz77j9kddaps1qpligj7gmm7bg-snapcast-0.15.0/bin/snapserver
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/0bv12rpz77j9kddaps1qpligj7gmm7bg-snapcast-0.15.0/bin
-patching script interpreter paths in /nix/store/0bv12rpz77j9kddaps1qpligj7gmm7bg-snapcast-0.15.0
-checking for references to /build in /nix/store/0bv12rpz77j9kddaps1qpligj7gmm7bg-snapcast-0.15.0...
-/nix/store/0bv12rpz77j9kddaps1qpligj7gmm7bg-snapcast-0.15.0
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48875
+base-commit: 0db57307e6dcafcf1298079dc337eb82daaf279c
