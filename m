@@ -1,22 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] units: 2.17 -> 2.18
-Date: Tue, 23 Oct 2018 13:40:16 +0000
-Message-ID: <48863.c432250989@nixpkgs.nixlore.dev>
-In-Reply-To: <48863@nixpkgs.nixlore.dev>
-References: <48863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: add custom options
+Date: Tue, 23 Oct 2018 13:41:45 +0000
+Message-ID: <48875.rc227395701@nixpkgs.nixlore.dev>
+In-Reply-To: <48875.rc227378900@nixpkgs.nixlore.dev>
+References: <48875@nixpkgs.nixlore.dev> <48875.rc227378900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48863#issuecomment-432250989
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48875#discussion_r227395701
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48863&attempt_id=899a26bc-ef15-4a1a-b7f7-a6f3cdc01db8)
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -341,6 +341,44 @@ in
+> [...]
+> +          increasing severity. Setting a certain log level will cause all
+> +          messages of the specified and more severe log levels to be logged.
+> +          If this parameter is omitted then error is used.
+> +        ";
+> +      };
+> +
+> +      daemon = mkOption {
+> +        default = false;
 
-Attempted: units
-
-Partial log (click to expand)
-```
-/nix/store/9qsaxfxr1kw7n12kfb4h8bmsjy12amp5-units-2.18
-```
+Updated PR.
