@@ -1,27 +1,27 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlformat: init at 0.8
-Date: Tue, 23 Oct 2018 13:50:05 +0000
-Message-ID: <48823.rc227399520@nixpkgs.nixlore.dev>
-In-Reply-To: <48823.rc227233838@nixpkgs.nixlore.dev>
-References: <48823@nixpkgs.nixlore.dev> <48823.rc227233838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: add custom options
+Date: Tue, 23 Oct 2018 13:50:56 +0000
+Message-ID: <48875.rc227399919@nixpkgs.nixlore.dev>
+In-Reply-To: <48875.rc227378210@nixpkgs.nixlore.dev>
+References: <48875@nixpkgs.nixlore.dev> <48875.rc227378210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48823#discussion_r227399520
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48875#discussion_r227399919
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/ocamlformat/default.nix b/pkgs/development/tools/ocaml/ocamlformat/default.nix
-> @@ -0,0 +1,58 @@
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -341,6 +341,44 @@ in
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "ocaml-ppx";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "1i7rsbs00p43362yv7z7dw0qsnv7vjf630qk676qvfg7kg422w6j";
-> +  };
-> +
-> +  nativeBuildInputs = [
+> +          test -d ${cfg.stateDir}/logs || mkdir -m 750 -p ${cfg.stateDir}/logs
+> +          test `stat -c %a ${cfg.stateDir}` = "750" || chmod 750 ${cfg.stateDir}
+> +          test `stat -c %a ${cfg.stateDir}/logs` = "750" || chmod 750 ${cfg.stateDir}/logs
+> +          chown -R ${cfg.user}:${cfg.group} ${cfg.stateDir}
+> +        '';
+> +        description = "
+> +          Shell commands executed before the service's nginx is started.
+> +        ";
 
-I think I took it from the opam file. But anyways, I can try to reduce the dependencies.
+How does the `preStart` option help you here? You would still run into the same permission problem.
