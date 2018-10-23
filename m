@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn: add platforms
-Date: Tue, 23 Oct 2018 20:33:34 +0000
-Message-ID: <48912.c432408875@nixpkgs.nixlore.dev>
-In-Reply-To: <48912@nixpkgs.nixlore.dev>
-References: <48912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdma-core: 20 -> 20.1
+Date: Tue, 23 Oct 2018 20:37:08 +0000
+Message-ID: <48915.c432410091@nixpkgs.nixlore.dev>
+In-Reply-To: <48915@nixpkgs.nixlore.dev>
+References: <48915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48912#issuecomment-432408875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48915#issuecomment-432410091
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48912&attempt_id=8d93983b-a54e-4a9f-918f-90b11eabec83)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48915&attempt_id=ef7a4b15-53fb-4434-ac39-55aac6bbdc41)
 
-Attempted: yarn
+The following builds were skipped because they don't evaluate on x86_64-darwin: rdma-core
 
 Partial log (click to expand)
 ```
-installing
-post-installation fixup
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/cmz9zmi75bb8pvzzbx5arlw8hk6s0vvn-yarn-1.10.1/libexec  /nix/store/cmz9zmi75bb8pvzzbx5arlw8hk6s0vvn-yarn-1.10.1/bin
-patching script interpreter paths in /nix/store/cmz9zmi75bb8pvzzbx5arlw8hk6s0vvn-yarn-1.10.1
-/nix/store/cmz9zmi75bb8pvzzbx5arlw8hk6s0vvn-yarn-1.10.1/libexec/yarn/bin/yarn: interpreter directive changed from "/bin/sh" to "/nix/store/n9hba031gjky8hpjgx9fnlaxhidyzxbz-bash-4.4-p23/bin/sh"
-/nix/store/cmz9zmi75bb8pvzzbx5arlw8hk6s0vvn-yarn-1.10.1/libexec/yarn/bin/yarn.js: interpreter directive changed from "/usr/bin/env node" to "/nix/store/bhrkcd296s1if4fq04pybqzdv5br3917-nodejs-8.12.0/bin/node"
-/nix/store/cmz9zmi75bb8pvzzbx5arlw8hk6s0vvn-yarn-1.10.1/libexec/yarn/bin/yarnpkg: interpreter directive changed from "/usr/bin/env node" to "/nix/store/bhrkcd296s1if4fq04pybqzdv5br3917-nodejs-8.12.0/bin/node"
-/nix/store/cmz9zmi75bb8pvzzbx5arlw8hk6s0vvn-yarn-1.10.1/libexec/yarn/lib/cli.js: interpreter directive changed from "/usr/bin/env node" to "/nix/store/bhrkcd296s1if4fq04pybqzdv5br3917-nodejs-8.12.0/bin/node"
-/nix/store/cmz9zmi75bb8pvzzbx5arlw8hk6s0vvn-yarn-1.10.1
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
