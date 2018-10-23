@@ -1,26 +1,31 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] sway-beta: init at 1.0-beta1
-Date: Tue, 23 Oct 2018 17:34:13 +0000
-Message-ID: <48829.rc227492702@nixpkgs.nixlore.dev>
-In-Reply-To: <48829.patch.da889a5c31a7@nixpkgs.nixlore.dev>
-References: <48829@nixpkgs.nixlore.dev> <48829.patch.da889a5c31a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brotli: 1.0.6 -> 1.0.7
+Date: Tue, 23 Oct 2018 17:34:47 +0000
+Message-ID: <48874.c432344710@nixpkgs.nixlore.dev>
+In-Reply-To: <48874@nixpkgs.nixlore.dev>
+References: <48874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48829#discussion_r227492702
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48874#issuecomment-432344710
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/sway/beta.nix b/pkgs/applications/window-managers/sway/beta.nix
-> @@ -0,0 +1,43 @@
-> +{ stdenv, fetchFromGitHub
-> +, meson, ninja
-> +, pkgconfig, asciidoc, libxslt, docbook_xsl
-> +, wayland, wlc, libxkbcommon, pcre, json_c, dbus
-> +, pango, cairo, libinput, libcap, pam, gdk_pixbuf, libpthreadstubs
-> +, libXdmcp, wlroots, wayland-protocols
-> +, buildDocs ? true
-> +}:
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48874&attempt_id=413f30be-e12a-40a1-b91d-1288589ade96)
 
-Don't forget to remove unused attributes ;)
+Attempted: nix, nixUnstable
+
+Partial log (click to expand)
+```
+running test tests/run.sh... [PASS]
+running test tests/brotli.sh... [PASS]
+running test tests/pure-eval.sh... [PASS]
+running test tests/check.sh... [PASS]
+running test tests/plugins.sh... [PASS]
+running test tests/search.sh... [PASS]
+running test tests/nix-copy-ssh.sh... [PASS]
+All tests succeeded
+/nix/store/w4bp5k90fkis6byd90ybhfklj30zki14-nix-2.1.3
+/nix/store/mk64hkixrm5r6fahwyb5a9ii1b2qxy4s-nix-2.1pre6377_954d1f4d
+```
