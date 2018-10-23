@@ -1,33 +1,30 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] Add licenses
-Date: Tue, 23 Oct 2018 18:17:20 +0000
-Message-ID: <48909@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] libuv: add licenses
+Date: Tue, 23 Oct 2018 18:17:21 +0000
+Message-ID: <48909.patch.0d0b4a89884c@nixpkgs.nixlore.dev>
+In-Reply-To: <48909@nixpkgs.nixlore.dev>
+References: <48909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48909/commits/0d0b4a89884c5dc0afa77871508a2670ade54c2f
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Another round for https://github.com/NixOS/nixpkgs/issues/43716
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libuv/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48909
-base-commit: 0db57307e6dcafcf1298079dc337eb82daaf279c
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index e608ea300d1a..68c35c49ef37 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -66,6 +66,7 @@ stdenv.mkDerivation rec {
+     homepage    = https://github.com/libuv/libuv;
+     maintainers = with maintainers; [ cstrahan ];
+     platforms   = with platforms; linux ++ darwin;
++    license     = with licenses; [ mit isc bsd2 bsd3 cc-by-40 ];
+   };
+ 
+ }
