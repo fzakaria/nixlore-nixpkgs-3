@@ -1,31 +1,21 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rng-tools: 5 -> 6.6, jitterentropy: init at 2.1.2
-Date: Tue, 23 Oct 2018 17:03:39 +0000
-Message-ID: <48843.rc227482012@nixpkgs.nixlore.dev>
-In-Reply-To: <48843.patch.8ada6f6c468b@nixpkgs.nixlore.dev>
-References: <48843@nixpkgs.nixlore.dev> <48843.patch.8ada6f6c468b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] sway-beta: init at 1.0-beta1
+Date: Tue, 23 Oct 2018 17:04:05 +0000
+Message-ID: <48829.c432333771@nixpkgs.nixlore.dev>
+In-Reply-To: <48829@nixpkgs.nixlore.dev>
+References: <48829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48843#discussion_r227482012
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48829#issuecomment-432333771
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/rng-tools/default.nix b/pkgs/tools/security/rng-tools/default.nix
-> @@ -1,24 +1,47 @@
-> [...]
-> +  configureFlags =
-> +       optional (!withJitterEntropy) "--disable-jitterentropy"
-> +    ++ optional (!withNistBeacon) "--without-nistbeacon"
-> +    ++ optional (!withGcrypt) "--without-libgcrypt";
-> +
-> +  buildInputs = [ libsysfs ]
-> +    ++ optional withJitterEntropy [ jitterentropy ]
-> +    ++ optional withGcrypt [ libgcrypt ]
+> Git isn't really required. You can set 'sway-version' in meson flags. I'm not sure how it would work just including git since it won't have the git directory to determine the version tag/commit.
 
-```suggestion
-    ++ optional withGcrypt [ libgcrypt.dev ]
-```
+See 7307d80 
 
-Otherwise the headers are not found during configurePhase
+> @Synthetica9 thanks for asking Drew, you can remove meta.broken = true then.
+
+See https://github.com/NixOS/nixpkgs/pull/48869
