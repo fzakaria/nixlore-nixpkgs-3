@@ -1,27 +1,19 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] programs.sway-beta: module init (temporary until sway-beta becomes sway-1.0)
-Date: Tue, 23 Oct 2018 20:53:37 +0000
-Message-ID: <48916.rc227560071@nixpkgs.nixlore.dev>
-In-Reply-To: <48916.rc227558790@nixpkgs.nixlore.dev>
-References: <48916@nixpkgs.nixlore.dev> <48916.rc227558790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rng-tools: 5 -> 6.6, jitterentropy: init at 2.1.2
+Date: Tue, 23 Oct 2018 20:59:09 +0000
+Message-ID: <48843.c432417297@nixpkgs.nixlore.dev>
+In-Reply-To: <48843@nixpkgs.nixlore.dev>
+References: <48843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48916#discussion_r227560071
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48843#issuecomment-432417297
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
-> @@ -4,82 +4,30 @@ with lib;
-> [...]
-> -      example = literalExample ''
-> -        with pkgs; [
-> -          i3lock light termite
-> -        ]
-> -      '';
-> +    package = mkOption {
-> +      type = types.package;
-> +      default = pkgs.sway-beta;
+> Do we add `enableParallelBuilding = true` for all packages if it doesn't seem to cause problems?
 
-I think that makes sense. Should I do a "split" module sort of thing where I keep the setcap wrapper unless `programs.sway.beta = true` or something?
+Yes. It's not the default because some packages break with this, but otherwise it's good practice to add it (after testing) and benefit from faster builds :)
+
+Regarding `rng-tools` configure flags I think your defaults are sane as is (RDRAND with libgcrypt enabled / NIST beacon and jitter entropy on-demand only). I was mostly curious. :cat2:
