@@ -1,17 +1,29 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql_11: init at 11.0
-Date: Tue, 23 Oct 2018 20:42:22 +0000
-Message-ID: <48664.c432411715@nixpkgs.nixlore.dev>
-In-Reply-To: <48664@nixpkgs.nixlore.dev>
-References: <48664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] programs.sway-beta: module init (temporary until sway-beta becomes sway-1.0)
+Date: Tue, 23 Oct 2018 20:45:08 +0000
+Message-ID: <48916.rc227557343@nixpkgs.nixlore.dev>
+In-Reply-To: <48916@nixpkgs.nixlore.dev>
+References: <48916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48664#issuecomment-432411715
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48916#discussion_r227557343
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think all those recompilation come from the `stdenv` -> `clangStdEnv` change.
+> diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
+> @@ -4,82 +4,30 @@ with lib;
+> [...]
+> -      If you call "sway" with any parameters the extraSessionCommands won't be
+> -      executed and Sway won't be launched with dbus-launch'';
+> -
+> -    extraSessionCommands = mkOption {
+> -      type = types.lines;
+> -      default = "";
+> -      example = ''
+> -        # Define a keymap (US QWERTY is the default)
 
-I think this change can be left for a later, independant, update, and leave jit unavailable for the moment. This allows to keep a lower impact for the moment and give opportunity for discussion on those changes.
+It might be nice to keep this since some users will need to set various XKB_ env vars before starting sway, but OTOH, if we remove it we can remove the sway wrapper entirely...
+
+thoughts?
