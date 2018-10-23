@@ -1,29 +1,15 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlformat: init at 0.8
-Date: Tue, 23 Oct 2018 10:21:32 +0000
-Message-ID: <48823.rc227325164@nixpkgs.nixlore.dev>
-In-Reply-To: <48823.rc227233838@nixpkgs.nixlore.dev>
-References: <48823@nixpkgs.nixlore.dev> <48823.rc227233838@nixpkgs.nixlore.dev>
+Date: Tue, 23 Oct 2018 10:22:29 +0000
+Message-ID: <48823.c432189343@nixpkgs.nixlore.dev>
+In-Reply-To: <48823@nixpkgs.nixlore.dev>
+References: <48823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48823#discussion_r227325164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48823#issuecomment-432189343
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/ocamlformat/default.nix b/pkgs/development/tools/ocaml/ocamlformat/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "ocaml-ppx";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "1i7rsbs00p43362yv7z7dw0qsnv7vjf630qk676qvfg7kg422w6j";
-> +  };
-> +
-> +  nativeBuildInputs = [
-
-I cannot reproduce. Looks suspicious.
-
-Also, the `bos` library seems not needed.
+It will work in a nix shell provided it is also globally installed ;-)
