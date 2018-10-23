@@ -1,15 +1,33 @@
-From: "mhaselsteiner" <mhaselsteiner@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add pythonPackage.wrf-python
-Date: Tue, 23 Oct 2018 07:14:24 +0000
-Message-ID: <48835.c432123545@nixpkgs.nixlore.dev>
-In-Reply-To: <48835@nixpkgs.nixlore.dev>
-References: <48835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sequeler: 0.6.2 -> 0.6.3
+Date: Tue, 23 Oct 2018 07:24:42 +0000
+Message-ID: <48858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48835#issuecomment-432123545
-X-GitHub-Login: mhaselsteiner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48858
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the feedback.  I will try to apply the changes asap.
+###### Motivation for this change
+Changelog: https://github.com/Alecaddd/sequeler/releases/tag/v0.6.3
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48858
+base-commit: 66760c7c5c08c9d632e5a786a88626c97299a6a4
