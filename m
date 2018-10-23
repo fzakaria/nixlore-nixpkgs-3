@@ -1,15 +1,31 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Overriding gtk2hs-buildtools through overrides is not complete
-Date: Tue, 23 Oct 2018 15:29:57 +0000
-Message-ID: <48891.c432295895@nixpkgs.nixlore.dev>
-In-Reply-To: <48891@nixpkgs.nixlore.dev>
-References: <48891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smplayer: 18.9.0 -> 18.10.0
+Date: Tue, 23 Oct 2018 15:34:37 +0000
+Message-ID: <48887.c432297867@nixpkgs.nixlore.dev>
+In-Reply-To: <48887@nixpkgs.nixlore.dev>
+References: <48887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48891#issuecomment-432295895
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48887#issuecomment-432297867
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(is @peti still the person in charge of Haskell infra?)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48887&attempt_id=379e0be8-9aed-4e26-bf2b-95bcdce5bbac)
+
+Attempted: smplayer
+
+Partial log (click to expand)
+```
+shrinking /nix/store/vdlsq1h7hfqcz4qbycmdgs1z6253vq7x-smplayer-18.10.0/bin/simple_web_server
+shrinking /nix/store/vdlsq1h7hfqcz4qbycmdgs1z6253vq7x-smplayer-18.10.0/bin/smplayer
+gzipping man pages under /nix/store/vdlsq1h7hfqcz4qbycmdgs1z6253vq7x-smplayer-18.10.0/share/man/
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/vdlsq1h7hfqcz4qbycmdgs1z6253vq7x-smplayer-18.10.0/bin
+patching script interpreter paths in /nix/store/vdlsq1h7hfqcz4qbycmdgs1z6253vq7x-smplayer-18.10.0
+checking for references to /build in /nix/store/vdlsq1h7hfqcz4qbycmdgs1z6253vq7x-smplayer-18.10.0...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/vdlsq1h7hfqcz4qbycmdgs1z6253vq7x-smplayer-18.10.0
+```
