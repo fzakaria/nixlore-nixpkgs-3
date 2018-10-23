@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dragonfly-reverb: 0.9.1 -> 0.9.4
-Date: Tue, 23 Oct 2018 10:37:48 +0000
-Message-ID: <48691.c432194093@nixpkgs.nixlore.dev>
+Date: Tue, 23 Oct 2018 10:38:19 +0000
+Message-ID: <48691.c432194283@nixpkgs.nixlore.dev>
 In-Reply-To: <48691@nixpkgs.nixlore.dev>
 References: <48691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48691#issuecomment-432194093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48691#issuecomment-432194283
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48691&attempt_id=972fc2fd-35b3-4648-a5e8-eb4889aebc95)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48691&attempt_id=cb107252-34ea-4655-8a92-4e1548b7b4bb)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: dragonfly-reverb
+The following builds were skipped because they don't evaluate on x86_64-darwin: dragonfly-reverb
 
 Partial log (click to expand)
 ```
