@@ -1,63 +1,34 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: timedatectl doesn't accurately reflect if a given NTP service is running
-Date: Tue, 23 Oct 2018 20:38:43 +0000
-Message-ID: <48917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tealdeer: 1.0.0 -> 1.1.0
+Date: Tue, 23 Oct 2018 20:39:06 +0000
+Message-ID: <48918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48917
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48918
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+bump tealdeer version to 1.1.0 and adapt `meta.description` to [changed upstream README](https://github.com/dbrgn/tealdeer/commit/0341b37599648a4545a840b55d6fe8d1e457d1cd).
 
-By default, `timedatectl` has a field describing the current status of the running NTP service on the machine; however, if using `ntpd` or `chronyd` for example, this information is not available:
+###### Motivation for this change
 
-```
-$ timedatectl
-               Local time: Tue 2018-10-23 15:37:55 CDT
-           Universal time: Tue 2018-10-23 20:37:55 UTC
-                 RTC time: Tue 2018-10-23 20:37:55
-                Time zone: America/Chicago (CDT, -0500)
-System clock synchronized: yes
-              NTP service: N/A
-          RTC in local TZ: no
-```
+###### Things done
 
-### Steps to reproduce
-
-`timedatectl` with any NTP service will not actually tell you if it's enabled or not, but it should.
-
-## Fixing it
-
-Luckily there is a very easy way to fix this: the man page for [systemd-timedated.service](https://www.freedesktop.org/software/systemd/man/systemd-timedated.service.html) and [timedatectl](https://www.freedesktop.org/software/systemd/man/timedatectl.html) describe the environment variable `SYSTEMD_TIMEDATED_NTP_SERVICES`, which is a colon-separated list of systemd service names, representing running NTP services themselves.
-
-`SYSTEMD_TIMEDATED_NTP_SERVICES` must be set in the environment of `systemd-timedated.service`, which is luckily packaged up nicely for us, of course.
-
-Therefore, every single NTP service simply needs to set its service name as the value of `SYSTEMD_TIMEDATED_NTP_SERVICES`, and in return `timedatectl` will show the proper output (in the below example, my system is running `chronyd`):
-
-```
-$ systemctl status chronyd.service                                                                                                                  /etc/nixos/nixpkgs
-● chronyd.service - chrony NTP daemon
-   Loaded: loaded (/nix/store/dfjjzcplrn2i44chyg7jif5xii7xnx4p-unit-chronyd.service/chronyd.service; enabled; vendor preset: enabled)
-   Active: active (running) since Wed 2018-10-17 19:48:13 CDT; 5 days ago
- Main PID: 105137 (chronyd)
-    Tasks: 1 (limit: 19660)
-   Memory: 11.4M
-   CGroup: /system.slice/chronyd.service
-           └─105137 /nix/store/jdb3v4g17nbxqdl6vlvfc25f1ydkcc6l-chrony-3.3/bin/chronyd -n -m -u chrony -f /nix/store/14z3hdpp8ahzsv0qqymhiicn27lh13nn-chrony.conf
-...
-
-$ timedatectl                                                                                                                                       /etc/nixos/nixpkgs
-               Local time: Tue 2018-10-23 15:47:00 CDT
-           Universal time: Tue 2018-10-23 20:47:00 UTC
-                 RTC time: Tue 2018-10-23 20:47:00
-                Time zone: America/Chicago (CDT, -0500)
-System clock synchronized: yes
-              NTP service: active
-          RTC in local TZ: no
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/48917
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48918
+base-commit: 516681c8726018fecd0e31ae755cb9a9c01a75e5
