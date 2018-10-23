@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml: 1.2018.11 -> 1.2018.12
-Date: Tue, 23 Oct 2018 22:09:53 +0000
-Message-ID: <48923.c432440131@nixpkgs.nixlore.dev>
-In-Reply-To: <48923@nixpkgs.nixlore.dev>
-References: <48923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] programs.sway-beta: module init (temporary until sway-beta becomes sway-1.0)
+Date: Tue, 23 Oct 2018 22:10:11 +0000
+Message-ID: <48916.rc227583683@nixpkgs.nixlore.dev>
+In-Reply-To: <48916.rc227557343@nixpkgs.nixlore.dev>
+References: <48916@nixpkgs.nixlore.dev> <48916.rc227557343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48923#issuecomment-432440131
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48916#discussion_r227583683
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48923&attempt_id=74b0b7eb-05ef-474d-9bdb-d8654744f9bf)
+> diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
+> @@ -4,82 +4,30 @@ with lib;
+> [...]
+> -      If you call "sway" with any parameters the extraSessionCommands won't be
+> -      executed and Sway won't be launched with dbus-launch'';
+> -
+> -    extraSessionCommands = mkOption {
+> -      type = types.lines;
+> -      default = "";
+> -      example = ''
+> -        # Define a keymap (US QWERTY is the default)
 
-Attempted: plantuml
-
-Partial log (click to expand)
-```
-    -splash             To display a splash screen with some progress bar
-    -progress           To display a textual progress bar in console
-    -pipeimageindex N   To generate the Nth image with pipe option
-    -stdlib             To print standart library info
-    -extractstdlib      To extract PlantUML Standard Library into stdlib folder
-    -filename "example.puml"    To override %filename% variable
-    -preproc            To output preprocessor text of diagrams
-
-If needed, you can setup the environment variable GRAPHVIZ_DOT.
-/nix/store/5zrbri38di1c3j3rnh6bh6rgs0xi3llj-plantuml-1.2018.12
-```
+We can remove this for `Sway 1.0` because it can/should be configured in the sway configuration, see https://github.com/swaywm/sway/wiki#keyboard-layout, but we should make that obvious (e.g. print an error message with instructions, if this option is set after the switch to 1.0).
