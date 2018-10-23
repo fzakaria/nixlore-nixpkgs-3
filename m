@@ -1,21 +1,36 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] sway-beta: init at 1.0-beta1
-Date: Tue, 23 Oct 2018 17:04:05 +0000
-Message-ID: <48829.c432333771@nixpkgs.nixlore.dev>
-In-Reply-To: <48829@nixpkgs.nixlore.dev>
-References: <48829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rng-tools: 5 -> 6.6, jitterentropy: init at 2.1.2
+Date: Tue, 23 Oct 2018 17:06:17 +0000
+Message-ID: <48843.rc227482788@nixpkgs.nixlore.dev>
+In-Reply-To: <48843.patch.8ada6f6c468b@nixpkgs.nixlore.dev>
+References: <48843@nixpkgs.nixlore.dev> <48843.patch.8ada6f6c468b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48829#issuecomment-432333771
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48843#discussion_r227482788
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Git isn't really required. You can set 'sway-version' in meson flags. I'm not sure how it would work just including git since it won't have the git directory to determine the version tag/commit.
+> diff --git a/pkgs/tools/security/rng-tools/default.nix b/pkgs/tools/security/rng-tools/default.nix
+> @@ -1,24 +1,47 @@
+> [...]
+>  
+>    meta = {
+>      description = "A random number generator daemon";
+> -
+> -    homepage = https://sourceforge.net/projects/gkernel;
+> -
+> +    homepage = https://github.com/nhorman/rng-tools;
+>      license = stdenv.lib.licenses.gpl2;
 
-See 7307d80 
+(nitpick) Might be `gpl2Plus` since all the source files seems to include the following header:
 
-> @Synthetica9 thanks for asking Drew, you can remove meta.broken = true then.
+```
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+```
 
-See https://github.com/NixOS/nixpkgs/pull/48869
+But really not a blocker :smile_cat:
