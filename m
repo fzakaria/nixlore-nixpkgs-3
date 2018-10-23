@@ -1,15 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: add perl.withPackages
-Date: Tue, 23 Oct 2018 10:23:47 +0000
-Message-ID: <48815.merged.1540290227@nixpkgs.nixlore.dev>
-In-Reply-To: <48815@nixpkgs.nixlore.dev>
-References: <48815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gocode: 2018-07-27 -> 2018-10-22
+Date: Tue, 23 Oct 2018 10:25:21 +0000
+Message-ID: <48832.c432190225@nixpkgs.nixlore.dev>
+In-Reply-To: <48832@nixpkgs.nixlore.dev>
+References: <48832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48832#issuecomment-432190225
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e20e1e5c2cb247ed3c10d9560db7c3a509115674.
+backported in c162a0af643639db0e3114e2b3a38c696f819773
