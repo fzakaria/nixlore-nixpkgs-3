@@ -1,46 +1,30 @@
-From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@sourcediver.org>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gem-config: set libmagic for magic
-Date: Tue, 23 Oct 2018 14:44:51 +0000
-Message-ID: <48884.patch.e247a158a2b0@nixpkgs.nixlore.dev>
-In-Reply-To: <48884@nixpkgs.nixlore.dev>
-References: <48884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tikzit: init at 2.0
+Date: Tue, 23 Oct 2018 14:44:53 +0000
+Message-ID: <48885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48884/commits/e247a158a2b05f693567c90e6633a96c77ebbedb
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48885
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ruby-modules/gem-config/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+New package for typesetting string diagrams
 
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index 8640d43775dc..01644080b40c 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -22,7 +22,7 @@
- , pkgconfig , ncurses, xapian_1_2_22, gpgme, utillinux, fetchpatch, tzdata, icu, libffi
- , cmake, libssh2, openssl, mysql, darwin, git, perl, pcre, gecode_3, curl
- , msgpack, qt48, libsodium, snappy, libossp_uuid, lxc, libpcap, xorg, gtk2, buildRubyGem
--, cairo, re2, rake, gobjectIntrospection, gdk_pixbuf, zeromq, graphicsmagick, libcxx
-+, cairo, re2, rake, gobjectIntrospection, gdk_pixbuf, zeromq, graphicsmagick, libcxx, file
- }@args:
- 
- let
-@@ -218,6 +218,14 @@ in
-     ];
-   };
- 
-+  magic = attrs: {
-+    buildInputs = [ file ];
-+    postInstall = ''
-+      installPath=$(cat $out/nix-support/gem-meta/install-path)
-+      sed -e 's@ENV\["MAGIC_LIB"\] ||@ENV\["MAGIC_LIB"\] || "${file}/lib/libmagic.so" ||@' -i $installPath/lib/magic/api.rb
-+    '';
-+  };
-+
-   msgpack = attrs: {
-     buildInputs = [ msgpack ];
-   };
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48885
+base-commit: 0d15004cbae4dfcc453d26262c68f5cb86d457fa
