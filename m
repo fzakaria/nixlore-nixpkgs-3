@@ -1,33 +1,34 @@
-From: "royneary" <royneary@users.noreply.github.com>
+From: "royneary" <christian@ulrich.earth>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] git-bug: init at 0.4.0
-Date: Tue, 23 Oct 2018 21:49:25 +0000
-Message-ID: <48924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers/maintainer-list: add royneary
+Date: Tue, 23 Oct 2018 21:49:26 +0000
+Message-ID: <48924.patch.6392bf5edf11@nixpkgs.nixlore.dev>
+In-Reply-To: <48924@nixpkgs.nixlore.dev>
+References: <48924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48924/commits/6392bf5edf113a3aa72e66a836343ed75b8e0685
 X-GitHub-Login: royneary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add [git-bug](https://github.com/MichaelMure/git-bug/), a decentralized bug tracker and propose myself as a maintainer.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48924
-base-commit: 516681c8726018fecd0e31ae755cb9a9c01a75e5
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 13fa3ba9151c..22ea07b9f118 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3641,6 +3641,11 @@
+     github = "roosemberth";
+     name = "Roosembert (Roosemberth) Palacios";
+   };
++  royneary = {
++    email = "christian@ulrich.earth";
++    github = "royneary";
++    name = "Christian Ulrich";
++  };
+   rprospero = {
+     email = "rprospero+nix@gmail.com";
+     github = "rprospero";
