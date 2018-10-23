@@ -1,30 +1,36 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] libuv: add licenses
-Date: Tue, 23 Oct 2018 18:17:21 +0000
-Message-ID: <48909.patch.0d0b4a89884c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] libsigc++: add license
+Date: Tue, 23 Oct 2018 18:17:22 +0000
+Message-ID: <48909.patch.6f854a2085fb@nixpkgs.nixlore.dev>
 In-Reply-To: <48909@nixpkgs.nixlore.dev>
 References: <48909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48909/commits/0d0b4a89884c5dc0afa77871508a2670ade54c2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48909/commits/6f854a2085fbfa41a0ccf28824cc8bee44b3a81c
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libuv/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/libsigcxx/1.2.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index e608ea300d1a..68c35c49ef37 100644
---- a/pkgs/development/libraries/libuv/default.nix
-+++ b/pkgs/development/libraries/libuv/default.nix
-@@ -66,6 +66,7 @@ stdenv.mkDerivation rec {
-     homepage    = https://github.com/libuv/libuv;
-     maintainers = with maintainers; [ cstrahan ];
-     platforms   = with platforms; linux ++ darwin;
-+    license     = with licenses; [ mit isc bsd2 bsd3 cc-by-40 ];
-   };
+diff --git a/pkgs/development/libraries/libsigcxx/1.2.nix b/pkgs/development/libraries/libsigcxx/1.2.nix
+index 38e5ffcb4de0..fa27a80e22ed 100644
+--- a/pkgs/development/libraries/libsigcxx/1.2.nix
++++ b/pkgs/development/libraries/libsigcxx/1.2.nix
+@@ -11,10 +11,11 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ m4];
  
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = https://libsigcplusplus.github.io/libsigcplusplus/;
+     description = "A typesafe callback system for standard C++";
+     branch = "1.2";
+-    platforms = stdenv.lib.platforms.unix;
++    platforms = platforms.unix;
++    license = licenses.lgpl3;
+   };
  }
