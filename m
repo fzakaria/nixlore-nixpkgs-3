@@ -1,15 +1,21 @@
-From: "truthadjustr" <truthadjustr@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Symlink available commands to bin
-Date: Sun, 21 Oct 2018 09:22:56 +0000
-Message-ID: <25322.c431652546@nixpkgs.nixlore.dev>
+Date: Tue, 23 Oct 2018 13:07:31 +0000
+Message-ID: <25322.c432238932@nixpkgs.nixlore.dev>
 In-Reply-To: <25322@nixpkgs.nixlore.dev>
 References: <25322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25322#issuecomment-431652546
-X-GitHub-Login: truthadjustr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25322#issuecomment-432238932
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-how about `#!/usr/bin/env awk -f` ???
+```console
+$ cat ./foo.awk
+#!/usr/bin/env -S awk -f
+END { printf "WORKS" }
+$ ./foo.awk </dev/null
+WORKS
+```
