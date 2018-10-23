@@ -1,21 +1,44 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] sway-beta: init at 1.0-beta1
-Date: Tue, 23 Oct 2018 17:11:58 +0000
-Message-ID: <48829.c432336536@nixpkgs.nixlore.dev>
-In-Reply-To: <48829@nixpkgs.nixlore.dev>
-References: <48829@nixpkgs.nixlore.dev>
+Subject: mysql-workbench: Authentication plugin 'caching_sha2_password' cannot be loaded: /nix/store/72ma1cha9j8v3blvn23xdmxmn9l2is8r-mysql-5.7.20/lib/mysql/plugin/caching_sha2_password.so: cannot open shared object file: No such file or directory
+Date: Tue, 23 Oct 2018 17:14:27 +0000
+Message-ID: <48902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48829#issuecomment-432336536
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48902
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would you mind creating a new file beta.nix (or something similar) for Sway 1.0? In general it is a good idea to avoid redundancy but in this case we don't need to maintain 0.15.x for long and the build system changed. IMO it would therefore be cleaner to use a separate file (even though there will be some redundancy).
+## Issue description
 
-Sure thing, working on it.
+I can't connect to a MySQL instance. It works with a Mariadb instance but maybe it's not using the same plugin.
 
-> Instead of Git (not required) you can use the following: mesonFlags = [ "-Dsway-version=${version}" ];. And the build workflow for the man pages changed as well (they now require scdoc). You can have a look at https://github.com/primeos/nixpkgs-primeos/blob/master/default.nix#L75 if you want (it's probably not perfect, as I didn't check if all dependencies are still required (etc.), but it works).
+![image](https://user-images.githubusercontent.com/24027/47378020-daf19680-d6c4-11e8-882e-6687b95fea7a.png)
 
-Did that in 7307d80
+
+### Steps to reproduce
+
+Start a MySQL instance with docker:
+`docker run -d -p 3306:3306 -e MYSQL_ROOT_PASSWORD=some_long_password mysql`
+
+Try to connect with mysql-workbench.
+
+## Technical details
+
+I installed mysql-workbench with home-manager.
+
+I'm using mysql-workbench **6.3**.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.76, NixOS, 18.03.133311.5d19e3e78fb (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixos-18.03, nixos-unstable-19.03pre155751.45a419ab5a2"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48902
