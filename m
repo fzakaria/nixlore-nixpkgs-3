@@ -1,31 +1,46 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sphinx: 1.7.9 -> 1.8.2
-Date: Tue, 23 Oct 2018 17:58:06 +0000
-Message-ID: <48841.c432353861@nixpkgs.nixlore.dev>
-In-Reply-To: <48841@nixpkgs.nixlore.dev>
-References: <48841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/rootston: Remove the module and the package
+Date: Tue, 23 Oct 2018 18:01:02 +0000
+Message-ID: <48905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48841#issuecomment-432353861
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48905
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48841&attempt_id=d6cd55c5-7a58-46fd-8e50-efc4661088a0)
+Rootston is just a reference compositor so it doesn't make that much
+sense to have a module for it. Upstream doesn't really like it as well:
 
-Attempted: python27Packages.sphinx, python36Packages.sphinx
+"Rootston will never be intended for downstream packages, it's an
+internal thing we use for testing." - SirCmpwn [0]
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/7fnlw0nvkjdb0pyxv83wgm7kdcd1km05-python3.6-Sphinx-1.8.1.drv': 1 dependencies couldn't be built
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/f6fdq9rjpdkjg8a0vvr0877xfcplp4vq-python2.7-Sphinx-1.8.1/lib  /nix/store/f6fdq9rjpdkjg8a0vvr0877xfcplp4vq-python2.7-Sphinx-1.8.1/bin
-patching script interpreter paths in /nix/store/f6fdq9rjpdkjg8a0vvr0877xfcplp4vq-python2.7-Sphinx-1.8.1
-checking for references to /build in /nix/store/f6fdq9rjpdkjg8a0vvr0877xfcplp4vq-python2.7-Sphinx-1.8.1...
-wrapping `/nix/store/f6fdq9rjpdkjg8a0vvr0877xfcplp4vq-python2.7-Sphinx-1.8.1/bin/sphinx-build'...
-wrapping `/nix/store/f6fdq9rjpdkjg8a0vvr0877xfcplp4vq-python2.7-Sphinx-1.8.1/bin/sphinx-autogen'...
-wrapping `/nix/store/f6fdq9rjpdkjg8a0vvr0877xfcplp4vq-python2.7-Sphinx-1.8.1/bin/sphinx-apidoc'...
-wrapping `/nix/store/f6fdq9rjpdkjg8a0vvr0877xfcplp4vq-python2.7-Sphinx-1.8.1/bin/sphinx-quickstart'...
-error: build of '/nix/store/7fnlw0nvkjdb0pyxv83wgm7kdcd1km05-python3.6-Sphinx-1.8.1.drv' failed
-```
+Removing the package and the module shouldn't cause much problems
+because it was marked as broken until
+886131c2434dfce5e3c8a3584467ae914b482ce9. If required the package can
+still be accessed via wlroots.bin (could be useful for testing
+purposes).
+
+[0]: https://github.com/NixOS/nixpkgs/issues/38344#issuecomment-378449256
+
+cc #38344, #48869, #48829
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48905
+base-commit: 0db57307e6dcafcf1298079dc337eb82daaf279c
