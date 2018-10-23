@@ -1,42 +1,31 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sfml: use fetchzip instead of fetchurl
-Date: Tue, 23 Oct 2018 18:09:45 +0000
-Message-ID: <48907.patch.cad29934f576@nixpkgs.nixlore.dev>
-In-Reply-To: <48907@nixpkgs.nixlore.dev>
-References: <48907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shairport-sync: 3.2.1 -> 3.2.2
+Date: Tue, 23 Oct 2018 18:10:15 +0000
+Message-ID: <48904.c432358523@nixpkgs.nixlore.dev>
+In-Reply-To: <48904@nixpkgs.nixlore.dev>
+References: <48904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48907/commits/cad29934f576839234ce7896eaf2a98c4ab4e9f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48904#issuecomment-432358523
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't use fetchurl for changing GitHub archive tarballs
----
- pkgs/development/libraries/sfml/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48904&attempt_id=b925f6eb-60c1-4e4a-82da-fc486bad88bb)
 
-diff --git a/pkgs/development/libraries/sfml/default.nix b/pkgs/development/libraries/sfml/default.nix
-index f927493e6685..37ef0ce75271 100644
---- a/pkgs/development/libraries/sfml/default.nix
-+++ b/pkgs/development/libraries/sfml/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, cmake, libX11, freetype, libjpeg, openal, flac, libvorbis
-+{ stdenv, fetchzip, cmake, libX11, freetype, libjpeg, openal, flac, libvorbis
- , glew, libXrandr, libXrender, udev, xcbutilimage
- , IOKit, Foundation, AppKit, OpenAL
- }:
-@@ -9,9 +9,10 @@ in
- 
- stdenv.mkDerivation rec {
-   name = "sfml-${version}";
--  src = fetchurl {
-+
-+  src = fetchzip {
-     url = "https://github.com/SFML/SFML/archive/${version}.tar.gz";
--    sha256 = "11f7w5l87b7g07a0g844hm43qdfs2j3rzxf6haga32nc2ylr3323";
-+    sha256 = "0abr8ri2ssfy9ylpgjrr43m6rhrjy03wbj9bn509zqymifvq5pay";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+The following builds were skipped because they don't evaluate on x86_64-darwin: shairport-sync
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
