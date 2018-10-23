@@ -1,15 +1,15 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages_latest.ocaml: 4.07.0 -> 4.07.1
-Date: Tue, 23 Oct 2018 15:17:12 +0000
-Message-ID: <47875.c432290496@nixpkgs.nixlore.dev>
-In-Reply-To: <47875@nixpkgs.nixlore.dev>
-References: <47875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add pkgs.nixosTest
+Date: Tue, 23 Oct 2018 15:53:04 +0000
+Message-ID: <47684.c432306019@nixpkgs.nixlore.dev>
+In-Reply-To: <47684@nixpkgs.nixlore.dev>
+References: <47684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47875#issuecomment-432290496
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47684#issuecomment-432306019
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl rebuild?
+@GrahamcOfBorg build tests.nixos-functions.nixosTest-test tests.nixos-functions.nixos-test
