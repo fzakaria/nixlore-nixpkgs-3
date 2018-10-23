@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.09] mu: fix build for `withMug = true`
-Date: Tue, 23 Oct 2018 09:38:33 +0000
-Message-ID: <48830.merged.1540287513@nixpkgs.nixlore.dev>
-In-Reply-To: <48830@nixpkgs.nixlore.dev>
-References: <48830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jackett: 0.10.304 -> 0.10.365
+Date: Tue, 23 Oct 2018 09:39:20 +0000
+Message-ID: <48821.c432174799@nixpkgs.nixlore.dev>
+In-Reply-To: <48821@nixpkgs.nixlore.dev>
+References: <48821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48830
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48821#issuecomment-432174799
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as 694aff67f89a85290023746443bb7131bfc4676b.
+Not so many actually. I tried to remove old mono versions but we have some projects that are no longer maintained and not compatible with later releases. We should probably remove those.
