@@ -1,27 +1,24 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] sway-beta: init at 1.0-beta1
-Date: Tue, 23 Oct 2018 11:09:02 +0000
-Message-ID: <48829.rc227339967@nixpkgs.nixlore.dev>
-In-Reply-To: <48829.patch.d9695cb80d9c@nixpkgs.nixlore.dev>
-References: <48829@nixpkgs.nixlore.dev> <48829.patch.d9695cb80d9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gitlab: 11.3.4 -> 11.4.0 (plus related)
+Date: Tue, 23 Oct 2018 11:14:40 +0000
+Message-ID: <48870.c432204717@nixpkgs.nixlore.dev>
+In-Reply-To: <48870@nixpkgs.nixlore.dev>
+References: <48870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48829#discussion_r227339967
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48870#issuecomment-432204717
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-> @@ -1,40 +1,62 @@
-> [...]
-> +    ] ++ stdenv.lib.optional mesonBuild [ meson ninja
-> +    ];
-> +
-> +
-> +    buildInputs = [
-> +      wayland wlc libxkbcommon pcre json_c dbus
-> +      pango cairo libinput libcap pam gdk_pixbuf libpthreadstubs
-> +      libXdmcp wlroots wayland-protocols git
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48870&attempt_id=7ff448d5-1ef1-4c61-874e-9b2e0b42ba71)
 
-I didn't look at the source, but having `git` in `buildInputs` looks unusual for this kind of package. Why is this required?
+Attempted: gitaly, gitlab, gitlab-workhorse
+
+Partial log (click to expand)
+```
+/nix/store/rljax8ajn0ap5kfkvhas00lq33i30y7r-gitaly-0.125.1-bin
+/nix/store/h6yycqkck19wc72m34hr7wm1a243i5v9-gitlab-11.4.0
+/nix/store/4rg88v3pvcjri06bvcyjk4h0167bf3zc-gitlab-workhorse-7.0.0
+```
