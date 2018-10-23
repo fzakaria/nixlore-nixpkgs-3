@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] sway-beta: init at 1.0-beta1
-Date: Tue, 23 Oct 2018 10:44:09 +0000
-Message-ID: <48829.c432196150@nixpkgs.nixlore.dev>
-In-Reply-To: <48829@nixpkgs.nixlore.dev>
-References: <48829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 11.3.1 -> 11.4.0
+Date: Tue, 23 Oct 2018 10:44:17 +0000
+Message-ID: <48867.c432196175@nixpkgs.nixlore.dev>
+In-Reply-To: <48867@nixpkgs.nixlore.dev>
+References: <48867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48829#issuecomment-432196150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48867#issuecomment-432196175
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48829&attempt_id=ce7e5f89-c374-4392-ac06-d123e28ac0b5)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48867&attempt_id=0fe8f2f7-07e6-4c1d-9fe2-f90dbb8a8605)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: sway-beta
+Attempted: gitlab-runner
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking /nix/store/nyvjwdnlwwnyx6m428h09wgvgmgfy530-gitlab-runner-11.4.0-bin/bin/gitlab-runner
+shrinking /nix/store/nyvjwdnlwwnyx6m428h09wgvgmgfy530-gitlab-runner-11.4.0-bin/bin/pull-images-for-tests
+shrinking /nix/store/nyvjwdnlwwnyx6m428h09wgvgmgfy530-gitlab-runner-11.4.0-bin/bin/gitlab-runner-helper
+shrinking /nix/store/nyvjwdnlwwnyx6m428h09wgvgmgfy530-gitlab-runner-11.4.0-bin/bin/scripts
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/nyvjwdnlwwnyx6m428h09wgvgmgfy530-gitlab-runner-11.4.0-bin/bin
+patching script interpreter paths in /nix/store/nyvjwdnlwwnyx6m428h09wgvgmgfy530-gitlab-runner-11.4.0-bin
+checking for references to /build in /nix/store/nyvjwdnlwwnyx6m428h09wgvgmgfy530-gitlab-runner-11.4.0-bin...
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+/nix/store/nyvjwdnlwwnyx6m428h09wgvgmgfy530-gitlab-runner-11.4.0-bin
 ```
