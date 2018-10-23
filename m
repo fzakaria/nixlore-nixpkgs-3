@@ -1,49 +1,36 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] libwpd: add meta data
-Date: Tue, 23 Oct 2018 18:17:24 +0000
-Message-ID: <48909.patch.81029a99eef5@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] libwpg: add licenses
+Date: Tue, 23 Oct 2018 18:17:25 +0000
+Message-ID: <48909.patch.970a1ce522cc@nixpkgs.nixlore.dev>
 In-Reply-To: <48909@nixpkgs.nixlore.dev>
 References: <48909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48909/commits/81029a99eef591935375c9fae77233898c285da0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48909/commits/970a1ce522cc7e41f0571dab19ca8dea45823700
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libwpd/0.8.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/libwpg/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libwpd/0.8.nix b/pkgs/development/libraries/libwpd/0.8.nix
-index 49012f8bddf8..736b1a45fa20 100644
---- a/pkgs/development/libraries/libwpd/0.8.nix
-+++ b/pkgs/development/libraries/libwpd/0.8.nix
-@@ -2,19 +2,22 @@
- 
- stdenv.mkDerivation rec {
-   name = "libwpd-0.8.14";
--  
-+
-   src = fetchurl {
-     url = "mirror://sourceforge/libwpd/${name}.tar.gz";
-     sha256 = "1syli6i5ma10cwzpa61a18pyjmianjwsf6pvmvzsh5md6yk4yx01";
-   };
--  
-+
-   patches = [ ./gcc-0.8.patch ];
- 
-   buildInputs = [ glib libgsf libxml2 ];
- 
-   nativeBuildInputs = [ pkgconfig bzip2 ];
+diff --git a/pkgs/development/libraries/libwpg/default.nix b/pkgs/development/libraries/libwpg/default.nix
+index 9d262910e14f..99808be2b216 100644
+--- a/pkgs/development/libraries/libwpg/default.nix
++++ b/pkgs/development/libraries/libwpg/default.nix
+@@ -11,10 +11,10 @@ stdenv.mkDerivation rec {
+   buildInputs = [ libwpd zlib librevenge ];
+   nativeBuildInputs = [ pkgconfig ];
  
 -  meta = {
--    platforms = stdenv.lib.platforms.unix;
 +  meta = with stdenv.lib; {
-+    description = "Library for importing WordPerfect documents";
-+    homepage = http://libwpd.sourceforge.net;
+     homepage = http://libwpg.sourceforge.net;
+     description = "C++ library to parse WPG";
+-    maintainers = [ ];
+-    platforms = stdenv.lib.platforms.all;
 +    license = with licenses; [ lgpl21 mpl20 ];
-+    platforms = platforms.unix;
++    platforms = platforms.all;
    };
  }
