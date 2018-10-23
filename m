@@ -1,29 +1,20 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "demyanrogozhin" <demyanrogozhin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: add custom options
-Date: Tue, 23 Oct 2018 14:12:56 +0000
-Message-ID: <48875.rc227410991@nixpkgs.nixlore.dev>
-In-Reply-To: <48875.rc227378210@nixpkgs.nixlore.dev>
-References: <48875@nixpkgs.nixlore.dev> <48875.rc227378210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] particl-core: 0.16.2.0 -> 0.17.0.2
+Date: Tue, 23 Oct 2018 14:14:54 +0000
+Message-ID: <48836.c432264440@nixpkgs.nixlore.dev>
+In-Reply-To: <48836@nixpkgs.nixlore.dev>
+References: <48836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48875#discussion_r227410991
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48836#issuecomment-432264440
+X-GitHub-Login: demyanrogozhin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -341,6 +341,44 @@ in
-> [...]
-> +          test -d ${cfg.stateDir}/logs || mkdir -m 750 -p ${cfg.stateDir}/logs
-> +          test `stat -c %a ${cfg.stateDir}` = "750" || chmod 750 ${cfg.stateDir}
-> +          test `stat -c %a ${cfg.stateDir}/logs` = "750" || chmod 750 ${cfg.stateDir}/logs
-> +          chown -R ${cfg.user}:${cfg.group} ${cfg.stateDir}
-> +        '';
-> +        description = "
-> +          Shell commands executed before the service's nginx is started.
-> +        ";
+> I agree that running benchmarks during Hydra build doesn't make much sense. But I suggest to keep the tests enabled unless they take so much time that Hydra builds time out. Is that the case here?
 
-everything above the command 
-`/nix/store/zg5sc4sby91mp4xvd29s9f1i7yc67va3-nginx-1.14.0/bin/nginx`
-normal worked.
+Yes, it takes time. I trying to reduce build time as much as possible, because in parallel PR for particl-qt all builds timed out (even on x86_64): #46760
+
+I have no clue how to speed-up compilation or prevent Hydra from timeout...
+Kindly appreciate your advice)
