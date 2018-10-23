@@ -1,27 +1,33 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] programs.sway-beta: module init (temporary until sway-beta becomes sway-1.0)
-Date: Tue, 23 Oct 2018 20:49:37 +0000
-Message-ID: <48916.rc227558790@nixpkgs.nixlore.dev>
-In-Reply-To: <48916@nixpkgs.nixlore.dev>
-References: <48916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: fix #48917 by setting SYSTEMD_TIMEDATED_NTP_SERVICES
+Date: Tue, 23 Oct 2018 20:53:08 +0000
+Message-ID: <48919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48916#discussion_r227558790
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48919
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
-> @@ -4,82 +4,30 @@ with lib;
-> [...]
-> -      example = literalExample ''
-> -        with pkgs; [
-> -          i3lock light termite
-> -        ]
-> -      '';
-> +    package = mkOption {
-> +      type = types.package;
-> +      default = pkgs.sway-beta;
+Setting this variable in the environment of systemd-timedated allows
+'timedatectl' to tell if an NTP service is running.
 
-I think the default should still be `sway` until 1.0.0 is officially released.
+Closes #48917.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] ~macOS~
+   - [ ] ~other Linux distributions~
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48919
+base-commit: 87e4e1ba72dafd0ea1208cd959d047c04612b4aa
