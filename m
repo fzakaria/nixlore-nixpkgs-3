@@ -1,27 +1,38 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] programs.sway-beta: module init (temporary until sway-beta becomes sway-1.0)
-Date: Tue, 23 Oct 2018 21:12:53 +0000
-Message-ID: <48916.rc227566588@nixpkgs.nixlore.dev>
-In-Reply-To: <48916.rc227558790@nixpkgs.nixlore.dev>
-References: <48916@nixpkgs.nixlore.dev> <48916.rc227558790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] r8168: init at 8.046.00
+Date: Tue, 23 Oct 2018 21:17:50 +0000
+Message-ID: <48921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48916#discussion_r227566588
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48921
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
-> @@ -4,82 +4,30 @@ with lib;
-> [...]
-> -      example = literalExample ''
-> -        with pkgs; [
-> -          i3lock light termite
-> -        ]
-> -      '';
-> +    package = mkOption {
-> +      type = types.package;
-> +      default = pkgs.sway-beta;
+###### Motivation for this change
 
-@xeji seems simpler, yes, I'd be fine with it. Are we worried about introducing sway-beta and then removing it weeks later, from a deprecation, backward-compat standpoint? Maybe we don't care since none of this is likely to slip into 18.09 in this form?
+My network card defaults to the r8169 driver. That however has a bug where it sometimes stops working after a suspend. So I'm packaging the alternative, which works flawless.
+
+@samueldr since just picking this package from the unstable channel isn't feasible (kernel versions have to match), would it be okay if I also add this to release-18.09?
+
+Also this is my first kernel module so I'd appreciate it if someone reviews this.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48921
+base-commit: 81047fa45827180eefa821ee70c5ab28da67c233
