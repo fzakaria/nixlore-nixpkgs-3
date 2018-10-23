@@ -1,19 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] sway-beta: init at 1.0-beta1
-Date: Tue, 23 Oct 2018 17:08:30 +0000
-Message-ID: <48829.r167535816@nixpkgs.nixlore.dev>
-In-Reply-To: <48829@nixpkgs.nixlore.dev>
-References: <48829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rng-tools: 5 -> 6.6, jitterentropy: init at 2.1.2
+Date: Tue, 23 Oct 2018 17:09:53 +0000
+Message-ID: <48843.c432335835@nixpkgs.nixlore.dev>
+In-Reply-To: <48843@nixpkgs.nixlore.dev>
+References: <48843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48829#pullrequestreview-167535816
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48843#issuecomment-432335835
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Would you mind creating a new file `beta.nix` (or something similar) for Sway 1.0? In general it is a good idea to avoid redundancy but in this case we don't need to maintain 0.15.x for long and the build system changed. IMO it would therefore be cleaner to use a separate file (even though there will be some redundancy).
-
-Instead of Git (not required) you can use the following: `mesonFlags = [ "-Dsway-version=${version}" ];`. And the build workflow for the man pages changed as well (they now require `scdoc`). You can have a look at https://github.com/primeos/nixpkgs-primeos/blob/master/default.nix#L75 if you want (it's probably not perfect, as I didn't check if all dependencies are still required (etc.), but it works).
+And for broader comments:
+* Consider adding `enableParallelBuilding = true` in both packages (these are not big builds but still)
+* Is jitter entropy source considered experimental? Is it disabled by default upstream or was it your choice?
