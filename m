@@ -1,17 +1,32 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rng-tools: 5 -> 6.6, jitterentropy: init at 2.1.2
-Date: Tue, 23 Oct 2018 17:09:53 +0000
-Message-ID: <48843.c432335835@nixpkgs.nixlore.dev>
-In-Reply-To: <48843@nixpkgs.nixlore.dev>
-References: <48843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opensmtpd: 6.0.3p1 -> 6.4.0
+Date: Tue, 23 Oct 2018 17:11:17 +0000
+Message-ID: <48901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48843#issuecomment-432335835
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48901
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And for broader comments:
-* Consider adding `enableParallelBuilding = true` in both packages (these are not big builds but still)
-* Is jitter entropy source considered experimental? Is it disabled by default upstream or was it your choice?
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48901
+base-commit: 591ba7335bae245733777c1c4eeedb4d34ef57af
