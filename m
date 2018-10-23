@@ -1,41 +1,31 @@
-From: "Nicolai Kamphenkel" <nicolai@kamphenkel.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update mysql.nix
-Date: Tue, 23 Oct 2018 19:50:01 +0000
-Message-ID: <48913.patch.c7ae959a3d49@nixpkgs.nixlore.dev>
-In-Reply-To: <48913@nixpkgs.nixlore.dev>
-References: <48913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn: add platforms
+Date: Tue, 23 Oct 2018 19:57:17 +0000
+Message-ID: <48912.c432395895@nixpkgs.nixlore.dev>
+In-Reply-To: <48912@nixpkgs.nixlore.dev>
+References: <48912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48913/commits/c7ae959a3d49e95b5a944c624899488dcd2126b7
-X-GitHub-Login: TheZyppi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48912#issuecomment-432395895
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ensure Databases and User does not work if the root password has changed
----
- nixos/modules/services/databases/mysql.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48912&attempt_id=b4e5a6a1-f888-4b09-a1f4-a97141e511aa)
 
-diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-index 0dde9ee6e2e5..f83cf1f10a5f 100644
---- a/nixos/modules/services/databases/mysql.nix
-+++ b/nixos/modules/services/databases/mysql.nix
-@@ -353,7 +353,7 @@ in
-               ${concatMapStrings (database: ''
-                 echo "CREATE DATABASE IF NOT EXISTS ${database};"
-               '') cfg.ensureDatabases}
--              ) | ${mysql}/bin/mysql -u root -N
-+              ) | ${mysql}/bin/mysql -u root -p${cfg.rootPassword} -N
-             ''}
- 
-             ${concatMapStrings (user:
-@@ -362,7 +362,7 @@ in
-                   ${concatStringsSep "\n" (mapAttrsToList (database: permission: ''
-                   echo "GRANT ${permission} ON ${database} TO '${user.name}'@'localhost';"
-                   '') user.ensurePermissions)}
--                ) | ${mysql}/bin/mysql -u root -N
-+                ) | ${mysql}/bin/mysql -u root -p${cfg.rootPassword} -N
-               '') cfg.ensureUsers}
- 
-           ''; # */
+Attempted: yarn
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/izh3dfjsy3zphch521abg2xabl5n6qlj-yarn-1.10.1
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/izh3dfjsy3zphch521abg2xabl5n6qlj-yarn-1.10.1/libexec  /nix/store/izh3dfjsy3zphch521abg2xabl5n6qlj-yarn-1.10.1/bin
+patching script interpreter paths in /nix/store/izh3dfjsy3zphch521abg2xabl5n6qlj-yarn-1.10.1
+/nix/store/izh3dfjsy3zphch521abg2xabl5n6qlj-yarn-1.10.1/libexec/yarn/lib/cli.js: interpreter directive changed from "/usr/bin/env node" to "/nix/store/4m537rp5vr3vwdvi324zzad3iq25zh8b-nodejs-8.12.0/bin/node"
+/nix/store/izh3dfjsy3zphch521abg2xabl5n6qlj-yarn-1.10.1/libexec/yarn/bin/yarnpkg: interpreter directive changed from "/usr/bin/env node" to "/nix/store/4m537rp5vr3vwdvi324zzad3iq25zh8b-nodejs-8.12.0/bin/node"
+/nix/store/izh3dfjsy3zphch521abg2xabl5n6qlj-yarn-1.10.1/libexec/yarn/bin/yarn.js: interpreter directive changed from "/usr/bin/env node" to "/nix/store/4m537rp5vr3vwdvi324zzad3iq25zh8b-nodejs-8.12.0/bin/node"
+/nix/store/izh3dfjsy3zphch521abg2xabl5n6qlj-yarn-1.10.1/libexec/yarn/bin/yarn: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/izh3dfjsy3zphch521abg2xabl5n6qlj-yarn-1.10.1...
+/nix/store/izh3dfjsy3zphch521abg2xabl5n6qlj-yarn-1.10.1
+```
