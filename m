@@ -1,15 +1,31 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ats2: 0.3.11 -> 0.3.12
-Date: Tue, 23 Oct 2018 19:06:56 +0000
-Message-ID: <48877.c432379319@nixpkgs.nixlore.dev>
+Date: Tue, 23 Oct 2018 19:07:15 +0000
+Message-ID: <48877.c432379410@nixpkgs.nixlore.dev>
 In-Reply-To: <48877@nixpkgs.nixlore.dev>
 References: <48877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48877#issuecomment-432379319
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48877#issuecomment-432379410
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ats2
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48877&attempt_id=7f7d6e71-38b7-4ed9-838b-2877e0046519)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: ats2
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
