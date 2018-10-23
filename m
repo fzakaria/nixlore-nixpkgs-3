@@ -1,34 +1,30 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] msilbc: add license + description
-Date: Tue, 23 Oct 2018 18:17:32 +0000
-Message-ID: <48909.patch.4b3349b6934f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] mythes: add license
+Date: Tue, 23 Oct 2018 18:17:33 +0000
+Message-ID: <48909.patch.3371821d7418@nixpkgs.nixlore.dev>
 In-Reply-To: <48909@nixpkgs.nixlore.dev>
 References: <48909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48909/commits/4b3349b6934f094ceabc97c060a7d404fc7eb0f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48909/commits/3371821d74182b1d397ce9bbe91a39c7423a8bdb
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/msilbc/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/mythes/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/msilbc/default.nix b/pkgs/development/libraries/msilbc/default.nix
-index cfb02ddbf9dd..601e70427a13 100644
---- a/pkgs/development/libraries/msilbc/default.nix
-+++ b/pkgs/development/libraries/msilbc/default.nix
-@@ -16,7 +16,9 @@ stdenv.mkDerivation rec {
-     "MEDIASTREAMER_LIBS=mediastreamer" "MEDIASTREAMER_CFLAGS=-I${mediastreamer}/include"
-   ];
- 
--  meta = {
--    platforms = stdenv.lib.platforms.linux;
-+  meta = with stdenv.lib; {
-+    description = "Mediastreamer plugin for the iLBC audio codec";
-+    platforms = platforms.linux;
-+    license = licenses.gpl2;
+diff --git a/pkgs/development/libraries/mythes/default.nix b/pkgs/development/libraries/mythes/default.nix
+index dd40a3962449..28888e551ef6 100644
+--- a/pkgs/development/libraries/mythes/default.nix
++++ b/pkgs/development/libraries/mythes/default.nix
+@@ -14,6 +14,7 @@ stdenv.mkDerivation rec {
+   meta = {
+     homepage = http://hunspell.sourceforge.net/;
+     description = "Thesaurus library from Hunspell project";
++    license = stdenv.lib.licenses.bsd3;
+     inherit (hunspell.meta) platforms;
    };
  }
