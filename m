@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jwm-settings-manager: init at 2018-10-19
-Date: Tue, 23 Oct 2018 12:22:30 +0000
-Message-ID: <48873.c432223956@nixpkgs.nixlore.dev>
+Date: Tue, 23 Oct 2018 12:22:38 +0000
+Message-ID: <48873.c432223995@nixpkgs.nixlore.dev>
 In-Reply-To: <48873@nixpkgs.nixlore.dev>
 References: <48873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48873#issuecomment-432223956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48873#issuecomment-432223995
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48873&attempt_id=3054550d-49bb-4200-a2ca-b90f7ade7185)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48873&attempt_id=60da7831-db69-4f4b-8a77-dfef1f2f106a)
 
 Attempted: jwm-settings-manager
 
 Partial log (click to expand)
 ```
-hicolorPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/z27rvyjs1r5fh9c4dlm8ai1r1vp7gs8x-jwm-settings-manager-2018-10-19
-shrinking /nix/store/z27rvyjs1r5fh9c4dlm8ai1r1vp7gs8x-jwm-settings-manager-2018-10-19/bin/desktop-file-editor
-shrinking /nix/store/z27rvyjs1r5fh9c4dlm8ai1r1vp7gs8x-jwm-settings-manager-2018-10-19/bin/fltk-mouse
-shrinking /nix/store/z27rvyjs1r5fh9c4dlm8ai1r1vp7gs8x-jwm-settings-manager-2018-10-19/bin/jwm-settings-manager
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/z27rvyjs1r5fh9c4dlm8ai1r1vp7gs8x-jwm-settings-manager-2018-10-19/lib  /nix/store/z27rvyjs1r5fh9c4dlm8ai1r1vp7gs8x-jwm-settings-manager-2018-10-19/bin
-patching script interpreter paths in /nix/store/z27rvyjs1r5fh9c4dlm8ai1r1vp7gs8x-jwm-settings-manager-2018-10-19
-checking for references to /build in /nix/store/z27rvyjs1r5fh9c4dlm8ai1r1vp7gs8x-jwm-settings-manager-2018-10-19...
+                        ^
+/nix/store/vdbia3wglg1y6pjshgsy1viz8r0k09bg-xproto-7.0.31/include/X11/X.h:96:13: note: previous definition is here
+typedef XID Window;
+            ^
+1 error generated.
+make[2]: *** [CMakeFiles/JSM.dir/build.make:63: CMakeFiles/JSM.dir/src/ui.cpp.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:110: CMakeFiles/JSM.dir/all] Error 2
+make: *** [Makefile:130: all] Error 2
+builder for '/nix/store/bvyqdh89161n25hyjk0zgs43nxc8b86i-jwm-settings-manager-2018-10-19.drv' failed with exit code 2
+error: build of '/nix/store/bvyqdh89161n25hyjk0zgs43nxc8b86i-jwm-settings-manager-2018-10-19.drv' failed
 ```
