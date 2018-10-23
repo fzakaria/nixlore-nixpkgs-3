@@ -1,30 +1,33 @@
-From: "royneary" <christian@ulrich.earth>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] git-bug: install man pages
-Date: Tue, 23 Oct 2018 21:49:28 +0000
-Message-ID: <48924.patch.82d87ccf7912@nixpkgs.nixlore.dev>
-In-Reply-To: <48924@nixpkgs.nixlore.dev>
-References: <48924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rng-tools: 5 -> 6.6, jitterentropy: init at 2.1.2
+Date: Tue, 23 Oct 2018 21:49:34 +0000
+Message-ID: <48843.c432433684@nixpkgs.nixlore.dev>
+In-Reply-To: <48843@nixpkgs.nixlore.dev>
+References: <48843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48924/commits/82d87ccf79127845bf587af65ae68fcdb0ccba0f
-X-GitHub-Login: royneary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48843#issuecomment-432433684
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/git-bug/default.nix         | 1 +
- 1 file changed, 1 insertion(+)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48843&attempt_id=e860e90d-fbc6-4852-8b86-8d2b8735ed18)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-bug/default.nix b/pkgs/applications/version-management/git-and-tools/git-bug/default.nix
-index 9022cc5e35a8..eabc9258e29a 100644
---- a/pkgs/applications/version-management/git-and-tools/git-bug/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-bug/default.nix
-@@ -19,6 +19,7 @@ buildGoPackage rec {
-     cd go/src/${goPackagePath}
-     install -D -m 0644 misc/bash_completion/git-bug "$bin/etc/bash_completion.d/git-bug"
-     install -D -m 0644 misc/zsh_completion/git-bug "$bin/share/zsh/site-functions/git-bug"
-+    install -D -m 0644 -t "$bin/share/man/man1" doc/man/*
-   '';
- 
-   meta = with stdenv.lib; {
+Attempted: jitterentropy
+
+The following builds were skipped because they don't evaluate on aarch64-linux: rng-tools
+
+Partial log (click to expand)
+```
+ln -s libjitterentropy.so.2 /nix/store/2g7f60q3jymddsxb37ccnvj0zkwzskfk-jitterentropy-2.1.2/lib/libjitterentropy.so
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/2g7f60q3jymddsxb37ccnvj0zkwzskfk-jitterentropy-2.1.2
+shrinking /nix/store/2g7f60q3jymddsxb37ccnvj0zkwzskfk-jitterentropy-2.1.2/lib/libjitterentropy.so.2.1.2
+gzipping man pages under /nix/store/2g7f60q3jymddsxb37ccnvj0zkwzskfk-jitterentropy-2.1.2/share/man/
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/2g7f60q3jymddsxb37ccnvj0zkwzskfk-jitterentropy-2.1.2/lib
+patching script interpreter paths in /nix/store/2g7f60q3jymddsxb37ccnvj0zkwzskfk-jitterentropy-2.1.2
+checking for references to /build in /nix/store/2g7f60q3jymddsxb37ccnvj0zkwzskfk-jitterentropy-2.1.2...
+/nix/store/2g7f60q3jymddsxb37ccnvj0zkwzskfk-jitterentropy-2.1.2
+```
