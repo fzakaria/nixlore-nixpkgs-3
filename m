@@ -1,15 +1,15 @@
 From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam cannot connect to friends network
-Date: Mon, 22 Oct 2018 22:23:16 +0000
-Message-ID: <44254.c432012099@nixpkgs.nixlore.dev>
-In-Reply-To: <44254@nixpkgs.nixlore.dev>
-References: <44254@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia 396 Drivers
+Date: Tue, 23 Oct 2018 20:20:37 +0000
+Message-ID: <44461.c432404194@nixpkgs.nixlore.dev>
+In-Reply-To: <44461@nixpkgs.nixlore.dev>
+References: <44461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44254#issuecomment-432012099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44461#issuecomment-432404194
 X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm unable to reproduce this (on unstable and with steam beta). Should we only apply the patch to 18.09?
+@tenten8401 version 410.66 is now default for x64 in master, but if we want to pick this change from 18.09 I would wait for some more testing since it relies on the rather big change #45030. @vcunat have you had the chance to look at it?
