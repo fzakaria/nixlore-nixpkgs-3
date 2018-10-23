@@ -1,15 +1,34 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hyperv-daemons cannot find ip, awk, hv_get_dns_info, or hv_get_dhcp_info
-Date: Tue, 23 Oct 2018 11:57:52 +0000
-Message-ID: <48621.c432216899@nixpkgs.nixlore.dev>
-In-Reply-To: <48621@nixpkgs.nixlore.dev>
-References: <48621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jwm-settings-manager: init at 2018-10-19
+Date: Tue, 23 Oct 2018 12:05:21 +0000
+Message-ID: <48873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48621#issuecomment-432216899
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48873
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I have a `virtualisation.hypervGuest.enable = true;` that `nixos-install` placed into `hardware-configuration.nix`.
+###### Motivation for this change
+
+Add [jwm-settings-manager](https://github.com/Israel-D/jwm-settings-manager).
+
+> A full configuration manager for JWM, enabling the average user the ability to customize JWM to their liking. Built using FLTK and pugixml, this is a fast and light application to configure one of the fastest lightest Window Managers.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48873
+base-commit: be08e693726a892a8916462bd1cc26c34f932091
