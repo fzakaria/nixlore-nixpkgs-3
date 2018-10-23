@@ -1,23 +1,25 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager: include option for iwd backend
-Date: Tue, 23 Oct 2018 12:53:52 +0000
-Message-ID: <48851.rc227375236@nixpkgs.nixlore.dev>
-In-Reply-To: <48851.patch.0e49fa94a30b@nixpkgs.nixlore.dev>
-References: <48851@nixpkgs.nixlore.dev> <48851.patch.0e49fa94a30b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] particl-core: 0.16.2.0 -> 0.17.0.2
+Date: Tue, 23 Oct 2018 12:54:35 +0000
+Message-ID: <48836.rc227375496@nixpkgs.nixlore.dev>
+In-Reply-To: <48836.patch.233dad81ebc1@nixpkgs.nixlore.dev>
+References: <48836@nixpkgs.nixlore.dev> <48836.patch.233dad81ebc1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48851#discussion_r227375236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48836#discussion_r227375496
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-> @@ -34,6 +34,8 @@ let
+> diff --git a/pkgs/applications/altcoins/particl/particl-core.nix b/pkgs/applications/altcoins/particl/particl-core.nix
+> @@ -29,12 +29,17 @@ stdenv.mkDerivation rec {
+>      unixtools.hexdump
+>    ];
 >  
->      [device]
->      wifi.scan-rand-mac-address=${if cfg.wifi.scanRandMacAddress then "yes" else "no"}
-> +    ${optionalString (cfg.backend == "iwd")
-> +      ''wifi.backend=iwd''}
+> -  configureFlags = [ "--with-boost-libdir=${boost.out}/lib" ];
+> +  configureFlags = [
+> +    "--disable-bench"
+> +    "--enable-tests=no"
 
-Is the iwd backend enabled at the moment in network manager? https://github.com/NixOS/nixpkgs/issues/45762
+Did we run the tests before?
