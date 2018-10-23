@@ -1,32 +1,58 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skim: 0.5.1 -> 0.5.2
-Date: Tue, 23 Oct 2018 07:33:32 +0000
-Message-ID: <48859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] skim: 0.5.1 -> 0.5.2
+Date: Tue, 23 Oct 2018 07:33:33 +0000
+Message-ID: <48859.patch.ef0a9f42a6bd@nixpkgs.nixlore.dev>
+In-Reply-To: <48859@nixpkgs.nixlore.dev>
+References: <48859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48859/commits/ef0a9f42a6bdf0d2f9293b422944641bc8dbd641
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[0.5.2: 2018-10-22](https://github.com/lotabout/skim/blob/master/CHANGELOG.md#052-2018-10-22)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/skim/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48859
-base-commit: 66760c7c5c08c9d632e5a786a88626c97299a6a4
+diff --git a/pkgs/tools/misc/skim/default.nix b/pkgs/tools/misc/skim/default.nix
+index 54a6500f7797..f1df06912051 100644
+--- a/pkgs/tools/misc/skim/default.nix
++++ b/pkgs/tools/misc/skim/default.nix
+@@ -2,23 +2,21 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   name = "skim-${version}";
+-  version = "0.5.1";
++  version = "0.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "lotabout";
+     repo = "skim";
+     rev = "v${version}";
+-    sha256 = "1k7l93kvf5ad07yn69vjfv6znwb9v38d53xa1ij195x4img9f34j";
++    sha256 = "1b3l0h69cm70669apsgzp7qw1k5fi2gbk9176hjr9iypbdiwjyir";
+   };
+ 
+   outputs = [ "out" "vim" ];
+ 
+-  cargoSha256 = "18lgjh1b1wfm9xsd6y6slfj1i3dwrvzkzszdzk3lmqx1f8515gx7";
++  cargoSha256 = "0ksxyivdrrs3z5laxkqzq4lql6w0hqf92daazanxkw8vfcksbzsm";
+ 
+   patchPhase = ''
+     sed -i -e "s|expand('<sfile>:h:h')|'$out'|" plugin/skim.vim
+-    # fix Cargo.lock version
+-    sed -i -e '168s|0.4.0|0.5.1|' Cargo.lock
+   '';
+ 
+   postInstall = ''
+@@ -36,7 +34,7 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   meta = with stdenv.lib; {
+-    description = "Fuzzy Finder in rust!";
++    description = "Command-line fuzzy finder written in Rust";
+     homepage = https://github.com/lotabout/skim;
+     license = licenses.mit;
+     maintainers = with maintainers; [ dywedir ];
