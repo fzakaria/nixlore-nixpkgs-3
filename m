@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mkl: wrap with openmp in LD_LIBRARY_PATH
-Date: Tue, 23 Oct 2018 22:40:21 +0000
-Message-ID: <48926.c432447506@nixpkgs.nixlore.dev>
+Date: Tue, 23 Oct 2018 22:40:24 +0000
+Message-ID: <48926.c432447513@nixpkgs.nixlore.dev>
 In-Reply-To: <48926@nixpkgs.nixlore.dev>
 References: <48926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48926#issuecomment-432447506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48926#issuecomment-432447513
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48926&attempt_id=19ce92bf-4e36-414a-a9a6-1a754862cfed)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48926&attempt_id=0244c87c-1427-4079-89c1-4a483bd51d41)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: mkl
+The following builds were skipped because they don't evaluate on x86_64-linux: mkl
 
 Partial log (click to expand)
 ```
