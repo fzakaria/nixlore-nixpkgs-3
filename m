@@ -1,31 +1,63 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdma-core: 20 -> 20.1
-Date: Tue, 23 Oct 2018 20:38:41 +0000
-Message-ID: <48915.c432410562@nixpkgs.nixlore.dev>
-In-Reply-To: <48915@nixpkgs.nixlore.dev>
-References: <48915@nixpkgs.nixlore.dev>
+Subject: timedatectl doesn't accurately reflect if a given NTP service is running
+Date: Tue, 23 Oct 2018 20:38:43 +0000
+Message-ID: <48917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48915#issuecomment-432410562
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48917
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48915&attempt_id=7c637869-8108-419f-a825-fc799e68a98c)
+## Issue description
 
-Attempted: rdma-core
+By default, `timedatectl` has a field describing the current status of the running NTP service on the machine; however, if using `ntpd` or `chronyd` for example, this information is not available:
 
-Partial log (click to expand)
 ```
-patching script interpreter paths in /nix/store/v56d9dckalv3qv08knn8f3rhnfqk3mr5-rdma-core-20.1
-/nix/store/v56d9dckalv3qv08knn8f3rhnfqk3mr5-rdma-core-20.1/etc/init.d/ibacm: interpreter directive changed from "/bin/bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
-/nix/store/v56d9dckalv3qv08knn8f3rhnfqk3mr5-rdma-core-20.1/etc/init.d/srpd: interpreter directive changed from "/bin/bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
-/nix/store/v56d9dckalv3qv08knn8f3rhnfqk3mr5-rdma-core-20.1/etc/init.d/iwpmd: interpreter directive changed from "/bin/bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
-/nix/store/v56d9dckalv3qv08knn8f3rhnfqk3mr5-rdma-core-20.1/libexec/truescale-serdes.cmds: interpreter directive changed from "/bin/bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
-/nix/store/v56d9dckalv3qv08knn8f3rhnfqk3mr5-rdma-core-20.1/libexec/srp_daemon/start_on_all_ports: interpreter directive changed from "/bin/bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
-/nix/store/v56d9dckalv3qv08knn8f3rhnfqk3mr5-rdma-core-20.1/bin/rxe_cfg: interpreter directive changed from "/usr/bin/perl" to "/nix/store/0ingn8cwwnl84i374hcl6nafsm2c5m2p-perl-5.28.0/bin/perl"
-/nix/store/v56d9dckalv3qv08knn8f3rhnfqk3mr5-rdma-core-20.1/sbin/srp_daemon.sh: interpreter directive changed from "/bin/bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/v56d9dckalv3qv08knn8f3rhnfqk3mr5-rdma-core-20.1...
-moving /nix/store/v56d9dckalv3qv08knn8f3rhnfqk3mr5-rdma-core-20.1/sbin/* to /nix/store/v56d9dckalv3qv08knn8f3rhnfqk3mr5-rdma-core-20.1/bin
+$ timedatectl
+               Local time: Tue 2018-10-23 15:37:55 CDT
+           Universal time: Tue 2018-10-23 20:37:55 UTC
+                 RTC time: Tue 2018-10-23 20:37:55
+                Time zone: America/Chicago (CDT, -0500)
+System clock synchronized: yes
+              NTP service: N/A
+          RTC in local TZ: no
 ```
+
+### Steps to reproduce
+
+`timedatectl` with any NTP service will not actually tell you if it's enabled or not, but it should.
+
+## Fixing it
+
+Luckily there is a very easy way to fix this: the man page for [systemd-timedated.service](https://www.freedesktop.org/software/systemd/man/systemd-timedated.service.html) and [timedatectl](https://www.freedesktop.org/software/systemd/man/timedatectl.html) describe the environment variable `SYSTEMD_TIMEDATED_NTP_SERVICES`, which is a colon-separated list of systemd service names, representing running NTP services themselves.
+
+`SYSTEMD_TIMEDATED_NTP_SERVICES` must be set in the environment of `systemd-timedated.service`, which is luckily packaged up nicely for us, of course.
+
+Therefore, every single NTP service simply needs to set its service name as the value of `SYSTEMD_TIMEDATED_NTP_SERVICES`, and in return `timedatectl` will show the proper output (in the below example, my system is running `chronyd`):
+
+```
+$ systemctl status chronyd.service                                                                                                                  /etc/nixos/nixpkgs
+● chronyd.service - chrony NTP daemon
+   Loaded: loaded (/nix/store/dfjjzcplrn2i44chyg7jif5xii7xnx4p-unit-chronyd.service/chronyd.service; enabled; vendor preset: enabled)
+   Active: active (running) since Wed 2018-10-17 19:48:13 CDT; 5 days ago
+ Main PID: 105137 (chronyd)
+    Tasks: 1 (limit: 19660)
+   Memory: 11.4M
+   CGroup: /system.slice/chronyd.service
+           └─105137 /nix/store/jdb3v4g17nbxqdl6vlvfc25f1ydkcc6l-chrony-3.3/bin/chronyd -n -m -u chrony -f /nix/store/14z3hdpp8ahzsv0qqymhiicn27lh13nn-chrony.conf
+...
+
+$ timedatectl                                                                                                                                       /etc/nixos/nixpkgs
+               Local time: Tue 2018-10-23 15:47:00 CDT
+           Universal time: Tue 2018-10-23 20:47:00 UTC
+                 RTC time: Tue 2018-10-23 20:47:00
+                Time zone: America/Chicago (CDT, -0500)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/48917
