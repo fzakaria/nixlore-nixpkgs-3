@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mu doesn't contain the binaries msg2pdf or mug
-Date: Tue, 23 Oct 2018 09:42:56 +0000
-Message-ID: <48005.closed.1540287776@nixpkgs.nixlore.dev>
-In-Reply-To: <48005@nixpkgs.nixlore.dev>
-References: <48005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: inside nix-shell, allow make menuconfig
+Date: Tue, 23 Oct 2018 14:47:12 +0000
+Message-ID: <47909.merged.1540306032@nixpkgs.nixlore.dev>
+In-Reply-To: <47909@nixpkgs.nixlore.dev>
+References: <47909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48005
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47909
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as c67ccd34c08fdb4e97c647c3fb09c1eb6e5431c6.
