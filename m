@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vim: 8.1.0450 -> 8.1.0490
-Date: Tue, 23 Oct 2018 16:13:34 +0000
-Message-ID: <48880.c432314342@nixpkgs.nixlore.dev>
+Date: Tue, 23 Oct 2018 16:17:14 +0000
+Message-ID: <48880.c432316048@nixpkgs.nixlore.dev>
 In-Reply-To: <48880@nixpkgs.nixlore.dev>
 References: <48880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48880#issuecomment-432314342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48880#issuecomment-432316048
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48880&attempt_id=d1c989bb-474e-46fe-9dc2-6573a3efa773)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48880&attempt_id=2daa7a3c-6062-4ae8-a50e-cb3a9c453b7a)
 
 Attempted: vim
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/y6wzj7cdsw99v560y6bydd5bl51i2jwj-apple-framework-CoreVideo.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/f389sxkmf9ikfpd3vgpmxs9hi5mvx31n-apple-framework-Foundation.drv': 9 dependencies couldn't be built
-cannot build derivation '/nix/store/j9aax41s75dp4chd86a0cnmg5fc6bih4-apple-framework-QuartzCore.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/gl2vp67wjnnbxyiz1mbsjyzgf8y96pr3-apple-framework-Carbon.drv': 10 dependencies couldn't be built
-cannot build derivation '/nix/store/q1wnn80h1hamjyz12lg55zp2sg8xfzmn-apple-framework-AudioUnit.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/4dp3aiirr0cnkn1p80m079iv1jhkg2ym-apple-framework-AudioToolbox.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/y3ry39k7b67dgirbi72dl2j6y8b1d1wc-apple-framework-AppKit.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/78400j3fwhqfhdmnz5j40azckqac4p88-apple-framework-Cocoa.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/pgrcf2v7di8kzzmmvgapjgp2ppfbcmsd-vim-8.1.0490.drv': 8 dependencies couldn't be built
-error: build of '/nix/store/pgrcf2v7di8kzzmmvgapjgp2ppfbcmsd-vim-8.1.0490.drv' failed
+patching script interpreter paths in /nix/store/2p3nfi1xhiy4l3j6mw01zpyy5qjjvw7i-vim-8.1.0490
+/nix/store/2p3nfi1xhiy4l3j6mw01zpyy5qjjvw7i-vim-8.1.0490/share/vim/vim81/macros/less.sh: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+/nix/store/2p3nfi1xhiy4l3j6mw01zpyy5qjjvw7i-vim-8.1.0490/share/vim/vim81/tools/vimm: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+/nix/store/2p3nfi1xhiy4l3j6mw01zpyy5qjjvw7i-vim-8.1.0490/share/vim/vim81/tools/ref: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+/nix/store/2p3nfi1xhiy4l3j6mw01zpyy5qjjvw7i-vim-8.1.0490/share/vim/vim81/tools/vimspell.sh: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+basename: invalid option -- 'w'
+Try 'basename --help' for more information.
+/nix/store/2p3nfi1xhiy4l3j6mw01zpyy5qjjvw7i-vim-8.1.0490/bin/vimtutor: interpreter directive changed from " /bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/2p3nfi1xhiy4l3j6mw01zpyy5qjjvw7i-vim-8.1.0490...
+/nix/store/2p3nfi1xhiy4l3j6mw01zpyy5qjjvw7i-vim-8.1.0490
 ```
