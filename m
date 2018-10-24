@@ -1,15 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.d2to1: 0.2.12 -> 0.2.12.post1
-Date: Wed, 24 Oct 2018 19:53:24 +0000
-Message-ID: <49015.c432804746@nixpkgs.nixlore.dev>
-In-Reply-To: <49015@nixpkgs.nixlore.dev>
-References: <49015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [wip] pyarrow darwin debug
+Date: Wed, 24 Oct 2018 20:08:43 +0000
+Message-ID: <49055.c432809744@nixpkgs.nixlore.dev>
+In-Reply-To: <49055@nixpkgs.nixlore.dev>
+References: <49055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49015#issuecomment-432804746
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49055#issuecomment-432809744
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i cannot even find the changelog for the patch-release. anyway, thanks for update
+@GrahamcOfBorg build python3Packages.pyarrow
