@@ -1,33 +1,55 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <Izorkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: enable extra configuration to the [Service] section
-Date: Wed, 24 Oct 2018 18:19:32 +0000
-Message-ID: <49069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: enable extra configuration to the [Service] section
+Date: Wed, 24 Oct 2018 18:19:33 +0000
+Message-ID: <49069.patch.486d7cb559b7@nixpkgs.nixlore.dev>
+In-Reply-To: <49069@nixpkgs.nixlore.dev>
+References: <49069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49069/commits/486d7cb559b79e1622f260f286f3af1f06567dd8
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Enable extra configuration to the [Service] section
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/systemd-unit-options.nix | 13 +++++++++++++
+ nixos/modules/system/boot/systemd.nix              |  1 +
+ 2 files changed, 14 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49069
-base-commit: df535a6fd12062bc38a0a1a855f773180f4fd94d
+diff --git a/nixos/modules/system/boot/systemd-unit-options.nix b/nixos/modules/system/boot/systemd-unit-options.nix
+index 5f2bec5c34ae..22aee943025b 100644
+--- a/nixos/modules/system/boot/systemd-unit-options.nix
++++ b/nixos/modules/system/boot/systemd-unit-options.nix
+@@ -354,6 +354,19 @@ in rec {
+       apply = v: if isList v then v else [ v ];
+     };
+ 
++    extraConfigService = mkOption {
++      type = types.lines;
++      default = "";
++      example = ''
++        PrivateTmp=true
++        LimitMEMLOCK=infinity
++        LimitNOFILE=65535
++      '';
++      description = ''
++        Extra configuration to add to the [Service] section.
++      '';
++    };
++
+   };
+ 
+ 
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index a1412bc32904..9a5c143b5659 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -327,6 +327,7 @@ let
+           '' else ""}
+           ${optionalString (!def.stopIfChanged) "X-StopIfChanged=false"}
+           ${attrsToSection def.serviceConfig}
++          ${optionalString (def.extraConfigService != null) def.extraConfigService}
+         '';
+     };
+ 
