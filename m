@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.adal: 1.0.2 -> 1.2.0
-Date: Wed, 24 Oct 2018 18:20:27 +0000
-Message-ID: <49063.c432772448@nixpkgs.nixlore.dev>
-In-Reply-To: <49063@nixpkgs.nixlore.dev>
-References: <49063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.google_api_core: 1.3.0 -> 1.5.0
+Date: Wed, 24 Oct 2018 18:22:35 +0000
+Message-ID: <49062.c432773207@nixpkgs.nixlore.dev>
+In-Reply-To: <49062@nixpkgs.nixlore.dev>
+References: <49062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49063#issuecomment-432772448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49062#issuecomment-432773207
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49063&attempt_id=350a0c89-db35-4472-b252-3d60ecc1ab22)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49062&attempt_id=6e38ef20-7c49-4a34-8390-ca0bf6005451)
 
-Attempted: python36Packages.adal
+Attempted: python36Packages.google_api_core
 
 Partial log (click to expand)
 ```
-writing top-level names to adal.egg-info/top_level.txt
-reading manifest file 'adal.egg-info/SOURCES.txt'
-writing manifest file 'adal.egg-info/SOURCES.txt'
-running build_ext
+tests/unit/future/test_polling.py ........                               [ 92%]
+tests/unit/gapic/test_client_info.py .....                               [ 94%]
+tests/unit/gapic/test_config.py .                                        [ 94%]
+tests/unit/gapic/test_method.py ..........                               [ 97%]
+tests/unit/gapic/test_routing_header.py ..                               [ 98%]
+tests/unit/operations_v1/test_operations_client.py ....                  [100%]
 
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/apb9dsbg86gmyy433pgh8lc6w9swq2qj-python3.6-adal-1.2.0
+==================== 287 passed, 1 skipped in 7.73 seconds =====================
+pytestcachePhase
+/nix/store/3d38bsqjdxxmajn88a7bq7lr353xi0d6-python3.6-google-api-core-1.5.0
 ```
