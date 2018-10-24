@@ -1,31 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.qtawesome: 0.4.4 -> 0.5.1
-Date: Wed, 24 Oct 2018 07:22:07 +0000
-Message-ID: <48964.c432542499@nixpkgs.nixlore.dev>
-In-Reply-To: <48964@nixpkgs.nixlore.dev>
-References: <48964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] featherpad: init at 0.9.1
+Date: Wed, 24 Oct 2018 07:24:36 +0000
+Message-ID: <48868.rc227668835@nixpkgs.nixlore.dev>
+In-Reply-To: <48868.patch.039f9fbb5b69@nixpkgs.nixlore.dev>
+References: <48868@nixpkgs.nixlore.dev> <48868.patch.039f9fbb5b69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48964#issuecomment-432542499
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48868#discussion_r227668835
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48964&attempt_id=9cf49381-84b6-4709-9311-fdd4190ed88e)
+> diff --git a/pkgs/applications/editors/featherpad/default.nix b/pkgs/applications/editors/featherpad/default.nix
+> @@ -0,0 +1,23 @@
+> +{ stdenv, fetchurl, pkgconfig, qt5 }:
+> +
+> +with qt5;
+> +
+> +stdenv.mkDerivation rec {
+> +  version = "0.9.1";
+> +  name = "featherpad-${version}";
+> +  src = fetchurl {
 
-Attempted: python36Packages.qtawesome
-
-Partial log (click to expand)
-```
-writing manifest file 'QtAwesome.egg-info/SOURCES.txt'
-running build_ext
-/nix/store/px4qp9dxgrlwcczb2k948w0jkwxi4a18-python3.6-QtPy-1.4.2/lib/python3.6/site-packages/qtpy/__init__.py:181: RuntimeWarning: Selected binding "pyqt5" could not be found, using "pyside"
-  'using "{}"'.format(initial_api, API), RuntimeWarning)
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/1ngmnr0aargjmkk8biaw7fsn0w9apqvd-python3.6-QtAwesome-0.5.1
-```
+Could you use `fetchFromGitHub`?
