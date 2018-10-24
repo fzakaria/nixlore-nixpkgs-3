@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.django_hijack: 2.1.5 -> 2.1.9
-Date: Wed, 24 Oct 2018 16:21:26 +0000
-Message-ID: <49040.c432726828@nixpkgs.nixlore.dev>
-In-Reply-To: <49040@nixpkgs.nixlore.dev>
-References: <49040@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [18.09] firefox{,-bin}: 62.0.3 -> 63.0 & nss: 3.38-> 3.39
+Date: Wed, 24 Oct 2018 16:21:35 +0000
+Message-ID: <49044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49040#issuecomment-432726828
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49044
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49040&attempt_id=eecf8f59-1520-470a-a998-c0e735fe1ede)
+###### Motivation for this change
 
-Attempted: python36Packages.django_hijack
+This is the backport of #48862.
 
-Partial log (click to expand)
-```
-test_custom_decorator (hijack.tests.test_hijack_url_settings.CustomDecoratorHijackTestCase) ... SKIP: Skipping test cases for settings-dependent urls/decorators which need to be run separately
+###### Things done
 
-----------------------------------------------------------------------
-Ran 34 tests in 3.373s
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-OK (SKIP=2)
- OK
-Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
-/build/source
-/nix/store/d3a3qxq6wnzflcm05mfddqi2v7pk52ml-python3.6-django-hijack-2.1.9
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49044
+base-commit: 9d2ff83b031a5268451d976e2c751f484a1e6611
