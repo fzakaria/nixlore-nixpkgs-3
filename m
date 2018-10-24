@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.i3ipc: 1.4.0 -> 1.5.1
-Date: Wed, 24 Oct 2018 15:35:19 +0000
-Message-ID: <49027.c432709034@nixpkgs.nixlore.dev>
-In-Reply-To: <49027@nixpkgs.nixlore.dev>
-References: <49027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.elpy: 1.9.0 -> 1.25.0
+Date: Wed, 24 Oct 2018 15:38:07 +0000
+Message-ID: <49030.c432710093@nixpkgs.nixlore.dev>
+In-Reply-To: <49030@nixpkgs.nixlore.dev>
+References: <49030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49027#issuecomment-432709034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49030#issuecomment-432710093
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49027&attempt_id=309d621b-59b3-4cd7-88f9-cbcf6c720961)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49030&attempt_id=50a197ba-2693-4237-a015-05dfdb665c71)
 
-Attempted: python36Packages.i3ipc
+Attempted: python36Packages.elpy
 
 Partial log (click to expand)
 ```
-The XKEYBOARD keymap compiler (xkbcomp) reports:
-> Warning:          Unsupported high keycode 372 for name <I372> ignored
->                   X11 cannot support keycodes above 255.
->                   This warning only shows for the first high keycode.
-> Internal error:   Could not resolve keysym XF86WWAN
-> Internal error:   Could not resolve keysym XF86RFKill
-> Internal error:   Could not resolve keysym XF86Keyboard
-Errors from xkbcomp are not fatal to the X server
-pytestcachePhase
-/nix/store/93gc6p0yf762aj31rsj3grr71ckcfrj0-python3.6-i3ipc-1.5.1
+Installing collected packages: elpy
+Successfully installed elpy-1.25.0
+/build/elpy-1.25.0
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/g5rl9h8wr7wb8nv19p8a73q2d9389mjg-python3.6-elpy-1.25.0
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/g5rl9h8wr7wb8nv19p8a73q2d9389mjg-python3.6-elpy-1.25.0/lib
+patching script interpreter paths in /nix/store/g5rl9h8wr7wb8nv19p8a73q2d9389mjg-python3.6-elpy-1.25.0
+checking for references to /build in /nix/store/g5rl9h8wr7wb8nv19p8a73q2d9389mjg-python3.6-elpy-1.25.0...
+/nix/store/g5rl9h8wr7wb8nv19p8a73q2d9389mjg-python3.6-elpy-1.25.0
 ```
