@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python3 is now python37 instead of python36
-Date: Wed, 24 Oct 2018 13:57:04 +0000
-Message-ID: <48768.c432667640@nixpkgs.nixlore.dev>
-In-Reply-To: <48768@nixpkgs.nixlore.dev>
-References: <48768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.ipyparallel: 6.2.2 -> 6.2.3
+Date: Wed, 24 Oct 2018 13:57:06 +0000
+Message-ID: <49013.merged.1540389426@nixpkgs.nixlore.dev>
+In-Reply-To: <49013@nixpkgs.nixlore.dev>
+References: <49013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48768#issuecomment-432667640
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49013
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48768&attempt_id=321b5d44-e31f-460f-93d1-7eb732ac68e1)
-
-Attempted: python
-
-Partial log (click to expand)
-```
-/nix/store/2brlr94ahy3a9mvcjy0qbqpv8zrb7b7s-python-2.7.15
-```
+Merged into master as dce4042b26d88658fb81254111925b3797396e23.
