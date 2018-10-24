@@ -1,34 +1,47 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [18.09] firefox{,-bin}: 62.0.3 -> 63.0 & nss: 3.38-> 3.39
-Date: Wed, 24 Oct 2018 16:21:35 +0000
-Message-ID: <49044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nss: 3.38 -> 3.39
+Date: Wed, 24 Oct 2018 16:21:36 +0000
+Message-ID: <49044.patch.e16783050429@nixpkgs.nixlore.dev>
+In-Reply-To: <49044@nixpkgs.nixlore.dev>
+References: <49044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49044/commits/e16783050429366199ae0aa17623b0930f2d2ef4
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is the backport of #48862.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 8a9b6bc6076b3cc7a17d99ce0799ba2b4014c08a)
 ---
+ pkgs/development/libraries/nss/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49044
-base-commit: 9d2ff83b031a5268451d976e2c751f484a1e6611
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index 3089e6da23ae..8a3de28b7842 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -8,11 +8,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   name = "nss-${version}";
+-  version = "3.38";
++  version = "3.39";
+ 
+   src = fetchurl {
+-    url = "mirror://mozilla/security/nss/releases/NSS_3_38_RTM/src/${name}.tar.gz";
+-    sha256 = "0qigcy3d169cf67jzv3rbai0m6dn34vp8h2z696mz4yn10y3sr1c";
++    url = "mirror://mozilla/security/nss/releases/NSS_3_39_RTM/src/${name}.tar.gz";
++    sha256 = "0jw6qlfl2g47hhx056nvnj6h92bk3sn46hy3ig61a911dzblvrkb";
+   };
+ 
+   buildInputs = [ perl zlib sqlite ]
+@@ -42,7 +42,7 @@ in stdenv.mkDerivation rec {
+   preConfigure = "cd nss";
+ 
+   makeFlags = [
+-    "NSPR_INCLUDE_DIR=${nspr.dev}/include/nspr"
++    "NSPR_INCLUDE_DIR=${nspr.dev}/include"
+     "NSPR_LIB_DIR=${nspr.out}/lib"
+     "NSDISTMODE=copy"
+     "BUILD_OPT=1"
