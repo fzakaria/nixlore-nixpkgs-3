@@ -1,17 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ats2: 0.3.11 -> 0.3.12
-Date: Wed, 24 Oct 2018 16:17:28 +0000
-Message-ID: <48877.c432725340@nixpkgs.nixlore.dev>
-In-Reply-To: <48877@nixpkgs.nixlore.dev>
-References: <48877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Refactor another ~100 package from python-packages.nix -> python-modules
+Date: Wed, 24 Oct 2018 16:18:05 +0000
+Message-ID: <48633.c432725584@nixpkgs.nixlore.dev>
+In-Reply-To: <48633@nixpkgs.nixlore.dev>
+References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48877#issuecomment-432725340
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633#issuecomment-432725584
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bbarker to issue commands to the build bot you need to register yourself over at https://github.com/NixOS/ofborg first.
-
-Apart from that it'd be nice to know if you have tested this. I have no knowledge of the package so any info would make it easier for me to integrate.
+pyproject.toml will probably still need some time to establish. At the moment I don't see how c-extension can be build using this.
