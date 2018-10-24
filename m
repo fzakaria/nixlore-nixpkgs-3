@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.simpleeval: 0.9.6 -> 0.9.8
-Date: Wed, 24 Oct 2018 04:26:16 +0000
-Message-ID: <48938.c432508414@nixpkgs.nixlore.dev>
-In-Reply-To: <48938@nixpkgs.nixlore.dev>
-References: <48938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.smart_open: 1.6.0 -> 1.7.1
+Date: Wed, 24 Oct 2018 04:27:01 +0000
+Message-ID: <48939.c432508525@nixpkgs.nixlore.dev>
+In-Reply-To: <48939@nixpkgs.nixlore.dev>
+References: <48939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48938#issuecomment-432508414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48939#issuecomment-432508525
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48938&attempt_id=ef6e155b-c2ae-42e5-8e7d-c210357923cb)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48939&attempt_id=48037a4c-c4e0-4fde-8ba6-88c2896c9bcd)
 
-Attempted: python36Packages.simpleeval
+Attempted: python36Packages.smart_open
 
 Partial log (click to expand)
 ```
-test_preceding_mixed_whitespace (test_simpleeval.TestWhitespace) ... ok
-test_preceding_tab_whitespace (test_simpleeval.TestWhitespace) ... ok
-test_preciding_whitespace (test_simpleeval.TestWhitespace) ... ok
-test_trailing (test_simpleeval.TestWhitespace) ... ok
-
-----------------------------------------------------------------------
-Ran 80 tests in 0.695s
-
-OK
-/nix/store/09qndad85mbnk2ma7pp3zspyqy8p3lr5-python3.6-simpleeval-0.9.8
+Installing collected packages: smart-open
+Successfully installed smart-open-1.7.1
+/build/smart_open-1.7.1
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/k3pi7npdarh2s8hn57iac0mca508l4ii-python3.6-smart_open-1.7.1
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/k3pi7npdarh2s8hn57iac0mca508l4ii-python3.6-smart_open-1.7.1/lib
+patching script interpreter paths in /nix/store/k3pi7npdarh2s8hn57iac0mca508l4ii-python3.6-smart_open-1.7.1
+checking for references to /build in /nix/store/k3pi7npdarh2s8hn57iac0mca508l4ii-python3.6-smart_open-1.7.1...
+/nix/store/k3pi7npdarh2s8hn57iac0mca508l4ii-python3.6-smart_open-1.7.1
 ```
