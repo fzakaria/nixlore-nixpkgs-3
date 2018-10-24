@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.txtorcon: 18.0.2 -> 18.3.0
-Date: Wed, 24 Oct 2018 13:27:30 +0000
-Message-ID: <47670.c432655577@nixpkgs.nixlore.dev>
-In-Reply-To: <47670@nixpkgs.nixlore.dev>
-References: <47670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: fix x509-system on mojave
+Date: Wed, 24 Oct 2018 23:42:04 +0000
+Message-ID: <47676.c432864594@nixpkgs.nixlore.dev>
+In-Reply-To: <47676@nixpkgs.nixlore.dev>
+References: <47676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47670#issuecomment-432655577
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47676#issuecomment-432864594
+X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jluttine Don't worry, I understood you. I think it would be good to communicate somewhere how we deal with upgrading and automation. What parts are typically dealt with automatically, and if so, how. And how to deal with the failures as pointed out by @c0bw3b.
+Is there anywhere I can track the backport progress?  I'd like to make sure I bump things in [reflex-platform](https://github.com/reflex-frp/reflex-platform), which is currently tracking 18.09, as soon as possible.
