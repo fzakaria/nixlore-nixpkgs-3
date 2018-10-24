@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python36Packages.persistent: 4.4.2 -> 4.4.3
-Date: Wed, 24 Oct 2018 10:43:25 +0000
-Message-ID: <48988.c432606774@nixpkgs.nixlore.dev>
+Date: Wed, 24 Oct 2018 10:43:39 +0000
+Message-ID: <48988.c432606834@nixpkgs.nixlore.dev>
 In-Reply-To: <48988@nixpkgs.nixlore.dev>
 References: <48988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48988#issuecomment-432606774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48988#issuecomment-432606834
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48988&attempt_id=4d26464d-6308-49dc-b6d3-1d87f819b3c3)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48988&attempt_id=9df5c83a-02dc-4758-a05e-841a7a1b1201)
 
 Attempted: python36Packages.persistent
 
 Partial log (click to expand)
 ```
-test_insert (persistent.tests.test_list.TestPList) ... ok
-test_remove (persistent.tests.test_list.TestPList) ... ok
-test_reverse (persistent.tests.test_list.TestPList) ... ok
-test_setslice (persistent.tests.test_list.TestPList) ... ok
-test_volatile_attributes_not_persisted (persistent.tests.test_list.TestPList) ... ok
+test___eq___w_rhs_gone_target_not_in_jar (persistent.tests.test_wref.WeakRefTests) ... ok
+test___hash___w_target (persistent.tests.test_wref.WeakRefTests) ... ok
+test___hash___wo_target (persistent.tests.test_wref.WeakRefTests) ... ok
+test_ctor_target_w_jar (persistent.tests.test_wref.WeakRefTests) ... ok
+test_ctor_target_wo_jar (persistent.tests.test_wref.WeakRefTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 526 tests in 0.514s
+Ran 526 tests in 0.209s
 
 OK
 ```
