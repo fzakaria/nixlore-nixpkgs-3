@@ -1,15 +1,31 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cedille bug fixes
-Date: Wed, 24 Oct 2018 15:29:48 +0000
-Message-ID: <48812.merged.1540394988@nixpkgs.nixlore.dev>
-In-Reply-To: <48812@nixpkgs.nixlore.dev>
-References: <48812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.fiona: 1.7.13 -> 1.8a2
+Date: Wed, 24 Oct 2018 15:30:18 +0000
+Message-ID: <49021.c432707073@nixpkgs.nixlore.dev>
+In-Reply-To: <49021@nixpkgs.nixlore.dev>
+References: <49021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48812
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49021#issuecomment-432707073
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6a5cd897068298934583c5a8139d9112521f6fa.
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49021&attempt_id=3ac3b58a-a5f5-4aa8-a72a-58d393189f73)
+
+Attempted: python3Packages.fiona, python3Packages.geopandas, python2Packages.fiona, python3Packages.geopandas
+
+Partial log (click to expand)
+```
+  /nix/store/qfdbglqq4rmjv33y3nhi5qlifgxyg34m-python3.6-pandas-0.23.4/lib/python3.6/site-packages/pandas/core/internals.py:312: FutureWarning: Using a non-tuple sequence for multidimensional indexing is deprecated; use `arr[tuple(seq)]` instead of `arr[seq]`. In the future this will be interpreted as an array index, `arr[np.array(seq)]`, which will result either in an error or a different result.
+    return self.values[slicer]
+  /nix/store/qfdbglqq4rmjv33y3nhi5qlifgxyg34m-python3.6-pandas-0.23.4/lib/python3.6/site-packages/pandas/core/indexes/datetimelike.py:428: FutureWarning: Using a non-tuple sequence for multidimensional indexing is deprecated; use `arr[tuple(seq)]` instead of `arr[seq]`. In the future this will be interpreted as an array index, `arr[np.array(seq)]`, which will result either in an error or a different result.
+    result = getitem(key)
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+ 5 failed, 16897 passed, 1027 skipped, 11896 deselected, 37 xfailed, 2 xpassed, 10 warnings in 599.91 seconds
+builder for '/nix/store/k37vq3id2j6pmwr9dc64gghdk5yidw7x-python3.6-pandas-0.23.4.drv' failed with exit code 1
+cannot build derivation '/nix/store/2spjckwpmv7ambb8p3gcqk32v8pqda7w-python3.6-geopandas-0.4.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/2spjckwpmv7ambb8p3gcqk32v8pqda7w-python3.6-geopandas-0.4.0.drv' failed
+```
