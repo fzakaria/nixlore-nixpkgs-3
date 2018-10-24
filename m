@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.txtorcon: 18.0.2 -> 18.3.0
-Date: Wed, 24 Oct 2018 04:09:10 +0000
-Message-ID: <48934.c432505842@nixpkgs.nixlore.dev>
-In-Reply-To: <48934@nixpkgs.nixlore.dev>
-References: <48934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.python-sql: 0.9 -> 1.0.0
+Date: Wed, 24 Oct 2018 04:11:23 +0000
+Message-ID: <48936.c432506164@nixpkgs.nixlore.dev>
+In-Reply-To: <48936@nixpkgs.nixlore.dev>
+References: <48936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48934#issuecomment-432505842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48936#issuecomment-432506164
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48934&attempt_id=81c0d295-b7e4-408c-beec-e74681125744)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48936&attempt_id=2f589fc5-2a8f-4187-aa61-436fc9b756d2)
 
-Attempted: python36Packages.txtorcon
+Attempted: python36Packages.python-sql
 
 Partial log (click to expand)
 ```
-    " been resolved to '{}'".format(hsdir, abs_hsdir)
+test_window_rows (sql.tests.test_window.TestWindow) ... ok
+test_recursive (sql.tests.test_with.TestWith) ... ok
+test_with (sql.tests.test_with.TestWith) ... ok
+test_with_columns (sql.tests.test_with.TestWith) ... ok
+test_with_query (sql.tests.test_with.TestWith) ... ok
 
-test/test_torstate.py::StateTests::test_build_circuit_failure
-  /build/txtorcon-18.3.0/txtorcon/torstate.py:574: RuntimeWarning: Circuit doesn't start with a guard: [<test.test_torstate.StateTests.test_build_circuit_failure.<locals>.FakeRouter object at 0x7fffee0736d8>, <test.test_torstate.StateTests.test_build_circuit_failure.<locals>.FakeRouter object at 0x7fffee0737b8>, <test.test_torstate.StateTests.test_build_circuit_failure.<locals>.FakeRouter object at 0x7fffee0738d0>]
-    RuntimeWarning
+----------------------------------------------------------------------
+Ran 152 tests in 0.028s
 
--- Docs: https://docs.pytest.org/en/latest/warnings.html
-============== 627 passed, 1 skipped, 18 warnings in 4.16 seconds ==============
-pytestcachePhase
-/nix/store/1jlmrvqzhs71zqn50kwqfps3y8yzcdph-python3.6-txtorcon-18.3.0
+OK
 ```
