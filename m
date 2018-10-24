@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "rlupton20" <rlupton20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [wip] pyarrow darwin debug
-Date: Wed, 24 Oct 2018 23:14:15 +0000
-Message-ID: <49055.c432859480@nixpkgs.nixlore.dev>
-In-Reply-To: <49055@nixpkgs.nixlore.dev>
-References: <49055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signify: init at v24
+Date: Wed, 24 Oct 2018 23:16:53 +0000
+Message-ID: <48927.rc227991015@nixpkgs.nixlore.dev>
+In-Reply-To: <48927.rc227869335@nixpkgs.nixlore.dev>
+References: <48927@nixpkgs.nixlore.dev> <48927.rc227869335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49055#issuecomment-432859480
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48927#discussion_r227991015
+X-GitHub-Login: rlupton20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49055&attempt_id=5e521c01-2bd4-4588-a8ab-6340d65df2b9)
+> diff --git a/pkgs/tools/security/signify/default.nix b/pkgs/tools/security/signify/default.nix
+> @@ -0,0 +1,30 @@
+> +{ stdenv, fetchurl, libbsd, pkgconfig }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "signify-${version}";
+> +  version = "v24";
 
-Attempted: python3Packages.pyarrow
-
-Partial log (click to expand)
-```
-++ '[' -z '' ']'
-++ return 0
-+ set -u
-+ eval 'set +o nounset'
-++ set +o nounset
-+ return 0
-+ '[' -n '' ']'
-+ exit 1
-builder for '/nix/store/gpkvm65gazpq3sd9k9mn5x8q51cyf11b-python3.6-pyarrow-0.9.0.drv' failed with exit code 1
-error: build of '/nix/store/gpkvm65gazpq3sd9k9mn5x8q51cyf11b-python3.6-pyarrow-0.9.0.drv' failed
-```
+Fixed.
