@@ -1,42 +1,31 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-shell -p broke in latest NixOS release
-Date: Wed, 24 Oct 2018 15:15:06 +0000
-Message-ID: <49029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.aiohttp: 3.3.2 -> 3.4.4
+Date: Wed, 24 Oct 2018 15:16:03 +0000
+Message-ID: <49024.c432701636@nixpkgs.nixlore.dev>
+In-Reply-To: <49024@nixpkgs.nixlore.dev>
+References: <49024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49029
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49024#issuecomment-432701636
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49024&attempt_id=6e5d9988-1bbc-476b-8529-85161cf33489)
 
+Attempted: python36Packages.aiohttp
+
+Partial log (click to expand)
 ```
-$ nix-shell -p 'nixos.python3'
-error: value is a function while a set was expected, at (string):1:94
-(use '--show-trace' to show detailed location information)
-
+shrinking /nix/store/x1qqxb9smsrs3bqvw6barl9zc9dyxfxg-python3.6-aiohttp-3.4.4/lib/python3.6/site-packages/aiohttp/_frozenlist.cpython-36m-aarch64-linux-gnu.so
+shrinking /nix/store/x1qqxb9smsrs3bqvw6barl9zc9dyxfxg-python3.6-aiohttp-3.4.4/lib/python3.6/site-packages/aiohttp/_helpers.cpython-36m-aarch64-linux-gnu.so
+shrinking /nix/store/x1qqxb9smsrs3bqvw6barl9zc9dyxfxg-python3.6-aiohttp-3.4.4/lib/python3.6/site-packages/aiohttp/_http_parser.cpython-36m-aarch64-linux-gnu.so
+shrinking /nix/store/x1qqxb9smsrs3bqvw6barl9zc9dyxfxg-python3.6-aiohttp-3.4.4/lib/python3.6/site-packages/aiohttp/_http_writer.cpython-36m-aarch64-linux-gnu.so
+shrinking /nix/store/x1qqxb9smsrs3bqvw6barl9zc9dyxfxg-python3.6-aiohttp-3.4.4/lib/python3.6/site-packages/aiohttp/_websocket.cpython-36m-aarch64-linux-gnu.so
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/x1qqxb9smsrs3bqvw6barl9zc9dyxfxg-python3.6-aiohttp-3.4.4/lib
+patching script interpreter paths in /nix/store/x1qqxb9smsrs3bqvw6barl9zc9dyxfxg-python3.6-aiohttp-3.4.4
+checking for references to /build in /nix/store/x1qqxb9smsrs3bqvw6barl9zc9dyxfxg-python3.6-aiohttp-3.4.4...
+/nix/store/x1qqxb9smsrs3bqvw6barl9zc9dyxfxg-python3.6-aiohttp-3.4.4
 ```
-
-
-
-### Steps to reproduce
-update, and try to use `nix-shell -p`
-
-
-## Technical details
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.76, NixOS, 18.09.892.c06f5302f63 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.1`
- - channels(root): `"nixos-18.09.892.c06f5302f63"`
- - channels(arian): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/49029
