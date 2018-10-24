@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [wip] pyarrow darwin debug
-Date: Wed, 24 Oct 2018 21:53:24 +0000
-Message-ID: <49055.c432841480@nixpkgs.nixlore.dev>
-In-Reply-To: <49055@nixpkgs.nixlore.dev>
-References: <49055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] programs.sway-beta: module init (temporary until sway-beta becomes sway-1.0)
+Date: Wed, 24 Oct 2018 21:56:42 +0000
+Message-ID: <48916.rc227974393@nixpkgs.nixlore.dev>
+In-Reply-To: <48916.rc227969506@nixpkgs.nixlore.dev>
+References: <48916@nixpkgs.nixlore.dev> <48916.rc227969506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49055#issuecomment-432841480
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48916#discussion_r227974393
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49055&attempt_id=e9ed0641-866b-42c7-885d-c69edfdb69c1)
+> diff --git a/nixos/modules/programs/sway-beta.nix b/nixos/modules/programs/sway-beta.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +let
+> +  cfg = config.programs.sway-beta;
+> +  swayPackage = cfg.package;
+> +in {
+> +  options.programs.sway-beta = {
+> +    enable = mkEnableOption ''
+> +      Sway, the i3-compatible tiling Wayland compositor. This module will be removed after the final release of Sway 1.0"
 
-Attempted: python3Packages.pyarrow
-
-Partial log (click to expand)
-```
-++ '[' -z '' ']'
-++ return 0
-+ set -u
-+ eval 'set +o nounset'
-++ set +o nounset
-+ return 0
-+ '[' -n '' ']'
-+ exit 1
-builder for '/nix/store/kj7bf3ngw1cqq9lf1wfvf1w4qfpkdwrr-python3.6-pyarrow-0.9.0.drv' failed with exit code 1
-error: build of '/nix/store/kj7bf3ngw1cqq9lf1wfvf1w4qfpkdwrr-python3.6-pyarrow-0.9.0.drv' failed
-```
+good eye, fixed. thanks.
