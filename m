@@ -1,19 +1,31 @@
-From: "Avaq" <Avaq@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twa: 1.5.1 -> 1.6.0
-Date: Wed, 24 Oct 2018 08:56:25 +0000
-Message-ID: <48900.c432572779@nixpkgs.nixlore.dev>
-In-Reply-To: <48900@nixpkgs.nixlore.dev>
-References: <48900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensc: 0.18.0 -> 0.19.0
+Date: Wed, 24 Oct 2018 08:56:54 +0000
+Message-ID: <48813.c432573027@nixpkgs.nixlore.dev>
+In-Reply-To: <48813@nixpkgs.nixlore.dev>
+References: <48813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48900#issuecomment-432572779
-X-GitHub-Login: Avaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48813#issuecomment-432573027
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM except for the man page, which still reports version 1.5.1:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48813&attempt_id=31923c8a-ce79-46aa-a35e-3626164f71fb)
 
-https://github.com/trailofbits/twa/blob/484e0ac214a88327aaab6b16065a0139b980190e/twa.1#L1
+Attempted: opensc
 
-The binaries behave as expected, and it's clear to see that the 1.6 features are included.
+Partial log (click to expand)
+```
+shrinking /nix/store/vda6dlgyqajf26zzzxjv3v987ag9n9f5-opensc-0.19.0/lib/onepin-opensc-pkcs11.so
+shrinking /nix/store/vda6dlgyqajf26zzzxjv3v987ag9n9f5-opensc-0.19.0/lib/pkcs11-spy.so
+shrinking /nix/store/vda6dlgyqajf26zzzxjv3v987ag9n9f5-opensc-0.19.0/lib/opensc-pkcs11.so
+shrinking /nix/store/vda6dlgyqajf26zzzxjv3v987ag9n9f5-opensc-0.19.0/lib/libopensc.so.6.0.0
+gzipping man pages under /nix/store/vda6dlgyqajf26zzzxjv3v987ag9n9f5-opensc-0.19.0/share/man/
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/vda6dlgyqajf26zzzxjv3v987ag9n9f5-opensc-0.19.0/lib  /nix/store/vda6dlgyqajf26zzzxjv3v987ag9n9f5-opensc-0.19.0/bin
+patching script interpreter paths in /nix/store/vda6dlgyqajf26zzzxjv3v987ag9n9f5-opensc-0.19.0
+checking for references to /build in /nix/store/vda6dlgyqajf26zzzxjv3v987ag9n9f5-opensc-0.19.0...
+/nix/store/vda6dlgyqajf26zzzxjv3v987ag9n9f5-opensc-0.19.0
+```
