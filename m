@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.nbxmpp: 0.6.6 -> 0.6.8
-Date: Wed, 24 Oct 2018 09:24:58 +0000
-Message-ID: <48977.c432582670@nixpkgs.nixlore.dev>
-In-Reply-To: <48977@nixpkgs.nixlore.dev>
-References: <48977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensc: 0.18.0 -> 0.19.0
+Date: Wed, 24 Oct 2018 09:26:20 +0000
+Message-ID: <48813.c432583151@nixpkgs.nixlore.dev>
+In-Reply-To: <48813@nixpkgs.nixlore.dev>
+References: <48813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48977#issuecomment-432582670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48813#issuecomment-432583151
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48977&attempt_id=2c6a20ca-e34e-42b9-b4aa-3b51f4414a4d)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48813&attempt_id=34fef9c6-c567-4ae0-9e61-dadebacb4db0)
 
-Attempted: python36Packages.nbxmpp
+Attempted: opensc
 
 Partial log (click to expand)
 ```
-----------------------------------------------------------------------
-Ran 2 tests in 0.016s
-
-OK
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/1vki18j8y53022z8x2fwk1bycwr17x1m-python3.6-nbxmpp-0.6.8
+/nix/store/l768ml0gls7gqsdni7x8lnh36cabqy8y-opensc-0.19.0/lib/libopensc.6.dylib: fixing dylib
+/nix/store/l768ml0gls7gqsdni7x8lnh36cabqy8y-opensc-0.19.0/lib/libopensc.6.dylib: fixing dylib
+/nix/store/l768ml0gls7gqsdni7x8lnh36cabqy8y-opensc-0.19.0/lib/libopensc.6.dylib: fixing dylib
+/nix/store/l768ml0gls7gqsdni7x8lnh36cabqy8y-opensc-0.19.0/lib/libopensc.6.dylib: fixing dylib
+/nix/store/l768ml0gls7gqsdni7x8lnh36cabqy8y-opensc-0.19.0/lib/libopensc.6.dylib: fixing dylib
+/nix/store/l768ml0gls7gqsdni7x8lnh36cabqy8y-opensc-0.19.0/lib/libopensc.6.dylib: fixing dylib
+/nix/store/l768ml0gls7gqsdni7x8lnh36cabqy8y-opensc-0.19.0/lib/libopensc.6.dylib: fixing dylib
+/nix/store/l768ml0gls7gqsdni7x8lnh36cabqy8y-opensc-0.19.0/lib/libopensc.6.dylib: fixing dylib
+/nix/store/l768ml0gls7gqsdni7x8lnh36cabqy8y-opensc-0.19.0/lib/libopensc.6.dylib: fixing dylib
+/nix/store/l768ml0gls7gqsdni7x8lnh36cabqy8y-opensc-0.19.0
 ```
