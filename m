@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "urkud" <urkud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python36Packages.dlib: 19.13 -> 19.16
-Date: Wed, 24 Oct 2018 20:04:45 +0000
-Message-ID: <49070.c432808455@nixpkgs.nixlore.dev>
-In-Reply-To: <49070@nixpkgs.nixlore.dev>
-References: <49070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kile: 2017-02-09 -> 2.9.92
+Date: Wed, 24 Oct 2018 20:10:30 +0000
+Message-ID: <49073.c432810287@nixpkgs.nixlore.dev>
+In-Reply-To: <49073@nixpkgs.nixlore.dev>
+References: <49073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49070#issuecomment-432808455
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49073#issuecomment-432810287
+X-GitHub-Login: urkud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure if I have sufficient time to test this tonight, but I'd like to have a deeper look at this (IIRC last time `dlib` caused some issues after an upgrade)
+> Any reason not to use the stable 2.1 release instead? Was 2017-02-09 newer than 2.1? Can't find release dates.
+
+2.1 is a Qt4/KDE4 version, so 2017-02-09 is definitely newer than 2.1.
