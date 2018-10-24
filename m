@@ -1,32 +1,32 @@
-From: "alesya-h" <alesya-h@users.noreply.github.com>
+From: "Ales Huzik" <me@aguzik.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Package modem-manager-gui
-Date: Wed, 24 Oct 2018 06:23:15 +0000
-Message-ID: <48959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages.Po4a: fix install paths
+Date: Wed, 24 Oct 2018 06:23:16 +0000
+Message-ID: <48959.patch.29080af27f67@nixpkgs.nixlore.dev>
+In-Reply-To: <48959@nixpkgs.nixlore.dev>
+References: <48959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48959/commits/29080af27f67e461ab589b4358bce6e346968352
 X-GitHub-Login: alesya-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48959
-base-commit: b201817eb335d1b70882a794232e83789702fa96
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index c68e15aeb961..374644587913 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -12482,7 +12482,8 @@ let
+       export PERL_MB_OPT="--install_base=$out --prefix=$out"
+       substituteInPlace Po4aBuilder.pm --replace "\$self->install_sets(\$self->installdirs)->{'bindoc'}" "'$out/share/man/man1'"
+     '';
+-    buildPhase = "perl Build.PL --install_base=$out; ./Build build";
++
++    buildPhase = "perl Build.PL --install_base=$out --install_path=\"lib=$out/${perl.libPrefix}\"; ./Build build";
+     installPhase = "./Build install";
+     checkPhase = ''
+       export SGML_CATALOG_FILES=${pkgs.docbook_sgml_dtd_41}/sgml/dtd/docbook-4.1/docbook.cat
