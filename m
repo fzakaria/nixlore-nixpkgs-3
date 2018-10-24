@@ -1,32 +1,31 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "Guillaume Bouchard" <guillaume.bouchard@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghc: fix typo in 8.6.1 compiler name
-Date: Wed, 24 Oct 2018 19:29:36 +0000
-Message-ID: <49075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghc: fix typo in 8.6.1 compiler name
+Date: Wed, 24 Oct 2018 19:29:37 +0000
+Message-ID: <49075.patch.55a82ffcd309@nixpkgs.nixlore.dev>
+In-Reply-To: <49075@nixpkgs.nixlore.dev>
+References: <49075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49075/commits/55a82ffcd3090086a935d127c6fb5cd7eabe1f8a
 X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/ghc/8.6.1.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49075
-base-commit: 75aa8b9a2c0285d03a97f28757435c2f432fb846
+diff --git a/pkgs/development/compilers/ghc/8.6.1.nix b/pkgs/development/compilers/ghc/8.6.1.nix
+index 62ea39791b90..2363953e35b8 100644
+--- a/pkgs/development/compilers/ghc/8.6.1.nix
++++ b/pkgs/development/compilers/ghc/8.6.1.nix
+@@ -215,7 +215,7 @@ stdenv.mkDerivation (rec {
+     inherit enableShared;
+ 
+     # Our Cabal compiler name
+-    haskellCompilerName = "ghc-8.4.3";
++    haskellCompilerName = "ghc-8.6.1";
+   };
+ 
+   meta = {
