@@ -1,23 +1,15 @@
 From: "rlupton20" <rlupton20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] signify: init at v24
-Date: Wed, 24 Oct 2018 23:16:53 +0000
-Message-ID: <48927.rc227991015@nixpkgs.nixlore.dev>
-In-Reply-To: <48927.rc227869335@nixpkgs.nixlore.dev>
-References: <48927@nixpkgs.nixlore.dev> <48927.rc227869335@nixpkgs.nixlore.dev>
+Date: Wed, 24 Oct 2018 23:18:07 +0000
+Message-ID: <48927.c432860154@nixpkgs.nixlore.dev>
+In-Reply-To: <48927@nixpkgs.nixlore.dev>
+References: <48927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48927#discussion_r227991015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48927#issuecomment-432860154
 X-GitHub-Login: rlupton20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/signify/default.nix b/pkgs/tools/security/signify/default.nix
-> @@ -0,0 +1,30 @@
-> +{ stdenv, fetchurl, libbsd, pkgconfig }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "signify-${version}";
-> +  version = "v24";
-
-Fixed.
+Review feedback applied, squashed commits.
